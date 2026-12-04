@@ -11,7 +11,7 @@ AUDIO = r'data\.audio_'
 C = collections.OrderedDict
 CAUSES = C([
     ('epilogue-module-missing', dict(kind='product', meaning='The product has no module for the epilogue class (Lincoln, the crowd and the platform, November 19).', action='feature owed (one feature per session); the epilogue content needs sources first (register entries)')),
-    ('tier-unread-in-data', dict(kind='record', kind_by_class={AUDIO: 'owner', r'env\.ephemeris|structures\.state_schedule|env\.weather|kit\.kit_specs': 'owner'},
+    ('tier-unread-in-data', dict(kind='record', kind_by_class={AUDIO: 'owner', r'data\.site_|data\.casualty_': 'owner', r'env\.ephemeris|structures\.state_schedule|env\.weather|kit\.kit_specs': 'owner'},
         meaning='A non-documented member carries no tier the product reads (none stated, or a statement such as "contested", "computed", "weak").',
         action='audio: DEC-001..005 owner decision (requests/q02-q19-q23-audio-labelling-owner-decision.md); free-text statements: owner decision on which tier they stand for (requests/q02-q19-q23-tier-statements-owner-decision.md)')),
     ('render-flag-disagrees-with-tier', dict(kind='product', meaning='render_flag of an inferred member is 0, the tier says 1.', action='daypositions digest: fixed (render_flag derived from tier in app/tools/build-daypositions.mjs, --check); ledger.positions (positions_E, 139 rows): owed, the jsonl is hash-linked to claim-dispositions.json and placement-claims.json, so it needs one rebuild of those, not a patch')),

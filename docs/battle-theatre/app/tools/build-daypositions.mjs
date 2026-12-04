@@ -18,11 +18,13 @@ export const SHEETS = {
 // Seminary Ridge: the gazetteer's proxy place GZ-073 (centre copied from data/gazetteer.json at build time); "north-west of the Seminary" is the quadrant with a larger latitude and a smaller longitude
 const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+// the render flag is a function of the tier (tools/bt/validate_provenance.py: 0, 1, 2 for documented, inferred, plausible-procedural; gate Q23.2): a ledger row that carries another flag for its tier (troopmap_* rows written with the default 0) is digested with the flag of its tier, the ledger is not edited
+const RENDER_FLAG = { documented: 0, inferred: 1, 'plausible-procedural': 2 };
 export function digestOf(c, sheet, seminary) {
   const g = c.geo || {}, s = c.source || {}, w = c.when || {}, p = c.place || {};
   return {
     id: c.claim_id, sheet, unit: c.unit_id, kind: c.kind, tier: c.tier, fidelity: c.fidelity_check, verified: c.claim_support_verified === true, weak_source: c.weak_source === true, single_source: c.flag_single_source === true,
-    ocr_uncertain: c.ocr_uncertain === true, render_flag: c.render_flag ?? null, conflicts_with: c.conflicts_with || [],
+    ocr_uncertain: c.ocr_uncertain === true, render_flag: RENDER_FLAG[c.tier] ?? c.render_flag ?? null, conflicts_with: c.conflicts_with || [],
     printed: p.printed ?? null, quote: s.quote || '', quote_words: words(s.quote), sheet_title: w.printed ?? null,
     date: w.date ?? null, t_iso: w.t_iso ?? null, t_start_iso: w.t_start_iso ?? null, t_end_iso: w.t_end_iso ?? null, approx: w.approx === true, clock_attachment: w.clock_attachment ?? null, line_state: w.line_state ?? null,
     // the line state read by eye (library/LINE-STATES-NOTES.md; v7, DEC-018): the legend state of the bar the label belongs to, the states of a mixed label, what was seen, the crop, the method tag, and the clock or time word printed beside the line (verbatim)

@@ -1,0 +1,21 @@
+{
+ "schema": "bt-source-aliases/1",
+ "_doc": "Spellings of one source id that the data uses and the acquisition ledgers spell otherwise (read by lib/datum_scan.py Manifests: an alias resolves exactly when its target resolves, with the target's fields; nothing else). Each pair is written only where the ledger entry's own title and file name identify the same object as the data's own label; checked by tests/governance/gates/test_q02_q19_q23_triage.py. Never used to make a lead or weak source pass: the target's classification is the alias's.",
+ "aliases": {
+  "BACHELDER-1876-S1": {
+   "target": "TM-B1876-S1",
+   "evidence": "data: app/data/daypositions.json claims of sheet J1 give report BACHELDER-1876-S1 and scan 'cw0325000a.jp2 (LOC 99447491, sheet 1)'; ledger: library/acquired.json TM-B1876-S1 'Bachelder, Map of the battle field of Gettysburg, First day's battle (sheet 1 of 3), Boston 1876; LOC 99447491, cw0325000a.jp2'",
+   "scan": "cw0325000a.jp2"
+  },
+  "BACHELDER-1876-S2": {
+   "target": "TM-B1876-S2",
+   "evidence": "data: daypositions.json sheet J2, scan cw0325000b.jp2, sheet 2; ledger: acquired.json TM-B1876-S2 'Bachelder 1876, Second day's battle (sheet 2 of 3); LOC 99447491, cw0325000b.jp2'",
+   "scan": "cw0325000b.jp2"
+  },
+  "BACHELDER-1876-S3": {
+   "target": "TM-B1876-S3",
+   "evidence": "data: daypositions.json sheet J3, scan cw0325000c.jp2, sheet 3; ledger: acquired.json TM-B1876-S3 'Bachelder 1876, Third day's battle (sheet 3 of 3); LOC 99447491, cw0325000c.jp2'",
+   "scan": "cw0325000c.jp2"
+  }
+ }
+}

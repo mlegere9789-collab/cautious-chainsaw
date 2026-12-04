@@ -383,6 +383,14 @@ class Manifests:
                             self._add(r, 'library', {'kind': None, 'weak': False, 'type': None, 'date_written': None, 'rights': None, 'reliability_tier': None, 'independent_of': None, 'derived_from': None}, soft=True)
                     except pq.InputMissing:
                         pass
+        try:                                           # spellings of one source that data and ledger write differently (lib/source_aliases.json): resolves exactly when the target does
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source_aliases.json'), encoding='utf-8') as fh:
+                aliases = (json.load(fh).get('aliases') or {})
+        except (OSError, ValueError):
+            aliases = {}
+        for a, d in sorted(aliases.items()):
+            if d.get('target') in self.fields:
+                self._add(a, self.origin[d['target']], dict(self.fields[d['target']]), soft=True)
         rp = os.path.join(env.gov, 'register_index.json')
         try:
             for e in rec.read_json(rp, 'register index'):

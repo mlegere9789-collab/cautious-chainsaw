@@ -364,7 +364,12 @@
    "label": "Day positions read from the troop maps (positions, claims)",
    "source": {
     "kind": "walk",
-    "file": "docs/battle-theatre/app/data/daypositions.json"
+    "file": "docs/battle-theatre/app/data/daypositions.json",
+    "fields": {
+     "sources": [
+      "report"
+     ]
+    }
    },
    "files": [
     "docs/battle-theatre/app/data/daypositions.json"
