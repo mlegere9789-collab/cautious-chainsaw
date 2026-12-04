@@ -39,7 +39,7 @@ async function session(url) {
   const srv = await createStaticServer({ root: DIST, port: PORT_BASE + k * 2 });
   const S = await openSession({ profile: `wtp-${PORT_BASE + k * 2}-${Date.now() % 100000}`, cdpPort: PORT_BASE + k * 2 + 1, tiles: 'inject', onboarded: true, initScripts: [STUB] });
   const page = S.page; const warnings = [];
-  page.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') warnings.push(`${m.type()}: ${m.text().slice(0, 200)}`); });
+  page.on('console', (m) => { if (L.isBrowserGlPerfNote(m.type(), m.text())) return; if (m.type() === 'warning' || m.type() === 'error') warnings.push(`${m.type()}: ${m.text().slice(0, 200)}`); });
   page.on('pageerror', (e) => warnings.push(`pageerror: ${String(e.message).slice(0, 200)}`));
   await emulateViewport(page, { width: 390, height: 844, dpr: 2, mobile: true });
   await page.goto(`${srv.url}${url}`, { waitUntil: 'load' });

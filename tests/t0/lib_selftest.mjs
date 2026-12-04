@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   REPO, PORT_BASE, REFERER, openSession, createStaticServer, createSuite, assert, assertEq, sleep, waitFor, waitForApp, chooseLayout,
-  emulateViewport, mouseDrag, wheel, touchTap, touchSwipe, touchPinch, hitTest, screenshot, mapView, tileBudget, Skip, VIEWPORTS, ALL_VIEWPORTS, TMP, MAPBOX_UNREACHABLE_OK,
+  emulateViewport, isBrowserGlPerfNote, mouseDrag, wheel, touchTap, touchSwipe, touchPinch, hitTest, screenshot, mapView, tileBudget, Skip, VIEWPORTS, ALL_VIEWPORTS, TMP, MAPBOX_UNREACHABLE_OK,
 } from './lib.mjs';
 
 const NO_MAP = process.argv.includes('--no-map');
@@ -104,6 +104,17 @@ suite.test('LIB-04c', 'collector (machine that cannot reach Mapbox): a Mapbox "F
     await sleep(300);
     assertEq(F.collector.firstParty.length, MAPBOX_UNREACHABLE_OK ? 1 : 2, 'a foreign Error always stays');
   } finally { await F.close(); }
+});
+
+suite.test('LIB-09', "isBrowserGlPerfNote: only Chrome's own 'GPU stall due to ReadPixels' WebGL warning is skipped; any other GL message, any error and any page warning still counts (negative controls)", async () => {
+  const gl = '[.WebGL-0x11e400197400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels';
+  assert(isBrowserGlPerfNote('warning', gl), 'the browser note must be skipped');
+  assert(isBrowserGlPerfNote('warning', gl + ' (this message will no longer repeat)'), "Chrome's last-time suffix is part of the note");
+  assert(!isBrowserGlPerfNote('error', gl), 'the same text as an error is not skipped');
+  assert(!isBrowserGlPerfNote('warning', gl + ' and then the page said something'), 'text appended to it is not skipped');
+  assert(!isBrowserGlPerfNote('warning', 'prefix ' + gl), 'text before it is not skipped');
+  assert(!isBrowserGlPerfNote('warning', gl.replace('GPU stall due to ReadPixels', 'Shader compile failed')), 'another GL driver message is not skipped');
+  assert(!isBrowserGlPerfNote('warning', 'Peer connection closed while connecting'), 'a page warning is not skipped');
 });
 
 suite.test('LIB-05', 'real mouse input reaches the page (drag = down+move+up, wheel) and hitTest sees the top element', async (t) => {

@@ -45,7 +45,7 @@ async function session(dist, { cpu = 1, route = '/ground-remembers.html', wait =
   const srv = await createStaticServer({ root: dist, port: ports.http });
   const S = await openSession({ profile: `zt-${ports.http}-${Date.now() % 100000}`, cdpPort: ports.cdp, tiles: 'inject', onboarded: true, initScripts: init });
   const page = S.page; const warnings = [];
-  page.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') warnings.push(`${m.type()}: ${m.text().slice(0, 200)}`); });
+  page.on('console', (m) => { if (L.isBrowserGlPerfNote(m.type(), m.text())) return; if (m.type() === 'warning' || m.type() === 'error') warnings.push(`${m.type()}: ${m.text().slice(0, 200)}`); });
   page.on('pageerror', (e) => warnings.push(`pageerror: ${String(e.message).slice(0, 200)}`));
   await emulateViewport(page, PHONE);
   const cdp = await L.cdpFor(page);

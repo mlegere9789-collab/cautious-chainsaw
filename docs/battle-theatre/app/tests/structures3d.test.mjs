@@ -202,3 +202,17 @@ test('the panel and marker meshes are valid, and a line the record styles worm i
   const d2 = JSON.parse(JSON.stringify(data)); d2.fences.find(f => f.rec).recStyle = 'worm'; const m2 = buildModel({ data: d2, T, engine: E }); assert.ok(m2.counts.panelsByStyle.worm > 0 && m2.counts.panelsByStyle.rail + m2.counts.panelsByStyle.worm === model.counts.panelsByStyle.rail);
   const styles = new Set(); for (let k = 0; k < m2.mesh.panels.length; k += 8) styles.add(m2.mesh.panels[k + 5]); assert.ok(styles.has(2) && styles.has(0) && styles.has(1), [...styles].join());
 });
+
+// Q03.3 / Q03.4: a drawn building is never the outline of a later building (a barn of 1935 on the old foundation, a church rebuilt after the battle). Its place is a marked gap in the inventory.
+test('no drawn building is the outline of a later building; the ones the registry marks so are listed as not drawn with their reason', () => {
+  const LATER = /rebuilt|reconstruct|replaced|later building/i, yr = s => { const m = String(s || '').match(/\b(1[5-9]\d\d)\b/); return m ? +m[1] : null; };
+  for (const b of data.buildings) {
+    assert.ok(!/^later building/i.test(b.represents || ''), `${b.id}: the drawn geometry is a later building (${b.represents})`);
+    assert.ok(!LATER.test(b.built || ''), `${b.id}: the build note says the present building is later (${b.built})`);
+    assert.ok(!(yr(b.built) && yr(b.built) > 1863), `${b.id}: built ${b.built}`);
+  }
+  for (const id of ['STR-SPANGLER_H-BARN1', 'STR-TOWN-PRESBYTERIAN_CHURCH']) {
+    const r = inv.features.find(x => x.id === id);
+    assert.ok(r && r.decision === 'not drawn' && r.group === 'later building' && /1863/.test(r.reason), `${id} must be a listed gap: ${JSON.stringify(r)}`);
+  }
+});

@@ -108,6 +108,10 @@ for (const f of STR) {
   base.tier = weaker(recTier || 'inferred', TIER_OF_CONF[conf] || 'inferred');
   if (!g) { row.decision = 'not drawn'; row.reason = 'no georeferenced geometry in the repository (UNKNOWN position)'; row.group = 'no geometry'; inv.push(row); continue; }
   if (!base.present) { row.decision = 'not drawn'; row.reason = 'rejected: not a building symbol (the review found no building at the point)'; row.group = 'rejected'; inv.push(row); continue; }
+  // a footprint that is the outline of a later building (a barn of 1935 on the old foundation, a church rebuilt after the battle) is not the 1863 structure: not drawn, listed as a marked gap (Q03.3, Q03.4; no 1863 footprint is invented)
+  if (/^later building/i.test(base.represents || '') || /rebuilt|reconstruct|replaced|later building/i.test(base.built || '') || (/\b(1[89]\d\d)\b/.test(base.built || '') && +(base.built.match(/\b(1[89]\d\d)\b/)[1]) > 1863)) {
+    row.decision = 'not drawn'; row.reason = `the only geometry is the outline of a later building (${(base.represents || base.built || '').slice(0, 90)}); the 1863 footprint is not documented, so nothing is drawn for the 1863 structure (an open gap, the record and its state schedule are kept)`; row.group = 'later building'; inv.push(row); continue;
+  }
   if (g.type === 'Polygon') {
     const ring = g.coordinates[0], w = ring.map(xz), n = w.filter(inGround).length;
     if (n === 0) { row.decision = 'not drawn'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; row.group = 'outside'; inv.push(row); continue; }

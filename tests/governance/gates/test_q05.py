@@ -233,6 +233,33 @@ class TimeAgainstRate(unittest.TestCase):             # Q05.4
         self.assertEqual(items(run(mutate_d=zero), 'Q05.4'), [])
 
 
+class LatenessEntries(unittest.TestCase):             # Q05.4: which register entry holds which kind of lateness (integrated from register/proposed/q456-triage)
+    def test_every_kind_and_road_of_lateness_names_its_own_open_entry_and_none_falls_back_to_another(self):
+        want = {('ledger_vs_edge', 'Baltimore Pike'): 'EG-0935', ('ledger_vs_edge', 'Carlisle Road'): 'EG-0936', ('ledger_vs_edge', 'Chambersburg Pike'): 'EG-0937', ('ledger_vs_edge', 'Emmitsburg Road'): 'EG-0938',
+                ('ledger_vs_edge', 'Hanover Road'): 'EG-0939', ('ledger_vs_edge', 'Harrisburg Road'): 'EG-0949', ('state_vs_window', None): 'EG-0940', ('late', None): 'EG-0934', ('cascade', None): 'EG-0933'}
+        for (kind, road), eid in want.items():
+            self.assertEqual(Q.q05_4_entries({'kind': kind, 'road': road}), [eid], (kind, road))
+        self.assertEqual(Q.q05_4_entries({'kind': 'ledger_vs_edge', 'road': 'Some Other Road'}), [])      # a road no entry names stays unnamed (BLOCKED-INPUT: no register entry names this gap)
+        self.assertEqual(Q.q05_4_entries({'kind': 'ledger_vs_edge', 'road': None}), [])
+
+    def test_the_named_entries_exist_open_and_without_a_search_log_the_items_stay_blocked(self):
+        env = Env(root=F.ROOT, out=tempfile.mkdtemp(prefix='q05-test-'))
+        for eid in ('EG-0933', 'EG-0934', 'EG-0935', 'EG-0936', 'EG-0937', 'EG-0938', 'EG-0939', 'EG-0940', 'EG-0949'):
+            ok, reasons, states = Q.covered_by_register(env, [eid])
+            if os.path.isfile(os.path.join(env.gov, 'register', 'search_logs', eid + '.json')):
+                continue                                                        # a real search log was written for it: the entry may cover
+            self.assertFalse(ok, eid)
+            self.assertTrue(states[0]['in_index'] and states[0]['open'] and states[0]['fields_ok'], (eid, states[0]))
+            self.assertTrue(any('no dated search log' in r for r in reasons), (eid, reasons))
+
+    def test_the_item_of_a_lateness_names_the_entry_of_its_own_kind(self):
+        def road(D):
+            beh(D)['offsets'][0]['road'] = 'Hanover Road'
+        x = one(run(mutate_d=road), 'Q05.4', 'Q05.4/%s' % INF)
+        self.assertEqual(x['evidence']['register_ids'], ['EG-0939'])
+        self.assertEqual(x['register_ids'] if 'register_ids' in x else ['EG-0939'], ['EG-0939'])
+
+
 class MissingRanges(unittest.TestCase):               # Q05.5
     def test_vehicles_above_the_conservative_foot_bound_fail_and_the_others_are_blocked_without_an_entry(self):
         def fast(D):

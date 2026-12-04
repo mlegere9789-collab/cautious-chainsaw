@@ -190,7 +190,9 @@ def designation_named(designation, text):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # dates
-_MON = {'june': 6, 'jun': 6, 'july': 7, 'jul': 7}
+_MON = {'january': 1, 'jan': 1, 'february': 2, 'feb': 2, 'march': 3, 'mar': 3, 'april': 4, 'apr': 4, 'may': 5, 'june': 6, 'jun': 6, 'july': 7, 'jul': 7, 'august': 8, 'aug': 8,
+        'september': 9, 'sept': 9, 'sep': 9, 'october': 10, 'oct': 10, 'november': 11, 'nov': 11, 'december': 12, 'dec': 12}
+_MONRE = '(?:' + '|'.join(sorted(_MON, key=len, reverse=True)) + ')'
 _ORD = r'(?:st|nd|rd|th|d)'
 _NOT_DATE_NEXT = r'(?!\s+(?i:division|brigade|corps|regiment|regt|battery|battalion|army|infantry|cavalry|artillery|regulars|sharpshooters|zouaves|excelsior|volunteers|reserves|vols?|pa|ny|massachusetts|new|pennsylvania|georgia|alabama|texas|virginia|ohio|maine|vermont|indiana|michigan|wisconsin|illinois|north|south|carolina|florida|mississippi|louisiana|tennessee|arkansas|kentucky|maryland|delaware|connecticut|jersey|york|hampshire|island|minnesota|missouri|iowa|u\.?\s?s|mass|penn|conn|mich|wis|minn|ind|ill|ala|miss|tenn|ark|fla|tex|ga|va|nc|sc|n\.\s?[cyjh])\b|\s+[A-Z][A-Za-z]{0,3}\.)'
 
@@ -210,6 +212,16 @@ def _seq(s):
 
 
 def day_mentions(text):
+    """Days the text names, digits or spelled ordinals ("the sixteenth of January"); a number followed by a clock word ("6 P. M.") is not a day."""
+    p1, m1 = _day_mentions_raw(text)
+    sp = ordinals_to_digits(' '.join(text.lower().replace('-', ' ').split()))
+    if sp != ' '.join(text.lower().replace('-', ' ').split()):
+        p2, m2 = _day_mentions_raw(sp)
+        return p1 | p2, m1 + [x for x in m2 if x not in m1]
+    return p1, m1
+
+
+def _day_mentions_raw(text):
     """(points, multis): points = {(month or None, day)} the text names; multis = [(month or None, [days])] for a mention of two or more days together ('July 1, 2 and 3', 'the 1st to the 3d')."""
     pts, multis = set(), []
 
@@ -219,7 +231,7 @@ def day_mentions(text):
                 pts.add((m, d))
         if multi:
             multis.append((m, [d for d in days if 1 <= d <= 31]))
-    for m in re.finditer(r'1863-(\d\d)-(\d\d)(?:T\d\d:\d\d)?(?:/1863-(\d\d)-(\d\d))?', text):
+    for m in re.finditer(r'18\d\d-(\d\d)-(\d\d)(?:T\d\d:\d\d)?(?:/18\d\d-(\d\d)-(\d\d))?', text):
         a = (int(m.group(1)), int(m.group(2)))
         pts.add(a)
         if m.group(3):
@@ -227,11 +239,11 @@ def day_mentions(text):
             pts.add(b)
             if a != b:
                 multis.append((a[0], [a[1], b[1]]) if a[0] == b[0] else (None, [a[1], b[1]]))
-    seq = r'((?:\d{1,2}(?!\d)' + _ORD + r'?(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)'
-    for m in re.finditer(r'\b(june|july|jun|jul)\b\.?\s*(?:the\s+)?' + seq, text, re.I):
+    seq = r'((?:\d{1,2}(?!\d)(?!\s*(?:[ap]\.?\s?m\b|o\'?\s?clock))' + _ORD + r'?(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)'
+    for m in re.finditer(r'\b(' + _MONRE + r')\b\.?\s*(?:the\s+)?' + seq, text, re.I):
         days, multi = _seq(m.group(2))
         add(_MON[m.group(1).lower()], days, multi)
-    for m in re.finditer(r'\b' + seq + r'\s*(?:day\s+)?(?:of\s+)?(june|july|jun|jul)\b', text, re.I):
+    for m in re.finditer(r'\b' + seq + r'\s*(?:day\s+)?(?:of\s+)?(' + _MONRE + r')\b', text, re.I):
         days, multi = _seq(m.group(1))
         add(_MON[m.group(2).lower()], days, multi)
     for m in re.finditer(r'\b(?:the|on|of)\s+((?:\d{1,2}(?!\d)' + _ORD + r'\b(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)' + _NOT_DATE_NEXT, text):
@@ -304,7 +316,8 @@ def asof_findings(o, anchor_text):
     if point:
         sp = SPAN_PHRASES.search(stated if o.get('basis') not in TABLE_BASES else quoted)
         pts_q, multis = day_mentions(quoted)
-        if sp:
+        named_here = any((m is None or m == lo.month) and day == lo.day for m, day in pts_q)      # a span phrase beside the stated day ("during the action of July 1") does not widen the statement
+        if sp and not named_here:
             out.append(('ASOF_NARROW', 'as_of is the single day %s but the text says "%s": a span (give the range the text supports)' % (o['as_of'][:10], sp.group(0))))
         elif any(len(set(ds)) > 1 for _m, ds in multis):
             out.append(('ASOF_NARROW', 'as_of is the single day %s but the text names several days together (%s)' % (o['as_of'][:10], '; '.join('%s' % (ds,) for _m, ds in multis))))

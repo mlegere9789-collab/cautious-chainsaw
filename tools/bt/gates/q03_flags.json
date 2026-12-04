@@ -3,18 +3,18 @@
   "flags": {
     "DISPUTED_FLAGGED": {
       "by_dispute": {
-        "DISP-140NY-DRESS": ["EG-0009"],
-        "DISP-BERDAN-GREEN-BLUE": []
+        "DISP-140NY-DRESS": ["EG-0951"],
+        "DISP-BERDAN-GREEN-BLUE": ["EG-0952"]
       },
-      "basis": "EG-0009 is titled '140th NY dress (regulation blue vs Zouave from 3 Jun 1863)'. No register entry names the Berdan Sharpshooters' green or blue uniform dispute (EG-0301 is about rounds fired); the kit data names it as DISP-BERDAN-GREEN-BLUE with owner decision PENDING OWNER."
+      "basis": "EG-0951 (140th New York dress) and EG-0952 (Berdan green or blue uniform), proposed by tools/bt/propose_q03_gaps.py and integrated 2026-12-04, name the two disputes and carry an owner question. EG-0009 also names the 140th NY dress but its owner question is 'none', so it is not listed (a listed entry must be complete at L1). EG-0301 is about rounds fired."
     },
     "FLAG_BADGE_UNRESOLVED": {
-      "register_ids": ["EG-0015"],
-      "basis": "EG-0015 is titled 'Corps badge status per regiment; XII Corps star; Cavalry sabers' (badge shapes from a forum-quoted table, weak): the badge colour of a division the plan does not print is the same open question."
+      "register_ids": ["EG-0954"],
+      "basis": "EG-0954 is titled 'Corps badge colour unresolved where the division is not printed' and carries the substitute and an owner question. EG-0015 (corps badge status per regiment) is the earlier, thinner entry (no substitute, no owner question) and is not listed."
     },
     "FLAG_KEPI_PRIVATE_PURCHASE": {
-      "register_ids": [],
-      "basis": "No register entry names the kepi worn as a private purchase by Confederate cavalrymen (B.6.15.4, a plausible-procedural exception flagged by the validator). EG-0016 is the general entry for Confederate dress below brigade and does not name it."
+      "register_ids": ["EG-0955"],
+      "basis": "EG-0955 (proposed by tools/bt/propose_q03_gaps.py, integrated 2026-12-04) names the kepi worn as a private purchase by Confederate cavalrymen (B.6.15.4, a plausible-procedural exception flagged by the validator) and carries an owner question. EG-0016 is the general entry for Confederate dress below brigade and does not name it."
     },
     "FLAG_WHITWORTH_EXCEPTION": {
       "register_ids": [],

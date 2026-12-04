@@ -3,6 +3,7 @@
 //  * US national colour: stars and stripes, 13 stripes, STAR COUNT 34 (tier INFERRED: the count in law on 1-3 July 1863 was set by admissions before 4 July 1863; West Virginia, admitted 20 June 1863,
 //    could take the 35th star only on 4 July 1863. The statute (3 Stat. 415), the admission acts of Kansas and West Virginia, the NPS statement of 33 stars to 3 July 1861 and the state order were READ on 2026-11-04 (evidence.mjs: the statutory count is documented); that each colour carried it stays inferred: register EG-FIG-0002). The star ARRANGEMENT is
 //    plausible-procedural (period flags varied; no regiment's arrangement is documented here).
+//    From 4 July 1863 the statutory count is 35 (West Virginia): starsOn(dateISO) gives it and flagPattern(kind, state, W, H, { date }) draws that many (Q03.2); without a date the 34-star pattern of the battle days is drawn.
 //  * Regimental colour (every Union infantry regiment): NOT drawn from any record. A plain flag of a neutral GAP colour with hatching marks it (tier gap; EG-FIG-0003). The kit item
 //    `regimental_color_union` says "pattern not specified in B.6".
 //  * Irish Brigade green flag (kit item flag_green_irish, tier inferred): a plain green field, device unspecified (the harp etc. is not in any record), edge-hatched as a gap.
@@ -14,10 +15,15 @@ import { v3 } from './mathlib.mjs';
 import { Mesh } from './meshkit.mjs';
 import { BI, H } from './body.mjs';
 import { MAT, COLOUR } from './palette.mjs';
+import { unionStarsOn } from './evidence.mjs';
 
 export const FLAG_KINDS = ['us_national', 'us_regimental_gap', 'irish_green_gap', 'anv_battle', 'cav_guidon', 'ambulance_gap'];
 export const FLAG_STATES = ['intact', 'torn', 'bearer_down'];
-export const US_STARS = 34;
+export const US_STARS = 34;                                                                                   // the statutory count on the battle days 1-3 July 1863 (no date given: this pattern)
+/** The statutory star count of the national colour on a date (ISO yyyy-mm-dd): 34 to 3 July 1863, 35 from 4 July 1863 (West Virginia; evidence FIG-EV-STAR-COUNT-1863, unionStarsOn of evidence.mjs). Q03.2. */
+export function starsOn(dateISO) { if (!/^\d{4}-\d{2}-\d{2}/.test(String(dateISO))) throw new Error('starsOn: not an ISO date: ' + dateISO); return unionStarsOn(String(dateISO).slice(0, 10)); }
+// star arrangement by count: PLAUSIBLE-PROCEDURAL (no standard arrangement existed in the 1860s, FIG-EV-STAR-PATTERN-VARIED); only the count is the statute's
+const STAR_ROWS = { 34: [6, 5, 6, 5, 6, 6], 35: [7, 7, 7, 7, 7] };
 // cloth size in metres (hoist, fly): PLAUSIBLE-PROCEDURAL (F-FLAG-SIZE); real sizes by arm and issue are not in the repository
 export const FLAG_SIZE = { us_national: [1.65, 1.90], us_regimental_gap: [1.65, 1.90], irish_green_gap: [1.65, 1.90], anv_battle: [1.0, 1.0], cav_guidon: [0.70, 1.05], ambulance_gap: [0.9, 1.2] };
 const NS = { us_national: [4, 3], us_regimental_gap: [4, 3], irish_green_gap: [4, 3], anv_battle: [4, 3], cav_guidon: [4, 3], ambulance_gap: [4, 3] };
@@ -58,8 +64,8 @@ export function flagPattern(kind, state = 'intact', W = 256, Hh = 192, opts = {}
   if (kind === 'us_national' || kind === 'cav_guidon') {
     for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) put(x, y, Math.floor(y / Hh * 13) % 2 === 0 ? red : white);
     const cw = Math.round(W * 0.42), ch = Math.round(Hh * 7 / 13); for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) put(x, y, blue);
-    const rows = [6, 5, 6, 5, 6, 6]; let n = 0; for (let r = 0; r < rows.length; r++) for (let k = 0; k < rows[r]; k++) { const x = (k + 0.5 + (rows[r] === 5 ? 0.5 : 0)) / 6 * cw, y = (r + 0.5) / rows.length * ch; star(buf, W, Hh, x, y, Math.min(cw / 6, ch / rows.length) * 0.42, white); n++; }
-    buf[3] = 255; if (n !== US_STARS) throw new Error('star count ' + n);
+    const want = opts.date ? starsOn(opts.date) : US_STARS, rows = STAR_ROWS[want]; if (!rows) throw new Error('no star arrangement for ' + want + ' stars'); const cols = Math.max(...rows); let n = 0; for (let r = 0; r < rows.length; r++) for (let k = 0; k < rows[r]; k++) { const x = (k + 0.5 + (rows[r] === 5 ? 0.5 : 0)) / cols * cw, y = (r + 0.5) / rows.length * ch; star(buf, W, Hh, x, y, Math.min(cw / cols, ch / rows.length) * 0.42, white); n++; }
+    buf[3] = 255; if (n !== want) throw new Error('star count ' + n);
   } else if (kind === 'anv_battle') {
     const f = rgba(COLOUR.anv_red), b = rgba(COLOUR.anv_blue); for (let i = 0; i < W * Hh; i++) buf.set(f, i * 4);
     const bw = 0.17, ew = 0.03;                                                                              // saltire half-width and white edge, in unit square units

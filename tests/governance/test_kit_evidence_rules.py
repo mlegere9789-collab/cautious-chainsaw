@@ -38,6 +38,14 @@ class AsOf(unittest.TestCase):
         o = ev(quote='During the three days the Fifty-seventh Pennsylvania lost 40 men and Colonel Smith was in command.')
         self.assertIn('ASOF_NARROW', codes(o))
 
+    def test_span_phrase_with_the_day_stated_in_the_quote(self):
+        o = ev(as_of='1863-07-01', quote='The Fifty-seventh Pennsylvania, Colonel Smith, during the action of July 1, at Gettysburg, was in command.')
+        self.assertNotIn('ASOF_NARROW', codes(o))
+
+    def test_span_phrase_with_another_day_stated_still_flags(self):
+        o = ev(as_of='1863-07-01', quote='The Fifty-seventh Pennsylvania, Colonel Smith, during the action of July 2, at Gettysburg, was in command.')
+        self.assertIn('ASOF_NARROW', codes(o))
+
     def test_range_is_fine_for_a_span(self):
         o = ev(as_of='1863-07-01/1863-07-03', quote='During the three days the Fifty-seventh Pennsylvania was commanded by Colonel Smith.')
         self.assertNotIn('ASOF_NARROW', codes(o))
@@ -66,6 +74,22 @@ class AsOf(unittest.TestCase):
     def test_point_date_stated(self):
         o = ev(quote='On the 2d Colonel Smith commanded the Fifty-seventh Pennsylvania.')
         self.assertNotIn('ASOF_POINT', codes(o))
+
+    def test_spelled_day_pins(self):
+        o = ev(as_of='1862-01-16', quote='On the sixteenth of January the men of the Fifty-seventh Pennsylvania, Colonel Smith, exchanged arms.')
+        self.assertNotIn('ASOF_POINT', codes(o))
+
+    def test_clock_time_after_a_day_is_not_a_second_day(self):
+        o = ev(as_of='1863-07-04', quote='JULY 4th, 6 P. M. The Fifty-seventh Pennsylvania, Colonel Smith, was in line.')
+        self.assertEqual(codes(o), [])
+
+    def test_other_months_pin_a_day(self):
+        o = ev(as_of='1861-10-15', quote='On October 15 the men of the Fifty-seventh Pennsylvania, Colonel Smith, received muskets.')
+        self.assertNotIn('ASOF_POINT', codes(o))
+        o = ev(as_of='1863-05-27', note='the entry for 27 May 1863', quote='The Fifty-seventh Pennsylvania, Colonel Smith, was furnished with hats.')
+        self.assertNotIn('ASOF_POINT', codes(o))
+        o = ev(as_of='1863-05-27', quote='The Fifty-seventh Pennsylvania, Colonel Smith, was furnished with hats on the 12th of May.')
+        self.assertIn('ASOF_POINT', codes(o))
 
     def test_table_basis_point_date_is_fine(self):
         o = ev(basis='organization_table', quote='57th Pennsylvania, Col. John Smith.')

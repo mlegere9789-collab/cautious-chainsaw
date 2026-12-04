@@ -25,6 +25,10 @@ export const MAPBOX_UNREACHABLE_OK = process.env.T0_MAPBOX_UNREACHABLE === '1';
 export const VIEWPORTS = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'viewports.json'), 'utf8'));
 export const ALL_VIEWPORTS = [...VIEWPORTS.portrait, ...VIEWPORTS.landscape];
 
+/** Chrome's own WebGL driver performance note (software GL on Linux and some GPUs): "[.WebGL-0x...]GL Driver Message (OpenGL, Performance, <id>, High): GPU stall due to ReadPixels".
+ *  It is written by the browser, not by the page; tests that assert "no console warning from the page" skip exactly this text (a warning, exact wording, ReadPixels stall only).
+ *  Any other GL driver message, any error and any page warning still counts.  Self-test: LIB-09. */
+export const isBrowserGlPerfNote = (type, text) => type === 'warning' && /^\[\.WebGL-0x[0-9a-f]+\]GL Driver Message \(OpenGL, Performance, [A-Z0-9_]+, (?:High|Medium|Low)\): GPU stall due to ReadPixels(?: \(this message will no longer repeat\))?$/.test(String(text));
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function waitFor(fn, { timeout = 15000, interval = 100, label = 'condition' } = {}) {
   const t0 = Date.now();

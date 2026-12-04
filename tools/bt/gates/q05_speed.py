@@ -38,7 +38,14 @@ GATE = 'Q05'
 FACTOR = 1.0001                       # T-Q05-2 (DD-G01): the upper bound is exact up to the rounding factor 1.0001
 JOIN_M = 1.0                          # T-Q05-1 (DD-G01): path joins and position resolution
 NOF = ('never_on_field', 'never_main_field', 'documented_absent')
-Q05_4_ENTRIES = []                      # open register entries of level L3 that record the lateness of a documented time against the documented rate (none exists: EG-0001, EG-0005 and EG-0070 name other gaps)
+Q05_4_ENTRIES = {                     # open register entries that hold a lateness (integrated from register/proposed/q456-triage by register_from_proposed.py); none has a dated search log until a search is really run (L3 b): the items stay BLOCKED-INPUT, named by entry
+    ('ledger_vs_edge', 'Baltimore Pike'): ['EG-0935'], ('ledger_vs_edge', 'Carlisle Road'): ['EG-0936'], ('ledger_vs_edge', 'Chambersburg Pike'): ['EG-0937'], ('ledger_vs_edge', 'Emmitsburg Road'): ['EG-0938'],
+    ('ledger_vs_edge', 'Hanover Road'): ['EG-0939'], ('ledger_vs_edge', 'Harrisburg Road'): ['EG-0949'], ('state_vs_window', None): ['EG-0940'], ('late', None): ['EG-0934'], ('cascade', None): ['EG-0933']}
+
+
+def q05_4_entries(o):
+    """The register entries of the kind (and, for a ledger time against the edge of the ground, the road of approach) of an offset of the layer; none for a kind or road no entry names (never another entry's)."""
+    return list(Q05_4_ENTRIES.get((o.get('kind'), o.get('road') if o.get('kind') == 'ledger_vs_edge' else None), []))
 Q05_5_ENTRIES = {'cavalry-mount': ['EG-ANIM-07'], 'limber': [], 'caisson': [], 'wagon-forge': [], 'gun-piece': []}      # open register entries that hold a missing range; none of them has a dated search log (L3) today
 VEHICLE_LISTS = {'limbers': 'limber', 'caissons': 'caisson', 'wagons': 'wagon-forge', 'guns': 'gun-piece'}
 TEAM_LISTS = ('horses', 'drivers')
@@ -214,13 +221,14 @@ def evaluate(rec, env, D, K):
                     continue
                 kept = not any('above the' in x and 'segment' in x for x in f1)
                 nm = '%s/%s/%s' % (o.get('list'), o.get('kind'), o.get('stop') or o.get('claim') or k)
-                ok, reasons, states = cover(env, Q05_4_ENTRIES)
-                ev4 = dict(base, offset=o, register_ids=Q05_4_ENTRIES, register=[{'id': s_['id'], 'open': s_['open'], 'link_level': s_.get('link_level')} for s_ in states], unit_register=u.get('register'))
+                eids4 = q05_4_entries(o)
+                ok, reasons, states = cover(env, eids4)
+                ev4 = dict(base, offset=o, register_ids=eids4, register=[{'id': s_['id'], 'open': s_['open'], 'link_level': s_.get('link_level')} for s_ in states], unit_register=u.get('register'))
                 iid4 = 'Q05/Q05.4/%s/%s/%s' % (uid, lab, nm)
                 if not kept:
                     rec.item(iid4, 'FAIL', 'unit %s under %s, %s: %d min late and the layer exceeds the speed bound to meet the time' % (uid, lab, nm, late), ev4, check='Q05.4', subjects=[uid], scenario=lab, sub_requirements=sub)
                 elif ok:
-                    rec.item(iid4, 'COVERED', 'unit %s under %s, %s: the documented time cannot be met at the documented rate: the layer keeps the bound, reports %d minutes of lateness and an open register entry of level L3 holds it (COVERED: the verdict stays INCOMPLETE, K3)' % (uid, lab, nm, late), ev4, check='Q05.4', subjects=[uid], scenario=lab, sub_requirements=sub, register_ids=Q05_4_ENTRIES)
+                    rec.item(iid4, 'COVERED', 'unit %s under %s, %s: the documented time cannot be met at the documented rate: the layer keeps the bound, reports %d minutes of lateness and an open register entry of level L3 holds it (COVERED: the verdict stays INCOMPLETE, K3)' % (uid, lab, nm, late), ev4, check='Q05.4', subjects=[uid], scenario=lab, sub_requirements=sub, register_ids=eids4)
                 else:
                     rec.item(iid4, 'BLOCKED-INPUT', 'input missing: an open register entry of level L3 that records the lateness of %d minutes (the layer keeps the speed bound and reports the offset; %s)' % (late, '; '.join(reasons) or 'no register entry names this gap'), ev4, check='Q05.4', subjects=[uid], scenario=lab, sub_requirements=sub)
     # ---- Q05.5: classes with no documented range

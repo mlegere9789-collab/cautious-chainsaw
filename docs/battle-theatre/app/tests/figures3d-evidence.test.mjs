@@ -3,7 +3,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { EVIDENCE, FAILED_LOOKUPS, ADMISSIONS, starEffectiveDate, sixtyDaysFromAndAfter, unionStarsOn } from '../src/figures3d/evidence.mjs';
 import { TIERS } from '../src/figures3d/tiers.mjs';
-import { US_STARS } from '../src/figures3d/flags.mjs';
+import { US_STARS, starsOn, flagPattern } from '../src/figures3d/flags.mjs';
 import { haversackLugs, CANTEEN_C } from '../src/figures3d/gear.mjs';
 import { REIN_HAND } from '../src/figures3d/horse.mjs';
 import { FigureLibrary } from '../src/figures3d/library.mjs';
@@ -60,4 +60,15 @@ test('carry side: the 1861 regulations prescribe haversack and canteen on the LE
   if (!haversackOnLeft) { assert.equal(t.deviates_from_documented, true, 'a model that differs from the documented prescription must say so'); assert.ok(t.basis.includes('DEVIATES')); }
   else assert.ok(!t.deviates_from_documented, 'the model follows the regulation: the deviation flag must be removed');
   assert.notEqual(t.tier, 'documented', 'what men actually wore in the field is not in the regulation');
+});
+
+// Q03.2: the national colour follows the statute on every scene date (34 stars to 3 July 1863, 35 from 4 July, West Virginia); the arrangement stays plausible-procedural
+test('starsOn(date) is the statutory count and flagPattern draws exactly that many stars on every scene date', () => {
+  const days = []; for (let d = 26; d <= 30; d++) days.push('1863-06-' + d); for (let d = 1; d <= 14; d++) days.push('1863-07-' + String(d).padStart(2, '0')); days.push('1863-11-18', '1863-11-19');
+  for (const d of days) { assert.equal(starsOn(d), unionStarsOn(d), d); const p = flagPattern('us_national', 'intact', 256, 192, { date: d }); assert.equal(p.width * p.height * 4, p.rgba.length, d); }
+  assert.equal(starsOn('1863-07-03'), 34); assert.equal(starsOn('1863-07-04'), 35);
+  const sha = x => Buffer.from(x.rgba).toString('base64'); assert.notEqual(sha(flagPattern('us_national', 'intact', 256, 192, { date: '1863-07-03' })), sha(flagPattern('us_national', 'intact', 256, 192, { date: '1863-07-04' })));
+  assert.equal(sha(flagPattern('us_national', 'intact')), sha(flagPattern('us_national', 'intact', 256, 192, { date: '1863-07-01' })), 'no date: the 34-star pattern of the battle days, unchanged');
+  assert.equal(sha(flagPattern('cav_guidon', 'intact', 256, 192, { date: '1863-07-05' })) === sha(flagPattern('us_national', 'intact', 256, 192, { date: '1863-07-05' })), true, 'the guidon carries the national stars of the day');
+  assert.throws(() => starsOn('not a date'));
 });
