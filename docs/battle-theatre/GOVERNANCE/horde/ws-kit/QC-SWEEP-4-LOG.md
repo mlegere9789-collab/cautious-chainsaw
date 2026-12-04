@@ -787,3 +787,36 @@ Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAM
 - FIGURE_DISAGREE: conflict set (no default) us-2c-2d-hall|casualties|total-loss-at-gettysburg: lines 0122,0512; distinct_basis removed
 - FIGURE_DISAGREE: conflict set (no default) us-2c-2d-hall-59ny|casualties|total-loss-at-gettysburg: lines 0127,0305,0306; distinct_basis removed
 - Manual: 0147, 0519 waived; 0183, 0318, 0512 as_of narrowed; 0509 anchor "No. 118. Report of Capt. Nathan Willard ... commanding Pioneer Corps." added; names read from the scan (0067, 0082, 0108) and the signature or table lines (0188, 0200, 0206, 0222) now carried by notes with tier inferred.
+
+## cs-heth
+- cs-heth:0020: ANCHOR
+- cs-heth:0021: ANCHOR
+- cs-heth:0023: ANCHOR
+- cs-heth:0027: ANCHOR
+- cs-heth:0030: ANCHOR
+- cs-heth:0031: ANCHOR
+- cs-heth:0033: ANCHOR
+- cs-heth:0037: ANCHOR
+- cs-heth:0039: ANCHOR
+- cs-heth:0041: ANCHOR
+- cs-heth:0045: ANCHOR
+- cs-heth:0008: ANCHOR
+- cs-heth:0010: ANCHOR
+- cs-heth:0011: ANCHOR
+- cs-heth:0013: ANCHOR
+- cs-heth:0015: ANCHOR
+- cs-heth:0016: ANCHOR
+- cs-heth:0114: ANCHOR
+- cs-heth:0115: ANCHOR
+- cs-heth:0123: ANCHOR
+- cs-heth:0125: ANCHOR, ASOF_WIDE
+- cs-heth:0126: ANCHOR
+- cs-heth:0128: ANCHOR
+- cs-heth:0131: ANCHOR, ASOF_WIDE
+- cs-heth:0132: ANCHOR
+- cs-heth:0133: ANCHOR
+- cs-heth:0139: ANCHOR
+- cs-heth:0144: ANCHOR
+- cs-heth:0149: ANCHOR
+- cs-heth:0152: ASOF_WIDE
+- cs-heth:0158: ASOF_WIDE
