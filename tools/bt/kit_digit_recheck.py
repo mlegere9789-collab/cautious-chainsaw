@@ -26,6 +26,7 @@ Method (deterministic: fixed renders, fixed tesseract arguments, one OpenMP thre
 
 Usage:
     python -I tools/bt/kit_digit_recheck.py [--ids ID,ID] [--group G] [--limit N] [--json] [--write] [--check]
+      --modes M comma list of quote modes to read (default exact; ocr_corrected reads the corrected quote against the scan, QC 8)
       --json    print the full result as JSON on stdout
       --write   write GOVERNANCE/horde/ws-kit/DIGIT-RECHECK-<date>.md and .json (--date YYYY-MM-DD, default 2026-12-05)
       --check   exit 1 when a discrepancy of confidence high or medium has no disposition in
@@ -364,7 +365,7 @@ def classify(stored, votes, conf):
 
 # ---------------------------------------------------------------------------------------------------------------------
 # the evidence lines
-def load_lines(ids=None, group=None):
+def load_lines(ids=None, group=None, modes=('exact',)):
     out = []
     for f in sorted(glob.glob(os.path.join(EV, '*.jsonl'))):
         base = os.path.basename(f)
@@ -380,7 +381,7 @@ def load_lines(ids=None, group=None):
                     continue
                 if not str(d.get('source_id', '')).startswith('OR27'):
                     continue
-                if (d.get('quote_mode') or 'exact') != 'exact':
+                if (d.get('quote_mode') or 'exact') not in modes:
                     continue
                 if not re.search(r'\d', d.get('quote', '')):
                     continue
@@ -532,8 +533,9 @@ def main(argv):
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--date', default='2026-12-05')
     ap.add_argument('--progress', action='store_true')
+    ap.add_argument('--modes', default='exact', help='comma list of quote modes to read: exact (default), ocr_corrected, image_row')
     a = ap.parse_args(argv)
-    lines = load_lines(set(a.ids.split(',')) if a.ids else None, a.group)
+    lines = load_lines(set(a.ids.split(',')) if a.ids else None, a.group, tuple(a.modes.split(',')))
     if a.limit:
         lines = lines[:a.limit]
     results = run(lines, progress=a.progress)

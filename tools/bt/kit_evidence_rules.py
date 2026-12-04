@@ -744,11 +744,49 @@ DECLARED_RE = re.compile(r"declared limits?|kit'?s declared|the kit'?s (?:own )?
 HOURS_RE = re.compile(r"\bhour (?:bounds?|limits?)\b|\b\d{1,2}:\d{2}\b", re.I)
 
 
+NO_DAY_RE = re.compile(r"\b(?:gives|names|states|dates) no (?:one )?day\b|\bno day (?:is )?(?:given|named|stated)\b|\bday (?:is )?not (?:given|named|stated)\b|\bdoes not (?:give|name|state) (?:a|the|any) day\b", re.I)
+
+
+def waiver_reason_errors(o):
+    """QC 8: a waiver reason of ASOF_REPORT_DAY is read against the line. Every month and day it names must be a month and a day of the as_of range (the old template named July for June
+    ranges), and a reason that says the sentence gives no day is contradicted by a day of the range in the line's own scope, value note or change detail."""
+    r = (o.get('waive_rules') or {}).get('ASOF_REPORT_DAY') if isinstance(o.get('waive_rules'), dict) else None
+    a = parse_asof(o.get('as_of'))
+    if not (isinstance(r, str) and a):
+        return []
+    lo, hi, _h = a
+    errs = []
+    pts, multis = day_mentions(r)
+    months = {lo.month, hi.month}
+    for m, d in sorted(pts, key=lambda x: (x[0] or 0, x[1])):
+        if m is not None and m not in months:
+            errs.append(('WAIVER', 'waive_rules.ASOF_REPORT_DAY names %d/%d (month/day) but as_of is %s: the reason names the wrong month (regenerate it from the range)' % (m, d, o['as_of'][:21])))
+        elif m is not None and not (lo <= datetime.date(1863, m, d) <= hi if 1 <= d <= 31 and _valid_day(m, d) else False):
+            errs.append(('WAIVER', 'waive_rules.ASOF_REPORT_DAY names day %d of month %d which is outside the as_of range %s' % (d, m, o['as_of'][:21])))
+    if NO_DAY_RE.search(r):
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        ch = v.get('change') if isinstance(v.get('change'), dict) else {}
+        own = ' '.join(x for x in (v.get('scope'), v.get('note'), ch.get('detail')) if isinstance(x, str))
+        opts, _m = day_mentions(own)
+        days = sorted({c.isoformat() for m, d in opts for c in _month_candidates(m, d, lo, hi) if lo <= c <= hi})
+        if days:
+            errs.append(('WAIVER', 'waive_rules.ASOF_REPORT_DAY says the sentence gives no day, but the line\'s own scope or note names %s: narrow as_of to it or reword the reason' % ', '.join(days)))
+    return errs
+
+
+def _valid_day(m, d):
+    try:
+        datetime.date(1863, m, d)
+        return True
+    except ValueError:
+        return False
+
+
 def resolve(o, findings):
     """(errors, waived codes): a finding whose code has a valid waiver is not an error; a malformed waiver is; so is a stale one (no finding of its code), one that cites hour bounds the line does not have,
     and one that calls an hour "the kit's declared limits" (an hour the source does not give is invented). ASOF_HOUR and ANCHOR findings have no waiver."""
     good, bad = waivers(o)
-    errs = list(bad)
+    errs = list(bad) + waiver_reason_errors(o)
     waived = set()
     present = {c for c, _m in findings}
     for c, m in findings:

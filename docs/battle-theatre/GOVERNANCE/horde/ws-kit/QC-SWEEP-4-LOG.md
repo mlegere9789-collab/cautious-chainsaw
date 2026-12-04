@@ -1246,3 +1246,50 @@ Consequences of the narrower as_of values, settled in the same step: us-1c:0136 
 Groups changed: cs-anderson, cs-art-1c, cs-art-2c, cs-art-3c, cs-cav, cs-early, cs-heth, cs-hood, cs-johnson, cs-pender, cs-pickett, cs-rodes, us-11c, us-12c, us-1c, us-2c-1d, us-2c-2d3d, us-3c-1d, us-3c-2d, us-5c, us-art-corps, us-art-reserve-horse, us-cav. Unchanged: army-hq, cs-mclaws.
 
 Open (not done in this pass): the other footnote-marked rows of the Third Corps table (pp. 160-161) and of the other OR27-1 organization tables were not re-read for the same 'not engaged' mark; QC 8 should sample them.
+
+## QC-8 fixes
+
+QC 8 (tmp/review-notes/QC-kit-evidence-8.md): main sample 2 in 300, waiver stratum 6 in 60 (10 percent), footnote stratum 1. Every group was changed on a scratchpad copy, checked with `kit_evidence_check.py <group> --coverage --require-complete` and again with `--strict` (exit 0 each), and replaced in one step after re-reading the real file's hash. 190 lines changed in 23 groups; no downstream rebuild was run.
+
+### The listed defects
+- us-3c-2d:0064 value.engaged no -> yes; the footnote sentence removed from the note. The scan of the return (OR27-1 p. 178, pdf page 202) prints casualties for the 115th Pennsylvania (3 killed, 18 wounded, 3 missing, total 24), so the regiment was engaged. QC 7 changed no other engaged flag (diff of the QC-7 commit over all 26 groups).
+- us-1c:0280 quote and value.note 134 -> 124 (scan, p. 291, 400 dpi: "of which 124 were commissioned officers"). The other ocr_corrected digits were re-read against the scans, among them us-art-reserve-horse:0233, whose scan reads 1,200 (the line was right), and us-art-corps:0281: the scan reads "the morning of the 2d", not the 3d; quote, note and as_of corrected (2 July).
+- us-2c-2d3d:0225 "on the 3d" removed from change.detail (the passage gives no day).
+- The six waivers us-1c:0147, us-1c:0285, cs-anderson:0158, us-3c-1d:0385, us-5c:0155 and us-art-reserve-horse:0233 were each read again. us-1c:0147 (scope 1 July), us-1c:0285 (monument of the first day), cs-anderson:0158 (Wilcox, skirmish of 2 July), us-3c-1d:0385 (the diary entry is of 10 January; the arms state is 2 July) and us-5c:0155 (the scan of the 44th New York report heads the engagement July 2; the text layer prints 3) are narrowed to one day. us-art-reserve-horse:0233: the scan prints "During the battle of the 2d and 3d", so as_of is 2 to 3 July and the waiver says why the probe saw one day.
+- Quote misprints carried as corrections: us-6c:0102 (102d Pennsylvania,), cs-mclaws:0027 and 0028 (53d), cs-rodes:0062 and 0063 (5th). cs-art-2c:0022, 0062, 0063, 0064: the text layer reads "2(1" for "2d" (token ratio below the checker's 0.5 floor, so it cannot be corrected inside a quote); the quotes now start after the numeral and the notes say what the scan reads; 0062 designation is "Richmond (Virginia) Howitzers" with the 2d and 3d named in the detail.
+- Scan reads completed, all match the lines: us-5c:0143 (13th Pennsylvania Reserves, 2 5 8 31 - 2 48), us-12c:0110 (2d Massachusetts, 2 21 8 101 - 4 136), us-3c-2d:0116 (115th Pennsylvania, - 3 - 18 - 3 24), us-cav:0169 (6th Michigan, - 1 2 24 - 1 28), us-11c:0124 (the scan reads 134th New York; the note already says the OCR reads 184th; row 1 41 4 147 2 57 252), us-3c-1d:0101 (124th New York, 4 24 3 54 - 5 90). Name corrections of p. 158 (82d New York, Huston, Darrow), p. 162 (121st New York, Upton) and p. 189 (126th Infantry, Sherrill) match the scans.
+- Fuller's 3d US Battery C: the table prints it under Tidball (Second Brigade, Horse Artillery) with an asterisk that points to the footnote "With Huey's Cavalry Brigade, and not engaged in the battle" (p. 167). The roster has no unit for it, so the new line us-art-reserve-horse:0286 (unit_id null, parent us-cav-art, engaged no) records it, to be reported to the roster owner with the other units the plan lacks.
+
+### The class: ASOF_REPORT_DAY waiver reasons
+The QC-7 template named the wrong month in lines whose range is not in July (the 17 cs-early York lines say July for 28 to 30 June, cs-heth 0159 to 0162 for 30 April to 1 May, us-2c-1d:0282 for August; QC 8 counted 18) and claimed "more than one day" where the report names one or the line's own scope or note names the day. All 176 waivers were read again (quote, scope, value note, report heading and the days the report names before and after). Result: 81 as_of narrowed to one day (waiver removed, the note says what the day rests on and the old range), 95 kept with a regenerated reason that names the true cause (total of the whole stay, state of the unit, issue, roster entry, item over several days, signature, day not stated) and the month and days taken from the as_of range and the probe.
+New strict check `waiver_reason_errors` (tools/bt/kit_evidence_rules.py, called by `resolve`): every month and day a waiver reason names must be a month and a day of the as_of range, and a reason that says the sentence gives no day is contradicted by a day of the range in the line's own scope, value note or change detail. Tests: tests/governance/test_kit_evidence_rules.py, class QC8WaiverReason (8 tests, red first; the whole file passes). tools/bt/kit_digit_recheck.py gains `--modes` (exact, ocr_corrected, image_row).
+Judgement calls: cs-hood:0144 (Oates, loss of the regiment) stays a range because it is a member of a total conflict set; us-1c:0516 stays a range because the note names the arrest on the march, the release on 2 July and the fight.
+
+### Every changed line id (190)
+- cs-anderson: 0158, 0183
+- cs-art-1c: 0079, 0080, 0081, 0082, 0097
+- cs-art-2c: 0022, 0062, 0063, 0064, 0083
+- cs-art-3c: 0091
+- cs-cav: 0195
+- cs-early: 0138, 0141, 0144, 0147, 0150, 0153, 0156, 0159, 0162, 0165, 0168, 0171, 0174, 0177, 0180, 0183, 0186
+- cs-heth: 0125, 0137, 0148, 0149, 0150, 0151, 0159, 0160, 0161, 0162
+- cs-hood: 0143, 0144
+- cs-johnson: 0116, 0117, 0118, 0119, 0120, 0141
+- cs-mclaws: 0027, 0028
+- cs-pender: 0129, 0139
+- cs-rodes: 0062, 0063, 0127, 0128, 0197, 0283
+- us-11c: 0112, 0180, 0197, 0206, 0207
+- us-1c: 0010, 0037, 0038, 0065, 0106, 0147, 0165, 0262, 0268, 0272, 0273, 0280, 0285, 0286, 0294, 0297, 0298, 0453, 0515, 0516, 0521, 0537, 0554, 0555, 0556, 0557, 0558, 0559, 0560, 0561, 0562, 0563, 0564, 0565, 0566, 0567, 0568, 0569, 0575, 0576, 0577, 0580, 0618, 0619, 0620, 0621, 0632, 0633, 0634, 0635, 0636, 0637, 0659, 0660, 0661, 0662, 0663, 0664, 0665, 0666, 0669, 0698
+- us-2c-1d: 0177, 0234, 0282, 0307, 0371, 0372, 0373, 0374, 0422, 0423, 0424, 0425, 0426, 0428, 0429
+- us-2c-2d3d: 0165, 0182, 0190, 0191, 0195, 0197, 0209, 0221, 0225, 0291, 0292, 0312, 0323, 0324, 0335, 0492, 0539
+- us-3c-1d: 0210, 0282, 0283, 0296, 0305, 0307, 0316, 0337, 0345, 0346, 0347, 0385
+- us-3c-2d: 0064, 0083, 0091, 0093, 0139, 0146, 0162, 0175
+- us-5c: 0155
+- us-6c: 0102
+- us-art-corps: 0252, 0263, 0264, 0265, 0281
+- us-art-reserve-horse: 0218, 0233, 0239, 0286
+- us-cav: 0199
+
+### Open items
+- Fuller's battery has no roster unit (us-art-reserve-horse:0286, unit_id null); the roster owner decides whether to add one.
+- The text layer misreads "2d" as "2(1" on p. 288 (OR27-2) and "184th" for "134th" on p. 183 (OR27-1); both are recorded in the notes, not corrected in the quotes, because the checker's token floor does not allow it.

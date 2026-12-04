@@ -725,5 +725,53 @@ class Integration(unittest.TestCase):
         self.assertEqual([e for e in R.errors if e['code'] in new], [])
 
 
+class QC8WaiverReason(unittest.TestCase):
+    """QC 8: the ASOF_REPORT_DAY reason template named the wrong month in 18 of 176 lines, and said 'no day' of lines whose own scope or note names the day. A waiver reason is checked against the line:
+    every month and day it names must be a month and a day of the as_of range, and a reason that says the sentence gives no day is contradicted by a day in the line's scope or value note."""
+
+    def line(self, reason, **kw):
+        kw.setdefault('as_of', '1863-06-28/1863-06-30')
+        o = ev(**kw)
+        o['waive_rules'] = {'ASOF_REPORT_DAY': reason}
+        return o
+
+    def errs(self, o):
+        return [m for c, m in RU.waiver_reason_errors(o)]
+
+    def test_wrong_month_is_an_error(self):
+        o = self.line('The quoted sentence gives no day, and the report names more than one day of the range (29, 30 of July), so the day the probe found does not date it; the span stays.')
+        self.assertTrue(self.errs(o))
+
+    def test_right_month_passes(self):
+        o = self.line('The quoted passage covers the whole stay; the day the probe found (29 June, in the report) dates other matter; the span stays.')
+        self.assertEqual(self.errs(o), [])
+
+    def test_a_day_outside_the_range_is_an_error(self):
+        o = self.line('The sentence dates no one day; the report names 2 June in its opening, so the span stays.')
+        self.assertTrue(self.errs(o))
+
+    def test_no_day_stated_is_contradicted_by_the_scope(self):
+        o = self.line('The quoted sentence gives no day, and the day the probe found does not date it; the span stays.', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'scope': 'regiment, the fight of 29 June'})
+        self.assertTrue(self.errs(o))
+
+    def test_no_day_stated_is_contradicted_by_the_value_note(self):
+        o = self.line('The quoted sentence names no day, so the span stays.', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'note': 'wounded on the 29th'})
+        self.assertTrue(self.errs(o))
+
+    def test_no_day_stated_without_a_day_in_the_line_passes(self):
+        o = self.line('The quoted sentence gives no day and the span stays.')
+        self.assertEqual(self.errs(o), [])
+
+    def test_resolve_reports_it_as_a_waiver_error(self):
+        o = self.line('The quoted sentence gives no day, and the report names more than one day of the range (29, 30 of July); the span stays.')
+        errs, waived = RU.resolve(o, [('ASOF_REPORT_DAY', 'x')])
+        self.assertIn('WAIVER', {c for c, _m in errs})
+
+    def test_other_codes_are_not_read_for_days(self):
+        o = self.line('x' * 30)
+        o['waive_rules'] = {'HEDGE': 'The hedge is the source\'s own: the report says on 3 July, in its words.'}
+        self.assertEqual(self.errs(o), [])
+
+
 if __name__ == '__main__':
     unittest.main()
