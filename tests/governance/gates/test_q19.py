@@ -183,6 +183,18 @@ class Q19(unittest.TestCase):
         self.assertTrue(it['reason'].startswith('input missing:'))
         self.assertNotEqual(r['verdict'], 'PASS')
 
+    def test_ledger_claims_without_a_refindable_span_fail_and_are_counted(self):
+        w = self.w()
+        m = w[GOV + 'claim_ledger.json']['meta']
+        m['with_span'], m['no_span'], m['no_span_by_reason'] = 2, 2, {'<id>: no quote recorded': 2}
+        it = self.fails(self.go(w), '2 of 4 claims of the Section P ledger have no re-findable span', 'Q19/Q19.7/section-p-ledger-spans')
+        self.assertEqual(it['evidence']['no_span'], 2)
+
+    def test_ledger_without_the_builders_counts_is_fail_never_a_pass(self):
+        w = self.w()
+        del w[GOV + 'claim_ledger.json']['meta']
+        self.fails(self.go(w), 'no meta counts', 'Q19/Q19.7/section-p-ledger-spans')
+
     def test_disposition_table_that_misses_a_claim_is_fail(self):
         w = self.w()
         w[BT + 'app/data/claim-dispositions.json']['rows'] = []

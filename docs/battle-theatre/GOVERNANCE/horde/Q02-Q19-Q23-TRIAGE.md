@@ -102,7 +102,7 @@ Total unresolved ids in the sidecars: 551; of them in `library/acquired*.json`: 
 <!-- BEGIN Q19 -->
 ## Q19: claim ledger
 
-Q19 before (`20261124T202731Z-Q19`): BLOCKED-INPUT 1, FAIL 121, N/A 51, PASS 30; 122 non-passing items. Now (`20261204T161757Z-Q19`): BLOCKED-INPUT 1, FAIL 122, N/A 48, PASS 32; 123 non-passing items.
+Q19 before (`20261124T202731Z-Q19`): BLOCKED-INPUT 1, FAIL 121, N/A 51, PASS 30; 122 non-passing items. Now (`20261204T163456Z-Q19`): FAIL 123, N/A 48, PASS 33; 123 non-passing items.
 
 An item with several causes is counted under each (the "items" columns), so the cause rows add up to more than the item total. "members" is the number of data members the cause names (sidecar rows; blank where the record gives none).
 
@@ -114,18 +114,19 @@ An item with several causes is counted under each (the "items" columns), so the 
 | Q19.2 | FAIL | `no-claim-id` | product | 41 | 41 | 35268 |
 | Q19.2 | FAIL | `claim-no-span` | product | 5 | 4 | 1026 |
 | Q19.3 | FAIL | `independence-not-recorded` | record | 11 | 13 | 21606 |
-| Q19.4 | FAIL | `no-second-source-register-entry` | record | 48 | 48 | 41353 |
+| Q19.4 | FAIL | `no-second-source-register-entry` | record | 48 | 48 | 41346 |
 | Q19.4 | FAIL | `not-independent-no-flag` | record | 27 | 28 | 5285 |
-| Q19.4 | FAIL | `no-tier-no-flag` | owner | 1 | 1 | 42 |
+| Q19.4 | FAIL | `no-tier-no-flag` | owner | 1 | 0 | 0 |
 | Q19.4 | FAIL | `no-tier-no-flag` | record | 14 | 14 | 1109 |
-| Q19.4 | FAIL | `tier-flag-not-shown` | product | 20 | 20 | 4077 |
+| Q19.4 | FAIL | `tier-flag-not-shown` | product | 20 | 20 | 2396 |
 | Q19.4 | FAIL | `lead-only-documented` | record | 6 | 6 | 61 |
 | Q19.5 | FAIL | `lead-only-documented` | record | 6 | 6 | 61 |
 | Q19.5 | FAIL | `lead-not-flagged-weak` | product | 7 | 7 | 1308 |
 | Q19.6 | FAIL | `conflict-defaults-incomplete` | record | 1 | 1 | 2 |
 | Q19.6 | FAIL | `conflict-support-not-computable` | record | 1 | 1 | 120 |
-| Q19.7 | BLOCKED-INPUT | `section-p-ledger-missing` | product | 1 | 1 | 0 |
+| Q19.7 | BLOCKED-INPUT | `section-p-ledger-missing` | product | 1 | 0 | 0 |
 | Q19.7 | FAIL | `claim-no-span` | product | 1 | 1 | 0 |
+| Q19.7 | FAIL | `ledger-claims-no-refindable-span` | record | 0 | 1 | 0 |
 
 ### By cause
 
@@ -137,13 +138,14 @@ An item with several causes is counted under each (the "items" columns), so the 
 | `independence-not-recorded` | record | 11 | 13 | Two or more sources, but the Source Manifest records no independence relation for them (independent_of / derived_from). | a recorded relation per source pair is owed from the sources' own records; none is assumed |
 | `no-second-source-register-entry` | record | 48 | 48 | No open register entry names where the second source would come from. | register entry owed (proposal q02-q19-q23-gaps; one per class family) |
 | `not-independent-no-flag` | record | 27 | 28 | Documented on sources not shown independent and with no shown flag. | second source or flag with register entry owed |
-| `no-tier-no-flag` | record | 15 | 15 | A member states no tier and carries no flag. | audio classes: DEC-001..005 owner decision (requests/q02-q19-q23-audio-labelling-owner-decision.md); others: tier owed from the record |
+| `no-tier-no-flag` | record | 15 | 14 | A member states no tier and carries no flag. | audio classes: DEC-001..005 owner decision (requests/q02-q19-q23-audio-labelling-owner-decision.md); others: tier owed from the record |
 | `tier-flag-not-shown` | product | 20 | 20 | The tier flag of a member is not shown in the product for its class. | mark code for the class owed (see Q23.3) |
 | `lead-only-documented` | record | 12 | 12 | A documented member rests on lead or weak sources alone. | non-lead source owed or the tier to be lowered by owner decision |
 | `lead-not-flagged-weak` | product | 7 | 7 | Lead-only support is not flagged weak. | weak_source flag derivable from the source classification: builder owed per class |
 | `conflict-defaults-incomplete` | record | 1 | 1 | Conflicts C-046, C-047 lack two selectable values. | values owed from the conflict records; the default view stays PENDING OWNER |
 | `conflict-support-not-computable` | record | 1 | 1 | A conflicting value names no source key or the independence of its sources is not recorded. | source keys owed from conflicts_structured.json |
-| `section-p-ledger-missing` | product | 1 | 1 | The claim ledger of Section P over every datum class (claim_ledger.json) does not exist. | builder owed (tools/bt, with --check): claims, claim_support and conflicts as tables with character-offset spans from the existing ledgers |
+| `ledger-claims-no-refindable-span` | record | 0 | 1 | Claims of the Section P ledger (claim_ledger.json) whose quote is not recorded, whose source id is in no registry, or whose quote is not found again in the stored text, so no span can be re-found (P.4: a claim without a span fails; the ledger keeps and counts them, never drops them). | owed from the workstreams that own the claims, per origin and reason in the ledger meta (`no_span` by origin and `no_span_by_reason`) and in requests/q19-claim-ledger-remaining-no-span.md: timeline sub-claims with no citation (quote and source from the timeline shards), conflict supports whose source ids are in no registry (registry or manifest entries) and whose quotes are not re-found verbatim (re-read of the stored text), kit evidence and position claims that record no quote; register entry proposed (q2x-extracts-and-spans); nothing is lowered or excused |
+| `section-p-ledger-missing` | product | 1 | 0 | The claim ledger of Section P over every datum class (claim_ledger.json) does not exist. | builder owed (tools/bt, with --check): claims, claim_support and conflicts as tables with character-offset spans from the existing ledgers |
 
 Unclassified causes now: 0.
 <!-- END Q19 -->

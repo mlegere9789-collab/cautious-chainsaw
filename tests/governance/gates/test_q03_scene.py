@@ -76,9 +76,10 @@ class SceneChild(unittest.TestCase):
 
     def test_a_changed_star_constant_shows_in_the_flags_section(self):
         s = self.scratch()
-        s.edit('src/figures3d/flags.mjs', 'export const US_STARS = 34;', 'export const US_STARS = 35;')
+        # 35 is no longer a mutation that breaks the builder: STAR_ROWS holds an arrangement for 35 stars (the later flag), so the pattern builds. A count with no arrangement (36) is the mutation.
+        s.edit('src/figures3d/flags.mjs', 'export const US_STARS = 34;', 'export const US_STARS = 36;')
         d = s.run()
-        self.assertEqual(d['flags']['us_stars'], 35)
+        self.assertEqual(d['flags']['us_stars'], 36)
         self.assertFalse(d['flags']['patterns']['us_national']['ok'], 'the pattern builder counts its stars against the constant and throws')
 
     def test_a_memorial_layer_that_adds_a_scene_object_shows_in_the_ext_section(self):

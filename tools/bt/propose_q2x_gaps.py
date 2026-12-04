@@ -31,7 +31,7 @@ FAMILIES = [
      'None (the gap is owed as an entry, not a decision).', ['R03', 'R17'],
      'The gap marker of the member shows the entry id.'),
     ('extracts-and-spans', 'Documented members and ledger claims with no usable extract or span in the stored text', 'evidence missing (extract, span or page)',
-     {'Q02': ['extract-missing', 'extract-not-found', 'extract-wrong-page', 'extract-too-long', 'number-not-in-span'], 'Q19': ['claim-no-span']},
+     {'Q02': ['extract-missing', 'extract-not-found', 'extract-wrong-page', 'extract-too-long', 'number-not-in-span'], 'Q19': ['claim-no-span', 'ledger-claims-no-refindable-span']},
      'A documented member needs an extract of at most 14 words found again in the stored text at the cited report and page, and a ledger claim needs a span (a quote with a report or source). Where the extract is absent, too long, not on the cited page or lacks a number of the claim, the tier `documented` is not shown by the record.',
      'Read the stored text at the cited place, write the extract and page from it (the Official Records index gives the printed page); a number is never changed from memory; where the text is not on this machine the item stays NOT-RUN.',
      'Whether members whose extract cannot be found are lowered to inferred (Law cl.6).', ['R03'],

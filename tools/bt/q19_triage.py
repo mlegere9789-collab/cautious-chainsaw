@@ -21,6 +21,7 @@ CAUSES = C([
     ('lead-not-flagged-weak', dict(kind='product', meaning='Lead-only support is not flagged weak.', action='weak_source flag derivable from the source classification: builder owed per class')),
     ('conflict-defaults-incomplete', dict(kind='record', meaning='Conflicts C-046, C-047 lack two selectable values.', action='values owed from the conflict records; the default view stays PENDING OWNER')),
     ('conflict-support-not-computable', dict(kind='record', meaning='A conflicting value names no source key or the independence of its sources is not recorded.', action='source keys owed from conflicts_structured.json')),
+    ('ledger-claims-no-refindable-span', dict(kind='record', meaning='Claims of the Section P ledger (claim_ledger.json) whose quote is not recorded, whose source id is in no registry, or whose quote is not found again in the stored text, so no span can be re-found (P.4: a claim without a span fails; the ledger keeps and counts them, never drops them).', action='owed from the workstreams that own the claims, per origin and reason in the ledger meta (`no_span` by origin and `no_span_by_reason`) and in requests/q19-claim-ledger-remaining-no-span.md: timeline sub-claims with no citation (quote and source from the timeline shards), conflict supports whose source ids are in no registry (registry or manifest entries) and whose quotes are not re-found verbatim (re-read of the stored text), kit evidence and position claims that record no quote; register entry proposed (q2x-extracts-and-spans); nothing is lowered or excused')),
     ('section-p-ledger-missing', dict(kind='product', meaning='The claim ledger of Section P over every datum class (claim_ledger.json) does not exist.', action='builder owed (tools/bt, with --check): claims, claim_support and conflicts as tables with character-offset spans from the existing ledgers')),
 ])
 RULES = [
@@ -38,6 +39,7 @@ RULES = [
     ('Q19.6', r'lack their delegated default|fewer than two selectable', 'conflict-defaults-incomplete'),
     ('Q19.6', r'not computable|names no source key|not recorded in any Source Manifest', 'conflict-support-not-computable'),
     ('Q19.7', r'input missing: the claim ledger of Section P', 'section-p-ledger-missing'),
+    ('Q19.7', r'have no re-findable span', 'ledger-claims-no-refindable-span'),
     ('Q19.7', r'have no span', 'claim-no-span'),
 ]
 

@@ -202,6 +202,14 @@ class Q23(unittest.TestCase):
         w[BT + 'app/src/overlay.mjs'] = "// marks\nconst S = TIER_STYLE[tier]; // single source flag shown\nexport class O { draw(tMin, opts) { for (const u of []) {} } ring(c, i) {} }\n"
         self.fails(self.go(w), 'no mark is drawn for an individual soldier', 'Q23/Q23.5/individuals')
 
+    def test_individual_mark_run_that_did_not_run_or_reports_a_problem_is_fail(self):
+        w = self.w()
+        del w['fixture/app_result.json']['overlay_individuals']
+        self.fails(self.go(w), 'did not run', 'Q23/Q23.5/individuals')
+        w = self.w()
+        w['fixture/app_result.json']['overlay_individuals']['problems'] = ['close view: 80 of 120 individuals carry a mark']
+        self.fails(self.go(w), 'close view: 80 of 120', 'Q23/Q23.5/individuals')
+
     def test_individuals_entry_that_is_not_plausible_procedural_is_fail(self):
         w = self.w()
         w[GOV + 'register/EG-0001.md'] = w[GOV + 'register/EG-0001.md'].replace('plausible-procedural', 'inferred')

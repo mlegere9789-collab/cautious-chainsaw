@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 GATES = os.environ.get('GATES_DIR') or os.path.join(REPO, 'tools', 'bt', 'gates')
 APP_SRC = os.path.join(REPO, 'docs', 'battle-theatre', 'app', 'src')
+APP_ROOT = os.path.join(REPO, 'docs', 'battle-theatre')
+SCENE_DATA = [('app/data/fx3d/TIERS.json', 'app/data/fx3d/TIERS.json'), ('app/data/fx3d/GAPS.json', 'app/data/fx3d/GAPS.json'), ('app/data/anim3d/clips.json', 'app/data/anim3d/clips.json'), ('structures/hospitals.json', 'structures/hospitals.json')]
 
 UNITS = [{'id': 'u-doc', 'short': 'D', 'tier': 'documented'}, {'id': 'u-inf', 'short': 'I', 'tier': 'inferred'}, {'id': 'u-pp', 'short': 'P', 'tier': 'plausible-procedural'}, {'id': 'u-gap', 'short': 'G', 'tier': 'open gap'}]
 OBJECTS = [{'id': 'O-1', 'tier': 'documented', 'pre_existing': True, 'line': None, 'at': {'lng': -77.25, 'lat': 39.8, 'sigma_m': 40, 'place': 'x'}, 'name': 'wall'},
@@ -26,7 +28,10 @@ class Q23App(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(prefix='q23app-')
         cls.app = os.path.join(cls.tmp, 'app')
-        shutil.copytree(APP_SRC, os.path.join(cls.app, 'src'))          # only the code; the child run here needs no data
+        shutil.copytree(APP_SRC, os.path.join(cls.app, 'src'))          # the code, and the four small data files that the child reads for the About panel's marks (scene_marks)
+        for rel, dst in SCENE_DATA:
+            os.makedirs(os.path.dirname(os.path.join(cls.tmp, dst)), exist_ok=True)
+            shutil.copy(os.path.join(APP_ROOT, rel), os.path.join(cls.tmp, dst))
         cls.units = os.path.join(cls.tmp, 'units.json')
         cls.objects = os.path.join(cls.tmp, 'objects.json')
         with open(cls.units, 'w') as f:
@@ -82,8 +87,9 @@ class Q23App(unittest.TestCase):
         self.assertIsNone(r['tier_names']['not documented'])
         self.assertIsNone(r['tier_names']['computed (not measured)'])
 
-    def test_real_works_overlay_marks_tier_by_colour_alone(self):
-        # a finding about the real code, pinned so that it cannot turn into a pass without a change of the overlay: two works of different tiers differ only in the colour of the outline
+    def test_real_works_overlay_no_longer_marks_tier_by_colour_alone(self):
+        # the finding that this test pinned (two works of different tiers differing only in the colour of the outline) is closed in the real code: the overlay now gives each tier its own outline pattern.
+        # The test pins the fix: it fails again if the real overlay goes back to colour alone (the injected-defect tests below show the child reports that case).
         objs = [dict(OBJECTS[0], id='A', tier='documented', pre_existing=False), dict(OBJECTS[1], id='B', tier='inferred', pre_existing=False)]
         with open(self.objects, 'w') as f:
             json.dump(objs, f)
@@ -92,7 +98,13 @@ class Q23App(unittest.TestCase):
         finally:
             with open(self.objects, 'w') as f:
                 json.dump(OBJECTS, f)
-        self.assertGreaterEqual(r['overlay_objects']['colour_only_count'], 1, r['overlay_objects'])
+        oo = r['overlay_objects']
+        self.assertEqual(oo['colour_only_count'], 0, oo)
+        self.assertEqual(oo['problems'], [], oo)
+        per = {p['id']: p for p in oo['per']}
+        a, b = per['A']['paths'][0], per['B']['paths'][0]
+        self.assertNotEqual(a['stroke'], b['stroke'], 'the two tiers still differ in colour')
+        self.assertNotEqual(a['dash'], b['dash'], 'and now also in the outline pattern: ' + json.dumps([a, b]))
 
     # ------------------------------------------------------------------------------------------ injected defects
     def test_two_tiers_that_differ_by_colour_alone_are_reported(self):

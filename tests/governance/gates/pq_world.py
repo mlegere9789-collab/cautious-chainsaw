@@ -62,7 +62,7 @@ def world():
         GOV + 'conflicts_structured.json': {'conflicts': [{'id': 'C-001', 'topic': 'time', 'values': [{'label': 'noon (SRC-A)'}, {'label': 'one o\'clock (SRC-B)'}], 'pdf_recommended_default': 'noon', 'selectable_alternatives': ['all']}]},
         BT + 'app/data/conflict-defaults.json': {'label': 'Default chosen under delegated authority, reversible by the owner', 'conflicts': {'C-001': {'default_scenario_id': 'v0', 'tier': 'inferred', 'source': ['SRC-A']}}},
         BT + 'app/data/claim-dispositions.json': {'rows': [['C1', 'A', 'u1', 'march', 'placed', '', '', '']]},
-        GOV + 'claim_ledger.json': {'claims': []},
+        GOV + 'claim_ledger.json': {'claims': [], 'meta': {'builder_version': 1, 'claims': 4, 'with_span': 4, 'no_span': 0, 'no_span_by_reason': {}, 'by_origin': {'position': {'claims': 4, 'with_span': 4, 'no_span': 0}}, 'inputs_not_read': []}},    # the counts the builder (tools/bt/build_claim_ledger.py) writes into meta
         'fixture/layer.json': layer_dump(),
         'fixture/names.json': {},
         'fixture/datum_classes.json': {'schema': 'bt-datum-classes/1', 'classes': [
@@ -86,6 +86,9 @@ def app_result():
     return {'errors': [], 'style': {'tiers': tiers, 'problems': []}, 'hooks': {'problems': [], 'facts': {}}, 'tier_names': {},
             'overlay_units': {'units': 2, 'modes': {'glyph': {'drawn': 2, 'paths': 2, 'problems': [], 'problem_count': 0}, 'footprint': {'drawn': 2, 'paths': 2, 'problems': [], 'problem_count': 0}}},
             'overlay_objects': {'objects': 0, 'per': [], 'problems': [], 'colour_only': [], 'colour_only_count': 0},
+            'overlay_individuals': {'units': 3, 'men_per_unit': 40, 'near': {'drawn': 120, 'triangles_closed': 120}, 'far': {'drawn': 0, 'triangles_closed': 0}, 'problems': []},
+            'overlay_gaps': {'units_without_place': 0, 'works_without_place': 0, 'tray_drawn': False, 'text': '', 'problems': []},
+            'scene_marks': {'rows': [{'id': i, 'read': True, 'counts': {'documented': 1}, 'tier': None} for i in ('weather', 'effects', 'clips', 'hospitals')], 'problems': []},
             'audio': {'mode': 'panel-only', 'decision': 'DEC-001', 'decisionStatus': 'x', 'panel_rows': 5, 'disclosure': 'x', 'problems': []}}
 
 
