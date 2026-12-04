@@ -49,7 +49,7 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "5ea962c4697376e21e366f0de4514a9e2ffdd3c08e1cefde355d17e47473da74",
+   "table_sha256": "5d32573600aacb70015f329c8ab2f9c066ffd7898e0d4775edbb78a7630ac25c",
    "counts": {
     "commanders": 632,
     "strength_adopted": 119,
@@ -1305,13 +1305,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-01": [
         380,
         380
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
+       "1863-07-01": {
         "eligible": true
        }
       }
@@ -2217,7 +2217,7 @@
       "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-01": [
         148,
         148
        ]
@@ -3169,10 +3169,14 @@
       "low": 467,
       "high": 487,
       "tier": "inferred",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-01": [
         467,
+        467
+       ],
+       "1863-07-01/1863-07-03": [
+        487,
         487
        ]
       }
@@ -8592,7 +8596,7 @@
      "role": "colonel commanding the regiment; commanded the brigade after Willard fell",
      "change": {
       "event": "killed",
-      "detail": "killed about 4 p.m. on the 3d while commanding the brigade"
+      "detail": "killed about 4 p.m. while commanding the brigade"
      }
     },
     {

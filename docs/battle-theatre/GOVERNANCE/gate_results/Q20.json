@@ -1,5 +1,5 @@
 {
- "command": "python3 tools/bt/gates/q20_cavalry.py --quiet",
+ "command": "python3 tools/bt/gates/q20_cavalry.py",
  "counts": {
   "BLOCKED-INPUT": 0,
   "COVERED": 0,
@@ -8,7 +8,7 @@
   "NOT-RUN": 0,
   "PASS": 169
  },
- "finished_utc": "2026-12-04T18:41:42Z",
+ "finished_utc": "2026-12-04T19:03:44Z",
  "gate": "Q20",
  "incomplete_reasons": [],
  "input_hashes": {
@@ -23,7 +23,7 @@
   "docs/battle-theatre/app/tests/anim3d-gaits.test.mjs": "6ecd22c745fe344a2400248e39eab502d6a598f9584fbc7a5ac573895f01dbdf",
   "docs/battle-theatre/kit/cavalry_action_table.json": "733f8fa7d0e610a84d338d0977437dcd4dab609de186e57b1547c9ebcf5fb94d",
   "docs/battle-theatre/kit/cavalry_units.json": "ef7a993b0c4e9cf2ac608ece8e54d926b8d0a24fbc043109045b1f4ebac97ecc",
-  "docs/battle-theatre/kit/verified_oob.json": "5ea962c4697376e21e366f0de4514a9e2ffdd3c08e1cefde355d17e47473da74",
+  "docs/battle-theatre/kit/verified_oob.json": "5d32573600aacb70015f329c8ab2f9c066ffd7898e0d4775edbb78a7630ac25c",
   "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
@@ -98,10 +98,10 @@
    "sha256": "ef7a993b0c4e9cf2ac608ece8e54d926b8d0a24fbc043109045b1f4ebac97ecc"
   },
   {
-   "bytes": 23472835,
+   "bytes": 23472970,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "5ea962c4697376e21e366f0de4514a9e2ffdd3c08e1cefde355d17e47473da74"
+   "sha256": "5d32573600aacb70015f329c8ab2f9c066ffd7898e0d4775edbb78a7630ac25c"
   },
   {
    "bytes": 172345,
@@ -16284,7 +16284,7 @@
   "Q20.6: a time-keyed schedule of the cavalry states per unit does not exist in the product; the foot-contact test checks the structure of the gaits, not documented speeds (G-ANIM-07)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T184135Z-Q20",
+ "run_id": "20261204T190337Z-Q20",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16294,7 +16294,7 @@
  ],
  "runner_version": "8be48779c99afe01",
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T18:41:35Z",
+ "started_utc": "2026-12-04T19:03:37Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",

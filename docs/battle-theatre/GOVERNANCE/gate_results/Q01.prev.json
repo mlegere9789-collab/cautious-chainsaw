@@ -1,14 +1,14 @@
 {
- "command": "python3 tools/bt/gates/q01_oob.py --quiet",
+ "command": "python3 tools/bt/gates/q01_oob.py",
  "counts": {
   "BLOCKED-INPUT": 514,
   "COVERED": 0,
-  "FAIL": 406,
+  "FAIL": 407,
   "N/A": 170,
   "NOT-RUN": 0,
-  "PASS": 2813
+  "PASS": 2812
  },
- "finished_utc": "2026-12-04T17:18:55Z",
+ "finished_utc": "2026-12-04T17:46:23Z",
  "gate": "Q01",
  "incomplete_reasons": [
   "514 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -18,7 +18,7 @@
  "input_hashes": {
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
-  "docs/battle-theatre/app/data/placement-claims.json": "a3f736b5787d755ad255d478042bafdaf78ae4c5d2a7b9b341a04b1179bf8393",
+  "docs/battle-theatre/app/data/placement-claims.json": "52f5234b842c65e2483d74103b39f230f01b5bdd98ce51ced08b50ea3cacc311",
   "docs/battle-theatre/app/src/history/arrivals.mjs": "5b1f6ce9cb8bc36650578ddaf8ae4fbd1b0ee1abd0f55df3f526fa4630c5d2e9",
   "docs/battle-theatre/app/src/history/real.mjs": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653",
   "docs/battle-theatre/app/src/history/strength.mjs": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2",
@@ -26,35 +26,35 @@
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/history/arrivals.json": "03c13a35620c416e29972ef7d311b775f3f0674562af6b6545dc98f34958bbce",
   "docs/battle-theatre/history/not_on_field.json": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f",
-  "docs/battle-theatre/history/units.json": "8bcd63308c70ec4c95633d74c5a9d6dcf7b5062298bf969dcef10555608f8948",
+  "docs/battle-theatre/history/units.json": "8a1dce25809e1d038c52b0bc0cead15f2a22e4894e529dfc85d97bf8d44390db",
   "docs/battle-theatre/kit/evidence/army-hq.jsonl": "863f235fd0bd6bbf4476384c7849667f3833c0077ae52b8d3809cc9a30f932fd",
-  "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "eb242e4eefaae3cc8468e661d9a097e70b51f67820f67e68480340d382d50852",
-  "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "029e4d9eadcfd6af9e975f6ff20f9fef85d1996aa5d51da1f5a6664df4a32302",
-  "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl": "33ca6f807cb0b23bae749b7ca2fd9c34a6258006339688cd1cc3ed5e40caeea3",
-  "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl": "995aa7db888585df3cb4aeb85e17965d889153fe645d6212cb3a1808c2da2715",
-  "docs/battle-theatre/kit/evidence/cs-cav.jsonl": "9f376671f9aedbd1071cc529209f3f93faabc8dc68581caae97512819973520c",
-  "docs/battle-theatre/kit/evidence/cs-early.jsonl": "f8a2e9f631863d02176968f21e487e797ca1c69243263493ede7de6deb1cb89b",
-  "docs/battle-theatre/kit/evidence/cs-heth.jsonl": "a3b43e199d44d88f5216f4777fd9b013cbbe9a212dafe4e9a5810f65e5808d16",
-  "docs/battle-theatre/kit/evidence/cs-hood.jsonl": "dae419be0cb43177130194f3bd6df0135efeac719c9e92734815e19e876dabd0",
-  "docs/battle-theatre/kit/evidence/cs-johnson.jsonl": "4ba585716d46284dbc70f099f0617e00abb4368216eae3d08fd98dd849b1a204",
+  "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "835ef18fd4708f1cff73713859980f644cdc984a33543af7b58b55a71c7cc512",
+  "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "dcd6c106a982b5914671225ebfb251a47016e26903c8b47c17830eb2ee49af15",
+  "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl": "592d373eff1a9d6a2fe2f7cccb3159e42c26babb5efd526a1b0eed55bfb13ff2",
+  "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl": "f1bf15f79ab35fc21e07737f1c63fde041e29b4f9b40d95a613e9f6ff2232710",
+  "docs/battle-theatre/kit/evidence/cs-cav.jsonl": "8277b5db57a9010f241e1c236d67b08c49b3d3b3605ffd13ce4a7c6d8fb44bd7",
+  "docs/battle-theatre/kit/evidence/cs-early.jsonl": "1e09f696219fa56ffaccc00d7bacbdcc86a13606294ef97937203537195b758e",
+  "docs/battle-theatre/kit/evidence/cs-heth.jsonl": "dceb4dc47ed15af1886d341f2f34a39a79b406eb03b588625c427b01cd1d456e",
+  "docs/battle-theatre/kit/evidence/cs-hood.jsonl": "c4476626e1c7d68f9b2fd2a77be6c28b18e83d295b52ac863a36661e59d608f9",
+  "docs/battle-theatre/kit/evidence/cs-johnson.jsonl": "967dcdae64d946ee768f26d8478074d81f5a097bd197f85c00c32bd59aab7aef",
   "docs/battle-theatre/kit/evidence/cs-mclaws.jsonl": "3059b5952824bd61b2a3da18fd039f0a20e674702b570d3633b7a69b9d815aed",
-  "docs/battle-theatre/kit/evidence/cs-pender.jsonl": "3845e0fe4fcbc4fdceb43923ce2875a3ab6912574765e65aa2c4b67d820d8710",
-  "docs/battle-theatre/kit/evidence/cs-pickett.jsonl": "e4c706109a7fb430b3a6f7573b0db623b7a94b3b7364a88aa6e08159cfec382c",
-  "docs/battle-theatre/kit/evidence/cs-rodes.jsonl": "555106ba53ad901fb64d4d0f82deae62a7b726fc87116ba9c7d7dd98095a305d",
+  "docs/battle-theatre/kit/evidence/cs-pender.jsonl": "dd595a9d8c2dc1eeb118cd916adbccd4f0a0861e99a044370b166ded02d572e8",
+  "docs/battle-theatre/kit/evidence/cs-pickett.jsonl": "e4409b04c90df30f4b01468cbfded1a306584beb40f23f1d3234c872edd5f34d",
+  "docs/battle-theatre/kit/evidence/cs-rodes.jsonl": "e624c18d1d75b37b34e1bf794650032cd4feed84986c13bbff39e274b2e530ac",
   "docs/battle-theatre/kit/evidence/sources.json": "ad1ab0308caa76432444ceefaf0d0e32b3528822ccfe0aab3a1c2d1d8f9209d9",
-  "docs/battle-theatre/kit/evidence/us-11c.jsonl": "d48f7d4e8a96f4a410294556d4485cb7d770081501c5b227dd0e8d3e200dc9c5",
-  "docs/battle-theatre/kit/evidence/us-12c.jsonl": "e8fe8cb9f0ee5b795a1ecc871207397cc3d7657eb92e35f98fdd637853d0b053",
-  "docs/battle-theatre/kit/evidence/us-1c.jsonl": "a9eca08744a49ae44fcfa2b0c0cb4f97562170608d45e2908eeaf4a71231af20",
-  "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl": "d97cd7c8bfdda902f48ddca7b4ab354cfcf50e57636c50d74ee9c86aae6332da",
-  "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl": "86f78fe69a2320335a04757749e0a9a51244926a7b5020c16b0d73d74f33cd50",
-  "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl": "92463585ca62223105276dbf3e12e7c2ced0ac02c68dce55c6735332f72bee7d",
-  "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl": "e38cb773d19fcca382b2684212af115244689585c88722bf1f892c9c98c21acb",
-  "docs/battle-theatre/kit/evidence/us-5c.jsonl": "dc62a3c5d8746359d67463c3ba274956fd89da463853e56be3476924a903d9d8",
+  "docs/battle-theatre/kit/evidence/us-11c.jsonl": "77bf2f411bc8c1d80399d57bfb8feb6bf2cc8e838cda130a7ff2dad2ee7c1dbd",
+  "docs/battle-theatre/kit/evidence/us-12c.jsonl": "b125543b90c1374ad1e3bb49d3a54b5cefa0e0c61dee1bcffcfe8ba84b7c65cd",
+  "docs/battle-theatre/kit/evidence/us-1c.jsonl": "0d9d0dfa85dfce080c41ddfc1a6ab22a24d1b0a0338b3dac8b8111c53efa6b40",
+  "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl": "18d5bbb6cbeb7780b280d19fd6ba4e118af57679fc67f8ef5f37a1f62c6474f3",
+  "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl": "4fdbd8c2c90dadd8c0fd15e764558c10495bb917fd23dd1e78ae583d2c590112",
+  "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl": "c25d72532c73c99999b81029f426ba0c302a4b353f13b2c51b49fd03421f097a",
+  "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl": "153df74fc1e53b4aa79fff355001765b3e0f57ed584472692998763f15b0656b",
+  "docs/battle-theatre/kit/evidence/us-5c.jsonl": "884506b06f42d7599c50061ba8f7236e4aac4a6169a7b81433605dbc6368a57e",
   "docs/battle-theatre/kit/evidence/us-6c.jsonl": "6d4cbff68168be721db89de8ff580572e499dc3ce02227be3e7d5cef6ee224c4",
-  "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "d692a03404aa9bdd5181dd31517874f72958bdeffa80dd00b38461f75a8b885d",
-  "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "9065455334dc95e790ffd4646480076063680e2ca6e88ba7b7cf9873d5313a52",
-  "docs/battle-theatre/kit/evidence/us-cav.jsonl": "1626c32cd2c3252e0112890c09e6e38be10ec043b8766149dd031d36c12fd7f7",
-  "docs/battle-theatre/kit/verified_oob.json": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7",
+  "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "6d3e2fc6e6fd199ebd9ff420ba8a0e82da60842985e053a8a521b88c870282ef",
+  "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "dc2908c85b948c1f44a16139d8a143e92c7daf7479b6139f236f100d267be699",
+  "docs/battle-theatre/kit/evidence/us-cav.jsonl": "fde7cb53ef1bef73ab48eee2c8ce24fd246d4eb1c5007e0e219b36a093388515",
+  "docs/battle-theatre/kit/verified_oob.json": "5ea962c4697376e21e366f0de4514a9e2ffdd3c08e1cefde355d17e47473da74",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
   "tools/bt/gates/q01_layer.mjs": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8",
@@ -77,7 +77,7 @@
    "bytes": 367856,
    "path": "docs/battle-theatre/app/data/placement-claims.json",
    "role": "data",
-   "sha256": "a3f736b5787d755ad255d478042bafdaf78ae4c5d2a7b9b341a04b1179bf8393"
+   "sha256": "52f5234b842c65e2483d74103b39f230f01b5bdd98ce51ced08b50ea3cacc311"
   },
   {
    "bytes": 8765,
@@ -122,10 +122,10 @@
    "sha256": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f"
   },
   {
-   "bytes": 858394,
+   "bytes": 857469,
    "path": "docs/battle-theatre/history/units.json",
    "role": "data",
-   "sha256": "8bcd63308c70ec4c95633d74c5a9d6dcf7b5062298bf969dcef10555608f8948"
+   "sha256": "8a1dce25809e1d038c52b0bc0cead15f2a22e4894e529dfc85d97bf8d44390db"
   },
   {
    "bytes": 69843,
@@ -134,58 +134,58 @@
    "sha256": "863f235fd0bd6bbf4476384c7849667f3833c0077ae52b8d3809cc9a30f932fd"
   },
   {
-   "bytes": 211072,
+   "bytes": 211584,
    "path": "docs/battle-theatre/kit/evidence/cs-anderson.jsonl",
    "role": "evidence",
-   "sha256": "eb242e4eefaae3cc8468e661d9a097e70b51f67820f67e68480340d382d50852"
+   "sha256": "835ef18fd4708f1cff73713859980f644cdc984a33543af7b58b55a71c7cc512"
   },
   {
-   "bytes": 91987,
+   "bytes": 93250,
    "path": "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl",
    "role": "evidence",
-   "sha256": "029e4d9eadcfd6af9e975f6ff20f9fef85d1996aa5d51da1f5a6664df4a32302"
+   "sha256": "dcd6c106a982b5914671225ebfb251a47016e26903c8b47c17830eb2ee49af15"
   },
   {
-   "bytes": 131462,
+   "bytes": 131718,
    "path": "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl",
    "role": "evidence",
-   "sha256": "33ca6f807cb0b23bae749b7ca2fd9c34a6258006339688cd1cc3ed5e40caeea3"
+   "sha256": "592d373eff1a9d6a2fe2f7cccb3159e42c26babb5efd526a1b0eed55bfb13ff2"
   },
   {
-   "bytes": 106191,
+   "bytes": 106443,
    "path": "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl",
    "role": "evidence",
-   "sha256": "995aa7db888585df3cb4aeb85e17965d889153fe645d6212cb3a1808c2da2715"
+   "sha256": "f1bf15f79ab35fc21e07737f1c63fde041e29b4f9b40d95a613e9f6ff2232710"
   },
   {
-   "bytes": 345346,
+   "bytes": 345599,
    "path": "docs/battle-theatre/kit/evidence/cs-cav.jsonl",
    "role": "evidence",
-   "sha256": "9f376671f9aedbd1071cc529209f3f93faabc8dc68581caae97512819973520c"
+   "sha256": "8277b5db57a9010f241e1c236d67b08c49b3d3b3605ffd13ce4a7c6d8fb44bd7"
   },
   {
-   "bytes": 177369,
+   "bytes": 181704,
    "path": "docs/battle-theatre/kit/evidence/cs-early.jsonl",
    "role": "evidence",
-   "sha256": "f8a2e9f631863d02176968f21e487e797ca1c69243263493ede7de6deb1cb89b"
+   "sha256": "1e09f696219fa56ffaccc00d7bacbdcc86a13606294ef97937203537195b758e"
   },
   {
-   "bytes": 160392,
+   "bytes": 163381,
    "path": "docs/battle-theatre/kit/evidence/cs-heth.jsonl",
    "role": "evidence",
-   "sha256": "a3b43e199d44d88f5216f4777fd9b013cbbe9a212dafe4e9a5810f65e5808d16"
+   "sha256": "dceb4dc47ed15af1886d341f2f34a39a79b406eb03b588625c427b01cd1d456e"
   },
   {
-   "bytes": 155081,
+   "bytes": 155890,
    "path": "docs/battle-theatre/kit/evidence/cs-hood.jsonl",
    "role": "evidence",
-   "sha256": "dae419be0cb43177130194f3bd6df0135efeac719c9e92734815e19e876dabd0"
+   "sha256": "c4476626e1c7d68f9b2fd2a77be6c28b18e83d295b52ac863a36661e59d608f9"
   },
   {
-   "bytes": 292432,
+   "bytes": 294328,
    "path": "docs/battle-theatre/kit/evidence/cs-johnson.jsonl",
    "role": "evidence",
-   "sha256": "4ba585716d46284dbc70f099f0617e00abb4368216eae3d08fd98dd849b1a204"
+   "sha256": "967dcdae64d946ee768f26d8478074d81f5a097bd197f85c00c32bd59aab7aef"
   },
   {
    "bytes": 142673,
@@ -194,22 +194,22 @@
    "sha256": "3059b5952824bd61b2a3da18fd039f0a20e674702b570d3633b7a69b9d815aed"
   },
   {
-   "bytes": 147645,
+   "bytes": 148176,
    "path": "docs/battle-theatre/kit/evidence/cs-pender.jsonl",
    "role": "evidence",
-   "sha256": "3845e0fe4fcbc4fdceb43923ce2875a3ab6912574765e65aa2c4b67d820d8710"
+   "sha256": "dd595a9d8c2dc1eeb118cd916adbccd4f0a0861e99a044370b166ded02d572e8"
   },
   {
-   "bytes": 107990,
+   "bytes": 108439,
    "path": "docs/battle-theatre/kit/evidence/cs-pickett.jsonl",
    "role": "evidence",
-   "sha256": "e4c706109a7fb430b3a6f7573b0db623b7a94b3b7364a88aa6e08159cfec382c"
+   "sha256": "e4409b04c90df30f4b01468cbfded1a306584beb40f23f1d3234c872edd5f34d"
   },
   {
-   "bytes": 366145,
+   "bytes": 367246,
    "path": "docs/battle-theatre/kit/evidence/cs-rodes.jsonl",
    "role": "evidence",
-   "sha256": "555106ba53ad901fb64d4d0f82deae62a7b726fc87116ba9c7d7dd98095a305d"
+   "sha256": "e624c18d1d75b37b34e1bf794650032cd4feed84986c13bbff39e274b2e530ac"
   },
   {
    "bytes": 67527,
@@ -218,52 +218,52 @@
    "sha256": "ad1ab0308caa76432444ceefaf0d0e32b3528822ccfe0aab3a1c2d1d8f9209d9"
   },
   {
-   "bytes": 267924,
+   "bytes": 269224,
    "path": "docs/battle-theatre/kit/evidence/us-11c.jsonl",
    "role": "evidence",
-   "sha256": "d48f7d4e8a96f4a410294556d4485cb7d770081501c5b227dd0e8d3e200dc9c5"
+   "sha256": "77bf2f411bc8c1d80399d57bfb8feb6bf2cc8e838cda130a7ff2dad2ee7c1dbd"
   },
   {
-   "bytes": 234705,
+   "bytes": 234860,
    "path": "docs/battle-theatre/kit/evidence/us-12c.jsonl",
    "role": "evidence",
-   "sha256": "e8fe8cb9f0ee5b795a1ecc871207397cc3d7657eb92e35f98fdd637853d0b053"
+   "sha256": "b125543b90c1374ad1e3bb49d3a54b5cefa0e0c61dee1bcffcfe8ba84b7c65cd"
   },
   {
-   "bytes": 778428,
+   "bytes": 795523,
    "path": "docs/battle-theatre/kit/evidence/us-1c.jsonl",
    "role": "evidence",
-   "sha256": "a9eca08744a49ae44fcfa2b0c0cb4f97562170608d45e2908eeaf4a71231af20"
+   "sha256": "0d9d0dfa85dfce080c41ddfc1a6ab22a24d1b0a0338b3dac8b8111c53efa6b40"
   },
   {
-   "bytes": 459862,
+   "bytes": 463646,
    "path": "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl",
    "role": "evidence",
-   "sha256": "d97cd7c8bfdda902f48ddca7b4ab354cfcf50e57636c50d74ee9c86aae6332da"
+   "sha256": "18d5bbb6cbeb7780b280d19fd6ba4e118af57679fc67f8ef5f37a1f62c6474f3"
   },
   {
-   "bytes": 553310,
+   "bytes": 557691,
    "path": "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl",
    "role": "evidence",
-   "sha256": "86f78fe69a2320335a04757749e0a9a51244926a7b5020c16b0d73d74f33cd50"
+   "sha256": "4fdbd8c2c90dadd8c0fd15e764558c10495bb917fd23dd1e78ae583d2c590112"
   },
   {
-   "bytes": 568425,
+   "bytes": 571850,
    "path": "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl",
    "role": "evidence",
-   "sha256": "92463585ca62223105276dbf3e12e7c2ced0ac02c68dce55c6735332f72bee7d"
+   "sha256": "c25d72532c73c99999b81029f426ba0c302a4b353f13b2c51b49fd03421f097a"
   },
   {
-   "bytes": 218067,
+   "bytes": 219998,
    "path": "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl",
    "role": "evidence",
-   "sha256": "e38cb773d19fcca382b2684212af115244689585c88722bf1f892c9c98c21acb"
+   "sha256": "153df74fc1e53b4aa79fff355001765b3e0f57ed584472692998763f15b0656b"
   },
   {
-   "bytes": 248063,
+   "bytes": 249145,
    "path": "docs/battle-theatre/kit/evidence/us-5c.jsonl",
    "role": "evidence",
-   "sha256": "dc62a3c5d8746359d67463c3ba274956fd89da463853e56be3476924a903d9d8"
+   "sha256": "884506b06f42d7599c50061ba8f7236e4aac4a6169a7b81433605dbc6368a57e"
   },
   {
    "bytes": 266175,
@@ -272,28 +272,28 @@
    "sha256": "6d4cbff68168be721db89de8ff580572e499dc3ce02227be3e7d5cef6ee224c4"
   },
   {
-   "bytes": 275159,
+   "bytes": 276402,
    "path": "docs/battle-theatre/kit/evidence/us-art-corps.jsonl",
    "role": "evidence",
-   "sha256": "d692a03404aa9bdd5181dd31517874f72958bdeffa80dd00b38461f75a8b885d"
+   "sha256": "6d3e2fc6e6fd199ebd9ff420ba8a0e82da60842985e053a8a521b88c870282ef"
   },
   {
-   "bytes": 256155,
+   "bytes": 258017,
    "path": "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl",
    "role": "evidence",
-   "sha256": "9065455334dc95e790ffd4646480076063680e2ca6e88ba7b7cf9873d5313a52"
+   "sha256": "dc2908c85b948c1f44a16139d8a143e92c7daf7479b6139f236f100d267be699"
   },
   {
-   "bytes": 212866,
+   "bytes": 213122,
    "path": "docs/battle-theatre/kit/evidence/us-cav.jsonl",
    "role": "evidence",
-   "sha256": "1626c32cd2c3252e0112890c09e6e38be10ec043b8766149dd031d36c12fd7f7"
+   "sha256": "fde7cb53ef1bef73ab48eee2c8ce24fd246d4eb1c5007e0e219b36a093388515"
   },
   {
-   "bytes": 23470835,
+   "bytes": 23472835,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7"
+   "sha256": "5ea962c4697376e21e366f0de4514a9e2ffdd3c08e1cefde355d17e47473da74"
   },
   {
    "bytes": 5976,
@@ -28247,14 +28247,14 @@
       "ok": true
      },
      {
-      "detail": "status on_field",
-      "name": "the record puts the unit on the field: the layer holds it on the field",
-      "ok": true
+      "detail": "drawn True, status on_field",
+      "name": "the record puts the unit off the field: never drawn",
+      "ok": false
      }
     ],
     "table_row": {
      "arm": "infantry",
-     "engaged": "yes",
+     "engaged": "no",
      "level": "regiment",
      "name": "115th PA",
      "parent": "us-3c-2d-burling",
@@ -28262,10 +28262,10 @@
     }
    },
    "id": "Q01/Q01.2/us-3c-2d-burling-115pa/default",
-   "pass": true,
-   "reason": "in the table with the same army, level, branch and brigade assignment",
+   "pass": false,
+   "reason": "unit set: the record puts the unit off the field: never drawn: drawn True, status on_field",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -48374,8 +48374,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 200 to 200 on 1863-07-01/1863-07-03. Drawn:",
+     "as_of": "1863-07-03",
+     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-03; 1 line; range 200 to 200 on 1863-07-03. Drawn: the top of the declar",
      "basis_key": "taken_into_action|not_stated",
      "kind": "documented",
      "max": 200,
@@ -57304,7 +57304,7 @@
       "ok": true
      },
      {
-      "detail": "[129, 129] not in {'taken_into_action|enlisted_only': [129, 129]}",
+      "detail": "[114, 114] not in {'taken_into_action|enlisted_only': [114, 114]}",
       "name": "the layer figure lies in a verified range",
       "ok": true
      },
@@ -57315,12 +57315,12 @@
     ],
     "layer": {
      "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R493); range 129 to 129 on 1863-07-01/1",
+     "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R493); range 114 to 114 on 1863-07-01/1",
      "basis_key": "taken_into_action|enlisted_only",
      "kind": "documented",
-     "max": 129,
-     "min": 129,
-     "point": 129,
+     "max": 114,
+     "min": 114,
+     "point": 114,
      "sources": [
       "OR27-2"
      ],
@@ -87526,13 +87526,13 @@
       "ok": false
      },
      {
-      "detail": "336 not in {'taken_into_action|not_stated': [348, 348]}",
+      "detail": "336 not in {'taken_into_action|not_stated': [348, 348], 'taken_into_action|officers_and_men': [370, 375]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      },
      {
-      "detail": "taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
-      "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "detail": "the table has a range {'taken_into_action|officers_and_men': [370, 375]} and the layer carries no range: collapsed",
+      "name": "no range is collapsed: the layer carries the table range",
       "ok": false
      }
     ],
@@ -87568,7 +87568,7 @@
    },
    "id": "Q01/Q01.3/us-1c-1d-cutler-76ny/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 336 not in {'taken_into_action|not_stated': [348, 348]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 336 not in {'taken_into_action|not_stated': [348, 348], 'taken_into_action|officers_and_men': [370, 375]}; no range is collapsed: the layer carries the table range: the table has a range {'taken_into_action|officers_and_men': [370, 375]} and the layer carries no range: collapsed",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -87866,8 +87866,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R029); range 288 to 288 on 1863-07-01/1863",
+     "as_of": "1863-07-01",
+     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01; 1 line (OR27-1-R029); range 288 to 288 on 1863-07-01. Drawn: the top",
      "basis_key": "taken_into_action|not_stated",
      "kind": "documented",
      "max": 288,
@@ -87987,8 +87987,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R029); range 302 to 302 on 1863-07-01/1863",
+     "as_of": "1863-07-01",
+     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01; 1 line (OR27-1-R029); range 302 to 302 on 1863-07-01. Drawn: the top",
      "basis_key": "taken_into_action|not_stated",
      "kind": "documented",
      "max": 302,
@@ -88403,13 +88403,13 @@
       "ok": false
      },
      {
-      "detail": "[1830, 1830] not in {'taken_into_action|not_stated': [1883, 1883]}",
+      "detail": "[1830, 1830] not in {'estimate_in_report|not_stated': [700, 1800], 'taken_into_action|not_stated': [1883, 1883]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      },
      {
-      "detail": "estimate_in_report|not_stated spans the dates ['1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer figure names no date",
-      "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "detail": "the table has a range {'estimate_in_report|not_stated': [700, 1800]} and the layer carries [1830, 1830]: collapsed",
+      "name": "no range is collapsed: the layer carries the table range",
       "ok": false
      }
     ],
@@ -88445,7 +88445,7 @@
    },
    "id": "Q01/Q01.3/us-1c-1d-meredith/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, taken_into_action|not_stated); the layer figure lies in a verified range: [1830, 1830] not in {'taken_into_action|not_stated': [1883, 1883]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|not_stated spans the dates ['1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, taken_into_action|not_stated); the layer figure lies in a verified range: [1830, 1830] not in {'estimate_in_report|not_stated': [700, 1800], 'taken_into_action|not_stated': [1883, 1883]}; no range is collapsed: the layer carries the table range: the table has a range {'estimate_in_report|not_stated': [700, 1800]} and the layer carries [1830, 1830]: collapsed",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -88559,8 +88559,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01/1863-07-03; 2 lines (FOX-S038); range 200 to 200 ",
+     "as_of": "1863-07-01",
+     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01; 2 lines (FOX-S038); range 200 to 200 on 1863-07-",
      "basis_key": "estimate_in_report|not_stated",
      "kind": "approximate",
      "max": 200,
@@ -90693,7 +90693,7 @@
       "ok": false
      },
      {
-      "detail": "estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
+      "detail": "estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
       "ok": false
      }
@@ -90745,7 +90745,7 @@
    },
    "id": "Q01/Q01.3/us-1c/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men, effective_total|enlisted_only, estimate_in_report|not_stated, present_for_duty|enlisted_only, present_for_duty|officers_and_men); the layer figure lies in a verified range: [12160, 12160] not in {'aggregate_present|officers_and_men': [12157, 12157], 'effective_total|enlisted_only': [8716, 8716], 'present_for_duty|enlisted_only': [9596, 9596]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men, effective_total|enlisted_only, estimate_in_report|not_stated, present_for_duty|enlisted_only, present_for_duty|officers_and_men); the layer figure lies in a verified range: [12160, 12160] not in {'aggregate_present|officers_and_men': [12157, 12157], 'effective_total|enlisted_only': [8716, 8716], 'present_for_duty|enlisted_only': [9596, 9596]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -103560,8 +103560,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 274 to 274 on 1863-07-01/1863-07-03. Drawn:",
+     "as_of": "1863-07-02",
+     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line; range 274 to 274 on 1863-07-02. Drawn: the top of the declar",
      "basis_key": "taken_into_action|not_stated",
      "kind": "documented",
      "max": 274,
@@ -121574,7 +121574,6 @@
     "own_ranges_not_usable_for_want_of_a_date": {
      "aggregate_present_and_absent|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
      "aggregate_present|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
-     "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01/1863-07-03', '1863-07-03'] and the layer names no date for this unit",
      "present_for_duty|enlisted_only": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
      "present_for_duty|officers_only": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit"
     },
@@ -121585,6 +121584,10 @@
      "effective_total|not_stated": [
       3316,
       3316
+     ],
+     "estimate_in_report|not_stated": [
+      4500,
+      5000
      ],
      "present_for_duty|officers_and_men": [
       5200,
@@ -124320,13 +124323,15 @@
     "layer_leaves": 5,
     "layer_leaves_drawn": 5,
     "layer_sum": 1792,
-    "own_ranges_not_usable_for_want_of_a_date": {
-     "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer names no date for this unit"
-    },
+    "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
     "table_leaves": 5,
     "table_own_ranges": {
+     "estimate_in_report|not_stated": [
+      700,
+      1800
+     ],
      "taken_into_action|not_stated": [
       1883,
       1883
@@ -124671,7 +124676,7 @@
     "layer_leaves_drawn": 38,
     "layer_sum": 11870,
     "own_ranges_not_usable_for_want_of_a_date": {
-     "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer names no date for this unit",
+     "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer names no date for this unit",
      "present_for_duty|officers_and_men": "the range spans the dates ['1863-06-30', '1863-07-04'] and the layer names no date for this unit"
     },
     "sums_not_usable_for_want_of_a_date": {},
@@ -125403,7 +125408,7 @@
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 6,
+    "table_leaves": 5,
     "table_own_ranges": {
      "estimate_in_report|not_stated": [
       550,
@@ -125417,7 +125422,7 @@
    },
    "id": "Q01/Q01.4/us-3c-2d-burling/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 6 units under it, so it has no roll-up to compare with (layer sum 1429)",
+   "reason": "input missing: the table has no verified range for 2 of the 5 units under it, so it has no roll-up to compare with (layer sum 1429)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -125469,7 +125474,7 @@
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 18,
+    "table_leaves": 17,
     "table_own_ranges": {
      "effective_total|officers_and_men": [
       2580,
@@ -125490,7 +125495,7 @@
    },
    "id": "Q01/Q01.4/us-3c-2d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 5 of the 18 units under it, so it has no roll-up to compare with (layer sum 1429)",
+   "reason": "input missing: the table has no verified range for 5 of the 17 units under it, so it has no roll-up to compare with (layer sum 1429)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -125553,7 +125558,7 @@
     },
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 42,
+    "table_leaves": 41,
     "table_own_ranges": {
      "effective_total|aggregate": [
       6130,
@@ -125583,7 +125588,7 @@
    },
    "id": "Q01/Q01.4/us-3c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 14 of the 42 units under it, so it has no roll-up to compare with (layer sum 7706)",
+   "reason": "input missing: the table has no verified range for 14 of the 41 units under it, so it has no roll-up to compare with (layer sum 7706)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -125700,12 +125705,13 @@
     "own_ranges_not_usable_for_want_of_a_date": {
      "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01/1863-07-03', '1863-07-02'] and the layer names no date for this unit"
     },
-    "sums_not_usable_for_want_of_a_date": {
+    "sums_not_usable_for_want_of_a_date": {},
+    "table_leaf_sums": {
      "taken_into_action|not_stated": [
-      "us-5c-1d-vincent-44ny: no table figure is dated 1863-07-02 (it has ['1863-07-01/1863-07-03'])"
+      1141,
+      1141
      ]
     },
-    "table_leaf_sums": {},
     "table_leaves": 4,
     "table_own_ranges": {
      "taken_into_action|not_stated": [
@@ -125717,7 +125723,7 @@
    },
    "id": "Q01/Q01.4/us-5c-1d-vincent/default",
    "pass": false,
-   "reason": "roll-up: the layer sum lies inside the sum of the table ranges of one kind (a range that spans dates only on the figure of the date the layer names, never on its wide span): layer 1155, table sums {}; not usable for want of a date: {'taken_into_action|not_stated': [\"us-5c-1d-vincent-44ny: no table figure is dated 1863-07-02 (it has ['1863-07-01/1863-07-03'])\"]}",
+   "reason": "roll-up: the layer sum lies inside the sum of the table ranges of one kind (a range that spans dates only on the figure of the date the layer names, never on its wide span): layer 1155, table sums {'taken_into_action|not_stated': [1141, 1141]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -126565,7 +126571,7 @@
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 352,
+    "table_leaves": 351,
     "table_own_ranges": {},
     "unverified_table_leaves": [
      "US.ART.1st_US_E_G",
@@ -126582,7 +126588,7 @@
    },
    "id": "Q01/Q01.4/us-aop/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 163 of the 352 units under it, so it has no roll-up to compare with (layer sum 79452)",
+   "reason": "input missing: the table has no verified range for 163 of the 351 units under it, so it has no roll-up to compare with (layer sum 79452)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -209561,7 +209567,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T171819Z-Q01",
+ "run_id": "20261204T174550Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -209578,7 +209584,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T17:18:19Z",
+ "started_utc": "2026-12-04T17:45:50Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
@@ -209621,10 +209627,10 @@
    "Q01.2": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 90,
+    "FAIL": 91,
     "N/A": 9,
     "NOT-RUN": 0,
-    "PASS": 726
+    "PASS": 725
    },
    "Q01.3": {
     "BLOCKED-INPUT": 347,
@@ -209668,12 +209674,12 @@
    }
   },
   "covered": 0,
-  "fail": 406,
+  "fail": 407,
   "items": 3903,
   "n_a": 170,
-  "not_passing": 1090,
+  "not_passing": 1091,
   "not_run": 0,
-  "pass": 2813
+  "pass": 2812
  },
  "verdict": "FAIL"
 }

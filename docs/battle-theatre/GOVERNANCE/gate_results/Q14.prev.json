@@ -1,5 +1,5 @@
 {
- "command": "python3 tools/bt/gates/q14_ordnance.py --quiet",
+ "command": "python3 tools/bt/gates/q14_ordnance.py",
  "counts": {
   "BLOCKED-INPUT": 40,
   "COVERED": 5,
@@ -8,7 +8,7 @@
   "NOT-RUN": 1,
   "PASS": 122
  },
- "finished_utc": "2026-12-04T17:19:03Z",
+ "finished_utc": "2026-12-04T17:45:50Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "41 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -19,7 +19,7 @@
   "docs/battle-theatre/BIBLE/plan-clean.txt": "5515b8ce322c142bdadcfd1a97c2a68c066e27c971b226ef852aa54a2f9210e7",
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
-  "docs/battle-theatre/app/data/battery-guns.json": "302c9cb3f43bf99e946da68c8c026736712f81194c572d9ae47a8002750f5841",
+  "docs/battle-theatre/app/data/battery-guns.json": "09b79c4667e361cff792d4de3b60f30dd1d672f77898e4c22d64890ceaa69728",
   "docs/battle-theatre/app/data/fx3d/weapons.json": "eeb839f2d8b41e502df4ddd41b67be9121b64eb2c69681a996be79455125caa7",
   "docs/battle-theatre/app/src/anim3d/ballistics.mjs": "084de8e183873d5777db3d69220710b995ec7bea18a7e581732a565ff507fb75",
   "docs/battle-theatre/app/src/anim3d/fire-plan.mjs": "1d377820e937b0aaa06f797436df5d237d67e901170f48761ff95d7e64adc7b7",
@@ -29,7 +29,7 @@
   "docs/battle-theatre/drill/drill_artillery.json": "b0f017b003b187db60935ff9857fbf0b132439e3eed0844fa08161903cc93cfa",
   "docs/battle-theatre/drill/drill_infantry.json": "c5b5d5e689afbddd1ba1dca26836a06ca267f5d4bec51507edf8cb6975820f7b",
   "docs/battle-theatre/drill/ordnance_tables.json": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d",
-  "docs/battle-theatre/kit/verified_batteries.json": "bc88efbe6d91078297d3a6dac33af441fb424a36989d90761b3b696fe03340e7",
+  "docs/battle-theatre/kit/verified_batteries.json": "3530d495997563aaff074f1b088b8d8ffdb2ea903163b2d3e562c91273d14d4a",
   "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "docs/battle-theatre/structures/structures.json": "b223dacf386d9983167d24561dc05a8466248096a7715a23dd25fa5bd2b1ad53",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
@@ -57,10 +57,10 @@
    "sha256": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf"
   },
   {
-   "bytes": 86291,
+   "bytes": 86280,
    "path": "docs/battle-theatre/app/data/battery-guns.json",
    "role": "data",
-   "sha256": "302c9cb3f43bf99e946da68c8c026736712f81194c572d9ae47a8002750f5841"
+   "sha256": "09b79c4667e361cff792d4de3b60f30dd1d672f77898e4c22d64890ceaa69728"
   },
   {
    "bytes": 29647,
@@ -120,7 +120,7 @@
    "bytes": 227353,
    "path": "docs/battle-theatre/kit/verified_batteries.json",
    "role": "table",
-   "sha256": "bc88efbe6d91078297d3a6dac33af441fb424a36989d90761b3b696fe03340e7"
+   "sha256": "3530d495997563aaff074f1b088b8d8ffdb2ea903163b2d3e562c91273d14d4a"
   },
   {
    "bytes": 172345,
@@ -16635,7 +16635,7 @@
   "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T171859Z-Q14",
+ "run_id": "20261204T174546Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16652,7 +16652,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T17:18:59Z",
+ "started_utc": "2026-12-04T17:45:46Z",
  "thresholds": [
   {
    "decision": "PLAN",

@@ -8,7 +8,7 @@
   "NOT-RUN": 0,
   "PASS": 169
  },
- "finished_utc": "2026-12-04T18:40:58Z",
+ "finished_utc": "2026-12-04T18:41:42Z",
  "gate": "Q20",
  "incomplete_reasons": [],
  "input_hashes": {
@@ -17,7 +17,7 @@
   "docs/battle-theatre/app/src/anim3d/clips-cavalry.mjs": "74d656b61c876610987de890af868cde7cca66dbe1ea4fa59bd3c4d6050890b2",
   "docs/battle-theatre/app/src/anim3d/gaits.mjs": "04ed365cea4dd09f8d6f4fdb7530f6fe2669c168953c1d1e91175a853922485f",
   "docs/battle-theatre/app/src/history/cavalry.mjs": "5ea0627a68ac369a57f03642b9ea2ba82259fe055193ae0f98d1e3ed19111d59",
-  "docs/battle-theatre/app/src/history/figures.mjs": "6a1b8e33c1349aa9d514cf1dfc7afd3171b366a0999da9749599d5c0b77656b2",
+  "docs/battle-theatre/app/src/history/figures.mjs": "f5961009bf8e24237f45d2dbf5f041e8d403f7b2e1f36f34b437b268019ffd88",
   "docs/battle-theatre/app/src/history/kit.mjs": "d693910a813342de0cca378ac9f98fea4706ed7b8b2cfd8900f2c530b2ecf2c9",
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/app/tests/anim3d-gaits.test.mjs": "6ecd22c745fe344a2400248e39eab502d6a598f9584fbc7a5ac573895f01dbdf",
@@ -62,10 +62,10 @@
    "sha256": "5ea0627a68ac369a57f03642b9ea2ba82259fe055193ae0f98d1e3ed19111d59"
   },
   {
-   "bytes": 9456,
+   "bytes": 7935,
    "path": "docs/battle-theatre/app/src/history/figures.mjs",
    "role": "code",
-   "sha256": "6a1b8e33c1349aa9d514cf1dfc7afd3171b366a0999da9749599d5c0b77656b2"
+   "sha256": "f5961009bf8e24237f45d2dbf5f041e8d403f7b2e1f36f34b437b268019ffd88"
   },
   {
    "bytes": 3523,
@@ -4488,9 +4488,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -4503,7 +4503,7 @@
       "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 305}, instruments {'cs_anv_battle_flag': 55, 'flag_none': 251}",
+      "detail": "ranks {'private': 306}, instruments {'cs_anv_battle_flag': 55, 'flag_none': 251}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -4514,7 +4514,7 @@
       [
        [],
        202,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -4547,7 +4547,7 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       229,
+       230,
        "inferred"
       ],
       [
@@ -4555,13 +4555,6 @@
         "cs_captured_union_blue_item"
        ],
        76,
-       "inferred"
-      ],
-      [
-       [
-        "cs_officer_frock_or_shell"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -4587,7 +4580,7 @@
         "slouch_hat_cs"
        ],
        201,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -4685,13 +4678,6 @@
       ],
       [
        [
-        "trousers_cs_gray"
-       ],
-       72,
-       "documented"
-      ],
-      [
-       [
         "trousers_cs_butternut"
        ],
        72,
@@ -4699,9 +4685,16 @@
       ],
       [
        [
+        "trousers_cs_gray"
+       ],
+       71,
+       "plausible-procedural"
+      ],
+      [
+       [
         "trousers_cs_brown"
        ],
-       67,
+       68,
        "plausible-procedural"
       ]
      ],
@@ -4724,7 +4717,7 @@
        [
         "sharps_carbine"
        ],
-       50,
+       51,
        "plausible-procedural"
       ],
       [
@@ -4750,12 +4743,10 @@
       "flag_none": 251
      },
      "rank": {
-      "field officer": 1,
-      "private": 305
+      "private": 306
      },
      "role": {
-      "officer": 1,
-      "rifleman": 305
+      "rifleman": 306
      },
      "sidearm_items": {
       "lemat": 69,
@@ -4766,7 +4757,7 @@
       "m1841_mississippi": 27,
       "p1853_enfield": 77,
       "richmond_carbine": 103,
-      "sharps_carbine": 50
+      "sharps_carbine": 51
      },
      "with_manifest": 306,
      "without": 0
@@ -4775,7 +4766,7 @@
    },
    "id": "Q20/Q20.3/cs-2c-early-35vacavalrybn/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 305}, instruments {'cs_anv_battle_flag': 55, 'flag_none': 251}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 306}, instruments {'cs_anv_battle_flag': 55, 'flag_none': 251}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -4987,9 +4978,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -4997,12 +4988,12 @@
       "ok": false
      },
      {
-      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'm1850_foot_officer_sword', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']",
       "name": "a carbine, a sabre and a revolver among the arms",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 250, 'cs_anv_battle_flag': 40}",
+      "detail": "ranks {'private': 290}, instruments {'flag_none': 250, 'cs_anv_battle_flag': 40}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -5013,7 +5004,7 @@
       [
        [],
        204,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -5046,7 +5037,7 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       208,
+       209,
        "inferred"
       ],
       [
@@ -5054,13 +5045,6 @@
         "cs_captured_union_blue_item"
        ],
        81,
-       "inferred"
-      ],
-      [
-       [
-        "cs_officer_frock_or_shell"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -5085,14 +5069,14 @@
        [
         "slouch_hat_cs"
        ],
-       178,
-       "documented"
+       177,
+       "inferred"
       ],
       [
        [
         "hardee_hat_cs_cavalry"
        ],
-       77,
+       78,
        "inferred"
       ],
       [
@@ -5163,7 +5147,7 @@
        [
         "revolver_unspecified"
        ],
-       226,
+       227,
        "inferred"
       ],
       [
@@ -5171,13 +5155,6 @@
         "lemat"
        ],
        63,
-       "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -5193,21 +5170,21 @@
        [
         "trousers_cs_captured_blue"
        ],
-       77,
+       78,
        "plausible-procedural"
-      ],
-      [
-       [
-        "trousers_cs_butternut"
-       ],
-       67,
-       "documented"
       ],
       [
        [
         "trousers_cs_brown"
        ],
        67,
+       "plausible-procedural"
+      ],
+      [
+       [
+        "trousers_cs_butternut"
+       ],
+       66,
        "plausible-procedural"
       ]
      ],
@@ -5216,7 +5193,7 @@
        [
         "p1853_enfield"
        ],
-       88,
+       89,
        "plausible-procedural"
       ],
       [
@@ -5256,22 +5233,19 @@
       "flag_none": 250
      },
      "rank": {
-      "field officer": 1,
-      "private": 289
+      "private": 290
      },
      "role": {
-      "officer": 1,
-      "rifleman": 289
+      "rifleman": 290
      },
      "sidearm_items": {
       "lemat": 63,
-      "m1850_foot_officer_sword": 1,
-      "revolver_unspecified": 226
+      "revolver_unspecified": 227
      },
      "weapon_items": {
       "burnside_carbine": 47,
       "m1841_mississippi": 29,
-      "p1853_enfield": 88,
+      "p1853_enfield": 89,
       "richmond_carbine": 82,
       "sharps_carbine": 43
      },
@@ -5282,7 +5256,7 @@
    },
    "id": "Q20/Q20.3/cs-cav-hampton-1nc/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 250, 'cs_anv_battle_flag': 40}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 290}, instruments {'flag_none': 250, 'cs_anv_battle_flag': 40}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -5304,9 +5278,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -5314,12 +5288,12 @@
       "ok": false
      },
      {
-      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'm1850_foot_officer_sword', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']",
       "name": "a carbine, a sabre and a revolver among the arms",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 99}, instruments {'flag_none': 84, 'cs_anv_battle_flag': 16}",
+      "detail": "ranks {'private': 100}, instruments {'flag_none': 84, 'cs_anv_battle_flag': 16}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -5330,7 +5304,7 @@
       [
        [],
        69,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -5363,7 +5337,7 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       78,
+       79,
        "inferred"
       ],
       [
@@ -5371,13 +5345,6 @@
         "cs_captured_union_blue_item"
        ],
        21,
-       "inferred"
-      ],
-      [
-       [
-        "cs_officer_frock_or_shell"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -5402,14 +5369,14 @@
        [
         "slouch_hat_cs"
        ],
-       75,
-       "documented"
+       74,
+       "inferred"
       ],
       [
        [
         "hardee_hat_cs_cavalry"
        ],
-       17,
+       18,
        "inferred"
       ],
       [
@@ -5480,7 +5447,7 @@
        [
         "revolver_unspecified"
        ],
-       80,
+       81,
        "inferred"
       ],
       [
@@ -5489,16 +5456,16 @@
        ],
        19,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
+      [
+       [
+        "trousers_cs_captured_blue"
+       ],
+       27,
+       "plausible-procedural"
+      ],
       [
        [
         "trousers_cs_gray"
@@ -5508,17 +5475,10 @@
       ],
       [
        [
-        "trousers_cs_captured_blue"
-       ],
-       26,
-       "plausible-procedural"
-      ],
-      [
-       [
         "trousers_cs_butternut"
        ],
-       24,
-       "documented"
+       23,
+       "plausible-procedural"
       ],
       [
        [
@@ -5540,7 +5500,7 @@
        [
         "p1853_enfield"
        ],
-       22,
+       23,
        "plausible-procedural"
       ],
       [
@@ -5573,22 +5533,19 @@
       "flag_none": 84
      },
      "rank": {
-      "field officer": 1,
-      "private": 99
+      "private": 100
      },
      "role": {
-      "officer": 1,
-      "rifleman": 99
+      "rifleman": 100
      },
      "sidearm_items": {
       "lemat": 19,
-      "m1850_foot_officer_sword": 1,
-      "revolver_unspecified": 80
+      "revolver_unspecified": 81
      },
      "weapon_items": {
       "burnside_carbine": 21,
       "m1841_mississippi": 10,
-      "p1853_enfield": 22,
+      "p1853_enfield": 23,
       "richmond_carbine": 26,
       "sharps_carbine": 20
      },
@@ -5599,7 +5556,7 @@
    },
    "id": "Q20/Q20.3/cs-cav-hampton-1sc/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 99}, instruments {'flag_none': 84, 'cs_anv_battle_flag': 16}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 100}, instruments {'flag_none': 84, 'cs_anv_battle_flag': 16}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -5621,9 +5578,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -5631,12 +5588,12 @@
       "ok": false
      },
      {
-      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'm1850_foot_officer_sword', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']",
       "name": "a carbine, a sabre and a revolver among the arms",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 248, 'cs_anv_battle_flag': 42}",
+      "detail": "ranks {'private': 290}, instruments {'flag_none': 248, 'cs_anv_battle_flag': 42}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -5647,7 +5604,7 @@
       [
        [],
        197,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -5687,14 +5644,7 @@
        [
         "cs_captured_union_blue_item"
        ],
-       59,
-       "inferred"
-      ],
-      [
-       [
-        "cs_type_ii_jacket"
-       ],
-       1,
+       60,
        "inferred"
       ]
      ],
@@ -5720,7 +5670,7 @@
         "slouch_hat_cs"
        ],
        184,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -5797,7 +5747,7 @@
        [
         "revolver_unspecified"
        ],
-       224,
+       225,
        "inferred"
       ],
       [
@@ -5805,13 +5755,6 @@
         "lemat"
        ],
        65,
-       "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -5841,15 +5784,8 @@
        [
         "trousers_cs_brown"
        ],
-       62,
+       63,
        "plausible-procedural"
-      ],
-      [
-       [
-        "trousers_cs_officer_dark_blue_stripe"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -5871,7 +5807,7 @@
        [
         "sharps_carbine"
        ],
-       37,
+       38,
        "plausible-procedural"
       ],
       [
@@ -5897,24 +5833,21 @@
       "flag_none": 248
      },
      "rank": {
-      "field officer": 1,
-      "private": 289
+      "private": 290
      },
      "role": {
-      "officer": 1,
-      "rifleman": 289
+      "rifleman": 290
      },
      "sidearm_items": {
       "lemat": 65,
-      "m1850_foot_officer_sword": 1,
-      "revolver_unspecified": 224
+      "revolver_unspecified": 225
      },
      "weapon_items": {
       "burnside_carbine": 35,
       "m1841_mississippi": 33,
       "p1853_enfield": 85,
       "richmond_carbine": 99,
-      "sharps_carbine": 37
+      "sharps_carbine": 38
      },
      "with_manifest": 290,
      "without": 0
@@ -5923,7 +5856,7 @@
    },
    "id": "Q20/Q20.3/cs-cav-hampton-2sc/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 248, 'cs_anv_battle_flag': 42}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 290}, instruments {'flag_none': 248, 'cs_anv_battle_flag': 42}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -5945,9 +5878,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -5955,12 +5888,12 @@
       "ok": false
      },
      {
-      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'm1850_foot_officer_sword', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']",
       "name": "a carbine, a sabre and a revolver among the arms",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 252, 'cs_anv_battle_flag': 38}",
+      "detail": "ranks {'private': 290}, instruments {'flag_none': 252, 'cs_anv_battle_flag': 38}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -5971,7 +5904,7 @@
       [
        [],
        189,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -6004,7 +5937,7 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       225,
+       226,
        "inferred"
       ],
       [
@@ -6012,13 +5945,6 @@
         "cs_captured_union_blue_item"
        ],
        64,
-       "inferred"
-      ],
-      [
-       [
-        "cs_officer_frock_or_shell"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -6043,8 +5969,8 @@
        [
         "slouch_hat_cs"
        ],
-       203,
-       "documented"
+       202,
+       "inferred"
       ],
       [
        [
@@ -6057,7 +5983,7 @@
        [
         "kepi_cs"
        ],
-       30,
+       31,
        "plausible-procedural"
       ]
      ],
@@ -6121,7 +6047,7 @@
        [
         "revolver_unspecified"
        ],
-       230,
+       231,
        "inferred"
       ],
       [
@@ -6129,13 +6055,6 @@
         "lemat"
        ],
        59,
-       "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -6166,7 +6085,7 @@
         "trousers_cs_butternut"
        ],
        68,
-       "documented"
+       "plausible-procedural"
       ]
      ],
      "weapon": [
@@ -6174,7 +6093,7 @@
        [
         "p1853_enfield"
        ],
-       92,
+       93,
        "plausible-procedural"
       ],
       [
@@ -6214,22 +6133,19 @@
       "flag_none": 252
      },
      "rank": {
-      "field officer": 1,
-      "private": 289
+      "private": 290
      },
      "role": {
-      "officer": 1,
-      "rifleman": 289
+      "rifleman": 290
      },
      "sidearm_items": {
       "lemat": 59,
-      "m1850_foot_officer_sword": 1,
-      "revolver_unspecified": 230
+      "revolver_unspecified": 231
      },
      "weapon_items": {
       "burnside_carbine": 50,
       "m1841_mississippi": 28,
-      "p1853_enfield": 92,
+      "p1853_enfield": 93,
       "richmond_carbine": 81,
       "sharps_carbine": 38
      },
@@ -6240,7 +6156,7 @@
    },
    "id": "Q20/Q20.3/cs-cav-hampton-cobbslegion/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 252, 'cs_anv_battle_flag': 38}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 290}, instruments {'flag_none': 252, 'cs_anv_battle_flag': 38}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -6262,9 +6178,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -6272,12 +6188,12 @@
       "ok": false
      },
      {
-      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'm1850_foot_officer_sword', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']",
       "name": "a carbine, a sabre and a revolver among the arms",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 244, 'cs_anv_battle_flag': 46}",
+      "detail": "ranks {'private': 290}, instruments {'flag_none': 244, 'cs_anv_battle_flag': 46}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -6287,14 +6203,14 @@
      "accoutrements": [
       [
        [],
-       200,
-       "documented"
+       199,
+       "inferred"
       ],
       [
        [
         "mcclellan_saddle_m1859"
        ],
-       90,
+       91,
        "inferred"
       ]
      ],
@@ -6321,7 +6237,7 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       218,
+       219,
        "inferred"
       ],
       [
@@ -6329,13 +6245,6 @@
         "cs_captured_union_blue_item"
        ],
        71,
-       "inferred"
-      ],
-      [
-       [
-        "cs_officer_frock_or_shell"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -6360,14 +6269,14 @@
        [
         "slouch_hat_cs"
        ],
-       189,
-       "documented"
+       188,
+       "inferred"
       ],
       [
        [
         "hardee_hat_cs_cavalry"
        ],
-       65,
+       66,
        "inferred"
       ],
       [
@@ -6438,7 +6347,7 @@
        [
         "revolver_unspecified"
        ],
-       230,
+       231,
        "inferred"
       ],
       [
@@ -6446,13 +6355,6 @@
         "lemat"
        ],
        59,
-       "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -6475,7 +6377,7 @@
        [
         "trousers_cs_gray"
        ],
-       70,
+       71,
        "plausible-procedural"
       ],
       [
@@ -6484,13 +6386,6 @@
        ],
        58,
        "plausible-procedural"
-      ],
-      [
-       [
-        "trousers_cs_officer_dark_blue_stripe"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -6512,7 +6407,7 @@
        [
         "burnside_carbine"
        ],
-       49,
+       50,
        "plausible-procedural"
       ],
       [
@@ -6538,20 +6433,17 @@
       "flag_none": 244
      },
      "rank": {
-      "field officer": 1,
-      "private": 289
+      "private": 290
      },
      "role": {
-      "officer": 1,
-      "rifleman": 289
+      "rifleman": 290
      },
      "sidearm_items": {
       "lemat": 59,
-      "m1850_foot_officer_sword": 1,
-      "revolver_unspecified": 230
+      "revolver_unspecified": 231
      },
      "weapon_items": {
-      "burnside_carbine": 49,
+      "burnside_carbine": 50,
       "m1841_mississippi": 36,
       "p1853_enfield": 80,
       "richmond_carbine": 77,
@@ -6564,7 +6456,7 @@
    },
    "id": "Q20/Q20.3/cs-cav-hampton-jeffdavislegion/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 244, 'cs_anv_battle_flag': 46}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 290}, instruments {'flag_none': 244, 'cs_anv_battle_flag': 46}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -6586,9 +6478,9 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "accoutrements ['mcclellan_saddle_m1859']",
@@ -6596,12 +6488,12 @@
       "ok": false
      },
      {
-      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'm1850_foot_officer_sword', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']",
       "name": "a carbine, a sabre and a revolver among the arms",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 246, 'cs_anv_battle_flag': 44}",
+      "detail": "ranks {'private': 290}, instruments {'flag_none': 246, 'cs_anv_battle_flag': 44}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -6612,7 +6504,7 @@
       [
        [],
        190,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -6645,7 +6537,7 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       217,
+       218,
        "inferred"
       ],
       [
@@ -6653,13 +6545,6 @@
         "cs_captured_union_blue_item"
        ],
        72,
-       "inferred"
-      ],
-      [
-       [
-        "cs_officer_frock_or_shell"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -6685,7 +6570,7 @@
         "slouch_hat_cs"
        ],
        201,
-       "documented"
+       "inferred"
       ],
       [
        [
@@ -6762,7 +6647,7 @@
        [
         "revolver_unspecified"
        ],
-       209,
+       210,
        "inferred"
       ],
       [
@@ -6770,13 +6655,6 @@
         "lemat"
        ],
        80,
-       "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
        "inferred"
       ]
      ],
@@ -6806,15 +6684,8 @@
        [
         "trousers_cs_brown"
        ],
-       64,
+       65,
        "plausible-procedural"
-      ],
-      [
-       [
-        "trousers_cs_officer_dark_blue_stripe"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -6850,7 +6721,7 @@
        [
         "m1841_mississippi"
        ],
-       33,
+       34,
        "plausible-procedural"
       ]
      ]
@@ -6862,21 +6733,18 @@
       "flag_none": 246
      },
      "rank": {
-      "field officer": 1,
-      "private": 289
+      "private": 290
      },
      "role": {
-      "officer": 1,
-      "rifleman": 289
+      "rifleman": 290
      },
      "sidearm_items": {
       "lemat": 80,
-      "m1850_foot_officer_sword": 1,
-      "revolver_unspecified": 209
+      "revolver_unspecified": 210
      },
      "weapon_items": {
       "burnside_carbine": 43,
-      "m1841_mississippi": 33,
+      "m1841_mississippi": 34,
       "p1853_enfield": 69,
       "richmond_carbine": 98,
       "sharps_carbine": 46
@@ -6888,7 +6756,7 @@
    },
    "id": "Q20/Q20.3/cs-cav-hampton-phillipslegion/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']; horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'field officer': 1, 'private': 289}, instruments {'flag_none': 246, 'cs_anv_battle_flag': 44}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 290}, instruments {'flag_none': 246, 'cs_anv_battle_flag': 44}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -7233,24 +7101,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'captain': 1, 'private': 379}, instruments {'flag_none': 270, 'bugle': 55, 'guidon_swallowtail_cav': 55}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 270, 'bugle': 55, 'guidon_swallowtail_cav': 55}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-03",
@@ -7266,14 +7134,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -7300,14 +7161,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_single"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -7339,15 +7193,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -7373,28 +7220,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_wool_gray"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -7419,7 +7250,7 @@
        [
         "m1840_heavy_saber"
        ],
-       81,
+       82,
        "inferred"
       ],
       [
@@ -7435,13 +7266,6 @@
        ],
        33,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -7449,15 +7273,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_dark_blue_union"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -7484,16 +7301,16 @@
       ],
       [
        [
-        "merrill_carbine"
+        "gallager_carbine"
        ],
        37,
        "plausible-procedural"
       ],
       [
        [
-        "gallager_carbine"
+        "merrill_carbine"
        ],
-       36,
+       37,
        "plausible-procedural"
       ]
      ]
@@ -7506,23 +7323,20 @@
       "guidon_swallowtail_cav": 55
      },
      "rank": {
-      "captain": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 69,
-      "m1840_heavy_saber": 81,
-      "m1850_foot_officer_sword": 1,
+      "m1840_heavy_saber": 82,
       "m1860_light_cav_saber": 196,
       "remington_1858": 33
      },
      "weapon_items": {
       "burnside_carbine": 69,
-      "gallager_carbine": 36,
+      "gallager_carbine": 37,
       "merrill_carbine": 37,
       "sharps_carbine": 193,
       "smith_carbine": 44
@@ -7534,7 +7348,7 @@
    },
    "id": "Q20/Q20.3/us-cav-1d-merritt-1us/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 270, 'bugle': 55, 'guidon_swallowtail_cav': 55}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -7556,24 +7370,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'captain': 1, 'private': 379}, instruments {'flag_none': 277, 'bugle': 55, 'guidon_swallowtail_cav': 48}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 277, 'bugle': 55, 'guidon_swallowtail_cav': 48}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-03",
@@ -7589,14 +7403,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -7623,14 +7430,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -7662,15 +7462,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -7696,28 +7489,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -7735,7 +7512,7 @@
        [
         "m1860_light_cav_saber"
        ],
-       197,
+       198,
        "inferred"
       ],
       [
@@ -7758,13 +7535,6 @@
        ],
        33,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -7772,15 +7542,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -7802,7 +7565,7 @@
        [
         "merrill_carbine"
        ],
-       42,
+       43,
        "plausible-procedural"
       ],
       [
@@ -7829,24 +7592,21 @@
       "guidon_swallowtail_cav": 48
      },
      "rank": {
-      "captain": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 83,
       "m1840_heavy_saber": 66,
-      "m1850_foot_officer_sword": 1,
-      "m1860_light_cav_saber": 197,
+      "m1860_light_cav_saber": 198,
       "remington_1858": 33
      },
      "weapon_items": {
       "burnside_carbine": 71,
       "gallager_carbine": 35,
-      "merrill_carbine": 42,
+      "merrill_carbine": 43,
       "sharps_carbine": 196,
       "smith_carbine": 35
      },
@@ -7857,7 +7617,7 @@
    },
    "id": "Q20/Q20.3/us-cav-1d-merritt-2us/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 277, 'bugle': 55, 'guidon_swallowtail_cav': 48}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -7879,24 +7639,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858', 'revolver_unspecified']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'captain': 1, 'private': 379}, instruments {'guidon_swallowtail_cav': 50, 'bugle': 47, 'flag_none': 283}",
+      "detail": "ranks {'private': 380}, instruments {'guidon_swallowtail_cav': 50, 'bugle': 47, 'flag_none': 283}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-03",
@@ -7912,14 +7672,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -7946,14 +7699,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "sack_coat_officer_straps"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -7985,15 +7731,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -8019,28 +7758,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -8079,14 +7802,7 @@
        [
         "remington_1858"
        ],
-       29,
-       "inferred"
-      ],
-      [
-       [
-        "revolver_unspecified"
-       ],
-       1,
+       30,
        "inferred"
       ]
      ],
@@ -8095,15 +7811,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_dark_blue_union"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -8123,14 +7832,14 @@
       ],
       [
        [
-        "smith_carbine"
+        "merrill_carbine"
        ],
-       40,
+       41,
        "plausible-procedural"
       ],
       [
        [
-        "merrill_carbine"
+        "smith_carbine"
        ],
        40,
        "plausible-procedural"
@@ -8152,24 +7861,21 @@
       "guidon_swallowtail_cav": 50
      },
      "rank": {
-      "captain": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 79,
       "m1840_heavy_saber": 73,
       "m1860_light_cav_saber": 198,
-      "remington_1858": 29,
-      "revolver_unspecified": 1
+      "remington_1858": 30
      },
      "weapon_items": {
       "burnside_carbine": 84,
       "gallager_carbine": 37,
-      "merrill_carbine": 40,
+      "merrill_carbine": 41,
       "sharps_carbine": 178,
       "smith_carbine": 40
      },
@@ -8180,7 +7886,7 @@
    },
    "id": "Q20/Q20.3/us-cav-1d-merritt-5us/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'guidon_swallowtail_cav': 50, 'bugle': 47, 'flag_none': 283}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -8202,24 +7908,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 289, 'guidon_swallowtail_cav': 49, 'bugle': 42}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 289, 'guidon_swallowtail_cav': 49, 'bugle': 42}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-03",
@@ -8235,14 +7941,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -8269,14 +7968,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -8308,15 +8000,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "generals_kepi_velvet_band"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -8342,28 +8027,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -8388,7 +8057,7 @@
        [
         "colt_army_1860"
        ],
-       78,
+       79,
        "inferred"
       ],
       [
@@ -8404,13 +8073,6 @@
        ],
        26,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -8418,15 +8080,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -8462,7 +8117,7 @@
        [
         "smith_carbine"
        ],
-       39,
+       40,
        "plausible-procedural"
       ]
      ]
@@ -8475,17 +8130,14 @@
       "guidon_swallowtail_cav": 49
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
-      "colt_army_1860": 78,
+      "colt_army_1860": 79,
       "m1840_heavy_saber": 62,
-      "m1850_foot_officer_sword": 1,
       "m1860_light_cav_saber": 213,
       "remington_1858": 26
      },
@@ -8494,7 +8146,7 @@
       "gallager_carbine": 50,
       "merrill_carbine": 50,
       "sharps_carbine": 185,
-      "smith_carbine": 39
+      "smith_carbine": 40
      },
      "with_manifest": 380,
      "without": 0
@@ -8503,7 +8155,7 @@
    },
    "id": "Q20/Q20.3/us-cav-1d-merritt-6pa/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 289, 'guidon_swallowtail_cav': 49, 'bugle': 42}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -8525,24 +8177,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 287, 'bugle': 48, 'guidon_swallowtail_cav': 45}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 287, 'bugle': 48, 'guidon_swallowtail_cav': 45}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-03",
@@ -8558,14 +8210,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -8592,14 +8237,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_single"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -8631,15 +8269,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -8665,28 +8296,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_wool_gray"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -8711,7 +8326,7 @@
        [
         "m1840_heavy_saber"
        ],
-       68,
+       69,
        "inferred"
       ],
       [
@@ -8727,13 +8342,6 @@
        ],
        41,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -8741,15 +8349,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -8757,7 +8358,7 @@
        [
         "sharps_carbine"
        ],
-       195,
+       196,
        "plausible-procedural"
       ],
       [
@@ -8798,17 +8399,14 @@
       "guidon_swallowtail_cav": 45
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 59,
-      "m1840_heavy_saber": 68,
-      "m1850_foot_officer_sword": 1,
+      "m1840_heavy_saber": 69,
       "m1860_light_cav_saber": 211,
       "remington_1858": 41
      },
@@ -8816,7 +8414,7 @@
       "burnside_carbine": 78,
       "gallager_carbine": 40,
       "merrill_carbine": 34,
-      "sharps_carbine": 195,
+      "sharps_carbine": 196,
       "smith_carbine": 32
      },
      "with_manifest": 380,
@@ -8826,7 +8424,7 @@
    },
    "id": "Q20/Q20.3/us-cav-1d-merritt-6us/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 287, 'bugle': 48, 'guidon_swallowtail_cav': 45}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -8848,24 +8446,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'bugle': 55, 'flag_none': 283, 'guidon_swallowtail_cav': 42}",
+      "detail": "ranks {'private': 380}, instruments {'bugle': 55, 'flag_none': 283, 'guidon_swallowtail_cav': 42}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -8881,14 +8479,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -8915,14 +8506,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -8954,15 +8538,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -8988,28 +8565,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9027,7 +8588,7 @@
        [
         "m1860_light_cav_saber"
        ],
-       214,
+       215,
        "inferred"
       ],
       [
@@ -9050,13 +8611,6 @@
        ],
        30,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -9064,15 +8618,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -9080,7 +8627,7 @@
        [
         "smith_carbine"
        ],
-       379,
+       380,
        "documented"
       ]
      ]
@@ -9093,22 +8640,19 @@
       "guidon_swallowtail_cav": 42
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 66,
       "m1840_heavy_saber": 69,
-      "m1850_foot_officer_sword": 1,
-      "m1860_light_cav_saber": 214,
+      "m1860_light_cav_saber": 215,
       "remington_1858": 30
      },
      "weapon_items": {
-      "smith_carbine": 379
+      "smith_carbine": 380
      },
      "with_manifest": 380,
      "without": 0
@@ -9117,7 +8661,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-gregg-10ny/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'bugle': 55, 'flag_none': 283, 'guidon_swallowtail_cav': 42}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -9139,24 +8683,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 291, 'guidon_swallowtail_cav': 46, 'bugle': 43}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 291, 'guidon_swallowtail_cav': 46, 'bugle': 43}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -9172,14 +8716,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -9206,14 +8743,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_single"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -9245,15 +8775,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -9279,28 +8802,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_wool_gray"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9325,7 +8832,7 @@
        [
         "m1840_heavy_saber"
        ],
-       92,
+       93,
        "inferred"
       ],
       [
@@ -9341,13 +8848,6 @@
        ],
        42,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -9355,15 +8855,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -9399,7 +8892,7 @@
        [
         "merrill_carbine"
        ],
-       38,
+       39,
        "plausible-procedural"
       ]
      ]
@@ -9412,24 +8905,21 @@
       "guidon_swallowtail_cav": 46
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 64,
-      "m1840_heavy_saber": 92,
-      "m1850_foot_officer_sword": 1,
+      "m1840_heavy_saber": 93,
       "m1860_light_cav_saber": 181,
       "remington_1858": 42
      },
      "weapon_items": {
       "burnside_carbine": 73,
       "gallager_carbine": 41,
-      "merrill_carbine": 38,
+      "merrill_carbine": 39,
       "sharps_carbine": 187,
       "smith_carbine": 40
      },
@@ -9440,7 +8930,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-gregg-16pa/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 291, 'guidon_swallowtail_cav': 46, 'bugle': 43}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -9462,24 +8952,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 296, 'guidon_swallowtail_cav': 48, 'bugle': 36}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 296, 'guidon_swallowtail_cav': 48, 'bugle': 36}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -9495,14 +8985,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -9529,14 +9012,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "sack_coat_officer_straps"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -9568,15 +9044,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -9602,28 +9071,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_wool_gray"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9655,7 +9108,7 @@
        [
         "colt_army_1860"
        ],
-       52,
+       53,
        "inferred"
       ],
       [
@@ -9664,13 +9117,6 @@
        ],
        38,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -9678,15 +9124,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -9694,7 +9133,7 @@
        [
         "sharps_carbine"
        ],
-       194,
+       195,
        "plausible-procedural"
       ],
       [
@@ -9735,17 +9174,14 @@
       "guidon_swallowtail_cav": 48
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
-      "colt_army_1860": 52,
+      "colt_army_1860": 53,
       "m1840_heavy_saber": 73,
-      "m1850_foot_officer_sword": 1,
       "m1860_light_cav_saber": 216,
       "remington_1858": 38
      },
@@ -9753,7 +9189,7 @@
       "burnside_carbine": 75,
       "gallager_carbine": 34,
       "merrill_carbine": 35,
-      "sharps_carbine": 194,
+      "sharps_carbine": 195,
       "smith_carbine": 41
      },
      "with_manifest": 380,
@@ -9763,7 +9199,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-gregg-1me/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 296, 'guidon_swallowtail_cav': 48, 'bugle': 36}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -9785,24 +9221,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 302, 'bugle': 46, 'guidon_swallowtail_cav': 32}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 302, 'bugle': 46, 'guidon_swallowtail_cav': 32}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -9818,14 +9254,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -9852,14 +9281,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -9891,15 +9313,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "kepi_m1858"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -9925,28 +9340,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_wool_gray"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9964,7 +9363,7 @@
        [
         "m1860_light_cav_saber"
        ],
-       201,
+       202,
        "inferred"
       ],
       [
@@ -9987,13 +9386,6 @@
        ],
        36,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -10001,15 +9393,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_dark_blue_union"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -10017,7 +9402,7 @@
        [
         "sharps_carbine"
        ],
-       195,
+       196,
        "plausible-procedural"
       ],
       [
@@ -10058,25 +9443,22 @@
       "guidon_swallowtail_cav": 32
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 59,
       "m1840_heavy_saber": 83,
-      "m1850_foot_officer_sword": 1,
-      "m1860_light_cav_saber": 201,
+      "m1860_light_cav_saber": 202,
       "remington_1858": 36
      },
      "weapon_items": {
       "burnside_carbine": 69,
       "gallager_carbine": 41,
       "merrill_carbine": 42,
-      "sharps_carbine": 195,
+      "sharps_carbine": 196,
       "smith_carbine": 32
      },
      "with_manifest": 380,
@@ -10086,7 +9468,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-gregg-4pa/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 302, 'bugle': 46, 'guidon_swallowtail_cav': 32}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10127,24 +9509,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'bugle': 52, 'guidon_swallowtail_cav': 53, 'flag_none': 275}",
+      "detail": "ranks {'private': 380}, instruments {'bugle': 52, 'guidon_swallowtail_cav': 53, 'flag_none': 275}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -10160,14 +9542,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -10194,14 +9569,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_single"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -10233,15 +9601,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -10267,28 +9628,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_wool_gray"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -10306,7 +9651,7 @@
        [
         "m1860_light_cav_saber"
        ],
-       204,
+       205,
        "inferred"
       ],
       [
@@ -10329,13 +9674,6 @@
        ],
        36,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -10343,15 +9681,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_dark_blue_union"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -10387,7 +9718,7 @@
        [
         "smith_carbine"
        ],
-       39,
+       40,
        "plausible-procedural"
       ]
      ]
@@ -10400,18 +9731,15 @@
       "guidon_swallowtail_cav": 53
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 66,
       "m1840_heavy_saber": 73,
-      "m1850_foot_officer_sword": 1,
-      "m1860_light_cav_saber": 204,
+      "m1860_light_cav_saber": 205,
       "remington_1858": 36
      },
      "weapon_items": {
@@ -10419,7 +9747,7 @@
       "gallager_carbine": 42,
       "merrill_carbine": 47,
       "sharps_carbine": 182,
-      "smith_carbine": 39
+      "smith_carbine": 40
      },
      "with_manifest": 380,
      "without": 0
@@ -10428,7 +9756,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-mcintosh-1ma/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'bugle': 52, 'guidon_swallowtail_cav': 53, 'flag_none': 275}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10450,24 +9778,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 301, 'guidon_swallowtail_cav': 52, 'bugle': 27}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 301, 'guidon_swallowtail_cav': 52, 'bugle': 27}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -10483,14 +9811,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -10517,14 +9838,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -10556,15 +9870,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -10590,28 +9897,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -10643,7 +9934,7 @@
        [
         "colt_army_1860"
        ],
-       50,
+       51,
        "inferred"
       ],
       [
@@ -10652,13 +9943,6 @@
        ],
        42,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -10666,15 +9950,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -10689,7 +9966,7 @@
        [
         "burnside_carbine"
        ],
-       77,
+       78,
        "plausible-procedural"
       ],
       [
@@ -10723,22 +10000,19 @@
       "guidon_swallowtail_cav": 52
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
-      "colt_army_1860": 50,
+      "colt_army_1860": 51,
       "m1840_heavy_saber": 60,
-      "m1850_foot_officer_sword": 1,
       "m1860_light_cav_saber": 227,
       "remington_1858": 42
      },
      "weapon_items": {
-      "burnside_carbine": 77,
+      "burnside_carbine": 78,
       "gallager_carbine": 26,
       "merrill_carbine": 40,
       "sharps_carbine": 193,
@@ -10751,7 +10025,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-mcintosh-1md/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 301, 'guidon_swallowtail_cav': 52, 'bugle': 27}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10773,24 +10047,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 288, 'guidon_swallowtail_cav': 47, 'bugle': 45}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 288, 'guidon_swallowtail_cav': 47, 'bugle': 45}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -10806,14 +10080,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -10840,14 +10107,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -10879,15 +10139,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -10913,28 +10166,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -10952,7 +10189,7 @@
        [
         "m1860_light_cav_saber"
        ],
-       208,
+       209,
        "inferred"
       ],
       [
@@ -10975,13 +10212,6 @@
        ],
        33,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -10989,15 +10219,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -11005,7 +10228,7 @@
        [
         "sharps_carbine"
        ],
-       184,
+       185,
        "plausible-procedural"
       ],
       [
@@ -11046,25 +10269,22 @@
       "guidon_swallowtail_cav": 47
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 65,
       "m1840_heavy_saber": 73,
-      "m1850_foot_officer_sword": 1,
-      "m1860_light_cav_saber": 208,
+      "m1860_light_cav_saber": 209,
       "remington_1858": 33
      },
      "weapon_items": {
       "burnside_carbine": 72,
       "gallager_carbine": 35,
       "merrill_carbine": 31,
-      "sharps_carbine": 184,
+      "sharps_carbine": 185,
       "smith_carbine": 57
      },
      "with_manifest": 380,
@@ -11074,7 +10294,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-mcintosh-1nj/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 288, 'guidon_swallowtail_cav': 47, 'bugle': 45}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -11096,24 +10316,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 291, 'guidon_swallowtail_cav': 35, 'bugle': 54}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 291, 'guidon_swallowtail_cav': 35, 'bugle': 54}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      }
     ],
     "date": "1863-07-02",
@@ -11129,14 +10349,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -11163,14 +10376,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "frock_coat_officer_double"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -11202,15 +10408,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -11236,28 +10435,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -11282,7 +10465,7 @@
        [
         "colt_army_1860"
        ],
-       68,
+       69,
        "inferred"
       ],
       [
@@ -11298,13 +10481,6 @@
        ],
        33,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -11312,15 +10488,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -11356,7 +10525,7 @@
        [
         "merrill_carbine"
        ],
-       29,
+       30,
        "plausible-procedural"
       ]
      ]
@@ -11369,24 +10538,21 @@
       "guidon_swallowtail_cav": 35
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
-      "colt_army_1860": 68,
+      "colt_army_1860": 69,
       "m1840_heavy_saber": 62,
-      "m1850_foot_officer_sword": 1,
       "m1860_light_cav_saber": 216,
       "remington_1858": 33
      },
      "weapon_items": {
       "burnside_carbine": 99,
       "gallager_carbine": 32,
-      "merrill_carbine": 29,
+      "merrill_carbine": 30,
       "sharps_carbine": 186,
       "smith_carbine": 33
      },
@@ -11397,7 +10563,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-mcintosh-1pa/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 291, 'guidon_swallowtail_cav': 35, 'bugle': 54}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -11419,24 +10585,24 @@
       "ok": true
      },
      {
-      "detail": "fields that do not cover every figure: ['weapon']",
+      "detail": "fields that do not cover every figure: []",
       "name": "every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "accoutrements ['belt_rect_eagle_plate', 'bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
+      "detail": "accoutrements ['bridle_union_cav', 'carbine_box_m1860_or_sharps', 'carbine_sling_roller_snap', 'holster_butt_forward_right', 'horse_furniture_union_misc', 'm1858_sword_belt_cav', 'mcclellan_saddle_m1859']",
       "name": "horse furniture: a saddle and a bridle among the accoutrements",
       "ok": true
      },
      {
-      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1850_foot_officer_sword', 'm1860_light_cav_saber', 'remington_1858']",
+      "detail": "weapons ['burnside_carbine', 'gallager_carbine', 'merrill_carbine', 'sharps_carbine', 'smith_carbine'], sidearms ['colt_army_1860', 'm1840_heavy_saber', 'm1860_light_cav_saber', 'remington_1858']",
       "name": "a carbine, a sabre and a revolver among the arms",
       "ok": true
      },
      {
-      "detail": "ranks {'field officer': 1, 'private': 379}, instruments {'flag_none': 288, 'bugle': 50, 'guidon_swallowtail_cav': 42}",
+      "detail": "ranks {'private': 380}, instruments {'flag_none': 288, 'bugle': 50, 'guidon_swallowtail_cav': 42}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
-      "ok": true
+      "ok": false
      },
      {
       "detail": "roles {'mounted': 0, 'fight': 285, 'hold': 95}, counts {'n': 380, 'dismounted': 380, 'holders': 95, 'fighters': 285, 'mounted': 0}",
@@ -11457,14 +10623,7 @@
         "bridle_union_cav",
         "horse_furniture_union_misc"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "belt_rect_eagle_plate"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -11491,14 +10650,7 @@
        [
         "mounted_jacket_cavalry_union"
        ],
-       379,
-       "inferred"
-      ],
-      [
-       [
-        "sack_coat_officer_straps"
-       ],
-       1,
+       380,
        "inferred"
       ]
      ],
@@ -11530,15 +10682,8 @@
        [
         "hardee_hat_cavalry_union"
        ],
-       379,
+       380,
        "plausible-procedural"
-      ],
-      [
-       [
-        "slouch_hat_civilian"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "pack_state": [
@@ -11564,28 +10709,12 @@
        "plausible-procedural"
       ]
      ],
-     "sash": [
-      [
-       [
-        "sash_crimson_union"
-       ],
-       1,
-       "inferred"
-      ]
-     ],
      "shirt": [
       [
        [
         "shirt_unspecified_cav"
        ],
-       379,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "shirt_white"
-       ],
-       1,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -11610,7 +10739,7 @@
        [
         "m1840_heavy_saber"
        ],
-       77,
+       78,
        "inferred"
       ],
       [
@@ -11626,13 +10755,6 @@
        ],
        34,
        "inferred"
-      ],
-      [
-       [
-        "m1850_foot_officer_sword"
-       ],
-       1,
-       "inferred"
       ]
      ],
      "trousers": [
@@ -11640,15 +10762,8 @@
        [
         "trousers_sky_blue_reinforced_seat"
        ],
-       379,
+       380,
        "inferred"
-      ],
-      [
-       [
-        "trousers_sky_blue_kersey"
-       ],
-       1,
-       "documented"
       ]
      ],
      "weapon": [
@@ -11656,7 +10771,7 @@
        [
         "sharps_carbine"
        ],
-       176,
+       177,
        "plausible-procedural"
       ],
       [
@@ -11697,17 +10812,14 @@
       "guidon_swallowtail_cav": 42
      },
      "rank": {
-      "field officer": 1,
-      "private": 379
+      "private": 380
      },
      "role": {
-      "officer": 1,
-      "rifleman": 379
+      "rifleman": 380
      },
      "sidearm_items": {
       "colt_army_1860": 64,
-      "m1840_heavy_saber": 77,
-      "m1850_foot_officer_sword": 1,
+      "m1840_heavy_saber": 78,
       "m1860_light_cav_saber": 204,
       "remington_1858": 34
      },
@@ -11715,7 +10827,7 @@
       "burnside_carbine": 82,
       "gallager_carbine": 43,
       "merrill_carbine": 40,
-      "sharps_carbine": 176,
+      "sharps_carbine": 177,
       "smith_carbine": 38
      },
      "with_manifest": 380,
@@ -11725,7 +10837,7 @@
    },
    "id": "Q20/Q20.3/us-cav-2d-mcintosh-3pa/default",
    "pass": false,
-   "reason": "manifest: every figure has an item in each of the fields headgear, coat, trousers, shoes, accoutrements, weapon, sidearm: fields that do not cover every figure: ['weapon']",
+   "reason": "manifest: soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 380}, instruments {'flag_none': 288, 'bugle': 50, 'guidon_swallowtail_cav': 42}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -17172,7 +16284,7 @@
   "Q20.6: a time-keyed schedule of the cavalry states per unit does not exist in the product; the foot-contact test checks the structure of the gaits, not documented speeds (G-ANIM-07)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T184051Z-Q20",
+ "run_id": "20261204T184135Z-Q20",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -17182,7 +16294,7 @@
  ],
  "runner_version": "8be48779c99afe01",
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T18:40:51Z",
+ "started_utc": "2026-12-04T18:41:35Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",

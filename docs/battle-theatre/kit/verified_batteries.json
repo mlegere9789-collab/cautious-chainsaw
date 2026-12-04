@@ -8,32 +8,32 @@
  "inputs": {
   "groups_json_sha256_16": "0f8769adf9294086",
   "evidence_files": {
-   "us-1c": "0d9d0dfa85dfce08",
-   "us-2c-1d": "18d5bbb6cbeb7780",
-   "us-2c-2d3d": "4fdbd8c2c90dadd8",
-   "us-3c-1d": "c25d72532c73c999",
-   "us-3c-2d": "153df74fc1e53b4a",
-   "us-5c": "884506b06f42d759",
-   "us-6c": "6d4cbff68168be72",
-   "us-11c": "77bf2f411bc8c1d8",
+   "us-1c": "bbb25e3011c9972a",
+   "us-2c-1d": "082e4149f376b2da",
+   "us-2c-2d3d": "65765bdbd4c2ab71",
+   "us-3c-1d": "507b5a2700dab5f1",
+   "us-3c-2d": "909859351b3c20d4",
+   "us-5c": "0958cba9b58bd116",
+   "us-6c": "b2264aa13939724d",
+   "us-11c": "e736c3dcc68582a6",
    "us-12c": "b125543b90c1374a",
-   "us-art-corps": "6d3e2fc6e6fd199e",
-   "us-art-reserve-horse": "dc2908c85b948c1f",
-   "us-cav": "fde7cb53ef1bef73",
+   "us-art-corps": "fdabfe56784ef790",
+   "us-art-reserve-horse": "ae7edad980b95fb9",
+   "us-cav": "1760f1fc7cf2d85e",
    "army-hq": "863f235fd0bd6bbf",
-   "cs-mclaws": "3059b5952824bd61",
+   "cs-mclaws": "ccdd45e41d72a1a1",
    "cs-pickett": "e4409b04c90df30f",
-   "cs-hood": "c4476626e1c7d68f",
-   "cs-early": "1e09f696219fa56f",
-   "cs-johnson": "967dcdae64d946ee",
-   "cs-rodes": "e624c18d1d75b37b",
-   "cs-anderson": "835ef18fd4708f1c",
-   "cs-heth": "dceb4dc47ed15af1",
-   "cs-pender": "dd595a9d8c2dc1ee",
-   "cs-art-1c": "dcd6c106a982b591",
-   "cs-art-2c": "592d373eff1a9d6a",
-   "cs-art-3c": "f1bf15f79ab35fc2",
-   "cs-cav": "8277b5db57a9010f"
+   "cs-hood": "ec1b74142c331b46",
+   "cs-early": "e27dbe1e11ceb150",
+   "cs-johnson": "0b64ee4ba81f4121",
+   "cs-rodes": "d147d13107d1dc63",
+   "cs-anderson": "b6821e7566340f90",
+   "cs-heth": "61a90ba83828b5c6",
+   "cs-pender": "4a0125f3c4785898",
+   "cs-art-1c": "4371a412d5eab90a",
+   "cs-art-2c": "4647d135630edd0a",
+   "cs-art-3c": "d6c605dfa09025e8",
+   "cs-cav": "9a7646e4c5b758f2"
   }
  },
  "totals": {
@@ -6397,31 +6397,6 @@
     {
      "as_of": "1863-07-02/1863-07-03",
      "state": "engaged",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "two Napoleons",
-       "count": 2,
-       "type_id": "napoleon_12pdr_m1857"
-      }
-     ],
-     "total": 2,
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-1c:0097"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0097",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R435",
-      "printed_page": 375,
-      "offset": 1389610
-     }
-    },
-    {
-     "as_of": "1863-07-02/1863-07-03",
-     "state": "engaged",
      "scope": "battery",
      "pieces": [
       {
@@ -6447,6 +6422,31 @@
      "cite": {
       "id": "cs-art-1c:0098"
      }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "pieces": [
+      {
+       "printed": "two Napoleons",
+       "count": 2,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-1c:0097"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0097",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R435",
+      "printed_page": 375,
+      "offset": 1389610
+     }
     }
    ],
    "range_by_date": {
@@ -6459,9 +6459,16 @@
     },
     "1863-07-02/1863-07-03": {
      "engaged": {
-      "low": 2,
+      "low": 4,
       "high": 4,
-      "lines": 2
+      "lines": 1
+     }
+    },
+    "1863-07-03": {
+     "engaged": {
+      "low": 2,
+      "high": 2,
+      "lines": 1
      }
     }
    },
@@ -7845,7 +7852,7 @@
      }
     },
     {
-     "as_of": "1863-07-01/1863-07-03",
+     "as_of": "1863-07-02",
      "state": "engaged",
      "scope": "section",
      "pieces": [
@@ -7900,7 +7907,14 @@
      "engaged": {
       "low": 2,
       "high": 2,
-      "lines": 2
+      "lines": 1
+     }
+    },
+    "1863-07-02": {
+     "engaged": {
+      "low": 2,
+      "high": 2,
+      "lines": 1
      }
     },
     "1863-07-04": {
@@ -9290,7 +9304,7 @@
      }
     },
     {
-     "as_of": "1863-07-03",
+     "as_of": "1863-07-02",
      "state": "present",
      "scope": "other",
      "pieces": [
@@ -9325,7 +9339,7 @@
       "lines": 1
      }
     },
-    "1863-07-03": {
+    "1863-07-02": {
      "present": {
       "low": 52,
       "high": 52,
