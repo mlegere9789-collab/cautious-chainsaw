@@ -269,7 +269,7 @@ for (const s of selected) {
     else runs = await Promise.all(s.parallel.map((a) => runProc(s.cmd, a)));
     const parts = runs.map((r) => ({ exit: r.code, seconds: r.seconds, ...parse(r.out), tail: r.out.split(/\r?\n/).filter((l) => /^FAIL /.test(l)).slice(0, 6) }));
     const sum = (k) => parts.reduce((a, p) => a + (p[k] || 0), 0);
-    Object.assign(rec, { parts, exit: Math.max(...runs.map((r) => r.code)), seconds: process.env.T0_SERIAL_SLICES === '1' ? runs.reduce((a, r) => a + r.seconds, 0) : Math.max(...runs.map((r) => r.seconds)), passed: sum('passed'), total: sum('total'), skipped: sum('skipped'), failed: sum('failed'), tiles: Math.max(...parts.map((p) => p.tiles || 0)) });
+    Object.assign(rec, { parts, exit: Math.max(...runs.map((r) => r.code)), seconds: process.env.T0_SERIAL_SLICES === '1' ? Math.round(runs.reduce((a, r) => a + r.seconds, 0) * 10) / 10 : Math.max(...runs.map((r) => r.seconds)), passed: sum('passed'), total: sum('total'), skipped: sum('skipped'), failed: sum('failed'), tiles: Math.max(...parts.map((p) => p.tiles || 0)) });
     rec.ok = rec.exit === 0 && rec.failed === 0 && rec.passed === rec.total - rec.skipped;
     rec.failLines = parts.flatMap((p) => p.tail);
   } else {
