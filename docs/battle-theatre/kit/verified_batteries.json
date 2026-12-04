@@ -8,39 +8,39 @@
  "inputs": {
   "groups_json_sha256_16": "0f8769adf9294086",
   "evidence_files": {
-   "us-1c": "f0e0c4ea26cadcb9",
-   "us-2c-1d": "986ac6db879aa2bb",
-   "us-2c-2d3d": "33594347c9b6a32d",
-   "us-3c-1d": "d43c1163b22911cc",
-   "us-3c-2d": "d119ab26818f0a27",
-   "us-5c": "a1e50241f0384e36",
-   "us-6c": "09cc8eeeff020771",
-   "us-11c": "be7790166e457a1a",
-   "us-12c": "3df54fedb24f4129",
-   "us-art-corps": "86ef6fe3cca99ac3",
-   "us-art-reserve-horse": "8c0d881c90a2438f",
-   "us-cav": "d15b9b9d9501146a",
-   "army-hq": "6528af5cea82c0c1",
-   "cs-mclaws": "07b945aebfb3cb8c",
-   "cs-pickett": "e41144495e97f621",
-   "cs-hood": "9651080048016d2a",
-   "cs-early": "6f3bbe8a4ecb8426",
-   "cs-johnson": "041c660961b67e6c",
-   "cs-rodes": "c0bdc4e7c8b62d39",
-   "cs-anderson": "fc0d013e71c69cd9",
-   "cs-heth": "e72bdacd1b3bec71",
-   "cs-pender": "34d03739a80de014",
-   "cs-art-1c": "fbcdc6493a501a3d",
-   "cs-art-2c": "fe6bfed960e2f51d",
-   "cs-art-3c": "585a52633a586aeb",
-   "cs-cav": "66d1397d1c1f92e6"
+   "us-1c": "94ff8e6f4df9c02d",
+   "us-2c-1d": "d171b056fab13751",
+   "us-2c-2d3d": "60dd6d6d57efc136",
+   "us-3c-1d": "c124cfcf877b8423",
+   "us-3c-2d": "1614069f0d6b72b4",
+   "us-5c": "2fd627b0c739d290",
+   "us-6c": "022ed8ffb733f87f",
+   "us-11c": "3d22938ff2bffbef",
+   "us-12c": "8a2e588caa8a1442",
+   "us-art-corps": "39313847b4b00673",
+   "us-art-reserve-horse": "7283c96456bb9154",
+   "us-cav": "e625956cbfbd7493",
+   "army-hq": "128dec19f52d907d",
+   "cs-mclaws": "5224a0114fd24eec",
+   "cs-pickett": "9bf5eaee53b77db6",
+   "cs-hood": "77b242976a0e283b",
+   "cs-early": "c1d6992bbf53e8fa",
+   "cs-johnson": "c3baae01326935e0",
+   "cs-rodes": "12c369f3cbe73468",
+   "cs-anderson": "7f2e4febacdbf0c6",
+   "cs-heth": "8e49998f542ae4db",
+   "cs-pender": "f9681937df5433c5",
+   "cs-art-1c": "1326d903adc2befa",
+   "cs-art-2c": "69e5cd9fef4e3c24",
+   "cs-art-3c": "a196af0437faad6a",
+   "cs-cav": "55955f098d4cb419"
   }
  },
  "totals": {
   "batteries": 131,
   "formations": 33,
-  "verified": 91,
-  "inferred": 0,
+  "verified": 68,
+  "inferred": 23,
   "conflict": 6,
   "gap": 32,
   "unverified": 2
@@ -429,7 +429,7 @@
      }
     },
     {
-     "as_of": "1863-07-01T11:00/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -522,9 +522,7 @@
       "low": 1,
       "high": 1,
       "lines": 1
-     }
-    },
-    "1863-07-01T11:00/1863-07-01T16:00": {
+     },
      "present": {
       "low": 6,
       "high": 6,
@@ -737,7 +735,7 @@
      }
     },
     {
-     "as_of": "1863-07-01T10:15/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -830,9 +828,7 @@
       "low": 2,
       "high": 2,
       "lines": 1
-     }
-    },
-    "1863-07-01T10:15/1863-07-01T16:00": {
+     },
      "present": {
       "low": 6,
       "high": 6,
@@ -2356,7 +2352,7 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": "1863-07-01T10:00/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -2415,7 +2411,7 @@
     }
    ],
    "range_by_date": {
-    "1863-07-01T10:00/1863-07-01T16:00": {
+    "1863-07-01": {
      "present": {
       "low": 6,
       "high": 6,
@@ -2457,7 +2453,7 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": "1863-07-01T10:00/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -2516,7 +2512,7 @@
     }
    ],
    "range_by_date": {
-    "1863-07-01T10:00/1863-07-01T16:00": {
+    "1863-07-01": {
      "present": {
       "low": 4,
       "high": 4,
@@ -2662,36 +2658,6 @@
      "scope": "battery",
      "pieces": [
       {
-       "printed": "one gun in the hands of the enemy",
-       "count": 1,
-       "type_id": null,
-       "type_candidates": [
-        "napoleon_12pdr_m1857",
-        "12pdr_howitzer"
-       ]
-      }
-     ],
-     "total": 1,
-     "tier": "documented",
-     "evidence_ids": [
-      "us-art-corps:0151"
-     ],
-     "cite": {
-      "id": "us-art-corps:0151",
-      "source_id": "OR27-1",
-      "part": 1,
-      "report_id": "OR27-1-R264",
-      "printed_page": 748,
-      "offset": 2616967
-     },
-     "alt": "A"
-    },
-    {
-     "as_of": "1863-07-01",
-     "state": "lost",
-     "scope": "battery",
-     "pieces": [
-      {
        "printed": "one light 12-pounder",
        "count": 1,
        "type_id": null,
@@ -2747,7 +2713,7 @@
      "alt": "C"
     },
     {
-     "as_of": "1863-07-01T10:00/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -2774,6 +2740,36 @@
       "printed_page": 747,
       "offset": 2613495
      }
+    },
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "lost",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "one gun in the hands of the enemy",
+       "count": 1,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0151"
+     ],
+     "cite": {
+      "id": "us-art-corps:0151",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 748,
+      "offset": 2616967
+     },
+     "alt": "A"
     }
    ],
    "range_by_date": {
@@ -2781,13 +2777,18 @@
      "lost": {
       "low": 1,
       "high": 2,
-      "lines": 3
-     }
-    },
-    "1863-07-01T10:00/1863-07-01T16:00": {
+      "lines": 2
+     },
      "present": {
       "low": 4,
       "high": 4,
+      "lines": 1
+     }
+    },
+    "1863-07-01/1863-07-03": {
+     "lost": {
+      "low": 1,
+      "high": 1,
       "lines": 1
      }
     }
@@ -2818,7 +2819,7 @@
    "status": "conflict",
    "guns": [
     {
-     "as_of": "1863-07-01T11:00/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -2879,11 +2880,18 @@
     }
    ],
    "range_by_date": {
+    "1863-07-01": {
+     "present": {
+      "low": 6,
+      "high": 6,
+      "lines": 1
+     }
+    },
     "1863-07-01T11:00/1863-07-01T16:00": {
      "present": {
       "low": 4,
-      "high": 6,
-      "lines": 2
+      "high": 4,
+      "lines": 1
      }
     }
    },
@@ -2973,7 +2981,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-02T17:00",
@@ -2990,7 +2998,7 @@
       }
      ],
      "total": 3,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0279"
      ],
@@ -3018,7 +3026,7 @@
       }
      ],
      "total": 6,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0158"
      ],
@@ -4969,7 +4977,7 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": "1863-07-02",
+     "as_of": "1863-07-01/1863-07-03",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -5024,7 +5032,7 @@
     }
    ],
    "range_by_date": {
-    "1863-07-02": {
+    "1863-07-01/1863-07-03": {
      "present": {
       "low": 4,
       "high": 4,
@@ -5449,7 +5457,7 @@
       }
      ],
      "total": 3,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-reserve-horse:0263"
      ],
@@ -6020,7 +6028,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-03",
@@ -6034,7 +6042,7 @@
       }
      ],
      "total": 1,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-1c:0104"
      ],
@@ -6081,7 +6089,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-03",
@@ -6095,7 +6103,7 @@
       }
      ],
      "total": 2,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-1c:0107"
      ],
@@ -6142,7 +6150,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-03",
@@ -6156,7 +6164,7 @@
       }
      ],
      "total": 3,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-1c:0103"
      ],
@@ -6328,7 +6336,7 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": "1863-07-02",
+     "as_of": "1863-07-01/1863-07-03",
      "state": "engaged",
      "scope": "battery",
      "pieces": [
@@ -6363,7 +6371,7 @@
     }
    ],
    "range_by_date": {
-    "1863-07-02": {
+    "1863-07-01/1863-07-03": {
      "engaged": {
       "low": 4,
       "high": 4,
@@ -6397,6 +6405,35 @@
    ],
    "status": "verified",
    "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "pieces": [
+      {
+       "printed": "two 3-inch rifles",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-1c:0096"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0096",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R435",
+      "printed_page": 375,
+      "offset": 1388999
+     }
+    },
     {
      "as_of": "1863-07-02/1863-07-03",
      "state": "engaged",
@@ -6450,50 +6487,21 @@
      "cite": {
       "id": "cs-art-1c:0098"
      }
-    },
-    {
-     "as_of": "1863-07-03",
-     "state": "engaged",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "two 3-inch rifles",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      }
-     ],
-     "total": 2,
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-1c:0096"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0096",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R435",
-      "printed_page": 375,
-      "offset": 1388999
-     }
     }
    ],
    "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 2,
+      "high": 2,
+      "lines": 1
+     }
+    },
     "1863-07-02/1863-07-03": {
      "engaged": {
       "low": 2,
       "high": 4,
       "lines": 2
-     }
-    },
-    "1863-07-03": {
-     "engaged": {
-      "low": 2,
-      "high": 2,
-      "lines": 1
      }
     }
    },
@@ -6830,7 +6838,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -6848,7 +6856,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0073"
      ],
@@ -6953,7 +6961,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0074"
      ],
@@ -7007,7 +7015,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7025,7 +7033,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0072"
      ],
@@ -7072,7 +7080,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-06-14",
@@ -7086,7 +7094,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0082"
      ],
@@ -7115,7 +7123,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0079"
      ],
@@ -7169,7 +7177,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7196,7 +7204,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0076"
      ],
@@ -7243,7 +7251,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7257,7 +7265,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0078"
      ],
@@ -7304,7 +7312,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7332,7 +7340,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0077"
      ],
@@ -7379,7 +7387,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7397,7 +7405,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0068"
      ],
@@ -7444,7 +7452,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7467,7 +7475,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0067"
      ],
@@ -7514,7 +7522,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7532,7 +7540,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0065"
      ],
@@ -7579,7 +7587,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7602,7 +7610,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0066"
      ],
@@ -7649,7 +7657,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7672,7 +7680,7 @@
       }
      ],
      "total": 8,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0080"
      ],
@@ -7719,7 +7727,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7737,7 +7745,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0069"
      ],
@@ -7784,7 +7792,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7798,7 +7806,7 @@
       }
      ],
      "total": 4,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0071"
      ],
@@ -7845,7 +7853,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7863,7 +7871,7 @@
       }
      ],
      "total": 2,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0070"
      ],
@@ -7877,7 +7885,7 @@
      }
     },
     {
-     "as_of": "1863-07-03",
+     "as_of": "1863-07-01/1863-07-03",
      "state": "engaged",
      "scope": "section",
      "pieces": [
@@ -7888,7 +7896,7 @@
       }
      ],
      "total": 2,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0083"
      ],
@@ -7913,7 +7921,7 @@
       }
      ],
      "total": 2,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0084"
      ],
@@ -7932,14 +7940,7 @@
      "engaged": {
       "low": 2,
       "high": 2,
-      "lines": 1
-     }
-    },
-    "1863-07-03": {
-     "engaged": {
-      "low": 2,
-      "high": 2,
-      "lines": 1
+      "lines": 2
      }
     },
     "1863-07-04": {
@@ -8146,7 +8147,7 @@
       }
      ],
      "total": 3,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0069"
      ],
@@ -8200,7 +8201,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-04",
@@ -8223,7 +8224,7 @@
       }
      ],
      "total": 2,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0070"
      ],
@@ -8358,7 +8359,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01",
@@ -8372,7 +8373,7 @@
       }
      ],
      "total": null,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0072"
      ],
@@ -8475,10 +8476,10 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
-     "as_of": "1863-07-01",
+     "as_of": "1863-07-01/1863-07-03",
      "state": "disabled",
      "scope": "section",
      "pieces": [
@@ -8493,7 +8494,7 @@
       }
      ],
      "total": 1,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0074"
      ],
@@ -8508,7 +8509,7 @@
     }
    ],
    "range_by_date": {
-    "1863-07-01": {
+    "1863-07-01/1863-07-03": {
      "disabled": {
       "low": 1,
       "high": 1,
@@ -8674,7 +8675,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01",
@@ -8688,7 +8689,7 @@
       }
      ],
      "total": 1,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0076"
      ],
@@ -8735,7 +8736,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": null,
@@ -8749,7 +8750,7 @@
       }
      ],
      "total": 2,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0077"
      ],
@@ -9303,7 +9304,7 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": "1863-07-01T10:00/1863-07-01T16:00",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "brigade",
      "pieces": [
@@ -9342,7 +9343,7 @@
       }
      ],
      "total": 52,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0281"
      ],
@@ -9357,7 +9358,7 @@
     }
    ],
    "range_by_date": {
-    "1863-07-01T10:00/1863-07-01T16:00": {
+    "1863-07-01": {
      "present": {
       "low": 26,
       "high": 26,
@@ -9440,7 +9441,7 @@
    "parent": "us-cav",
    "group": "us-art-reserve-horse",
    "kit_ids": [],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -9458,7 +9459,7 @@
       }
      ],
      "total": 44,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-reserve-horse:0186"
      ],
@@ -9796,7 +9797,7 @@
    "parent": "cs-1c-pickett",
    "group": "cs-art-1c",
    "kit_ids": [],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": null,
@@ -9829,7 +9830,7 @@
       }
      ],
      "total": 18,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-1c:0089"
      ],
@@ -9861,7 +9862,7 @@
    "parent": "cs-1c-hood",
    "group": "cs-art-1c",
    "kit_ids": [],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": null,
@@ -9890,7 +9891,7 @@
       }
      ],
      "total": 18,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-1c:0088"
      ],
@@ -10401,7 +10402,7 @@
       }
      ],
      "total": 16,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0085"
      ],
@@ -10692,7 +10693,7 @@
    "parent": "cs-2c-res-art",
    "group": "cs-art-2c",
    "kit_ids": [],
-   "status": "verified",
+   "status": "inferred",
    "guns": [
     {
      "as_of": null,
@@ -10725,7 +10726,7 @@
       }
      ],
      "total": 20,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0088"
      ],
@@ -11080,7 +11081,7 @@
       }
      ],
      "total": 9,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0063"
      ],
@@ -11113,7 +11114,7 @@
       }
      ],
      "total": 6,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0064"
      ],
@@ -11467,7 +11468,7 @@
       }
      ],
      "total": 19,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0066"
      ],

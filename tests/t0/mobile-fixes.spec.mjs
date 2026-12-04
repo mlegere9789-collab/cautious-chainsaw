@@ -270,7 +270,9 @@ suite.test('T0-MFIX-02', 'D-02: Search-to-unit on the phone shell: popup + fly-t
     // the swipe must start and end on the map itself: BASE1863's "About the base map" control (gtb63-ctl) wraps to three rows on a 320 px phone and covers y 105..242 of a 97..428 map, so the old fixed point (0.8w, 0.4h)
     // landed on its "Sources and licences" link there and panned nothing.  Scan a few rows for a point where the map canvas (not a control) is the hit target at both ends.
     const sw = await page.evaluate(([w, h]) => { const onMap = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && !!e.closest('.mapboxgl-canvas-container'); };
-      for (const fy of [0.4, 0.5, 0.6, 0.3, 0.7]) { if (onMap(w * 0.8, h * fy) && onMap(w * 0.2, h * fy)) return { y: h * fy, fy }; } return { y: h * 0.4, fy: null }; }, [vp.width, vp.height]);
+      const m = document.querySelector('.gtbg-m-map').getBoundingClientRect(), ys = []; for (let y = Math.ceil(m.top) + 8; y <= m.bottom - 8; y += 4) ys.push(y);
+      ys.sort((p, q) => Math.abs(p - h * 0.4) - Math.abs(q - h * 0.4));            // nearest to the old row first: the unchanged trees keep their old swipe
+      for (const y of ys) { if ([0.2, 0.35, 0.5, 0.65, 0.8].every((fx) => onMap(w * fx, y))) return { y, fy: Math.round((y / h) * 100) / 100 }; } return { y: h * 0.4, fy: null }; }, [vp.width, vp.height]);
     seen[tag].swipeRow = sw.fy;
     await touchSwipe(page, [vp.width * 0.8, sw.y], [vp.width * 0.2, sw.y], { steps: 10 }); await sleep(900);
     const v2 = await mapView(page);

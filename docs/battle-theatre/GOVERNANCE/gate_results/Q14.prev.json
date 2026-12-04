@@ -3,12 +3,12 @@
  "counts": {
   "BLOCKED-INPUT": 40,
   "COVERED": 5,
-  "FAIL": 58,
+  "FAIL": 57,
   "N/A": 0,
   "NOT-RUN": 1,
   "PASS": 116
  },
- "finished_utc": "2026-12-04T02:27:35Z",
+ "finished_utc": "2026-12-04T02:28:06Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "41 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -21,7 +21,7 @@
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
   "docs/battle-theatre/app/data/battery-guns.json": "858a2606ad4dd641397e0bbd2e52844ebe32578a57c3310384c236e784b18f13",
   "docs/battle-theatre/app/data/fx3d/weapons.json": "eeb839f2d8b41e502df4ddd41b67be9121b64eb2c69681a996be79455125caa7",
-  "docs/battle-theatre/app/src/anim3d/ballistics.mjs": "f9fc191204a0fc7b3d8fc9423ef2f9637f2ab41873824abb3de6fea39ab42a1d",
+  "docs/battle-theatre/app/src/anim3d/ballistics.mjs": "084de8e183873d5777db3d69220710b995ec7bea18a7e581732a565ff507fb75",
   "docs/battle-theatre/app/src/anim3d/fire-plan.mjs": "1d377820e937b0aaa06f797436df5d237d67e901170f48761ff95d7e64adc7b7",
   "docs/battle-theatre/app/src/crowd/anim.mjs": "8d930a3266b9a6476895c8c783c26c656831917e8db9684277545789e6c2d264",
   "docs/battle-theatre/app/src/history/real.mjs": "5e5e1e2cfa9228b0bc58c70a4ab7290f97f5ea975831454ba4c6b0b8325611b1",
@@ -69,10 +69,10 @@
    "sha256": "eeb839f2d8b41e502df4ddd41b67be9121b64eb2c69681a996be79455125caa7"
   },
   {
-   "bytes": 3586,
+   "bytes": 3637,
    "path": "docs/battle-theatre/app/src/anim3d/ballistics.mjs",
    "role": "code",
-   "sha256": "f9fc191204a0fc7b3d8fc9423ef2f9637f2ab41873824abb3de6fea39ab42a1d"
+   "sha256": "084de8e183873d5777db3d69220710b995ec7bea18a7e581732a565ff507fb75"
   },
   {
    "bytes": 12527,
@@ -4139,52 +4139,6 @@
   {
    "check": "Q14.2",
    "evidence": {
-    "documented_readings": [],
-    "product_row": {
-     "elev_deg": 5,
-     "piece": "24pdr_howitzer",
-     "range_yd": 1322,
-     "round": "shell",
-     "src": [
-      "ORD-RNG-GB-24HOW"
-     ]
-    }
-   },
-   "id": "Q14/Q14.2/24pdr_howitzer/shell@5",
-   "pass": false,
-   "reason": "the product prints 1322 yd at 5 deg for 24pdr_howitzer (shell); no cited manual item (ORD-RNG-GB-24HOW) prints that value at that elevation",
-   "renderer_class": "mixed",
-   "result": "FAIL",
-   "scenario": "default",
-   "sub_requirements": [
-    "R03.0000",
-    "R04.0000",
-    "R13.G-01",
-    "R13.G-02",
-    "R13.G-03",
-    "R13.G-04",
-    "R13.G-05",
-    "R13.G-06",
-    "R13.G-07",
-    "R13.G-08",
-    "R13.G-09",
-    "R13.G-10",
-    "R13.G-11",
-    "R13.G-12",
-    "R13.G-13",
-    "R13.G-14",
-    "R13.G-15",
-    "R13.G-16",
-    "R13.G-17",
-    "R13.G-18"
-   ],
-   "subjects": [
-    "24pdr_howitzer"
-   ]
-  },
-  {
-   "check": "Q14.2",
-   "evidence": {
     "conditions": [
      {
       "detail": "0 point(s) differ: []",
@@ -4192,7 +4146,7 @@
       "ok": true
      },
      {
-      "detail": "{\"piece\": \"24pdr_howitzer\", \"round\": \"shell\", \"top_yd\": 1322, \"probe_yd\": 1348.44, \"elevation_beyond\": \"NaN\", \"impact_beyond\": null}",
+      "detail": "{\"piece\": \"24pdr_howitzer\", \"round\": \"shell\", \"top_yd\": 976, \"probe_yd\": 995.52, \"elevation_beyond\": \"NaN\", \"impact_beyond\": null}",
       "name": "beyond the last documented range nothing is invented (no elevation, no impact)",
       "ok": true
      },
@@ -4204,7 +4158,7 @@
    },
    "id": "Q14/Q14.2/24pdr_howitzer/shell@inverse",
    "pass": true,
-   "reason": "the elevation returns the documented elevation at all 4 points, nothing is invented beyond 1322 yd",
+   "reason": "the elevation returns the documented elevation at all 3 points, nothing is invented beyond 976 yd",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -16195,7 +16149,7 @@
   "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T022732Z-Q14",
+ "run_id": "20261204T022803Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16212,7 +16166,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T02:27:32Z",
+ "started_utc": "2026-12-04T02:28:03Z",
  "thresholds": [
   {
    "decision": "PLAN",
@@ -16239,7 +16193,7 @@
    "Q14.2": {
     "BLOCKED-INPUT": 1,
     "COVERED": 4,
-    "FAIL": 1,
+    "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 0,
     "PASS": 22
@@ -16286,10 +16240,10 @@
    }
   },
   "covered": 5,
-  "fail": 58,
-  "items": 220,
+  "fail": 57,
+  "items": 219,
   "n_a": 0,
-  "not_passing": 104,
+  "not_passing": 103,
   "not_run": 1,
   "pass": 116
  },

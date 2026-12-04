@@ -49,14 +49,14 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "c8395c6f10ed3e9f75c2e6d7ac798c6b851ab20221d6fcb1d8f086c57275c4c5",
+   "table_sha256": "b72b03338ca808d0ef1a1aec7f3546931578dbc6497481af54fd1f2e1e00841b",
    "counts": {
-    "commanders": 706,
-    "strength_adopted": 145,
+    "commanders": 660,
+    "strength_adopted": 120,
     "strength_conflict": 33,
-    "strength_bound_only": 4,
-    "strength_no_eligible_figure": 18,
-    "strength_no_documented_range": 5
+    "strength_bound_only": 1,
+    "strength_no_eligible_figure": 13,
+    "strength_no_documented_range": 38
    },
    "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here (tools/bt/oob_adopt.py)",
    "sources": {
@@ -85,19 +85,9 @@
      "cite": "Pennsylvania at Gettysburg (1914) vol. 2",
      "weak": false
     },
-    "PA-GB-1904": {
-     "label": "Pennsylvania at Gettysburg (1904) vol. 1",
-     "cite": "Pennsylvania at Gettysburg (1904) vol. 1",
-     "weak": false
-    },
     "ME-GB-1898": {
      "label": "Maine at Gettysburg (1898)",
      "cite": "Maine at Gettysburg (1898)",
-     "weak": false
-    },
-    "NY-GB-1900": {
-     "label": "New York at Gettysburg (1900) vol. 1",
-     "cite": "New York at Gettysburg (1900) vol. 1",
      "weak": false
     },
     "NJ-TOOMBS-1888": {
@@ -105,9 +95,9 @@
      "cite": "New Jersey troops in the Gettysburg campaign from June 5 to July 31, 1863 (1888)",
      "weak": false
     },
-    "PA-GB-1914a": {
-     "label": "Pennsylvania at Gettysburg (1914) vol. 1",
-     "cite": "Pennsylvania at Gettysburg (1914) vol. 1",
+    "NY-GB-1900": {
+     "label": "New York at Gettysburg (1900) vol. 1",
+     "cite": "New York at Gettysburg (1900) vol. 1",
      "weak": false
     },
     "MI-GB-1889": {
@@ -125,9 +115,9 @@
      "cite": "New York at Gettysburg (1902) vol. 3",
      "weak": false
     },
-    "OH-DED-1887": {
-     "label": "Dedication of the Ohio memorials on the battlefield at Gettysburg, Pa., Wednesday, Sept. 14, '87 : under the auspices of the Gettysburg Memorial Commission of Ohio (1887)",
-     "cite": "Dedication of the Ohio memorials on the battlefield at Gettysburg, Pa., Wednesday, Sept. 14, '87 : under the auspices of the Gettysburg Memorial Commission of Ohio (1887)",
+    "PA-GB-1914a": {
+     "label": "Pennsylvania at Gettysburg (1914) vol. 1",
+     "cite": "Pennsylvania at Gettysburg (1914) vol. 1",
      "weak": false
     },
     "OR27-2": {
@@ -439,7 +429,7 @@
      "order": 2,
      "name": "William W. Robinson",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0011"
      ],
@@ -484,7 +474,7 @@
     "min": 288,
     "max": 288,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01; 1 line (OR27-1-R029); range 288 to 288 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R029); range 288 to 288 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -506,13 +496,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         288,
         288
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -520,7 +510,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-01"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -575,26 +565,19 @@
     "min": 496,
     "max": 496,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 2 lines (BL3-S016, OR27-1-R033); range 496 to 496 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01 to 1863-07-01/1863-07-03; 2 lines (BL3-S016, OR27-1-R033); range 496 to 496 on 1863-07-01 (the same figure on every date; the other dates are in the alternatives). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
-     "OR27-1",
-     "BL-3"
+     "OR27-1"
     ],
     "cites": [
      {
       "report_id": "OR27-1-R033",
       "printed_page": 269,
       "evidence_id": "us-1c:0152"
-     },
-     {
-      "report_id": "BL3-S016",
-      "printed_page": 141,
-      "evidence_id": "us-1c:0266"
      }
     ],
     "evidence_ids": [
-     "us-1c:0152",
-     "us-1c:0266"
+     "us-1c:0152"
     ],
     "alternatives": [
      {
@@ -602,15 +585,22 @@
       "low": 496,
       "high": 496,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
        "1863-07-01": [
+        496,
+        496
+       ],
+       "1863-07-01/1863-07-03": [
         496,
         496
        ]
       },
       "by_as_of_status": {
        "1863-07-01": {
+        "eligible": true
+       },
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -685,7 +675,7 @@
     "min": 302,
     "max": 302,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01; 1 line (OR27-1-R029); range 302 to 302 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R029); range 302 to 302 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -707,13 +697,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         302,
         302
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -721,7 +711,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-01"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -798,13 +788,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         340,
         340
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -816,7 +806,7 @@
       "tier": "documented",
       "spans_dates": true,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         420,
         420
        ],
@@ -826,7 +816,7 @@
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        },
        "1863-07-04": {
@@ -1076,15 +1066,22 @@
       "low": 370,
       "high": 375,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
        "1863-07-01": [
+        375,
+        375
+       ],
+       "1863-07-01/1863-07-03": [
         370,
         375
        ]
       },
       "by_as_of_status": {
        "1863-07-01": {
+        "eligible": true
+       },
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -1096,13 +1093,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         348,
         348
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -1145,55 +1142,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 356,
-    "max": 356,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01 to 1863-07-01/1863-07-03; 2 lines (NY2-S018); range 356 to 356 on 1863-07-01 (the same figure on every date; the other dates are in the alternatives). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "NY2-S018",
-      "printed_page": "688-691",
-      "evidence_id": "us-1c:0267"
-     }
-    ],
-    "evidence_ids": [
-     "us-1c:0267"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 356,
       "high": 356,
-      "tier": "documented",
-      "spans_dates": true,
+      "tier": "inferred",
+      "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
-        356,
-        356
-       ],
        "1863-07-01/1863-07-03": [
         356,
         356
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       },
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-01"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -1290,13 +1256,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         0,
         250
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "upper",
         "hedge_word": "less than"
@@ -1403,13 +1369,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         380,
         380
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -1491,35 +1457,19 @@
      },
      {
       "key": "present_for_duty|officers_and_men",
-      "low": 122,
-      "high": 310,
+      "low": 252,
+      "high": 252,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
-       "1863-04-28": [
-        310,
-        310
-       ],
        "1863-07-01": [
         252,
         252
-       ],
-       "1863-07-05/1863-07-06": [
-        122,
-        122
        ]
       },
       "by_as_of_status": {
-       "1863-04-28": {
-        "eligible": false,
-        "why_not": "a return dated 1863-04-28, more than 7 days before the battle"
-       },
        "1863-07-01": {
         "eligible": true
-       },
-       "1863-07-05/1863-07-06": {
-        "eligible": false,
-        "why_not": "dated after the battle"
        }
       }
      }
@@ -1685,7 +1635,7 @@
      "order": 5,
      "name": "Peter Lyle",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0712"
      ],
@@ -1728,7 +1678,7 @@
      "order": 1,
      "name": "Charles W. Tilden",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0064"
      ],
@@ -1758,15 +1708,22 @@
       "low": 248,
       "high": 275,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
        "1863-07-01": [
-        248,
+        275,
         275
+       ],
+       "1863-07-01/1863-07-03": [
+        248,
+        248
        ]
       },
       "by_as_of_status": {
        "1863-07-01": {
+        "eligible": true
+       },
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -2045,55 +2002,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "estimate_in_report|officers_and_men",
-    "min": 330,
-    "max": 330,
-    "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01; 1 line (NY2-S021); range 330 to 330 on 1863-07-01. Stated with a hedge: \"about 330 officers and men were in line\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "NY2-S021",
-      "printed_page": "749-752",
-      "evidence_id": "us-1c:0402"
-     }
-    ],
-    "evidence_ids": [
-     "us-1c:0402"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "estimate_in_report|officers_and_men",
       "low": 330,
       "high": 330,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         330,
         330
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": false,
-    "as_of": "1863-07-01",
-    "hedge": {
-     "kind": "approximate",
-     "word": "about",
-     "text": "about 330 officers and men were in line"
-    }
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -2183,20 +2109,20 @@
       "tier": "documented",
       "spans_dates": true,
       "by_as_of": {
+       "1863-07-01/1863-07-03": [
+        83,
+        83
+       ],
        "1863-07-02": [
         90,
         90
-       ],
-       "1863-07-03": [
-        83,
-        83
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        },
-       "1863-07-03": {
+       "1863-07-02": {
         "eligible": true
        }
       }
@@ -2299,7 +2225,7 @@
     "min": 200,
     "max": 200,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01; 2 lines (FOX-S038); range 200 to 200 on 1863-07-01. Stated with a hedge: \"about two hundred men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01/1863-07-03; 2 lines (FOX-S038); range 200 to 200 on 1863-07-01/1863-07-03. Stated with a hedge: \"about two hundred men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "FOX-1889"
     ],
@@ -2325,13 +2251,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         200,
         200
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -2341,7 +2267,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": false,
-    "as_of": "1863-07-01",
+    "as_of": "1863-07-01/1863-07-03",
     "hedge": {
      "kind": "approximate",
      "word": "about",
@@ -2382,68 +2308,37 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 148,
-    "max": 148,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 1 line (NY2-S017); range 148 to 148 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "NY2-S017",
-      "printed_page": "678-682",
-      "evidence_id": "us-1c:0268"
-     }
-    ],
-    "evidence_ids": [
-     "us-1c:0268"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 148,
       "high": 148,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         148,
         148
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "estimate_in_report|not_stated",
       "low": 75,
       "high": 75,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         75,
         75
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-01"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -2493,31 +2388,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "present_for_duty|not_stated",
       "low": 150,
       "high": 150,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-21": [
         150,
         150
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-21": {
-        "eligible": false,
-        "why_not": "dated after the battle"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (present_for_duty|not_stated on 1863-07-21: dated after the battle): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -2678,60 +2566,45 @@
    ],
    "strength_verified": {
     "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 296,
-    "max": 296,
+    "basis_key": "estimate_in_report|not_stated",
+    "min": 100,
+    "max": 100,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01; 1 line (PA1-S032); range 296 to 296 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [
-     "PA-GB-1904"
-    ],
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01 to 1863-07-01T16:00/1863-07-01T23:59; 2 lines; range 100 to 100 on 1863-07-01T16:00/1863-07-01T23:59. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "sources": [],
     "cites": [
      {
-      "report_id": "PA1-S032",
-      "printed_page": 482,
-      "evidence_id": "us-1c:0360"
+      "evidence_id": "us-1c:0502"
      }
     ],
     "evidence_ids": [
-     "us-1c:0360"
+     "us-1c:0502"
     ],
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 296,
       "high": 296,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         296,
         296
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "present_for_duty|officers_and_men",
       "low": 296,
       "high": 296,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         296,
         296
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      },
      {
@@ -2764,7 +2637,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-01"
+    "as_of": "1863-07-01T16:00/1863-07-01T23:59"
    }
   },
   {
@@ -2824,36 +2697,26 @@
       "key": "taken_into_action|officers_and_men",
       "low": 208,
       "high": 208,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         208,
         208
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|not_stated",
       "low": 191,
       "high": 191,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         191,
         191
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      },
      {
@@ -3049,18 +2912,13 @@
       "key": "taken_into_action|officers_and_men",
       "low": 287,
       "high": 287,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         287,
         287
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      },
      {
@@ -3145,34 +3003,29 @@
       "key": "taken_into_action|officers_and_men",
       "low": 263,
       "high": 263,
+      "tier": "inferred",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-07-01/1863-07-03": [
+        263,
+        263
+       ]
+      }
+     },
+     {
+      "key": "taken_into_action|not_stated",
+      "low": 263,
+      "high": 263,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         263,
         263
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
-      }
-     },
-     {
-      "key": "taken_into_action|not_stated",
-      "low": 256,
-      "high": 263,
-      "tier": "documented",
-      "spans_dates": false,
-      "by_as_of": {
-       "1863-07-01": [
-        256,
-        263
-       ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -3200,19 +3053,13 @@
       "key": "present_for_duty|enlisted_only",
       "low": 258,
       "high": 258,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         258,
         258
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      }
     ],
@@ -3317,59 +3164,39 @@
       "key": "estimate_in_report|officers_and_men",
       "low": 336,
       "high": 336,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         336,
         336
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      },
      {
       "key": "estimate_in_report|not_stated",
       "low": 0,
       "high": 100,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         0,
         100
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true,
-        "hedge": "upper",
-        "hedge_word": "less than"
-       }
       }
      },
      {
       "key": "muster_or_roll|officers_and_men",
       "low": 78,
       "high": 78,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         78,
         78
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": false,
-        "why_not": "not the fighting strength (muster_or_roll)"
-       }
       }
      }
     ],
@@ -3400,7 +3227,7 @@
      "order": 1,
      "name": "George F. McFarland",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0453"
      ],
@@ -3415,7 +3242,7 @@
      "order": 2,
      "name": "Walter L. Owens",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0107"
      ],
@@ -3441,18 +3268,13 @@
       "key": "taken_into_action|officers_and_men",
       "low": 467,
       "high": 487,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         467,
         487
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -3504,7 +3326,7 @@
      "order": 2,
      "name": "Langhorne Wister",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0029"
      ],
@@ -3520,7 +3342,7 @@
      "order": 3,
      "name": "Edmund L. Dana",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0030"
      ],
@@ -3614,18 +3436,13 @@
       "key": "taken_into_action|rank_and_file",
       "low": 465,
       "high": 465,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         465,
         465
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -3659,7 +3476,7 @@
      "order": 1,
      "name": "Walton Dwight",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0113"
      ],
@@ -3674,7 +3491,7 @@
      "order": 2,
      "name": "James Glenn",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0114"
      ],
@@ -3698,48 +3515,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 450,
-    "max": 450,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01; 1 line (OR27-1-R063); range 450 to 450 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OR27-1"
-    ],
-    "cites": [
-     {
-      "report_id": "OR27-1-R063",
-      "printed_page": 337,
-      "evidence_id": "us-1c:0167"
-     }
-    ],
-    "evidence_ids": [
-     "us-1c:0167"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 450,
       "high": 450,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         450,
         450
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -3810,13 +3603,17 @@
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
-      "low": 397,
+      "low": 400,
       "high": 417,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
        "1863-07-01": [
-        397,
+        400,
+        400
+       ],
+       "1863-07-01/1863-07-03": [
+        417,
         417
        ]
       },
@@ -3825,6 +3622,9 @@
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "nearly"
+       },
+       "1863-07-01/1863-07-03": {
+        "eligible": true
        }
       }
      },
@@ -3849,26 +3649,19 @@
      {
       "key": "present_for_duty|officers_and_men",
       "low": 384,
-      "high": 397,
+      "high": 384,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         384,
         384
-       ],
-       "1863-07-01": [
-        397,
-        397
        ]
       },
       "by_as_of_status": {
        "1863-06-30": {
         "eligible": false,
         "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       },
-       "1863-07-01": {
-        "eligible": true
        }
       }
      },
@@ -3876,18 +3669,13 @@
       "key": "present_for_duty|not_stated",
       "low": 109,
       "high": 109,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         109,
         109
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -4016,31 +3804,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "present_for_duty|not_stated",
       "low": 831,
       "high": 831,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-02-15": [
         831,
         831
        ]
-      },
-      "by_as_of_status": {
-       "1863-02-15": {
-        "eligible": false,
-        "why_not": "a return dated 1863-02-15, more than 7 days before the battle"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (present_for_duty|not_stated on 1863-02-15: a return dated 1863-02-15, more than 7 days before the battle): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -4076,31 +3857,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "present_for_duty|not_stated",
       "low": 777,
       "high": 777,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-02-15": [
         777,
         777
        ]
-      },
-      "by_as_of_status": {
-       "1863-02-15": {
-        "eligible": false,
-        "why_not": "a return dated 1863-02-15, more than 7 days before the battle"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (present_for_duty|not_stated on 1863-02-15: a return dated 1863-02-15, more than 7 days before the battle): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -4134,31 +3908,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "present_for_duty|not_stated",
       "low": 684,
       "high": 684,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-02-15": [
         684,
         684
        ]
-      },
-      "by_as_of_status": {
-       "1863-02-15": {
-        "eligible": false,
-        "why_not": "a return dated 1863-02-15, more than 7 days before the battle"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (present_for_duty|not_stated on 1863-02-15: a return dated 1863-02-15, more than 7 days before the battle): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -4414,7 +4181,7 @@
      "order": 1,
      "name": "Gilbert H. Reynolds",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0252"
      ],
@@ -4608,7 +4375,7 @@
      "order": 1,
      "name": "Winfield S. Hancock",
      "rank": "Maj. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0064"
      ],
@@ -4760,7 +4527,7 @@
      "order": 2,
      "name": "John R. Brooke",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0072"
      ],
@@ -4889,14 +4656,21 @@
       "low": 177,
       "high": 179,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         177,
+        177
+       ],
+       "1863-07-02": [
+        179,
         179
        ]
       },
       "by_as_of_status": {
+       "1863-07-01/1863-07-03": {
+        "eligible": true
+       },
        "1863-07-02": {
         "eligible": true
        }
@@ -4909,13 +4683,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         200,
         200
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -4963,16 +4737,23 @@
      {
       "key": "taken_into_action|not_stated",
       "low": 90,
-      "high": 97,
+      "high": 93,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
+       "1863-07-01/1863-07-03": [
+        93,
+        93
+       ],
        "1863-07-02": [
         90,
-        97
+        90
        ]
       },
       "by_as_of_status": {
+       "1863-07-01/1863-07-03": {
+        "eligible": true
+       },
        "1863-07-02": {
         "eligible": true
        }
@@ -4982,20 +4763,13 @@
       "key": "estimate_in_report|not_stated",
       "low": 90,
       "high": 90,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         90,
         90
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
@@ -5051,7 +4825,7 @@
     "min": 150,
     "max": 150,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-02; 1 line (NY2-S002); range 150 to 150 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01/1863-07-03; 1 line (NY2-S002); range 150 to 150 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "NY-GB-1900-v2"
     ],
@@ -5073,13 +4847,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         150,
         150
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -5087,7 +4861,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -5123,7 +4897,7 @@
      "order": 2,
      "name": "H. Boyd McKeen",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0386"
      ],
@@ -5140,7 +4914,7 @@
      "order": 3,
      "name": "Robert McFarlane",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0387"
      ],
@@ -5160,17 +4934,17 @@
      {
       "key": "taken_into_action|not_stated",
       "low": 210,
-      "high": 400,
+      "high": 210,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         210,
-        400
+        210
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -5179,19 +4953,13 @@
       "key": "present_for_duty|not_stated",
       "low": 310,
       "high": 310,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-31": [
         310,
         310
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-31": {
-        "eligible": false,
-        "why_not": "dated after the battle"
-       }
       }
      },
      {
@@ -5201,13 +4969,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         300,
         400
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -5216,21 +4984,13 @@
       "key": "muster_or_roll|not_stated",
       "low": 750,
       "high": 750,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-31": [
         750,
         750
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-31": {
-        "eligible": false,
-        "why_not": "dated after the battle",
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
@@ -5295,26 +5055,13 @@
    "id": "us-2c-1d-kelly-28ma",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Richard Byrnes",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-1d:0413"
-     ],
-     "role": "colonel commanding the regiment",
-     "from": "1862-10-18"
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|not_stated",
     "min": 224,
     "max": 224,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 2 lines (OR27-1-R083); range 224 to 224 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line (OR27-1-R083); range 224 to 224 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -5323,15 +5070,10 @@
       "report_id": "OR27-1-R083",
       "printed_page": 387,
       "evidence_id": "us-2c-1d:0160"
-     },
-     {
-      "printed_page": 289,
-      "evidence_id": "us-2c-1d:0411"
      }
     ],
     "evidence_ids": [
-     "us-2c-1d:0160",
-     "us-2c-1d:0411"
+     "us-2c-1d:0160"
     ],
     "alternatives": [
      {
@@ -5412,18 +5154,13 @@
       "key": "taken_into_action|not_stated",
       "low": 80,
       "high": 80,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         80,
         80
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
@@ -5475,7 +5212,7 @@
      "order": 1,
      "name": "Richard Moroney",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0083"
      ],
@@ -5498,48 +5235,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 75,
-    "max": 75,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R085); range 75 to 75 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OR27-1"
-    ],
-    "cites": [
-     {
-      "report_id": "OR27-1-R085",
-      "printed_page": 389,
-      "evidence_id": "us-2c-1d:0163"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-1d:0163"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 75,
       "high": 75,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         75,
         75
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -5637,18 +5350,13 @@
       "key": "taken_into_action|officers_and_men",
       "low": 142,
       "high": 142,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         142,
         142
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
@@ -5714,7 +5422,7 @@
      "order": 2,
      "name": "John Fraser",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0076"
      ],
@@ -5729,7 +5437,7 @@
      "order": 3,
      "name": "Alford B. Chapman",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0077"
      ],
@@ -5785,54 +5493,24 @@
     }
    ],
    "strength_verified": {
-    "status": "bound_only",
-    "flag": "bound_only",
-    "tier": "documented",
-    "default": null,
-    "bound": {
-     "kind": "upper",
-     "value": 100,
-     "hedge": "less than 100 men",
-     "basis_key": "estimate_in_report|not_stated",
-     "as_of": "1863-07-02"
-    },
-    "basis": "documented bound, not a count: the report says \"less than 100 men\" (estimate_in_report|not_stated on 1863-07-02). The figure drawn stays the procedural share, clamped to the bound (at most 100).",
-    "sources": [
-     "NY-GB-1900"
-    ],
-    "cites": [
-     {
-      "report_id": "NY1-S081",
-      "printed_page": 394,
-      "evidence_id": "us-2c-1d:0167"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-1d:0167"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "estimate_in_report|not_stated",
       "low": 0,
       "high": 100,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         0,
         100
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true,
-        "hedge": "upper",
-        "hedge_word": "less than"
-       }
       }
      }
     ],
-    "note": "only bounds are eligible for this unit: no figure is adopted; the share is clamped to the upper bound 100 and the unit is flagged"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -5868,31 +5546,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "estimate_in_report|not_stated",
       "low": 250,
       "high": 250,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-04-01/1863-04-30": [
         250,
         250
        ]
-      },
-      "by_as_of_status": {
-       "1863-04-01/1863-04-30": {
-        "eligible": false,
-        "why_not": "an engagement figure dated before the battle (1863-04-01/1863-04-30): another engagement"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (estimate_in_report|not_stated on 1863-04-01/1863-04-30: an engagement figure dated before the battle (1863-04-01/1863-04-30): another engagement): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -5994,7 +5665,7 @@
      "order": 1,
      "name": "Richard P. Roberts",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0348"
      ],
@@ -6009,7 +5680,7 @@
      "order": 2,
      "name": "John Fraser",
      "rank": "Lieutenant Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0349"
      ],
@@ -6028,18 +5699,13 @@
       "key": "taken_into_action|officers_and_men",
       "low": 515,
       "high": 515,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02T18:00": [
+       "1863-07-01/1863-07-03": [
         515,
         515
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02T18:00": {
-        "eligible": true
-       }
       }
      },
      {
@@ -6049,13 +5715,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         589,
         589
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -6064,39 +5730,26 @@
       "key": "effective_total|not_stated",
       "low": 200,
       "high": 200,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-03": [
         200,
         200
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-03": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      },
      {
       "key": "aggregate_present|officers_and_men",
       "low": 588,
       "high": 588,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         588,
         588
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": false,
-        "why_not": "not the fighting strength (aggregate_present)"
-       }
       }
      }
     ],
@@ -6186,7 +5839,7 @@
      "order": 2,
      "name": "James H. Coburn",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0051"
      ],
@@ -6369,8 +6022,12 @@
       "tier": "documented",
       "spans_dates": true,
       "by_as_of": {
+       "1863-07-01/1863-07-03": [
+        205,
+        205
+       ],
        "1863-07-02": [
-        187,
+        204,
         222
        ],
        "1863-07-03": [
@@ -6379,6 +6036,9 @@
        ]
       },
       "by_as_of_status": {
+       "1863-07-01/1863-07-03": {
+        "eligible": true
+       },
        "1863-07-02": {
         "eligible": true
        },
@@ -6430,7 +6090,7 @@
     "min": 135,
     "max": 135,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R095); range 135 to 135 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R095); range 135 to 135 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
      "OR27-1"
     ],
@@ -6452,13 +6112,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         135,
         135
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -6467,24 +6127,19 @@
       "key": "taken_into_action|not_stated",
       "low": 135,
       "high": 135,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         135,
         135
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -6559,34 +6214,29 @@
       "key": "taken_into_action|officers_and_men",
       "low": 228,
       "high": 228,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         228,
         228
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|not_stated",
-      "low": 200,
+      "low": 202,
       "high": 202,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
-        200,
+       "1863-07-01/1863-07-03": [
+        202,
         202
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -6682,44 +6332,7 @@
     "us-2c-2d-harrow-1mn",
     "us-2c-2d-harrow-82ny"
    ],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "William Harrow",
-     "rank": "Brig. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0019"
-     ],
-     "role": "commanding the brigade"
-    },
-    {
-     "order": 2,
-     "name": "Francis E. Heath",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0020"
-     ],
-     "role": "colonel of the 19th Maine; named second in the brigade heading"
-    },
-    {
-     "order": 3,
-     "name": "George H. Ward",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0189"
-     ],
-     "role": "15th Massachusetts colonel; commanded the brigade until about 4 p.m., 2 July",
-     "change": {
-      "event": "relieved",
-      "date": "1863-07-02",
-      "detail": "had commanded the brigade; relieved when the brigade was ordered forward, and took the 15th Massachusetts"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -6797,20 +6410,13 @@
       "key": "estimate_in_report|not_stated",
       "low": 400,
       "high": 400,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-03": [
         400,
         400
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-03": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      },
      {
@@ -7023,13 +6629,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         262,
         262
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -7041,13 +6647,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         262,
         262
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": false,
         "why_not": "men kind aggregate is not a total strength"
        }
@@ -7095,7 +6701,7 @@
       "tier": "documented",
       "spans_dates": true,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         330,
         330
        ],
@@ -7105,7 +6711,7 @@
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "upper",
         "hedge_word": "less than"
@@ -7179,34 +6785,29 @@
       "key": "taken_into_action|officers_and_men",
       "low": 305,
       "high": 305,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         305,
         305
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|not_stated",
-      "low": 300,
+      "low": 365,
       "high": 365,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
-        300,
+       "1863-07-01/1863-07-03": [
+        365,
         365
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -7215,19 +6816,13 @@
       "key": "present_for_duty|officers_and_men",
       "low": 355,
       "high": 355,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         355,
         355
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      }
     ],
@@ -7332,100 +6927,63 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 258,
-    "max": 258,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02/1863-07-03; 1 line; range 258 to 258 on 1863-07-02/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [],
-    "cites": [
-     {
-      "evidence_id": "us-2c-2d3d:0384"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-2d3d:0384"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 258,
       "high": 258,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
         258,
         258
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|not_stated",
       "low": 258,
       "high": 258,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         258,
         258
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|aggregate",
       "low": 258,
       "high": 258,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         258,
         258
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": false,
-        "why_not": "men kind aggregate is not a total strength"
-       }
       }
      },
      {
       "key": "present_for_duty|officers_and_men",
       "low": 329,
       "high": 329,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         329,
         329
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -7503,19 +7061,13 @@
       "key": "present_for_duty|officers_and_men",
       "low": 331,
       "high": 331,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         331,
         331
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      }
     ],
@@ -7577,42 +7129,19 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "present_for_duty|officers_and_men",
-    "min": 458,
-    "max": 458,
-    "tier": "documented",
-    "basis": "documented: present for duty on the date of a return; officers and men; as of 1863-06-30; 1 line (PA2-S036); range 458 to 458 on 1863-06-30. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them. PRE-BATTLE RETURN: this is the return of 1863-06-30, 1 day(s) before the battle, adopted because no count inside the battle is documented for this unit.",
-    "sources": [
-     "PA-GB-1914-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "PA2-S036",
-      "printed_page": 1087,
-      "evidence_id": "us-2c-2d3d:0534"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-2d3d:0534"
-    ],
+    "status": "no_eligible_figure",
     "alternatives": [
      {
       "key": "present_for_duty|officers_and_men",
       "low": 458,
       "high": 458,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         458,
         458
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": true
-       }
       }
      },
      {
@@ -7635,11 +7164,9 @@
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-06-30",
-    "flag": "pre_battle_return",
-    "pre_battle_days": 1
+    "default": null,
+    "flag": "no_eligible_figure",
+    "note": "no documented figure is the fighting strength at the battle (muster_or_roll|officers_and_men on 1863-07-01: not the fighting strength (muster_or_roll)): the figure drawn stays the procedural share"
    }
   },
   {
@@ -7813,48 +7340,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 141,
-    "max": 141,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02/1863-07-03; 1 line (FOX-S040); range 141 to 141 on 1863-07-02/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "FOX-1889"
-    ],
-    "cites": [
-     {
-      "report_id": "FOX-S040",
-      "printed_page": "162-165",
-      "evidence_id": "us-2c-2d3d:0168"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-2d3d:0168"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 141,
       "high": 141,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
         141,
         141
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-02/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -8019,7 +7522,7 @@
     "min": 165,
     "max": 165,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (FOX-S199, OR27-1-R112); range 165 to 165 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 2 lines (FOX-S199, OR27-1-R112); range 165 to 165 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
      "OR27-1",
      "FOX-1889"
@@ -8048,13 +7551,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         165,
         165
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -8062,24 +7565,16 @@
      {
       "key": "present_for_duty|officers_and_men",
       "low": 165,
-      "high": 238,
+      "high": 165,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
-       "1863-06-30": [
-        238,
-        238
-       ],
        "1863-07-02": [
         165,
         165
        ]
       },
       "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       },
        "1863-07-02": {
         "eligible": true
        }
@@ -8088,7 +7583,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -8175,48 +7670,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 120,
-    "max": 120,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02/1863-07-03; 1 line (NY1-S085); range 120 to 120 on 1863-07-02/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "NY-GB-1900"
-    ],
-    "cites": [
-     {
-      "report_id": "NY1-S085",
-      "printed_page": 440,
-      "evidence_id": "us-2c-2d3d:0172"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-2d3d:0172"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 120,
       "high": 120,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
         120,
         120
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-02/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -8238,29 +7709,7 @@
    "notes": [],
    "id": "us-2c-2d-1comass",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "William Plumer",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0063"
-     ],
-     "role": "captain commanding the company"
-    },
-    {
-     "order": 2,
-     "name": "Emerson L. Bicknell",
-     "rank": "Lieut.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0064"
-     ],
-     "role": "lieutenant"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -8484,80 +7933,38 @@
    "id": "us-2c-3d-carroll-8oh",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Franklin Sawyer",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0210"
-     ],
-     "role": "lieutenant colonel commanding the regiment",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-03",
-      "detail": "a ball pierced the corps badge on the front of his hat and cut the scalp; the wound was \"not very serious\""
-     }
-    }
-   ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "present_for_duty|officers_and_men",
-    "min": 209,
-    "max": 209,
-    "tier": "documented",
-    "basis": "documented: present for duty on the date of a return; officers and men; as of 1863-07-02; 1 line; range 209 to 209 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [],
-    "cites": [
-     {
-      "evidence_id": "us-2c-2d3d:0325"
-     }
-    ],
-    "evidence_ids": [
-     "us-2c-2d3d:0325"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "present_for_duty|officers_and_men",
       "low": 209,
       "high": 209,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         209,
         209
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "present_for_duty|not_stated",
       "low": 209,
       "high": 209,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
         209,
         209
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -8627,7 +8034,7 @@
      "order": 1,
      "name": "Thomas A. Smyth",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0212"
      ],
@@ -8642,7 +8049,7 @@
      "order": 2,
      "name": "Francis E. Pierce",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0213"
      ],
@@ -9057,16 +8464,11 @@
     "min": 200,
     "max": 200,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02/1863-07-03; 2 lines (NY2-S022, NY2-S023); range 200 to 200 on 1863-07-02/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02/1863-07-03; 1 line (NY2-S022); range 200 to 200 on 1863-07-02/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "NY-GB-1900-v2"
     ],
     "cites": [
-     {
-      "report_id": "NY2-S023",
-      "printed_page": "782-783",
-      "evidence_id": "us-2c-2d3d:0177"
-     },
      {
       "report_id": "NY2-S022",
       "printed_page": "780-781",
@@ -9074,7 +8476,6 @@
      }
     ],
     "evidence_ids": [
-     "us-2c-2d3d:0177",
      "us-2c-2d3d:0447"
     ],
     "alternatives": [
@@ -9351,13 +8752,13 @@
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
-      "low": 350,
+      "low": 390,
       "high": 390,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
-        350,
+        390,
         390
        ]
       },
@@ -9393,37 +8794,26 @@
       "key": "present_for_duty|officers_and_men",
       "low": 475,
       "high": 475,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         475,
         475
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      },
      {
       "key": "present_for_duty|not_stated",
       "low": 390,
       "high": 390,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         390,
         390
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -9932,7 +9322,7 @@
      "order": 2,
      "name": "David B. Birney",
      "rank": "Maj. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0066"
      ],
@@ -9964,7 +9354,7 @@
      "order": 3,
      "name": "Winfield S. Hancock",
      "rank": "Maj. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0067"
      ],
@@ -10027,7 +9417,7 @@
      "order": 1,
      "name": "David B. Birney",
      "rank": "Maj. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0069"
      ],
@@ -10153,7 +9543,7 @@
      "order": 3,
      "name": "Henry J. Madill",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0073"
      ],
@@ -10216,18 +9606,17 @@
       "key": "taken_into_action|officers_and_men",
       "low": 205,
       "high": 209,
-      "tier": "documented",
-      "spans_dates": false,
+      "tier": "inferred",
+      "spans_dates": true,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         205,
+        205
+       ],
+       "1863-07-02": [
+        209,
         209
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -10278,44 +9667,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "present_for_duty|officers_and_men",
-    "min": 295,
-    "max": 295,
-    "tier": "documented",
-    "basis": "documented: present for duty on the date of a return; officers and men; as of 1863-07-01/1863-07-03; 1 line; range 295 to 295 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [],
-    "cites": [
-     {
-      "evidence_id": "us-3c-1d:0394"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-1d:0394"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "present_for_duty|officers_and_men",
       "low": 295,
       "high": 295,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         295,
         295
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -10366,7 +9735,7 @@
     "min": 320,
     "max": 320,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line (FOX-S001); range 320 to 320 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (FOX-S001); range 320 to 320 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
      "FOX-1889"
     ],
@@ -10388,13 +9757,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         320,
         320
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -10403,25 +9772,19 @@
       "key": "taken_into_action|officers_only",
       "low": 17,
       "high": 17,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         17,
         17
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": false,
-        "why_not": "men kind officers_only is not a total strength"
-       }
       }
      }
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -10463,36 +9826,26 @@
       "key": "taken_into_action|officers_and_men",
       "low": 284,
       "high": 284,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         284,
         284
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|not_stated",
       "low": 247,
       "high": 247,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         247,
         247
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
@@ -10559,7 +9912,7 @@
      "order": 2,
      "name": "Edward R. Bowen",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0077"
      ],
@@ -10573,33 +9926,7 @@
     }
    ],
    "strength_verified": {
-    "status": "bound_only",
-    "flag": "bound_only",
-    "tier": "documented",
-    "default": null,
-    "bound": {
-     "kind": "upper",
-     "value": 400,
-     "hedge": "less than four hundred",
-     "basis_key": "estimate_in_report|rank_and_file",
-     "as_of": "1863-07-02",
-     "low": 383,
-     "low_note": "the table line gives a low end (arithmetic of the same passage, not printed)"
-    },
-    "basis": "documented bound, not a count: the report says \"less than four hundred\" (estimate_in_report|rank_and_file on 1863-07-02). The figure drawn stays the procedural share, clamped to the bound (at most 400, and at least 383, the table line's low end).",
-    "sources": [
-     "PA-GB-1914-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "PA2-S002",
-      "printed_page": 614,
-      "evidence_id": "us-3c-1d:0264"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-1d:0264"
-    ],
+    "status": "no_eligible_figure",
     "alternatives": [
      {
       "key": "aggregate_present|aggregate",
@@ -10624,24 +9951,19 @@
       "key": "estimate_in_report|rank_and_file",
       "low": 383,
       "high": 400,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         383,
         400
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true,
-        "hedge": "upper",
-        "hedge_word": "less than"
-       }
       }
      }
     ],
-    "note": "only bounds are eligible for this unit: no figure is adopted; the share is clamped to the upper bound 400 and the unit is flagged"
+    "default": null,
+    "flag": "no_eligible_figure",
+    "note": "no documented figure is the fighting strength at the battle (aggregate_present|aggregate on 1863-07-02: not the fighting strength (aggregate_present)): the figure drawn stays the procedural share"
    }
   },
   {
@@ -10700,13 +10022,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         209,
         209
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -10718,13 +10040,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         198,
         200
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -10751,38 +10073,26 @@
       "key": "present_for_duty|enlisted_only",
       "low": 270,
       "high": 270,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         270,
         270
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "a figure inside the battle exists; a return before it is used only when no count lies inside it"
-       }
       }
      },
      {
       "key": "aggregate_present|enlisted_only",
       "low": 273,
       "high": 273,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-30": [
         273,
         273
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-30": {
-        "eligible": false,
-        "why_not": "an engagement figure dated before the battle (1863-06-30): another engagement"
-       }
       }
      },
      {
@@ -10792,13 +10102,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         180,
         180
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -10873,7 +10183,7 @@
      "order": 2,
      "name": "Hiram Berdan",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0075"
      ],
@@ -10889,7 +10199,7 @@
      "order": 2,
      "name": "Hiram Berdan",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0326"
      ],
@@ -10958,7 +10268,7 @@
      "order": 2,
      "name": "William C. L. Taylor",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0033"
      ],
@@ -11004,17 +10314,11 @@
     "min": 210,
     "max": 210,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (ME-S005, OR27-1-R143); range 210 to 210 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (ME-S005); range 210 to 210 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
-     "OR27-1",
      "ME-GB-1898"
     ],
     "cites": [
-     {
-      "report_id": "OR27-1-R143",
-      "printed_page": 508,
-      "evidence_id": "us-3c-1d:0147"
-     },
      {
       "report_id": "ME-S005",
       "printed_page": "125-127",
@@ -11022,7 +10326,6 @@
      }
     ],
     "evidence_ids": [
-     "us-3c-1d:0147",
      "us-3c-1d:0287"
     ],
     "alternatives": [
@@ -11122,55 +10425,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "estimate_in_report|officers_and_men",
-    "min": 318,
-    "max": 318,
-    "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01; 1 line (ME-S007); range 318 to 318 on 1863-07-01. Stated with a hedge: \"about 300 men and 18 officers\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "ME-GB-1898"
-    ],
-    "cites": [
-     {
-      "report_id": "ME-S007",
-      "printed_page": "175-183",
-      "evidence_id": "us-3c-1d:0295"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-1d:0295"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "estimate_in_report|officers_and_men",
       "low": 318,
       "high": 318,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         318,
         318
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": false,
-    "as_of": "1863-07-01",
-    "hedge": {
-     "kind": "approximate",
-     "word": "about",
-     "text": "about 300 men and 18 officers"
-    }
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -11214,7 +10486,7 @@
      "order": 2,
      "name": "Jacob H. Lansing",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0312"
      ],
@@ -11232,13 +10504,13 @@
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
-      "low": 268,
+      "low": 368,
       "high": 368,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
-        268,
+        368,
         368
        ]
       },
@@ -11367,13 +10639,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         240,
         240
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -11384,20 +10656,13 @@
       "key": "estimate_in_report|not_stated",
       "low": 240,
       "high": 240,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         240,
         240
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      },
      {
@@ -11443,110 +10708,38 @@
    "id": "us-3c-1d-ward-99pa",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "John W. Moore",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0248"
-     ],
-     "role": "commanding the regiment",
-     "to": "1863-07-02",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "wounded in the fight; resumed command the next day"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Peter Fritz, Jr.",
-     "rank": "Captain",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0249"
-     ],
-     "role": "acting major; temporarily in command after Moore and Uhler were wounded",
-     "from": "1863-07-02",
-     "to": "1863-07-03",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "the command temporarily devolved on him; Moore resumed it the next day"
-     }
-    }
-   ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "estimate_in_report|not_stated",
-    "min": 300,
-    "max": 300,
-    "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-02; 1 line (PA1B-S034); range 300 to 300 on 1863-07-02. Stated with a hedge: \"about three hundred in line, all told\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [
-     "PA-GB-1914a"
-    ],
-    "cites": [
-     {
-      "report_id": "PA1B-S034",
-      "printed_page": "543-545",
-      "evidence_id": "us-3c-1d:0245"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-1d:0245"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "aggregate_present|officers_and_men",
       "low": 339,
       "high": 339,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         339,
         339
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": false,
-        "why_not": "not the fighting strength (aggregate_present)"
-       }
       }
      },
      {
       "key": "estimate_in_report|not_stated",
       "low": 300,
       "high": 300,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         300,
         300
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": false,
-    "as_of": "1863-07-02",
-    "hedge": {
-     "kind": "approximate",
-     "word": "about",
-     "text": "about three hundred in line, all told"
-    }
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -11650,19 +10843,7 @@
     "us-3c-1d-trobriand-40ny",
     "us-3c-1d-trobriand-110pa"
    ],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "P. Regis de Trobriand",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0014"
-     ],
-     "role": "commanding the brigade"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -11997,48 +11178,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 152,
-    "max": 152,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (PA1B-S040); range 152 to 152 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "PA-GB-1914a"
-    ],
-    "cites": [
-     {
-      "report_id": "PA1B-S040",
-      "printed_page": 595,
-      "evidence_id": "us-3c-1d:0256"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-1d:0256"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 152,
       "high": 152,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         152,
         152
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -12089,7 +11246,7 @@
      "order": 2,
      "name": "Joseph B. Carr",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0068"
      ],
@@ -12319,7 +11476,7 @@
     "min": 245,
     "max": 245,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (FOX-S022); range 245 to 245 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (FOX-S022); range 245 to 245 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "FOX-1889"
     ],
@@ -12341,13 +11498,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         245,
         245
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -12355,7 +11512,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -12397,7 +11554,7 @@
      "order": 2,
      "name": "Luther Martin",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0093"
      ],
@@ -12460,14 +11617,21 @@
       "low": 275,
       "high": 275,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
+       "1863-07-01/1863-07-03": [
+        275,
+        275
+       ],
        "1863-07-02": [
         275,
         275
        ]
       },
       "by_as_of_status": {
+       "1863-07-01/1863-07-03": {
+        "eligible": true
+       },
        "1863-07-02": {
         "eligible": true
        }
@@ -12477,18 +11641,13 @@
       "key": "taken_into_action|not_stated",
       "low": 255,
       "high": 255,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         255,
         255
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -12532,18 +11691,18 @@
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
-      "low": 365,
+      "low": 382,
       "high": 382,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
-        365,
+       "1863-07-01/1863-07-03": [
+        382,
         382
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -12721,48 +11880,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 371,
-    "max": 371,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (NY2-S012); range 371 to 371 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "NY2-S012",
-      "printed_page": 593,
-      "evidence_id": "us-3c-2d:0167"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-2d:0167"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 371,
       "high": 371,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         371,
         371
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -12803,26 +11938,19 @@
     "min": 243,
     "max": 243,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (NY2-S012, OR27-1-R171); range 243 to 243 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R171); range 243 to 243 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
-     "OR27-1",
-     "NY-GB-1900-v2"
+     "OR27-1"
     ],
     "cites": [
      {
       "report_id": "OR27-1-R171",
       "printed_page": 565,
       "evidence_id": "us-3c-2d:0168"
-     },
-     {
-      "report_id": "NY2-S012",
-      "printed_page": 594,
-      "evidence_id": "us-3c-2d:0169"
      }
     ],
     "evidence_ids": [
-     "us-3c-2d:0168",
-     "us-3c-2d:0169"
+     "us-3c-2d:0168"
     ],
     "alternatives": [
      {
@@ -12870,90 +11998,25 @@
    "id": "us-3c-2d-brewster-72ny",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "John S. Austin",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-2d:0077"
-     ],
-     "role": "commanding the regiment",
-     "to": "1863-07-02",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "wounded in the arm and side; gave up the command to Leonard"
-     }
-    },
-    {
-     "order": 2,
-     "name": "John Leonard",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-2d:0078"
-     ],
-     "role": "commanding the regiment from the wounding of Austin",
-     "from": "1863-07-02",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "fought the regiment after Austin left"
-     }
-    }
-   ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 305,
-    "max": 305,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (NY2-S012, OR27-1-R172); range 305 to 305 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OR27-1",
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "OR27-1-R172",
-      "printed_page": 566,
-      "evidence_id": "us-3c-2d:0170"
-     },
-     {
-      "report_id": "NY2-S012",
-      "printed_page": 594,
-      "evidence_id": "us-3c-2d:0171"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-2d:0170",
-     "us-3c-2d:0171"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 305,
       "high": 305,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         305,
         305
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -12995,36 +12058,26 @@
       "key": "taken_into_action|officers_and_men",
       "low": 507,
       "high": 507,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         507,
         507
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "taken_into_action|not_stated",
       "low": 324,
       "high": 324,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         324,
         324
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
@@ -13065,48 +12118,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 275,
-    "max": 275,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (NY2-S012); range 275 to 275 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "NY2-S012",
-      "printed_page": 594,
-      "evidence_id": "us-3c-2d:0174"
-     }
-    ],
-    "evidence_ids": [
-     "us-3c-2d:0174"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 275,
       "high": 275,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         275,
         275
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -13148,7 +12177,7 @@
      "order": 2,
      "name": "John R. Tappen",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0083"
      ],
@@ -13163,41 +12192,32 @@
    ],
    "strength_verified": {
     "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 383,
-    "max": 383,
+    "basis_key": "present_for_duty|not_stated",
+    "min": 440,
+    "max": 440,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (NY2-S025); range 383 to 383 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
+    "basis": "documented: present for duty on the date of a return; not stated; as of 1863-07-02; 1 line; range 440 to 440 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "sources": [],
     "cites": [
      {
-      "report_id": "NY2-S025",
-      "printed_page": "822-840",
-      "evidence_id": "us-3c-2d:0175"
+      "evidence_id": "us-3c-2d:0176"
      }
     ],
     "evidence_ids": [
-     "us-3c-2d:0175"
+     "us-3c-2d:0176"
     ],
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 383,
       "high": 383,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         383,
         383
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
@@ -13219,7 +12239,7 @@
       }
      }
     ],
-    "figure_kind": "officers_and_men",
+    "figure_kind": "not_stated",
     "exact": true,
     "as_of": "1863-07-02"
    }
@@ -13315,17 +12335,11 @@
     "min": 354,
     "max": 354,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (FOX-S015, OR27-1-R175); range 354 to 354 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03 to 1863-07-02; 2 lines (FOX-S015, OR27-1-R175); range 354 to 354 on 1863-07-01/1863-07-03 (the same figure on every date; the other dates are in the alternatives). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
-     "OR27-1",
      "FOX-1889"
     ],
     "cites": [
-     {
-      "report_id": "OR27-1-R175",
-      "printed_page": 573,
-      "evidence_id": "us-3c-2d:0177"
-     },
      {
       "report_id": "FOX-S015",
       "printed_page": "136-137",
@@ -13333,7 +12347,6 @@
      }
     ],
     "evidence_ids": [
-     "us-3c-2d:0177",
      "us-3c-2d:0178"
     ],
     "alternatives": [
@@ -13342,14 +12355,21 @@
       "low": 354,
       "high": 354,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
+       "1863-07-01/1863-07-03": [
+        354,
+        354
+       ],
        "1863-07-02": [
         354,
         354
        ]
       },
       "by_as_of_status": {
+       "1863-07-01/1863-07-03": {
+        "eligible": true
+       },
        "1863-07-02": {
         "eligible": true
        }
@@ -13358,7 +12378,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -14723,13 +13743,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         386,
         386
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -14738,18 +13758,13 @@
       "key": "taken_into_action|not_stated",
       "low": 358,
       "high": 358,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         358,
         358
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
@@ -14759,13 +13774,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         380,
         380
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -14829,13 +13844,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         188,
         188
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -14847,13 +13862,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         150,
         150
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -14895,7 +13910,7 @@
      "order": 2,
      "name": "Freeman Conner",
      "rank": "Lieutenant-Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-5c:0155"
      ],
@@ -14909,37 +13924,32 @@
    ],
    "strength_verified": {
     "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
+    "basis_key": "present_for_duty|officers_and_men",
     "min": 321,
     "max": 321,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line; range 321 to 321 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: present for duty on the date of a return; officers and men; as of 1863-07-02; 1 line; range 321 to 321 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [],
     "cites": [
      {
-      "evidence_id": "us-5c:0222"
+      "evidence_id": "us-5c:0227"
      }
     ],
     "evidence_ids": [
-     "us-5c:0222"
+     "us-5c:0227"
     ],
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 321,
       "high": 321,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         321,
         321
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
@@ -14961,7 +13971,7 @@
       }
      }
     ],
-    "figure_kind": "not_stated",
+    "figure_kind": "officers_and_men",
     "exact": true,
     "as_of": "1863-07-02"
    }
@@ -15001,7 +14011,7 @@
     "min": 274,
     "max": 274,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line; range 274 to 274 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 274 to 274 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [],
     "cites": [
      {
@@ -15019,13 +14029,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         274,
         274
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -15052,7 +14062,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -15151,40 +14161,7 @@
    "notes": [],
    "id": "us-5c-2d-day-3us",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Henry W. Freedley",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-5c:0159"
-     ],
-     "role": "commanding the regiment",
-     "to": "1863-07-02",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "severely wounded while commanding the regiment"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Richard G. Lay",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-5c:0160"
-     ],
-     "role": "commanding the regiment after Freedley",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "the command of the regiment devolved on Captain Lay after Captain Freedley was wounded"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -16346,7 +15323,7 @@
      "order": 1,
      "name": "Charles F. Taylor",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-5c:0163"
      ],
@@ -17264,7 +16241,7 @@
      "order": 1,
      "name": "Samuel L. Buck",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-6c:0111"
      ],
@@ -17327,7 +16304,7 @@
      "order": 1,
      "name": "Henry W. Brown",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-6c:0112"
      ],
@@ -17495,7 +16472,7 @@
     "min": 275,
     "max": 275,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S023); range 275 to 275 on 1863-07-02. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S023); range 275 to 275 on 1863-07-01/1863-07-03. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -17517,13 +16494,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         275,
         275
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -17533,7 +16510,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": false,
-    "as_of": "1863-07-02",
+    "as_of": "1863-07-01/1863-07-03",
     "hedge": {
      "kind": "approximate",
      "word": "about",
@@ -17667,17 +16644,6 @@
    "id": "us-6c-1d-bartlett-96pa",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "William H. Lessig",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-6c:0043"
-     ]
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "present_for_duty|officers_and_men",
@@ -17798,7 +16764,7 @@
     "min": 350,
     "max": 350,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S023); range 350 to 350 on 1863-07-02. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S023); range 350 to 350 on 1863-07-01/1863-07-03. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -17820,13 +16786,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         350,
         350
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -17836,7 +16802,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": false,
-    "as_of": "1863-07-02",
+    "as_of": "1863-07-01/1863-07-03",
     "hedge": {
      "kind": "approximate",
      "word": "about",
@@ -18246,7 +17212,7 @@
     "min": 200,
     "max": 200,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S026); range 200 to 200 on 1863-07-02. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S026); range 200 to 200 on 1863-07-01/1863-07-03. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -18268,13 +17234,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         200,
         200
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -18284,7 +17250,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": false,
-    "as_of": "1863-07-02",
+    "as_of": "1863-07-01/1863-07-03",
     "hedge": {
      "kind": "approximate",
      "word": "about",
@@ -18895,18 +17861,7 @@
    "notes": [],
    "id": "us-6c-3d-eustis-10ma",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Joseph B. Parsons",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-6c:0087"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -19887,17 +18842,11 @@
     "min": 218,
     "max": 218,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01; 2 lines (NY1-S077, OR27-1-R245); range 218 to 218 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01 to 1863-07-01/1863-07-03; 2 lines (NY1-S077, OR27-1-R245); range 218 to 218 on 1863-07-01 (the same figure on every date; the other dates are in the alternatives). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
-     "OR27-1",
      "NY-GB-1900"
     ],
     "cites": [
-     {
-      "report_id": "OR27-1-R245",
-      "printed_page": 713,
-      "evidence_id": "us-11c:0167"
-     },
      {
       "report_id": "NY1-S077",
       "printed_page": 307,
@@ -19905,7 +18854,6 @@
      }
     ],
     "evidence_ids": [
-     "us-11c:0167",
      "us-11c:0174"
     ],
     "alternatives": [
@@ -19914,15 +18862,22 @@
       "low": 218,
       "high": 218,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
        "1863-07-01": [
+        218,
+        218
+       ],
+       "1863-07-01/1863-07-03": [
         218,
         218
        ]
       },
       "by_as_of_status": {
        "1863-07-01": {
+        "eligible": true
+       },
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -20211,7 +19166,7 @@
      "order": 2,
      "name": "Andrew L. Harris",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0097"
      ],
@@ -20257,38 +19212,6 @@
    "id": "us-11c-1d-ames-17ct",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Douglas Fowler",
-     "rank": "Lieutenant-Colonel",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0101"
-     ],
-     "role": "commanding the regiment",
-     "change": {
-      "event": "killed",
-      "date": "1863-07-01",
-      "detail": "killed when the regiment advanced and deployed"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Allen G. Brady",
-     "rank": "Major",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0102"
-     ],
-     "role": "commanding the regiment after Fowler",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-01",
-      "detail": "Fowler killed"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|officers_and_men",
@@ -20425,46 +19348,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 220,
-    "max": 220,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 220 to 220 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OH-DED-1887"
-    ],
-    "cites": [
-     {
-      "evidence_id": "us-11c:0187"
-     }
-    ],
-    "evidence_ids": [
-     "us-11c:0187"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 220,
       "high": 220,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         220,
         220
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -20511,7 +19412,7 @@
      "order": 3,
      "name": "Benjamin Morgan",
      "rank": "Major",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0112"
      ],
@@ -20520,39 +19421,36 @@
    ],
    "strength_verified": {
     "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 269,
-    "max": 269,
+    "basis_key": "estimate_in_report|officers_and_men",
+    "min": 160,
+    "max": 160,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 269 to 269 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01 to 1863-07-01/1863-07-02; 2 lines (OR27-1-R246); range 160 to 160 on 1863-07-01. Stated with a hedge: \"about 160 ofiicers and men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
-     "OH-DED-1887"
+     "OR27-1"
     ],
     "cites": [
      {
-      "evidence_id": "us-11c:0191"
+      "report_id": "OR27-1-R246",
+      "printed_page": 715,
+      "evidence_id": "us-11c:0168"
      }
     ],
     "evidence_ids": [
-     "us-11c:0191"
+     "us-11c:0168"
     ],
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 269,
       "high": 269,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         269,
         269
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      },
      {
@@ -20583,9 +19481,14 @@
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "figure_kind": "officers_and_men",
+    "exact": false,
+    "as_of": "1863-07-01",
+    "hedge": {
+     "kind": "approximate",
+     "word": "about",
+     "text": "about 160 ofiicers and men"
+    }
    }
   },
   {
@@ -20628,46 +19531,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 480,
-    "max": 480,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 480 to 480 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OH-DED-1887"
-    ],
-    "cites": [
-     {
-      "evidence_id": "us-11c:0193"
-     }
-    ],
-    "evidence_ids": [
-     "us-11c:0193"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 480,
       "high": 480,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         480,
         480
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -20778,55 +19659,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "estimate_in_report|officers_and_men",
-    "min": 430,
-    "max": 430,
-    "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01; 1 line (NY2-S029); range 430 to 430 on 1863-07-01. Stated with a hedge: \"about 430, officers and men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "NY-GB-1900-v2"
-    ],
-    "cites": [
-     {
-      "report_id": "NY2-S029",
-      "printed_page": "917-920",
-      "evidence_id": "us-11c:0179"
-     }
-    ],
-    "evidence_ids": [
-     "us-11c:0179"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "estimate_in_report|officers_and_men",
       "low": 430,
       "high": 430,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         430,
         430
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": false,
-    "as_of": "1863-07-01",
-    "hedge": {
-     "kind": "approximate",
-     "word": "about",
-     "text": "about 430, officers and men"
-    }
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -20865,7 +19715,7 @@
     "min": 300,
     "max": 300,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01; 1 line (NY3-S009); range 300 to 300 on 1863-07-01. Stated with a hedge: \"about 300 men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01/1863-07-03; 1 line (NY3-S009); range 300 to 300 on 1863-07-01/1863-07-03. Stated with a hedge: \"about 300 men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "NY-GB-1902-v3"
     ],
@@ -20887,13 +19737,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         300,
         300
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -20903,7 +19753,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": false,
-    "as_of": "1863-07-01",
+    "as_of": "1863-07-01/1863-07-03",
     "hedge": {
      "kind": "approximate",
      "word": "about",
@@ -20930,19 +19780,7 @@
    "notes": [],
    "id": "us-11c-2d-coster-27pa",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Lorenz Cantador",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0045"
-     ],
-     "role": "commanding the regiment"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -21201,46 +20039,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 375,
-    "max": 375,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 375 to 375 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OH-DED-1887"
-    ],
-    "cites": [
-     {
-      "evidence_id": "us-11c:0188"
-     }
-    ],
-    "evidence_ids": [
-     "us-11c:0188"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 375,
       "high": 375,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         375,
         375
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -21274,46 +20090,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 338,
-    "max": 338,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 338 to 338 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OH-DED-1887"
-    ],
-    "cites": [
-     {
-      "evidence_id": "us-11c:0190"
-     }
-    ],
-    "evidence_ids": [
-     "us-11c:0190"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 338,
       "high": 338,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         338,
         338
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -21436,19 +20230,7 @@
    "notes": [],
    "id": "us-11c-3d-schimmelfennig-82il",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Edward S. Salomon",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0064"
-     ],
-     "role": "commanding the regiment"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -21470,40 +20252,19 @@
    "id": "us-11c-3d-schimmelfennig-45ny",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "George von Amsberg",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0066"
-     ],
-     "role": "commanding the regiment"
-    },
-    {
-     "order": 2,
-     "name": "Adolphus Dobke",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0067"
-     ]
-    }
-   ],
    "strength_verified": {
     "status": "conflict",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 375,
-      "high": 400,
+      "high": 375,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         375,
-        400
+        375
        ]
       },
       "by_as_of_status": {
@@ -21582,39 +20343,36 @@
    ],
    "strength_verified": {
     "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 309,
-    "max": 309,
+    "basis_key": "estimate_in_report|enlisted_only",
+    "min": 90,
+    "max": 90,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 309 to 309 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); enlisted only; as of 1863-07-02; 1 line (OR27-1-R258); range 90 to 90 on 1863-07-02. Stated with a hedge: \"about 90 enlisted men\" (approximate, not an exact count). Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
-     "OH-DED-1887"
+     "OR27-1"
     ],
     "cites": [
      {
-      "evidence_id": "us-11c:0189"
+      "report_id": "OR27-1-R258",
+      "printed_page": 738,
+      "evidence_id": "us-11c:0173"
      }
     ],
     "evidence_ids": [
-     "us-11c:0189"
+     "us-11c:0173"
     ],
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 309,
       "high": 309,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         309,
         309
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      },
      {
@@ -21638,9 +20396,15 @@
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "figure_kind": "muskets",
+    "exact": false,
+    "as_of": "1863-07-02",
+    "officers_documented": false,
+    "hedge": {
+     "kind": "approximate",
+     "word": "about",
+     "text": "about 90 enlisted men"
+    }
    }
   },
   {
@@ -21706,7 +20470,7 @@
     "min": 134,
     "max": 134,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 1 line (PA1B-S022); range 134 to 134 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (PA1B-S022); range 134 to 134 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "PA-GB-1914a"
     ],
@@ -21728,13 +20492,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01": [
+       "1863-07-01/1863-07-03": [
         134,
         134
        ]
       },
       "by_as_of_status": {
-       "1863-07-01": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -21742,7 +20506,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-01"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -21965,39 +20729,36 @@
    ],
    "strength_verified": {
     "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 258,
-    "max": 258,
+    "basis_key": "present_for_duty|not_stated",
+    "min": 312,
+    "max": 312,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 258 to 258 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: present for duty on the date of a return; not stated; as of 1863-07-01; 1 line (OR27-1-R261); range 312 to 312 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [
-     "OH-DED-1887"
+     "OR27-1"
     ],
     "cites": [
      {
-      "evidence_id": "us-11c:0192"
+      "report_id": "OR27-1-R261",
+      "printed_page": 744,
+      "evidence_id": "us-11c:0172"
      }
     ],
     "evidence_ids": [
-     "us-11c:0192"
+     "us-11c:0172"
     ],
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 258,
       "high": 258,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         258,
         258
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       }
       }
      },
      {
@@ -22021,7 +20782,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "as_of": "1863-07-01"
    }
   },
   {
@@ -23167,25 +21928,18 @@
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
-      "low": 316,
+      "low": 320,
       "high": 320,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
         320,
         320
-       ],
-       "1863-07-03": [
-        316,
-        316
        ]
       },
       "by_as_of_status": {
        "1863-07-01/1863-07-03": {
-        "eligible": true
-       },
-       "1863-07-03": {
         "eligible": true
        }
       }
@@ -23505,18 +22259,7 @@
    "notes": [],
    "id": "us-12c-1d-lockwood-1mdeasternshore",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "James Wallace",
-     "rank": "Colonel",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-12c:0087"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -23693,7 +22436,7 @@
     "min": 365,
     "max": 365,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-03; 1 line (OR27-1-R296); range 365 to 365 on 1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R296); range 365 to 365 on 1863-07-01/1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -23715,13 +22458,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-03": [
+       "1863-07-01/1863-07-03": [
         365,
         365
        ]
       },
       "by_as_of_status": {
-       "1863-07-03": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -23729,7 +22472,7 @@
     ],
     "figure_kind": "muskets",
     "exact": true,
-    "as_of": "1863-07-03",
+    "as_of": "1863-07-01/1863-07-03",
     "officers_documented": false
    }
   },
@@ -24007,7 +22750,7 @@
      "order": 1,
      "name": "George A. Cobham, Jr.",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-12c:0022"
      ]
@@ -24367,7 +23110,7 @@
     "min": 255,
     "max": 255,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-03; 1 line (OR27-1-R308); range 255 to 255 on 1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R308); range 255 to 255 on 1863-07-01/1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -24389,13 +23132,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-03": [
+       "1863-07-01/1863-07-03": [
         255,
         255
        ]
       },
       "by_as_of_status": {
-       "1863-07-03": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -24403,7 +23146,7 @@
     ],
     "figure_kind": "muskets",
     "exact": true,
-    "as_of": "1863-07-03",
+    "as_of": "1863-07-01/1863-07-03",
     "officers_documented": false
    }
   },
@@ -26809,7 +25552,7 @@
      "order": 2,
      "name": "Richard S. Milton",
      "rank": "Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-reserve-horse:0250"
      ],
@@ -26993,66 +25736,37 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 105,
-    "max": 105,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R319); range 105 to 105 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [
-     "OR27-1"
-    ],
-    "cites": [
-     {
-      "report_id": "OR27-1-R319",
-      "printed_page": 884,
-      "evidence_id": "us-art-reserve-horse:0196"
-     }
-    ],
-    "evidence_ids": [
-     "us-art-reserve-horse:0196"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 105,
       "high": 105,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         105,
         105
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "effective_total|officers_and_men",
       "low": 105,
       "high": 105,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
         105,
         105
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -27088,66 +25802,37 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|officers_and_men",
-    "min": 105,
-    "max": 105,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R319); range 105 to 105 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [
-     "OR27-1"
-    ],
-    "cites": [
-     {
-      "report_id": "OR27-1-R319",
-      "printed_page": 884,
-      "evidence_id": "us-art-reserve-horse:0197"
-     }
-    ],
-    "evidence_ids": [
-     "us-art-reserve-horse:0197"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
       "low": 105,
       "high": 105,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
         105,
         105
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      },
      {
       "key": "effective_total|officers_and_men",
       "low": 105,
       "high": 105,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02/1863-07-03": [
         105,
         105
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "officers_and_men",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -27632,7 +26317,7 @@
     "min": 103,
     "max": 103,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (ME-S020); range 103 to 103 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S020); range 103 to 103 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -27654,13 +26339,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         103,
         103
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -27668,7 +26353,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -27977,7 +26662,7 @@
      "order": 2,
      "name": "F. Gaillard",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-mclaws:0015"
      ]
@@ -28003,32 +26688,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-kershaw-3sc",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "R. C. Maffett",
-     "rank": "Major",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0053"
-     ]
-    },
-    {
-     "order": 2,
-     "name": "James D. Nance",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0054"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "arrived on the afternoon of the 3d and assumed command in person"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28131,7 +26791,7 @@
      "order": 2,
      "name": "William M. Gist",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-mclaws:0024"
      ]
@@ -28155,18 +26815,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-kershaw-3scbn",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "W. G. Rice",
-     "rank": "Lt. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0049"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28425,19 +27074,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-semmes-50ga",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "W. R. Manning",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0029"
-     ],
-     "role": "reported in command of the regiment on 22 June (footnote)"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28477,18 +27114,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-semmes-53ga",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "James P. Simms",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0028"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28577,18 +27203,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-wofford-24ga",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Robert McMillan",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0031"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28609,18 +27224,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-wofford-cobbslegion",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Luther J. Glenn",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0033"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28639,18 +27243,7 @@
    "notes": [],
    "id": "cs-1c-mclaws-wofford-phillipslegion",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "E. S. Barclay",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-mclaws:0035"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28784,38 +27377,7 @@
     "cs-1c-pickett-garnett-28va",
     "cs-1c-pickett-garnett-56va"
    ],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Richard B. Garnett",
-     "rank": "Brig. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-pickett:0055"
-     ],
-     "change": {
-      "event": "killed",
-      "date": "1863-07-03",
-      "detail": "shot from his horse within about 25 paces of the stone wall"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Charles S. Peyton",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-pickett:0056"
-     ],
-     "role": "Nineteenth Virginia, commanding the brigade",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "commanded the brigade when Garnett fell and wrote its report"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28843,7 +27405,7 @@
     "min": 200,
     "max": 200,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-03; 1 line; range 200 to 200 on 1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line; range 200 to 200 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
     "sources": [],
     "cites": [
      {
@@ -28861,13 +27423,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-03": [
+       "1863-07-01/1863-07-03": [
         200,
         200
        ]
       },
       "by_as_of_status": {
-       "1863-07-03": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -28876,24 +27438,19 @@
       "key": "estimate_in_report|not_stated",
       "low": 205,
       "high": 205,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-03": [
+       "1863-07-01/1863-07-03": [
         205,
         205
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-03": {
-        "eligible": true
-       }
       }
      }
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-03"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -28953,7 +27510,7 @@
      "order": 1,
      "name": "Henry Gantt",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pickett:0014"
      ]
@@ -29676,7 +28233,7 @@
      "order": 2,
      "name": "James L. Sheffield",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0134"
      ],
@@ -29832,7 +28389,7 @@
      "order": 2,
      "name": "M. J. Bulger",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0136"
      ],
@@ -29845,7 +28402,7 @@
      "order": 3,
      "name": "J. M. Campbell",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0137"
      ],
@@ -29912,7 +28469,7 @@
     "min": 275,
     "max": 275,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line (OR27-2-R447); range 275 to 275 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R447); range 275 to 275 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-2"
     ],
@@ -29934,13 +28491,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         275,
         275
        ]
       },
       "by_as_of_status": {
-       "1863-07-02": {
+       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -29948,7 +28505,7 @@
     ],
     "figure_kind": "not_stated",
     "exact": true,
-    "as_of": "1863-07-02"
+    "as_of": "1863-07-01/1863-07-03"
    }
   },
   {
@@ -30204,7 +28761,7 @@
      "order": 2,
      "name": "William Luffman",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0125"
      ],
@@ -30308,7 +28865,7 @@
      "order": 1,
      "name": "John C. Mounger",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0129"
      ],
@@ -30330,7 +28887,7 @@
      "order": 3,
      "name": "George Hillyer",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0130"
      ],
@@ -30342,48 +28899,24 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|not_stated",
-    "min": 340,
-    "max": 340,
-    "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line (OR27-2-R449); range 340 to 340 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
-    "sources": [
-     "OR27-2"
-    ],
-    "cites": [
-     {
-      "report_id": "OR27-2-R449",
-      "printed_page": 400,
-      "evidence_id": "cs-hood:0149"
-     }
-    ],
-    "evidence_ids": [
-     "cs-hood:0149"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 340,
       "high": 340,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02": [
+       "1863-07-01/1863-07-03": [
         340,
         340
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-02": {
-        "eligible": true
-       }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-02"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -31467,18 +30000,7 @@
    "notes": [],
    "id": "cs-2c-early-smith-31va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "John S. Hoffman",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-early:0023"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -32349,18 +30871,7 @@
     "cs-2c-johnson-stonewall-27va",
     "cs-2c-johnson-stonewall-33va"
    ],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "James A. Walker",
-     "rank": "Brig. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0020"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -32730,18 +31241,7 @@
    "notes": [],
    "id": "cs-2c-johnson-nicholls-10la",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "T. N. Powell",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0038"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -32792,18 +31292,7 @@
    "notes": [],
    "id": "cs-2c-johnson-nicholls-15la",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Andrew Brady",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0042"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -33020,37 +31509,7 @@
    "notes": [],
    "id": "cs-2c-johnson-jones-44va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "N. Cobb",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0146"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": null,
-      "detail": "wounded; Captain Buckner took the command of the regiment"
-     }
-    },
-    {
-     "order": 2,
-     "name": "T. R. Buckner",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0147"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": null,
-      "detail": "the command of the regiment devolved upon him"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -33385,7 +31844,7 @@
      "order": 1,
      "name": "T. S. Kenan",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0206"
      ],
@@ -33650,7 +32109,7 @@
      "order": 1,
      "name": "D. R. E. Winn",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0209"
      ],
@@ -33758,7 +32217,7 @@
      "order": 1,
      "name": "S. P. Lumpkin",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0210"
      ],
@@ -34012,32 +32471,7 @@
    "notes": [],
    "id": "cs-2c-rodes-iverson-20nc",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Nelson Slough",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-rodes:0282"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-01",
-      "detail": "reported as wounded at 4 p. m.; left the field"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Lewis T. Hicks",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-rodes:0041"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -34387,18 +32821,7 @@
    "notes": [],
    "id": "cs-2c-rodes-oneal-5al",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "J. M. Hall",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-rodes:0063"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -34692,18 +33115,7 @@
    "notes": [],
    "id": "cs-2c-res-art-1vaartbn",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Willis J. Dance",
-     "rank": "Capt. Willis J. Dance.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-2c:0023"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -34972,7 +33384,7 @@
      "order": 1,
      "name": "William H. Forney",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0149"
      ],
@@ -35156,18 +33568,7 @@
    "notes": [],
    "id": "cs-3c-anderson-mahone-6va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "George T. Rogers",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0023"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35188,18 +33589,7 @@
    "notes": [],
    "id": "cs-3c-anderson-mahone-12va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "D. A. Weisiger",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0025"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35282,18 +33672,7 @@
    "notes": [],
    "id": "cs-3c-anderson-mahone-61va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "V. D. Groner",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0031"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35438,7 +33817,7 @@
      "order": 1,
      "name": "E. J. Walker",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0037"
      ]
@@ -35494,7 +33873,7 @@
      "order": 1,
      "name": "Joseph Wasden",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0166"
      ],
@@ -35508,7 +33887,7 @@
      "order": 2,
      "name": "B. C. McCurry",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0040"
      ]
@@ -35623,7 +34002,7 @@
      "order": 2,
      "name": "Charles J. Moffett",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0047"
      ]
@@ -35810,28 +34189,7 @@
    "notes": [],
    "id": "cs-3c-anderson-perry-8fl",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "David Lang",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0055"
-     ]
-    },
-    {
-     "order": 2,
-     "name": "William Baya",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0195"
-     ],
-     "role": "regiment, while Colonel Lang commanded the brigade"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35889,18 +34247,7 @@
    "notes": [],
    "id": "cs-3c-anderson-posey-12ms",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "W. H. Taylor",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0059"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35921,18 +34268,7 @@
    "notes": [],
    "id": "cs-3c-anderson-posey-16ms",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Samuel E. Baker",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0061"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35983,18 +34319,7 @@
    "notes": [],
    "id": "cs-3c-anderson-posey-48ms",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Joseph M. Jayne",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0065"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -36021,7 +34346,7 @@
      "order": 1,
      "name": "John Lane",
      "rank": "Maj. John Lane.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0014"
      ],
@@ -36093,8 +34418,8 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "in command of the division on 2 and 3 July in place of General Heth"
+      "date": null,
+      "detail": "in command of the division by the evening of 2 July; the day of assuming command is not stated (General Heth was wounded in the engagement of the 1st)"
      }
     }
    ]
@@ -36412,67 +34737,25 @@
    "id": "cs-3c-heth-pettigrew-47nc",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "G. H. Faribault",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0134"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": null,
-      "detail": "severely wounded (letter of 4 July)"
-     }
-    }
-   ],
    "strength_verified": {
-    "status": "bound_only",
-    "flag": "bound_only",
-    "tier": "documented",
-    "default": null,
-    "bound": {
-     "kind": "lower",
-     "value": 650,
-     "hedge": "over 650 muskets",
-     "basis_key": "taken_into_action|not_stated",
-     "as_of": "1863-07-01"
-    },
-    "basis": "documented bound, not a count: the report says \"over 650 muskets\" (taken_into_action|not_stated on 1863-07-01). The figure drawn stays the procedural share, clamped to the bound (at least 650).",
-    "sources": [],
-    "cites": [
-     {
-      "evidence_id": "cs-heth:0119"
-     }
-    ],
-    "evidence_ids": [
-     "cs-heth:0119"
-    ],
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 650,
       "high": 650,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         650,
         650
        ]
-      },
-      "by_as_of_status": {
-       "1863-07-01": {
-        "eligible": true,
-        "hedge": "lower",
-        "hedge_word": "over"
-       }
       }
      }
     ],
-    "note": "only bounds are eligible for this unit: no figure is adopted; the share is clamped to the lower bound 650 and the unit is flagged"
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -36507,7 +34790,7 @@
      "order": 2,
      "name": "Marcus A. Parks",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-heth:0136"
      ],
@@ -36657,18 +34940,7 @@
    "notes": [],
    "id": "cs-3c-heth-brockenbrough-55va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "W. S. Christian",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0025"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -36818,18 +35090,7 @@
    "notes": [],
    "id": "cs-3c-heth-archer-5albn",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "A. S. Van de Graaff",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0035"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -37016,18 +35277,7 @@
    "notes": [],
    "id": "cs-3c-heth-davis-11ms",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "F. M. Green",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0047"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -37046,18 +35296,7 @@
    "notes": [],
    "id": "cs-3c-heth-davis-42ms",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "H. R. Miller",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0049"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -37096,7 +35335,7 @@
      "order": 2,
      "name": "Gilreath",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-heth:0147"
      ],
@@ -37142,7 +35381,7 @@
      "order": 2,
      "name": "Charles Richardson",
      "rank": "Maj. Charles Richardson",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0018"
      ],
@@ -37521,37 +35760,7 @@
    "notes": [],
    "id": "cs-3c-pender-lane-7nc",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "J. McLeod Turner",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-pender:0132"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": null,
-      "detail": "Captain Turner, commanding the 7th North Carolina, was wounded in front of his command while leading it forward and left on the field (Lane's report; the report does not date the event, the brigade attack was on 3 July)."
-     }
-    },
-    {
-     "order": 2,
-     "name": "James G. Harris",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-pender:0133"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": null,
-      "detail": "Captain Harris assumed command of the 7th North Carolina after Turner was wounded (Lane's report; the report does not date the event)."
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -37610,7 +35819,7 @@
      "order": 1,
      "name": "S. D. Lowe",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pender:0134"
      ],
@@ -38400,31 +36609,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "estimate_in_report|officers_and_men",
       "low": 534,
       "high": 534,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-05-01/1863-06-08": [
         534,
         534
        ]
-      },
-      "by_as_of_status": {
-       "1863-05-01/1863-06-08": {
-        "eligible": false,
-        "why_not": "an engagement figure dated before the battle (1863-05-01/1863-06-08): another engagement"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (estimate_in_report|officers_and_men on 1863-05-01/1863-06-08: an engagement figure dated before the battle (1863-05-01/1863-06-08): another engagement): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -38553,31 +36755,24 @@
     }
    ],
    "strength_verified": {
-    "status": "no_eligible_figure",
+    "status": "no_documented_range",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
       "low": 220,
       "high": 220,
-      "tier": "documented",
+      "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-09": [
         220,
         220
        ]
-      },
-      "by_as_of_status": {
-       "1863-06-09": {
-        "eligible": false,
-        "why_not": "an engagement figure dated before the battle (1863-06-09): another engagement"
-       }
       }
      }
     ],
     "default": null,
-    "flag": "no_eligible_figure",
-    "note": "no documented figure is the fighting strength at the battle (taken_into_action|not_stated on 1863-06-09: an engagement figure dated before the battle (1863-06-09): another engagement): the figure drawn stays the procedural share"
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
    }
   },
   {
@@ -38631,18 +36826,7 @@
    "notes": [],
    "id": "cs-cav-hampton-jeffdavislegion",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "J. F. Waring",
-     "rank": "Lieutenant-Colonel",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-cav:0178"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -39186,7 +37370,7 @@
      "order": 1,
      "name": "Solomon Williams",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-cav:0183"
      ],
@@ -39518,25 +37702,7 @@
    "name_ledger": "Maj. Gen. Hancock (II Corps commander acting for Meade, Jul 1)",
    "commanders_ledger_cell": "Hancock",
    "children": [],
-   "own_gate": true,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Winfield S. Hancock",
-     "rank": "Maj. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-1d:0070"
-     ],
-     "role": "commanding at the front, 1 July",
-     "to": "1863-07-01",
-     "change": {
-      "event": "relieved",
-      "date": "1863-07-01",
-      "detail": "transferred the command to Maj. Gen. Slocum, who arrived between 5 and 6 p.m."
-     }
-    }
-   ]
+   "own_gate": true
   },
   {
    "army": "CS",
