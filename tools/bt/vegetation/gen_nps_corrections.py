@@ -626,6 +626,10 @@ LEFT_OUT_B.update({         # the fourth reading
     'NPSX-HABS-pa3988-p061-02': 'rows of fruit trees planted near the building by 2004 that suggest a historic orchard: a modern planting; the report claims no orchard of 1863',
     'NPSX-HABS-pa3648-p204-03': 'the hayfields, hedgerows and woodlot a visitor sees along Wainwright Avenue in 1998: the state of the park when it was surveyed, not dated to 1863 (the stone walls it mentions are structures)',
 })
+LEFT_OUT_B.update({         # the 16 November short quotes: a claim now holds an extract of at most 14 words, the passage stays in its span (loc.span)
+    'NPSX-CLR-LRT-p123-01': "Warren's words as Hunt quoted them (1888), the sentence 'The long line of woods on the west side of the Emmitsburg Road ... furnished an excellent place for the enemy to form out of sight': the same sentence stands inside the passage (loc.span) of VC-NPSX-CLR-ROT-V2-p169-01, whose short quote is the Douglass Woods sentence that follows it; the row's first clause is Warren's account of the view, no state of the ground",
+    'NPSX-GMP-1999-V1-p023-01': "'Their decision to leave the land untouched meant that woods grew up on the west slope of Little Round Top, ...': a later state (the growth after 1863, hard rule: not an 1863 profile); the words of the growth are held by VC-NPS-040, whose saved text reads 'Gulp's Hill' for Culp's Hill (a text-layer fault, so the short quote does not match the row letter for letter); the lead-in clause is context",
+})
 LEFT_OUT.update(LEFT_OUT_B)
 
 
