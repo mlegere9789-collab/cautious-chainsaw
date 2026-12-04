@@ -921,3 +921,113 @@ Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAM
 - cs-cav:0260: ANCHOR
 - cs-cav:0117: FIGURE_DISAGREE
 - cs-cav:0141: FIGURE_DISAGREE
+
+## us-3c-1d
+- us-3c-1d:0065: ASOF_WIDE
+- us-3c-1d:0067: ASOF_WIDE
+- us-3c-1d:0068: ANCHOR
+- us-3c-1d:0069: ASOF_WIDE
+- us-3c-1d:0070: ASOF_WIDE
+- us-3c-1d:0071: ASOF_WIDE
+- us-3c-1d:0072: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0074: ASOF_WIDE
+- us-3c-1d:0076: ASOF_WIDE
+- us-3c-1d:0077: ASOF_WIDE
+- us-3c-1d:0078: ANCHOR(tier)
+- us-3c-1d:0080: ANCHOR, ASOF_WIDE
+- us-3c-1d:0081: ANCHOR(tier)
+- us-3c-1d:0082: ANCHOR(tier)
+- us-3c-1d:0084: ANCHOR, ASOF_WIDE
+- us-3c-1d:0085: ANCHOR, ANCHOR(tier)
+- us-3c-1d:0087: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0088: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0089: FIGURE_DISAGREE
+- us-3c-1d:0090: FIGURE_DISAGREE
+- us-3c-1d:0092: FIGURE_DISAGREE
+- us-3c-1d:0094: FIGURE_DISAGREE
+- us-3c-1d:0097: FIGURE_DISAGREE
+- us-3c-1d:0098: FIGURE_DISAGREE
+- us-3c-1d:0099: FIGURE_DISAGREE
+- us-3c-1d:0101: FIGURE_DISAGREE
+- us-3c-1d:0102: FIGURE_DISAGREE
+- us-3c-1d:0105: FIGURE_DISAGREE
+- us-3c-1d:0107: FIGURE_DISAGREE
+- us-3c-1d:0110: FIGURE_DISAGREE
+- us-3c-1d:0116: ASOF_WIDE, FIGURE_DISAGREE
+- us-3c-1d:0117: FIGURE_DISAGREE
+- us-3c-1d:0119: FIGURE_DISAGREE
+- us-3c-1d:0120: FIGURE_DISAGREE
+- us-3c-1d:0121: FIGURE_DISAGREE
+- us-3c-1d:0122: ASOF_WIDE, FIGURE_DISAGREE
+- us-3c-1d:0126: FIGURE_DISAGREE
+- us-3c-1d:0127: ASOF_WIDE(period), FIGURE_DISAGREE
+- us-3c-1d:0128: ASOF_WIDE(period), FIGURE_DISAGREE
+- us-3c-1d:0157: ANCHOR(tier)
+- us-3c-1d:0182: ANCHOR(tier)
+- us-3c-1d:0183: ANCHOR(tier)
+- us-3c-1d:0189: ANCHOR(tier)
+- us-3c-1d:0191: ASOF_WIDE
+- us-3c-1d:0192: ANCHOR
+- us-3c-1d:0197: ANCHOR(tier), ANCHOR(year)
+- us-3c-1d:0212: ANCHOR(tier)
+- us-3c-1d:0213: ANCHOR
+- us-3c-1d:0214: ANCHOR(tier)
+- us-3c-1d:0215: ANCHOR(tier)
+- us-3c-1d:0216: ANCHOR(tier)
+- us-3c-1d:0217: ANCHOR(tier)
+- us-3c-1d:0218: ANCHOR(tier)
+- us-3c-1d:0219: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0220: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0221: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0222: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0223: ANCHOR(tier)
+- us-3c-1d:0224: ANCHOR(tier)
+- us-3c-1d:0225: ANCHOR(tier)
+- us-3c-1d:0226: ANCHOR(tier)
+- us-3c-1d:0228: ANCHOR(tier), ANCHOR(year), ASOF_WIDE
+- us-3c-1d:0230: FIGURE_DISAGREE
+- us-3c-1d:0239: ASOF_WIDE(waiver)
+- us-3c-1d:0240: ANCHOR
+- us-3c-1d:0242: ANCHOR(year)
+- us-3c-1d:0243: ANCHOR(year), CONFLICT(supersedes)
+- us-3c-1d:0246: FIGURE_DISAGREE
+- us-3c-1d:0247: FIGURE_DISAGREE
+- us-3c-1d:0249: ASOF_WIDE(waiver)
+- us-3c-1d:0268: ANCHOR(tier)
+- us-3c-1d:0269: ANCHOR(tier)
+- us-3c-1d:0270: ANCHOR(tier)
+- us-3c-1d:0271: ANCHOR(tier)
+- us-3c-1d:0272: ANCHOR(tier)
+- us-3c-1d:0273: ANCHOR(tier)
+- us-3c-1d:0274: ANCHOR(tier)
+- us-3c-1d:0275: ANCHOR(tier)
+- us-3c-1d:0276: ANCHOR(tier)
+- us-3c-1d:0277: ANCHOR(tier)
+- us-3c-1d:0279: ANCHOR(tier)
+- us-3c-1d:0282: ASOF_WIDE(period), FIGURE_DISAGREE
+- us-3c-1d:0283: ASOF_WIDE(period), FIGURE_DISAGREE
+- us-3c-1d:0284: ANCHOR(tier), CONFLICT(supersedes)
+- us-3c-1d:0285: ANCHOR(tier)
+- us-3c-1d:0286: ASOF_WIDE(waiver), FIGURE_DISAGREE
+- us-3c-1d:0289: FIGURE_DISAGREE
+- us-3c-1d:0290: ASOF_WIDE(period)
+- us-3c-1d:0296: ASOF_WIDE(period), FIGURE_DISAGREE
+- us-3c-1d:0299: FIGURE_DISAGREE
+- us-3c-1d:0300: ANCHOR(tier), ANCHOR(year)
+- us-3c-1d:0306: ASOF_WIDE
+- us-3c-1d:0307: FIGURE_DISAGREE
+- us-3c-1d:0308: ANCHOR(year), ASOF_POINT(anchor)
+- us-3c-1d:0312: ASOF_WIDE
+- us-3c-1d:0317: ASOF_WIDE, FIGURE_DISAGREE
+- us-3c-1d:0318: FIGURE_DISAGREE
+- us-3c-1d:0319: FIGURE_DISAGREE
+- us-3c-1d:0320: ANCHOR, ASOF_WIDE
+- us-3c-1d:0321: ANCHOR(tier), ASOF_WIDE
+- us-3c-1d:0325: CONFLICT(supersedes)
+- us-3c-1d:0342: ANCHOR(tier)
+- us-3c-1d:0344: ASOF_WIDE(waiver)
+- us-3c-1d:0368: ANCHOR(year)
+- us-3c-1d:0407: ASOF_WIDE(period), FIGURE_DISAGREE
+- us-3c-1d:0408: ASOF_WIDE(waiver)
+- us-3c-1d:0434: FIGURE_DISAGREE
+Beyond date/tier/anchor/note: change.date and to/from nulled on 16 lines (0065 0067 0069-0072 0074 0076 0077 0080 0084 0087 0088 0312 0320 0321: day not stated); value.period widened to as_of on 0127 0128 0282 0283 0290 0296 0407 (single day not stated); 0317 as_of and period set to 1863-07-02 (the inscription's date); 0308 as_of 1861-04-01/1861-06-01 (was an unstated point day); 0243, 0284, 0325 now supersede 0072, 0080, 0070 (the dated line replaces the line whose day was nulled); FIGURE_DISAGREE: 0230 0434 0117 0120 0289 0318 0319 0247 0126 0299 0307 and their counterparts (return rows 0089 0090 0094 0097-0099 0101 0102 0105 0107 0110 0116 and 0119 0121 0122 0246 0286 0296 0407 0282 0283 0127 0128) put into shared conflict sets, no default, false distinct_basis removed; the 141st sets (report_statement_1863_07_02 and monument_counts) merged under one key; waivers on 0239 0249 0344 0286 0408 (ASOF_WIDE, reasons stated).
