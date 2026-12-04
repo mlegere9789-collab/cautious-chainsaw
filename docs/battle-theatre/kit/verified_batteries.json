@@ -8,40 +8,40 @@
  "inputs": {
   "groups_json_sha256_16": "0f8769adf9294086",
   "evidence_files": {
-   "us-1c": "94ff8e6f4df9c02d",
-   "us-2c-1d": "d171b056fab13751",
-   "us-2c-2d3d": "60dd6d6d57efc136",
-   "us-3c-1d": "c124cfcf877b8423",
-   "us-3c-2d": "1614069f0d6b72b4",
-   "us-5c": "2fd627b0c739d290",
-   "us-6c": "022ed8ffb733f87f",
-   "us-11c": "3d22938ff2bffbef",
-   "us-12c": "8a2e588caa8a1442",
-   "us-art-corps": "39313847b4b00673",
-   "us-art-reserve-horse": "7283c96456bb9154",
-   "us-cav": "e625956cbfbd7493",
-   "army-hq": "128dec19f52d907d",
-   "cs-mclaws": "5224a0114fd24eec",
-   "cs-pickett": "9bf5eaee53b77db6",
-   "cs-hood": "77b242976a0e283b",
-   "cs-early": "c1d6992bbf53e8fa",
-   "cs-johnson": "c3baae01326935e0",
-   "cs-rodes": "12c369f3cbe73468",
-   "cs-anderson": "7f2e4febacdbf0c6",
-   "cs-heth": "8e49998f542ae4db",
-   "cs-pender": "f9681937df5433c5",
-   "cs-art-1c": "1326d903adc2befa",
-   "cs-art-2c": "69e5cd9fef4e3c24",
-   "cs-art-3c": "a196af0437faad6a",
-   "cs-cav": "55955f098d4cb419"
+   "us-1c": "7112502c432dda90",
+   "us-2c-1d": "2826a767ba9d5dbd",
+   "us-2c-2d3d": "3d1f399c48017f28",
+   "us-3c-1d": "efdebf3202ffadb3",
+   "us-3c-2d": "4504e8249f774e1f",
+   "us-5c": "598d8ecc4307a385",
+   "us-6c": "0e7b29ade4de6a12",
+   "us-11c": "d48f7d4e8a96f4a4",
+   "us-12c": "4c6c36041ce8c07c",
+   "us-art-corps": "a4ae2ce713a46a64",
+   "us-art-reserve-horse": "0855fbb4c2bd8341",
+   "us-cav": "0f89f27588b9d2cd",
+   "army-hq": "df020f8929acfd5c",
+   "cs-mclaws": "3059b5952824bd61",
+   "cs-pickett": "5836e9d60ce23343",
+   "cs-hood": "2f86d33626cee0d2",
+   "cs-early": "f8a2e9f631863d02",
+   "cs-johnson": "1bacec77d72837e8",
+   "cs-rodes": "87094cf642b2e4d0",
+   "cs-anderson": "f95c1f51bb9ecef2",
+   "cs-heth": "5a6f4b726514d2c4",
+   "cs-pender": "f3e1baa69d076c39",
+   "cs-art-1c": "7e4a5be0bf0ba32e",
+   "cs-art-2c": "5a02e12e3879a3bd",
+   "cs-art-3c": "e186b701f7caf4ba",
+   "cs-cav": "419e6fdc61c5ba1c"
   }
  },
  "totals": {
   "batteries": 131,
   "formations": 33,
-  "verified": 68,
+  "verified": 62,
   "inferred": 23,
-  "conflict": 6,
+  "conflict": 12,
   "gap": 32,
   "unverified": 2
  },
@@ -236,7 +236,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "conflict",
    "guns": [
     {
      "as_of": "1863-07-01",
@@ -264,10 +264,11 @@
       "report_id": "ME-S004",
       "printed_page": "81-82",
       "offset": 223238
-     }
+     },
+     "alt": "A"
     },
     {
-     "as_of": "1863-07-01T16:00/1863-07-01T23:59",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -293,7 +294,8 @@
       "report_id": "OR27-1-R028",
       "printed_page": 231,
       "offset": 761301
-     }
+     },
+     "alt": "B"
     },
     {
      "as_of": "1863-07-03",
@@ -330,14 +332,7 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
-     }
-    },
-    "1863-07-01T16:00/1863-07-01T23:59": {
-     "present": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
+      "lines": 2
      }
     },
     "1863-07-03": {
@@ -397,7 +392,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "conflict",
    "guns": [
     {
      "as_of": "1863-07-01",
@@ -455,10 +450,11 @@
       "report_id": "OR27-1-R028",
       "printed_page": 230,
       "offset": 756082
-     }
+     },
+     "alt": "A"
     },
     {
-     "as_of": "1863-07-01T16:00/1863-07-01T23:59",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -484,7 +480,8 @@
       "report_id": "OR27-1-R028",
       "printed_page": 231,
       "offset": 761037
-     }
+     },
+     "alt": "B"
     },
     {
      "as_of": "1863-07-03",
@@ -524,16 +521,9 @@
       "lines": 1
      },
      "present": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
-     }
-    },
-    "1863-07-01T16:00/1863-07-01T23:59": {
-     "present": {
       "low": 5,
-      "high": 5,
-      "lines": 1
+      "high": 6,
+      "lines": 2
      }
     },
     "1863-07-03": {
@@ -702,7 +692,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "conflict",
    "guns": [
     {
      "as_of": "1863-07-01",
@@ -761,10 +751,11 @@
       "report_id": "OR27-1-R028",
       "printed_page": 229,
       "offset": 751075
-     }
+     },
+     "alt": "A"
     },
     {
-     "as_of": "1863-07-01T16:00/1863-07-01T23:59",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -790,7 +781,8 @@
       "report_id": "OR27-1-R028",
       "printed_page": 231,
       "offset": 760749
-     }
+     },
+     "alt": "B"
     },
     {
      "as_of": "1863-07-03",
@@ -830,16 +822,9 @@
       "lines": 1
      },
      "present": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
-     }
-    },
-    "1863-07-01T16:00/1863-07-01T23:59": {
-     "present": {
       "low": 4,
-      "high": 4,
-      "lines": 1
+      "high": 6,
+      "lines": 2
      }
     },
     "1863-07-03": {
@@ -1682,7 +1667,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "conflict",
    "guns": [
     {
      "as_of": "1863-07-02",
@@ -1711,10 +1696,11 @@
       "report_id": "OR27-1-R028",
       "printed_page": 235,
       "offset": 775031
-     }
+     },
+     "alt": "A"
     },
     {
-     "as_of": "1863-07-02T17:30/1863-07-02T23:59",
+     "as_of": "1863-07-02",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -1741,22 +1727,16 @@
       "report_id": "OR27-1-R186",
       "printed_page": 591,
       "offset": 2073385
-     }
+     },
+     "alt": "B"
     }
    ],
    "range_by_date": {
     "1863-07-02": {
      "present": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
-     }
-    },
-    "1863-07-02T17:30/1863-07-02T23:59": {
-     "present": {
       "low": 4,
-      "high": 4,
-      "lines": 1
+      "high": 6,
+      "lines": 2
      }
     }
    },
@@ -2349,7 +2329,7 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "conflict",
    "guns": [
     {
      "as_of": "1863-07-01",
@@ -2378,10 +2358,11 @@
       "report_id": "OR27-1-R264",
       "printed_page": 747,
       "offset": 2613598
-     }
+     },
+     "alt": "A"
     },
     {
-     "as_of": "1863-07-01T16:00/1863-07-01T23:59",
+     "as_of": "1863-07-01",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -2407,22 +2388,16 @@
       "report_id": "OR27-1-R028",
       "printed_page": 231,
       "offset": 760905
-     }
+     },
+     "alt": "B"
     }
    ],
    "range_by_date": {
     "1863-07-01": {
      "present": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
-     }
-    },
-    "1863-07-01T16:00/1863-07-01T23:59": {
-     "present": {
       "low": 4,
-      "high": 4,
-      "lines": 1
+      "high": 6,
+      "lines": 2
      }
     }
    },
@@ -2550,8 +2525,38 @@
      ]
     }
    ],
-   "status": "verified",
+   "status": "conflict",
    "guns": [
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "six light 12-pounders",
+       "count": 6,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0148"
+     ],
+     "cite": {
+      "id": "us-art-corps:0148",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 747,
+      "offset": 2613394
+     },
+     "alt": "B"
+    },
     {
      "as_of": "1863-07-01",
      "state": "present",
@@ -2579,36 +2584,8 @@
       "report_id": "OR27-1-R028",
       "printed_page": 229,
       "offset": 752631
-     }
-    },
-    {
-     "as_of": "1863-07-01T10:00/1863-07-01T16:00",
-     "state": "present",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "six light 12-pounders",
-       "count": 6,
-       "type_id": null,
-       "type_candidates": [
-        "napoleon_12pdr_m1857",
-        "12pdr_howitzer"
-       ]
-      }
-     ],
-     "total": 6,
-     "tier": "documented",
-     "evidence_ids": [
-      "us-art-corps:0148"
-     ],
-     "cite": {
-      "id": "us-art-corps:0148",
-      "source_id": "OR27-1",
-      "part": 1,
-      "report_id": "OR27-1-R264",
-      "printed_page": 747,
-      "offset": 2613394
-     }
+     },
+     "alt": "A"
     }
    ],
    "range_by_date": {
@@ -2616,14 +2593,7 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
-     }
-    },
-    "1863-07-01T10:00/1863-07-01T16:00": {
-     "present": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
+      "lines": 2
      }
     }
    },
@@ -2849,7 +2819,7 @@
      "alt": "A"
     },
     {
-     "as_of": "1863-07-01T11:00/1863-07-01T16:00",
+     "as_of": "1863-07-01T11:00",
      "state": "present",
      "scope": "battery",
      "pieces": [
@@ -2887,7 +2857,7 @@
       "lines": 1
      }
     },
-    "1863-07-01T11:00/1863-07-01T16:00": {
+    "1863-07-01T11:00": {
      "present": {
       "low": 4,
       "high": 4,

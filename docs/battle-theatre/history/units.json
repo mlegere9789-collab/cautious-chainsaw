@@ -49,11 +49,11 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "b72b03338ca808d0ef1a1aec7f3546931578dbc6497481af54fd1f2e1e00841b",
+   "table_sha256": "3edb12d74f2d86f70ad6d9af3aa6dccc284cac29c7f5c3017351d420e3b8f02b",
    "counts": {
-    "commanders": 660,
-    "strength_adopted": 120,
-    "strength_conflict": 33,
+    "commanders": 632,
+    "strength_adopted": 119,
+    "strength_conflict": 34,
     "strength_bound_only": 1,
     "strength_no_eligible_figure": 13,
     "strength_no_documented_range": 38
@@ -289,7 +289,7 @@
      "order": 1,
      "name": "John F. Reynolds",
      "rank": "Maj. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0130"
      ],
@@ -433,8 +433,7 @@
      "evidence_ids": [
       "us-1c:0011"
      ],
-     "role": "commanding the brigade",
-     "from": "1863-07-01"
+     "role": "commanding the brigade"
     }
    ]
   },
@@ -531,53 +530,32 @@
    "id": "us-1c-1d-meredith-24mi",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Henry A. Morrow",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-1c:0037"
-     ],
-     "role": "commanding the regiment",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-01",
-      "detail": "wounded just before reaching the barricade west of the seminary building and left the field"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Albert M. Edwards",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-1c:0038"
-     ],
-     "role": "commanding the regiment",
-     "from": "1863-07-01"
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|officers_and_men",
     "min": 496,
     "max": 496,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01 to 1863-07-01/1863-07-03; 2 lines (BL3-S016, OR27-1-R033); range 496 to 496 on 1863-07-01 (the same figure on every date; the other dates are in the alternatives). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 2 lines (BL3-S016, OR27-1-R033); range 496 to 496 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
-     "OR27-1"
+     "OR27-1",
+     "BL-3"
     ],
     "cites": [
      {
       "report_id": "OR27-1-R033",
       "printed_page": 269,
       "evidence_id": "us-1c:0152"
+     },
+     {
+      "report_id": "BL3-S016",
+      "printed_page": 141,
+      "evidence_id": "us-1c:0266"
      }
     ],
     "evidence_ids": [
-     "us-1c:0152"
+     "us-1c:0152",
+     "us-1c:0266"
     ],
     "alternatives": [
      {
@@ -585,22 +563,15 @@
       "low": 496,
       "high": 496,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
-        496,
-        496
-       ],
-       "1863-07-01/1863-07-03": [
         496,
         496
        ]
       },
       "by_as_of_status": {
        "1863-07-01": {
-        "eligible": true
-       },
-       "1863-07-01/1863-07-03": {
         "eligible": true
        }
       }
@@ -636,7 +607,7 @@
      "order": 1,
      "name": "Lucius Fairchild",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0040"
      ],
@@ -1256,13 +1227,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-01": [
         0,
         250
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
+       "1863-07-01": {
         "eligible": true,
         "hedge": "upper",
         "hedge_word": "less than"
@@ -1295,34 +1266,6 @@
    "id": "us-1c-1d-cutler-147ny",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Francis C. Miller",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-1c:0059"
-     ],
-     "role": "commanding the regiment",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-01",
-      "detail": "severely wounded at the head of his regiment on the 1st (Cutler)"
-     }
-    },
-    {
-     "order": 2,
-     "name": "George Harney",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-1c:0060"
-     ],
-     "role": "commanding the regiment",
-     "from": "1863-07-01"
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|officers_and_men",
@@ -1572,7 +1515,7 @@
      "role": "commanding the brigade",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "fell severely wounded while directing his command"
      }
     },
@@ -1585,10 +1528,9 @@
       "us-1c:0016"
      ],
      "role": "commanding the brigade",
-     "from": "1863-07-01",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "wounded while exercising the command (Robinson)"
      }
     },
@@ -1601,10 +1543,9 @@
       "us-1c:0017"
      ],
      "role": "commanding the brigade",
-     "from": "1863-07-01",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "wounded while exercising the command (Robinson)"
      }
     },
@@ -1612,7 +1553,7 @@
      "order": 4,
      "name": "Richard Coulter",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0018"
      ],
@@ -1623,7 +1564,7 @@
      "order": 5,
      "name": "Peter Lyle",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0711"
      ],
@@ -1646,7 +1587,7 @@
      "order": 6,
      "name": "Richard Coulter",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0020"
      ],
@@ -1673,33 +1614,6 @@
    "id": "us-1c-2d-paul-16me",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Charles W. Tilden",
-     "rank": "Col.",
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-1c:0064"
-     ],
-     "role": "commanding the regiment",
-     "change": {
-      "event": "captured",
-      "date": "1863-07-01",
-      "detail": "summoned to surrender with the remnant of the regiment on Seminary Ridge; Small: the colonel on his way to Richmond"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Archibald D. Leavitt",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-1c:0065"
-     ],
-     "role": "commanding the regiment"
-    }
-   ],
    "strength_verified": {
     "status": "conflict",
     "alternatives": [
@@ -1759,12 +1673,8 @@
         292
        ],
        "1863-07-01": [
-        275,
-        275
-       ],
-       "1863-07-01/1863-07-02": [
         40,
-        40
+        275
        ]
       },
       "by_as_of_status": {
@@ -1776,9 +1686,6 @@
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
-       },
-       "1863-07-01/1863-07-02": {
-        "eligible": true
        }
       }
      }
@@ -1810,14 +1717,14 @@
      "order": 1,
      "name": "Samuel H. Leonard",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0067"
      ],
      "role": "commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "wounded early in the fight; Lieut. Col. Batchelder took the command of the regiment (Batchelder; Robinson says Leonard then also commanded the brigade)"
      }
     },
@@ -1829,8 +1736,7 @@
      "evidence_ids": [
       "us-1c:0068"
      ],
-     "role": "commanding the regiment",
-     "from": "1863-07-01"
+     "role": "commanding the regiment"
     }
    ],
    "strength_verified": {
@@ -1910,7 +1816,7 @@
      "role": "commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "wounded; later absent a prisoner (Moffett)"
      }
     },
@@ -1922,8 +1828,7 @@
      "evidence_ids": [
       "us-1c:0071"
      ],
-     "role": "commanding the regiment",
-     "from": "1863-07-01"
+     "role": "commanding the regiment"
     }
    ],
    "strength_verified": {
@@ -2371,7 +2276,7 @@
      "role": "commanding the regiment",
      "change": {
       "event": "captured",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "taken prisoner passing through Gettysburg (Wheelock; Baxter adds that he escaped and rejoined the regiment)"
      }
     },
@@ -2379,12 +2284,11 @@
      "order": 2,
      "name": "Charles Northrup",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0084"
      ],
-     "role": "commanding the regiment",
-     "from": "1863-07-01"
+     "role": "commanding the regiment"
     }
    ],
    "strength_verified": {
@@ -2565,21 +2469,7 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "estimate_in_report|not_stated",
-    "min": 100,
-    "max": 100,
-    "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01 to 1863-07-01T16:00/1863-07-01T23:59; 2 lines; range 100 to 100 on 1863-07-01T16:00/1863-07-01T23:59. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them.",
-    "sources": [],
-    "cites": [
-     {
-      "evidence_id": "us-1c:0502"
-     }
-    ],
-    "evidence_ids": [
-     "us-1c:0502"
-    ],
+    "status": "conflict",
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
@@ -2612,15 +2502,11 @@
       "low": 0,
       "high": 300,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         0,
         300
-       ],
-       "1863-07-01T16:00/1863-07-01T23:59": [
-        100,
-        100
        ]
       },
       "by_as_of_status": {
@@ -2628,16 +2514,12 @@
         "eligible": true,
         "hedge": "upper",
         "hedge_word": "less than"
-       },
-       "1863-07-01T16:00/1863-07-01T23:59": {
-        "eligible": true
        }
       }
      }
     ],
-    "figure_kind": "not_stated",
-    "exact": true,
-    "as_of": "1863-07-01T16:00/1863-07-01T23:59"
+    "default": null,
+    "note": "the table holds a conflict set for this unit: every alternative is carried as a selectable scenario and none is the default; the figure drawn stays the procedural share until the owner decides"
    }
   },
   {
@@ -2805,7 +2687,7 @@
      "order": 2,
      "name": "Abner Doubleday",
      "rank": "Maj. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0008"
      ],
@@ -2856,7 +2738,7 @@
      "order": 2,
      "name": "Thomas A. Rowley",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0025"
      ],
@@ -3234,7 +3116,7 @@
      "role": "commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "hit in both legs at 4.20 p. m.; the right leg was amputated (McFarland)"
      }
     },
@@ -3318,7 +3200,7 @@
      "role": "commanding the brigade",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "wounded severely, carried into the barn (Wister)"
      }
     },
@@ -3331,10 +3213,9 @@
       "us-1c:0029"
      ],
      "role": "commanding the brigade",
-     "from": "1863-07-01",
      "change": {
       "event": "wounded",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "wounded in the mouth; sent word to Col. Dana to take command; he took the brigade after Col. Stone was wounded (Wister, p. 332)"
      }
     },
@@ -3558,7 +3439,7 @@
      "order": 1,
      "name": "Langhorne Wister",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0116"
      ],
@@ -3590,7 +3471,7 @@
      "order": 3,
      "name": "Cornelius C. Widdis",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0118"
      ],
@@ -3606,14 +3487,10 @@
       "low": 400,
       "high": 417,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
        "1863-07-01": [
         400,
-        400
-       ],
-       "1863-07-01/1863-07-03": [
-        417,
         417
        ]
       },
@@ -3622,9 +3499,6 @@
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "nearly"
-       },
-       "1863-07-01/1863-07-03": {
-        "eligible": true
        }
       }
      },
@@ -3719,7 +3593,7 @@
      "role": "commanding the brigade",
      "change": {
       "event": "wounded",
-      "date": "1863-07-03",
+      "date": null,
       "detail": "wounded soon after Gen. Hancock, at the end of the repulse of the heavy column that Randall describes under the third day of the battle (the passage prints no date); Newton dates the wound the day before"
      }
     },
@@ -3742,12 +3616,11 @@
      "order": 2,
      "name": "Francis V. Randall",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-1c:0033"
      ],
-     "role": "commanding the brigade",
-     "from": "1863-07-03"
+     "role": "commanding the brigade"
     }
    ]
   },
@@ -4062,7 +3935,7 @@
      "order": 1,
      "name": "Greenleaf T. Stevens",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0254"
      ],
@@ -4175,39 +4048,7 @@
     "1st NY E&L"
    ],
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Gilbert H. Reynolds",
-     "rank": "Capt.",
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-art-corps:0252"
-     ],
-     "role": "commanding the battery",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-01",
-      "detail": "severely wounded in the right eye while moving the battery on 1 July; he refused for some time to leave the field"
-     }
-    },
-    {
-     "order": 2,
-     "name": "George Breck",
-     "rank": "Lieut.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-art-corps:0253"
-     ],
-     "role": "commanding the battery",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-01",
-      "detail": "took command when Captain Reynolds was wounded on 1 July"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -4428,7 +4269,6 @@
      "role": "commanding the corps",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "took the corps from Hancock when the action was over; Hancock told Meade so in a note sent as he was wounded"
      }
     },
@@ -4436,14 +4276,13 @@
      "order": 3,
      "name": "John C. Caldwell",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0265"
      ],
      "role": "commanding the corps",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "senior officer of the corps after Hancock and Gibbon were wounded, as Gibbon's aide told General Meade after the repulse"
      }
     },
@@ -4585,7 +4424,7 @@
      "order": 2,
      "name": "H. Boyd McKeen",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0074"
      ],
@@ -4621,7 +4460,7 @@
      "order": 1,
      "name": "Charles E. Hapgood",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0079"
      ],
@@ -4919,11 +4758,8 @@
       "us-2c-1d:0387"
      ],
      "role": "lieutenant colonel, resumed command",
-     "from": "1863-07-02",
-     "to": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
       "detail": "McKeen, who became brigade commander when Cross fell, \"directed Colonel McFarlane to resume command of the Regiment\"; \"from that moment until the battle ended the Regiment was in charge of Colonel McFarlane\""
      }
     }
@@ -5125,7 +4961,7 @@
      "order": 1,
      "name": "Richard C. Bentley",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0082"
      ],
@@ -5244,7 +5080,7 @@
       "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-02": [
         75,
         75
        ]
@@ -5589,7 +5425,7 @@
      "order": 1,
      "name": "Orlando H. Morris",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0084"
      ],
@@ -5604,7 +5440,7 @@
      "order": 2,
      "name": "John S. Hammell",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0085"
      ],
@@ -5702,7 +5538,7 @@
       "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-02T18:00": [
         515,
         515
        ]
@@ -5831,8 +5667,7 @@
      "role": "commanding the regiment",
      "change": {
       "event": "killed",
-      "date": "1863-07-02",
-      "detail": "killed in the action of the 2d"
+      "detail": "killed; the report records his death at the end of its account of the brigade, in a sentence that gives no day"
      }
     },
     {
@@ -5920,7 +5755,7 @@
      "order": 2,
      "name": "Charles H. Christman",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0088"
      ],
@@ -5992,15 +5827,14 @@
      "role": "colonel",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "wounded on the 2d and at the division hospital on the morning of the 3d"
+      "detail": "wounded and at the division hospital on the morning of the 3d; the passage does not give the day of the wound"
      }
     },
     {
      "order": 2,
      "name": "Leman W. Bradley",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0090"
      ],
@@ -6165,7 +5999,7 @@
      "order": 1,
      "name": "Hiram L. Brown",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-1d:0091"
      ],
@@ -6287,7 +6121,6 @@
      "role": "commanding the division; twice also commanding the Second Corps",
      "change": {
       "event": "wounded",
-      "date": "1863-07-03",
       "detail": "severely wounded late in the repulse of the assault of the 3d; left the field and gave the division to Harrow"
      }
     },
@@ -6295,7 +6128,7 @@
      "order": 2,
      "name": "William Harrow",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0188"
      ],
@@ -6352,38 +6185,6 @@
    "id": "us-2c-2d-harrow-19me",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Francis E. Heath",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0190"
-     ],
-     "role": "colonel commanding the regiment",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-03",
-      "detail": "struck down by a piece of shell as the regiment reached the copse of trees"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Henry W. Cunningham",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0191"
-     ],
-     "role": "lieutenant colonel; commanded the regiment from the wounding of Heath",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "the command devolved on him when Heath was struck down at the copse of trees"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "conflict",
     "alternatives": [
@@ -6466,7 +6267,7 @@
      "order": 1,
      "name": "George H. Ward",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0192"
      ],
@@ -6575,14 +6376,13 @@
      "order": 1,
      "name": "William Colvill, jr.",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0193"
      ],
      "role": "colonel commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "shot down in the charge on the Alabama brigade, \"severely, and I fear mortally\""
      }
     },
@@ -6590,16 +6390,13 @@
      "order": 2,
      "name": "Nathan S. Messick",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0194"
      ],
      "role": "captain; commanded the regiment from the evening of 2 July until killed",
-     "from": "1863-07-02",
-     "to": "1863-07-03",
      "change": {
       "event": "killed",
-      "date": "1863-07-03",
       "detail": "took command on 2 July when Colvill, Adams and Downie fell; fell early in the action of the 3d"
      }
     },
@@ -6614,7 +6411,6 @@
      "role": "captain commanding the regiment after Messick fell",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "signs the report as commanding the regiment; the command came to him when Messick fell"
      }
     }
@@ -6751,7 +6547,7 @@
      "order": 1,
      "name": "James Huston",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0196"
      ],
@@ -6894,38 +6690,6 @@
    "id": "us-2c-2d-webb-69pa",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Dennis O'Kane",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0199"
-     ],
-     "role": "colonel commanding the regiment",
-     "change": {
-      "event": "killed",
-      "date": "1863-07-03",
-      "detail": "killed in the repulse of the assault of the 3d (the list of officers mortally wounded prints him)"
-     }
-    },
-    {
-     "order": 2,
-     "name": "William Davis",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0200"
-     ],
-     "role": "captain; commanded the regiment from the fall of O'Kane and Tschudy",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "the command fell to him after the colonel and the lieutenant colonel were killed and the major wounded"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "no_documented_range",
     "alternatives": [
@@ -7123,7 +6887,6 @@
      "role": "lieutenant colonel commanding the regiment after Baxter was wounded",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "signs as commanding the regiment; the command passed to him when Baxter was wounded"
      }
     }
@@ -7383,7 +7146,7 @@
      "order": 1,
      "name": "Paul J. Revere",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0203"
      ],
@@ -7420,7 +7183,6 @@
      "role": "captain commanding the regiment after Macy was wounded",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "signs as commanding the regiment after Macy was wounded; \"but 3 out of 13 officers\" remained"
      }
     }
@@ -7484,38 +7246,6 @@
    "id": "us-2c-2d-hall-7mi",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Amos E. Steele, jr.",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0206"
-     ],
-     "role": "lieutenant colonel commanding the regiment",
-     "change": {
-      "event": "killed",
-      "date": "1863-07-03",
-      "detail": "killed by a bullet through the brain on the crest of the hill, in the assault of the 3d"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Sylvanus W. Curtis",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0207"
-     ],
-     "role": "major commanding the regiment after Steele was killed",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "signs as commanding the regiment after Steele was killed"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|officers_and_men",
@@ -7642,7 +7372,7 @@
      "order": 1,
      "name": "Max A. Thoman",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0208"
      ],
@@ -7664,7 +7394,6 @@
      "role": "captain commanding the battalion after Thoman was wounded",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
       "detail": "signs as commanding the regiment after Thoman was wounded"
      }
     }
@@ -7737,19 +7466,7 @@
     "us-2c-3d-smyth",
     "us-2c-3d-willard"
    ],
-   "own_gate": true,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Alexander Hays",
-     "rank": "Brig. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0067"
-     ],
-     "role": "commanding the division"
-    }
-   ]
+   "own_gate": true
   },
   {
    "army": "US",
@@ -7984,24 +7701,7 @@
    "notes": [],
    "id": "us-2c-3d-carroll-7wv",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Jonathan H. Lockwood",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0211"
-     ],
-     "role": "lieutenant colonel commanding the regiment",
-     "change": {
-      "event": "wounded",
-      "date": null,
-      "detail": "wounded (the date is not stated)"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -8095,18 +7795,6 @@
    "id": "us-2c-3d-smyth-14ct",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Theodore G. Ellis",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-2c-2d3d:0082"
-     ],
-     "role": "major commanding the regiment"
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|rank_and_file",
@@ -8202,7 +7890,7 @@
      "order": 1,
      "name": "Edward P. Harris",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0214"
      ],
@@ -8217,7 +7905,7 @@
      "order": 2,
      "name": "Thomas B. Hizar",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0215"
      ],
@@ -8232,7 +7920,7 @@
      "order": 3,
      "name": "William Smith",
      "rank": "Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0216"
      ],
@@ -8548,16 +8236,13 @@
      "order": 2,
      "name": "Eliakim Sherrill",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0219"
      ],
      "role": "colonel of the 126th New York; commanded the brigade after Willard fell",
-     "from": "1863-07-02",
-     "to": "1863-07-03",
      "change": {
       "event": "killed",
-      "date": "1863-07-03",
       "detail": "assumed command after Willard fell on the evening of the 2d; killed about 4 p.m. on the 3d"
      }
     },
@@ -8565,14 +8250,13 @@
      "order": 3,
      "name": "James M. Bull",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0220"
      ],
      "role": "lieutenant colonel of the 126th New York; commanded the brigade after Sherrill",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "the command of the brigade devolved on him when Sherrill fell; he signs the report of 8 July as commanding the brigade"
      }
     }
@@ -8610,7 +8294,6 @@
      "role": "major commanding the battalion",
      "change": {
       "event": "wounded",
-      "date": "1863-07-03",
       "detail": "severely wounded (Hays's report, of the brigade after the fall of Sherrill)"
      }
     }
@@ -8705,7 +8388,7 @@
      "order": 1,
      "name": "Clinton D. MacDougall",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0222"
      ],
@@ -8720,7 +8403,7 @@
      "order": 2,
      "name": "Isaac M. Lusk",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0223"
      ],
@@ -8755,14 +8438,21 @@
       "low": 390,
       "high": 390,
       "tier": "documented",
-      "spans_dates": false,
+      "spans_dates": true,
       "by_as_of": {
+       "1863-07-02": [
+        390,
+        390
+       ],
        "1863-07-02/1863-07-03": [
         390,
         390
        ]
       },
       "by_as_of_status": {
+       "1863-07-02": {
+        "eligible": true
+       },
        "1863-07-02/1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
@@ -8877,14 +8567,13 @@
      "order": 1,
      "name": "Eliakim Sherrill",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-2c-2d3d:0225"
      ],
      "role": "colonel commanding the regiment; commanded the brigade after Willard fell",
      "change": {
       "event": "killed",
-      "date": "1863-07-03",
       "detail": "killed about 4 p.m. on the 3d while commanding the brigade"
      }
     },
@@ -8899,7 +8588,6 @@
      "role": "lieutenant colonel; commanded the brigade from the fall of Sherrill",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
       "detail": "took the Third Brigade when Sherrill fell and signs the report of 8 July as commanding it; the regiment passed to its next officer (not named in the report)"
      }
     }
@@ -9016,7 +8704,7 @@
      "order": 1,
      "name": "Albert S. Sheldon",
      "rank": "Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0255"
      ],
@@ -9031,7 +8719,7 @@
      "order": 2,
      "name": "James McKay Rorty",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0256"
      ],
@@ -9177,7 +8865,7 @@
      "order": 1,
      "name": "George A. Woodruff",
      "rank": "Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0260"
      ],
@@ -9311,10 +8999,9 @@
       "us-3c-1d:0065"
      ],
      "role": "commanding the corps",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "Birney found him seriously wounded at 6 o'clock on 2 July"
      }
     },
@@ -9359,10 +9046,9 @@
       "us-3c-1d:0067"
      ],
      "role": "also commanding the Third Corps (Birney in immediate command)",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "directed by Meade to assume command of the Third Corps in addition to his own; the immediate command of the Third devolved on Birney"
      }
     },
@@ -9422,27 +9108,10 @@
       "us-3c-1d:0069"
      ],
      "role": "commanding the division",
-     "to": "1863-07-02",
      "change": {
       "event": "other",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "took command of the Third Corps when Sickles was wounded, leaving the division to Ward"
-     }
-    },
-    {
-     "order": 2,
-     "name": "J. H. Hobart Ward",
-     "rank": "Brig. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0070"
-     ],
-     "role": "commanding the division after Birney",
-     "from": "1863-07-02",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "placed in command of the division by the wounding of Sickles"
      }
     },
     {
@@ -9500,27 +9169,10 @@
       "us-3c-1d:0071"
      ],
      "role": "commanding the brigade",
-     "to": "1863-07-02",
      "change": {
       "event": "captured",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "wounded and taken prisoner by the enemy"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Andrew H. Tippin",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0072"
-     ],
-     "role": "commanding the brigade after Graham fell",
-     "from": "1863-07-02",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "Graham, wounded, directed him to take command"
      }
     },
     {
@@ -9901,10 +9553,9 @@
       "us-3c-1d:0076"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "captured",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "taken by the enemy with Graham; Bowen left him exhausted at a log house, \"I have no doubt he was taken prisoner there\""
      }
     },
@@ -9917,10 +9568,9 @@
       "us-3c-1d:0077"
      ],
      "role": "commanding the regiment after Cavada was taken",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "assumed command when Cavada was left behind at a log house"
      }
     }
@@ -9999,7 +9649,7 @@
      "order": 2,
      "name": "Edward R. Bowen",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0078"
      ],
@@ -10172,10 +9822,9 @@
       "us-3c-1d:0074"
      ],
      "role": "commanding the brigade",
-     "to": "1863-07-02",
      "change": {
       "event": "other",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "placed in command of the division by the wounding of Sickles"
      }
     },
@@ -10230,51 +9879,7 @@
    "notes": [],
    "id": "us-3c-1d-ward-20in",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "John Wheeler",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0080"
-     ],
-     "role": "colonel",
-     "to": "1863-07-02",
-     "change": {
-      "event": "killed",
-      "date": "1863-07-02",
-      "detail": "shot through the head at the head of his regiment"
-     }
-    },
-    {
-     "order": 1,
-     "name": "John Wheeler",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0284"
-     ],
-     "role": "colonel",
-     "to": "1863-07-02",
-     "change": {
-      "event": "killed",
-      "date": "1863-07-02",
-      "detail": "shot through the head at the head of his regiment"
-     }
-    },
-    {
-     "order": 2,
-     "name": "William C. L. Taylor",
-     "rank": "Lieut. Col.",
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-3c-1d:0033"
-     ],
-     "role": "lieutenant colonel"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -10390,40 +9995,6 @@
    "id": "us-3c-1d-ward-4me",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Elijah Walker",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0081"
-     ],
-     "role": "colonel",
-     "to": "1863-07-02",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "wounded early; kept the command until the regiment fell back, then was taken to the rear"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Edwin Libby",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0082"
-     ],
-     "role": "captain; senior officer present",
-     "from": "1863-07-02",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "the command devolved on him when Walker was taken to the rear"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "no_documented_range",
     "alternatives": [
@@ -10491,10 +10062,9 @@
       "us-3c-1d:0312"
      ],
      "role": "major; took charge of the regiment when Higgins was wounded",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "the major succeeded Higgins in command"
      }
     }
@@ -10553,10 +10123,9 @@
       "us-3c-1d:0084"
      ],
      "role": "colonel",
-     "to": "1863-07-02",
      "change": {
       "event": "killed",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "shot through the head while leading a charge"
      }
     },
@@ -10564,15 +10133,14 @@
      "order": 2,
      "name": "Francis M. Cummins",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0321"
      ],
      "role": "lieutenant colonel",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "wounded; the command passed to Captain Weygant"
      }
     },
@@ -10585,10 +10153,9 @@
       "us-3c-1d:0320"
      ],
      "role": "captain; took the regiment when Cummins was wounded",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "the command devolved on him after Ellis, Cromwell and Cummins fell"
      }
     }
@@ -10945,7 +10512,7 @@
      "order": 1,
      "name": "Byron R. Pierce",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-1d:0085"
      ],
@@ -11143,40 +10710,6 @@
    "id": "us-3c-1d-trobriand-110pa",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "David M. Jones",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0087"
-     ],
-     "role": "commanding the regiment",
-     "to": "1863-07-02",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "severely wounded at about 4 p.m."
-     }
-    },
-    {
-     "order": 2,
-     "name": "Isaac Rogers",
-     "rank": "Maj.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-1d:0088"
-     ],
-     "role": "major; commanding after Jones was wounded",
-     "from": "1863-07-02",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "the command of the regiment was given over to him"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "no_documented_range",
     "alternatives": [
@@ -11337,24 +10870,7 @@
    "notes": [],
    "id": "us-3c-2d-carr-1ma",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Clark B. Baldwin",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-3c-2d:0091"
-     ],
-     "role": "commanding the regiment",
-     "change": {
-      "event": "other",
-      "date": "1863-07-02",
-      "detail": "crippled (the history's word) in the evening of 2 July; he signed the regiment's report as commanding on 28 July (R161)"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -11416,10 +10932,8 @@
       "us-3c-2d:0073"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "named wounded among the officers Carr commends"
      }
     },
@@ -11432,11 +10946,10 @@
       "us-3c-2d:0074"
      ],
      "role": "commanding the regiment when he signs the report",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "not dated in the report; Merriam was wounded on 2 July"
+      "date": null,
+      "detail": "not dated in the report"
      }
     }
    ]
@@ -11543,10 +11056,8 @@
       "us-3c-2d:0075"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "twice wounded; his own report: severely wounded by a Minie ball in the left leg and a piece of shell in the right foot"
      }
     },
@@ -11574,10 +11085,8 @@
       "us-3c-2d:0076"
      ],
      "role": "adjutant; commanding the regiment",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
       "detail": "twice wounded, but remained in command of the regiment"
      }
     },
@@ -11617,21 +11126,14 @@
       "low": 275,
       "high": 275,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
-        275,
-        275
-       ],
        "1863-07-02": [
         275,
         275
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       },
        "1863-07-02": {
         "eligible": true
        }
@@ -11790,7 +11292,7 @@
      "order": 2,
      "name": "Francis B. Spinola",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0071"
      ],
@@ -11847,7 +11349,7 @@
      "order": 1,
      "name": "J. Egbert Farnum",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0079"
      ],
@@ -11862,7 +11364,7 @@
      "order": 2,
      "name": "Gruett",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0080"
      ],
@@ -12166,10 +11668,8 @@
       "us-3c-2d:0082"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "wounded twice; carried from the field"
      }
     },
@@ -12182,10 +11682,8 @@
       "us-3c-2d:0083"
      ],
      "role": "commanding the regiment after Westbrook",
-     "from": "1863-07-02",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
       "detail": "succeeded the wounded Westbrook"
      }
     }
@@ -12324,7 +11822,6 @@
      "role": "commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "wounded; Lieutenant-Colonel Carr of the regiment was wounded too"
      }
     }
@@ -12335,11 +11832,17 @@
     "min": 354,
     "max": 354,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03 to 1863-07-02; 2 lines (FOX-S015, OR27-1-R175); range 354 to 354 on 1863-07-01/1863-07-03 (the same figure on every date; the other dates are in the alternatives). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (FOX-S015, OR27-1-R175); range 354 to 354 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
+     "OR27-1",
      "FOX-1889"
     ],
     "cites": [
+     {
+      "report_id": "OR27-1-R175",
+      "printed_page": 573,
+      "evidence_id": "us-3c-2d:0177"
+     },
      {
       "report_id": "FOX-S015",
       "printed_page": "136-137",
@@ -12347,6 +11850,7 @@
      }
     ],
     "evidence_ids": [
+     "us-3c-2d:0177",
      "us-3c-2d:0178"
     ],
     "alternatives": [
@@ -12355,21 +11859,14 @@
       "low": 354,
       "high": 354,
       "tier": "documented",
-      "spans_dates": true,
+      "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
-        354,
-        354
-       ],
        "1863-07-02": [
         354,
         354
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
-        "eligible": true
-       },
        "1863-07-02": {
         "eligible": true
        }
@@ -12378,7 +11875,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "as_of": "1863-07-02"
    }
   },
   {
@@ -12411,10 +11908,8 @@
       "us-3c-2d:0086"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "seriously wounded by a musket ball in the thigh"
      }
     },
@@ -12422,7 +11917,7 @@
      "order": 2,
      "name": "Thomas C. Godfrey",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0087"
      ],
@@ -12535,10 +12030,8 @@
       "us-3c-2d:0084"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "mortally_wounded",
-      "date": "1863-07-02",
       "detail": "wounded; the wound proved mortal"
      }
     },
@@ -12585,15 +12078,13 @@
      "order": 1,
      "name": "John Ramsey",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-3c-2d:0089"
      ],
      "role": "commanding the regiment",
-     "to": "1863-07-02",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "severely wounded"
      }
     },
@@ -12758,14 +12249,14 @@
      "order": 1,
      "name": "George E. Randolph",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0263"
      ],
      "role": "commanding the artillery brigade",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "wounded in the shoulder early in the action of 2 July"
      }
     },
@@ -12943,7 +12434,7 @@
      "order": 2,
      "name": "Benjamin Freeborn",
      "rank": "Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-corps:0267"
      ],
@@ -12992,7 +12483,7 @@
      "role": "commanding the battery",
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "badly wounded at about 5.30 p.m. on 2 July"
      }
     },
@@ -13007,7 +12498,7 @@
      "role": "commanding the battery",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "took command when Lieutenant Seeley was wounded at about 5.30 p.m. on 2 July"
      }
     }
@@ -13663,10 +13154,9 @@
      "evidence_ids": [
       "us-5c:0153"
      ],
-     "to": "1863-07-02",
      "change": {
       "event": "mortally_wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "fell, mortally wounded, while rallying part of his command"
      }
     },
@@ -13681,7 +13171,7 @@
      "role": "commanding the brigade after Vincent",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "command of the brigade devolved on Colonel Rice of the 44th New York on the removal of Colonel Vincent"
      }
     }
@@ -13862,13 +13352,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-02/1863-07-03": [
         150,
         150
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
+       "1863-07-02/1863-07-03": {
         "eligible": true
        }
       }
@@ -13917,8 +13407,8 @@
      "role": "commanding the regiment after Rice",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "command of the regiment fell upon Lieutenant-Colonel Conner when Rice took the brigade"
+      "date": null,
+      "detail": "command fell to Conner when Rice took the brigade; the report heads the engagement July 3, the day is not stated for the change"
      }
     }
    ],
@@ -14369,7 +13859,7 @@
      "order": 2,
      "name": "Samuel A. McKee",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-5c:0162"
      ],
@@ -14738,7 +14228,7 @@
      "role": "commanding the brigade after Weed",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "Colonel Garrard commanded the Third Brigade after the fall of General Weed and Colonel O'Rorke"
      }
     }
@@ -15012,19 +14502,7 @@
     "us-5c-3d-mccandless",
     "us-5c-3d-fisher"
    ],
-   "own_gate": true,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Samuel W. Crawford",
-     "rank": "Brig. Gen.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-5c:0008"
-     ],
-     "role": "commanding the division"
-    }
-   ]
+   "own_gate": true
   },
   {
    "army": "US",
@@ -15983,39 +15461,7 @@
    "notes": [],
    "id": "us-5c-art-5usi",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Malbone F. Watson",
-     "rank": "Lieut.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-art-corps:0270"
-     ],
-     "role": "commanding the battery",
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "wounded at the opening of the engagement on 2 July"
-     }
-    },
-    {
-     "order": 2,
-     "name": "Charles C. MacConnell",
-     "rank": "Lieut.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-art-corps:0271"
-     ],
-     "role": "commanding the battery",
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "took command when Lieutenant Watson was wounded on 2 July"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -18205,7 +17651,7 @@
      "order": 1,
      "name": "Frederick H. Collier",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-6c:0108"
      ],
@@ -18743,7 +18189,7 @@
      "order": 2,
      "name": "Adelbert Ames",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0096"
      ],
@@ -18796,7 +18242,7 @@
      "order": 2,
      "name": "Gotthilf Bourry",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0111"
      ],
@@ -19301,7 +18747,7 @@
      "order": 1,
      "name": "Jeremiah Williams",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0103"
      ],
@@ -19325,7 +18771,7 @@
      "order": 3,
      "name": "William Maloney",
      "rank": "Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0104"
      ],
@@ -20470,7 +19916,7 @@
     "min": 134,
     "max": 134,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (PA1B-S022); range 134 to 134 on 1863-07-01/1863-07-03. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 1 line (PA1B-S022); range 134 to 134 on 1863-07-01. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "PA-GB-1914a"
     ],
@@ -20492,13 +19938,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-01": [
         134,
         134
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
+       "1863-07-01": {
         "eligible": true
        }
       }
@@ -20506,7 +19952,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": true,
-    "as_of": "1863-07-01/1863-07-03"
+    "as_of": "1863-07-01"
    }
   },
   {
@@ -20669,14 +20115,14 @@
      "order": 2,
      "name": "Edward F. Lloyd",
      "rank": "Lieutenant-Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-11c:0110"
      ],
      "role": "commanding the regiment after Lockman",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "Colonel Lockman wounded"
      }
     }
@@ -20848,29 +20294,7 @@
    "notes": [],
    "id": "us-11c-3d-krzyzanowski-26wi",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Hans Boebel",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0108"
-     ],
-     "role": "commanding the regiment on 1 July"
-    },
-    {
-     "order": 2,
-     "name": "John W. Fuchs",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "us-11c:0109"
-     ],
-     "role": "commanding the regiment from the afternoon of 1 July to 4 July"
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "US",
@@ -22510,7 +21934,7 @@
      "order": 2,
      "name": "Edward Hayes",
      "rank": "Captain",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-12c:0097"
      ],
@@ -23257,13 +22681,12 @@
      "order": 1,
      "name": "James C. Lane",
      "rank": "Colonel",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-12c:0096"
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
       "detail": "wounded about 9 p.m."
      }
     },
@@ -25169,7 +24592,7 @@
      "order": 2,
      "name": "James M. Robertson",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-reserve-horse:0254"
      ],
@@ -25982,7 +25405,7 @@
      "order": 2,
      "name": "J. P. Denike",
      "rank": "First Lieut.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "us-art-reserve-horse:0255"
      ],
@@ -26654,7 +26077,7 @@
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "severely wounded leading the charge; Lieutenant-Colonel Gaillard conducted the regiment afterwards"
      }
     },
@@ -26783,7 +26206,7 @@
      ],
      "change": {
       "event": "killed",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "fallen when Kershaw reached the regiment; Major Gist in command"
      }
     },
@@ -27015,7 +26438,7 @@
      "order": 2,
      "name": "Goode Bryan",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-mclaws:0012"
      ],
@@ -27738,7 +27161,7 @@
      "order": 2,
      "name": "A. D. Callcote",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pickett:0030"
      ]
@@ -27901,7 +27324,7 @@
      ],
      "change": {
       "event": "killed",
-      "date": "1863-07-03",
+      "date": null,
       "detail": "killed while leading his brigade, as Hunton writes"
      }
     },
@@ -27982,7 +27405,7 @@
      "order": 2,
      "name": "William White",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pickett:0045"
      ]
@@ -28239,7 +27662,7 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "ordered to take command of the brigade"
      }
     }
@@ -28296,32 +27719,7 @@
    "notes": [],
    "id": "cs-1c-hood-law-15al",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "William C. Oates",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-hood:0010"
-     ]
-    },
-    {
-     "order": 2,
-     "name": "B. A. Hill",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-hood:0138"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "Oates, exhausted, turned the command over to him"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -28394,8 +27792,9 @@
       "cs-hood:0136"
      ],
      "change": {
-      "event": "killed",
-      "date": "1863-07-02"
+      "event": "other",
+      "date": null,
+      "detail": "Campbell's report says the lieutenant-colonel was killed; the editor's footnote says he was not killed and became colonel on 16 July 1863"
      }
     },
     {
@@ -28452,13 +27851,13 @@
      "order": 2,
      "name": "T. J. Eubanks",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0135"
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "commanded the regiment, which he reformed and carried to the front"
      }
     }
@@ -28680,26 +28079,26 @@
      "order": 1,
      "name": "R. M. Powell",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0139"
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02"
+      "date": null
      }
     },
     {
      "order": 2,
      "name": "K. Bryan",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0140"
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02"
+      "date": null
      }
     },
     {
@@ -28754,7 +28153,7 @@
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02"
+      "date": null
      }
     },
     {
@@ -28871,7 +28270,7 @@
      ],
      "change": {
       "event": "killed",
-      "date": "1863-07-02"
+      "date": null
      }
     },
     {
@@ -28944,13 +28343,13 @@
      "order": 1,
      "name": "F. H. Little",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0127"
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "severely wounded during the action"
      }
     },
@@ -28958,7 +28357,7 @@
      "order": 2,
      "name": "William Luffman",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0060"
      ]
@@ -28973,7 +28372,7 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "the command of the regiment devolved on him when Luffman took the brigade"
      }
     },
@@ -29005,37 +28404,7 @@
    "notes": [],
    "id": "cs-1c-hood-anderson-59ga",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Jack Brown",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-hood:0131"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-02",
-      "detail": "wounded in the second charge"
-     }
-    },
-    {
-     "order": 2,
-     "name": "M. G. Bass",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-hood:0132"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-02",
-      "detail": "in command of the regiment after the second charge on the 2d"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -29105,7 +28474,7 @@
      ],
      "change": {
       "event": "killed",
-      "date": "1863-07-02"
+      "date": null
      }
     },
     {
@@ -29263,7 +28632,7 @@
      "order": 2,
      "name": "J. D. Waddell",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-hood:0046"
      ]
@@ -29969,7 +29338,7 @@
      "order": 2,
      "name": "John S. Hoffman",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-early:0124"
      ],
@@ -30115,8 +29484,8 @@
      "role": "Fifty-seventh North Carolina",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "in command of Hoke's brigade before light on 3 July"
+      "date": null,
+      "detail": "in command of Hoke's brigade by before light on 3 July; the day of taking command is not stated"
      }
     }
    ]
@@ -30642,7 +30011,7 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
+      "date": null,
       "detail": "the command of the battalion finally devolved upon him"
      }
     }
@@ -31340,7 +30709,7 @@
      "order": 2,
      "name": "R. H. Dungan",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-johnson:0142"
      ],
@@ -31417,37 +30786,7 @@
    "notes": [],
    "id": "cs-2c-johnson-jones-25va",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "J. C. Higginbotham",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0144"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": null,
-      "detail": "wounded; Lieutenant-Colonel Robinson took the command of the regiment"
-     }
-    },
-    {
-     "order": 2,
-     "name": "J. A. Robinson",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-johnson:0145"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": null,
-      "detail": "the command of the regiment devolved upon him"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -31557,7 +30896,7 @@
     "min": 210,
     "max": 210,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02/1863-07-03; 1 line (OR27-2-R496); range 210 to 210 on 1863-07-02/1863-07-03. Stated with a hedge: \"about 210 men and officers\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-03; 1 line (OR27-2-R496); range 210 to 210 on 1863-07-03. Stated with a hedge: \"about 210 men and officers\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-2"
     ],
@@ -31579,13 +30918,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-02/1863-07-03": [
+       "1863-07-03": [
         210,
         210
        ]
       },
       "by_as_of_status": {
-       "1863-07-02/1863-07-03": {
+       "1863-07-03": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -31595,7 +30934,7 @@
     ],
     "figure_kind": "officers_and_men",
     "exact": false,
-    "as_of": "1863-07-02/1863-07-03",
+    "as_of": "1863-07-03",
     "hedge": {
      "kind": "approximate",
      "word": "about",
@@ -31672,7 +31011,7 @@
      "order": 2,
      "name": "C. I. Raine",
      "rank": "Captain Raine",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-2c:0123"
      ],
@@ -31775,7 +31114,7 @@
      "order": 2,
      "name": "E. C. Brabble",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0219"
      ],
@@ -32505,7 +31844,7 @@
      "order": 2,
      "name": "William H. Johnston",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0044"
      ]
@@ -32588,7 +31927,7 @@
      "order": 2,
      "name": "James T. Scales",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0212"
      ],
@@ -32657,7 +31996,7 @@
      "order": 1,
      "name": "R. Tyler Bennett",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0213"
      ],
@@ -32706,7 +32045,7 @@
      "order": 1,
      "name": "Francis M. Parker",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-rodes:0215"
      ],
@@ -32784,23 +32123,7 @@
    "notes": [],
    "id": "cs-2c-rodes-oneal-3al",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "C. A. Battle",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-rodes:0218"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-06-22",
-      "detail": "resumed command of the regiment at Greencastle"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -33013,23 +32336,7 @@
    "notes": [],
    "id": "cs-2c-rodes-oneal-26al",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "John C. Goodgame",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-rodes:0217"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-06-26",
-      "detail": "detailed to take command of the regiment at Chambersburg"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -33307,18 +32614,7 @@
    "notes": [],
    "id": "cs-3c-anderson-wilcox-8al",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Hilary A. Herbert",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-anderson:0008"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -33725,7 +33021,7 @@
      "order": 2,
      "name": "William Gibson",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0160"
      ],
@@ -33764,7 +33060,7 @@
      "order": 5,
      "name": "B. C. McCurry",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0162"
      ],
@@ -33779,7 +33075,7 @@
      "order": 6,
      "name": "C. H. Andrews",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0163"
      ],
@@ -33865,7 +33161,7 @@
      ],
      "change": {
       "event": "killed",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "killed at the head of his command near the Emmitsburg turnpike"
      }
     },
@@ -33932,7 +33228,7 @@
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "seriously wounded and left on the field; the brigade commander reports hearing later that he would recover"
      }
     },
@@ -33988,7 +33284,7 @@
      "order": 1,
      "name": "George W. Ross",
      "rank": "Maj.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0170"
      ],
@@ -34087,7 +33383,7 @@
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "wounded, left on the field and captured"
      }
     },
@@ -34109,7 +33405,7 @@
      "order": 3,
      "name": "Fleming",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-anderson:0193"
      ],
@@ -34152,7 +33448,7 @@
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "wounded"
      }
     },
@@ -34493,13 +33789,13 @@
      "order": 2,
      "name": "James K. Marshall",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-heth:0125"
      ],
      "change": {
       "event": "killed",
-      "date": "1863-07-03",
+      "date": null,
       "detail": "supposed to be killed (a letter of 4 July)"
      }
     },
@@ -34507,7 +33803,7 @@
      "order": 2,
      "name": "James K. Marshall",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-heth:0126"
      ],
@@ -34536,7 +33832,7 @@
      "order": 4,
      "name": "W. J. Martin",
      "rank": "Lieut. Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-heth:0128"
      ],
@@ -34601,36 +33897,6 @@
    "id": "cs-3c-heth-pettigrew-26nc",
    "children": [],
    "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Henry K. Burgwyn, jr.",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0131"
-     ],
-     "change": {
-      "event": "killed",
-      "date": "1863-07-01",
-      "detail": "killed commanding the regiment, which lost more than half its numbers killed and wounded"
-     }
-    },
-    {
-     "order": 2,
-     "name": "H. C. Albright",
-     "rank": "Capt.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0133"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "the only captain unhurt, in command of the regiment"
-     }
-    }
-   ],
    "strength_verified": {
     "status": "adopted",
     "basis_key": "estimate_in_report|not_stated",
@@ -34775,32 +34041,7 @@
    "notes": [],
    "id": "cs-3c-heth-pettigrew-52nc",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "J. K. Marshall",
-     "rank": "Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0015"
-     ]
-    },
-    {
-     "order": 2,
-     "name": "Marcus A. Parks",
-     "rank": "Lieut. Col.",
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-heth:0136"
-     ],
-     "change": {
-      "event": "assumed_command",
-      "date": "1863-07-03",
-      "detail": "in command of the regiment on 3 July while Colonel Marshall commanded the brigade"
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -34882,7 +34123,7 @@
      "order": 2,
      "name": "R. B. Davis",
      "rank": "Capt.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-heth:0021"
      ]
@@ -35141,18 +34382,7 @@
    "notes": [],
    "id": "cs-3c-heth-archer-7tn",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "S. G. Shepard",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-heth:0039"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35653,23 +34883,7 @@
    "notes": [],
    "id": "cs-3c-pender-mcgowan-14sc",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "Joseph N. Brown",
-     "rank": "Lieut. Col.",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-pender:0131"
-     ],
-     "change": {
-      "event": "wounded",
-      "date": "1863-07-01",
-      "detail": "Lieutenant-Colonel Brown and Major Croft of the 14th South Carolina were severely wounded in the attack on 1 July (Perrin's report)."
-     }
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -35717,7 +34931,7 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "Lane's brigade was commanded by Col. C. M. Avery of the 33rd North Carolina while Lane commanded the division (Engelhard's report)."
      }
     },
@@ -35734,7 +34948,7 @@
      "order": 4,
      "name": "C. M. Avery",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pender:0029"
      ]
@@ -36063,7 +35277,7 @@
      "order": 1,
      "name": "A. M. Scales",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pender:0128"
      ],
@@ -36083,7 +35297,7 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-01",
+      "date": null,
       "detail": "After Scales and the other field officers but one were wounded, the brigade was pushed forward again under Lieut. Col. G. T. Gordon of the 34th North Carolina (Engelhard's report)."
      }
     },
@@ -36091,7 +35305,7 @@
      "order": 3,
      "name": "W. Lee J. Lowrance",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-pender:0130"
      ],
@@ -36588,7 +35802,7 @@
      "role": "commanded the brigade after Hampton was wounded",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
+      "date": null,
       "detail": "took command of Hampton's brigade"
      }
     },
@@ -36603,7 +35817,7 @@
      "role": "in charge of the regiment while Baker commanded the brigade",
      "change": {
       "event": "assumed_command",
-      "date": "1863-07-03",
+      "date": null,
       "detail": "left in charge of the regiment"
      }
     }
@@ -36733,7 +35947,7 @@
      "order": 1,
      "name": "M. C. Butler",
      "rank": "Col.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-cav:0175"
      ],
@@ -36794,18 +36008,7 @@
    "notes": [],
    "id": "cs-cav-hampton-cobbslegion",
    "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "P. M. B. Young",
-     "rank": "Colonel",
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-cav:0177"
-     ]
-    }
-   ]
+   "own_gate": false
   },
   {
    "army": "CS",
@@ -37119,13 +36322,13 @@
      "order": 1,
      "name": "A. G. Jenkins",
      "rank": "Brig. Gen.",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-cav:0168"
      ],
      "change": {
       "event": "wounded",
-      "date": "1863-07-02",
+      "date": null,
       "detail": "wounded the day before 3 July, before reporting to Stuart"
      }
     },
@@ -37180,7 +36383,7 @@
      "order": 2,
      "name": "Thomas Bouldin",
      "rank": "Captain",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-cav:0173"
      ],
@@ -37399,7 +36602,7 @@
      "order": 3,
      "name": "Joseph Baker",
      "rank": "Lieutenant",
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-cav:0185"
      ],
@@ -38353,7 +37556,7 @@
      ],
      "change": {
       "event": "captured",
-      "date": "1863-06-26",
+      "date": null,
       "detail": "captured with 125 men at the South Anna bridge by Colonel Spear"
      }
     }
