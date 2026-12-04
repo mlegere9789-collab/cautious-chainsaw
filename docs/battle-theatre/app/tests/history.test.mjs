@@ -81,8 +81,8 @@ test('verified strengths: bounds are not counts, hedges are carried, a figure of
   }
   // 6th US Cavalry: the 356 is the strength of 21 June (Upperville), not the battle: no figure adopted, the share stays and the figure is an alternative
   const cav = U('us-cav-1d-merritt-6us'); assert.equal(cav.strength.kind, 'procedural'); assert.equal(cav.strength.min, null); assert.equal(cav.strength.selection_status, 'no_eligible_figure'); assert.ok(cav.strength.alternatives.some(a => a.by_as_of['1863-06-21']));
-  // 27th VA: 114 muskets + the 15 officers of the same sentence = 129
-  const va = U('cs-2c-johnson-stonewall-27va'); assert.equal(va.strength.max, 129); assert.equal(va.strength.min, 129); assert.equal(St(va.id).figure_kind, 'officers_and_men'); assert.equal(St(va.id).composition.length, 2);
+  // 27th VA: 114 muskets (as of 1-3 July) and the 15 officers of the same sentence (QC-7 dates them 3 July, the day the report says the regiment went into action): the periods differ, so they are not added; the muskets figure is drawn and the officers figure is carried as an alternative
+  const va = U('cs-2c-johnson-stonewall-27va'); assert.equal(va.strength.max, 114); assert.equal(va.strength.min, 114); assert.equal(St(va.id).figure_kind, 'muskets'); assert.equal(St(va.id).officers_documented, false); assert.ok(St(va.id).alternatives.some(a => a.key === 'taken_into_action|officers_only' && a.low === 15 && a.high === 15));
   // a unit adopted through the pre-battle return window carries the flag and says so in its note; a count inside the battle does not
   const pre = L.units.filter(x => St(x.id) && St(x.id).flag === 'pre_battle_return'); assert.ok(pre.length > 0, 'units adopted through the pre-battle window are flagged'); for (const u of pre) { assert.ok(u.strength.as_of < '1863-07-01', u.id); assert.match(u.notes, /pre-battle return/, u.id); assert.ok(St(u.id).pre_battle_days >= 1, u.id); }
   assert.ok(L.units.filter(x => x.strength.basis_key && x.strength.as_of >= '1863-07-01').every(x => St(x.id).flag !== 'pre_battle_return'));

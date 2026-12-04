@@ -3,12 +3,12 @@
  "counts": {
   "BLOCKED-INPUT": 514,
   "COVERED": 0,
-  "FAIL": 416,
+  "FAIL": 406,
   "N/A": 170,
   "NOT-RUN": 0,
-  "PASS": 2803
+  "PASS": 2813
  },
- "finished_utc": "2026-12-04T17:12:26Z",
+ "finished_utc": "2026-12-04T17:18:55Z",
  "gate": "Q01",
  "incomplete_reasons": [
   "514 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -22,7 +22,7 @@
   "docs/battle-theatre/app/src/history/arrivals.mjs": "5b1f6ce9cb8bc36650578ddaf8ae4fbd1b0ee1abd0f55df3f526fa4630c5d2e9",
   "docs/battle-theatre/app/src/history/real.mjs": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653",
   "docs/battle-theatre/app/src/history/strength.mjs": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2",
-  "docs/battle-theatre/app/src/stage.mjs": "7cb566e9088ca3e9047de816ff377b3c4d0bff0b7e73be7386f2a0a01c6c06fa",
+  "docs/battle-theatre/app/src/stage.mjs": "f620efceae144afab558ad19137dc6c60dcd86e7add286f3cdd40a31ff8ced8e",
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/history/arrivals.json": "03c13a35620c416e29972ef7d311b775f3f0674562af6b6545dc98f34958bbce",
   "docs/battle-theatre/history/not_on_field.json": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f",
@@ -98,10 +98,10 @@
    "sha256": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2"
   },
   {
-   "bytes": 33749,
+   "bytes": 34193,
    "path": "docs/battle-theatre/app/src/stage.mjs",
    "role": "code",
-   "sha256": "7cb566e9088ca3e9047de816ff377b3c4d0bff0b7e73be7386f2a0a01c6c06fa"
+   "sha256": "f620efceae144afab558ad19137dc6c60dcd86e7add286f3cdd40a31ff8ced8e"
   },
   {
    "bytes": 8672,
@@ -166286,589 +166286,127 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [
-     {
-      "unit": "us-1c-art-1nyl",
-      "violations": [
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-2c-art-1rib",
-      "violations": [
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-pac",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-paf",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     }
-    ],
+    "failing": [],
     "grid_times": 457,
-    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-1/sample-1",
-   "pass": false,
-   "reason": "one-to-one in scenario sample-1: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
+   "pass": true,
+   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-1",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "sample-1",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "us-1c-art-1nyl",
-    "us-2c-art-1rib",
-    "us-art-reserve-mcgilvery-pac",
-    "us-art-reserve-mcgilvery-paf"
+    "all-units"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [
-     {
-      "unit": "us-1c-art-1nyl",
-      "violations": [
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-2c-art-1rib",
-      "violations": [
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-pac",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-paf",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     }
-    ],
+    "failing": [],
     "grid_times": 457,
-    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-2/sample-2",
-   "pass": false,
-   "reason": "one-to-one in scenario sample-2: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
+   "pass": true,
+   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-2",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "sample-2",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "us-1c-art-1nyl",
-    "us-2c-art-1rib",
-    "us-art-reserve-mcgilvery-pac",
-    "us-art-reserve-mcgilvery-paf"
+    "all-units"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [
-     {
-      "unit": "us-1c-art-1nyl",
-      "violations": [
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-2c-art-1rib",
-      "violations": [
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-pac",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-paf",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     }
-    ],
+    "failing": [],
     "grid_times": 457,
-    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-3/sample-3",
-   "pass": false,
-   "reason": "one-to-one in scenario sample-3: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
+   "pass": true,
+   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-3",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "sample-3",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "us-1c-art-1nyl",
-    "us-2c-art-1rib",
-    "us-art-reserve-mcgilvery-pac",
-    "us-art-reserve-mcgilvery-paf"
+    "all-units"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [
-     {
-      "unit": "us-1c-art-1nyl",
-      "violations": [
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-2c-art-1rib",
-      "violations": [
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-pac",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-paf",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     }
-    ],
+    "failing": [],
     "grid_times": 457,
-    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-4/sample-4",
-   "pass": false,
-   "reason": "one-to-one in scenario sample-4: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
+   "pass": true,
+   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-4",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "sample-4",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "us-1c-art-1nyl",
-    "us-2c-art-1rib",
-    "us-art-reserve-mcgilvery-pac",
-    "us-art-reserve-mcgilvery-paf"
+    "all-units"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [
-     {
-      "unit": "us-1c-art-1nyl",
-      "violations": [
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-2c-art-1rib",
-      "violations": [
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-pac",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-paf",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     }
-    ],
+    "failing": [],
     "grid_times": 457,
-    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-5/sample-5",
-   "pass": false,
-   "reason": "one-to-one in scenario sample-5: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
+   "pass": true,
+   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-5",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "sample-5",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "us-1c-art-1nyl",
-    "us-2c-art-1rib",
-    "us-art-reserve-mcgilvery-pac",
-    "us-art-reserve-mcgilvery-paf"
+    "all-units"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [
-     {
-      "unit": "us-1c-art-1nyl",
-      "violations": [
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 308,
-        "rendered": 290,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-2c-art-1rib",
-      "violations": [
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 224,
-        "rendered": 206,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-pac",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     },
-     {
-      "unit": "us-art-reserve-mcgilvery-paf",
-      "violations": [
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46080,
-        "why": "rendered count differs from the present strength"
-       },
-       {
-        "expected": 107,
-        "rendered": 98,
-        "t_min": 46140,
-        "why": "rendered count differs from the present strength"
-       }
-      ],
-      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
-     }
-    ],
+    "failing": [],
     "grid_times": 457,
-    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-6/sample-6",
-   "pass": false,
-   "reason": "one-to-one in scenario sample-6: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
+   "pass": true,
+   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-6",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "sample-6",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "us-1c-art-1nyl",
-    "us-2c-art-1rib",
-    "us-art-reserve-mcgilvery-pac",
-    "us-art-reserve-mcgilvery-paf"
+    "all-units"
    ]
   },
   {
@@ -169795,72 +169333,17 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "conditions": [
-     {
-      "detail": "rendered 308, strength 308",
-      "name": "rendered instances equal the present strength",
-      "ok": true
-     },
-     {
-      "detail": "world count 254",
-      "name": "an undrawn unit has no instance",
-      "ok": true
-     },
-     {
-      "detail": "[{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]",
-      "n": 311,
-      "name": "at every grid time evaluated the rendered count equals the present strength",
-      "ok": false
-     },
-     {
-      "detail": "stage window [[43800, None]], events [[43800, None]]",
-      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
-      "ok": true
-     }
-    ],
     "crew_groups": 6,
     "expected": 308,
-    "layer_only_result": "FAIL",
     "rendered_when_present": 308,
-    "violations": [
-     {
-      "expected": 308,
-      "rendered": 290,
-      "t_min": 46080,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 308,
-      "rendered": 290,
-      "t_min": 46140,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 308,
-      "rendered": 290,
-      "t_min": 46200,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 308,
-      "rendered": 290,
-      "t_min": 46260,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 308,
-      "rendered": 290,
-      "t_min": 46319.983333,
-      "why": "rendered count differs from the present strength"
-     }
-    ],
+    "violations": [],
     "world_count": 254
    },
    "id": "Q01/Q01.6/us-1c-art-1nyl/default/default",
-   "pass": false,
-   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]",
+   "pass": true,
+   "reason": "rendered instances equal the present strength (308) at every time evaluated",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -171391,72 +170874,17 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "conditions": [
-     {
-      "detail": "rendered 224, strength 224",
-      "name": "rendered instances equal the present strength",
-      "ok": true
-     },
-     {
-      "detail": "world count 170",
-      "name": "an undrawn unit has no instance",
-      "ok": true
-     },
-     {
-      "detail": "[{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]",
-      "n": 311,
-      "name": "at every grid time evaluated the rendered count equals the present strength",
-      "ok": false
-     },
-     {
-      "detail": "stage window [[44550, None]], events [[45000, None]]",
-      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
-      "ok": true
-     }
-    ],
     "crew_groups": 6,
     "expected": 224,
-    "layer_only_result": "FAIL",
     "rendered_when_present": 224,
-    "violations": [
-     {
-      "expected": 224,
-      "rendered": 206,
-      "t_min": 46080,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 224,
-      "rendered": 206,
-      "t_min": 46140,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 224,
-      "rendered": 206,
-      "t_min": 46200,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 224,
-      "rendered": 206,
-      "t_min": 46260,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 224,
-      "rendered": 206,
-      "t_min": 46319.983333,
-      "why": "rendered count differs from the present strength"
-     }
-    ],
+    "violations": [],
     "world_count": 170
    },
    "id": "Q01/Q01.6/us-2c-art-1rib/default/default",
-   "pass": false,
-   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]",
+   "pass": true,
+   "reason": "rendered instances equal the present strength (224) at every time evaluated",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -175770,72 +175198,17 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "conditions": [
-     {
-      "detail": "rendered 107, strength 107",
-      "name": "rendered instances equal the present strength",
-      "ok": true
-     },
-     {
-      "detail": "world count 53",
-      "name": "an undrawn unit has no instance",
-      "ok": true
-     },
-     {
-      "detail": "[{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
-      "n": 311,
-      "name": "at every grid time evaluated the rendered count equals the present strength",
-      "ok": false
-     },
-     {
-      "detail": "stage window [[44640, None]], events [[44640, None]]",
-      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
-      "ok": true
-     }
-    ],
     "crew_groups": 6,
     "expected": 107,
-    "layer_only_result": "FAIL",
     "rendered_when_present": 107,
-    "violations": [
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46080,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46140,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46200,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46260,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46319.983333,
-      "why": "rendered count differs from the present strength"
-     }
-    ],
+    "violations": [],
     "world_count": 53
    },
    "id": "Q01/Q01.6/us-art-reserve-mcgilvery-pac/default/default",
-   "pass": false,
-   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
+   "pass": true,
+   "reason": "rendered instances equal the present strength (107) at every time evaluated",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -175848,72 +175221,17 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "conditions": [
-     {
-      "detail": "rendered 107, strength 107",
-      "name": "rendered instances equal the present strength",
-      "ok": true
-     },
-     {
-      "detail": "world count 53",
-      "name": "an undrawn unit has no instance",
-      "ok": true
-     },
-     {
-      "detail": "[{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
-      "n": 311,
-      "name": "at every grid time evaluated the rendered count equals the present strength",
-      "ok": false
-     },
-     {
-      "detail": "stage window [[44640, None]], events [[44640, None]]",
-      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
-      "ok": true
-     }
-    ],
     "crew_groups": 6,
     "expected": 107,
-    "layer_only_result": "FAIL",
     "rendered_when_present": 107,
-    "violations": [
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46080,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46140,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46200,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46260,
-      "why": "rendered count differs from the present strength"
-     },
-     {
-      "expected": 107,
-      "rendered": 98,
-      "t_min": 46319.983333,
-      "why": "rendered count differs from the present strength"
-     }
-    ],
+    "violations": [],
     "world_count": 53
    },
    "id": "Q01/Q01.6/us-art-reserve-mcgilvery-paf/default/default",
-   "pass": false,
-   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
+   "pass": true,
+   "reason": "rendered instances equal the present strength (107) at every time evaluated",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -210243,7 +209561,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T171147Z-Q01",
+ "run_id": "20261204T171819Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -210260,7 +209578,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T17:11:47Z",
+ "started_utc": "2026-12-04T17:18:19Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
@@ -210335,10 +209653,10 @@
    "Q01.6": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 10,
+    "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 724
+    "PASS": 734
    },
    "Q01.7": {
     "BLOCKED-INPUT": 15,
@@ -210350,12 +209668,12 @@
    }
   },
   "covered": 0,
-  "fail": 416,
+  "fail": 406,
   "items": 3903,
   "n_a": 170,
-  "not_passing": 1100,
+  "not_passing": 1090,
   "not_run": 0,
-  "pass": 2803
+  "pass": 2813
  },
  "verdict": "FAIL"
 }

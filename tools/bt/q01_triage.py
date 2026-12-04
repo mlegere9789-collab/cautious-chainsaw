@@ -5,7 +5,7 @@
 A class is read from the item's own reason and evidence and from the verified table (kit/verified_oob.json); nothing is guessed. A class that cannot be matched is reported as `unclassified`
 (a runner or table change that adds a reason text must add its class here; the test lists the unclassified count and wants zero).
 Classes: kit-evidence-not-run (the group of the unit has no evidence file), table-unverified (the group has one and the field is still unverified), table-gap (the pass searched and recorded a gap),
-required-set (the unit's required fields omit the figure), layer-no-figure, layer-procedural-vs-table, layer-lacks-commander, strength-conflict-set, layer-printed-vs-table, table-inferred-only, layer-lacks-succession, roster-missing (kit row the roster lacks),
+required-set (the unit's required fields omit the figure), layer-no-figure, layer-procedural-vs-table, layer-lacks-commander, strength-conflict-set, layer-printed-vs-table, table-inferred-only, layer-lacks-succession, drawn-vs-not-engaged (table says not engaged, layer draws the unit), roster-missing (kit row the roster lacks),
 support-class-missing, arrivals-no-road, arrivals-road-off-ground, evidence-defect, runner-bug (fixed; listed with the fix)."""
 import argparse, collections, json, os, re, sys
 
@@ -27,6 +27,7 @@ CAUSE = collections.OrderedDict([
     ('strength-conflict-set', 'the table holds a conflict set for the unit\'s strength (alternatives with no default): the layer carries every alternative and draws no documented figure until the owner decides'),
     ('layer-printed-vs-table', 'a formation carries the PDF\'s printed single figure (Stone Sentinels, weak) and the table holds Official Records ranges of other bases; the figure feeds the shares of its leaves and is not replaced'),
     ('table-inferred-only', 'the table holds only inferred lines for the unit\'s strength or commander: only documented lines are adopted by the layer'),
+    ('drawn-vs-not-engaged', 'the Official Records table prints the unit as not engaged (footnote) while the layer draws it as on the field: a record conflict, the layer is not changed until the owner decides'),
     ('roster-missing', 'kit row of the Official Records tables that the roster (layer) lacks: the unit is not drawn'),
     ('support-class-missing', 'support-troop class of the kit (ambulance, provost, signal, ...) that the layer does not hold as a unit'),
     ('arrivals-no-road', 'arrivals ledger prints no road or direction of approach for the unit (real record gap)'),
@@ -57,6 +58,8 @@ def classify(item, units, researched):
             return 'runner-bug'
         if re.search(r'US\.SUP\.|CS\.SUP\.|SUP\.', uid):
             return 'support-class-missing'
+        if 'the record puts the unit off the field' in r:
+            return 'drawn-vs-not-engaged'
         return 'roster-missing'
     if c in ('Q01.3', 'Q01.4', 'Q01.7') and item['result'] == 'BLOCKED-INPUT':
         if c == 'Q01.3':
