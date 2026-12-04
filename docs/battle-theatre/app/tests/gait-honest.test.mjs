@@ -9,7 +9,7 @@ import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
 import { createRealHistory, SPEED } from '../src/history/real.mjs';
 import { distM } from '../src/history/gazetteer.mjs';
 import { worldFromUnits } from '../src/world-from-units.mjs';
-import { Stage, HIDDEN } from '../src/stage.mjs';
+import { Stage, HIDDEN, MAX_TURN_S } from '../src/stage.mjs';
 
 const DT = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/anim3d/drill-timing.json'), 'utf8')).march;
 const MARCH = [Math.min(DT.common_time.speedMs, DT.quick_time.speedMs, DT.route_step.speedMs), Math.max(DT.common_time.speedMs, DT.quick_time.speedMs, DT.route_step.speedMs)];
@@ -66,4 +66,26 @@ test('Q05.2: no gun piece moves faster than the urgent double quick between two 
     prev = cur; pt = t;
   }
   assert.ok(n > 100000, 'pairs ' + n); assert.deepEqual(bad.slice(0, 6), [], `${bad.length} jumps, worst ${worst.toFixed(3)} m/s`);
+});
+
+test('Q05.1: the march-then-double-quick split is marked plausible-procedural on both legs and registered; no other leg carries the mark; the report lists every split', () => {
+  const { events } = L.both({}), rep = L.report({}), marked = events.filter(e => e.type === 'path' && e.gait_split);
+  assert.ok(marked.length >= 40 && marked.length % 2 === 0, 'marked legs ' + marked.length);
+  for (const e of marked) {
+    assert.equal(e.gait_split.tier, 'plausible-procedural'); assert.match(e.gait_split.register, /^EG-\d{4}$/); assert.equal(e.gait_split.order, 'march_then_double_quick'); assert.ok(e.gait_split.dm_m > 0);
+    assert.equal(e.tier, 'plausible-procedural', 'the leg itself shows the weakest tier');
+  }
+  // the marked legs are exactly the legs of the pairs the unmarked test above finds (same unit, joined in time with no stand between)
+  const by = new Map(); for (const e of events) { if (!by.has(e.unit)) by.set(e.unit, []); by.get(e.unit).push(e); }
+  let pairs = 0; for (const [id, evs] of by) { const ps = evs.filter(e => e.type === 'path'); for (let k = 1; k < ps.length; k++) { const a = ps[k - 1], b = ps[k]; if (b.wp[0].t !== a.wp.at(-1).t || evs.some(e => e.type === 'activity' && e.activity === 'stand' && e.t === b.wp[0].t)) continue; pairs++; assert.ok(a.gait_split && b.gait_split, id + ' split not marked'); assert.equal(a.gait_split.part, 'march'); assert.equal(b.gait_split.part, 'double_quick'); } }
+  assert.equal(marked.length, pairs * 2); assert.ok(Array.isArray(rep.gait_splits) && rep.gait_splits.length === pairs, 'report.gait_splits ' + (rep.gait_splits || []).length + ' vs ' + pairs);
+});
+
+test('Q05.3: a turn takes the time its far end needs under the documented urgent double quick, never more than the stated cap, and the heading lag over the default scenario is bounded; a turn longer than the drill wheel is plausible-procedural', () => {
+  const w = worldFromUnits(T, geo, L), st = new Stage({ layer: L, world: w, T, geo }); st.loadScenario({ id: 'x', choices: {}, optionText: {} });
+  const lag = [], long = []; let n = 0;
+  for (let i = 0; i < L.units.length; i++) { let rec = null; for (const e of st.track[i] || []) { const nx = st._step(rec, e); if (rec && rec.head != null && e.type === 'activity' && nx !== rec && nx.actT === e.t) { n++; lag.push(nx.turnS); if (nx.turnTier !== 'inferred') long.push(nx); assert.ok(['inferred', 'plausible-procedural'].includes(nx.turnTier), 'turn tier ' + nx.turnTier); } rec = nx; } }
+  lag.sort((a, b) => a - b); const q = p => lag[Math.floor(p * (lag.length - 1))];
+  assert.ok(n > 3000, 'turns ' + n); assert.ok(lag.at(-1) <= MAX_TURN_S, 'longest turn ' + lag.at(-1)); assert.ok(MAX_TURN_S <= 600, 'the stated cap');
+  assert.ok(q(0.9) <= 150 && q(0.99) <= 300, `heading lag p90 ${q(0.9)} p99 ${q(0.99)}`); assert.ok(long.length > 0 && long.every(r => r.turnTier === 'plausible-procedural'));
 });

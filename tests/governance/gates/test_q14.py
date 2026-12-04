@@ -129,7 +129,7 @@ class Ranges(unittest.TestCase):                       # Q14.2
         return D
 
     def test_a_drawn_piece_without_a_documented_table_fails_when_no_register_entry_covers_it(self):
-        r = one(run(D=self._drawn_rifle(), mutate_k=self._rifle_row), 'Q14.2', '/3inch_ordnance_rifle/gap')
+        r = one(run(D=self._drawn_rifle(), mutate_k=self._rifle_row, gap_entries=dict(Q.GAP_ENTRIES, **{'per-elevation': []})), 'Q14.2', '/3inch_ordnance_rifle/gap')       # an injected register: the real one now has EG-0975
         self.assertEqual(r['result'], 'FAIL')
         self.assertIn('no register entry names this gap', r['reason'])
 
@@ -222,10 +222,13 @@ class Rates(unittest.TestCase):                        # Q14.4
         self.assertIn("plan's typical figure", r['reason'])
 
     def test_a_musket_plan_inside_the_typical_figure_is_not_a_pass_because_no_maximum_is_documented(self):
-        r = one(run(D=self._musket(3)), 'Q14.4', ':fire/')
+        r = one(run(D=self._musket(3), gap_entries=dict(Q.GAP_ENTRIES, rate=[])), 'Q14.4', ':fire/')       # an injected register: the real one now has a search log for EG-ANIM-01
+        self.assertFalse(r['pass'])
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('no documented maximum', r['reason'])
+        r = one(run(D=self._musket(3)), 'Q14.4', ':fire/')              # with the real register: covered by the entry at L3, never a pass
         self.assertFalse(r['pass'])
         self.assertIn(r['result'], ('FAIL', 'COVERED'))
-        self.assertIn('no documented maximum', r['reason'])
 
     def test_a_scan_item_reports_a_plan_that_exceeds_in_another_scenario(self):
         D = F.q14_dump()

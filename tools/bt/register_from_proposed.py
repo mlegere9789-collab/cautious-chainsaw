@@ -10,7 +10,7 @@ import json, os, re, glob, difflib
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 G = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE')
 RANK = {'documented': 0, 'inferred': 1, 'plausible-procedural': 2}
-REFRESH = ('proposed/q01-triage/', 'proposed/q456-triage/')
+REFRESH = ('proposed/q01-triage/', 'proposed/q456-triage/', 'proposed/q14-triage/')
 NS = 'not stated by the shard proposal (see register/proposed/%s)'
 
 def parse(path):

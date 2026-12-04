@@ -40,8 +40,8 @@ VB_REL = 'kit/verified_batteries.json'
 VB_SCHEMAS = ('kit-verified-batteries-1',)
 MISSING_VB = 'input missing: docs/battle-theatre/kit/verified_batteries.json (the verified battery table of GATE-SPEC Q14.5: guns by date and state with tier and citation, built from the Official Records; no table, no comparison)'
 YD = 0.9144
-# the register entries that name a gap this gate meets (GATE-SPEC 1.4: a gap is COVERED only by an entry at link level L3). None for the per-elevation tables: no entry names that gap.
-GAP_ENTRIES = {'per-elevation': [], 'rate': ['EG-ANIM-01'], 'stock': ['EG-0018'], 'crew': ['EG-0018'], 'drill-states': []}
+# the register entries that name a gap this gate meets (GATE-SPEC 1.4: a gap is COVERED only by an entry at link level L3). EG-0975 names the per-elevation gap (the Parrotts, the 3-inch ordnance rifle, the James rifle: no table in the manuals read).
+GAP_ENTRIES = {'per-elevation': ['EG-0975'], 'rate': ['EG-ANIM-01'], 'stock': ['EG-0018'], 'crew': ['EG-0018'], 'drill-states': []}
 TIERS3 = ('documented', 'inferred', 'plausible-procedural')
 OPEN_PROJECTILE_EVENTS = 'empty domain: no fire plan of the crowd driver (the code the page runs) carries a target, a round or a range, so the shell emits no projectile event whose range or round could be checked'
 

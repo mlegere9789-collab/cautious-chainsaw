@@ -8,7 +8,7 @@ export const RANGE_TABLE_YD = { // elevation (degrees) -> range (yards), shot un
   napoleon_12pdr_m1857: { shot: [[0, 325], [1, 620], [2, 875], [3, 1200], [5, 1680]], shell: [[3.75, 1300]], case: [[3.75, 1130]], src: ['ORD-RNG-FA-LT12', 'ORD-RNG-GB-NEW12'] },
   '6pdr_field_gun': { shot: [[1, 675], [2, 870], [3, 1140], [4, 1250], [5, 1523]], src: ['ORD-RNG-FA-6', 'ORD-RNG-GB-6'] },
   '12pdr_howitzer': { shot: [[5, 1072]], src: ['ORD-RNG-GB-12HOW'] },
-  '24pdr_howitzer': { shell: [[0, 295], [1, 516], [3, 976], [5, 1322]], src: ['ORD-RNG-GB-24HOW'] },      // Gibbon 1860 p. 42, 2.0 lb charge, shell; the 2 deg (damaged) and 4 deg ("1X29") readings are left out; 5 deg is the Ordnance Manual's reading
+  '24pdr_howitzer': { shell: [[0, 295], [1, 516], [3, 976]], src: ['ORD-RNG-GB-24HOW'] },      // Gibbon 1860 p. 42, 2.0 lb charge, shell: the three readings Gibbon's own OCR gives cleanly; 2 deg (damaged), 4 deg ("1X29") and 5 deg (read from the Ordnance Manual, not from the cited page) are left out
 };
 const GENERIC = 'napoleon_12pdr_m1857';
 export function elevationForRange(rangeM, weaponId, round = 'shot') {

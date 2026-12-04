@@ -21,6 +21,7 @@ import { SEED } from './config.mjs';
 export const HIDDEN = 1e6;                 // hidden units and guns are parked here: far outside every frustum and culled on the CPU
 export const FALL_NEVER = 1e9;             // the prototype's “never falls” time in the soldier table
 const UNIT_STRIDE = 12;
+export const WHEEL_FLANK_MS = 1.303867, MAX_TURN_S = 600;      // WHEEL_FLANK_MS: the wheeling flank takes the full step, 28 in. at 110 a minute (Hardee 382, drill-timing.json wheel_flank_quick, documented): a block of radius r wheels through dA in no less than dA r / WHEEL_FLANK_MS; MAX_TURN_S: a stated ceiling (ten minutes) on any turn
 export const TURN_S = 25, MAX_TURN_EDGE_MS = 2.5146;      // TURN_S: the shortest turn; MAX_TURN_EDGE_MS: the fastest the outer edge of a formation may move while it turns = the documented urgent double quick, 180 steps a minute of 33 in. (Hardee para 114; app/data/anim3d/drill-timing.json double_quick_urgent): a block cannot turn faster than a man can move (a train turned in 25 s moved its far end at 30 m/s; the earlier 4.4 m/s was an undocumented tuning value, gate Q05.3)
 const NEVER = { from: Infinity, to: null };      // a unit with no arrival record (not on the field, or no gate) is never present
 // the speed of the fastest segment of a path leg (seconds, metres) while t lies inside the leg; 0 outside it (the unit is not moving on that leg)
@@ -46,6 +47,7 @@ export class Stage {
     this.bbox = world.units.map(u => this._bbox(u));
     this.turnR = this._turnRadii();                                         // the radius of the figure farthest from each unit's origin (what a rigid turn swings): soldiers in either layout, and for a battery its gun pieces and their crews
     this.sold0 = Float32Array.from(world.sold);                        // the slots as built (the first layout): the rewrite restores from here
+    this.turnBox = this._turnBoxes();                                      // [widest lateral reach, rearmost, foremost] of the same figures: the corners that a rigid turn swings (turnTimeFor)
     this.present = new Uint8Array(this.n); this.act = new Array(this.n).fill(null); this.sig = new Float32Array(this.n); this.cx = new Float32Array(this.n); this.cz = new Float32Array(this.n); this.ch = new Float32Array(this.n);
     this.dirtyUnits = true; this.dirtyGuns = true; this.dirtySlots = false; this.dirtyFalls = false; this.builtTo = -Infinity; this.rejected = [];
     this.animT = undefined; this.rebaseFlag = true; this.unsupported = []; this.detail = []; this.dt = new Array(this.nL).fill(null); this.track = new Array(this.nL).fill(null);
@@ -67,6 +69,26 @@ export class Stage {
     });
     return r;
   }
+  _turnBoxes() {                                                          // per unit the lateral reach |x| and the depth range [zmin, zmax] of every figure the turn swings (soldiers in either layout; a battery's gun pieces and crews: offset plus the crew's own reach, a safe bound)
+    const W = this.w, s0 = this.sold0 || W.sold, b = Array.from({ length: this.nL }, () => [0, 0, 0]);
+    const add = (q, x, z) => { q[0] = Math.max(q[0], Math.abs(x)); q[1] = Math.min(q[1], z); q[2] = Math.max(q[2], z); };
+    for (let i = 0; i < this.nL; i++) { const w = W.units[i]; for (let k = 0; k < w.count; k++) add(b[i], s0[(w.first + k) * 4], s0[(w.first + k) * 4 + 1]); if (w.alt) for (let k = 0; k < w.count; k++) add(b[i], w.alt[k * 2], w.alt[k * 2 + 1]); }
+    W.units.forEach((w, j) => {
+      if (j < this.nL || !w.crew) return; const e = W.extra[j - this.nL], q = b[w.parent]; let cx = 0, czn = 0, czp = 0;
+      for (let k = 0; k < w.count; k++) { cx = Math.max(cx, Math.abs(s0[(w.first + k) * 4])); czn = Math.min(czn, s0[(w.first + k) * 4 + 1]); czp = Math.max(czp, s0[(w.first + k) * 4 + 1]); }
+      add(q, Math.abs(e.dx) + cx, e.dz + czn); add(q, Math.abs(e.dx) + cx, e.dz + czp);
+    });
+    return b;
+  }
+  // the peak speed of the farthest figures of a block that turns by dA (signed, radians) in T seconds while the unit moves at v along the new heading `to`: the unit's velocity plus the rotation of each corner of the block, the smoothstep turn, exact kinematics (not the gate's sqrt rule, which is a column's and is looser for a wide front: a gun 50 m out on the flank adds its swing to the unit's speed)
+  _turnPeak(box, dSigned, to, v, T) {
+    const [X, z0, z1] = box, corners = [[X, z0], [-X, z0], [X, z1], [-X, z1]], dx = Math.sin(to) * v, dz = Math.cos(to) * v; let peak = 0;
+    for (let k = 0; k <= 24; k++) {
+      const u = k / 24, th = to - dSigned * (1 - smooth(u)), w = 6 * u * (1 - u) * dSigned / T, c = Math.cos(th), sn = Math.sin(th);
+      for (const [x, z] of corners) peak = Math.max(peak, Math.hypot(dx + w * (-x * sn + z * c), dz + w * (-x * c - z * sn)));
+    }
+    return peak;
+  }
   _bbox(u) { // local extents of the formation around the unit origin: [minLateral, maxLateral, minDepth, maxDepth] in metres
     const s = this.w.sold; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; if (!u.count) return [-1, 1, -1, 1];
     for (let k = 0; k < u.count; k++) { const i = (u.first + k) * 4, x = s[i], z = s[i + 1]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; }
@@ -84,9 +106,14 @@ export class Stage {
       if (cur.head == null) return { ...cur, act: e.activity, head: e.head ?? 0, headFrom: e.head ?? 0, actT: e.t, turnS: TURN_S };
       const from = this._heading(cur, e.t), to = e.head ?? cur.head, ui = this.index.get(e.unit), bb = this.bbox[ui] || [-1, 1, -1, 1], ext = Math.max(this.turnR[ui] || 0, Math.hypot(Math.max(Math.abs(bb[0]), Math.abs(bb[1])), Math.max(Math.abs(bb[2]), Math.abs(bb[3]))) - 1.5);
       const dA = Math.abs(((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI);
-      // a block turns as a rigid body: its outer edge, which also moves with the unit, may not move faster than MAX_TURN_EDGE_MS at the peak of the smoothstep turn (1.5 x the mean rate); the far end moves with the unit and, at the worst place of the turn, in the same direction: v + 1.5 dA r / T <= MAX (a gun piece at 50 m moved at up to 2.9 m/s under the sqrt rule, gate Q05.2)
-      const v = Math.max(e.vHint || 0, pathSpeedAt(cur.path, e.t)), room = Math.max(MAX_TURN_EDGE_MS - v, 1e-2);
-      return { ...cur, headFrom: from, act: e.activity, head: to, actT: e.t, turnS: Math.min(3600, Math.max(TURN_S, 1.5 * dA * ext / room)) };
+      // a block turns as a rigid body about its origin. Two times bind it. (1) The wheel: its far end, radius r, swings at the wheeling flank's documented full step at most (WHEEL_FLANK_MS, Hardee 382): T >= dA r / WHEEL_FLANK_MS; a turn at that rate is the drill's own and is tier inferred (the geometry is ours). (2) and (3) The far end also moves with the unit, and the gate's rule for a column (GATE-SPEC-B Q05.3, DD-G-Q05-03) is that its speed sqrt(v^2 + (omega r)^2) at the peak of the smoothstep turn (omega = 1.5 dA / T) stays within MAX_TURN_EDGE_MS: T >= 1.5 dA r / sqrt(MAX^2 - v^2). Where (2) is the longer, or the 25 s floor is, the time is the product's own and the turn is tier plausible-procedural (a unit on a double-quick leg has little room, so such turns are long, up to MAX_TURN_S; the card says so).
+      const v = Math.max(e.vHint || 0, pathSpeedAt(cur.path, e.t)), room = Math.max(Math.sqrt(Math.max(MAX_TURN_EDGE_MS * MAX_TURN_EDGE_MS - v * v, 0)), 1e-6), tWheel = dA * ext / WHEEL_FLANK_MS, tEdge = 1.5 * dA * ext / room;
+      let tMin = Math.max(TURN_S, tWheel, tEdge), turnS = Math.min(MAX_TURN_S, tMin);
+      // (3) the exact speed of the corners of the block (a wide front or a line of guns adds its swing to the unit's own speed; the sqrt rule of (2) is a column's): the smallest T at which no corner exceeds the urgent double quick, found by bisection (the peak falls as T grows)
+      const dS = ((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI, box = this.turnBox[ui] || [ext, -ext, ext], lim = MAX_TURN_EDGE_MS * 0.999;
+      let tBox = 0;
+      if (dA > 1e-9 && this._turnPeak(box, dS, to, v, turnS) > lim) { if (turnS < MAX_TURN_S) { let lo = turnS, hi = MAX_TURN_S; for (let k = 0; k < 30 && hi - lo > 0.5; k++) { const m = (lo + hi) / 2; if (this._turnPeak(box, dS, to, v, m) > lim) lo = m; else hi = m; } tBox = turnS = hi; } }
+      return { ...cur, headFrom: from, act: e.activity, head: to, actT: e.t, turnS, turnTier: turnS === tWheel && tWheel >= tEdge && !tBox ? 'inferred' : 'plausible-procedural' };
     }
     if (e.type === 'state') return { ...cur, loss: e.loss };
     if (e.type === 'formation') return { ...cur, fb0: this._blend(cur, e.t), fb1: e.target, ft0: e.t, fdur: e.dur };

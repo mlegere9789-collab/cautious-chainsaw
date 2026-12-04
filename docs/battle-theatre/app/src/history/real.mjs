@@ -26,6 +26,7 @@ import { SEED } from '../config.mjs';
 
 // speeds (m/s). march: the shell's own marching speed (config of the prototype world, 1.25 m/s = 4.5 km/h). double-quick: Hardee 1861 prints 4,000 yards in about 25 minutes
 // (drill/drill_hardee.json, claim check on the Hardee text) = 2.44 m/s. Cavalry has no rate in the repository: it uses the march rate here (a model parameter, not a claim).
+export const REG_GAIT_SPLIT = 'EG-0980';   // evidence-gap register: the order (march, then double quick) and the join point of a split leg are a plausible-procedural reconstruction
 export const SPEED = { march: 1.25, double_quick: 4000 * 0.9144 / (25 * 60), quick: 110 * 28 * 0.0254 / 60, dq_min: 165 * 33 * 0.0254 / 60 };
 // A declared gait is a documented gait (gate Q05.1): `march` = a speed from common time (90 x 28 in.) to quick time (110 x 28 in., SPEED.quick), `double_quick` = from the double quick (165 x 33 in., SPEED.dq_min) to the
 // urgent double quick (180 x 33 in.; Hardee 114, drill-timing.json). SPEED.march and SPEED.double_quick are the two rates the layer marches at. A documented time that needs a mean speed between quick time and the
@@ -404,7 +405,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     return { items, sched, notes, days };
   }
   function eventsFor(scenario, report) {
-    const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
+    const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], gaitSplits = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
     for (const [id, plan] of plans) {
       if (plan.status !== 'moving' && plan.status !== 'edge_only') continue;
       const eff = am.effective(id, scenario, helpers), unit = uById.get(id), t0 = eff.default, tag = { tier: 'plausible-procedural', sources: ['PLACEMENT', 'GAZETTEER'] };
@@ -430,12 +431,12 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         const wp = pts.map((p, i) => wpOf(i ? tAt(cumAt[i]) : depart, p, i ? sigma + (it.placeSigma - sigma) * (D ? cumAt[i] / D : 1) : sigma));
         const arrive = wp[wp.length - 1].t;
         const segs = kSplit > 0 && kSplit < pts.length - 1 ? [{ act: 'march', i0: 0, i1: kSplit }, { act: 'double_quick', i0: kSplit, i1: pts.length - 1 }] : [{ act: s.split ? (kSplit <= 0 ? 'double_quick' : 'march') : act, i0: 0, i1: pts.length - 1 }];
-        let lastHead = null;
+        let lastHead = null; const isSplit = !!s.split && segs.length === 2;      // a split that leaves one gait only (the join at an end of the route) is one leg of that gait and is not marked
         for (const sg of segs) {
           let segHead = null;
           for (let i = sg.i0; i < sg.i1; i++) { const h = bearingDegLL(pts[i], pts[i + 1]); if (segHead == null || Math.abs(((h - segHead + 540) % 360) - 180) > 8) { push({ t: wp[i].t, unit: id, type: 'activity', activity: sg.act, heading_deg: h, ...tg }); segHead = h; } }
           if (segHead != null) lastHead = segHead;
-          if (D > 0) { push({ t: wp[sg.i0].t, unit: id, type: 'path', wp: wp.slice(sg.i0, sg.i1 + 1), ...tg }); legs.push([wp[sg.i0].t, wp[sg.i1].t]); }
+          if (D > 0) { push({ t: wp[sg.i0].t, unit: id, type: 'path', wp: wp.slice(sg.i0, sg.i1 + 1), ...tg, ...(isSplit ? { gait_split: { part: sg.act, order: 'march_then_double_quick', dm_m: Math.round(dmS * 1000) / 1000, tier: 'plausible-procedural', register: REG_GAIT_SPLIT } } : {}) }); legs.push([wp[sg.i0].t, wp[sg.i1].t]); if (isSplit && sg.act === 'march') gaitSplits.push({ unit: id, t: wp[sg.i0].t, join_t: wp[sg.i1].t, dm_m: Math.round(dmS * 1000) / 1000, total_m: Math.round(D * 1000) / 1000, tier: 'plausible-procedural', register: REG_GAIT_SPLIT }); }
         }
         push({ t: arrive, unit: id, type: 'activity', activity: 'stand', heading_deg: lastHead ?? it.headingDeg, ...tg });
         if (isLedger) {
@@ -510,7 +511,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       }
     }
     ev.sort((a, b) => a.t - b.t || a._o - b._o); for (const e of ev) delete e._o;
-    if (report) { report.defects = defects; report.offsets = offsets; report.state_offsets = stateOffsets; report.activity_notes = actNotes; report.casualties = casReport; report.day_stops = dayReport; report.ledger_arrivals = ledgerArr; report.final_slots = finalSlots; }
+    if (report) { report.defects = defects; report.offsets = offsets; report.state_offsets = stateOffsets; report.activity_notes = actNotes; report.gait_splits = gaitSplits; report.casualties = casReport; report.day_stops = dayReport; report.ledger_arrivals = ledgerArr; report.final_slots = finalSlots; }
     return ev;
   }
   // the last heading a unit was given at or before t (an activity keeps the unit's heading)

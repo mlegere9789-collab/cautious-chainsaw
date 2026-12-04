@@ -70,7 +70,7 @@ CAUSE = collections.OrderedDict([
     ('crew-post-name-mismatch', ('product', 'The product names its ninth post `No. 8` while the kit\'s documented role is `chief of caisson` (ART-FA-07, ART-FA-55: "No. 8, the chief of the caisson"): the gate found no documented role for the post.',
         'product defect: app/src/world-from-units.mjs names the post by the kit\'s role key, `chief of caisson` (the clip label of clips-artillery.mjs still says No. 8, chief of the caisson)')),
     ('drill-state-machine-not-run', ('record', 'The ten states of one gun detachment (B.6.14.3; the kit holds twelve) and their timing are not compared with the product: the runner has no machine list of the product\'s detachment states.',
-        'machine list built from the product\'s own clips (tools/bt/build_detachment_states.py -> app/data/detachment-states.json); the comparison in the runner is owed; the timing of the states is inferred (register entry q14-drill-state-timing)')),
+        'owed: a machine list of the product\'s detachment states (from the clips of app/src/anim3d/clips-artillery.mjs) and the comparison in the runner (a runner change, not made here); register entry q14-drill-state-timing records that the manuals print no seconds per state (the timing is inferred)')),
     ('unclassified', ('-', 'No class matches: add one.', '-')),
 ])
 

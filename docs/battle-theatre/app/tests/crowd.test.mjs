@@ -7,7 +7,7 @@ import { makeGeo } from '../src/geo.mjs';
 import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
 import { createRealHistory } from '../src/history/real.mjs';
 import { worldFromUnits, CREW_POSTS } from '../src/world-from-units.mjs';
-import { Stage } from '../src/stage.mjs';
+import { Stage, MAX_TURN_S, WHEEL_FLANK_MS } from '../src/stage.mjs';
 import { CrowdAnim, GUN_ROUNDS_WAR, GUN_ROUNDS_ALLOWANCE, pieceRoundsCap } from '../src/crowd/anim.mjs';
 import { ClipBank, CORE } from '../src/crowd/clips.mjs';
 import { buildCrowdData, figureSources } from '../src/crowd/data.mjs';
@@ -86,19 +86,19 @@ test('block turn time scales with the formation extent and the unit\'s own speed
   const FOOT = 2.5146, i = L.units.findIndex((u, k) => u.drawn && world.units[k].count > 200), id = L.units[i].id, wu = world.units[i], s0 = stage.sold0;
   // the radius of the figure farthest from the unit's origin in either of its layouts (what the gate measures: soldiers, and for a battery the guns and their crews)
   let ext = 0; for (let k = 0; k < wu.count; k++) ext = Math.max(ext, Math.hypot(s0[(wu.first + k) * 4], s0[(wu.first + k) * 4 + 1])); if (wu.alt) for (let k = 0; k < wu.count; k++) ext = Math.max(ext, Math.hypot(wu.alt[k * 2], wu.alt[k * 2 + 1]));
-  const peak = (nxt, v, dA) => Math.hypot(v, 1.5 * dA / nxt.turnS * ext);
+  const peak = (nxt, v, dA) => Math.hypot(v, 1.5 * dA / nxt.turnS * ext);   // the gate's rule for a column (Q05.3, DD-G-Q05-03)
   // standing: the turn time is the longer of the 25 s floor and the time the peak far-end speed allows
   const rec0 = { x: 0, z: 0, path: null, act: 'stand', head: 0, headFrom: 0, actT: 0, turnS: 25 };
   const n0 = stage._step(rec0, { type: 'activity', unit: id, t: 100, activity: 'march', head: Math.PI });
-  assert.ok(n0.turnS >= 25 && (Math.abs(n0.turnS - Math.max(25, 1.5 * Math.PI * ext / FOOT)) < 1e-6 || n0.turnS === 900), 'standing turn ' + n0.turnS);
-  if (n0.turnS < 900) assert.ok(peak(n0, 0, Math.PI) <= FOOT + 1e-9);
+  assert.ok(n0.turnS >= 25 && (Math.abs(n0.turnS - Math.min(MAX_TURN_S, Math.max(25, Math.PI * ext / WHEEL_FLANK_MS, 1.5 * Math.PI * ext / FOOT))) < 1e-6), 'standing turn ' + n0.turnS);
+  if (n0.turnS < MAX_TURN_S) assert.ok(peak(n0, 0, Math.PI) <= FOOT + 1e-9);
   // marching at 2.0 m/s: the unit's own speed counts (the far end moves at sqrt(v^2 + (omega r)^2))
   const path = { t: [0, 600], x: [0, 1200], z: [0, 0], s: [1, 1] }, rec1 = { ...rec0, path };
   const n1 = stage._step(rec1, { type: 'activity', unit: id, t: 100, activity: 'march', head: Math.PI / 2 });
   assert.ok(n1.turnS >= 25, 'turn time ' + n1.turnS);
-  if (n1.turnS < 900) assert.ok(peak(n1, 2.0, Math.PI / 2) <= FOOT + 1e-9, 'moving turn far end ' + peak(n1, 2.0, Math.PI / 2));
+  if (n1.turnS < MAX_TURN_S) assert.ok(peak(n1, 2.0, Math.PI / 2) <= FOOT + 1e-9, 'moving turn far end ' + peak(n1, 2.0, Math.PI / 2));
   // a turn dated at the very start of a leg (the activity event comes before the path event of that instant) takes the speed of the leg from the stage's own look at the unit's legs
-  let nHint = 0; for (let k = 0; k < L.units.length; k++) for (const e of stage.track[k] || []) if (e.type === 'activity' && e.vHint) { nHint++; const r = stage._step({ ...rec0, head: 0, headFrom: 0 }, { ...e, head: 2 }); if (r.turnS < 900) assert.ok(Math.hypot(e.vHint, 1.5 * 2 / r.turnS * Math.max(stage.turnR[k], 0)) <= FOOT + 1e-6, `${L.units[k].id} turn at ${e.t} with leg speed ${e.vHint}`); }
+  let nHint = 0; for (let k = 0; k < L.units.length; k++) for (const e of stage.track[k] || []) if (e.type === 'activity' && e.vHint) { nHint++; const r = stage._step({ ...rec0, head: 0, headFrom: 0 }, { ...e, head: 2 }); if (r.turnS < MAX_TURN_S) assert.ok(Math.hypot(e.vHint, 1.5 * 2 / r.turnS * Math.max(stage.turnR[k], 0)) <= FOOT + 1e-6, `${L.units[k].id} turn at ${e.t} with leg speed ${e.vHint}`); }
   assert.ok(nHint > 100, 'the turns that coincide with a leg are found: ' + nHint);
 });
 test('src/*-host.mjs modules: both exist and export init / update / dispose', async () => {
