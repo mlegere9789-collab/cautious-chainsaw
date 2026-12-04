@@ -16,7 +16,9 @@ try {
     const cv = document.querySelector('#bt-overlay'), c = cv.getContext('2d'), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H).data;
     const T = { documented: [0x6f, 0xcf, 0x97], inferred: [0xe0, 0xb2, 0x50], 'plausible-procedural': [0xb7, 0x9c, 0xf2], 'open gap': [0xef, 0x7d, 0x6b] }, out = { W, H, px: {}, sample: {}, drawn: 0 };
     for (const t in T) { out.px[t] = 0; out.sample[t] = []; }
-    for (let i = 0, n = W * H; i < n; i++) { const a = d[i * 4 + 3]; if (!a) continue; out.drawn++; if (a < 200) continue; for (const t in T) { const k = T[t]; if (Math.abs(d[i * 4] - k[0]) < 6 && Math.abs(d[i * 4 + 1] - k[1]) < 6 && Math.abs(d[i * 4 + 2] - k[2]) < 6) { out.px[t]++; if (out.px[t] % 7 === 0 && out.sample[t].length < 400) out.sample[t].push([i % W, Math.floor(i / W)]); } } }
+    const hit = (i, k) => Math.abs(d[i * 4] - k[0]) < 6 && Math.abs(d[i * 4 + 1] - k[1]) < 6 && Math.abs(d[i * 4 + 2] - k[2]) < 6;
+    for (let i = 0, n = W * H; i < n; i++) { const a = d[i * 4 + 3]; if (!a) continue; out.drawn++; if (a < 200) continue; for (const t in T) if (hit(i, T[t])) out.px[t]++; }
+    for (const t in T) { const stride = Math.max(1, Math.floor(out.px[t] / 400)); let k = 0; for (let i = 0, n = W * H; i < n; i++) { if (d[i * 4 + 3] >= 200 && hit(i, T[t]) && (k++ % stride === 0) && out.sample[t].length < 400) out.sample[t].push([i % W, Math.floor(i / W)]); } }
     const o = window.btApp.theatre.overlay; out.individualsDrawn = o.individualsDrawn; out.gapTray = o.gapTray; out.overlayOn = window.btApp.state.overlay; return out;
   });
   const closeup = async () => {
@@ -33,6 +35,7 @@ try {
   await page.evaluate(() => window.btApp.theatre.setView('overview', true)); await frames(3);
   stats.frames.nightOverview = Object.assign(await marks(), { shot: 'night-overview' }); await shot('night-overview');
   await page.evaluate(() => window.btApp.theatre.setOverlay(false, true)); await frames(3); await shot('night-overview-bare'); await page.evaluate(() => window.btApp.theatre.setOverlay(true, true)); await frames(2);
+  if (process.env.Q23_QUICK) throw new Error('quick run: stopped after the night frames');
   // 3. the gap tray at the default state is in the day overview; the About panel with the marks of the scene classes
   await page.click('[data-panel=info]'); await wait(page, 600); await page.evaluate(() => { const b = document.querySelector('#in-scene'); b && b.scrollIntoView(); }); await wait(page, 300); stats.about = (await page.locator('#in-scene').innerText()); await shot('about-scene-marks'); await page.keyboard.press('Escape');
   // 4. the epilogue chapter: the Events list with the rows, the card of E-004 (a window, a conflict) and E-011 (the Address: gaps)
