@@ -486,10 +486,15 @@ def load_dispositions():
     return {}
 
 
+def disp_for(disp, d):
+    """Disposition of a discrepancy: keyed "<id>#<stored number>" (a line with two wrong figures) or "<id>"."""
+    return disp.get('%s#%s' % (d['id'], d['stored_number'])) or disp.get(d['id'])
+
+
 def check(disc, disp):
     bad = []
     for d in disc:
-        e = disp.get(d['id'])
+        e = disp_for(disp, d)
         if d['confidence'] in ('high', 'medium') and not e:
             bad.append((d['id'], 'no disposition'))
         elif e and e.get('verdict') == 'CONFIRMED-MISREAD' and str(e.get('stored')) == str(d['stored_number']):
@@ -511,7 +516,7 @@ def write_reports(results, cnt, disc, disp, date):
           'A discrepancy is a lead, not a ruling: the second reading is tesseract on the scan. Verdicts below were set by reading the crop (Read tool). Rank orders by how readily a human reading of the crop settles it.', '',
           '| rank | line id | group | field | stored number | second OCR | votes | conf | page | verdict | crop |', '|---|---|---|---|---|---|---|---|---|---|---|']
     for d in disc:
-        e = disp.get(d['id'], {})
+        e = disp_for(disp, d) or {}
         md.append('| %d | %s | %s | %s | %s | %s | %s | %s | %s %s | %s | %s |' % (d['rank'], d['id'], d['group'], d['field'], d['stored_number'], d['second_ocr'], ' '.join('%s=%s' % kv for kv in sorted(d['votes'].items())), d['confidence'], d['source_id'], d['page'], (e.get('verdict', '') + (' (correct ' + str(e.get('correct')) + ')' if e.get('correct') else '')), d['crop']))
     with open(os.path.join(WS, 'DIGIT-RECHECK-%s.md' % date), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md) + '\n')
