@@ -44,7 +44,7 @@ test('Q14: every drawn battery has a gun count with a basis (stated, Official Re
     else if (b.unresolved) assert.ok(gapIds.has(b.id), b.id + ' has no count and is not listed as a gap');
     else { assert.ok(b.fill && b.fill.basis && b.fill.tier && b.fill.count > 0, b.id); assert.notEqual(b.fill.tier, 'documented', b.id + ': a filled count is never documented'); assert.ok(['or_report', 'combined_entry_split', 'printed_total', 'battalion_fill', 'pdf_default_fill'].includes(b.fill.source)); }
   }
-  assert.deepEqual([...gapIds].sort(), ['cs-2c-johnson-andrews', 'cs-3c-anderson-cutts', 'cs-3c-pender-poague']);
+  assert.deepEqual([...gapIds].sort(), []);      // Johnson's Andrews, Anderson's Cutts and Pender's Poague were gaps until the layer adopted the verified count of a leaf battalion (gate Q14.5)
   // the stated pieces are exactly the guns the history layer reports as drawn (the kit's stated counts and the counts the layer adopts from the verified battery table)
   assert.equal(plan.batteries.reduce((s, b) => s + b.stated, 0), L.units.reduce((s, u) => s + (u.guns && u.guns.status === 'drawn' ? u.guns.count : 0), 0)); assert.equal(plan.batteries.reduce((s, b) => s + b.stated, 0), STATED);
   // a joined kit entry keeps its printed total across the drawn batteries it joins
@@ -156,7 +156,7 @@ test('hand-over to the host: the draw lists are exposed through the Structures A
   const S = new Structures(th, inp, T); const dl = S.drawLists(t0(2, 12));
   assert.ok(!dl.error, dl.error); assert.ok(dl.artillery.counts.horses > 1000 && dl.works.counts.segments > 0 && dl.preexisting.length >= 12);
   assert.equal(hashLists(dl.artillery), hashLists(at(t0(2, 12))));
-  const sm = S.summary(); assert.ok(sm.ws6 && sm.ws6.artillery.union.guns > 124 && sm.ws6.works.drawn >= 10 && sm.ws6.artilleryGaps.length === 3);
+  const sm = S.summary(); assert.ok(sm.ws6 && sm.ws6.artillery.union.guns > 124 && sm.ws6.works.drawn >= 10 && sm.ws6.artilleryGaps.length === 0);
   const S2 = new Structures(th, { ...inp, train: { error: 'HTTP 404' }, ws6Errors: ['HTTP 404'] }, T); assert.match(S2.drawLists(t0(2, 12)).error, /inputs missing/);
 });
 
