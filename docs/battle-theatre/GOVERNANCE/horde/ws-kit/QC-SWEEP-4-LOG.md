@@ -1,0 +1,762 @@
+
+## cs-mclaws
+- cs-mclaws:0012: ANCHOR
+- cs-mclaws:0017: ANCHOR
+- cs-mclaws:0052: ANCHOR
+- cs-mclaws:0047: ASOF_WIDE
+- cs-mclaws:0048: ASOF_WIDE
+- cs-mclaws:0058: ASOF_WIDE
+- cs-mclaws:0110: ASOF_WIDE, FIGURE_DISAGREE
+- cs-mclaws:0061: FIGURE_DISAGREE
+- cs-mclaws:0086: FIGURE_DISAGREE
+- cs-mclaws:0063: FIGURE_DISAGREE
+- cs-mclaws:0088: FIGURE_DISAGREE
+- cs-mclaws:0065: FIGURE_DISAGREE
+- cs-mclaws:0090: FIGURE_DISAGREE
+- cs-mclaws:0067: FIGURE_DISAGREE
+- cs-mclaws:0092: FIGURE_DISAGREE
+- cs-mclaws:0072: FIGURE_DISAGREE
+- cs-mclaws:0097: FIGURE_DISAGREE
+- cs-mclaws:0077: FIGURE_DISAGREE
+- cs-mclaws:0102: FIGURE_DISAGREE
+- cs-mclaws:0083: FIGURE_DISAGREE
+- cs-mclaws:0108: FIGURE_DISAGREE
+- cs-mclaws:0084: FIGURE_DISAGREE
+- cs-mclaws:0109: FIGURE_DISAGREE
+- cs-mclaws:0062: FIGURE_DISAGREE
+- cs-mclaws:0087: FIGURE_DISAGREE
+
+## us-6c
+Strict errors before 21 (ANCHOR 11, ASOF_WIDE 8, FIGURE_DISAGREE 1, VALUE_NAMES 1), after 0; 22 lines changed (phase 2).
+- us-6c:0105 VALUE_NAMES/ANCHOR: OCR-damaged name anchor replaced by the passage from "assigned to the command of the Third Division" to the signature JOS. J. BARTLETT.
+- us-6c:0107 ASOF_WIDE: waived with reason (value's own tenure 1 to 4 July; the end date is in the same report p. 685).
+- us-6c:0108 ANCHOR: tier inferred (unit named only by the report heading).
+- us-6c:0109 ANCHOR: quote extended back through "One hundred and thirty-ninth Pennsylvania Volunteers"; mechanical anchor removed.
+- us-6c:0110 ASOF_WIDE: as_of 1863-07-01 (the evening of July 1 in the sentence before the quote).
+- us-6c:0113 ANCHOR: tier inferred (unit named only by the heading).
+- us-6c:0118 ANCHOR: anchor now "Forty-ninth Pennsylvania Volunteers, 1 (First Lieut. Edward T. Swain, wounded in thigh)".
+- us-6c:0124, us-6c:0159 FIGURE_DISAGREE: conflict set us-6c-1d-bartlett-121ny|casualties|total-loss-at-gettysburg (A/B), distinct_basis removed.
+- us-6c:0153, us-6c:0166 FIGURE_DISAGREE: conflict set us-6c-3d-wheaton-139pa|casualties|total-loss-at-gettysburg (A/B), distinct_basis removed (wounded 19 against 20).
+- us-6c:0158 ASOF_WIDE: as_of 1863-07-02 (report opens "from the evening of July 2").
+- us-6c:0164 ASOF_WIDE/ANCHOR: as_of and value.period 1863-07-02/1863-07-03 (was 07-03; the report gives no day for the loss); undated anchor removed.
+- us-6c:0206 ASOF_WIDE: waived with reason (July 1st in the next sentence is not when the figure applies).
+- us-6c:0211-0214 ANCHOR/ASOF_WIDE: mechanical anchor "served until June 30, 1864" removed; 0211 tier inferred (unit read from an ordinal list).
+- us-6c:0254, us-6c:0258 ANCHOR: dated anchors without the year removed; day moved into the note; 0254 as_of 1863-07-01/1863-07-02.
+
+## cs-pickett
+- cs-pickett:0008: ANCHOR
+- cs-pickett:0018: ANCHOR
+- cs-pickett:0021: ANCHOR
+- cs-pickett:0024: ANCHOR
+- cs-pickett:0027: ANCHOR
+- cs-pickett:0030: ANCHOR
+- cs-pickett:0033: ANCHOR
+- cs-pickett:0045: ANCHOR
+- cs-pickett:0048: ANCHOR
+- cs-pickett:0055: ASOF_WIDE
+- cs-pickett:0056: ASOF_WIDE
+- cs-pickett:0058: ASOF_WIDE
+- cs-pickett:0059: ASOF_WIDE
+- cs-pickett:0060: ASOF_WIDE
+- cs-pickett:0064: ASOF_WIDE
+- cs-pickett:0065: ASOF_WIDE
+- cs-pickett:0092: FIGURE_DISAGREE
+- cs-pickett:0111: FIGURE_DISAGREE
+- cs-pickett:0098: FIGURE_DISAGREE
+- cs-pickett:0117: FIGURE_DISAGREE
+- cs-pickett:0099: FIGURE_DISAGREE
+- cs-pickett:0118: FIGURE_DISAGREE
+
+## us-5c
+- us-5c:0008: ANCHOR+VALUE_NAMES(tier)
+- us-5c:0034: ANCHOR
+- us-5c:0038: ANCHOR
+- us-5c:0043: ANCHOR
+- us-5c:0056: ANCHOR
+- us-5c:0057: ANCHOR
+- us-5c:0067: ANCHOR
+- us-5c:0068: ANCHOR
+- us-5c:0095: ANCHOR
+- us-5c:0101: ANCHOR
+- us-5c:0105: ANCHOR
+- us-5c:0153: ASOF_WIDE
+- us-5c:0154: ASOF_WIDE
+- us-5c:0157: ANCHOR
+- us-5c:0158: ASOF_WIDE
+- us-5c:0159: ANCHOR(year)
+- us-5c:0160: ANCHOR(year)
+- us-5c:0161: ANCHOR+VALUE_NAMES
+- us-5c:0162: ANCHOR(tier)
+- us-5c:0164: ANCHOR
+- us-5c:0185: ASOF_WIDE
+- us-5c:0188: ANCHOR(year)
+- us-5c:0195: ANCHOR(year)
+- us-5c:0199: ASOF_WIDE
+- us-5c:0254: ANCHOR(year)
+Beyond date/tier/anchor/note: quotes of 0038 and 0095 extended/corrected from the scan (ocr_corrected); change.date and 'to' nulled on 0153, 0154, 0158 (day not stated); as_of of 0185 narrowed to 1863-07-02/03 (report states July 2 and 3).
+
+## us-12c
+Strict errors before 18 (ANCHOR 14, ASOF_WIDE 3, VALUE_NAMES 1), after 0; 15 lines changed (phase 2).
+- us-12c:0042, 0045, 0062, 0075, 0076, 0083 ANCHOR: organization-table quote extended back to the unit label ("27th Indiana:", "2d Massachusetts:", "29th Ohio:", "111th Pennsylvania:", "102d New York:"); mechanical neighbour-unit anchors removed.
+- us-12c:0080 ANCHOR/VALUE_NAMES: quote extended through "Herbert von Hammersteln."; anchor removed.
+- us-12c:0091, 0092 ANCHOR: dated anchor without the year removed; the day (July 2) stated in the note from the same paragraph.
+- us-12c:0094 VALUE_NAMES/ANCHOR: anchors replaced by the report heading "Report of Lieut. Col. Charles F. Morse, Second Massachusetts Infantry"; day July 3 stated in the note.
+- us-12c:0096 ASOF_WIDE/ANCHOR: value.change.date (1863-07-02) removed (not stated in the text); tier inferred (only "Colonel Lane" printed).
+- us-12c:0097 ANCHOR: tier inferred (unit named only by the heading).
+- us-12c:0140, 0141 ASOF_WIDE: waived with reason (strength for the whole battle; July 2 after it opens the next section).
+- us-12c:0210 ANCHOR/ASOF_WIDE: as_of 1863-06-01/1863-07-31 (was 1863-06-30, a day taken from a "June 30, 1864" anchor); anchor removed.
+
+## cs-hood
+- cs-hood:0006: ANCHOR
+- cs-hood:0010: ANCHOR
+- cs-hood:0011: ANCHOR
+- cs-hood:0016: ANCHOR
+- cs-hood:0017: ANCHOR
+- cs-hood:0020: ANCHOR
+- cs-hood:0025: ANCHOR
+- cs-hood:0030: ANCHOR
+- cs-hood:0033: ANCHOR
+- cs-hood:0034: ANCHOR
+- cs-hood:0039: ANCHOR
+- cs-hood:0046: ANCHOR
+- cs-hood:0049: ANCHOR
+- cs-hood:0056: ANCHOR
+- cs-hood:0057: ANCHOR
+- cs-hood:0060: ANCHOR
+- cs-hood:0061: ANCHOR
+- cs-hood:0062: ANCHOR
+- cs-hood:0065: ANCHOR
+- cs-hood:0071: FIGURE_DISAGREE
+- cs-hood:0094: FIGURE_DISAGREE
+- cs-hood:0074: FIGURE_DISAGREE
+- cs-hood:0150: FIGURE_DISAGREE
+- cs-hood:0077: FIGURE_DISAGREE
+- cs-hood:0100: FIGURE_DISAGREE
+- cs-hood:0082: FIGURE_DISAGREE
+- cs-hood:0105: FIGURE_DISAGREE
+- cs-hood:0087: FIGURE_DISAGREE
+- cs-hood:0110: FIGURE_DISAGREE
+- cs-hood:0088: FIGURE_DISAGREE
+- cs-hood:0111: FIGURE_DISAGREE
+- cs-hood:0124: ASOF_WIDE
+- cs-hood:0127: ANCHOR, ASOF_WIDE
+- cs-hood:0128: ANCHOR, ASOF_WIDE
+- cs-hood:0129: ASOF_WIDE
+- cs-hood:0131: ANCHOR, ASOF_WIDE
+- cs-hood:0132: ANCHOR
+- cs-hood:0134: ASOF_WIDE
+- cs-hood:0135: ANCHOR, ASOF_WIDE
+- cs-hood:0138: ANCHOR, ASOF_WIDE
+- cs-hood:0139: ANCHOR, ASOF_WIDE
+- cs-hood:0140: ANCHOR, ASOF_WIDE
+- cs-hood:0143: ASOF_WIDE
+- cs-hood:0144: ASOF_WIDE, FIGURE_DISAGREE
+- cs-hood:0146: ASOF_WIDE
+- cs-hood:0147: ASOF_WIDE
+- cs-hood:0153: ASOF_WIDE
+- cs-hood:0067: FIGURE_DISAGREE
+
+## cs-early
+- cs-early:0008: ANCHOR
+- cs-early:0009: ANCHOR
+- cs-early:0016: ANCHOR
+- cs-early:0017: ANCHOR
+- cs-early:0030: ANCHOR
+- cs-early:0051: FIGURE_DISAGREE
+- cs-early:0070: FIGURE_DISAGREE
+- cs-early:0052: FIGURE_DISAGREE
+- cs-early:0071: FIGURE_DISAGREE
+- cs-early:0053: FIGURE_DISAGREE
+- cs-early:0072: FIGURE_DISAGREE
+- cs-early:0054: FIGURE_DISAGREE
+- cs-early:0073: FIGURE_DISAGREE
+- cs-early:0055: FIGURE_DISAGREE
+- cs-early:0074: FIGURE_DISAGREE
+- cs-early:0056: FIGURE_DISAGREE
+- cs-early:0075: FIGURE_DISAGREE
+- cs-early:0057: FIGURE_DISAGREE
+- cs-early:0080: FIGURE_DISAGREE
+- cs-early:0059: FIGURE_DISAGREE
+- cs-early:0082: FIGURE_DISAGREE
+- cs-early:0062: FIGURE_DISAGREE
+- cs-early:0085: FIGURE_DISAGREE
+- cs-early:0064: FIGURE_DISAGREE
+- cs-early:0087: FIGURE_DISAGREE
+- cs-early:0065: FIGURE_DISAGREE
+- cs-early:0088: FIGURE_DISAGREE
+- cs-early:0068: FIGURE_DISAGREE
+- cs-early:0091: FIGURE_DISAGREE
+- cs-early:0069: FIGURE_DISAGREE
+- cs-early:0092: FIGURE_DISAGREE
+- cs-early:0122: ANCHOR
+- cs-early:0124: ANCHOR
+- cs-early:0125: ASOF_WIDE
+- cs-early:0126: ANCHOR
+- cs-early:0127: ANCHOR
+- cs-early:0128: ASOF_WIDE
+- cs-early:0137: ASOF_WIDE
+- cs-early:0140: ASOF_WIDE
+- cs-early:0143: ASOF_WIDE
+- cs-early:0146: ASOF_WIDE
+- cs-early:0149: ASOF_WIDE
+- cs-early:0152: ASOF_WIDE
+- cs-early:0155: ASOF_WIDE
+- cs-early:0158: ASOF_WIDE
+- cs-early:0161: ASOF_WIDE
+- cs-early:0164: ASOF_WIDE
+- cs-early:0167: ASOF_WIDE
+- cs-early:0170: ASOF_WIDE
+- cs-early:0173: ASOF_WIDE
+- cs-early:0176: ASOF_WIDE
+- cs-early:0179: ASOF_WIDE
+- cs-early:0182: ASOF_WIDE
+- cs-early:0185: ASOF_WIDE
+
+## us-3c-2d
+Strict errors before 56 (ANCHOR 23, ASOF_WIDE 25, FIGURE_DISAGREE 8), after 0; phase 2.
+- us-3c-2d:0049 ANCHOR: organization-table quote extended back to "120th New York:"; mechanical anchor removed.
+- us-3c-2d:0068 ASOF_WIDE: waived with reason (tenure 9 to 10 July; end date in the second report).
+- us-3c-2d:0069 ANCHOR: anchor now the report heading "Report of Brig. Gen. Henry Prince ... commanding Second Division"; undated-year anchor removed; day (July 10 entry) in the note.
+- us-3c-2d:0071, 0079, 0080, 0087, 0089, 0091 ANCHOR: tier inferred (the person is named by surname, or the unit only by the heading); 0087 also ASOF_WIDE waived with reason.
+- us-3c-2d:0072, 0084, 0086, 0088 ANCHOR: anchor replaced by a passage naming person and unit (Farnum/Excelsior Brigade, Francine/Seventh New Jersey, the heading "Reports of Capt. Henry H. Woolsey and Col. William J. Sewell, Fifth New Jersey Infantry").
+- us-3c-2d:0073, 0075, 0076, 0082, 0083, 0084, 0086, 0089, 0090, 0091 ASOF_WIDE: value change.date (1863-07-02) and, where equal, to/from removed (the text states no day).
+- us-3c-2d:0124, 0133, 0159 ASOF_WIDE: waived with reason (the day named around the quote dates another statement).
+- us-3c-2d:0129, 0170, 0168 ANCHOR: dated anchors without the year removed (0129, 0170 now carry the report heading anchor); day in the note.
+- us-3c-2d:0131 ASOF_WIDE: value.period 1863-07-02 changed to 1863-07-01/1863-07-03 (no day stated).
+- us-3c-2d:0134, 0136, 0138, 0150, 0152, 0153, 0154 ASOF_WIDE: as_of and value.period narrowed to 1863-07-02 (inscription dated July 2; Fox "the battle of the second day").
+- us-3c-2d:0161, 0164 ASOF_WIDE: as_of 1863-07-02 (the second day named in the text).
+- us-3c-2d:0195, 0198-0202 ANCHOR: dated anchors without the year removed; day and the missing year stated in the note (0195 note paraphrase of "since the burning" removed from the quote marks).
+- FIGURE_DISAGREE: conflict sets (no default), distinct_basis removed: 70th NY 0104/0127/0140; 71st NY 0105/0128/0141; 74th NY 0108/0145; 120th NY 0109/0130/0146/0154 (joins the earlier state_volume set); 2nd Div 0118/0119; 7th NJ 0114/0133/0136/0153; 26th PA 0101/0126/0151. Key form <unit>|casualties|total-loss-at-gettysburg.
+
+## us-11c
+- us-11c:0013: ANCHOR
+- us-11c:0014: ANCHOR
+- us-11c:0023: ANCHOR
+- us-11c:0024: ANCHOR
+- us-11c:0026: ANCHOR
+- us-11c:0027: ANCHOR
+- us-11c:0028: ANCHOR
+- us-11c:0029: ANCHOR
+- us-11c:0031: ANCHOR
+- us-11c:0032: ANCHOR
+- us-11c:0034: ANCHOR
+- us-11c:0035: ANCHOR
+- us-11c:0073: ANCHOR
+- us-11c:0074: ANCHOR
+- us-11c:0075: ANCHOR
+- us-11c:0076: ANCHOR
+- us-11c:0080: ANCHOR
+- us-11c:0081: ANCHOR
+- us-11c:0083: ANCHOR
+- us-11c:0084: ANCHOR
+- us-11c:0086: ANCHOR
+- us-11c:0087: ANCHOR
+- us-11c:0089: ANCHOR
+- us-11c:0090: ANCHOR
+- us-11c:0096: ANCHOR+VALUE_NAMES(tier)
+- us-11c:0098: ANCHOR
+- us-11c:0102: ASOF_WIDE
+- us-11c:0103: ANCHOR(tier)
+- us-11c:0104: ANCHOR(tier)
+- us-11c:0107: ANCHOR(year)
+- us-11c:0108: ANCHOR(tier)
+- us-11c:0109: ANCHOR(tier)
+- us-11c:0110: ANCHOR(tier), ASOF_WIDE
+- us-11c:0111: ANCHOR(tier)
+- us-11c:0169: ASOF_WIDE
+- us-11c:0174: ANCHOR(year)
+- us-11c:0179: ANCHOR(year)
+- us-11c:0185: ASOF_WIDE
+- us-11c:0200: ASOF_WIDE
+- us-11c:0201: ASOF_WIDE(waiver)
+- us-11c:0211: ASOF_WIDE
+- us-11c:0213: ANCHOR(year)
+- us-11c:0218: ANCHOR(year)+ASOF
+- us-11c:0220: ANCHOR(year)+ASOF
+- us-11c:0222: ANCHOR(year)+ASOF
+- us-11c:0224: ANCHOR(year)+ASOF
+- us-11c:0226: ASOF_WIDE
+- us-11c:0228: ASOF_WIDE(waiver)
+Beyond date/tier/anchor/note: 0014 and 0028 quotes extended back to the unit designation (ocr_corrected, offsets moved); 0102 and 0110 change.date nulled (day not stated); 0185 and 0211 as_of narrowed to 1863-07-01 (quote names the first day); 0218/0220/0222/0224 as_of changed from 1863-07-01 to 1863-06-12/1863-07-01 (passage speaks of the whole march, the point date was not supported); 0200 value wounded gains officers 1 (Maj. Koch named in the quote; waive_numbers stated) and its false distinct_basis removed (FIGURE_DISAGREE, now agrees with the return's 35); waivers added on 0201 and 0228 (ASOF_WIDE, reasons stated).
+
+## cs-johnson
+- cs-johnson:0068: FIGURE_DISAGREE
+- cs-johnson:0095: FIGURE_DISAGREE
+- cs-johnson:0123: FIGURE_DISAGREE
+- cs-johnson:0074: FIGURE_DISAGREE
+- cs-johnson:0101: FIGURE_DISAGREE
+- cs-johnson:0124: FIGURE_DISAGREE
+- cs-johnson:0080: FIGURE_DISAGREE
+- cs-johnson:0107: FIGURE_DISAGREE
+- cs-johnson:0121: FIGURE_DISAGREE
+- cs-johnson:0087: FIGURE_DISAGREE
+- cs-johnson:0114: FIGURE_DISAGREE
+- cs-johnson:0122: FIGURE_DISAGREE
+- cs-johnson:0137: ASOF_WIDE
+- cs-johnson:0162: ASOF_WIDE
+- cs-johnson:0139: ASOF_WIDE
+- cs-johnson:0140: ASOF_WIDE
+- cs-johnson:0141: ANCHOR
+- cs-johnson:0142: ANCHOR
+- cs-johnson:0143: ANCHOR
+- cs-johnson:0144: ANCHOR
+- cs-johnson:0145: ANCHOR
+- cs-johnson:0157: ASOF_WIDE
+- cs-johnson:0165: ASOF_WIDE
+- cs-johnson:0167: ASOF_WIDE
+- cs-johnson:0169: ASOF_WIDE
+- cs-johnson:0171: ASOF_WIDE
+- cs-johnson:0173: ASOF_WIDE
+- cs-johnson:0175: ASOF_WIDE
+- cs-johnson:0177: ASOF_WIDE
+- cs-johnson:0179: ASOF_WIDE
+- cs-johnson:0181: ASOF_WIDE
+- cs-johnson:0183: ASOF_WIDE
+- cs-johnson:0185: ASOF_WIDE
+- cs-johnson:0187: ASOF_WIDE
+- cs-johnson:0189: ASOF_WIDE
+- cs-johnson:0191: ASOF_WIDE
+- cs-johnson:0193: ASOF_WIDE
+- cs-johnson:0195: ASOF_WIDE
+- cs-johnson:0197: ASOF_WIDE
+- cs-johnson:0199: ASOF_WIDE
+- cs-johnson:0201: ASOF_WIDE
+- cs-johnson:0203: ASOF_WIDE
+- cs-johnson:0205: ASOF_WIDE
+- cs-johnson:0207: ASOF_WIDE
+## us-2c-1d
+- us-2c-1d:0064: ANCHOR, ASOF_WIDE
+- us-2c-1d:0065: ANCHOR
+- us-2c-1d:0067: ANCHOR, ASOF_WIDE
+- us-2c-1d:0069: ANCHOR
+- us-2c-1d:0074: ANCHOR
+- us-2c-1d:0076: ASOF_WIDE
+- us-2c-1d:0077: ASOF_WIDE
+- us-2c-1d:0079: ANCHOR
+- us-2c-1d:0081: ANCHOR
+- us-2c-1d:0082: ANCHOR
+- us-2c-1d:0084: ANCHOR
+- us-2c-1d:0085: ANCHOR
+- us-2c-1d:0086: ANCHOR, ASOF_WIDE
+- us-2c-1d:0087: ASOF_WIDE
+- us-2c-1d:0088: ANCHOR, ASOF_WIDE
+- us-2c-1d:0089: ANCHOR, ASOF_WIDE
+- us-2c-1d:0090: ANCHOR
+- us-2c-1d:0091: ANCHOR
+- us-2c-1d:0092: ANCHOR
+- us-2c-1d:0093: ANCHOR
+- us-2c-1d:0094: FIGURE_DISAGREE
+- us-2c-1d:0097: FIGURE_DISAGREE
+- us-2c-1d:0098: FIGURE_DISAGREE
+- us-2c-1d:0099: FIGURE_DISAGREE
+- us-2c-1d:0100: FIGURE_DISAGREE
+- us-2c-1d:0102: FIGURE_DISAGREE
+- us-2c-1d:0103: FIGURE_DISAGREE
+- us-2c-1d:0104: FIGURE_DISAGREE
+- us-2c-1d:0108: FIGURE_DISAGREE
+- us-2c-1d:0110: FIGURE_DISAGREE
+- us-2c-1d:0111: FIGURE_DISAGREE
+- us-2c-1d:0113: FIGURE_DISAGREE
+- us-2c-1d:0122: FIGURE_DISAGREE
+- us-2c-1d:0124: ASOF_WIDE, ANCHOR
+- us-2c-1d:0125: FIGURE_DISAGREE
+- us-2c-1d:0126: FIGURE_DISAGREE
+- us-2c-1d:0127: FIGURE_DISAGREE
+- us-2c-1d:0129: FIGURE_DISAGREE
+- us-2c-1d:0130: FIGURE_DISAGREE
+- us-2c-1d:0134: ANCHOR
+- us-2c-1d:0135: FIGURE_DISAGREE
+- us-2c-1d:0136: FIGURE_DISAGREE
+- us-2c-1d:0161: ANCHOR
+- us-2c-1d:0163: ASOF_WIDE
+- us-2c-1d:0165: WAIVER-ASOF_WIDE
+- us-2c-1d:0167: WAIVER-ASOF_WIDE
+- us-2c-1d:0171: ANCHOR
+- us-2c-1d:0175: ASOF_WIDE
+- us-2c-1d:0178: ANCHOR
+- us-2c-1d:0192: TIER_UNIT, ANCHOR
+- us-2c-1d:0204: ANCHOR
+- us-2c-1d:0205: ANCHOR
+- us-2c-1d:0206: ANCHOR, WAIVER-ASOF_WIDE
+- us-2c-1d:0207: ANCHOR
+- us-2c-1d:0208: ANCHOR
+- us-2c-1d:0209: ANCHOR, WAIVER-ASOF_WIDE
+- us-2c-1d:0210: ANCHOR, WAIVER-ASOF_WIDE
+- us-2c-1d:0212: ANCHOR
+- us-2c-1d:0213: ANCHOR, VALUE_NAMES
+- us-2c-1d:0214: ANCHOR
+- us-2c-1d:0215: ANCHOR
+- us-2c-1d:0216: ANCHOR
+- us-2c-1d:0217: ANCHOR
+- us-2c-1d:0218: ANCHOR
+- us-2c-1d:0219: ANCHOR
+- us-2c-1d:0220: ANCHOR
+- us-2c-1d:0231: ASOF_WIDE
+- us-2c-1d:0232: ASOF_WIDE
+- us-2c-1d:0234: ASOF_WIDE
+- us-2c-1d:0237: ANCHOR
+- us-2c-1d:0238: ANCHOR
+- us-2c-1d:0248: ANCHOR
+- us-2c-1d:0249: ANCHOR
+- us-2c-1d:0250: ANCHOR
+- us-2c-1d:0265: ANCHOR, ASOF_WIDE
+- us-2c-1d:0279: ANCHOR
+- us-2c-1d:0280: ANCHOR
+- us-2c-1d:0281: ANCHOR
+- us-2c-1d:0288: ANCHOR
+- us-2c-1d:0289: ANCHOR
+- us-2c-1d:0290: ANCHOR
+- us-2c-1d:0291: ANCHOR
+- us-2c-1d:0292: ANCHOR
+- us-2c-1d:0293: ANCHOR
+- us-2c-1d:0294: ANCHOR
+- us-2c-1d:0295: ANCHOR
+- us-2c-1d:0297: ANCHOR
+- us-2c-1d:0299: ANCHOR
+- us-2c-1d:0300: ANCHOR
+- us-2c-1d:0301: ANCHOR
+- us-2c-1d:0302: ASOF_WIDE, ANCHOR
+- us-2c-1d:0303: ANCHOR
+- us-2c-1d:0304: ANCHOR
+- us-2c-1d:0306: ANCHOR
+- us-2c-1d:0307: ANCHOR
+- us-2c-1d:0309: ANCHOR
+- us-2c-1d:0312: ANCHOR, FIGURE_DISAGREE
+- us-2c-1d:0317: FIGURE_DISAGREE
+- us-2c-1d:0320: ANCHOR
+- us-2c-1d:0321: FIGURE_DISAGREE
+- us-2c-1d:0322: ANCHOR
+- us-2c-1d:0328: WAIVER-ASOF_WIDE
+- us-2c-1d:0329: ANCHOR
+- us-2c-1d:0344: ANCHOR, FIGURE_DISAGREE
+- us-2c-1d:0345: ANCHOR
+- us-2c-1d:0346: ASOF_WIDE, FIGURE_DISAGREE
+- us-2c-1d:0347: ANCHOR, ASOF_WIDE
+- us-2c-1d:0350: ANCHOR
+- us-2c-1d:0351: ANCHOR
+- us-2c-1d:0352: ANCHOR
+- us-2c-1d:0353: ANCHOR
+- us-2c-1d:0354: ANCHOR
+- us-2c-1d:0355: ANCHOR
+- us-2c-1d:0356: ANCHOR
+- us-2c-1d:0357: ANCHOR
+- us-2c-1d:0358: ANCHOR
+- us-2c-1d:0359: ANCHOR
+- us-2c-1d:0366: ANCHOR
+- us-2c-1d:0367: ANCHOR
+- us-2c-1d:0380: WAIVER-ASOF_WIDE
+- us-2c-1d:0382: WAIVER-ASOF_WIDE
+- us-2c-1d:0383: WAIVER-ASOF_WIDE
+- us-2c-1d:0386: WAIVER-ASOF_WIDE
+- us-2c-1d:0387: ASOF_WIDE
+- us-2c-1d:0410: ANCHOR
+- us-2c-1d:0412: FIGURE_DISAGREE
+- us-2c-1d:0414: WAIVER-ASOF_WIDE, FIGURE_DISAGREE
+- us-2c-1d:0416: ANCHOR
+- us-2c-1d:0429: ASOF_WIDE, FIGURE_DISAGREE
+
+
+## cs-rodes
+- cs-rodes:0076: FIGURE_DISAGREE
+- cs-rodes:0104: FIGURE_DISAGREE
+- cs-rodes:0129: FIGURE_DISAGREE
+- cs-rodes:0185: FIGURE_DISAGREE
+- cs-rodes:0081: FIGURE_DISAGREE
+- cs-rodes:0109: FIGURE_DISAGREE
+- cs-rodes:0131: FIGURE_DISAGREE
+- cs-rodes:0082: FIGURE_DISAGREE
+- cs-rodes:0110: FIGURE_DISAGREE
+- cs-rodes:0083: FIGURE_DISAGREE
+- cs-rodes:0111: FIGURE_DISAGREE
+- cs-rodes:0084: FIGURE_DISAGREE
+- cs-rodes:0112: FIGURE_DISAGREE
+- cs-rodes:0085: FIGURE_DISAGREE
+- cs-rodes:0113: FIGURE_DISAGREE
+- cs-rodes:0087: FIGURE_DISAGREE
+- cs-rodes:0115: FIGURE_DISAGREE
+- cs-rodes:0088: FIGURE_DISAGREE
+- cs-rodes:0116: FIGURE_DISAGREE
+- cs-rodes:0097: FIGURE_DISAGREE
+- cs-rodes:0125: FIGURE_DISAGREE
+- cs-rodes:0133: FIGURE_DISAGREE
+- cs-rodes:0044: ANCHOR
+- cs-rodes:0189: ANCHOR
+- cs-rodes:0198: ASOF_WIDE
+- cs-rodes:0207: ANCHOR
+- cs-rodes:0211: ANCHOR
+- cs-rodes:0212: ANCHOR
+- cs-rodes:0213: ANCHOR
+- cs-rodes:0215: ANCHOR
+- cs-rodes:0217: ANCHOR
+- cs-rodes:0218: ANCHOR
+- cs-rodes:0219: ANCHOR
+
+## us-1c
+
+Strict errors before 264 (ANCHOR 211, ASOF_WIDE 31, VALUE_NAMES 8, WAIVER 8, TIER_UNIT 3, ASOF_HOUR 2, FIGURE_DISAGREE 1), after 0; plain checker 0. 220 lines changed (a line may carry several classes; counts by class: ANCHOR 173, ASOF_WIDE 67, VALUE_NAMES 7, WAIVER 8, TIER_UNIT 3, ASOF_HOUR 2, FIGURE_DISAGREE 2, CONFLICT 4). Beyond date/tier/anchor/note: us-1c:0279 quote extended back to the dateline "JULY 4th, 6 P. M." (offset 410843 -> 410779); conflict keys added on 0195/0286 (83rd NY casualties) and on 0399/0400 and 0501/0502 (two times of 1 July that a date-only as_of cannot tell apart).
+
+- us-1c:0008 ANCHOR,VALUE_NAMES: tier documented->inferred; anchor replaced
+- us-1c:0011 ASOF_WIDE: value date(s) nulled
+- us-1c:0015 ASOF_WIDE: value date(s) nulled
+- us-1c:0016 ASOF_WIDE: value date(s) nulled
+- us-1c:0017 ASOF_WIDE: value date(s) nulled
+- us-1c:0018 ANCHOR: tier documented->inferred
+- us-1c:0019 ANCHOR: tier documented->inferred
+- us-1c:0020 ANCHOR: tier documented->inferred
+- us-1c:0025 ANCHOR: tier documented->inferred
+- us-1c:0028 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed; value date(s) nulled
+- us-1c:0029 ASOF_WIDE: value date(s) nulled
+- us-1c:0032 ASOF_WIDE: value date(s) nulled
+- us-1c:0033 ANCHOR,ASOF_WIDE: tier documented->inferred; value date(s) nulled
+- us-1c:0037 ANCHOR,ASOF_WIDE: tier documented->inferred; value date(s) nulled
+- us-1c:0038 ANCHOR,ASOF_WIDE: tier documented->inferred; value date(s) nulled
+- us-1c:0040 ANCHOR: tier documented->inferred
+- us-1c:0056 ANCHOR: anchor replaced
+- us-1c:0057 ANCHOR: anchor replaced
+- us-1c:0059 ANCHOR: tier documented->inferred
+- us-1c:0060 ANCHOR: tier documented->inferred
+- us-1c:0064 ASOF_WIDE: value date(s) nulled
+- us-1c:0065 ANCHOR: tier documented->inferred
+- us-1c:0067 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced; value date(s) nulled
+- us-1c:0068 ANCHOR,ASOF_WIDE,VALUE_NAMES: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced; value date(s) nulled
+- us-1c:0070 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced; value date(s) nulled
+- us-1c:0071 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced; value date(s) nulled
+- us-1c:0075 ANCHOR: anchor replaced
+- us-1c:0083 ANCHOR,ASOF_WIDE,VALUE_NAMES: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced; value date(s) nulled
+- us-1c:0084 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced; value date(s) nulled
+- us-1c:0106 ANCHOR,ASOF_WIDE: tier inferred->documented; anchor replaced; value date(s) nulled
+- us-1c:0107 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0113 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0114 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0116 ANCHOR: tier documented->inferred
+- us-1c:0117 ANCHOR,VALUE_NAMES: anchor replaced
+- us-1c:0118 ANCHOR: tier documented->inferred
+- us-1c:0130 ANCHOR,VALUE_NAMES: tier documented->inferred
+- us-1c:0147 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0158 ANCHOR: anchor replaced
+- us-1c:0160 ANCHOR: anchor replaced
+- us-1c:0167 ANCHOR: anchor removed
+- us-1c:0168 ANCHOR: anchor removed
+- us-1c:0169 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0195 FIGURE_DISAGREE: conflict key us-1c-2d-baxter-83ny|casualties|total-loss-at-gettysburg alt A
+- us-1c:0242 ANCHOR: anchor removed
+- us-1c:0260 ANCHOR: anchor replaced
+- us-1c:0261 ANCHOR: anchor replaced
+- us-1c:0262 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0263 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0266 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0279 ANCHOR: anchor replaced; quote extended back to the dateline (offset 410843 -> 410779)
+- us-1c:0281 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0286 FIGURE_DISAGREE: conflict key us-1c-2d-baxter-83ny|casualties|total-loss-at-gettysburg alt B; distinct_basis removed
+- us-1c:0297 ANCHOR,VALUE_NAMES: tier documented->inferred
+- us-1c:0298 ANCHOR,VALUE_NAMES: tier documented->inferred
+- us-1c:0307 ANCHOR: tier documented->inferred
+- us-1c:0308 ANCHOR: tier documented->inferred
+- us-1c:0309 ANCHOR: tier documented->inferred
+- us-1c:0313 ANCHOR: tier documented->inferred
+- us-1c:0316 ANCHOR: tier documented->inferred
+- us-1c:0319 TIER_UNIT: tier documented->inferred
+- us-1c:0331 TIER_UNIT: tier documented->inferred
+- us-1c:0342 TIER_UNIT: tier documented->inferred
+- us-1c:0377 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0378 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0399 CONFLICT: conflict key us-1c-2d-paul-16me|strength|first-day-numbers alt A
+- us-1c:0400 ASOF_WIDE,CONFLICT: as_of 1863-07-01/1863-07-02 -> 1863-07-01; conflict key us-1c-2d-paul-16me|strength|first-day-numbers alt B
+- us-1c:0404 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0439 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0444 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0445 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0453 ASOF_WIDE: value date(s) nulled
+- us-1c:0457 ANCHOR: anchor replaced
+- us-1c:0465 WAIVER: stale waiver removed
+- us-1c:0496 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0498 ASOF_HOUR,WAIVER: as_of 1863-07-01T16:00/1863-07-01T23:59 -> 1863-07-01; stale waiver removed
+- us-1c:0501 CONFLICT: conflict key us-1c-2d-baxter-88pa|strength|first-day-numbers alt A
+- us-1c:0502 ASOF_HOUR,CONFLICT,WAIVER: as_of 1863-07-01T16:00/1863-07-01T23:59 -> 1863-07-01; conflict key us-1c-2d-baxter-88pa|strength|first-day-numbers alt B; stale waiver removed
+- us-1c:0504 ANCHOR: tier documented->inferred
+- us-1c:0505 ANCHOR: tier documented->inferred
+- us-1c:0506 ANCHOR: tier documented->inferred
+- us-1c:0507 ANCHOR: tier documented->inferred
+- us-1c:0508 ANCHOR: tier documented->inferred
+- us-1c:0509 ANCHOR: tier documented->inferred
+- us-1c:0510 ANCHOR: tier documented->inferred
+- us-1c:0511 WAIVER: stale waiver removed
+- us-1c:0517 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0519 ANCHOR,WAIVER: anchor removed; stale waiver removed
+- us-1c:0520 ANCHOR: anchor removed
+- us-1c:0522 ANCHOR: tier documented->inferred
+- us-1c:0523 ANCHOR: tier documented->inferred
+- us-1c:0524 ANCHOR: tier documented->inferred
+- us-1c:0525 ANCHOR: tier documented->inferred
+- us-1c:0526 ANCHOR: tier documented->inferred
+- us-1c:0527 ANCHOR: tier documented->inferred
+- us-1c:0528 ANCHOR: tier documented->inferred
+- us-1c:0531 ANCHOR: tier documented->inferred
+- us-1c:0532 ANCHOR: tier documented->inferred
+- us-1c:0534 ANCHOR: tier documented->inferred
+- us-1c:0535 ANCHOR: tier documented->inferred
+- us-1c:0537 ANCHOR: tier documented->inferred
+- us-1c:0538 ANCHOR: tier documented->inferred
+- us-1c:0539 ANCHOR: tier documented->inferred
+- us-1c:0545 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0546 ANCHOR: tier documented->inferred
+- us-1c:0547 ANCHOR: tier documented->inferred
+- us-1c:0551 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0552 ASOF_WIDE: as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0553 ANCHOR: tier documented->inferred
+- us-1c:0554 ANCHOR: tier documented->inferred
+- us-1c:0555 ANCHOR: tier documented->inferred
+- us-1c:0556 ANCHOR: tier documented->inferred
+- us-1c:0557 ANCHOR: tier documented->inferred
+- us-1c:0558 ANCHOR: tier documented->inferred
+- us-1c:0559 ANCHOR: tier documented->inferred
+- us-1c:0560 ANCHOR: tier documented->inferred
+- us-1c:0561 ANCHOR: tier documented->inferred
+- us-1c:0562 ANCHOR: tier documented->inferred
+- us-1c:0563 ANCHOR: tier documented->inferred
+- us-1c:0564 ANCHOR: tier documented->inferred
+- us-1c:0565 ANCHOR: tier documented->inferred
+- us-1c:0566 ANCHOR: tier documented->inferred
+- us-1c:0567 ANCHOR: tier documented->inferred
+- us-1c:0568 ANCHOR: tier documented->inferred
+- us-1c:0569 ANCHOR: tier documented->inferred
+- us-1c:0570 ANCHOR: tier documented->inferred
+- us-1c:0571 ANCHOR: tier documented->inferred
+- us-1c:0572 ANCHOR: tier documented->inferred
+- us-1c:0573 ANCHOR: tier documented->inferred
+- us-1c:0574 ANCHOR: tier documented->inferred
+- us-1c:0575 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0576 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0577 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0578 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0579 ANCHOR: anchor removed
+- us-1c:0581 ANCHOR: tier documented->inferred
+- us-1c:0582 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0583 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0584 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0591 ANCHOR: tier documented->inferred
+- us-1c:0592 ANCHOR: tier documented->inferred
+- us-1c:0593 ANCHOR: tier documented->inferred
+- us-1c:0594 ANCHOR: tier documented->inferred
+- us-1c:0595 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01/1863-07-03 -> 1863-07-01
+- us-1c:0596 ANCHOR: tier documented->inferred
+- us-1c:0597 ANCHOR: tier documented->inferred
+- us-1c:0598 ASOF_WIDE: waiver ASOF_WIDE added with a reason
+- us-1c:0599 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0600 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0601 ANCHOR,ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0603 ANCHOR: anchor replaced
+- us-1c:0604 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0605 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0606 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0607 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0608 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0609 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0610 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0611 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0612 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0613 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0614 ANCHOR,ASOF_WIDE: tier documented->inferred; as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor replaced
+- us-1c:0619 ANCHOR: tier documented->inferred
+- us-1c:0620 ANCHOR: tier documented->inferred
+- us-1c:0621 ANCHOR: tier documented->inferred
+- us-1c:0622 ANCHOR: tier documented->inferred; anchor removed
+- us-1c:0623 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0624 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0625 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0626 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0627 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0628 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0629 ASOF_WIDE: as_of 1863-07-01 -> 1863-07-01/1863-07-03; anchor removed
+- us-1c:0638 ANCHOR: tier documented->inferred
+- us-1c:0639 ANCHOR: tier documented->inferred
+- us-1c:0640 ANCHOR: tier documented->inferred
+- us-1c:0641 ANCHOR: tier documented->inferred
+- us-1c:0642 ANCHOR: tier documented->inferred
+- us-1c:0643 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0644 ANCHOR: note only (unit named only by the table heading)
+- us-1c:0645 ANCHOR: tier documented->inferred
+- us-1c:0646 ANCHOR: tier documented->inferred
+- us-1c:0647 ANCHOR: tier documented->inferred
+- us-1c:0648 ANCHOR: tier documented->inferred
+- us-1c:0649 ANCHOR: tier documented->inferred
+- us-1c:0650 ANCHOR: tier documented->inferred
+- us-1c:0651 ANCHOR: tier documented->inferred
+- us-1c:0652 ANCHOR: tier documented->inferred
+- us-1c:0653 ANCHOR: tier documented->inferred
+- us-1c:0654 ANCHOR: tier documented->inferred
+- us-1c:0655 ANCHOR: tier documented->inferred
+- us-1c:0656 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0657 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0658 ANCHOR: tier documented->inferred; anchor replaced
+- us-1c:0659 ANCHOR: tier documented->inferred
+- us-1c:0660 ANCHOR: tier documented->inferred
+- us-1c:0661 ANCHOR: tier documented->inferred
+- us-1c:0662 ANCHOR: tier documented->inferred
+- us-1c:0663 ANCHOR: tier documented->inferred
+- us-1c:0664 ANCHOR: tier documented->inferred
+- us-1c:0665 ANCHOR: tier documented->inferred
+- us-1c:0666 ANCHOR: tier documented->inferred
+- us-1c:0667 ANCHOR: tier documented->inferred
+- us-1c:0668 ANCHOR: tier documented->inferred
+- us-1c:0669 ANCHOR: tier documented->inferred
+- us-1c:0670 ANCHOR: tier documented->inferred
+- us-1c:0671 ANCHOR: tier documented->inferred
+- us-1c:0672 ANCHOR: tier documented->inferred
+- us-1c:0673 ANCHOR: tier documented->inferred
+- us-1c:0674 ANCHOR: tier documented->inferred
+- us-1c:0675 ANCHOR: tier documented->inferred
+- us-1c:0676 ANCHOR: tier documented->inferred
+- us-1c:0677 ANCHOR: tier documented->inferred
+- us-1c:0683 ASOF_WIDE,WAIVER: as_of 1863-07-01/1863-07-03 -> 1863-07-01; stale waiver removed
+- us-1c:0699 WAIVER: stale waiver removed
+- us-1c:0707 ANCHOR: tier documented->inferred
+- us-1c:0708 ANCHOR: tier documented->inferred
+- us-1c:0709 ANCHOR,VALUE_NAMES: note names the man and the spelling of the quote
+- us-1c:0711 ANCHOR: tier documented->inferred
+- us-1c:0712 WAIVER: stale waiver removed
+
+## cs-anderson
+- cs-anderson:0008: ANCHOR
+- cs-anderson:0010: ANCHOR
+- cs-anderson:0012: ANCHOR
+- cs-anderson:0013: ANCHOR
+- cs-anderson:0015: ANCHOR
+- cs-anderson:0016: ANCHOR
+- cs-anderson:0018: ANCHOR
+- cs-anderson:0019: ANCHOR
+- cs-anderson:0027: ANCHOR
+- cs-anderson:0029: ANCHOR
+- cs-anderson:0034: ANCHOR
+- cs-anderson:0042: ANCHOR
+- cs-anderson:0043: ANCHOR
+- cs-anderson:0051: ANCHOR
+- cs-anderson:0063: ANCHOR
+- cs-anderson:0071: FIGURE_DISAGREE
+- cs-anderson:0099: FIGURE_DISAGREE
+- cs-anderson:0077: FIGURE_DISAGREE
+- cs-anderson:0184: FIGURE_DISAGREE
+- cs-anderson:0084: FIGURE_DISAGREE
+- cs-anderson:0189: FIGURE_DISAGREE
+- cs-anderson:0092: FIGURE_DISAGREE
+- cs-anderson:0120: FIGURE_DISAGREE
+- cs-anderson:0112: FIGURE_DISAGREE
+- cs-anderson:0048: ASOF_WIDE
+- cs-anderson:0159: ANCHOR
+- cs-anderson:0160: ANCHOR
+- cs-anderson:0162: ANCHOR
+- cs-anderson:0163: ANCHOR
+- cs-anderson:0165: ASOF_WIDE
+- cs-anderson:0166: ANCHOR
+- cs-anderson:0168: ASOF_WIDE
+- cs-anderson:0170: ANCHOR
+- cs-anderson:0172: ASOF_WIDE
+- cs-anderson:0173: ASOF_WIDE
+- cs-anderson:0175: ASOF_WIDE
+- cs-anderson:0178: ASOF_WIDE
+- cs-anderson:0183: ASOF_WIDE
+- cs-anderson:0185: ANCHOR
+- cs-anderson:0186: ASOF_WIDE
+- cs-anderson:0187: ASOF_WIDE
+- cs-anderson:0188: ASOF_WIDE
+- cs-anderson:0193: ANCHOR
