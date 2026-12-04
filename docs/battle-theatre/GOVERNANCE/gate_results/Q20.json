@@ -1,5 +1,5 @@
 {
- "command": "python3 tools/bt/gates/q20_cavalry.py",
+ "command": "python3 tools/bt/gates/q20_cavalry.py --quiet",
  "counts": {
   "BLOCKED-INPUT": 0,
   "COVERED": 0,
@@ -8,7 +8,7 @@
   "NOT-RUN": 0,
   "PASS": 121
  },
- "finished_utc": "2026-12-04T16:09:41Z",
+ "finished_utc": "2026-12-04T17:19:09Z",
  "gate": "Q20",
  "incomplete_reasons": [],
  "input_hashes": {
@@ -19,12 +19,12 @@
   "docs/battle-theatre/app/src/history/cavalry.mjs": "5ea0627a68ac369a57f03642b9ea2ba82259fe055193ae0f98d1e3ed19111d59",
   "docs/battle-theatre/app/src/history/figures.mjs": "f5961009bf8e24237f45d2dbf5f041e8d403f7b2e1f36f34b437b268019ffd88",
   "docs/battle-theatre/app/src/history/kit.mjs": "d693910a813342de0cca378ac9f98fea4706ed7b8b2cfd8900f2c530b2ecf2c9",
-  "docs/battle-theatre/app/src/world-from-units.mjs": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893",
+  "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/app/tests/anim3d-gaits.test.mjs": "6ecd22c745fe344a2400248e39eab502d6a598f9584fbc7a5ac573895f01dbdf",
   "docs/battle-theatre/kit/cavalry_action_table.json": "733f8fa7d0e610a84d338d0977437dcd4dab609de186e57b1547c9ebcf5fb94d",
   "docs/battle-theatre/kit/cavalry_units.json": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717",
-  "docs/battle-theatre/kit/verified_oob.json": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94",
-  "docs/battle-theatre/kit/weapons.json": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02",
+  "docs/battle-theatre/kit/verified_oob.json": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7",
+  "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
   "tools/bt/gates/q20_cavalry.py": "cad8d50eccadf99874700aec4fd4268a77e504effccdfd84d728ac8930ba13ca",
@@ -74,10 +74,10 @@
    "sha256": "d693910a813342de0cca378ac9f98fea4706ed7b8b2cfd8900f2c530b2ecf2c9"
   },
   {
-   "bytes": 7672,
+   "bytes": 8672,
    "path": "docs/battle-theatre/app/src/world-from-units.mjs",
    "role": "code",
-   "sha256": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893"
+   "sha256": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233"
   },
   {
    "bytes": 15030,
@@ -98,16 +98,16 @@
    "sha256": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717"
   },
   {
-   "bytes": 23477483,
+   "bytes": 23470835,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94"
+   "sha256": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7"
   },
   {
-   "bytes": 171362,
+   "bytes": 172345,
    "path": "docs/battle-theatre/kit/weapons.json",
    "role": "data",
-   "sha256": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02"
+   "sha256": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884"
   },
   {
    "bytes": 5976,
@@ -7143,14 +7143,7 @@
        [
         "badge_none"
        ],
-       295,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       85,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -7419,14 +7412,7 @@
        [
         "badge_none"
        ],
-       287,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       93,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -7695,14 +7681,7 @@
        [
         "badge_none"
        ],
-       283,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       97,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -7971,14 +7950,7 @@
        [
         "badge_none"
        ],
-       280,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       100,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -8247,14 +8219,7 @@
        [
         "badge_none"
        ],
-       292,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       88,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -8523,14 +8488,7 @@
        [
         "badge_none"
        ],
-       273,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       107,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -8767,14 +8725,7 @@
        [
         "badge_none"
        ],
-       277,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       103,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9043,14 +8994,7 @@
        [
         "badge_none"
        ],
-       292,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       88,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9319,14 +9263,7 @@
        [
         "badge_none"
        ],
-       279,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       101,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9614,14 +9551,7 @@
        [
         "badge_none"
        ],
-       279,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       101,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -9890,14 +9820,7 @@
        [
         "badge_none"
        ],
-       292,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       88,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -10166,14 +10089,7 @@
        [
         "badge_none"
        ],
-       286,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       94,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -10442,14 +10358,7 @@
        [
         "badge_none"
        ],
-       285,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       95,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -10723,14 +10632,7 @@
        [
         "badge_none"
        ],
-       289,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "badge_CAV_crossed_sabers"
-       ],
-       91,
+       380,
        "plausible-procedural"
       ]
      ],
@@ -16382,7 +16284,7 @@
   "Q20.6: a time-keyed schedule of the cavalry states per unit does not exist in the product; the foot-contact test checks the structure of the gaits, not documented speeds (G-ANIM-07)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T160929Z-Q20",
+ "run_id": "20261204T171903Z-Q20",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16392,7 +16294,7 @@
  ],
  "runner_version": "8be48779c99afe01",
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:09:29Z",
+ "started_utc": "2026-12-04T17:19:03Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",

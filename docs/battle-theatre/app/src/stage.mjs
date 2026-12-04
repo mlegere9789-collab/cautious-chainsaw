@@ -51,7 +51,7 @@ export class Stage {
     this.turnR = this._turnRadii();                                         // the radius of the figure farthest from each unit's origin (what a rigid turn swings): soldiers in either layout, and for a battery its gun pieces and their crews
     this.sold0 = Float32Array.from(world.sold);                        // the slots as built (the first layout): the rewrite restores from here
     this.turnBox = this._turnBoxes();                                      // [widest lateral reach, rearmost, foremost] of the same figures: the corners that a rigid turn swings (turnTimeFor)
-    this.present = new Uint8Array(this.n); this.act = new Array(this.n).fill(null); this.sig = new Float32Array(this.n); this.cx = new Float32Array(this.n); this.cz = new Float32Array(this.n); this.ch = new Float32Array(this.n);
+    this.present = new Uint8Array(this.n); this.gunLive = new Uint8Array(this.n).fill(1); this.act = new Array(this.n).fill(null); this.sig = new Float32Array(this.n); this.cx = new Float32Array(this.n); this.cz = new Float32Array(this.n); this.ch = new Float32Array(this.n);
     this.dirtyUnits = true; this.dirtyGuns = true; this.dirtySlots = false; this.dirtyFalls = false; this.builtTo = -Infinity; this.rejected = [];
     this.animT = undefined; this.rebaseFlag = true; this.unsupported = []; this.detail = []; this.dt = new Array(this.nL).fill(null); this.track = new Array(this.nL).fill(null);
     for (let i = 0; i < this.nL; i++) { const u = world.units[i]; u.r0 = u.radius; }
@@ -225,7 +225,7 @@ export class Stage {
         const rec = st.u[i], p = pres[ids[i].id] || NEVER; on = !!rec && tSec >= p.from && (p.to == null || tSec <= p.to);
         if (on) { this._pos(rec, tSec, o2); x = o2[0]; z = o2[1]; this.sig[i] = o2[2]; h = this._heading(rec, tSec); act = rec.act; const a = ACTIVITIES[act] || ACTIVITIES.stand; clip = this.klass[i] === 1 ? a.mounted : a.foot; }
       } else {          // a crew figure group: follows its battery
-        const e = this.extra[i - nL]; on = this.present[e.parent] === 1 && (!this.gunSteps[e.parent] || gunsOnField(this.gunSteps[e.parent], tMin) > e.k);      // a gun of a battery whose count changes by date is on the field while the schedule's count is above its number
+        const e = this.extra[i - nL]; on = this.present[e.parent] === 1; this.gunLive[i] = !this.gunSteps[e.parent] || gunsOnField(this.gunSteps[e.parent], tMin) > e.k ? 1 : 0;      // the gunners are men of the strength and stay drawn while the battery is on the field (one-to-one, Q01.6); the PIECE of a battery whose count changes by date is on the field while the schedule's count is above its number (gunLive, Q14.5)
         if (on) { const c = Math.cos(this.ch[e.parent]), s = Math.sin(this.ch[e.parent]); x = this.cx[e.parent] + e.dx * c + e.dz * s; z = this.cz[e.parent] - e.dx * s + e.dz * c; h = this.ch[e.parent] + (e.dh || 0); act = this.act[e.parent]; clip = (ACTIVITIES[act] || ACTIVITIES.stand).foot; this.sig[i] = this.sig[e.parent]; }
       }
       if (on) { if (i < nL) units++; soldiers += this.count[i]; if (this.team[i] === 0) uni += this.count[i]; else con += this.count[i]; if (this.klass[i] === 1) mounted += this.count[i]; }
@@ -238,7 +238,7 @@ export class Stage {
     const g = this.w.gunF, g0 = this.gun0; let guns = 0;
     for (let i = 0; i < this.n; i++) {
       const gi = this.gunOf[i]; if (gi < 0) continue; const o = gi * 8;
-      const on = this.present[i] === 1, firing = on && this.act[i] === 'serve_guns';
+      const on = this.present[i] === 1 && (i < nL || this.gunLive[i] === 1), firing = on && this.act[i] === 'serve_guns';
       const nx = on ? this.cx[i] : HIDDEN, nz = on ? this.cz[i] : HIDDEN, np = firing ? g0[o + 4] : 1e12;
       if (on) guns++;
       if (g[o] !== Math.fround(nx) || g[o + 1] !== Math.fround(nz) || g[o + 4] !== Math.fround(np)) { g[o] = nx; g[o + 1] = nz; g[o + 2] = on ? this.ch[i] : g0[o + 2]; g[o + 4] = np; this.dirtyGuns = true; }
@@ -306,7 +306,8 @@ export class Stage {
     for (let i = 0; i < this.n; i++) {
       const gi = this.gunOf[i]; if (gi < 0) continue; const o = gi * 8;
       const pi = i < nL ? i : this.extra[i - nL].parent, rec = st.u[pi], p = pres[ids[pi].id] || NEVER;
-      const on = !!rec && tSec >= p.from && (p.to == null || tSec <= p.to), firing = on && rec.act === 'serve_guns';
+      let on = !!rec && tSec >= p.from && (p.to == null || tSec <= p.to); if (on && i >= nL) { const gs = this.gunSteps[pi]; if (gs && gunsOnField(gs, tMin) <= this.extra[i - nL].k) on = false; }      // a piece that the guns-by-date schedule has off the field is not placed
+      const firing = on && rec.act === 'serve_guns';
       if (on) { this._pos(rec, tSec, tmp); if (i < nL) { g[o] = tmp[0]; g[o + 1] = tmp[1]; } else { const e = this.extra[i - nL], hh = this._heading(rec, tSec), c = Math.cos(hh), s = Math.sin(hh); g[o] = tmp[0] + e.dx * c + e.dz * s; g[o + 1] = tmp[1] - e.dx * s + e.dz * c; } } else { g[o] = HIDDEN; g[o + 1] = HIDDEN; }
       g[o + 4] = firing ? g0[o + 4] : 1e12;
     }

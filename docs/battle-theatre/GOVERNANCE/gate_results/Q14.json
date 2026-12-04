@@ -1,5 +1,5 @@
 {
- "command": "python3 tools/bt/gates/q14_ordnance.py",
+ "command": "python3 tools/bt/gates/q14_ordnance.py --quiet",
  "counts": {
   "BLOCKED-INPUT": 40,
   "COVERED": 5,
@@ -8,7 +8,7 @@
   "NOT-RUN": 1,
   "PASS": 122
  },
- "finished_utc": "2026-12-04T16:59:03Z",
+ "finished_utc": "2026-12-04T17:19:03Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "41 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -29,7 +29,7 @@
   "docs/battle-theatre/drill/drill_artillery.json": "b0f017b003b187db60935ff9857fbf0b132439e3eed0844fa08161903cc93cfa",
   "docs/battle-theatre/drill/drill_infantry.json": "c5b5d5e689afbddd1ba1dca26836a06ca267f5d4bec51507edf8cb6975820f7b",
   "docs/battle-theatre/drill/ordnance_tables.json": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d",
-  "docs/battle-theatre/kit/verified_batteries.json": "6cd54517b51a310c90428361201bd3cb3e11fa46f573e98ef5c4a9223ae631a0",
+  "docs/battle-theatre/kit/verified_batteries.json": "bc88efbe6d91078297d3a6dac33af441fb424a36989d90761b3b696fe03340e7",
   "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "docs/battle-theatre/structures/structures.json": "b223dacf386d9983167d24561dc05a8466248096a7715a23dd25fa5bd2b1ad53",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
@@ -117,10 +117,10 @@
    "sha256": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d"
   },
   {
-   "bytes": 227397,
+   "bytes": 227353,
    "path": "docs/battle-theatre/kit/verified_batteries.json",
    "role": "table",
-   "sha256": "6cd54517b51a310c90428361201bd3cb3e11fa46f573e98ef5c4a9223ae631a0"
+   "sha256": "bc88efbe6d91078297d3a6dac33af441fb424a36989d90761b3b696fe03340e7"
   },
   {
    "bytes": 172345,
@@ -13827,7 +13827,7 @@
     "render": "moving",
     "table_dates": [
      {
-      "date": "1863-07-01/1863-07-03",
+      "date": "1863-07-02",
       "layer_guns": 4,
       "ok": true,
       "present": true,
@@ -16635,7 +16635,7 @@
   "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T165859Z-Q14",
+ "run_id": "20261204T171859Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16652,7 +16652,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:58:59Z",
+ "started_utc": "2026-12-04T17:18:59Z",
  "thresholds": [
   {
    "decision": "PLAN",

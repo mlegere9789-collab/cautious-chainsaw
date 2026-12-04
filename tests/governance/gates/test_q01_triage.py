@@ -75,10 +75,15 @@ class TableNeverPromotes(unittest.TestCase):
                         bad.append((uid, f))
         self.assertEqual(bad, [])
 
-    def test_an_aliased_kit_row_carries_no_evidence_of_its_own_and_is_never_verified(self):
+    def test_an_aliased_kit_row_is_never_verified_and_without_evidence_of_its_own_is_unverified(self):
+        # a kit card that the crosswalk names as the same unit under another spelling may hold evidence lines of its own since the kit evidence pass (US.CAV.3WV: roster and commander documented, strength a gap):
+        # it is then 'partly'; verified it never is (the roster unit carries the verification), and with no evidence line at all it is 'unverified'
         for uid, u in TABLE['units'].items():
             if u.get('same_as'):
-                self.assertEqual(u['status'], 'unverified', uid)
+                self.assertIn(u['status'], ('unverified', 'partly'), uid)
+                has_evidence = any(f != 'gap' and f != 'unverified' for f in u['fields'].values())
+                if not has_evidence:
+                    self.assertEqual(u['status'], 'unverified', uid)
                 self.assertIn(u['same_as']['unit_id'], TABLE['units'])
                 self.assertTrue(TABLE['units'][u['same_as']['unit_id']]['in_roster'])
 

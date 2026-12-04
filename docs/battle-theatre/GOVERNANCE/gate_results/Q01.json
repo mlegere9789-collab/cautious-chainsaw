@@ -1,5 +1,5 @@
 {
- "command": "python3 tools/bt/gates/q01_oob.py",
+ "command": "python3 tools/bt/gates/q01_oob.py --quiet",
  "counts": {
   "BLOCKED-INPUT": 514,
   "COVERED": 0,
@@ -8,7 +8,7 @@
   "NOT-RUN": 0,
   "PASS": 2813
  },
- "finished_utc": "2026-12-04T16:09:28Z",
+ "finished_utc": "2026-12-04T17:18:55Z",
  "gate": "Q01",
  "incomplete_reasons": [
   "514 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -20,45 +20,45 @@
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
   "docs/battle-theatre/app/data/placement-claims.json": "a3f736b5787d755ad255d478042bafdaf78ae4c5d2a7b9b341a04b1179bf8393",
   "docs/battle-theatre/app/src/history/arrivals.mjs": "5b1f6ce9cb8bc36650578ddaf8ae4fbd1b0ee1abd0f55df3f526fa4630c5d2e9",
-  "docs/battle-theatre/app/src/history/real.mjs": "c45fdf0d71211a2b835b49b7adb3ea3bcfe257583c172299726afb503c546e5d",
+  "docs/battle-theatre/app/src/history/real.mjs": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653",
   "docs/battle-theatre/app/src/history/strength.mjs": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2",
-  "docs/battle-theatre/app/src/stage.mjs": "8f6a63ad8171f556217e9098232069f5f7eaa8319be4b08fd915f0a0446e1e69",
-  "docs/battle-theatre/app/src/world-from-units.mjs": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893",
+  "docs/battle-theatre/app/src/stage.mjs": "f620efceae144afab558ad19137dc6c60dcd86e7add286f3cdd40a31ff8ced8e",
+  "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/history/arrivals.json": "03c13a35620c416e29972ef7d311b775f3f0674562af6b6545dc98f34958bbce",
   "docs/battle-theatre/history/not_on_field.json": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f",
-  "docs/battle-theatre/history/units.json": "b3b567061c5f8064fbc3003ff02f41e3ba2da086937887f0a5434e893aa5a380",
+  "docs/battle-theatre/history/units.json": "8bcd63308c70ec4c95633d74c5a9d6dcf7b5062298bf969dcef10555608f8948",
   "docs/battle-theatre/kit/evidence/army-hq.jsonl": "863f235fd0bd6bbf4476384c7849667f3833c0077ae52b8d3809cc9a30f932fd",
   "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "eb242e4eefaae3cc8468e661d9a097e70b51f67820f67e68480340d382d50852",
   "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "029e4d9eadcfd6af9e975f6ff20f9fef85d1996aa5d51da1f5a6664df4a32302",
-  "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl": "68075206296eab27a50d2f045d09152d18e5319cb7c15adf124c4580d6d950b2",
-  "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl": "ffca7f6f968d5aa934ef6c134104eddc8d2e25fa4b1bc3a312e6f1f89cd5f56c",
-  "docs/battle-theatre/kit/evidence/cs-cav.jsonl": "419e6fdc61c5ba1c971368fa457cbf1cd5f8bd0a81e9d87c2d418c7f070975ed",
+  "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl": "33ca6f807cb0b23bae749b7ca2fd9c34a6258006339688cd1cc3ed5e40caeea3",
+  "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl": "995aa7db888585df3cb4aeb85e17965d889153fe645d6212cb3a1808c2da2715",
+  "docs/battle-theatre/kit/evidence/cs-cav.jsonl": "9f376671f9aedbd1071cc529209f3f93faabc8dc68581caae97512819973520c",
   "docs/battle-theatre/kit/evidence/cs-early.jsonl": "f8a2e9f631863d02176968f21e487e797ca1c69243263493ede7de6deb1cb89b",
   "docs/battle-theatre/kit/evidence/cs-heth.jsonl": "a3b43e199d44d88f5216f4777fd9b013cbbe9a212dafe4e9a5810f65e5808d16",
-  "docs/battle-theatre/kit/evidence/cs-hood.jsonl": "af73728dfc503b1224e84d61cef445868c13812a2d0f693c082f219b6c2a6092",
-  "docs/battle-theatre/kit/evidence/cs-johnson.jsonl": "1bacec77d72837e859a710af2af9eec7d1959077257e47d44e9ca37a968541c0",
+  "docs/battle-theatre/kit/evidence/cs-hood.jsonl": "dae419be0cb43177130194f3bd6df0135efeac719c9e92734815e19e876dabd0",
+  "docs/battle-theatre/kit/evidence/cs-johnson.jsonl": "4ba585716d46284dbc70f099f0617e00abb4368216eae3d08fd98dd849b1a204",
   "docs/battle-theatre/kit/evidence/cs-mclaws.jsonl": "3059b5952824bd61b2a3da18fd039f0a20e674702b570d3633b7a69b9d815aed",
-  "docs/battle-theatre/kit/evidence/cs-pender.jsonl": "a9066e1ba25aa3de05be0e3f03d9e0b05d9ba769ea2f45d185104ab82e63d03d",
+  "docs/battle-theatre/kit/evidence/cs-pender.jsonl": "3845e0fe4fcbc4fdceb43923ce2875a3ab6912574765e65aa2c4b67d820d8710",
   "docs/battle-theatre/kit/evidence/cs-pickett.jsonl": "e4c706109a7fb430b3a6f7573b0db623b7a94b3b7364a88aa6e08159cfec382c",
   "docs/battle-theatre/kit/evidence/cs-rodes.jsonl": "555106ba53ad901fb64d4d0f82deae62a7b726fc87116ba9c7d7dd98095a305d",
   "docs/battle-theatre/kit/evidence/sources.json": "ad1ab0308caa76432444ceefaf0d0e32b3528822ccfe0aab3a1c2d1d8f9209d9",
   "docs/battle-theatre/kit/evidence/us-11c.jsonl": "d48f7d4e8a96f4a410294556d4485cb7d770081501c5b227dd0e8d3e200dc9c5",
   "docs/battle-theatre/kit/evidence/us-12c.jsonl": "e8fe8cb9f0ee5b795a1ecc871207397cc3d7657eb92e35f98fdd637853d0b053",
   "docs/battle-theatre/kit/evidence/us-1c.jsonl": "a9eca08744a49ae44fcfa2b0c0cb4f97562170608d45e2908eeaf4a71231af20",
-  "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl": "6b2ec215029ba44a5ae428aac0783ceb610e10e338be66a45f1e5b5e1c1a60cb",
-  "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl": "8ceaea71f2cfc37b3896067f5bbe33d3e8eb17a2df2a0b704ead8d41fba32255",
-  "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl": "6b0a0604aabf2f3b19475d235ac31eafe81246cda157803a5eb538fa78f9061f",
-  "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl": "78a1dcc07aed1f9c8755c57c42cd2e86f1faf002e25eaa19cc471807816bac50",
+  "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl": "d97cd7c8bfdda902f48ddca7b4ab354cfcf50e57636c50d74ee9c86aae6332da",
+  "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl": "86f78fe69a2320335a04757749e0a9a51244926a7b5020c16b0d73d74f33cd50",
+  "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl": "92463585ca62223105276dbf3e12e7c2ced0ac02c68dce55c6735332f72bee7d",
+  "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl": "e38cb773d19fcca382b2684212af115244689585c88722bf1f892c9c98c21acb",
   "docs/battle-theatre/kit/evidence/us-5c.jsonl": "dc62a3c5d8746359d67463c3ba274956fd89da463853e56be3476924a903d9d8",
-  "docs/battle-theatre/kit/evidence/us-6c.jsonl": "433f6be6b86741be72c2e708d82857c09362e64c6396c75207f6e6868f8169c1",
-  "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "21aa51ff9e811438a527bb1c48d3d34c0b8a6db56b67b9a1037e4fce0e8a230a",
-  "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "bec4d3b539b82a697358978d8e30af970ab68420ab2f6ebf0cfeed0a4859777c",
+  "docs/battle-theatre/kit/evidence/us-6c.jsonl": "6d4cbff68168be721db89de8ff580572e499dc3ce02227be3e7d5cef6ee224c4",
+  "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "d692a03404aa9bdd5181dd31517874f72958bdeffa80dd00b38461f75a8b885d",
+  "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "9065455334dc95e790ffd4646480076063680e2ca6e88ba7b7cf9873d5313a52",
   "docs/battle-theatre/kit/evidence/us-cav.jsonl": "1626c32cd2c3252e0112890c09e6e38be10ec043b8766149dd031d36c12fd7f7",
-  "docs/battle-theatre/kit/verified_oob.json": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94",
+  "docs/battle-theatre/kit/verified_oob.json": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
   "tools/bt/gates/q01_layer.mjs": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8",
-  "tools/bt/gates/q01_oob.py": "884b718612e3a27620c7ba77bde99e8cf19589ee8bdd99b517372a41f69225bc"
+  "tools/bt/gates/q01_oob.py": "143b15af8459b0da095c97bf6d9d10b6534a9d9264c5b3adc568aeda02ad1947"
  },
  "inputs": [
   {
@@ -86,10 +86,10 @@
    "sha256": "5b1f6ce9cb8bc36650578ddaf8ae4fbd1b0ee1abd0f55df3f526fa4630c5d2e9"
   },
   {
-   "bytes": 84935,
+   "bytes": 87642,
    "path": "docs/battle-theatre/app/src/history/real.mjs",
    "role": "code",
-   "sha256": "c45fdf0d71211a2b835b49b7adb3ea3bcfe257583c172299726afb503c546e5d"
+   "sha256": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653"
   },
   {
    "bytes": 5846,
@@ -98,16 +98,16 @@
    "sha256": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2"
   },
   {
-   "bytes": 32997,
+   "bytes": 34193,
    "path": "docs/battle-theatre/app/src/stage.mjs",
    "role": "code",
-   "sha256": "8f6a63ad8171f556217e9098232069f5f7eaa8319be4b08fd915f0a0446e1e69"
+   "sha256": "f620efceae144afab558ad19137dc6c60dcd86e7add286f3cdd40a31ff8ced8e"
   },
   {
-   "bytes": 7672,
+   "bytes": 8672,
    "path": "docs/battle-theatre/app/src/world-from-units.mjs",
    "role": "code",
-   "sha256": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893"
+   "sha256": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233"
   },
   {
    "bytes": 361301,
@@ -122,10 +122,10 @@
    "sha256": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f"
   },
   {
-   "bytes": 858570,
+   "bytes": 858394,
    "path": "docs/battle-theatre/history/units.json",
    "role": "data",
-   "sha256": "b3b567061c5f8064fbc3003ff02f41e3ba2da086937887f0a5434e893aa5a380"
+   "sha256": "8bcd63308c70ec4c95633d74c5a9d6dcf7b5062298bf969dcef10555608f8948"
   },
   {
    "bytes": 69843,
@@ -146,22 +146,22 @@
    "sha256": "029e4d9eadcfd6af9e975f6ff20f9fef85d1996aa5d51da1f5a6664df4a32302"
   },
   {
-   "bytes": 131513,
+   "bytes": 131462,
    "path": "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl",
    "role": "evidence",
-   "sha256": "68075206296eab27a50d2f045d09152d18e5319cb7c15adf124c4580d6d950b2"
+   "sha256": "33ca6f807cb0b23bae749b7ca2fd9c34a6258006339688cd1cc3ed5e40caeea3"
   },
   {
-   "bytes": 106476,
+   "bytes": 106191,
    "path": "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl",
    "role": "evidence",
-   "sha256": "ffca7f6f968d5aa934ef6c134104eddc8d2e25fa4b1bc3a312e6f1f89cd5f56c"
+   "sha256": "995aa7db888585df3cb4aeb85e17965d889153fe645d6212cb3a1808c2da2715"
   },
   {
-   "bytes": 345387,
+   "bytes": 345346,
    "path": "docs/battle-theatre/kit/evidence/cs-cav.jsonl",
    "role": "evidence",
-   "sha256": "419e6fdc61c5ba1c971368fa457cbf1cd5f8bd0a81e9d87c2d418c7f070975ed"
+   "sha256": "9f376671f9aedbd1071cc529209f3f93faabc8dc68581caae97512819973520c"
   },
   {
    "bytes": 177369,
@@ -176,16 +176,16 @@
    "sha256": "a3b43e199d44d88f5216f4777fd9b013cbbe9a212dafe4e9a5810f65e5808d16"
   },
   {
-   "bytes": 154401,
+   "bytes": 155081,
    "path": "docs/battle-theatre/kit/evidence/cs-hood.jsonl",
    "role": "evidence",
-   "sha256": "af73728dfc503b1224e84d61cef445868c13812a2d0f693c082f219b6c2a6092"
+   "sha256": "dae419be0cb43177130194f3bd6df0135efeac719c9e92734815e19e876dabd0"
   },
   {
-   "bytes": 292371,
+   "bytes": 292432,
    "path": "docs/battle-theatre/kit/evidence/cs-johnson.jsonl",
    "role": "evidence",
-   "sha256": "1bacec77d72837e859a710af2af9eec7d1959077257e47d44e9ca37a968541c0"
+   "sha256": "4ba585716d46284dbc70f099f0617e00abb4368216eae3d08fd98dd849b1a204"
   },
   {
    "bytes": 142673,
@@ -194,10 +194,10 @@
    "sha256": "3059b5952824bd61b2a3da18fd039f0a20e674702b570d3633b7a69b9d815aed"
   },
   {
-   "bytes": 147800,
+   "bytes": 147645,
    "path": "docs/battle-theatre/kit/evidence/cs-pender.jsonl",
    "role": "evidence",
-   "sha256": "a9066e1ba25aa3de05be0e3f03d9e0b05d9ba769ea2f45d185104ab82e63d03d"
+   "sha256": "3845e0fe4fcbc4fdceb43923ce2875a3ab6912574765e65aa2c4b67d820d8710"
   },
   {
    "bytes": 107990,
@@ -236,28 +236,28 @@
    "sha256": "a9eca08744a49ae44fcfa2b0c0cb4f97562170608d45e2908eeaf4a71231af20"
   },
   {
-   "bytes": 459295,
+   "bytes": 459862,
    "path": "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl",
    "role": "evidence",
-   "sha256": "6b2ec215029ba44a5ae428aac0783ceb610e10e338be66a45f1e5b5e1c1a60cb"
+   "sha256": "d97cd7c8bfdda902f48ddca7b4ab354cfcf50e57636c50d74ee9c86aae6332da"
   },
   {
-   "bytes": 553061,
+   "bytes": 553310,
    "path": "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl",
    "role": "evidence",
-   "sha256": "8ceaea71f2cfc37b3896067f5bbe33d3e8eb17a2df2a0b704ead8d41fba32255"
+   "sha256": "86f78fe69a2320335a04757749e0a9a51244926a7b5020c16b0d73d74f33cd50"
   },
   {
-   "bytes": 568414,
+   "bytes": 568425,
    "path": "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl",
    "role": "evidence",
-   "sha256": "6b0a0604aabf2f3b19475d235ac31eafe81246cda157803a5eb538fa78f9061f"
+   "sha256": "92463585ca62223105276dbf3e12e7c2ced0ac02c68dce55c6735332f72bee7d"
   },
   {
-   "bytes": 217854,
+   "bytes": 218067,
    "path": "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl",
    "role": "evidence",
-   "sha256": "78a1dcc07aed1f9c8755c57c42cd2e86f1faf002e25eaa19cc471807816bac50"
+   "sha256": "e38cb773d19fcca382b2684212af115244689585c88722bf1f892c9c98c21acb"
   },
   {
    "bytes": 248063,
@@ -266,22 +266,22 @@
    "sha256": "dc62a3c5d8746359d67463c3ba274956fd89da463853e56be3476924a903d9d8"
   },
   {
-   "bytes": 265655,
+   "bytes": 266175,
    "path": "docs/battle-theatre/kit/evidence/us-6c.jsonl",
    "role": "evidence",
-   "sha256": "433f6be6b86741be72c2e708d82857c09362e64c6396c75207f6e6868f8169c1"
+   "sha256": "6d4cbff68168be721db89de8ff580572e499dc3ce02227be3e7d5cef6ee224c4"
   },
   {
-   "bytes": 274920,
+   "bytes": 275159,
    "path": "docs/battle-theatre/kit/evidence/us-art-corps.jsonl",
    "role": "evidence",
-   "sha256": "21aa51ff9e811438a527bb1c48d3d34c0b8a6db56b67b9a1037e4fce0e8a230a"
+   "sha256": "d692a03404aa9bdd5181dd31517874f72958bdeffa80dd00b38461f75a8b885d"
   },
   {
-   "bytes": 256496,
+   "bytes": 256155,
    "path": "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl",
    "role": "evidence",
-   "sha256": "bec4d3b539b82a697358978d8e30af970ab68420ab2f6ebf0cfeed0a4859777c"
+   "sha256": "9065455334dc95e790ffd4646480076063680e2ca6e88ba7b7cf9873d5313a52"
   },
   {
    "bytes": 212866,
@@ -290,10 +290,10 @@
    "sha256": "1626c32cd2c3252e0112890c09e6e38be10ec043b8766149dd031d36c12fd7f7"
   },
   {
-   "bytes": 23477483,
+   "bytes": 23470835,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94"
+   "sha256": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7"
   },
   {
    "bytes": 5976,
@@ -314,10 +314,10 @@
    "sha256": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8"
   },
   {
-   "bytes": 60320,
+   "bytes": 60309,
    "path": "tools/bt/gates/q01_oob.py",
    "role": "runner",
-   "sha256": "884b718612e3a27620c7ba77bde99e8cf19589ee8bdd99b517372a41f69225bc"
+   "sha256": "143b15af8459b0da095c97bf6d9d10b6534a9d9264c5b3adc568aeda02ad1947"
   }
  ],
  "items": [
@@ -40976,8 +40976,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R447); range 275 to 275 on 1863-07-01/1863",
+     "as_of": "1863-07-02/1863-07-03",
+     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02/1863-07-03; 1 line (OR27-2-R447); range 275 to 275 on 1863-07-02/1863",
      "basis_key": "taken_into_action|not_stated",
      "kind": "documented",
      "max": 275,
@@ -90951,8 +90951,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R095); range 135 to 135 on 1863-07-0",
+     "as_of": "1863-07-02",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R095); range 135 to 135 on 1863-07-02. Drawn: t",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 135,
@@ -110531,8 +110531,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S026); range 200 to ",
+     "as_of": "1863-07-02",
+     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S026); range 200 to 200 on 1863",
      "basis_key": "estimate_in_report|officers_and_men",
      "kind": "approximate",
      "max": 200,
@@ -113727,8 +113727,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S020); range 103 to 103 on 1863-07-01/18",
+     "as_of": "1863-07-02",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (ME-S020); range 103 to 103 on 1863-07-02. Drawn: the t",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 103,
@@ -159721,7 +159721,7 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "files_scanned": 190,
+    "files_scanned": 194,
     "hits": [],
     "patterns": [
      "MAX_FIGURES",
@@ -159739,7 +159739,7 @@
    },
    "id": "Q01/Q01.6/cap-scan/default",
    "pass": true,
-   "reason": "no cap constant on the figure count in 190 source files",
+   "reason": "no cap constant on the figure count in 194 source files",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160053,11 +160053,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 18,
+    "crew_groups": 0,
     "expected": 320,
     "rendered_when_present": 320,
     "violations": [],
-    "world_count": 158
+    "world_count": 320
    },
    "id": "Q01/Q01.6/cs-1c-hood-henry/default/default",
    "pass": true,
@@ -161088,11 +161088,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 18,
+    "crew_groups": 0,
     "expected": 320,
     "rendered_when_present": 320,
     "violations": [],
-    "world_count": 158
+    "world_count": 320
    },
    "id": "Q01/Q01.6/cs-1c-pickett-dearing/default/default",
    "pass": true,
@@ -167240,11 +167240,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 296,
     "rendered_when_present": 296,
     "violations": [],
-    "world_count": 296
+    "world_count": 242
    },
    "id": "Q01/Q01.6/us-11c-art-1nyi/default/default",
    "pass": true,
@@ -169333,11 +169333,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 308,
     "rendered_when_present": 308,
     "violations": [],
-    "world_count": 308
+    "world_count": 254
    },
    "id": "Q01/Q01.6/us-1c-art-1nyl/default/default",
    "pass": true,
@@ -169402,11 +169402,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 4,
     "expected": 308,
     "rendered_when_present": 308,
     "violations": [],
-    "world_count": 308
+    "world_count": 272
    },
    "id": "Q01/Q01.6/us-1c-art-4usb/default/default",
    "pass": true,
@@ -172139,11 +172139,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 255,
     "rendered_when_present": 255,
     "violations": [],
-    "world_count": 255
+    "world_count": 201
    },
    "id": "Q01/Q01.6/us-3c-art-4usk/default/default",
    "pass": true,
@@ -175198,11 +175198,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 107,
     "rendered_when_present": 107,
     "violations": [],
-    "world_count": 107
+    "world_count": 53
    },
    "id": "Q01/Q01.6/us-art-reserve-mcgilvery-pac/default/default",
    "pass": true,
@@ -175221,11 +175221,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 107,
     "rendered_when_present": 107,
     "violations": [],
-    "world_count": 107
+    "world_count": 53
    },
    "id": "Q01/Q01.6/us-art-reserve-mcgilvery-paf/default/default",
    "pass": true,
@@ -176583,7 +176583,7 @@
      "layer_units": 726,
      "sum_strength_drawn": 128400,
      "total_soldiers": 128400,
-     "world_units": 1081
+     "world_units": 1079
     },
     "world_static": true
    },
@@ -209561,7 +209561,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T160846Z-Q01",
+ "run_id": "20261204T171819Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -209569,7 +209569,7 @@
   "q01_layer.mjs",
   "q01_oob.py"
  ],
- "runner_version": "2a5b3db918591760",
+ "runner_version": "6384c1ddda113121",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -209578,7 +209578,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:08:46Z",
+ "started_utc": "2026-12-04T17:18:19Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",

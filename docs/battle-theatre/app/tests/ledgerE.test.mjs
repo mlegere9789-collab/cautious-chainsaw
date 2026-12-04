@@ -122,9 +122,9 @@ test('the 84th Pennsylvania: documented absent, not drawn, no arrival, no figure
   // the field totals: the figures of the drawn units, the pool of the corps (42 leaf units on the field instead of 43), the counts
   const pool = L.pools.find(p => p.owner === 'us-3c'), pool7 = L7.pools.find(p => p.owner === 'us-3c'); assert.equal(pool7.leaves_on_field, 43); assert.equal(pool.leaves_on_field, 42); assert.equal(pool.leaves_not_on_field, pool7.leaves_not_on_field + 1);
   const leaves = L.units.filter(x => !x.children.length && x.strength.kind === 'procedural' && x.strength.share > 0 && L.units.find(y => y.id === 'us-3c') && (x.id.startsWith('us-3c-') )); for (const x of leaves) assert.equal(x.strength.share, pool.share, x.id);
-  assert.ok(leaves.length === 42 && !leaves.some(x => x.id === ABS));
+  assert.ok(leaves.length === 30 && !leaves.some(x => x.id === ABS), 'the 42 leaf units of the pool: 12 of them now carry an adopted documented figure (verified table) and take no share, the other 30 still take the pool share');
   assert.equal(L.counts.documented_absent, 1); assert.equal(L.counts.not_on_field, L7.counts.not_on_field + 1); const c = L.counts; assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726);
-  assert.equal(L.units.filter(x => x.drawn).reduce((a, x) => a + x.strength.drawn, 0), 127572);
+  assert.equal(L.units.filter(x => x.drawn).reduce((a, x) => a + x.strength.drawn, 0), 128400);
   // the source files are not edited: the roster still lists it as on the field and the arrival checker's inputs are untouched
   assert.equal(raw.units.units.find(x => x.id === ABS).status, 'on_field'); assert.equal(u.status, 'documented_absent'); assert.match(u.notes, /Ledger status: documented absent\./);
   const ledgerRows = raw.arrivals.rows; assert.ok(ledgerRows.length > 40);
@@ -175,9 +175,9 @@ test('purity: arrivals, events and the report are the same whatever the order of
 
 test('counts: the notes say what the layer is, and every number of the v8 section is computed', () => {
   const R = ledgerEReport(raw, TM), notes = fs.readFileSync(path.join(BT, 'app/HISTORY-LAYER-NOTES.md'), 'utf8');
-  assert.equal(R.before.drawn, 430); assert.equal(R.after.drawn, 439); assert.equal(R.after.drawn, L.counts.drawn); assert.equal(R.after.open_gap, 108); assert.equal(R.before.open_gap, 118); assert.equal(R.after.figures, 127572); assert.equal(R.before.figures, 124728);
+  assert.equal(R.before.drawn, 430); assert.equal(R.after.drawn, 439); assert.equal(R.after.drawn, L.counts.drawn); assert.equal(R.after.open_gap, 108); assert.equal(R.before.open_gap, 118); assert.equal(R.after.figures, 128400); assert.equal(R.before.figures, 125337);
   assert.equal(R.claims.total, 200); assert.deepEqual([R.claims.by_tier.documented, R.claims.by_tier.inferred], [61, 139]); assert.equal(R.claims.admitted, 7); assert.deepEqual([R.claims.admitted_by_tier.documented, R.claims.admitted_by_tier.inferred], [3, 4]);
-  assert.equal(R.newly.length, 9); assert.equal(R.gates_moved, 0); assert.equal(R.after.defects, 0); assert.equal(R.strength_shares_changed.length, 42); assert.ok(R.strength_shares_changed.every(c => c.from === 249 && c.to === 255));
+  assert.equal(R.newly.length, 9); assert.equal(R.gates_moved, 0); assert.equal(R.after.defects, 0); assert.equal(R.strength_shares_changed.length, 30); assert.ok(R.strength_shares_changed.every(c => c.from === 249 && c.to === 255));
   assert.ok(notes.includes('## History layer v8: ledger E, the state regimental volumes (contract 1.8, DEC-023E)')); assert.ok(notes.includes('| units drawn | 430 | 439 | +9 |')); assert.ok(notes.includes('**Previously undrawn units now drawn: 9**')); assert.ok(notes.includes('| **claims admitted** (drive an entry, support one, are recorded, or establish a documented absence) | 7: 3 documented, 4 inferred |'));
   for (const spec of ['real', 'arrival', 'scrub', 'leak', 'casualties', 'ui', 'perf']) assert.ok(notes.includes(spec), `the notes list the ${spec} Playwright spec`);
   assert.ok(notes.includes('The 84th Pennsylvania: documented absence')); assert.ok(notes.includes('With the supply train at Taneytown (documented, regimental account), not engaged'));

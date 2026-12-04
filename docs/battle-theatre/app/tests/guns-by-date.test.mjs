@@ -71,9 +71,11 @@ test('the world and the stage: the guns of a battery with a schedule are on the 
   const id = 'us-1c-art-1nyl', i = ix(id), w = world.units[i]; assert.deepEqual(w.gunSteps, [[30 * 1440, 6], [32 * 1440, 4]]); assert.equal(w.guns, 6);
   const crews = world.extra.map((e, k) => [e, world.units.length - world.extra.length + k]).filter(([e]) => e.parent === i); assert.deepEqual(crews.map(([e]) => e.k), [0, 1, 2, 3, 4, 5]);
   assert.equal(gunsOnField(w.gunSteps, 30 * 1440 + 600), 6); assert.equal(gunsOnField(w.gunSteps, 32 * 1440 + 1), 4); assert.equal(gunsOnField(w.gunSteps, 5), 6, 'before the first documented day the first count holds');
-  const on = t => { stage.apply(t); return stage.present[i] === 1 ? crews.map(([, ui]) => stage.present[ui]) : null; };
+  const on = t => { stage.apply(t); return stage.present[i] === 1 ? crews.map(([, ui]) => stage.present[ui] === 1 && stage.gunLive[ui] === 1 ? 1 : 0) : null; };      // a piece is on the field when its detachment is drawn and the schedule has it; the men of a piece that leaves stay drawn (strength one-to-one, Q01.6)
+  const men = t => { stage.apply(t); return stage.present[i] === 1 ? crews.map(([, ui]) => stage.present[ui]) : null; };
   const seen = []; for (const t of [30 * 1440 + 14 * 60, 31 * 1440 + 12 * 60, 32 * 1440 + 8 * 60, 32 * 1440 + 14 * 60]) seen.push(on(t));
   assert.ok(seen.some(x => x), 'the battery is on the field at one of the probes'); for (const [k, x] of seen.entries()) if (x) assert.deepEqual(x, k < 2 ? [1, 1, 1, 1, 1, 1] : [1, 1, 1, 1, 0, 0], 'probe ' + k);
+  for (const t of [32 * 1440 + 8 * 60, 32 * 1440 + 14 * 60]) { const m = men(t); if (m) assert.deepEqual(m, [1, 1, 1, 1, 1, 1], 'the nine men of a piece that has left the field stay drawn'); }
 });
 test('the crowd driver: the piece that is off the field serves nothing (no shot of a gun that is not there); the pieces that stay keep their fire plan', () => {
   const i = ix('us-1c-art-1nyl'), skeleton = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/figures3d/skeleton.json'), 'utf8')),

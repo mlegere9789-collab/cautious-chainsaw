@@ -1,34 +1,40 @@
 {
  "schema": "ordnance-expenditure-1",
  "_doc": "Rounds documented as fired by a battery of the roster (Official Records and state volumes), from the accepted `ammunition` lines of the kit evidence; built by tools/bt/build_expenditure.py. A fire plan of the product stops at the figure (gate Q14.6: expenditure does not exceed the documented stock or the documented expenditure).",
+ "round_cap": {
+  "tier": "inferred",
+  "per_gun_war_establishment": 224,
+  "per_gun_ceiling": 448,
+  "basis": "The ceiling of 448 rounds a gun, used where no expenditure is documented for a battery, is derived: 2 x 224 (war establishment of a light-12 battery, Instruction for Field Artillery, ORD-BATT-WAR). The source for the campaign allowance (ART-FA-116) says \"about 400 rounds per piece\"; 448 is not a printed figure and is marked inferred. Only the per-battery figures under `batteries` are documented."
+ },
  "inputs": {
   "evidence_files": {
    "us-1c": "a9eca08744a49ae4",
-   "us-2c-1d": "6b2ec215029ba44a",
-   "us-2c-2d3d": "8ceaea71f2cfc37b",
-   "us-3c-1d": "6b0a0604aabf2f3b",
-   "us-3c-2d": "78a1dcc07aed1f9c",
+   "us-2c-1d": "d97cd7c8bfdda902",
+   "us-2c-2d3d": "86f78fe69a232033",
+   "us-3c-1d": "92463585ca622231",
+   "us-3c-2d": "e38cb773d19fcca3",
    "us-5c": "dc62a3c5d8746359",
-   "us-6c": "433f6be6b86741be",
+   "us-6c": "6d4cbff68168be72",
    "us-11c": "d48f7d4e8a96f4a4",
    "us-12c": "e8fe8cb9f0ee5b79",
-   "us-art-corps": "21aa51ff9e811438",
-   "us-art-reserve-horse": "bec4d3b539b82a69",
+   "us-art-corps": "d692a03404aa9bdd",
+   "us-art-reserve-horse": "9065455334dc95e7",
    "us-cav": "1626c32cd2c3252e",
    "army-hq": "863f235fd0bd6bbf",
    "cs-mclaws": "3059b5952824bd61",
    "cs-pickett": "e4c706109a7fb430",
-   "cs-hood": "af73728dfc503b12",
+   "cs-hood": "dae419be0cb43177",
    "cs-early": "f8a2e9f631863d02",
-   "cs-johnson": "1bacec77d72837e8",
+   "cs-johnson": "4ba585716d46284d",
    "cs-rodes": "555106ba53ad901f",
    "cs-anderson": "eb242e4eefaae3cc",
    "cs-heth": "a3b43e199d44d88f",
-   "cs-pender": "a9066e1ba25aa3de",
+   "cs-pender": "3845e0fe4fcbc4fd",
    "cs-art-1c": "029e4d9eadcfd6af",
-   "cs-art-2c": "68075206296eab27",
-   "cs-art-3c": "ffca7f6f968d5aa9",
-   "cs-cav": "419e6fdc61c5ba1c"
+   "cs-art-2c": "33ca6f807cb0b23b",
+   "cs-art-3c": "995aa7db888585df",
+   "cs-cav": "9f376671f9aedbd1"
   }
  },
  "batteries": {
@@ -127,7 +133,7 @@
      "rounds_expended": 979,
      "by_type": {
       "solid_shot": 384,
-      "spherical_case": 880,
+      "spherical_case": 380,
       "shell": 112,
       "canister": 103
      },
@@ -196,7 +202,7 @@
    "lines": [
     {
      "evidence_id": "us-art-reserve-horse:0237",
-     "as_of": "1863-07-01/1863-07-03",
+     "as_of": "1863-07-03",
      "rounds_expended": 200,
      "by_type": {
       "shrapnel": 120,
@@ -216,7 +222,7 @@
    "lines": [
     {
      "evidence_id": "us-art-reserve-horse:0238",
-     "as_of": "1863-07-01/1863-07-03",
+     "as_of": "1863-07-03",
      "rounds_expended": 89,
      "by_type": {
       "percussion_shell": 57,

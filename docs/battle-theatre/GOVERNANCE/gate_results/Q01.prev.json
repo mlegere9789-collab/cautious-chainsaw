@@ -1,14 +1,14 @@
 {
- "command": "python3 tools/bt/gates/q01_oob.py",
+ "command": "python3 tools/bt/gates/q01_oob.py --quiet",
  "counts": {
   "BLOCKED-INPUT": 514,
   "COVERED": 0,
-  "FAIL": 379,
+  "FAIL": 416,
   "N/A": 170,
   "NOT-RUN": 0,
-  "PASS": 2840
+  "PASS": 2803
  },
- "finished_utc": "2026-12-04T02:46:09Z",
+ "finished_utc": "2026-12-04T17:12:26Z",
  "gate": "Q01",
  "incomplete_reasons": [
   "514 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -20,45 +20,45 @@
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
   "docs/battle-theatre/app/data/placement-claims.json": "a3f736b5787d755ad255d478042bafdaf78ae4c5d2a7b9b341a04b1179bf8393",
   "docs/battle-theatre/app/src/history/arrivals.mjs": "5b1f6ce9cb8bc36650578ddaf8ae4fbd1b0ee1abd0f55df3f526fa4630c5d2e9",
-  "docs/battle-theatre/app/src/history/real.mjs": "d6f3802d16752a08cb9c60744700f8c821bc3688feb7a220cebf8cd61c7374e2",
+  "docs/battle-theatre/app/src/history/real.mjs": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653",
   "docs/battle-theatre/app/src/history/strength.mjs": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2",
-  "docs/battle-theatre/app/src/stage.mjs": "168565f458237dd8dc6aa38e9fa86f8d41b5b61c5677b76e75ced417c8ad26f0",
-  "docs/battle-theatre/app/src/world-from-units.mjs": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893",
+  "docs/battle-theatre/app/src/stage.mjs": "7cb566e9088ca3e9047de816ff377b3c4d0bff0b7e73be7386f2a0a01c6c06fa",
+  "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/history/arrivals.json": "03c13a35620c416e29972ef7d311b775f3f0674562af6b6545dc98f34958bbce",
   "docs/battle-theatre/history/not_on_field.json": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f",
-  "docs/battle-theatre/history/units.json": "0d77a8ddb72c7661e147b6a208a1c73277b1f22b7e9b8a831aa740174304b7d5",
-  "docs/battle-theatre/kit/evidence/army-hq.jsonl": "128dec19f52d907d36d7a1c1213127393db7fa71b96c16c6b0cc48409a48a335",
-  "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "7f2e4febacdbf0c66e29ff738a41493888d7e145131da5692173815acedea670",
-  "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "1326d903adc2befa3144287075e1ed56c0c7c27db0c65285184fa2b485e2f24d",
-  "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl": "69e5cd9fef4e3c24ee3b9e902db2faeb71329d27137e7e5c447e02e01287c76c",
-  "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl": "a196af0437faad6a0ad9ae532e744dc1056cba5d9e898eff272ddc1fa154e86a",
-  "docs/battle-theatre/kit/evidence/cs-cav.jsonl": "55955f098d4cb4193d3998addab2a8314da7aa5b1e1fcf3de6519590d61259a7",
-  "docs/battle-theatre/kit/evidence/cs-early.jsonl": "c1d6992bbf53e8fa3f3c5ebe1a4436c2d5e48245ce60771df0713712ad5e6989",
-  "docs/battle-theatre/kit/evidence/cs-heth.jsonl": "8e49998f542ae4db54a0c6c56379f931d70106436e731aa89674fc4bb039b93e",
-  "docs/battle-theatre/kit/evidence/cs-hood.jsonl": "77b242976a0e283bf2029c39935f3410c323c94b926a3358d76fc80d90b2605f",
-  "docs/battle-theatre/kit/evidence/cs-johnson.jsonl": "c3baae01326935e01d9a72d2491d211bde544b52c46c6c8d9c424145bf1105a6",
-  "docs/battle-theatre/kit/evidence/cs-mclaws.jsonl": "5224a0114fd24eec0088a500135b59f012685712d84238c5834df1347b0277cd",
-  "docs/battle-theatre/kit/evidence/cs-pender.jsonl": "f9681937df5433c5987144fa3e9cf708cd12bd8802d7de3009cf0a0684af0d98",
-  "docs/battle-theatre/kit/evidence/cs-pickett.jsonl": "9bf5eaee53b77db6d65a8b14000aaa3abf0287f33ccfd9c6d3585967fad95efb",
-  "docs/battle-theatre/kit/evidence/cs-rodes.jsonl": "12c369f3cbe734683cf3c8b3073637e2c276293a74414d54131fe0778c925054",
+  "docs/battle-theatre/history/units.json": "8bcd63308c70ec4c95633d74c5a9d6dcf7b5062298bf969dcef10555608f8948",
+  "docs/battle-theatre/kit/evidence/army-hq.jsonl": "863f235fd0bd6bbf4476384c7849667f3833c0077ae52b8d3809cc9a30f932fd",
+  "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "eb242e4eefaae3cc8468e661d9a097e70b51f67820f67e68480340d382d50852",
+  "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "029e4d9eadcfd6af9e975f6ff20f9fef85d1996aa5d51da1f5a6664df4a32302",
+  "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl": "33ca6f807cb0b23bae749b7ca2fd9c34a6258006339688cd1cc3ed5e40caeea3",
+  "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl": "995aa7db888585df3cb4aeb85e17965d889153fe645d6212cb3a1808c2da2715",
+  "docs/battle-theatre/kit/evidence/cs-cav.jsonl": "9f376671f9aedbd1071cc529209f3f93faabc8dc68581caae97512819973520c",
+  "docs/battle-theatre/kit/evidence/cs-early.jsonl": "f8a2e9f631863d02176968f21e487e797ca1c69243263493ede7de6deb1cb89b",
+  "docs/battle-theatre/kit/evidence/cs-heth.jsonl": "a3b43e199d44d88f5216f4777fd9b013cbbe9a212dafe4e9a5810f65e5808d16",
+  "docs/battle-theatre/kit/evidence/cs-hood.jsonl": "dae419be0cb43177130194f3bd6df0135efeac719c9e92734815e19e876dabd0",
+  "docs/battle-theatre/kit/evidence/cs-johnson.jsonl": "4ba585716d46284dbc70f099f0617e00abb4368216eae3d08fd98dd849b1a204",
+  "docs/battle-theatre/kit/evidence/cs-mclaws.jsonl": "3059b5952824bd61b2a3da18fd039f0a20e674702b570d3633b7a69b9d815aed",
+  "docs/battle-theatre/kit/evidence/cs-pender.jsonl": "3845e0fe4fcbc4fdceb43923ce2875a3ab6912574765e65aa2c4b67d820d8710",
+  "docs/battle-theatre/kit/evidence/cs-pickett.jsonl": "e4c706109a7fb430b3a6f7573b0db623b7a94b3b7364a88aa6e08159cfec382c",
+  "docs/battle-theatre/kit/evidence/cs-rodes.jsonl": "555106ba53ad901fb64d4d0f82deae62a7b726fc87116ba9c7d7dd98095a305d",
   "docs/battle-theatre/kit/evidence/sources.json": "ad1ab0308caa76432444ceefaf0d0e32b3528822ccfe0aab3a1c2d1d8f9209d9",
-  "docs/battle-theatre/kit/evidence/us-11c.jsonl": "3d22938ff2bffbefa54fa6039dc7a4ab14dd25a52c543a75fb9287bb4be4e83d",
-  "docs/battle-theatre/kit/evidence/us-12c.jsonl": "8a2e588caa8a144292a37d61fead3800775fc80296d2c068a52e92c757157568",
-  "docs/battle-theatre/kit/evidence/us-1c.jsonl": "94ff8e6f4df9c02d87f2397387af83ce03c419e267c8bb4516d78ee9b6312c80",
-  "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl": "d171b056fab137517c55cab0c656bd9ff804c9ae0275585e2e14348f3a02b699",
-  "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl": "60dd6d6d57efc136e7cca7938b92b14bee7b221ee77661d6645aee34bb8f71cf",
-  "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl": "c124cfcf877b8423c2402bea0fe14ecfca0e5f521542c3a1d148e516adaf25dd",
-  "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl": "1614069f0d6b72b4e2406faba904cf58066f38de3097b6f22832651d10f2c038",
-  "docs/battle-theatre/kit/evidence/us-5c.jsonl": "2fd627b0c739d290f67c58696a678e07928818d1b81323c9a758a6a2a6aa3dc3",
-  "docs/battle-theatre/kit/evidence/us-6c.jsonl": "022ed8ffb733f87f96e80647e77a07e796a28451105c73f748e8c2894b44f6ae",
-  "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "39313847b4b00673aab4490d62df7fbae30300ee904eb5d3e04d4d6f6b662b8b",
-  "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "7283c96456bb9154c04badb8b1e7b25bbe4e2edf68258b17cccc9bef98deb2a8",
-  "docs/battle-theatre/kit/evidence/us-cav.jsonl": "e625956cbfbd749375086e6691a626f8a9f1e9f4b0d12ee6ebf3d755d5e1bd26",
-  "docs/battle-theatre/kit/verified_oob.json": "b72b03338ca808d0ef1a1aec7f3546931578dbc6497481af54fd1f2e1e00841b",
+  "docs/battle-theatre/kit/evidence/us-11c.jsonl": "d48f7d4e8a96f4a410294556d4485cb7d770081501c5b227dd0e8d3e200dc9c5",
+  "docs/battle-theatre/kit/evidence/us-12c.jsonl": "e8fe8cb9f0ee5b795a1ecc871207397cc3d7657eb92e35f98fdd637853d0b053",
+  "docs/battle-theatre/kit/evidence/us-1c.jsonl": "a9eca08744a49ae44fcfa2b0c0cb4f97562170608d45e2908eeaf4a71231af20",
+  "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl": "d97cd7c8bfdda902f48ddca7b4ab354cfcf50e57636c50d74ee9c86aae6332da",
+  "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl": "86f78fe69a2320335a04757749e0a9a51244926a7b5020c16b0d73d74f33cd50",
+  "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl": "92463585ca62223105276dbf3e12e7c2ced0ac02c68dce55c6735332f72bee7d",
+  "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl": "e38cb773d19fcca382b2684212af115244689585c88722bf1f892c9c98c21acb",
+  "docs/battle-theatre/kit/evidence/us-5c.jsonl": "dc62a3c5d8746359d67463c3ba274956fd89da463853e56be3476924a903d9d8",
+  "docs/battle-theatre/kit/evidence/us-6c.jsonl": "6d4cbff68168be721db89de8ff580572e499dc3ce02227be3e7d5cef6ee224c4",
+  "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "d692a03404aa9bdd5181dd31517874f72958bdeffa80dd00b38461f75a8b885d",
+  "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "9065455334dc95e790ffd4646480076063680e2ca6e88ba7b7cf9873d5313a52",
+  "docs/battle-theatre/kit/evidence/us-cav.jsonl": "1626c32cd2c3252e0112890c09e6e38be10ec043b8766149dd031d36c12fd7f7",
+  "docs/battle-theatre/kit/verified_oob.json": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
   "tools/bt/gates/q01_layer.mjs": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8",
-  "tools/bt/gates/q01_oob.py": "884b718612e3a27620c7ba77bde99e8cf19589ee8bdd99b517372a41f69225bc"
+  "tools/bt/gates/q01_oob.py": "143b15af8459b0da095c97bf6d9d10b6534a9d9264c5b3adc568aeda02ad1947"
  },
  "inputs": [
   {
@@ -86,10 +86,10 @@
    "sha256": "5b1f6ce9cb8bc36650578ddaf8ae4fbd1b0ee1abd0f55df3f526fa4630c5d2e9"
   },
   {
-   "bytes": 84539,
+   "bytes": 87642,
    "path": "docs/battle-theatre/app/src/history/real.mjs",
    "role": "code",
-   "sha256": "d6f3802d16752a08cb9c60744700f8c821bc3688feb7a220cebf8cd61c7374e2"
+   "sha256": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653"
   },
   {
    "bytes": 5846,
@@ -98,16 +98,16 @@
    "sha256": "fb1cf5a54656af70ee655975f3b10afd795477b3bf968be120f32b9ef8eec7c2"
   },
   {
-   "bytes": 32996,
+   "bytes": 33749,
    "path": "docs/battle-theatre/app/src/stage.mjs",
    "role": "code",
-   "sha256": "168565f458237dd8dc6aa38e9fa86f8d41b5b61c5677b76e75ced417c8ad26f0"
+   "sha256": "7cb566e9088ca3e9047de816ff377b3c4d0bff0b7e73be7386f2a0a01c6c06fa"
   },
   {
-   "bytes": 7672,
+   "bytes": 8672,
    "path": "docs/battle-theatre/app/src/world-from-units.mjs",
    "role": "code",
-   "sha256": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893"
+   "sha256": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233"
   },
   {
    "bytes": 361301,
@@ -122,94 +122,94 @@
    "sha256": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f"
   },
   {
-   "bytes": 877567,
+   "bytes": 858394,
    "path": "docs/battle-theatre/history/units.json",
    "role": "data",
-   "sha256": "0d77a8ddb72c7661e147b6a208a1c73277b1f22b7e9b8a831aa740174304b7d5"
+   "sha256": "8bcd63308c70ec4c95633d74c5a9d6dcf7b5062298bf969dcef10555608f8948"
   },
   {
-   "bytes": 69141,
+   "bytes": 69843,
    "path": "docs/battle-theatre/kit/evidence/army-hq.jsonl",
    "role": "evidence",
-   "sha256": "128dec19f52d907d36d7a1c1213127393db7fa71b96c16c6b0cc48409a48a335"
+   "sha256": "863f235fd0bd6bbf4476384c7849667f3833c0077ae52b8d3809cc9a30f932fd"
   },
   {
-   "bytes": 207631,
+   "bytes": 211072,
    "path": "docs/battle-theatre/kit/evidence/cs-anderson.jsonl",
    "role": "evidence",
-   "sha256": "7f2e4febacdbf0c66e29ff738a41493888d7e145131da5692173815acedea670"
+   "sha256": "eb242e4eefaae3cc8468e661d9a097e70b51f67820f67e68480340d382d50852"
   },
   {
-   "bytes": 91675,
+   "bytes": 91987,
    "path": "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl",
    "role": "evidence",
-   "sha256": "1326d903adc2befa3144287075e1ed56c0c7c27db0c65285184fa2b485e2f24d"
+   "sha256": "029e4d9eadcfd6af9e975f6ff20f9fef85d1996aa5d51da1f5a6664df4a32302"
   },
   {
-   "bytes": 130269,
+   "bytes": 131462,
    "path": "docs/battle-theatre/kit/evidence/cs-art-2c.jsonl",
    "role": "evidence",
-   "sha256": "69e5cd9fef4e3c24ee3b9e902db2faeb71329d27137e7e5c447e02e01287c76c"
+   "sha256": "33ca6f807cb0b23bae749b7ca2fd9c34a6258006339688cd1cc3ed5e40caeea3"
   },
   {
-   "bytes": 105297,
+   "bytes": 106191,
    "path": "docs/battle-theatre/kit/evidence/cs-art-3c.jsonl",
    "role": "evidence",
-   "sha256": "a196af0437faad6a0ad9ae532e744dc1056cba5d9e898eff272ddc1fa154e86a"
+   "sha256": "995aa7db888585df3cb4aeb85e17965d889153fe645d6212cb3a1808c2da2715"
   },
   {
-   "bytes": 343880,
+   "bytes": 345346,
    "path": "docs/battle-theatre/kit/evidence/cs-cav.jsonl",
    "role": "evidence",
-   "sha256": "55955f098d4cb4193d3998addab2a8314da7aa5b1e1fcf3de6519590d61259a7"
+   "sha256": "9f376671f9aedbd1071cc529209f3f93faabc8dc68581caae97512819973520c"
   },
   {
-   "bytes": 172870,
+   "bytes": 177369,
    "path": "docs/battle-theatre/kit/evidence/cs-early.jsonl",
    "role": "evidence",
-   "sha256": "c1d6992bbf53e8fa3f3c5ebe1a4436c2d5e48245ce60771df0713712ad5e6989"
+   "sha256": "f8a2e9f631863d02176968f21e487e797ca1c69243263493ede7de6deb1cb89b"
   },
   {
-   "bytes": 155721,
+   "bytes": 160392,
    "path": "docs/battle-theatre/kit/evidence/cs-heth.jsonl",
    "role": "evidence",
-   "sha256": "8e49998f542ae4db54a0c6c56379f931d70106436e731aa89674fc4bb039b93e"
+   "sha256": "a3b43e199d44d88f5216f4777fd9b013cbbe9a212dafe4e9a5810f65e5808d16"
   },
   {
-   "bytes": 149972,
+   "bytes": 155081,
    "path": "docs/battle-theatre/kit/evidence/cs-hood.jsonl",
    "role": "evidence",
-   "sha256": "77b242976a0e283bf2029c39935f3410c323c94b926a3358d76fc80d90b2605f"
+   "sha256": "dae419be0cb43177130194f3bd6df0135efeac719c9e92734815e19e876dabd0"
   },
   {
-   "bytes": 286816,
+   "bytes": 292432,
    "path": "docs/battle-theatre/kit/evidence/cs-johnson.jsonl",
    "role": "evidence",
-   "sha256": "c3baae01326935e01d9a72d2491d211bde544b52c46c6c8d9c424145bf1105a6"
+   "sha256": "4ba585716d46284dbc70f099f0617e00abb4368216eae3d08fd98dd849b1a204"
   },
   {
-   "bytes": 142034,
+   "bytes": 142673,
    "path": "docs/battle-theatre/kit/evidence/cs-mclaws.jsonl",
    "role": "evidence",
-   "sha256": "5224a0114fd24eec0088a500135b59f012685712d84238c5834df1347b0277cd"
+   "sha256": "3059b5952824bd61b2a3da18fd039f0a20e674702b570d3633b7a69b9d815aed"
   },
   {
-   "bytes": 144665,
+   "bytes": 147645,
    "path": "docs/battle-theatre/kit/evidence/cs-pender.jsonl",
    "role": "evidence",
-   "sha256": "f9681937df5433c5987144fa3e9cf708cd12bd8802d7de3009cf0a0684af0d98"
+   "sha256": "3845e0fe4fcbc4fdceb43923ce2875a3ab6912574765e65aa2c4b67d820d8710"
   },
   {
-   "bytes": 106831,
+   "bytes": 107990,
    "path": "docs/battle-theatre/kit/evidence/cs-pickett.jsonl",
    "role": "evidence",
-   "sha256": "9bf5eaee53b77db6d65a8b14000aaa3abf0287f33ccfd9c6d3585967fad95efb"
+   "sha256": "e4c706109a7fb430b3a6f7573b0db623b7a94b3b7364a88aa6e08159cfec382c"
   },
   {
-   "bytes": 364924,
+   "bytes": 366145,
    "path": "docs/battle-theatre/kit/evidence/cs-rodes.jsonl",
    "role": "evidence",
-   "sha256": "12c369f3cbe734683cf3c8b3073637e2c276293a74414d54131fe0778c925054"
+   "sha256": "555106ba53ad901fb64d4d0f82deae62a7b726fc87116ba9c7d7dd98095a305d"
   },
   {
    "bytes": 67527,
@@ -218,82 +218,82 @@
    "sha256": "ad1ab0308caa76432444ceefaf0d0e32b3528822ccfe0aab3a1c2d1d8f9209d9"
   },
   {
-   "bytes": 261587,
+   "bytes": 267924,
    "path": "docs/battle-theatre/kit/evidence/us-11c.jsonl",
    "role": "evidence",
-   "sha256": "3d22938ff2bffbefa54fa6039dc7a4ab14dd25a52c543a75fb9287bb4be4e83d"
+   "sha256": "d48f7d4e8a96f4a410294556d4485cb7d770081501c5b227dd0e8d3e200dc9c5"
   },
   {
-   "bytes": 234049,
+   "bytes": 234705,
    "path": "docs/battle-theatre/kit/evidence/us-12c.jsonl",
    "role": "evidence",
-   "sha256": "8a2e588caa8a144292a37d61fead3800775fc80296d2c068a52e92c757157568"
+   "sha256": "e8fe8cb9f0ee5b795a1ecc871207397cc3d7657eb92e35f98fdd637853d0b053"
   },
   {
-   "bytes": 750858,
+   "bytes": 778428,
    "path": "docs/battle-theatre/kit/evidence/us-1c.jsonl",
    "role": "evidence",
-   "sha256": "94ff8e6f4df9c02d87f2397387af83ce03c419e267c8bb4516d78ee9b6312c80"
+   "sha256": "a9eca08744a49ae44fcfa2b0c0cb4f97562170608d45e2908eeaf4a71231af20"
   },
   {
-   "bytes": 440905,
+   "bytes": 459862,
    "path": "docs/battle-theatre/kit/evidence/us-2c-1d.jsonl",
    "role": "evidence",
-   "sha256": "d171b056fab137517c55cab0c656bd9ff804c9ae0275585e2e14348f3a02b699"
+   "sha256": "d97cd7c8bfdda902f48ddca7b4ab354cfcf50e57636c50d74ee9c86aae6332da"
   },
   {
-   "bytes": 537044,
+   "bytes": 553310,
    "path": "docs/battle-theatre/kit/evidence/us-2c-2d3d.jsonl",
    "role": "evidence",
-   "sha256": "60dd6d6d57efc136e7cca7938b92b14bee7b221ee77661d6645aee34bb8f71cf"
+   "sha256": "86f78fe69a2320335a04757749e0a9a51244926a7b5020c16b0d73d74f33cd50"
   },
   {
-   "bytes": 553808,
+   "bytes": 568425,
    "path": "docs/battle-theatre/kit/evidence/us-3c-1d.jsonl",
    "role": "evidence",
-   "sha256": "c124cfcf877b8423c2402bea0fe14ecfca0e5f521542c3a1d148e516adaf25dd"
+   "sha256": "92463585ca62223105276dbf3e12e7c2ced0ac02c68dce55c6735332f72bee7d"
   },
   {
-   "bytes": 212010,
+   "bytes": 218067,
    "path": "docs/battle-theatre/kit/evidence/us-3c-2d.jsonl",
    "role": "evidence",
-   "sha256": "1614069f0d6b72b4e2406faba904cf58066f38de3097b6f22832651d10f2c038"
+   "sha256": "e38cb773d19fcca382b2684212af115244689585c88722bf1f892c9c98c21acb"
   },
   {
-   "bytes": 244901,
+   "bytes": 248063,
    "path": "docs/battle-theatre/kit/evidence/us-5c.jsonl",
    "role": "evidence",
-   "sha256": "2fd627b0c739d290f67c58696a678e07928818d1b81323c9a758a6a2a6aa3dc3"
+   "sha256": "dc62a3c5d8746359d67463c3ba274956fd89da463853e56be3476924a903d9d8"
   },
   {
-   "bytes": 263733,
+   "bytes": 266175,
    "path": "docs/battle-theatre/kit/evidence/us-6c.jsonl",
    "role": "evidence",
-   "sha256": "022ed8ffb733f87f96e80647e77a07e796a28451105c73f748e8c2894b44f6ae"
+   "sha256": "6d4cbff68168be721db89de8ff580572e499dc3ce02227be3e7d5cef6ee224c4"
   },
   {
-   "bytes": 260867,
+   "bytes": 275159,
    "path": "docs/battle-theatre/kit/evidence/us-art-corps.jsonl",
    "role": "evidence",
-   "sha256": "39313847b4b00673aab4490d62df7fbae30300ee904eb5d3e04d4d6f6b662b8b"
+   "sha256": "d692a03404aa9bdd5181dd31517874f72958bdeffa80dd00b38461f75a8b885d"
   },
   {
-   "bytes": 250963,
+   "bytes": 256155,
    "path": "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl",
    "role": "evidence",
-   "sha256": "7283c96456bb9154c04badb8b1e7b25bbe4e2edf68258b17cccc9bef98deb2a8"
+   "sha256": "9065455334dc95e790ffd4646480076063680e2ca6e88ba7b7cf9873d5313a52"
   },
   {
-   "bytes": 212039,
+   "bytes": 212866,
    "path": "docs/battle-theatre/kit/evidence/us-cav.jsonl",
    "role": "evidence",
-   "sha256": "e625956cbfbd749375086e6691a626f8a9f1e9f4b0d12ee6ebf3d755d5e1bd26"
+   "sha256": "1626c32cd2c3252e0112890c09e6e38be10ec043b8766149dd031d36c12fd7f7"
   },
   {
-   "bytes": 23254695,
+   "bytes": 23470835,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "b72b03338ca808d0ef1a1aec7f3546931578dbc6497481af54fd1f2e1e00841b"
+   "sha256": "b30f73b013fa6c408cc2dce75e1afc662e302e5afc4040e13cd02cd74696bee7"
   },
   {
    "bytes": 5976,
@@ -314,10 +314,10 @@
    "sha256": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8"
   },
   {
-   "bytes": 60320,
+   "bytes": 60309,
    "path": "tools/bt/gates/q01_oob.py",
    "role": "runner",
-   "sha256": "884b718612e3a27620c7ba77bde99e8cf19589ee8bdd99b517372a41f69225bc"
+   "sha256": "143b15af8459b0da095c97bf6d9d10b6534a9d9264c5b3adc568aeda02ad1947"
   }
  ],
  "items": [
@@ -325,9 +325,9 @@
    "check": "Q01.1",
    "evidence": {
     "by_status": {
-     "partly": 583,
+     "partly": 590,
      "unverified": 12,
-     "verified": 230
+     "verified": 223
     },
     "conditions": [
      {
@@ -366,11 +366,11 @@
       "ok": true
      },
      {
-      "detail": "not found 6 (us-12c-2d-greene strength us-12c:0163 (not_found); us-1c-2d-paul-16me strength us-1c:0465 (not_found)); long quote 383 (CS.ART.2nd_and_3rd_Richmond_Howitzers roster cs-art-2c:0062; CS.ART.2nd_and_3rd_Richmond_Howitzers commander cs-art-2c:0063); number missing 9 (cs-1c-pickett strength cs-pickett:0080: [4999] not in the extract; cs-3c-heth strength cs-heth:0112: [8000] not in the extract)",
-      "image_only": 620,
+      "detail": "not found 6 (us-12c-2d-greene strength us-12c:0163 (not_found); us-1c-2d-paul-16me strength us-1c:0465 (not_found)); long quote 315 (CS.ART.2nd_and_3rd_Richmond_Howitzers roster cs-art-2c:0062; CS.ART.2nd_and_3rd_Richmond_Howitzers commander cs-art-2c:0063); number missing 9 (cs-1c-pickett strength cs-pickett:0080: [4999] not in the extract; cs-3c-heth strength cs-heth:0112: [8000] not in the extract)",
+      "image_only": 615,
       "lead": 0,
-      "long_quote": 383,
-      "matched": 1290,
+      "long_quote": 315,
+      "matched": 1224,
       "name": "every documented value: its evidence line exists, its source is not a lead, its extract is under 15 words, it is found in the stored source text in this run and every number of the value is in it",
       "no_line": 0,
       "no_quote": 0,
@@ -379,7 +379,7 @@
       "number_missing": 9,
       "ok": false,
       "value_mismatch": 0,
-      "values": 2308
+      "values": 2169
      }
     ],
     "in_roster": 726,
@@ -405,7 +405,7 @@
       "cs-1c-art roster cs-art-1c:0105",
       "cs-1c-hood-anderson-11ga roster cs-hood:0058"
      ],
-     "matched": 1290,
+     "matched": 1224,
      "no_line": [],
      "no_quote": [],
      "no_text": [],
@@ -423,12 +423,12 @@
       "cs-3c-heth strength cs-heth:0113: [1500, 1600] not in the extract",
       "cs-3c-heth-pettigrew-26nc strength cs-heth:0116: [80] not in the extract",
       "us-11c-1d-gilsa-41ny strength us-11c:0167: [204] not in the extract",
-      "us-2c-1d-brooke-64ny strength us-2c-1d:0171: [19] not in the extract",
       "us-3c-1d-ward-124ny strength us-3c-1d:0382: [264] not in the extract",
-      "us-6c-1d-bartlett-5me strength us-6c:0206: [275] not in the extract"
+      "us-6c-1d-bartlett-5me strength us-6c:0206: [275] not in the extract",
+      "us-art-reserve-mcgilvery-15ny strength us-art-reserve-horse:0195: [2] not in the extract"
      ],
      "value_mismatch": [],
-     "values": 2308
+     "values": 2169
     },
     "table_only": 99,
     "table_schema": "kit-verified-oob-1",
@@ -436,7 +436,7 @@
    },
    "id": "Q01/Q01.1/table/default",
    "pass": false,
-   "reason": "the table is not fit: every documented value: its evidence line exists, its source is not a lead, its extract is under 15 words, it is found in the stored source text in this run and every number of the value is in it: not found 6 (us-12c-2d-greene strength us-12c:0163 (not_found); us-1c-2d-paul-16me strength us-1c:0465 (not_found)); long quote 383 (CS.ART.2nd_and_3rd_Richmond_Howitzers roster cs-art-2c:0062; CS.ART.2nd_and_3rd_Richmond_Howitzers commander cs-art-2c:0063); number missing 9 (cs-1c-pickett strength cs-pickett:0080: [4999] not in the extract; cs-3c-heth strength cs-heth:0112: [8000] not in the extract)",
+   "reason": "the table is not fit: every documented value: its evidence line exists, its source is not a lead, its extract is under 15 words, it is found in the stored source text in this run and every number of the value is in it: not found 6 (us-12c-2d-greene strength us-12c:0163 (not_found); us-1c-2d-paul-16me strength us-1c:0465 (not_found)); long quote 315 (CS.ART.2nd_and_3rd_Richmond_Howitzers roster cs-art-2c:0062; CS.ART.2nd_and_3rd_Richmond_Howitzers commander cs-art-2c:0063); number missing 9 (cs-1c-pickett strength cs-pickett:0080: [4999] not in the extract; cs-3c-heth strength cs-heth:0112: [8000] not in the extract)",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default"
@@ -12980,7 +12980,7 @@
      "level": "regiment",
      "name": "26th NC",
      "parent": "cs-3c-heth-pettigrew",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/cs-3c-heth-pettigrew-26nc/default",
@@ -20638,7 +20638,7 @@
      "level": "regiment",
      "name": "147th NY",
      "parent": "us-1c-1d-cutler",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/us-1c-1d-cutler-147ny/default",
@@ -21062,7 +21062,7 @@
      "level": "regiment",
      "name": "24th MI",
      "parent": "us-1c-1d-meredith",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/us-1c-1d-meredith-24mi/default",
@@ -24737,7 +24737,7 @@
      "level": "regiment",
      "name": "7th MI",
      "parent": "us-2c-2d-hall",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/us-2c-2d-hall-7mi/default",
@@ -25850,7 +25850,7 @@
      "level": "regiment",
      "name": "14th CT",
      "parent": "us-2c-3d-smyth",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/us-2c-3d-smyth-14ct/default",
@@ -26274,7 +26274,7 @@
      "level": "division",
      "name": "3rd Div A. Hays",
      "parent": "us-2c",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/us-2c-3d/default",
@@ -31698,7 +31698,7 @@
      "level": "division",
      "name": "3rd Div Crawford (PA Reserves)",
      "parent": "us-5c",
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.2/us-5c-3d/default",
@@ -40976,8 +40976,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R447); range 275 to 275 on 1863-07-01/1863",
+     "as_of": "1863-07-02/1863-07-03",
+     "basis": "documented: the report says the unit went into action with N; not stated; as of 1863-07-02/1863-07-03; 1 line (OR27-2-R447); range 275 to 275 on 1863-07-02/1863",
      "basis_key": "taken_into_action|not_stated",
      "kind": "documented",
      "max": 275,
@@ -54758,8 +54758,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-02/1863-07-03",
-     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02/1863-07-03; 1 line (OR27-2-R496); range 210",
+     "as_of": "1863-07-03",
+     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-03; 1 line (OR27-2-R496); range 210 to 210 on ",
      "basis_key": "estimate_in_report|officers_and_men",
      "kind": "approximate",
      "max": 210,
@@ -72451,7 +72451,7 @@
        "documented"
       ]
      },
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.3/cs-3c-heth-pettigrew-26nc/default",
@@ -83312,8 +83312,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (PA1B-S022); range 134 to 134 on 1863-07-01/",
+     "as_of": "1863-07-01",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 1 line (PA1B-S022); range 134 to 134 on 1863-07-01. Drawn: the",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 134,
@@ -85896,7 +85896,7 @@
       "ok": true
      },
      {
-      "detail": "[365, 365] not in {'taken_into_action|enlisted_only': [365, 365]}",
+      "detail": "[265, 265] not in {'taken_into_action|enlisted_only': [265, 265]}",
       "name": "the layer figure lies in a verified range",
       "ok": true
      },
@@ -85911,12 +85911,12 @@
     ],
     "layer": {
      "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R296); range 365 to 365 on 1863-07-01/1",
+     "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R296); range 265 to 265 on 1863-07-01/1",
      "basis_key": "taken_into_action|enlisted_only",
      "kind": "documented",
-     "max": 365,
-     "min": 365,
-     "point": 365,
+     "max": 265,
+     "min": 265,
+     "point": 265,
      "sources": [
       "OR27-1"
      ],
@@ -85925,8 +85925,8 @@
     "table": {
      "ranges": {
       "taken_into_action|enlisted_only": [
-       365,
-       365,
+       265,
+       265,
        "documented"
       ]
      },
@@ -87434,7 +87434,7 @@
        "documented"
       ]
      },
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.3/us-1c-1d-cutler-147ny/default",
@@ -87927,14 +87927,15 @@
     ],
     "layer": {
      "as_of": "1863-07-01",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01 to 1863-07-01/1863-07-03; 2 lines (BL3-S016, OR27-1-R033); rang",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01; 2 lines (BL3-S016, OR27-1-R033); range 496 to 496 on 1863-07-0",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 496,
      "min": 496,
      "point": 496,
      "sources": [
-      "OR27-1"
+      "OR27-1",
+      "BL-3"
      ],
      "tier": "documented"
     },
@@ -87946,7 +87947,7 @@
        "documented"
       ]
      },
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.3/us-1c-1d-meredith-24mi/default",
@@ -88659,33 +88660,34 @@
    "evidence": {
     "conditions": [
      {
+      "detail": "the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated)",
       "name": "same basis: the layer names the basis key or cites a source of the table row",
-      "ok": true
+      "ok": false
      },
      {
-      "detail": "[100, 100] not in {'estimate_in_report|not_stated': [100, 100]}",
+      "detail": "300 not in {'estimate_in_report|not_stated': [0, 300], 'present_for_duty|officers_and_men': [296, 296], 'taken_into_action|not_stated': [296, 296]}",
       "name": "the layer figure lies in a verified range",
       "ok": true
      },
      {
-      "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
-      "ok": true
-     },
-     {
-      "name": "the figures drawn lie inside the range the layer carries",
-      "ok": true
+      "detail": "the table has a range {'estimate_in_report|not_stated': [0, 300]} and the layer carries no range: collapsed",
+      "name": "no range is collapsed: the layer carries the table range",
+      "ok": false
      }
     ],
     "layer": {
-     "as_of": "1863-07-01T16:00/1863-07-01T23:59",
-     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01 to 1863-07-01T16:00/1863-07-01T23:59; 2 lines; ra",
-     "basis_key": "estimate_in_report|not_stated",
-     "kind": "documented",
-     "max": 100,
-     "min": 100,
-     "point": 100,
-     "sources": [],
-     "tier": "documented"
+     "as_of": null,
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 308 = 6,775 (I Corps figure less 5,385 printed for its sub-un",
+     "basis_key": null,
+     "kind": "procedural",
+     "max": null,
+     "min": null,
+     "point": 300,
+     "sources": [
+      "SS-B3",
+      "PDF-B3"
+     ],
+     "tier": "plausible-procedural"
     },
     "table": {
      "ranges": {
@@ -88709,10 +88711,10 @@
     }
    },
    "id": "Q01/Q01.3/us-1c-2d-baxter-88pa/default",
-   "pass": true,
-   "reason": "the layer figure lies in the verified range of the same basis and carries it",
+   "pass": false,
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated); no range is collapsed: the layer carries the table range: the table has a range {'estimate_in_report|not_stated': [0, 300]} and the layer carries no range: collapsed",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -89058,7 +89060,7 @@
       "ok": false
      },
      {
-      "detail": "estimate_in_report|officers_and_men spans the dates ['1863-06-29', '1863-07-01', '1863-07-01/1863-07-02'] and the layer figure names no date; taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
+      "detail": "estimate_in_report|officers_and_men spans the dates ['1863-06-29', '1863-07-01'] and the layer figure names no date; taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
       "ok": false
      }
@@ -89100,7 +89102,7 @@
    },
    "id": "Q01/Q01.3/us-1c-2d-paul-16me/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|officers_and_men, present_for_duty|officers_and_men, taken_into_action|officers_and_men); the layer figure lies in a verified range: 308 not in {'present_for_duty|officers_and_men': [313, 313]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|officers_and_men spans the dates ['1863-06-29', '1863-07-01', '1863-07-01/1863-07-02'] and the layer figure names no date; taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|officers_and_men, present_for_duty|officers_and_men, taken_into_action|officers_and_men); the layer figure lies in a verified range: 308 not in {'present_for_duty|officers_and_men': [313, 313]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|officers_and_men spans the dates ['1863-06-29', '1863-07-01'] and the layer figure names no date; taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -89875,13 +89877,13 @@
       "ok": false
      },
      {
-      "detail": "308 not in {'present_for_duty|not_stated': [109, 109], 'present_for_duty|officers_and_men': [384, 384], 'taken_into_action|not_stated': [400, 400]}",
+      "detail": "308 not in {'present_for_duty|not_stated': [109, 109], 'present_for_duty|officers_and_men': [384, 384], 'taken_into_action|not_stated': [400, 400], 'taken_into_action|officers_and_men': [400, 417]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      },
      {
-      "detail": "taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
-      "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "detail": "the table has a range {'taken_into_action|officers_and_men': [400, 417]} and the layer carries no range: collapsed",
+      "name": "no range is collapsed: the layer carries the table range",
       "ok": false
      }
     ],
@@ -89927,7 +89929,7 @@
    },
    "id": "Q01/Q01.3/us-1c-3d-stone-150pa/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 308 not in {'present_for_duty|not_stated': [109, 109], 'present_for_duty|officers_and_men': [384, 384], 'taken_into_action|not_stated': [400, 400]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: taken_into_action|officers_and_men spans the dates ['1863-07-01', '1863-07-01/1863-07-03'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 308 not in {'present_for_duty|not_stated': [109, 109], 'present_for_duty|officers_and_men': [384, 384], 'taken_into_action|not_stated': [400, 400], 'taken_into_action|officers_and_men': [400, 417]}; no range is collapsed: the layer carries the table range: the table has a range {'taken_into_action|officers_and_men': [400, 417]} and the layer carries no range: collapsed",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -90691,7 +90693,7 @@
       "ok": false
      },
      {
-      "detail": "estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03', '1863-07-01T16:00/1863-07-01T23:59'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
+      "detail": "estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
       "ok": false
      }
@@ -90743,7 +90745,7 @@
    },
    "id": "Q01/Q01.3/us-1c/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men, effective_total|enlisted_only, estimate_in_report|not_stated, present_for_duty|enlisted_only, present_for_duty|officers_and_men); the layer figure lies in a verified range: [12160, 12160] not in {'aggregate_present|officers_and_men': [12157, 12157], 'effective_total|enlisted_only': [8716, 8716], 'present_for_duty|enlisted_only': [9596, 9596]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03', '1863-07-01T16:00/1863-07-01T23:59'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men, effective_total|enlisted_only, estimate_in_report|not_stated, present_for_duty|enlisted_only, present_for_duty|officers_and_men); the layer figure lies in a verified range: [12160, 12160] not in {'aggregate_present|officers_and_men': [12157, 12157], 'effective_total|enlisted_only': [8716, 8716], 'present_for_duty|enlisted_only': [9596, 9596]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: estimate_in_report|not_stated spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer figure names no date; present_for_duty|officers_and_men spans the dates ['1863-06-30', '1863-07-04'] and the layer figure names no date",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -90949,8 +90951,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R095); range 135 to 135 on 1863-07-0",
+     "as_of": "1863-07-02",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R095); range 135 to 135 on 1863-07-02. Drawn: t",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 135,
@@ -91001,7 +91003,7 @@
       "ok": false
      },
      {
-      "detail": "224 not in {'taken_into_action|officers_and_men': [97, 222]}",
+      "detail": "224 not in {'taken_into_action|officers_and_men': [97, 221]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      },
@@ -91029,7 +91031,7 @@
      "ranges": {
       "taken_into_action|officers_and_men": [
        97,
-       222,
+       221,
        "documented"
       ]
      },
@@ -91038,7 +91040,7 @@
    },
    "id": "Q01/Q01.3/us-2c-1d-brooke-64ny/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|officers_and_men); the layer figure lies in a verified range: 224 not in {'taken_into_action|officers_and_men': [97, 222]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: taken_into_action|officers_and_men spans the dates ['1863-07-01/1863-07-03', '1863-07-02', '1863-07-03'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|officers_and_men); the layer figure lies in a verified range: 224 not in {'taken_into_action|officers_and_men': [97, 221]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: taken_into_action|officers_and_men spans the dates ['1863-07-01/1863-07-03', '1863-07-02', '1863-07-03'] and the layer figure names no date",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -93153,7 +93155,7 @@
        "documented"
       ]
      },
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.3/us-2c-2d-hall-7mi/default",
@@ -94949,7 +94951,7 @@
        "documented"
       ]
      },
-     "status": "verified"
+     "status": "partly"
     }
    },
    "id": "Q01/Q01.3/us-2c-3d-smyth-14ct/default",
@@ -95464,8 +95466,13 @@
       "ok": false
      },
      {
-      "detail": "224 not in {'present_for_duty|not_stated': [390, 390], 'present_for_duty|officers_and_men': [475, 475], 'taken_into_action|not_stated': [390, 390], 'taken_into_action|rank_and_file': [400, 400]}",
+      "detail": "224 not in {'present_for_duty|not_stated': [390, 390], 'present_for_duty|officers_and_men': [475, 475], 'taken_into_action|rank_and_file': [400, 400]}",
       "name": "the layer figure lies in a verified range",
+      "ok": false
+     },
+     {
+      "detail": "taken_into_action|not_stated spans the dates ['1863-07-02', '1863-07-02/1863-07-03'] and the layer figure names no date",
+      "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
       "ok": false
      }
     ],
@@ -95511,7 +95518,7 @@
    },
    "id": "Q01/Q01.3/us-2c-3d-willard-111ny/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated, taken_into_action|rank_and_file); the layer figure lies in a verified range: 224 not in {'present_for_duty|not_stated': [390, 390], 'present_for_duty|officers_and_men': [475, 475], 'taken_into_action|not_stated': [390, 390], 'taken_into_action|rank_and_file': [400, 400]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated, taken_into_action|rank_and_file); the layer figure lies in a verified range: 224 not in {'present_for_duty|not_stated': [390, 390], 'present_for_duty|officers_and_men': [475, 475], 'taken_into_action|rank_and_file': [400, 400]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: taken_into_action|not_stated spans the dates ['1863-07-02', '1863-07-02/1863-07-03'] and the layer figure names no date",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -97231,7 +97238,7 @@
       "ok": false
      },
      {
-      "detail": "255 not in {'present_for_duty|officers_and_men': [277, 277], 'taken_into_action|not_stated': [247, 247], 'taken_into_action|officers_and_men': [284, 284]}",
+      "detail": "255 not in {'present_for_duty|officers_and_men': [277, 277], 'taken_into_action|not_stated': [247, 247], 'taken_into_action|officers_and_men': [274, 274]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
@@ -97263,8 +97270,8 @@
        "inferred"
       ],
       "taken_into_action|officers_and_men": [
-       284,
-       284,
+       274,
+       274,
        "inferred"
       ]
      },
@@ -97273,7 +97280,7 @@
    },
    "id": "Q01/Q01.3/us-3c-1d-graham-105pa/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|officers_and_men, taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 255 not in {'present_for_duty|officers_and_men': [277, 277], 'taken_into_action|not_stated': [247, 247], 'taken_into_action|officers_and_men': [284, 284]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|officers_and_men, taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 255 not in {'present_for_duty|officers_and_men': [277, 277], 'taken_into_action|not_stated': [247, 247], 'taken_into_action|officers_and_men': [274, 274]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -99584,7 +99591,7 @@
       "ok": false
      },
      {
-      "detail": "255 not in {'taken_into_action|not_stated': [368, 368]}",
+      "detail": "255 not in {'taken_into_action|not_stated': [268, 268]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
@@ -99606,8 +99613,8 @@
     "table": {
      "ranges": {
       "taken_into_action|not_stated": [
-       368,
-       368,
+       268,
+       268,
        "documented"
       ]
      },
@@ -99616,7 +99623,7 @@
    },
    "id": "Q01/Q01.3/us-3c-1d-ward-86ny/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|not_stated); the layer figure lies in a verified range: 255 not in {'taken_into_action|not_stated': [368, 368]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|not_stated); the layer figure lies in a verified range: 255 not in {'taken_into_action|not_stated': [268, 268]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -100103,14 +100110,15 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03 to 1863-07-02; 2 lines (FOX-S015, OR27-1-R175); rang",
+     "as_of": "1863-07-02",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 2 lines (FOX-S015, OR27-1-R175); range 354 to 354 on 1863-07-0",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 354,
      "min": 354,
      "point": 354,
      "sources": [
+      "OR27-1",
       "FOX-1889"
      ],
      "tier": "documented"
@@ -103699,7 +103707,7 @@
       "ok": true
      },
      {
-      "detail": "[386, 386] not in {'taken_into_action|officers_and_men': [386, 386]}",
+      "detail": "[286, 286] not in {'taken_into_action|officers_and_men': [286, 286]}",
       "name": "the layer figure lies in a verified range",
       "ok": true
      },
@@ -103714,12 +103722,12 @@
     ],
     "layer": {
      "as_of": "1863-07-02",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R215); range 386 to 386 on 1863-07-02. Drawn: t",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R215); range 286 to 286 on 1863-07-02. Drawn: t",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
-     "max": 386,
-     "min": 386,
-     "point": 386,
+     "max": 286,
+     "min": 286,
+     "point": 286,
      "sources": [
       "OR27-1"
      ],
@@ -103728,8 +103736,8 @@
     "table": {
      "ranges": {
       "taken_into_action|officers_and_men": [
-       386,
-       386,
+       286,
+       286,
        "documented"
       ]
      },
@@ -110523,8 +110531,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S026); range 200 to ",
+     "as_of": "1863-07-02",
+     "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S026); range 200 to 200 on 1863",
      "basis_key": "estimate_in_report|officers_and_men",
      "kind": "approximate",
      "max": 200,
@@ -113719,8 +113727,8 @@
      }
     ],
     "layer": {
-     "as_of": "1863-07-01/1863-07-03",
-     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S020); range 103 to 103 on 1863-07-01/18",
+     "as_of": "1863-07-02",
+     "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (ME-S020); range 103 to 103 on 1863-07-02. Drawn: the t",
      "basis_key": "taken_into_action|officers_and_men",
      "kind": "documented",
      "max": 103,
@@ -118115,7 +118123,7 @@
       "ok": false
      },
      {
-      "detail": "380 not in {'taken_into_action|officers_and_men': [356, 356]}",
+      "detail": "380 not in {'taken_into_action|officers_and_men': [254, 254]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
@@ -118137,8 +118145,8 @@
     "table": {
      "ranges": {
       "taken_into_action|officers_and_men": [
-       356,
-       356,
+       254,
+       254,
        "documented"
       ]
      },
@@ -118147,7 +118155,7 @@
    },
    "id": "Q01/Q01.3/us-cav-1d-merritt-6us/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|officers_and_men); the layer figure lies in a verified range: 380 not in {'taken_into_action|officers_and_men': [356, 356]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (taken_into_action|officers_and_men); the layer figure lies in a verified range: 380 not in {'taken_into_action|officers_and_men': [254, 254]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -124049,7 +124057,7 @@
    "evidence": {
     "layer_leaves": 6,
     "layer_leaves_drawn": 6,
-    "layer_sum": 1881,
+    "layer_sum": 1781,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -124068,7 +124076,7 @@
    },
    "id": "Q01/Q01.4/us-12c-2d-candy/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 3 of the 6 units under it, so it has no roll-up to compare with (layer sum 1881)",
+   "reason": "input missing: the table has no verified range for 3 of the 6 units under it, so it has no roll-up to compare with (layer sum 1781)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -124163,7 +124171,7 @@
    "evidence": {
     "layer_leaves": 14,
     "layer_leaves_drawn": 14,
-    "layer_sum": 4087,
+    "layer_sum": 3987,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -124187,7 +124195,7 @@
    },
    "id": "Q01/Q01.4/us-12c-2d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 4 of the 14 units under it, so it has no roll-up to compare with (layer sum 4087)",
+   "reason": "input missing: the table has no verified range for 4 of the 14 units under it, so it has no roll-up to compare with (layer sum 3987)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -124241,7 +124249,7 @@
    "evidence": {
     "layer_leaves": 32,
     "layer_leaves_drawn": 32,
-    "layer_sum": 9671,
+    "layer_sum": 9571,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -124267,7 +124275,7 @@
    },
    "id": "Q01/Q01.4/us-12c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 11 of the 32 units under it, so it has no roll-up to compare with (layer sum 9671)",
+   "reason": "input missing: the table has no verified range for 11 of the 32 units under it, so it has no roll-up to compare with (layer sum 9571)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -124381,7 +124389,7 @@
    "evidence": {
     "layer_leaves": 6,
     "layer_leaves_drawn": 6,
-    "layer_sum": 1516,
+    "layer_sum": 1716,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -124400,7 +124408,7 @@
    },
    "id": "Q01/Q01.4/us-1c-2d-baxter/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 6 of the 6 units under it, so it has no roll-up to compare with (layer sum 1516)",
+   "reason": "input missing: the table has no verified range for 6 of the 6 units under it, so it has no roll-up to compare with (layer sum 1716)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -124444,7 +124452,7 @@
    "evidence": {
     "layer_leaves": 11,
     "layer_leaves_drawn": 11,
-    "layer_sum": 3092,
+    "layer_sum": 3292,
     "own_ranges_not_usable_for_want_of_a_date": {
      "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01', '1863-07-01/1863-07-02'] and the layer names no date for this unit"
     },
@@ -124469,7 +124477,7 @@
    },
    "id": "Q01/Q01.4/us-1c-2d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 11 of the 11 units under it, so it has no roll-up to compare with (layer sum 3092)",
+   "reason": "input missing: the table has no verified range for 11 of the 11 units under it, so it has no roll-up to compare with (layer sum 3292)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -124661,9 +124669,9 @@
    "evidence": {
     "layer_leaves": 38,
     "layer_leaves_drawn": 38,
-    "layer_sum": 11670,
+    "layer_sum": 11870,
     "own_ranges_not_usable_for_want_of_a_date": {
-     "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03', '1863-07-01T16:00/1863-07-01T23:59'] and the layer names no date for this unit",
+     "estimate_in_report|not_stated": "the range spans the dates ['1863-07-01', '1863-07-01/1863-07-02', '1863-07-01/1863-07-03'] and the layer names no date for this unit",
      "present_for_duty|officers_and_men": "the range spans the dates ['1863-06-30', '1863-07-04'] and the layer names no date for this unit"
     },
     "sums_not_usable_for_want_of_a_date": {},
@@ -124692,7 +124700,7 @@
    },
    "id": "Q01/Q01.4/us-1c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 4 of the 38 units under it, so it has no roll-up to compare with (layer sum 11670)",
+   "reason": "input missing: the table has no verified range for 4 of the 38 units under it, so it has no roll-up to compare with (layer sum 11870)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -125768,7 +125776,7 @@
    "evidence": {
     "layer_leaves": 5,
     "layer_leaves_drawn": 5,
-    "layer_sum": 1135,
+    "layer_sum": 1035,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -125789,7 +125797,7 @@
    },
    "id": "Q01/Q01.4/us-5c-2d-burbank/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 1 of the 5 units under it, so it has no roll-up to compare with (layer sum 1135)",
+   "reason": "input missing: the table has no verified range for 1 of the 5 units under it, so it has no roll-up to compare with (layer sum 1035)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -125869,7 +125877,7 @@
    "evidence": {
     "layer_leaves": 14,
     "layer_leaves_drawn": 14,
-    "layer_sum": 3777,
+    "layer_sum": 3677,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -125893,7 +125901,7 @@
    },
    "id": "Q01/Q01.4/us-5c-2d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 8 of the 14 units under it, so it has no roll-up to compare with (layer sum 3777)",
+   "reason": "input missing: the table has no verified range for 8 of the 14 units under it, so it has no roll-up to compare with (layer sum 3677)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -126048,7 +126056,7 @@
    "evidence": {
     "layer_leaves": 40,
     "layer_leaves_drawn": 39,
-    "layer_sum": 11744,
+    "layer_sum": 11644,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -126074,7 +126082,7 @@
    },
    "id": "Q01/Q01.4/us-5c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 19 of the 40 units under it, so it has no roll-up to compare with (layer sum 11744)",
+   "reason": "input missing: the table has no verified range for 19 of the 40 units under it, so it has no roll-up to compare with (layer sum 11644)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -142561,8 +142569,8 @@
      "default": 45120,
      "earliest": 45120,
      "entry": {
-      "lat": 39.78533508526687,
-      "lng": -77.17892438249741,
+      "lat": 39.78545985818843,
+      "lng": -77.1791674103521,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -142608,8 +142616,8 @@
      "default": 45120,
      "earliest": 45120,
      "entry": {
-      "lat": 39.785759313200174,
-      "lng": -77.17975067720333,
+      "lat": 39.78588408612173,
+      "lng": -77.17999370505801,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -142655,8 +142663,8 @@
      "default": 45120,
      "earliest": 45120,
      "entry": {
-      "lat": 39.786174397623434,
-      "lng": -77.18058460075744,
+      "lat": 39.78629327586802,
+      "lng": -77.18083254681045,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -143089,8 +143097,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79156629351541,
-      "lng": -77.19106258703081,
+      "lat": 39.791688780915024,
+      "lng": -77.19130756183004,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143136,8 +143144,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79197843285013,
-      "lng": -77.19187821364712,
+      "lat": 39.7921034064194,
+      "lng": -77.19212106803772,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143183,8 +143191,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79281848217851,
-      "lng": -77.19352987504992,
+      "lat": 39.79296079231416,
+      "lng": -77.19375549546601,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143277,8 +143285,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79238966448423,
-      "lng": -77.19270838937611,
+      "lat": 39.79251386665705,
+      "lng": -77.19295189399837,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143324,8 +143332,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79334135011626,
-      "lng": -77.19436944079212,
+      "lat": 39.79341675564968,
+      "lng": -77.19447783624642,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143406,8 +143414,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79053005020069,
-      "lng": -77.18906010040138,
+      "lat": 39.790654812541156,
+      "lng": -77.18930311964395,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143453,8 +143461,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79013849122657,
-      "lng": -77.18831101598144,
+      "lat": 39.79026194278562,
+      "lng": -77.18855517573155,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143500,8 +143508,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78971718910231,
-      "lng": -77.18748221466092,
+      "lat": 39.78984191956636,
+      "lng": -77.18772527915498,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143547,8 +143555,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79117856616549,
-      "lng": -77.19031003187763,
+      "lat": 39.79130428973177,
+      "lng": -77.19055223463032,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143594,8 +143602,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79085168489316,
-      "lng": -77.18968030472065,
+      "lat": 39.79097740845944,
+      "lng": -77.18992250747334,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143676,8 +143684,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78867457090039,
-      "lng": -77.1854720519026,
+      "lat": 39.788801155199,
+      "lng": -77.18571349973143,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143723,8 +143731,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.788379104110355,
-      "lng": -77.18489247222641,
+      "lat": 39.788499884568296,
+      "lng": -77.18513885389878,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143770,8 +143778,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78912401015002,
-      "lng": -77.18631843485213,
+      "lat": 39.78925601815403,
+      "lng": -77.18655494919263,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143887,8 +143895,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.787941252632244,
-      "lng": -77.18399412177996,
+      "lat": 39.78806154149986,
+      "lng": -77.18424092135317,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143934,8 +143942,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78709195639897,
-      "lng": -77.18234236882978,
+      "lat": 39.78721592780254,
+      "lng": -77.18258608533908,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -143981,8 +143989,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.786670453626805,
-      "lng": -77.18151373269816,
+      "lat": 39.786794425030386,
+      "lng": -77.18175744920745,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -144028,8 +144036,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.787513483266984,
-      "lng": -77.18317098435234,
+      "lat": 39.78763762371152,
+      "lng": -77.18341455435835,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -144888,8 +144896,8 @@
      "default": 43860,
      "earliest": 43860,
      "entry": {
-      "lat": 39.769677016658655,
-      "lng": -77.26907237424925,
+      "lat": 39.76948879155412,
+      "lng": -77.26923259892502,
       "sigma_m": 2000
      },
      "latest": 43860,
@@ -144933,8 +144941,8 @@
      "default": 43860,
      "earliest": 43860,
      "entry": {
-      "lat": 39.76923280541194,
-      "lng": -77.26945050448406,
+      "lat": 39.768856355202864,
+      "lng": -77.26977095383558,
       "sigma_m": 2000
      },
      "latest": 43860,
@@ -145347,8 +145355,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.767957082263045,
-      "lng": -77.27054821050434,
+      "lat": 39.76757892692772,
+      "lng": -77.27086526650602,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145391,8 +145399,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.767314218193,
-      "lng": -77.27108720570718,
+      "lat": 39.766936062857674,
+      "lng": -77.27140426170885,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145435,8 +145443,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.766671354122956,
-      "lng": -77.27162620091,
+      "lat": 39.76629319878763,
+      "lng": -77.27194325691168,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145479,8 +145487,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.76859397512816,
-      "lng": -77.26999748203097,
+      "lat": 39.76822042854863,
+      "lng": -77.2703235941242,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145555,8 +145563,8 @@
      "default": 45720,
      "earliest": 45720,
      "entry": {
-      "lat": 39.763801789470364,
-      "lng": -77.27404460648597,
+      "lat": 39.763427513494975,
+      "lng": -77.27436930948448,
       "sigma_m": 2000
      },
      "latest": 45720,
@@ -145599,8 +145607,8 @@
      "default": 45720,
      "earliest": 45720,
      "entry": {
-      "lat": 39.7631655203122,
-      "lng": -77.27459660158345,
+      "lat": 39.7627912443368,
+      "lng": -77.27492130458198,
       "sigma_m": 2000
      },
      "latest": 45720,
@@ -145643,8 +145651,8 @@
      "default": 45720,
      "earliest": 45720,
      "entry": {
-      "lat": 39.76252925115403,
-      "lng": -77.27514859668094,
+      "lat": 39.76215168156237,
+      "lng": -77.27546680632531,
       "sigma_m": 2000
      },
      "latest": 45720,
@@ -145719,8 +145727,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.76587722791878,
-      "lng": -77.27229201851351,
+      "lat": 39.76549951999249,
+      "lng": -77.27260996957155,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145763,8 +145771,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.76508412903396,
-      "lng": -77.2729598913029,
+      "lat": 39.764706500889844,
+      "lng": -77.27327800196778,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145807,8 +145815,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.76444216118897,
-      "lng": -77.2735006794332,
+      "lat": 39.76406453304485,
+      "lng": -77.27381879009808,
       "sigma_m": 2000
      },
      "latest": 43820,
@@ -145915,8 +145923,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.76092634898062,
-      "lng": -77.27649384857226,
+      "lat": 39.760548159912176,
+      "lng": -77.27681083692009,
       "sigma_m": 2000
      },
      "latest": 43845,
@@ -145960,8 +145968,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.76028342756426,
-      "lng": -77.27703272876356,
+      "lat": 39.75991376685254,
+      "lng": -77.27736437608968,
       "sigma_m": 2000
      },
      "latest": 43845,
@@ -146005,8 +146013,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.75983127796353,
-      "lng": -77.27743552275645,
+      "lat": 39.75945632846799,
+      "lng": -77.27775891669636,
       "sigma_m": 2000
      },
      "latest": 43845,
@@ -146050,8 +146058,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.761886949214464,
-      "lng": -77.27568869816879,
+      "lat": 39.76150876014602,
+      "lng": -77.27600568651661,
       "sigma_m": 2000
      },
      "latest": 43845,
@@ -146095,8 +146103,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.75937383957898,
-      "lng": -77.27783006336313,
+      "lat": 39.75919,
+      "lng": -77.27799,
       "sigma_m": 2000
      },
      "latest": 43845,
@@ -146140,8 +146148,8 @@
      "default": 43800,
      "earliest": 43800,
      "entry": {
-      "lat": 39.761406649097545,
-      "lng": -77.27609127337053,
+      "lat": 39.761028460029095,
+      "lng": -77.27640826171834,
       "sigma_m": 2000
      },
      "latest": 43845,
@@ -151515,8 +151523,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81918714454383,
-      "lng": -77.17577219539098,
+      "lat": 39.819230384698486,
+      "lng": -77.1760587135707,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151560,8 +151568,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81899693182172,
-      "lng": -77.17457702155457,
+      "lat": 39.81904136680425,
+      "lng": -77.17486322830885,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151605,8 +151613,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.819335468956865,
-      "lng": -77.17675792805915,
+      "lat": 39.81937853627588,
+      "lng": -77.17704449137409,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151683,8 +151691,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81947869266662,
-      "lng": -77.17772707955523,
+      "lat": 39.81952254859797,
+      "lng": -77.17801333046621,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151728,8 +151736,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81993248391634,
-      "lng": -77.180472752982,
+      "lat": 39.819976687714664,
+      "lng": -77.18075902519972,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151773,8 +151781,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.819633183569465,
-      "lng": -77.17869315973323,
+      "lat": 39.81968129160518,
+      "lng": -77.17897837165927,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151818,8 +151826,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81979456806557,
-      "lng": -77.17957958366273,
+      "lat": 39.81983877186389,
+      "lng": -77.17986585588044,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151896,8 +151904,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81883015429862,
-      "lng": -77.17347102324347,
+      "lat": 39.81887336091082,
+      "lng": -77.17375755130334,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -151986,8 +151994,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.818640949472275,
-      "lng": -77.17252789283634,
+      "lat": 39.81870736201734,
+      "lng": -77.17280681008673,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152031,8 +152039,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.818412878052,
-      "lng": -77.17160487009829,
+      "lat": 39.81848239820849,
+      "lng": -77.17188252646586,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152187,8 +152195,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82128323526402,
-      "lng": -77.18627136611515,
+      "lat": 39.82132126459246,
+      "lng": -77.18640876239857,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152232,8 +152240,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82101881010162,
-      "lng": -77.18529022895855,
+      "lat": 39.82109136059669,
+      "lng": -77.18556661179692,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152658,8 +152666,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.820799707606504,
-      "lng": -77.18445555278669,
+      "lat": 39.82087225810157,
+      "lng": -77.18473193562505,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152703,8 +152711,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82057366851042,
-      "lng": -77.18359309794887,
+      "lat": 39.82064607151996,
+      "lng": -77.18386954580349,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152748,8 +152756,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82012151332885,
-      "lng": -77.18170985997503,
+      "lat": 39.820173116385135,
+      "lng": -77.18199402373311,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -152793,8 +152801,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.820355561017905,
-      "lng": -77.18275798390196,
+      "lat": 39.820427707283194,
+      "lng": -77.18303454458558,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -153408,8 +153416,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81797217005219,
-      "lng": -77.16973410960928,
+      "lat": 39.818037947365596,
+      "lng": -77.17001332759271,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -153453,8 +153461,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.817753604242355,
-      "lng": -77.16886844523782,
+      "lat": 39.81782417523803,
+      "lng": -77.16914568843511,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -153498,8 +153506,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81817739527001,
-      "lng": -77.1706052697176,
+      "lat": 39.818243172583415,
+      "lng": -77.17088448770103,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -153543,8 +153551,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.817526212245575,
-      "lng": -77.16800683933477,
+      "lat": 39.81760117938422,
+      "lng": -77.16828192269082,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -153588,8 +153596,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.817307774597126,
-      "lng": -77.16714109838851,
+      "lat": 39.81737748872416,
+      "lng": -77.16741870540919,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -153699,8 +153707,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78274055644282,
-      "lng": -77.17388982810796,
+      "lat": 39.78286578613808,
+      "lng": -77.17413246064253,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -153744,8 +153752,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78314897015966,
-      "lng": -77.17468066700631,
+      "lat": 39.78327427668253,
+      "lng": -77.17492323284416,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -153789,8 +153797,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78228221575816,
-      "lng": -77.17300179303143,
+      "lat": 39.782407445453416,
+      "lng": -77.173244425566,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -153834,8 +153842,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78179632454054,
-      "lng": -77.1720603787973,
+      "lat": 39.7819215542358,
+      "lng": -77.17230301133186,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -153912,8 +153920,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.780423633009505,
-      "lng": -77.16940832718409,
+      "lat": 39.780550499635545,
+      "lng": -77.16964952311532,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -153957,8 +153965,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78085710182607,
-      "lng": -77.17024063478802,
+      "lat": 39.78098233152134,
+      "lng": -77.1704832673226,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154002,8 +154010,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.77998649220624,
-      "lng": -77.16857926217676,
+      "lat": 39.78011316742485,
+      "lng": -77.16882062982303,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154047,8 +154055,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78131293791682,
-      "lng": -77.17112381721385,
+      "lat": 39.78143816761209,
+      "lng": -77.17136644974843,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154125,8 +154133,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.783557469424224,
-      "lng": -77.17547143163772,
+      "lat": 39.78368277594709,
+      "lng": -77.17571399747557,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154170,8 +154178,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78484847087279,
-      "lng": -77.17797657386416,
+      "lat": 39.78497324379435,
+      "lng": -77.17821960171884,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154215,8 +154223,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78441721180512,
-      "lng": -77.17714233039446,
+      "lat": 39.78454308793851,
+      "lng": -77.17738439988175,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154260,8 +154268,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78398841470603,
-      "lng": -77.1763059525213,
+      "lat": 39.78411298282633,
+      "lng": -77.17654915694665,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154394,8 +154402,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.77954948236823,
-      "lng": -77.1677500706167,
+      "lat": 39.77967740467282,
+      "lng": -77.16799032511983,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154439,8 +154447,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.77910686418697,
-      "lng": -77.16692588503781,
+      "lat": 39.779235532262916,
+      "lng": -77.16716547386889,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -154484,8 +154492,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.778686307052574,
-      "lng": -77.16608261410515,
+      "lat": 39.77880879445219,
+      "lng": -77.16632758890438,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -158513,8 +158521,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.81701,
-      "lng": -77.16597,
+      "lat": 39.81705239706643,
+      "lng": -77.16611415002588,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -159713,7 +159721,7 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "files_scanned": 190,
+    "files_scanned": 194,
     "hits": [],
     "patterns": [
      "MAX_FIGURES",
@@ -159731,7 +159739,7 @@
    },
    "id": "Q01/Q01.6/cap-scan/default",
    "pass": true,
-   "reason": "no cap constant on the figure count in 190 source files",
+   "reason": "no cap constant on the figure count in 194 source files",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160045,11 +160053,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 18,
+    "crew_groups": 0,
     "expected": 320,
     "rendered_when_present": 320,
     "violations": [],
-    "world_count": 158
+    "world_count": 320
    },
    "id": "Q01/Q01.6/cs-1c-hood-henry/default/default",
    "pass": true,
@@ -161080,11 +161088,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 18,
+    "crew_groups": 0,
     "expected": 320,
     "rendered_when_present": 320,
     "violations": [],
-    "world_count": 158
+    "world_count": 320
    },
    "id": "Q01/Q01.6/cs-1c-pickett-dearing/default/default",
    "pass": true,
@@ -166278,127 +166286,589 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [],
+    "failing": [
+     {
+      "unit": "us-1c-art-1nyl",
+      "violations": [
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-2c-art-1rib",
+      "violations": [
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-pac",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-paf",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     }
+    ],
     "grid_times": 457,
+    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-1/sample-1",
-   "pass": true,
-   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-1",
+   "pass": false,
+   "reason": "one-to-one in scenario sample-1: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "sample-1",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "all-units"
+    "us-1c-art-1nyl",
+    "us-2c-art-1rib",
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [],
+    "failing": [
+     {
+      "unit": "us-1c-art-1nyl",
+      "violations": [
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-2c-art-1rib",
+      "violations": [
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-pac",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-paf",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     }
+    ],
     "grid_times": 457,
+    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-2/sample-2",
-   "pass": true,
-   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-2",
+   "pass": false,
+   "reason": "one-to-one in scenario sample-2: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "sample-2",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "all-units"
+    "us-1c-art-1nyl",
+    "us-2c-art-1rib",
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [],
+    "failing": [
+     {
+      "unit": "us-1c-art-1nyl",
+      "violations": [
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-2c-art-1rib",
+      "violations": [
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-pac",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-paf",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     }
+    ],
     "grid_times": 457,
+    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-3/sample-3",
-   "pass": true,
-   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-3",
+   "pass": false,
+   "reason": "one-to-one in scenario sample-3: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "sample-3",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "all-units"
+    "us-1c-art-1nyl",
+    "us-2c-art-1rib",
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [],
+    "failing": [
+     {
+      "unit": "us-1c-art-1nyl",
+      "violations": [
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-2c-art-1rib",
+      "violations": [
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-pac",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-paf",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     }
+    ],
     "grid_times": 457,
+    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-4/sample-4",
-   "pass": true,
-   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-4",
+   "pass": false,
+   "reason": "one-to-one in scenario sample-4: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "sample-4",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "all-units"
+    "us-1c-art-1nyl",
+    "us-2c-art-1rib",
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [],
+    "failing": [
+     {
+      "unit": "us-1c-art-1nyl",
+      "violations": [
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-2c-art-1rib",
+      "violations": [
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-pac",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-paf",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     }
+    ],
     "grid_times": 457,
+    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-5/sample-5",
-   "pass": true,
-   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-5",
+   "pass": false,
+   "reason": "one-to-one in scenario sample-5: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "sample-5",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "all-units"
+    "us-1c-art-1nyl",
+    "us-2c-art-1rib",
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
    ]
   },
   {
    "check": "Q01.6",
    "evidence": {
-    "failing": [],
+    "failing": [
+     {
+      "unit": "us-1c-art-1nyl",
+      "violations": [
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 308,
+        "rendered": 290,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-2c-art-1rib",
+      "violations": [
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 224,
+        "rendered": 206,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-pac",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     },
+     {
+      "unit": "us-art-reserve-mcgilvery-paf",
+      "violations": [
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46080,
+        "why": "rendered count differs from the present strength"
+       },
+       {
+        "expected": 107,
+        "rendered": 98,
+        "t_min": 46140,
+        "why": "rendered count differs from the present strength"
+       }
+      ],
+      "why": "at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]"
+     }
+    ],
     "grid_times": 457,
+    "layer_only_result": "FAIL",
     "units_checked": 726
    },
    "id": "Q01/Q01.6/units-scan/sample-6/sample-6",
-   "pass": true,
-   "reason": "every one of the 726 units: rendered instances equal the present strength at every time evaluated in scenario sample-6",
+   "pass": false,
+   "reason": "one-to-one in scenario sample-6: 4 of 726 units differ (us-1c-art-1nyl, us-2c-art-1rib, us-art-reserve-mcgilvery-pac)",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "sample-6",
    "sub_requirements": [
     "R04.0000",
     "R10.0000"
    ],
    "subjects": [
-    "all-units"
+    "us-1c-art-1nyl",
+    "us-2c-art-1rib",
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
    ]
   },
   {
@@ -167232,11 +167702,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 296,
     "rendered_when_present": 296,
     "violations": [],
-    "world_count": 296
+    "world_count": 242
    },
    "id": "Q01/Q01.6/us-11c-art-1nyi/default/default",
    "pass": true,
@@ -167900,14 +168370,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 365,
-    "rendered_when_present": 365,
+    "expected": 265,
+    "rendered_when_present": 265,
     "violations": [],
-    "world_count": 365
+    "world_count": 265
    },
    "id": "Q01/Q01.6/us-12c-2d-candy-7oh/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (365) at every time evaluated",
+   "reason": "rendered instances equal the present strength (265) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -168728,14 +169198,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 100,
-    "rendered_when_present": 100,
+    "expected": 300,
+    "rendered_when_present": 300,
     "violations": [],
-    "world_count": 100
+    "world_count": 300
    },
    "id": "Q01/Q01.6/us-1c-2d-baxter-88pa/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (100) at every time evaluated",
+   "reason": "rendered instances equal the present strength (300) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -169325,17 +169795,72 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "conditions": [
+     {
+      "detail": "rendered 308, strength 308",
+      "name": "rendered instances equal the present strength",
+      "ok": true
+     },
+     {
+      "detail": "world count 254",
+      "name": "an undrawn unit has no instance",
+      "ok": true
+     },
+     {
+      "detail": "[{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]",
+      "n": 311,
+      "name": "at every grid time evaluated the rendered count equals the present strength",
+      "ok": false
+     },
+     {
+      "detail": "stage window [[43800, None]], events [[43800, None]]",
+      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
+      "ok": true
+     }
+    ],
+    "crew_groups": 6,
     "expected": 308,
+    "layer_only_result": "FAIL",
     "rendered_when_present": 308,
-    "violations": [],
-    "world_count": 308
+    "violations": [
+     {
+      "expected": 308,
+      "rendered": 290,
+      "t_min": 46080,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 308,
+      "rendered": 290,
+      "t_min": 46140,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 308,
+      "rendered": 290,
+      "t_min": 46200,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 308,
+      "rendered": 290,
+      "t_min": 46260,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 308,
+      "rendered": 290,
+      "t_min": 46319.983333,
+      "why": "rendered count differs from the present strength"
+     }
+    ],
+    "world_count": 254
    },
    "id": "Q01/Q01.6/us-1c-art-1nyl/default/default",
-   "pass": true,
-   "reason": "rendered instances equal the present strength (308) at every time evaluated",
+   "pass": false,
+   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 308, \"rendered\": 290, \"why\": \"rendered count differs from the present strength\"}]",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -169394,11 +169919,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 4,
     "expected": 308,
     "rendered_when_present": 308,
     "violations": [],
-    "world_count": 308
+    "world_count": 272
    },
    "id": "Q01/Q01.6/us-1c-art-4usb/default/default",
    "pass": true,
@@ -170866,17 +171391,72 @@
   {
    "check": "Q01.6",
    "evidence": {
+    "conditions": [
+     {
+      "detail": "rendered 224, strength 224",
+      "name": "rendered instances equal the present strength",
+      "ok": true
+     },
+     {
+      "detail": "world count 170",
+      "name": "an undrawn unit has no instance",
+      "ok": true
+     },
+     {
+      "detail": "[{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]",
+      "n": 311,
+      "name": "at every grid time evaluated the rendered count equals the present strength",
+      "ok": false
+     },
+     {
+      "detail": "stage window [[44550, None]], events [[45000, None]]",
+      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
+      "ok": true
+     }
+    ],
     "crew_groups": 6,
     "expected": 224,
+    "layer_only_result": "FAIL",
     "rendered_when_present": 224,
-    "violations": [],
+    "violations": [
+     {
+      "expected": 224,
+      "rendered": 206,
+      "t_min": 46080,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 224,
+      "rendered": 206,
+      "t_min": 46140,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 224,
+      "rendered": 206,
+      "t_min": 46200,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 224,
+      "rendered": 206,
+      "t_min": 46260,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 224,
+      "rendered": 206,
+      "t_min": 46319.983333,
+      "why": "rendered count differs from the present strength"
+     }
+    ],
     "world_count": 170
    },
    "id": "Q01/Q01.6/us-2c-art-1rib/default/default",
-   "pass": true,
-   "reason": "rendered instances equal the present strength (224) at every time evaluated",
+   "pass": false,
+   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 224, \"rendered\": 206, \"why\": \"rendered count differs from the present strength\"}]",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -172131,11 +172711,11 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "crew_groups": 6,
     "expected": 255,
     "rendered_when_present": 255,
     "violations": [],
-    "world_count": 255
+    "world_count": 201
    },
    "id": "Q01/Q01.6/us-3c-art-4usk/default/default",
    "pass": true,
@@ -172638,14 +173218,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 386,
-    "rendered_when_present": 386,
+    "expected": 286,
+    "rendered_when_present": 286,
     "violations": [],
-    "world_count": 386
+    "world_count": 286
    },
    "id": "Q01/Q01.6/us-5c-2d-burbank-11us/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (386) at every time evaluated",
+   "reason": "rendered instances equal the present strength (286) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -175190,17 +175770,72 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "conditions": [
+     {
+      "detail": "rendered 107, strength 107",
+      "name": "rendered instances equal the present strength",
+      "ok": true
+     },
+     {
+      "detail": "world count 53",
+      "name": "an undrawn unit has no instance",
+      "ok": true
+     },
+     {
+      "detail": "[{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
+      "n": 311,
+      "name": "at every grid time evaluated the rendered count equals the present strength",
+      "ok": false
+     },
+     {
+      "detail": "stage window [[44640, None]], events [[44640, None]]",
+      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
+      "ok": true
+     }
+    ],
+    "crew_groups": 6,
     "expected": 107,
+    "layer_only_result": "FAIL",
     "rendered_when_present": 107,
-    "violations": [],
-    "world_count": 107
+    "violations": [
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46080,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46140,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46200,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46260,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46319.983333,
+      "why": "rendered count differs from the present strength"
+     }
+    ],
+    "world_count": 53
    },
    "id": "Q01/Q01.6/us-art-reserve-mcgilvery-pac/default/default",
-   "pass": true,
-   "reason": "rendered instances equal the present strength (107) at every time evaluated",
+   "pass": false,
+   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -175213,17 +175848,72 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
+    "conditions": [
+     {
+      "detail": "rendered 107, strength 107",
+      "name": "rendered instances equal the present strength",
+      "ok": true
+     },
+     {
+      "detail": "world count 53",
+      "name": "an undrawn unit has no instance",
+      "ok": true
+     },
+     {
+      "detail": "[{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
+      "n": 311,
+      "name": "at every grid time evaluated the rendered count equals the present strength",
+      "ok": false
+     },
+     {
+      "detail": "stage window [[44640, None]], events [[44640, None]]",
+      "name": "the stage window contains the interval the layer events print (the unit is never hidden while the layer has it on the field)",
+      "ok": true
+     }
+    ],
+    "crew_groups": 6,
     "expected": 107,
+    "layer_only_result": "FAIL",
     "rendered_when_present": 107,
-    "violations": [],
-    "world_count": 107
+    "violations": [
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46080,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46140,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46200,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46260,
+      "why": "rendered count differs from the present strength"
+     },
+     {
+      "expected": 107,
+      "rendered": 98,
+      "t_min": 46319.983333,
+      "why": "rendered count differs from the present strength"
+     }
+    ],
+    "world_count": 53
    },
    "id": "Q01/Q01.6/us-art-reserve-mcgilvery-paf/default/default",
-   "pass": true,
-   "reason": "rendered instances equal the present strength (107) at every time evaluated",
+   "pass": false,
+   "reason": "one-to-one: at every grid time evaluated the rendered count equals the present strength: [{\"t_min\": 46080, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}, {\"t_min\": 46140, \"expected\": 107, \"rendered\": 98, \"why\": \"rendered count differs from the present strength\"}]",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -176575,7 +177265,7 @@
      "layer_units": 726,
      "sum_strength_drawn": 128400,
      "total_soldiers": 128400,
-     "world_units": 1081
+     "world_units": 1079
     },
     "world_static": true
    },
@@ -176707,13 +177397,13 @@
       1,
       "F. H. Little",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "William Luffman",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -176748,42 +177438,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['bass', 'brown']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Jack Brown",
-     "Capt. M. G. Bass"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Jack Brown",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "M. G. Bass",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-1c-hood-anderson-59ga/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['bass', 'brown']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -177106,7 +177790,7 @@
       2,
       "J. D. Waddell",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -177265,42 +177949,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['hill', 'oates']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. William C. Oates",
-     "Capt. B. A. Hill"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "William C. Oates",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "B. A. Hill",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-1c-hood-law-15al/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['hill', 'oates']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -177442,7 +178120,7 @@
       2,
       "T. J. Eubanks",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -177723,13 +178401,13 @@
       1,
       "R. M. Powell",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "K. Bryan",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -178501,7 +179179,7 @@
       2,
       "Goode Bryan",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -178829,7 +179507,7 @@
       2,
       "William White",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -179568,7 +180246,7 @@
       2,
       "A. D. Callcote",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -181167,7 +181845,7 @@
       2,
       "John S. Hoffman",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -181261,7 +181939,7 @@
       2,
       "C. I. Raine",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -181333,42 +182011,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['higginbotham', 'robinson']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. J. C. Higginbotham",
-     "Lieut. Col. J. A. Robinson"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "J. C. Higginbotham",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "J. A. Robinson",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-2c-johnson-jones-25va/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['higginbotham', 'robinson']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -181598,7 +182270,7 @@
       2,
       "R. H. Dungan",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -182937,7 +183609,7 @@
       2,
       "E. C. Brabble",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -183303,7 +183975,7 @@
       2,
       "William H. Johnston",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -183462,35 +184134,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['goodgame']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. John C. Goodgame"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "John C. Goodgame",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-2c-rodes-oneal-26al/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['goodgame']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -183505,35 +184172,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['battle']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. C. A. Battle"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "C. A. Battle",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-2c-rodes-oneal-3al/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['battle']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -183700,7 +184362,7 @@
       1,
       "R. Tyler Bennett",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -183756,7 +184418,7 @@
       2,
       "James T. Scales",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -183800,7 +184462,7 @@
       1,
       "Francis M. Parker",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -184328,7 +184990,7 @@
       3,
       "Fleming",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -184838,35 +185500,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['herbert']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Hilary A. Herbert"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Hilary A. Herbert",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-3c-anderson-wilcox-8al/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['herbert']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -185053,7 +185710,7 @@
       1,
       "George W. Ross",
       "Major",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -185233,7 +185890,7 @@
       2,
       "William Gibson",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -185251,13 +185908,13 @@
       5,
       "B. C. McCurry",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       6,
       "C. H. Andrews",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -185490,35 +186147,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['shepard']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. S. G. Shepard"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "S. G. Shepard",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-3c-heth-archer-7tn/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['shepard']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -185660,7 +186312,7 @@
       2,
       "R. B. Davis",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -186119,42 +186771,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['albright', 'burgwyn']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Henry K. Burgwyn, jr.",
-     "Capt. H. C. Albright"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Henry K. Burgwyn, jr.",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "H. C. Albright",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-3c-heth-pettigrew-26nc/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['albright', 'burgwyn']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -186207,28 +186853,22 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['marshall', 'parks']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. J. K. Marshall",
-     "Lieut. Col. Marcus A. Parks"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "J. K. Marshall",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -186239,10 +186879,10 @@
     ]
    },
    "id": "Q01/Q01.7/cs-3c-heth-pettigrew-52nc/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['marshall', 'parks']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -186294,13 +186934,13 @@
       2,
       "James K. Marshall",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "James K. Marshall",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -186312,7 +186952,7 @@
       4,
       "W. J. Martin",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -186649,7 +187289,7 @@
       4,
       "C. M. Avery",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -186758,35 +187398,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['brown']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Joseph N. Brown"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Joseph N. Brown",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-3c-pender-mcgowan-14sc/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['brown']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -187231,7 +187866,7 @@
       1,
       "A. M. Scales",
       "Brigadier General",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -187243,7 +187878,7 @@
       3,
       "W. Lee J. Lowrance",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -187938,7 +188573,7 @@
       3,
       "Joseph Baker",
       "Lieutenant",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -188562,7 +189197,7 @@
       1,
       "M. C. Butler",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -188591,35 +189226,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['young']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Colonel P. M. B. Young"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "P. M. B. Young",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/cs-cav-hampton-cobbslegion/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['young']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -188855,7 +189485,7 @@
       2,
       "Thomas Bouldin",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -189048,7 +189678,7 @@
       1,
       "A. G. Jenkins",
       "Brigadier General",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -189380,7 +190010,7 @@
       1,
       "Jeremiah Williams",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -189392,7 +190022,7 @@
       3,
       "William Maloney",
       "Lieutenant",
-      "documented"
+      "inferred"
      ],
      [
       4,
@@ -189741,7 +190371,7 @@
       2,
       "Gotthilf Bourry",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -189791,7 +190421,7 @@
       2,
       "Adelbert Ames",
       "Brigadier General",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -190309,7 +190939,7 @@
       2,
       "Edward F. Lloyd",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -190332,42 +190962,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['boebel', 'fuchs']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Hans Boebel",
-     "Capt. John W. Fuchs"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Hans Boebel",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "John W. Fuchs",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-11c-3d-krzyzanowski-26wi/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['boebel', 'fuchs']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -192139,7 +192763,7 @@
       2,
       "Edward Hayes",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -192355,7 +192979,7 @@
       1,
       "James C. Lane",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -193114,42 +193738,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['harney', 'miller']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Francis C. Miller",
-     "Maj. George Harney"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Francis C. Miller",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "George Harney",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-1c-1d-cutler-147ny/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['harney', 'miller']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -193479,42 +194097,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['edwards', 'morrow']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Henry A. Morrow",
-     "Capt. Albert M. Edwards"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Henry A. Morrow",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Albert M. Edwards",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-1c-1d-meredith-24mi/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['edwards', 'morrow']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -193551,7 +194163,7 @@
       1,
       "Lucius Fairchild",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -194063,7 +194675,7 @@
       2,
       "Charles Northrup",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -194243,7 +194855,7 @@
       1,
       "Samuel H. Leonard",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -194272,22 +194884,16 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['leavitt', 'tilden']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Charles W. Tilden",
-     "Maj. Archibald D. Leavitt"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
@@ -194299,15 +194905,15 @@
       2,
       "Archibald D. Leavitt",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-1c-2d-paul-16me/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['leavitt', 'tilden']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -194416,13 +195022,13 @@
       4,
       "Richard Coulter",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       5,
       "Peter Lyle",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       5,
@@ -194434,7 +195040,7 @@
       6,
       "Richard Coulter",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -194735,7 +195341,7 @@
       2,
       "Thomas A. Rowley",
       "Brigadier General",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -194941,7 +195547,7 @@
       2,
       "Francis V. Randall",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -195093,7 +195699,7 @@
       1,
       "Langhorne Wister",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -195105,7 +195711,7 @@
       3,
       "Cornelius C. Widdis",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -195212,7 +195818,7 @@
       2,
       "Abner Doubleday",
       "Major General",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -195255,22 +195861,16 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['breck', 'reynolds']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Capt. Gilbert H. Reynolds",
-     "Lieut. George Breck"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
@@ -195282,15 +195882,15 @@
       2,
       "George Breck",
       "First Lieutenant",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-1c-art-1nyl/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['breck', 'reynolds']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -195455,7 +196055,7 @@
       1,
       "Greenleaf T. Stevens",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -195549,7 +196149,7 @@
       1,
       "John F. Reynolds",
       "Major General",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -195606,7 +196206,7 @@
       1,
       "Hiram L. Brown",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -195718,7 +196318,7 @@
       2,
       "Charles H. Christman",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -195811,7 +196411,7 @@
       2,
       "Leman W. Bradley",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -195955,7 +196555,7 @@
       1,
       "Charles E. Hapgood",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -196104,7 +196704,7 @@
       2,
       "H. Boyd McKeen",
       "Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -196229,7 +196829,7 @@
       1,
       "Richard C. Bentley",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -196566,13 +197166,13 @@
       1,
       "Orlando H. Morris",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "John S. Hammell",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -196817,7 +197417,7 @@
       1,
       "Paul J. Revere",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -196916,7 +197516,7 @@
       1,
       "Max A. Thoman",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -196945,42 +197545,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['curtis', 'steele']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Amos E. Steele, jr.",
-     "Maj. Sylvanus W. Curtis"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Amos E. Steele, jr.",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Sylvanus W. Curtis",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-2c-2d-hall-7mi/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['curtis', 'steele']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -197059,7 +197653,7 @@
       1,
       "George H. Ward",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -197088,42 +197682,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['cunningham', 'heath']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Francis E. Heath",
-     "Lieut. Col. Henry W. Cunningham"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Francis E. Heath",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Henry W. Cunningham",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-2c-2d-harrow-19me/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['cunningham', 'heath']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -197160,13 +197748,13 @@
       1,
       "William Colvill, jr.",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Nathan S. Messick",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -197216,7 +197804,7 @@
       1,
       "James Huston",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -197344,42 +197932,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['davis', 'okane']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Dennis O'Kane",
-     "Capt. William Davis"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Dennis O'Kane",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "William Davis",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-2c-2d-webb-69pa/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['davis', 'okane']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -197557,7 +198139,7 @@
       2,
       "William Harrow",
       "Brigadier General",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -197666,35 +198248,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['lockwood']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Jonathan H. Lockwood"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Jonathan H. Lockwood",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-2c-3d-carroll-7wv/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['lockwood']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -197919,35 +198496,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['ellis']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Maj. Theodore G. Ellis"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Theodore G. Ellis",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-2c-3d-smyth-14ct/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['ellis']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -197985,19 +198557,19 @@
       1,
       "Edward P. Harris",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Thomas B. Hizar",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       3,
       "William Smith",
       "Lieutenant",
-      "documented"
+      "inferred"
      ],
      [
       4,
@@ -198105,13 +198677,13 @@
       1,
       "Clinton D. MacDougall",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Isaac M. Lusk",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -198204,7 +198776,7 @@
       1,
       "Eliakim Sherrill",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -198304,13 +198876,13 @@
       2,
       "Eliakim Sherrill",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
       "James M. Bull",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -198346,14 +198918,14 @@
      }
     ],
     "layer_commanders": [
-     "Brig. Gen. Alexander Hays"
+     "A. Hays"
     ],
     "table_commanders": [
      [
       1,
       "Alexander Hays",
       "Brigadier General",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -198398,13 +198970,13 @@
       1,
       "Albert S. Sheldon",
       "First Lieutenant",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "James McKay Rorty",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -198547,7 +199119,7 @@
       1,
       "George A. Woodruff",
       "First Lieutenant",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -198719,7 +199291,7 @@
       3,
       "John C. Caldwell",
       "Brigadier General",
-      "documented"
+      "inferred"
      ],
      [
       4,
@@ -198874,7 +199446,7 @@
       2,
       "Edward R. Bowen",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -199062,7 +199634,6 @@
     "layer_commanders": [
      "Brig. Gen. Charles K. Graham",
      "Col. Andrew H. Tippin",
-     "Col. Andrew H. Tippin",
      "Col. Henry J. Madill"
     ],
     "table_commanders": [
@@ -199070,12 +199641,6 @@
       1,
       "Charles K. Graham",
       "Brigadier General",
-      "documented"
-     ],
-     [
-      2,
-      "Andrew H. Tippin",
-      "Colonel",
       "documented"
      ],
      [
@@ -199111,42 +199676,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['jones', 'rogers']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. David M. Jones",
-     "Maj. Isaac Rogers"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "David M. Jones",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Isaac Rogers",
       "Major",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-3c-1d-trobriand-110pa/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['jones', 'rogers']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -199225,7 +199784,7 @@
       1,
       "Byron R. Pierce",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -199411,7 +199970,7 @@
       2,
       "Francis M. Cummins",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -199490,35 +200049,22 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['taylor', 'wheeler']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. John Wheeler",
-     "Col. John Wheeler",
-     "Lieut. Col. William C. L. Taylor"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "John Wheeler",
       "Colonel",
-      "documented"
-     ],
-     [
-      1,
-      "John Wheeler",
-      "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -199529,10 +200075,10 @@
     ]
    },
    "id": "Q01/Q01.7/us-3c-1d-ward-20in/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['taylor', 'wheeler']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -199633,42 +200179,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['libby', 'walker']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Col. Elijah Walker",
-     "Capt. Edwin Libby"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Elijah Walker",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Edwin Libby",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-3c-1d-ward-4me/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['libby', 'walker']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -199848,7 +200388,6 @@
     ],
     "layer_commanders": [
      "Maj. Gen. David B. Birney",
-     "Brig. Gen. J. H. Hobart Ward",
      "Brig. Gen. J. H. Hobart Ward"
     ],
     "table_commanders": [
@@ -199857,12 +200396,6 @@
       "David B. Birney",
       "Major General",
       "inferred"
-     ],
-     [
-      2,
-      "J. H. Hobart Ward",
-      "Brigadier General",
-      "documented"
      ],
      [
       2,
@@ -199963,13 +200496,13 @@
       1,
       "J. Egbert Farnum",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Gruett",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -200199,7 +200732,7 @@
       2,
       "Francis B. Spinola",
       "Brigadier General",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -200342,7 +200875,7 @@
       2,
       "Thomas C. Godfrey",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       3,
@@ -200485,7 +201018,7 @@
       1,
       "John Ramsey",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -200778,35 +201311,30 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['baldwin']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Col. Clark B. Baldwin"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Clark B. Baldwin",
       "Lieutenant Colonel",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-3c-2d-carr-1ma/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['baldwin']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -201127,7 +201655,7 @@
       2,
       "Benjamin Freeborn",
       "Second Lieutenant",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -201264,7 +201792,7 @@
       1,
       "George E. Randolph",
       "Captain",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -202329,7 +202857,7 @@
       2,
       "Samuel A. McKee",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -203469,14 +203997,14 @@
      }
     ],
     "layer_commanders": [
-     "Brig. Gen. Samuel W. Crawford"
+     "Crawford"
     ],
     "table_commanders": [
      [
       1,
       "Samuel W. Crawford",
       "Brigadier General",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -203678,42 +204206,36 @@
    "evidence": {
     "conditions": [
      {
-      "name": "every commander of the table (by order of succession) is in the layer",
-      "ok": true
-     },
-     {
-      "name": "the layer names no commander that the table does not",
-      "ok": true
+      "detail": "the layer holds no commander for this unit; the table has ['macconnell', 'watson']",
+      "name": "the layer holds the commander",
+      "ok": false
      },
      {
       "name": "assignment: the chain of corps, division and brigade equals the table's",
       "ok": true
      }
     ],
-    "layer_commanders": [
-     "Lieut. Malbone F. Watson",
-     "Lieut. Charles C. MacConnell"
-    ],
+    "layer_commanders": [],
     "table_commanders": [
      [
       1,
       "Malbone F. Watson",
       "First Lieutenant",
-      "documented"
+      "inferred"
      ],
      [
       2,
       "Charles C. MacConnell",
       "Second Lieutenant",
-      "documented"
+      "inferred"
      ]
     ]
    },
    "id": "Q01/Q01.7/us-5c-art-5usi/default",
-   "pass": true,
-   "reason": "commanders and the chain of command equal the table",
+   "pass": false,
+   "reason": "commander and assignment: the layer holds the commander: the layer holds no commander for this unit; the table has ['macconnell', 'watson']",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -205629,7 +206151,7 @@
       1,
       "Frederick H. Collier",
       "Colonel",
-      "documented"
+      "inferred"
      ],
      [
       2,
@@ -207669,7 +208191,7 @@
       2,
       "J. P. Denike",
       "First Lieutenant",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -207762,7 +208284,7 @@
       2,
       "James M. Robertson",
       "Captain",
-      "documented"
+      "inferred"
      ]
     ]
    },
@@ -209721,7 +210243,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T024538Z-Q01",
+ "run_id": "20261204T171147Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -209729,7 +210251,7 @@
   "q01_layer.mjs",
   "q01_oob.py"
  ],
- "runner_version": "2a5b3db918591760",
+ "runner_version": "6384c1ddda113121",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -209738,7 +210260,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T02:45:38Z",
+ "started_utc": "2026-12-04T17:11:47Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
@@ -209789,10 +210311,10 @@
    "Q01.3": {
     "BLOCKED-INPUT": 347,
     "COVERED": 0,
-    "FAIL": 101,
+    "FAIL": 102,
     "N/A": 158,
     "NOT-RUN": 0,
-    "PASS": 120
+    "PASS": 119
    },
    "Q01.4": {
     "BLOCKED-INPUT": 152,
@@ -209813,27 +210335,27 @@
    "Q01.6": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 0,
+    "FAIL": 10,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 734
+    "PASS": 724
    },
    "Q01.7": {
     "BLOCKED-INPUT": 15,
     "COVERED": 0,
-    "FAIL": 47,
+    "FAIL": 73,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 664
+    "PASS": 638
    }
   },
   "covered": 0,
-  "fail": 379,
+  "fail": 416,
   "items": 3903,
   "n_a": 170,
-  "not_passing": 1063,
+  "not_passing": 1100,
   "not_run": 0,
-  "pass": 2840
+  "pass": 2803
  },
  "verdict": "FAIL"
 }

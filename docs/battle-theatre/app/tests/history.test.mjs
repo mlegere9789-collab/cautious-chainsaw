@@ -69,11 +69,15 @@ test('verified strengths: bounds are not counts, hedges are carried, a figure of
   const U = id => L.units.find(u => u.id === id), St = id => L.strengths.get(id);
   // 14th CT: the Gettysburg figure (about 160 muskets), not the 219 of Chancellorsville
   const ct = U('us-2c-3d-smyth-14ct'); assert.equal(ct.strength.max, 160); assert.equal(ct.strength.kind, 'approximate'); assert.equal(ct.strength.as_of, '1863-07-02/1863-07-03'); assert.match(ct.strength.basis, /about 160 muskets/); assert.equal(St(ct.id).figure_kind, 'muskets'); assert.equal(St(ct.id).officers_documented, false);
-  // 52nd NY ("less than 100 men"), 78th NY ("not more than 200"), 114th PA ("less than four hundred", 383-400): a bound is no count: the share stays, clamped, flagged
-  for (const [id, bound, low] of [['us-2c-1d-zook-52ny', 100, 0], ['us-12c-2d-greene-78ny', 200, 0], ['us-3c-1d-graham-114pa', 400, 383]]) {
-    const u = U(id), st = St(id); assert.ok(u, id); assert.equal(u.strength.kind, 'procedural', id); assert.equal(u.strength.min, null); assert.equal(u.strength.basis_key, undefined); assert.equal(u.strength.selection_status, 'bound_only');
-    assert.equal(u.strength.bound.kind, 'upper'); assert.equal(u.strength.bound.value, bound); assert.equal(st.flag, 'bound_only'); assert.ok(u.strength.share <= bound && u.strength.share >= low, `${id}: share ${u.strength.share} clamped to [${low}, ${bound}]`); assert.match(u.strength.basis, /documented bound, not a count/);
-    if (u.drawn) assert.ok(u.strength.drawn <= bound);
+  // 78th NY ("not more than 200", a documented line): a bound is no count: the share stays, clamped, flagged bound_only
+  { const id = 'us-12c-2d-greene-78ny', bound = 200, u = U(id), st = St(id); assert.ok(u, id); assert.equal(u.strength.kind, 'procedural', id); assert.equal(u.strength.min, null); assert.equal(u.strength.basis_key, undefined); assert.equal(u.strength.selection_status, 'bound_only');
+    assert.equal(u.strength.bound.kind, 'upper'); assert.equal(u.strength.bound.value, bound); assert.equal(st.flag, 'bound_only'); assert.ok(u.strength.share <= bound && u.strength.share >= 0, `${id}: share ${u.strength.share} clamped to [0, ${bound}]`); assert.match(u.strength.basis, /documented bound, not a count/);
+    if (u.drawn) assert.ok(u.strength.drawn <= bound); }
+  // 52nd NY ("less than 100 men", NY1-S081) and 114th PA ("less than four hundred", 383-400): in the verified table these lines are INFERRED (the 114th's only documented figure, 463, is the aggregate present, not the fighting strength): an inferred range is carried as an alternative only,
+  // never adopted and never a bound; the procedural share stays and says so (the layer's drawn figure is not clamped to an inferred bound; the gap stays registered in the table)
+  for (const [id, status, lo, hi] of [['us-2c-1d-zook-52ny', 'no_documented_range', 0, 100], ['us-3c-1d-graham-114pa', 'no_eligible_figure', 383, 400]]) {
+    const u = U(id), st = St(id); assert.ok(u, id); assert.equal(u.strength.kind, 'procedural', id); assert.equal(u.strength.min, null); assert.equal(u.strength.basis_key, undefined); assert.equal(u.strength.selection_status, status, id);
+    assert.equal(u.strength.bound, undefined, id); assert.notEqual(st.flag, 'bound_only', id); assert.equal(u.strength.tier, 'plausible-procedural'); assert.ok(u.strength.alternatives.some(a => a.tier === 'inferred' && a.low === lo && a.high === hi), `${id}: the inferred range ${lo}-${hi} is carried as an alternative`); assert.ok(!/documented bound, not a count/.test(u.strength.basis), id);
   }
   // 6th US Cavalry: the 356 is the strength of 21 June (Upperville), not the battle: no figure adopted, the share stays and the figure is an alternative
   const cav = U('us-cav-1d-merritt-6us'); assert.equal(cav.strength.kind, 'procedural'); assert.equal(cav.strength.min, null); assert.equal(cav.strength.selection_status, 'no_eligible_figure'); assert.ok(cav.strength.alternatives.some(a => a.by_as_of['1863-06-21']));
