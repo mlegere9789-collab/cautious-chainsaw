@@ -760,3 +760,30 @@ Strict errors before 264 (ANCHOR 211, ASOF_WIDE 31, VALUE_NAMES 8, WAIVER 8, TIE
 - cs-anderson:0187: ASOF_WIDE
 - cs-anderson:0188: ASOF_WIDE
 - cs-anderson:0193: ANCHOR
+
+## us-2c-2d3d
+Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAMES 9, TIER_UNIT 1, WAIVER 1), after 0; 108 lines changed (phase 2). Value changes beyond tier/anchor/note/as_of: change.date (and equal from/to) removed on 0187, 0189-0191, 0193-0195, 0202, 0205, 0207, 0209, 0219-0221, 0225, 0226 (text states no day); value.period 1863-07-03 -> 1863-07-01/1863-07-03 on 0306, 1863-07-02 -> 1863-07-01/1863-07-03 on 0530, 0531, 0543, 1863-07-02/1863-07-03 -> 1863-07-02 on 0318.
+- ANCHOR/VALUE_NAMES/TIER_UNIT: tier set to inferred (person not tied to the unit by any passage, or OCR-damaged name; note says why): 0067, 0082, 0108, 0188, 0190, 0191, 0192, 0193, 0194, 0196, 0199, 0200, 0203, 0206, 0207, 0208, 0211, 0214, 0215, 0216, 0219, 0220, 0222, 0223, 0225, 0275, 0288, 0289, 0296, 0297, 0298, 0326, 0440
+- ANCHOR: anchor naming only a bare surname or another man of the surname removed: 0067, 0082, 0193, 0200, 0206, 0218, 0225
+- ANCHOR: dated anchor without the year removed, passage quoted in the note: 0214, 0215, 0224, 0327, 0329, 0340, 0356, 0373
+- ANCHOR: anchor replaced or added with a passage naming person and unit: 0217, 0218
+- ASOF_WIDE: value change.date/from/to/period not stated by the text removed or widened to as_of: 0187, 0189, 0190, 0191, 0193, 0194, 0195, 0202, 0205, 0207, 0209, 0219, 0220, 0221, 0225, 0226, 0306, 0530, 0531, 0543
+- ASOF_WIDE: as_of (and period) narrowed to the day the text states: 0183, 0318, 0512
+- ASOF_WIDE: waived with a stated reason (the day named near the quote dates another statement, or a span stated): 0147, 0196, 0211, 0298, 0302, 0307, 0309, 0316, 0317, 0330, 0344, 0345, 0384, 0386, 0408, 0491, 0509, 0519, 0540, 0542
+- WAIVER: stale ASOF_NARROW waiver removed: 0369
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-harrow-19me|casualties|total-loss-at-gettysburg: lines 0113,0310,0311,0312,0313; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-harrow-1mn|casualties|total-loss-at-gettysburg: lines 0115,0539,0540,0541,0542; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-harrow-82ny|casualties|total-loss-at-gettysburg: lines 0116,0309,0526; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-webb|casualties|total-loss-at-gettysburg: lines 0117,0454,0513; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-webb-69pa|casualties|total-loss-at-gettysburg: lines 0118,0385,0386; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-webb-72pa|casualties|total-loss-at-gettysburg: lines 0120,0388,0527; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-hall-20ma|casualties|total-loss-at-gettysburg: lines 0124,0314,0324; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-hall-59ny|casualties|total-loss-at-gettysburg: lines 0127,0305; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-3d-smyth|casualties|total-loss-at-gettysburg: lines 0135,0525; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-3d-smyth-1de|casualties|total-loss-at-gettysburg: lines 0137,0320,0521; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-3d-smyth-12nj|casualties|total-loss-at-gettysburg: lines 0138,0317,0523; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d|casualties|total-loss-at-gettysburg: lines 0109,0518,0519; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-webb-71pa|casualties|total-loss-at-gettysburg: lines 0119,0307; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-hall|casualties|total-loss-at-gettysburg: lines 0122,0512; distinct_basis removed
+- FIGURE_DISAGREE: conflict set (no default) us-2c-2d-hall-59ny|casualties|total-loss-at-gettysburg: lines 0127,0305,0306; distinct_basis removed
+- Manual: 0147, 0519 waived; 0183, 0318, 0512 as_of narrowed; 0509 anchor "No. 118. Report of Capt. Nathan Willard ... commanding Pioneer Corps." added; names read from the scan (0067, 0082, 0108) and the signature or table lines (0188, 0200, 0206, 0222) now carried by notes with tier inferred.
