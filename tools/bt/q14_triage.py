@@ -36,7 +36,9 @@ CAUSE = collections.OrderedDict([
         'owner decision on scope (request bt-q14-targets-and-per-date-guns.md): shots with targets need documented targets (opposing positions, the battery the shot is aimed at) and a documented round per range band; none is invented')),
     # ---- Q14.4 (rates)
     ('rifle-rate-over-lead-ceiling', ('product', 'A rifle-musket figure of a fire plan fires four shots inside a 60-second window although the product\'s own declared cycle is 20 to 30 s a round (2 to 3 a minute): the pace spread and the jitter let single intervals fall under 20 s.',
-        'product defect fixed in app/src/anim3d/fire-plan.mjs: for a muzzle-loading long arm no interval between two shots of one man is under the declared minimum cycle (pace is clamped at the minimum and the jitter is bounded by (C - min)/2). Test: app/tests/anim3d.test.mjs')),
+        'product defect fixed in app/src/anim3d/fire-plan.mjs: for a muzzle-loading long arm no interval between two shots of one man is under the declared minimum cycle (pace clamped at the minimum, jitter bounded by (C - min)/2). Test: app/tests/anim3d.test.mjs')),
+    ('rifle-rate-no-documented-maximum', ('record', 'The plans now stay inside the ceiling (3 a minute) but no manual prints a maximum rate for a muzzle-loading long arm (Hardee and Casey print a minimum drill standard, "at least three rounds in a minute"): the ceiling is the plan\'s typical figure, a lead, so the gate holds the item until the gap entry EG-ANIM-01 has a dated search log.',
+        'EG-ANIM-01 is open and complete; its dated search log (register/search_logs/EG-ANIM-01.json) is written by tools/bt/q14_search_logs.py from a real search of the pinned manual texts; the item is then COVERED and the verdict stays INCOMPLETE (a lead is never a documented maximum)')),
     # ---- Q14.5 (gun counts)
     ('table-row-in-formations-not-read', ('product', 'The battery of the roster is a battalion, group or brigade leaf (no batteries of its own in the roster); the verified table holds its guns in the `formations` block, which the gate reader did not read ("no row for this battery").',
         'product defect of the gate reader and the layer: q14_ordnance.py reads `formations` rows of a roster leaf; app/tools/build-guns.mjs adopts a battalion\'s verified count under the same rule as a battery\'s (one count inside every date) and a date-less row compares as the unit\'s stated figure at any time it is on the field')),
@@ -45,6 +47,8 @@ CAUSE = collections.OrderedDict([
     ('verified-count-unverified', ('record', 'The verified table has the battery with status `unverified` (no non-lead source for its figure).', 'register entry q14-battery-guns-gap (proposal); research owed')),
     ('emplacement-machine-record-missing', ('record', 'No machine record of the batteries, gun types and counts at emplacement G-01 to G-18 by time exists: structures.json holds the plan\'s printed description of the emplacement only.',
         'a machine record built from the printed text of the plan (names and counts as printed, times as printed) is owed and a per-emplacement comparison in the runner: register entry q14-emplacement-guns (proposal); the plan prints no count for most of them')),
+    ('formation-total-not-split', ('record', 'The roster has a group or brigade (I Corps artillery, Horse Artillery of the cavalry) as one leaf with no batteries under it; the table gives its total (83, 44 guns) but the layer cannot split a total between batteries it does not have.',
+        'register entry q14-formation-guns-not-split (proposal): the batteries of the group are named in the reports but not in the roster; adding them is an owner decision on the roster (request bt-q14-targets-and-per-date-guns.md). Nothing is split or invented')),
     ('count-differs-by-date', ('owner', 'The verified table gives different counts on different dates (6, then 5, then 4; or guns lost, disabled or detached on one date) and the layer holds one gun count per battery for the whole battle: no single drawn count can equal every date.',
         'owner decision (request bt-q14-targets-and-per-date-guns.md): guns by date (a count that changes on documented dates, guns lost on screen) is new product behaviour; the layer adopts a count only where one count lies inside every date. Nothing is averaged or chosen')),
     ('conflict-count-not-adopted', ('owner', 'The verified table marks the battery `conflict` (two or more documented counts): no default is chosen and the layer draws no guns for it.',
@@ -115,7 +119,11 @@ def classify(it, bat=None, form=None):
             return 'per-elevation-table-gap'
         return 'unclassified'
     if c == 'Q14.4':
-        return 'rifle-rate-over-lead-ceiling' if res == 'FAIL' and ('window' in r or 'plans exceed' in r) else 'unclassified'
+        if res == 'FAIL' and ('inside one' in r or 'plans exceed' in r):
+            return 'rifle-rate-over-lead-ceiling'
+        if 'no documented maximum rate' in r or 'a documented maximum rate for every weapon class' in r:
+            return 'rifle-rate-no-documented-maximum'
+        return 'unclassified'
     if c == 'Q14.5':
         bid = sub[2] if len(sub) > 2 else ''
         if re.match(r'G-\d+$', bid):
@@ -140,6 +148,8 @@ def classify(it, bat=None, form=None):
                 lg = ev.get('layer_guns') or {}
                 if row.get('status') == 'conflict':
                     return 'conflict-count-not-adopted'
+                if not row and (form.get(bid) or {}).get('level') in ('artillery_group', 'artillery_brigade'):
+                    return 'formation-total-not-split'
                 if lg.get('status') == 'not_drawn' and lg.get('count') is not None:
                     return 'count-stated-battery-not-drawn'
                 return 'count-differs-by-date'
