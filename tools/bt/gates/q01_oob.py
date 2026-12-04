@@ -430,6 +430,51 @@ def pick_ranges(u, t):
     return out
 
 
+def _part_men(key):
+    return key.split('|', 1)[1] if '|' in key else ''
+
+
+def composed_sum(comp, rs, t, as_of, bk):
+    """(sum range, '') when the composition is the one admitted shape, else (None, reason).
+    Exactly 2 distinct keys of one basis prefix, one enlisted_only/rank_and_file plus one officers_only, both parts of the layer's date, each of one documented line (lines == 1), all lines of one report;
+    the sum carries the weakest tier of its parts. Anything else fails: repeated keys, other bases, other dates, inferred parts, single parts, several reports (identical to the rule in q01_layer.mjs's record)."""
+    keys = [(c or {}).get('key') for c in comp]
+    if len(keys) != 2 or len(set(keys)) != 2 or not all(isinstance(k, str) and '|' in k for k in keys):
+        return None, 'a composition needs exactly 2 distinct keys, it names %s' % keys
+    if len({k.split('|', 1)[0] for k in keys}) != 1:
+        return None, 'the parts are of different bases %s' % keys
+    men = sorted(_part_men(k) for k in keys)
+    if not (men[1] == 'officers_only' and men[0] in ('enlisted_only', 'rank_and_file')):
+        return None, 'the parts must be one enlisted_only/rank_and_file and one officers_only, they are %s' % men
+    if bk not in keys:
+        return None, 'the basis key %r is not a part' % bk
+    if not as_of:
+        return None, 'the layer figure names no date'
+    parts, reports = [], set()
+    for k in keys:
+        r = rs.get(k)
+        sub = ((r or {}).get('by_as_of') or {}).get(as_of)
+        if not sub:
+            return None, '%s has no figure dated %s' % (k, as_of)
+        if r.get('tier') != 'documented':
+            return None, '%s is %s, not documented' % (k, r.get('tier'))
+        if sub.get('lines') != 1:
+            return None, '%s at %s is %s lines, not one' % (k, as_of, sub.get('lines'))
+        figs = [f for f in ((t.get('strength') or {}).get('figures') or []) if '%s|%s' % (f.get('basis'), f.get('men')) == k and f.get('as_of') == as_of]
+        if len(figs) != 1 or figs[0].get('tier') != 'documented':
+            return None, '%s at %s: %d figure line(s) in the evidence, not one documented line' % (k, as_of, len(figs))
+        c = figs[0].get('cite') or {}
+        if isinstance(c, list):
+            c = c[0] if len(c) == 1 else {}
+        if not c.get('report_id'):
+            return None, '%s names no report' % k
+        reports.add(c['report_id'])
+        parts.append(sub)
+    if len(reports) != 1:
+        return None, 'the parts come from different reports %s' % sorted(reports)
+    return {'low': sum(p['low'] for p in parts), 'high': sum(p['high'] for p in parts), 'tier': 'documented'}, ''
+
+
 def q013_strength(rec, ctx, L, T):
     by, tu = ctx['by'], ctx['tu']
     for u in sorted(L['units'], key=lambda x: x['id']):
@@ -475,12 +520,15 @@ def q013_strength(rec, ctx, L, T):
                 continue
             else:
                 eff[k] = {'low': r['low'], 'high': r['high'], 'tier': r.get('tier')}
-        comp = u['strength'].get('composition')                      # a total the layer builds from documented table lines of one report and date (oob_adopt.py: muskets + officers): compared with the SUM of those lines at its date, nothing looser
+        comp = u['strength'].get('composition')                      # a total built from exactly two documented table lines of one report and date (muskets + officers, oob_adopt.py): STRICT rule, else FAIL (GATE-SPEC Q01.3, PROPOSED AMENDMENT pending owner)
         bk = u['strength'].get('basis_key')
-        if comp and as_of and bk in eff:
-            parts = [((rs.get(c.get('key')) or {}).get('by_as_of') or {}).get(as_of) for c in comp]
-            if all(parts) and any(c.get('key') == bk for c in comp):
-                eff[bk] = {'low': sum(p_['low'] for p_ in parts), 'high': sum(p_['high'] for p_ in parts), 'tier': eff[bk]['tier']}
+        if comp:
+            sub, why = composed_sum(comp, rs, t, as_of, bk)
+            if sub is None:
+                date_notes.append('composition not accepted: ' + why)
+                eff.pop(bk, None)
+            else:
+                eff[bk] = sub
         effm = {k: v for k, v in eff.items() if k in matching}
         inside = [k for k, r in eff.items() if r['low'] <= pt <= r['high']] if lo is None else [k for k, r in eff.items() if r['low'] <= lo and hi <= r['high']]
         drawn_n = u['strength'].get('drawn') or 0

@@ -3,12 +3,12 @@
  "counts": {
   "BLOCKED-INPUT": 514,
   "COVERED": 0,
-  "FAIL": 312,
+  "FAIL": 310,
   "N/A": 170,
   "NOT-RUN": 0,
-  "PASS": 2907
+  "PASS": 2909
  },
- "finished_utc": "2026-11-25T00:32:13Z",
+ "finished_utc": "2026-11-25T00:33:46Z",
  "gate": "Q01",
  "incomplete_reasons": [
   "514 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -57,8 +57,8 @@
   "docs/battle-theatre/kit/verified_oob.json": "c8395c6f10ed3e9f75c2e6d7ac798c6b851ab20221d6fcb1d8f086c57275c4c5",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
-  "tools/bt/gates/q01_layer.mjs": "d3aeb1d12ee674131a30428a02997d372bcbef03957472a753ec519caea2694c",
-  "tools/bt/gates/q01_oob.py": "633ffe5c0d593c7ef881973f3b72e8247fac8d6267540cbcd2ed971a002366af"
+  "tools/bt/gates/q01_layer.mjs": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8",
+  "tools/bt/gates/q01_oob.py": "2190d5371467f9bc5c18f4ad2ca0c84ed4cbe50bae9f1f4cef04f42157a48e4d"
  },
  "inputs": [
   {
@@ -308,16 +308,16 @@
    "sha256": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730"
   },
   {
-   "bytes": 7891,
+   "bytes": 7994,
    "path": "tools/bt/gates/q01_layer.mjs",
    "role": "runner",
-   "sha256": "d3aeb1d12ee674131a30428a02997d372bcbef03957472a753ec519caea2694c"
+   "sha256": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8"
   },
   {
-   "bytes": 57094,
+   "bytes": 57728,
    "path": "tools/bt/gates/q01_oob.py",
    "role": "runner",
-   "sha256": "633ffe5c0d593c7ef881973f3b72e8247fac8d6267540cbcd2ed971a002366af"
+   "sha256": "2190d5371467f9bc5c18f4ad2ca0c84ed4cbe50bae9f1f4cef04f42157a48e4d"
   }
  ],
  "items": [
@@ -57312,9 +57312,9 @@
       "ok": true
      },
      {
-      "detail": "[129, 129] not in {'taken_into_action|enlisted_only': [114, 114]}",
+      "detail": "[129, 129] not in {'taken_into_action|enlisted_only': [129, 129]}",
       "name": "the layer figure lies in a verified range",
-      "ok": false
+      "ok": true
      },
      {
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
@@ -57351,10 +57351,10 @@
     }
    },
    "id": "Q01/Q01.3/cs-2c-johnson-stonewall-27va/default",
-   "pass": false,
-   "reason": "strength: the layer figure lies in a verified range: [129, 129] not in {'taken_into_action|enlisted_only': [114, 114]}",
+   "pass": true,
+   "reason": "the layer figure lies in the verified range of the same basis and carries it",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -59976,9 +59976,9 @@
       "ok": true
      },
      {
-      "detail": "[383, 383] not in {'taken_into_action|enlisted_only': [348, 348]}",
+      "detail": "[383, 383] not in {'taken_into_action|enlisted_only': [383, 383]}",
       "name": "the layer figure lies in a verified range",
-      "ok": false
+      "ok": true
      },
      {
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
@@ -60019,10 +60019,10 @@
     }
    },
    "id": "Q01/Q01.3/cs-2c-rodes-doles-44ga/default",
-   "pass": false,
-   "reason": "strength: the layer figure lies in a verified range: [383, 383] not in {'taken_into_action|enlisted_only': [348, 348]}",
+   "pass": true,
+   "reason": "the layer figure lies in the verified range of the same basis and carries it",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -210169,7 +210169,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261125T003151Z-Q01",
+ "run_id": "20261125T003325Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -210177,7 +210177,7 @@
   "q01_layer.mjs",
   "q01_oob.py"
  ],
- "runner_version": "d38e0eee42f3f659",
+ "runner_version": "48f791f3926b1bd7",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -210186,7 +210186,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-11-25T00:31:51Z",
+ "started_utc": "2026-11-25T00:33:25Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
@@ -210237,10 +210237,10 @@
    "Q01.3": {
     "BLOCKED-INPUT": 347,
     "COVERED": 0,
-    "FAIL": 78,
+    "FAIL": 76,
     "N/A": 158,
     "NOT-RUN": 0,
-    "PASS": 143
+    "PASS": 145
    },
    "Q01.4": {
     "BLOCKED-INPUT": 152,
@@ -210276,12 +210276,12 @@
    }
   },
   "covered": 0,
-  "fail": 312,
+  "fail": 310,
   "items": 3903,
   "n_a": 170,
-  "not_passing": 996,
+  "not_passing": 994,
   "not_run": 0,
-  "pass": 2907
+  "pass": 2909
  },
  "verdict": "FAIL"
 }

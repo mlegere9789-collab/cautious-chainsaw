@@ -26,7 +26,11 @@ import { SEED } from '../config.mjs';
 
 // speeds (m/s). march: the shell's own marching speed (config of the prototype world, 1.25 m/s = 4.5 km/h). double-quick: Hardee 1861 prints 4,000 yards in about 25 minutes
 // (drill/drill_hardee.json, claim check on the Hardee text) = 2.44 m/s. Cavalry has no rate in the repository: it uses the march rate here (a model parameter, not a claim).
-export const SPEED = { march: 1.25, double_quick: 4000 * 0.9144 / (25 * 60) };
+export const SPEED = { march: 1.25, double_quick: 4000 * 0.9144 / (25 * 60), quick: 110 * 28 * 0.0254 / 60, dq_min: 165 * 33 * 0.0254 / 60 };
+// A declared gait is a documented gait (gate Q05.1): `march` = a speed from common time (90 x 28 in.) to quick time (110 x 28 in., SPEED.quick), `double_quick` = from the double quick (165 x 33 in., SPEED.dq_min) to the
+// urgent double quick (180 x 33 in.; Hardee 114, drill-timing.json). SPEED.march and SPEED.double_quick are the two rates the layer marches at. A documented time that needs a mean speed between quick time and the
+// double quick is not a gait: the way is two legs of the same route, a march leg and then a double_quick leg (GAIT_MARGIN keeps both ends clear of the projection of the stage frame: 0.3 %).
+const GAIT_MARGIN = 1.003;
 export const DAY_SOURCE = { J1: 'BACH-1876-S1', J2: 'BACH-1876-S2', J3: 'BACH-1876-S3', H: 'LOC-99447494' };
 const WEAK = [/^W-/, /^OOB-/, /^EPP$/, /^CWT/, /^PADRE$/, /^WHB/, /^SS/, /^STONE-RES$/, /^SStone/];
 const LEAD = [/^EPP$/, /^CWT/, /^PADRE$/, /^WHB/];
@@ -347,12 +351,16 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     function schedule(items) {
       const out = []; let t = t0, prev = null;
       for (const it of items) {
-        const route = routeOf(prev, it), D = polylineLength(route); let depart, speed, act, late = 0, arrive, ok = true, target = null, known = null, stateLate = 0;
+        const route = routeOf(prev, it), D = polylineLength(route); let depart, speed, act, late = 0, arrive, ok = true, target = null, known = null, stateLate = 0, split = null;
         if (it.kind === 'ledger') {
           const stop = it.stop; let depDoc = stop.depart_doc;
           if (stop.conflict) { const ch = scenario.choices && scenario.choices[stop.conflict]; if (ch && ch !== 'recommended' && ch !== 'range') { const r = am.parseOption(scenario.optionText && scenario.optionText[stop.conflict], stop.t_doc, helpers); if (r) depDoc = r.t; } }
           const earliestDepart = Math.max(t, depDoc ?? t), avail = stop.t_doc - earliestDepart;
           if (avail > 0 && D / (avail * 60) <= SPEED.march) { speed = SPEED.march; depart = stop.t_doc - D / speed / 60; act = 'march'; }
+          else if (avail > 0 && D / (avail * 60) <= SPEED.quick / GAIT_MARGIN) { speed = D / (avail * 60); depart = earliestDepart; act = 'march'; }          // quick time (110 x 28 in.): a march
+          else if (avail > 0 && D / (avail * 60) < SPEED.dq_min * GAIT_MARGIN) {                                                                              // between quick time and the double quick: march, then double quick, over the same way and the same time
+            speed = D / (avail * 60); depart = earliestDepart; act = 'march_dq'; const tm = (SPEED.double_quick * avail * 60 - D) / (SPEED.double_quick - SPEED.march); split = { dm: SPEED.march * tm };
+          }
           else if (avail > 0 && D / (avail * 60) <= SPEED.double_quick) { speed = D / (avail * 60); depart = earliestDepart; act = 'double_quick'; }
           else { speed = SPEED.double_quick; depart = earliestDepart; act = 'double_quick'; late = depart + D / speed / 60 - stop.t_doc; }
           depart = Math.max(depart, earliestDepart); arrive = depart + D / speed / 60;
@@ -369,7 +377,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
           depart = Math.max(t, it.depNb, (target ?? -Infinity) - D / speed / 60, d.arr_not_before - D / speed / 60); arrive = depart + D / speed / 60; ok = arrive <= d.arr_not_after + 1e-9;
           stateLate = d.arr_by != null ? Math.max(0, arrive - d.arr_by) : 0;
         }
-        out.push({ it, route, D, depart, speed, act, late, arrive, ok, target, known, stateLate }); t = arrive; prev = it;
+        out.push({ it, route, D, depart, speed, act, split, late, arrive, ok, target, known, stateLate }); t = arrive; prev = it;
       }
       return out;
     }
@@ -408,13 +416,27 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       let lastSlot = null, lastHeading = null;
       for (const s of comp.sched) {
         const it = s.it, stop = it.stop, route = s.route, D = s.D, speed = s.speed, act = s.act, late = s.late, depart = s.depart, isLedger = it.kind === 'ledger', tg = isLedger ? tag : DAY_TAG(stop);
-        // path: waypoints at constant speed; the heading follows each segment (the stage turns the formation smoothly)
-        let cum = 0; const wp = [wpOf(depart, route[0], sigma)];
-        for (let i = 1; i < route.length; i++) { cum += distM(route[i - 1], route[i]); wp.push(wpOf(depart + cum / speed / 60, route[i], sigma + (it.placeSigma - sigma) * (D ? cum / D : 1))); }
+        // path: waypoints at constant speed; the heading follows each segment (the stage turns the formation smoothly). A leg that needs a speed between quick time and the double quick (s.split) is two legs of the same
+        // route: a march leg over the first `dm` metres at SPEED.march and a double_quick leg over the rest at SPEED.double_quick, joined at one waypoint at the same instant
+        const pts = route.slice(), cumAt = [0]; let cum = 0;
+        for (let i = 1; i < route.length; i++) { cum += distM(route[i - 1], route[i]); cumAt.push(cum); }
+        let kSplit = -1;
+        if (s.split && D > 0) {
+          const dm = Math.min(Math.max(s.split.dm, 0), D); let i = 1; while (i < cumAt.length - 1 && cumAt[i] < dm) i++;
+          if (Math.abs(cumAt[i] - dm) < 0.01) kSplit = i; else if (Math.abs(cumAt[i - 1] - dm) < 0.01) kSplit = i - 1;
+          else { const f = (dm - cumAt[i - 1]) / (cumAt[i] - cumAt[i - 1]); pts.splice(i, 0, { lng: route[i - 1].lng + (route[i].lng - route[i - 1].lng) * f, lat: route[i - 1].lat + (route[i].lat - route[i - 1].lat) * f }); cumAt.splice(i, 0, dm); kSplit = i; }
+        }
+        const dmS = kSplit >= 0 ? cumAt[kSplit] : D, tAt = c => depart + (s.split ? (c <= dmS ? c / SPEED.march : dmS / SPEED.march + (c - dmS) / SPEED.double_quick) : c / speed) / 60;
+        const wp = pts.map((p, i) => wpOf(i ? tAt(cumAt[i]) : depart, p, i ? sigma + (it.placeSigma - sigma) * (D ? cumAt[i] / D : 1) : sigma));
         const arrive = wp[wp.length - 1].t;
+        const segs = kSplit > 0 && kSplit < pts.length - 1 ? [{ act: 'march', i0: 0, i1: kSplit }, { act: 'double_quick', i0: kSplit, i1: pts.length - 1 }] : [{ act: s.split ? (kSplit <= 0 ? 'double_quick' : 'march') : act, i0: 0, i1: pts.length - 1 }];
         let lastHead = null;
-        for (let i = 0; i + 1 < route.length; i++) { const h = bearingDegLL(route[i], route[i + 1]); if (lastHead == null || Math.abs(((h - lastHead + 540) % 360) - 180) > 8) { push({ t: wp[i].t, unit: id, type: 'activity', activity: act, heading_deg: h, ...tg }); lastHead = h; } }
-        if (D > 0) { push({ t: depart, unit: id, type: 'path', wp, ...tg }); legs.push([depart, arrive]); }
+        for (const sg of segs) {
+          let segHead = null;
+          for (let i = sg.i0; i < sg.i1; i++) { const h = bearingDegLL(pts[i], pts[i + 1]); if (segHead == null || Math.abs(((h - segHead + 540) % 360) - 180) > 8) { push({ t: wp[i].t, unit: id, type: 'activity', activity: sg.act, heading_deg: h, ...tg }); segHead = h; } }
+          if (segHead != null) lastHead = segHead;
+          if (D > 0) { push({ t: wp[sg.i0].t, unit: id, type: 'path', wp: wp.slice(sg.i0, sg.i1 + 1), ...tg }); legs.push([wp[sg.i0].t, wp[sg.i1].t]); }
+        }
         push({ t: arrive, unit: id, type: 'activity', activity: 'stand', heading_deg: lastHead ?? it.headingDeg, ...tg });
         if (isLedger) {
           const k = it.ledgerK, rec = { unit: id, stop: stop.po, place: stop.place, documented: stop.t_doc, arrives: arrive, distance_m: Math.round(k === 0 ? polylineLength(stop.route) : D) };   // the first ledger stop's distance is the way from the edge, whatever day stop lies between

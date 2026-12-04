@@ -84,9 +84,9 @@ export class Stage {
       if (cur.head == null) return { ...cur, act: e.activity, head: e.head ?? 0, headFrom: e.head ?? 0, actT: e.t, turnS: TURN_S };
       const from = this._heading(cur, e.t), to = e.head ?? cur.head, ui = this.index.get(e.unit), bb = this.bbox[ui] || [-1, 1, -1, 1], ext = Math.max(this.turnR[ui] || 0, Math.hypot(Math.max(Math.abs(bb[0]), Math.abs(bb[1])), Math.max(Math.abs(bb[2]), Math.abs(bb[3]))) - 1.5);
       const dA = Math.abs(((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI);
-      // a block turns as a rigid body: its outer edge, which also moves with the unit, may not move faster than MAX_TURN_EDGE_MS at the peak of the smoothstep turn (1.5 x the mean rate): sqrt(v^2 + (1.5 dA r / T)^2) <= MAX
-      const v = Math.max(e.vHint || 0, pathSpeedAt(cur.path, e.t)), room = Math.sqrt(Math.max(MAX_TURN_EDGE_MS * MAX_TURN_EDGE_MS - v * v, 1e-4));
-      return { ...cur, headFrom: from, act: e.activity, head: to, actT: e.t, turnS: Math.min(900, Math.max(TURN_S, 1.5 * dA * ext / room)) };
+      // a block turns as a rigid body: its outer edge, which also moves with the unit, may not move faster than MAX_TURN_EDGE_MS at the peak of the smoothstep turn (1.5 x the mean rate); the far end moves with the unit and, at the worst place of the turn, in the same direction: v + 1.5 dA r / T <= MAX (a gun piece at 50 m moved at up to 2.9 m/s under the sqrt rule, gate Q05.2)
+      const v = Math.max(e.vHint || 0, pathSpeedAt(cur.path, e.t)), room = Math.max(MAX_TURN_EDGE_MS - v, 1e-2);
+      return { ...cur, headFrom: from, act: e.activity, head: to, actT: e.t, turnS: Math.min(3600, Math.max(TURN_S, 1.5 * dA * ext / room)) };
     }
     if (e.type === 'state') return { ...cur, loss: e.loss };
     if (e.type === 'formation') return { ...cur, fb0: this._blend(cur, e.t), fb1: e.target, ft0: e.t, fdur: e.dur };

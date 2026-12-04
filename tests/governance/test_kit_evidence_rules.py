@@ -255,7 +255,7 @@ class Integration(unittest.TestCase):
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             for o in lines:
                 f.write(json.dumps(o, ensure_ascii=False) + '\n')
-        return C.check_group('examples', p, any_unit=True)
+        return C.check_group('examples', p, any_unit=True, strict=True)
 
     def test_hour_invented_on_a_real_line(self):
         o = copy.deepcopy(self.ex['examples:0002'])

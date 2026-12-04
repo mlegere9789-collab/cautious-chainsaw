@@ -49,6 +49,8 @@ def rows_of(pid, title, f):
 
 def norm(s): return re.sub(r'[^a-z0-9 ]', '', s.lower())
 
+def longwords(s): return {w for w in s.split() if len(w) > 3}
+
 def main():
     idx_p = os.path.join(G, 'register_index.json')
     idx = json.load(open(idx_p, encoding='utf-8'))
@@ -109,7 +111,7 @@ def main():
         rowset = frozenset(re.findall(r'\bT\d-\d{3}\b', title))
         for oid, ot in titles:
             if rowsets.get(oid, frozenset()) != rowset: continue   # a row-level entry is for exactly that row
-            if ot == nt or difflib.SequenceMatcher(None, ot, nt).ratio() >= 0.93: dup = oid; break
+            if ot == nt or (difflib.SequenceMatcher(None, ot, nt).ratio() >= 0.93 and longwords(ot) == longwords(nt)): dup = oid; break   # a near match is a duplicate only when no long word differs (two gaps that differ in one road or place name are two gaps)
         if dup:
             aliases[pid] = {'alias_of': dup, 'reason': 'title equal or >=0.93 similar to an existing entry'}
             continue

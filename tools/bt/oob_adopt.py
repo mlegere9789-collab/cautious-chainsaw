@@ -291,6 +291,10 @@ def strength_record(tu, sources=None, evidence=None):
            'figure_kind': kind, 'exact': h is None, 'as_of': c['as_of']}
     if len(composition) > 1:
         rec['composition'] = composition
+    if c['dist']:                                        # a return of the days before the battle (pre-battle window), not a count inside it: flagged on the record and shown in the product
+        rec['flag'] = 'pre_battle_return'
+        rec['pre_battle_days'] = c['dist']
+        rec['basis'] = rec['basis'].rstrip() + ' PRE-BATTLE RETURN: this is the return of %s, %d day(s) before the battle, adopted because no count inside the battle is documented for this unit.' % (c['as_of'], c['dist'])
     if officers_documented is not None:
         rec['officers_documented'] = officers_documented
     if h:

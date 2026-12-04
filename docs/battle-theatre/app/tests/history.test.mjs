@@ -79,6 +79,9 @@ test('verified strengths: bounds are not counts, hedges are carried, a figure of
   const cav = U('us-cav-1d-merritt-6us'); assert.equal(cav.strength.kind, 'procedural'); assert.equal(cav.strength.min, null); assert.equal(cav.strength.selection_status, 'no_eligible_figure'); assert.ok(cav.strength.alternatives.some(a => a.by_as_of['1863-06-21']));
   // 27th VA: 114 muskets + the 15 officers of the same sentence = 129
   const va = U('cs-2c-johnson-stonewall-27va'); assert.equal(va.strength.max, 129); assert.equal(va.strength.min, 129); assert.equal(St(va.id).figure_kind, 'officers_and_men'); assert.equal(St(va.id).composition.length, 2);
+  // a unit adopted through the pre-battle return window carries the flag and says so in its note; a count inside the battle does not
+  const pre = L.units.filter(x => St(x.id) && St(x.id).flag === 'pre_battle_return'); assert.ok(pre.length > 0, 'units adopted through the pre-battle window are flagged'); for (const u of pre) { assert.ok(u.strength.as_of < '1863-07-01', u.id); assert.match(u.notes, /pre-battle return/, u.id); assert.ok(St(u.id).pre_battle_days >= 1, u.id); }
+  assert.ok(L.units.filter(x => x.strength.basis_key && x.strength.as_of >= '1863-07-01').every(x => St(x.id).flag !== 'pre_battle_return'));
   // no adopted figure is a bound, an aggregate or another date than the battle (or the return of the days before it)
   for (const u of L.units.filter(x => x.strength.basis_key)) { assert.ok(!/^(aggregate|muster|derived)/.test(u.strength.basis_key), u.id); assert.ok(u.strength.as_of >= '1863-06-24', `${u.id} ${u.strength.as_of}`); }
 });

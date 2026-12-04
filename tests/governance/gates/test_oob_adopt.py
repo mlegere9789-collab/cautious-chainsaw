@@ -63,6 +63,14 @@ class Strength(unittest.TestCase):
         self.assertEqual((r['basis_key'], r['min'], r['max']), ('taken_into_action|officers_and_men', 350, 350))
         self.assertEqual({a['key'] for a in r['alternatives']}, {'present_for_duty|officers_and_men', 'taken_into_action|officers_and_men'})
 
+    def test_a_pre_battle_return_is_flagged_and_an_in_battle_count_is_not(self):
+        mk = lambda basis, *pairs: A.strength_record(row([fig(basis, 'officers_and_men', v, v, as_of=d, ev='g:%d' % i) for i, (d, v) in enumerate(pairs)]))
+        before = mk('present_for_duty', ('1863-06-30', 532), ('1863-07-13', 401))
+        self.assertEqual((before['flag'], before['pre_battle_days']), ('pre_battle_return', 1))
+        self.assertIn('PRE-BATTLE RETURN', before['basis'])
+        inside = mk('taken_into_action', ('1863-07-01', 340))
+        self.assertNotIn('flag', inside)
+
     def test_a_range_that_spans_dates_is_adopted_on_the_figure_at_the_units_entry(self):
         mk = lambda basis, *pairs: A.strength_record(row([fig(basis, 'officers_and_men', v, v, as_of=d, ev='g:%d' % i) for i, (d, v) in enumerate(pairs)]))
         inside = mk('taken_into_action', ('1863-06-30', 300), ('1863-07-01', 340), ('1863-07-03', 310))
