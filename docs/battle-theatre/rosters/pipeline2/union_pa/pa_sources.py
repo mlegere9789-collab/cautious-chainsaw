@@ -22,7 +22,8 @@ IMPRINT = {  # volume -> (regular expression that finds the printed imprint in t
     4: (r'VOL\.\s+IV\.\s*\n[^\n]*\n[^\n]*STATE\s+PRINTER\.[^\n]*', 1870),
     5: (r'VOL\.\s+V\.\s*\n[^\n]*\n[^\n]*STATE\s+PRINTER\.[^\n]*', 1871),
 }
-AUTHORITY = r'PREPARED\s*\n?\s*IN\s+COMPLIANCE\s+WITH\s+ACTS\s+OF\s+THE\s+LEGISLATURE'
+# the text layers misread the printed word PREPARED (PEEPAEED, PEBPAEED): the pattern takes any eight-letter capital word P...D, anchored to the intact phrase after it; the quote written is the text layer verbatim
+AUTHORITY = r'P[A-Z]{6}D\s*\n?\s*IN\s+COMPLIANCE\s+WITH\s+ACTS\s+OF\s+THE\s+LEGISLATURE'
 
 
 def now():

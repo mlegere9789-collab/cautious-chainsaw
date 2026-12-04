@@ -1,11 +1,11 @@
 {
  "f": "roster-qa-claims/1",
- "generated_utc": "2026-11-16T03:37:51Z",
+ "generated_utc": "2026-12-04T17:43:01Z",
  "report": "docs/battle-theatre/rosters/reports/conf-nc.md",
- "report_mtime_utc": "2026-11-16T03:23:42Z",
+ "report_mtime_utc": "2026-11-16T03:38:23Z",
  "pointer_file": "docs/battle-theatre/rosters/sources/conf-nc.json",
- "checked": 1501,
- "hold": 1474,
+ "checked": 1502,
+ "hold": 1475,
  "do_not_hold": [
   {
    "item": "conf-nc",
@@ -224,9 +224,7 @@
    "holds": false
   }
  ],
- "notes": [
-  "verify_unit.py on the 41 files has not been run (owed): output expected in GOVERNANCE/horde/ws-rosters/roster-qa/r2/verify-nc.jsonl"
- ],
+ "notes": [],
  "unit_file_entries_checked": 41,
  "text_files_checked": 72,
  "claims": [
@@ -13180,6 +13178,20 @@
    "claim": "flag file: rows equal the unit file",
    "claimed": 212,
    "recomputed": 212,
+   "holds": true
+  },
+  {
+   "item": "conf-nc",
+   "unit": null,
+   "claim": "verify_unit.py on the 41 files: every file ok (0 V1, 0 V3, 0 problems)",
+   "claimed": true,
+   "recomputed": {
+    "files": 41,
+    "v1": 0,
+    "v3": 0,
+    "problems": 0,
+    "not_ok": []
+   },
    "holds": true
   }
  ]

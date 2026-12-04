@@ -53,7 +53,7 @@
 {
 "leaf": 541,
 "y": 2012,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "Dec. 24, '61, 3 Com. 1st Lt., April 23, 1863— not mustered— mus-"
@@ -61,7 +61,7 @@
 {
 "leaf": 541,
 "y": 2976,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "July 1, '61, . 5 Discharged July 1, 1864."
@@ -69,7 +69,7 @@
 {
 "leaf": 541,
 "y": 3214,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "..do",
 "rest": "Julv 1, '61, r , Died at Sandy Hook, Md., October 19, 1862."
@@ -77,7 +77,7 @@
 {
 "leaf": 541,
 "y": 3295,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "..do",
 "rest": "July 1, '61, [ Deserted Julv 27, 1861."
@@ -85,7 +85,7 @@
 {
 "leaf": 541,
 "y": 3335,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "..do",
 "rest": "July 1, '61, S Not on muster-out roll."
@@ -93,7 +93,7 @@
 {
 "leaf": 541,
 "y": 3414,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "..do",
 "rest": "July 1, '61, : . Discharged by General Order, .Inly 29, '65— Vet."
@@ -101,7 +101,7 @@
 {
 "leaf": 542,
 "y": 1058,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do....",
 "rest": "Nov. 14, '64,"
@@ -109,7 +109,7 @@
 {
 "leaf": 542,
 "y": 1139,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do....",
 "rest": "July 1, '61, 3 Discharged December 3, 1864."
@@ -117,7 +117,7 @@
 {
 "leaf": 542,
 "y": 1258,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "Jan 13, '65, 3 Deserted June 1, 1865."
@@ -125,7 +125,7 @@
 {
 "leaf": 542,
 "y": 1379,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "Jan. 12, '65, 3 Deserted June 1, 1865."
@@ -133,7 +133,7 @@
 {
 "leaf": 542,
 "y": 1700,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do....",
 "rest": "Jan. 18, '65, 2 Mustered out with company, July 17, 1865."
@@ -141,7 +141,7 @@
 {
 "leaf": 542,
 "y": 3022,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "",
 "rest": "Jan. 7, ''^5, Deserted April 19, 1865."
@@ -149,7 +149,7 @@
 {
 "leaf": 544,
 "y": 951,
-"co": "B",
+"co": "C",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "Jan. 12, '65, 1"
@@ -1163,20 +1163,6 @@
 "co": "FS"
 },
 {
-"leaf": 541,
-"why": "text right of the name columns and no row above",
-"text": "COTvIPANY C.",
-"y": 1326,
-"co": "B"
-},
-{
-"leaf": 541,
-"why": "text right of the name columns and no row above",
-"text": "RECRUITED AT PHILADELPHIA.",
-"y": 1428,
-"co": "B"
-},
-{
 "leaf": 547,
 "why": "text right of the name columns and no row above",
 "text": "I",
@@ -1231,11 +1217,19 @@
 "text": "Company B."
 },
 {
+"leaf": 541,
+"kind": "company?",
+"raw": "C",
+"co": "C",
+"inferred": false,
+"text": "COTvIPANY C."
+},
+{
 "leaf": 544,
 "kind": "company",
 "raw": "D",
 "co": "D",
-"inferred": true,
+"inferred": false,
 "text": "Company D."
 },
 {
@@ -1295,12 +1289,7 @@
 "text": "UNASSIGNED MEN"
 }
 ],
-"company_gaps": [
-{
-"after": "B",
-"missing": "C"
-}
-],
+"company_gaps": [],
 "skipped_lines": [
 {
 "leaf": 533,
@@ -1625,39 +1614,46 @@
 "co": "B"
 },
 {
+"leaf": 541,
+"kind": "recruited",
+"text": "RECRUITED AT PHILADELPHIA.",
+"y": 1428,
+"co": "C"
+},
+{
 "leaf": 542,
 "kind": "head-far",
 "text": "512 TWENTY-NINTH KE(iLMENT,",
 "y": 189,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 542,
 "kind": "head-far",
 "text": "i",
 "y": 317,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 542,
 "kind": "head-far",
 "text": "s",
 "y": 359,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 542,
 "kind": "head-far",
 "text": "i",
 "y": 473,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 543,
 "kind": "foot",
 "text": "65",
 "y": 3598,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 544,

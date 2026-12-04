@@ -52,20 +52,6 @@
 "co": "E"
 },
 {
-"leaf": 567,
-"why": "text right of the name columns and no row above",
-"text": "COIIPANT H.",
-"y": 1434,
-"co": "G"
-},
-{
-"leaf": 567,
-"why": "text right of the name columns and no row above",
-"text": "RECRUITED IN VENANGO COUNTY.",
-"y": 1518,
-"co": "G"
-},
-{
 "leaf": 580,
 "why": "text right of the name columns and no row above",
 "text": "UI^ASSIGlsrED MEH^.",
@@ -139,11 +125,19 @@
 "text": "Company G."
 },
 {
+"leaf": 567,
+"kind": "company?",
+"raw": "H",
+"co": "H",
+"inferred": false,
+"text": "COIIPANT H."
+},
+{
 "leaf": 569,
 "kind": "company",
 "raw": "I",
-"co": "H",
-"inferred": true,
+"co": "I",
+"inferred": false,
 "text": "Company I."
 },
 {
@@ -151,7 +145,7 @@
 "kind": "company",
 "raw": "K",
 "co": "K",
-"inferred": true,
+"inferred": false,
 "text": "Company K."
 },
 {
@@ -171,12 +165,7 @@
 "text": "Company M."
 }
 ],
-"company_gaps": [
-{
-"after": "H",
-"missing": "I"
-}
-],
+"company_gaps": [],
 "skipped_lines": [
 {
 "leaf": 545,
@@ -417,11 +406,18 @@
 "co": "G"
 },
 {
+"leaf": 567,
+"kind": "recruited",
+"text": "RECRUITED IN VENANGO COUNTY.",
+"y": 1518,
+"co": "H"
+},
+{
 "leaf": 569,
 "kind": "recruited",
 "text": "RECRUITED IN VENANGO COUNTY.",
 "y": 2296,
-"co": "H"
+"co": "I"
 },
 {
 "leaf": 572,

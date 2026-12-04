@@ -186,13 +186,6 @@
 "co": "FS"
 },
 {
-"leaf": 853,
-"why": "text right of the name columns and no row above",
-"text": "RECRUITED AT PHILADELPHIA.",
-"y": 1370,
-"co": "FS"
-},
-{
 "leaf": 864,
 "why": "text right of the name columns and no row above",
 "text": "3 Transferred to Vet. Reserve Corps, Nov. 28, '63.",
@@ -207,18 +200,11 @@
 "co": "I"
 },
 {
-"leaf": 877,
-"why": "text right of the name columns and no row above",
-"text": "RECRUITED AT PHILADELPHIA.",
-"y": 1416,
-"co": "I"
-},
-{
 "leaf": 879,
 "why": "text right of the name columns and no row above",
 "text": "TJ:5^ASSIG2TED meist.",
 "y": 2449,
-"co": "I"
+"co": "K"
 }
 ],
 "headings": [
@@ -231,19 +217,27 @@
 "text": "FIELD AND STAFF OFFICERS."
 },
 {
+"leaf": 853,
+"kind": "company?",
+"raw": "?",
+"co": "A",
+"inferred": true,
+"text": "(inferred from the recruited line) RECRUITED AT PHILADELPHIA"
+},
+{
 "leaf": 856,
 "kind": "company",
 "raw": "B",
-"co": "A",
-"inferred": true,
+"co": "B",
+"inferred": false,
 "text": "Company B."
 },
 {
 "leaf": 858,
 "kind": "company?",
 "raw": "C",
-"co": "B",
-"inferred": true,
+"co": "C",
+"inferred": false,
 "text": "CoaiPANY C."
 },
 {
@@ -251,7 +245,7 @@
 "kind": "company",
 "raw": "D",
 "co": "D",
-"inferred": true,
+"inferred": false,
 "text": "Company D."
 },
 {
@@ -263,11 +257,19 @@
 "text": "Company E."
 },
 {
+"leaf": 868,
+"kind": "company?",
+"raw": "F",
+"co": "F",
+"inferred": false,
+"text": "COjUPANT F."
+},
+{
 "leaf": 870,
 "kind": "company",
 "raw": "G",
 "co": "G",
-"inferred": true,
+"inferred": false,
 "text": "Company G."
 },
 {
@@ -285,18 +287,17 @@
 "co": "I",
 "inferred": true,
 "text": "(inferred from the recruited line) RECRUITED AT PHILADELPHIA"
-}
-],
-"company_gaps": [
-{
-"after": "B",
-"missing": "C"
 },
 {
-"after": "E",
-"missing": "F"
+"leaf": 877,
+"kind": "company?",
+"raw": "?",
+"co": "K",
+"inferred": true,
+"text": "(inferred from the recruited line) RECRUITED AT PHILADELPHIA"
 }
 ],
+"company_gaps": [],
 "skipped_lines": [
 {
 "leaf": 852,
@@ -376,39 +377,46 @@
 "co": "FS"
 },
 {
+"leaf": 853,
+"kind": "recruited",
+"text": "RECRUITED AT PHILADELPHIA.",
+"y": 1370,
+"co": "A"
+},
+{
 "leaf": 854,
 "kind": "head-far",
 "text": "836 SEVBNTT-SECOITD SEGI3IENT,",
 "y": 180,
-"co": "FS"
+"co": "A"
 },
 {
 "leaf": 856,
 "kind": "head-far",
 "text": "838 SBVEIfTY-SBCOND EEaiMENT,",
 "y": 180,
-"co": "FS"
+"co": "A"
 },
 {
 "leaf": 856,
 "kind": "recruited",
 "text": "reckuited at philadelphia.",
 "y": 405,
-"co": "A"
+"co": "B"
 },
 {
 "leaf": 858,
 "kind": "recruited",
 "text": "RECRUITED .-^.T PHILADELPHIA.",
 "y": 2359,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 860,
 "kind": "head-far",
 "text": "842 SBVBNTY-SECOin) EEGIitBN^T,",
 "y": 170,
-"co": "B"
+"co": "C"
 },
 {
 "leaf": 862,
@@ -455,30 +463,23 @@
 {
 "leaf": 868,
 "kind": "head-far",
-"text": "COjUPANT F.",
-"y": 299,
-"co": "E"
-},
-{
-"leaf": 868,
-"kind": "head-far",
 "text": "EECKTJITED AT PHILADELPHIA.",
 "y": 372,
-"co": "E"
+"co": "F"
 },
 {
 "leaf": 870,
 "kind": "head-far",
 "text": "852 SE\\'B*fTr-SECOND KEGEVIENT,",
 "y": 188,
-"co": "E"
+"co": "F"
 },
 {
 "leaf": 870,
 "kind": "head-far",
 "text": "P",
 "y": 403,
-"co": "E"
+"co": "F"
 },
 {
 "leaf": 870,
@@ -523,11 +524,18 @@
 "co": "I"
 },
 {
+"leaf": 877,
+"kind": "recruited",
+"text": "RECRUITED AT PHILADELPHIA.",
+"y": 1416,
+"co": "K"
+},
+{
 "leaf": 878,
 "kind": "head-far",
 "text": "860 SEVENTY-SECOND EEGIXENT,",
 "y": 188,
-"co": "I"
+"co": "K"
 }
 ]
 }

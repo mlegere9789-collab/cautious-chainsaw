@@ -97,6 +97,7 @@ def write_unit(u):
     by_code = collections.defaultdict(list)
     ocr = set()
     yes, no, basis = [], [], []
+    basis_ix = {}     # basis text -> index in the table `basis` (each yes/no row is [row, index of its basis])
     names_n = []
     cells = []
     for i, x in enumerate(keep):
@@ -113,12 +114,11 @@ def write_unit(u):
         if 'D' in f['flags']:
             continue
         st, why = D.on_rolls(toks)
-        if st == 'yes':
-            yes.append(i)
-        elif st == 'no':
-            no.append(i)
         if st:
-            basis.append([i, why])
+            if why not in basis_ix:
+                basis_ix[why] = len(basis)
+                basis.append(why)
+            (yes if st == 'yes' else no).append([i, basis_ix[why]])
     sha = meta['sha256']
     flags = {'f': 'roster2-flags/1', 'u': u['key'], 'n': n, 'unit_file_raw_lines_sha256': sha, 'about': ABOUT,
              'codes': {c: CODES[c] for c in sorted(by_code)}, 'rows': {c: v for c, v in sorted(by_code.items())},

@@ -221,7 +221,7 @@
 {
 "leaf": 704,
 "y": 602,
-"co": "C",
+"co": "D",
 "why": "no name (the text layer lost the name cell)",
 "left": "do",
 "rest": "Jan. 9, '65, 1 Mustered out with company, June 9, 1865."
@@ -229,7 +229,7 @@
 {
 "leaf": 704,
 "y": 661,
-"co": "C",
+"co": "D",
 "why": "no name (the text layer lost the name cell)",
 "left": "do",
 "rest": ". . Aug. 23, '62, Transferred to company F, '99th regiment P. V."
@@ -237,7 +237,7 @@
 {
 "leaf": 704,
 "y": 808,
-"co": "C",
+"co": "D",
 "why": "no name (the text layer lost the name cell)",
 "left": ".do",
 "rest": ". .. Aug. 23, 'G2, 3 Mustered out with company, June 9, 1S65."
@@ -245,7 +245,7 @@
 {
 "leaf": 704,
 "y": 1072,
-"co": "C",
+"co": "D",
 "why": "no name (the text layer lost the name cell)",
 "left": "do",
 "rest": "Aug. 23, '62, Deserted September 1, 1862."
@@ -253,7 +253,7 @@
 {
 "leaf": 709,
 "y": 548,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "",
 "rest": "Aug. 26, '62, 3"
@@ -261,7 +261,7 @@
 {
 "leaf": 709,
 "y": 578,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "Aug. 26. '62,"
@@ -269,7 +269,7 @@
 {
 "leaf": 709,
 "y": 752,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do....",
 "rest": "Aug. 26, '62, 3 Deserted— r?fd—mus. out with Co., June 9, '6.5."
@@ -277,7 +277,7 @@
 {
 "leaf": 709,
 "y": 928,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "",
 "rest": "Aug. 26. '62, 3 Mustered out with comoanv, Jane 9, 1865."
@@ -285,7 +285,7 @@
 {
 "leaf": 709,
 "y": 1045,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do.",
 "rest": "Aug. 26, '62, 3 Mustered out with company. June 9, 186.i."
@@ -293,7 +293,7 @@
 {
 "leaf": 709,
 "y": 1074,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "do",
 "rest": "Aug. 26, '62, 3 Deserted— ret'd—mus. out with Co., June 9. 186.5."
@@ -301,7 +301,7 @@
 {
 "leaf": 709,
 "y": 1164,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do",
 "rest": "Aug. 26, '62, 3 Discharged .\\ugust, 1862."
@@ -309,7 +309,7 @@
 {
 "leaf": 709,
 "y": 1222,
-"co": "F",
+"co": "G",
 "why": "no name (the text layer lost the name cell)",
 "left": "...do.",
 "rest": ". Aug. 26, '62, 3 Discharged on Surgeon's ce'rtirica'te. Feb. IS, \"6.3."
@@ -378,34 +378,6 @@
 "text": "ISTO SERVICE. Alii",
 "y": 615,
 "co": "FS"
-},
-{
-"leaf": 702,
-"why": "text right of the name columns and no row above",
-"text": "OOM'PANT D.",
-"y": 1660,
-"co": "C"
-},
-{
-"leaf": 702,
-"why": "text right of the name columns and no row above",
-"text": "RECRUITED AT PHILADELPHI.V.",
-"y": 1745,
-"co": "C"
-},
-{
-"leaf": 707,
-"why": "text right of the name columns and no row above",
-"text": "C 03IPANY G.",
-"y": 1866,
-"co": "F"
-},
-{
-"leaf": 707,
-"why": "text right of the name columns and no row above",
-"text": "RECRUITED AT PHILADELPHIA.",
-"y": 1951,
-"co": "F"
 }
 ],
 "headings": [
@@ -442,11 +414,19 @@
 "text": "Company C ."
 },
 {
+"leaf": 702,
+"kind": "company?",
+"raw": "D",
+"co": "D",
+"inferred": false,
+"text": "OOM'PANT D."
+},
+{
 "leaf": 704,
 "kind": "company",
 "raw": "E",
 "co": "E",
-"inferred": true,
+"inferred": false,
 "text": "Company E."
 },
 {
@@ -458,11 +438,19 @@
 "text": "Company F."
 },
 {
+"leaf": 707,
+"kind": "company?",
+"raw": "G",
+"co": "G",
+"inferred": false,
+"text": "C 03IPANY G."
+},
+{
 "leaf": 709,
 "kind": "company",
 "raw": "H",
 "co": "H",
-"inferred": true,
+"inferred": false,
 "text": "Company H."
 },
 {
@@ -482,16 +470,7 @@
 "text": "Company K."
 }
 ],
-"company_gaps": [
-{
-"after": "C",
-"missing": "D"
-},
-{
-"after": "F",
-"missing": "G"
-}
-],
+"company_gaps": [],
 "skipped_lines": [
 {
 "leaf": 696,
@@ -585,18 +564,25 @@
 "co": "C"
 },
 {
+"leaf": 702,
+"kind": "recruited",
+"text": "RECRUITED AT PHILADELPHI.V.",
+"y": 1745,
+"co": "D"
+},
+{
 "leaf": 704,
 "kind": "head-far",
 "text": "68G SIXTY-EIGHTH KEaLMEXT,",
 "y": 170,
-"co": "C"
+"co": "D"
 },
 {
 "leaf": 704,
 "kind": "head-far",
 "text": "1",
 "y": 285,
-"co": "C"
+"co": "D"
 },
 {
 "leaf": 704,
@@ -642,24 +628,31 @@
 },
 {
 "leaf": 707,
+"kind": "recruited",
+"text": "RECRUITED AT PHILADELPHIA.",
+"y": 1951,
+"co": "G"
+},
+{
+"leaf": 707,
 "kind": "foot",
 "text": "X — VOL. n.",
 "y": 2631,
-"co": "F"
+"co": "G"
 },
 {
 "leaf": 708,
 "kind": "head-far",
 "text": "090 SIXTY-EIGHTH KBGniErSTT,",
 "y": 162,
-"co": "F"
+"co": "G"
 },
 {
 "leaf": 708,
 "kind": "head-far",
 "text": "HEaiAEKS.",
 "y": 313,
-"co": "F"
+"co": "G"
 },
 {
 "leaf": 709,
