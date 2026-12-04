@@ -1031,3 +1031,77 @@ Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAM
 - us-3c-1d:0408: ASOF_WIDE(waiver)
 - us-3c-1d:0434: FIGURE_DISAGREE
 Beyond date/tier/anchor/note: change.date and to/from nulled on 16 lines (0065 0067 0069-0072 0074 0076 0077 0080 0084 0087 0088 0312 0320 0321: day not stated); value.period widened to as_of on 0127 0128 0282 0283 0290 0296 0407 (single day not stated); 0317 as_of and period set to 1863-07-02 (the inscription's date); 0308 as_of 1861-04-01/1861-06-01 (was an unstated point day); 0243, 0284, 0325 now supersede 0072, 0080, 0070 (the dated line replaces the line whose day was nulled); FIGURE_DISAGREE: 0230 0434 0117 0120 0289 0318 0319 0247 0126 0299 0307 and their counterparts (return rows 0089 0090 0094 0097-0099 0101 0102 0105 0107 0110 0116 and 0119 0121 0122 0246 0286 0296 0407 0282 0283 0127 0128) put into shared conflict sets, no default, false distinct_basis removed; the 141st sets (report_statement_1863_07_02 and monument_counts) merged under one key; waivers on 0239 0249 0344 0286 0408 (ASOF_WIDE, reasons stated).
+
+## us-art-corps
+- us-art-corps:0025: ANCHOR
+- us-art-corps:0032: ANCHOR
+- us-art-corps:0033: ANCHOR
+- us-art-corps:0038: ANCHOR
+- us-art-corps:0041: ANCHOR
+- us-art-corps:0044: ANCHOR
+- us-art-corps:0048: ANCHOR
+- us-art-corps:0055: ANCHOR
+- us-art-corps:0058: ANCHOR
+- us-art-corps:0066: ANCHOR
+- us-art-corps:0069: ANCHOR
+- us-art-corps:0096: ANCHOR
+- us-art-corps:0106: ASOF_HOUR
+- us-art-corps:0110: CONFLICT
+- us-art-corps:0111: ASOF_HOUR+WAIVER, CONFLICT
+- us-art-corps:0113: CONFLICT
+- us-art-corps:0114: ASOF_HOUR+WAIVER, CONFLICT
+- us-art-corps:0120: CONFLICT
+- us-art-corps:0122: ASOF_HOUR+WAIVER, CONFLICT
+- us-art-corps:0138: CONFLICT
+- us-art-corps:0139: ASOF_HOUR+WAIVER, CONFLICT
+- us-art-corps:0147: ASOF_HOUR
+- us-art-corps:0154: CONFLICT
+- us-art-corps:0155: ASOF_HOUR+WAIVER, CONFLICT
+- us-art-corps:0164: FIGURE_DISAGREE
+- us-art-corps:0167: FIGURE_DISAGREE
+- us-art-corps:0178: FIGURE_DISAGREE
+- us-art-corps:0185: FIGURE_DISAGREE
+- us-art-corps:0187: FIGURE_DISAGREE
+- us-art-corps:0188: FIGURE_DISAGREE
+- us-art-corps:0198: FIGURE_DISAGREE
+- us-art-corps:0202: ASOF_WIDE(period)
+- us-art-corps:0203: ASOF_WIDE(period)
+- us-art-corps:0205: ASOF_WIDE, FIGURE_DISAGREE
+- us-art-corps:0207: ASOF_WIDE(period)
+- us-art-corps:0208: ASOF_WIDE(period)
+- us-art-corps:0209: ASOF_WIDE
+- us-art-corps:0210: FIGURE_DISAGREE
+- us-art-corps:0211: FIGURE_DISAGREE
+- us-art-corps:0212: FIGURE_DISAGREE
+- us-art-corps:0215: FIGURE_DISAGREE
+- us-art-corps:0220: ASOF_WIDE
+- us-art-corps:0227: ASOF_WIDE
+- us-art-corps:0229: ASOF_WIDE
+- us-art-corps:0232: ASOF_WIDE
+- us-art-corps:0233: ASOF_WIDE
+- us-art-corps:0246: ASOF_WIDE
+- us-art-corps:0252: ASOF_WIDE
+- us-art-corps:0253: ANCHOR(tier)
+- us-art-corps:0254: ANCHOR(tier)
+- us-art-corps:0255: ANCHOR(tier), ANCHOR(year)
+- us-art-corps:0256: ANCHOR(tier), ANCHOR(year)
+- us-art-corps:0257: ANCHOR(year)
+- us-art-corps:0258: ANCHOR(year)
+- us-art-corps:0259: ANCHOR(year)
+- us-art-corps:0260: ANCHOR(tier)
+- us-art-corps:0263: ANCHOR(tier), ASOF_WIDE
+- us-art-corps:0264: ASOF_WIDE
+- us-art-corps:0265: ASOF_WIDE
+- us-art-corps:0267: ANCHOR, ANCHOR(tier)
+- us-art-corps:0268: ANCHOR, ASOF_WIDE
+- us-art-corps:0269: ASOF_WIDE
+- us-art-corps:0270: ANCHOR(tier), ASOF_WIDE
+- us-art-corps:0271: ANCHOR(tier), ASOF_WIDE
+- us-art-corps:0272: ANCHOR
+- us-art-corps:0279: ASOF_HOUR
+- us-art-corps:0292: ASOF_WIDE(waiver)
+- us-art-corps:0293: ASOF_WIDE(waiver)
+- us-art-corps:0294: ASOF_WIDE(waiver)
+- us-art-corps:0295: ASOF_WIDE(waiver)
+- us-art-corps:0296: ASOF_WIDE(waiver)
+Beyond date/tier/anchor/note: 0025 and 0033 quotes extended back to the unit designation (ocr_corrected, offsets moved); change.date and to/from nulled on 0252 0263 0264 0265 0270 0271 (day not stated); value.period set to as_of on 0202 0203 0207 0208; hours removed from as_of of 0111 0114 0122 0139 0155 (date alone), 0147 as_of now 1863-07-01T11:00 (the text says about 11 a.m.), stale ASOF_NARROW waivers removed; 0246 as_of 1863-07-03 (the text names 3 July); same-day gun lines 0110/0111, 0113/0114, 0120/0122, 0138/0139, 0154/0155 now share a conflict key (the date alone cannot order them); FIGURE_DISAGREE: 0198 0215 0210 0211 0212 and counterparts (0164 0167 0185 0187 0188, 0178, 0205) in shared conflict sets, false distinct_basis removed; waivers on 0292-0296 (ASOF_WIDE, reason stated).
