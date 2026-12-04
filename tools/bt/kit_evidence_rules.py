@@ -239,7 +239,7 @@ def _day_mentions_raw(text):
             pts.add(b)
             if a != b:
                 multis.append((a[0], [a[1], b[1]]) if a[0] == b[0] else (None, [a[1], b[1]]))
-    seq = r'((?:\d{1,2}(?!\d)(?!\s*(?:[ap]\.?\s?m\b|o\'?\s?clock))' + _ORD + r'?(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)'
+    seq = r'((?:\d{1,2}(?!\d)(?!\s*(?:[ap]\.?\s?m\b|o\'?\s?clock))(?!\s+(?:officers?|men\b|enlisted|horses|guns|pieces|muskets|rifles|rounds|miles|killed|wounded|missing|prisoners|rations|companies|regiments|per\b|days?\b))' + _ORD + r'?(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)'
     for m in re.finditer(r'\b(' + _MONRE + r')\b\.?\s*(?:the\s+)?' + seq, text, re.I):
         days, multi = _seq(m.group(2))
         add(_MON[m.group(1).lower()], days, multi)
@@ -370,7 +370,7 @@ def names_findings(o, entry, anchor_text):
 # ------------------------------------------------------------------------------------------------------------------------------
 # enlisted_only
 ENLISTED_RE = re.compile(r"enlisted|exclusive of|excluding|not including|exclusively|besides|in addition|not counting|apart from|rank and file|non-?commissioned|privates|"
-                         r"(?:and|with|plus|also)\s+(?:\w+\s+){0,3}officers|officers?\s+(?:not|are not|were not)|without (?:the )?officers|(?:the )?officers? (?:and|being|are)", re.I)
+                         r"(?:and|with|plus|also)\s+(?:\w+\s+){0,3}of[fi]{1,2}i?c[eo]rs?|of[fi]{1,2}i?c[eo]rs?\s+(?:not|are not|were not)|without (?:the )?of[fi]{1,2}i?c[eo]rs?|(?:the )?of[fi]{1,2}i?c[eo]rs? (?:and|being|are)", re.I)    # the OCR often prints ofiicers
 
 
 def enlisted_findings(o, anchor_text):

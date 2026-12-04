@@ -45,11 +45,14 @@ export class FirePlan {
     this.fireAt = this.breech ? 0.2 : 0.12 + 0.667 + PAUSE_S;                    // aim (1 motion) + pause + 0.12 s into Fire
     this.figOff = new Float64Array(this.n); this.figPace = new Float64Array(this.n); this.fa = new Float64Array(this.n);
     this.kmaxA = new Float64Array(this.n).fill(NaN); this.cycleBase = new Float64Array(this.n); this.slack = new Float64Array(this.n); // seconds per round of figure i (inside the declared range, spread by the hash); jitter bound
+    // the shortest interval between two shots of one man: the loading floor, and for a muzzle-loading long arm the declared minimum cycle as well (gate Q14.4: the product's own 20 to 30 s a round is 2 to 3 a minute;
+    // a pace spread or a jitter that took one interval under 20 s let a man fire four rounds inside a minute): the pace is clamped at the minimum and the jitter is bounded by (C - min) / 2, so every interval is >= min
+    const lo = this.weapon === 'long_arm' ? Math.max(this.floor, this.cycleMin + 1e-4) : this.floor;     // + 0.1 ms: so that three intervals never sum to a hair under 60 s in floating point
     for (let i = 0; i < this.n; i++) {
       const r = rnd(this.seed, this.uid, i, 1), cyc = this.cycleMin + (this.cycleMax - this.cycleMin) * r; // each man's own pace inside the declared range
       const d = (rnd(this.seed, this.uid, i, 2) * 2 - 1) * this.paceSpread; this.figPace[i] = d;
-      const C = Math.max(this.breech ? 0.5 : this.floor, cyc * (1 + d)); this.cycleBase[i] = C;
-      this.fa[i] = this.fireAtFrac != null ? this.fireAtFrac * C : this.fireAt; this.slack[i] = this.breech ? 0.15 * C : Math.min(0.15 * C, Math.max(0, (C - this.floor) / 2)); this.figOff[i] = this._offset(i, C);
+      const C = Math.max(this.breech ? 0.5 : lo, cyc * (1 + d)); this.cycleBase[i] = C;
+      this.fa[i] = this.fireAtFrac != null ? this.fireAtFrac * C : this.fireAt; this.slack[i] = this.breech ? 0.15 * C : Math.min(0.15 * C, Math.max(0, (C - lo) / 2)); this.figOff[i] = this._offset(i, C);
     }
   }
   // start offset of figure i's cycle 0 boundary relative to startS (seconds)

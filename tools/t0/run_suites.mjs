@@ -262,10 +262,14 @@ for (const s of selected) {
     const gates = ['R0', 'R1a', 'R1b', 'R1c'].map((t) => { try { const g = JSON.parse(fs.readFileSync(path.join(REPO, 'release', t, 'gate.json'), 'utf8')); return { train: t, ok: !!g.ok, checks: (g.checks || []).length, failed: (g.checks || []).filter((c) => !c.ok).map((c) => c.id) }; } catch (e) { return { train: t, ok: false, error: String(e.message) }; } });
     Object.assign(rec, { exit: gates.every((g) => g.ok) ? 0 : 1, gates, seconds: 0, ok: gates.every((g) => g.ok), passed: gates.filter((g) => g.ok).length, total: gates.length, skipped: 0, failed: gates.filter((g) => !g.ok).length, tiles: 0 });
   } else if (s.parallel) {
-    const runs = await Promise.all(s.parallel.map((a) => runProc(s.cmd, a)));
+    // T0_SERIAL_SLICES=1 (off by default): run the slices one after the other.  For a 4-vCPU software-GL machine on which four parallel Chrome sessions are themselves the load that fails timing-bound assertions
+    // (T0-MFIX-11 passes alone, fails in the parallel run); no assertion changes, the seconds of the suite become the sum of its slices.
+    let runs;
+    if (process.env.T0_SERIAL_SLICES === '1') { runs = []; for (const a of s.parallel) runs.push(await runProc(s.cmd, a)); }
+    else runs = await Promise.all(s.parallel.map((a) => runProc(s.cmd, a)));
     const parts = runs.map((r) => ({ exit: r.code, seconds: r.seconds, ...parse(r.out), tail: r.out.split(/\r?\n/).filter((l) => /^FAIL /.test(l)).slice(0, 6) }));
     const sum = (k) => parts.reduce((a, p) => a + (p[k] || 0), 0);
-    Object.assign(rec, { parts, exit: Math.max(...runs.map((r) => r.code)), seconds: Math.max(...runs.map((r) => r.seconds)), passed: sum('passed'), total: sum('total'), skipped: sum('skipped'), failed: sum('failed'), tiles: Math.max(...parts.map((p) => p.tiles || 0)) });
+    Object.assign(rec, { parts, exit: Math.max(...runs.map((r) => r.code)), seconds: process.env.T0_SERIAL_SLICES === '1' ? runs.reduce((a, r) => a + r.seconds, 0) : Math.max(...runs.map((r) => r.seconds)), passed: sum('passed'), total: sum('total'), skipped: sum('skipped'), failed: sum('failed'), tiles: Math.max(...parts.map((p) => p.tiles || 0)) });
     rec.ok = rec.exit === 0 && rec.failed === 0 && rec.passed === rec.total - rec.skipped;
     rec.failLines = parts.flatMap((p) => p.tail);
   } else {

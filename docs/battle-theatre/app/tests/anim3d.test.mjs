@@ -178,6 +178,14 @@ test('fire plan: shots per man per minute lie inside the declared range; no man 
   for (const mode of ['volley', 'company', 'file', 'rank', 'at_will', 'squad', 'wing', 'battalion', 'skirmish']) { const p = FirePlan.create({ unitId: 'R-' + mode, n: 200, seed: 1863, mode, startS: 0, endS: 600, cycleS: { min: 20, max: 30 }, files: 100, ranks: 2, companies: 10 }); const per = new Array(200).fill(0), last = new Array(200).fill(-1e9); let minGap = 1e9;
     p.shotsBetween(-1, 700, (i, t) => { per[i]++; minGap = Math.min(minGap, t - last[i]); last[i] = t; }); const mean = per.reduce((a, b) => a + b, 0) / 200 / 10; assert.ok(mean > 1.8 && mean < 3.2, `${mode}: ${mean.toFixed(2)} rounds a minute`); assert.ok(minGap >= p.floor * 0.7 - 1e-6, `${mode}: shortest gap ${minGap.toFixed(2)} s, floor ${p.floor.toFixed(2)}`); }
 });
+test('fire plan (gate Q14.4): a muzzle-loading long arm never fires more than 3 shots in any 60-second window when the declared cycle is 20 to 30 s: the pace spread and the jitter cannot take an interval under the declared minimum', () => {
+  for (const mode of ['volley', 'company', 'file', 'rank', 'at_will', 'squad', 'wing', 'battalion', 'skirmish']) for (const seed of [1863, 7, 99]) {
+    const p = FirePlan.create({ unitId: 'Q144-' + mode, n: 300, seed, mode, startS: 0, endS: 3600, cycleS: { min: 20, max: 30 }, files: 150, ranks: 2, companies: 10, weapon: 'long_arm' }), per = Array.from({ length: 300 }, () => []);
+    p.shotsBetween(-1, 4000, (i, t) => per[i].push(t)); let worst = 0, minGap = 1e9;
+    for (const ts of per) { ts.sort((a, b) => a - b); let j = 0; for (let a = 0; a < ts.length; a++) { while (ts[a] - ts[j] >= 60) j++; worst = Math.max(worst, a - j + 1); if (a) minGap = Math.min(minGap, ts[a] - ts[a - 1]); } }
+    assert.ok(worst <= 3, `${mode} seed ${seed}: ${worst} shots in one 60 s window`); assert.ok(minGap >= 20, `${mode} seed ${seed}: shortest interval ${minGap.toFixed(2)} s under the declared 20 s`);
+  }
+});
 test('fire plan: the documented structure of the modes (file from the right, rank: rear first, company/volley together, at will independent)', () => {
   const first = (mode, n = 200, files = 100) => { const p = FirePlan.create({ unitId: 'S-' + mode, n, seed: 7, mode, startS: 0, endS: 120, cycleS: { min: 24, max: 24 }, files, ranks: 2, companies: 1, paceSpread: 0 }); const f = new Array(n).fill(Infinity); p.shotsBetween(-1, 200, (i, t) => { if (t < f[i]) f[i] = t; }); return { f, p }; };
   const file = first('file', 100, 50), f0 = file.f.slice(0, 50); for (let k = 1; k < 50; k++) assert.ok(f0[k] >= f0[k - 1] - 0.5, 'file ' + k); assert.ok(f0[49] - f0[0] > 5, 'the ripple runs along the line'); // right-hand file first

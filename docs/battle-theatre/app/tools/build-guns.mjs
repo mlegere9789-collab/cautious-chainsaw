@@ -8,7 +8,7 @@ const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 const STATE = [[/new york/g, 'ny'], [/massachusetts/g, 'ma'], [/connecticut/g, 'ct'], [/new hampshire/g, 'nh'], [/pennsylvania/g, 'pa'], [/rhode island/g, 'ri'], [/maryland/g, 'md'], [/new jersey/g, 'nj'], [/\bw\.?\s?va\.?/g, 'wv'], [/\bmaine\b/g, 'me'], [/\bohio\b/g, 'oh'], [/\bmichigan\b/g, 'mi']];
 export const normBattery = s => { let t = String(s).toLowerCase().replace(/[’']/g, '').replace(/independent/g, ''); for (const [re, to] of STATE) t = t.replace(re, to); return t.replace(/(\d+)(st|nd|rd|th)\b/g, '$1').replace(/[^a-z0-9]/g, ''); };
 
-// The verified battery table (kit/verified_batteries.json, built from the Official Records and state volumes by tools/bt/kit_verified.py) as the layer adopts it (gate Q14.5): a battery of the roster whose table row is
+// The verified battery table (kit/verified_batteries.json, built from the Official Records and state volumes by tools/bt/kit_verified.py) as the layer adopts it (gate Q14.5): a battery (or a battalion leaf of the roster, whose row is in the `formations` block) whose table row is
 // `verified` takes a gun count when ONE count lies inside the documented range of every date the table has in the states present or engaged (the same dates the gate compares). A count that differs by date
 // (6, then 5, then 4) is not one number and the layer has no per-date gun count: such a battery is not adopted and keeps what it had. A conflict set (`alt` lines, status conflict) is never adopted, no default is chosen.
 // The count drawn is the top of the common range (a point where the lines agree); the type is named only where the figures name or narrow it to one, else it stays open and `type_candidates` lists the allowed ones.
@@ -17,7 +17,7 @@ export function verifiedGuns(vb, hist, kitMatched = []) {
   const kitBy = new Map(kitMatched.map(m => [m.history, m]));
   const out = [];
   for (const u of hist) {
-    const b = (vb.batteries || {})[u.id];
+    const b = (vb.batteries || {})[u.id] || (u.level === 'artillery_battalion' ? (vb.formations || {})[u.id] : null);       // a battalion of the roster that has no batteries of its own is a leaf: its row is in the table's `formations` block
     if (!b || b.status !== 'verified' || b.unverified || !Object.keys(b.range_by_date || {}).length) continue;
     let lo = -Infinity, hi = Infinity, used = 0; const dates = {};
     for (const [d, st] of Object.entries(b.range_by_date)) {
@@ -48,6 +48,7 @@ export function verifiedGuns(vb, hist, kitMatched = []) {
 export function build() {
   const ab = J('kit/artillery_batteries.json'), units = J('history/units.json').units;
   const hist = units.filter(u => u.arm === 'artillery' && u.level === 'battery'), byNorm = new Map();
+  const parents = new Set(units.map(u => u.parent)), leafBattalions = units.filter(u => u.arm === 'artillery' && u.level === 'artillery_battalion' && !parents.has(u.id));
   for (const u of hist) { const k = normBattery(u.name); if (!byNorm.has(k)) byNorm.set(k, []); byNorm.get(k).push(u); }
   const vbDoc = fs.existsSync(path.join(BT, 'kit/verified_batteries.json')) ? J('kit/verified_batteries.json') : { batteries: {} };
   const stated = Object.values(ab.batteries).filter(b => String(b.guns_status).startsWith('stated')), matched = [], combined = [], unmatched = [];
@@ -68,7 +69,7 @@ export function build() {
     _doc: 'Gun counts as STATED in the kit data (PDF B.6.14), keyed to the batteries of the order of battle. A battery not listed here has no stated gun count and is drawn without guns (its card says so); no default count (the 4-gun Confederate default of the PDF is a total check only) is ever applied. Built by app/tools/build-guns.mjs.',
     kit_counts: { batteries_in_kit: Object.keys(ab.batteries).length, with_stated_guns: stated.length },
     matched: matched.sort((a, b) => a.history.localeCompare(b.history)), combined, unmatched,
-    verified: verifiedGuns(vbDoc, hist, matched).sort((a, b) => a.history.localeCompare(b.history)),
+    verified: verifiedGuns(vbDoc, [...hist, ...leafBattalions], matched).sort((a, b) => a.history.localeCompare(b.history)),
     detachment: { crew_per_piece: 9, basis: 'the printed manuals’ detachment: gunner and Nos. 1-7, chief of caisson ninth (kit/KIT-NOTES.md section 4 item 11; drill/drill_artillery.json); the PDF’s “eight at the piece” leaves the chief of caisson with the caisson', tier: 'documented', source_keys: ['FIELDART-1863'], limbers_behind_m: [10, 15], limbers_note: 'PDF B.6.14.9 inferred 10-15 yd behind; the manual puts the limber end-of-pole 6 yd from the trail handspike when unlimbered (inferred, weak)', teams: { teams_per_gun: 2, horses_per_team: 6, drivers_per_team: 3 } },
   };
 }

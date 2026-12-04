@@ -271,6 +271,43 @@ class Counts(unittest.TestCase):                       # Q14.5
         D['batteries'][0]['guns']['types'] = [{'type_id': '3inch_ordnance_rifle', 'count': 6, 'printed_type': 'six 3-inch'}]
         self.assertEqual(one(run(D=D, vb=F.q14_vb()), 'Q14.5', '/us-b1/')['result'], 'FAIL')
 
+    # ---- the table's `formations` block, date-less rows and explicit piece types (triage of Q14.5: 17 "no row" items, one refused type)
+    def _formation_vb(self, count=6, date='1863-07-02'):
+        vb = F.q14_vb(count=count, date=date)
+        vb['formations'] = {'us-b1': vb['batteries'].pop('us-b1')}
+        vb['formations']['us-b1']['level'] = 'artillery_battalion'
+        return vb
+
+    def test_a_battalion_leaf_whose_row_is_in_the_formations_block_is_compared_not_blocked(self):
+        self.assertEqual(one(run(vb=self._formation_vb(count=6)), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        r = one(run(vb=self._formation_vb(count=4)), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('count equals a verified total', r['reason'])
+
+    def test_a_battery_row_wins_over_a_formation_row_of_the_same_id(self):
+        vb = self._formation_vb(count=4)
+        vb['batteries']['us-b1'] = F.q14_vb(count=6)['batteries']['us-b1']
+        self.assertEqual(one(run(vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
+
+    def test_a_date_less_row_is_the_stated_figure_for_any_time_the_unit_is_on_the_field(self):
+        self.assertEqual(one(run(vb=F.q14_vb(count=6, date='undated')), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        self.assertEqual(one(run(vb=F.q14_vb(count=4, date='undated')), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+        D = F.q14_dump()
+        D['batteries'][0]['guns'].update({'status': 'not_drawn', 'count': None, 'types': []})
+        D['batteries'][0]['world']['guns'] = 0
+        D['plans']['default'] = []
+        self.assertEqual(one(run(D=D, vb=F.q14_vb(count=6, date='undated')), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
+    def test_a_type_the_table_names_explicitly_is_allowed_and_one_it_does_not_name_still_fails(self):
+        vb = F.q14_vb()
+        vb['batteries']['us-b1']['guns'][0]['pieces'] = [{'printed': 'four James rifles', 'count': 4, 'type_id': '14pdr_james_rifle', 'type_candidates': []},
+                                                         {'printed': 'two howitzers', 'count': 2, 'type_id': None, 'type_candidates': ['12pdr_howitzer']}]
+        D = F.q14_dump()
+        D['batteries'][0]['guns']['types'] = [{'type_id': '14pdr_james_rifle', 'count': 4, 'printed_type': 'four James rifles'}, {'type_id': '12pdr_howitzer', 'count': 2, 'printed_type': 'two howitzers'}]
+        self.assertEqual(one(run(D=D, vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        D['batteries'][0]['guns']['types'][0]['type_id'] = '3inch_ordnance_rifle'
+        self.assertEqual(one(run(D=D, vb=vb), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
     def test_an_unverified_row_is_blocked_not_failed(self):
         vb = F.q14_vb()
         vb['batteries']['us-b1'].update({'unverified': True, 'range_by_date': {}})

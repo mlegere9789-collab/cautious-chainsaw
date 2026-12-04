@@ -83,6 +83,10 @@ class AsOf(unittest.TestCase):
         o = ev(as_of='1863-07-04', quote='JULY 4th, 6 P. M. The Fifty-seventh Pennsylvania, Colonel Smith, was in line.')
         self.assertEqual(codes(o), [])
 
+    def test_a_count_after_a_date_is_not_a_second_day(self):
+        o = ev(as_of='1863-06-30', basis='present_for_duty', quote='Present for duty June 30, 24 officers and 545 men of the Fifty-seventh Pennsylvania, Colonel Smith.')
+        self.assertNotIn('ASOF_NARROW', codes(o))
+
     def test_other_months_pin_a_day(self):
         o = ev(as_of='1861-10-15', quote='On October 15 the men of the Fifty-seventh Pennsylvania, Colonel Smith, received muskets.')
         self.assertNotIn('ASOF_POINT', codes(o))
@@ -167,6 +171,10 @@ class Enlisted(unittest.TestCase):
 
     def test_enlisted_only_with_statement(self):
         o = strength(300, 300, men='enlisted_only', quote='The Fifty-seventh Pennsylvania went in with 300 enlisted men, exclusive of officers.')
+        self.assertNotIn('ENLISTED', codes(o))
+
+    def test_enlisted_only_ocr_damaged_officers(self):
+        o = strength(348, 348, men='enlisted_only', quote='The Fifty-seventh Pennsylvania went into the engagement with 348 men and 35 ofiicers.')
         self.assertNotIn('ENLISTED', codes(o))
 
     def test_enlisted_only_with_officers_additional(self):

@@ -465,7 +465,8 @@ def q145_counts(rec, env, D, K, rows, rowmap):
     vbu = {}
     table_ok = vb is not None and vb.get('schema') in VB_SCHEMAS
     if table_ok:
-        vbu = dict(vb.get('batteries') or {})
+        vbu = dict(vb.get('formations') or {})       # a battalion (or group, brigade) that is a leaf of the roster has no batteries under it: its row is in the table's `formations` block
+        vbu.update(vb.get('batteries') or {})           # a battery row wins over a formation row of the same id
     fired = {}
     for p in D['plans'].get('default', []):
         if p['activity'] == 'serve_guns':
@@ -493,7 +494,10 @@ def q145_counts(rec, env, D, K, rows, rowmap):
         cmp_ = []
         for d, st in sorted(t['range_by_date'].items()):
             end = date_end_min(d)
-            present = (b.get('enter_min') is not None and end is not None and b['enter_min'] <= end)
+            if d == 'undated':                          # a figure the record states for the unit without a date (the table's own key): it holds at any time the unit is on the field
+                present = b.get('enter_min') is not None
+            else:
+                present = (b.get('enter_min') is not None and end is not None and b['enter_min'] <= end)
             have = (g['count'] if g['status'] == 'drawn' else 0) if present else 0
             ok = any(r['low'] <= have <= r['high'] for s_, r in st.items() if s_ in ('present', 'engaged'))
             cmp_.append({'date': d, 'layer_guns': have, 'present': present, 'table': {s_: [r['low'], r['high']] for s_, r in st.items()}, 'ok': ok})
@@ -502,6 +506,8 @@ def q145_counts(rec, env, D, K, rows, rowmap):
         for f in t.get('guns') or []:
             for pc in f.get('pieces') or []:
                 cand |= set(pc.get('type_candidates') or [])
+                if pc.get('type_id'):                    # a type the table names outright is allowed as much as one it only lists as a candidate
+                    cand.add(pc['type_id'])
         conds2 = [cond('the count equals a verified total for every date the table has', all(c['ok'] for c in cmp_), json.dumps([c for c in cmp_ if not c['ok']][:2])),
                   cond('the type is one the verified figures allow', (not cand) or (not types) or types <= cand, 'layer %s, table %s' % (sorted(types), sorted(cand)))]
         bad2 = first_failed(conds2)
