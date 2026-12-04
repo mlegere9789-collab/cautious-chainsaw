@@ -820,3 +820,24 @@ Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAM
 - cs-heth:0149: ANCHOR
 - cs-heth:0152: ASOF_WIDE
 - cs-heth:0158: ASOF_WIDE
+
+## cs-pender
+- cs-pender:0051: ANCHOR
+- cs-pender:0052: ANCHOR
+- cs-pender:0027: ANCHOR
+- cs-pender:0029: ANCHOR
+- cs-pender:0032: ANCHOR
+- cs-pender:0071: FIGURE_DISAGREE
+- cs-pender:0143: FIGURE_DISAGREE
+- cs-pender:0089: FIGURE_DISAGREE
+- cs-pender:0113: FIGURE_DISAGREE
+- cs-pender:0095: FIGURE_DISAGREE
+- cs-pender:0127: ANCHOR, ASOF_WIDE
+- cs-pender:0128: ANCHOR
+- cs-pender:0129: ANCHOR, ASOF_WIDE
+- cs-pender:0130: ANCHOR
+- cs-pender:0131: ANCHOR
+- cs-pender:0135: ANCHOR
+- cs-pender:0136: ASOF_WIDE
+- cs-pender:0140: ASOF_WIDE
+- cs-pender:0141: ANCHOR

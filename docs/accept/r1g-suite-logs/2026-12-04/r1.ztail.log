@@ -1,0 +1,8 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 3.41, 4 CPUs
+FAIL    r1.ztail               5/7 (+1 skipped) 1 failed  131.9 s  load 3.41>2.16  ZTAIL: the dark style fog of /ground-remembers is off for the first frames (T0-ZT-*, page group PG-ztail) on the Release 1 candidate, against release/R1f/dist
+        FAIL  T0-ZT-01     /ground-remembers (phone), settled: the default view is pixel-identical to the control, the style's fog and globe projection are the style's own again, the layer list is unchanged, no console error
+
+run_suites: load average (1 min) 3.41>2.16 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 5/7; red-first proofs 0/0 (0 legacy tests red as required); 132s -> release/test-summary.json

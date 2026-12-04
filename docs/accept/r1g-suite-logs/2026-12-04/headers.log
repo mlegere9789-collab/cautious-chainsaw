@@ -1,0 +1,12 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 1.46, 4 CPUs
+FAIL    headers.R1c            13/14 1 failed    77.1 s  load 1.46>3.41  R1c generated _headers/_redirects + real-Chrome framing and CSP crawl
+        FAIL  HDR-11       fixed-name files (manifest screenshots, og/twitter cards, icons, manifest.json, favicon) are never cached immutably; the only immutable class is /assets/* (hashed names)
+
+run_suites: load average (1 min) 1.46>3.38 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 13/14; red-first proofs 0/0 (0 legacy tests red as required); 77s -> release/test-summary.json
+
+real	1m22.275s
+user	0m11.275s
+sys	0m1.606s

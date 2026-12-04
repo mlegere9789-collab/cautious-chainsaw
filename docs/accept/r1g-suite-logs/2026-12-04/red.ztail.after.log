@@ -1,0 +1,10 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 4.47, 4 CPUs
+PASS    red.ztail              3/7 (+1 skipped) 3 failed  134.6 s  load 4.47>3.91  release/R1f/dist (without PG-ztail): the new-behaviour tests T0-ZT-04 and ZT-07 are RED (exit 0 = red observed)
+        FAIL  T0-ZT-04     /ground-remembers (phone): before the first idle the painter has built no atmosphere (the 16,000 star quads); after the idle it has, and the fog is on
+        FAIL  T0-ZT-05     the other pages are byte for byte the control's: only /ground-remembers.html differs (and the files that carry the release id)
+        FAIL  T0-ZT-07     /ground-remembers (phone): a visitor who does not move the map gets the fog back in a quiet moment about 4.5 s after the first idle (not before, not while the map moves), and never twice
+
+run_suites: load average (1 min) 4.47>3.91 from the start to the end of this run, 4 CPUs
+
+run_suites: 1/1 suites OK; green tests 0/0; red-first proofs 0/0 (0 legacy tests red as required); 135s -> release/test-summary.json

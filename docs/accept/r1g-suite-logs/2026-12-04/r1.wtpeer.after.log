@@ -1,0 +1,7 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 2.64, 4 CPUs
+PASS    r1.wtpeer              4/4                8.9 s  load 2.64>2.79  WTP: /watch-together does not close a Live Sync connection that is still being opened (T0-WTP-*, page group PG-zwt)
+
+run_suites: load average (1 min) 2.64>2.79 from the start to the end of this run, 4 CPUs
+
+run_suites: 1/1 suites OK; green tests 4/4; red-first proofs 0/0 (0 legacy tests red as required); 9s -> release/test-summary.json

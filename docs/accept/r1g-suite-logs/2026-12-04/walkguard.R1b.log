@@ -1,0 +1,8 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 3.93, 4 CPUs
+FAIL    walkguard.R1b          13/18 (+4 skipped) 1 failed  117.5 s  load 3.93>2.97  tiles 130/300  walkthrough guard T0-WG-01..17 on R1b (every difference from production is a named capability of a group this train has; anything else fails)
+        FAIL  T0-WG-12     one run with real Mapbox tiles and the REAL Google Street View embed: the first-party console stays clean (known third-party Google noise is listed, not ignored silently)
+
+run_suites: load average (1 min) 3.93>2.97 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 13/18; red-first proofs 0/0 (0 legacy tests red as required); 118s -> release/test-summary.json

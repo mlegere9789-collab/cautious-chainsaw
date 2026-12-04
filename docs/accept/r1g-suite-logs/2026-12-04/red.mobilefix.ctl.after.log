@@ -1,0 +1,15 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 3.6, 4 CPUs
+RED-OK  red.mobilefix.ctl      0/11 11 failed   311.1 s  load 3.6>3.68  R1c without the mobile + shell fixes (SHELL empty, C.json from before them): T0-MFIX-01..11 are RED on 375x812 + 812x375 and the desktop layouts
+        FAIL  T0-MFIX-01   D-01: "Desktop View" is reversible: a persistent Phone view control in the desktop layout (touch/narrow), ?layout= is honoured and cleaned, no chooser gate
+        FAIL  T0-MFIX-02   D-02: Search-to-unit on the phone shell: popup + fly-to (last known keyframe), highlight, close deselects; ?u= deep links (with and without camera, not-yet-arrived, unknown id)
+        FAIL  T0-MFIX-03   D-03: Help modal on the phone shell: the header (tabs + close X) is sticky, the panel fits the viewport, the close X is reachable after scrolling
+        FAIL  T0-MFIX-04   D-04: story + event cards stack: exactly one expanded, the other a 44 px chip (tap swaps), the stack clears the day tabs and never covers the map (all viewports)
+        FAIL  T0-MFIX-05   D-05: onboarding tour on a phone: the dock stays reachable (elementFromPoint at Play, a real tap starts playback), the card still scrolls/advances
+        FAIL  T0-MFIX-06   D-06: every interactive target inside the re-homed panels (Search rows/quick links/sort, Filter range, Follow Ancestor input, OOB, Soldier, Layers, Legend, Bookmarks, cards) is >= 44 px and unoccluded 
+        FAIL  T0-MFIX-07   D-07: landscape phone: the day tabs (compact, in the top bar), the tick label and the minimap are there, >= 44 px, unoccluded, and work by touch
+        FAIL  T0-MFIX-08   D-08: landscape Tools sheet with 44 px side insets: the sheet runs to the edge, its close button and tiles stay inside the inset (emulated safe areas)
+
+run_suites: load average (1 min) 3.6>3.68 from the start to the end of this run, 4 CPUs
+
+run_suites: 1/1 suites OK; green tests 0/0; red-first proofs 1/1 (11 legacy tests red as required); 311s -> release/test-summary.json

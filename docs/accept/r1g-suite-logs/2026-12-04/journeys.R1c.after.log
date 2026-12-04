@@ -1,0 +1,7 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 4.34, 4 CPUs
+PASS    journeys.R1c           41/41            242.1 s  load 4.34>4.47  tiles 33/300  desktop journeys J1-J8, inputs, group A, group B on R1c
+
+run_suites: load average (1 min) 4.34>4.47 from the start to the end of this run, 4 CPUs
+
+run_suites: 1/1 suites OK; green tests 41/41; red-first proofs 0/0 (0 legacy tests red as required); 242s -> release/test-summary.json
