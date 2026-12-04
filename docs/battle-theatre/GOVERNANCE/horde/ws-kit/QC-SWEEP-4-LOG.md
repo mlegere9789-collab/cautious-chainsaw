@@ -841,3 +841,14 @@ Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAM
 - cs-pender:0136: ASOF_WIDE
 - cs-pender:0140: ASOF_WIDE
 - cs-pender:0141: ANCHOR
+## army-hq
+- army-hq:0032: WAIVER-ASOF_WIDE
+
+## cs-art-1c
+- cs-art-1c:0013: ANCHOR, VALUE_NAMES
+- cs-art-1c:0109: WAIVER-ASOF_WIDE
+
+## cs-art-2c
+- cs-art-2c:0122: ANCHOR
+- cs-art-2c:0123: ANCHOR
+
