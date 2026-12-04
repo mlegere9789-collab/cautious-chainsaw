@@ -1,16 +1,15 @@
 {
- "rule_version": 3,
+ "rule_version": 4,
  "summary": {
   "rows": 691,
-  "verified": 34,
-  "seeded_unverified": 657,
+  "verified": 25,
+  "seeded_unverified": 666,
   "with_shard_evidence": 691,
-  "not_promoted": 657,
+  "not_promoted": 666,
   "rows_without_shard_close_out": 0,
   "verified_ids": [
    "T1-001",
    "T1-002",
-   "T1-027",
    "T1-033",
    "T1-034",
    "T1-038",
@@ -19,12 +18,9 @@
    "T1-064",
    "T1-077",
    "T1-081",
-   "T1-174",
-   "T1-204",
    "T1-210",
    "T1-212",
    "T1-216",
-   "T2-021",
    "T2-066",
    "T2-112",
    "T2-164",
@@ -32,16 +28,11 @@
    "T2-236",
    "T2-237",
    "T3-020",
-   "T3-028",
    "T3-043",
    "T3-056",
-   "T3-068",
-   "T3-076",
    "T3-080",
    "T3-096",
-   "T3-118",
-   "T3-130",
-   "T3-206"
+   "T3-118"
   ]
  },
  "rows": {
@@ -134,6 +125,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 5 is open gap/unsupported",
     "sub-claim 5 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -171,6 +163,7 @@
     "sub-claim 4 is documented/conflict",
     "sub-claim 5 is open gap/unsupported",
     "sub-claim 5 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -309,6 +302,7 @@
     "sub-claim 6 is open gap/conflict",
     "sub-claim 6 has no non-lead source citation",
     "sub-claim 7 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "6 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -329,8 +323,12 @@
    ]
   },
   "T1-027": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
+    "remains unsupported: 1 item(s)"
+   ]
   },
   "T1-028": {
    "state": "not_promoted",
@@ -390,6 +388,7 @@
     "sub-claim 1 is documented/conflict",
     "sub-claim 2 is documented/conflict",
     "sub-claim 3 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -407,6 +406,7 @@
     "shard verdict is corrected: the sources support a corrected claim, not the seed claim as written",
     "sub-claim 5 is documented/conflict",
     "sub-claim 6 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -452,6 +452,7 @@
     "sub-claim 5 is documented/contradicted",
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -484,6 +485,7 @@
     "sub-claim 5 has no non-lead source citation",
     "sub-claim 6 is documented/conflict",
     "sub-claim 7 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -498,6 +500,7 @@
     "sub-claim 7 has no non-lead source citation",
     "sub-claim 8 is inferred/conflict",
     "sub-claim 9 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "7 scenario(s) carried (source conflict, no default)"
    ]
@@ -511,6 +514,7 @@
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is documented/conflict",
     "sub-claim 6 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "5 scenario(s) carried (source conflict, no default)"
    ]
@@ -525,6 +529,7 @@
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
     "sub-claim 7 is inferred/conflict",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -559,6 +564,7 @@
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is inferred/supported",
+    "seed note ('Contested') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -740,6 +746,7 @@
     "sub-claim 5 has no non-lead source citation",
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -893,6 +900,7 @@
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is documented/conflict",
     "sub-claim 6 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "9 scenario(s) carried (source conflict, no default)"
    ]
@@ -980,6 +988,7 @@
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is documented/conflict",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -1050,6 +1059,7 @@
     "sub-claim 5 has no non-lead source citation",
     "sub-claim 6 is documented/conflict",
     "sub-claim 7 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -1079,6 +1089,7 @@
     "sub-claim 8 is inferred/unsupported",
     "sub-claim 8 has no non-lead source citation",
     "sub-claim 9 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -1101,6 +1112,7 @@
     "sub-claim 11 has no non-lead source citation",
     "sub-claim 12 is documented/conflict",
     "sub-claim 13 is documented/conflict",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "13 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
@@ -1127,6 +1139,7 @@
     "sub-claim 7 is inferred/unsupported",
     "sub-claim 7 has no non-lead source citation",
     "sub-claim 8 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1152,6 +1165,7 @@
     "sub-claim 7 is open gap/unsupported",
     "sub-claim 7 has no non-lead source citation",
     "sub-claim 8 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1191,6 +1205,7 @@
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1203,6 +1218,7 @@
     "sub-claim 7 has no non-lead source citation",
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -1249,6 +1265,7 @@
    "gaps": [
     "shard verdict is corrected: the sources support a corrected claim, not the seed claim as written",
     "sub-claim 3 is documented/conflict",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -1290,6 +1307,7 @@
     "sub-claim 8 is documented/conflict",
     "sub-claim 9 is documented/conflict",
     "sub-claim 11 is inferred/supported",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "15 scenario(s) carried (source conflict, no default)"
    ]
@@ -1328,6 +1346,7 @@
     "sub-claim 7 has no non-lead source citation",
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1354,6 +1373,7 @@
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
     "sub-claim 9 is open gap/unsupported",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1398,6 +1418,7 @@
     "sub-claim 8 has no non-lead source citation",
     "sub-claim 9 is open gap/unsupported",
     "sub-claim 9 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 4 item(s)",
     "6 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
@@ -1460,6 +1481,7 @@
     "sub-claim 7 has no non-lead source citation",
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -1537,6 +1559,7 @@
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
     "sub-claim 7 is inferred/supported",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1580,6 +1603,7 @@
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is open gap/unsupported",
     "sub-claim 5 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "5 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
@@ -1637,6 +1661,7 @@
     "shard verdict is corrected: the sources support a corrected claim, not the seed claim as written",
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -1658,6 +1683,7 @@
     "sub-claim 5 is documented/conflict",
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -1669,6 +1695,7 @@
     "sub-claim 4 is inferred/supported",
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -1746,6 +1773,7 @@
     "sub-claim 13 has no non-lead source citation",
     "sub-claim 14 is open gap/unsupported",
     "sub-claim 14 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -1830,6 +1858,7 @@
     "sub-claim 7 is documented/conflict",
     "sub-claim 10 is open gap/unsupported",
     "sub-claim 10 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -1842,6 +1871,7 @@
     "sub-claim 2 is documented/conflict",
     "sub-claim 3 is documented/conflict",
     "sub-claim 7 is inferred/conflict",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "6 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
    ]
@@ -1953,8 +1983,11 @@
    ]
   },
   "T1-174": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "remains unsupported: 2 item(s)"
+   ]
   },
   "T1-175": {
    "state": "not_promoted",
@@ -1986,6 +2019,7 @@
     "sub-claim 6 is inferred/computed",
     "sub-claim 6 has no non-lead source citation",
     "sub-claim 7 is documented/contradicted",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -2174,6 +2208,7 @@
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
     "sub-claim 9 is inferred/contradicted",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -2223,6 +2258,7 @@
     "shard verdict is corrected: the sources support a corrected claim, not the seed claim as written",
     "seed tier is inferred, not documented",
     "sub-claim 6 is inferred/contradicted",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
    ]
@@ -2234,6 +2270,7 @@
     "sub-claim 8 is documented/contradicted",
     "sub-claim 9 is open gap/unsupported",
     "sub-claim 9 has no non-lead source citation",
+    "seed note ('CONFLICT') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "5 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
@@ -2273,8 +2310,12 @@
    ]
   },
   "T1-204": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "seed note ('unsettled') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
+    "remains unsupported: 4 item(s)"
+   ]
   },
   "T1-205": {
    "state": "not_promoted",
@@ -2381,6 +2422,7 @@
     "seed tier is open gap, not documented",
     "sub-claim 8 is open gap/unsupported",
     "sub-claim 8 has no non-lead source citation",
+    "seed note ('differ') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
@@ -2510,6 +2552,7 @@
     "sub-claim 5 has no non-lead source citation",
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "5 scenario(s) carried (source conflict, no default)",
     "a default is recorded"
@@ -2522,6 +2565,7 @@
     "sub-claim 5 is documented/contradicted",
     "sub-claim 6 is open gap/unsupported",
     "sub-claim 6 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -2533,6 +2577,7 @@
     "sub-claim 5 is documented/conflict",
     "sub-claim 7 is open gap/unsupported",
     "sub-claim 7 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -2554,6 +2599,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is inferred/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -2585,6 +2631,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -2606,6 +2653,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -2648,6 +2696,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is inferred/conflict",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -2687,8 +2736,12 @@
    ]
   },
   "T2-021": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "sub-claim 3 is documented/partial",
+    "remains unsupported: 3 item(s)"
+   ]
   },
   "T2-022": {
    "state": "not_promoted",
@@ -2822,6 +2875,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 4 is inferred/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -2839,6 +2893,7 @@
    "state": "not_promoted",
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -2866,6 +2921,7 @@
     "seed tier is inferred, not documented",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -2915,6 +2971,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -2966,6 +3023,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3002,7 +3060,8 @@
     "sub-claim 1 is inferred/computed",
     "sub-claim 1 has no non-lead source citation",
     "sub-claim 2 is inferred/conflict",
-    "sub-claim 2 has no non-lead source citation"
+    "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-055": {
@@ -3011,6 +3070,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3038,6 +3098,7 @@
     "shard verdict is unsupported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-006 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -3075,6 +3136,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3084,6 +3146,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3103,6 +3166,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('Conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3126,6 +3190,7 @@
     "sub-claim 1 has no non-lead source citation",
     "sub-claim 2 is plausible-procedural/procedural",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-045 (gap) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -3138,6 +3203,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -3204,6 +3270,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is open gap/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -3352,6 +3419,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3372,6 +3440,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "4 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3381,6 +3450,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-023 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -3499,6 +3569,7 @@
    "state": "not_promoted",
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "4 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3516,6 +3587,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('Conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3537,6 +3609,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/conflict",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -3565,7 +3638,8 @@
     "sub-claim 2 is inferred/unsupported",
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is documented/contradicted",
-    "sub-claim 3 has no non-lead source citation"
+    "sub-claim 3 has no non-lead source citation",
+    "seed note ('differ') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-117": {
@@ -3664,6 +3738,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is inferred/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -3675,6 +3750,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is inferred/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3691,7 +3767,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
-    "sub-claim 3 has no non-lead source citation"
+    "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-132": {
@@ -3744,6 +3821,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3761,6 +3839,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "conflict C-011 (weighted) is carried on the row (conflict_update) with no scenarios recorded",
     "conflict C-016 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -3770,7 +3849,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
-    "sub-claim 3 has no non-lead source citation"
+    "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-141": {
@@ -3787,6 +3867,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "conflict C-012 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
   },
@@ -3821,6 +3902,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3838,6 +3920,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -3880,6 +3963,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3931,6 +4015,7 @@
    "state": "not_promoted",
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "4 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -3939,7 +4024,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/unsupported",
-    "sub-claim 2 has no non-lead source citation"
+    "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-161": {
@@ -3979,6 +4065,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "conflict C-013 (weighted) is carried on the row (conflict_update) with no scenarios recorded",
     "conflict C-014 (irreducible) is carried on the row (conflict_update) with no scenarios recorded",
     "conflict C-015 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
@@ -4013,7 +4100,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/unsupported",
-    "sub-claim 2 has no non-lead source citation"
+    "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-170": {
@@ -4022,6 +4110,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4038,7 +4127,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
-    "sub-claim 3 has no non-lead source citation"
+    "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-173": {
@@ -4046,7 +4136,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
-    "sub-claim 3 has no non-lead source citation"
+    "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-174": {
@@ -4072,6 +4163,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/conflict",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('disputed') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -4091,6 +4183,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('differs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -4149,6 +4242,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('disputed') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4185,6 +4279,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('disputed') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "conflict C-018 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
   },
@@ -4211,6 +4306,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/conflict",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4219,7 +4315,8 @@
    "gaps": [
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/unsupported",
-    "sub-claim 2 has no non-lead source citation"
+    "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested"
    ]
   },
   "T2-194": {
@@ -4261,6 +4358,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "4 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4279,6 +4377,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 3 is inferred/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "conflict C-023 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
   },
@@ -4323,6 +4422,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is inferred/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4370,6 +4470,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is documented/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4416,6 +4517,7 @@
     "sub-claim 1 has no non-lead source citation",
     "sub-claim 2 is inferred/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('uncertain') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4442,6 +4544,7 @@
     "shard verdict is unsupported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/conflict",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -4608,6 +4711,7 @@
     "seed tier is open gap, not documented",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('disputed') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-021 (weighted) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -4646,6 +4750,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('differ') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "5 scenario(s) carried (source conflict, no default)"
    ]
@@ -4713,6 +4818,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -4727,6 +4833,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -4782,6 +4889,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -4822,6 +4930,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -4841,6 +4950,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 3 item(s)"
    ]
   },
@@ -4932,6 +5042,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -4942,6 +5053,7 @@
     "shard verdict is corrected: the sources support a corrected claim, not the seed claim as written",
     "sub-claim 2 is documented/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "3 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -4990,8 +5102,12 @@
    ]
   },
   "T3-028": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "sub-claim 2 is documented/unsupported",
+    "remains unsupported: 1 item(s)"
+   ]
   },
   "T3-029": {
    "state": "not_promoted",
@@ -5033,6 +5149,7 @@
     "shard verdict is corrected: the sources support a corrected claim, not the seed claim as written",
     "sub-claim 2 is documented/conflict",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "2 scenario(s) carried (source conflict, no default)"
    ]
   },
@@ -5057,6 +5174,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -5077,6 +5195,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('differ') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "5 scenario(s) carried (source conflict, no default)"
    ]
@@ -5098,6 +5217,7 @@
     "sub-claim 1 is inferred/supported",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('disputed') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "5 scenario(s) carried (source conflict, no default)"
    ]
@@ -5112,6 +5232,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('differ') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -5263,6 +5384,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5299,6 +5421,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5311,6 +5434,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('contested') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -5348,6 +5472,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-032 (irreducible) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -5394,8 +5519,11 @@
    ]
   },
   "T3-068": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "remains unsupported: 1 item(s)"
+   ]
   },
   "T3-069": {
    "state": "not_promoted",
@@ -5409,6 +5537,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -5464,6 +5593,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5481,8 +5611,12 @@
    ]
   },
   "T3-076": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "sub-claim 4 is documented/partial",
+    "remains unsupported: 2 item(s)"
+   ]
   },
   "T3-077": {
    "state": "not_promoted",
@@ -5499,6 +5633,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5544,6 +5679,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -5567,6 +5703,7 @@
     "sub-claim 1 has no non-lead source citation",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -5578,6 +5715,7 @@
     "sub-claim 1 is inferred/supported",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5626,6 +5764,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5656,6 +5795,7 @@
     "sub-claim 1 is inferred/supported",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('CONFLICT') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -5718,6 +5858,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('CONFLICT') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "5 scenario(s) carried (source conflict, no default)"
    ]
@@ -5732,6 +5873,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -5755,6 +5897,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "6 scenario(s) carried (source conflict, no default)"
    ]
@@ -5814,6 +5957,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('CONFLICT') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -5844,6 +5988,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('CONFLICT') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "4 scenario(s) carried (source conflict, no default)"
    ]
@@ -5854,6 +5999,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('uncertain') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -5908,6 +6054,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -5930,6 +6077,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('disputed') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -5943,6 +6091,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -5955,6 +6104,7 @@
     "sub-claim 1 has no non-lead source citation",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)"
    ]
   },
@@ -6020,8 +6170,12 @@
    ]
   },
   "T3-130": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "sub-claim 4 is documented/partial",
+    "remains unsupported: 2 item(s)"
+   ]
   },
   "T3-132": {
    "state": "not_promoted",
@@ -6030,6 +6184,7 @@
     "sub-claim 1 is inferred/supported",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('CONFLICT') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -6102,6 +6257,7 @@
     "sub-claim 1 is inferred/supported",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "5 scenario(s) carried (source conflict, no default)"
    ]
@@ -6203,6 +6359,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -6213,6 +6370,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -6320,6 +6478,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -6514,6 +6673,7 @@
     "sub-claim 4 has no non-lead source citation",
     "sub-claim 5 is open gap/unsupported",
     "sub-claim 5 has no non-lead source citation",
+    "seed note ('Conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -6534,6 +6694,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -6596,6 +6757,7 @@
     "sub-claim 3 has no non-lead source citation",
     "sub-claim 4 is open gap/unsupported",
     "sub-claim 4 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -6637,6 +6799,7 @@
     "shard verdict is unsupported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -6651,6 +6814,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -6793,13 +6957,17 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-035 (irreducible) is carried on the row (conflict_update) with no scenarios recorded"
    ]
   },
   "T3-206": {
-   "state": "verified",
-   "gaps": []
+   "state": "not_promoted",
+   "gaps": [
+    "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
+    "remains unsupported: 1 item(s)"
+   ]
   },
   "T3-207": {
    "state": "not_promoted",
@@ -6818,6 +6986,7 @@
     "sub-claim 1 has no non-lead source citation",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('Conflicts') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "conflict C-035 (irreducible) is carried on the row (conflict_update) with no scenarios recorded"
    ]
@@ -6828,6 +6997,7 @@
     "shard verdict is partially_supported: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 2 is open gap/unsupported",
     "sub-claim 2 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -6850,6 +7020,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('conflict') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "2 scenario(s) carried (source conflict, no default)"
    ]
@@ -6909,6 +7080,7 @@
     "shard verdict is gap: the sources support only part of it or none of it, not the seed claim as written",
     "sub-claim 1 is open gap/unsupported",
     "sub-claim 1 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)"
    ]
   },
@@ -6922,6 +7094,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 1 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]
@@ -6936,6 +7109,7 @@
     "sub-claim 2 has no non-lead source citation",
     "sub-claim 3 is open gap/unsupported",
     "sub-claim 3 has no non-lead source citation",
+    "seed note ('vs') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested",
     "remains unsupported: 2 item(s)",
     "3 scenario(s) carried (source conflict, no default)"
    ]

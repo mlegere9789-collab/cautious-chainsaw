@@ -63,6 +63,20 @@ class Tightened(unittest.TestCase):
         for v in (['x'], [{'a': 1}], 'text'):
             c, s = good(); c['remains_unsupported'] = v; self.assertFalse(run(c, s)[0])
 
+class SeedNote(unittest.TestCase):
+    NOTE = 'Jun 28 | documented | Custer date Jun 28 (one | Michigan site) vs Jun 29 | (other sources)'
+    def test_untested_seed_note_cannot_promote_with_empty_remains_unsupported(self):
+        c, s = good(); s['text_raw'] = self.NOTE; c['remains_unsupported'] = []
+        p, b = run(c, s); self.assertFalse(p); self.assertTrue(any('seed note' in g for g in b['gaps']))
+    def test_unsettled_note_blocks(self):
+        c, s = good(); s['text_raw'] = 'x | Per-regiment ambulance numbers unsettled between sources'
+        self.assertFalse(run(c, s)[0])
+    def test_tested_seed_note_with_recorded_test_promotes(self):
+        c, s = good(); s['text_raw'] = self.NOTE; c['seed_note_tested'] = 'Jun 29 sources read: OR27-1 p.1 gives the same date'
+        self.assertTrue(run(c, s)[0])
+    def test_note_free_row_unaffected(self):
+        c, s = good(); s['text_raw'] = 'Jun 28 | Union cavalry | documented'; self.assertTrue(run(c, s)[0])
+
 class OnDisk(unittest.TestCase):
     def test_file_matches_evidence(self):
         self.assertEqual(M.check(), [])

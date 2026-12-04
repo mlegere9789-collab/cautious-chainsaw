@@ -29,12 +29,15 @@ REPORT = os.path.join(G, 'timeline_merge_report.json')
 CACHE = os.path.join(G, '.timeline_merge_cache.json')
 OVERLAY = os.path.join(G, 'timeline_conflict_updates.jsonl')   # conflict-resolution windows/defaults per row (tools/bt/conflicts/apply_readers.py)
 SHARDS = ['tl-01', 'tl-02', 'tl-03', 'tl-04', 'tl-05', 'tl-06', 'tl-07', 'tl-08', 'tl-09', 'tl-10', 'tl-11', 'tl-12']
-RULE_VERSION = 3
+RULE_VERSION = 4
 NOT_SOURCES = {'COMPUTED', 'PROJECT-DATA'}
 # Secondary / compiled sources: later biographies, compilations, regimental or state-commission volumes. They may corroborate but a documented
 # sub-claim (and any window start) must also cite a contemporaneous primary source (CLAUDE.md Law cl.4).
 SECONDARY = {'MEADE-LL-v2', 'WELD-1912'}
 SETTLED_CLASSES = {'settled'}   # every other overlay class (irreducible, gap, weighted, unresolved ...) is an open conflict
+# A seed note that flags a source disagreement or an unsettled item (e.g. 'Jun 28 vs Jun 29', 'unsettled between sources') is a seed data item.
+# It must be tested and the test recorded in corr['seed_note_tested']; otherwise it is an open gap (rule v4: never narrow a seed item silently).
+SEED_NOTE = re.compile(r'\b(vs\.?|unsettled|disputed|conflict\w*|differs?|varies|uncertain|contested)\b', re.I)
 LEAD = re.compile(r'^(WIKI|WP-|EPP|CWT|PADRE|WHB|WOMENHIST|ROSEB|CALEF-CWT|DW|HNN|FORUM|BLOG|AUCTION|EBAY)', re.I)
 
 
@@ -123,6 +126,9 @@ def evaluate(corr, seed, cache, stats, overlay=None):
             reasons.append('sub-claim %s has no non-lead source citation' % s.get('n'))
         elif not [c for c in good if not is_secondary(c)]:
             reasons.append('sub-claim %s rests only on secondary/compiled source(s) (%s); a contemporaneous primary source is required' % (s.get('n'), ', '.join(sorted({c.get('source_id') for c in good}))))
+    m = SEED_NOTE.search(seed.get('text_raw') or '')
+    if m and not (corr.get('seed_note_tested') or '').strip():
+        reasons.append("seed note ('%s') is untested: it must be listed in remains_unsupported or its test recorded in seed_note_tested" % m.group(0))
     ru = corr.get('remains_unsupported')
     if ru:
         reasons.append('remains unsupported: %d item(s)' % (len(ru) if isinstance(ru, (list, tuple, dict)) else 1))
