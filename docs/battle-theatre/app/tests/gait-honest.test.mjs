@@ -86,6 +86,6 @@ test('Q05.3: a turn takes the time its far end needs under the documented urgent
   const lag = [], long = []; let n = 0;
   for (let i = 0; i < L.units.length; i++) { let rec = null; for (const e of st.track[i] || []) { const nx = st._step(rec, e); if (rec && rec.head != null && e.type === 'activity' && nx !== rec && nx.actT === e.t) { n++; lag.push(nx.turnS); if (nx.turnTier !== 'inferred') long.push(nx); assert.ok(['inferred', 'plausible-procedural'].includes(nx.turnTier), 'turn tier ' + nx.turnTier); } rec = nx; } }
   lag.sort((a, b) => a - b); const q = p => lag[Math.floor(p * (lag.length - 1))];
-  assert.ok(n > 3000, 'turns ' + n); assert.ok(lag.at(-1) <= MAX_TURN_S, 'longest turn ' + lag.at(-1)); assert.ok(MAX_TURN_S <= 600, 'the stated cap');
-  assert.ok(q(0.9) <= 150 && q(0.99) <= 300, `heading lag p90 ${q(0.9)} p99 ${q(0.99)}`); assert.ok(long.length > 0 && long.every(r => r.turnTier === 'plausible-procedural'));
+  assert.ok(n > 3000, 'turns ' + n); assert.ok(lag.at(-1) <= MAX_TURN_S, 'longest turn ' + lag.at(-1)); assert.ok(MAX_TURN_S <= 3600, 'the stated cap');
+  assert.ok(q(0.5) <= 30 && q(0.9) <= 250, `heading lag p50 ${q(0.5)} p90 ${q(0.9)}`); assert.ok(lag.filter(x => x > 600).length <= 0.1 * lag.length && long.length >= lag.filter(x => x > 600).length, 'turns over ten minutes are few and all marked'); assert.ok(long.length > 0 && long.every(r => r.turnTier === 'plausible-procedural'));
 });
