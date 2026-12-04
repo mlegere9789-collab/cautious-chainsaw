@@ -35,7 +35,7 @@ const NOT_NAME = new Set(['mg', 'bg', 'ltg', 'gen', 'general', 'maj', 'major', '
 export function surnamesOf(c) {
   return String(c || '').replace(/\([^)]*\)/g, ' ').split(/[\/,;]| and /).map(part => {
     const { text, inits } = splitInitials(part), w = (text.match(/\p{L}[\p{L}’']*/gu) || []).filter(x => x.replace(/[’']/g, '').length > 1 && !NOT_NAME.has(wordKey(x)));
-    if (!w.length) return null; const key = wordKey(w[w.length - 1]); return { key, init: inits[key] || null };
+    if (!w.length) return null; const key = wordKey(w[w.length - 1]); return { key, init: inits[key] || null, given: w.length > 1 ? wordKey(w[w.length - 2])[0] || null : null };
   }).filter(Boolean);
 }
 const uniqBy = (a, f) => { const seen = new Set(); return a.filter(x => { const k = f(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
@@ -260,6 +260,10 @@ export class Product {
       const tk = (u.level === 'army' ? fold(unpossess(own)).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w && !['the', 'of', 'and'].includes(w)) : tokens(own)).filter(w => !PLACE_WORDS.has(w));
       out.set(u.id, { own: own0, tokens: tk, inits, needsArm: u.arm === 'artillery' && tk.length === 1, numbered: /^\d/.test(own), designators: designators(u.name + ' ' + (u.short || '')), commanders: uniqBy((u.commanders || []).flatMap(surnamesOf), c => c.key + '/' + (c.init || '')), level: u.level });
     }
+    // a surname borne by commanders of different given names (Lee: Robert E. at the army, Fitzhugh at a brigade) names bare only the most senior of them; the others need their given initial ("Fitz Lee", "F. Lee"). A commander given by his full first name carries that initial
+    const RANK = ['army', 'corps', 'division', 'brigade', 'group', 'artillery_brigade', 'artillery_battalion', 'artillery_group', 'command'], rk = l => { const i = RANK.indexOf(l); return i < 0 ? RANK.length : i; };
+    const bearers = new Map(); for (const [id, x] of out) for (const c of x.commanders) { const e = bearers.get(c.key) || { givens: new Set(), best: RANK.length }; if (c.given || c.init) e.givens.add(c.init || c.given); e.best = Math.min(e.best, rk(x.level)); bearers.set(c.key, e); }
+    for (const [id, x] of out) x.commanders = x.commanders.map(c => { const e = bearers.get(c.key); return !c.init && c.given && e.givens.size > 1 && rk(x.level) > e.best ? { ...c, init: c.given } : c; });
     return (this._uidx = out);
   }
   // the units a text names, with the reason: a regiment or battery by its designator ("6th Wisconsin" = 6 WI), a formation by the words of its own name (Early, Meredith's Iron Brigade), a brigade, division or

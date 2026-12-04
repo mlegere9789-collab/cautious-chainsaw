@@ -4,6 +4,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { P, TL, R, rec, addRow, run, ex, clone, codesOf, mustFail, mustPass } from './realize-lib.mjs';
 import { Runner } from '../../tools/bt/realize/checks.mjs';
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { loadTimeline } from '../../tools/bt/realize/timeline.mjs';
+const ROOT_GOV = path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'docs', 'battle-theatre', 'GOVERNANCE');
 import { validateRecord, KINDS, KIND_NEEDS, ASSERT, STAGE_ACTIVITIES } from '../../tools/bt/realize/schema.mjs';
 import { hasQuote, fold, toMin, isoOf, designators, wordInfo, angDiff, printedDecimals, angleTolerance, COMPASS16 } from '../../tools/bt/realize/lib.mjs';
 import { coverageOf, summarize, q17Of, runAll, declaredDetail, timeReading } from '../../tools/bt/realize/check.mjs';
@@ -404,7 +406,9 @@ test('rule: the totals and the Q17 verdict are computed from the rows, and are f
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 test('rule: the allowed time of a row is its whole printed cell, and the realized interval must lie inside it (timeline.mjs)', () => {
   const T1 = TL.byId.get('T1-003'); assert.equal(T1.window.source, 'correction', 'a corrected row uses the corrected window');
-  const seed = TL.rows.find(r => !r.correction); assert.ok(seed.window.intervals.length > 0 && seed.window.basis.length > 0 && seed.window.source === 'seed time cell');
+  // every row of the committed timeline now carries a correction, so the seed-only reading is made from a scratch governance folder that has the three seed files and no corrections
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-seed-only-')); for (const f of ['timeline_seed.jsonl', 'timeline_verified.jsonl', 'timeline_windows.jsonl']) fs.copyFileSync(path.join(ROOT_GOV, f), path.join(scratch, f));
+  const seed = loadTimeline({ gov: scratch }).rows.find(r => !r.correction); fs.rmSync(scratch, { recursive: true, force: true }); assert.ok(seed.window.intervals.length > 0 && seed.window.basis.length > 0 && seed.window.source === 'seed time cell');
   assert.ok(TL.rows.filter(r => r.correction).length >= 100, 'the corrections of tl-01 and tl-02 are read');
 });
 test('rule: the claim words of a row are the printed cells and the claim fields of its correction, never the basis, the marking or the sources (timeline.mjs claimFields; the T1-003 defect)', () => {
