@@ -376,6 +376,13 @@ class Manifests:
                                                            'date_written': None, 'rights': None, 'reliability_tier': None, 'independent_of': None, 'derived_from': None}, soft=True)
                     except pq.InputMissing:
                         pass
+            for fn in sorted(os.listdir(libdir)):          # the acquisition ledgers (docstring above): an id that a ledger entry holds resolves; it is neither lead nor weak by being there (soft: a status row wins)
+                if re.match(r'^acquired(_\d+)?\.json$', fn):
+                    try:
+                        for r in ledger_ids(rec.read_json(os.path.join(libdir, fn), 'acquisition ledger')):
+                            self._add(r, 'library', {'kind': None, 'weak': False, 'type': None, 'date_written': None, 'rights': None, 'reliability_tier': None, 'independent_of': None, 'derived_from': None}, soft=True)
+                    except pq.InputMissing:
+                        pass
         rp = os.path.join(env.gov, 'register_index.json')
         try:
             for e in rec.read_json(rp, 'register index'):
@@ -405,6 +412,17 @@ class Manifests:
         if f.get('kind') == 'register':
             return 'register'
         return 'ok'
+
+
+def ledger_ids(doc):
+    """Ids of the entries of an acquisition ledger (`id` or `source_id` of each item of `items`)."""
+    out = []
+    for r in (doc.get('items') or []) if isinstance(doc, dict) else []:
+        if isinstance(r, dict):
+            for k in ('id', 'source_id'):
+                if isinstance(r.get(k), str) and r[k].strip():
+                    out.append(r[k])
+    return out
 
 
 def rows_of(doc):

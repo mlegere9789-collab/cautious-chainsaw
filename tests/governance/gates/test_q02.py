@@ -178,6 +178,17 @@ class Q02(unittest.TestCase):
         W.things(w)[0]['sources'] = ['SRC-A', 'SRC-GHOST']
         self.fails(self.go(w), 'in no Source Manifest', 'Q02/Q02.6/t.things')
 
+    def test_source_id_held_by_the_acquisition_ledger_resolves(self):
+        # the Manifests docstring names the acquisition ledgers (acquired*.json) as an origin of resolvable ids; an id that only the ledger holds is resolved, one that nothing holds still FAILs
+        w = W.world()
+        w[GOV + 'library/acquired_2.json']['items'].append({'id': 'SRC-LEDGER', 'local_path': 'tmp/library/src-a.txt', 'sha256': 'x'})
+        W.things(w)[0]['sources'] = ['SRC-A', 'SRC-LEDGER']
+        rec = self.go(w)
+        self.assertEqual(fx.items_by_id(rec)['Q02/Q02.6/t.things']['result'], 'PASS')
+        w2 = W.world()
+        W.things(w2)[0]['sources'] = ['SRC-A', 'SRC-GHOST']
+        self.fails(self.go(w2), 'in no Source Manifest', 'Q02/Q02.6/t.things')
+
     def test_manifest_entry_without_reliability_tier_is_fail(self):
         for k in ('date_written', 'rights', 'reliability_tier'):
             w = W.world()
