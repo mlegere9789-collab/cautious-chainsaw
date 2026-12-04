@@ -45,6 +45,14 @@ export function verifiedGuns(vb, hist, kitMatched = []) {
   return out;
 }
 
+// The rounds a battery of the roster is documented to have fired (app/data/ordnance-expenditure.json, built by tools/bt/build_expenditure.py from the accepted ammunition lines of the kit evidence; gate Q14.6):
+// a fire plan of the product stops at the figure. A battery whose lines overlap has no total and is left out (the Instruction's allowance applies to it).
+function expenditureOf() {
+  const f = path.join(BT, 'app/data/ordnance-expenditure.json'); if (!fs.existsSync(f)) return {};
+  const out = {}; for (const [u, b] of Object.entries(J('app/data/ordnance-expenditure.json').batteries || {}).sort(([a], [z]) => a.localeCompare(z))) if (Number.isInteger(b.rounds_expended)) out[u] = { rounds: b.rounds_expended, basis: b.basis, evidence_ids: b.lines.map(l => l.evidence_id) };
+  return out;
+}
+
 export function build() {
   const ab = J('kit/artillery_batteries.json'), units = J('history/units.json').units;
   const hist = units.filter(u => u.arm === 'artillery' && u.level === 'battery'), byNorm = new Map();
@@ -70,6 +78,7 @@ export function build() {
     kit_counts: { batteries_in_kit: Object.keys(ab.batteries).length, with_stated_guns: stated.length },
     matched: matched.sort((a, b) => a.history.localeCompare(b.history)), combined, unmatched,
     verified: verifiedGuns(vbDoc, [...hist, ...leafBattalions], matched).sort((a, b) => a.history.localeCompare(b.history)),
+    expenditure: expenditureOf(),
     detachment: { crew_per_piece: 9, basis: 'the printed manuals’ detachment: gunner and Nos. 1-7, chief of caisson ninth (kit/KIT-NOTES.md section 4 item 11; drill/drill_artillery.json); the PDF’s “eight at the piece” leaves the chief of caisson with the caisson', tier: 'documented', source_keys: ['FIELDART-1863'], limbers_behind_m: [10, 15], limbers_note: 'PDF B.6.14.9 inferred 10-15 yd behind; the manual puts the limber end-of-pole 6 yd from the trail handspike when unlimbered (inferred, weak)', teams: { teams_per_gun: 2, horses_per_team: 6, drivers_per_team: 3 } },
   };
 }

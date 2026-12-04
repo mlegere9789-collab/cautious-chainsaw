@@ -11,6 +11,14 @@ import { AnimSystem, FirePlan, ClipSel } from '../anim3d/index.mjs';
 const FIRE_CYCLE = { min: 20, max: 30, basis: 'ANIM3D-NOTES 2.3: battle rate of a rifle-musket (kit/weapons.json rate_rounds_per_min; PDF 2-3 a minute), weak sources; the tempo of a real unit at a real minute is an open gap (G-ANIM-01)' };
 const GUN_CYCLE = { min: 30, max: 60, basis: 'ANIM3D-NOTES 2.3: Gibbon 30-40 s (6-pdr), 60 s (12-pdr); Light Artillery Board 2 solid shot a minute (ART-GB-20, ART-GB-21)' };
 export const CREW_PER_GUN = 9;
+// Ammunition (gate Q14.6): a gun fires no more than its stock. The war establishment of a light-12 battery is 1,344 rounds for 6 guns, 224 a gun (Instruction for Field Artillery, Part I Art. II: drill/ordnance_tables.json ORD-BATT-WAR),
+// and the campaign allowance is double that (ART-FA-116, "about 400 rounds per piece"): 448. Where the record states how many rounds a battery fired (app/data/ordnance-expenditure.json, through the layer's
+// guns.rounds_documented) its pieces share that figure and no more: the plan of a piece stops at its cap. The clause that opens fire has no end of its own (3 July 04:30, XII Corps artillery), so the stock is the bound.
+export const GUN_ROUNDS_WAR = 224, GUN_ROUNDS_ALLOWANCE = 2 * GUN_ROUNDS_WAR;
+export function pieceRoundsCap(g) {
+  if (!g || !(g.count > 0)) return 0;
+  const doc = g.rounds_documented; return doc && Number.isInteger(doc.rounds) ? Math.min(GUN_ROUNDS_ALLOWANCE, Math.floor(doc.rounds / g.count)) : GUN_ROUNDS_ALLOWANCE;
+}
 
 export class CrowdAnim {
   constructor({ skeleton, world, layer, stage, seed = 1863 }) {
@@ -25,7 +33,8 @@ export class CrowdAnim {
     const cav = lu.arm === 'cavalry', segs = [];
     for (let s = 0; s < base.length; s++) {
       const b = base[s]; let a = b.activity;
-      if (!crew && hasGuns && (a === 'serve_guns' || a === 'fire')) a = 'stand';          // the battery's own men are not the detachments: the crews (world units after the layer's) serve the pieces
+      if (!crew && !hasGuns && lu.arm === 'artillery' && a === 'serve_guns') a = 'stand';      // a battery whose guns the layer does not draw serves no pieces: the gun count is not stated and none is invented (gate Q14.5)
+      else if (!crew && hasGuns && (a === 'serve_guns' || a === 'fire')) a = 'stand';          // the battery's own men are not the detachments: the crews (world units after the layer's) serve the pieces
       else if (crew && a === 'fire') a = 'serve_guns';
       if (cav && (a === 'stand' || a === 'halt' || a === 'rest')) a = 'halt_mounted';
       const o = { t0: b.t0, activity: a, speed: b.speed, night: b.night };
@@ -35,7 +44,7 @@ export class CrowdAnim {
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
       if (g.activity === 'fire') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: w.count, seed: this.seed, mode: 'at_will', startS: g.t0 + (g.dm ? LED.led_s : 0), endS: end, cycleS: FIRE_CYCLE, files: Math.max(1, Math.ceil(w.count / 2)), ranks: 2, weapon: 'long_arm', tier: 'plausible-procedural' });
-      else if (g.activity === 'serve_guns') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: crew ? 1 : Math.max(1, Math.floor(w.count / CREW_PER_GUN)), seed: this.seed, mode: 'by_piece', startS: g.t0, endS: end, cycleS: GUN_CYCLE, weapon: 'cannon', fireAtFrac: 0.72, tier: 'inferred' });
+      else if (g.activity === 'serve_guns') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: crew ? 1 : Math.max(1, Math.floor(w.count / CREW_PER_GUN)), seed: this.seed, mode: 'by_piece', startS: g.t0, endS: end, cycleS: GUN_CYCLE, weapon: 'cannon', fireAtFrac: 0.72, tier: 'inferred', maxShots: crew ? pieceRoundsCap(lu.guns) : Infinity });
     }
     return segs;
   }

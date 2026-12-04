@@ -41,6 +41,7 @@ export class FirePlan {
     this.paceSpread = o.paceSpread ?? 0.06; this.firstSpread = o.firstShotSpreadS ?? 0.35;
     this.floor = this.weapon === 'cannon' ? 0.6 * this.cycleMin : cycleDurations(0, PAUSE_S).floor;                       // loading floor for muzzle-loaders
     this.breech = this.weapon !== 'long_arm' && this.weapon !== 'cannon';        // carbines, repeaters and revolvers have no nine-time loading: their cycle is the plan's seconds per round, no floor
+    this.maxShots = o.maxShots ?? Infinity;                                          // shots one figure may fire in all (the stock of a gun: gate Q14.6); lastCycle never passes it
     this.fireAtFrac = o.fireAtFrac ?? null;                                         // guns: the Fire step lies at a fraction of the cycle (see clips-artillery.mjs gunSegments)
     this.fireAt = this.breech ? 0.2 : 0.12 + 0.667 + PAUSE_S;                    // aim (1 motion) + pause + 0.12 s into Fire
     this.figOff = new Float64Array(this.n); this.figPace = new Float64Array(this.n); this.fa = new Float64Array(this.n);
@@ -76,7 +77,7 @@ export class FirePlan {
   boundary(i, k) { return this.startS + this.figOff[i] + k * this.cycleBase[i] + (k === 0 ? 0 : this.jitter(i, k)); }
   shotTime(i, k) { return this.boundary(i, k) + this.fa[i]; }
   // number of cycles figure i has started by time t (-1 before cycle 0), limited by the plan's end: no cycle starts whose shot would be after endS
-  lastCycle(i) { if (this.endS === Infinity) return Infinity; const C = this.cycleBase[i]; let k = Math.floor((this.endS - this.fa[i] - this.startS - this.figOff[i]) / C); while (k >= 0 && this.shotTime(i, k) >= this.endS) k--; while (this.shotTime(i, k + 1) < this.endS) k++; return k; }
+  lastCycle(i) { const cap = this.maxShots - 1; if (this.endS === Infinity) return cap; const C = this.cycleBase[i]; let k = Math.floor((this.endS - this.fa[i] - this.startS - this.figOff[i]) / C); while (k >= 0 && this.shotTime(i, k) >= this.endS) k--; while (this.shotTime(i, k + 1) < this.endS) k++; return Math.min(k, cap); }
   cycleIndexAt(i, t) { // the cycle k with boundary(i,k) <= t < boundary(i,k+1); -1 before the first boundary
     const C = this.cycleBase[i], x = t - this.startS - this.figOff[i]; if (x < 0) return -1;
     let k = Math.floor(x / C); const kmax = this.lastCycle(i); if (k > kmax) k = kmax;

@@ -8,7 +8,7 @@ import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
 import { createRealHistory } from '../src/history/real.mjs';
 import { worldFromUnits } from '../src/world-from-units.mjs';
 import { Stage } from '../src/stage.mjs';
-import { CrowdAnim } from '../src/crowd/anim.mjs';
+import { CrowdAnim, GUN_ROUNDS_WAR, GUN_ROUNDS_ALLOWANCE, pieceRoundsCap } from '../src/crowd/anim.mjs';
 import { ClipBank, CORE } from '../src/crowd/clips.mjs';
 import { buildCrowdData, figureSources } from '../src/crowd/data.mjs';
 import { MeshStore } from '../src/crowd/meshes.mjs';
@@ -36,6 +36,23 @@ test('the animation of every figure on the field is a pure function of time (ord
   let a = 0, b = 0; const seen = new Set(); for (let i = 0; i < world.units.length; i++) if (stage.present[i] === 1) { const w = world.units[i]; for (let q = 0; q < w.count; q += 7) { const s = D.clipAt(i, q, tSec); seen.add(s.a); a += s.a * 31 + Math.round(s.d[0] * 1000); } }
   for (let i = world.units.length - 1; i >= 0; i--) if (stage.present[i] === 1) { const w = world.units[i]; for (let q = 0; q < w.count; q += 7) { const s = D.clipAt(i, q, tSec); b += s.a * 31 + Math.round(s.d[0] * 1000); } }
   assert.equal(a, b); assert.ok(seen.size >= 3, 'more than one clip is played on the field at 13:30 on 3 July'); void run;
+});
+// gate Q14.5 / Q14.6: a battery serves only the pieces its layer draws, and a gun fires no more than the documented stock or the documented expenditure
+test('ammunition: the constants are the Instruction for Field Artillery figures (224 rounds a gun, the campaign allowance double) and a piece\'s cap is the allowance or its share of the documented expenditure', () => {
+  const ord = JSON.parse(fs.readFileSync(path.join(BT, 'drill/ordnance_tables.json'), 'utf8')).items.find(i => i.id === 'ORD-BATT-WAR'), art = JSON.parse(fs.readFileSync(path.join(BT, 'drill/drill_artillery.json'), 'utf8')).items.find(i => i.id === 'ART-FA-116');
+  assert.equal(GUN_ROUNDS_WAR, ord.data.per_gun); assert.match(art.paraphrase, /double/); assert.equal(GUN_ROUNDS_ALLOWANCE, 2 * GUN_ROUNDS_WAR);
+  assert.equal(pieceRoundsCap({ count: 6 }), 448); assert.equal(pieceRoundsCap({ count: 6, rounds_documented: { rounds: 240 } }), 40); assert.equal(pieceRoundsCap({ count: 4, rounds_documented: { rounds: 5000 } }), 448); assert.equal(pieceRoundsCap({ count: null }), 0);
+});
+test('ammunition (Q14.6): no by-piece fire plan of any unit in any scenario of the sample fires more than the allowance or the battery\'s documented expenditure, and none is built for a battery whose guns are not drawn (Q14.5)', () => {
+  const nL = L.units.length; let plans = 0;
+  for (let ui = 0; ui < world.units.length; ui++) {
+    const li = ui < nL ? ui : world.units[ui].parent, lu = L.units[li], segs = D._segsOf(ui);
+    for (const g of segs) { if (g.activity !== 'serve_guns') continue; plans++; const crew = ui >= nL;
+      assert.ok(crew, `${lu.id}: the battery's own men do not serve invented pieces`); assert.equal(lu.guns.status, 'drawn', `${lu.id}: pieces are served only where the layer draws them`);
+      const cap = pieceRoundsCap(lu.guns), n = g.plan.lastCycle(0) + 1; assert.ok(Number.isFinite(n) && n <= cap, `${lu.id}: ${n} rounds from one piece against a cap of ${cap}`);
+      const doc = lu.guns.rounds_documented; if (doc) assert.ok(n * lu.guns.count <= doc.rounds, `${lu.id}: ${n * lu.guns.count} rounds against the documented ${doc.rounds}`); }
+  }
+  assert.ok(plans > 0, 'the XII Corps batteries open fire on 3 July 04:30 (clause CL-172)');
 });
 test('stage.unitSegments: timelines are sorted, start at the unit\'s entry and never name an activity the animator does not know', () => {
   let units = 0; for (let i = 0; i < L.units.length; i++) { const s = stage.unitSegments(i); if (!s.length) continue; units++; for (let k = 1; k < s.length; k++) assert.ok(s[k].t0 > s[k - 1].t0); for (const g of s) assert.ok(['stand', 'march', 'double_quick', 'halt', 'rest', 'fire', 'serve_guns', 'gallop', 'build_works', 'camp'].includes(g.activity), g.activity); }
