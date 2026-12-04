@@ -870,6 +870,51 @@
    "loaded_by": [
     "render/prototype/src/world.mjs loadTerrain"
    ]
+  },
+  {
+   "id": "data.epilogue",
+   "label": "Epilogue chapter: rows E-001 to E-014 and the open gaps of B.12 (the epilogue)",
+   "source": {
+    "kind": "walk",
+    "file": "docs/battle-theatre/app/data/epilogue.json"
+   },
+   "files": [
+    "docs/battle-theatre/app/data/epilogue.json"
+   ],
+   "visible": true,
+   "loaded_by": [
+    "app/src/data.mjs loadEpilogue"
+   ]
+  },
+  {
+   "id": "data.anim_clips",
+   "label": "Animation clips of the motion set, with their tiers (animation clips)",
+   "source": {
+    "kind": "walk",
+    "file": "docs/battle-theatre/app/data/anim3d/clips.json"
+   },
+   "files": [
+    "docs/battle-theatre/app/data/anim3d/clips.json"
+   ],
+   "visible": true,
+   "loaded_by": [
+    "app/src/ui/scene-marks.mjs"
+   ]
+  },
+  {
+   "id": "data.fx_gaps",
+   "label": "Effects: open items of the effects register (effects)",
+   "source": {
+    "kind": "walk",
+    "file": "docs/battle-theatre/app/data/fx3d/GAPS.json"
+   },
+   "files": [
+    "docs/battle-theatre/app/data/fx3d/GAPS.json"
+   ],
+   "visible": true,
+   "loaded_by": [
+    "app/src/ui/scene-marks.mjs"
+   ]
   }
  ]
 }

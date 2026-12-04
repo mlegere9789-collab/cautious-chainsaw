@@ -4870,6 +4870,36 @@
      }
     ],
     "status": "carried: both printed, not reconciled in the PDF"
+   },
+   {
+    "id": "CONF-CREW-SIZE",
+    "topic": "crew at the piece: eight or nine",
+    "positions": [
+     {
+      "value": 9,
+      "who": "gunner and Nos. 1-8 (No. 8 the chief of the caisson)",
+      "source": "Instruction for Field Artillery 1860/1863 para 94",
+      "manual_item_ids": [
+       "ART-FA-01",
+       "ART-FA-07"
+      ],
+      "tier": "documented"
+     },
+     {
+      "value": 8,
+      "who": "gunner and Nos. 1-7; the chief of the caisson stays with the limber line",
+      "source": "plan v2 B.6.14.3 engine rule; CVBT, Wikipedia (leads)",
+      "manual_item_ids": [],
+      "tier": "inferred"
+     }
+    ],
+    "selectable": [
+     9,
+     8
+    ],
+    "default_in_product": 9,
+    "default_basis": "the manual's nine is the documented figure and the figure the product has always drawn; the plan's recommended default of eight stays PENDING OWNER (Law cl. 6) and is selectable",
+    "status": "carried: both selectable (world builder crewPerGun 9 or 8)"
    }
   ],
   "drill_files": [

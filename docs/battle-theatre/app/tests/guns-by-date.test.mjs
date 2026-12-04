@@ -1,0 +1,93 @@
+// Node tests (no browser) of guns by date (gate Q14.5, DEC-DELEG-K K7) and of the crew size as a selectable value (gate Q14.7): the schedule maker, the layer record, the world, the stage, the crowd driver.
+//   node --test docs/battle-theatre/app/tests/guns-by-date.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
+import { nodeWorld, BT } from './node-world.mjs';
+import { makeGeo } from '../src/geo.mjs';
+import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
+import { createRealHistory } from '../src/history/real.mjs';
+import { worldFromUnits, CREW_POSTS, CREW_SIZES, CREW_DEFAULT, crewPostsOf } from '../src/world-from-units.mjs';
+import { Stage } from '../src/stage.mjs';
+import { CrowdAnim } from '../src/crowd/anim.mjs';
+import { scheduleOf, alternativesOf, spanOf, build as buildGuns } from '../tools/build-guns.mjs';
+import { gunsOnField } from '../src/history/guns-schedule.mjs';
+
+const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
+const row = (rb, guns = []) => ({ range_by_date: rb, guns });
+const r = (low, high = low) => ({ low, high, lines: 1 });
+
+test('scheduleOf: the count of a day is the top of the common range of every figure that covers it; it changes only on a documented day and is held between (inferred)', () => {
+  const s = scheduleOf(row({ '1863-07-01': { present: r(4) }, '1863-07-03': { present: r(3) } }));
+  assert.deepEqual(s.steps.map(x => [x.from_day, x.count]), [[30, 4], [32, 3]]); assert.equal(s.peak, 4); assert.equal(s.least, 3); assert.deepEqual(s.documented_days, [30, 32]);
+  const t = scheduleOf(row({ '1863-07-01': { present: r(5, 6) }, '1863-07-01/1863-07-03': { engaged: r(4, 6) } }));
+  assert.deepEqual(t.steps.map(x => [x.from_day, x.count]), [[30, 6]], 'a range is not averaged: the top of the common range');
+  assert.equal(scheduleOf(row({ '1863-07-01': { present: r(5, 6) }, '1863-07-02': { present: r(4) } })).steps.length, 2);
+});
+test('scheduleOf: figures that disagree on a day give no schedule (nothing is chosen); a time-of-day figure and a row with no dated figure give none either', () => {
+  const g = scheduleOf(row({ undated: { present: r(16) }, '1863-06-05': { present: r(13) } })); assert.ok(g.gap && /no count lies inside every documented figure/.test(g.gap), g.gap);
+  assert.ok(scheduleOf(row({ '1863-07-01T11:00': { present: r(4) } })).gap.includes('time of day'));
+  assert.ok(scheduleOf(row({ undated: { present: r(6) } })).gap);
+  const u = scheduleOf(row({ undated: { present: r(6) }, '1863-07-01': { present: r(5, 6) }, '1863-07-02': { present: r(6) } })); assert.deepEqual(u.steps.map(x => x.count), [6], 'an undated figure holds on every day');
+});
+test('scheduleOf: lost, disabled, captured, detached, recovered lines are dated transitions with their evidence line ids; they are not subtracted from the figures', () => {
+  const guns = [{ as_of: '1863-07-01', state: 'lost', scope: 'battery', total: 1, tier: 'documented', evidence_ids: ['e:1'] }, { as_of: '1863-07-01', state: 'present', total: 6, tier: 'documented', evidence_ids: ['e:2'] }, { as_of: '1863-07-03', state: 'present', total: 4, tier: 'documented', evidence_ids: ['e:3'] }];
+  const s = scheduleOf(row({ '1863-07-01': { lost: r(1), present: r(6) }, '1863-07-03': { present: r(4) } }, guns));
+  assert.deepEqual(s.transitions.map(t => [t.state, t.guns, t.evidence_ids, t.from_min]), [['lost', 1, ['e:1'], 30 * 1440]]); assert.deepEqual(s.steps.map(x => [x.count, x.evidence_ids, x.tier]), [[6, ['e:2'], 'documented'], [4, ['e:3'], 'documented']]);
+});
+test('alternativesOf: every lettered line is an alternative, no default; the count is not in doubt only where every firing alternative states it', () => {
+  const a = alternativesOf({ guns: [{ alt: 'A', state: 'present', total: 6, as_of: '1863-07-01', evidence_ids: ['x:1'], pieces: [{ printed: 'six' }] }, { alt: 'B', state: 'present', total: 6, as_of: '1863-07-01', evidence_ids: ['x:2'], pieces: [] }] });
+  assert.equal(a.default, null); assert.equal(a.selectable, true); assert.equal(a.agree_on_count, true); assert.deepEqual(a.alternatives.map(x => x.id), ['A', 'B']);
+  assert.equal(alternativesOf({ guns: [{ alt: 'A', state: 'present', total: 4 }, { alt: 'B', state: 'present', total: 6 }] }).agree_on_count, false);
+  assert.deepEqual(spanOf('1863-07-01/1863-07-03'), { from: 30, to: 32, timed: false }); assert.equal(spanOf('undated'), null);
+});
+
+const gbd = J('kit/guns_by_date.json'), bgFile = J('app/data/battery-guns.json');
+test('the data: battery-guns.json is what the builder gives; every row of kit/guns_by_date.json is accounted for as scheduled, carried as alternatives or left out with a reason', () => {
+  assert.deepEqual(buildGuns(), bgFile, 'run node docs/battle-theatre/app/tools/build-guns.mjs');
+  const G = bgFile.guns_by_date, ids = new Set([...G.scheduled.map(x => x.id), ...G.alternatives.map(x => x.id), ...G.unscheduled.map(x => x.id)]);
+  assert.equal(G.rows, Object.keys(gbd.batteries).length); for (const id of Object.keys(gbd.batteries)) assert.ok(ids.has(id), id);
+  for (const x of G.unscheduled) assert.ok(x.reason && x.reason.length > 20, x.id);
+  for (const a of G.alternatives) { assert.equal(a.default, null, a.id); assert.equal(a.selectable, true); assert.ok(a.alternatives.length >= 2 && a.alternatives.every(z => z.evidence_ids.length), a.id); }
+});
+test('the data: the batteries whose count changes by date carry the schedule and its evidence; a conflict battery whose alternatives differ draws nothing', () => {
+  const v = new Map(bgFile.verified.map(x => [x.history, x])), d13 = v.get('us-11c-art-13ny'), nyl = v.get('us-1c-art-1nyl');
+  assert.deepEqual(d13.schedule.steps.map(s => [s.from_min / 1440, s.count]), [[30, 4], [31, 3]]); assert.equal(d13.total, 4); assert.ok(d13.schedule.steps.every(s => s.evidence_ids.length && s.tier === 'documented'));
+  assert.deepEqual(nyl.schedule.steps.map(s => [s.from_min / 1440, s.count]), [[30, 6], [32, 4]]); const lost = nyl.schedule.transitions.find(t => t.state === 'lost'); assert.ok(lost && lost.guns === 1 && lost.evidence_ids.length, 'the lost gun of 1 July with its evidence line');
+  for (const id of ['us-11c-art-1ohk', 'us-11c-art-4usg', 'us-1c-art-2me', 'us-2c-art-1nyb', 'us-art-reserve-mcgilvery-9ma']) assert.ok(!v.has(id), id + ' has conflicting counts: not adopted, no default');
+  assert.ok(v.has('us-11c-art-1ohi') && v.get('us-11c-art-1ohi').conflict_alternatives.default === null, 'both alternatives of 1st Ohio I state six: six is drawn and the alternatives stay listed');
+});
+
+const raw = loadRawFromDisk(), TM = terrainMeta(), { T } = await nodeWorld(), geo = makeGeo(T);
+const L = createRealHistory({ raw, T: TM, helpers: { civilDawn: m => m + 4 * 60 + 3 } }), world = worldFromUnits(T, geo, L), stage = new Stage({ layer: L, world, T, geo });
+stage.loadScenario({ id: 'x', choices: {}, optionText: {} });
+const ix = id => L.units.findIndex(u => u.id === id);
+test('the layer: a scheduled battery states its peak count, its steps and transitions; a conflict battery carries alternatives and no default; gunsFor(id, alt) is what the layer would hold if that alternative were chosen', () => {
+  const u = L.units[ix('us-11c-art-13ny')]; assert.equal(u.guns.count, 4); assert.deepEqual(u.guns.schedule.steps.map(s => [s.from_min / 1440, s.count]), [[30, 4], [31, 3]]);
+  const c = L.units[ix('us-11c-art-1ohk')]; assert.equal(c.guns.status, 'not_drawn'); assert.equal(c.guns.alternatives.default, null); assert.equal(c.guns.alternatives.selectable, true);
+  const alts = c.guns.alternatives.alternatives.map(a => a.id); assert.ok(alts.length >= 2);
+  const p = L.gunsFor('us-11c-art-4usg', 'A'), q = L.gunsFor('us-11c-art-4usg', 'B'); assert.equal(p.count, 6); assert.equal(q.count, 4); assert.equal(L.units[ix('us-11c-art-4usg')].guns.count ?? null, null, 'choosing is the viewer\'s: the layer itself holds none');
+  assert.equal(L.gunsFor('us-11c-art-4usg', 'Z'), null);
+});
+test('the world and the stage: the guns of a battery with a schedule are on the field while the count is above their number (1st New York Light: six guns on 1 July, four on 3 July)', () => {
+  const id = 'us-1c-art-1nyl', i = ix(id), w = world.units[i]; assert.deepEqual(w.gunSteps, [[30 * 1440, 6], [32 * 1440, 4]]); assert.equal(w.guns, 6);
+  const crews = world.extra.map((e, k) => [e, world.units.length - world.extra.length + k]).filter(([e]) => e.parent === i); assert.deepEqual(crews.map(([e]) => e.k), [0, 1, 2, 3, 4, 5]);
+  assert.equal(gunsOnField(w.gunSteps, 30 * 1440 + 600), 6); assert.equal(gunsOnField(w.gunSteps, 32 * 1440 + 1), 4); assert.equal(gunsOnField(w.gunSteps, 5), 6, 'before the first documented day the first count holds');
+  const on = t => { stage.apply(t); return stage.present[i] === 1 ? crews.map(([, ui]) => stage.present[ui]) : null; };
+  const seen = []; for (const t of [30 * 1440 + 14 * 60, 31 * 1440 + 12 * 60, 32 * 1440 + 8 * 60, 32 * 1440 + 14 * 60]) seen.push(on(t));
+  assert.ok(seen.some(x => x), 'the battery is on the field at one of the probes'); for (const [k, x] of seen.entries()) if (x) assert.deepEqual(x, k < 2 ? [1, 1, 1, 1, 1, 1] : [1, 1, 1, 1, 0, 0], 'probe ' + k);
+});
+test('the crowd driver: the piece that is off the field serves nothing (no shot of a gun that is not there); the pieces that stay keep their fire plan', () => {
+  const i = ix('us-1c-art-1nyl'), skeleton = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/figures3d/skeleton.json'), 'utf8')),
+    fires = Object.create(stage); fires.unitSegments = () => [{ t0: 30 * 86400 + 8 * 3600, activity: 'fire', speed: 0, night: false }];      // the battery opens fire on 1 July 08:00 and has no end (the default scenario has no engagement of this battery)
+  const D = new CrowdAnim({ skeleton, world, layer: L, stage: fires });
+  const base = world.units.length - world.extra.length, segsOf = k => D._segsOf(base + world.extra.findIndex(e => e.parent === i && e.k === k)), day3 = 32 * 1440 * 60;
+  for (const k of [4, 5]) { const segs = segsOf(k); assert.ok(!segs.some(s => s.activity === 'serve_guns' && s.t0 >= day3), `gun ${k + 1} serves nothing from 3 July`); assert.ok(!segs.some(s => s.plan && Number.isFinite(s.plan.endS) === false && s.t0 >= day3)); }
+  for (const s of segsOf(5)) if (s.plan) assert.ok(s.plan.endS <= day3, 'the plan of a piece that leaves ends at the change of count');
+  for (const k of [0, 3]) assert.ok(segsOf(k).some(s => s.activity === 'serve_guns' && s.plan), `gun ${k + 1} stays and fires`);
+});
+test('crew size (Q14.7): eight and nine are the registered values, nine (the manual, documented) the default; the world builds that many figures a detachment; any other value is refused', () => {
+  assert.deepEqual([...CREW_SIZES].sort(), [8, 9]); assert.equal(CREW_DEFAULT, 9); assert.equal(CREW_POSTS.length, 9); assert.deepEqual(crewPostsOf(8).map(p => p[0]), CREW_POSTS.slice(0, 8).map(p => p[0])); assert.ok(!crewPostsOf(8).some(p => p[0] === 'chief of caisson'));
+  assert.throws(() => crewPostsOf(7)); assert.throws(() => worldFromUnits(T, geo, L, { crewPerGun: 10 }));
+  const w8 = worldFromUnits(T, geo, L, { crewPerGun: 8 }), c9 = world.units.filter(u => u.crew), c8 = w8.units.filter(u => u.crew);
+  assert.equal(c9.length, c8.length); assert.ok(c9.every(u => u.count === 9) && c8.every(u => u.count === 8)); assert.equal(w8.count, world.count, 'the battery\'s men are the same men: the one that is not at the piece stays with the battery'); assert.equal(w8.units.filter(u => !u.crew).reduce((a, u) => a + u.count, 0), world.units.filter(u => !u.crew).reduce((a, u) => a + u.count, 0) + c9.length); assert.equal(w8.crewPerGun, 8); assert.equal(world.crewPerGun, 9);
+  const conf = J('kit/weapons.json').artillery.conflicts.find(c => c.id === 'CONF-CREW-SIZE'); assert.ok(conf && conf.positions.map(p => p.value).sort().join() === '8,9' && conf.positions.find(p => p.value === 9).tier === 'documented' && conf.positions.find(p => p.value === 8).tier === 'inferred');
+});

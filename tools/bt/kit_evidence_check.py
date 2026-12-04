@@ -223,10 +223,13 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
         live = [(lid, o) for lid, o in active if lid not in R.rejected and isinstance(o.get('value'), dict) and o.get('unit_id')]
         for lid, msg in RU.disagreements(live, in_set).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
-        for lid, msg in RU.conflict_membership(live).items():
-            R.err(order[lid], lid, 'CONFLICT_MEMBER', msg)
-        for lid, msg in RU.arrival_findings(live).items():
-            R.err(order[lid], lid, 'ASOF_ARRIVAL', msg)
+        for code, found in (('CONFLICT_MEMBER', RU.conflict_membership(live)), ('ASOF_ARRIVAL', RU.arrival_findings(live))):
+            for lid, msg in found.items():
+                good, _bad = RU.waivers(R.lines[lid])
+                if code in good:
+                    R.warn(order[lid], lid, 'RULE_WAIVED', '%s: %s' % (code, good[code]))
+                else:
+                    R.err(order[lid], lid, code, msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]
@@ -686,7 +689,7 @@ def contract_markdown():
         'hedge': '`{"word", "bound"}`: the bound word of the quote ("less than", "about", "over" ...) and its kind (`upper`, `lower`, `approx`); required when the quote hedges a recorded figure',
         'distinct_basis': 'a sentence saying how this figure differs in kind or period from another accepted line of the unit with a different figure (checked: period, scope or kinds must differ); the alternative is a shared `conflict` key',
         'moment': 'the time of day (morning, forenoon, noon, afternoon, evening, night, dusk, dawn; "earlier in the day" and "later in the day" with the day named in the note) of a line that gives one unit at one of two moments of one day, with a single-day `as_of` and a `distinct_basis`; lines of one unit with different moments are an order in time, never alternatives of a `conflict` set',
-        'waive_rules': '`{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver'}
+        'waive_rules': '`{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE, CONFLICT_MEMBER, ASOF_ARRIVAL): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver'}
     req = K.REQUIRED_KEYS['evidence']
     for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
               'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'example']:

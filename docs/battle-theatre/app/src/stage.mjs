@@ -17,6 +17,7 @@ import { hsh } from '../../render/prototype/src/math.mjs';
 import { soldierPlace } from '../../render/prototype/src/world.mjs';
 import { ACTIVITIES } from './history/contract.mjs';
 import { angleLerp } from './geo.mjs';
+import { gunsOnField } from './history/guns-schedule.mjs';
 import { SEED } from './config.mjs';
 
 export const HIDDEN = 1e6;                 // hidden units and guns are parked here: far outside every frustum and culled on the CPU
@@ -44,6 +45,7 @@ export class Stage {
     this.slots = world.units.map((u, i) => ({ x: world.unitF[i * UNIT_STRIDE], z: world.unitF[i * UNIT_STRIDE + 1], h: world.unitF[i * UNIT_STRIDE + 2] }));
     this.klass = world.units.map(u => u.klass); this.count = world.units.map(u => u.count); this.team = world.units.map(u => u.team);
     this.gunOf = new Int32Array(this.n).fill(-1); world.units.forEach((u, i) => { if (u.gun != null) this.gunOf[i] = u.gun; });
+    this.gunSteps = world.units.map(u => u.gunSteps || null);      // per battery: [[from_min, guns on the field]] (history layer guns.schedule), or null
     this.gun0 = Float32Array.from(world.gunF);                        // the guns as built (period, phase, position)
     this.bbox = world.units.map(u => this._bbox(u));
     this.turnR = this._turnRadii();                                         // the radius of the figure farthest from each unit's origin (what a rigid turn swings): soldiers in either layout, and for a battery its gun pieces and their crews
@@ -223,7 +225,7 @@ export class Stage {
         const rec = st.u[i], p = pres[ids[i].id] || NEVER; on = !!rec && tSec >= p.from && (p.to == null || tSec <= p.to);
         if (on) { this._pos(rec, tSec, o2); x = o2[0]; z = o2[1]; this.sig[i] = o2[2]; h = this._heading(rec, tSec); act = rec.act; const a = ACTIVITIES[act] || ACTIVITIES.stand; clip = this.klass[i] === 1 ? a.mounted : a.foot; }
       } else {          // a crew figure group: follows its battery
-        const e = this.extra[i - nL]; on = this.present[e.parent] === 1;
+        const e = this.extra[i - nL]; on = this.present[e.parent] === 1 && (!this.gunSteps[e.parent] || gunsOnField(this.gunSteps[e.parent], tMin) > e.k);      // a gun of a battery whose count changes by date is on the field while the schedule's count is above its number
         if (on) { const c = Math.cos(this.ch[e.parent]), s = Math.sin(this.ch[e.parent]); x = this.cx[e.parent] + e.dx * c + e.dz * s; z = this.cz[e.parent] - e.dx * s + e.dz * c; h = this.ch[e.parent] + (e.dh || 0); act = this.act[e.parent]; clip = (ACTIVITIES[act] || ACTIVITIES.stand).foot; this.sig[i] = this.sig[e.parent]; }
       }
       if (on) { if (i < nL) units++; soldiers += this.count[i]; if (this.team[i] === 0) uni += this.count[i]; else con += this.count[i]; if (this.klass[i] === 1) mounted += this.count[i]; }

@@ -134,7 +134,7 @@ def build_tables():
             "placement": KA.PLACEMENT,
             "fire_effect_rules": AR.FIRE_EFFECT_RULES,
             "total_war_note": AR.TW_NOTE,
-            "conflicts": pieces_conf,
+            "conflicts": pieces_conf + KA.CREW_CONFLICTS,
             "drill_files": ["docs/battle-theatre/drill/drill_artillery.json", "docs/battle-theatre/drill/ordnance_tables.json", "docs/battle-theatre/drill/drill_infantry.json", "docs/battle-theatre/drill/drill_hardee.json", "docs/battle-theatre/drill/drill_compare.json"],
         },
         "sources": used_sources(KW.WEAPONS, KW.ASSIGNMENTS, KA.PIECES, KA.CREW, KA.AMMO_TYPES, KW.AMMUNITION)[0],

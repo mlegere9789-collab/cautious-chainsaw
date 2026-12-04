@@ -7,6 +7,7 @@
 //   * a mounted unit that does not move stands at 'halt_mounted'; a unit that is not on the move and has no named activity stands at shoulder arms.
 import { LED, dismountRecord, dismountShare, dismountWindows } from '../history/cavalry.mjs';
 import { AnimSystem, FirePlan, ClipSel } from '../anim3d/index.mjs';
+import { gunsOnField } from '../history/guns-schedule.mjs';
 
 const FIRE_CYCLE = { min: 20, max: 30, basis: 'ANIM3D-NOTES 2.3: battle rate of a rifle-musket (kit/weapons.json rate_rounds_per_min; PDF 2-3 a minute), weak sources; the tempo of a real unit at a real minute is an open gap (G-ANIM-01)' };
 const GUN_CYCLE = { min: 30, max: 60, basis: 'ANIM3D-NOTES 2.3: Gibbon 30-40 s (6-pdr), 60 s (12-pdr); Light Artillery Board 2 solid shot a minute (ART-GB-20, ART-GB-21)' };
@@ -41,6 +42,16 @@ export class CrowdAnim {
       const o = { t0: b.t0, activity: a, speed: b.speed, night: b.night };
       if (a === 'fire') o.mode = 'at_will'; segs.push(o);
     }
+    const steps = crew ? this.world.units[li].gunSteps : null, gk = crew ? this.world.extra[ui - this.nL].k : 0;
+    if (steps && gk >= Math.min(...steps.map(p => p[1]))) {          // guns by date (gate Q14.5): this piece is on the field only while the battery's schedule has more guns than its number; off the field it serves nothing (no shot of a gun that is not there)
+      const cuts = steps.map(p => p[0] * 60), out = [];
+      for (let s = 0; s < segs.length; s++) {
+        const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity, pts = [g.t0, ...cuts.filter(c => c > g.t0 && c < end)].sort((a, b) => a - b);
+        pts.forEach((p0, q) => { const p1 = q + 1 < pts.length ? pts[q + 1] : end, mid = Number.isFinite(p1) ? (p0 + p1) / 2 : p0 + 1, on = gunsOnField(steps, mid / 60) > gk, o = { ...g, t0: p0 };
+          if (!on && o.activity === 'serve_guns') { o.activity = 'stand'; delete o.mode; } const last = out[out.length - 1]; if (!(last && last.activity === o.activity && last.speed === o.speed && last.night === o.night && q > 0)) out.push(o); });
+      }
+      segs.length = 0; segs.push(...out);
+    }
     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
@@ -70,7 +81,7 @@ export class CrowdAnim {
   get(ui) {
     if (this.version !== this.stage.segsVersion) this.reset();
     let ua = this.ua[ui]; if (ua) return ua; const w = this.world.units[ui], lu = this.layer.units[ui < this.nL ? ui : w.parent], s1 = this.world.sold1, first = w.first;
-    ua = this.anim.addUnit({ unitId: this.unitId(ui), n: w.count, arm: lu.arm === 'cavalry' ? 'cavalry' : 'infantry', crewPerGun: CREW_PER_GUN, gaitBasis: lu.arm === 'cavalry' ? 'wheeler_1863' : lu.arm === 'artillery' ? 'fa_1863' : undefined, variation: k => s1[(first + k) * 4 + 3] });      // DD-10: Wheeler 1863 for cavalry, the 1863 field artillery manual for horse artillery; modern_range stays selectable
+    ua = this.anim.addUnit({ unitId: this.unitId(ui), n: w.count, arm: lu.arm === 'cavalry' ? 'cavalry' : 'infantry', crewPerGun: this.world.crewPerGun || CREW_PER_GUN, gaitBasis: lu.arm === 'cavalry' ? 'wheeler_1863' : lu.arm === 'artillery' ? 'fa_1863' : undefined, variation: k => s1[(first + k) * 4 + 3] });      // DD-10: Wheeler 1863 for cavalry, the 1863 field artillery manual for horse artillery; modern_range stays selectable
     ua.setSegments(this._segsOf(ui));
     if (ui < this.nL) { const fi = this.stage.fallInfo(ui); if (fi) { const fallT = new Float64Array(w.count).fill(Infinity), fate = new Uint8Array(w.count); for (let j = 0; j < fi.t.length; j++) if (fi.anim[j] && fi.agent[j] < w.count) { fallT[fi.agent[j]] = fi.t[j]; fate[fi.agent[j]] = fi.fate[j]; } ua.setFalls(fallT, fate); } }
     this.ua[ui] = ua; this.built++; return ua;

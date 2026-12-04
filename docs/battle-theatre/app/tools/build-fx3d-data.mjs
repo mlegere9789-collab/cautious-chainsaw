@@ -104,7 +104,7 @@ const gaps = [
   ['FX-G14', 'Burning fence rails', 'Leister rails burned (S-059), Thompson fences burned for firewood (T3-067): cause and extent unrecorded.', 'No flame drawn.', 'open gap', 'R06'],
   ['FX-G15', 'Camp-fire positions', 'Rear camp fires are plausible-procedural in the PDF; no positions recorded.', 'Host-placed; refused within params.fire.campfire.contact_clearance_m of an enemy or a firing line.', 'plausible-procedural', 'R13'],
   ['FX-G16', 'Nothing seen', 'Rule for this round: no browser, no GPU. The shader code (WebGL2 and WebGPU), the look, the performance and the lighting are unverified.', 'BROWSER-VERIFICATION-LIST-FX3D.md lists every check.', 'open gap', 'R13, R17'],
-].map(([id, title, desc, subst, tier, rids, status = 'open']) => ({ id, title, description: desc, substitute: subst, tier, requirement_ids: rids.split(', '), status }));
+].map(([id, title, desc, subst, tier, rids, status = 'open']) => ({ id, title, description: desc, substitute: subst, tier, requirement_ids: rids.split(', '), status, register: 'EG-' + id }));
 
 const write = (f, o) => fs.writeFileSync(path.join(OUT, f), JSON.stringify(o, null, 1) + '\n');
 write('params.json', { meta: { schema: 'fx3d-params-1', built_by: 'app/tools/build-fx3d-data.mjs', note: 'plain values; the tier and basis of each path are in TIERS.json' }, ...values });

@@ -14,17 +14,17 @@
  },
  "command": "python3 tools/bt/gates/q23_marking.py",
  "counts": {
-  "BLOCKED-INPUT": 1,
+  "BLOCKED-INPUT": 0,
   "COVERED": 0,
-  "FAIL": 42,
+  "FAIL": 34,
   "N/A": 6,
   "NOT-RUN": 2,
-  "PASS": 51
+  "PASS": 66
  },
- "finished_utc": "2026-12-04T16:18:03Z",
+ "finished_utc": "2026-12-04T16:39:44Z",
  "gate": "Q23",
  "incomplete_reasons": [
-  "3 item(s) NOT-RUN or BLOCKED-INPUT"
+  "2 item(s) NOT-RUN or BLOCKED-INPUT"
  ],
  "input_hashes": {
   "docs/battle-theatre/GOVERNANCE/conflict_register.json": "6040508e245ea81dbffe8e1c165ba2360b4ea3275a51ca3a4dd360480be706b6",
@@ -1010,6 +1010,16 @@
   "docs/battle-theatre/GOVERNANCE/register/EG-0979.md": "2bd1e5348d1861b2e1b40bac449e4c3131cde65fdbbb57d3123ce9d3302d1fa0",
   "docs/battle-theatre/GOVERNANCE/register/EG-0980.md": "03f1d8749309a8fa854e71f24251dcd857fbb28498544ab0610824c0ab658bb7",
   "docs/battle-theatre/GOVERNANCE/register/EG-0981.md": "46f6db87eb0c0e21c78e57d0fb3dd8742f19742a43b82a6a99a6fcfca01e4cd1",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0982.md": "b05bde30917aa29e9559ddf11991828de32edcbb5e7b97a8732bfe63746d1def",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0983.md": "12ce1ae0d9be0eb41b6fb11b4b011b5088e58610b37323f12f6818f0a79445b4",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0984.md": "41a24b9f6923723f3f0e5b627297432578aef5fdbabd60442b957893f681894d",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0985.md": "460c63684a2dd63b19b7c907b5625854a399bb5f37777f021c2c9efa438f950a",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0986.md": "fa4f782214edfa27e75f435dda5c42037242a1e674f79e3d7bb0186ebdbf0f8e",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0987.md": "771c95a63841f39036ff894421320d89bdf77b6fb7a1ab083269dd2e5cce0347",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0988.md": "ae44a2724b14547e1e589827eb8f116e84e6257cb67cf27165488b27a30b4a55",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0989.md": "9b8f51ed4b602887f4cb7e6b257cb3c3ef629060cde125c717239609a4a33d9d",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0990.md": "ae3933d0ea1fa5cadf4eb3df67fa85a787e6d3b0bab2177036d573bcac558ea4",
+  "docs/battle-theatre/GOVERNANCE/register/EG-0991.md": "bf087602ade3669cf7b0578fcda758d83b363f133b8d46e8f7d6a7b4dc65dbcc",
   "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-01.md": "bec7bb683abab6f9bbcb570ddbac7c01370d960759c3695414630adc6b411cc2",
   "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-02.md": "b6f3e96f48385c36a0f53bf8a2dc1c5151798f7bff5517f44bb209a9fa5bb4cc",
   "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-03.md": "8cea4ba5e7a5f91fd0d96032fabf34d00ca9b5d180b074f3bed9b9f03390278e",
@@ -1023,7 +1033,7 @@
   "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-11.md": "3e08f43b8d9ac76910c138bd614b9b6e086d60170da7eb09228dcfbd457174a6",
   "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-12.md": "fed5ce3f79afcf28ea04d9ac118a13310d0e8206f36af12c677736a57f779932",
   "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-13.md": "fa0aa4dd0fbc0bf39a60ec0c32eb039d338b57fcef7c83a2b1cca61eb1af257e",
-  "docs/battle-theatre/GOVERNANCE/register/EG-AUD-G01.md": "cf44a4e3d8bb2bb1efcbb31d854601570b83d7de7efb0b64f4670779d805f5e6",
+  "docs/battle-theatre/GOVERNANCE/register/EG-AUD-G01.md": "855bfdf551fdbc2a262c07e1fc45c0788a03218eff2ff31103d08ed632cba33b",
   "docs/battle-theatre/GOVERNANCE/register/EG-AUD-G02.md": "ea4f328443edf4524c9b5d538f85dd2092c308518360f0a80e9186ad00846037",
   "docs/battle-theatre/GOVERNANCE/register/EG-AUD-G03.md": "4e21892d42bc3f8c3bef4c49a16a701465a144300320883f3f05a72063c82604",
   "docs/battle-theatre/GOVERNANCE/register/EG-AUD-G04.md": "d4502825f6cfe1cb66ff80d50c9931d58de463d552e4e620c75e749534fa6585",
@@ -1144,7 +1154,7 @@
   "docs/battle-theatre/GOVERNANCE/register/EG-W3D-G06.md": "4c7017048cb416a5e633712d20ea69ec78f16546f6c51ee2291a421beec16aab",
   "docs/battle-theatre/GOVERNANCE/register/EG-W3D-G07.md": "96acb7c964240d275a14821973828c0a84d55209c6c237a81863902607095340",
   "docs/battle-theatre/GOVERNANCE/register/EG-W3D-G08.md": "ba8577de97f540c68d38b6d47a244864bf877bfcb2e7ccf3589ceeda524ac803",
-  "docs/battle-theatre/GOVERNANCE/register_index.json": "cacafbbbb624ed6e3c1d2208b9c1c902903964a497bfb27b634c0fdd62c176b2",
+  "docs/battle-theatre/GOVERNANCE/register_index.json": "313b8e49bbf70e5b0235c2512fe20d035c8e657fab9e2cd93a1b4f7371b5194e",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/tl-01.jsonl": "b0cce96c5843012c08ea3c376481dcfb8c4e7b086d0d3e8d41ca03f5710be1e4",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/tl-02.jsonl": "5ac7d8db1790e5e47f99b982c21c9906555d9cc20ab5bb0453ea4fcff2f31a2b",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/tl-03.jsonl": "9a5fa49814cf6b6d27df1f8267bdefad8915616d300a547fc99bfcc23d71c0d0",
@@ -1162,21 +1172,24 @@
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/web-nps-landscape.jsonl": "fd44217eaa0c7a519441727fa159713b5c219539682a121e3f7d174490747ebf",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/web-photomatch.jsonl": "ca60ff50bdf9583e8dc5f7a86a2a1ef553cd70dc83bd2774e4ca2d190a1812c3",
   "docs/battle-theatre/GOVERNANCE/timeline_seed.jsonl": "1c61925c4de8a401b125c25f6f29251c5a934af1afb8bcd35438d438f5e0d228",
+  "docs/battle-theatre/app/data/anim3d/clips.json": "c726d10cfce960175f4769b4873f426e612f6318e3baec7a870400b17fc7f01d",
   "docs/battle-theatre/app/data/anim3d/gait-sources.json": "52b1d4dda93ba59087f5525dee5f99385a8744ed91d0482e38585e2df6cdac32",
   "docs/battle-theatre/app/data/artillery-train.json": "6737bb8bbde0ca44dc087f4cf928b971271d3ab721b3c99858082ba7d44ac030",
   "docs/battle-theatre/app/data/audio3d/calls.json": "6273b3225b89500af22dac803c4ac5580d739d7a3e93ade9c3b872df766a1bf2",
   "docs/battle-theatre/app/data/audio3d/commands.json": "40c801c32060be1b94177571fb3db50ceb59514573539f40295647adb43e0656",
-  "docs/battle-theatre/app/data/audio3d/sources.json": "5eff983ec5d1a7f95a8a17cdeb77a76658cb3aac927d417b24c551933ef8e294",
+  "docs/battle-theatre/app/data/audio3d/sources.json": "40ca69304c3d72a24cb5daadef0dada6a522034167da95608d116b6d91f98c1c",
   "docs/battle-theatre/app/data/audio3d/woods-mask.json": "3d97532b29761e92454aa0458c7db44bbb3275276eb0a4c7e1b987ea7cbe082e",
-  "docs/battle-theatre/app/data/battery-guns.json": "858a2606ad4dd641397e0bbd2e52844ebe32578a57c3310384c236e784b18f13",
+  "docs/battle-theatre/app/data/battery-guns.json": "0b73b3fac5796d647ef36fa9bf50c2b5c4697ffb1eac067f113bafbaf238ce65",
   "docs/battle-theatre/app/data/casualty-sources.json": "f237363da495c3416e1256682589c8e18c1404c3ad30a02a423107072ca1a08b",
   "docs/battle-theatre/app/data/conflict-defaults.json": "061eed25a6ddd136c772cc8f38956392275af04a6102c6308c2e93628bc5cf70",
   "docs/battle-theatre/app/data/daypositions.json": "522ab65c6e988b51ec88648feb22e34cccb2c449e6bee678150af3d1efa167e6",
   "docs/battle-theatre/app/data/engagements.json": "d57993be15acebade93d4022442024cda904b4d509d4805a1278d56dad77a6b9",
-  "docs/battle-theatre/app/data/figures-validation.json": "f0364b9fceba5bdc184fd73438bed9868d9a9c2e80e164f810ddb02bf938192c",
-  "docs/battle-theatre/app/data/figures3d/TIERS.json": "359a9b29d9472f8c6cac312aa6c49832c321cd44493380badbe1196f137ac263",
+  "docs/battle-theatre/app/data/epilogue.json": "d0c83cfa71b06f54abb3290217eab6fdb67581c14be37462b06df8a2c43bd6bd",
+  "docs/battle-theatre/app/data/figures-validation.json": "dad0acc70ad433a5f3d1b32a45986a99a100bfb5252cfe3663d182645411b903",
+  "docs/battle-theatre/app/data/figures3d/TIERS.json": "4bc590c21c03afdb43e362f5f590248a865f38344ce1ff8591a0d3f4cb355abb",
   "docs/battle-theatre/app/data/figures3d/flag-mean-colours.json": "7c2e4777929cb5313f3dfce9afb6ae407feaa0e9ef3cf9d848f8013b8f28bd42",
   "docs/battle-theatre/app/data/figures3d/skeleton.json": "ffcfcffaf98d3008174cf58ec7efd688740efa71c673f5d28b7394a952a3d74e",
+  "docs/battle-theatre/app/data/fx3d/GAPS.json": "eca3c6ca919caa629f465ce18b17f21801c2d7f4330184f54e819e16546dd8a4",
   "docs/battle-theatre/app/data/fx3d/TIERS.json": "22413bf610c11a58bed9016ee93bf652fec174bc28f1bf2f6370fe0c1f1d33f0",
   "docs/battle-theatre/app/data/fx3d/fires.json": "9ea4ae152d03364abba3cdf133c743241fba089bf0b2f9a6b2d1a7a0763d19d4",
   "docs/battle-theatre/app/data/fx3d/weapons.json": "eeb839f2d8b41e502df4ddd41b67be9121b64eb2c69681a996be79455125caa7",
@@ -1196,14 +1209,16 @@
   "docs/battle-theatre/app/src/ext/monuments.mjs": "731da989d7a4419c3d0648a11e13cd3b9f49dd87158770a6d3296bd321cc6259",
   "docs/battle-theatre/app/src/ext/tour.mjs": "93bb719187fdf67436dc5fc1d80ecb3a71a32e480df8544f7ea1be7387524346",
   "docs/battle-theatre/app/src/ext/vegetation/index.mjs": "a24d5ed234e9716e2213570ceeb08af491cb5a54b9b7c8b0d43ca9d77c0ab29e",
-  "docs/battle-theatre/app/src/overlay.mjs": "67b31abc7adfd54bb4d829f55de5d473f70e8dfe78bc8de29e91ee3f43d85518",
+  "docs/battle-theatre/app/src/overlay.mjs": "b48b44a0ca82835c5c4a24d1be889e2283dd6606f1e2a8c08ac2d207002e7690",
   "docs/battle-theatre/app/src/structures/overlay.mjs": "6850ce5a4b9b459c00c35d98004057a14afe32bd6b060eb9cea42fedd0b12707",
-  "docs/battle-theatre/app/src/ui/card-sections.mjs": "2cdb2cc4969be618d48fc9a8c426784f240ea6426cc48082c81d4e15a7fb9476",
+  "docs/battle-theatre/app/src/ui/card-sections.mjs": "fae69f2de7c820f23955b5df7d4a5849f1d554221f2b2a5c9f49c63d9142c25c",
   "docs/battle-theatre/app/src/ui/card.mjs": "931cd44acd7f91a510acc6c55897deede4876276c92a91002a2eb806c865ca58",
-  "docs/battle-theatre/app/src/ui/dock.mjs": "8a029b746999f1c6063b92f3e17215b9493fac5cc0ad418a3017ebf4399a7f0c",
-  "docs/battle-theatre/app/src/ui/object-card.mjs": "ce6dde02ec215560c5f2e936d5ac99b445cada6e050b80612f59a04efc36ec91",
-  "docs/battle-theatre/app/src/ui/panels.mjs": "1b81dc4566c15b3945f1368027f1594cf36bc116be8572b9f3095519a3c2cac0",
-  "docs/battle-theatre/app/src/ui/sound-panel.mjs": "fcf71e8be4e5beb58405fb11d0a7d9f8ebd1fd65a9f41de9c63afc03648c11d7",
+  "docs/battle-theatre/app/src/ui/dock.mjs": "f236e3ea50e7706f3d885825ff41e441bac1d2730e467ab51025baf61c73b147",
+  "docs/battle-theatre/app/src/ui/epilogue-ui.mjs": "ec3a7799bad40867578f46343d366b108518ed31cb1d0dbb968301fac4de20fb",
+  "docs/battle-theatre/app/src/ui/object-card.mjs": "d9bc50e34ef771feae6aa9169263c9dd1f2db13f425b710e2f399c4c7527c79e",
+  "docs/battle-theatre/app/src/ui/panels.mjs": "bf065422226dd52ffbe2e6d830748fde795aa03acf6c2b850783c0f4a891f64b",
+  "docs/battle-theatre/app/src/ui/scene-marks.mjs": "9b23c5f666191246b4d458fe4f9e421655a69cbc2ae113e282bad8a98ef027d6",
+  "docs/battle-theatre/app/src/ui/sound-panel.mjs": "2d6d862f9d3ddf28f10e6f9a92b1cb0450795f098a7189d935330af6397d9754",
   "docs/battle-theatre/environment/ephemeris_1863.json": "c8e548d1eccf08110ea665f8db5d438c9edb544e3de361b3bc5f39cc4f2e677c",
   "docs/battle-theatre/environment/weather_timeline.json": "8fffaf79d5572f72e82a25f78b3514b09d6cdfba405575720048231060dff0dd",
   "docs/battle-theatre/history/positions/positions_A.jsonl": "352d0276998cb3654de621791ba5dd6ca4c2d81a47e7b2a4092bc2acfeec57ab",
@@ -1217,17 +1232,17 @@
   "docs/battle-theatre/history/positions/troopmap_jul3_b1876.jsonl": "fabde1426c7f80facb3be77ab79e2dc46b8398f29c39754cad2bf5a907eb173b",
   "docs/battle-theatre/kit/artillery_batteries.json": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988",
   "docs/battle-theatre/kit/cavalry_units.json": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717",
-  "docs/battle-theatre/kit/kit_specs.json": "25d7044471fca956feae480d364b6808ffd779232dc47d663bff9f5c00af33f4",
+  "docs/battle-theatre/kit/kit_specs.json": "3ae7b400e7cc0d566a3920a76447ed92bd2231190e10c911cc6df52c68285aca",
   "docs/battle-theatre/kit/weapons.json": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02",
   "docs/battle-theatre/render/prototype/data/terrain.json": "2352910b42af31b355cb2fbc56a756c13581d13774b115a086931ec12700a80f",
   "docs/battle-theatre/structures/hospitals.json": "2fa49739f974a262f787edb6c24db1fe6da2b59161f5e339846fe68d2df38b7c",
   "docs/battle-theatre/structures/state_schedule.json": "4c3238ea3e904807414cf0c797901a341f62ac298484e50cca41e1039defeb93",
   "docs/battle-theatre/structures/structures.json": "b223dacf386d9983167d24561dc05a8466248096a7715a23dd25fa5bd2b1ad53",
   "docs/battle-theatre/structures/works_stages.json": "22c0c950efa34172d259260085effe210fe43dca64710747d0c5207b996209c2",
-  "tools/bt/gates/content_classes.json": "fd793502153b7cab615462d0eb3c6d0cbc1888d4198cde7a18af26623959fc8f",
-  "tools/bt/gates/datum_classes.json": "20cf15a40a28b45a85661ff6fd0bec58d332729cd8889af696abbb75c41dfb7c",
+  "tools/bt/gates/content_classes.json": "e7807e5a49a0fd1b755136bdd5401177d8617c70295181bdf6082ee60b27772b",
+  "tools/bt/gates/datum_classes.json": "074f9da3a541f10fddd2ed248baf0789710c002ef37b92515c67437c90f4c7df",
   "tools/bt/gates/q02_layer.mjs": "c99a3bc2359fa5d9cae3c9f0c6ea33d594dcf99258217ac511b0de2b679cd511",
-  "tools/bt/gates/q23_app.mjs": "bb9e03d5b41c5814f80955a587605a9afb37873cf900ac0d56e6da962c6c0b40"
+  "tools/bt/gates/q23_app.mjs": "6275ae192451ff4e56d29fc8b0015a9b31b68da3f56a1a90cea8c87f64afa6ec"
  },
  "inputs": [
   {
@@ -7129,6 +7144,66 @@
    "sha256": "46f6db87eb0c0e21c78e57d0fb3dd8742f19742a43b82a6a99a6fcfca01e4cd1"
   },
   {
+   "bytes": 2154,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0982.md",
+   "role": "register entry file",
+   "sha256": "b05bde30917aa29e9559ddf11991828de32edcbb5e7b97a8732bfe63746d1def"
+  },
+  {
+   "bytes": 3065,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0983.md",
+   "role": "register entry file",
+   "sha256": "12ce1ae0d9be0eb41b6fb11b4b011b5088e58610b37323f12f6818f0a79445b4"
+  },
+  {
+   "bytes": 3420,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0984.md",
+   "role": "register entry file",
+   "sha256": "41a24b9f6923723f3f0e5b627297432578aef5fdbabd60442b957893f681894d"
+  },
+  {
+   "bytes": 3321,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0985.md",
+   "role": "register entry file",
+   "sha256": "460c63684a2dd63b19b7c907b5625854a399bb5f37777f021c2c9efa438f950a"
+  },
+  {
+   "bytes": 2512,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0986.md",
+   "role": "register entry file",
+   "sha256": "fa4f782214edfa27e75f435dda5c42037242a1e674f79e3d7bb0186ebdbf0f8e"
+  },
+  {
+   "bytes": 2878,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0987.md",
+   "role": "register entry file",
+   "sha256": "771c95a63841f39036ff894421320d89bdf77b6fb7a1ab083269dd2e5cce0347"
+  },
+  {
+   "bytes": 2671,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0988.md",
+   "role": "register entry file",
+   "sha256": "ae44a2724b14547e1e589827eb8f116e84e6257cb67cf27165488b27a30b4a55"
+  },
+  {
+   "bytes": 1670,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0989.md",
+   "role": "register entry file",
+   "sha256": "9b8f51ed4b602887f4cb7e6b257cb3c3ef629060cde125c717239609a4a33d9d"
+  },
+  {
+   "bytes": 2708,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0990.md",
+   "role": "register entry file",
+   "sha256": "ae3933d0ea1fa5cadf4eb3df67fa85a787e6d3b0bab2177036d573bcac558ea4"
+  },
+  {
+   "bytes": 2104,
+   "path": "docs/battle-theatre/GOVERNANCE/register/EG-0991.md",
+   "role": "register entry file",
+   "sha256": "bf087602ade3669cf7b0578fcda758d83b363f133b8d46e8f7d6a7b4dc65dbcc"
+  },
+  {
    "bytes": 1842,
    "path": "docs/battle-theatre/GOVERNANCE/register/EG-ANIM-01.md",
    "role": "register entry file",
@@ -7207,10 +7282,10 @@
    "sha256": "fa0aa4dd0fbc0bf39a60ec0c32eb039d338b57fcef7c83a2b1cca61eb1af257e"
   },
   {
-   "bytes": 1660,
+   "bytes": 2249,
    "path": "docs/battle-theatre/GOVERNANCE/register/EG-AUD-G01.md",
    "role": "register entry file",
-   "sha256": "cf44a4e3d8bb2bb1efcbb31d854601570b83d7de7efb0b64f4670779d805f5e6"
+   "sha256": "855bfdf551fdbc2a262c07e1fc45c0788a03218eff2ff31103d08ed632cba33b"
   },
   {
    "bytes": 1971,
@@ -7933,10 +8008,10 @@
    "sha256": "ba8577de97f540c68d38b6d47a244864bf877bfcb2e7ccf3589ceeda524ac803"
   },
   {
-   "bytes": 1840185,
+   "bytes": 1862748,
    "path": "docs/battle-theatre/GOVERNANCE/register_index.json",
    "role": "datum class gov.register",
-   "sha256": "cacafbbbb624ed6e3c1d2208b9c1c902903964a497bfb27b634c0fdd62c176b2"
+   "sha256": "313b8e49bbf70e5b0235c2512fe20d035c8e657fab9e2cd93a1b4f7371b5194e"
   },
   {
    "bytes": 760008,
@@ -8041,6 +8116,12 @@
    "sha256": "1c61925c4de8a401b125c25f6f29251c5a934af1afb8bcd35438d438f5e0d228"
   },
   {
+   "bytes": 286267,
+   "path": "docs/battle-theatre/app/data/anim3d/clips.json",
+   "role": "datum class data.anim_clips",
+   "sha256": "c726d10cfce960175f4769b4873f426e612f6318e3baec7a870400b17fc7f01d"
+  },
+  {
    "bytes": 8492,
    "path": "docs/battle-theatre/app/data/anim3d/gait-sources.json",
    "role": "motion bases",
@@ -8065,10 +8146,10 @@
    "sha256": "40c801c32060be1b94177571fb3db50ceb59514573539f40295647adb43e0656"
   },
   {
-   "bytes": 52345,
+   "bytes": 62794,
    "path": "docs/battle-theatre/app/data/audio3d/sources.json",
    "role": "datum class data.audio_sources",
-   "sha256": "5eff983ec5d1a7f95a8a17cdeb77a76658cb3aac927d417b24c551933ef8e294"
+   "sha256": "40ca69304c3d72a24cb5daadef0dada6a522034167da95608d116b6d91f98c1c"
   },
   {
    "bytes": 318830,
@@ -8077,10 +8158,10 @@
    "sha256": "3d97532b29761e92454aa0458c7db44bbb3275276eb0a4c7e1b987ea7cbe082e"
   },
   {
-   "bytes": 55422,
+   "bytes": 55187,
    "path": "docs/battle-theatre/app/data/battery-guns.json",
    "role": "datum class data.battery_guns",
-   "sha256": "858a2606ad4dd641397e0bbd2e52844ebe32578a57c3310384c236e784b18f13"
+   "sha256": "0b73b3fac5796d647ef36fa9bf50c2b5c4697ffb1eac067f113bafbaf238ce65"
   },
   {
    "bytes": 3838,
@@ -8107,16 +8188,22 @@
    "sha256": "d57993be15acebade93d4022442024cda904b4d509d4805a1278d56dad77a6b9"
   },
   {
-   "bytes": 128549,
-   "path": "docs/battle-theatre/app/data/figures-validation.json",
-   "role": "datum class data.figures_validation",
-   "sha256": "f0364b9fceba5bdc184fd73438bed9868d9a9c2e80e164f810ddb02bf938192c"
+   "bytes": 14076,
+   "path": "docs/battle-theatre/app/data/epilogue.json",
+   "role": "datum class data.epilogue",
+   "sha256": "d0c83cfa71b06f54abb3290217eab6fdb67581c14be37462b06df8a2c43bd6bd"
   },
   {
-   "bytes": 28431,
+   "bytes": 128548,
+   "path": "docs/battle-theatre/app/data/figures-validation.json",
+   "role": "datum class data.figures_validation",
+   "sha256": "dad0acc70ad433a5f3d1b32a45986a99a100bfb5252cfe3663d182645411b903"
+  },
+  {
+   "bytes": 29551,
    "path": "docs/battle-theatre/app/data/figures3d/TIERS.json",
    "role": "the declared marks of the figure choices",
-   "sha256": "359a9b29d9472f8c6cac312aa6c49832c321cd44493380badbe1196f137ac263"
+   "sha256": "4bc590c21c03afdb43e362f5f590248a865f38344ce1ff8591a0d3f4cb355abb"
   },
   {
    "bytes": 503,
@@ -8129,6 +8216,12 @@
    "path": "docs/battle-theatre/app/data/figures3d/skeleton.json",
    "role": "datum class data.skeleton",
    "sha256": "ffcfcffaf98d3008174cf58ec7efd688740efa71c673f5d28b7394a952a3d74e"
+  },
+  {
+   "bytes": 11232,
+   "path": "docs/battle-theatre/app/data/fx3d/GAPS.json",
+   "role": "datum class data.fx_gaps",
+   "sha256": "eca3c6ca919caa629f465ce18b17f21801c2d7f4330184f54e819e16546dd8a4"
   },
   {
    "bytes": 61507,
@@ -8245,10 +8338,10 @@
    "sha256": "a24d5ed234e9716e2213570ceeb08af491cb5a54b9b7c8b0d43ca9d77c0ab29e"
   },
   {
-   "bytes": 10024,
+   "bytes": 13218,
    "path": "docs/battle-theatre/app/src/overlay.mjs",
    "role": "code searched for marks",
-   "sha256": "67b31abc7adfd54bb4d829f55de5d473f70e8dfe78bc8de29e91ee3f43d85518"
+   "sha256": "b48b44a0ca82835c5c4a24d1be889e2283dd6606f1e2a8c08ac2d207002e7690"
   },
   {
    "bytes": 7252,
@@ -8257,10 +8350,10 @@
    "sha256": "6850ce5a4b9b459c00c35d98004057a14afe32bd6b060eb9cea42fedd0b12707"
   },
   {
-   "bytes": 31807,
+   "bytes": 31850,
    "path": "docs/battle-theatre/app/src/ui/card-sections.mjs",
    "role": "code searched for marks",
-   "sha256": "2cdb2cc4969be618d48fc9a8c426784f240ea6426cc48082c81d4e15a7fb9476"
+   "sha256": "fae69f2de7c820f23955b5df7d4a5849f1d554221f2b2a5c9f49c63d9142c25c"
   },
   {
    "bytes": 6793,
@@ -8269,28 +8362,40 @@
    "sha256": "931cd44acd7f91a510acc6c55897deede4876276c92a91002a2eb806c865ca58"
   },
   {
-   "bytes": 8604,
+   "bytes": 8849,
    "path": "docs/battle-theatre/app/src/ui/dock.mjs",
    "role": "code searched for marks",
-   "sha256": "8a029b746999f1c6063b92f3e17215b9493fac5cc0ad418a3017ebf4399a7f0c"
+   "sha256": "f236e3ea50e7706f3d885825ff41e441bac1d2730e467ab51025baf61c73b147"
   },
   {
-   "bytes": 10954,
+   "bytes": 3722,
+   "path": "docs/battle-theatre/app/src/ui/epilogue-ui.mjs",
+   "role": "code searched for marks",
+   "sha256": "ec3a7799bad40867578f46343d366b108518ed31cb1d0dbb968301fac4de20fb"
+  },
+  {
+   "bytes": 11092,
    "path": "docs/battle-theatre/app/src/ui/object-card.mjs",
    "role": "code searched for marks",
-   "sha256": "ce6dde02ec215560c5f2e936d5ac99b445cada6e050b80612f59a04efc36ec91"
+   "sha256": "d9bc50e34ef771feae6aa9169263c9dd1f2db13f425b710e2f399c4c7527c79e"
   },
   {
-   "bytes": 39604,
+   "bytes": 42478,
    "path": "docs/battle-theatre/app/src/ui/panels.mjs",
    "role": "code searched for marks",
-   "sha256": "1b81dc4566c15b3945f1368027f1594cf36bc116be8572b9f3095519a3c2cac0"
+   "sha256": "bf065422226dd52ffbe2e6d830748fde795aa03acf6c2b850783c0f4a891f64b"
   },
   {
-   "bytes": 6845,
+   "bytes": 3921,
+   "path": "docs/battle-theatre/app/src/ui/scene-marks.mjs",
+   "role": "code searched for marks",
+   "sha256": "9b23c5f666191246b4d458fe4f9e421655a69cbc2ae113e282bad8a98ef027d6"
+  },
+  {
+   "bytes": 7553,
    "path": "docs/battle-theatre/app/src/ui/sound-panel.mjs",
    "role": "code searched for marks",
-   "sha256": "fcf71e8be4e5beb58405fb11d0a7d9f8ebd1fd65a9f41de9c63afc03648c11d7"
+   "sha256": "2d6d862f9d3ddf28f10e6f9a92b1cb0450795f098a7189d935330af6397d9754"
   },
   {
    "bytes": 756731,
@@ -8371,10 +8476,10 @@
    "sha256": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717"
   },
   {
-   "bytes": 636304,
+   "bytes": 636376,
    "path": "docs/battle-theatre/kit/kit_specs.json",
    "role": "datum class kit.kit_specs",
-   "sha256": "25d7044471fca956feae480d364b6808ffd779232dc47d663bff9f5c00af33f4"
+   "sha256": "3ae7b400e7cc0d566a3920a76447ed92bd2231190e10c911cc6df52c68285aca"
   },
   {
    "bytes": 171362,
@@ -8413,16 +8518,16 @@
    "sha256": "22c0c950efa34172d259260085effe210fe43dca64710747d0c5207b996209c2"
   },
   {
-   "bytes": 11358,
+   "bytes": 14155,
    "path": "tools/bt/gates/content_classes.json",
    "role": "content-class registry",
-   "sha256": "fd793502153b7cab615462d0eb3c6d0cbc1888d4198cde7a18af26623959fc8f"
+   "sha256": "e7807e5a49a0fd1b755136bdd5401177d8617c70295181bdf6082ee60b27772b"
   },
   {
-   "bytes": 22188,
+   "bytes": 23284,
    "path": "tools/bt/gates/datum_classes.json",
    "role": "datum-class registry",
-   "sha256": "20cf15a40a28b45a85661ff6fd0bec58d332729cd8889af696abbb75c41dfb7c"
+   "sha256": "074f9da3a541f10fddd2ed248baf0789710c002ef37b92515c67437c90f4c7df"
   },
   {
    "bytes": 8211,
@@ -8431,10 +8536,10 @@
    "sha256": "c99a3bc2359fa5d9cae3c9f0c6ea33d594dcf99258217ac511b0de2b679cd511"
   },
   {
-   "bytes": 15830,
+   "bytes": 21114,
    "path": "tools/bt/gates/q23_app.mjs",
    "role": "node child",
-   "sha256": "bb9e03d5b41c5814f80955a587605a9afb37873cf900ac0d56e6da962c6c0b40"
+   "sha256": "6275ae192451ff4e56d29fc8b0015a9b31b68da3f56a1a90cea8c87f64afa6ec"
   }
  ],
  "items": [
@@ -8472,18 +8577,26 @@
    "result": "PASS"
   },
   {
-   "check": "Q23.1",
+   "check": "Q23.2",
    "evidence": {
-    "class": "epilogue",
-    "spec_names": [
-     "the epilogue"
-    ]
+    "class": "data.anim_clips",
+    "failing": 0,
+    "first": [],
+    "non_documented": 266,
+    "reasons": {},
+    "scanned": 397,
+    "tier_counts": {
+     "documented": 131,
+     "inferred": 39,
+     "plausible-procedural": 227
+    },
+    "with_explicit_render_flag": 0
    },
-   "id": "Q23/Q23.1/class-epilogue",
-   "pass": false,
-   "reason": "input missing: the product has no module for this class (The epilogue: Lincoln, the crowd and the platform (November 19)): the product has no epilogue module yet (gate Q28)",
+   "id": "Q23/Q23.2/data.anim_clips",
+   "pass": true,
+   "reason": "all 397 members carry a tier that the product reads (266 not documented)",
    "renderer_class": "python",
-   "result": "BLOCKED-INPUT"
+   "result": "PASS"
   },
   {
    "check": "Q23.2",
@@ -8551,49 +8664,23 @@
    "check": "Q23.2",
    "evidence": {
     "class": "data.audio_sources",
-    "failing": 42,
-    "first": [
-     "sources.json:sources[]:FS-125346",
-     "sources.json:sources[]:FS-125347",
-     "sources.json:sources[]:FS-125348",
-     "sources.json:sources[]:FS-162628",
-     "sources.json:sources[]:FS-18229",
-     "sources.json:sources[]:FS-182822",
-     "sources.json:sources[]:FS-187767",
-     "sources.json:sources[]:FS-234869",
-     "sources.json:sources[]:FS-347647",
-     "sources.json:sources[]:FS-361482",
-     "sources.json:sources[]:FS-438633",
-     "sources.json:sources[]:FS-442293",
-     "sources.json:sources[]:FS-486026",
-     "sources.json:sources[]:FS-538795",
-     "sources.json:sources[]:FS-662875",
-     "sources.json:sources[]:FS-675623",
-     "sources.json:sources[]:IA-TAPS",
-     "sources.json:sources[]:WC-ASSEMBLY",
-     "sources.json:sources[]:WC-ASSEMBLY-USMB",
-     "sources.json:sources[]:WC-ATTENTION"
-    ],
+    "failing": 0,
+    "first": [],
     "non_documented": 42,
-    "reasons": {
-     "no tier the product reads (none stated)": 42
-    },
+    "reasons": {},
     "scanned": 42,
-    "sidecar": {
-     "path": "docs/battle-theatre/GOVERNANCE/gate_results/evidence/Q23/Q232-data_audio_sources.jsonl",
-     "rows": 42,
-     "sha256": "de3f69432d22206651f3502d249447b5e32cf32961ccb4cf68ddce7c5d17ba10"
-    },
     "tier_counts": {
-     "none": 42
+     "inferred": 22,
+     "open gap": 7,
+     "plausible-procedural": 13
     },
     "with_explicit_render_flag": 0
    },
    "id": "Q23/Q23.2/data.audio_sources",
-   "pass": false,
-   "reason": "42 of 42 members are not flagged: no tier the product reads (none stated) (42)",
+   "pass": true,
+   "reason": "all 42 members carry a tier that the product reads (42 not documented)",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.2",
@@ -8728,6 +8815,27 @@
   {
    "check": "Q23.2",
    "evidence": {
+    "class": "data.epilogue",
+    "failing": 0,
+    "first": [],
+    "non_documented": 10,
+    "reasons": {},
+    "scanned": 24,
+    "tier_counts": {
+     "documented": 14,
+     "open gap": 10
+    },
+    "with_explicit_render_flag": 0
+   },
+   "id": "Q23/Q23.2/data.epilogue",
+   "pass": true,
+   "reason": "all 24 members carry a tier that the product reads (10 not documented)",
+   "renderer_class": "python",
+   "result": "PASS"
+  },
+  {
+   "check": "Q23.2",
+   "evidence": {
     "class": "data.figures_validation"
    },
    "id": "Q23/Q23.2/data.figures_validation",
@@ -8766,6 +8874,29 @@
    "id": "Q23/Q23.2/data.fx_fires",
    "pass": true,
    "reason": "all 9 members carry a tier that the product reads (5 not documented)",
+   "renderer_class": "python",
+   "result": "PASS"
+  },
+  {
+   "check": "Q23.2",
+   "evidence": {
+    "class": "data.fx_gaps",
+    "failing": 0,
+    "first": [],
+    "non_documented": 12,
+    "reasons": {},
+    "scanned": 16,
+    "tier_counts": {
+     "documented": 4,
+     "inferred": 3,
+     "open gap": 2,
+     "plausible-procedural": 7
+    },
+    "with_explicit_render_flag": 0
+   },
+   "id": "Q23/Q23.2/data.fx_gaps",
+   "pass": true,
+   "reason": "all 16 members carry a tier that the product reads (12 not documented)",
    "renderer_class": "python",
    "result": "PASS"
   },
@@ -9868,49 +9999,134 @@
    "check": "Q23.3",
    "evidence": {
     "class": "clips",
-    "mechanism_found": [],
-    "mechanism_missing": [],
-    "node": {},
-    "node_problems": [],
-    "searched": [
-     "overlay.mjs",
-     "structures/overlay.mjs",
-     "ui/",
-     "ext/"
+    "mechanism_found": [
+     "ui/scene-marks.mjs: id: 'clips'",
+     "ui/scene-marks.mjs: tierCounts(d.clips.clips",
+     "ui/panels.mjs: sceneMarksHtml(sceneMarks(sceneData"
     ],
+    "mechanism_missing": [],
+    "node": {
+     "scene_marks": {
+      "clips": {
+       "counts": {
+        "documented": 131,
+        "inferred": 39,
+        "plausible-procedural": 227
+       },
+       "read": true,
+       "tier": null
+      },
+      "effects": {
+       "counts": {
+        "documented": 18,
+        "inferred": 11,
+        "plausible-procedural": 182
+       },
+       "read": true,
+       "tier": null
+      },
+      "hospitals": {
+       "counts": null,
+       "read": true,
+       "tier": null
+      },
+      "weather": {
+       "counts": null,
+       "read": true,
+       "tier": "documented (secondary)"
+      }
+     }
+    },
+    "node_problems": [],
     "spec_names": [
      "animation clips"
     ]
    },
    "id": "Q23/Q23.3/class-clips",
-   "pass": false,
-   "reason": "no code that draws or prints a tier mark for this class was found in the interface files searched (overlay.mjs, structures/overlay.mjs, ui/*.mjs, ext/*): no code in the interface prints or draws a tier mark for an animation clip (the clip table carries a tier)",
+   "pass": true,
+   "reason": "the product draws or prints the tier mark of this class (static search of the code; the app code run under node where named)",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.3",
    "evidence": {
     "class": "effects",
-    "mechanism_found": [],
-    "mechanism_missing": [],
-    "node": {},
-    "node_problems": [],
-    "searched": [
-     "overlay.mjs",
-     "structures/overlay.mjs",
-     "ui/",
-     "ext/"
+    "mechanism_found": [
+     "ui/scene-marks.mjs: id: 'effects'",
+     "ui/scene-marks.mjs: fxGaps",
+     "ui/panels.mjs: sceneMarksHtml(sceneMarks(sceneData"
     ],
+    "mechanism_missing": [],
+    "node": {
+     "scene_marks": {
+      "clips": {
+       "counts": {
+        "documented": 131,
+        "inferred": 39,
+        "plausible-procedural": 227
+       },
+       "read": true,
+       "tier": null
+      },
+      "effects": {
+       "counts": {
+        "documented": 18,
+        "inferred": 11,
+        "plausible-procedural": 182
+       },
+       "read": true,
+       "tier": null
+      },
+      "hospitals": {
+       "counts": null,
+       "read": true,
+       "tier": null
+      },
+      "weather": {
+       "counts": null,
+       "read": true,
+       "tier": "documented (secondary)"
+      }
+     }
+    },
+    "node_problems": [],
     "spec_names": [
      "effects"
     ]
    },
    "id": "Q23/Q23.3/class-effects",
-   "pass": false,
-   "reason": "no code that draws or prints a tier mark for this class was found in the interface files searched (overlay.mjs, structures/overlay.mjs, ui/*.mjs, ext/*): no code in the interface prints or draws a tier mark for an effect",
+   "pass": true,
+   "reason": "the product draws or prints the tier mark of this class (static search of the code; the app code run under node where named)",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
+  },
+  {
+   "check": "Q23.3",
+   "evidence": {
+    "class": "epilogue",
+    "mechanism_found": [
+     "ui/epilogue-ui.mjs: pill(m.tier)",
+     "ui/epilogue-ui.mjs: Seeded, unverified",
+     "ui/epilogue-ui.mjs: glyphSVG('open gap', 14)",
+     "ui/epilogue-ui.mjs: data-tier=\"open gap\"",
+     "ui/epilogue-ui.mjs: regLink(g.register",
+     "ui/panels.mjs: epilogueCard(e, th.epilogue)",
+     "ui/panels.mjs: epilogueGapsBlock(th.epilogue)",
+     "ui/panels.mjs: glyphSVG(e.tier"
+    ],
+    "mechanism_missing": [],
+    "node": {},
+    "node_problems": [],
+    "spec_names": [
+     "the epilogue"
+    ]
+   },
+   "id": "Q23/Q23.3/class-epilogue",
+   "pass": true,
+   "reason": "the product draws or prints the tier mark of this class (static search of the code; the app code run under node where named)",
+   "renderer_class": "python",
+   "result": "PASS"
   },
   {
    "check": "Q23.3",
@@ -9982,50 +10198,75 @@
    "check": "Q23.3",
    "evidence": {
     "class": "guns",
-    "mechanism_found": [],
+    "mechanism_found": [
+     "ui/card-sections.mjs: export function gunsRows",
+     "ui/card-sections.mjs: pill(g.tier || 'open gap')"
+    ],
     "mechanism_missing": [],
     "node": {},
     "node_problems": [],
-    "searched": [
-     "overlay.mjs",
-     "structures/overlay.mjs",
-     "ui/",
-     "ext/"
-    ],
     "spec_names": [
      "guns",
      "the artillery train"
     ]
    },
    "id": "Q23/Q23.3/class-guns",
-   "pass": false,
-   "reason": "no code that draws or prints a tier mark for this class was found in the interface files searched (overlay.mjs, structures/overlay.mjs, ui/*.mjs, ext/*): the unit card lists the guns of a battery (gunsRows) but prints no tier for the gun count, and no overlay mark exists for a gun or the artillery train",
+   "pass": true,
+   "reason": "the product draws or prints the tier mark of this class (static search of the code; the app code run under node where named)",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.3",
    "evidence": {
     "class": "hospitals",
-    "mechanism_found": [],
-    "mechanism_missing": [],
-    "node": {},
-    "node_problems": [],
-    "searched": [
-     "overlay.mjs",
-     "structures/overlay.mjs",
-     "ui/",
-     "ext/"
+    "mechanism_found": [
+     "ui/object-card.mjs: pill(h.h.tier || 'open gap')",
+     "ui/scene-marks.mjs: id: 'hospitals'"
     ],
+    "mechanism_missing": [],
+    "node": {
+     "scene_marks": {
+      "clips": {
+       "counts": {
+        "documented": 131,
+        "inferred": 39,
+        "plausible-procedural": 227
+       },
+       "read": true,
+       "tier": null
+      },
+      "effects": {
+       "counts": {
+        "documented": 18,
+        "inferred": 11,
+        "plausible-procedural": 182
+       },
+       "read": true,
+       "tier": null
+      },
+      "hospitals": {
+       "counts": null,
+       "read": true,
+       "tier": null
+      },
+      "weather": {
+       "counts": null,
+       "read": true,
+       "tier": "documented (secondary)"
+      }
+     }
+    },
+    "node_problems": [],
     "spec_names": [
      "hospital activity"
     ]
    },
    "id": "Q23/Q23.3/class-hospitals",
-   "pass": false,
-   "reason": "no code that draws or prints a tier mark for this class was found in the interface files searched (overlay.mjs, structures/overlay.mjs, ui/*.mjs, ext/*): no code in the interface prints or draws a tier mark for hospital activity",
+   "pass": true,
+   "reason": "the product draws or prints the tier mark of this class (static search of the code; the app code run under node where named)",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.3",
@@ -10057,7 +10298,7 @@
     "mechanism_missing": [],
     "node": {
      "audio": {
-      "mode": "panel-only",
+      "mode": "pdf",
       "rows": 5
      }
     },
@@ -10111,6 +10352,12 @@
     ],
     "mechanism_missing": [],
     "node": {
+     "individuals": {
+      "close_view_marked": 120,
+      "far_view_marked": 0,
+      "men_per_unit": 40,
+      "units": 3
+     },
      "units_footprint": {
       "drawn": 726,
       "problems": 0
@@ -10156,25 +10403,54 @@
    "check": "Q23.3",
    "evidence": {
     "class": "weather",
-    "mechanism_found": [],
-    "mechanism_missing": [],
-    "node": {},
-    "node_problems": [],
-    "searched": [
-     "overlay.mjs",
-     "structures/overlay.mjs",
-     "ui/",
-     "ext/"
+    "mechanism_found": [
+     "ui/scene-marks.mjs: id: 'weather'",
+     "ui/scene-marks.mjs: wx.tier",
+     "ui/panels.mjs: sceneMarksHtml(sceneMarks(sceneData"
     ],
+    "mechanism_missing": [],
+    "node": {
+     "scene_marks": {
+      "clips": {
+       "counts": {
+        "documented": 131,
+        "inferred": 39,
+        "plausible-procedural": 227
+       },
+       "read": true,
+       "tier": null
+      },
+      "effects": {
+       "counts": {
+        "documented": 18,
+        "inferred": 11,
+        "plausible-procedural": 182
+       },
+       "read": true,
+       "tier": null
+      },
+      "hospitals": {
+       "counts": null,
+       "read": true,
+       "tier": null
+      },
+      "weather": {
+       "counts": null,
+       "read": true,
+       "tier": "documented (secondary)"
+      }
+     }
+    },
+    "node_problems": [],
     "spec_names": [
      "weather"
     ]
    },
    "id": "Q23/Q23.3/class-weather",
-   "pass": false,
-   "reason": "no code that draws or prints a tier mark for this class was found in the interface files searched (overlay.mjs, structures/overlay.mjs, ui/*.mjs, ext/*): no code in the interface prints or draws a tier mark for the weather state",
+   "pass": true,
+   "reason": "the product draws or prints the tier mark of this class (static search of the code; the app code run under node where named)",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.3",
@@ -10187,13 +10463,12 @@
     "mechanism_missing": [],
     "node": {
      "objects": {
-      "colour_only": 1,
+      "colour_only": 0,
       "not_marked": 6,
       "objects": 18
      }
     },
     "node_problems": [
-     "works overlay: documented (OBJ-P-13) and inferred (OBJ-P-14) are drawn alike apart from colour (outline pattern and glyph the same)",
      "works overlay: OBJ-P-11: the object has neither a mapped line nor a place, so the overlay draws no mark for it",
      "works overlay: OBJ-E-01: the object is never present at the sampled times (progress 0), so no mark is drawn",
      "works overlay: OBJ-E-05: the object is never present at the sampled times (progress 0), so no mark is drawn",
@@ -10207,7 +10482,7 @@
    },
    "id": "Q23/Q23.3/class-works",
    "pass": false,
-   "reason": "works overlay: documented (OBJ-P-13) and inferred (OBJ-P-14) are drawn alike apart from colour (outline pattern and glyph the same); works overlay: OBJ-P-11: the object has neither a mapped line nor a place, so the overlay draws no mark for it; works overlay: OBJ-E-01: the object is never present at the sampled times (progress 0), so no mark is drawn; works overlay: OBJ-E-05: the object is never present at the sampled times (progress 0), so no mark is drawn",
+   "reason": "works overlay: OBJ-P-11: the object has neither a mapped line nor a place, so the overlay draws no mark for it; works overlay: OBJ-E-01: the object is never present at the sampled times (progress 0), so no mark is drawn; works overlay: OBJ-E-05: the object is never present at the sampled times (progress 0), so no mark is drawn; works overlay: OBJ-E-06: the object is never present at the sampled times (progress 0), so no mark is drawn",
    "renderer_class": "python",
    "result": "FAIL"
   },
@@ -10218,22 +10493,13 @@
     "internal_choices_excluded": [
      "F-RIG-LAYOUT"
     ],
-    "unmarked": [
-     "F-CLOTH-FOLDS",
-     "F-CREW-POSTS",
-     "F-EYE-SHADING",
-     "F-HANGING-GEAR",
-     "F-HEAD-NECK-PROPORTION",
-     "F-LOD-CLASSES",
-     "F-RIG-LIMITS",
-     "F-SKIN-SSS"
-    ]
+    "unmarked": []
    },
    "id": "Q23/Q23.3/declared-marks-figures3d",
-   "pass": false,
-   "reason": "8 of 55 figure choices that are not documented declare no mark",
+   "pass": true,
+   "reason": "every non-documented figure choice declares a mark",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.3",
@@ -10323,47 +10589,26 @@
    "check": "Q23.4",
    "evidence": {
     "entries": 42,
-    "without_the_mark": [
-     "FS-125346",
-     "FS-125347",
-     "FS-125348",
-     "FS-162628",
-     "FS-18229",
-     "FS-182822",
-     "FS-187767",
-     "FS-234869",
-     "FS-347647",
-     "FS-361482",
-     "FS-438633",
-     "FS-442293",
-     "FS-486026",
-     "FS-538795",
-     "FS-662875",
-     "FS-675623",
-     "IA-TAPS",
-     "WC-ASSEMBLY",
-     "WC-ASSEMBLY-USMB",
-     "WC-ATTENTION"
-    ],
-    "without_the_mark_count": 42
+    "without_the_mark": [],
+    "without_the_mark_count": 0
    },
    "id": "Q23/Q23.4/audio-manifest",
-   "pass": false,
-   "reason": "42 of 42 entries of the audio asset manifest do not carry the \"modern reconstruction\" or \"modern recording\" mark",
+   "pass": true,
+   "reason": "every entry carries the mark",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.4",
    "evidence": {
     "decision": "DEC-001",
-    "mode": "panel-only",
+    "mode": "pdf",
     "problems": [],
     "rows": 5
    },
    "id": "Q23/Q23.4/audio-panel",
    "pass": true,
-   "reason": "the sound panel discloses modern recording, reconstruction and synthesized in both label modes (default panel-only, DEC-001)",
+   "reason": "the sound panel discloses modern recording, reconstruction and synthesized in both label modes (default pdf, DEC-001)",
    "renderer_class": "python",
    "result": "PASS"
   },
@@ -10398,7 +10643,7 @@
   {
    "check": "Q23.4",
    "evidence": {
-    "entries": 11,
+    "entries": 16,
     "without_marking": []
    },
    "id": "Q23/Q23.4/register-audio",
@@ -10434,7 +10679,13 @@
   {
    "check": "Q23.5",
    "evidence": {
-    "per_individual_mark_in_overlay": false,
+    "overlay_run": {
+     "marked_close_view": 120,
+     "marked_far_view": 0,
+     "men_per_unit": 40,
+     "units": 3
+    },
+    "per_individual_mark_in_overlay": true,
     "register": {
      "id": "EG-0001",
      "marking": "Tier overlay glyph 2 on every individual",
@@ -10443,10 +10694,10 @@
     }
    },
    "id": "Q23/Q23.5/individuals",
-   "pass": false,
-   "reason": "the overlay draws one mark per unit (Overlay.draw loops over the units); no mark is drawn for an individual soldier, though the register says: Tier overlay glyph 2 on every individual",
+   "pass": true,
+   "reason": "EG-0001 marks individuals plausible-procedural and the overlay draws that mark",
    "renderer_class": "python",
-   "result": "FAIL"
+   "result": "PASS"
   },
   {
    "check": "Q23.6",
@@ -10473,7 +10724,7 @@
      "EG-W3D-G07",
      "EG-W3D-G08"
     ],
-    "non_documented_entries": 668,
+    "non_documented_entries": 678,
     "unindexed_without_marking": [],
     "without_marking": [
      "EG-0006"
@@ -10482,9 +10733,34 @@
    },
    "id": "Q23/Q23.7/register",
    "pass": false,
-   "reason": "1 of 668 non-documented register entries have no marking (plus 0 unindexed entry file(s))",
+   "reason": "1 of 678 non-documented register entries have no marking (plus 0 unindexed entry file(s))",
    "renderer_class": "python",
    "result": "FAIL"
+  },
+  {
+   "check": "Q23.8",
+   "evidence": {
+    "class": "data.audio_sources",
+    "first": [],
+    "marker_class_in_TIER_STYLE": {
+     "color": "#ef7d6b",
+     "dash": [
+      10,
+      3,
+      2,
+      3
+     ],
+     "glyph": "square",
+     "label": "Open gap"
+    },
+    "open_gaps": 7,
+    "without_register_entry": 0
+   },
+   "id": "Q23/Q23.8/data.audio_sources",
+   "pass": true,
+   "reason": "every open gap of the class has an open register entry and the product has the gap marker class",
+   "renderer_class": "python",
+   "result": "PASS"
   },
   {
    "check": "Q23.8",
@@ -10529,6 +10805,59 @@
    "id": "Q23/Q23.8/data.conflict_defaults",
    "pass": false,
    "reason": "99 of 99 open gaps have no usable register entry",
+   "renderer_class": "python",
+   "result": "FAIL"
+  },
+  {
+   "check": "Q23.8",
+   "evidence": {
+    "class": "data.epilogue",
+    "first": [],
+    "marker_class_in_TIER_STYLE": {
+     "color": "#ef7d6b",
+     "dash": [
+      10,
+      3,
+      2,
+      3
+     ],
+     "glyph": "square",
+     "label": "Open gap"
+    },
+    "open_gaps": 10,
+    "without_register_entry": 0
+   },
+   "id": "Q23/Q23.8/data.epilogue",
+   "pass": true,
+   "reason": "every open gap of the class has an open register entry and the product has the gap marker class",
+   "renderer_class": "python",
+   "result": "PASS"
+  },
+  {
+   "check": "Q23.8",
+   "evidence": {
+    "class": "data.fx_gaps",
+    "first": [
+     "GAPS.json:$.gaps[13]",
+     "GAPS.json:$.gaps[15]"
+    ],
+    "marker_class_in_TIER_STYLE": {
+     "color": "#ef7d6b",
+     "dash": [
+      10,
+      3,
+      2,
+      3
+     ],
+     "glyph": "square",
+     "label": "Open gap"
+    },
+    "open_gaps": 2,
+    "without_register_entry": 2
+   },
+   "id": "Q23/Q23.8/data.fx_gaps",
+   "pass": false,
+   "reason": "2 of 2 open gaps have no usable register entry",
    "renderer_class": "python",
    "result": "FAIL"
   },
@@ -10836,6 +11165,8 @@
     "class": "layer.unit.guns",
     "first": [
      "guns:cs-1c-art",
+     "guns:cs-1c-hood-henry",
+     "guns:cs-1c-pickett-dearing",
      "guns:cs-1c-res-art-alexander-ashland",
      "guns:cs-1c-res-art-alexander-bedford",
      "guns:cs-1c-res-art-alexander-brookssc",
@@ -10846,15 +11177,13 @@
      "guns:cs-2c-rodes-carter",
      "guns:cs-3c-heth-garnett",
      "guns:cs-3c-res-art-pegram",
-     "guns:us-11c-art-1nyi",
+     "guns:us-11c-art-1ohi",
      "guns:us-11c-art-1ohk",
      "guns:us-11c-art-4usg",
      "guns:us-12c-art-pae",
      "guns:us-1c-art-1nye",
      "guns:us-1c-art-1nyl",
-     "guns:us-1c-art-2me",
-     "guns:us-1c-art-4usb",
-     "guns:us-3c-art-4usk"
+     "guns:us-1c-art-2me"
     ],
     "marker_class_in_TIER_STYLE": {
      "color": "#ef7d6b",
@@ -11066,6 +11395,13 @@
      "unit:cs-1c-pickett-garnett-28va",
      "unit:cs-1c-pickett-garnett-56va"
     ],
+    "gap_tray_run_by_the_app_child": {
+     "problems": [],
+     "text": "Open gap: 108 units and 1 works on the record have no place, so they are not drawn. | Views, Units lists each one with its register entry.",
+     "tray_drawn": true,
+     "units_without_place": 108,
+     "works_without_place": 1
+    },
     "open_gap_units_not_drawn": 108
    },
    "id": "Q23/Q23.8/units-map-marker",
@@ -11090,20 +11426,20 @@
   "Q23.3 frames: the marks drawn at the default overlay state in frames (tools/horde/bench.sh node docs/battle-theatre/app/tests/ui.spec.mjs, software GL) and a person looking at the saved images (U-10); real-GPU confirmation is owed"
  ],
  "renderer_class": "python",
- "run_id": "20261204T161801Z-Q23",
+ "run_id": "20261204T163941Z-Q23",
  "runnable_here": true,
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:18:01Z",
+ "started_utc": "2026-12-04T16:39:41Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",
   "python": "3.13.18"
  },
  "totals": {
-  "blocked_input": 1,
+  "blocked_input": 0,
   "by_check": {
    "Q23.1": {
-    "BLOCKED-INPUT": 1,
+    "BLOCKED-INPUT": 0,
     "COVERED": 0,
     "FAIL": 0,
     "N/A": 0,
@@ -11113,34 +11449,34 @@
    "Q23.2": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 17,
+    "FAIL": 16,
     "N/A": 6,
     "NOT-RUN": 0,
-    "PASS": 32
+    "PASS": 36
    },
    "Q23.3": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 7,
+    "FAIL": 1,
     "N/A": 0,
     "NOT-RUN": 1,
-    "PASS": 12
+    "PASS": 19
    },
    "Q23.4": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 1,
+    "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 5
+    "PASS": 6
    },
    "Q23.5": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 1,
+    "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 0
+    "PASS": 1
    },
    "Q23.6": {
     "BLOCKED-INPUT": 0,
@@ -11161,19 +11497,19 @@
    "Q23.8": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 15,
+    "FAIL": 16,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 1
+    "PASS": 3
    }
   },
   "covered": 0,
-  "fail": 42,
-  "items": 102,
+  "fail": 34,
+  "items": 108,
   "n_a": 6,
-  "not_passing": 51,
+  "not_passing": 42,
   "not_run": 2,
-  "pass": 51
+  "pass": 66
  },
  "verdict": "FAIL"
 }

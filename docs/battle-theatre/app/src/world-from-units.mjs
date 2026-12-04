@@ -21,14 +21,21 @@ export const CREW_POSTS = [['gunner', 0, -2.8], ['No. 1', 1.4, 0.8], ['No. 2', -
 export const GUN_INTERVAL_M = 14;                // between pieces: the prototype's value; the drill texts read hold no interval (tuning value)
 export const GUN_PERIOD_S = 40;                  // visual cadence of a piece: inside both printed ranges (PDF 20-30 s, manuals 30-60 s: DEC-008, provisional builder choice, the owner decides)
 
-export function worldFromUnits(T, geo, layer, { seed = 1863 } = {}) {
+// The crew at a piece is a selectable scenario value (gate Q14.7): the Instruction for Field Artillery (1860, para 94, ART-FA-01) prints nine men including the gunner (gunner and Nos. 1 to 8, No. 8 the chief of the caisson): documented, and the default here;
+// the plan's engine rule (inferred: gunner and Nos. 1 to 7 at the piece, the chief of the caisson with the limber line) is eight: the same posts without the last. Both stay selectable (crewPerGun 8 or 9); the owner's default of the plan stays PENDING.
+export const CREW_SIZES = [9, 8], CREW_DEFAULT = 9;
+export const crewPostsOf = n => { if (!CREW_SIZES.includes(n)) throw new Error(`crew per gun: ${n} is not a registered value (${CREW_SIZES.join(' or ')})`); return CREW_POSTS.slice(0, n); };
+
+export function worldFromUnits(T, geo, layer, { seed = 1863, crewPerGun = CREW_DEFAULT } = {}) {
+  const POSTS = crewPostsOf(crewPerGun);
   const rnd = mulberry32(seed), units = [], sold0 = [], extra = [], guns = [], pending = []; let count = 0;
   const vari = [];                                   // per figure variation scalar from a manifest, when the layer offers one (layer.figureVari)
   layer.units.forEach((u, i) => {
     const n = u.drawn ? u.strength.drawn : 0, kind = n ? slotKind(u) : 'none', team = u.side === 'union' ? 0 : 1, klass = u.arm === 'cavalry' ? 1 : 0;
     const sl = layer.slotOf(u.id); let x0 = 0, z0 = 0, heading = 0; if (sl) { [x0, z0] = geo.xz(sl.lng, sl.lat); heading = bearingToH(sl.heading_deg ?? 0); }
-    const G = n && u.guns && u.guns.status === 'drawn' && n >= u.guns.count * CREW_POSTS.length ? u.guns.count : 0, nOwn = n - G * CREW_POSTS.length;
+    const G = n && u.guns && u.guns.status === 'drawn' && n >= u.guns.count * POSTS.length ? u.guns.count : 0, nOwn = n - G * POSTS.length;
     const w = { team, klass, kind, x0, z0, heading, clip: 0, vx: 0, vz: 0, tRef: 0, id: i, first: count, count: nOwn, figures: n, guns: G };
+    if (G && u.guns.schedule && u.guns.schedule.steps.length) w.gunSteps = u.guns.schedule.steps.map(st => [st.from_min, st.count]);      // guns on the field by date: gun k is on the field while its count is above k
     if (nOwn) { let fi = 0; for (const s of slots(kind, nOwn, rnd)) { sold0.push(s[0], s[1], rnd(), i); vari.push(layer.figureVari ? layer.figureVari(u.id, fi++) : null); count++; } }
     // a second layout for a unit that changes formation (blended by the stage); drawn from its own generator so that nothing else in the world moves
     const changes = (u.formation && u.formation.changes) || [];
@@ -46,9 +53,9 @@ export function worldFromUnits(T, geo, layer, { seed = 1863 } = {}) {
     for (let g = 0; g < G; g++) {
       const gx = (g - (G - 1) / 2) * GUN_INTERVAL_M, ui = units.length;
       guns.push([HIDDEN, HIDDEN, 0, team, GUN_PERIOD_S * (0.9 + 0.2 * rnd()), g * GUN_PERIOD_S / G + rnd() * 1.5, 2.6 + rnd(), u.guns.range_5deg_m || 1000]);
-      const cw = { team, klass: 0, kind: 'crew', x0: 0, z0: 0, heading: 0, clip: 0, vx: 0, vz: 0, tRef: 0, id: ui, first: count, count: CREW_POSTS.length, gun: g0 + g, crew: true, parent: i };
-      let k = 0; for (const [, px, pz] of CREW_POSTS) { sold0.push(px, pz, rnd(), ui); vari.push(layer.figureVari ? layer.figureVari(u.id, nOwn + g * CREW_POSTS.length + k) : null); k++; count++; }
-      extra.push({ parent: i, dx: gx, dz: ahead, dh: 0, gun: g0 + g }); units.push(cw);
+      const cw = { team, klass: 0, kind: 'crew', x0: 0, z0: 0, heading: 0, clip: 0, vx: 0, vz: 0, tRef: 0, id: ui, first: count, count: POSTS.length, gun: g0 + g, crew: true, parent: i };
+      let k = 0; for (const [, px, pz] of POSTS) { sold0.push(px, pz, rnd(), ui); vari.push(layer.figureVari ? layer.figureVari(u.id, nOwn + g * POSTS.length + k) : null); k++; count++; }
+      extra.push({ parent: i, dx: gx, dz: ahead, dh: 0, gun: g0 + g, k: g }); units.push(cw);
     }
   }
   const S = count, sold = new Float32Array(Math.max(S, 1) * 4), s1 = new Float32Array(Math.max(S, 1) * 4); sold.set(sold0);
@@ -64,5 +71,5 @@ export function worldFromUnits(T, geo, layer, { seed = 1863 } = {}) {
   const gl = guns.length ? guns : [[HIDDEN, HIDDEN, 0, 0, 1e12, 0, 3, 800]], gf = new Float32Array(gl.length * 8); gl.forEach((g, i) => gf.set(g, i * 8));
   const mounted = units.filter(u => u.klass === 1).reduce((a, u) => a + u.count, 0);
   const comp = { soldiers: S, units: units.length, guns: guns.length, batteries: new Set(guns.map(g => g.parent)).size, mounted, horses: mounted, crew: units.filter(u => u.crew).reduce((a, u) => a + u.count, 0), union: units.filter(u => u.team === 0).reduce((a, u) => a + u.count, 0), confederate: units.filter(u => u.team === 1).reduce((a, u) => a + u.count, 0) };
-  return { T, units, extra, unitF: uf, sold, sold1: s1, guns: gl, gunF: gf, show: { line: { x: 0, z: 0, heading: 0 } }, comp, count: S };
+  return { T, crewPerGun, crewPosts: POSTS.map(p => p[0]), units, extra, unitF: uf, sold, sold1: s1, guns: gl, gunF: gf, show: { line: { x: 0, z: 0, heading: 0 } }, comp, count: S };
 }

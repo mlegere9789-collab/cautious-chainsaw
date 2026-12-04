@@ -111,16 +111,31 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   }
   // guns (contract 1.3): drawn only where the kit data STATES a count for the battery and the battery is drawn; no default count is ever applied
   const bg = raw.batteryGuns || { matched: [], combined: [], unmatched: [], detachment: null };
-  const gunsVerified = new Map((bg.verified || []).map(v => [v.history, { history: v.history, total: v.total, guns: v.guns, guns_printed: v.guns_printed, kit: null, tier: v.tier, weak_source: v.weak_source, source_keys: v.source_keys, verified: true, range: v.range, type_open: v.type_open, type_candidates: v.type_candidates, evidence_ids: v.evidence_ids, basis: v.basis }])),
+  const gunsVerified = new Map((bg.verified || []).map(v => [v.history, { history: v.history, total: v.total, guns: v.guns, guns_printed: v.guns_printed, kit: null, tier: v.tier, weak_source: v.weak_source, source_keys: v.source_keys, verified: true, range: v.range, type_open: v.type_open, type_candidates: v.type_candidates, evidence_ids: v.evidence_ids, basis: v.basis, schedule: v.schedule || null, conflict_alternatives: v.conflict_alternatives || null }])),
     gunsMatched = new Map([...bg.matched.map(m => [m.history, m]), ...gunsVerified]),   // a battery with a verified count takes it in place of the kit's stated count (the kit entry stays in its own record)
     gunsCombined = new Map(bg.combined.flatMap(c => c.history.map(h => [h, c])));
   const kitSrc = k => { const all = (raw.kit && raw.kit.sources) || {}; return all[k]; };
+  // guns by date (gate Q14.5, DEC-DELEG-K K7): the schedule of a battery whose count changes on documented dates (steps from a minute of the clock: guns on the field) and its dated transitions (lost, disabled, captured, detached, recovered), each with
+  // its evidence line ids; a battery whose sources conflict carries every alternative, selectable, with NO default (guns.alternatives; gunsFor(id, alt) is the record the layer would hold if that alternative were chosen)
+  const gbdAlt = new Map(((bg.guns_by_date || {}).alternatives || []).map(a => [a.id, a]));
+  const gunSchedule = sc => ({ steps: sc.steps.map(s => ({ from_min: s.from_min, count: s.count, tier: s.tier, held_after_day: s.to_day, evidence_ids: s.evidence_ids, basis: s.basis })), transitions: sc.transitions, peak: sc.peak, least: sc.least, tier: sc.tier, held_basis: sc.held_basis });
+  // the gun record of a battery if one alternative of its conflict set were chosen (the choice is the viewer's or the owner's, never the layer's): a firing alternative states the count; an alternative of another state (lost, disabled) leaves the count to the common figures
+  function gunsFor(id, altId) {
+    const ur = uById.get(id), a = gbdAlt.get(id), alt = a && a.alternatives.find(x => x.id === altId); if (!ur || !alt) return null;
+    const base = ur.guns, firing = alt.state === 'present' || alt.state === 'engaged';
+    if (!firing || !Number.isInteger(alt.total)) return { ...base, chosen_alternative: altId, chosen_effect: `this alternative is a state of guns (${alt.state}, ${alt.total}), not a count of the guns present: the count drawn does not change` };
+    return { ...base, status: ur.drawn ? 'drawn' : 'not_drawn', count: alt.total, types: [], type_open: true, schedule: undefined, printed: alt.printed, tier: alt.tier, sources: ['KIT-VERIFIED-GUNS'], evidence_ids: alt.evidence_ids, reason: ur.drawn ? null : base.reason, chosen_alternative: altId, chosen_effect: `the count of alternative ${altId} (${alt.total})` };
+  }
   function gunsOf(u, drawn) {
+    const r = gunsOf0(u, drawn), a = r.status === 'not_applicable' ? null : gbdAlt.get(u.id);
+    return a && !r.alternatives ? { ...r, alternatives: { default: null, selectable: true, agree_on_count: a.agree_on_count, firing_totals: a.firing_totals, alternatives: a.alternatives, reason: 'the sources conflict on the count of this battery: every alternative is carried and selectable, no default is chosen (Law cl. 6)' } } : r;
+  }
+  function gunsOf0(u, drawn) {
     if (u.children.length || arm(u) !== 'artillery') return { status: 'not_applicable', count: null, reason: u.children.length ? 'a formation above the batteries: its batteries carry the guns' : 'not an artillery unit', tier: 'inferred', sources: [] };
     const m = gunsMatched.get(u.id), c = gunsCombined.get(u.id), det = bg.detachment;
     if (m && m.total) {
       const piece = ((raw.kitWeapons && raw.kitWeapons.artillery && raw.kitWeapons.artillery.pieces) || {})[(m.guns[0] || {}).type_id], r5 = piece && piece.table && piece.table.range_5deg_yd ? Math.round(piece.table.range_5deg_yd * 0.9144) : null;
-      const base = { count: m.total, range_5deg_m: r5, types: m.guns, printed: m.guns_printed, kit_battery: m.kit, tier: m.tier, weak_source: m.weak_source, sources: [m.verified ? 'KIT-VERIFIED-GUNS' : 'KIT-GUNS', ...m.source_keys], conflicts: m.conflicts || [], ...(m.verified ? { basis: m.basis, range: m.range, type_open: m.type_open, type_candidates: m.type_candidates, evidence_ids: m.evidence_ids } : {}), rounds_documented: (bg.expenditure || {})[u.id] || null, crew_per_gun: det ? det.crew_per_piece : null, crew_basis: det ? det.basis : null };
+      const base = { count: m.total, range_5deg_m: r5, types: m.guns, printed: m.guns_printed, kit_battery: m.kit, tier: m.tier, weak_source: m.weak_source, sources: [m.verified ? 'KIT-VERIFIED-GUNS' : 'KIT-GUNS', ...m.source_keys], conflicts: m.conflicts || [], ...(m.verified ? { basis: m.basis, range: m.range, type_open: m.type_open, type_candidates: m.type_candidates, evidence_ids: m.evidence_ids } : {}), ...(m.schedule ? { schedule: gunSchedule(m.schedule) } : {}), ...(m.conflict_alternatives ? { alternatives: m.conflict_alternatives } : {}), rounds_documented: (bg.expenditure || {})[u.id] || null, crew_per_gun: det ? det.crew_per_piece : null, crew_basis: det ? det.basis : null };
       if (drawn) return { status: 'drawn', ...base, reason: null, limbers: 'not drawn: the renderer has no limber, caisson or team model; the kit data gives two six-horse teams per gun and the limber about 10-15 yd behind the piece (inferred)' };
       return { status: 'not_drawn', ...base, reason: `a gun count is stated (${m.guns_printed}) but this battery is not drawn: ${onField(u) ? 'no place' : 'not on the field'}` };
     }
@@ -540,6 +555,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     kit: id => kit(id), objectProgress: ob.progress, objectsSkipped: ob.skipped, slotOf, dayPositions: dayPos, dayClaims: dayPos ? dayPos.claims : null,
     engagements: new Map(((raw.engagements || {}).clauses || []).map(c => [c.id, c])), figureValidation: id => ((raw.figuresValidation || {}).units || {})[id] || null,
     figures, rendererSupport: RENDERER_SUPPORT, figureVari: figures ? (id, k) => figures.vari(id, k) : undefined,
+    gunsFor,
     figureManifest: (id, k, t, scenario) => (figures ? figures.manifest(id, k, t, scenario) : null), figureSummary: (id, t, scenario) => (figures ? figures.summary(id, t, scenario) : null), enterOf,
     // introspection for tests and the notes
     focus: Math.max(0, units.findIndex(u => u.drawn && u.render.status === 'moving')),

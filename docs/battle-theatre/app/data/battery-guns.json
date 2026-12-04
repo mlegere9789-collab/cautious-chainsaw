@@ -704,37 +704,6 @@
  ],
  "verified": [
   {
-   "history": "cs-1c-hood-henry",
-   "history_name": "Henry's battalion",
-   "total": 18,
-   "range": [
-    18,
-    18
-   ],
-   "guns": [],
-   "type_open": true,
-   "type_candidates": [
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "10-pounder Parrotts + 3-inch rifle + Napoleons",
-   "tier": "documented",
-   "weak_source": false,
-   "dates": {
-    "undated": [
-     18,
-     18
-    ]
-   },
-   "source_keys": [
-    "OR27-2"
-   ],
-   "evidence_ids": [
-    "cs-art-1c:0088"
-   ],
-   "basis": "documented in the verified battery table: one count (18) lies inside the documented figures of all 1 date(s) in the states present or engaged"
-  },
-  {
    "history": "cs-1c-mclaws-cabell",
    "history_name": "Cabell's battalion",
    "total": 15,
@@ -764,37 +733,6 @@
     "cs-art-1c:0087"
    ],
    "basis": "documented in the verified battery table: one count (15) lies inside the documented figures of all 1 date(s) in the states present or engaged"
-  },
-  {
-   "history": "cs-1c-pickett-dearing",
-   "history_name": "Dearing's battalion",
-   "total": 18,
-   "range": [
-    18,
-    18
-   ],
-   "guns": [],
-   "type_open": true,
-   "type_candidates": [
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "20-pounder Parrotts + 10-pounder Parrotts + 3-inch rifle + Napoleons",
-   "tier": "documented",
-   "weak_source": false,
-   "dates": {
-    "undated": [
-     18,
-     18
-    ]
-   },
-   "source_keys": [
-    "OR27-2"
-   ],
-   "evidence_ids": [
-    "cs-art-1c:0089"
-   ],
-   "basis": "documented in the verified battery table: one count (18) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
   {
    "history": "cs-1c-res-art-alexander-bath",
@@ -946,7 +884,6 @@
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-2c:0085",
     "cs-art-2c:0091"
    ],
    "basis": "documented in the verified battery table: one count (16) lies inside the documented figures of all 3 date(s) in the states present or engaged"
@@ -1084,6 +1021,142 @@
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
   {
+   "history": "us-11c-art-13ny",
+   "history_name": "13th NY",
+   "total": 4,
+   "range": [
+    3,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "four 3-inch guns",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     4,
+     4
+    ],
+    "1863-07-02": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0156",
+    "us-art-corps:0157"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 4,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0156"
+      ],
+      "tier": "documented",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 3,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0157"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 3 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 4,
+    "least": 3,
+    "documented_days": [
+     30,
+     31
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table by date: the count changes on documented dates (4 from day 30, 3 from day 31; days since 1863-06-01); the most drawn at once is 4"
+  },
+  {
+   "history": "us-11c-art-1nyi",
+   "history_name": "1st NY I",
+   "total": 6,
+   "range": [
+    4,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "six 3-inch",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     4,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0154",
+    "us-art-corps:0155"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 6,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0154",
+       "us-art-corps:0155"
+      ],
+      "tier": "documented",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     30
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table: one count (4 to 6, the top is drawn) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+  },
+  {
    "history": "us-11c-art-1ohi",
    "history_name": "1st OH I",
    "total": 6,
@@ -1097,15 +1170,11 @@
     "12pdr_howitzer",
     "napoleon_12pdr_m1857"
    ],
-   "guns_printed": "six light 12-pounders",
+   "guns_printed": "six 12-pounders",
    "tier": "documented",
    "weak_source": false,
    "dates": {
     "1863-07-01": [
-     6,
-     6
-    ],
-    "1863-07-01T10:00/1863-07-01T16:00": [
      6,
      6
     ]
@@ -1114,10 +1183,65 @@
     "OR27-1"
    ],
    "evidence_ids": [
-    "us-art-corps:0149",
-    "us-art-corps:0148"
+    "us-art-corps:0148",
+    "us-art-corps:0149"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 6,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [],
+      "tier": "inferred",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     30
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "conflict_alternatives": {
+    "default": null,
+    "selectable": true,
+    "agree_on_count": true,
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-01",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "six 12-pounders",
+      "evidence_ids": [
+       "us-art-corps:0149"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-01",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "six light 12-pounders",
+      "evidence_ids": [
+       "us-art-corps:0148"
+      ]
+     }
+    ]
+   },
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged; the sources conflict on the wording of the figure (A, B) but every alternative states this count"
   },
   {
    "history": "us-12c-art-1nym",
@@ -1219,6 +1343,98 @@
    "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
   {
+   "history": "us-1c-art-1nyl",
+   "history_name": "1st NY L",
+   "total": 6,
+   "range": [
+    4,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "six 3-inch",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     5,
+     6
+    ],
+    "1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0113",
+    "us-art-corps:0114",
+    "us-art-corps:0116"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 6,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0113",
+       "us-art-corps:0114"
+      ],
+      "tier": "documented",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 32,
+      "to_day": 32,
+      "count": 4,
+      "keys": [
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0116"
+      ],
+      "tier": "documented",
+      "from_min": 46080,
+      "basis": "the documented figures of day 32 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-01",
+      "from_min": 43200,
+      "state": "lost",
+      "guns": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-corps:0115"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 4,
+    "documented_days": [
+     30,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 30, 4 from day 32; days since 1863-06-01); the most drawn at once is 6"
+  },
+  {
    "history": "us-1c-art-1pab",
    "history_name": "1st PA B",
    "total": 4,
@@ -1252,6 +1468,140 @@
     "us-art-corps:0117",
     "us-art-corps:0118"
    ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 32,
+      "count": 4,
+      "keys": [
+       "1863-07-01",
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0117",
+       "us-art-corps:0118"
+      ],
+      "tier": "documented",
+      "from_min": 43200,
+      "basis": "the documented figures of days 30 to 32 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-01",
+      "from_min": 43200,
+      "state": "disabled",
+      "guns": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-corps:0119"
+      ]
+     }
+    ],
+    "peak": 4,
+    "least": 4,
+    "documented_days": [
+     30,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+  },
+  {
+   "history": "us-1c-art-4usb",
+   "history_name": "4th US B",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "four 12-pounders",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     4,
+     6
+    ],
+    "1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0120",
+    "us-art-corps:0122",
+    "us-art-corps:0123"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 6,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0120",
+       "us-art-corps:0122"
+      ],
+      "tier": "documented",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 32,
+      "to_day": 32,
+      "count": 4,
+      "keys": [
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0123"
+      ],
+      "tier": "documented",
+      "from_min": 46080,
+      "basis": "the documented figures of day 32 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-01",
+      "from_min": 43200,
+      "state": "disabled",
+      "guns": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-corps:0121"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 4,
+    "documented_days": [
+     30,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
    "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
   },
   {
@@ -1276,10 +1626,6 @@
      6,
      6
     ],
-    "1863-07-01T16:00/1863-07-01T23:59": [
-     6,
-     6
-    ],
     "1863-07-03": [
      6,
      6
@@ -1294,7 +1640,7 @@
     "us-art-corps:0111",
     "us-art-corps:0112"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 3 date(s) in the states present or engaged"
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
   },
   {
    "history": "us-2c-art-1ria",
@@ -1337,6 +1683,102 @@
     "us-art-corps:0127"
    ],
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+  },
+  {
+   "history": "us-2c-art-1rib",
+   "history_name": "1st RI B",
+   "total": 6,
+   "range": [
+    4,
+    6
+   ],
+   "guns": [
+    {
+     "count": 6,
+     "type_id": "napoleon_12pdr_m1857",
+     "printed_type": "six light 12-pdrs"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "six 12-pounders",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-02": [
+     6,
+     6
+    ],
+    "1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0128",
+    "us-art-corps:0130"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0128"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 32,
+      "to_day": 32,
+      "count": 4,
+      "keys": [
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0130"
+      ],
+      "tier": "documented",
+      "from_min": 46080,
+      "basis": "the documented figures of day 32 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-02",
+      "from_min": 44640,
+      "state": "detached",
+      "guns": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-corps:0129"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 4,
+    "documented_days": [
+     31,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 31, 4 from day 32; days since 1863-06-01); the most drawn at once is 6"
   },
   {
    "history": "us-2c-art-1usi",
@@ -1544,7 +1986,105 @@
    "evidence_ids": [
     "us-art-corps:0133"
    ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0133"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-02",
+      "from_min": 44640,
+      "state": "captured",
+      "guns": 3,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-corps:0134"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     31
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+  },
+  {
+   "history": "us-3c-art-4usk",
+   "history_name": "4th US K",
+   "total": 6,
+   "range": [
+    4,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "six 12-pounders",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-02": [
+     4,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0138",
+    "us-art-corps:0139"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0138",
+       "us-art-corps:0139"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     31
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table: one count (4 to 6, the top is drawn) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
   {
    "history": "us-5c-art-1nyc",
@@ -1870,7 +2410,7 @@
    "tier": "documented",
    "weak_source": false,
    "dates": {
-    "1863-07-02": [
+    "1863-07-01/1863-07-03": [
      4,
      4
     ],
@@ -2198,6 +2738,160 @@
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
   },
   {
+   "history": "us-art-reserve-mcgilvery-pac",
+   "history_name": "PA C",
+   "total": 6,
+   "range": [
+    5,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "six 3-inch",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-02": [
+     6,
+     6
+    ],
+    "1863-07-03": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0159",
+    "us-art-reserve-horse:0161"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0159"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 32,
+      "to_day": 32,
+      "count": 5,
+      "keys": [
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0161"
+      ],
+      "tier": "documented",
+      "from_min": 46080,
+      "basis": "the documented figures of day 32 (days since 1863-06-01) allow 5 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 6,
+    "least": 5,
+    "documented_days": [
+     31,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 31, 5 from day 32; days since 1863-06-01); the most drawn at once is 6"
+  },
+  {
+   "history": "us-art-reserve-mcgilvery-paf",
+   "history_name": "PA F",
+   "total": 6,
+   "range": [
+    5,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "six 3-inch",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-02": [
+     6,
+     6
+    ],
+    "1863-07-03": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0160",
+    "us-art-reserve-horse:0162"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0160"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 32,
+      "to_day": 32,
+      "count": 5,
+      "keys": [
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0162"
+      ],
+      "tier": "documented",
+      "from_min": 46080,
+      "basis": "the documented figures of day 32 (days since 1863-06-01) allow 5 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 6,
+    "least": 5,
+    "documented_days": [
+     31,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 31, 5 from day 32; days since 1863-06-01); the most drawn at once is 6"
+  },
+  {
    "history": "us-art-reserve-ransom-1ush",
    "history_name": "1st US H",
    "total": 6,
@@ -2268,6 +2962,45 @@
    "evidence_ids": [
     "us-art-reserve-horse:0147"
    ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0147"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-02",
+      "from_min": 44640,
+      "state": "recovered",
+      "guns": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-reserve-horse:0149"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     31
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
   {
@@ -2299,6 +3032,45 @@
    "evidence_ids": [
     "us-art-reserve-horse:0148"
    ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 31,
+      "count": 6,
+      "keys": [
+       "1863-07-02"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0148"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of day 31 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-02",
+      "from_min": 44640,
+      "state": "recovered",
+      "guns": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-reserve-horse:0150"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     31
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
   {
@@ -2470,9 +3242,571 @@
     "us-art-reserve-horse:0163",
     "us-art-reserve-horse:0164"
    ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 32,
+      "count": 6,
+      "keys": [
+       "1863-07-02",
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "us-art-reserve-horse:0163",
+       "us-art-reserve-horse:0164"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of days 31 to 32 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-03",
+      "from_min": 46080,
+      "state": "disabled",
+      "guns": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": null,
+      "evidence_ids": [
+       "us-art-reserve-horse:0165"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     31,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
    "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
   }
  ],
+ "guns_by_date": {
+  "rows": 33,
+  "basis": "kit/guns_by_date.json (tools/bt/build_guns_by_date.py, DEC-DELEG-K K7)",
+  "scheduled": [
+   {
+    "id": "us-11c-art-13ny",
+    "name": "13th NY",
+    "steps": [
+     [
+      30,
+      4
+     ],
+     [
+      31,
+      3
+     ]
+    ],
+    "transitions": 0,
+    "per_date": true
+   },
+   {
+    "id": "us-11c-art-1nyi",
+    "name": "1st NY I",
+    "steps": [
+     [
+      30,
+      6
+     ]
+    ],
+    "transitions": 0,
+    "per_date": false
+   },
+   {
+    "id": "us-11c-art-1ohi",
+    "name": "1st OH I",
+    "steps": [
+     [
+      30,
+      6
+     ]
+    ],
+    "transitions": 0,
+    "per_date": false
+   },
+   {
+    "id": "us-1c-art-1nyl",
+    "name": "1st NY L",
+    "steps": [
+     [
+      30,
+      6
+     ],
+     [
+      32,
+      4
+     ]
+    ],
+    "transitions": 1,
+    "per_date": true
+   },
+   {
+    "id": "us-1c-art-1pab",
+    "name": "1st PA B",
+    "steps": [
+     [
+      30,
+      4
+     ]
+    ],
+    "transitions": 1,
+    "per_date": false
+   },
+   {
+    "id": "us-1c-art-4usb",
+    "name": "4th US B",
+    "steps": [
+     [
+      30,
+      6
+     ],
+     [
+      32,
+      4
+     ]
+    ],
+    "transitions": 1,
+    "per_date": false
+   },
+   {
+    "id": "us-2c-art-1rib",
+    "name": "1st RI B",
+    "steps": [
+     [
+      31,
+      6
+     ],
+     [
+      32,
+      4
+     ]
+    ],
+    "transitions": 1,
+    "per_date": true
+   },
+   {
+    "id": "us-3c-art-4ny",
+    "name": "4th NY",
+    "steps": [
+     [
+      31,
+      6
+     ]
+    ],
+    "transitions": 1,
+    "per_date": false
+   },
+   {
+    "id": "us-3c-art-4usk",
+    "name": "4th US K",
+    "steps": [
+     [
+      31,
+      6
+     ]
+    ],
+    "transitions": 0,
+    "per_date": false
+   },
+   {
+    "id": "us-art-reserve-mcgilvery-pac",
+    "name": "PA C",
+    "steps": [
+     [
+      31,
+      6
+     ],
+     [
+      32,
+      5
+     ]
+    ],
+    "transitions": 0,
+    "per_date": true
+   },
+   {
+    "id": "us-art-reserve-mcgilvery-paf",
+    "name": "PA F",
+    "steps": [
+     [
+      31,
+      6
+     ],
+     [
+      32,
+      5
+     ]
+    ],
+    "transitions": 0,
+    "per_date": true
+   },
+   {
+    "id": "us-art-reserve-ransom-3usf",
+    "name": "3rd US F",
+    "steps": [
+     [
+      31,
+      6
+     ]
+    ],
+    "transitions": 1,
+    "per_date": false
+   },
+   {
+    "id": "us-art-reserve-ransom-3usk",
+    "name": "3rd US K",
+    "steps": [
+     [
+      31,
+      6
+     ]
+    ],
+    "transitions": 1,
+    "per_date": false
+   },
+   {
+    "id": "us-art-reserve-taft-5ny",
+    "name": "5th NY",
+    "steps": [
+     [
+      31,
+      6
+     ]
+    ],
+    "transitions": 1,
+    "per_date": false
+   }
+  ],
+  "alternatives": [
+   {
+    "id": "us-11c-art-1ohi",
+    "name": "1st OH I",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": true,
+    "firing_totals": [
+     6
+    ],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-01",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "six 12-pounders",
+      "evidence_ids": [
+       "us-art-corps:0149"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-01",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "six light 12-pounders",
+      "evidence_ids": [
+       "us-art-corps:0148"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "us-11c-art-1ohk",
+    "name": "1st OH K",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-01/1863-07-03",
+      "state": "lost",
+      "total": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "one gun in the hands of the enemy",
+      "evidence_ids": [
+       "us-art-corps:0151"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-01",
+      "state": "lost",
+      "total": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "one light 12-pounder",
+      "evidence_ids": [
+       "us-art-corps:0152"
+      ]
+     },
+     {
+      "id": "C",
+      "as_of": "1863-07-01",
+      "state": "lost",
+      "total": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "two pieces in the hands of the enemy",
+      "evidence_ids": [
+       "us-art-corps:0153"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "us-11c-art-4usg",
+    "name": "4th US G",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [
+     4,
+     6
+    ],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-01",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "six light 12-pounders",
+      "evidence_ids": [
+       "us-art-corps:0146"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-01T11:00",
+      "state": "present",
+      "total": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "four 12-pounders",
+      "evidence_ids": [
+       "us-art-corps:0147"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "us-1c-art-2me",
+    "name": "2nd ME",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [
+     3,
+     4
+    ],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 3,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "three 3-inch",
+      "evidence_ids": [
+       "us-art-corps:0108"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "four 3-incli rifles",
+      "evidence_ids": [
+       "us-art-corps:0109"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "us-2c-art-1nyb",
+    "name": "1st NY B",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [
+     4,
+     6
+    ],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "four 10-pounders",
+      "evidence_ids": [
+       "us-art-corps:0124"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "four lO-pounder Parrotts",
+      "evidence_ids": [
+       "us-art-corps:0298"
+      ]
+     },
+     {
+      "id": "C",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "Rorty's New York Battery among five six-gun batteries of the Second Corps",
+      "evidence_ids": [
+       "us-art-corps:0299"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "us-art-reserve-mcgilvery-9ma",
+    "name": "9th MA",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [
+     4,
+     6
+    ],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 4,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "four 12-pounders",
+      "evidence_ids": [
+       "us-art-reserve-horse:0155"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-02",
+      "state": "present",
+      "total": 6,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "six guns",
+      "evidence_ids": [
+       "us-art-reserve-horse:0278"
+      ]
+     }
+    ]
+   }
+  ],
+  "unscheduled": [
+   {
+    "id": "cs-2c-early-jones",
+    "reason": "no count lies inside every documented figure of day 4 (1863-06-01 + 4 days): undated 16; 1863-06-05 13"
+   },
+   {
+    "id": "cs-2c-res-art-1vaartbn",
+    "reason": "the verified table gives status inferred with no verified count"
+   },
+   {
+    "id": "cs-2c-res-art-nelson",
+    "reason": "no count lies inside every documented figure of day 30 (1863-06-01 + 30 days): undated 13; 1863-07-01/1863-07-03 3"
+   },
+   {
+    "id": "cs-2c-rodes-carter",
+    "reason": "no count lies inside every documented figure of day 32 (1863-06-01 + 32 days): undated 16; 1863-07-01/1863-07-03 16; 1863-07-03 10"
+   },
+   {
+    "id": "cs-3c-heth-garnett",
+    "reason": "no count lies inside every documented figure of day 31 (1863-06-01 + 31 days): undated 11; 1863-07-02 9; 1863-07-02/1863-07-03 6 to 15"
+   },
+   {
+    "id": "cs-3c-res-art-pegram",
+    "reason": "no count lies inside every documented figure of day 30 (1863-06-01 + 30 days): undated 18; 1863-07-01 19"
+   },
+   {
+    "id": "CS.ART.1st_Richmond_Howitzers",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   },
+   {
+    "id": "CS.ART.2nd_Rockbridge",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   },
+   {
+    "id": "CS.ART.Donaldsonville",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   },
+   {
+    "id": "CS.ART.Huger",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   },
+   {
+    "id": "CS.ART.Lewis",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   },
+   {
+    "id": "CS.ART.Pee_Dee",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   },
+   {
+    "id": "us-11c-art-1ohk",
+    "reason": "the sources conflict on the count (no alternative states a firing count): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
+   },
+   {
+    "id": "us-11c-art-4usg",
+    "reason": "the sources conflict on the count (alternatives state 4 or 6): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
+   },
+   {
+    "id": "us-12c-art-pae",
+    "reason": "the verified table gives status inferred with no verified count"
+   },
+   {
+    "id": "us-1c-art-2me",
+    "reason": "the sources conflict on the count (alternatives state 3 or 4): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
+   },
+   {
+    "id": "us-2c-art-1nyb",
+    "reason": "the sources conflict on the count (alternatives state 4 or 6): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
+   },
+   {
+    "id": "us-art-reserve-mcgilvery-9ma",
+    "reason": "the sources conflict on the count (alternatives state 4 or 6): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
+   },
+   {
+    "id": "US.ART.6th_NY",
+    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+   }
+  ]
+ },
  "expenditure": {
   "us-11c-art-13ny": {
    "rounds": 850,
@@ -2486,13 +3820,6 @@
    "basis": "one documented line",
    "evidence_ids": [
     "us-art-corps:0244"
-   ]
-  },
-  "us-11c-art-4usg": {
-   "rounds": 1380,
-   "basis": "one documented line",
-   "evidence_ids": [
-    "us-art-corps:0245"
    ]
   },
   "us-1c-art-1nyl": {
@@ -2595,7 +3922,7 @@
    ]
   },
   "us-art-reserve-huntington-wvc": {
-   "rounds": 1120,
+   "rounds": 1200,
    "basis": "one documented line",
    "evidence_ids": [
     "us-art-reserve-horse:0233"

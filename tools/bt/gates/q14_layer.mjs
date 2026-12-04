@@ -19,10 +19,13 @@ const B = await build({ mutate, stage: true });
 const { raw, T, geo, layer, world, Stage, BATTLE } = B;
 const U = layer.units;
 const { RANGE_TABLE_YD, elevationForRange, flightTimeS, gunImpact } = await imp('src/anim3d/ballistics.mjs');
-const { CREW_POSTS, GUN_INTERVAL_M, GUN_PERIOD_S } = await imp('src/world-from-units.mjs');
+const { CREW_POSTS, GUN_INTERVAL_M, GUN_PERIOD_S, CREW_SIZES, CREW_DEFAULT, worldFromUnits } = await imp('src/world-from-units.mjs');
 const { CrowdAnim, CREW_PER_GUN } = await imp('src/crowd/anim.mjs');
 const YD = 0.9144;
 
+// ---- the crew size as a selectable value: the world builder is run with every registered size and the crew figures per detachment are counted (what the viewer's choice reaches)
+const crewBy = {};
+for (const n of CREW_SIZES) { const w = worldFromUnits(B.T, B.geo, layer, { crewPerGun: n }), c = w.units.filter(x => x.crew); crewBy[n] = { posts: w.crewPosts, groups: c.length, figures_per_group: c.length ? c[0].count : null }; }
 // ---- batteries
 const crewOf = new Map();
 world.units.forEach((w, j) => { if (w.crew) { if (!crewOf.has(w.parent)) crewOf.set(w.parent, []); crewOf.get(w.parent).push(j); } });
@@ -33,7 +36,9 @@ U.forEach((u, i) => {
   if (u.children.length || u.arm !== 'artillery') return;
   const g = u.guns, G = world.units[i].guns || 0, crew = crewOf.get(i) || [];
   batteries.push({ id: u.id, name: u.name, army: u.side === 'union' ? 'US' : 'CS', level: u.level, parent: u.parent, status: u.status, drawn: !!u.drawn, render: u.render.status, strength_drawn: u.strength.drawn, enter_min: enterOf.has(u.id) ? enterOf.get(u.id) : null,
-    guns: { status: g.status, count: g.count ?? null, types: (g.types || []).map(t => ({ type_id: t.type_id, count: t.count ?? null, printed_type: t.printed_type })), printed: g.printed ?? null, kit_battery: g.kit_battery ?? null, tier: g.tier, weak_source: g.weak_source ?? null, sources: g.sources, reason: g.reason ?? null },
+    guns: { status: g.status, count: g.count ?? null, types: (g.types || []).map(t => ({ type_id: t.type_id, count: t.count ?? null, printed_type: t.printed_type })), printed: g.printed ?? null, kit_battery: g.kit_battery ?? null, tier: g.tier, weak_source: g.weak_source ?? null, sources: g.sources, reason: g.reason ?? null,
+      schedule: g.schedule ? { steps: g.schedule.steps.map(st => ({ from_min: st.from_min, count: st.count, tier: st.tier, evidence_ids: st.evidence_ids })), transitions: g.schedule.transitions.map(t => ({ as_of: t.as_of, state: t.state, guns: t.guns, tier: t.tier, evidence_ids: t.evidence_ids })), tier: g.schedule.tier } : null,
+      alternatives: g.alternatives ? { default: g.alternatives.default, selectable: g.alternatives.selectable, agree_on_count: g.alternatives.agree_on_count, ids: g.alternatives.alternatives.map(a => a.id), total_by_id: Object.fromEntries(g.alternatives.alternatives.map(a => [a.id, a.total])) } : null },
     world: { guns: G, crew_groups: crew.length, crew_total: crew.reduce((s, j) => s + world.units[j].count, 0) } });
   if (G) { if (u.side === 'union') unionGuns += G; else csGuns += G; }
 });
@@ -95,5 +100,6 @@ for (const sc of scenarios) {
 writeOut(args.out, { schema: 'q14-layer-dump/1', layer: { id: layer.meta.id, units: U.length }, scenarios: scenarios.map(s => s.id),
   scenario_set: { id: kind, kind, count: scenarios.length, complete: false, note: kind === 'default' ? 'the default scenario only' : kind === 'ofat' ? 'default and every value of every linked conflict taken alone, not the Cartesian product inside the interaction groups' : 'default and the six sample scenarios of history.test.mjs: a sample, never S*' },
   batteries, events, drawn_guns: { union: unionGuns, confederate: csGuns }, world: { guns: world.guns ? world.guns.length : null, comp: world.comp },
-  ballistics: { table: RANGE_TABLE_YD, rows, inverse, beyond }, plans, crew: { posts: CREW_POSTS.map(p => p[0]), per_gun: CREW_POSTS.length, crowd_per_gun: CREW_PER_GUN, gun_interval_m: GUN_INTERVAL_M, gun_period_s: GUN_PERIOD_S, selectable: false, selectable_basis: 'CREW_POSTS is a constant array of the posts; no scenario value or conflict choice reaches the world builder or the crowd driver' },
+  ballistics: { table: RANGE_TABLE_YD, rows, inverse, beyond }, plans, crew: { posts: CREW_POSTS.map(p => p[0]), per_gun: CREW_POSTS.length, crowd_per_gun: CREW_PER_GUN, gun_interval_m: GUN_INTERVAL_M, gun_period_s: GUN_PERIOD_S, selectable: CREW_SIZES.length > 1 && CREW_SIZES.every(n => crewBy[n].figures_per_group === n), sizes: CREW_SIZES, default: CREW_DEFAULT, by_size: crewBy,
+    selectable_basis: 'worldFromUnits(T, geo, layer, { crewPerGun }) takes every registered size (' + CREW_SIZES.join(', ') + ') and builds that many figures per detachment; the crowd driver reads the size from the world (?crew= in the page); the default is the manual\'s nine (documented), eight is the plan\'s engine rule (inferred)' },
   window: { from_s: BATTLE.from * 60, to_s: BATTLE.to * 60 } });

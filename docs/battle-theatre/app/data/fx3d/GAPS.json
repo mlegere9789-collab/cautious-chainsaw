@@ -14,7 +14,8 @@
     "R06",
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G01"
   },
   {
    "id": "FX-G02",
@@ -25,7 +26,8 @@
    "requirement_ids": [
     "R06"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G02"
   },
   {
    "id": "FX-G03",
@@ -37,7 +39,8 @@
     "R06",
     "R13"
    ],
-   "status": "partly_closed"
+   "status": "partly_closed",
+   "register": "EG-FX-G03"
   },
   {
    "id": "FX-G04",
@@ -48,7 +51,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "partly_closed"
+   "status": "partly_closed",
+   "register": "EG-FX-G04"
   },
   {
    "id": "FX-G05",
@@ -59,7 +63,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "partly_closed"
+   "status": "partly_closed",
+   "register": "EG-FX-G05"
   },
   {
    "id": "FX-G06",
@@ -71,7 +76,8 @@
     "R13",
     "R17"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G06"
   },
   {
    "id": "FX-G07",
@@ -82,7 +88,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "partly_closed"
+   "status": "partly_closed",
+   "register": "EG-FX-G07"
   },
   {
    "id": "FX-G08",
@@ -94,7 +101,8 @@
     "R06",
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G08"
   },
   {
    "id": "FX-G09",
@@ -105,7 +113,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G09"
   },
   {
    "id": "FX-G10",
@@ -116,7 +125,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "partly_closed"
+   "status": "partly_closed",
+   "register": "EG-FX-G10"
   },
   {
    "id": "FX-G11",
@@ -127,7 +137,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G11"
   },
   {
    "id": "FX-G12",
@@ -138,7 +149,8 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G12"
   },
   {
    "id": "FX-G13",
@@ -150,7 +162,8 @@
     "R06",
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G13"
   },
   {
    "id": "FX-G14",
@@ -161,7 +174,8 @@
    "requirement_ids": [
     "R06"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G14"
   },
   {
    "id": "FX-G15",
@@ -172,19 +186,21 @@
    "requirement_ids": [
     "R13"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G15"
   },
   {
    "id": "FX-G16",
    "title": "Nothing seen",
-   "description": "Software rendering only (SwiftShader, this machine has no GPU). The WebGL2 and WebGPU shader code compiles and draws on the software adapters, with no compiler message or validation error on WebGPU, the two APIs agree to within 0.46 of 255 (mean absolute), and the pictures were looked at (2026-11-13, app/docs/WEATHER3D-WEBGPU-NOTES.md). The look, the performance and the lighting on a real GPU are unverified, and the GPU-cull compute shader is not wired or compared with the CPU cull.",
+   "description": "Rule for this round: no browser, no GPU. The shader code (WebGL2 and WebGPU), the look, the performance and the lighting are unverified.",
    "substitute": "BROWSER-VERIFICATION-LIST-FX3D.md lists every check.",
    "tier": "open gap",
    "requirement_ids": [
     "R13",
     "R17"
    ],
-   "status": "open"
+   "status": "open",
+   "register": "EG-FX-G16"
   }
  ]
 }

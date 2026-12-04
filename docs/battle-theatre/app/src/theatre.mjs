@@ -81,7 +81,7 @@ export class Theatre {
         const raw = rawHist = await loadHistoryData(); if (this.dead) return;
         step('Placing the units the record can place', 0.5); await idle(); if (this.dead) return;
         this.layer = createRealHistory({ raw, T: this.T, helpers: { civilDawn } });
-        this.world = worldFromUnits(this.T, this.geo, this.layer);
+        this.world = worldFromUnits(this.T, this.geo, this.layer, { crewPerGun: +qs.get('crew') || undefined });      // ?crew=8 draws the plan's eight at the piece; the default is the manual's nine (selectable, gate Q14.7)
       }
       if (!this.layer.meta.stub) { const rb = this.root.querySelector('#bt-ribbon'); if (rb) rb.innerHTML = '<span class="ribbon-dot" aria-hidden="true"></span><strong>Version 0 of the record</strong><span class="ribbon-long"> · most units have no place yet (open gap); losses and kit are procedural shares</span>'; }
       const bad = [...validateLayer(this.layer), ...validateUnits(this.layer.units)]; if (bad.length) throw new Error('history layer breaks the contract: ' + bad.slice(0, 3).join('; '));

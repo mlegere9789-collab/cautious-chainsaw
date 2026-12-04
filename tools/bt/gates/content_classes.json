@@ -76,7 +76,8 @@
     }
    ],
    "node_checks": [
-    "overlay_units"
+    "overlay_units",
+    "overlay_individuals"
    ],
    "present": true
   },
@@ -126,10 +127,18 @@
     "data.artillery_train",
     "kit.artillery_batteries"
    ],
-   "mark_evidence": [],
+   "mark_evidence": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/card-sections.mjs",
+     "patterns": [
+      "export function gunsRows",
+      "pill(g.tier || 'open gap')"
+     ],
+     "what": "the unit card prints the tier mark of the gun count (drawn or not drawn)"
+    }
+   ],
    "node_checks": [],
-   "present": true,
-   "note": "the unit card lists the guns of a battery (gunsRows) but prints no tier for the gun count, and no overlay mark exists for a gun or the artillery train"
+   "present": true
   },
   {
    "id": "works",
@@ -267,10 +276,27 @@
     "env.weather",
     "env.ephemeris"
    ],
-   "mark_evidence": [],
-   "node_checks": [],
-   "present": true,
-   "note": "no code in the interface prints or draws a tier mark for the weather state"
+   "mark_evidence": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/scene-marks.mjs",
+     "patterns": [
+      "id: 'weather'",
+      "wx.tier"
+     ],
+     "what": "the About panel prints the tier of the weather state at the current time"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ui/panels.mjs",
+     "patterns": [
+      "sceneMarksHtml(sceneMarks(sceneData"
+     ],
+     "what": "the About panel mounts the marks of the scene classes (weather, effects, clips, hospitals) and refreshes them with the time"
+    }
+   ],
+   "node_checks": [
+    "scene_marks"
+   ],
+   "present": true
   },
   {
    "id": "effects",
@@ -284,12 +310,30 @@
    "datum_classes": [
     "data.fx_params",
     "data.fx_fires",
-    "data.fx_weapons"
+    "data.fx_weapons",
+    "data.fx_gaps"
    ],
-   "mark_evidence": [],
-   "node_checks": [],
-   "present": true,
-   "note": "no code in the interface prints or draws a tier mark for an effect"
+   "mark_evidence": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/scene-marks.mjs",
+     "patterns": [
+      "id: 'effects'",
+      "fxGaps"
+     ],
+     "what": "the About panel counts the effect parameters by tier and lists the open items of the effects register"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ui/panels.mjs",
+     "patterns": [
+      "sceneMarksHtml(sceneMarks(sceneData"
+     ],
+     "what": "the About panel mounts the marks of the scene classes (weather, effects, clips, hospitals) and refreshes them with the time"
+    }
+   ],
+   "node_checks": [
+    "scene_marks"
+   ],
+   "present": true
   },
   {
    "id": "sounds",
@@ -359,10 +403,26 @@
    "datum_classes": [
     "structures.hospitals"
    ],
-   "mark_evidence": [],
-   "node_checks": [],
-   "present": true,
-   "note": "no code in the interface prints or draws a tier mark for hospital activity"
+   "mark_evidence": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/object-card.mjs",
+     "patterns": [
+      "pill(h.h.tier || 'open gap')"
+     ],
+     "what": "the object card of a building prints the tier mark of each hospital site (tier not stated: open gap)"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ui/scene-marks.mjs",
+     "patterns": [
+      "id: 'hospitals'"
+     ],
+     "what": "the About panel states that the hospital table gives no tier"
+    }
+   ],
+   "node_checks": [
+    "scene_marks"
+   ],
+   "present": true
   },
   {
    "id": "clips",
@@ -373,11 +433,30 @@
    "modules": [
     "anim3d/"
    ],
-   "datum_classes": [],
-   "mark_evidence": [],
-   "node_checks": [],
-   "present": true,
-   "note": "no code in the interface prints or draws a tier mark for an animation clip (the clip table carries a tier)"
+   "datum_classes": [
+    "data.anim_clips"
+   ],
+   "mark_evidence": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/scene-marks.mjs",
+     "patterns": [
+      "id: 'clips'",
+      "tierCounts(d.clips.clips"
+     ],
+     "what": "the About panel counts the clips of the motion set by tier and states that each individual's action is plausible-procedural (EG-0001)"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ui/panels.mjs",
+     "patterns": [
+      "sceneMarksHtml(sceneMarks(sceneData"
+     ],
+     "what": "the About panel mounts the marks of the scene classes (weather, effects, clips, hospitals) and refreshes them with the time"
+    }
+   ],
+   "node_checks": [
+    "scene_marks"
+   ],
+   "present": true
   },
   {
    "id": "events",
@@ -421,7 +500,9 @@
     "epilogue.mjs",
     "../data/epilogue.json"
    ],
-   "datum_classes": [],
+   "datum_classes": [
+    "data.epilogue"
+   ],
    "mark_evidence": [
     {
      "file": "docs/battle-theatre/app/src/ui/epilogue-ui.mjs",

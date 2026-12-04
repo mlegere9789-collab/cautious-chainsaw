@@ -183,6 +183,12 @@ def marks_in_product(env, rec, cc, app):
             elif nk == 'audio':
                 node_facts['audio'] = {'mode': r['mode'], 'rows': r['panel_rows']}
                 node_problems += ['sound panel: %s' % p for p in r['problems'][:3]]
+            elif nk == 'overlay_individuals':
+                node_facts['individuals'] = {'close_view_marked': (r.get('near') or {}).get('drawn'), 'units': r.get('units'), 'men_per_unit': r.get('men_per_unit'), 'far_view_marked': (r.get('far') or {}).get('drawn')}
+                node_problems += ['individual mark: %s' % p for p in r['problems'][:3]]
+            elif nk == 'scene_marks':
+                node_facts['scene_marks'] = {x['id']: {'read': x['read'], 'counts': x['counts'], 'tier': x['tier']} for x in r['rows']}
+                node_problems += ['scene marks: %s' % p for p in r['problems'][:3]]
         ev = {'class': c['id'], 'spec_names': c.get('spec_names'), 'mechanism_found': found, 'mechanism_missing': missing, 'node': node_facts, 'node_problems': node_problems[:12]}
         if not c.get('mark_evidence') and not c.get('node_checks'):
             rec.item(iid, 'FAIL', 'no code that draws or prints a tier mark for this class was found in the interface files searched (overlay.mjs, structures/overlay.mjs, ui/*.mjs, ext/*): %s' % (c.get('note') or ''),
@@ -266,7 +272,7 @@ def ds_ph(v):
     return pq.is_placeholder(v)
 
 
-def individuals(env, rec, reg_files):
+def individuals(env, rec, reg_files, app=None):
     e = reg_files.get('EG-0001')
     if e is None:
         rec.blocked('Q23/Q23.5/individuals', 'register entry EG-0001 (individual soldiers)', 'the register entry that says individual positions, actions and faces are plausible-procedural')
@@ -281,9 +287,15 @@ def individuals(env, rec, reg_files):
     if os.path.isfile(overlay):
         t = open(overlay, encoding='utf-8').read()
         per_individual = bool(re.search(r'for \(let (?:a|k|j) = 0, nA|agent|individual|soldier', t.split('draw(tMin')[1].split('ring(c, i')[0], re.I)) if 'draw(tMin' in t else False
+    oi = (app or {}).get('overlay_individuals')
+    if oi is None:
+        probs.append('the overlay run over individuals did not run (node q23_app.mjs overlay_individuals)')
+    else:
+        probs += ['individual mark: %s' % x for x in oi['problems'][:3]]
     if not per_individual:
         probs.append('the overlay draws one mark per unit (Overlay.draw loops over the units); no mark is drawn for an individual soldier, though the register says: %s' % str(e.get('marking'))[:90])
-    rec.item('Q23/Q23.5/individuals', 'FAIL' if probs else 'PASS', '; '.join(probs) if probs else 'EG-0001 marks individuals plausible-procedural and the overlay draws that mark', {'register': {k: e.get(k) for k in ('id', 'tier', 'marking', 'status')}, 'per_individual_mark_in_overlay': per_individual}, check='Q23.5')
+    rec.item('Q23/Q23.5/individuals', 'FAIL' if probs else 'PASS', '; '.join(probs) if probs else 'EG-0001 marks individuals plausible-procedural and the overlay draws that mark', {'register': {k: e.get(k) for k in ('id', 'tier', 'marking', 'status')}, 'per_individual_mark_in_overlay': per_individual,
+             'overlay_run': None if oi is None else {'units': oi['units'], 'men_per_unit': oi['men_per_unit'], 'marked_close_view': (oi.get('near') or {}).get('drawn'), 'marked_far_view': (oi.get('far') or {}).get('drawn')}}, check='Q23.5')
 
 
 def read_register_files(env, rec):
@@ -348,7 +360,7 @@ def gaps(env, rec, sc, app, cc, reg_open_files):
         nd = [m for m in ms if m['tier'] == 'open gap' and not m['extra'].get('drawn')]
         if nd:
             rec.item('Q23/Q23.8/units-map-marker', 'FAIL' if only_present else 'PASS', ('%d open-gap units are not drawn and the overlay draws a mark only for a unit that is present on the stage: they have no map marker (the Units list shows their glyph)' % len(nd)) if only_present else
-                     'the overlay draws a marker for units that are not drawn', {'open_gap_units_not_drawn': len(nd), 'first': pq.first_n([m['id'] for m in nd])}, check='Q23.8')
+                     'the overlay draws a marker for units that are not drawn', {'open_gap_units_not_drawn': len(nd), 'first': pq.first_n([m['id'] for m in nd]), 'gap_tray_run_by_the_app_child': (app or {}).get('overlay_gaps')}, check='Q23.8')
 
 
 # ------------------------------------------------------------------------------------------------------------- main
@@ -415,7 +427,7 @@ def main(argv=None):
     declared_marks(env, rec)
     rec.item('Q23/Q23.3/frames', 'NOT-RUN', 'the marks drawn in frames at the default overlay state were not looked at: this runner has no browser (software GL through tools/horde/bench.sh, app/tests/ui.spec.mjs) and a frame counts only when someone looked at the saved image', {'looked_at': False}, check='Q23.3', renderer_class='swgl')
     substitutes(env, rec, app, reg_idx)
-    individuals(env, rec, reg_files)
+    individuals(env, rec, reg_files, app)
     rec.item('Q23/Q23.6/night', 'NOT-RUN', 'legibility of the marks at night needs frames at night times with the overlay on (Q10.6, T-Q10-8): not run here', {'looked_at': False}, check='Q23.6', renderer_class='swgl')
     gaps(env, rec, sc, app, cc, open_files)
     if layer:

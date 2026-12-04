@@ -183,6 +183,58 @@ await guard('overlay_objects', async () => {
   return { objects: objs.length, per, problems, colour_only: colourOnly.slice(0, 20), colour_only_count: colourOnly.length };
 });
 
+// ---------------------------------------------------------------- the individual mark (EG-0001, Q23.5) and the gap tray (Q23.8): Overlay.draw over a stand-in stage that places every man
+function individualStage(n, men, W, H) {
+  const st = { n, present: new Uint8Array(n).fill(1), cx: new Float32Array(n).fill(W / 2), cz: new Float32Array(n).fill(H / 2), sig: new Float32Array(n), w: { units: Array.from({ length: n }, (_, i) => ({ first: i * men, count: men })) },
+    footprint(i, o) { o.x = this.cx[i]; o.z = this.cz[i]; o.c = 1; o.s = 0; o.b = [-30, 30, -30, 30]; return o; }, individualPlace(g, out) { out[0] = 100 + (g % 40) * 10; out[1] = 100 + Math.floor(g / 40) * 10; out[2] = 0; return out; } };
+  return st;
+}
+const orthoVp = (W, cw) => { const vp = new Float32Array(16), k = 2 / W * cw; vp[0] = k; vp[9] = k; vp[10] = 1; vp[15] = cw; vp[12] = -cw; vp[13] = -cw; return vp; };
+await guard('overlay_individuals', async () => {
+  const P = TIER_STYLE['plausible-procedural'], problems = [], W = 800, H = 800, n = 3, men = 40, res = { units: n, men_per_unit: men };
+  for (const [mode, cw] of [['near', 100], ['far', 3000]]) {
+    const { c, log } = recorder(), st = individualStage(n, men, W, H), units = Array.from({ length: n }, (_, i) => ({ id: 'q' + i, short: 'q' + i, tier: 'documented' }));
+    const ov = new ovl.Overlay({ canvas: { getContext: () => c, width: W, height: H }, stage: st, layer: { units }, cam: { vp: orthoVp(W, cw) }, T: { h: () => 0 }, scope: { add() {} } }); ov.resize(W, H, 1); ov.show = true; ov.draw(0, { objects: false });
+    const tri = log.filter(e => e[0] === 'closePath').length - (mode === 'near' ? n : 0) * 0, strokes = log.filter(e => e[0] === 'set:strokeStyle').map(e => e[1]);
+    res[mode] = { drawn: ov.individualsDrawn, triangles_closed: tri };
+    if (mode === 'near') {
+      if (ov.individualsDrawn !== n * men) problems.push('close view: ' + ov.individualsDrawn + ' of ' + n * men + ' individuals carry a mark');
+      if (!strokes.includes(P.color)) problems.push('the individual mark does not use the colour of the plausible-procedural tier');
+      if (!log.some(e => e[0] === 'setLineDash' && JSON.stringify(e[1]) === JSON.stringify(P.dash))) problems.push('the individual mark does not use the outline pattern of the plausible-procedural tier');
+    }
+  }
+  return Object.assign(res, { problems });
+});
+await guard('overlay_gaps', async () => {
+  const G = TIER_STYLE['open gap'], problems = [], W = 1600, H = 900;
+  const nUnits = layerUnits ? layerUnits.filter(u => u.tier === 'open gap' && !u.drawn).length : 0, nWorks = layerObjects ? layerObjects.filter(o => !(o.line || o.at)).length : 0;
+  const { c, log } = recorder(), st = individualStage(0, 0, W, H), ov = new ovl.Overlay({ canvas: { getContext: () => c, width: W, height: H }, stage: st, layer: { units: [] }, cam: { vp: orthoVp(W, 100) }, T: { h: () => 0 }, scope: { add() {} } });
+  ov.resize(W, H, 1); ov.show = true; ov.draw(0, { objects: false, gaps: { units: nUnits, works: nWorks } });
+  const txt = log.filter(e => e[0] === 'fillText').map(e => e[1][0]).join(' | ');
+  if (nUnits + nWorks > 0) {
+    if (!ov.gapTray) problems.push('open gaps with no place exist (' + nUnits + ' units, ' + nWorks + ' works) and the overlay draws no tray');
+    if (!log.some(e => e[0] === 'setLineDash' && JSON.stringify(e[1]) === JSON.stringify(G.dash))) problems.push('the tray does not use the outline pattern of the open-gap tier');
+    if (!log.some(e => e[0] === 'rect')) problems.push('the tray draws no square glyph of the open-gap tier');
+    if (nUnits && !new RegExp(nUnits + ' units').test(txt)) problems.push('the tray text does not state the number of units');
+  }
+  return { units_without_place: nUnits, works_without_place: nWorks, tray_drawn: !!ov.gapTray, text: txt.slice(0, 200), problems };
+});
+// ---------------------------------------------------------------- weather, effects, animation clips and hospital sites: the About panel's marks (Q23.3)
+await guard('scene_marks', async () => {
+  const sm = await imp('src/ui/scene-marks.mjs'), J = f => JSON.parse(fs.readFileSync(path.join(APP, f), 'utf8')), problems = [];
+  const d = { fx: J('data/fx3d/TIERS.json'), fxGaps: J('data/fx3d/GAPS.json'), clips: J('data/anim3d/clips.json'), hospitals: JSON.parse(fs.readFileSync(path.join(APP, '../structures/hospitals.json'), 'utf8')) };
+  const rows = sm.sceneMarks(d, { tier: 'documented (secondary)', sky: 'probe' }), html = sm.sceneMarksHtml(rows);
+  for (const id of ['weather', 'effects', 'clips', 'hospitals']) {
+    const r = rows.find(x => x.id === id); if (!r) { problems.push('no mark row for ' + id); continue; }
+    if (!html.includes('data-scene="' + id + '"')) problems.push('the block does not print the row of ' + id);
+    if (!r.read) problems.push(id + ': its data was not read');
+    if (!r.counts && r.tier == null && id !== 'hospitals') problems.push(id + ': no tier');
+    if (r.counts && !Object.keys(r.counts).length) problems.push(id + ': no tier counts');
+  }
+  if (!/data-tier="open gap"/.test(html)) problems.push('the hospital sites state no tier and the block shows no open-gap mark for them');
+  return { rows: rows.map(r => ({ id: r.id, read: r.read, counts: r.counts || null, tier: r.tier ?? null })), problems };
+});
+
 // ---------------------------------------------------------------- the sound panel (DD-14: disclosure in the panel and the provenance overlay)
 await guard('audio', async () => {
   const P = await imp('src/audio3d/provenance.mjs');

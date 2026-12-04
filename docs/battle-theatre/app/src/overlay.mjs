@@ -75,10 +75,10 @@ export class Overlay {
   drawGapTray(c, g) {
     const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} units`); if (g.works > 0) parts.push(`${g.works} works`);
     const t1 = `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = 'Views, Units lists each one with its register entry.';
-    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = Math.max(8, H - 190);
-    c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(x, by, bw, 44); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(x, by, bw, 44); c.setLineDash([]);
-    GLYPH.square(c, x + 16, by + 22, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
-    c.fillStyle = '#ecebe6'; c.fillText(t1, x + 32, by + 18); c.fillStyle = '#c9c7bd'; c.fillText(t2, x + 32, by + 34); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works };
+    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = Math.max(8, H - 190), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the left
+    c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(bx, by, bw, 44); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(bx, by, bw, 44); c.setLineDash([]);
+    GLYPH.square(c, bx + 16, by + 22, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#ecebe6'; c.fillText(t1, bx + 32, by + 18); c.fillStyle = '#c9c7bd'; c.fillText(t2, bx + 32, by + 34); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works };
   }
   ring(c, i, color, lw, label) {
     const p = this.proj, st = this.stage;

@@ -527,6 +527,96 @@ class MomentOfTheDay(unittest.TestCase):
         self.assertEqual(RU.moment_in_conflict_set([a, b]), {})
 
 
+def cv(k, w, m=0, period='1863-07-02', scope='regiment'):
+    return {'killed': {'total': k}, 'wounded': {'total': w}, 'missing': {'total': m} if m else {}, 'total': None, 'period': period, 'scope': scope}
+
+
+class QC6Rules(unittest.TestCase):
+    """QC 6: a single-day value inside a range as_of, a component or an agreeing sibling carrying a conflict alternative, an as_of before the unit's arrival."""
+
+    def test_single_day_period_with_a_range_as_of(self):
+        o = ev(field='casualties', as_of='1863-07-01/1863-07-03', value=cv(3, 17, period='1863-07-03'), quote='The Sixth Virginia lost three killed and seventeen wounded.')
+        self.assertIn('ASOF_PERIOD', codes(o))
+        self.assertIn('ASOF_PERIOD', final(o)[0])          # no waiver excuses it
+        o['waive_rules'] = {'ASOF_PERIOD': 'the passage prints no day, so the span of the battle is kept'}
+        self.assertTrue(final(o)[0])
+
+    def test_single_day_period_with_a_single_day_as_of_is_fine(self):
+        o = ev(field='casualties', as_of='1863-07-03', value=cv(3, 17, period='1863-07-03'), quote='On July 3 the Sixth Virginia lost three killed and seventeen wounded.')
+        self.assertNotIn('ASOF_PERIOD', codes(o))
+
+    def test_range_period_with_a_range_as_of_is_fine(self):
+        o = ev(field='casualties', as_of='1863-07-01/1863-07-03', value=cv(4, 19, 5, period='1863-07-01/1863-07-03'), quote='Sixth Virginia 4 19 5')
+        self.assertNotIn('ASOF_PERIOD', codes(o))
+
+    def line(self, lid, alt, value, as_of, key='u|casualties|k', **kw):
+        o = ev(id=lid, field='casualties', as_of=as_of, value=value, conflict={'key': key, 'alt': alt}, type='evidence')
+        o.update(kw)
+        return (lid, o)
+
+    def test_one_day_component_of_a_total_is_not_an_alternative(self):
+        ls = [self.line('t:0001', 'A', cv(4, 19, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03', basis='corrected_return'),
+              self.line('t:0002', 'B', cv(3, 17, period='1863-07-03'), '1863-07-03')]
+        self.assertEqual(set(RU.conflict_membership(ls)), {'t:0002'})
+
+    def test_one_day_rival_of_the_same_day_is_an_alternative(self):
+        ls = [self.line('t:0001', 'A', cv(4, 19, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03'),
+              self.line('t:0002', 'B', cv(3, 17, period='1863-07-03'), '1863-07-03'),
+              self.line('t:0003', 'C', cv(3, 18, period='1863-07-03'), '1863-07-03')]
+        self.assertEqual(RU.conflict_membership(ls), {})
+
+    def test_a_larger_one_day_figure_contradicts_the_total(self):
+        ls = [self.line('t:0001', 'A', cv(4, 19, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03'),
+              self.line('t:0002', 'B', cv(9, 17, period='1863-07-03'), '1863-07-03')]
+        self.assertEqual(RU.conflict_membership(ls), {})
+
+    def test_a_set_whose_members_all_agree_has_no_rival(self):
+        ls = [self.line('t:0001', 'A', cv(2, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03'),
+              self.line('t:0002', 'B', cv(2, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03')]
+        self.assertEqual(set(RU.conflict_membership(ls)), {'t:0001', 't:0002'})
+
+    def test_two_that_agree_beside_a_rival_stay_alternatives(self):
+        ls = [self.line('t:0001', 'A', cv(2, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03'),
+              self.line('t:0002', 'B', cv(2, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03'),
+              self.line('t:0003', 'C', cv(3, 5, period='1863-07-01/1863-07-03'), '1863-07-01/1863-07-03')]
+        self.assertEqual(RU.conflict_membership(ls), {})
+
+    def arrival(self, lid, as_of, field='strength', basis='report_text', **kw):
+        o = ev(id=lid, field=field, as_of=as_of, basis=basis, unit_id='u', type='evidence', value={'low': 100, 'high': 100})
+        o.update(kw)
+        return (lid, o)
+
+    def test_as_of_before_the_arrival_the_file_gives(self):
+        ls = [self.arrival('t:0001', '1863-07-02', field='commander', quote='The regiment arrived on the field about 8 A. M., July 2d.'),
+              self.arrival('t:0002', '1863-07-01/1863-07-03')]
+        self.assertEqual(set(RU.arrival_findings(ls)), {'t:0002'})
+
+    def test_arrival_from_an_anchor(self):
+        ls = [self.arrival('t:0001', '1863-07-02', field='commander', anchor=[{'text': 'The battery arrived on the ground on the morning of the 2d', 'offset': 5}]),
+              self.arrival('t:0002', '1863-07-01/1863-07-03', field='guns')]
+        self.assertEqual(set(RU.arrival_findings(ls)), {'t:0002'})
+
+    def test_as_of_from_the_day_of_arrival_is_fine(self):
+        ls = [self.arrival('t:0001', '1863-07-02', field='commander', quote='The regiment arrived on the field on July 2d.'),
+              self.arrival('t:0002', '1863-07-02/1863-07-03')]
+        self.assertEqual(RU.arrival_findings(ls), {})
+
+    def test_the_rows_of_a_return_keep_the_printed_period(self):
+        ls = [self.arrival('t:0001', '1863-07-02', field='commander', quote='The regiment arrived on the field on July 2d.'),
+              self.arrival('t:0002', '1863-07-01/1863-07-04', field='casualties', basis='casualty_return')]
+        self.assertEqual(RU.arrival_findings(ls), {})
+
+    def test_a_person_arriving_is_not_the_unit_arriving(self):
+        ls = [self.arrival('t:0001', '1863-07-02', field='commander', quote='Colonel Wallace arrived to join the brigade on 2 July.'),
+              self.arrival('t:0002', '1863-07-01/1863-07-03')]
+        self.assertEqual(RU.arrival_findings(ls), {})
+
+    def test_waivers_of_the_group_rules_are_well_formed(self):
+        o = ev(waive_rules={'CONFLICT_MEMBER': 'the figure is a rival total of the same battle, not a part of it'})
+        self.assertEqual(RU.waivers(o)[1], [])
+        self.assertNotIn('WAIVER', final(o)[0])
+
+
 class Integration(unittest.TestCase):
     """Through check_group, on the worked examples."""
 

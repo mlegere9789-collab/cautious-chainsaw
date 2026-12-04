@@ -253,3 +253,13 @@ for t in TEAMS:
 PLACEMENT = {"printed": "Placement in the engine (inferred): at the piece the detachment of eight; limbers about 10-15 yd behind (second line), caissons farther back (third line), battery wagon and forge in the rear park, horses and drivers with the limbers. Documented loss counts of horses (Calef 13, Hart 25, Bigelow 65 or 80, Smith 11, Brown 24 killed and 6 disabled, Cabell 67 killed and 13 disabled, Alexander 116) drive the horse casualty animation; a battery short of horses fields fewer teams (Hart had enough horses for only three guns; Phillips' limber team of five horses was shot).",
              "values": {"detachment_at_piece": 8, "limbers_yd_behind": [10, 15], "horse_losses": {"Calef": 13, "Hart": 25, "Bigelow": [65, 80], "Smith": 11, "Brown": {"killed": 24, "disabled": 6}, "Cabell": {"killed": 67, "disabled": 13}, "Alexander": 116}},
              "tier": "inferred", "manual_check": "limbers: manual puts limber end-of-pole 6 yd from the trail handspike when unlimbered (paras 96, 126; ART-FA-03..10); caissons: no fixed distance printed (ART-FA-80)"}
+
+
+# The crew at the piece: a registered source conflict (gate Q14.7, request bt-q14-targets-and-per-date-guns.md item 4). Both counts stay selectable in the product (world builder option crewPerGun, ?crew= in the page).
+# Nine is printed by the Instruction for Field Artillery (1860, 1863 printing) para 94 ("Nine men, including the gunner", ART-FA-01: gunner and Nos. 1 to 8, No. 8 the chief of the caisson): a manual, tier documented.
+# Eight is the plan's engine rule (gunner and Nos. 1 to 7 at the piece; CVBT and Wikipedia lead sources): tier inferred. The two differ only on whether the chief of the caisson counts at the piece.
+CREW_CONFLICTS = [{"id": "CONF-CREW-SIZE", "topic": "crew at the piece: eight or nine",
+                   "positions": [{"value": 9, "who": "gunner and Nos. 1-8 (No. 8 the chief of the caisson)", "source": "Instruction for Field Artillery 1860/1863 para 94", "manual_item_ids": ["ART-FA-01", "ART-FA-07"], "tier": "documented"},
+                                 {"value": 8, "who": "gunner and Nos. 1-7; the chief of the caisson stays with the limber line", "source": "plan v2 B.6.14.3 engine rule; CVBT, Wikipedia (leads)", "manual_item_ids": [], "tier": "inferred"}],
+                   "selectable": [9, 8], "default_in_product": 9, "default_basis": "the manual's nine is the documented figure and the figure the product has always drawn; the plan's recommended default of eight stays PENDING OWNER (Law cl. 6) and is selectable",
+                   "status": "carried: both selectable (world builder crewPerGun 9 or 8)"}]

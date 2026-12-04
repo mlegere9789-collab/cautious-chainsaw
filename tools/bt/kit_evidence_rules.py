@@ -30,7 +30,8 @@ Optional members of an evidence line that these rules read:
 """
 import datetime, difflib, itertools, re
 
-RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE')
+RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL')
+GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 SHAPE_CODES = ('WAIVER', 'ANCHOR')
 HARD_CODES = ('ASOF_HOUR', 'ANCHOR', 'ASOF_PERIOD')          # findings that a waiver cannot excuse: an hour the text does not give is invented; a wrong anchor is repaired or removed
 # bases whose date is printed in the heading of the table, not in the quoted row
@@ -718,7 +719,7 @@ def resolve(o, findings):
             errs.append(('WAIVER', 'waive_rules.%s: an hour the source does not give is invented: "the kit\'s declared limits" is not a reason (use the date alone)' % k))
         elif HOURS_RE.search(r) and not has_hour:
             errs.append(('WAIVER', 'waive_rules.%s cites hour bounds but as_of has no hour: a stale waiver (delete it)' % k))
-        elif k != 'FIGURE_DISAGREE' and k not in present:
+        elif k != 'FIGURE_DISAGREE' and k not in GROUP_CODES and k not in present:
             errs.append(('WAIVER', 'waive_rules.%s: the line has no %s finding, so there is nothing to waive (a stale waiver: delete it)' % (k, k)))
     return errs, sorted(waived)
 
@@ -959,7 +960,13 @@ def conflict_membership(lines):
                 if o.get('field') == 'casualties' and d1 and d2 and d1[0] == d1[1] and d1 != d2 and d2[0] <= d1[0] <= d2[1]:
                     a, b = cas_facts(o['value']), cas_facts(o2['value'])
                     sh = [k for k in a if k in b]
-                    if sh and all(a[k] <= b[k] for k in sh):
+                    rival = False                           # another member that dates a different figure to the same day makes this line a rival of it, not a component of a total
+                    for lid3, o3 in ms:
+                        if lid3 != lid and o3.get('field') == o.get('field') and _dates(o3, True) == d1:
+                            c3 = cas_facts(o3['value'])
+                            rival = rival or any(k in c3 and a[k] != c3[k] for k in a)
+                    twin = any(lid3 != lid and o3.get('field') == o.get('field') and _figs(o3) == _figs(o) for lid3, o3 in ms)         # an identical figure of a sibling: a corroboration, judged by the agreement rule
+                    if sh and not rival and not twin and all(a[k] <= b[k] for k in sh) and any(a[k] < b[k] for k in sh):
                         out[lid] = 'component of a total: the one day %s lies inside the period %s..%s of %s in the same conflict set %r and every figure is within that total; one day of a fight is a component of the return, not an alternative (take the key off this line, and off the rest of the set if no rival is left)' % (d1[0], d2[0], d2[1], lid2, key)
                         break
         figs = {_figs(o) for _l, o in ms}
@@ -969,11 +976,7 @@ def conflict_membership(lines):
     return out
 
 
-_ARRIVE = re.compile(r"\b(?:arrived|arriving|reached the field|came upon the field|came on the field|came up|joined the army|went into camp|reported)\b", re.I)
-
-
-def _sentences(t):
-    return re.split(r'(?<=[.;])\s+', t)
+_ARRIVE = re.compile(r"\b(?:arriv(?:ed|ing)|reach(?:ed|ing)|came|come|got)\b[^.;]{0,30}?\b(?:on|upon|to|at|in|into)\s+(?:the\s+)?(?:field|ground|Gettysburg)\b", re.I)
 
 
 def unit_arrivals(lines):
@@ -987,11 +990,8 @@ def unit_arrivals(lines):
         for t in texts:
             if not isinstance(t, str):
                 continue
-            for sen in _sentences(t):
-                m = _ARRIVE.search(sen)
-                if not m:
-                    continue
-                pts, multis = day_mentions(sen[m.start():])
+            for m in _ARRIVE.finditer(t):
+                pts, multis = day_mentions(t[m.start():m.end() + 100])
                 days = {d for mo, d in pts if mo in (None, 7) and 1 <= d <= 4}
                 if len(days) == 1 and not multis:
                     day = datetime.date(1863, 7, next(iter(days)))
@@ -1003,12 +1003,12 @@ ARRIVAL_FIELDS = ('strength', 'casualties', 'guns', 'horses', 'detachment')
 
 
 def arrival_findings(lines):
-    """{id: message}: an as_of that begins before the day the unit's own lines give for its arrival (the line states the unit on the field before it was there)."""
+    """{id: message}: (not for the rows of a return or table, whose as_of is the period the document prints) an as_of that begins before the day the unit's own lines give for its arrival (the line states the unit on the field before it was there)."""
     arr = unit_arrivals(lines)
     out = {}
     for lid, o in lines:
         a = parse_asof(o.get('as_of'))
         u = o.get('unit_id')
-        if a and u in arr and o.get('field') in ARRIVAL_FIELDS and a[0] < arr[u]:
+        if a and u in arr and o.get('field') in ARRIVAL_FIELDS and o.get('basis') not in TABLE_BASES and a[0] < arr[u]:
             out[lid] = 'as_of %s begins before %s, the day the unit\'s own lines give for its arrival on the field: as_of begins on the day of arrival' % (o['as_of'][:21], arr[u].isoformat())
     return out
