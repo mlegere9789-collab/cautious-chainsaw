@@ -1,5 +1,7 @@
 # Request to the structures, town and basemap owners: the Q03.3 classes after the 2026-12-04 triage
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K, 2026-12-04; DELEGATED DECISION, reversible, not an owner decision).** Owner order: "there are no owner decisions. you have your orders and you are on auto." EG-0963 (K5): a building stands throughout only if PDF B.7.3 names it (B.7.3 names walls, fences and the railroad grade, no building); otherwise it appears on its first documented date, and where none is recorded it stays a marked gap with no row invented. The gate items stay FAIL until sourced rows exist. See decision_log.md, DEC-DELEG-K.
+
 Workstream bt-gates, 2026-12-04. Source: `horde/Q03-TRIAGE.md`; supersedes nothing in `bt-gates-q03-structures-existence-data.md` (the 2026-11-16 request, still the exact description of what an item needs). Register entries: EG-0960, EG-0961, EG-0962, EG-0963, EG-0964, EG-0957, EG-0959.
 
 ## Closed in the product by this task

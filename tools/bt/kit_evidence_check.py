@@ -223,6 +223,10 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
         live = [(lid, o) for lid, o in active if lid not in R.rejected and isinstance(o.get('value'), dict) and o.get('unit_id')]
         for lid, msg in RU.disagreements(live, in_set).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
+        for lid, msg in RU.conflict_membership(live).items():
+            R.err(order[lid], lid, 'CONFLICT_MEMBER', msg)
+        for lid, msg in RU.arrival_findings(live).items():
+            R.err(order[lid], lid, 'ASOF_ARRIVAL', msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]

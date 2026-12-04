@@ -1306,3 +1306,17 @@ Row named by the reader: docs/battle-theatre/GOVERNANCE/decisions/DELEGATED-DECI
 What changes: Delegated-decision record naming C-044 (first default Jul 20, inferred, institutional): superseded by this resolution (default Jul 22, weighted, inferred); the first record is kept as history. Not edited here.
 
 The first record stays as history; the owner can reverse the resolution.
+
+## DEC-DELEG-K (2026-12-04) DELEGATED DECISIONS under the owner order "there are no owner decisions. you have your orders and you are on auto."
+
+Every item is a DELEGATED DECISION (reversible by the owner; not an owner decision). Full text with basis and the alternative kept: decision_log.md, block DEC-DELEG-K (K1 to K7). One line each:
+
+- K1. Q04 floors (Hood 05:30, McLaws 08:00, II Corps 06:00, Hampton 19:32) and whether a PDF value moves a division's own gate. DELEGATED DECISION
+- K2. Q01.3 composed totals (DEC-Q013-COMP). DELEGATED DECISION
+- K3. Q05 far-end rule. DELEGATED DECISION
+- K4. MFIX-11 on R1g (day widget grows from 44 to 59 px when its fps line shows, overlapping the Extra Features pills by 7 px). DELEGATED DECISION
+- K5. Q03 structures (EG-0963, 83 items). DELEGATED DECISION
+- K6. Q03 kit (EG-0950, EG-0954, EG-0955, EG-0951, EG-0952, EG-0953, EG-0966). DELEGATED DECISION
+- K7. Q14 (EG-0970, EG-0973, EG-0974, EG-0976, EG-0977..0979). DELEGATED DECISION
+
+Physically only the owner can do (not decisions): publish the zips, rebuild R1g with the real tile pyramid (needs an account and a key), timing and audio checks on the Windows machine, and a machine that reaches Google for WG-12.

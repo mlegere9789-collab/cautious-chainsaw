@@ -4,6 +4,8 @@
 import { getCurrent, CHANNELS, CHANNEL_INFO, AUDIO_MAX_WARP } from '../audio-host.mjs';
 import { Scope } from '../scope.mjs';
 import { esc } from './util.mjs';
+import { glyphSVG } from '../overlay.mjs';
+import { registerHref } from '../data.mjs';
 
 const LEVELS = [['master', 'Master volume', 'All sound'], ...CHANNELS.map((c) => [c, { music: 'Music (bugle and drum signals)', effects: 'Effects', voices: 'Voices' }[c], CHANNEL_INFO[c]])];
 const pct = (v) => Math.round(v * 100) + '%';
@@ -44,7 +46,7 @@ export function mountSoundBlock(body, th, ps) {
   ps.on($('#sd-label'), 'change', (e) => { if (e.target && e.target.name === 'sd-labelmode') { A.setLabelMode(e.target.value); drawBuild(); } });
   const drawBuild = () => {
     const P = A.panel(); const el = $('#sd-build'); if (!P) return;
-    el.innerHTML = `<p>${esc(P.disclosure)}</p><table class="table"><tbody>${P.rows.map((r) => `<tr><th>${esc(r.name)}</th><td>${esc(r.kindLabel)} · ${esc(r.tier)}${r.onSound ? ` · <i>${esc(r.onSound)}</i>` : ''}${r.recordings.length ? `<br>Recordings: ${r.recordings.map((x) => esc(x.ledgerId) + (x.shipped ? ' (loaded)' : ' (not loaded)')).join(', ')}` : ''}${r.gap ? `<br>Gap: ${esc(r.gap)}` : ''}</td></tr>`).join('')}</tbody></table>${P.credits.length ? `<p>Credits: ${P.credits.map((c) => esc(c.text)).join('; ')}</p>` : ''}`;
+    el.innerHTML = `<p>${esc(P.disclosure)}</p><table class="table"><tbody>${P.rows.map((r) => `<tr><th>${esc(r.name)}</th><td>${esc(r.kindLabel)} · ${esc(r.tier)}${r.onSound ? ` · <i>${esc(r.onSound)}</i>` : ''}${r.recordings.length ? `<br>Recordings: ${r.recordings.map((x) => esc(x.ledgerId) + ' · ' + esc(x.mark) + ' · ' + glyphSVG(x.tier, 11) + esc(x.tier) + (x.shipped ? ' (loaded)' : ' (not loaded)')).join('<br>')}` : ''}${r.gap ? `<br>Gap: ${esc(r.gap)}` : ''}</td></tr>`).join('')}</tbody></table>${P.reference && P.reference.length ? `<h3>Reference recordings (no sound of the product uses them)</h3><table class="table" data-audio-reference><tbody>${P.reference.map((x) => `<tr><th>${esc(x.ledgerId)}</th><td>${esc(x.what)}<br>${esc(x.mark)} · <span data-tier="${esc(x.tier)}">${glyphSVG(x.tier, 11)} ${x.tier === 'open gap' ? 'Open gap: tier not stated' : esc(x.tier)}</span>${x.register ? ` · <a href="${esc(registerHref(x.register))}" target="_blank" rel="noopener">${esc(x.register)}</a>` : ''}</td></tr>`).join('')}</tbody></table>` : ''}${P.credits.length ? `<p>Credits: ${P.credits.map((c) => esc(c.text)).join('; ')}</p>` : ''}`;
   };
   A.ensureCatalog().then(() => { if (host.isConnected) drawBuild(); }, () => { $('#sd-build').textContent = 'The list could not be loaded.'; });
   const off = A.onChange(() => { if (!host.isConnected) return; paint(); drawBuild(); }); ps.add(off);

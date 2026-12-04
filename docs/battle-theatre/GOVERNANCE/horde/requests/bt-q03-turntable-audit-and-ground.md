@@ -1,5 +1,7 @@
 # Request to the owner and the terrain workstream: Q03.1 class 7 and Q03.4(b)
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K, 2026-12-04; DELEGATED DECISION, reversible, not an owner decision).** Owner order: "there are no owner decisions. you have your orders and you are on auto." K6: kepi stays a flagged exception; badge colour only where the division is printed; 140th NY and Berdan carry NO default (sources truly differ); the turntable audit needs a person looking at frames (physically only the owner can do); painting out modern features of the ground stays in scope for the terrain workstream. See decision_log.md, DEC-DELEG-K.
+
 Workstream bt-gates, 2026-12-04. Source: `horde/Q03-TRIAGE.md`. Register entries: EG-0965 (turntable audit), EG-0956 (ground), EG-0955, EG-0954, EG-0951, EG-0952 (flags). The contract of the ground audit file is `bt-gates-q03-ground-audit-contract.md` (unchanged).
 
 ## Owner-only act: the turntable sample audit (`Q03/Q03.1/class7-turntable-audit`, NOT-RUN)

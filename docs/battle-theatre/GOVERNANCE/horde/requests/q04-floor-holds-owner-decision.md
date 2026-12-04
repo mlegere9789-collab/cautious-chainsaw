@@ -1,5 +1,7 @@
 # Request to the owner: arrival floors that are later than a conflict resolution's instant (Q04.1, Q04.5, Q04.6)
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K, 2026-12-04; DELEGATED DECISION, reversible, not an owner decision).** Owner order: "there are no owner decisions. you have your orders and you are on auto." Q04 floors (K1): every floor stays as it is; the viewer draws at the floor and flags it; a PDF value does not move a division's own gate; Hampton keeps 19:32 (no source gives an hour). See decision_log.md, DEC-DELEG-K.
+
 Written 2026-11-24 by the Q04-Q06 triage (tools/bt/q456_triage.py). Nothing here was changed: no floor moved, no gate lowered, no conflict scenario chosen. This is the list of the decisions only the owner may take (Law cl. 6; DEC-DELEG-J keeps them with the owner).
 
 ## What the gate found

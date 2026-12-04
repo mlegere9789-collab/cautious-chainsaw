@@ -1,0 +1,1922 @@
+{
+ "schema": "guns-by-date-1",
+ "_doc": "Per-date gun schedule of the batteries whose documented count is not one number for the whole battle (tools/bt/build_guns_by_date.py, DEC-DELEG-K). Each line is a copy of one documented line of kit/verified_batteries.json with its evidence ids; nothing is averaged. default \"schedule\": the documented lines in time order are the count by date; default null: the sources conflict, every line stays selectable and no default is chosen.",
+ "source": "kit/verified_batteries.json",
+ "rows": 33,
+ "batteries": {
+  "CS.ART.1st_Richmond_Howitzers": {
+   "name": "1st Richmond Howitzers",
+   "army": "CS",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    2,
+    4
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-1c:0096"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0096",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R435",
+      "printed_page": 375,
+      "offset": 1388999
+     }
+    },
+    {
+     "as_of": "1863-07-02/1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-1c:0097"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0097",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R435",
+      "printed_page": 375,
+      "offset": 1389610
+     }
+    },
+    {
+     "as_of": "1863-07-02/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-1c:0098"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0098"
+     }
+    }
+   ]
+  },
+  "CS.ART.2nd_Rockbridge": {
+   "name": "2nd Rockbridge battery",
+   "army": "CS",
+   "level": "battery",
+   "table": "batteries",
+   "status": "inferred",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [],
+   "lines": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "disabled",
+     "scope": "section",
+     "total": 1,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0074"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0074",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R563",
+      "printed_page": 675,
+      "offset": 2516641
+     }
+    }
+   ]
+  },
+  "CS.ART.Donaldsonville": {
+   "name": "Donaldsonville battery",
+   "army": "CS",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "engaged",
+     "scope": "other",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0068"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0068",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R554",
+      "printed_page": 652,
+      "offset": 2427503
+     }
+    },
+    {
+     "as_of": "1863-07-04",
+     "state": "detached",
+     "scope": "section",
+     "total": 3,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0069"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0069",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R555",
+      "printed_page": 654,
+      "offset": 2435670
+     }
+    }
+   ]
+  },
+  "CS.ART.Huger": {
+   "name": "Huger battery",
+   "army": "CS",
+   "level": "battery",
+   "table": "batteries",
+   "status": "inferred",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [],
+   "lines": [
+    {
+     "as_of": "1863-07-04",
+     "state": "detached",
+     "scope": "section",
+     "total": 2,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0070"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0070",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R555",
+      "printed_page": 654,
+      "offset": 2435555
+     }
+    }
+   ]
+  },
+  "CS.ART.Lewis": {
+   "name": "Lewis battery",
+   "army": "CS",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [],
+   "lines": [
+    {
+     "as_of": "1863-07-13",
+     "state": "lost",
+     "scope": "section",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0071"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0071",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R554",
+      "printed_page": 653,
+      "offset": 2431632
+     }
+    }
+   ]
+  },
+  "CS.ART.Pee_Dee": {
+   "name": "Pee Dee battery",
+   "army": "CS",
+   "level": "battery",
+   "table": "batteries",
+   "status": "inferred",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "disabled",
+     "scope": "section",
+     "total": 1,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0076"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0076",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R564",
+      "printed_page": 678,
+      "offset": 2525882
+     }
+    }
+   ]
+  },
+  "US.ART.6th_NY": {
+   "name": "6th NY",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [],
+   "lines": [
+    {
+     "as_of": "1863-06-09",
+     "state": "lost",
+     "scope": "battery",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0264"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0264",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R378",
+      "printed_page": 1045,
+      "offset": 3683959
+     }
+    },
+    {
+     "as_of": "1863-06-09",
+     "state": "lost",
+     "scope": "battery",
+     "total": 3,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-reserve-horse:0263"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0263",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R370",
+      "printed_page": 1026,
+      "offset": 3615554
+     }
+    }
+   ]
+  },
+  "us-11c-art-13ny": {
+   "name": "13th NY",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    3,
+    4
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0156"
+     ],
+     "cite": {
+      "id": "us-art-corps:0156",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 747,
+      "offset": 2613698
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 3,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0157"
+     ],
+     "cite": {
+      "id": "us-art-corps:0157",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 233,
+      "offset": 767671
+     }
+    }
+   ]
+  },
+  "us-11c-art-1nyi": {
+   "name": "1st NY I",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0155"
+     ],
+     "cite": {
+      "id": "us-art-corps:0155",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 231,
+      "offset": 760905
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0154"
+     ],
+     "cite": {
+      "id": "us-art-corps:0154",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 747,
+      "offset": 2613598
+     }
+    }
+   ]
+  },
+  "us-11c-art-1ohi": {
+   "name": "1st OH I",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0148"
+     ],
+     "cite": {
+      "id": "us-art-corps:0148",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 747,
+      "offset": 2613394
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0149"
+     ],
+     "cite": {
+      "id": "us-art-corps:0149",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 229,
+      "offset": 752631
+     }
+    }
+   ]
+  },
+  "us-11c-art-1ohk": {
+   "name": "1st OH K",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [
+    4
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "lost",
+     "scope": "battery",
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0152"
+     ],
+     "cite": {
+      "id": "us-art-corps:0152",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 243,
+      "offset": 809652
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "lost",
+     "scope": "battery",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0153"
+     ],
+     "cite": {
+      "id": "us-art-corps:0153",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R268",
+      "printed_page": 755,
+      "offset": 2644530
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0150"
+     ],
+     "cite": {
+      "id": "us-art-corps:0150",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 747,
+      "offset": 2613495
+     }
+    },
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "lost",
+     "scope": "battery",
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0151"
+     ],
+     "cite": {
+      "id": "us-art-corps:0151",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 748,
+      "offset": 2616967
+     }
+    }
+   ]
+  },
+  "us-11c-art-4usg": {
+   "name": "4th US G",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0146"
+     ],
+     "cite": {
+      "id": "us-art-corps:0146",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 747,
+      "offset": 2613287
+     }
+    },
+    {
+     "as_of": "1863-07-01T11:00",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0147"
+     ],
+     "cite": {
+      "id": "us-art-corps:0147",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 230,
+      "offset": 753572
+     }
+    }
+   ]
+  },
+  "us-12c-art-pae": {
+   "name": "PA E",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "inferred",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    3,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02T17:00",
+     "state": "engaged",
+     "scope": "section",
+     "total": 3,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-corps:0279"
+     ],
+     "cite": {
+      "id": "us-art-corps:0279",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R314",
+      "printed_page": 870,
+      "offset": 3065014
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-corps:0158"
+     ],
+     "cite": {
+      "id": "us-art-corps:0158",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 237,
+      "offset": 786413
+     }
+    }
+   ]
+  },
+  "us-1c-art-1nyl": {
+   "name": "1st NY L",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4,
+    5,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "lost",
+     "scope": "battery",
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0115"
+     ],
+     "cite": {
+      "id": "us-art-corps:0115",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 243,
+      "offset": 809551
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 5,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0114"
+     ],
+     "cite": {
+      "id": "us-art-corps:0114",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 231,
+      "offset": 761037
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0113"
+     ],
+     "cite": {
+      "id": "us-art-corps:0113",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 230,
+      "offset": 756082
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0116"
+     ],
+     "cite": {
+      "id": "us-art-corps:0116",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 788083
+     }
+    }
+   ]
+  },
+  "us-1c-art-1pab": {
+   "name": "1st PA B",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "disabled",
+     "scope": "battery",
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0119"
+     ],
+     "cite": {
+      "id": "us-art-corps:0119",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R075",
+      "printed_page": 365,
+      "offset": 1272195
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0117"
+     ],
+     "cite": {
+      "id": "us-art-corps:0117",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R071",
+      "printed_page": 354,
+      "offset": 1230393
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0118"
+     ],
+     "cite": {
+      "id": "us-art-corps:0118",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 790082
+     }
+    }
+   ]
+  },
+  "us-1c-art-2me": {
+   "name": "2nd ME",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [
+    3,
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "disabled",
+     "scope": "battery",
+     "total": 3,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0107"
+     ],
+     "cite": {
+      "id": "us-art-corps:0107",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 231,
+      "offset": 759556
+     }
+    },
+    {
+     "as_of": "1863-07-01T10:15",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0106"
+     ],
+     "cite": {
+      "id": "us-art-corps:0106",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 229,
+      "offset": 749418
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 3,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0108"
+     ],
+     "cite": {
+      "id": "us-art-corps:0108",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 233,
+      "offset": 767048
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0109"
+     ],
+     "cite": {
+      "id": "us-art-corps:0109",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 749,
+      "offset": 2619435
+     }
+    }
+   ]
+  },
+  "us-1c-art-4usb": {
+   "name": "4th US B",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "disabled",
+     "scope": "battery",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0121"
+     ],
+     "cite": {
+      "id": "us-art-corps:0121",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 231,
+      "offset": 759469
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0122"
+     ],
+     "cite": {
+      "id": "us-art-corps:0122",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 231,
+      "offset": 760749
+     }
+    },
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0120"
+     ],
+     "cite": {
+      "id": "us-art-corps:0120",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 229,
+      "offset": 751075
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0123"
+     ],
+     "cite": {
+      "id": "us-art-corps:0123",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 788339
+     }
+    }
+   ]
+  },
+  "us-2c-art-1nyb": {
+   "name": "1st NY B",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0124"
+     ],
+     "cite": {
+      "id": "us-art-corps:0124",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 236,
+      "offset": 781277
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0298"
+     ],
+     "cite": {
+      "id": "us-art-corps:0298",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R132",
+      "printed_page": 478,
+      "offset": 1673689
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0299"
+     ],
+     "cite": {
+      "id": "us-art-corps:0299",
+      "source_id": "us-art-corps:0001",
+      "offset": 472263
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0125"
+     ],
+     "cite": {
+      "id": "us-art-corps:0125",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 789278
+     }
+    }
+   ]
+  },
+  "us-2c-art-1rib": {
+   "name": "1st RI B",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "detached",
+     "scope": "battery",
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0129"
+     ],
+     "cite": {
+      "id": "us-art-corps:0129",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 236,
+      "offset": 782188
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0128"
+     ],
+     "cite": {
+      "id": "us-art-corps:0128",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 236,
+      "offset": 781331
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0130"
+     ],
+     "cite": {
+      "id": "us-art-corps:0130",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 789215
+     }
+    }
+   ]
+  },
+  "us-3c-art-4ny": {
+   "name": "4th NY",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "captured",
+     "scope": "battery",
+     "total": 3,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0134"
+     ],
+     "cite": {
+      "id": "us-art-corps:0134",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 243,
+      "offset": 809763
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0133"
+     ],
+     "cite": {
+      "id": "us-art-corps:0133",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 234,
+      "offset": 773835
+     }
+    }
+   ]
+  },
+  "us-3c-art-4usk": {
+   "name": "4th US K",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0139"
+     ],
+     "cite": {
+      "id": "us-art-corps:0139",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R186",
+      "printed_page": 591,
+      "offset": 2073385
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0138"
+     ],
+     "cite": {
+      "id": "us-art-corps:0138",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 235,
+      "offset": 775031
+     }
+    }
+   ]
+  },
+  "us-art-reserve-mcgilvery-9ma": {
+   "name": "9th MA",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "conflict",
+   "selectable_lines": true,
+   "default": null,
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0155"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0155",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 235,
+      "offset": 775461
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0278"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0278",
+      "source_id": "us-art-reserve-horse:0001",
+      "offset": 1325332
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "recovered",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0156"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0156",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R320",
+      "printed_page": 886,
+      "offset": 3126482
+     }
+    }
+   ]
+  },
+  "us-art-reserve-mcgilvery-pac": {
+   "name": "PA C",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    5,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0159"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0159",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 235,
+      "offset": 777053
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 5,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0161"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0161",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 789618
+     }
+    }
+   ]
+  },
+  "us-art-reserve-mcgilvery-paf": {
+   "name": "PA F",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    5,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0160"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0160",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 235,
+      "offset": 777053
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 5,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0162"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0162",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 789618
+     }
+    }
+   ]
+  },
+  "us-art-reserve-ransom-3usf": {
+   "name": "3rd US F",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0147"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0147",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 235,
+      "offset": 777361
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "recovered",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0149"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0149",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R315",
+      "printed_page": 873,
+      "offset": 3077453
+     }
+    }
+   ]
+  },
+  "us-art-reserve-ransom-3usk": {
+   "name": "3rd US K",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0148"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0148",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 235,
+      "offset": 777361
+     }
+    },
+    {
+     "as_of": "1863-07-02",
+     "state": "recovered",
+     "scope": "battery",
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0150"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0150",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R315",
+      "printed_page": 873,
+      "offset": 3077453
+     }
+    }
+   ]
+  },
+  "us-art-reserve-taft-5ny": {
+   "name": "5th NY",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0163"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0163",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 233,
+      "offset": 768279
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "disabled",
+     "scope": "battery",
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0165"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0165",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R325",
+      "printed_page": 892,
+      "offset": 3147168
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0164"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0164",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R028",
+      "printed_page": 238,
+      "offset": 788808
+     }
+    }
+   ]
+  },
+  "cs-2c-early-jones": {
+   "name": "Jones's battalion",
+   "army": "CS",
+   "level": "artillery_battalion",
+   "table": "formations",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    12,
+    13,
+    16
+   ],
+   "lines": [
+    {
+     "as_of": "1863-06-05",
+     "state": "present",
+     "scope": "battalion",
+     "total": 13,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0090"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0090",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R478",
+      "printed_page": 493,
+      "offset": 1837239
+     }
+    },
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battalion",
+     "total": 12,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0094"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0094"
+     }
+    },
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battalion",
+     "total": 16,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0087"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0087",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318701
+     }
+    }
+   ]
+  },
+  "cs-2c-res-art-1vaartbn": {
+   "name": "1st VA Artillery Bn",
+   "army": "CS",
+   "level": "artillery_battalion",
+   "table": "formations",
+   "status": "inferred",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    18,
+    20
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battalion",
+     "total": 18,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0097"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0097"
+     }
+    },
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battalion",
+     "total": 20,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0088"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0088",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318744
+     }
+    }
+   ]
+  },
+  "cs-2c-res-art-nelson": {
+   "name": "Nelson's battalion",
+   "army": "CS",
+   "level": "artillery_battalion",
+   "table": "formations",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    3,
+    13
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battalion",
+     "total": 3,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0098"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0098"
+     }
+    },
+    {
+     "as_of": "1863-07-02/1863-07-03",
+     "state": "present",
+     "scope": "battalion",
+     "total": 13,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0093"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0093",
+      "source_id": "ALEXANDER-1907",
+      "offset": 1126631
+     }
+    },
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battalion",
+     "total": 13,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0089"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0089",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318777
+     }
+    }
+   ]
+  },
+  "cs-2c-rodes-carter": {
+   "name": "Carter's battalion",
+   "army": "CS",
+   "level": "artillery_battalion",
+   "table": "formations",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    10,
+    16
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battalion",
+     "total": 16,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0096"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0096"
+     }
+    },
+    {
+     "as_of": "1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "total": 10,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0092"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0092",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R531",
+      "printed_page": 603,
+      "offset": 2241434
+     }
+    },
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battalion",
+     "total": 16,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0086"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0086",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 355,
+      "offset": 1318398
+     }
+    }
+   ]
+  },
+  "cs-3c-heth-garnett": {
+   "name": "Garnett's battalion",
+   "army": "CS",
+   "level": "artillery_battalion",
+   "table": "formations",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    6,
+    9,
+    11,
+    15
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-02",
+     "state": "engaged",
+     "scope": "battalion",
+     "total": 9,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0063"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0063",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R554",
+      "printed_page": 652,
+      "offset": 2428419
+     }
+    },
+    {
+     "as_of": "1863-07-02/1863-07-03",
+     "state": "present",
+     "scope": "section",
+     "total": 6,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0064"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0064",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R554",
+      "printed_page": 653,
+      "offset": 2429641
+     }
+    },
+    {
+     "as_of": "1863-07-02/1863-07-03",
+     "state": "present",
+     "scope": "battalion",
+     "total": 15,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0065"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0065"
+     }
+    },
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battalion",
+     "total": 11,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0057"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0057",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318961
+     }
+    }
+   ]
+  },
+  "cs-3c-res-art-pegram": {
+   "name": "Pegram's battalion",
+   "army": "CS",
+   "level": "artillery_battalion",
+   "table": "formations",
+   "status": "verified",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    18,
+    19
+   ],
+   "lines": [
+    {
+     "as_of": "1863-07-01",
+     "state": "present",
+     "scope": "battalion",
+     "total": 19,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0066"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0066",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R564",
+      "printed_page": 678,
+      "offset": 2525723
+     }
+    },
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battalion",
+     "total": 18,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0056"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0056",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318929
+     }
+    }
+   ]
+  }
+ }
+}

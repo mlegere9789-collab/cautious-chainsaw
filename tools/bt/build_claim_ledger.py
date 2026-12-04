@@ -213,7 +213,8 @@ def from_timeline(F, out):
 def from_conflicts(F, out, conflicts):
     for p in sorted(glob.glob(os.path.join(GOV, 'conflicts', 'resolutions', 'C-*.json'))):
         try:
-            r = json.load(open(p, encoding='utf-8'))
+            with open(p, encoding='utf-8') as fh:
+                r = json.load(fh)
         except ValueError:
             continue
         ids = []
@@ -304,7 +305,7 @@ def dump(d):
 
 
 # ---------------------------------------------------------------------------------------------------------------- verification
-def verify(ledger, declared=None):
+def verify(ledger, declared=None, only=None):
     """Every span of the ledger re-finds its quote at its offset in the stored text. -> list of problems (empty = clean)."""
     F = Finder(declared or {})
     if declared is None:
@@ -315,6 +316,8 @@ def verify(ledger, declared=None):
     bad = []
     first = {}
     for sp in ledger['claim_support']:
+        if only is not None and sp['claim_id'] not in only:
+            continue
         if sp['fragment'] == 0:
             first[sp['claim_id']] = sp
         try:
@@ -325,6 +328,8 @@ def verify(ledger, declared=None):
         if not any(h['start'] == sp['offset'] and h['end'] - h['start'] == sp['length'] for h in src.locate(sp['quote'], limit=2000)):
             bad.append((sp['claim_id'], 'quote not found at offset %s length %s of %s' % (sp['offset'], sp['length'], sp['text_id'])))
     for r in ledger['claims']:
+        if only is not None and r['claim_id'] not in only:
+            continue
         f = first.get(r['claim_id'])
         if (r['span'] is None) != (r['status'] == 'no-span') or (r['span'] is None) != (f is None):
             bad.append((r['claim_id'], 'status, span and claim_support disagree'))

@@ -125,3 +125,6 @@ export function resolveFamilies(sourcesById, loaded = new Set()) {
     return { ...f, kind, sources: srcs };
   });
 }
+
+/** Ledger entries that no family lists: reference recordings. They voice no sound; the panel lists them with their mark and their tier (an open gap where none is stated). */
+export const referenceEntries = (sourcesById) => { const used = new Set(FAMILIES.flatMap((f) => f.ledger)); return Object.values(sourcesById).filter((s) => !used.has(s.ledgerId)); };

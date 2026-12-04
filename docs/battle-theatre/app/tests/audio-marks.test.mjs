@@ -34,6 +34,11 @@ test('the shipped default is the PDF label mode: every sound shows its mark, the
   for (const r of P.rows) if (r.recordings.length) { assert.match(r.onSound, /modern recording/i, r.id); for (const x of r.recordings) { assert.match(x.mark, /modern recording/i); assert.ok(Pv.TIERS.includes(x.tier)); } }
   assert.match(P.badge, /modern recording/i);
 });
+test('the panel lists the entries no family uses as reference recordings: modern recording, tier not stated (open gap), register link', async () => {
+  const by = Object.fromEntries(ENT.map(s => [s.ledgerId, s])), P = Pv.buildPanel(Cat.resolveFamilies(by, new Set()), { reference: Cat.referenceEntries(by) });
+  assert.equal(P.reference.length, 7); for (const r of P.reference) { assert.match(r.mark, /modern recording/i); assert.equal(r.tier, 'open gap'); assert.equal(r.tierNote, 'tier not stated'); assert.equal(r.register, 'EG-AUD-G01'); assert.ok(r.what); }
+  assert.deepEqual(Pv.buildPanel(Cat.resolveFamilies(by, new Set())).reference, []);
+});
 test('no claim of period audio anywhere in the provenance code or the disclosure', () => {
   const t = fs.readFileSync(path.join(BT, 'app/src/audio3d/provenance.mjs'), 'utf8') + Pv.PANEL_DISCLOSURE + JSON.stringify(Pv.PROVENANCE_KINDS);
   assert.doesNotMatch(Pv.PANEL_DISCLOSURE + JSON.stringify(Pv.PROVENANCE_KINDS), /period[- ]accurate|authentic|as heard in 1863|recorded in 1863/i);

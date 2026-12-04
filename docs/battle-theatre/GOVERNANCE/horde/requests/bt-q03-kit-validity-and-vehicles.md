@@ -1,5 +1,7 @@
 # Request to the kit, figure and artillery owners: what gate Q03.2 and Q03.7 still need after the 2026-12-04 triage
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K, 2026-12-04; DELEGATED DECISION, reversible, not an owner decision).** Owner order: "there are no owner decisions. you have your orders and you are on auto." K6: the crossed-sabers badge is dropped from the default Union cavalry kit (done: tools/bt/kit_src_union.py, kit tables rebuilt); the open-end window and the Union-only vehicle drawn for the Confederate army are allowed only marked plausible-procedural / inferred; the epilogue stays in scope and owed. See decision_log.md, DEC-DELEG-K.
+
 Workstream bt-gates, 2026-12-04. Source: `horde/Q03-TRIAGE.md` (every non-passing Q03 item by cause). Register entries: EG-0958, EG-0950, EG-0953, EG-0966 (proposals in `register/proposed/q03-triage/`). Nothing here lowers a check; no value is written without a source (Law cl.4).
 
 ## Closed in the product by this task

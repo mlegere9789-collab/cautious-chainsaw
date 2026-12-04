@@ -5,6 +5,10 @@
     ASOF_HOUR        an hour in as_of that neither the quote nor an anchor (nor the text around the quote) states: never waivable (Law clause 4)
     ASOF_WIDE        as_of is a range but the quote, an anchor or the 400 characters before / 300 after the quote name one day of it, or the value carries a single day (change.date, from, to,
                      a one-day period) that the text does not state
+    ASOF_PERIOD      value.period is a single day but as_of is a range: the line dates itself to one day and must say so (as_of is that day); never waivable
+    ASOF_ARRIVAL     (group rule) as_of begins before the day the unit's own lines (quote, anchor, note) give for its arrival on the field
+    CONFLICT_COMPONENT / CONFLICT_AGREE  (group rules) a conflict alternative that is a component of another alternative's total (one day inside the return of the whole battle), or that agrees
+                     with a sibling of its set (same unit, field, overlapping period, identical figures): neither is a rival value, and neither carries an alternative letter
     ASOF_POINT       a point as_of on a narrative statement whose quote and note do not name that day
     TIER_UNIT        tier documented for a unit that neither the quote nor a declared anchor names
     VALUE_NAMES      a person or unit named in the value is in neither the quote nor a declared anchor (an inferred line may name it in its note)
@@ -28,7 +32,7 @@ import datetime, difflib, itertools, re
 
 RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE')
 SHAPE_CODES = ('WAIVER', 'ANCHOR')
-HARD_CODES = ('ASOF_HOUR', 'ANCHOR')          # findings that a waiver cannot excuse: an hour the text does not give is invented; a wrong anchor is repaired or removed
+HARD_CODES = ('ASOF_HOUR', 'ANCHOR', 'ASOF_PERIOD')          # findings that a waiver cannot excuse: an hour the text does not give is invented; a wrong anchor is repaired or removed
 # bases whose date is printed in the heading of the table, not in the quoted row
 TABLE_BASES = {'organization_table', 'casualty_return', 'corrected_return', 'abstract_return', 'ordnance_return', 'return', 'footnote', 'muster_or_roll', 'present_for_duty', 'effective_total',
                'aggregate_present', 'aggregate_present_and_absent', 'derived'}
@@ -356,6 +360,15 @@ def widen_findings(o, lo, hi, q, anc, ctx):
     return out
 
 
+def period_day_findings(o, lo, hi):
+    """ASOF_PERIOD: value.period is one day while as_of is a range. The line states a day: as_of is that day (never waivable)."""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    per = parse_asof(v.get('period')) if isinstance(v.get('period'), str) else None
+    if per and per[0] == per[1] and lo != hi:
+        return [('ASOF_PERIOD', 'value.period is the single day %s but as_of is the range %s: as_of is that day (a figure of one day is not dated to the whole battle)' % (per[0].isoformat(), o['as_of'][:21]))]
+    return []
+
+
 def asof_findings(o, anchor_text, ctx=None):
     out = []
     a = parse_asof(o.get('as_of'))
@@ -394,6 +407,7 @@ def asof_findings(o, anchor_text, ctx=None):
     for what, p_lo, p_hi in _value_period(o):
         if lo > p_lo or hi < p_hi:
             out.append(('ASOF_NARROW', 'as_of %s does not cover value %s %s/%s: as_of is narrower than the period of the value' % (o['as_of'], what, p_lo, p_hi)))
+    out += period_day_findings(o, lo, hi)
     if not point and o.get('quote_mode') != 'image_row' and o.get('basis') not in TABLE_BASES:
         out += widen_findings(o, lo, hi, q, anc, ctx)
     if point and not o.get('quote_mode') == 'image_row' and (o.get('basis') not in TABLE_BASES):
@@ -910,4 +924,87 @@ def disagreements(lines, in_set):
                     break
                 out[lid2] = 'differs from the accepted line %s (%s) and shares no conflict key: set conflict {"key", "alt"} on both (no default is picked), or declare distinct_basis if the period, scope or kind differs' % (lid1, why)
                 break
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# group rules: conflict membership and arrival
+def _figs(o):
+    """The figures a line states, comparable across lines of one unit and field (None when the line is not a casualty or strength figure)."""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    if o.get('field') == 'casualties':
+        return ('c', tuple(sorted((k[0], tuple(sorted(k[1])), n) for k, n in cas_facts(v).items())))
+    if o.get('field') == 'strength' and 'low' in v and 'high' in v:
+        return ('s', v.get('low'), v.get('high'), _MEN_GROUP.get(v.get('men')), _STRENGTH_KIND.get(o.get('basis')), v.get('scope') or '')
+    return None
+
+
+def conflict_membership(lines):
+    """{id: message}: an alternative of a conflict set that (a) is a component of another alternative's total (its period lies strictly inside the period of another member of the set: one day's
+    fight against the return of the whole battle), or (b) agrees with another member of its set (same unit, field, overlapping period, identical figures). Neither is a rival value."""
+    sets = {}
+    for lid, o in lines:
+        c = o.get('conflict')
+        if isinstance(c, dict) and isinstance(c.get('key'), str) and o.get('type') == 'evidence' and isinstance(o.get('value'), dict) and o.get('unit_id'):
+            sets.setdefault(c['key'], []).append((lid, o))
+    out = {}
+    for key, ms in sets.items():
+        for lid, o in ms:
+            d1 = _dates(o, True)
+            for lid2, o2 in ms:
+                if lid2 == lid or o2.get('field') != o.get('field') or o2.get('unit_id') != o.get('unit_id'):
+                    continue
+                d2 = _dates(o2, True)
+                if d1 and d2 and d1 != d2 and d2[0] <= d1[0] and d1[1] <= d2[1]:
+                    out[lid] = 'component of a total: the period %s..%s lies inside the period %s..%s of %s in the same conflict set %r; one day of a fight is a component of the return, not an alternative (take the key off this line, or off both if no rival is left)' % (d1[0], d1[1], d2[0], d2[1], lid2, key)
+                    break
+                f1, f2 = _figs(o), _figs(o2)
+                if f1 is not None and f1 == f2 and _overlap(d1, d2) and lid > lid2:
+                    out[lid] = 'agrees with %s of its conflict set %r (same unit, field, overlapping period, identical figures): a corroboration is not an alternative, take the key off both when no rival value is left' % (lid2, key)
+                    break
+    return out
+
+
+_ARRIVE = re.compile(r"\b(?:arrived|arriving|reached the field|came upon the field|came on the field|came up|joined the army|went into camp|reported)\b", re.I)
+
+
+def _sentences(t):
+    return re.split(r'(?<=[.;])\s+', t)
+
+
+def unit_arrivals(lines):
+    """{unit_id: date}: the day the unit's own evidence lines (quote, anchor texts, note) give for the unit's arrival on the field: a sentence with an arrival word and exactly one day of 1-4 July."""
+    out = {}
+    for _lid, o in lines:
+        u = o.get('unit_id')
+        if not u or o.get('type') != 'evidence':
+            continue
+        texts = [o.get('quote')] + [a.get('text') for a in (o.get('anchor') or []) if isinstance(a, dict)] + [o.get('note')]
+        for t in texts:
+            if not isinstance(t, str):
+                continue
+            for sen in _sentences(t):
+                m = _ARRIVE.search(sen)
+                if not m:
+                    continue
+                pts, multis = day_mentions(sen[m.start():])
+                days = {d for mo, d in pts if mo in (None, 7) and 1 <= d <= 4}
+                if len(days) == 1 and not multis:
+                    day = datetime.date(1863, 7, next(iter(days)))
+                    out[u] = min(out.get(u, day), day)
+    return out
+
+
+ARRIVAL_FIELDS = ('strength', 'casualties', 'guns', 'horses', 'detachment')
+
+
+def arrival_findings(lines):
+    """{id: message}: an as_of that begins before the day the unit's own lines give for its arrival (the line states the unit on the field before it was there)."""
+    arr = unit_arrivals(lines)
+    out = {}
+    for lid, o in lines:
+        a = parse_asof(o.get('as_of'))
+        u = o.get('unit_id')
+        if a and u in arr and o.get('field') in ARRIVAL_FIELDS and a[0] < arr[u]:
+            out[lid] = 'as_of %s begins before %s, the day the unit\'s own lines give for its arrival on the field: as_of begins on the day of arrival' % (o['as_of'][:21], arr[u].isoformat())
     return out

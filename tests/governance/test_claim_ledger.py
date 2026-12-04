@@ -40,19 +40,19 @@ class Ledger(unittest.TestCase):
         l = copy.deepcopy(ledger())
         r = next(r for r in l['claims'] if r['span'])
         s = next(x for x in l['claim_support'] if x['claim_id'] == r['claim_id'] and x['fragment'] == 0); s['offset'] += 1
-        self.assertTrue(any(c == r['claim_id'] for c, _ in B.verify(l)))
+        self.assertTrue(any(c == r['claim_id'] for c, _ in B.verify(l, only={r['claim_id']})))
 
     def test_planted_wrong_quote_fails(self):
         l = copy.deepcopy(ledger())
         r = next(r for r in l['claims'] if r['span'])
         s = next(x for x in l['claim_support'] if x['claim_id'] == r['claim_id'] and x['fragment'] == 0); s['quote'] += ' zzqx'
-        self.assertTrue(any(c == r['claim_id'] for c, _ in B.verify(l)))
+        self.assertTrue(any(c == r['claim_id'] for c, _ in B.verify(l, only={r['claim_id']})))
 
     def test_status_span_disagreement_fails(self):
         l = copy.deepcopy(ledger())
         r = next(r for r in l['claims'] if r['span'])
         r['status'] = 'no-span'
-        self.assertTrue(B.verify(l))
+        self.assertTrue(B.verify(l, only={r['claim_id']}))
 
 class Builder(unittest.TestCase):
     def test_idempotent(self):

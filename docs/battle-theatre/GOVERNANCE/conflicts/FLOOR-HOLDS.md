@@ -1,5 +1,7 @@
 # Defaults earlier than an arrival gate floor (conflict resolutions v2, 2026-11-24)
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K K1, 2026-12-04; DELEGATED DECISION, reversible).** The floors stay as they are; the viewer draws at the floor and flags it; the "owner decision" wording below is settled by that delegation.
+
 No floor was moved and no gate lowered. Where the resolution's default instant is earlier than the earliest gate (the Q04 floor), the floor stays, the viewer draws at the floor and the floor is an owner decision (DEC-DELEG-J).
 
 | conflict | unit row | resolution instant | floor kept | note |

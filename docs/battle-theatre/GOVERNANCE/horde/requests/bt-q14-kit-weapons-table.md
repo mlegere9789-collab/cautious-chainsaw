@@ -1,5 +1,7 @@
 # Request to the kit data owner: the weapons table rows behind gate Q14.1
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K, 2026-12-04; DELEGATED DECISION, reversible, not an owner decision).** Owner order: "there are no owner decisions. you have your orders and you are on auto." K7: for each row a non-lead source read and quoted, or the tier lowered to what the evidence carries; the gate is not lowered. See decision_log.md, DEC-DELEG-K.
+
 Written 2026-12-04 by the Q14 triage (tools/bt/q14_triage.py). kit/weapons.json is built by tools/bt/build_kit_data.py from the kit_*.py modules and the evidence overrides (tools/bt/kit_overrides.py); it was not edited by hand and not rebuilt in this task (another workstream is hardening the kit evidence).
 
 ## Rows (Q14.1, 32 items; register entries EG-0977, EG-0978, EG-0979)

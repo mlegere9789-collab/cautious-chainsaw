@@ -1,5 +1,7 @@
 # Request to the owner: guns by date, the conflict batteries, shots with targets, the crew size and the roster batteries of two groups (Q14.2, Q14.3, Q14.5, Q14.7)
 
+> **RESOLVED BY DELEGATION (DEC-DELEG-K, 2026-12-04; DELEGATED DECISION, reversible, not an owner decision).** Owner order: "there are no owner decisions. you have your orders and you are on auto." K7: (1) guns by date: per-date schedule built (kit/guns_by_date.json); (2) conflict batteries: all lines selectable, no default; (3) shots with targets: machine record of documented targets first for Pickett's charge and Culp's Hill 3 July; (4) crew eight/nine: selectable conflict, no default; (5) roster leaves: batteries added to the roster. See decision_log.md, DEC-DELEG-K.
+
 Written 2026-12-04 by the Q14 triage (tools/bt/q14_triage.py, horde/Q14-TRIAGE.md). Nothing here was changed: no gate lowered, no count averaged, no default chosen. These are decisions only the owner may take (Law cl. 6).
 
 ## 1. Guns by date (Q14.5, 15 batteries; register entry EG-0974)

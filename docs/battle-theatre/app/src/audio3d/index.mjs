@@ -12,7 +12,7 @@ import { Audio3DEngine } from './webaudio.mjs';
 import { atmosphereFromWeather, ambientState } from './atmosphere.mjs';
 import { makeTerrain } from './terrain.mjs';
 import { makeWoodsMask } from './woods.mjs';
-import { resolveFamilies, SOUNDS } from './catalog.mjs';
+import { resolveFamilies, referenceEntries, SOUNDS } from './catalog.mjs';
 import { buildPanel, resolveMode, modeFromSearch, audioBadge, onSoundMark, AUDIO_CONFIG, LABEL_MODES } from './provenance.mjs';
 import { hash3, strSeed } from './rng.mjs';
 
@@ -60,7 +60,7 @@ export async function createAudio3D({ baseUrl = new URL('../../data/audio3d/', i
     },
     flush() { queue.length = 0; if (engine) engine.flush(); },
     families() { return resolveFamilies(sourcesById, loaded); },
-    panel() { return buildPanel(api.families(), { mode, override, stats: api.status() }); },
+    panel() { return buildPanel(api.families(), { mode, override, stats: api.status(), reference: referenceEntries(sourcesById) }); },
     badge() { return audioBadge(mode); },
     status() { const s = lastAlloc ? lastAlloc.stats : planner.stats; return { voicesAlive: engine ? engine.voiceCount : null, individual: s.individual || 0, folded: s.folded || 0, stolen: s.stolen || 0, culledInaudible: s.culledInaudible || 0, text: lastAlloc ? lastAlloc.text : 'No shots sounded yet.', budget: planner.budget.maxVoices }; },
   };

@@ -8,19 +8,20 @@
 //   labelMode 'panel-only' : the owner's chat wish (no 'synthesized' label on the sound). The audio badge and per-sound tags are not drawn. NOTHING is hidden:
 //                            the panel still lists every sound family with its provenance kind, licence and gap, and the provenance overlay reads the same records.
 //
-// DEC-001 (option a) is recorded as a DELEGATED DECISION (decision_log DEC-DELEG-G, DD-14, reversible by the owner): the default is 'panel-only', the disclosure stands in the panel and the
-// provenance overlay, modern recordings are never called period sound, and tier marking of non-documented content stays. The PDF's marking ('pdf') stays selectable. This file is the only place.
+// DEC-001..005 are settled by delegation (owner order of 2026-12-04: no owner decisions pending): the PDF governs (S.1, C.10, gate Q23.4). The default is 'pdf': every sound carries a visible
+// "modern recording" (or "modern reconstruction") mark, the panel and the provenance overlay disclose the rest, modern recordings are never called period sound, and tier marking of non-documented
+// content stays. 'panel-only' (the owner's chat wish) stays selectable by the viewer and is a viewer choice, not the shipped default. This file is the only place.
 // A viewer may preview the other mode with ?audioLabel=panel-only; the panel then says it is a preview override.
 
 export const AUDIO_CONFIG = Object.freeze({
-  labelMode: 'panel-only',                  // 'pdf' | 'panel-only'   <-- the single flag (delegated default DD-14)
+  labelMode: 'pdf',                         // 'pdf' | 'panel-only'   <-- the single flag (the PDF governs; delegated, owner order of 2026-12-04)
   decision: 'DEC-001',
-  decisionStatus: 'Default chosen under delegated authority, reversible by the owner: disclosure in the panel and the provenance overlay; the PDF marking stays selectable',
+  decisionStatus: 'Settled under delegated authority (owner order of 2026-12-04): the PDF rule governs, so every sound carries a visible modern-recording or modern-reconstruction mark; the panel-only option stays selectable by the viewer',
 });
 
 export const LABEL_MODES = Object.freeze({
   'pdf': 'PDF rule: audio labelled as modern reconstruction',
-  'panel-only': 'Default (delegated, reversible): disclosed in the panel and provenance overlay, not on the sound',
+  'panel-only': 'Viewer choice: disclosed in the panel and provenance overlay, not on the sound',
 });
 
 /**
@@ -59,7 +60,7 @@ export function onSoundMark(rec, mode = AUDIO_CONFIG.labelMode) {
 }
 /** The persistent audio badge (one line). null in 'panel-only' mode. */
 export function audioBadge(mode = AUDIO_CONFIG.labelMode) {
-  return mode === 'pdf' ? 'Audio: modern reconstruction. No recording of 1863 exists.' : null;
+  return mode === 'pdf' ? 'Audio: modern recording or modern reconstruction. No recording of 1863 exists.' : null;
 }
 
 /** Fixed disclosure line that the panel shows in BOTH modes. */
@@ -70,12 +71,12 @@ export const PANEL_DISCLOSURE = 'No recording of the 1863 battle exists. Every s
  * `families`: [{ id, name, kind, tier, sources:[ledger entries], gap, basis }] (from catalog.mjs).
  * The result is plain data (title, mode line, rows, gaps, credits), so the UI layer only formats it.
  */
-export function buildPanel(families, { mode = AUDIO_CONFIG.labelMode, override = false, stats = null } = {}) {
+export function buildPanel(families, { mode = AUDIO_CONFIG.labelMode, override = false, stats = null, reference = [] } = {}) {
   const rows = families.map((f) => {
     const srcs = f.sources || [];
     return {
       id: f.id, name: f.name, kind: f.kind, kindLabel: PROVENANCE_KINDS[f.kind]?.label || f.kind, tier: f.tier,
-      recordings: srcs.map((s) => ({ ledgerId: s.ledgerId, licence: s.licence, attribution: s.attribution, weaponMatch: s.weaponMatch, shipped: !!s.shipped })),
+      recordings: srcs.map((s) => ({ ledgerId: s.ledgerId, licence: s.licence, attribution: s.attribution, weaponMatch: s.weaponMatch, shipped: !!s.shipped, mark: s.provenanceMark || 'modern recording', tier: s.tier || 'open gap', tierNote: s.tierNote || null, register: s.register || null })),
       gap: f.gap || null, basis: f.basis || null,
       onSound: onSoundMark({ kind: f.kind, tier: f.tier }, mode),
     };
@@ -87,6 +88,7 @@ export function buildPanel(families, { mode = AUDIO_CONFIG.labelMode, override =
     labelMode: mode, labelModeText: LABEL_MODES[mode] + (override ? ' (preview override of the default)' : ''),
     decision: AUDIO_CONFIG.decision, decisionStatus: AUDIO_CONFIG.decisionStatus,
     badge: audioBadge(mode), rows, gaps, credits: creditLines(families), stats,
+    reference: reference.map((s) => ({ ledgerId: s.ledgerId, what: s.what, mark: s.provenanceMark || 'modern recording', tier: s.tier || 'open gap', tierNote: s.tierNote || 'tier not stated', register: s.register || null })),
     counts: PROVENANCE_COUNTS(rows),
   };
 }
