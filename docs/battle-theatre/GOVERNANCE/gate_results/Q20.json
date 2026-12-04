@@ -1,14 +1,14 @@
 {
- "command": "python3 tools/bt/gates/q20_cavalry.py",
+ "command": "python3 tools/bt/gates/q20_cavalry.py --quiet",
  "counts": {
   "BLOCKED-INPUT": 0,
   "COVERED": 0,
-  "FAIL": 189,
+  "FAIL": 141,
   "N/A": 8,
   "NOT-RUN": 0,
-  "PASS": 121
+  "PASS": 169
  },
- "finished_utc": "2026-12-04T17:46:30Z",
+ "finished_utc": "2026-12-04T18:41:42Z",
  "gate": "Q20",
  "incomplete_reasons": [],
  "input_hashes": {
@@ -22,7 +22,7 @@
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/app/tests/anim3d-gaits.test.mjs": "6ecd22c745fe344a2400248e39eab502d6a598f9584fbc7a5ac573895f01dbdf",
   "docs/battle-theatre/kit/cavalry_action_table.json": "733f8fa7d0e610a84d338d0977437dcd4dab609de186e57b1547c9ebcf5fb94d",
-  "docs/battle-theatre/kit/cavalry_units.json": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717",
+  "docs/battle-theatre/kit/cavalry_units.json": "ef7a993b0c4e9cf2ac608ece8e54d926b8d0a24fbc043109045b1f4ebac97ecc",
   "docs/battle-theatre/kit/verified_oob.json": "5ea962c4697376e21e366f0de4514a9e2ffdd3c08e1cefde355d17e47473da74",
   "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
@@ -92,10 +92,10 @@
    "sha256": "733f8fa7d0e610a84d338d0977437dcd4dab609de186e57b1547c9ebcf5fb94d"
   },
   {
-   "bytes": 138983,
+   "bytes": 167735,
    "path": "docs/battle-theatre/kit/cavalry_units.json",
    "role": "data",
-   "sha256": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717"
+   "sha256": "ef7a993b0c4e9cf2ac608ece8e54d926b8d0a24fbc043109045b1f4ebac97ecc"
   },
   {
    "bytes": 23472835,
@@ -13149,9 +13149,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.10VA",
@@ -13169,10 +13169,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.10VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13187,9 +13187,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.11VA",
@@ -13207,10 +13207,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.11VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13225,9 +13225,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.12VA",
@@ -13245,10 +13245,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.12VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13263,9 +13263,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.13VA",
@@ -13283,10 +13283,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.13VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13301,9 +13301,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.14VA",
@@ -13321,10 +13321,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.14VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13339,9 +13339,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.16VA",
@@ -13359,10 +13359,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.16VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13377,9 +13377,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.17VA",
@@ -13397,10 +13397,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.17VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13415,9 +13415,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.18VA",
@@ -13435,10 +13435,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.18VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13453,9 +13453,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.1MDBN",
@@ -13473,10 +13473,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.1MDBN/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13491,9 +13491,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.1NC",
@@ -13522,10 +13522,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.1NC/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13540,9 +13540,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.1SC",
@@ -13571,10 +13571,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.1SC/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13589,9 +13589,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.1VA",
@@ -13609,10 +13609,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.1VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13627,9 +13627,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.2NC",
@@ -13647,10 +13647,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.2NC/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13665,9 +13665,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.2SC",
@@ -13696,10 +13696,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.2SC/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13714,9 +13714,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.2VA",
@@ -13734,10 +13734,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.2VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13752,9 +13752,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.35VABN",
@@ -13783,10 +13783,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.35VABN/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13801,9 +13801,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.36VABN",
@@ -13821,10 +13821,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.36VABN/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13839,9 +13839,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.3VA",
@@ -13859,10 +13859,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.3VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13877,9 +13877,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.4NC",
@@ -13897,10 +13897,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.4NC/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13915,9 +13915,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.4VA",
@@ -13935,10 +13935,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.4VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13953,9 +13953,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.5NC",
@@ -13973,10 +13973,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.5NC/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -13991,9 +13991,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.5VA",
@@ -14011,10 +14011,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.5VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14029,9 +14029,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.62VA",
@@ -14049,10 +14049,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.62VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14067,9 +14067,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.6VA",
@@ -14087,10 +14087,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.6VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14105,9 +14105,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.7VA",
@@ -14125,10 +14125,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.7VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14143,9 +14143,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.9VA",
@@ -14163,10 +14163,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.9VA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14181,9 +14181,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.COBB",
@@ -14212,10 +14212,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.COBB/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14230,9 +14230,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.JDAVIS",
@@ -14261,10 +14261,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.JDAVIS/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14279,9 +14279,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.MCNEILL",
@@ -14299,10 +14299,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.MCNEILL/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14317,9 +14317,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in CS.CAV.PHILLIPS",
@@ -14348,10 +14348,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/CS.CAV.PHILLIPS/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14460,9 +14460,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.16PA",
@@ -14491,10 +14491,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.16PA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14555,9 +14555,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.18PA",
@@ -14575,10 +14575,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.18PA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14593,9 +14593,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1MA",
@@ -14624,10 +14624,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1MA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14642,9 +14642,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1MD",
@@ -14673,10 +14673,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1MD/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14691,9 +14691,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1ME",
@@ -14722,10 +14722,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1ME/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14781,9 +14781,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1NJ",
@@ -14812,10 +14812,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1NJ/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14830,9 +14830,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1PA",
@@ -14861,10 +14861,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1PA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14879,9 +14879,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1US",
@@ -14910,10 +14910,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1US/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14928,9 +14928,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1VT",
@@ -14948,10 +14948,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1VT/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -14966,9 +14966,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.1WV",
@@ -14986,10 +14986,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.1WV/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15004,9 +15004,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.2US",
@@ -15035,10 +15035,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.2US/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15097,9 +15097,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.3PA",
@@ -15128,10 +15128,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.3PA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15191,9 +15191,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.4PA",
@@ -15222,10 +15222,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.4PA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15280,9 +15280,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.5NY",
@@ -15300,10 +15300,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.5NY/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15318,9 +15318,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.5US",
@@ -15349,10 +15349,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.5US/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15452,9 +15452,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.6PA",
@@ -15483,10 +15483,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.6PA/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15501,9 +15501,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.6US",
@@ -15532,10 +15532,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.6US/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -15720,9 +15720,9 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "weapon field absent: the regiment inherits the army default",
+      "detail": "weapon field {'tier': 'plausible-procedural', 'flagged': True, 'source_keys': []}",
       "name": "the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag)",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "spencer items [] in US.CAV.PURNELL_A",
@@ -15740,10 +15740,10 @@
     "weapon_items": []
    },
    "id": "Q20/Q20.5/US.CAV.PURNELL_A/default",
-   "pass": false,
-   "reason": "arms: the regiment has an arms record from a source or flagged as such (weapon field with a tier and source keys or a flag): weapon field absent: the regiment inherits the army default",
+   "pass": true,
+   "reason": "arms assigned from a source or flagged, Spencers and Henrys as the plan allows",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -16284,7 +16284,7 @@
   "Q20.6: a time-keyed schedule of the cavalry states per unit does not exist in the product; the foot-contact test checks the structure of the gaits, not documented speeds (G-ANIM-07)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T174623Z-Q20",
+ "run_id": "20261204T184135Z-Q20",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16294,7 +16294,7 @@
  ],
  "runner_version": "8be48779c99afe01",
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T17:46:23Z",
+ "started_utc": "2026-12-04T18:41:35Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",
@@ -16338,10 +16338,10 @@
    "Q20.5": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 48,
+    "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 14
+    "PASS": 62
    },
    "Q20.6": {
     "BLOCKED-INPUT": 0,
@@ -16353,12 +16353,12 @@
    }
   },
   "covered": 0,
-  "fail": 189,
+  "fail": 141,
   "items": 318,
   "n_a": 8,
-  "not_passing": 197,
+  "not_passing": 149,
   "not_run": 0,
-  "pass": 121
+  "pass": 169
  },
  "verdict": "FAIL",
  "verified_oob_table": {

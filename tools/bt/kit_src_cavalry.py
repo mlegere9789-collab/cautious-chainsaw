@@ -78,6 +78,11 @@ def cav(uid, name, army, parent, commander, *, cos=None, keys=(), ua=None, prese
         if sides:
             fields["sidearm_sword"] = F([A(w, "some") for w in sides] + [A("m1860_light_cav_saber", "some")], a["tier"] if a["tier"] in ("documented", "inferred", "plausible-procedural") else "inferred", a["source_keys"],
                                          printed_weak=(a.get("weak_source") is True), note="sidearms named in the same assignment row; sabers per default.union.cavalry")
+    if not ua and "weapon" not in fields:
+        # No regimental arms record exists (EG-CAV-11, plan B.6.15.4: "specifics ... by regiment were not found"). The unit draws the army default; this field makes that a VISIBLE, FLAGGED gap
+        # (Law cl.7) instead of a silent inheritance. It lists no item and has date_fallback inherit_default, so the manifest draw is the default's, unchanged.
+        fields["weapon"] = F([], "plausible-procedural", [], printed_raw="no regimental arms record (plan B.6.15.4); the army default applies", flagged=True, gap_id="EG-CAV-11", date_fallback="inherit_default",
+                             note="arms of this regiment are an open gap (EG-CAV-11); the draw is the army default cavalry draw, plausible-procedural; Spencer never, Henry never")
     unit(uid, name, army, branch=branch, scope=scope, hierarchy_printed=parent, corps=corps if not cs else None, division=division, brigade=brigade, group=group or ("cs_cavalry" if cs else "us_cavalry"),
          inherits=default, fields=fields, presence=presence, weapon_assignment_ids=wids, parse_status="parsed",
          printed={"documented": ("%s; %s" % (commander, cos) if cos else commander) or "name only", "open": "dress; arms" if not ua else "dress", "default": "default %s cavalry" % army, "tier": tier_printed or "gap"},
