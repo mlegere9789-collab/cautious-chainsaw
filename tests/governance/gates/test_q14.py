@@ -238,6 +238,9 @@ class Rates(unittest.TestCase):                        # Q14.4
         self.assertEqual(r['result'], 'FAIL')
 
 
+D2, D3 = 31 * 1440, 32 * 1440                    # 1863-07-02 and 1863-07-03 as minutes since 1863-06-01
+
+
 class Counts(unittest.TestCase):                       # Q14.5
     def test_no_verified_battery_table_blocks_the_count_but_keeps_layer_only_failures(self):
         out = run()
@@ -318,6 +321,52 @@ class Counts(unittest.TestCase):                       # Q14.5
         self.assertEqual(one(run(D=D, vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
         D['batteries'][0]['guns']['types'][0]['type_id'] = '3inch_ordnance_rifle'
         self.assertEqual(one(run(D=D, vb=vb), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
+    # ---- guns by date (DEC-DELEG-K K7): a battery with a dated schedule is compared on each table date with the count of THAT date
+    def _two_dates(self, c2=6, c3=4):
+        vb = F.q14_vb(count=c2, date='1863-07-02')
+        row = vb['batteries']['us-b1']
+        row['range_by_date']['1863-07-03'] = {'present': {'low': c3, 'high': c3, 'lines': 1}}
+        row['guns'].append({'as_of': '1863-07-03', 'state': 'present', 'pieces': row['guns'][0]['pieces'], 'total': c3, 'tier': 'documented'})
+        return vb
+
+    def _scheduled(self, steps, count=6):
+        D = F.q14_dump()
+        D['batteries'][0]['guns']['count'] = count
+        D['batteries'][0]['world']['guns'] = count
+        D['plans']['default'][0]['n'] = count
+        D['batteries'][0]['guns']['schedule'] = {'steps': [{'from_min': m, 'count': c} for m, c in steps], 'transitions': [], 'tier': 'inferred'}
+        return D
+
+    def test_a_scheduled_battery_whose_count_on_each_date_equals_that_dates_figure_passes(self):
+        D = self._scheduled([(D2, 6), (D3, 4)])
+        self.assertEqual(one(run(D=D, vb=self._two_dates()), 'Q14.5', '/us-b1/')['result'], 'PASS')
+
+    def test_a_scheduled_count_outside_the_range_of_one_date_fails(self):
+        D = self._scheduled([(D2, 6), (D3, 5)])         # 5 on 3 July, the table says 4
+        r = one(run(D=D, vb=self._two_dates()), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('count equals a verified total', r['reason'])
+
+    def test_a_count_correct_on_one_date_used_on_another_fails(self):
+        D = self._scheduled([(D2, 4), (D3, 6)])         # the figures of the two dates swapped
+        self.assertEqual(one(run(D=D, vb=self._two_dates()), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+        D = self._scheduled([(D2, 6)])                  # 6 held on 3 July too
+        self.assertEqual(one(run(D=D, vb=self._two_dates()), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
+    def test_a_battery_without_a_schedule_keeps_one_count_for_every_date(self):
+        r = one(run(vb=self._two_dates()), 'Q14.5', '/us-b1/')   # one count of 6 against 6 and 4
+        self.assertEqual(r['result'], 'FAIL')
+
+    def test_every_day_of_a_multi_day_key_is_checked(self):
+        vb = F.q14_vb(count=6, date='1863-07-02/1863-07-03')
+        vb['batteries']['us-b1']['range_by_date']['1863-07-02/1863-07-03'] = {'present': {'low': 4, 'high': 6, 'lines': 1}}
+        self.assertEqual(one(run(D=self._scheduled([(D2, 6), (D3, 4)]), vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        self.assertEqual(one(run(D=self._scheduled([(D2, 6), (D3, 3)]), vb=vb), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
+    def test_a_step_that_begins_inside_a_table_day_is_checked_on_that_day(self):
+        D = self._scheduled([(D2, 4), (D3 + 600, 6)], count=6)   # 4, then 6 from 10:00 on 3 July: the 6 is on the field on a day whose figure is 4
+        self.assertEqual(one(run(D=D, vb=self._two_dates(c2=4, c3=4)), 'Q14.5', '/us-b1/')['result'], 'FAIL')
 
     def test_an_unverified_row_is_blocked_not_failed(self):
         vb = F.q14_vb()

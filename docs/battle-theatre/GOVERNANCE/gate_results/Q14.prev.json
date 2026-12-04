@@ -3,12 +3,12 @@
  "counts": {
   "BLOCKED-INPUT": 40,
   "COVERED": 5,
-  "FAIL": 57,
+  "FAIL": 55,
   "N/A": 0,
   "NOT-RUN": 1,
-  "PASS": 116
+  "PASS": 118
  },
- "finished_utc": "2026-12-04T16:08:45Z",
+ "finished_utc": "2026-12-04T16:51:37Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "41 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -19,22 +19,22 @@
   "docs/battle-theatre/BIBLE/plan-clean.txt": "5515b8ce322c142bdadcfd1a97c2a68c066e27c971b226ef852aa54a2f9210e7",
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
-  "docs/battle-theatre/app/data/battery-guns.json": "858a2606ad4dd641397e0bbd2e52844ebe32578a57c3310384c236e784b18f13",
+  "docs/battle-theatre/app/data/battery-guns.json": "302c9cb3f43bf99e946da68c8c026736712f81194c572d9ae47a8002750f5841",
   "docs/battle-theatre/app/data/fx3d/weapons.json": "eeb839f2d8b41e502df4ddd41b67be9121b64eb2c69681a996be79455125caa7",
   "docs/battle-theatre/app/src/anim3d/ballistics.mjs": "084de8e183873d5777db3d69220710b995ec7bea18a7e581732a565ff507fb75",
   "docs/battle-theatre/app/src/anim3d/fire-plan.mjs": "1d377820e937b0aaa06f797436df5d237d67e901170f48761ff95d7e64adc7b7",
-  "docs/battle-theatre/app/src/crowd/anim.mjs": "8d930a3266b9a6476895c8c783c26c656831917e8db9684277545789e6c2d264",
-  "docs/battle-theatre/app/src/history/real.mjs": "c45fdf0d71211a2b835b49b7adb3ea3bcfe257583c172299726afb503c546e5d",
-  "docs/battle-theatre/app/src/world-from-units.mjs": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893",
+  "docs/battle-theatre/app/src/crowd/anim.mjs": "c092230f205e4c41e1bddf8734b9941d0297731dc66041f166c32bc92e6b7d02",
+  "docs/battle-theatre/app/src/history/real.mjs": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653",
+  "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/drill/drill_artillery.json": "b0f017b003b187db60935ff9857fbf0b132439e3eed0844fa08161903cc93cfa",
   "docs/battle-theatre/drill/drill_infantry.json": "c5b5d5e689afbddd1ba1dca26836a06ca267f5d4bec51507edf8cb6975820f7b",
   "docs/battle-theatre/drill/ordnance_tables.json": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d",
   "docs/battle-theatre/kit/verified_batteries.json": "6cd54517b51a310c90428361201bd3cb3e11fa46f573e98ef5c4a9223ae631a0",
-  "docs/battle-theatre/kit/weapons.json": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02",
+  "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "docs/battle-theatre/structures/structures.json": "b223dacf386d9983167d24561dc05a8466248096a7715a23dd25fa5bd2b1ad53",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
-  "tools/bt/gates/q14_layer.mjs": "0e5b07bb22035b5eb416d8d1b4aa8dc370fc8f9e16f8e6a6e0f9c77a37988b05",
+  "tools/bt/gates/q14_layer.mjs": "ee0f10d7241ecd441b846d1caf8779df9d3e4a72be90455400d63f9fea76a27a",
   "tools/bt/gates/q14_ordnance.py": "22d66d33f571cc72b59bcf92885da6e1f253b39201aa467751f3142a1819df60"
  },
  "inputs": [
@@ -57,10 +57,10 @@
    "sha256": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf"
   },
   {
-   "bytes": 55422,
+   "bytes": 86291,
    "path": "docs/battle-theatre/app/data/battery-guns.json",
    "role": "data",
-   "sha256": "858a2606ad4dd641397e0bbd2e52844ebe32578a57c3310384c236e784b18f13"
+   "sha256": "302c9cb3f43bf99e946da68c8c026736712f81194c572d9ae47a8002750f5841"
   },
   {
    "bytes": 29647,
@@ -81,22 +81,22 @@
    "sha256": "1d377820e937b0aaa06f797436df5d237d67e901170f48761ff95d7e64adc7b7"
   },
   {
-   "bytes": 9301,
+   "bytes": 10724,
    "path": "docs/battle-theatre/app/src/crowd/anim.mjs",
    "role": "code",
-   "sha256": "8d930a3266b9a6476895c8c783c26c656831917e8db9684277545789e6c2d264"
+   "sha256": "c092230f205e4c41e1bddf8734b9941d0297731dc66041f166c32bc92e6b7d02"
   },
   {
-   "bytes": 84935,
+   "bytes": 87642,
    "path": "docs/battle-theatre/app/src/history/real.mjs",
    "role": "code",
-   "sha256": "c45fdf0d71211a2b835b49b7adb3ea3bcfe257583c172299726afb503c546e5d"
+   "sha256": "7ed7e3d0b9019f6ae531a0aeb83cb8ee385763000f050b5c974b64324ea42653"
   },
   {
-   "bytes": 7672,
+   "bytes": 8672,
    "path": "docs/battle-theatre/app/src/world-from-units.mjs",
    "role": "code",
-   "sha256": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893"
+   "sha256": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233"
   },
   {
    "bytes": 68773,
@@ -123,10 +123,10 @@
    "sha256": "6cd54517b51a310c90428361201bd3cb3e11fa46f573e98ef5c4a9223ae631a0"
   },
   {
-   "bytes": 171362,
+   "bytes": 172345,
    "path": "docs/battle-theatre/kit/weapons.json",
    "role": "data",
-   "sha256": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02"
+   "sha256": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884"
   },
   {
    "bytes": 137639,
@@ -147,10 +147,10 @@
    "sha256": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730"
   },
   {
-   "bytes": 7817,
+   "bytes": 9249,
    "path": "tools/bt/gates/q14_layer.mjs",
    "role": "runner",
-   "sha256": "0e5b07bb22035b5eb416d8d1b4aa8dc370fc8f9e16f8e6a6e0f9c77a37988b05"
+   "sha256": "ee0f10d7241ecd441b846d1caf8779df9d3e4a72be90455400d63f9fea76a27a"
   },
   {
    "bytes": 51698,
@@ -5671,7 +5671,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781008.860232
+     "t_s": 2781032.960884
     },
     "plan": {
      "activity": "serve_guns",
@@ -5688,7 +5688,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-1nym#gun94:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-1nym#gun116:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -5755,7 +5755,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781011.902476
+     "t_s": 2781017.523001
     },
     "plan": {
      "activity": "serve_guns",
@@ -5772,7 +5772,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-1nym#gun95:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-1nym#gun117:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -5839,7 +5839,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781011.684366
+     "t_s": 2781028.017447
     },
     "plan": {
      "activity": "serve_guns",
@@ -5856,7 +5856,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-1nym#gun96:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-1nym#gun118:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -5923,7 +5923,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781078.930359
+     "t_s": 2781034.766207
     },
     "plan": {
      "activity": "serve_guns",
@@ -5940,7 +5940,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-1nym#gun97:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-1nym#gun119:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6007,7 +6007,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781017.383212
+     "t_s": 2781025.140302
     },
     "plan": {
      "activity": "serve_guns",
@@ -6024,7 +6024,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-4usf#gun100:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-4usf#gun120:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6091,7 +6091,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781049.262568
+     "t_s": 2781056.217714
     },
     "plan": {
      "activity": "serve_guns",
@@ -6108,91 +6108,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-4usf#gun101:serve_guns/default",
-   "pass": true,
-   "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
-   "renderer_class": "mixed",
-   "result": "PASS",
-   "scenario": "default",
-   "sub_requirements": [
-    "R03.0000",
-    "R04.0000",
-    "R13.G-01",
-    "R13.G-02",
-    "R13.G-03",
-    "R13.G-04",
-    "R13.G-05",
-    "R13.G-06",
-    "R13.G-07",
-    "R13.G-08",
-    "R13.G-09",
-    "R13.G-10",
-    "R13.G-11",
-    "R13.G-12",
-    "R13.G-13",
-    "R13.G-14",
-    "R13.G-15",
-    "R13.G-16",
-    "R13.G-17",
-    "R13.G-18"
-   ],
-   "subjects": [
-    "us-12c-art-4usf"
-   ]
-  },
-  {
-   "check": "Q14.4",
-   "evidence": {
-    "ceiling_evidence": {
-     "figures": [
-      1,
-      2,
-      3
-     ],
-     "items": [
-      {
-       "item": "ART-FA-100",
-       "manual": "FIELDART-1863",
-       "phrases": [
-        "found"
-       ],
-       "text": "with sufficient deliberation for pointing, two solid shot or three canisters per minute"
-      },
-      {
-       "item": "ART-GB-21",
-       "manual": "GIBBON-1860",
-       "phrases": [
-        "found",
-        "found"
-       ],
-       "text": "The mean rate is about one shot per minute, but when close pressed, | two or three shots per minute can be fired."
-      }
-     ],
-     "reading": "documented maximum: the highest rate a manual prints (Gibbon: two or three shots a minute when pressed; the Instruction: two solid shot or three canisters a minute)"
-    },
-    "ceiling_per_60s": 3,
-    "documented_maximum": true,
-    "max_in_60s": {
-     "count": 2,
-     "figure": 0,
-     "t_s": 2781027.633124
-    },
-    "plan": {
-     "activity": "serve_guns",
-     "cycle_max": 60,
-     "cycle_min": 30,
-     "end_s": null,
-     "floor_s": 18,
-     "mode": "by_piece",
-     "n": 1,
-     "shots": 448,
-     "start_s": 2781000,
-     "unit": "us-12c-art-4usf",
-     "weapon": "cannon",
-     "window_s": 1020600
-    }
-   },
-   "id": "Q14/Q14.4/us-12c-art-4usf#gun102:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-4usf#gun121:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6259,7 +6175,7 @@
     "max_in_60s": {
      "count": 3,
      "figure": 0,
-     "t_s": 2781604.221689
+     "t_s": 2784878.438301
     },
     "plan": {
      "activity": "serve_guns",
@@ -6276,7 +6192,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-4usf#gun103:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-4usf#gun122:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 3, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6343,7 +6259,7 @@
     "max_in_60s": {
      "count": 3,
      "figure": 0,
-     "t_s": 2782348.438052
+     "t_s": 2781252.049985
     },
     "plan": {
      "activity": "serve_guns",
@@ -6360,91 +6276,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-4usf#gun98:serve_guns/default",
-   "pass": true,
-   "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 3, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
-   "renderer_class": "mixed",
-   "result": "PASS",
-   "scenario": "default",
-   "sub_requirements": [
-    "R03.0000",
-    "R04.0000",
-    "R13.G-01",
-    "R13.G-02",
-    "R13.G-03",
-    "R13.G-04",
-    "R13.G-05",
-    "R13.G-06",
-    "R13.G-07",
-    "R13.G-08",
-    "R13.G-09",
-    "R13.G-10",
-    "R13.G-11",
-    "R13.G-12",
-    "R13.G-13",
-    "R13.G-14",
-    "R13.G-15",
-    "R13.G-16",
-    "R13.G-17",
-    "R13.G-18"
-   ],
-   "subjects": [
-    "us-12c-art-4usf"
-   ]
-  },
-  {
-   "check": "Q14.4",
-   "evidence": {
-    "ceiling_evidence": {
-     "figures": [
-      1,
-      2,
-      3
-     ],
-     "items": [
-      {
-       "item": "ART-FA-100",
-       "manual": "FIELDART-1863",
-       "phrases": [
-        "found"
-       ],
-       "text": "with sufficient deliberation for pointing, two solid shot or three canisters per minute"
-      },
-      {
-       "item": "ART-GB-21",
-       "manual": "GIBBON-1860",
-       "phrases": [
-        "found",
-        "found"
-       ],
-       "text": "The mean rate is about one shot per minute, but when close pressed, | two or three shots per minute can be fired."
-      }
-     ],
-     "reading": "documented maximum: the highest rate a manual prints (Gibbon: two or three shots a minute when pressed; the Instruction: two solid shot or three canisters a minute)"
-    },
-    "ceiling_per_60s": 3,
-    "documented_maximum": true,
-    "max_in_60s": {
-     "count": 3,
-     "figure": 0,
-     "t_s": 2783914.218845
-    },
-    "plan": {
-     "activity": "serve_guns",
-     "cycle_max": 60,
-     "cycle_min": 30,
-     "end_s": null,
-     "floor_s": 18,
-     "mode": "by_piece",
-     "n": 1,
-     "shots": 448,
-     "start_s": 2781000,
-     "unit": "us-12c-art-4usf",
-     "weapon": "cannon",
-     "window_s": 1020600
-    }
-   },
-   "id": "Q14/Q14.4/us-12c-art-4usf#gun99:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-4usf#gun123:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 3, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6511,7 +6343,175 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781038.785954
+     "t_s": 2781011.319611
+    },
+    "plan": {
+     "activity": "serve_guns",
+     "cycle_max": 60,
+     "cycle_min": 30,
+     "end_s": null,
+     "floor_s": 18,
+     "mode": "by_piece",
+     "n": 1,
+     "shots": 448,
+     "start_s": 2781000,
+     "unit": "us-12c-art-4usf",
+     "weapon": "cannon",
+     "window_s": 1020600
+    }
+   },
+   "id": "Q14/Q14.4/us-12c-art-4usf#gun124:serve_guns/default",
+   "pass": true,
+   "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "us-12c-art-4usf"
+   ]
+  },
+  {
+   "check": "Q14.4",
+   "evidence": {
+    "ceiling_evidence": {
+     "figures": [
+      1,
+      2,
+      3
+     ],
+     "items": [
+      {
+       "item": "ART-FA-100",
+       "manual": "FIELDART-1863",
+       "phrases": [
+        "found"
+       ],
+       "text": "with sufficient deliberation for pointing, two solid shot or three canisters per minute"
+      },
+      {
+       "item": "ART-GB-21",
+       "manual": "GIBBON-1860",
+       "phrases": [
+        "found",
+        "found"
+       ],
+       "text": "The mean rate is about one shot per minute, but when close pressed, | two or three shots per minute can be fired."
+      }
+     ],
+     "reading": "documented maximum: the highest rate a manual prints (Gibbon: two or three shots a minute when pressed; the Instruction: two solid shot or three canisters a minute)"
+    },
+    "ceiling_per_60s": 3,
+    "documented_maximum": true,
+    "max_in_60s": {
+     "count": 2,
+     "figure": 0,
+     "t_s": 2781064.428689
+    },
+    "plan": {
+     "activity": "serve_guns",
+     "cycle_max": 60,
+     "cycle_min": 30,
+     "end_s": null,
+     "floor_s": 18,
+     "mode": "by_piece",
+     "n": 1,
+     "shots": 448,
+     "start_s": 2781000,
+     "unit": "us-12c-art-4usf",
+     "weapon": "cannon",
+     "window_s": 1020600
+    }
+   },
+   "id": "Q14/Q14.4/us-12c-art-4usf#gun125:serve_guns/default",
+   "pass": true,
+   "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "us-12c-art-4usf"
+   ]
+  },
+  {
+   "check": "Q14.4",
+   "evidence": {
+    "ceiling_evidence": {
+     "figures": [
+      1,
+      2,
+      3
+     ],
+     "items": [
+      {
+       "item": "ART-FA-100",
+       "manual": "FIELDART-1863",
+       "phrases": [
+        "found"
+       ],
+       "text": "with sufficient deliberation for pointing, two solid shot or three canisters per minute"
+      },
+      {
+       "item": "ART-GB-21",
+       "manual": "GIBBON-1860",
+       "phrases": [
+        "found",
+        "found"
+       ],
+       "text": "The mean rate is about one shot per minute, but when close pressed, | two or three shots per minute can be fired."
+      }
+     ],
+     "reading": "documented maximum: the highest rate a manual prints (Gibbon: two or three shots a minute when pressed; the Instruction: two solid shot or three canisters a minute)"
+    },
+    "ceiling_per_60s": 3,
+    "documented_maximum": true,
+    "max_in_60s": {
+     "count": 2,
+     "figure": 0,
+     "t_s": 2781024.491393
     },
     "plan": {
      "activity": "serve_guns",
@@ -6528,7 +6528,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-5usk#gun104:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-5usk#gun126:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6595,7 +6595,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781004.394102
+     "t_s": 2781033.67562
     },
     "plan": {
      "activity": "serve_guns",
@@ -6612,7 +6612,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-5usk#gun105:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-5usk#gun127:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6679,7 +6679,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781013.537495
+     "t_s": 2781017.54815
     },
     "plan": {
      "activity": "serve_guns",
@@ -6696,7 +6696,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-5usk#gun106:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-5usk#gun128:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -6763,7 +6763,7 @@
     "max_in_60s": {
      "count": 2,
      "figure": 0,
-     "t_s": 2781019.815139
+     "t_s": 2781023.375975
     },
     "plan": {
      "activity": "serve_guns",
@@ -6780,7 +6780,7 @@
      "window_s": 1020600
     }
    },
-   "id": "Q14/Q14.4/us-12c-art-5usk#gun107:serve_guns/default",
+   "id": "Q14/Q14.4/us-12c-art-5usk#gun129:serve_guns/default",
    "pass": true,
    "reason": "no piece fires more than 3 shots in any 60-second window of this plan (largest 2, 448 shots over 1020600 s); the documented maximum was found again in the manuals' OCR text",
    "renderer_class": "mixed",
@@ -7596,7 +7596,7 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "layer_guns_drawn": 133,
+    "layer_guns_drawn": 97,
     "plan_line": 19308,
     "plan_range": [
      281,
@@ -7606,7 +7606,7 @@
    },
    "id": "Q14/Q14.5/army-total/CS",
    "pass": false,
-   "reason": "the layer draws 133 confederate guns; the plan prints 281 to 282 on the field (p. 79, line 19308 of the plan text)",
+   "reason": "the layer draws 97 confederate guns; the plan prints 281 to 282 on the field (p. 79, line 19308 of the plan text)",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -7639,7 +7639,7 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "layer_guns_drawn": 222,
+    "layer_guns_drawn": 256,
     "plan_line": 19308,
     "plan_range": [
      366,
@@ -7649,7 +7649,7 @@
    },
    "id": "Q14/Q14.5/army-total/US",
    "pass": false,
-   "reason": "the layer draws 222 union guns; the plan prints 366 to 372 on the field (p. 79, line 19308 of the plan text)",
+   "reason": "the layer draws 256 union guns; the plan prints 366 to 372 on the field (p. 79, line 19308 of the plan text)",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -7701,10 +7701,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -7771,14 +7773,14 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer 18, world 18",
+      "detail": "layer None, world 0",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[]",
+      "detail": "[{\"date\": \"undated\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [18, 18]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": true
+      "ok": false
      },
      {
       "detail": "layer [], table ['10pdr_parrott', '3inch_navy_rifle', '3inch_ordnance_rifle', 'napoleon_12pdr_m1857']",
@@ -7788,25 +7790,26 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": 18,
+     "alternatives": null,
+     "count": null,
      "kit_battery": null,
-     "printed": "10-pounder Parrotts + 3-inch rifle + Napoleons",
-     "reason": null,
+     "printed": null,
+     "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
-      "KIT-VERIFIED-GUNS",
-      "OR27-2"
+      "KIT-GUNS"
      ],
-     "status": "drawn",
-     "tier": "documented",
+     "status": "not_drawn",
+     "tier": "open gap",
      "types": [],
-     "weak_source": false
+     "weak_source": null
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "undated",
-      "layer_guns": 18,
-      "ok": true,
+      "layer_guns": 0,
+      "ok": false,
       "present": true,
       "table": {
        "present": [
@@ -7817,16 +7820,16 @@
      }
     ],
     "world": {
-     "crew_groups": 18,
-     "crew_total": 162,
-     "guns": 18
+     "crew_groups": 0,
+     "crew_total": 0,
+     "guns": 0
     }
    },
    "id": "Q14/Q14.5/cs-1c-hood-henry/default",
-   "pass": true,
-   "reason": "guns by type and number equal the verified battery table on every date it has",
+   "pass": false,
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"undated\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [18, 18]}, \"ok\": false}]",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7876,10 +7879,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 15,
      "kit_battery": null,
      "printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 24-pounder howitzer + 12-pounder howitzers",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -7947,14 +7952,14 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer 18, world 18",
+      "detail": "layer None, world 0",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[]",
+      "detail": "[{\"date\": \"undated\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [18, 18]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": true
+      "ok": false
      },
      {
       "detail": "layer [], table ['10pdr_parrott', '20pdr_parrott', '3inch_navy_rifle', '3inch_ordnance_rifle', 'napoleon_12pdr_m1857']",
@@ -7964,25 +7969,26 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": 18,
+     "alternatives": null,
+     "count": null,
      "kit_battery": null,
-     "printed": "20-pounder Parrotts + 10-pounder Parrotts + 3-inch rifle + Napoleons",
-     "reason": null,
+     "printed": null,
+     "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
-      "KIT-VERIFIED-GUNS",
-      "OR27-2"
+      "KIT-GUNS"
      ],
-     "status": "drawn",
-     "tier": "documented",
+     "status": "not_drawn",
+     "tier": "open gap",
      "types": [],
-     "weak_source": false
+     "weak_source": null
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "undated",
-      "layer_guns": 18,
-      "ok": true,
+      "layer_guns": 0,
+      "ok": false,
       "present": true,
       "table": {
        "present": [
@@ -7993,16 +7999,16 @@
      }
     ],
     "world": {
-     "crew_groups": 18,
-     "crew_total": 162,
-     "guns": 18
+     "crew_groups": 0,
+     "crew_total": 0,
+     "guns": 0
     }
    },
    "id": "Q14/Q14.5/cs-1c-pickett-dearing/default",
-   "pass": true,
-   "reason": "guns by type and number equal the verified battery table on every date it has",
+   "pass": false,
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"undated\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [18, 18]}, \"ok\": false}]",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -8042,10 +8048,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -8115,10 +8123,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four Napoleons",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -8199,10 +8209,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -8262,10 +8274,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -8335,10 +8349,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 24-pounder howitzers",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -8419,10 +8435,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -8492,10 +8510,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 10,
      "kit_battery": null,
      "printed": "eight Napoleon guns + two 12-pounder howitzers",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -8603,10 +8623,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -8714,10 +8736,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 16,
      "kit_battery": null,
      "printed": "fourteen guns + two 20-pounder Parrotts",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -8826,10 +8850,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -8925,10 +8951,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -9036,10 +9064,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -9147,10 +9177,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 17,
      "kit_battery": null,
      "printed": "20-pounder Parrotts + 10-pounder Parrotts + 3-inch rifles (navy Parrotts, the remarks say) + Napoleons + 12-pounder howitzers",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -9247,10 +9279,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -9358,10 +9392,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 16,
      "kit_battery": null,
      "printed": "ten guns in position + six howitzers",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -9458,10 +9494,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 15,
      "kit_battery": null,
      "printed": "3-inch rifles + Whitworths + Napoleons",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -9546,10 +9584,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -9645,10 +9685,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six pieces of artillery",
      "reason": "a gun count is stated (six pieces of artillery) but this battery is not drawn: no place",
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-2"
@@ -9716,7 +9758,7 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 4, world 0",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
@@ -9726,31 +9768,47 @@
       "ok": false
      },
      {
-      "detail": "layer ['3inch_ordnance_rifle'], table ['3inch_navy_rifle', '3inch_ordnance_rifle']",
+      "detail": "layer [], table ['3inch_navy_rifle', '3inch_ordnance_rifle']",
       "name": "the type is one the verified figures allow",
       "ok": true
      }
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
-     "kit_battery": "US.ART.13th_NY",
-     "printed": "3-inch (count not stated)",
-     "reason": "the gun type is stated (3-inch (count not stated)) but no count: not drawn",
+     "alternatives": null,
+     "count": 4,
+     "kit_battery": null,
+     "printed": "four 3-inch guns",
+     "reason": "a gun count is stated (four 3-inch guns) but this battery is not drawn: no place",
+     "schedule": {
+      "steps": [
+       {
+        "count": 4,
+        "evidence_ids": [
+         "us-art-corps:0156"
+        ],
+        "from_min": 43200,
+        "tier": "documented"
+       },
+       {
+        "count": 3,
+        "evidence_ids": [
+         "us-art-corps:0157"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": []
+     },
      "sources": [
-      "KIT-GUNS",
-      "Wiki-OOB-Union",
-      "13NYBty-Wheeler"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
      "status": "not_drawn",
      "tier": "documented",
-     "types": [
-      {
-       "count": null,
-       "printed_type": "3-inch (count not stated)",
-       "type_id": "3inch_ordnance_rifle"
-      }
-     ],
+     "types": [],
      "weak_source": false
     },
     "render": "not_drawn",
@@ -9823,14 +9881,14 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 6, world 6",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 6]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer [], table ['3inch_navy_rifle', '3inch_ordnance_rifle']",
@@ -9840,24 +9898,41 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
+     "alternatives": null,
+     "count": 6,
      "kit_battery": null,
-     "printed": null,
-     "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "printed": "six 3-inch",
+     "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-corps:0154",
+         "us-art-corps:0155"
+        ],
+        "from_min": 43200,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": []
+     },
      "sources": [
-      "KIT-GUNS"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
-     "status": "not_drawn",
-     "tier": "open gap",
+     "status": "drawn",
+     "tier": "documented",
      "types": [],
-     "weak_source": null
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "1863-07-01",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 6,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -9868,16 +9943,16 @@
      }
     ],
     "world": {
-     "crew_groups": 0,
-     "crew_total": 0,
-     "guns": 0
+     "crew_groups": 6,
+     "crew_total": 54,
+     "guns": 6
     }
    },
    "id": "Q14/Q14.5/us-11c-art-1nyi/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 6]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -9927,10 +10002,35 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": {
+      "agree_on_count": true,
+      "default": null,
+      "ids": [
+       "A",
+       "B"
+      ],
+      "selectable": true,
+      "total_by_id": {
+       "A": 6,
+       "B": 6
+      }
+     },
      "count": 6,
      "kit_battery": null,
-     "printed": "six light 12-pounders",
-     "reason": "a gun count is stated (six light 12-pounders) but this battery is not drawn: no place",
+     "printed": "six 12-pounders",
+     "reason": "a gun count is stated (six 12-pounders) but this battery is not drawn: no place",
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [],
+        "from_min": 43200,
+        "tier": "inferred"
+       }
+      ],
+      "tier": "inferred",
+      "transitions": []
+     },
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -10015,10 +10115,26 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": {
+      "agree_on_count": false,
+      "default": null,
+      "ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "selectable": true,
+      "total_by_id": {
+       "A": 1,
+       "B": 1,
+       "C": 2
+      }
+     },
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -10118,10 +10234,24 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": {
+      "agree_on_count": false,
+      "default": null,
+      "ids": [
+       "A",
+       "B"
+      ],
+      "selectable": true,
+      "total_by_id": {
+       "A": 6,
+       "B": 4
+      }
+     },
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -10222,10 +10352,12 @@
     ],
     "fired_pieces": 4,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 10-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -10321,10 +10453,12 @@
     ],
     "fired_pieces": 6,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -10414,10 +10548,12 @@
     ],
     "fired_pieces": 4,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -10502,10 +10638,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -10591,10 +10729,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -10647,12 +10787,12 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 6, world 6",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1], \"present\": [5, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -10664,24 +10804,59 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
+     "alternatives": null,
+     "count": 6,
      "kit_battery": null,
-     "printed": null,
-     "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "printed": "six 3-inch",
+     "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-corps:0113",
+         "us-art-corps:0114"
+        ],
+        "from_min": 43200,
+        "tier": "documented"
+       },
+       {
+        "count": 4,
+        "evidence_ids": [
+         "us-art-corps:0116"
+        ],
+        "from_min": 46080,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-01",
+        "evidence_ids": [
+         "us-art-corps:0115"
+        ],
+        "guns": 1,
+        "state": "lost",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
-      "KIT-GUNS"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
-     "status": "not_drawn",
-     "tier": "open gap",
+     "status": "drawn",
+     "tier": "documented",
      "types": [],
-     "weak_source": null
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "1863-07-01",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 6,
+      "ok": true,
       "present": true,
       "table": {
        "lost": [
@@ -10696,7 +10871,7 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 0,
+      "layer_guns": 6,
       "ok": false,
       "present": true,
       "table": {
@@ -10708,14 +10883,14 @@
      }
     ],
     "world": {
-     "crew_groups": 0,
-     "crew_total": 0,
-     "guns": 0
+     "crew_groups": 6,
+     "crew_total": 54,
+     "guns": 6
     }
    },
    "id": "Q14/Q14.5/us-1c-art-1nyl/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1], \"present\": [5, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10767,10 +10942,36 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 3-inch",
      "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 4,
+        "evidence_ids": [
+         "us-art-corps:0117",
+         "us-art-corps:0118"
+        ],
+        "from_min": 43200,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-01",
+        "evidence_ids": [
+         "us-art-corps:0119"
+        ],
+        "guns": 1,
+        "state": "disabled",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -10871,10 +11072,24 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": {
+      "agree_on_count": false,
+      "default": null,
+      "ids": [
+       "A",
+       "B"
+      ],
+      "selectable": true,
+      "total_by_id": {
+       "A": 3,
+       "B": 4
+      }
+     },
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -10965,14 +11180,14 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 4, world 4",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"disabled\": [2, 2], \"present\": [4, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer [], table ['12pdr_howitzer', 'napoleon_12pdr_m1857']",
@@ -10982,24 +11197,59 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
+     "alternatives": null,
+     "count": 4,
      "kit_battery": null,
-     "printed": null,
-     "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "printed": "four 12-pounders",
+     "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-corps:0120",
+         "us-art-corps:0122"
+        ],
+        "from_min": 43200,
+        "tier": "documented"
+       },
+       {
+        "count": 4,
+        "evidence_ids": [
+         "us-art-corps:0123"
+        ],
+        "from_min": 46080,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-01",
+        "evidence_ids": [
+         "us-art-corps:0121"
+        ],
+        "guns": 2,
+        "state": "disabled",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
-      "KIT-GUNS"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
-     "status": "not_drawn",
-     "tier": "open gap",
+     "status": "drawn",
+     "tier": "documented",
      "types": [],
-     "weak_source": null
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "1863-07-01",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 4,
+      "ok": true,
       "present": true,
       "table": {
        "disabled": [
@@ -11014,8 +11264,8 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 4,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -11026,16 +11276,16 @@
      }
     ],
     "world": {
-     "crew_groups": 0,
-     "crew_total": 0,
-     "guns": 0
+     "crew_groups": 4,
+     "crew_total": 36,
+     "guns": 4
     }
    },
    "id": "Q14/Q14.5/us-1c-art-4usb/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"disabled\": [2, 2], \"present\": [4, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -11085,10 +11335,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "ME-GB-1898",
@@ -11186,10 +11438,26 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": {
+      "agree_on_count": false,
+      "default": null,
+      "ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "selectable": true,
+      "total_by_id": {
+       "A": 4,
+       "B": 4,
+       "C": 6
+      }
+     },
      "count": 4,
      "kit_battery": "US.ART.1st_NY_B",
      "printed": "four 10-pdr Parrotts",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-GUNS",
       "Wiki-OOB-Union",
@@ -11293,10 +11561,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -11399,17 +11669,49 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
-     "kit_battery": "US.ART.1st_RI_B",
-     "printed": "six light 12-pdrs",
+     "kit_battery": null,
+     "printed": "six 12-pounders",
      "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-corps:0128"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       },
+       {
+        "count": 4,
+        "evidence_ids": [
+         "us-art-corps:0130"
+        ],
+        "from_min": 46080,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-02",
+        "evidence_ids": [
+         "us-art-corps:0129"
+        ],
+        "guns": 2,
+        "state": "detached",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
-      "KIT-GUNS",
-      "Wiki-OOB-Union",
-      "IronBrigader-Hazard"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
      "status": "drawn",
-     "tier": "inferred",
+     "tier": "documented",
      "types": [
       {
        "count": 6,
@@ -11417,7 +11719,7 @@
        "type_id": "napoleon_12pdr_m1857"
       }
      ],
-     "weak_source": true
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
@@ -11510,10 +11812,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -11604,10 +11908,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -11698,10 +12004,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 10-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -11792,10 +12100,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -11880,10 +12190,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -11968,10 +12280,35 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 10-pounders",
      "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-corps:0133"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-02",
+        "evidence_ids": [
+         "us-art-corps:0134"
+        ],
+        "guns": 3,
+        "state": "captured",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12049,14 +12386,14 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 6, world 6",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 6]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer [], table ['12pdr_howitzer', 'napoleon_12pdr_m1857']",
@@ -12066,24 +12403,41 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
+     "alternatives": null,
+     "count": 6,
      "kit_battery": null,
-     "printed": null,
-     "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "printed": "six 12-pounders",
+     "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-corps:0138",
+         "us-art-corps:0139"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": []
+     },
      "sources": [
-      "KIT-GUNS"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
-     "status": "not_drawn",
-     "tier": "open gap",
+     "status": "drawn",
+     "tier": "documented",
      "types": [],
-     "weak_source": null
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "1863-07-02",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 6,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -12094,16 +12448,16 @@
      }
     ],
     "world": {
-     "crew_groups": 0,
-     "crew_total": 0,
-     "guns": 0
+     "crew_groups": 6,
+     "crew_total": 54,
+     "guns": 6
     }
    },
    "id": "Q14/Q14.5/us-3c-art-4usk/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 6]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -12153,10 +12507,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12241,10 +12597,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12329,10 +12687,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12417,10 +12777,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 10-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12511,10 +12873,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12589,10 +12953,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -12662,10 +13028,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -12740,10 +13108,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -12803,10 +13173,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -12866,10 +13238,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -12929,10 +13303,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -12992,10 +13368,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -13055,10 +13433,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -13128,10 +13508,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 10-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13222,10 +13604,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13328,10 +13712,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13416,10 +13802,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "ME-GB-1898",
@@ -13523,10 +13911,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13617,10 +14007,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13711,10 +14103,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13805,10 +14199,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -13905,10 +14301,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14005,10 +14403,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 10-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14111,10 +14511,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 4,
      "kit_battery": null,
      "printed": "four 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14217,10 +14619,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 3-inch",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14323,10 +14727,24 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": {
+      "agree_on_count": false,
+      "default": null,
+      "ids": [
+       "A",
+       "B"
+      ],
+      "selectable": true,
+      "total_by_id": {
+       "A": 4,
+       "B": 6
+      }
+     },
      "count": 6,
      "kit_battery": "US.ART.9th_Massachusetts",
      "printed": "6 Napoleons",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-GUNS",
       "SS-ArtReserve"
@@ -14404,12 +14822,12 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 6, world 6",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -14421,24 +14839,48 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
-     "kit_battery": "US.ART.Pa_Independent_C_F",
-     "printed": "6 3-inch rifles",
-     "reason": "the kit entry “Pa. Independent C & F” joins or attaches more than one battery; the printed count belongs to the entry and is not split between batteries",
+     "alternatives": null,
+     "count": 6,
+     "kit_battery": null,
+     "printed": "six 3-inch",
+     "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-reserve-horse:0159"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       },
+       {
+        "count": 5,
+        "evidence_ids": [
+         "us-art-reserve-horse:0161"
+        ],
+        "from_min": 46080,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": []
+     },
      "sources": [
-      "KIT-GUNS"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
-     "status": "not_drawn",
-     "tier": "open gap",
+     "status": "drawn",
+     "tier": "documented",
      "types": [],
-     "weak_source": null
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "1863-07-02",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 6,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -14449,7 +14891,7 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 0,
+      "layer_guns": 6,
       "ok": false,
       "present": true,
       "table": {
@@ -14461,14 +14903,14 @@
      }
     ],
     "world": {
-     "crew_groups": 0,
-     "crew_total": 0,
-     "guns": 0
+     "crew_groups": 6,
+     "crew_total": 54,
+     "guns": 6
     }
    },
    "id": "Q14/Q14.5/us-art-reserve-mcgilvery-pac/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -14503,12 +14945,12 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "layer None, world 0",
+      "detail": "layer 6, world 6",
       "name": "the guns the world draws equal the count the layer states",
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -14520,24 +14962,48 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
-     "count": null,
-     "kit_battery": "US.ART.Pa_Independent_C_F",
-     "printed": "6 3-inch rifles",
-     "reason": "the kit entry “Pa. Independent C & F” joins or attaches more than one battery; the printed count belongs to the entry and is not split between batteries",
+     "alternatives": null,
+     "count": 6,
+     "kit_battery": null,
+     "printed": "six 3-inch",
+     "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-reserve-horse:0160"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       },
+       {
+        "count": 5,
+        "evidence_ids": [
+         "us-art-reserve-horse:0162"
+        ],
+        "from_min": 46080,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": []
+     },
      "sources": [
-      "KIT-GUNS"
+      "KIT-VERIFIED-GUNS",
+      "OR27-1"
      ],
-     "status": "not_drawn",
-     "tier": "open gap",
+     "status": "drawn",
+     "tier": "documented",
      "types": [],
-     "weak_source": null
+     "weak_source": false
     },
     "render": "moving",
     "table_dates": [
      {
       "date": "1863-07-02",
-      "layer_guns": 0,
-      "ok": false,
+      "layer_guns": 6,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -14548,7 +15014,7 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 0,
+      "layer_guns": 6,
       "ok": false,
       "present": true,
       "table": {
@@ -14560,14 +15026,14 @@
      }
     ],
     "world": {
-     "crew_groups": 0,
-     "crew_total": 0,
-     "guns": 0
+     "crew_groups": 6,
+     "crew_total": 54,
+     "guns": 6
     }
    },
    "id": "Q14/Q14.5/us-art-reserve-mcgilvery-paf/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -14619,10 +15085,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14725,10 +15193,35 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-reserve-horse:0147"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-02",
+        "evidence_ids": [
+         "us-art-reserve-horse:0149"
+        ],
+        "guns": 4,
+        "state": "recovered",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14817,10 +15310,35 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-reserve-horse:0148"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-02",
+        "evidence_ids": [
+         "us-art-reserve-horse:0150"
+        ],
+        "guns": 4,
+        "state": "recovered",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -14909,10 +15427,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -15015,10 +15535,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 12-pounders",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -15111,10 +15633,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -15174,10 +15698,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -15247,10 +15773,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "four James rifled guns + two howitzers",
      "reason": null,
+     "schedule": null,
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -15358,10 +15886,36 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": 6,
      "kit_battery": null,
      "printed": "six 20-pounders",
      "reason": null,
+     "schedule": {
+      "steps": [
+       {
+        "count": 6,
+        "evidence_ids": [
+         "us-art-reserve-horse:0163",
+         "us-art-reserve-horse:0164"
+        ],
+        "from_min": 44640,
+        "tier": "documented"
+       }
+      ],
+      "tier": "documented",
+      "transitions": [
+       {
+        "as_of": "1863-07-03",
+        "evidence_ids": [
+         "us-art-reserve-horse:0165"
+        ],
+        "guns": 1,
+        "state": "disabled",
+        "tier": "documented"
+       }
+      ]
+     },
      "sources": [
       "KIT-VERIFIED-GUNS",
       "OR27-1"
@@ -15468,10 +16022,12 @@
     ],
     "fired_pieces": null,
     "layer_guns": {
+     "alternatives": null,
      "count": null,
      "kit_battery": null,
      "printed": null,
      "reason": "no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied",
+     "schedule": null,
      "sources": [
       "KIT-GUNS"
      ],
@@ -15977,15 +16533,17 @@
      {
       "detail": "no conflict about the crew in conflicts_structured.json (47) or in the kit conflicts",
       "name": "a source conflict of the crew (eight or nine at the piece) is registered",
-      "ok": false
+      "ok": true
      },
      {
-      "detail": "CREW_POSTS is a constant array of the posts; no scenario value or conflict choice reaches the world builder or the crowd driver (9 posts, crowd driver 9)",
+      "detail": "worldFromUnits(T, geo, layer, { crewPerGun }) takes every registered size (9, 8) and builds that many figures per detachment; the crowd driver reads the size from the world (?crew= in the page); the default is the manual's nine (documented), eight is the plan's engine rule (inferred) (9 posts, crowd driver 9)",
       "name": "the product offers the crew size as a selectable scenario value (the crew posts differ with the choice)",
-      "ok": false
+      "ok": true
      }
     ],
-    "crew_conflicts": [],
+    "crew_conflicts": [
+     "CONF-CREW-SIZE"
+    ],
     "posts": [
      "gunner",
      "No. 1",
@@ -16000,10 +16558,10 @@
     "register": "EG-0018 names the Confederate crew size as a gap"
    },
    "id": "Q14/Q14.7/crew-size/default",
-   "pass": false,
-   "reason": "crew size: a source conflict of the crew (eight or nine at the piece) is registered: no conflict about the crew in conflicts_structured.json (47) or in the kit conflicts; the product offers the crew size as a selectable scenario value (the crew posts differ with the choice): CREW_POSTS is a constant array of the posts; no scenario value or conflict choice reaches the world builder or the crowd driver (9 posts, crowd driver 9)",
+   "pass": true,
+   "reason": "the crew of eight or nine at the piece is a registered conflict and a selectable scenario value",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -16077,7 +16635,7 @@
   "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T160829Z-Q14",
+ "run_id": "20261204T165132Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16085,7 +16643,7 @@
   "q14_layer.mjs",
   "q14_ordnance.py"
  ],
- "runner_version": "523bd838f4a43566",
+ "runner_version": "d1d4b3b7df0e6977",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -16094,7 +16652,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:08:29Z",
+ "started_utc": "2026-12-04T16:51:32Z",
  "thresholds": [
   {
    "decision": "PLAN",
@@ -16145,10 +16703,10 @@
    "Q14.5": {
     "BLOCKED-INPUT": 32,
     "COVERED": 0,
-    "FAIL": 24,
+    "FAIL": 23,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 49
+    "PASS": 50
    },
    "Q14.6": {
     "BLOCKED-INPUT": 0,
@@ -16161,19 +16719,19 @@
    "Q14.7": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 1,
+    "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 1,
-    "PASS": 1
+    "PASS": 2
    }
   },
   "covered": 5,
-  "fail": 57,
+  "fail": 55,
   "items": 219,
   "n_a": 0,
-  "not_passing": 103,
+  "not_passing": 101,
   "not_run": 1,
-  "pass": 116
+  "pass": 118
  },
  "verdict": "FAIL",
  "verified_battery_table": {

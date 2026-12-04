@@ -3,12 +3,12 @@
  "counts": {
   "BLOCKED-INPUT": 40,
   "COVERED": 5,
-  "FAIL": 55,
+  "FAIL": 51,
   "N/A": 0,
   "NOT-RUN": 1,
-  "PASS": 118
+  "PASS": 122
  },
- "finished_utc": "2026-12-04T16:51:37Z",
+ "finished_utc": "2026-12-04T16:59:03Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "41 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -35,7 +35,7 @@
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
   "tools/bt/gates/q14_layer.mjs": "ee0f10d7241ecd441b846d1caf8779df9d3e4a72be90455400d63f9fea76a27a",
-  "tools/bt/gates/q14_ordnance.py": "22d66d33f571cc72b59bcf92885da6e1f253b39201aa467751f3142a1819df60"
+  "tools/bt/gates/q14_ordnance.py": "0d0eb7a46811e0244dd04abc3ba1f1b0a4ed5341e849020938cd8e37b568499c"
  },
  "inputs": [
   {
@@ -153,10 +153,10 @@
    "sha256": "ee0f10d7241ecd441b846d1caf8779df9d3e4a72be90455400d63f9fea76a27a"
   },
   {
-   "bytes": 51698,
+   "bytes": 53321,
    "path": "tools/bt/gates/q14_ordnance.py",
    "role": "runner",
-   "sha256": "22d66d33f571cc72b59bcf92885da6e1f253b39201aa467751f3142a1819df60"
+   "sha256": "0d0eb7a46811e0244dd04abc3ba1f1b0a4ed5341e849020938cd8e37b568499c"
   }
  ],
  "items": [
@@ -10792,9 +10792,9 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer [], table ['3inch_navy_rifle', '3inch_ordnance_rifle']",
@@ -10871,8 +10871,8 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 6,
-      "ok": false,
+      "layer_guns": 4,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -10889,10 +10889,10 @@
     }
    },
    "id": "Q14/Q14.5/us-1c-art-1nyl/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -11248,7 +11248,7 @@
     "table_dates": [
      {
       "date": "1863-07-01",
-      "layer_guns": 4,
+      "layer_guns": 6,
       "ok": true,
       "present": true,
       "table": {
@@ -11657,9 +11657,9 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer ['napoleon_12pdr_m1857'], table ['12pdr_howitzer', 'napoleon_12pdr_m1857']",
@@ -11741,8 +11741,8 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 6,
-      "ok": false,
+      "layer_guns": 4,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -11759,10 +11759,10 @@
     }
    },
    "id": "Q14/Q14.5/us-2c-art-1rib/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -14827,9 +14827,9 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer [], table ['3inch_navy_rifle', '3inch_ordnance_rifle']",
@@ -14891,8 +14891,8 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 6,
-      "ok": false,
+      "layer_guns": 5,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -14909,10 +14909,10 @@
     }
    },
    "id": "Q14/Q14.5/us-art-reserve-mcgilvery-pac/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -14950,9 +14950,9 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+      "detail": "[]",
       "name": "the count equals a verified total for every date the table has",
-      "ok": false
+      "ok": true
      },
      {
       "detail": "layer [], table ['3inch_navy_rifle', '3inch_ordnance_rifle']",
@@ -15014,8 +15014,8 @@
      },
      {
       "date": "1863-07-03",
-      "layer_guns": 6,
-      "ok": false,
+      "layer_guns": 5,
+      "ok": true,
       "present": true,
       "table": {
        "present": [
@@ -15032,10 +15032,10 @@
     }
    },
    "id": "Q14/Q14.5/us-art-reserve-mcgilvery-paf/default",
-   "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-03\", \"layer_guns\": 6, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
+   "pass": true,
+   "reason": "guns by type and number equal the verified battery table on every date it has",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -16635,7 +16635,7 @@
   "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T165132Z-Q14",
+ "run_id": "20261204T165859Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16643,7 +16643,7 @@
   "q14_layer.mjs",
   "q14_ordnance.py"
  ],
- "runner_version": "d1d4b3b7df0e6977",
+ "runner_version": "04886ab66ea6de57",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -16652,7 +16652,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:51:32Z",
+ "started_utc": "2026-12-04T16:58:59Z",
  "thresholds": [
   {
    "decision": "PLAN",
@@ -16703,10 +16703,10 @@
    "Q14.5": {
     "BLOCKED-INPUT": 32,
     "COVERED": 0,
-    "FAIL": 23,
+    "FAIL": 19,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 50
+    "PASS": 54
    },
    "Q14.6": {
     "BLOCKED-INPUT": 0,
@@ -16726,12 +16726,12 @@
    }
   },
   "covered": 5,
-  "fail": 55,
+  "fail": 51,
   "items": 219,
   "n_a": 0,
-  "not_passing": 101,
+  "not_passing": 97,
   "not_run": 1,
-  "pass": 118
+  "pass": 122
  },
  "verdict": "FAIL",
  "verified_battery_table": {

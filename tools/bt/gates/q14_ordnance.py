@@ -460,6 +460,36 @@ def date_end_min(s):
     return int((datetime.date(y, mo, d) - datetime.date(1863, 6, 1)).days * 1440 + 1439)
 
 
+def key_days(key):
+    """Day numbers (days since 1863-06-01) a table date key covers ('1863-07-01', '1863-07-01/1863-07-03'); None for 'undated'."""
+    import datetime
+    m = re.findall(r'(\d{4})-(\d{2})-(\d{2})', str(key or ''))
+    if not m:
+        return None
+    a, z = (datetime.date(*(int(x) for x in t)) for t in (m[0], m[-1]))
+    d0 = datetime.date(1863, 6, 1)
+    return list(range((a - d0).days, (z - d0).days + 1))
+
+
+def layer_guns_on(g, key):
+    """The guns the layer draws on each day a table key covers: the count of its schedule where it has one, else its one count; 0 where the battery is not drawn. An undated figure holds on every step of the schedule."""
+    if g.get('status') != 'drawn':
+        return [0]
+    sch = g.get('schedule')
+    if not sch or not sch.get('steps'):
+        return [g['count']]
+    steps = sch['steps']
+
+    def at(day):                                   # every count in force at any minute of the day: the one in force at its start and any step that begins inside it (a mid-day change never hides a count)
+        c = steps[0]['count']
+        for st in steps:
+            if st['from_min'] <= day * 1440:
+                c = st['count']
+        return [c] + [st['count'] for st in steps if day * 1440 < st['from_min'] < (day + 1) * 1440]
+    days = key_days(key)
+    return [c for d in days for c in at(d)] if days else sorted({st['count'] for st in steps})
+
+
 def q145_counts(rec, env, D, K, rows, rowmap):
     vb = K.get('vb')
     vbu = {}
@@ -498,8 +528,9 @@ def q145_counts(rec, env, D, K, rows, rowmap):
                 present = b.get('enter_min') is not None
             else:
                 present = (b.get('enter_min') is not None and end is not None and b['enter_min'] <= end)
-            have = (g['count'] if g['status'] == 'drawn' else 0) if present else 0
-            ok = any(r['low'] <= have <= r['high'] for s_, r in st.items() if s_ in ('present', 'engaged'))
+            by_day = layer_guns_on(g, d) if present else [0]          # a battery with a schedule (guns by date, DEC-DELEG-K K7) states the count of every day the key covers; each must lie inside the figure
+            have = by_day[0] if len(set(by_day)) == 1 else by_day
+            ok = all(any(r['low'] <= h <= r['high'] for s_, r in st.items() if s_ in ('present', 'engaged')) for h in by_day)
             cmp_.append({'date': d, 'layer_guns': have, 'present': present, 'table': {s_: [r['low'], r['high']] for s_, r in st.items()}, 'ok': ok})
         types = set(x['type_id'] for x in g['types'])
         cand = set()
