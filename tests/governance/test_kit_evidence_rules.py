@@ -52,7 +52,7 @@ class AsOf(unittest.TestCase):
 
     def test_invented_hour(self):
         o = ev(as_of='1863-07-01T21:00', quote='That night the Fifty-seventh Pennsylvania, Colonel Smith, marched, July 1.')
-        self.assertIn('ASOF_NARROW', codes(o))
+        self.assertIn('ASOF_HOUR', codes(o))
 
     def test_stated_hour_is_fine(self):
         o = ev(as_of='1863-07-02T16:00', quote='At 4 p. m. on the 2d the Fifty-seventh Pennsylvania, Colonel Smith, advanced.')
@@ -109,6 +109,14 @@ class AsOf(unittest.TestCase):
         o = ev(quote='On the first day Colonel Smith commanded the Fifty-seventh Pennsylvania.')
         self.assertIn('ASOF_POINT', codes(o))
 
+    def test_first_second_third_day_names_the_day_of_the_battle(self):
+        o = ev(as_of='1863-07-01', quote='The command of the Fifty-seventh Pennsylvania, Colonel Smith, devolved upon me during the engagement of the first day.')
+        self.assertEqual(codes(o), [])
+        o = ev(as_of='1863-07-02', quote='Just before the opening of the fight on the second day the roll of the Fifty-seventh Pennsylvania, Colonel Smith, was called.')
+        self.assertEqual(codes(o), [])
+        o = ev(as_of='1863-07-03', quote='Just before the opening of the fight on the second day the roll of the Fifty-seventh Pennsylvania, Colonel Smith, was called.')
+        self.assertIn('ASOF_POINT', codes(o))
+
     def test_waiver_with_reason(self):
         o = ev(quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', waive_rules={'ASOF_POINT': 'the report states the date in its heading, which is the one day the report covers'})
         self.assertEqual(final(o)[0], [])
@@ -153,7 +161,7 @@ class Names(unittest.TestCase):
 
     def test_person_in_quote_or_anchor(self):
         o = ev(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania lost its colonel; the major commanded.')
-        self.assertNotIn('VALUE_NAMES', codes(o, anchor='Report of Col. John Smith.'))
+        self.assertNotIn('VALUE_NAMES', codes(o, anchor='Report of Col. John Smith, Fifty-seventh Pennsylvania.'))
         o = ev(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Col. John Smith, held.')
         self.assertNotIn('VALUE_NAMES', codes(o))
 
@@ -280,6 +288,172 @@ class Anchor(unittest.TestCase):
         self.assertIn('HEDGE', [c for c, _m in RU.shape_errors(ev(hedge='about'))])
 
 
+# ------------------------------------------------------------------------------------------------------------------------------
+# QC 4 classes (4 December 2026): distinct_basis, anchors, waivers, as_of widening
+def cas_full(lid, k, w, m=None, basis='casualty_return', period='1863-07-01/1863-07-03', quote='x', scope='brigade', **kw):
+    v = {'killed': {'total': k}, 'wounded': {'total': w}, 'missing': {'total': m} if m is not None else {}, 'total': k + w + (m or 0), 'period': period, 'scope': scope}
+    return (lid, ev(id=lid, field='casualties', basis=basis, value=v, as_of=period, quote=quote, **kw))
+
+
+def agg(lid, total, quote, period='1863-07-01/1863-07-04', scope='regiment'):
+    v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': total, 'period': period, 'scope': scope}
+    return (lid, ev(id=lid, field='casualties', basis='report_statement', value=v, as_of=period, quote=quote))
+
+
+def day_line(lid, day):
+    return (lid, ev(id=lid, as_of=day, quote='x'))
+
+
+class DistinctBasisTightened(unittest.TestCase):
+    def test_same_period_shared_kind_differs_is_a_conflict_not_a_basis(self):
+        a = cas_full('t:0001', 12, 58)
+        b = cas_full('t:0002', 12, 78, 10, basis='corrected_return')
+        b[1]['distinct_basis'] = 'This line and t:0001 count different things (kinds killed, wounded, missing against killed, wounded), so their figures are not rival values.'
+        out = RU.disagreements([a, b], set())
+        self.assertIn('t:0002', out)
+        self.assertIn('conflict', out['t:0002'])
+
+    def test_kinds_are_read_from_the_quote(self):
+        a = cas_full('t:0001', 17, 90, 2, period='1863-07-01/1863-07-04', scope='regiment')
+        b = agg('t:0002', 108, 'The loss of the regiment in killed, wounded, and missing was 108.')
+        b[1]['distinct_basis'] = 'This line and t:0001 count different things (kinds [] against killed, wounded, missing), so their figures are not rival values.'
+        self.assertIn('t:0002', RU.disagreements([a, b], set()))
+
+    def test_return_heading_period_is_not_the_engagement_window(self):
+        a = cas_full('t:0001', 114, 338, 39, period='1863-07-01/1863-07-04')
+        b = agg('t:0002', 525, 'The loss of the brigade on the 2d and 3d was 43 officers and 482 men.', period='1863-07-02/1863-07-03', scope='brigade')
+        b[1]['distinct_basis'] = 'This line and t:0001 count different things (period 2-3 July against 1-4 July), so their figures are not rival values.'
+        lines = [a, b, day_line('t:0003', '1863-07-02'), day_line('t:0004', '1863-07-03')]
+        self.assertIn('t:0002', RU.disagreements(lines, set()))
+
+    def test_a_really_narrower_period_is_a_distinct_basis(self):
+        a = cas_full('t:0001', 114, 338, 39, period='1863-07-01/1863-07-04')
+        b = agg('t:0002', 525, 'The loss of the brigade on the 2d and 3d was 43 officers and 482 men.', period='1863-07-02/1863-07-03', scope='brigade')
+        b[1]['distinct_basis'] = 'This line and t:0001 count different things (period 2-3 July against 1-4 July), so their figures are not rival values.'
+        lines = [a, b, day_line('t:0003', '1863-07-01'), day_line('t:0004', '1863-07-03')]
+        self.assertEqual(RU.disagreements(lines, set()), {})
+
+    def test_a_different_scope_is_a_distinct_basis(self):
+        a = cas_full('t:0001', 40, 100, 5, scope='brigade')
+        b = cas_full('t:0002', 6, 30, 1, scope='artillery battalion', basis='report_statement')
+        b[1]['distinct_basis'] = 'the second line counts the attached artillery battalion only, the first the infantry brigade'
+        self.assertEqual(RU.disagreements([a, b], set()), {})
+
+
+A_DATE = 'The Fifty-seventh Pennsylvania was fought on the afternoon of Tuesday, July 1st.'
+
+
+def anch(text, ctx=''):
+    return {'text': text, 'offset': 1, 'ctx': ctx or text}
+
+
+def acodes(o, anchors, entry=REG):
+    return sorted({c for c, _m in RU.line_findings(o, entry, ' '.join(a['text'] for a in anchors), anchors=anchors)})
+
+
+class AnchorTightened(unittest.TestCase):
+    def smith(self, **kw):
+        return ev(value={'name': 'W. R. Smith', 'rank': 'Colonel', 'order': 1}, as_of='1863-07-01/1863-07-03', quote='ordered to report to the commanding general', **kw)
+
+    def test_other_man_of_the_same_surname_is_wrong(self):
+        o = self.smith()
+        self.assertIn('ANCHOR', acodes(o, [anch('Col. Van H. Smith, Fifty-seventh Pennsylvania. Lieut. Col. R.')]))
+
+    def test_full_name_and_unit_is_enough(self):
+        o = self.smith()
+        self.assertEqual(acodes(o, [anch('Col. W. R. Smith, Fifty-seventh Pennsylvania.')]), [])
+
+    def test_name_without_the_unit_does_not_tie_person_to_unit(self):
+        o = self.smith()
+        self.assertIn('ANCHOR', acodes(o, [anch('Report of Col. W. R. Smith.')]))
+
+    def test_surname_alone_is_weak(self):
+        o = self.smith()
+        self.assertIn('ANCHOR', acodes(o, [anch('Report of Col. Smith, Fifty-seventh Pennsylvania.')]))
+
+    def test_given_name_or_initial_matches_either_way(self):
+        o = ev(value={'name': 'Freeman Conner', 'rank': 'Lieutenant Colonel', 'order': 2}, as_of='1863-07-01/1863-07-03', quote='the command of the regiment upon myself')
+        self.assertEqual(acodes(o, [anch('Lieut. Col. Freeman Conner, Fifty-seventh Pennsylvania')]), [])
+        self.assertEqual(acodes(o, [anch('Lieut. Col. F. Conner, Fifty-seventh Pennsylvania')]), [])
+
+    def test_a_day_anchor_of_another_year_is_wrong(self):
+        o = ev(field='arms', kit_field='weapon', value={'weapons': []}, as_of='1863-07-01', basis='regimental_history', tier='inferred', note='n', quote='exchanged it for the Springfield rifle')
+        self.assertIn('ANCHOR', acodes(o, [anch(A_DATE, ctx='the battle of Malvern Hill, July 1st, 1862, ' + A_DATE)]))
+        self.assertNotIn('ANCHOR', acodes(o, [anch(A_DATE, ctx='the battle of Gettysburg 1863, ' + A_DATE)]))
+
+    def test_a_different_man_does_not_stand_in_for_the_designation(self):
+        entry = {'name': "Andrews' battalion", 'name_printed': "Andrews' battalion", 'level': 'artillery_battalion', 'search_terms': ["Andrews' battalion"]}
+        o = ev(field='roster', value={'designation': "Andrews' battalion", 'kind': 'artillery_battalion'}, tier='inferred', note='the table of the division', as_of='1863-07-01/1863-07-03', quote='Artillery. Maj. J. W. Latimer.')
+        self.assertIn('VALUE_NAMES', acodes(o, [anch("l.)th Louisiana, Maj. Andrew Brady. Jones' Brigade.")], entry))
+
+
+class WaiverTightened(unittest.TestCase):
+    def test_hours_not_in_the_text_cannot_be_waived(self):
+        o = ev(as_of='1863-07-01T10:00/1863-07-01T16:00', quote='On the morning of July 1 the Fifty-seventh Pennsylvania, Colonel Smith, marched.',
+               waive_rules={'ASOF_NARROW': "the hour bounds 10:00 and 16:00 are the kit's declared limits of that part of the day"})
+        errs, _w = final(o)
+        self.assertIn('ASOF_HOUR', errs)
+        self.assertIn('WAIVER', errs)
+
+    def test_stale_waiver_is_an_error(self):
+        o = ev(quote='On the 2d Colonel Smith commanded the Fifty-seventh Pennsylvania.', waive_rules={'ASOF_POINT': 'the report states the date in its heading, which is the one day the report covers'})
+        self.assertIn('WAIVER', final(o)[0])
+
+    def test_waiver_that_cites_hour_bounds_without_an_hour(self):
+        o = ev(as_of='1863-07-01', quote='During the three days the Fifty-seventh Pennsylvania, Colonel Smith, marched.',
+               waive_rules={'ASOF_NARROW': 'Hunt gives only the morning of 1 July; the hour bounds 10:15 and 16:00 order the line before the evening line'})
+        self.assertIn('WAIVER', final(o)[0])
+
+    def test_a_waiver_with_a_real_finding_still_works(self):
+        o = ev(quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', waive_rules={'ASOF_POINT': 'the report states the date in its heading, which is the one day the report covers'})
+        self.assertEqual(final(o), ([], ['ASOF_POINT']))
+
+
+def wcodes(o, before='', after='', entry=REG):
+    return sorted({c for c, _m in RU.line_findings(o, entry, '', ctx={'before': before, 'after': after})})
+
+
+class WidenTightened(unittest.TestCase):
+    def wide(self, **kw):
+        kw.setdefault('as_of', '1863-07-01/1863-07-03')
+        kw.setdefault('quote', 'while 24 officers and 330 men of the Fifty-seventh Pennsylvania, Colonel Smith, answered to their names')
+        return ev(**kw)
+
+    def test_the_sentence_before_names_the_day(self):
+        self.assertIn('ASOF_WIDE', wcodes(self.wide(), before='Just before the opening of the fight on the second day, the roll was called. '))
+
+    def test_the_next_sentence_names_the_day(self):
+        self.assertIn('ASOF_WIDE', wcodes(self.wide(), after=' With this affair the fighting on July 2 terminated.'))
+
+    def test_two_days_named_do_not_pin(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.wide(), before='On July 1 the regiment marched and on July 3 it fought. '))
+
+    def test_no_day_nearby_is_fine(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.wide(), before='The regiment lay in the wood. '))
+
+    def test_a_single_day_value_date_the_text_does_not_state(self):
+        o = self.wide(value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'change': {'event': 'assumed_command', 'date': '1863-07-02'}})
+        self.assertIn('ASOF_WIDE', wcodes(o))
+
+    def test_value_date_stated_in_a_single_day_as_of_is_fine(self):
+        o = self.wide(as_of='1863-07-02', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'change': {'event': 'assumed_command', 'date': '1863-07-02'}}, quote='On July 2 Colonel Smith took command of the Fifty-seventh Pennsylvania.')
+        self.assertNotIn('ASOF_WIDE', wcodes(o))
+
+    def test_table_basis_is_not_widened(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.wide(basis='organization_table'), before='On the second day the roll was called. '))
+
+    def test_the_period_of_the_value_is_one_day(self):
+        v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': 5, 'period': '1863-07-02', 'scope': 'brigade'}
+        o = self.wide(field='casualties', basis='report_statement', value=v, quote='In this charge the loss of the Fifty-seventh Pennsylvania was 5 in killed, wounded, and missing')
+        self.assertIn('ASOF_WIDE', wcodes(o))
+
+    def test_waived_with_a_reason(self):
+        o = self.wide(waive_rules={'ASOF_WIDE': 'the sentence before belongs to the account of the march, not to this statement'})
+        errs, waived = RU.resolve(o, RU.line_findings(o, REG, '', ctx={'before': 'On the second day the roll was called. ', 'after': ''}))
+        self.assertEqual(errs, [])
+        self.assertEqual(waived, ['ASOF_WIDE'])
+
+
 class Integration(unittest.TestCase):
     """Through check_group, on the worked examples."""
 
@@ -299,11 +473,11 @@ class Integration(unittest.TestCase):
         o = copy.deepcopy(self.ex['examples:0002'])
         o['as_of'] = '1863-07-01T21:00'
         R = self.run_lines([o])
-        self.assertIn('ASOF_NARROW', {e['code'] for e in R.errors})
+        self.assertIn('ASOF_HOUR', {e['code'] for e in R.errors})
 
     def test_unmodified_examples_pass_the_new_rules(self):
         R = self.run_lines(list(self.ex.values()), name='rules-base')
-        new = {'ASOF_NARROW', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'WAIVER', 'ANCHOR'}
+        new = {'ASOF_NARROW', 'ASOF_HOUR', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'WAIVER', 'ANCHOR'}
         self.assertEqual([e for e in R.errors if e['code'] in new], [])
 
 

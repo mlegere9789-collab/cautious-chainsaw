@@ -370,7 +370,9 @@ async function enterApp(p, layout, timeout = 70000) {
     }
     const skip = p.locator('button', { hasText: /Skip intro/ });
     if ((await skip.count()) > 0) await skip.first().click().catch(() => {});
-    const ready = await p.evaluate(() => { const t = document.body.innerText; return !document.getElementById('boot-splash') && !!document.querySelector('#root canvas') && !/Skip intro|Fast-forwarding|Choose Your Experience/.test(t); });
+    // choosing a layout can reload the page (baseline, R0): an evaluate that meets the navigation throws "Execution context was destroyed" (T0-WG-11 on baseline, 2026-12-04, 1 of 3 runs): that is "not ready yet", any other error is real
+    const ready = await p.evaluate(() => { const t = document.body.innerText; return !document.getElementById('boot-splash') && !!document.querySelector('#root canvas') && !/Skip intro|Fast-forwarding|Choose Your Experience/.test(t); })
+      .catch((e) => { if (/Execution context was destroyed|because of a navigation/i.test(String(e && e.message))) return false; throw e; });
     if (ready) { readySince ||= Date.now(); if (Date.now() - readySince > 1800) return; } else readySince = 0;
     await sleep(200);
   }

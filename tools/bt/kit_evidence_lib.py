@@ -162,14 +162,16 @@ ERRORS = collections.OrderedDict([
     ('CONFLICT', 'conflict is malformed, or two active lines of one quantity disagree and no conflict is declared'), ('GAP', 'a gap line needs searched (source ids and terms) and result'), ('DECLARE', 'a source declaration is malformed or its file is missing or its sha256 differs'),
     ('PROCEDURAL', 'a plausible-procedural line needs a note and a register_proposal'), ('TABLE', 'a documented line quotes a table row whose figures the OCR scrambled: use quote_mode image_row'),
     ('ASOF_NARROW', 'as_of (or its hour) is narrower than what the quote and note state: a point date for a stated span, an hour the text does not state, a range that misses days the text names, or an as_of that does not cover the period of the value (waive_rules)'),
+    ('ASOF_HOUR', 'an hour in as_of that neither the quote, an anchor nor the text around the quote states: an hour the source does not give is invented; no waiver'),
+    ('ASOF_WIDE', 'as_of is a range but the quote, an anchor or the 400 characters before and 300 after the quote name one day of it, or the value carries a single day (change.date, from, to, a one-day period) that the text does not state (waive_rules)'),
     ('ASOF_POINT', 'a point as_of on a narrative statement whose quote and note do not name that day (waive_rules)'),
     ('TIER_UNIT', 'tier documented for a unit that neither the quote nor a verified anchor names (waive_rules)'),
     ('VALUE_NAMES', 'a person or unit named in the value is in neither the quote nor a verified anchor (waive_rules)'),
     ('FIGURE_DISAGREE', 'a casualty or strength figure differs from another accepted line of the same unit and kind over overlapping dates, with no shared conflict key and no true distinct_basis (waive_rules)'),
     ('ENLISTED', 'men enlisted_only without a quote or table columns that say the officers are left out (waive_rules)'),
     ('HEDGE', 'a bound or approximation in the quote ("less than", "about", "over" ...) on a recorded figure without the hedge field, or a hedge field the quote does not support (waive_rules)'),
-    ('WAIVER', 'waive_rules names no rule or gives no reason (25+ characters)'),
-    ('ANCHOR', 'an anchor is malformed, not in the source at its offset, or not in the report of the line'),
+    ('WAIVER', 'waive_rules names no rule or gives no reason (25+ characters), is stale (no finding of its code, or cites hour bounds the line does not have) or calls an hour the kit\'s declared limits'),
+    ('ANCHOR', 'an anchor is malformed, not in the source at its offset, or not in the report of the line; or it does not support what it is used for: the surname without the initial or given name of the value, a person not tied to the unit, a calendar day without the year of the line around it'),
     ('AUDIT', 'a free-text member (note, basis_note, detail, terms, ...) has wording that the packer\'s copy audit rejects, because it says how the data was made: say what the source states, not who read it'),
 ])
 WARNINGS = collections.OrderedDict([

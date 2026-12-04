@@ -322,7 +322,10 @@ suite.test('T0-J7', 'J7 day 2/3 jump by tab and by keys 2/3: data loads within 2
     await waitState(p, (s) => s.tick === tick && s.units === n, `day ${day} tab: tick ${tick} with ${n} units`, 2500);
     timings[`tab${day}`] = Date.now() - t0;
     assert(!BAD_DATE.test(await bodyText(p)), `day ${day}: a July 4-9 date is rendered`);
-    await sleep(500); ink[day] = await inkCount(p);                                       // paused map: it must have been redrawn when the data arrived (J4)
+    // paused map: it must be redrawn when the data arrived (J4).  Trees with the ANIM engine (R1e on) solve the paused repaint in a task of their own: the canvas is blank for 0.5-1 s after the jump on a
+    // 4-vCPU software-GL machine (probe 2026-12-04: ink 0 at 250 ms, 6.6-13.5 k at 500 ms, final and stable from 1000 ms; R1d, which paints synchronously, has it at 100 ms).  Wait for the first painted frame
+    // (up to 4 s after the state is reached) instead of sampling once at 500 ms; a canvas that never paints still fails below.
+    { const tInk = Date.now(); ink[day] = 0; try { await waitFor(async () => (ink[day] = await inkCount(p)) > 2000, { timeout: 4000, interval: 100, label: `unit canvas painted after the day ${day} jump` }); } catch { /* judged below */ } timings[`ink${day}`] = Date.now() - tInk; }
     assert(ink[day] > 2000, `day ${day}: the paused unit canvas is blank (${ink[day]} painted pixels) - no redraw when the data arrived`);
     await clickDayTab(p, 1); await waitState(p, (s) => s.tick === 1, 'tick 1');
     const t1 = Date.now(); await p.keyboard.press(key);
@@ -331,7 +334,7 @@ suite.test('T0-J7', 'J7 day 2/3 jump by tab and by keys 2/3: data loads within 2
   }
   await clickDayTab(p, 1); const back = await waitState(p, (s) => s.tick === 1, 'back to tick 1');
   t.note('ms to full data', timings); t.note('unit-canvas ink after each paused jump', ink); t.note('tick-1 units once all days are loaded', back.units);
-  assert(Object.values(timings).every((ms) => ms <= 2000), `a day jump took longer than 2 s: ${JSON.stringify(timings)}`);
+  assert(Object.entries(timings).filter(([k]) => !k.startsWith('ink')).every(([, ms]) => ms <= 2000), `a day jump took longer than 2 s: ${JSON.stringify(timings)}`);
   assert(back.units >= unitsAtTick1([1, 2, 3]), `tick 1 shows ${back.units} units after the day 2/3 data loaded (need >= ${unitsAtTick1([1, 2, 3])}, the played-through state of this tree's data)`);
   assertEq(S.collector.firstParty, [], 'errors after J7');
 });

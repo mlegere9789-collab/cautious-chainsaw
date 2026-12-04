@@ -562,8 +562,8 @@ def check_evidence(R, n, o, units, order, kit, cat):
         # content rules (kit_evidence_rules.py): dates, names, enlisted_only, hedges; each can be waived with a stated reason (waive_rules)
         for c, m in RU.shape_errors(o):
             E(c, m)
-        anchor_text = check_anchors(R, n, o, src, E)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text))
+        anchor_text, anchor_recs = check_anchors(R, n, o, src, E)
+        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)))
         for c, m in errs_r:
             E(c, m)
         for c in waived:
@@ -574,11 +574,28 @@ def check_evidence(R, n, o, units, order, kit, cat):
             R.warn(n, lid, 'KIT_NOW', now)
 
 
+def quote_context(src, start, end):
+    """The source text 400 characters before and 300 after the quote, kept inside the report (or section) that holds the quote: {"before", "after"}; None when the quote was not located."""
+    if start is None or end is None:
+        return None
+    try:
+        rid, rs, re_ = src.record_at(start)
+    except Exception:
+        rid, rs, re_ = None, None, None
+    raw = src.raw
+    lo = max(0, start - 400)
+    hi = min(len(raw), end + 300)
+    if rid is not None and isinstance(rs, int) and isinstance(re_, int):
+        lo, hi = max(lo, rs), min(hi, re_)
+    return {'before': raw[lo:start] if lo < start else '', 'after': raw[end:hi] if hi > end else ''}
+
+
 def check_anchors(R, n, o, src, E):
-    """The text of the anchors of a line (headings or captions that name what the quote leaves out), each found in the same source at its offset and inside the same report."""
+    """(text, records): the text of the anchors of a line (headings or captions that name what the quote leaves out), each found in the same source at its offset and inside the same report; the records
+    are {"text", "offset", "ctx"} with ctx the source text 300 characters either side of the anchor."""
     if not isinstance(o.get('anchor'), list):
-        return ''
-    texts = []
+        return '', []
+    texts, recs = [], []
     for a in o['anchor']:
         if not (isinstance(a, dict) and isinstance(a.get('text'), str) and isinstance(a.get('offset'), int)):
             continue
@@ -591,7 +608,8 @@ def check_anchors(R, n, o, src, E):
             E('ANCHOR', 'the anchor lies in %s, not in the report %s of the line' % (rid, o.get('report_id')))
             continue
         texts.append(a['text'])
-    return ' '.join(texts)
+        recs.append({'text': a['text'], 'offset': a['offset'], 'ctx': src.raw[max(0, a['offset'] - 300): hits[0]['end'] + 300]})
+    return ' '.join(texts), recs
 
 
 def coverage(R, units):
@@ -654,7 +672,7 @@ def contract_markdown():
         'anchor': '`[{"text", "offset"}]`: a heading or caption of the same report, found in the source at that offset, that names the unit, person or "enlisted" that the quote leaves out',
         'hedge': '`{"word", "bound"}`: the bound word of the quote ("less than", "about", "over" ...) and its kind (`upper`, `lower`, `approx`); required when the quote hedges a recorded figure',
         'distinct_basis': 'a sentence saying how this figure differs in kind or period from another accepted line of the unit with a different figure (checked: period, scope or kinds must differ); the alternative is a shared `conflict` key',
-        'waive_rules': '`{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE): the line is correct as it stands, and why (25+ characters)'}
+        'waive_rules': '`{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver'}
     req = K.REQUIRED_KEYS['evidence']
     for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
               'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'waive_rules', 'example']:
@@ -706,7 +724,7 @@ def main(argv):
     ap.add_argument('--any-unit', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--contract', action='store_true')
-    ap.add_argument('--strict', action='store_true', help='also apply the content rules of kit_evidence_rules.py (ASOF_NARROW, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE)')
+    ap.add_argument('--strict', action='store_true', help='also apply the content rules of kit_evidence_rules.py (ASOF_NARROW, ASOF_HOUR, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE)')
     a = ap.parse_args(argv)
     if a.contract:
         print(contract_markdown())
