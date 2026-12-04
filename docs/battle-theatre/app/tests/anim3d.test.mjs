@@ -15,7 +15,7 @@ import { sampleClip, blendFrames } from '../src/anim3d/clipdef.mjs';
 import * as DT from '../src/anim3d/drill-tables.mjs';
 import { cycleDurations, NOMINAL_CYCLE_S, CYCLE_STEPS } from '../src/anim3d/musketry.mjs';
 import { gunSegments, GUN_CYCLE_NOMINAL_S, GUN_ROLES } from '../src/anim3d/clips-artillery.mjs';
-import { gunImpact, elevationForRange } from '../src/anim3d/ballistics.mjs';
+import { gunImpact, elevationForRange, RANGE_TABLE_YD } from '../src/anim3d/ballistics.mjs';
 import { GAITS } from '../src/anim3d/locomotion.mjs';
 import { qnlerp } from '../src/anim3d/qmath.mjs';
 import { ALL_ACTIVITIES, CONTRACT_ACTIVITIES, figureVariation } from '../src/anim3d/unit-anim.mjs';
@@ -177,6 +177,12 @@ test('the evaluator writes its doubles to Float64Arrays: ClipSel keeps ta, tb, w
 test('fire plan: shots per man per minute lie inside the declared range; no man fires faster than the loading floor', () => {
   for (const mode of ['volley', 'company', 'file', 'rank', 'at_will', 'squad', 'wing', 'battalion', 'skirmish']) { const p = FirePlan.create({ unitId: 'R-' + mode, n: 200, seed: 1863, mode, startS: 0, endS: 600, cycleS: { min: 20, max: 30 }, files: 100, ranks: 2, companies: 10 }); const per = new Array(200).fill(0), last = new Array(200).fill(-1e9); let minGap = 1e9;
     p.shotsBetween(-1, 700, (i, t) => { per[i]++; minGap = Math.min(minGap, t - last[i]); last[i] = t; }); const mean = per.reduce((a, b) => a + b, 0) / 200 / 10; assert.ok(mean > 1.8 && mean < 3.2, `${mode}: ${mean.toFixed(2)} rounds a minute`); assert.ok(minGap >= p.floor * 0.7 - 1e-6, `${mode}: shortest gap ${minGap.toFixed(2)} s, floor ${p.floor.toFixed(2)}`); }
+});
+test('ballistics (gate Q14.2): the 24-pdr field howitzer has the per-elevation table its manual prints (ORD-RNG-GB-24HOW): every clear reading and no damaged one; no solid shot is invented for a howitzer', () => {
+  const it = JSON.parse(fs.readFileSync(path.join(BT, 'drill/ordnance_tables.json'), 'utf8')).items.find(i => i.id === 'ORD-RNG-GB-24HOW'), read = it.data.rows.filter(r => r.range_yd_reading != null).map(r => [Number(r.elevation), r.range_yd_reading]);
+  assert.deepEqual(RANGE_TABLE_YD['24pdr_howitzer'].shell, read); assert.deepEqual(RANGE_TABLE_YD['24pdr_howitzer'].src, ['ORD-RNG-GB-24HOW']); assert.equal(RANGE_TABLE_YD['24pdr_howitzer'].shot, undefined);
+  for (const [e, yd] of read) assert.ok(Math.abs(elevationForRange(yd * 0.9144, '24pdr_howitzer', 'shell') - e) < 1e-9, `${e} deg`);
+  assert.ok(Number.isNaN(elevationForRange(600, '24pdr_howitzer', 'shot')), 'no solid-shot table for a howitzer: nothing is invented'); assert.equal(gunImpact('24pdr_howitzer', 'shot', 600, 0, {}), null); assert.ok(Number.isNaN(elevationForRange(1500 * 0.9144, '24pdr_howitzer', 'shell')));
 });
 test('fire plan (gate Q14.4): a muzzle-loading long arm never fires more than 3 shots in any 60-second window when the declared cycle is 20 to 30 s: the pace spread and the jitter cannot take an interval under the declared minimum', () => {
   for (const mode of ['volley', 'company', 'file', 'rank', 'at_will', 'squad', 'wing', 'battalion', 'skirmish']) for (const seed of [1863, 7, 99]) {

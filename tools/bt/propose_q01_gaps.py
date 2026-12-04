@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 import q01_triage as T
 
 OUT = os.path.join(T.BT, 'GOVERNANCE', 'register', 'proposed', 'q01-triage')
+NOSEARCH = 'No source search has been made for this entry yet (no dated log under register/search_logs, GATE-SPEC 1.4); "reports read" is not claimed. Items stay BLOCKED-INPUT or FAIL until a search log exists.'
 IDS = lambda xs, n=120: ', '.join(sorted(xs)[:n]) + (' (and %d more)' % (len(xs) - n) if len(xs) > n else '')
 
 # class -> (title, category, why not possible, evidence searched, substitute, strongest reconstruction, tier, closed by, owner decision)
@@ -31,7 +32,7 @@ ENTRIES = collections.OrderedDict([
         'The roster (history/units.json) lacks these units; history/undrawn/roster-gaps.json lists the Official Records entries the roster lacks, and the undrawn-units research has not yet added them to the layer.',
         'roster-gaps.json: entries with action add or absent; kit/verified_oob.json rows with in_roster false and no crosswalk alias.',
         'The units are not drawn; Q01.2 fails for each.',
-        'The Official Records organization tables name each unit and its parent; the kit row carries the same parent.', 'documented',
+        'The Official Records organization tables name each unit and its parent; the kit row carries the same parent.', 'inferred (open gap: the Official Records tables name the units; no non-lead source was read into an evidence file by this entry, so nothing is documented)',
         'Add each unit to the roster through the undrawn-units pipeline with its arrival record (a march, never a spawn), or record the unit as documented absent.', '-')),
     ('support-class-missing', ('Support-troop classes of the kit that the layer holds as no unit (ambulance corps, stretcher bearers, provost guards, signal, engineers, ordnance, teamsters, sutlers, medical staff)', 'evidence missing (class not drawn)',
         'The layer carries combat units; the support classes of PDF K.1 exist in the kit as class records without a roster unit, strength or arrival ledger row.',
@@ -43,7 +44,7 @@ ENTRIES = collections.OrderedDict([
         'The sources print different strengths for the unit under the same or comparable bases (the evidence lines carry alternatives A, B, ...). Only the owner decides a default view of conflicting sources (Law cl. 6), and the history layer has no per-scenario instance count (a scenario changes timing, not the figures drawn).',
         'kit/verified_oob.json strength.figures with `alt` letters; history/units.json `strength_verified` (status conflict) carries every alternative with its key, range, tier and date.',
         'Every alternative is carried in the layer and on the card; the figure drawn stays the plausible-procedural share (not a documented figure), so Q01.3 FAILs rather than passes.',
-        'Each alternative is a documented line; none is preferred.', 'documented',
+        'Each alternative is a line the evidence pass recorded (kit evidence files); none is preferred and none is re-verified here.', 'plausible-procedural (open gap: the default view of the conflict is undecided; the alternatives are carried, none verified by this entry)',
         'The owner\'s selection of the default view, or per-scenario instance counts in the layer so that each alternative is a selectable scenario.', 'Default view of each conflict set (PENDING OWNER).')),
     ('layer-printed-vs-table', ('Formations that carry the PDF\'s printed single figure while the table holds Official Records ranges', 'source conflict (weak printed figure vs documented ranges)',
         'The PDF prints one figure for 13 corps and 8 brigades (Stone Sentinels, a weak source); the table holds ranges of several bases from the returns. The printed figure sets the pool that the procedural shares of the leaves without a documented range are cut from, so replacing it changes figures drawn for other units.',
@@ -72,7 +73,7 @@ ENTRIES = collections.OrderedDict([
     ('arrivals-road-conflict', ('Corps road and a unit\'s own reports print different roads of approach (2nd Corps, Jones\' artillery battalion)', 'source conflict (selectable scenario)',
         'The ledger prints the Harrisburg Road for the corps; the unit\'s own report (OR27-2-R468) says the York road. Both are non-lead sources.',
         'history/arrivals.json and the cited report passage.', 'Both values carried; no default chosen (PENDING OWNER).',
-        'Two scenarios, none preferred.', 'documented', 'The owner\'s selection of the default view.', 'Default view of the competing roads (PENDING OWNER).')),
+        'Two scenarios, none preferred.', 'plausible-procedural (open gap: the OR27-2-R468 passage and the ledger row are cited from the gate record, not re-read by this entry; the conflict is undecided)', 'The owner\'s selection of the default view.', 'Default view of the competing roads (PENDING OWNER).')),
     ('required-set', ('Units drawn with a strength whose kit row does not require a strength (artillery battalions, headquarters)', 'evidence missing (kit required set)',
         'groups.json lists guns and casualties as the required fields of an artillery battalion, so the evidence pass never looked for the men of the battalion; the layer draws a figure for it.',
         'kit/evidence/groups.json required sets; kit/verified_oob.json fields.strength absent for these units.',
@@ -80,6 +81,10 @@ ENTRIES = collections.OrderedDict([
         'None above the layer\'s tier-marked figure.', 'plausible-procedural',
         'Add strength to the required set of these units in groups.json and read the battalion returns, or record that the layer must not draw a figure.', '-')),
 ])
+RELATED = {'arrivals-no-road': 'Overlaps (same units, other gate): proposed ids q456-q06-no-road-unplaceable and q456-q06-stuart-cavalry-no-own-road (Q06.3). Not a duplicate: a different check of the same missing road.',
+           'arrivals-road-off-ground': 'q456-q06-road-off-ground is a duplicate of this entry (same 12 units) and is recorded as an alias of it in register_aliases.json.',
+           'arrivals-road-conflict': 'q456-q06-road-conflict-reports is a duplicate of this entry (same unit) and is recorded as an alias of it in register_aliases.json.',
+           'required-set': 'Overlaps q456-q06-no-figure-open-gap (headquarters and artillery with no figure; Q06.3).'}
 MAP = {'kit-evidence-not-run': ['kit-evidence-not-run'], 'table-gap': ['table-gap'], 'roster-missing': ['roster-missing'], 'support-class-missing': ['support-class-missing'],
        'arrivals-no-road': ['arrivals-no-road', 'arrivals-no-leaf-route', 'arrivals-open-gap'], 'arrivals-road-off-ground': ['arrivals-road-off-ground'], 'arrivals-road-conflict': ['arrivals-road-conflict'],
        'required-set': ['required-set', 'layer-no-figure'], 'strength-conflict-set': ['strength-conflict-set'], 'layer-printed-vs-table': ['layer-printed-vs-table'], 'table-inferred-only': ['table-inferred-only']}
@@ -112,10 +117,11 @@ def main(argv=None):
             where = 'Units: ' + IDS(subjects) + '.'
         checks = collections.Counter(i['check'] for i in its)
         desc = '%d %s item(s) of gate Q01 (%s) over %d unit(s). %s' % (len(its), '/'.join(sorted({i['result'] for i in its})), ', '.join('%s %d' % kv for kv in sorted(checks.items())), len(subjects), where)
+        searched = NOSEARCH + ' Basis stated by the gate record (not a search): ' + searched
         rows = [('ID', 'q01-' + key), ('Requirement IDs', ', '.join(reqs)), ('Category', cat), ('Description', desc), ('Why literal 100% is not possible or blocked', why), ('Evidence searched', searched),
                 ('Autonomous substitute applied', subst), ('Strongest evidence-based reconstruction', recon), ('Confidence tier', tier), ('Competing values', 'Harrisburg Road (ledger, corps); York road (OR27-2-R468, the unit\'s report)' if key == 'arrivals-road-conflict' else '-'),
                 ('Product marking', 'The unit card says what is open and this id; the tier glyph stays on the value.'), ('How it would be closed', closed), ('Owner decision requested', ownerq),
-                ('Status', 'open (proposed by tools/bt/propose_q01_gaps.py; not yet in register/)')]
+                ('Status', 'open (proposed by tools/bt/propose_q01_gaps.py; not yet in register/)')] + ([('Related entries', RELATED[key])] if key in RELATED else [])
         with open(os.path.join(a.out, 'q01-%s.md' % key), 'w', encoding='utf-8', newline='\n') as f:
             f.write('# q01-%s: %s\n\n| Field | Content |\n|---|---|\n' % (key, title) + ''.join('| %s | %s |\n' % (k, str(v).replace('|', '/')) for k, v in rows))
         n += 1

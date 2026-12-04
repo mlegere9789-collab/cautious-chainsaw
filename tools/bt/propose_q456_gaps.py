@@ -3,7 +3,7 @@
     python3 -I tools/bt/propose_q456_gaps.py
 
 Output: GOVERNANCE/register/proposed/q456-triage/q456-<class>.md, the shape of the other proposals (integrate with register_from_proposed.py then link_subreqs.py; the owner of the register decides).
-Classes: Q05.4 lateness (a documented time that the documented rate cannot meet) by kind and, for the ledger-vs-edge kind, by road of approach; Q06.2 the 90 s tuning value of a change of
+Classes: Q05.4 lateness (a documented time that the inferred rate bound cannot meet) by kind and, for the ledger-vs-edge kind, by road of approach; Q06.2 the 90 s tuning value of a change of
 formation; Q06.3 the units with no path or only an edge placement, by reason. Counts, unit ids, scenario conflict ids, distances and minutes are copied from the gate records; the proposals
 state what the record lacks, never a value. A search log is NOT written here: a log row (GATE-SPEC 1.4) records a search somebody made, and none was made for these entries, so each says
 `search log owed` and the gate keeps the item BLOCKED-INPUT until the log exists. Rewrites its own files; touches no entry of another owner."""
@@ -36,8 +36,8 @@ def build(res):
             o = it['evidence']['offset']
             key = ('ledger-vs-edge', SLUG(o.get('road') or 'no-road')) if o['kind'] == 'ledger_vs_edge' else {'state_vs_window': ('state-vs-window', ''), 'late': ('late-stop', ''), 'cascade': ('cascade', '')}[o['kind']]
             by[key].append(it)
-    KIND = {'ledger-vs-edge': 'a ledger time at a place that the documented speed cannot reach from where the printed road enters the loaded ground',
-            'state-vs-window': 'a troop-map day position whose window the documented speed cannot meet',
+    KIND = {'ledger-vs-edge': 'a ledger time at a place that the inferred speed bound cannot reach from where the printed road enters the loaded ground',
+            'state-vs-window': 'a troop-map day position whose window the inferred speed bound cannot meet',
             'late-stop': 'a later stop of the unit\'s ledger path reached late after a scenario moved a step-off or an earlier stop was late',
             'cascade': 'a stop reached late because the stop before it was reached late (the lateness carries on)'}
     for (kind, road), its in sorted(by.items()):
@@ -51,10 +51,10 @@ def build(res):
         desc = '%d BLOCKED-INPUT item(s) of gate Q05.4 over %d unit(s) and %d (unit, stop) pair(s): %s. Place(s): %s%s. Lateness %d to %d minutes%s. Scenario conflicts under which it appears: %s. Units: %s.' % (
             len(its), len(units), len({(i['subjects'][0], i['evidence']['offset'].get('stop')) for i in its}), KIND[kind], ', '.join(places), ('; road ' + ', '.join(roads)) if roads else '', min(late), max(late),
             ('; distance along the road %d to %d m' % (min(dist), max(dist))) if dist else '', ', '.join(convs) or 'the default views only', IDS(units))
-        out.append(entry(eid, 'Lateness the documented rate cannot avoid: %s%s' % (kind.replace('-', ' '), (' (' + ', '.join(roads) + ')') if roads else ''), 'physics against record (a documented time the documented rate cannot meet)', desc,
-            'The record prints a time at a place; the documented speed (urgent double quick, 2.5146 m/s; Hardee para 114) from the point where the road enters the loaded ground cannot reach the place by then. Either the ground that is loaded ends too far out (the unit was nearer at that time), or the printed time is the head of a column, a later arrival of the unit or a clock of another style. No source read says which.',
+        out.append(entry(eid, 'Lateness the inferred rate bound cannot avoid: %s%s' % (kind.replace('-', ' '), (' (' + ', '.join(roads) + ')') if roads else ''), 'physics against record (a documented time the inferred rate bound cannot meet)', desc,
+            'The record prints a time at a place; the inferred speed bound (urgent double quick: the cadence of 180 steps a minute is Hardee para 114, the 33 in. step length is an assumption, giving 2.5146 m/s, tier inferred in drill-timing.json) from the point where the road enters the loaded ground cannot reach the place by then. Either the ground that is loaded ends too far out (the unit was nearer at that time), or the printed time is the head of a column, a later arrival of the unit or a clock of another style. No source read says which.',
             SEARCH_OWED, 'The layer keeps the speed bound and reports the lateness (report().offsets); the unit arrives late by the minutes above and the card says so. Nothing is drawn faster than the bound, nothing is moved earlier than its gate.',
-            'The unit is drawn marching along the printed road at the documented rate from the edge of the loaded ground, arriving late; the lateness is a visible marked figure on its card (tier plausible-procedural).', 'plausible-procedural',
+            'The unit is drawn marching along the printed road at the inferred rate bound from the edge of the loaded ground, arriving late (bound tier inferred); the lateness is a visible marked figure on its card (tier plausible-procedural).', 'plausible-procedural',
             'A report that places the unit nearer at an earlier time (then the entry place moves in, a march from there), or an owner decision to extend the loaded ground along the road so the march starts where the record puts it.',
             'Whether the loaded ground may be extended along this road, and whether a printed time may be read as the head of the column.', ['R04', 'R17'],
             'The unit card names this id and the minutes of lateness; the tier glyph stays plausible-procedural.', competing='the printed time (ledger) against the time the rate allows'))
@@ -86,16 +86,23 @@ def build(res):
     for it in Q06['items']:
         if it['check'] == 'Q06.3' and it['result'] == 'FAIL':
             groups[T.classify('Q06', it, FH, links)].append(it)
+    DUP = {'road-off-ground': 'q01-arrivals-road-off-ground', 'road-conflict-reports': 'q01-arrivals-road-conflict'}
+    OVL = {'no-road-unplaceable': 'q01-arrivals-no-road', 'stuart-cavalry-no-own-road': 'q01-arrivals-no-road', 'no-figure-open-gap': 'q01-required-set'}
     for cls, (title, cat, why, closed, ownerq) in CLS.items():
         its = groups.get(cls)
         if not its:
             continue
         units = sorted({i['subjects'][0] for i in its})
-        out.append(entry('q456-q06-' + cls, title, cat, '%d FAIL item(s) of gate Q06.3 over %d unit(s). Units: %s.' % (len(its), len(units), IDS(units)), why,
+        note = (' DUPLICATE of proposed entry %s (same units, same gap): recorded as an alias of it in register_aliases.json; kept for history.' % DUP[cls]) if cls in DUP else ((' Overlaps proposed entry %s (same units, a different gate check of the same missing record); not a duplicate.' % OVL[cls]) if cls in OVL else '')
+        out.append(entry('q456-q06-' + cls, title, cat, '%d FAIL item(s) of gate Q06.3 over %d unit(s). Units: %s.%s' % (len(its), len(units), IDS(units), note), why,
             SEARCH_OWED + ' The ledger and the reports named in the gate evidence (evidence.reason) were read by the layer builder, not by a source search for this entry.',
             'The unit is not drawn with a path (or only at the edge); Q06.3 fails for each unit. It stays an item with no path, LINKED-ACTIVE at sub-requirement level only with an L3 register entry.',
             'The strongest statement the record supports is the road of the corps where one is printed, marked inferred; a path is inferred only where a document supports it.', 'inferred', closed, ownerq, ['R04', 'R10', 'R17'],
             'The unit card says what is open and names this id; the tier glyph stays on the value.', competing='Harrisburg Road / Carlisle Road (sibling formations of the Second Corps)' if cls == 'sibling-roads-differ' else '-'))
+    for e in out:
+        c = e['id'][len('q456-q06-'):] if e['id'].startswith('q456-q06-') else None
+        if c in DUP:
+            e['rows'].append(('Alias of (proposed id)', DUP[c]))
     return out
 
 
