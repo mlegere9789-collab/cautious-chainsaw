@@ -38,7 +38,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d; };
 const all = (n) => argv.flatMap((a, i) => (a === `--${n}` ? [argv[i + 1]] : []));
-const DEFAULT_TRAINS = ['R0', 'R1a', 'R1b', 'R1c', 'R1d', 'R1e', 'R1f', 'R1g'];  // the default checks every train that is built (R0..R1c always: a missing one is a failure)
+const DEFAULT_TRAINS = ['R0', 'R1a', 'R1b', 'R1c', 'R1d', 'R1e', 'R1f', 'R1g', 'R1h'];  // the default checks every train that is built (R0..R1c always: a missing one is a failure)
 const TRAINS = all('train').length ? all('train') : DEFAULT_TRAINS.filter((t, i) => i < 4 || fs.existsSync(path.resolve(REPO, opt('release-dir', 'release'), t, 'dist')));
 const PORT = Number(opt('port', 8489));
 const JSON_OUT = opt('json', null);
@@ -274,7 +274,7 @@ for (const t of TRAINS) {
     // Train R1d changes some page identities ON PURPOSE (the one-name-per-feature renames of group POLISH, the corrected counts of group CLOCK/DATA, the reconstruction): each is listed, with its reason, in
     // tools/t0/identity-R1d.json. The check then demands EXACTLY that list: an unlisted difference fails, and so does a listed one that is no longer there.
     if (process.env.VERIFY_DUMP_IDENTITY) fs.writeFileSync(process.env.VERIFY_DUMP_IDENTITY, JSON.stringify(diffs, null, 1));
-    if (t === 'R1d' || t === 'R1e' || t === 'R1f' || t === 'R1g') {
+    if (t === 'R1d' || t === 'R1e' || t === 'R1f' || t === 'R1g' || t === 'R1h') {
       const listed = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 't0', fs.existsSync(path.join(REPO, 'tools', 't0', 'identity-' + t + '.json')) ? 'identity-' + t + '.json' : 'identity-R1d.json'), 'utf8')).differences.map((x) => x.diff);
       const extra = diffs.filter((d) => !listed.includes(d)).map((d) => 'not listed in identity-' + t + '.json (or identity-R1d.json): ' + d), missing = listed.filter((d) => !diffs.includes(d)).map((d) => 'listed but absent: ' + d);
       diffs.length = 0; diffs.push(...extra, ...missing);
@@ -297,7 +297,7 @@ for (const t of TRAINS) {
 // V7 cumulative trains
 const v7 = { train: 'cumulative', failures: [], checks: {} };
 {
-  const order = ['R0', 'R1a', 'R1b', 'R1c', 'R1d', 'R1e', 'R1f', 'R1g'].filter((t) => TRAINS.includes(t));
+  const order = ['R0', 'R1a', 'R1b', 'R1c', 'R1d', 'R1e', 'R1f', 'R1g', 'R1h'].filter((t) => TRAINS.includes(t));
   const info = {};
   for (const t of order) {
     const dist = path.join(RELEASE_DIR, t, 'dist');

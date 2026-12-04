@@ -12,6 +12,7 @@ import { strengthDrawn } from '../history/contract.mjs';
 import { mountLayersBlock, mountStructScenarios } from './structures-ui.mjs';
 import { soundPanel, mountSoundBlock } from './sound-panel.mjs';
 import { mountExtToggles } from './ext-panel.mjs';
+import { epilogueCard, epilogueGapsBlock } from './epilogue-ui.mjs';
 
 export const PANELS = Object.create(null);      // no inherited names: an added panel called "constructor" or "valueOf" is only a name (ui/ext-panel.mjs, chrome.mjs look panels up by name)
 const own = (name, th, fn) => { const ps = new Scope(name); PANELS[name].dispose = () => { ps.dispose(); PANELS[name].dispose = null; }; fn(ps); };
@@ -19,6 +20,7 @@ const SIDE_ORDER = { Union: 0, Confederate: 1, Other: 2 };
 
 // ================= Events
 const timeLabel = e => {
+  if (e.chapter === 'epilogue') return e.timeState === 'not-established' ? `Time not established (${esc(e.raw.replace(/^Nov \d+,? ?/, '') || 'no time printed')})` : e.timeState === 'window' ? `about ${fmtTime(e.earliest)} – ${fmtTime(e.latest)}` : `about ${fmtTime(e.t)}`;
   if (e.parse === 'phrase_only') return `Time not recorded${e.phrase ? ' (' + esc(e.phrase) + ')' : ''}`;
   if (e.parse === 'range' || e.parse === 'band_from_sun_table') return `${e.band ? esc(e.band) + ' ' : ''}${fmtTime(e.earliest)} – ${fmtTime(e.latest)}`;
   return (e.approx ? 'about ' : '') + fmtTime(e.t);
@@ -35,7 +37,13 @@ function eventMarks(e, th) {
     + (m.register ? `<div class="actions" style="margin-top:8px">${regLink(m.register, 'Open the source-conflict entry')}</div>` : '');
   return { pills, block };
 }
+function epilogueDetail(e, th) {
+  return `<div class="card-body" style="padding:0;margin-bottom:6px"><h3 style="margin-top:4px">Selected event · epilogue chapter</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="pill">${esc(e.id)}</span></div>
+    <p style="font-size:13.5px;line-height:1.5;color:var(--text)">${esc(e.text)}</p>${e.notes ? `<p class="mini" style="margin-top:6px">${esc(e.notes)}</p>` : ''}
+    <table class="table" style="margin-top:8px"><tr><th>Time as printed</th><td>${esc(e.raw)}</td></tr><tr><th>Source row</th><td>Plan page ${e.page}, B.12.2</td></tr></table>${epilogueCard(e, th.epilogue)}</div>`;
+}
 function eventDetail(e, th) {
+  if (e.chapter === 'epilogue' && th.epilogue) return epilogueDetail(e, th);
   const mk = eventMarks(e, th);
   const alt = e.alternatives.length ? `<tr><th>Other times given</th><td>${e.alternatives.map(a => esc(a.text)).join('; ')}</td></tr>` : '';
   const win = e.earliest != null && e.latest != null && e.latest !== e.earliest ? `<tr><th>Window</th><td>${fmtShort(e.earliest)} to ${fmtShort(e.latest)} · default ${e.t != null ? fmtShort(e.t) : '—'}</td></tr>` : '';
@@ -55,14 +63,14 @@ PANELS.events = {
         <div class="seg" role="group" aria-label="Evidence tier">${TIERS.map(t => `<button type="button" data-tier="${t}" aria-pressed="true">${glyphSVG(t, 12)} ${esc(TIER_STYLE[t].label)}</button>`).join('')}</div>
         <div style="display:flex;gap:10px;margin:8px 0 2px"><select class="field" id="ev-day" aria-label="Day" style="flex:1;height:38px"><option value="all">All days</option>${days.map(d => `<option value="${d}">${fmtDate(d)}</option>`).join('')}</select>
         <label class="check" style="flex:none"><input type="checkbox" id="ev-timed"> Timed only</label></div>
-        <p class="mini" id="ev-count" aria-live="polite"></p><div id="ev-pin"></div><ul class="list" id="ev-list"></ul>`;
+        ${th.epilogue ? epilogueGapsBlock(th.epilogue) : ''}<p class="mini" id="ev-count" aria-live="polite"></p><div id="ev-pin"></div><ul class="list" id="ev-list"></ul>`;
       const list = body.querySelector('#ev-list'), pin = body.querySelector('#ev-pin'), count = body.querySelector('#ev-count');
       const inRange = e => e.t != null && e.t >= BATTLE.from && e.t < BATTLE.to;
       function draw() {
         const q = f.q.toLowerCase(); const rows = th.timeline.filter(e => f.tiers.has(e.tier) && (f.day === 'all' || e.date === +f.day) && (!f.timed || e.t != null) && (!q || e.text.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || e.raw.toLowerCase().includes(q)));
         let html = '', last = '#'; const cur = th.state.event?.id;
         for (const e of rows) {
-          const key = e.date == null ? 'none' : e.date; if (key !== last) { last = key; html += `<li class="day-h" role="presentation">${e.date == null ? 'Date not given' : fmtDate(e.date, true)}${e.date != null && (e.date < BATTLE.from || e.date >= BATTLE.to) ? ' <span class="mini">· outside the scrubber</span>' : ''}</li>`; }
+          const key = e.date == null ? 'none' : e.date; if (key !== last) { last = key; html += `<li class="day-h" role="presentation">${e.date == null ? 'Date not given' : fmtDate(e.date, true)}${e.chapter === 'epilogue' ? ' <span class="mini">· epilogue chapter</span>' : e.date != null && (e.date < BATTLE.from || e.date >= BATTLE.to) ? ' <span class="mini">· outside the scrubber</span>' : ''}</li>`; }
           html += `<li><button type="button" class="item" data-id="${e.id}" ${e.id === cur ? 'aria-current="true"' : ''}><span class="glyph">${glyphSVG(e.tier, 14)}</span><span class="when">${timeLabel(e)} · ${esc(e.id)}</span><span class="what">${esc(e.label)}</span></button></li>`;
         }
         list.innerHTML = html || '<li class="empty">No event matches.</li>'; count.textContent = `${rows.length} of ${th.timeline.length} events`;
@@ -74,7 +82,7 @@ PANELS.events = {
       for (const b of body.querySelectorAll('.seg button')) ps.on(b, 'click', () => { const t = b.dataset.tier; if (f.tiers.has(t)) f.tiers.delete(t); else f.tiers.add(t); b.setAttribute('aria-pressed', String(f.tiers.has(t))); draw(); });
       ps.on(list, 'click', ev => {
         const b = ev.target.closest('.item'); if (!b) return; const e = th.timeline.find(x => x.id === b.dataset.id); if (!e) return;
-        if (e.t != null && !inRange(e)) { th.state.event = e; th.announce(`${fmtDate(e.t)} is outside the scrubber range; the details are shown.`); }
+        if (e.chapter !== 'epilogue' && e.t != null && !inRange(e)) { th.state.event = e; th.announce(`${fmtDate(e.t)} is outside the scrubber range; the details are shown.`); }
         else th.jumpEvent(e);
         list.querySelectorAll('[aria-current]').forEach(n => n.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); showPin();
       });

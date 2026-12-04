@@ -138,6 +138,11 @@ if (R1D) {
   add('r1.perf6', 'PERF6: the Unit Roster list is virtualised, 3D Terrain off on a tilted map links no program in a frame (T0-P6-*, group PERF6 + page group PG-zperf6) on the Release 1 candidate, against release/R1f/dist', NODE, [SP('perf6'), '--dist', R1D, '--control', 'release/R1f/dist']);
   add('r1.ztail', 'ZTAIL: the dark style fog of /ground-remembers is off for the first frames (T0-ZT-*, page group PG-ztail) on the Release 1 candidate, against release/R1f/dist', NODE, [SP('ztail'), '--dist', R1D, '--control', 'release/R1f/dist']);
   add('r1.seo', 'SEO: titles, descriptions, canonicals, sitemap, JSON-LD, Open Graph, crawlable links, no build-method wording (T0-SEO-*, page group PG-zseo) on the Release 1 candidate', NODE, [SP('seo'), '--dist', R1D]);
+  // train R1h (round 6): the shell fix of MFIX-11 (SHELL@R1h, tools/t0/r1h_sync.py); the candidate tree is release/R1h/dist, the red-first proof runs on release/R1g/dist
+  if (process.argv.includes('--r1h')) {   // opt-in, so the frozen R1g suite table (docs/accept/R1G-SUITES.json) is unchanged
+  add('r1h.shellbadge', 'SHELLBADGE: the pills clear the day badge when its fps warning line makes it taller (T0-SB-*, SHELL@R1h) on release/R1h/dist', NODE, [SP('shellbadge'), '--dist', 'release/R1h/dist']);
+  if (!NO_RED) add('red.shellbadge', 'release/R1g/dist (without SHELL@R1h): T0-SB-01 and SB-03 are RED (exit 0 = red observed)', NODE, [SP('shellbadge'), '--dist', 'release/R1g/dist', '--expect-red'], { kind: 'check' });
+  }
   if (!NO_RED) {
     add('red.perf6', 'release/R1f/dist (without PERF6): the browser tests T0-P6-01/04/06 are RED (the spec asserts it under --expect-red; exit 0 = red observed)', NODE, [SP('perf6'), '--dist', 'release/R1f/dist', '--expect-red'], { kind: 'check' });
     add('red.ztail', 'release/R1f/dist (without PG-ztail): the new-behaviour tests T0-ZT-04 and ZT-07 are RED (exit 0 = red observed)', NODE, [SP('ztail'), '--dist', 'release/R1f/dist', '--expect-red'], { kind: 'check' });

@@ -1,6 +1,7 @@
 // The time dock: play/pause, speed, previous/next event, the scrubber with the day-and-night strip, event ticks and the epilogue chapter marker.
 // The scrubber is a native range input (keyboard, touch and screen-reader support for free) laid over a canvas that draws the strip.
 import { SPEEDS, TIER_STYLE } from '../config.mjs';
+import { latestPlaced } from '../epilogue.mjs';
 import { BATTLE, EPILOGUE, minOf, parts, fmtDate, fmtTime, fmtShort } from '../clock.mjs';
 
 const $ = (r, s) => r.querySelector(s);
@@ -51,7 +52,7 @@ export function mountDock(th) {
   // ---- last event readout
   let lastId = null;
   function lastEv() {
-    const L = th.timed, t = st.t; if (st.chapter === 'epilogue') { if (lastId !== 'epi') { lastId = 'epi'; el.readout.textContent = 'Epilogue: the timeline file lists no events for November 1863'; } return; }
+    const L = th.timed, t = st.t; if (st.chapter === 'epilogue') { const e = th.epilogue ? latestPlaced(th.timeline, t) : null, id = e ? e.id : 'epi'; if (id === lastId) return; lastId = id; el.readout.textContent = e ? `Latest event: ${fmtShort(e.t ?? e.earliest)} · ${e.label.slice(0, 54)}${e.label.length > 54 ? '…' : ''}` : th.epilogue ? 'Epilogue: no row is placed on the clock before this time (some rows have no established time)' : 'Epilogue: the chapter data was not read'; return; }
     let lo = 0, hi = L.length; while (lo < hi) { const m = (lo + hi) >> 1; if (L[m].t <= t) lo = m + 1; else hi = m; } const e = L[lo - 1];
     const id = e ? e.id : 'none'; if (id === lastId) return; lastId = id;
     el.readout.textContent = e ? `Latest event: ${fmtShort(e.t)} · ${e.label.slice(0, 54)}${e.label.length > 54 ? '…' : ''}` : 'No timeline event yet';

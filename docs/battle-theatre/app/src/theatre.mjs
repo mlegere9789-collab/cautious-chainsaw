@@ -6,9 +6,10 @@ import { loadTerrain, buildWorld } from '../../render/prototype/src/world.mjs';
 import { Camera } from '../../render/prototype/src/camera.mjs';
 import { RenderHost } from './render-host.mjs';
 import { makeGeo } from './geo.mjs';
+import { epilogueRows, mergeEpilogue, jumpTime } from './epilogue.mjs';
 import { BATTLE, EPILOGUE, chapterOf, clampT, minOf, fmtDate, fmtTime, fmtShort } from './clock.mjs';
 import { Environment, BAND_NAMES } from './environment.mjs';
-import { loadTimeline, loadConflicts, loadOverlay, loadEnvironmentFiles, loadBookmarks, loadHistoryData, DEFAULT_SCENARIO, scenarioIsDefault } from './data.mjs';
+import { loadTimeline, loadConflicts, loadOverlay, loadEpilogue, loadEnvironmentFiles, loadBookmarks, loadHistoryData, DEFAULT_SCENARIO, scenarioIsDefault } from './data.mjs';
 import { createStubHistory, STUB_LINKS } from './history/stub.mjs';
 import { createRealHistory } from './history/real.mjs';
 import { worldFromUnits } from './world-from-units.mjs';
@@ -61,7 +62,8 @@ export class Theatre {
     const step = (txt, f) => { if (this.dead) return; this.els.step.textContent = txt; this.els.bar.style.width = Math.round(f * 100) + '%'; };
     try {
       step('Reading the timeline, sources and sky tables', 0.04);
-      const [timeline, conflicts, [eph, wxf], bookmarks, overlay] = await Promise.all([loadTimeline(), loadConflicts(), loadEnvironmentFiles(), loadBookmarks(), loadOverlay()]); if (this.dead) return;
+      const [timeline0, conflicts, [eph, wxf], bookmarks, overlay, epilogue] = await Promise.all([loadTimeline(), loadConflicts(), loadEnvironmentFiles(), loadBookmarks(), loadOverlay(), loadEpilogue()]); if (this.dead) return;
+      this.epilogue = epilogue; const timeline = epilogue ? mergeEpilogue(timeline0, epilogueRows(epilogue)) : timeline0;
       this.tlOverlay = overlay; this.timeline = timeline; this.conflicts = conflicts; this.state.scenario = DEFAULT_SCENARIO(conflicts); this.bookmarks = bookmarks; this.env = new Environment(eph, wxf);
       this.timed = timeline.filter(e => e.t != null && e.t >= BATTLE.from && e.t < BATTLE.to);
       step('Loading the ground', 0.2); await idle();
@@ -160,7 +162,8 @@ export class Theatre {
   }
   jumpEvent(e) {
     let t = e.t, say;
-    if (t == null) { t = e.date ?? this.state.t; say = `Time not recorded${e.phrase ? ` (${e.phrase})` : ''}. Moved to the start of the day.`; }
+    if (e.chapter === 'epilogue') { t = jumpTime(e); say = e.timeState === 'not-established' ? `${e.id}: no clock time is established for this row. Moved to the start of ${fmtDate(t)}, in the epilogue chapter.` : e.timeState === 'window' ? `${e.id}: the sources give a window, no default chosen. Moved to the start of it, ${fmtDate(t)} ${fmtTime(t)}.` : `Jumped to ${fmtDate(t)} ${fmtTime(t)}.`; }
+    else if (t == null) { t = e.date ?? this.state.t; say = `Time not recorded${e.phrase ? ` (${e.phrase})` : ''}. Moved to the start of the day.`; }
     else say = `Jumped to ${fmtDate(t)} ${fmtTime(t)}.`;
     this.state.event = e; const ch = chapterOf(t); this.setTime(t, { chapter: ch, say }); this.bus.emit('event', e);
   }

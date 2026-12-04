@@ -183,7 +183,33 @@ def build():
     return paths, kit_specs, weapons, artillery, cavalry
 
 
+def check():
+    """--check: build into a temporary folder and compare byte for byte with the tables in docs/battle-theatre/kit (exit 1 when a table is out of step with its data modules)."""
+    import tempfile
+    global OUT
+    real = OUT
+    with tempfile.TemporaryDirectory() as tmp:
+        OUT = tmp
+        try:
+            paths, _ks, _w, _a, _c = build()
+        finally:
+            OUT = real
+        bad = []
+        for p in paths:
+            n = os.path.basename(p)
+            have = open(os.path.join(real, n), "rb").read() if os.path.exists(os.path.join(real, n)) else None
+            if have != open(p, "rb").read():
+                bad.append(n)
+    for n in bad:
+        print("DIFF %s differs from what the data modules build" % n)
+    if not bad:
+        print("build_kit_data --check: the four kit tables are in step with the data modules")
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if "--check" in sys.argv[1:]:
+        sys.exit(check())
     paths, ks, w, a, c = build()
     for p in paths:
         print(p, os.path.getsize(p))

@@ -417,12 +417,35 @@
    "spec_names": [
     "the epilogue"
    ],
-   "modules": [],
+   "modules": [
+    "epilogue.mjs",
+    "../data/epilogue.json"
+   ],
    "datum_classes": [],
-   "mark_evidence": [],
+   "mark_evidence": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/epilogue-ui.mjs",
+     "patterns": [
+      "pill(m.tier)",
+      "Seeded, unverified",
+      "glyphSVG('open gap', 14)",
+      "data-tier=\"open gap\"",
+      "regLink(g.register"
+     ],
+     "what": "the epilogue card prints the tier, the unverified or source-checked status, the evidence strength and the sources of each row, and every open gap with the gap glyph and its register link"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ui/panels.mjs",
+     "patterns": [
+      "epilogueCard(e, th.epilogue)",
+      "epilogueGapsBlock(th.epilogue)",
+      "glyphSVG(e.tier"
+     ],
+     "what": "the Events panel lists the epilogue rows with their tier glyph, shows the card of the selected row and the open gaps of the chapter"
+    }
+   ],
    "node_checks": [],
-   "present": false,
-   "note": "the product has no epilogue module yet (gate Q28)"
+   "present": true
   },
   {
    "id": "later_layers",

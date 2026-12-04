@@ -30,6 +30,9 @@ export async function loadTimeline() {
   return rows;
 }
 
+// ---- the epilogue chapter (PDF B.12): rows E-001..E-014, sources and gaps (data/epilogue.json); absent file: the chapter lists no events and says so
+export const loadEpilogue = () => getJSON(URLS.data + 'epilogue.json').catch(e => { console.warn('epilogue chapter not read:', e.message || e); return null; });
+
 // ---- markers of the timeline rows and the source catalog (data/timeline-overlay.json); absent file: the viewer shows the rows as before
 export const loadOverlay = () => getJSON(URLS.data + 'timeline-overlay.json').catch(e => { console.warn('timeline overlay not read:', e.message || e); return null; });
 

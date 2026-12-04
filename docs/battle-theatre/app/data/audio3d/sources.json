@@ -1,5 +1,5 @@
 {
- "_doc": "Ledger of every recording the sound engine knows about. Built from audio/pilot/LEDGER.csv (round 1) and audio/pilot2/LEDGER2.csv (rounds 2 and 3). 'weaponMatch': 'type' = real recording of the right TYPE of weapon or call (model not identified), 'related' = related sound used as a stand-in or reference only. 'shippable' = the licence allows use on a free educational site with attribution and derived audio (CC BY-SA, NC and ND are false). Nothing is loaded by default: the build lists a recording as present only when the page actually loads it (panel). sha256 of every file re-verified on 2026-10-31.",
+ "_doc": "Ledger of every recording the sound engine knows about. Built from audio/pilot/LEDGER.csv (round 1) and audio/pilot2/LEDGER2.csv (rounds 2 and 3). 'weaponMatch': 'type' = real recording of the right TYPE of weapon or call (model not identified), 'related' = related sound used as a stand-in or reference only. 'shippable' = the licence allows use on a free educational site with attribution and derived audio (CC BY-SA, NC and ND are false). Nothing is loaded by default: the build lists a recording as present only when the page actually loads it (panel). sha256 of every file re-verified on 2026-10-31. Every entry is a modern recording (provenanceMark) and never evidence of the 1863 sound. tier: the tier of the sound family the entry stands in for in src/audio3d/catalog.mjs; an entry that no family lists (reference material, not used for any sound of the product) states no tier: it is an open gap (tierNote) with register entry EG-AUD-G01.",
  "generated": "2026-11-04",
  "sources": [
   {
@@ -27,7 +27,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"small_arms\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-234869",
@@ -54,7 +57,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"small_arms\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-538795",
@@ -81,7 +87,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"small_arms\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-662875",
@@ -108,7 +117,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"small_arms\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-675623",
@@ -135,7 +147,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "WC-VOLLEY-SALUTE",
@@ -162,7 +178,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "FS-125348",
@@ -189,7 +209,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"artillery_report\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-187767",
@@ -216,7 +239,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"artillery_report\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-182822",
@@ -243,7 +269,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"artillery_report\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-442293",
@@ -270,7 +299,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"voices_crowd\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-125346",
@@ -297,7 +329,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "FS-162628",
@@ -324,7 +360,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"voices_crowd\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-BATTLE-CLIP3",
@@ -351,7 +390,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": false,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "WC-BATTLE4",
@@ -378,7 +421,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": false,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "FS-438633",
@@ -405,7 +452,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "FS-125347",
@@ -432,7 +483,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"signals_drum\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-ASSEMBLY-USMB",
@@ -459,7 +513,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-RECALL-USMB",
@@ -486,7 +543,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "IA-TAPS",
@@ -513,7 +573,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-361482",
@@ -540,7 +603,11 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "open gap",
+   "tierNote": "tier not stated",
+   "register": "EG-AUD-G01"
   },
   {
    "ledgerId": "FS-18229",
@@ -567,7 +634,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"horses_wheels\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "FS-486026",
@@ -594,7 +664,10 @@
    "retrieved": "2026-10-19",
    "ledger": "audio/pilot/LEDGER.csv",
    "shippable": true,
-   "round": 1
+   "round": 1,
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"shell_flight\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-SALUTE-CANNON",
@@ -617,7 +690,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "6e6c11a9f0cd9c89daca6a178c97d50c486d314a",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/01_Salute_Cannon_Reveille.ogg"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/01_Salute_Cannon_Reveille.ogg",
+   "provenanceMark": "modern recording",
+   "tier": "plausible-procedural",
+   "tierBasis": "tier of the sound family \"artillery_report\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-ASSEMBLY",
@@ -640,7 +716,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "c0ec5efb299648599ba47e9fc12aabe52f1d9e90",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Assembly.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Assembly.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-ATTENTION",
@@ -663,7 +742,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "f684d529d7c3bfc200fec77c1955750952f7358e",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Attention.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Attention.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-RECALL",
@@ -686,7 +768,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "b9231427bac39b92f6b5b4b084fd59ab22de62e1",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Recall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Recall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-RETREAT",
@@ -709,7 +794,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "e82604399d72df4d17b20c9ad0e8e60c9984ff27",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Retreat.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Retreat.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-REVEILLE",
@@ -732,7 +820,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "1a4cf294f4d73bdc48beb0b2ae34e81c6c489b70",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Reveille.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Reveille.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-TATTOO",
@@ -755,7 +846,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "216413bd149db3c37d6695a6052255bdcea61e72",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tattoo.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tattoo.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-TAPS",
@@ -778,7 +872,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "237ceafd983868d143ff146a537538ad1b8d5d4d",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Taps.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Taps.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-TOCOLOR",
@@ -801,7 +898,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "effaede951c6495edb4928515b539a9406355294",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/ToTheColor.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/ToTheColor.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-OFFICERSCALL",
@@ -824,7 +924,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "8e6b61e32494fbe30f0fa39854bc2970687bfc7c",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/OfficersCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/OfficersCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-MESSCALL",
@@ -847,7 +950,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "62f9c30ba8c34e8d495764bf966dd35273c56a2c",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/MessCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/MessCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-SICKCALL",
@@ -870,7 +976,10 @@
    "shippable": true,
    "round": 2,
    "commonsSha1": "f673b5b5a2e23689b89b40b171bbf638b3e6de2f",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/SickCall.ogg"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/SickCall.ogg",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-DRILLCALL",
@@ -893,7 +1002,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "f1b2d01c11fc5aef0c8b718e07a8e8204e44296e",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/DrillCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/DrillCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-SCHOOLCALL",
@@ -916,7 +1028,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "75a96eae1f3bcc10677bb217d91feae84765b115",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/SchoolCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/SchoolCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-FATIGUECALL",
@@ -939,7 +1054,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "f52756382c18aad41f58dd20f556c2a33ecb7ed6",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/FatigueCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/FatigueCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-CHURCHCALL",
@@ -962,7 +1080,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "46d04c85c386eb06c7296d918304823c45ce5396",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/ChurchCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/ChurchCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-FIRSTCALL",
@@ -985,7 +1106,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "87104c7cbe43fd6d6e335c73a7a241973727cb12",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/FirstCall.mp3"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/FirstCall.mp3",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-TOARMS",
@@ -1008,7 +1132,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "e750ef0a162f00c7615f9a72bc8523a781db6a4d",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/To_Arms.ogg"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/To_Arms.ogg",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-FIRECALL",
@@ -1031,7 +1158,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "9fd41d11ebe87d4b2ebcd448bb78fb05ed16a98f",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Fire_Call.ogg"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Fire_Call.ogg",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   },
   {
    "ledgerId": "WC-DOUBLETIME",
@@ -1054,7 +1184,10 @@
    "shippable": true,
    "round": 3,
    "commonsSha1": "5baa1990c596f9532ea5d3f6ad405bc37fb35fbd",
-   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Double_Time.ogg"
+   "commonsFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Double_Time.ogg",
+   "provenanceMark": "modern recording",
+   "tier": "inferred",
+   "tierBasis": "tier of the sound family \"signals_bugle\" that this recording stands in for (src/audio3d/catalog.mjs FAMILIES); the recording itself is modern, not evidence of the 1863 sound"
   }
  ],
  "blocked": [

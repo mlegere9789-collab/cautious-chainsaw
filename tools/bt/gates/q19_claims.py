@@ -307,6 +307,19 @@ def main(argv=None):
                  {'looked_for': list(SECTION_P_LEDGERS)}, check='Q19.7')
     else:
         rec.item('Q19/Q19.7/section-p-ledger', 'PASS', 'a claim ledger file of Section P exists: %s' % ', '.join(sec_p), {'files': sec_p}, check='Q19.7')
+        # the ledger's own counts (tools/bt/build_claim_ledger.py): a claim without a re-findable span is kept and counted, and it fails (P.4); nothing is excused
+        try:
+            lm = json.load(open(os.path.join(env.root, *sec_p[0].split('/')), encoding='utf-8')).get('meta') or {}
+        except (OSError, ValueError):
+            lm = {}
+        if lm.get('claims') is not None:
+            ns = lm.get('no_span') or 0
+            rec.item('Q19/Q19.7/section-p-ledger-spans', 'FAIL' if ns else 'PASS', ('%d of %d claims of the Section P ledger have no re-findable span (P.4: a claim without a span fails)' % (ns, lm['claims'])) if ns else
+                     ('every one of the %d claims of the Section P ledger has a span' % lm['claims']),
+                     {'claims': lm['claims'], 'with_span': lm.get('with_span'), 'no_span': ns, 'no_span_by_reason': lm.get('no_span_by_reason'), 'ocr_aligned_spans': lm.get('ocr_aligned_spans'), 'by_origin': lm.get('by_origin'),
+                      'inputs_not_read': lm.get('inputs_not_read')}, check='Q19.7')
+        else:
+            rec.item('Q19/Q19.7/section-p-ledger-spans', 'FAIL', 'the Section P ledger file has no meta counts (not built by tools/bt/build_claim_ledger.py)', {'file': sec_p[0]}, check='Q19.7')
     dp = os.path.join(env.bt, 'app', 'data', 'claim-dispositions.json')
     try:
         disp = rec.read_json(dp, 'disposition table')

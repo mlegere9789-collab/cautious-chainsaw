@@ -353,7 +353,7 @@ def main(argv=None):
         except (AttributeError, ValueError):
             pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--train', choices=['R0', 'R1a', 'R1b', 'R1c', 'R1d', 'R1e', 'R1f', 'R1g'], help='train to build (default R0)')
+    ap.add_argument('--train', choices=['R0', 'R1a', 'R1b', 'R1c', 'R1d', 'R1e', 'R1f', 'R1g', 'R1h'], help='train to build (default R0)')
     ap.add_argument('--all', action='store_true', help='build every train (R0, R1a, R1b, R1c) into release/<train>')
     ap.add_argument('--out', help='output directory (default release/<train>); must be under release/ or tmp/')
     ap.add_argument('--with', dest='with_groups', action='append', default=[], metavar='GROUP',
