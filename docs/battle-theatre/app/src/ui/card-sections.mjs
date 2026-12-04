@@ -38,8 +38,8 @@ export function lossLive(th, i, t) {
 // ---- guns
 export function gunsRows(u) {
   const g = u.guns; if (!g || g.status === 'not_applicable') return '';
-  if (g.status === 'drawn') return `<div class="row"><dt>Guns</dt><dd>${fmtN(g.count)} drawn (${esc(g.printed)}), each with a detachment of ${g.crew_per_gun} (gunner and Nos. 1-8)<br><span class="mini">${esc(g.limbers)}. Tier ${esc(g.tier)}${g.weak_source ? ', weak source' : ''}. The renderer has one gun model: the type is named here, not shown.</span></dd></div>`;
-  return `<div class="row"><dt>Guns</dt><dd>not drawn: ${esc(g.reason)}</dd></div>`;
+  if (g.status === 'drawn') return `<div class="row"><dt>Guns</dt><dd>${fmtN(g.count)} drawn (${esc(g.printed)}), each with a detachment of ${g.crew_per_gun} (gunner and Nos. 1-8)<br><span class="mini">${esc(g.limbers)}. ${pill(g.tier || 'open gap')}${g.weak_source ? ', weak source' : ''}. The renderer has one gun model: the type is named here, not shown.</span></dd></div>`;
+  return `<div class="row"><dt>Guns</dt><dd>not drawn: ${esc(g.reason)}<br>${pill(g.tier || 'open gap')}</dd></div>`;
 }
 
 // ---- formation

@@ -940,8 +940,9 @@ def _figs(o):
 
 
 def conflict_membership(lines):
-    """{id: message}: an alternative of a conflict set that (a) is a component of another alternative's total (its period lies strictly inside the period of another member of the set: one day's
-    fight against the return of the whole battle), or (b) agrees with another member of its set (same unit, field, overlapping period, identical figures). Neither is a rival value."""
+    """{id: message}: an alternative of a conflict set that (a) is a component of another alternative's total: its period is one day, inside the longer period of another member of the set (one day's
+    fight against the return of the whole battle) and every figure of the line is within that total, or (b) agrees with a sibling of its set (same unit, field, overlapping period, identical figures)
+    when every member of the set states the same figures, so no rival value is left. Neither is an alternative of a source conflict."""
     sets = {}
     for lid, o in lines:
         c = o.get('conflict')
@@ -955,13 +956,16 @@ def conflict_membership(lines):
                 if lid2 == lid or o2.get('field') != o.get('field') or o2.get('unit_id') != o.get('unit_id'):
                     continue
                 d2 = _dates(o2, True)
-                if d1 and d2 and d1 != d2 and d2[0] <= d1[0] and d1[1] <= d2[1]:
-                    out[lid] = 'component of a total: the period %s..%s lies inside the period %s..%s of %s in the same conflict set %r; one day of a fight is a component of the return, not an alternative (take the key off this line, or off both if no rival is left)' % (d1[0], d1[1], d2[0], d2[1], lid2, key)
-                    break
-                f1, f2 = _figs(o), _figs(o2)
-                if f1 is not None and f1 == f2 and _overlap(d1, d2) and lid > lid2:
-                    out[lid] = 'agrees with %s of its conflict set %r (same unit, field, overlapping period, identical figures): a corroboration is not an alternative, take the key off both when no rival value is left' % (lid2, key)
-                    break
+                if o.get('field') == 'casualties' and d1 and d2 and d1[0] == d1[1] and d1 != d2 and d2[0] <= d1[0] <= d2[1]:
+                    a, b = cas_facts(o['value']), cas_facts(o2['value'])
+                    sh = [k for k in a if k in b]
+                    if sh and all(a[k] <= b[k] for k in sh):
+                        out[lid] = 'component of a total: the one day %s lies inside the period %s..%s of %s in the same conflict set %r and every figure is within that total; one day of a fight is a component of the return, not an alternative (take the key off this line, and off the rest of the set if no rival is left)' % (d1[0], d2[0], d2[1], lid2, key)
+                        break
+        figs = {_figs(o) for _l, o in ms}
+        if len(ms) > 1 and None not in figs and len(figs) == 1 and all(_overlap(_dates(o, True), _dates(ms[0][1], True)) for _l, o in ms):
+            for lid, _o in ms:
+                out.setdefault(lid, 'agrees with every other member of its conflict set %r (same unit, field, overlapping period, identical figures): a corroboration is not an alternative, no rival value is left (take the key off every member)' % key)
     return out
 
 

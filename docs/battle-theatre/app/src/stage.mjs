@@ -14,6 +14,7 @@
 import { EventCache, hashState } from '../../sim/cache.mjs';
 import { fmix32 } from '../../sim/rng.mjs';
 import { hsh } from '../../render/prototype/src/math.mjs';
+import { soldierPlace } from '../../render/prototype/src/world.mjs';
 import { ACTIVITIES } from './history/contract.mjs';
 import { angleLerp } from './geo.mjs';
 import { SEED } from './config.mjs';
@@ -324,5 +325,7 @@ export class Stage {
   stateHash(tMin) { return hashState(this.cache.at(tMin * 60)); }
   header() { return this.cache.header(); }
   // unit centre at the current frame, with its formation extents, for the overlay
+  // world x, z of figure g (index in the world's soldier table) at the renderer's animation clock: the renderer's own placement, so a mark sits on the man it marks
+  individualPlace(g, out) { return soldierPlace(this.w, g, this.animT == null ? 40 : this.animT, out); }
   footprint(i, out) { const c = Math.cos(this.ch[i]), s = Math.sin(this.ch[i]); out.x = this.cx[i]; out.z = this.cz[i]; out.c = c; out.s = s; out.b = this.bbox[i]; return out; }
 }

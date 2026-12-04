@@ -1,0 +1,52 @@
+// Marks of the evidence overlay beyond the unit outline (gate Q23.3, Q23.5, Q23.8): the plausible-procedural mark on every individual soldier (EG-0001), the gap tray for what has no place,
+// and works whose tier shows in the outline pattern and glyph, never in colour alone.
+//   node --test docs/battle-theatre/app/tests/overlay-marks.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Overlay, INDIVIDUAL_MARK_DIST } from '../src/overlay.mjs';
+import { TIER_STYLE } from '../src/config.mjs';
+
+function recorder() {
+  const log = []; const state = {};
+  const c = new Proxy({}, { get(_, k) { if (k === 'measureText') return s => ({ width: String(s).length * 6 }); if (k === 'setLineDash') return a => log.push(['dash', Array.from(a)]); if (k in state) return state[k]; return (...a) => log.push([String(k), a]); }, set(_, k, v) { state[k] = v; log.push(['set:' + String(k), v]); return true; } });
+  return { c, log };
+}
+// orthographic-like camera: screen x = world x, screen y = H - world z; w (distance) = cw
+function mk({ n = 1, men = 6, cw = 100, present = 1, tiers = ['documented'], withPlace = true, W = 800, H = 800 } = {}) {
+  const { c, log } = recorder(), k = 2 / W * cw, vp = new Float32Array(16); vp[0] = k; vp[9] = k; vp[10] = 1; vp[15] = cw; vp[12] = -cw; vp[13] = -cw;
+  const st = { n, present: new Uint8Array(n).fill(present), cx: new Float32Array(n).fill(400), cz: new Float32Array(n).fill(400), sig: new Float32Array(n), footprint(i, o) { o.x = this.cx[i]; o.z = this.cz[i]; o.c = 1; o.s = 0; o.b = [-30, 30, -30, 30]; return o; } };
+  if (withPlace) { st.w = { units: Array.from({ length: n }, (_, i) => ({ first: i * men, count: men })) }; st.individualPlace = (g, out) => { out[0] = 100 + (g % 40) * 10; out[1] = 100 + Math.floor(g / 40) * 10; out[2] = 0; return out; }; }
+  const units = Array.from({ length: n }, (_, i) => ({ id: 'u' + i, short: 'u' + i, tier: tiers[i % tiers.length] }));
+  const ov = new Overlay({ canvas: { getContext: () => c, width: W, height: H }, stage: st, layer: { units }, cam: { vp }, T: { h: () => 0 }, scope: { add() {} } }); ov.resize(W, H, 1); ov.show = true;
+  return { ov, log, st };
+}
+const count = (log, op) => log.filter(e => e[0] === op).length;
+
+test('Q23.5: every individual soldier of a unit in close view carries the plausible-procedural mark (triangle glyph, its outline pattern and colour)', () => {
+  const { ov, log } = mk({ men: 6 }); ov.draw(0, { objects: false });
+  const P = TIER_STYLE['plausible-procedural'], i0 = log.findIndex(e => e[0] === 'set:data-individuals'); void i0;
+  const tri = log.filter(e => e[0] === 'closePath').length; assert.ok(tri >= 6, 'one triangle per man, counted ' + tri);
+  assert.ok(log.some(e => e[0] === 'set:strokeStyle' && e[1] === P.color), 'the individual mark has the colour of the tier'); assert.ok(log.some(e => e[0] === 'dash' && JSON.stringify(e[1]) === JSON.stringify(P.dash)), 'and its outline pattern');
+  assert.equal(ov.individualsDrawn, 6, 'the overlay reports how many individuals it marked');
+});
+test('Q23.5: the individual mark is not thinned: all men of every near unit are marked (no cap), men off screen are culled and counted as culled', () => {
+  const a = mk({ n: 3, men: 120 }); a.ov.draw(0, { objects: false }); assert.equal(a.ov.individualsDrawn, 360);
+  const far = mk({ n: 1, men: 50, cw: 3000 }); far.ov.draw(0, { objects: false }); assert.equal(far.ov.individualsDrawn, 0, 'beyond the close-view distance the unit mark stands for them');
+  assert.ok(INDIVIDUAL_MARK_DIST > 0);
+});
+test('Q23.5: the unit that is not present has no individual marks; an overlay that is off draws nothing', () => {
+  const a = mk({ present: 0 }); a.ov.draw(0, { objects: false }); assert.equal(a.ov.individualsDrawn, 0);
+  const b = mk(); b.ov.show = false; b.ov.draw(0, { objects: false }); assert.equal(b.ov.individualsDrawn, 0);
+});
+test('Q23.8: with open-gap items that have no place, the overlay draws the gap tray (square glyph, gap outline pattern) and says how many', () => {
+  const { ov, log } = mk({ present: 0, withPlace: false }); ov.draw(0, { objects: false, gaps: { units: 108, works: 3 } });
+  const G = TIER_STYLE['open gap']; assert.ok(log.some(e => e[0] === 'rect'), 'the square glyph of the gap tier'); assert.ok(log.some(e => e[0] === 'dash' && JSON.stringify(e[1]) === JSON.stringify(G.dash)));
+  const txt = log.filter(e => e[0] === 'fillText').map(e => e[1][0]).join(' | '); assert.match(txt, /108 units/); assert.match(txt, /3 works/); assert.match(txt, /open gap/i); assert.match(txt, /not drawn/);
+  assert.deepEqual(ov.gapTray, { units: 108, works: 3 });
+  const none = mk({ present: 0, withPlace: false }); none.ov.draw(0, { objects: false, gaps: { units: 0, works: 0 } }); assert.equal(count(none.log, 'fillText'), 0); assert.equal(none.ov.gapTray, null);
+});
+test('Q23.3 works: documented and inferred works differ in outline pattern and glyph, not only in colour', () => {
+  const objs = ['documented', 'inferred', 'plausible-procedural', 'open gap'].map((tier, i) => ({ id: 'W' + i, name: 'w' + i, tier, pre_existing: true, line: [{ lng: 0, lat: 0 }, { lng: 1, lat: 1 }] }));
+  const sig = {};
+  for (const o of objs) { const { ov, log } = mk({ n: 0, withPlace: false }); ov.draw(0, { objects: [o], progress: () => 1, geo: { xz: (lng, lat) => [100 + lng * 200, 100 + lat * 200] } }); const dashes = log.filter(e => e[0] === 'dash').map(e => JSON.stringify(e[1])); const glyphs = count(log, 'arc') + count(log, 'rect') * 10 + count(log, 'closePath') * 100; sig[o.tier] = dashes.join('') + '/' + glyphs; }
+  assert.equal(new Set(Object.values(sig)).size, 4, JSON.stringify(sig));
+});

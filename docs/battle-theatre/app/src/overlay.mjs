@@ -8,6 +8,9 @@ const GLYPH = {
   triangle(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath(); },
   square(c, x, y, r) { c.beginPath(); c.rect(x - r * .8, y - r * .8, r * 1.6, r * 1.6); },
 };
+// Individual soldiers (register EG-0001: "Tier overlay glyph 2 on every individual"): every man of a unit that is in close view carries the plausible-procedural mark. The record gives no enlisted man's
+// face or action, so the individual level is procedural wherever the unit level is documented. Men outside the picture are culled, none is thinned: no cap on the number of marks.
+export const INDIVIDUAL_MARK_DIST = 160;
 export function glyphSVG(tier, size = 14) {
   const s = TIER_STYLE[tier] || TIER_STYLE['open gap'], c = size / 2, r = size * .36;
   const shape = { circle: `<circle cx="${c}" cy="${c}" r="${r}"`, diamond: `<path d="M${c} ${c - r}L${c + r} ${c}L${c} ${c + r}L${c - r} ${c}Z"`, triangle: `<path d="M${c} ${c - r}L${c + r * .95} ${c + r * .8}L${c - r * .95} ${c + r * .8}Z"`, square: `<rect x="${c - r * .8}" y="${c - r * .8}" width="${r * 1.6}" height="${r * 1.6}"` }[s.glyph];
@@ -17,7 +20,7 @@ export function glyphSVG(tier, size = 14) {
 export class Overlay {
   constructor({ canvas, stage, layer, cam, T, scope }) {
     this.cv = canvas; this.c = canvas.getContext('2d'); this.stage = stage; this.layer = layer; this.cam = cam; this.T = T; this.show = false; this.selected = -1; this.hover = -1; this.dpr = 1; this.w = 0; this.h = 0;
-    this.tmp = { x: 0, z: 0, c: 1, s: 0, b: null }; this.sx = new Float32Array(8); this.proj = [0, 0, 0]; this.screen = new Float32Array(stage.n * 3); this.objectsOn = true; this.tMin = 0; this.sigma = 0;
+    this.tmp = { x: 0, z: 0, c: 1, s: 0, b: null }; this.sx = new Float32Array(8); this.proj = [0, 0, 0]; this.screen = new Float32Array(stage.n * 3); this.objectsOn = true; this.tMin = 0; this.sigma = 0; this.individualsDrawn = 0; this.gapTray = null;
     this.ids = layer.units; this.font = '12px system-ui, sans-serif';
     scope.add(() => { this.cv.width = 0; this.c = null; });
   }
@@ -35,7 +38,7 @@ export class Overlay {
   }
   draw(tMin, opts) {
     const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin;
-    const st = this.stage, p = this.proj, units = this.ids; let labels = 0;
+    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.gapTray = null;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
       for (let i = 0, nU = units.length; i < nU; i++) {                      // the layer's units (a drawn gun's detachment is appended after them and has no card)
@@ -48,12 +51,34 @@ export class Overlay {
           if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); c.fillStyle = S.color + '33'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); drawn = true; }
         }
         if (!drawn) { const r = 5; GLYPH[S.glyph](c, p[0], p[1], r); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
+        if (big && p[2] < INDIVIDUAL_MARK_DIST && st.individualPlace) this.drawIndividuals(c, i);                 // the plausible-procedural mark on every individual soldier (EG-0001)
         if (p[2] < 420 && labels < 14) { labels++; c.fillStyle = '#ecebe6'; c.globalAlpha = .85; c.fillText(units[i].short, p[0] + 8, p[1] - 6); c.globalAlpha = 1; }
       }
     }
     if (opts.objects) this.drawObjects(c, opts);
+    if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);
     if (this.hover >= 0 && this.hover !== this.selected && st.present[this.hover]) this.ring(c, this.hover, '#ffffff', 1.4, false);
     if (this.selected >= 0 && st.present[this.selected]) this.ring(c, this.selected, '#e8d5a3', 2.2, true);
+  }
+  // one triangle (the glyph of plausible-procedural) per man of unit i, in one path; the placement is the renderer's own (stage.individualPlace)
+  drawIndividuals(c, i) {
+    const st = this.stage, w = st.w && st.w.units && st.w.units[i]; if (!w) return; const S = TIER_STYLE['plausible-procedural'], q = this.ip || (this.ip = [0, 0, 0]), p = this.proj, W = this.w, H = this.h; let n = 0;
+    c.beginPath();
+    for (let a = 0; a < w.count; a++) {
+      st.individualPlace(w.first + a, q); if (!this.project(q[0], this.T.h(q[0], q[1]) + 2.1, q[1], p)) continue; if (p[0] < -8 || p[0] > W + 8 || p[1] < -8 || p[1] > H + 8) continue;
+      const x = p[0], y = p[1], r = 3; c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath(); n++;
+    }
+    this.individualsDrawn += n; if (!n) return;
+    c.fillStyle = S.color + '66'; c.fill(); c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
+  }
+  // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
+  drawGapTray(c, g) {
+    const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} units`); if (g.works > 0) parts.push(`${g.works} works`);
+    const t1 = `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = 'Views, Units lists each one with its register entry.';
+    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = Math.max(8, H - 190);
+    c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(x, by, bw, 44); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(x, by, bw, 44); c.setLineDash([]);
+    GLYPH.square(c, x + 16, by + 22, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#ecebe6'; c.fillText(t1, x + 32, by + 18); c.fillStyle = '#c9c7bd'; c.fillText(t2, x + 32, by + 34); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works };
   }
   ring(c, i, color, lw, label) {
     const p = this.proj, st = this.stage;
@@ -74,7 +99,7 @@ export class Overlay {
         let g = this.objPts.get(o.id); if (!g) { g = geo.xz(o.at.lng, o.at.lat); this.objPts.set(o.id, g); }
         const r = o.at.sigma_m; c.beginPath(); let ok = true, f0 = null;
         for (let k = 0; k <= 36; k++) { const a = k / 36 * 6.2832, wx = g[0] + Math.cos(a) * r, wz = g[1] + Math.sin(a) * r; if (!this.project(wx, T.h(wx, wz) + 1.5, wz, p)) { ok = false; break; } if (!f0) f0 = [p[0], p[1], p[2]]; k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
-        if (ok) { c.lineWidth = 1.6; c.strokeStyle = S.color; c.setLineDash(o.pre_existing ? [2, 3] : [8, 3]); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; if (f0 && f0[2] < 1800) { c.fillStyle = S.color; c.font = '11.5px system-ui'; c.fillText(`${o.name} · at ${o.at.place} (no mapped line)${o.pre_existing ? '' : ` · ${Math.round(prog * 100)}% built`}`, f0[0] + 6, f0[1] - 6); } }
+        if (ok) { c.lineWidth = 1.6; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; if (f0 && f0[2] < 1800) { c.fillStyle = S.color; c.font = '11.5px system-ui'; c.fillText(`${o.name} · at ${o.at.place} (no mapped line)${o.pre_existing ? '' : ` · ${Math.round(prog * 100)}% built`}`, f0[0] + 6, f0[1] - 6); } }
         continue;
       }
       let pts = this.objPts.get(o.id); if (!pts) { pts = o.line.map(q => geo.xz(q.lng, q.lat)); this.objPts.set(o.id, pts); }
@@ -85,7 +110,8 @@ export class Overlay {
         if (k > 0) { const seg = Math.hypot(x - pts[k - 1][0], z - pts[k - 1][1]); if (left < seg) { const f = left / seg; x = pts[k - 1][0] + (x - pts[k - 1][0]) * f; z = pts[k - 1][1] + (z - pts[k - 1][1]) * f; } left -= seg; }
         if (!this.project(x, T.h(x, z) + 1.5, z, p)) continue; started ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); if (!started) first = [p[0], p[1], p[2]]; started = true;
       }
-      c.lineWidth = o.pre_existing ? 2 : 3; c.strokeStyle = S.color; c.setLineDash(o.pre_existing ? [] : [8, 3]); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
+      c.lineWidth = o.pre_existing ? 2 : 3; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
+      if (first) { GLYPH[S.glyph](c, first[0], first[1], 5); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }       // the glyph of the tier at the start of the line
       if (first && first[2] < 900) { c.fillStyle = S.color; c.font = '11.5px system-ui'; c.fillText(o.name + (o.pre_existing ? '' : ` (${Math.round(prog * 100)}% built)`), first[0] + 6, first[1] - 6); }
     }
   }

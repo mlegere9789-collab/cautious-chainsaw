@@ -13,6 +13,7 @@ import { mountLayersBlock, mountStructScenarios } from './structures-ui.mjs';
 import { soundPanel, mountSoundBlock } from './sound-panel.mjs';
 import { mountExtToggles } from './ext-panel.mjs';
 import { epilogueCard, epilogueGapsBlock } from './epilogue-ui.mjs';
+import { sceneMarks, sceneMarksHtml, loadSceneMarkData } from './scene-marks.mjs';
 
 export const PANELS = Object.create(null);      // no inherited names: an added panel called "constructor" or "valueOf" is only a name (ui/ext-panel.mjs, chrome.mjs look panels up by name)
 const own = (name, th, fn) => { const ps = new Scope(name); PANELS[name].dispose = () => { ps.dispose(); PANELS[name].dispose = null; }; fn(ps); };
@@ -91,6 +92,13 @@ PANELS.events = {
   },
 };
 
+// Units of the order of battle that have no place the record establishes: not drawn, and listed here with the gap glyph and their register entry (gate Q23.8: no gap is concealed)
+export function gapUnitsHtml(th, ql = '') {
+  const gap = th.layer.units.filter(u => u.tier === 'open gap' && !u.drawn && (!ql || u.name.toLowerCase().includes(ql) || u.id.toLowerCase().includes(ql)));
+  if (!gap.length) return '';
+  return `<li class="day-h" role="presentation" data-gap-units>Open gap: ${gap.length} units with no place on the record (not drawn)</li>` + gap.map(u => `<li class="gap-unit" data-gap-unit="${esc(u.id)}" data-tier="open gap"><span class="glyph">${glyphSVG('open gap', 14)}</span><span class="when">${esc(u.short)} · ${u.side === 'union' ? 'Union' : 'Confederate'} · open gap</span><span class="what">${esc(u.name)}${u.register ? ' · ' + regLink(u.register, 'Register ' + u.register) : ''}</span></li>`).join('');
+}
+
 // ================= Views (camera bookmarks)
 const VIEWS_KEY = 'bt.savedViews';
 const readSaved = () => { try { return JSON.parse(localStorage.getItem(VIEWS_KEY) || '[]'); } catch { return []; } };
@@ -122,6 +130,7 @@ PANELS.views = {
           tools.innerHTML = `<input class="field" type="search" placeholder="Search units on the field now" aria-label="Search units" value="${esc(q)}" id="vw-q" data-autofocus style="margin-top:8px"><p class="mini" style="margin:8px 0 0">${th.layer.meta.stub ? LABEL_PLACEHOLDER + ': placeholder units only. ' : 'Only units the record can place are listed. '}A unit appears here only while it is on the field at the current time.</p>`;
           const ql = q.toLowerCase(), st = th.stage; const rows = []; for (let i = 0, nU = th.layer.units.length; i < nU && rows.length < 80; i++) if (st.present[i] && (!ql || th.layer.units[i].name.toLowerCase().includes(ql) || th.layer.units[i].id.toLowerCase().includes(ql))) rows.push(i);
           html = rows.map(i => { const u = th.layer.units[i]; return `<li><button type="button" class="item" data-kind="unit" data-id="${i}"><span class="glyph">${glyphSVG(u.tier, 14)}</span><span class="when">${esc(u.short)} · ${u.side === 'union' ? 'Union' : 'Confederate'} · ${fmtN(strengthDrawn(u))} figures</span><span class="what">${esc(u.name)}</span></button></li>`; }).join('') || '<li class="empty">No unit is on the field at this time.</li>';
+          html += gapUnitsHtml(th, ql);
         } else {
           const saved = readSaved();
           tools.innerHTML = `<div class="actions" style="margin:8px 0"><button type="button" class="btn-s" id="vw-save" data-autofocus>${ic('pin')}Save this view</button></div><p class="mini">Saved views stay in this browser only.</p>`;
@@ -230,13 +239,16 @@ PANELS.info = {
         ${th.structs ? `<h3>Structures</h3><p>Fences, walls, buildings, roads and the railway are drawn from the 1863 base-map layers, each with its own error and tier (click one for its card; Views has a switch for every class and lists what is not drawn). They are a reconstruction. Where only a point is known the place is marked with a pole, never a building; heights, roofs, colours and fence styles are generic and marked so; a change the record dates only to a day is shown half and half for that day. Works and pre-existing walls have no mapped line and stay rings at the place named.</p>` : ''}
         <h3>How well the record supports a mark</h3>
         <dl>${TIERS.map(t => `<dt>${glyphSVG(t, 16)} ${esc(TIER_STYLE[t].label)}</dt><dd>${{ documented: 'A source that is not just a lead supports exactly this.', inferred: 'Reasoned from sources; not stated outright.', 'plausible-procedural': 'Filled in where the record is silent, and marked so.', 'open gap': 'No source found. Shown as a gap, never hidden.' }[t]}</dd>`).join('')}</dl>
-        <p>Turn on <b>Evidence</b> to outline every unit by tier, then click a mark for its sources and register entry.</p>
+        <p>The Evidence marks are on when the page opens (the Evidence button switches them off). Every unit is outlined by tier, every man in close view carries the plausible-procedural triangle (EG-0001), and what has no place is listed as an open gap. Click a mark for its sources and register entry.</p>
+        <div id="in-scene"></div>
         <h3>Where sources disagree</h3><p>Open <b>Sources</b> to see every conflicting value. Each entry opens on a default chosen under delegated authority, reversible by the owner, with its tier; the plan's recommended value and every other value stay selectable, and one button switches every entry to the plan's value.</p>
         <h3>Keys</h3>
         <table class="table keys"><tr><td><span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span></td><td>fly</td></tr><tr><td><span class="kbd">Q</span> <span class="kbd">E</span></td><td>down, up</td></tr><tr><td><span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span></td><td>look (or drag)</td></tr><tr><td><span class="kbd">Shift</span></td><td>faster</td></tr><tr><td>Wheel</td><td>move forward or back</td></tr><tr><td><span class="kbd">Space</span></td><td>play or pause</td></tr><tr><td><span class="kbd">,</span> <span class="kbd">.</span></td><td>10 minutes back, forward (with Shift, one hour)</td></tr><tr><td><span class="kbd">[</span> <span class="kbd">]</span></td><td>previous, next event</td></tr><tr><td><span class="kbd">-</span> <span class="kbd">+</span></td><td>speed ${SPEEDS[0]}× to ${SPEEDS[SPEEDS.length - 1]}×</td></tr><tr><td><span class="kbd">O</span></td><td>evidence marks</td></tr><tr><td><span class="kbd">Home</span></td><td>whole field</td></tr><tr><td><span class="kbd">Esc</span></td><td>close a panel or clear the selection</td></tr></table>
         <h3>Data in this view</h3>
         <table class="table"><tr><th>Source of units</th><td>${esc(th.layer.meta.label)} (history layer contract ${esc(th.layer.meta.contract)})</td></tr><tr><th>Events</th><td>${fmtN(hd.events)} accepted, <span id="in-rej">${hd.rejected}</span> refused by the arrival rule</td></tr><tr><th>Seed · code</th><td>${hd.seed} · ${esc(hd.code)}</td></tr><tr><th>Input hash</th><td><code>${esc(hd.inputHash)}</code></td></tr><tr><th>Sources</th><td id="in-scn">${esc(scenarioLabel(th.state.scenario, th.conflicts))}</td></tr><tr><th>Renderer</th><td>${esc(th.host.api)}${th.host.info.vendor ? ' · ' + esc(th.host.info.vendor) : ''}<br><span class="mini">${esc(API_NOTE)}</span></td></tr></table>
       </div>`;
+      const sceneEl = body.querySelector('#in-scene'); let sceneData = {}; const paintScene = () => { sceneEl.innerHTML = sceneMarksHtml(sceneMarks(sceneData, th.wx || null)); }; paintScene(); loadSceneMarkData().then(d => { sceneData = d; if (sceneEl.isConnected) paintScene(); });
+      th.bus.on('time', () => { if (sceneEl.isConnected) paintScene(); }, ps);
       const now = body.querySelector('#in-now'); const paint = () => { const k = th.stats; if (k) now.textContent = `${fmtDate(th.state.t)} ${fmtTime(th.state.t)}: ${k.soldiers ? (th.layer.meta.stub ? `${fmtN(k.soldiers)} soldiers, ${k.guns} guns and ${k.units} units are on the field in this model. All are ${LABEL_PLACEHOLDER}s.` : `${fmtN(k.soldiers)} figures in ${k.units} placed units are on the field in this model.`) : (th.layer.meta.stub ? 'no unit is on the field in this model at this time.' : 'no unit the record can place is on the field at this time.')}`; };
       paint(); let at = 0; th.bus.on('frame', () => { const n = performance.now(); if (n - at > 500) { at = n; paint(); } }, ps);
       th.bus.on('scenario', () => { const h = th.stage.header(); body.querySelector('#in-rej').textContent = h.rejected; body.querySelector('#in-scn').textContent = scenarioLabel(th.state.scenario, th.conflicts); }, ps);

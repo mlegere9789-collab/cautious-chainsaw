@@ -42,12 +42,12 @@ export function mountChrome(th) {
   th.bus.on('panel', name => openPanel(name), sc);
   sc.add(() => { openP?.dispose?.(); openP = null; });
   // ---- evidence overlay
-  function setOverlay(on) {
+  function setOverlay(on, quiet = false) {
     th.state.overlay = on; el.ovBtn.setAttribute('aria-pressed', String(on)); el.legend.hidden = !on;
     if (on && !el.legend.childElementCount) el.legend.innerHTML = TIERS.map(t => `<span>${glyphSVG(t, 16)}${esc(TIER_STYLE[t].label)}</span>`).join('') + `<span style="color:var(--muted)">Click a mark for its sources</span>`;
-    th.announce(on ? 'Evidence marks on. Units are outlined by how well the record supports them.' : 'Evidence marks off.');
+    if (!quiet) th.announce(on ? 'Evidence marks on. Units are outlined by how well the record supports them.' : 'Evidence marks off.');
   }
-  sc.on(el.ovBtn, 'click', () => setOverlay(!th.state.overlay)); th.setOverlay = setOverlay;
+  sc.on(el.ovBtn, 'click', () => setOverlay(!th.state.overlay)); th.setOverlay = setOverlay; setOverlay(th.state.overlay, true);        // the tier marks are on by default (DD-22, A-26): the viewer can switch them off
   // ---- clock face
   let lastMin = -1, lastSec = -1, chipSig = '', cntSig = '';
   function paint(force) {

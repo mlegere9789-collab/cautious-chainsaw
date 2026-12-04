@@ -41,7 +41,7 @@ async function extFileThere(path) { const u = new URL('./ext/' + path, import.me
 export class Theatre {
   constructor(tpl, opts = {}) {
     this.tpl = tpl; this.opts = opts; this.scope = new Scope('theatre'); this.bus = new Bus(); this.dead = false; this.ready = false; this.root = null; this.host = null;
-    this.state = { t: minOf(7, 1, 12), chapter: 'battle', playing: false, speed: 1, rate: 0, scenario: DEFAULT_SCENARIO(), overlay: false, selected: -1, selectedObj: -1, layers: DEFAULT_LAYERS(), structPD: {}, structChoice: {}, hover: -1, event: null, panel: null, follow: false,
+    this.state = { t: minOf(7, 1, 12), chapter: 'battle', playing: false, speed: 1, rate: 0, scenario: DEFAULT_SCENARIO(), overlay: true, selected: -1, selectedObj: -1, layers: DEFAULT_LAYERS(), structPD: {}, structChoice: {}, hover: -1, event: null, panel: null, follow: false,
       settings: { nightFloor: DEFAULTS.nightFloor, renderScale: DEFAULTS.renderScale, nearR: DEFAULTS.nearR, midR: DEFAULTS.midR, reduceMotion: null, labels: true, works: true, lightLock: false } };
     this.perf = { frames: [], cpu: [], gpu: [], long: [], longEntry: [], n: 0, maxKeep: 1500, phase: { light: 0, stage: 0, upload: 0, structs: 0, fx: 0, ext: 0, render: 0, overlay: 0, ui: 0 } }; this.anim = { t: 60, rate: 1 }; this.needSeek = true; this.needFx = true; this.light = {}; this.sample = {}; this.wx = null; this.lastLightKey = '';
     this.counters = { frames: 0, uploads: 0, replays: 0 };
@@ -242,7 +242,8 @@ export class Theatre {
     const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; this.counters.frames++; const p5 = performance.now();
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
-    this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? this.layer.objects.filter(o => o.line || o.at) : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo });
+    const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(u => u.tier === 'open gap' && !u.drawn).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
+    this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
     if (this.structs) drawStructureMarks(this, this.overlay);
     this.drawRain(dt, wx);
     const p6 = performance.now(); this.bus.emit('frame', dt);

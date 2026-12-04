@@ -1,24 +1,22 @@
 {
  "command": "python3 tools/bt/gates/q19_claims.py",
  "counts": {
-  "BLOCKED-INPUT": 1,
+  "BLOCKED-INPUT": 0,
   "COVERED": 0,
-  "FAIL": 122,
+  "FAIL": 123,
   "N/A": 48,
   "NOT-RUN": 0,
-  "PASS": 32
+  "PASS": 33
  },
- "finished_utc": "2026-12-04T16:18:00Z",
+ "finished_utc": "2026-12-04T16:35:15Z",
  "gate": "Q19",
- "incomplete_reasons": [
-  "1 item(s) NOT-RUN or BLOCKED-INPUT"
- ],
+ "incomplete_reasons": [],
  "independence": {
   "entries_with_a_recorded_relation": 0,
-  "manifest_entries": 4646
+  "manifest_entries": 4656
  },
  "input_hashes": {
-  "docs/battle-theatre/GOVERNANCE/claim_ledger.json": null,
+  "docs/battle-theatre/GOVERNANCE/claim_ledger.json": "05123155f54119a2856ebc584f49e6a456c5180024068ff8dea28559611ef560",
   "docs/battle-theatre/GOVERNANCE/conflict_register.json": "6040508e245ea81dbffe8e1c165ba2360b4ea3275a51ca3a4dd360480be706b6",
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/GOVERNANCE/library/acquired.json": "3cda8422985297507e877e94606034f6428d96234499da6a42ba2b9aad719347",
@@ -29,7 +27,7 @@
   "docs/battle-theatre/GOVERNANCE/library/status_3.json": "faf77daaf011303222f60d4a1adcae8394d8c32895e949f78150d5b46dcd7e76",
   "docs/battle-theatre/GOVERNANCE/library/status_4.json": "41ba154a46f22fdbd9a0fb2e330073c7c409c640b2ef07f8a0f4896617fef99e",
   "docs/battle-theatre/GOVERNANCE/library/status_5.json": "6c7ac45aed89b2955c5e414eb81f41549afa26d88fc07693f383286fbe40f682",
-  "docs/battle-theatre/GOVERNANCE/register_index.json": "cacafbbbb624ed6e3c1d2208b9c1c902903964a497bfb27b634c0fdd62c176b2",
+  "docs/battle-theatre/GOVERNANCE/register_index.json": "313b8e49bbf70e5b0235c2512fe20d035c8e657fab9e2cd93a1b4f7371b5194e",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/tl-01.jsonl": "b0cce96c5843012c08ea3c376481dcfb8c4e7b086d0d3e8d41ca03f5710be1e4",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/tl-02.jsonl": "5ac7d8db1790e5e47f99b982c21c9906555d9cc20ab5bb0453ea4fcff2f31a2b",
   "docs/battle-theatre/GOVERNANCE/timeline_corrections/tl-03.jsonl": "9a5fa49814cf6b6d27df1f8267bdefad8915616d300a547fc99bfcc23d71c0d0",
@@ -50,7 +48,7 @@
   "docs/battle-theatre/app/data/artillery-train.json": "6737bb8bbde0ca44dc087f4cf928b971271d3ab721b3c99858082ba7d44ac030",
   "docs/battle-theatre/app/data/audio3d/calls.json": "6273b3225b89500af22dac803c4ac5580d739d7a3e93ade9c3b872df766a1bf2",
   "docs/battle-theatre/app/data/audio3d/commands.json": "40c801c32060be1b94177571fb3db50ceb59514573539f40295647adb43e0656",
-  "docs/battle-theatre/app/data/audio3d/sources.json": "5eff983ec5d1a7f95a8a17cdeb77a76658cb3aac927d417b24c551933ef8e294",
+  "docs/battle-theatre/app/data/audio3d/sources.json": "40ca69304c3d72a24cb5daadef0dada6a522034167da95608d116b6d91f98c1c",
   "docs/battle-theatre/app/data/audio3d/woods-mask.json": "3d97532b29761e92454aa0458c7db44bbb3275276eb0a4c7e1b987ea7cbe082e",
   "docs/battle-theatre/app/data/battery-guns.json": "858a2606ad4dd641397e0bbd2e52844ebe32578a57c3310384c236e784b18f13",
   "docs/battle-theatre/app/data/casualty-sources.json": "f237363da495c3416e1256682589c8e18c1404c3ad30a02a423107072ca1a08b",
@@ -60,7 +58,7 @@
   "docs/battle-theatre/app/data/conflict-defaults.json": "061eed25a6ddd136c772cc8f38956392275af04a6102c6308c2e93628bc5cf70",
   "docs/battle-theatre/app/data/daypositions.json": "522ab65c6e988b51ec88648feb22e34cccb2c449e6bee678150af3d1efa167e6",
   "docs/battle-theatre/app/data/engagements.json": "d57993be15acebade93d4022442024cda904b4d509d4805a1278d56dad77a6b9",
-  "docs/battle-theatre/app/data/figures-validation.json": "f0364b9fceba5bdc184fd73438bed9868d9a9c2e80e164f810ddb02bf938192c",
+  "docs/battle-theatre/app/data/figures-validation.json": "dad0acc70ad433a5f3d1b32a45986a99a100bfb5252cfe3663d182645411b903",
   "docs/battle-theatre/app/data/figures3d/flag-mean-colours.json": "7c2e4777929cb5313f3dfce9afb6ae407feaa0e9ef3cf9d848f8013b8f28bd42",
   "docs/battle-theatre/app/data/figures3d/skeleton.json": "ffcfcffaf98d3008174cf58ec7efd688740efa71c673f5d28b7394a952a3d74e",
   "docs/battle-theatre/app/data/fx3d/TIERS.json": "22413bf610c11a58bed9016ee93bf652fec174bc28f1bf2f6370fe0c1f1d33f0",
@@ -91,7 +89,7 @@
   "docs/battle-theatre/history/positions/troopmap_jul3_b1876.jsonl": "fabde1426c7f80facb3be77ab79e2dc46b8398f29c39754cad2bf5a907eb173b",
   "docs/battle-theatre/kit/artillery_batteries.json": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988",
   "docs/battle-theatre/kit/cavalry_units.json": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717",
-  "docs/battle-theatre/kit/kit_specs.json": "25d7044471fca956feae480d364b6808ffd779232dc47d663bff9f5c00af33f4",
+  "docs/battle-theatre/kit/kit_specs.json": "3ae7b400e7cc0d566a3920a76447ed92bd2231190e10c911cc6df52c68285aca",
   "docs/battle-theatre/kit/weapons.json": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02",
   "docs/battle-theatre/library/or27_index.json": "cce2d05deb458e8898306c1e8b06eee759ccc98b83eabffc5925987b77cf6031",
   "docs/battle-theatre/render/prototype/data/terrain.json": "2352910b42af31b355cb2fbc56a756c13581d13774b115a086931ec12700a80f",
@@ -99,17 +97,17 @@
   "docs/battle-theatre/structures/state_schedule.json": "4c3238ea3e904807414cf0c797901a341f62ac298484e50cca41e1039defeb93",
   "docs/battle-theatre/structures/structures.json": "b223dacf386d9983167d24561dc05a8466248096a7715a23dd25fa5bd2b1ad53",
   "docs/battle-theatre/structures/works_stages.json": "22c0c950efa34172d259260085effe210fe43dca64710747d0c5207b996209c2",
-  "tools/bt/gates/content_classes.json": "fd793502153b7cab615462d0eb3c6d0cbc1888d4198cde7a18af26623959fc8f",
+  "tools/bt/gates/content_classes.json": "3118382ab7a2fee107be943b874e85d5ab214799baeb10545e732f047d782093",
   "tools/bt/gates/datum_classes.json": "20cf15a40a28b45a85661ff6fd0bec58d332729cd8889af696abbb75c41dfb7c",
   "tools/bt/gates/q02_layer.mjs": "c99a3bc2359fa5d9cae3c9f0c6ea33d594dcf99258217ac511b0de2b679cd511",
   "tools/bt/gates/q23_app.mjs": "bb9e03d5b41c5814f80955a587605a9afb37873cf900ac0d56e6da962c6c0b40"
  },
  "inputs": [
   {
-   "missing": true,
+   "bytes": 16825276,
    "path": "docs/battle-theatre/GOVERNANCE/claim_ledger.json",
    "role": "claim ledger of Section P",
-   "sha256": null
+   "sha256": "05123155f54119a2856ebc584f49e6a456c5180024068ff8dea28559611ef560"
   },
   {
    "bytes": 14930,
@@ -172,10 +170,10 @@
    "sha256": "6c7ac45aed89b2955c5e414eb81f41549afa26d88fc07693f383286fbe40f682"
   },
   {
-   "bytes": 1840185,
+   "bytes": 1862748,
    "path": "docs/battle-theatre/GOVERNANCE/register_index.json",
    "role": "datum class gov.register",
-   "sha256": "cacafbbbb624ed6e3c1d2208b9c1c902903964a497bfb27b634c0fdd62c176b2"
+   "sha256": "313b8e49bbf70e5b0235c2512fe20d035c8e657fab9e2cd93a1b4f7371b5194e"
   },
   {
    "bytes": 760008,
@@ -298,10 +296,10 @@
    "sha256": "40c801c32060be1b94177571fb3db50ceb59514573539f40295647adb43e0656"
   },
   {
-   "bytes": 52345,
+   "bytes": 62794,
    "path": "docs/battle-theatre/app/data/audio3d/sources.json",
    "role": "datum class data.audio_sources",
-   "sha256": "5eff983ec5d1a7f95a8a17cdeb77a76658cb3aac927d417b24c551933ef8e294"
+   "sha256": "40ca69304c3d72a24cb5daadef0dada6a522034167da95608d116b6d91f98c1c"
   },
   {
    "bytes": 318830,
@@ -358,10 +356,10 @@
    "sha256": "d57993be15acebade93d4022442024cda904b4d509d4805a1278d56dad77a6b9"
   },
   {
-   "bytes": 128549,
+   "bytes": 128548,
    "path": "docs/battle-theatre/app/data/figures-validation.json",
    "role": "datum class data.figures_validation",
-   "sha256": "f0364b9fceba5bdc184fd73438bed9868d9a9c2e80e164f810ddb02bf938192c"
+   "sha256": "dad0acc70ad433a5f3d1b32a45986a99a100bfb5252cfe3663d182645411b903"
   },
   {
    "bytes": 503,
@@ -544,10 +542,10 @@
    "sha256": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717"
   },
   {
-   "bytes": 636304,
+   "bytes": 636376,
    "path": "docs/battle-theatre/kit/kit_specs.json",
    "role": "datum class kit.kit_specs",
-   "sha256": "25d7044471fca956feae480d364b6808ffd779232dc47d663bff9f5c00af33f4"
+   "sha256": "3ae7b400e7cc0d566a3920a76447ed92bd2231190e10c911cc6df52c68285aca"
   },
   {
    "bytes": 171362,
@@ -592,10 +590,10 @@
    "sha256": "22c0c950efa34172d259260085effe210fe43dca64710747d0c5207b996209c2"
   },
   {
-   "bytes": 11358,
+   "bytes": 12142,
    "path": "tools/bt/gates/content_classes.json",
    "role": "content-class registry",
-   "sha256": "fd793502153b7cab615462d0eb3c6d0cbc1888d4198cde7a18af26623959fc8f"
+   "sha256": "3118382ab7a2fee107be943b874e85d5ab214799baeb10545e732f047d782093"
   },
   {
    "bytes": 22188,
@@ -1066,7 +1064,9 @@
      "sha256": "e933659d5268ad0d3b0909b557fdc1be1f7014cfb83f43369a961da2178468f7"
     },
     "tier_counts": {
-     "none": 42
+     "inferred": 22,
+     "open gap": 7,
+     "plausible-procedural": 13
     }
    },
    "id": "Q19/Q19.2/data.audio_sources",
@@ -4159,7 +4159,7 @@
      "artillery-train.json:$.vehicles.limber"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4190,7 +4190,7 @@
      "calls.json:$.other_calls[0]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -4237,7 +4237,7 @@
      "commands.json:words[]:19"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -4267,9 +4267,8 @@
    "check": "Q19.4",
    "evidence": {
     "class": "data.audio_sources",
-    "failing": 42,
+    "failing": 35,
     "first": [
-     "sources.json:sources[]:FS-125346",
      "sources.json:sources[]:FS-125347",
      "sources.json:sources[]:FS-125348",
      "sources.json:sources[]:FS-162628",
@@ -4278,41 +4277,43 @@
      "sources.json:sources[]:FS-187767",
      "sources.json:sources[]:FS-234869",
      "sources.json:sources[]:FS-347647",
-     "sources.json:sources[]:FS-361482",
-     "sources.json:sources[]:FS-438633",
      "sources.json:sources[]:FS-442293",
      "sources.json:sources[]:FS-486026",
      "sources.json:sources[]:FS-538795",
      "sources.json:sources[]:FS-662875",
-     "sources.json:sources[]:FS-675623",
      "sources.json:sources[]:IA-TAPS",
      "sources.json:sources[]:WC-ASSEMBLY",
      "sources.json:sources[]:WC-ASSEMBLY-USMB",
-     "sources.json:sources[]:WC-ATTENTION"
+     "sources.json:sources[]:WC-ATTENTION",
+     "sources.json:sources[]:WC-CHURCHCALL",
+     "sources.json:sources[]:WC-DOUBLETIME",
+     "sources.json:sources[]:WC-DRILLCALL",
+     "sources.json:sources[]:WC-FATIGUECALL"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
-    "flagged_and_covered": 0,
+    "flagged_and_covered": 7,
     "reasons": {
-     "no open register entry names where the second source would come from": 42,
-     "no tier and no flag": 42
+     "no open register entry names where the second source would come from": 35
     },
     "scanned": 42,
     "sidecar": {
      "path": "docs/battle-theatre/GOVERNANCE/gate_results/evidence/Q19/Q194-data_audio_sources.jsonl",
-     "rows": 84,
-     "sha256": "fc38a8d03c51ad67f911c0905e49bbe416e8e1756a1c9ec8777d920405fdc184"
+     "rows": 35,
+     "sha256": "b31890a932e3ed42a374ec2d60bf79a5b4b48c61f139980e1974304b6419810e"
     },
     "tier_counts": {
-     "none": 42
+     "inferred": 22,
+     "open gap": 7,
+     "plausible-procedural": 13
     },
     "two_independent_sources": 0
    },
    "id": "Q19/Q19.4/data.audio_sources",
    "pass": false,
-   "reason": "42 of 42 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (42); no tier and no flag (42)",
+   "reason": "35 of 42 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (35)",
    "renderer_class": "python",
    "result": "FAIL"
   },
@@ -4325,7 +4326,7 @@
      "woods-mask.json:$"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -4372,7 +4373,7 @@
      "battery-guns.json:$.matched[22]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4412,7 +4413,7 @@
      "casualty-sources.json:armies{}:union"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -4460,7 +4461,7 @@
      "conflict-defaults.json:$.conflicts.C-001.scenarios[6]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4519,7 +4520,7 @@
      "daypositions.json:$.claims.TM2-020"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4574,7 +4575,7 @@
      "engagements.json:$.clauses[27]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4616,7 +4617,7 @@
      "fires.json:$.sources[4]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4669,7 +4670,7 @@
      "TIERS.json:$.params.classes.breechloader.flash.cap_flash_lead_ms"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4726,7 +4727,7 @@
      "weapons.json:$.weapons.colt_pocket_revolver.charge"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4783,7 +4784,7 @@
      "gazetteer.json:$.places[27]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4836,7 +4837,7 @@
      "placement.json:$.activities[27]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4891,7 +4892,7 @@
      "placement-claims.json:$.approach[27]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4945,7 +4946,7 @@
      "sibling-approach.json:$.approach[7].siblings[0]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -4995,7 +4996,7 @@
      "site-bookmarks.json:monuments[]:115"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5048,7 +5049,7 @@
      "site-memorial-years.json:$.years[27]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5102,7 +5103,7 @@
      "site-memorials.json:monuments[]:116"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5151,7 +5152,7 @@
      "site-tour-stops.json:tour[]:9"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5180,7 +5181,7 @@
      "skeleton.json:$.conventions"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -5228,7 +5229,7 @@
      "structures3d.json:$.buildings[117]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5283,7 +5284,7 @@
      "vegetation.json:$.calendar.crops.pasture.keys[1]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5323,7 +5324,7 @@
      "works3d.json:$.works.X-E03.structure"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5351,7 +5352,7 @@
      "ephemeris_1863.json:$"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -5399,7 +5400,7 @@
      "weather_timeline.json:$.heat_index_estimates_F"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -5458,7 +5459,7 @@
      "timeline:T1-020"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5516,7 +5517,7 @@
      "artillery_batteries.json:$.batteries.CS.ART.Crenshaw"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -5577,7 +5578,7 @@
      "cavalry_units.json:$.cards.CS.CAV.11VA"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5638,7 +5639,7 @@
      "kit_specs.json:$.defaults.default.confederate.artillery.fields.accoutrements"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5699,7 +5700,7 @@
      "weapons.json:$.artillery.crew.states[2]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5760,7 +5761,7 @@
      "arrival:cs-1c-hood-law-48al"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5815,7 +5816,7 @@
      "event:10017:us-3c-1d-ward-86ny:activity@44450.156732179385"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5868,7 +5869,7 @@
      "kit:cs-1c-hood-anderson-11ga:2:Shirt"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5923,7 +5924,7 @@
      "object:OBJ-P-14"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -5973,7 +5974,7 @@
      "claim:POS-A-11A-036"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6028,7 +6029,7 @@
      "approach:cs-1c-mclaws-barksdale-13ms"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -6082,7 +6083,7 @@
      "casualties:cs-1c-hood-robertson-5tx"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6134,7 +6135,7 @@
      "guns:cs-3c-res-art-mcintosh"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -6192,7 +6193,7 @@
      "strength:cs-1c-hood-law-47al"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6231,7 +6232,7 @@
      "unit:us-3c-2d-carr-84pa"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 725,
@@ -6282,22 +6283,21 @@
      "positions_A.jsonl:POS-A-11A-020"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
     "reasons": {
      "documented with 1 independent source(s) and no flag": 2166,
      "no open register entry names where the second source would come from": 3703,
-     "the flag \"single source\" is set in the data but no code of the product shows it": 1236,
      "the tier flag (inferred) is not shown in the product for this class (no mark code found)": 238,
      "the tier flag (open gap) is not shown in the product for this class (no mark code found)": 63
     },
     "scanned": 3703,
     "sidecar": {
      "path": "docs/battle-theatre/GOVERNANCE/gate_results/evidence/Q19/Q194-ledger_positions.jsonl",
-     "rows": 7406,
-     "sha256": "8aa727a2bac9060968594a258eabee007cf0c681dcdc0eddf4dbe6793200b207"
+     "rows": 6170,
+     "sha256": "8cc6beffcf1442d8e29d7694d6c4df4b021b4172dc681209da783f3ec5760bbf"
     },
     "tier_counts": {
      "documented": 3402,
@@ -6308,7 +6308,7 @@
    },
    "id": "Q19/Q19.4/ledger.positions",
    "pass": false,
-   "reason": "3703 of 3703 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (3703); documented with 1 independent source(s) and no flag (2166); the flag \"single source\" is set in the data but no code of the product shows it (1236)",
+   "reason": "3703 of 3703 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (3703); documented with 1 independent source(s) and no flag (2166); the tier flag (inferred) is not shown in the product for this class (no mark code found) (238)",
    "renderer_class": "python",
    "result": "FAIL"
   },
@@ -6340,20 +6340,19 @@
      "troopmap_jul1_b1876.jsonl:TMJ1-020"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
     "reasons": {
      "no open register entry names where the second source would come from": 484,
-     "the flag \"single source\" is set in the data but no code of the product shows it": 445,
      "the tier flag (inferred) is not shown in the product for this class (no mark code found)": 39
     },
     "scanned": 484,
     "sidecar": {
      "path": "docs/battle-theatre/GOVERNANCE/gate_results/evidence/Q19/Q194-ledger_troopmaps.jsonl",
-     "rows": 968,
-     "sha256": "922d416ede9c64b77de9fed2e1379f5a37c155460f3543a577df822ba87d1a33"
+     "rows": 523,
+     "sha256": "f3a8efbb66e937ede243f985f8420a57c0dde83b966d2aacc413b8ee03d1f7e5"
     },
     "tier_counts": {
      "documented": 445,
@@ -6363,7 +6362,7 @@
    },
    "id": "Q19/Q19.4/ledger.troopmaps",
    "pass": false,
-   "reason": "484 of 484 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (484); the flag \"single source\" is set in the data but no code of the product shows it (445); the tier flag (inferred) is not shown in the product for this class (no mark code found) (39)",
+   "reason": "484 of 484 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (484); the tier flag (inferred) is not shown in the product for this class (no mark code found) (39)",
    "renderer_class": "python",
    "result": "FAIL"
   },
@@ -6394,7 +6393,7 @@
      "hospitals.json:$.letterman_roles[9]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": false
     },
     "flagged_and_covered": 0,
@@ -6447,7 +6446,7 @@
      "state_schedule.json:$.rows[27]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6504,7 +6503,7 @@
      "structures.json:$.structures[117]"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6551,7 +6550,7 @@
      "works_stages.json:$.works.E-14.begin"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6580,7 +6579,7 @@
      "terrain.json"
     ],
     "flag_shown": {
-     "single_source": false,
+     "single_source": true,
      "tier_mark": true
     },
     "flagged_and_covered": 0,
@@ -6666,7 +6665,9 @@
     "reasons": {},
     "scanned": 42,
     "tier_counts": {
-     "none": 42
+     "inferred": 22,
+     "open gap": 7,
+     "plausible-procedural": 13
     }
    },
    "id": "Q19/Q19.5/data.audio_sources",
@@ -7742,7 +7743,7 @@
    "check": "Q19.6",
    "evidence": {
     "conflicts": 47,
-    "manifest_entries": 4646,
+    "manifest_entries": 4656,
     "manifest_entries_with_a_relation": 0,
     "reasons": {
      "a value names no source key, so its support cannot be computed": 107,
@@ -7805,17 +7806,277 @@
   {
    "check": "Q19.7",
    "evidence": {
-    "looked_for": [
-     "docs/battle-theatre/GOVERNANCE/claim_ledger.json",
-     "docs/battle-theatre/app/data/claim-ledger.json",
-     "docs/battle-theatre/app/data/claims.json"
+    "files": [
+     "docs/battle-theatre/GOVERNANCE/claim_ledger.json"
     ]
    },
    "id": "Q19/Q19.7/section-p-ledger",
-   "pass": false,
-   "reason": "input missing: the claim ledger of Section P over every datum class (claim_ledger.json or claim-ledger.json): claims, claim_support and conflicts as tables with character-offset spans",
+   "pass": true,
+   "reason": "a claim ledger file of Section P exists: docs/battle-theatre/GOVERNANCE/claim_ledger.json",
    "renderer_class": "python",
-   "result": "BLOCKED-INPUT"
+   "result": "PASS"
+  },
+  {
+   "check": "Q19.7",
+   "evidence": {
+    "by_origin": {
+     "conflict-support": {
+      "claims": 856,
+      "no_span": 348,
+      "with_span": 508
+     },
+     "kit-evidence": {
+      "claims": 6277,
+      "no_span": 132,
+      "with_span": 6145
+     },
+     "position": {
+      "claims": 3703,
+      "no_span": 147,
+      "with_span": 3556
+     },
+     "timeline-subclaim": {
+      "claims": 2662,
+      "no_span": 1264,
+      "with_span": 1398
+     }
+    },
+    "claims": 13498,
+    "inputs_not_read": [
+     "register entries (GOVERNANCE/register)",
+     "rosters",
+     "troop-map claims",
+     "day positions",
+     "vegetation and memorial claims",
+     "evidence_corrections (fence, terrain, web lookups)"
+    ],
+    "no_span": 1891,
+    "no_span_by_reason": {
+     "<id>: no quote recorded": 17,
+     "<id>: no quote recorded; <id>: no quote recorded": 7,
+     "<id>: no quote recorded; <id>: no quote recorded; <id>: no quote recorded": 11,
+     "<id>: no quote recorded; <id>: no quote recorded; <id>: no quote recorded; <id>:": 13,
+     "<id>: no quote recorded; repo_<id>: no quote recorded": 3,
+     "<id>: source id <id> is in no registry or declared source": 5,
+     "<id>: source id <id> is in no registry or declared source; <id>: source id <id> ": 1,
+     "<id>: source id NPS-WEB is in no registry or declared source; <id>: source id NP": 1,
+     "<id>_<id>: source id <id> is in no registry or declared source": 1,
+     "<id>_<id>_<id>: source id <id> is in no registry or declared source; <id>_mc_<id": 1,
+     "<id>_<id>_first: source id <id> is in no registry or declared source": 1,
+     "<id>_<id>_noon: source id <id> is in no registry or declared source": 1,
+     "<id>_burns_news: source id <id> is in no registry or declared source": 1,
+     "<id>_col_dover: source id <id> is in no registry or declared source": 2,
+     "<id>_col_head: source id <id> is in no registry or declared source; <id>_col_mc:": 1,
+     "<id>_habs: source id <id> is in no registry or declared source": 1,
+     "<id>_hoke_<id>: source id <id> is in no registry or declared source; <id>_hoke_c": 1,
+     "<id>_hoke_arch: source id <id> is in no registry or declared source": 1,
+     "<id>_hoke_dbl: source id <id> is in no registry or declared source": 1,
+     "<id>_jac_ridge: source id <id> is in no registry or declared source": 1,
+     "<id>_news_wh: source id <id> is in no registry or declared source": 1,
+     "<id>_nps_fm: source id <id> is in no registry or declared source; <id>_nps_hf: s": 1,
+     "<id>_nps_hats: source id NPS-HS-MCPHERSON is in no registry or declared source": 1,
+     "<id>_nps_purp: source id <id> is in no registry or declared source; <id>_nps_peg": 1,
+     "<id>_nps_two: source id <id> is in no registry or declared source": 1,
+     "<id>_pcb_after: source id <id> is in no registry or declared source": 1,
+     "<id>_pcb_cup: source id <id> is in no registry or declared source": 1,
+     "<id>_pcb_lee: source id <id> is in no registry or declared source": 1,
+     "<id>_reily: source id <id> is in no registry or declared source; <id>_ack: sourc": 1,
+     "<id>_ussc: source id <id> is in no registry or declared source; <id>_usscfc: sou": 1,
+     "<id>_usscfc: source id <id> is in no registry or declared source; <id>_ussc: sou": 1,
+     "<id>_ussm_arch: source id <id> is in no registry or declared source; <id>_ussm_a": 1,
+     "<id>_ussm_go: source id <id> is in no registry or declared source; <id>_ussm_edg": 1,
+     "<id>_ussm_lee: source id <id> is in no registry or declared source; <id>_news_le": 1,
+     "<id>_went_dawn: source id <id> is in no registry or declared source; <id>_went_<": 1,
+     "<id>_went_jac: source id <id> is in no registry or declared source": 1,
+     "<id>_wisler: source id NPSGOV-WISLER-HOUSE is in no registry or declared source": 1,
+     "astro: no quote recorded; repo_tw: no quote recorded": 1,
+     "bar_church: source id <id> is in no registry or declared source": 1,
+     "bar_pews: source id <id> is in no registry or declared source": 1,
+     "bar_twelve: source id <id> is in no registry or declared source": 1,
+     "bates_<id>: source id <id> is in no registry or declared source; bates_<id>: sou": 1,
+     "bates_dev: source id <id> is in no registry or declared source; bates_sig: sourc": 1,
+     "bev_<id>: source id <id> is in no registry or declared source": 3,
+     "bev_<id>: source id <id> is in no registry or declared source; bev_devin: source": 1,
+     "bev_arch: source id <id> is in no registry or declared source": 2,
+     "bev_bridge: source id <id> is in no registry or declared source; bev_jones: sour": 1,
+     "bev_camp: source id <id> is in no registry or declared source": 1,
+     "bev_dawn: source id <id> is in no registry or declared source": 2,
+     "bev_dust: source id <id> is in no registry or declared source": 1,
+     "bev_foot: source id <id> is in no registry or declared source": 1,
+     "bev_inv: source id <id> is in no registry or declared source; bev_<id>: source i": 1,
+     "bev_jones: source id <id> is in no registry or declared source": 1,
+     "bev_moon: source id <id> is in no registry or declared source": 1,
+     "bev_pick: source id <id> is in no registry or declared source": 2,
+     "bev_pick: source id <id> is in no registry or declared source; bev_devin: source": 1,
+     "bev_town: source id <id> is in no registry or declared source": 1,
+     "bid_<id>: source id <id> is in no registry or declared source": 1,
+     "bid_cut: source id <id> is in no registry or declared source; bid_pris: source i": 1,
+     "bid_fahn: source id <id> is in no registry or declared source; <id>_ussm_fahn: s": 1,
+     "brown_roster: source id <id> is in no registry or declared source": 1,
+     "chen_<id>: source id <id> is in no registry or declared source": 1,
+     "chen_post: source id <id> is in no registry or declared source": 1,
+     "chen_run: source id <id> is in no registry or declared source": 1,
+     "cht_<id>: source id <id> is in no registry or declared source": 1,
+     "cht_seneca: source id <id> is in no registry or declared source; star_granger: s": 1,
+     "cht_thu: source id <id> is in no registry or declared source": 1,
+     "civil: no quote recorded; repo_tw: no quote recorded": 1,
+     "dawn_a: no quote recorded": 1,
+     "dawn_c: no quote recorded": 1,
+     "dawn_n: no quote recorded": 1,
+     "dnl_own: source id <id> is in no registry or declared source; cht_own: source id": 1,
+     "dnl_oxford: source id <id> is in no registry or declared source": 1,
+     "dnl_rail: source id <id> is in no registry or declared source; cht_rail: source ": 1,
+     "dt_<id>: source id <id> is in no registry or declared source; dt_pennhall: sourc": 1,
+     "dt_pennhall: source id <id> is in no registry or declared source; dt_plaque: sou": 1,
+     "ei_flag: source id <id> is in no registry or declared source; ei_<id>: source id": 1,
+     "eph: no quote recorded": 4,
+     "eph: no quote recorded; meeus: no quote recorded; pyeph: no quote recorded": 1,
+     "eph_head: source id <id> is in no registry or declared source; eph_full: source ": 1,
+     "fre_rain: source id <id> is in no registry or declared source; fre_<id>: source ": 1,
+     "habs_cupola: source id <id> is in no registry or declared source": 1,
+     "hall_<id>: source id <id> is in no registry or declared source": 1,
+     "hall_white: source id <id> is in no registry or declared source": 1,
+     "hard_church: source id <id> is in no registry or declared source": 1,
+     "hard_left: source id <id> is in no registry or declared source": 1,
+     "hard_noon: source id <id> is in no registry or declared source; hard_depot: sour": 1,
+     "her_xii: source id <id> is in no registry or declared source": 1,
+     "herald: source id <id> is in no registry or declared source": 1,
+     "hist_<id>: source id <id> is in no registry or declared source; hoke_buford: sou": 1,
+     "hoke_burn: source id <id> is in no registry or declared source; hoke_date: sourc": 1,
+     "hoke_cupola: source id <id> is in no registry or declared source": 1,
+     "hoke_date: source id <id> is in no registry or declared source; hoke_burn: sourc": 1,
+     "hoke_hq: source id <id> is in no registry or declared source": 1,
+     "hoke_left: source id <id> is in no registry or declared source": 1,
+     "hoke_order: source id <id> is in no registry or declared source; hoke_nocol: sou": 1,
+     "hoke_pettig: source id <id> is in no registry or declared source": 1,
+     "hoke_pettig: source id <id> is in no registry or declared source; hoke_<id>: sou": 1,
+     "hoke_steeple: source id <id> is in no registry or declared source; hoke_fires: s": 1,
+     "hoke_stream: source id <id> is in no registry or declared source; hoke_rumble: s": 1,
+     "hoke_visit: source id <id> is in no registry or declared source": 1,
+     "il_mon: source id <id> is in no registry or declared source": 1,
+     "ill: no quote recorded; full: no quote recorded": 1,
+     "ill_series: no quote recorded": 2,
+     "inq_cav: source id <id> is in no registry or declared source; tim_buf: source id": 1,
+     "jer_flag: source id <id> is in no registry or declared source": 1,
+     "jer_flag: source id <id> is in no registry or declared source; jer_src: source i": 1,
+     "jer_glass: source id <id> is in no registry or declared source": 1,
+     "jer_glass: source id <id> is in no registry or declared source; jer_src: source ": 1,
+     "jer_half: source id <id> is in no registry or declared source": 1,
+     "jer_seven: source id <id> is in no registry or declared source; jer_src: source ": 1,
+     "lmt_off: no quote recorded": 1,
+     "mon_cav: source id <id> is in no registry or declared source": 1,
+     "moon_mid: no quote recorded": 1,
+     "moon_news: source id <id> is in no registry or declared source": 3,
+     "mr: no quote recorded; repo_mr: no quote recorded": 1,
+     "naut: no quote recorded; repo_tw: no quote recorded": 1,
+     "news_rail: source id <id> is in no registry or declared source; news_mon: source": 1,
+     "no quote recorded": 134,
+     "nps_<id>: source id NPS-ART-GATEWAY is in no registry or declared source": 1,
+     "nps_<id>: source id NPS-ART-GATEWAY is in no registry or declared source; nps_<i": 1,
+     "nps_<id>: source id NPS-CLR-CEMETERY is in no registry or declared source; nps_<": 2,
+     "nps_<id>: source id NPS-HS-MCPHERSON is in no registry or declared source": 1,
+     "nps_<id>: source id NPS-HS-MCPHERSON is in no registry or declared source; nps_<": 1,
+     "nps_arr: source id NPS-CLR-CEMETERY is in no registry or declared source; nps_la": 1,
+     "nps_art: source id NPS-CLR-CEMETERY is in no registry or declared source": 1,
+     "nps_beath: source id NPS-HS-MCPHERSON is in no registry or declared source; nps_": 1,
+     "nps_brin: source id <id> is in no registry or declared source": 1,
+     "nps_bury: source id <id> is in no registry or declared source": 2,
+     "nps_clr: source id <id> is in no registry or declared source; nps_bound: source ": 1,
+     "nps_clr_after: source id <id> is in no registry or declared source": 1,
+     "nps_clr_lossing: source id <id> is in no registry or declared source; nps_clr_ca": 1,
+     "nps_clr_sem: source id <id> is in no registry or declared source; nps_clr_schm: ": 1,
+     "nps_damage: source id NPS-CLR-CEMETERY is in no registry or declared source": 1,
+     "nps_fence: source id NPS-HS-MCPHERSON is in no registry or declared source; slen": 1,
+     "nps_fh: source id <id> is in no registry or declared source; nps_arm: source id ": 1,
+     "nps_forney: source id <id> is in no registry or declared source; nps_used: sourc": 1,
+     "nps_further: source id NPS-HS-MCPHERSON is in no registry or declared source; np": 2,
+     "nps_gate: source id NPS-CLR-CEMETERY is in no registry or declared source": 1,
+     "nps_klingel: source id <id> is in no registry or declared source; nps_ridge: sou": 1,
+     "nps_nobldg: source id NPS-HS-MCPHERSON is in no registry or declared source; nps": 1,
+     "nps_noon: source id <id> is in no registry or declared source": 1,
+     "nps_pahall: source id <id> is in no registry or declared source": 1,
+     "nps_rails: source id <id> is in no registry or declared source": 2,
+     "nps_relinq: source id <id> is in no registry or declared source": 1,
+     "nps_rep: source id NPS-CLR-CEMETERY is in no registry or declared source; nps_<i": 1,
+     "nps_sch: source id <id> is in no registry or declared source": 1,
+     "nps_sem: source id <id> is in no registry or declared source": 1,
+     "nps_shallow: source id NPS-CLR-CEMETERY is in no registry or declared source; np": 1,
+     "nps_stone: source id NPS-HS-MCPHERSON is in no registry or declared source": 1,
+     "nps_tab: source id <id> is in no registry or declared source": 3,
+     "nps_tab: source id NPS-CLI-ERR is in no registry or declared source": 1,
+     "nps_tablet: source id <id> is in no registry or declared source": 1,
+     "nps_tore: source id NPS-HS-MCPHERSON is in no registry or declared source": 1,
+     "ny_carb: source id <id> is in no registry or declared source": 1,
+     "pa_<id>: source id <id> is in no registry or declared source; pa_<id>: source id": 1,
+     "ph_full: no quote recorded": 1,
+     "ph_lit: no quote recorded": 1,
+     "ph_rise: no quote recorded; repo_ph: no quote recorded": 1,
+     "ph_set: no quote recorded; repo_ph: no quote recorded": 1,
+     "plan_cav: source id NPS-TPG-COMMEM is in no registry or declared source": 1,
+     "press_<id>: source id <id> is in no registry or declared source": 1,
+     "proj_<id>: no quote recorded": 1,
+     "proj_sky: no quote recorded": 2,
+     "proj_sky: no quote recorded; proj_temp: no quote recorded": 2,
+     "proj_temp: no quote recorded": 1,
+     "ptl_rain: source id <id> is in no registry or declared source": 1,
+     "pyeph: no quote recorded": 1,
+     "quote not re-found in <id>": 164,
+     "sky_eph: no quote recorded; sky_pye: no quote recorded": 1,
+     "slentz_pet: source id NPS-HS-MCPHERSON is in no registry or declared source; sle": 1,
+     "sou_cellar: source id <id> is in no registry or declared source": 2,
+     "sou_hq: source id <id> is in no registry or declared source": 1,
+     "source id <id> is in no registry or declared source": 188,
+     "source id DUNCAN-MEDDEPT-CIVILWAR is in no registry or declared source": 2,
+     "source id NPS-CLI-PCB is in no registry or declared source": 1,
+     "source id NPS-MCCLEAN-HOUSE-BARN is in no registry or declared source": 1,
+     "source id NPS-SLAUGHTER-PEN is in no registry or declared source": 5,
+     "star_<id>: source id <id> is in no registry or declared source": 1,
+     "star_<id>: source id <id> is in no registry or declared source; dnl_<id>: source": 2,
+     "star_camp: source id <id> is in no registry or declared source": 1,
+     "stoever: source id <id> is in no registry or declared source": 1,
+     "stone: source id <id> is in no registry or declared source; <id>: source id <id>": 1,
+     "sum_guns: no quote recorded": 1,
+     "sun_rain: source id <id> is in no registry or declared source": 1,
+     "sun_set: no quote recorded; repo_sun: no quote recorded": 1,
+     "sunrise: no quote recorded": 1,
+     "sunrise: no quote recorded; repo_sun: no quote recorded": 1,
+     "tac_<id>: source id <id> is in no registry or declared source; tac_hold: source ": 1,
+     "the evidence line records no quote": 132,
+     "the sub-claim cites nothing": 982,
+     "tim_fore: source id <id> is in no registry or declared source; tim_date: source ": 1,
+     "tri_<id>: source id <id> is in no registry or declared source": 1,
+     "tri_<id>: source id <id> is in no registry or declared source; star_<id>: source": 1,
+     "tri_rock: source id <id> is in no registry or declared source": 1,
+     "tri_scout: source id <id> is in no registry or declared source; cht_scout: sourc": 1,
+     "tw_astro: no quote recorded; repo_tw: no quote recorded": 1,
+     "tw_civil: no quote recorded; repo_tw: no quote recorded": 1,
+     "tw_naut: no quote recorded; repo_tw: no quote recorded": 1,
+     "ussc_bush: source id <id> is in no registry or declared source": 2,
+     "ussc_fc: source id <id> is in no registry or declared source": 2,
+     "ussc_spang: source id <id> is in no registry or declared source": 1,
+     "ussc_spang: source id <id> is in no registry or declared source; ussc_date: sour": 1,
+     "ussc_table: source id <id> is in no registry or declared source; ussc_approx: so": 1,
+     "weld_<id>: source id <id> is in no registry or declared source": 1,
+     "weld_<id>: source id <id> is in no registry or declared source; weld_hq: source ": 1,
+     "weld_<id>: source id <id> is in no registry or declared source; weld_msg: source": 1,
+     "weld_<id>: source id <id> is in no registry or declared source; weld_rain: sourc": 1,
+     "weld_<id>: source id <id> is in no registry or declared source; weld_tav: source": 1,
+     "weld_barr: source id <id> is in no registry or declared source": 1,
+     "weld_conf: source id <id> is in no registry or declared source": 1,
+     "weld_found: source id <id> is in no registry or declared source": 1,
+     "weld_rain: source id <id> is in no registry or declared source; weld_<id>: sourc": 1,
+     "weld_wake: source id <id> is in no registry or declared source; weld_<id>: sourc": 2,
+     "whig_<id>: source id <id> is in no registry or declared source": 1,
+     "whig_<id>: source id <id> is in no registry or declared source; whig_<id>: sourc": 1
+    },
+    "ocr_aligned_spans": 581,
+    "with_span": 11607
+   },
+   "id": "Q19/Q19.7/section-p-ledger-spans",
+   "pass": false,
+   "reason": "1891 of 13498 claims of the Section P ledger have no re-findable span (P.4: a claim without a span fails)",
+   "renderer_class": "python",
+   "result": "FAIL"
   }
  ],
  "notes": [],
@@ -7823,17 +8084,17 @@
   "Q19.3 independence needs a recorded relation (`independent_of` or `derived_from`) on every Source Manifest entry; the owner of the manifest writes it, no runner invents one"
  ],
  "renderer_class": "python",
- "run_id": "20261204T161757Z-Q19",
+ "run_id": "20261204T163456Z-Q19",
  "runnable_here": true,
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:17:57Z",
+ "started_utc": "2026-12-04T16:34:56Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",
   "python": "3.13.18"
  },
  "totals": {
-  "blocked_input": 1,
+  "blocked_input": 0,
   "by_check": {
    "Q19.1": {
     "BLOCKED-INPUT": 0,
@@ -7884,21 +8145,21 @@
     "PASS": 1
    },
    "Q19.7": {
-    "BLOCKED-INPUT": 1,
+    "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 1,
+    "FAIL": 2,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 1
+    "PASS": 2
    }
   },
   "covered": 0,
-  "fail": 122,
-  "items": 203,
+  "fail": 123,
+  "items": 204,
   "n_a": 48,
   "not_passing": 171,
   "not_run": 0,
-  "pass": 32
+  "pass": 33
  },
  "verdict": "FAIL"
 }

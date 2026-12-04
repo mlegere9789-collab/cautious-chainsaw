@@ -8,14 +8,14 @@
   "NOT-RUN": 0,
   "PASS": 32
  },
- "finished_utc": "2026-12-04T16:15:51Z",
+ "finished_utc": "2026-12-04T16:18:00Z",
  "gate": "Q19",
  "incomplete_reasons": [
   "1 item(s) NOT-RUN or BLOCKED-INPUT"
  ],
  "independence": {
   "entries_with_a_recorded_relation": 0,
-  "manifest_entries": 4643
+  "manifest_entries": 4646
  },
  "input_hashes": {
   "docs/battle-theatre/GOVERNANCE/claim_ledger.json": null,
@@ -4524,7 +4524,7 @@
     },
     "flagged_and_covered": 0,
     "reasons": {
-     "documented with 0 independent source(s) and no flag": 445,
+     "documented with 1 independent source(s) and no flag": 445,
      "no open register entry names where the second source would come from": 484,
      "the tier flag (inferred) is not shown in the product for this class (no mark code found)": 39
     },
@@ -4532,7 +4532,7 @@
     "sidecar": {
      "path": "docs/battle-theatre/GOVERNANCE/gate_results/evidence/Q19/Q194-data_daypositions.jsonl",
      "rows": 968,
-     "sha256": "b155b4677ff50c43300ab44d48bd4f60c1435277629fa5322c19834c9d39a3ea"
+     "sha256": "f4e69128f4b238162602bdd74727b928bf095b62e15252fa12cd7db4f907b2d5"
     },
     "tier_counts": {
      "documented": 445,
@@ -4542,7 +4542,7 @@
    },
    "id": "Q19/Q19.4/data.daypositions",
    "pass": false,
-   "reason": "484 of 484 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (484); documented with 0 independent source(s) and no flag (445); the tier flag (inferred) is not shown in the product for this class (no mark code found) (39)",
+   "reason": "484 of 484 members have neither two independent sources nor a shown flag with an entry for the second source: no open register entry names where the second source would come from (484); documented with 1 independent source(s) and no flag (445); the tier flag (inferred) is not shown in the product for this class (no mark code found) (39)",
    "renderer_class": "python",
    "result": "FAIL"
   },
@@ -7742,7 +7742,7 @@
    "check": "Q19.6",
    "evidence": {
     "conflicts": 47,
-    "manifest_entries": 4643,
+    "manifest_entries": 4646,
     "manifest_entries_with_a_relation": 0,
     "reasons": {
      "a value names no source key, so its support cannot be computed": 107,
@@ -7823,10 +7823,10 @@
   "Q19.3 independence needs a recorded relation (`independent_of` or `derived_from`) on every Source Manifest entry; the owner of the manifest writes it, no runner invents one"
  ],
  "renderer_class": "python",
- "run_id": "20261204T161548Z-Q19",
+ "run_id": "20261204T161757Z-Q19",
  "runnable_here": true,
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T16:15:48Z",
+ "started_utc": "2026-12-04T16:17:57Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",
