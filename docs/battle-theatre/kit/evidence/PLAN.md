@@ -149,6 +149,11 @@ One file per group: `docs/battle-theatre/kit/evidence/<group>.jsonl`, UTF-8, LF,
 | `note` | why the quote supports the value (required for `inferred` and `plausible-procedural`) |
 | `register_proposal` | file name of the proposed register entry (required for `plausible-procedural`) |
 | `waive_numbers` | the reason, when a number of the value cannot appear in the quote (for example a sum of two printed figures) |
+| `anchor` | `[{"text", "offset"}]`: a heading or caption of the same report, found in the source at that offset, that names the unit, person or "enlisted" that the quote leaves out |
+| `hedge` | `{"word", "bound"}`: the bound word of the quote ("less than", "about", "over" ...) and its kind (`upper`, `lower`, `approx`); required when the quote hedges a recorded figure |
+| `distinct_basis` | a sentence saying how this figure differs in kind or period from another accepted line of the unit with a different figure (checked: period, scope or kinds must differ); the alternative is a shared `conflict` key |
+| `moment` | the time of day (morning, forenoon, noon, afternoon, evening, night, dusk, dawn; "earlier in the day" and "later in the day" with the day named in the note) of a line that gives one unit at one of two moments of one day, with a single-day `as_of` and a `distinct_basis`; lines of one unit with different moments are an order in time, never alternatives of a `conflict` set |
+| `waive_rules` | `{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver |
 | `example` | true only in examples.jsonl |
 
 **A gap line** (`type: gap`) records a failed lookup: `id`*, `unit_id` or `unit_ids`*, `field` or `fields`* (a list is allowed), optional `kit_field` (`*` = every dress field), `searched`* (list of `{"source_id", "terms"}`), `result`* (`not_found`, `ocr_unreadable`, `source_unavailable`, `host_blocked`, `page_missing`), `note`, `register_proposal`.
@@ -212,6 +217,17 @@ One file per group: `docs/battle-theatre/kit/evidence/<group>.jsonl`, UTF-8, LF,
 | `DECLARE` | a source declaration is malformed or its file is missing or its sha256 differs |
 | `PROCEDURAL` | a plausible-procedural line needs a note and a register_proposal |
 | `TABLE` | a documented line quotes a table row whose figures the OCR scrambled: use quote_mode image_row |
+| `ASOF_NARROW` | as_of (or its hour) is narrower than what the quote and note state: a point date for a stated span, an hour the text does not state, a range that misses days the text names, or an as_of that does not cover the period of the value (waive_rules) |
+| `ASOF_HOUR` | an hour in as_of that neither the quote, an anchor nor the text around the quote states: an hour the source does not give is invented; no waiver |
+| `ASOF_WIDE` | as_of is a range but the quote, an anchor or the 400 characters before and 300 after the quote name one day of it, or the value carries a single day (change.date, from, to, a one-day period) that the text does not state (waive_rules) |
+| `ASOF_POINT` | a point as_of on a narrative statement whose quote and note do not name that day (waive_rules) |
+| `TIER_UNIT` | tier documented for a unit that neither the quote nor a verified anchor names (waive_rules) |
+| `VALUE_NAMES` | a person or unit named in the value is in neither the quote nor a verified anchor (waive_rules) |
+| `FIGURE_DISAGREE` | a casualty or strength figure differs from another accepted line of the same unit and kind over overlapping dates, with no shared conflict key and no true distinct_basis (waive_rules) |
+| `ENLISTED` | men enlisted_only without a quote or table columns that say the officers are left out (waive_rules) |
+| `HEDGE` | a bound or approximation in the quote ("less than", "about", "over" ...) on a recorded figure without the hedge field, or a hedge field the quote does not support (waive_rules) |
+| `WAIVER` | waive_rules names no rule or gives no reason (25+ characters), is stale (no finding of its code, or cites hour bounds the line does not have) or calls an hour the kit's declared limits |
+| `ANCHOR` | an anchor is malformed, not in the source at its offset, or not in the report of the line; or it does not support what it is used for: the surname without the initial or given name of the value, a person not tied to the unit, a calendar day without the year of the line around it |
 | `AUDIT` | a free-text member (note, basis_note, detail, terms, ...) has wording that the packer's copy audit rejects, because it says how the data was made: say what the source states, not who read it |
 
 **Warnings** (the line is kept and flagged)
@@ -230,6 +246,7 @@ One file per group: `docs/battle-theatre/kit/evidence/<group>.jsonl`, UTF-8, LF,
 | `OFF_FIELD` | the date is outside 26 June to 16 July 1863 (fine for background facts) |
 | `KIT_NOW` | information only (--diff): what the kit tables hold now for this unit and field |
 | `NO_IDENTITY` | an image_row strength line without an identity of the printed row: nothing but a reviewer checks the figures |
+| `RULE_WAIVED` | a content rule was waived with a stated reason (waive_rules); a reviewer reads the reason |
 | `AUDIT_QUOTE` | a quoted or printed member (quote, printed name or label) has a word that the packer's copy audit rejects; a quotation cannot be altered, so the integration decides |
 | `AUDIT_SKIPPED` | the copy audit of the free text could not run (no node, or tools/bt/pack_theatre.mjs cannot be loaded): nothing was checked |
 <!-- END GENERATED contract -->

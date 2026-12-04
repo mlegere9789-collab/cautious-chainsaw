@@ -58,6 +58,13 @@ def canon(v):
 
 
 def identity(o):
+    """The quantity a line states; a line that declares a `moment` (one time of one day) is a quantity of its own, so one unit at two moments of a day is an order in time and not a source conflict."""
+    base = _identity(o)
+    m = o.get('moment')
+    return base + (' '.join(m.lower().split()),) if isinstance(m, str) and m.strip() else base
+
+
+def _identity(o):
     f, v, u = o['field'], o.get('value') or {}, o.get('unit_id')
     kf, ao = o.get('kit_field'), o.get('as_of')
     if f == 'roster':
@@ -215,6 +222,8 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
     if strict:
         live = [(lid, o) for lid, o in active if lid not in R.rejected and isinstance(o.get('value'), dict) and o.get('unit_id')]
         for lid, msg in RU.disagreements(live, in_set).items():
+            R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
+        for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]
     coverage(R, units)
@@ -672,10 +681,11 @@ def contract_markdown():
         'anchor': '`[{"text", "offset"}]`: a heading or caption of the same report, found in the source at that offset, that names the unit, person or "enlisted" that the quote leaves out',
         'hedge': '`{"word", "bound"}`: the bound word of the quote ("less than", "about", "over" ...) and its kind (`upper`, `lower`, `approx`); required when the quote hedges a recorded figure',
         'distinct_basis': 'a sentence saying how this figure differs in kind or period from another accepted line of the unit with a different figure (checked: period, scope or kinds must differ); the alternative is a shared `conflict` key',
+        'moment': 'the time of day (morning, forenoon, noon, afternoon, evening, night, dusk, dawn; "earlier in the day" and "later in the day" with the day named in the note) of a line that gives one unit at one of two moments of one day, with a single-day `as_of` and a `distinct_basis`; lines of one unit with different moments are an order in time, never alternatives of a `conflict` set',
         'waive_rules': '`{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver'}
     req = K.REQUIRED_KEYS['evidence']
     for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
-              'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'waive_rules', 'example']:
+              'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'example']:
         L.append('| `%s`%s | %s |' % (k, '*' if k in req else '', rules[k]))
     L += ['', '**A gap line** (`type: gap`) records a failed lookup: `id`*, `unit_id` or `unit_ids`*, `field` or `fields`* (a list is allowed), optional `kit_field` (`*` = every dress field), `searched`* (list of `{"source_id", "terms"}`), `result`* (%s), `note`, `register_proposal`.' % ', '.join('`%s`' % x for x in RESULTS), '']
     L += ['**A source line** (`type: source`) declares a text that `sources.json` lacks; its `id` (a line id) is the `source_id` that evidence lines cite: `id`*, `title`*, `class`* (%s), `local_path`* (under `tmp/`), `sha256` (checked if given), `url`, `part`, `note`.' % ', '.join('`%s`' % x for x in K.DECLARABLE_CLASSES), '']

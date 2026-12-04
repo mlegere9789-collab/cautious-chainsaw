@@ -223,6 +223,23 @@ class Hedge(unittest.TestCase):
         o = strength(0, 100, basis='estimate_in_report', quote='The Fifty-seventh Pennsylvania had less than 100 men.', hedge={'word': 'less than', 'bound': 'lower'})
         self.assertIn('HEDGE', codes(o))
 
+    def test_scarcely_is_an_upper_bound(self):
+        o = strength(100, 100, basis='estimate_in_report', quote='Captain Smith taking command, and though scarcely 100 men were present')
+        self.assertIn('HEDGE', codes(o))
+        o['hedge'] = {'word': 'scarcely', 'bound': 'upper'}
+        self.assertNotIn('HEDGE', codes(o))
+        o['hedge'] = {'word': 'scarcely', 'bound': 'lower'}
+        self.assertIn('HEDGE', codes(o))
+
+    def test_did_not_fall_short_of_is_a_lower_bound(self):
+        v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': None, 'period': '1863-07-01', 'scope': 'brigade', 'combined': [{'kinds': ['killed', 'wounded'], 'total': 500}]}
+        o = ev(field='casualties', basis='report_statement', value=v, as_of='1863-07-01', quote='The loss of the brigade in killed and wounded did not fall short of 500, on July 1.')
+        self.assertIn('HEDGE', codes(o))
+        o['hedge'] = {'word': 'did not fall short of', 'bound': 'lower'}
+        self.assertNotIn('HEDGE', codes(o))
+        o['hedge'] = {'word': 'did not fall short of', 'bound': 'upper'}
+        self.assertIn('HEDGE', codes(o))
+
     def test_over_without_a_number_is_not_a_bound(self):
         o = strength(100, 100, quote='The Fifty-seventh Pennsylvania went over the wall with 100 men.')
         self.assertNotIn('HEDGE', codes(o))
@@ -452,6 +469,62 @@ class WidenTightened(unittest.TestCase):
         errs, waived = RU.resolve(o, RU.line_findings(o, REG, '', ctx={'before': 'On the second day the roll was called. ', 'after': ''}))
         self.assertEqual(errs, [])
         self.assertEqual(waived, ['ASOF_WIDE'])
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# QC 5 class (6 December 2026): one unit at two moments of one day is an order in time, not a source conflict
+def gun_line(lid, count, moment=None, as_of='1863-07-01', **kw):
+    v = {'pieces': [{'printed': '%d guns' % count, 'count': count, 'type_id': None, 'type_candidates': []}], 'total': count, 'state': 'present', 'scope': 'battery'}
+    o = ev(id=lid, field='guns', basis='report_text', value=v, as_of=as_of, quote='x', **kw)
+    if moment is not None:
+        o['moment'] = moment
+        o['distinct_basis'] = 'This line counts the guns of the battery on the morning of the day and the other line counts them in the evening: one battery at two moments of one day, so neither replaces the other.'
+    return (lid, o)
+
+
+class MomentOfTheDay(unittest.TestCase):
+    def test_moment_is_an_allowed_key_with_a_shape(self):
+        self.assertIn('moment', K.ALLOWED_KEYS['evidence'])
+        ok = gun_line('t:0001', 6, 'morning')[1]
+        self.assertEqual(RU.shape_errors(ok), [])
+        for bad in ({'moment': 'the battery'},                                       # no time-of-day word
+                    {'moment': 3},                                                    # not a string
+                    {'as_of': '1863-07-01/1863-07-03'},                               # a range is not one day
+                    {'distinct_basis': None}):                                        # no declaration
+            o = copy.deepcopy(ok)
+            o.update(bad)
+            if bad.get('distinct_basis', 1) is None:
+                o.pop('distinct_basis')
+            self.assertIn('FIGURE_DISAGREE', [c for c, _m in RU.shape_errors(o)], bad)
+
+    def test_moment_is_part_of_the_identity_of_a_quantity(self):
+        a, b = gun_line('t:0001', 6), gun_line('t:0002', 4)
+        self.assertEqual(C.identity(a[1]), C.identity(b[1]))
+        a, b = gun_line('t:0001', 6, 'morning'), gun_line('t:0002', 4, 'evening')
+        self.assertNotEqual(C.identity(a[1]), C.identity(b[1]))
+
+    def test_different_moments_are_not_a_disagreement(self):
+        def pair(m1, m2):
+            a = ('t:0001', ev(id='t:0001', field='strength', basis='estimate_in_report', value={'low': 275, 'high': 275, 'men': 'officers_and_men', 'scope': 'regiment'}, as_of='1863-07-01', quote='x'))
+            b = ('t:0002', ev(id='t:0002', field='strength', basis='estimate_in_report', value={'low': 40, 'high': 40, 'men': 'officers_and_men', 'scope': 'regiment'}, as_of='1863-07-01', quote='x'))
+            for (lid, o), m in ((a, m1), (b, m2)):
+                if m:
+                    o['moment'] = m
+                    o['distinct_basis'] = 'This line counts the regiment at one moment of the day and the other line at another moment of the same day, so neither replaces the other.'
+            return [a, b]
+        self.assertIn('t:0002', RU.disagreements(pair(None, None), set()))
+        self.assertEqual(RU.disagreements(pair('morning', 'evening'), set()), {})
+        self.assertIn('t:0002', RU.disagreements(pair('evening', 'evening'), set()))      # the same moment twice: rival figures
+
+    def test_a_conflict_set_never_holds_different_moments(self):
+        a, b = gun_line('t:0001', 6, 'morning'), gun_line('t:0002', 4, 'evening')
+        a[1]['conflict'] = {'key': 'u|guns|x', 'alt': 'A'}
+        b[1]['conflict'] = {'key': 'u|guns|x', 'alt': 'B'}
+        out = RU.moment_in_conflict_set([a, b])
+        self.assertEqual(sorted(out), ['t:0001', 't:0002'])
+        b[1].pop('conflict')
+        b[1]['conflict'] = {'key': 'u|guns|y', 'alt': 'A'}
+        self.assertEqual(RU.moment_in_conflict_set([a, b]), {})
 
 
 class Integration(unittest.TestCase):

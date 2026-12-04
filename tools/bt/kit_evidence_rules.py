@@ -34,6 +34,8 @@ TABLE_BASES = {'organization_table', 'casualty_return', 'corrected_return', 'abs
                'aggregate_present', 'aggregate_present_and_absent', 'derived'}
 MIN_REASON = 25
 MIN_DISTINCT = 20
+MOMENT_WORDS = ('morning', 'forenoon', 'noon', 'afternoon', 'evening', 'night', 'dusk', 'dawn', 'daybreak', 'earlier in the day', 'later in the day')
+MOMENT_RE = re.compile(r'(?<![a-z])(?:' + '|'.join(MOMENT_WORDS) + r')(?![a-z])', re.I)
 
 _UN = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
        'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19}
@@ -556,8 +558,8 @@ def enlisted_findings(o, anchor_text):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # hedges
-UPPER = ('less than', 'fewer than', 'not more than', 'no more than', 'not exceeding', 'under')
-LOWER = ('over', 'upward of', 'upwards of', 'more than', 'at least', 'not less than', 'exceeding')
+UPPER = ('less than', 'fewer than', 'not more than', 'no more than', 'not exceeding', 'under', 'scarcely')
+LOWER = ('over', 'upward of', 'upwards of', 'more than', 'at least', 'not less than', 'exceeding', 'did not fall short of', 'not fall short of')
 APPROX = ('about', 'nearly', 'almost', 'approximately', 'around')
 BOUND_WORDS = UPPER + LOWER + APPROX
 BOUND_KIND = {w: 'upper' for w in UPPER}
@@ -649,6 +651,14 @@ def shape_errors(o):
         if not (isinstance(a, list) and a and len(a) <= 4 and all(isinstance(x, dict) and set(x) <= {'text', 'offset', 'note'} and {'text', 'offset'} <= set(x) and isinstance(x['text'], str) and 12 <= len(x['text']) <= 600
                                                                    and isinstance(x['offset'], int) and not isinstance(x['offset'], bool) and x['offset'] >= 0 for x in a)):
             out.append(('ANCHOR', 'anchor is a list of 1 to 4 {"text": 12-600 characters of the source, "offset": character offset}'))
+    if 'moment' in o:
+        m = o['moment']
+        if not (isinstance(m, str) and 4 <= len(m.strip()) <= 80 and MOMENT_RE.search(m)):
+            out.append(('FIGURE_DISAGREE', 'moment is a time of day (%s), 4-80 characters' % ', '.join(MOMENT_WORDS)))
+        if isinstance(o.get('as_of'), str) and '/' in o['as_of']:
+            out.append(('FIGURE_DISAGREE', 'moment is a time of one day: as_of is a single day, not the range %s' % o['as_of'][:21]))
+        if not (isinstance(o.get('distinct_basis'), str) and len(o['distinct_basis'].strip()) >= MIN_DISTINCT):
+            out.append(('FIGURE_DISAGREE', 'a line with a moment declares in distinct_basis (%d+ characters) how it differs from the same unit at another moment of the day' % MIN_DISTINCT))
     if 'distinct_basis' in o and not (isinstance(o['distinct_basis'], str) and len(o['distinct_basis'].strip()) >= MIN_DISTINCT):
         out.append(('FIGURE_DISAGREE', 'distinct_basis is a sentence (%d+ characters) saying how the figure differs in kind or period' % MIN_DISTINCT))
     return out
@@ -838,6 +848,26 @@ def _cas_distinct(o1, o2, win):
     return s1 != s2 or _effective_period(o1, win) != _effective_period(o2, win)
 
 
+def _moment(o):
+    m = o.get('moment')
+    return ' '.join(m.lower().split()) if isinstance(m, str) and m.strip() else None
+
+
+def moment_in_conflict_set(lines):
+    """{id: message}: a conflict set (one key) whose lines carry different moments of the day. Figures of different moments are not rival values of one quantity: they are an order in time and carry no conflict key."""
+    sets = {}
+    for lid, o in lines:
+        c = o.get('conflict')
+        if isinstance(c, dict) and isinstance(c.get('key'), str):
+            sets.setdefault(c['key'], []).append((lid, o))
+    out = {}
+    for key, ms in sets.items():
+        if len({_moment(o) for _l, o in ms if _moment(o)}) > 1:
+            for lid, _o in ms:
+                out[lid] = 'the conflict set %r holds lines with different moments of the day (%s): figures of different moments are not rival alternatives, give them no conflict key and a declared moment each' % (key, '; '.join(sorted({_moment(o) for _l, o in ms if _moment(o)})))
+    return out
+
+
 def disagreements(lines, in_set):
     """{id: message}: the later line of every pair of accepted casualty or strength lines of one unit whose figures differ over overlapping dates, unless both are in one conflict set
     (the same key), the pair differs in period, scope or kind and one line says so in distinct_basis, or the later line waives FIGURE_DISAGREE with a reason."""
@@ -863,6 +893,9 @@ def disagreements(lines, in_set):
                     continue
                 c1, c2 = o1.get('conflict'), o2.get('conflict')
                 if isinstance(c1, dict) and isinstance(c2, dict) and c1.get('key') == c2.get('key'):
+                    continue
+                m1, m2 = _moment(o1), _moment(o2)
+                if m1 and m2 and m1 != m2:                          # one unit at two declared moments of a day: an order in time, not rival figures
                     continue
                 decl = [o for o in (o1, o2) if isinstance(o.get('distinct_basis'), str) and len(o['distinct_basis'].strip()) >= MIN_DISTINCT]
                 if decl:
