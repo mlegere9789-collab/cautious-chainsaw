@@ -163,7 +163,7 @@ ERRORS = collections.OrderedDict([
     ('PROCEDURAL', 'a plausible-procedural line needs a note and a register_proposal'), ('TABLE', 'a documented line quotes a table row whose figures the OCR scrambled: use quote_mode image_row'),
     ('ASOF_NARROW', 'as_of (or its hour) is narrower than what the quote and note state: a point date for a stated span, an hour the text does not state, a range that misses days the text names, or an as_of that does not cover the period of the value (waive_rules)'),
     ('ASOF_HOUR', 'an hour in as_of that neither the quote, an anchor nor the text around the quote states: an hour the source does not give is invented; no waiver'),
-    ('ASOF_WIDE', 'as_of is a range but the quote, an anchor or the 400 characters before and 300 after the quote name one day of it, or the value carries a single day (change.date, from, to, a one-day period) that the text does not state (waive_rules)'),
+    ('ASOF_WIDE', 'as_of is a range but the quote, an anchor or the 400 characters before and 300 after the quote name one day of it, or the value carries a single day (change.date, from, to, a one-day period) that the text does not state, or the value scope names exactly one day of the range (QC 10: "Second Division on 1 July" beside the span 1 to 3 July; waive_rules)'),
     ('ASOF_POINT', 'a point as_of on a narrative statement whose quote and note do not name that day (waive_rules)'),
     ('TIER_UNIT', 'tier documented for a unit that neither the quote nor a verified anchor names (waive_rules)'),
     ('VALUE_NAMES', 'a person or unit named in the value is in neither the quote nor a verified anchor (waive_rules)'),

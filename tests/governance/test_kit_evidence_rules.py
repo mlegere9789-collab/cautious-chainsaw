@@ -773,5 +773,44 @@ class QC8WaiverReason(unittest.TestCase):
         self.assertEqual(self.errs(o), [])
 
 
+class QC10ScopeDay(unittest.TestCase):
+    """QC 10: 16 strength lines named one day in value.scope ('Second Division on 1 July') while as_of was the span 1 to 3 July and the quote gave no day (13 of them are caught by this rule on the
+    state before QC 10). A scope that names exactly one day of the as_of range as the day of the figure is ASOF_WIDE: as_of is that day, or the scope drops the day (a figure of the whole battle)."""
+
+    def line(self, scope, **kw):
+        kw.setdefault('as_of', '1863-07-01/1863-07-03')
+        kw.setdefault('basis', 'taken_into_action')
+        return ev(field='strength', quote='went into action two hundred and ninety-six strong',
+                  value={'low': 296, 'high': 296, 'men': 'not_stated', 'scope': scope}, **kw)
+
+    def test_scope_names_one_day_of_a_range(self):
+        self.assertIn('ASOF_WIDE', wcodes(self.line('88th Pennsylvania on 1 July')))
+
+    def test_scope_names_the_second_day(self):
+        self.assertIn('ASOF_WIDE', wcodes(self.line('regiment, morning of 2 July')))
+
+    def test_scope_without_a_day_is_fine(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.line('88th Pennsylvania in the battle')))
+
+    def test_scope_with_two_days_is_fine(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.line('regiment, 2 and 3 July')))
+
+    def test_scope_with_a_span_end_is_fine(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.line("regiment, in the battle (Birney's report of 28 June to 3 July)")))
+
+    def test_single_day_as_of_is_fine(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.line('88th Pennsylvania on 1 July', as_of='1863-07-01')))
+
+    def test_a_day_outside_the_range_is_not_read(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.line('regiment, the fight of 29 June')))
+
+    def test_waived_with_a_reason(self):
+        o = self.line('88th Pennsylvania on 1 July', waive_rules={'ASOF_WIDE': 'the scope names the day of the entry into the fight; the quoted sentence is the summary of the three days and the figure is carried to all three'})
+        self.assertNotIn('ASOF_WIDE', final(o)[0])
+
+    def test_a_table_line_is_not_read(self):
+        self.assertNotIn('ASOF_WIDE', wcodes(self.line('88th Pennsylvania on 1 July', basis='organization_table')))
+
+
 if __name__ == '__main__':
     unittest.main()

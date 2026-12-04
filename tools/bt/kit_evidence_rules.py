@@ -4,7 +4,7 @@
                      an hour the text does not state, a range that does not cover a range the text names, an as_of that does not cover the period of the value
     ASOF_HOUR        an hour in as_of that neither the quote nor an anchor (nor the text around the quote) states: never waivable (Law clause 4)
     ASOF_WIDE        as_of is a range but the quote, an anchor or the 400 characters before / 300 after the quote name one day of it, or the value carries a single day (change.date, from, to,
-                     a one-day period) that the text does not state
+                     a one-day period) that the text does not state, or the value scope names one day of the range (QC 10: 'on 1 July' beside a span)
     ASOF_REPORT_DAY  as_of is a range, the 400/300 characters around the quote name no day, but the 6,000 characters before the quote (inside the report), the opening of the report (heading and first
                      1,200 characters) or the line's own scope name exactly one day of the range: as_of is that day, or the waiver says why the quoted sentence still spans the battle
     ASOF_PERIOD      value.period is a single day but as_of is a range: the line dates itself to one day and must say so (as_of is that day); never waivable
@@ -363,6 +363,30 @@ def widen_findings(o, lo, hi, q, anc, ctx):
     return out
 
 
+SCOPE_SPAN = re.compile(r"\b(?:to|through|until|from|after|before|since)\b", re.I)
+
+
+def scope_day_findings(o, lo, hi):
+    """ASOF_WIDE (QC 10): the line's own value.scope names exactly one day of the as_of range as the day of the figure ("Second Division on 1 July", "regiment, 8 a.m. on 2 July") while as_of is the wider range.
+    A scope that gives a span (to, through, until, from, after, before, since), two days, or a day outside the range is not read. 16 strength lines of the first two QC rounds had the contradiction."""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    sc = v.get('scope')
+    if not isinstance(sc, str) or SCOPE_SPAN.search(sc) or SPAN_PHRASES.search(sc):
+        return []
+    pts, multis = day_mentions(sc)
+    if any(len(set(ds)) > 1 for _m, ds in multis):
+        return []
+    named = set()
+    for m, d in pts:
+        for c in _month_candidates(m, d, lo, hi):
+            if lo <= c <= hi:
+                named.add(c)
+    if len(named) == 1:
+        d = next(iter(named))
+        return [('ASOF_WIDE', 'the value scope %r names only %s but as_of is the range %s: as_of is that day, or the scope drops the day (a figure of the whole battle)' % (sc[:80], d.isoformat(), o['as_of'][:21]))]
+    return []
+
+
 PROBE_BACK = 6000      # characters before the quote that the day probe reads (QC 7: the day stood 1,100 to 4,000 characters back, outside the 3,000 and 400 character windows)
 PROBE_MAX_RANGE = 3    # days between the ends of a range for which the probe asks 'which day' (1 to 4 July is 3)
 PROBE_HEAD = 1200      # characters of the opening of the report (heading and first paragraph)
@@ -453,6 +477,7 @@ def asof_findings(o, anchor_text, ctx=None):
     out += period_day_findings(o, lo, hi)
     if not point and o.get('quote_mode') != 'image_row' and o.get('basis') not in TABLE_BASES:
         out += widen_findings(o, lo, hi, q, anc, ctx)
+        out += scope_day_findings(o, lo, hi)
         out += probe_findings(o, lo, hi, q, anc, ctx)
     if point and not o.get('quote_mode') == 'image_row' and (o.get('basis') not in TABLE_BASES):
         d = lo
