@@ -49,12 +49,12 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "3edb12d74f2d86f70ad6d9af3aa6dccc284cac29c7f5c3017351d420e3b8f02b",
+   "table_sha256": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94",
    "counts": {
     "commanders": 632,
     "strength_adopted": 119,
-    "strength_conflict": 34,
-    "strength_bound_only": 1,
+    "strength_conflict": 33,
+    "strength_bound_only": 2,
     "strength_no_eligible_figure": 13,
     "strength_no_documented_range": 38
    },
@@ -1724,7 +1724,7 @@
      "role": "commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": null,
+      "date": "1863-07-01",
       "detail": "wounded early in the fight; Lieut. Col. Batchelder took the command of the regiment (Batchelder; Robinson says Leonard then also commanded the brigade)"
      }
     },
@@ -1736,7 +1736,8 @@
      "evidence_ids": [
       "us-1c:0068"
      ],
-     "role": "commanding the regiment"
+     "role": "commanding the regiment",
+     "from": "1863-07-01"
     }
    ],
    "strength_verified": {
@@ -1816,7 +1817,7 @@
      "role": "commanding the regiment",
      "change": {
       "event": "wounded",
-      "date": null,
+      "date": "1863-07-01",
       "detail": "wounded; later absent a prisoner (Moffett)"
      }
     },
@@ -1828,7 +1829,8 @@
      "evidence_ids": [
       "us-1c:0071"
      ],
-     "role": "commanding the regiment"
+     "role": "commanding the regiment",
+     "from": "1863-07-01"
     }
    ],
    "strength_verified": {
@@ -2469,7 +2471,31 @@
     }
    ],
    "strength_verified": {
-    "status": "conflict",
+    "status": "bound_only",
+    "flag": "bound_only",
+    "tier": "documented",
+    "default": null,
+    "bound": {
+     "kind": "upper",
+     "value": 300,
+     "hedge": "less than 300 men in line",
+     "basis_key": "estimate_in_report|not_stated",
+     "as_of": "1863-07-01"
+    },
+    "basis": "documented bound, not a count: the report says \"less than 300 men in line\" (estimate_in_report|not_stated on 1863-07-01). The figure drawn stays the procedural share, clamped to the bound (at most 300).",
+    "sources": [],
+    "cites": [
+     {
+      "evidence_id": "us-1c:0501"
+     },
+     {
+      "evidence_id": "us-1c:0502"
+     }
+    ],
+    "evidence_ids": [
+     "us-1c:0501",
+     "us-1c:0502"
+    ],
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
@@ -2518,8 +2544,7 @@
       }
      }
     ],
-    "default": null,
-    "note": "the table holds a conflict set for this unit: every alternative is carried as a selectable scenario and none is the default; the figure drawn stays the procedural share until the owner decides"
+    "note": "only bounds are eligible for this unit: no figure is adopted; the share is clamped to the upper bound 300 and the unit is flagged"
    }
   },
   {
@@ -3942,8 +3967,8 @@
      "role": "commanding the battery",
      "change": {
       "event": "wounded",
-      "date": "1863-07-03",
-      "detail": "wounded on the morning of 3 July by a bullet from the town"
+      "date": "1863-07-02",
+      "detail": "wounded on the morning of 2 July by a bullet from the town"
      }
     },
     {
@@ -5852,7 +5877,7 @@
      {
       "key": "taken_into_action|officers_and_men",
       "low": 97,
-      "high": 222,
+      "high": 221,
       "tier": "documented",
       "spans_dates": true,
       "by_as_of": {
@@ -5862,7 +5887,7 @@
        ],
        "1863-07-02": [
         204,
-        222
+        221
        ],
        "1863-07-03": [
         97,
@@ -6443,13 +6468,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-02": [
         262,
         262
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
+       "1863-07-02": {
         "eligible": false,
         "why_not": "men kind aggregate is not a total strength"
        }
@@ -9476,14 +9501,14 @@
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
-      "low": 284,
-      "high": 284,
+      "low": 274,
+      "high": 274,
       "tier": "inferred",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
-        284,
-        284
+        274,
+        274
        ]
       }
      },
@@ -10064,7 +10089,7 @@
      "role": "major; took charge of the regiment when Higgins was wounded",
      "change": {
       "event": "assumed_command",
-      "date": null,
+      "date": "1863-07-02",
       "detail": "the major succeeded Higgins in command"
      }
     }
@@ -10074,14 +10099,14 @@
     "alternatives": [
      {
       "key": "taken_into_action|not_stated",
-      "low": 368,
-      "high": 368,
+      "low": 268,
+      "high": 268,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
-        368,
-        368
+        268,
+        268
        ]
       },
       "by_as_of_status": {
@@ -10140,7 +10165,7 @@
      "role": "lieutenant colonel",
      "change": {
       "event": "wounded",
-      "date": null,
+      "date": "1863-07-02",
       "detail": "wounded; the command passed to Captain Weygant"
      }
     },
@@ -10155,7 +10180,7 @@
      "role": "captain; took the regiment when Cummins was wounded",
      "change": {
       "event": "assumed_command",
-      "date": null,
+      "date": "1863-07-02",
       "detail": "the command devolved on him after Ellis, Cromwell and Cummins fell"
      }
     }
@@ -10206,13 +10231,13 @@
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
-       "1863-07-01/1863-07-03": [
+       "1863-07-02": [
         240,
         240
        ]
       },
       "by_as_of_status": {
-       "1863-07-01/1863-07-03": {
+       "1863-07-02": {
         "eligible": true,
         "hedge": "approximate",
         "hedge_word": "about"
@@ -11357,7 +11382,7 @@
      "change": {
       "event": "other",
       "date": null,
-      "detail": "detached on duty at New York in late July (the OCR prints \"July 37\"; he commanded the Excelsior Brigade on 23 July)"
+      "detail": "detached on duty at New York in 27 July (he commanded the Excelsior Brigade on 23 July)"
      }
     },
     {
@@ -14058,10 +14083,10 @@
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|officers_and_men",
-    "min": 386,
-    "max": 386,
+    "min": 286,
+    "max": 286,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R215); range 386 to 386 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; officers and men; as of 1863-07-02; 1 line (OR27-1-R215); range 286 to 286 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -14078,14 +14103,14 @@
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
-      "low": 386,
-      "high": 386,
+      "low": 286,
+      "high": 286,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-02": [
-        386,
-        386
+        286,
+        286
        ]
       },
       "by_as_of_status": {
@@ -15918,7 +15943,7 @@
     "min": 275,
     "max": 275,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S023); range 275 to 275 on 1863-07-01/1863-07-03. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S023); range 275 to 275 on 1863-07-01/1863-07-03. Stated with a hedge: \"about two hundred and seventy-five\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -15960,7 +15985,7 @@
     "hedge": {
      "kind": "approximate",
      "word": "about",
-     "text": "about"
+     "text": "about two hundred and seventy-five"
     }
    }
   },
@@ -21857,10 +21882,10 @@
    "strength_verified": {
     "status": "adopted",
     "basis_key": "taken_into_action|enlisted_only",
-    "min": 365,
-    "max": 365,
+    "min": 265,
+    "max": 265,
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R296); range 365 to 365 on 1863-07-01/1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R296); range 265 to 265 on 1863-07-01/1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "OR27-1"
     ],
@@ -21877,14 +21902,14 @@
     "alternatives": [
      {
       "key": "taken_into_action|enlisted_only",
-      "low": 365,
-      "high": 365,
+      "low": 265,
+      "high": 265,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-07-01/1863-07-03": [
-        365,
-        365
+        265,
+        265
        ]
       },
       "by_as_of_status": {
@@ -23683,14 +23708,14 @@
     "alternatives": [
      {
       "key": "taken_into_action|officers_and_men",
-      "low": 356,
-      "high": 356,
+      "low": 254,
+      "high": 254,
       "tier": "documented",
       "spans_dates": false,
       "by_as_of": {
        "1863-06-21": [
-        356,
-        356
+        254,
+        254
        ]
       },
       "by_as_of_status": {
@@ -28349,7 +28374,7 @@
      ],
      "change": {
       "event": "wounded",
-      "date": null,
+      "date": "1863-07-02",
       "detail": "severely wounded during the action"
      }
     },
@@ -28372,7 +28397,7 @@
      ],
      "change": {
       "event": "assumed_command",
-      "date": null,
+      "date": "1863-07-02",
       "detail": "the command of the regiment devolved on him when Luffman took the brigade"
      }
     },

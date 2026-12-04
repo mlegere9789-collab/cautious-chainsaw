@@ -301,6 +301,14 @@ class Counts(unittest.TestCase):                       # Q14.5
         D['plans']['default'] = []
         self.assertEqual(one(run(D=D, vb=F.q14_vb(count=6, date='undated')), 'Q14.5', '/us-b1/')['result'], 'FAIL')
 
+    def test_a_date_less_row_does_not_hold_for_a_unit_that_never_enters_the_field(self):
+        # the date-less figure holds only "at any time the unit is on the field": a unit with no entry minute is not on it, so even a row whose count matches the layer fails
+        D = F.q14_dump()
+        D['batteries'][0]['enter_min'] = None
+        r = one(run(D=D, vb=F.q14_vb(count=6, date='undated')), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('count equals a verified total', r['reason'])
+
     def test_a_type_the_table_names_explicitly_is_allowed_and_one_it_does_not_name_still_fails(self):
         vb = F.q14_vb()
         vb['batteries']['us-b1']['guns'][0]['pieces'] = [{'printed': 'four James rifles', 'count': 4, 'type_id': '14pdr_james_rifle', 'type_candidates': []},

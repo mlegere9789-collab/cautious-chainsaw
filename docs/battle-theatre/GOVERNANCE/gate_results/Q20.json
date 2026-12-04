@@ -8,22 +8,22 @@
   "NOT-RUN": 0,
   "PASS": 121
  },
- "finished_utc": "2026-11-24T20:27:43Z",
+ "finished_utc": "2026-12-04T16:09:41Z",
  "gate": "Q20",
  "incomplete_reasons": [],
  "input_hashes": {
   "docs/battle-theatre/BIBLE/plan-clean.txt": "5515b8ce322c142bdadcfd1a97c2a68c066e27c971b226ef852aa54a2f9210e7",
-  "docs/battle-theatre/app/data/cavalry-horses.json": "6667e405b8541d491c0030115b58d3a20417401177a99c4fbbe60c26ae689e93",
+  "docs/battle-theatre/app/data/cavalry-horses.json": "a7b04905240a183136426d49a79ca800b4b14141a0bec30e0f841f01ebb9ce70",
   "docs/battle-theatre/app/src/anim3d/clips-cavalry.mjs": "74d656b61c876610987de890af868cde7cca66dbe1ea4fa59bd3c4d6050890b2",
   "docs/battle-theatre/app/src/anim3d/gaits.mjs": "04ed365cea4dd09f8d6f4fdb7530f6fe2669c168953c1d1e91175a853922485f",
   "docs/battle-theatre/app/src/history/cavalry.mjs": "5ea0627a68ac369a57f03642b9ea2ba82259fe055193ae0f98d1e3ed19111d59",
   "docs/battle-theatre/app/src/history/figures.mjs": "f5961009bf8e24237f45d2dbf5f041e8d403f7b2e1f36f34b437b268019ffd88",
   "docs/battle-theatre/app/src/history/kit.mjs": "d693910a813342de0cca378ac9f98fea4706ed7b8b2cfd8900f2c530b2ecf2c9",
-  "docs/battle-theatre/app/src/world-from-units.mjs": "b9c1d5cc691ef5266e9ce2edaf5707f6f0616bad81f6ef92ddb3e889b21fe5b9",
+  "docs/battle-theatre/app/src/world-from-units.mjs": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893",
   "docs/battle-theatre/app/tests/anim3d-gaits.test.mjs": "6ecd22c745fe344a2400248e39eab502d6a598f9584fbc7a5ac573895f01dbdf",
   "docs/battle-theatre/kit/cavalry_action_table.json": "733f8fa7d0e610a84d338d0977437dcd4dab609de186e57b1547c9ebcf5fb94d",
   "docs/battle-theatre/kit/cavalry_units.json": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717",
-  "docs/battle-theatre/kit/verified_oob.json": "4ab6dc11d7141c82a7f8c9175c619632ec19e30aebebfa197a2482e31b6f290d",
+  "docs/battle-theatre/kit/verified_oob.json": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94",
   "docs/battle-theatre/kit/weapons.json": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
@@ -38,10 +38,10 @@
    "sha256": "5515b8ce322c142bdadcfd1a97c2a68c066e27c971b226ef852aa54a2f9210e7"
   },
   {
-   "bytes": 24360,
+   "bytes": 24359,
    "path": "docs/battle-theatre/app/data/cavalry-horses.json",
    "role": "data",
-   "sha256": "6667e405b8541d491c0030115b58d3a20417401177a99c4fbbe60c26ae689e93"
+   "sha256": "a7b04905240a183136426d49a79ca800b4b14141a0bec30e0f841f01ebb9ce70"
   },
   {
    "bytes": 14940,
@@ -74,10 +74,10 @@
    "sha256": "d693910a813342de0cca378ac9f98fea4706ed7b8b2cfd8900f2c530b2ecf2c9"
   },
   {
-   "bytes": 7661,
+   "bytes": 7672,
    "path": "docs/battle-theatre/app/src/world-from-units.mjs",
    "role": "code",
-   "sha256": "b9c1d5cc691ef5266e9ce2edaf5707f6f0616bad81f6ef92ddb3e889b21fe5b9"
+   "sha256": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893"
   },
   {
    "bytes": 15030,
@@ -98,10 +98,10 @@
    "sha256": "04542360d10e34b929a787bb3dfd517fb345a97236f08b1368af5463d7e8c717"
   },
   {
-   "bytes": 9444581,
+   "bytes": 23477483,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "4ab6dc11d7141c82a7f8c9175c619632ec19e30aebebfa197a2482e31b6f290d"
+   "sha256": "c92b9567a2ab40a54432e35132c4acef7e74aec1e1afcecd02fa9258ad9b1c94"
   },
   {
    "bytes": 171362,
@@ -5273,8 +5273,8 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "with manifest 290 of 290",
-      "name": "a manifest exists for every one of the 290 figures",
+      "detail": "with manifest 100 of 100",
+      "name": "a manifest exists for every one of the 100 figures",
       "ok": true
      },
      {
@@ -5293,7 +5293,7 @@
       "ok": false
      },
      {
-      "detail": "ranks {'private': 290}, instruments {'flag_none': 251, 'cs_anv_battle_flag': 39}",
+      "detail": "ranks {'private': 100}, instruments {'flag_none': 84, 'cs_anv_battle_flag': 16}",
       "name": "soldier types: a trooper, an officer and a trumpeter are among the figures",
       "ok": false
      }
@@ -5303,14 +5303,14 @@
      "accoutrements": [
       [
        [],
-       183,
+       69,
        "inferred"
       ],
       [
        [
         "mcclellan_saddle_m1859"
        ],
-       107,
+       31,
        "inferred"
       ]
      ],
@@ -5319,7 +5319,7 @@
        [
         "badge_none"
        ],
-       290,
+       100,
        "plausible-procedural"
       ]
      ],
@@ -5328,7 +5328,7 @@
        [
         "bayonet_none_not_applicable"
        ],
-       290,
+       100,
        "inferred"
       ]
      ],
@@ -5337,14 +5337,14 @@
        [
         "cs_cavalry_shell_jacket"
        ],
-       214,
+       79,
        "inferred"
       ],
       [
        [
         "cs_captured_union_blue_item"
        ],
-       76,
+       21,
        "inferred"
       ]
      ],
@@ -5353,14 +5353,14 @@
        [
         "flag_none"
        ],
-       251,
+       84,
        "plausible-procedural"
       ],
       [
        [
         "cs_anv_battle_flag"
        ],
-       39,
+       16,
        "plausible-procedural"
       ]
      ],
@@ -5369,21 +5369,21 @@
        [
         "slouch_hat_cs"
        ],
-       202,
+       74,
        "inferred"
       ],
       [
        [
         "hardee_hat_cs_cavalry"
        ],
-       56,
+       18,
        "inferred"
       ],
       [
        [
         "kepi_cs"
        ],
-       32,
+       8,
        "plausible-procedural"
       ]
      ],
@@ -5392,21 +5392,21 @@
        [
         "pack_blanket_roll_only"
        ],
-       213,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "pack_none_haversack_canteen"
-       ],
-       39,
+       78,
        "plausible-procedural"
       ],
       [
        [
         "pack_knapsack_on"
        ],
-       38,
+       11,
+       "plausible-procedural"
+      ],
+      [
+       [
+        "pack_none_haversack_canteen"
+       ],
+       11,
        "plausible-procedural"
       ]
      ],
@@ -5415,7 +5415,7 @@
        [
         "shirt_unspecified_cs"
        ],
-       290,
+       100,
        "plausible-procedural"
       ]
      ],
@@ -5424,21 +5424,21 @@
        [
         "brogan_jefferson"
        ],
-       228,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "barefoot_cs"
-       ],
-       31,
+       83,
        "plausible-procedural"
       ],
       [
        [
         "worn_out_shoes_cs"
        ],
-       31,
+       9,
+       "plausible-procedural"
+      ],
+      [
+       [
+        "barefoot_cs"
+       ],
+       8,
        "plausible-procedural"
       ]
      ],
@@ -5447,14 +5447,14 @@
        [
         "revolver_unspecified"
        ],
-       230,
+       81,
        "inferred"
       ],
       [
        [
         "lemat"
        ],
-       60,
+       19,
        "inferred"
       ]
      ],
@@ -5463,28 +5463,28 @@
        [
         "trousers_cs_captured_blue"
        ],
-       79,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "trousers_cs_brown"
-       ],
-       73,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "trousers_cs_butternut"
-       ],
-       72,
+       27,
        "plausible-procedural"
       ],
       [
        [
         "trousers_cs_gray"
        ],
-       66,
+       27,
+       "plausible-procedural"
+      ],
+      [
+       [
+        "trousers_cs_butternut"
+       ],
+       23,
+       "plausible-procedural"
+      ],
+      [
+       [
+        "trousers_cs_brown"
+       ],
+       23,
        "plausible-procedural"
       ]
      ],
@@ -5493,70 +5493,70 @@
        [
         "richmond_carbine"
        ],
-       86,
+       26,
        "plausible-procedural"
       ],
       [
        [
         "p1853_enfield"
        ],
-       77,
-       "plausible-procedural"
-      ],
-      [
-       [
-        "sharps_carbine"
-       ],
-       51,
+       23,
        "plausible-procedural"
       ],
       [
        [
         "burnside_carbine"
        ],
-       43,
+       21,
+       "plausible-procedural"
+      ],
+      [
+       [
+        "sharps_carbine"
+       ],
+       20,
        "plausible-procedural"
       ],
       [
        [
         "m1841_mississippi"
        ],
-       33,
+       10,
        "plausible-procedural"
       ]
      ]
     },
     "figures": {
-     "checked": 290,
+     "checked": 100,
      "instrument": {
-      "cs_anv_battle_flag": 39,
-      "flag_none": 251
+      "cs_anv_battle_flag": 16,
+      "flag_none": 84
      },
      "rank": {
-      "private": 290
+      "private": 100
      },
      "role": {
-      "rifleman": 290
+      "rifleman": 100
      },
      "sidearm_items": {
-      "lemat": 60,
-      "revolver_unspecified": 230
+      "lemat": 19,
+      "revolver_unspecified": 81
      },
      "weapon_items": {
-      "burnside_carbine": 43,
-      "m1841_mississippi": 33,
-      "p1853_enfield": 77,
-      "richmond_carbine": 86,
-      "sharps_carbine": 51
+      "burnside_carbine": 21,
+      "m1841_mississippi": 10,
+      "p1853_enfield": 23,
+      "richmond_carbine": 26,
+      "sharps_carbine": 20
      },
-     "with_manifest": 290,
+     "with_manifest": 100,
      "without": 0
     },
     "kit_unit": "CS.CAV.1SC"
    },
    "id": "Q20/Q20.3/cs-cav-hampton-1sc/default",
    "pass": false,
-   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 290}, instruments {'flag_none': 251, 'cs_anv_battle_flag': 39}",
+   "reason": "manifest: horse furniture: a saddle and a bridle among the accoutrements: accoutrements ['mcclellan_saddle_m1859']; a carbine, a sabre and a revolver among the arms: weapons ['burnside_carbine', 'm1841_mississippi', 'p1853_enfield', 'richmond_carbine', 'sharps_carbine'], sidearms ['lemat', 'revolver_unspecified']; soldier types: a trooper, an officer and a trumpeter are among the figures: ranks {'private': 100}, instruments {'flag_none': 84, 'cs_anv_battle_flag': 16}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -11509,7 +11509,7 @@
    "evidence": {
     "conditions": [
      {
-      "detail": "range {'min': 136, 'max': 290, 'point': 290}, riders 290, mounted in the world 290",
+      "detail": "range {'min': 47, 'max': 100, 'point': 100}, riders 100, mounted in the world 100",
       "name": "one horse for every drawn trooper (the point of the horse range is the number of riders)",
       "ok": true
      },
@@ -11528,11 +11528,11 @@
      "basis": "range of the share of men with a serviceable horse: the lowest of three observed shares (CH-10NY 0.66, CH-8NY-CO 0.77, CH-6US 0.47) up to one horse for every man. The figure drawn is the upper end: one horse per drawn trooper.",
      "gap": "EG-CAV-01",
      "horses": {
-      "max": 290,
-      "min": 136,
-      "point": 290
+      "max": 100,
+      "min": 47,
+      "point": 100
      },
-     "riders": 290,
+     "riders": 100,
      "tier": "plausible-procedural",
      "weak_source": true
     },
@@ -16382,7 +16382,7 @@
   "Q20.6: a time-keyed schedule of the cavalry states per unit does not exist in the product; the foot-contact test checks the structure of the gaits, not documented speeds (G-ANIM-07)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261124T202735Z-Q20",
+ "run_id": "20261204T160929Z-Q20",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16392,7 +16392,7 @@
  ],
  "runner_version": "8be48779c99afe01",
  "schema": "bt-gate-result/1",
- "started_utc": "2026-11-24T20:27:35Z",
+ "started_utc": "2026-12-04T16:09:29Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.23.4",

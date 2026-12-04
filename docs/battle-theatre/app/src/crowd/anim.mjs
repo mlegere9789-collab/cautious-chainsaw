@@ -12,9 +12,10 @@ const FIRE_CYCLE = { min: 20, max: 30, basis: 'ANIM3D-NOTES 2.3: battle rate of 
 const GUN_CYCLE = { min: 30, max: 60, basis: 'ANIM3D-NOTES 2.3: Gibbon 30-40 s (6-pdr), 60 s (12-pdr); Light Artillery Board 2 solid shot a minute (ART-GB-20, ART-GB-21)' };
 export const CREW_PER_GUN = 9;
 // Ammunition (gate Q14.6): a gun fires no more than its stock. The war establishment of a light-12 battery is 1,344 rounds for 6 guns, 224 a gun (Instruction for Field Artillery, Part I Art. II: drill/ordnance_tables.json ORD-BATT-WAR),
-// and the campaign allowance is double that (ART-FA-116, "about 400 rounds per piece"): 448. Where the record states how many rounds a battery fired (app/data/ordnance-expenditure.json, through the layer's
+// and the campaign allowance is double that (ART-FA-116, "about 400 rounds per piece"). The figure 448 (2 x 224) is DERIVED, not printed (the source says "about 400"): tier INFERRED, as in the round_cap of app/data/ordnance-expenditure.json. Where the record states how many rounds a battery fired (app/data/ordnance-expenditure.json, through the layer's
 // guns.rounds_documented) its pieces share that figure and no more: the plan of a piece stops at its cap. The clause that opens fire has no end of its own (3 July 04:30, XII Corps artillery), so the stock is the bound.
 export const GUN_ROUNDS_WAR = 224, GUN_ROUNDS_ALLOWANCE = 2 * GUN_ROUNDS_WAR;
+export const GUN_ROUNDS_ALLOWANCE_TIER = 'inferred';
 export function pieceRoundsCap(g) {
   if (!g || !(g.count > 0)) return 0;
   const doc = g.rounds_documented; return doc && Number.isInteger(doc.rounds) ? Math.min(GUN_ROUNDS_ALLOWANCE, Math.floor(doc.rounds / g.count)) : GUN_ROUNDS_ALLOWANCE;

@@ -1,5 +1,5 @@
 {
- "command": "python3 tools/bt/gates/q14_ordnance.py --quiet",
+ "command": "python3 tools/bt/gates/q14_ordnance.py",
  "counts": {
   "BLOCKED-INPUT": 40,
   "COVERED": 5,
@@ -8,7 +8,7 @@
   "NOT-RUN": 1,
   "PASS": 116
  },
- "finished_utc": "2026-12-04T02:28:06Z",
+ "finished_utc": "2026-12-04T02:45:38Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "41 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -24,12 +24,12 @@
   "docs/battle-theatre/app/src/anim3d/ballistics.mjs": "084de8e183873d5777db3d69220710b995ec7bea18a7e581732a565ff507fb75",
   "docs/battle-theatre/app/src/anim3d/fire-plan.mjs": "1d377820e937b0aaa06f797436df5d237d67e901170f48761ff95d7e64adc7b7",
   "docs/battle-theatre/app/src/crowd/anim.mjs": "8d930a3266b9a6476895c8c783c26c656831917e8db9684277545789e6c2d264",
-  "docs/battle-theatre/app/src/history/real.mjs": "5e5e1e2cfa9228b0bc58c70a4ab7290f97f5ea975831454ba4c6b0b8325611b1",
+  "docs/battle-theatre/app/src/history/real.mjs": "d6f3802d16752a08cb9c60744700f8c821bc3688feb7a220cebf8cd61c7374e2",
   "docs/battle-theatre/app/src/world-from-units.mjs": "3f86c60f48d1645f61522cc863f5d272ed45e00107c48e694e19835751585893",
   "docs/battle-theatre/drill/drill_artillery.json": "b0f017b003b187db60935ff9857fbf0b132439e3eed0844fa08161903cc93cfa",
   "docs/battle-theatre/drill/drill_infantry.json": "c5b5d5e689afbddd1ba1dca26836a06ca267f5d4bec51507edf8cb6975820f7b",
   "docs/battle-theatre/drill/ordnance_tables.json": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d",
-  "docs/battle-theatre/kit/verified_batteries.json": "ccb9bbefc650dcd11e643a58048fcf3343905e861eb8ee2ac435262e522867ad",
+  "docs/battle-theatre/kit/verified_batteries.json": "3472727e813cfbe70d1ff02208eea40270b0a79083594220e762e0b9599a6742",
   "docs/battle-theatre/kit/weapons.json": "412396eada9819f2a0185d771c6555f3025939607991f18b3db11461948a5d02",
   "docs/battle-theatre/structures/structures.json": "b223dacf386d9983167d24561dc05a8466248096a7715a23dd25fa5bd2b1ad53",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
@@ -87,10 +87,10 @@
    "sha256": "8d930a3266b9a6476895c8c783c26c656831917e8db9684277545789e6c2d264"
   },
   {
-   "bytes": 83726,
+   "bytes": 84539,
    "path": "docs/battle-theatre/app/src/history/real.mjs",
    "role": "code",
-   "sha256": "5e5e1e2cfa9228b0bc58c70a4ab7290f97f5ea975831454ba4c6b0b8325611b1"
+   "sha256": "d6f3802d16752a08cb9c60744700f8c821bc3688feb7a220cebf8cd61c7374e2"
   },
   {
    "bytes": 7672,
@@ -117,10 +117,10 @@
    "sha256": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d"
   },
   {
-   "bytes": 228541,
+   "bytes": 228307,
    "path": "docs/battle-theatre/kit/verified_batteries.json",
    "role": "table",
-   "sha256": "ccb9bbefc650dcd11e643a58048fcf3343905e861eb8ee2ac435262e522867ad"
+   "sha256": "3472727e813cfbe70d1ff02208eea40270b0a79083594220e762e0b9599a6742"
   },
   {
    "bytes": 171362,
@@ -9721,7 +9721,7 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01T10:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}, {\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [3, 3]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}, {\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [3, 3]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -9756,7 +9756,7 @@
     "render": "not_drawn",
     "table_dates": [
      {
-      "date": "1863-07-01T10:00/1863-07-01T16:00",
+      "date": "1863-07-01",
       "layer_guns": 0,
       "ok": false,
       "present": true,
@@ -9788,7 +9788,7 @@
    },
    "id": "Q14/Q14.5/us-11c-art-13ny/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01T10:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}, {\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [3, 3]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}, {\"date\": \"1863-07-02\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [3, 3]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -9828,7 +9828,7 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01T10:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -9855,7 +9855,7 @@
     "render": "moving",
     "table_dates": [
      {
-      "date": "1863-07-01T10:00/1863-07-01T16:00",
+      "date": "1863-07-01",
       "layer_guns": 0,
       "ok": false,
       "present": true,
@@ -9887,7 +9887,7 @@
    },
    "id": "Q14/Q14.5/us-11c-art-1nyi/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01T10:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10027,7 +10027,7 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 2]}, \"ok\": false}, {\"date\": \"1863-07-01T10:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 2], \"present\": [4, 4]}, \"ok\": false}, {\"date\": \"1863-07-01/1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -10062,18 +10062,22 @@
        "lost": [
         1,
         2
+       ],
+       "present": [
+        4,
+        4
        ]
       }
      },
      {
-      "date": "1863-07-01T10:00/1863-07-01T16:00",
+      "date": "1863-07-01/1863-07-03",
       "layer_guns": 0,
       "ok": false,
       "present": true,
       "table": {
-       "present": [
-        4,
-        4
+       "lost": [
+        1,
+        1
        ]
       }
      }
@@ -10086,7 +10090,7 @@
    },
    "id": "Q14/Q14.5/us-11c-art-1ohk/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 2]}, \"ok\": false}, {\"date\": \"1863-07-01T10:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 2], \"present\": [4, 4]}, \"ok\": false}, {\"date\": \"1863-07-01/1863-07-03\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10126,7 +10130,7 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01T11:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 6]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T11:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -10153,6 +10157,18 @@
     "render": "not_drawn",
     "table_dates": [
      {
+      "date": "1863-07-01",
+      "layer_guns": 0,
+      "ok": false,
+      "present": true,
+      "table": {
+       "present": [
+        6,
+        6
+       ]
+      }
+     },
+     {
       "date": "1863-07-01T11:00/1863-07-01T16:00",
       "layer_guns": 0,
       "ok": false,
@@ -10160,7 +10176,7 @@
       "table": {
        "present": [
         4,
-        6
+        4
        ]
       }
      }
@@ -10173,7 +10189,7 @@
    },
    "id": "Q14/Q14.5/us-11c-art-4usg/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01T11:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 6]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T11:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10660,7 +10676,7 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1]}, \"ok\": false}, {\"date\": \"1863-07-01T11:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1], \"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -10695,15 +10711,7 @@
        "lost": [
         1,
         1
-       ]
-      }
-     },
-     {
-      "date": "1863-07-01T11:00/1863-07-01T16:00",
-      "layer_guns": 0,
-      "ok": false,
-      "present": true,
-      "table": {
+       ],
        "present": [
         6,
         6
@@ -10743,7 +10751,7 @@
    },
    "id": "Q14/Q14.5/us-1c-art-1nyl/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1]}, \"ok\": false}, {\"date\": \"1863-07-01T11:00/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"lost\": [1, 1], \"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [5, 5]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -10998,7 +11006,7 @@
       "ok": true
      },
      {
-      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"disabled\": [2, 2]}, \"ok\": false}, {\"date\": \"1863-07-01T10:15/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}]",
+      "detail": "[{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"disabled\": [2, 2], \"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
       "name": "the count equals a verified total for every date the table has",
       "ok": false
      },
@@ -11033,15 +11041,7 @@
        "disabled": [
         2,
         2
-       ]
-      }
-     },
-     {
-      "date": "1863-07-01T10:15/1863-07-01T16:00",
-      "layer_guns": 0,
-      "ok": false,
-      "present": true,
-      "table": {
+       ],
        "present": [
         6,
         6
@@ -11081,7 +11081,7 @@
    },
    "id": "Q14/Q14.5/us-1c-art-4usb/default",
    "pass": false,
-   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"disabled\": [2, 2]}, \"ok\": false}, {\"date\": \"1863-07-01T10:15/1863-07-01T16:00\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [6, 6]}, \"ok\": false}]",
+   "reason": "gun count: the count equals a verified total for every date the table has: [{\"date\": \"1863-07-01\", \"layer_guns\": 0, \"present\": true, \"table\": {\"disabled\": [2, 2], \"present\": [6, 6]}, \"ok\": false}, {\"date\": \"1863-07-01T16:00/1863-07-01T23:59\", \"layer_guns\": 0, \"present\": true, \"table\": {\"present\": [4, 4]}, \"ok\": false}]",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -13511,7 +13511,7 @@
     "render": "moving",
     "table_dates": [
      {
-      "date": "1863-07-02",
+      "date": "1863-07-01/1863-07-03",
       "layer_guns": 4,
       "ok": true,
       "present": true,
@@ -16149,7 +16149,7 @@
   "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
  ],
  "renderer_class": "mixed",
- "run_id": "20261204T022803Z-Q14",
+ "run_id": "20261204T024534Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -16166,7 +16166,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-04T02:28:03Z",
+ "started_utc": "2026-12-04T02:45:34Z",
  "thresholds": [
   {
    "decision": "PLAN",

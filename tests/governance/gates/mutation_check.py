@@ -50,6 +50,7 @@ MUT = [
  ('q14_ordnance.py', 'test_q14', "conds.append(cond('a documented tier needs a claim support that this run can re-match: a manual item (drill/*.json) that confirms it', bool(ok_items) and not bool(row.get('weak_source'))", "conds.append(cond('a documented tier needs a claim support that this run can re-match: a manual item (drill/*.json) that confirms it', True", 'Q14.1 documented support ignored'),
  ('q14_ordnance.py', 'test_q14', "if row is None:\n            rec.item(sid, 'FAIL', 'the product can fire", "if False:\n            rec.item(sid, 'FAIL', 'the product can fire", 'Q14.1 missing row ignored'),
  ('q14_ordnance.py', 'test_q14', "        if r_ in want:\n            rec.item(iid, 'PASS'", "        if True:\n            rec.item(iid, 'PASS'", 'Q14.3 round band ignored'),
+ ('q14_ordnance.py', 'test_q14', "                present = b.get('enter_min') is not None\n", "                present = True\n", 'Q14.5 undated row counted as present even when the unit has no entry minute'),
  ('q20_cavalry.py', 'test_q20', "elif not u['drawn']:\n            mk('Q20.2', uid, 'default', 'FAIL'", "elif False:\n            mk('Q20.2', uid, 'default', 'FAIL'", 'Q20.2 undrawn ignored'),
  ('q20_cavalry.py', 'test_q20', "any(r != 'private' for r in (f.get('rank') or {}))", "True", 'Q20.3 officers ignored'),
  ('q20_cavalry.py', 'test_q20', "cond('a manifest exists for every one of the %d figures' % n, f.get('with_manifest') == n and bool(s)", "cond('a manifest exists for every one of the %d figures' % n, True", 'Q20.3 manifest coverage ignored'),

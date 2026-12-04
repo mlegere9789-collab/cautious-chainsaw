@@ -66,6 +66,12 @@ def build():
         ('schema', 'ordnance-expenditure-1'),
         ('_doc', 'Rounds documented as fired by a battery of the roster (Official Records and state volumes), from the accepted `ammunition` lines of the kit evidence; built by tools/bt/build_expenditure.py. '
                  'A fire plan of the product stops at the figure (gate Q14.6: expenditure does not exceed the documented stock or the documented expenditure).'),
+        ('round_cap', collections.OrderedDict([
+            ('tier', 'inferred'),
+            ('per_gun_war_establishment', 224),
+            ('per_gun_ceiling', 448),
+            ('basis', 'The ceiling of 448 rounds a gun, used where no expenditure is documented for a battery, is derived: 2 x 224 (war establishment of a light-12 battery, Instruction for Field Artillery, ORD-BATT-WAR). '
+                      'The source for the campaign allowance (ART-FA-116) says "about 400 rounds per piece"; 448 is not a printed figure and is marked inferred. Only the per-battery figures under `batteries` are documented.')])),
         ('inputs', {'evidence_files': files}), ('batteries', batteries), ('not_roster', sorted(not_roster, key=lambda x: x['evidence_id']))])
 
 

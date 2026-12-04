@@ -520,7 +520,7 @@ def q013_strength(rec, ctx, L, T):
                 continue
             else:
                 eff[k] = {'low': r['low'], 'high': r['high'], 'tier': r.get('tier')}
-        comp = u['strength'].get('composition')                      # a total built from exactly two documented table lines of one report and date (muskets + officers, oob_adopt.py): STRICT rule, else FAIL (GATE-SPEC Q01.3, PROPOSED AMENDMENT pending owner)
+        comp = u['strength'].get('composition')                      # a total built from exactly two documented table lines of one report and date (muskets + officers, oob_adopt.py): STRICT rule, else FAIL (GATE-SPEC Q01.3 AMENDMENT, DEC-DELEG-K)
         bk = u['strength'].get('basis_key')
         if comp:
             sub, why = composed_sum(comp, rs, t, as_of, bk)
