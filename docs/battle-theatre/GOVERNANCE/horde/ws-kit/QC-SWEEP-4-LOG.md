@@ -852,3 +852,72 @@ Strict errors before 116 (ANCHOR 46, ASOF_WIDE 43, FIGURE_DISAGREE 16, VALUE_NAM
 - cs-art-2c:0122: ANCHOR
 - cs-art-2c:0123: ANCHOR
 
+## cs-art-3c
+- cs-art-3c:0015: ANCHOR
+- cs-art-3c:0061: ANCHOR
+- cs-art-3c:0064: ASOF_WIDE
+- cs-art-3c:0074: WAIVER-ASOF_WIDE
+- cs-art-3c:0091: WAIVER-ASOF_WIDE
+
+## us-cav
+- us-cav:0022: VALUE_NAMES, ANCHOR
+- us-cav:0055: ANCHOR
+- us-cav:0056: ANCHOR
+- us-cav:0131: ANCHOR
+- us-cav:0132: WAIVER-ASOF_WIDE
+
+## us-art-reserve-horse
+- us-art-reserve-horse:0103: FIGURE_DISAGREE
+- us-art-reserve-horse:0127: ASOF_WIDE, FIGURE_DISAGREE
+- us-art-reserve-horse:0132: ASOF_WIDE
+- us-art-reserve-horse:0133: ASOF_WIDE
+- us-art-reserve-horse:0137: ASOF_WIDE
+- us-art-reserve-horse:0138: ASOF_WIDE
+- us-art-reserve-horse:0140: ASOF_WIDE
+- us-art-reserve-horse:0142: ASOF_WIDE
+- us-art-reserve-horse:0144: ASOF_WIDE
+- us-art-reserve-horse:0179: WAIVER-ASOF_WIDE
+- us-art-reserve-horse:0204: WAIVER-ASOF_WIDE
+- us-art-reserve-horse:0219: WAIVER-ASOF_WIDE
+- us-art-reserve-horse:0227: ASOF_WIDE
+- us-art-reserve-horse:0234: ASOF_WIDE
+- us-art-reserve-horse:0254: ANCHOR
+- us-art-reserve-horse:0255: ANCHOR
+- us-art-reserve-horse:0271: ASOF_WIDE, WAIVER-ASOF_WIDE
+- us-art-reserve-horse:0272: ASOF_WIDE, WAIVER-ASOF_WIDE
+- us-art-reserve-horse:0275: ASOF_WIDE
+- us-art-reserve-horse:0276: WAIVER-ASOF_WIDE
+- us-art-reserve-horse:0279: FIGURE_DISAGREE
+
+
+## cs-cav
+- cs-cav:0102: FIGURE_DISAGREE
+- cs-cav:0124: FIGURE_DISAGREE
+- cs-cav:0149: FIGURE_DISAGREE
+- cs-cav:0105: FIGURE_DISAGREE
+- cs-cav:0127: FIGURE_DISAGREE
+- cs-cav:0152: FIGURE_DISAGREE
+- cs-cav:0107: FIGURE_DISAGREE
+- cs-cav:0154: FIGURE_DISAGREE
+- cs-cav:0118: FIGURE_DISAGREE
+- cs-cav:0142: FIGURE_DISAGREE
+- cs-cav:0233: FIGURE_DISAGREE
+- cs-cav:0166: ASOF_WIDE
+- cs-cav:0167: ASOF_WIDE
+- cs-cav:0168: ANCHOR, ASOF_WIDE
+- cs-cav:0169: ANCHOR
+- cs-cav:0170: ANCHOR
+- cs-cav:0172: ASOF_WIDE
+- cs-cav:0173: ANCHOR
+- cs-cav:0175: ANCHOR
+- cs-cav:0176: ANCHOR
+- cs-cav:0177: ANCHOR
+- cs-cav:0181: ANCHOR
+- cs-cav:0185: ANCHOR
+- cs-cav:0231: ASOF_WIDE, FIGURE_DISAGREE
+- cs-cav:0232: ASOF_WIDE
+- cs-cav:0258: ANCHOR
+- cs-cav:0259: ANCHOR
+- cs-cav:0260: ANCHOR
+- cs-cav:0117: FIGURE_DISAGREE
+- cs-cav:0141: FIGURE_DISAGREE
