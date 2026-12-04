@@ -179,7 +179,7 @@ def tally(res, bat=None, form=None):
 
 def snapshot():
     res = load(RESULT)
-    return {'run_id': res['run_id'], 'counts': res['counts'], 'rows': tally(res)}
+    return {'run_id': res['run_id'], 'counts': res['counts'], 'rows': tally(res), 'covered': sorted(it['id'] for it in res['items'] if it['result'] == 'COVERED')}
 
 
 def fmt_counts(c):
@@ -217,6 +217,9 @@ def render(now, before):
             by_kind[kind][0] += sum(v for k, v in ((before or {}).get('rows', {})).items() if k.split('|')[2] == cause)
             by_kind[kind][1] += sum(v for k, v in now['rows'].items() if k.split('|')[2] == cause)
     L += ['', '## By kind', '', '| kind | before | now |', '|---|---|---|'] + ['| %s | %d | %d |' % (k, v[0], v[1]) for k, v in by_kind.items()]
+    if now.get('covered'):
+        L += ['', '## Covered by a register entry (not failing, not passing: the verdict stays INCOMPLETE)', '',
+              'A gap that an open, complete register entry with a dated search log holds is reported COVERED (GATE-SPEC 1.4, link level L3 b); the marking in the product (L2) is Q23\'s. Items: ' + ', '.join('`%s`' % i for i in now['covered']) + '.']
     return '\n'.join(L) + '\n'
 
 

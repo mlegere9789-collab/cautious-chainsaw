@@ -72,3 +72,7 @@ Counts now (`20261204T022803Z-Q14`): BLOCKED-INPUT 40, COVERED 5, FAIL 57, NOT-R
 | product | 37 | 0 |
 | record | 73 | 77 |
 | owner | 14 | 21 |
+
+## Covered by a register entry (not failing, not passing: the verdict stays INCOMPLETE)
+
+A gap that an open, complete register entry with a dated search log holds is reported COVERED (GATE-SPEC 1.4, link level L3 b); the marking in the product (L2) is Q23's. Items: `Q14/Q14.2/10pdr_parrott/gap`, `Q14/Q14.2/14pdr_james_rifle/gap`, `Q14/Q14.2/20pdr_parrott/gap`, `Q14/Q14.2/3inch_ordnance_rifle/gap`, `Q14/Q14.4/us-cav-2d-mcintosh-3pa:fire/default`.

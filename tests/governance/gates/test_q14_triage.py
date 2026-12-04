@@ -50,7 +50,7 @@ class Triage(unittest.TestCase):
 
     def test_the_written_triage_is_what_the_generator_gives(self):
         before = json.load(open(T.BEFORE, encoding='utf-8'))
-        now = {'run_id': RESULT['run_id'], 'counts': RESULT['counts'], 'rows': T.tally(RESULT, BAT, FORM)}
+        now = {'run_id': RESULT['run_id'], 'counts': RESULT['counts'], 'rows': T.tally(RESULT, BAT, FORM), 'covered': sorted(i['id'] for i in RESULT['items'] if i['result'] == 'COVERED')}
         self.assertEqual(open(T.OUT, encoding='utf-8', newline='').read(), T.render(now, before), 'run python3 -I tools/bt/q14_triage.py')
 
     def test_the_before_snapshot_counts_the_first_full_record(self):
