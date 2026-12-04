@@ -617,6 +617,87 @@ class QC6Rules(unittest.TestCase):
         self.assertNotIn('WAIVER', final(o)[0])
 
 
+class QC7ReportDayProbe(unittest.TestCase):
+    """QC 7: the day stood 1,100 to 4,000 characters before the quote (or in the report heading, or in the line's own scope), outside the 400/300 character window. ASOF_REPORT_DAY reads
+    6,000 characters back inside the report, the opening of the report and the scope, and flags a range as_of when exactly one day of the range is named there."""
+
+    def line(self, **kw):
+        kw.setdefault('as_of', '1863-07-01/1863-07-03')
+        kw.setdefault('quote', 'The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.')
+        return ev(**kw)
+
+    def pcodes(self, o, **ctx):
+        base = {'before': '', 'after': '', 'back': '', 'head': ''}
+        base.update(ctx)
+        return sorted({c for c, _m in RU.line_findings(o, REG, '', ctx=base)})
+
+    def test_the_day_is_in_the_report_4000_characters_back(self):
+        back = 'Report of the part taken in the battle of Gettysburg, July 2. ' + 'The battery stood in the wheat. ' * 125
+        self.assertGreater(len(back), 3900)
+        self.assertIn('ASOF_REPORT_DAY', self.pcodes(self.line(), back=back))
+
+    def test_the_old_windows_alone_do_not_see_it(self):
+        self.assertNotIn('ASOF_REPORT_DAY', self.pcodes(self.line(), before='The battery stood in the wheat. '))
+        self.assertEqual(self.pcodes(self.line()), [])         # no back text given: nothing to probe
+
+    def test_the_day_in_the_heading_of_the_report(self):
+        self.assertIn('ASOF_REPORT_DAY', self.pcodes(self.line(), head='Report of Capt. J. Smith on the battle of Gettysburg, July 2, 1863. '))
+
+    def test_the_day_in_the_scope_of_the_line(self):
+        o = self.line(value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'scope': 'regiment, the fight of 3 July'})
+        self.assertIn('ASOF_REPORT_DAY', self.pcodes(o))
+
+    def test_two_days_named_do_not_pin(self):
+        self.assertNotIn('ASOF_REPORT_DAY', self.pcodes(self.line(), back='On July 1 the corps marched; on July 2 it fought. '))
+
+    def test_the_probe_reads_6000_characters(self):
+        self.assertEqual(RU.PROBE_BACK, 6000)
+        self.assertGreaterEqual(RU.PROBE_HEAD, 1000)
+
+    def test_a_day_outside_the_range_is_not_a_day_of_it(self):
+        self.assertNotIn('ASOF_REPORT_DAY', self.pcodes(self.line(), back='The report is dated July 16. '))
+
+    def test_a_single_day_as_of_is_not_probed(self):
+        self.assertNotIn('ASOF_REPORT_DAY', self.pcodes(self.line(as_of='1863-07-02', quote='On July 2 the Fifty-seventh Pennsylvania, Colonel Smith, fought.'), back='July 3. '))
+
+    def test_a_month_long_range_is_not_asked_which_day(self):
+        self.assertNotIn('ASOF_REPORT_DAY', self.pcodes(self.line(as_of='1863-06-01/1863-07-31'), back='On July 2 the badge was drawn. '))
+
+    def test_the_near_window_names_the_day_widen_judges_it(self):
+        codes_ = self.pcodes(self.line(), before='On July 2 the roll was called. ', back='On July 2 the roll was called. ')
+        self.assertIn('ASOF_WIDE', codes_)
+        self.assertNotIn('ASOF_REPORT_DAY', codes_)
+
+    def test_table_basis_is_not_probed(self):
+        self.assertNotIn('ASOF_REPORT_DAY', self.pcodes(self.line(basis='organization_table'), head='Battle of Gettysburg, July 2. '))
+
+    def test_waived_with_a_reason_and_stale_when_not_needed(self):
+        reason = 'the report names July 2 only in its heading; the quoted sentence sums the whole stay and says so'
+        o = self.line(waive_rules={'ASOF_REPORT_DAY': reason})
+        ctx = {'before': '', 'after': '', 'back': '', 'head': 'Battle of Gettysburg, July 2. '}
+        self.assertEqual(RU.resolve(o, RU.line_findings(o, REG, '', ctx=ctx))[0], [])
+        stale = RU.resolve(o, RU.line_findings(o, REG, '', ctx={'before': '', 'after': '', 'back': '', 'head': ''}))[0]
+        self.assertIn('WAIVER', [c for c, _m in stale])
+
+    def test_it_is_a_rule_code(self):
+        self.assertIn('ASOF_REPORT_DAY', RU.RULE_CODES)
+
+    def test_quote_context_carries_the_back_window_and_the_heading(self):
+        raw = 'HEAD July 2. ' + 'x' * 9000 + 'QUOTE' + ' tail'
+
+        class Src:
+            def __init__(self):
+                self.raw = raw
+
+            def record_at(self, off):
+                return 'R1', 0, len(raw)
+        start = raw.index('QUOTE')
+        ctx = C.quote_context(Src(), start, start + 5)
+        self.assertEqual(len(ctx['back']), RU.PROBE_BACK)
+        self.assertTrue(ctx['head'].startswith('HEAD July 2.'))
+        self.assertEqual(len(ctx['before']), 400)
+
+
 class Integration(unittest.TestCase):
     """Through check_group, on the worked examples."""
 
@@ -640,7 +721,7 @@ class Integration(unittest.TestCase):
 
     def test_unmodified_examples_pass_the_new_rules(self):
         R = self.run_lines(list(self.ex.values()), name='rules-base')
-        new = {'ASOF_NARROW', 'ASOF_HOUR', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'WAIVER', 'ANCHOR'}
+        new = {'ASOF_NARROW', 'ASOF_HOUR', 'ASOF_WIDE', 'ASOF_REPORT_DAY', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'WAIVER', 'ANCHOR'}
         self.assertEqual([e for e in R.errors if e['code'] in new], [])
 
 

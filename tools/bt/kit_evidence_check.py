@@ -603,7 +603,13 @@ def quote_context(src, start, end):
     hi = min(len(raw), end + 300)
     if rid is not None and isinstance(rs, int) and isinstance(re_, int):
         lo, hi = max(lo, rs), min(hi, re_)
-    return {'before': raw[lo:start] if lo < start else '', 'after': raw[end:hi] if hi > end else ''}
+    blo = max(0, start - RU.PROBE_BACK)
+    head = ''
+    if rid is not None and isinstance(rs, int) and isinstance(re_, int):
+        blo = max(blo, rs)
+        head = raw[rs:min(re_, rs + RU.PROBE_HEAD)]
+    return {'before': raw[lo:start] if lo < start else '', 'after': raw[end:hi] if hi > end else '',
+            'back': raw[blo:start] if blo < start else '', 'head': head}
 
 
 def check_anchors(R, n, o, src, E):

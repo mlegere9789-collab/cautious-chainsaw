@@ -1188,3 +1188,61 @@ Rule (iii) arrival: us-2c-1d:0176, 0229, 0232 (as_of 1863-07-02/1863-07-03; 0232
 Class sweep of the 135 ASOF_WIDE waivers (script tools/bt/kit_asof_sweep.py: dated tokens 3,000 characters back and 600 forward within the report, plus anchors; every candidate read in context). Resolved from the text (as_of changed): cs-art-3c:0074 (1863-07-02, 'the first day's action' then 'Friday morning'), cs-art-3c:0091 (07-02/07-03, value.period too), cs-hood:0135, 0147 (07-02/07-03, the report heading 'on July 2 and 3'; waiver kept with the heading as reason; 0146 waiver text updated), cs-johnson:0140 (07-02/07-03), us-2c-1d:0167 (1863-07-02, 'On the evening of the second day'), us-3c-2d:0124 (1863-07-02, the loss closes the diary entry 'Thursday, July 2'; value.period too), us-2c-2d3d:0344 (07-02/07-03, new waiver reason; it now shares identity with us-2c-2d3d:0460, so both carry the conflict key 'us-2c-3d-carroll-4oh|arms|weapons-through-the-battle', A and B), us-art-reserve-horse:0204, 0219 (1863-07-02, with 0179), us-art-reserve-horse:0276 (07-02/07-03, waiver reason rewritten). Waivers removed: cs-hood:0153, cs-cav:0231, 0232, cs-art-3c:0074, cs-art-3c:0091, us-2c-1d:0167, us-3c-2d:0124, us-art-reserve-horse:0179, 0204, 0219 (10). Kept with a true reason after reading: the other 125, of which five changed as_of and got a new reason (cs-hood:0135, 0147, cs-johnson:0140, us-2c-2d3d:0344, us-art-reserve-horse:0276) and cs-hood:0146 got a new reason; the rest unchanged, among them the cs-early June dress block, the us-1c, us-2c-1d, us-2c-2d3d, us-3c-1d and us-3c-2d lines whose only near day belongs to another event.
 
 The same script run on the 591 lines whose note says the day is not stated and that have no waiver (212 with a dated token outside the checker's window; the 29 with a weekday name or an arrival sentence were read): changed from the text: us-art-reserve-horse:0133, 0215 (07-02/07-03, 'in position on the 2d, about 4 p. m.'; 0133 value.period too), us-art-reserve-horse:0218 (07-02/07-03, 'Thursday, July 2'), us-art-reserve-horse:0142, 0223, 0237, 0238 (1863-07-03, 'remained unengaged until 1 p. m. of Friday, July 3'; 0142 value.period too), us-2c-2d3d:0530 (1863-07-02, 'Thursday evening, July 2'; value.period too). Left as they were after reading: cs-anderson:0168, us-1c:0016, 0017, 0448, 0522-0527, 0549, 0550, us-3c-1d:0226, us-3c-2d:0073-0076, us-2c-2d3d:0156, us-2c-1d:0307 and the us-11c dress lines.
+
+## QC-7 fixes
+
+QC 7 (tmp/review-notes/QC-kit-evidence-7.md): 6 defective in 250 sampled (2.4 percent, threshold 2). Every group was changed on a scratchpad copy, checked with `kit_evidence_check.py <group> --coverage --require-complete` and again with `--strict` (exit 0 each), and replaced in one step after re-reading the file (a failing group was not replaced and was corrected first). The downstream rebuild was not run.
+
+### The six listed defects
+- us-3c-2d:0064 value.engaged yes -> no (the footnote of OR27-1 p. 160, printed against the 115th Pennsylvania row: 'Guarding corps trains, and not engaged in the battle'); the note quotes the footnote. The other rows of the Third Corps table (pp. 160-161) and the other OR27-1 organization tables were not re-read row by row in this pass (see Open below).
+- cs-pickett:0063 as_of 1863-07-03 (the scope says 'before the cannonade of 3 July', the passage is Hunton's account of the charge); the 'does not state the day' sentence replaced.
+- us-art-corps:0242 as_of 1863-07-02 (the report opens 'the battle of Gettysburg, July 2' and closes with the battery encamped for the night).
+- cs-johnson:0136 as_of 1863-07-03 (27th Virginia: 'at about daybreak on Friday [3d] we occupied the hill ... we became engaged').
+- cs-hood:0123 change {event: other, date: null}: the report shows only that Law was commanding on 3 July, not when he assumed command; as_of 1863-07-03 stands.
+- us-1c:0598 value.note 'wounded on 1 July' -> 'wounded (the day is not stated)'.
+
+### The borderline lines of the note, read against the source
+- us-1c:0561, 0562, 0568 (19th Indiana, Dudley, Macy, Branson and the captured Hart, Makepeace, Greene): read in the report. The '1st instant' sentences 3,000 characters before belong to the other regiments of the brigade ('killed early in the action of the 1st instant' of Major Grover and Lt. Col. Miller); the 19th Indiana paragraph says only 'killed late in the action' and names no day, and the report is of the whole brigade. Not defective as written; left at 1 to 3 July (they carry the ASOF_REPORT_DAY waiver below).
+- us-art-reserve-horse:0193, 0194 (and 0195, 0196 unchanged): the number is the strength 'taken into action', and the report the footnote belongs to (Phillips, Battery E) says 'On the morning of the 2d ... At 4 o'clock I was ordered into action'; McGilvery's report (the page before) says that on 2 July part of the Fifth and Ninth Massachusetts 'contested every inch of ground'. The heading 'the action of July 3 and 3' (OCR of 2 and 3) dates the report, not the figure. Not defective; the notes of 0193 and 0194 now say why 2 July.
+- us-2c-2d3d:0526 (82nd NY, total 232): the total includes the 37 men 'buried by regimental detail', as the note and waive_numbers already say; it stands as alternative C beside 192 (the revised statement and the monument) because the printed total is a different count of the same loss; carried with no default, as the law requires. Left as it is.
+- cs-hood:0122 (Hood wounded): the quote 'the two latter severely wounded' gives no day and the note's 'the date of 2 July is that of the assault of Hood's division' was not in the quoted text. Fixed: as_of 1863-07-01/1863-07-03, change.date null, note rewritten.
+
+### The class: the 6,000-character day probe
+New strict rule ASOF_REPORT_DAY (tools/bt/kit_evidence_rules.py, probe_findings; the context in kit_evidence_check.quote_context now also carries `back`, 6,000 characters before the quote inside the report, and `head`, the first 1,200 characters of the report): a line whose as_of is a range of at most four days, whose 400/300 character window names no day, and for which the 6,000 characters before, the opening of the report or the line's own value.scope name exactly one day of the range (and no multi-day mention), is an error unless the line states in waive_rules why it still spans. Nothing else was loosened. Table basis and image rows are not probed (as for ASOF_WIDE); a range longer than four days (a month of dress or arms) is not a question of which day. Tests: tests/governance/test_kit_evidence_rules.py class QC7ReportDayProbe (14 tests; written first, 8 fail against the rules of HEAD, all pass now; the whole file 113 tests OK).
+
+Sweep: the rule run over all 26 groups flagged 233 candidate lines (264 with the month-long ranges the rule now leaves out). Each cluster was read with its quote, scope, the day token and 110 characters either side, and the other days the whole report names. Outcome: 57 lines had as_of corrected to the day (scope names the day: 27; single-day reports and the passages read in context: the rest); 176 lines keep the range with a written ASOF_REPORT_DAY waiver (the report names more than one day of the range, the day token belongs to another event, or the line is a signature or a total of the whole stay).
+
+As_of corrected to one day (value.period set to that day where the line had a period; stale ASOF_WIDE waivers removed; the note says what the day rests on): cs-heth 0130, 0131, 0132; cs-hood 0138; cs-pickett 0061, 0062, 0064, 0077; us-12c 0087; us-1c 0011, 0134, 0135, 0136, 0151, 0153, 0274, 0275, 0277, 0278, 0310, 0313, 0361, 0402, 0405, 0446, 0447, 0450, 0459, 0467, 0486, 0494, 0495, 0497, 0499, 0591, 0592, 0670, 0671, 0685, 0713; us-2c-2d3d 0155, 0194, 0436; us-3c-1d 0215, 0216, 0217, 0218, 0340; us-5c 0186, 0187, 0222, 0223, 0224, 0225, 0226; us-art-corps 0203, 0225.
+
+Range kept with an ASOF_REPORT_DAY waiver: cs-anderson 0158, 0183; cs-art-1c 0079, 0080, 0081, 0082, 0097; cs-art-2c 0083; cs-art-3c 0091; cs-cav 0195; cs-early 0138, 0141, 0144, 0147, 0150, 0153, 0156, 0159, 0162, 0165, 0168, 0171, 0174, 0177, 0180, 0183, 0186; cs-heth 0125, 0137, 0148, 0149, 0150, 0151, 0159, 0160, 0161, 0162; cs-hood 0143, 0144; cs-johnson 0116, 0117, 0118, 0119, 0120, 0141; cs-pender 0129, 0139; cs-rodes 0127, 0128, 0197, 0283; us-11c 0112, 0180, 0197, 0206, 0207; us-1c 0010, 0037, 0038, 0065, 0106, 0147, 0165, 0262, 0268, 0272, 0273, 0285, 0286, 0294, 0297, 0298, 0453, 0515, 0516, 0521, 0537, 0554, 0555, 0556, 0557, 0558, 0559, 0560, 0561, 0562, 0563, 0564, 0565, 0566, 0567, 0568, 0569, 0575, 0576, 0577, 0580, 0618, 0619, 0620, 0621, 0632, 0633, 0634, 0635, 0636, 0637, 0659, 0660, 0661, 0662, 0663, 0664, 0665, 0666, 0669, 0698; us-2c-1d 0177, 0234, 0282, 0307, 0371, 0372, 0373, 0374, 0422, 0423, 0424, 0425, 0426, 0428, 0429; us-2c-2d3d 0165, 0182, 0190, 0191, 0195, 0197, 0209, 0221, 0291, 0292, 0312, 0323, 0324, 0335, 0492, 0539; us-3c-1d 0210, 0282, 0283, 0296, 0305, 0307, 0316, 0337, 0345, 0346, 0347, 0385; us-3c-2d 0083, 0091, 0093, 0139, 0146, 0162, 0175; us-5c 0155; us-art-corps 0252, 0263, 0264, 0265; us-art-reserve-horse 0218, 0233, 0239; us-cav 0199.
+
+Consequences of the narrower as_of values, settled in the same step: us-1c:0136 and 0498 (the remainder at the end of 1 July) now carry moment 'evening', a distinct_basis and the conflict key 'us-1c|strength|left-at-end-of-1-july' (A Doubleday 2,450, B Warren 2,500); us-1c:0278 carries moment 'evening' beside us-1c:0277 (1,800 who marched in the morning); us-1c:0200 and 0702 (90th Pennsylvania, return 93 against Bates 100) now share the conflict key 'us-1c-2d-baxter-90pa|casualties|total-loss-at-gettysburg' (A, B) and 0702 lost its distinct_basis, because the engagement window of the unit is now the one day its lines name; cs-hood:0144 keeps the range with a waiver because it is an alternative for the loss of the whole stay.
+
+### Every changed line id (245)
+- cs-anderson: 0158, 0183
+- cs-art-1c: 0079, 0080, 0081, 0082, 0097
+- cs-art-2c: 0083
+- cs-art-3c: 0091
+- cs-cav: 0195
+- cs-early: 0138, 0141, 0144, 0147, 0150, 0153, 0156, 0159, 0162, 0165, 0168, 0171, 0174, 0177, 0180, 0183, 0186
+- cs-heth: 0125, 0130, 0131, 0132, 0137, 0148, 0149, 0150, 0151, 0159, 0160, 0161, 0162
+- cs-hood: 0122, 0123, 0138, 0143, 0144
+- cs-johnson: 0116, 0117, 0118, 0119, 0120, 0136, 0141
+- cs-pender: 0129, 0139
+- cs-pickett: 0061, 0062, 0063, 0064, 0077
+- cs-rodes: 0127, 0128, 0197, 0283
+- us-11c: 0112, 0180, 0197, 0206, 0207
+- us-12c: 0087
+- us-1c: 0010, 0011, 0037, 0038, 0065, 0106, 0134, 0135, 0136, 0147, 0151, 0153, 0165, 0200, 0262, 0268, 0272, 0273, 0274, 0275, 0277, 0278, 0285, 0286, 0294, 0297, 0298, 0310, 0313, 0361, 0402, 0405, 0446, 0447, 0450, 0453, 0459, 0467, 0486, 0494, 0495, 0497, 0498, 0499, 0515, 0516, 0521, 0537, 0554, 0555, 0556, 0557, 0558, 0559, 0560, 0561, 0562, 0563, 0564, 0565, 0566, 0567, 0568, 0569, 0575, 0576, 0577, 0580, 0591, 0592, 0598, 0618, 0619, 0620, 0621, 0632, 0633, 0634, 0635, 0636, 0637, 0659, 0660, 0661, 0662, 0663, 0664, 0665, 0666, 0669, 0670, 0671, 0685, 0698, 0702, 0713
+- us-2c-1d: 0177, 0234, 0282, 0307, 0371, 0372, 0373, 0374, 0422, 0423, 0424, 0425, 0426, 0428, 0429
+- us-2c-2d3d: 0155, 0165, 0182, 0190, 0191, 0194, 0195, 0197, 0209, 0221, 0291, 0292, 0312, 0323, 0324, 0335, 0436, 0492, 0539
+- us-3c-1d: 0210, 0215, 0216, 0217, 0218, 0282, 0283, 0296, 0305, 0307, 0316, 0337, 0340, 0345, 0346, 0347, 0385
+- us-3c-2d: 0064, 0083, 0091, 0093, 0139, 0146, 0162, 0175
+- us-5c: 0155, 0186, 0187, 0222, 0223, 0224, 0225, 0226
+- us-art-corps: 0203, 0225, 0242, 0252, 0263, 0264, 0265
+- us-art-reserve-horse: 0193, 0194, 0218, 0233, 0239
+- us-cav: 0199
+
+Groups changed: cs-anderson, cs-art-1c, cs-art-2c, cs-art-3c, cs-cav, cs-early, cs-heth, cs-hood, cs-johnson, cs-pender, cs-pickett, cs-rodes, us-11c, us-12c, us-1c, us-2c-1d, us-2c-2d3d, us-3c-1d, us-3c-2d, us-5c, us-art-corps, us-art-reserve-horse, us-cav. Unchanged: army-hq, cs-mclaws.
+
+Open (not done in this pass): the other footnote-marked rows of the Third Corps table (pp. 160-161) and of the other OR27-1 organization tables were not re-read for the same 'not engaged' mark; QC 8 should sample them.

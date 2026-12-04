@@ -5,6 +5,8 @@
     ASOF_HOUR        an hour in as_of that neither the quote nor an anchor (nor the text around the quote) states: never waivable (Law clause 4)
     ASOF_WIDE        as_of is a range but the quote, an anchor or the 400 characters before / 300 after the quote name one day of it, or the value carries a single day (change.date, from, to,
                      a one-day period) that the text does not state
+    ASOF_REPORT_DAY  as_of is a range, the 400/300 characters around the quote name no day, but the 6,000 characters before the quote (inside the report), the opening of the report (heading and first
+                     1,200 characters) or the line's own scope name exactly one day of the range: as_of is that day, or the waiver says why the quoted sentence still spans the battle
     ASOF_PERIOD      value.period is a single day but as_of is a range: the line dates itself to one day and must say so (as_of is that day); never waivable
     ASOF_ARRIVAL     (group rule) as_of begins before the day the unit's own lines (quote, anchor, note) give for its arrival on the field
     CONFLICT_COMPONENT / CONFLICT_AGREE  (group rules) a conflict alternative that is a component of another alternative's total (one day inside the return of the whole battle), or that agrees
@@ -30,7 +32,7 @@ Optional members of an evidence line that these rules read:
 """
 import datetime, difflib, itertools, re
 
-RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL')
+RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY')
 GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 SHAPE_CODES = ('WAIVER', 'ANCHOR')
 HARD_CODES = ('ASOF_HOUR', 'ANCHOR', 'ASOF_PERIOD')          # findings that a waiver cannot excuse: an hour the text does not give is invented; a wrong anchor is repaired or removed
@@ -361,6 +363,46 @@ def widen_findings(o, lo, hi, q, anc, ctx):
     return out
 
 
+PROBE_BACK = 6000      # characters before the quote that the day probe reads (QC 7: the day stood 1,100 to 4,000 characters back, outside the 3,000 and 400 character windows)
+PROBE_MAX_RANGE = 3    # days between the ends of a range for which the probe asks 'which day' (1 to 4 July is 3)
+PROBE_HEAD = 1200      # characters of the opening of the report (heading and first paragraph)
+
+
+def probe_days(o, lo, hi, ctx):
+    """The days of the range lo..hi named by the 6,000 characters before the quote, the opening of the report and the line's own scope: {date: where}."""
+    ctx = ctx or {}
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    parts = (('the %d characters before the quote' % PROBE_BACK, ctx.get('back') or ''), ('the opening of the report', ctx.get('head') or ''), ('the scope', v.get('scope') if isinstance(v.get('scope'), str) else ''))
+    named, multi = {}, False
+    for where, text in parts:
+        if not text:
+            continue
+        pts, multis = day_mentions(text)
+        if any(len(set(ds)) > 1 for _m, ds in multis):
+            multi = True
+        for m, d in pts:
+            for c in _month_candidates(m, d, lo, hi):
+                if lo <= c <= hi:
+                    named.setdefault(c, where)
+    return named, multi
+
+
+def probe_findings(o, lo, hi, q, anc, ctx):
+    """ASOF_REPORT_DAY: the day the near window misses but the report states within 6,000 characters before the quote, in its opening or in the line's scope."""
+    if lo == hi or (hi - lo).days > PROBE_MAX_RANGE or SPAN_PHRASES.search(q):
+        return []                                       # a month-long range (a period of dress or arms) is not a question of which day
+    before = (ctx or {}).get('before') or ''
+    after = (ctx or {}).get('after') or ''
+    near, near_multi = day_mentions(' '.join((before, q, anc, after)))
+    if any(any(lo <= c <= hi for c in _month_candidates(m, d, lo, hi)) for m, d in near) or near_multi:
+        return []                                       # the near window names a day: ASOF_WIDE judges it
+    named, multi = probe_days(o, lo, hi, ctx)
+    if len(named) == 1 and not multi:
+        d, where = next(iter(named.items()))
+        return [('ASOF_REPORT_DAY', 'as_of is the range %s and the only day of it that %s name is %s: as_of is that day, or say in waive_rules why the quoted sentence spans the battle' % (o['as_of'][:21], where, d.isoformat()))]
+    return []
+
+
 def period_day_findings(o, lo, hi):
     """ASOF_PERIOD: value.period is one day while as_of is a range. The line states a day: as_of is that day (never waivable)."""
     v = o.get('value') if isinstance(o.get('value'), dict) else {}
@@ -411,6 +453,7 @@ def asof_findings(o, anchor_text, ctx=None):
     out += period_day_findings(o, lo, hi)
     if not point and o.get('quote_mode') != 'image_row' and o.get('basis') not in TABLE_BASES:
         out += widen_findings(o, lo, hi, q, anc, ctx)
+        out += probe_findings(o, lo, hi, q, anc, ctx)
     if point and not o.get('quote_mode') == 'image_row' and (o.get('basis') not in TABLE_BASES):
         d = lo
         if not any((m is None or m == d.month) and day == d.day for m, day in pts):
