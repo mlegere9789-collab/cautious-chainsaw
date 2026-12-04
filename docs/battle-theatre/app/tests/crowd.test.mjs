@@ -6,7 +6,7 @@ import { nodeWorld, BT } from './node-world.mjs';
 import { makeGeo } from '../src/geo.mjs';
 import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
 import { createRealHistory } from '../src/history/real.mjs';
-import { worldFromUnits } from '../src/world-from-units.mjs';
+import { worldFromUnits, CREW_POSTS } from '../src/world-from-units.mjs';
 import { Stage } from '../src/stage.mjs';
 import { CrowdAnim, GUN_ROUNDS_WAR, GUN_ROUNDS_ALLOWANCE, pieceRoundsCap } from '../src/crowd/anim.mjs';
 import { ClipBank, CORE } from '../src/crowd/clips.mjs';
@@ -53,6 +53,11 @@ test('ammunition (Q14.6): no by-piece fire plan of any unit in any scenario of t
       const doc = lu.guns.rounds_documented; if (doc) assert.ok(n * lu.guns.count <= doc.rounds, `${lu.id}: ${n * lu.guns.count} rounds against the documented ${doc.rounds}`); }
   }
   assert.ok(plans > 0, 'the XII Corps batteries open fire on 3 July 04:30 (clause CL-172)');
+});
+test('crew posts (Q14.7): every post the world draws at a gun is a role of the kit\'s crew table with a manual item (the ninth man is the chief of the caisson, No. 8 of the manual, ART-FA-07)', () => {
+  const roles = new Map(JSON.parse(fs.readFileSync(path.join(BT, 'kit/weapons.json'), 'utf8')).artillery.crew.roles.map(r => [r.role, r])), items = new Set([...JSON.parse(fs.readFileSync(path.join(BT, 'drill/drill_artillery.json'), 'utf8')).items].map(i => i.id));
+  assert.equal(CREW_POSTS.length, 9);
+  for (const [name] of CREW_POSTS) { const r = roles.get(name); assert.ok(r && r.manual_item_ids.length, `post ${name} has no documented role`); for (const id of r.manual_item_ids) assert.ok(items.has(id), id); }
 });
 test('stage.unitSegments: timelines are sorted, start at the unit\'s entry and never name an activity the animator does not know', () => {
   let units = 0; for (let i = 0; i < L.units.length; i++) { const s = stage.unitSegments(i); if (!s.length) continue; units++; for (let k = 1; k < s.length; k++) assert.ok(s[k].t0 > s[k - 1].t0); for (const g of s) assert.ok(['stand', 'march', 'double_quick', 'halt', 'rest', 'fire', 'serve_guns', 'gallop', 'build_works', 'camp'].includes(g.activity), g.activity); }

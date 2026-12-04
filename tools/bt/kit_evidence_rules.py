@@ -214,8 +214,9 @@ def _seq(s):
 def day_mentions(text):
     """Days the text names, digits or spelled ordinals ("the sixteenth of January"); a number followed by a clock word ("6 P. M.") is not a day."""
     p1, m1 = _day_mentions_raw(text)
-    sp = ordinals_to_digits(' '.join(text.lower().replace('-', ' ').split()))
-    if sp != ' '.join(text.lower().replace('-', ' ').split()):
+    base = ' '.join(re.sub(r'[^a-z0-9 ]', ' ', text.lower().replace('-', ' ')).split())
+    sp = ordinals_to_digits(base)
+    if sp != base:
         p2, m2 = _day_mentions_raw(sp)
         return p1 | p2, m1 + [x for x in m2 if x not in m1]
     return p1, m1
@@ -239,7 +240,7 @@ def _day_mentions_raw(text):
             pts.add(b)
             if a != b:
                 multis.append((a[0], [a[1], b[1]]) if a[0] == b[0] else (None, [a[1], b[1]]))
-    seq = r'((?:\d{1,2}(?!\d)(?!\s*(?:[ap]\.?\s?m\b|o\'?\s?clock))(?!\s+(?:officers?|men\b|enlisted|horses|guns|pieces|muskets|rifles|rounds|miles|killed|wounded|missing|prisoners|rations|companies|regiments|per\b|days?\b))' + _ORD + r'?(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)'
+    seq = r'((?:\d{1,2}(?!\d)(?!\s*(?:[ap]\.?\s?m\b|o\'?\s?clock))(?!\s+(?:officers?|men\b|enlisted|horses|guns|pieces|muskets|rifles|rounds|miles|killed|wounded|missing|prisoners|rations|companies|regiments|per\b|days\b))' + _ORD + r'?(?:\s*(?:,|and|&|to|-|\u2013|\u2014)\s*(?:the\s+)?)?)+)'
     for m in re.finditer(r'\b(' + _MONRE + r')\b\.?\s*(?:the\s+)?' + seq, text, re.I):
         days, multi = _seq(m.group(2))
         add(_MON[m.group(1).lower()], days, multi)

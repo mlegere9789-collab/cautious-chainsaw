@@ -79,6 +79,12 @@ class AsOf(unittest.TestCase):
         o = ev(as_of='1862-01-16', quote='On the sixteenth of January the men of the Fifty-seventh Pennsylvania, Colonel Smith, exchanged arms.')
         self.assertNotIn('ASOF_POINT', codes(o))
 
+    def test_spelled_day_after_the_month_and_with_punctuation(self):
+        o = ev(as_of='1863-04-14', quote='On the morning of April fourteenth, orders were received by the Fifty-seventh Pennsylvania, Colonel Smith.')
+        self.assertNotIn('ASOF_POINT', codes(o))
+        o = ev(as_of='1863-07-02', quote='Colonel Smith of the Fifty-seventh Pennsylvania was killed on the second day of July, 1863.')
+        self.assertNotIn('ASOF_POINT', codes(o))
+
     def test_clock_time_after_a_day_is_not_a_second_day(self):
         o = ev(as_of='1863-07-04', quote='JULY 4th, 6 P. M. The Fifty-seventh Pennsylvania, Colonel Smith, was in line.')
         self.assertEqual(codes(o), [])

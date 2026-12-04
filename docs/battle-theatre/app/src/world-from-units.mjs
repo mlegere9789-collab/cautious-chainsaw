@@ -17,7 +17,7 @@ const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 // The nine posts of a field-gun detachment, in the gun's frame (x right, z toward the muzzle; origin at the axle), metres. Positions are the manual's (FIELDART-1863 paras 95-96: drill/drill_artillery.json
 // ART-FA-03..09); the metric values assume a carriage of about 1.5 m track and 2.8 m of trail (the repository holds no carriage dimensions): tier inferred for the post, plausible-procedural for the metres.
 // [role, x, z]
-export const CREW_POSTS = [['gunner', 0, -2.8], ['No. 1', 1.4, 0.8], ['No. 2', -1.4, 0.8], ['No. 3', 1.4, -0.2], ['No. 4', -1.4, -0.2], ['No. 5', -1.4, -5.1], ['No. 6', 0, -10.8], ['No. 7', -1.4, -10.8], ['No. 8', -1.0, -14.5]];
+export const CREW_POSTS = [['gunner', 0, -2.8], ['No. 1', 1.4, 0.8], ['No. 2', -1.4, 0.8], ['No. 3', 1.4, -0.2], ['No. 4', -1.4, -0.2], ['No. 5', -1.4, -5.1], ['No. 6', 0, -10.8], ['No. 7', -1.4, -10.8], ['chief of caisson', -1.0, -14.5]];
 export const GUN_INTERVAL_M = 14;                // between pieces: the prototype's value; the drill texts read hold no interval (tuning value)
 export const GUN_PERIOD_S = 40;                  // visual cadence of a piece: inside both printed ranges (PDF 20-30 s, manuals 30-60 s: DEC-008, provisional builder choice, the owner decides)
 
