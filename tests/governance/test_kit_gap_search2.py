@@ -223,7 +223,8 @@ class Checker(unittest.TestCase):
         del b['scope']['precision']
         self.assertTrue(GP.error_level('us-1c', a))
         self.assertFalse(GP.error_level('us-1c', b))
-        self.assertFalse(GP.error_level('cs-hood', a))
+        self.assertTrue(GP.error_level('cs-hood', a))          # the Confederate groups: the same (a gap whose scope carries a precision record)
+        self.assertFalse(GP.error_level('cs-hood', b))
         self.assertTrue(GP.error_level('army-hq', a))
 
 class PrintedForms(unittest.TestCase):

@@ -135,10 +135,16 @@ def has_precision(gap):
 
 
 def union_group(group):
-    return isinstance(group, str) and (group.startswith('us-') or group == 'army-hq')
+    return isinstance(group, str) and (group.startswith('us-') or group.startswith('cs-') or group == 'army-hq')
+
+
+# the Confederate groups in which every not_found gap carries a valid precision record: there GAP_SEARCH_ALL_SOURCES is an error for every not_found gap, with a record or without one
+STRICT_GROUPS = ()
 
 
 def error_level(group, gap):
     """GAP_SEARCH_ALL_SOURCES is an error for a gap of a Union group once the gap is dispositioned by the precision search (its scope declares it): every passage the search surfaced is read or set aside by a rule
     whose miss rate was measured. A gap not yet dispositioned stays at the level of the first index (a warning) until its passages are read."""
+    if group in STRICT_GROUPS and gap.get('type') == 'gap' and gap.get('result') == 'not_found':
+        return True
     return union_group(group) and has_precision(gap)
