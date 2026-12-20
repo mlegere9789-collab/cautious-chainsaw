@@ -11,6 +11,10 @@ source) and Norton (1913, secondary); a claim that rests only on them is `inferr
 the printed page comes from the running heads of the file. verify.json also holds the absence counts of the Law, Hood and Warren reports on five scans of OR27, and stop-candidates.json holds the
 draft stop claims run through the placement builder's own stop test (docs/battle-theatre/app/tools/law-bl3-stops.mjs).
 Their state is computed by merge_timeline_verification.evaluate (rule v4); with scenarios, unsupported parts or an inferred sub-claim they stay seeded_unverified.
+Follow-up (DEC-LAW3): the second-source read. Hood's letter (SHSP vol. 4), Oates (SHSP vol. 6 and the book of 1905), Longstreet's later accounts (SHSP vol. 5, 1896), the Maine narrative of 1898 and the OR27 reports of
+Bryan and Benning are cited with their source class and witness group (tools/bt/law_lrt_second.py: Oates's three texts are ONE witness, Longstreet's ONE, Hood's ONE); printed pages come from the numbered running heads
+(head_page, heads_check); horde/law-lrt/second-sources.json holds the matrix of clocks and places per moment and whether two independent witnesses agree (second_sources); the draft stops SC-09..SC-15 are run through
+the same stopTest. Nothing is written to the placement chain.
 No default is chosen anywhere (Law cl. 6).
 """
 import os, re, sys, json, hashlib, subprocess
@@ -164,7 +168,75 @@ def norton_page(txt, off):
     raise SystemExit('no running head after the offset')
 
 
-PAGE_FNS = {'bl3': bl3_page, 'norton': norton_page}
+def _head_window(txt, S):
+    """(start offset, end offset, [(offset, number)]) of the numbered running heads of an article, as its source spec `heads` names them"""
+    H = S['heads']
+    m = re.search(H['start'], txt)
+    if not m:
+        raise SystemExit('%s: the start of the article is not found' % S['source_id'])
+    if re.search(H['start'], txt[m.end():]):
+        raise SystemExit('%s: the start of the article is found more than once' % S['source_id'])
+    lo, hi = m.start(), min(len(txt), m.start() + H['span'])
+    heads = []
+    for h in re.finditer(H['rx'], txt[lo:hi], re.M):
+        d = re.findall(r'(?<![\d.])(\d{2,3})(?!\d)', h.group(0))
+        if d:
+            heads.append((lo + h.start(), int(d[-1])))
+    return lo, hi, heads
+
+
+def head_page(txt, off, S):
+    """printed page of an offset: the number of the nearest numbered running head before it; before the first numbered head of the article, the page before that head"""
+    lo, hi, heads = _head_window(txt, S)
+    if not heads:
+        raise SystemExit('%s: no numbered running head in the article' % S['source_id'])
+    if off < lo:
+        raise SystemExit('%s: offset before the article' % S['source_id'])
+    if off > hi:
+        raise SystemExit('%s: offset beyond the window of the article (raise its span)' % S['source_id'])
+    prev = [n for o, n in heads if o <= off]
+    if prev:
+        return str(prev[-1])
+    return str(heads[0][1] - 1)
+
+
+def heads_check(sid):
+    """-> list of mismatches: the numbered heads of the article must follow each other by one page (the OCR digits are the check on the page model); for a source with named anchors, each is found once and in page order"""
+    S = D.SOURCES[sid]
+    txt = open(os.path.join(ROOT, S['file']), 'rb').read().decode('utf-8', 'replace')
+    if S['page'] == 'anchors':
+        an = _anchors(txt, S)
+        return [] if [pg for _, pg in an] == sorted(pg for _, pg in an) and len(an) >= 2 else ['%s: anchors out of order' % sid]
+    lo, hi, heads = _head_window(txt, S)
+    bad = []
+    nums = [n for _, n in heads]
+    for a, b in zip(nums, nums[1:]):
+        if b != a + 1:
+            bad.append('%s: head %d is followed by head %d' % (sid, a, b))
+    if len(nums) < 2:
+        bad.append('%s: only %d numbered head(s) found' % (sid, len(nums)))
+    return bad
+
+
+def _anchors(txt, S):
+    out = []
+    for rx, pg in S['anchors']:
+        hits = [m.start() for m in re.finditer(rx, txt)]
+        if len(hits) != 1:
+            raise SystemExit('%s: anchor for page %s found %d times (must be once)' % (S['source_id'], pg, len(hits)))
+        out.append((hits[0], pg))
+    return sorted(out)
+
+
+def anchor_page(txt, off, S):
+    """printed page of an offset in a source whose page heads are named one by one: the page of the last anchor before it"""
+    prev = [pg for o, pg in _anchors(txt, S) if o <= off]
+    if not prev:
+        raise SystemExit('%s: offset before the first page anchor' % S['source_id'])
+    return prev[-1]
+
+
+PAGE_FNS = {'bl3': lambda txt, off, S=None: bl3_page(txt, off), 'norton': lambda txt, off, S=None: norton_page(txt, off), 'heads': head_page, 'anchors': anchor_page}
 
 
 def make_file_citation(key):
@@ -179,7 +251,7 @@ def make_file_citation(key):
         raise SystemExit('%s: sha256 %s differs from the library ledger (%s)' % (S['file'], sha, S['sha256_ledger']))
     txt = raw.decode('utf-8', 'replace')
     quote, a, b = locate_file(txt, spec.get('quote'), spec.get('span'))
-    page = S['page_const'] if S.get('page_const') else PAGE_FNS[S['page']](txt, a)
+    page = S['page_const'] if S.get('page_const') else PAGE_FNS[S['page']](txt, a, S)
     ci = {'key': key, 'source_id': S['source_id'], 'work': S['work'], 'part': None, 'report_id': None, 'author': S['author'], 'locator': 'file', 'file_id': spec['src'],
           'printed_page': page, 'page_basis': S['page_basis'], 'quote': _flat(txt[a:b]) if spec.get('span') else spec['quote'], 'text_offset': a, 'text_offset_end': b,
           'source_file': S['file'], 'sha256': sha, 'source_class': S['source_class'], 'report_heading': '', 'report_heading_basis': S.get('heading_basis', '')}
@@ -225,7 +297,7 @@ def relocate(ci):
             return False, str(e)
         if (a, b) != (ci['text_offset'], ci['text_offset_end']):
             return False, 'offsets differ from the search (%s-%s)' % (a, b)
-        pg = S['page_const'] if S.get('page_const') else PAGE_FNS[S['page']](txt, a)
+        pg = S['page_const'] if S.get('page_const') else PAGE_FNS[S['page']](txt, a, S)
         if pg != ci['printed_page']:
             return False, 'printed page differs (%s)' % pg
         return True, 'ok'
@@ -338,6 +410,75 @@ def stop_candidates(cites):
     return out
 
 
+GAZ = os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'data', 'gazetteer.json')
+
+
+def _hm(hhmm):
+    h, m = hhmm.split(':')
+    return int(h) * 60 + int(m)
+
+
+def second_sources(keys_all):
+    """The matrix of second sources (DEC-LAW3): per moment of 2 July, which witness groups print a clock, a gazetteer place, and both with the unit AT the place; whether two independent witnesses agree.
+    Every clock and place the data names is checked to be words of a quote the witness cites; the kind of a place comes from the gazetteer; nothing is chosen."""
+    import law_lrt_second as S2
+    places = {p['id']: p for p in json.load(open(GAZ, encoding='utf-8'))['places']}
+    out = {'_doc': ("Second sources for the clocks and places of Law's brigade on 2 July 1863 (DEC-LAW3): for each moment, the witness groups (Oates's report, article and book are ONE witness; Longstreet's report, paper and book ONE; "
+                    "Hood's letter and its reprint ONE), what each prints (a clock, a gazetteer place, whether the quote puts the unit AT the place), and whether two INDEPENDENT witnesses print the same clock (within %d minutes) with the "
+                    "same non-road gazetteer place at which the unit stands. A stop needs that pair (plan: two independent sources, or one Tier 1; the builder: a printed clock, a place that is not a road, the name in the quote). "
+                    "None of the moments has it. Nothing here writes the placement chain." % S2.AGREE_MIN),
+           'agree_minutes': S2.AGREE_MIN, 'moments': [], 'summary': {}}
+
+    def one(m, check):
+        rec = {'id': m['id'], 'what': m['what'], 'unit': m['unit'], 'witnesses': []}
+        for w in m['witnesses']:
+            q = ' '.join(M.norm((keys_all[k] if k in keys_all else make_citation(k))['quote']) for k in w['cites'])
+            if check:
+                for fld in ('clock_printed', 'place_printed'):
+                    if w[fld] and M.norm(w[fld]) not in q:
+                        raise SystemExit('%s %s: %s %r is not in the quotes %s cite' % (m['id'], w['group'], fld, w[fld], w['cites']))
+                for k in w['cites']:
+                    if S2.WITNESS.get(k) != w['group']:
+                        raise SystemExit('%s: citation %s belongs to witness %s, not %s' % (m['id'], k, S2.WITNESS.get(k), w['group']))
+            pl = places.get(w['gz']) if w['gz'] else None
+            if w['gz'] and not pl:
+                raise SystemExit('%s: %s is not a gazetteer id' % (m['id'], w['gz']))
+            line = bool(pl and pl['kind'] == 'line')
+            broad = bool(pl and (pl.get('stream') or (not pl.get('line') and pl['sigma_m'] > 1500)))
+            has_clock = bool(w['clock_hhmm'])
+            qualifies = bool(w['same_moment'] and has_clock and pl and not line and not broad and w['at_place'])
+            rec['witnesses'].append({'group': w['group'], 'who': w['who'], 'citations': list(w['cites']), 'clock_printed': w['clock_printed'], 'clock_hhmm': w['clock_hhmm'], 'place_printed': w['place_printed'], 'gazetteer_ref': w['gz'],
+                                     'gazetteer_name': pl['name'] if pl else None, 'gazetteer_kind': pl['kind'] if pl else None, 'place_is_a_road': line, 'place_too_broad': broad, 'unit_at_place': w['at_place'],
+                                     'clock_is_of_this_moment': w['same_moment'], 'prints_a_clock': has_clock, 'prints_a_gazetteer_place': bool(pl), 'qualifies': qualifies, 'note': w['note']})
+        ws = rec['witnesses']
+        groups = sorted({w['group'] for w in ws})
+        rec['independent_witnesses'] = len(groups)
+        rec['witnesses_printing_a_clock'] = sorted({w['group'] for w in ws if w['prints_a_clock'] and w['clock_is_of_this_moment']})
+        rec['witnesses_printing_a_gazetteer_place'] = sorted({w['group'] for w in ws if w['prints_a_gazetteer_place'] and not w['place_is_a_road']})
+        rec['witnesses_with_clock_and_place_at'] = sorted({w['group'] for w in ws if w['qualifies']})
+        pairs, cpairs = [], []
+        cl = [w for w in ws if w['prints_a_clock'] and w['clock_is_of_this_moment']]
+        for i, a in enumerate(cl):
+            for b in cl[i + 1:]:
+                if a['group'] != b['group'] and abs(_hm(a['clock_hhmm']) - _hm(b['clock_hhmm'])) <= S2.AGREE_MIN:
+                    cpairs.append([a['group'], b['group'], a['clock_hhmm'], b['clock_hhmm']])
+                    if a['qualifies'] and b['qualifies']:
+                        pairs.append([a['group'], b['group'], a['clock_hhmm'], b['clock_hhmm'], a['gazetteer_ref'] if a['gazetteer_ref'] == b['gazetteer_ref'] else None])
+        rec['clock_agreeing_pairs_of_independent_witnesses'] = cpairs
+        rec['pairs_agreeing_on_clock_and_place_at'] = [p for p in pairs if p[4]]
+        rec['admissible'] = bool(rec['pairs_agreeing_on_clock_and_place_at'])
+        return rec
+
+    for m in S2.MOMENTS:
+        out['moments'].append(one(m, True))
+    out['fixture'] = one(S2.FIXTURE_MOMENT, False)
+    out['summary'] = {'moments': len(out['moments']), 'admissible': sum(1 for m in out['moments'] if m['admissible']),
+                      'moments_with_two_independent_clocks_that_agree': [m['id'] for m in out['moments'] if m['clock_agreeing_pairs_of_independent_witnesses']],
+                      'moments_where_a_witness_puts_a_unit_at_a_gazetteer_place_with_a_clock': [m['id'] for m in out['moments'] if m['witnesses_with_clock_and_place_at']],
+                      'fixture_is_admissible': out['fixture']['admissible']}
+    return out
+
+
 def _text_raw(row):
     return ' | '.join([row['time_window_raw'], row['place'], row['actors'], row['event'], row['tier']])
 
@@ -418,7 +559,8 @@ def build():
         if sc['quote_key'] not in keys_all:
             keys_all[sc['quote_key']] = make_citation(sc['quote_key'])
     stops = stop_candidates(keys_all)
-    return {'corrections': corrections, 'rows': rows, 'conflicts': conflicts, 'verify': verify, 'stop_candidates': stops}
+    second = second_sources(keys_all)
+    return {'corrections': corrections, 'rows': rows, 'conflicts': conflicts, 'verify': verify, 'stop_candidates': stops, 'second_sources': second}
 
 
 def _jl(items):
@@ -430,7 +572,7 @@ def _js(x):
 
 
 def render(out):
-    return {'corrections.jsonl': _jl(out['corrections']), 'rows.jsonl': _jl(out['rows']), 'conflicts.json': _js(out['conflicts']), 'verify.json': _js(out['verify']), 'stop-candidates.json': _js(out['stop_candidates'])}
+    return {'corrections.jsonl': _jl(out['corrections']), 'rows.jsonl': _jl(out['rows']), 'conflicts.json': _js(out['conflicts']), 'verify.json': _js(out['verify']), 'stop-candidates.json': _js(out['stop_candidates']), 'second-sources.json': _js(out['second_sources'])}
 
 
 def _read(p):

@@ -9,7 +9,7 @@
 | Why literal 100% is not possible or blocked | No second independent source for the pairs of clock and place is held: the OR27 reports of the regiments print few clocks and no place name for the advance; Hood made no report; regimental histories and Hood's letter (SHSP vol. 4 p. 145) are held or findable but are not yet read for these pairs. |
 | Evidence searched | 2026-12-20, tools/bt/law_lrt.py; the page-by-page read of pp. 318-328 of the article; the OR27 reports R430, R443-R447, R452-R455 for the same events; Norton (1913) for the statements about the reports. |
 | Autonomous substitute applied | None: no stop, clock or place from this account enters the placement chain (stop-candidates.json: 8 drafts, 0 admitted). |
-| Strongest evidence-based reconstruction | Read Hood's letter (SHSP vol. 4, p. 145), Oates's postwar book and the regimental histories of the 4th, 15th, 44th, 47th and 48th Alabama for the same clock and place pairs; where two independent sources agree on a pair that a quote prints in one sentence with a non-road gazetteer place, add the stop at the inferred tier. |
+| Strongest evidence-based reconstruction | Done in part (DEC-LAW3, 2026-12-20): Hood's letter (SHSP vol. 4, p. 145; never names Law), Oates's article of 1878 and book of 1905 (one witness with his report), Longstreet's later accounts, Bryan, Benning and the Maine narrative were read for the same clock and place pairs (second-sources.json); the result is law-lrt-no-second-source-clock-place-pair: no two independent sources print the pair. Not read: regimental histories of the 4th, 44th, 47th and 48th Alabama (none public domain found), the Bachelder correspondence (not held). One statement is now borne by two independent witnesses (Law and Oates: the right of Hood's line stood in front of Round Top across the valley, in advance of the Emmitsburg road): LAW-004, `documented` as a relation. |
 | Confidence tier | inferred (single source) |
 | Competing values | LAW-CF-01 (arrival), LAW-CF-02 (length of march), LAW-CF-03 (clock of the attack), LAW-CF-05 (place of the division before the advance): no default. |
 | Product marking | Tier glyph on every sub-claim of this account; unit cards state that the clock or place rests on one participant's later account. |
@@ -17,5 +17,5 @@
 | Review status | internal review only (DEC-006: no public review label) |
 | Owner decision requested | None needed to look further; the default view of any conflict stays PENDING OWNER. |
 | Agent recommendation | Assign the second-source read to the placement lane. |
-| Status | open |
+| Status | open (second-source read done 2026-12-20: a clock without a place and a relation without a clock, no pair) |
 | Owner decision and date | (filled only from the Decision Log) |

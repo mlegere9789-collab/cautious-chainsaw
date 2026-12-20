@@ -4,7 +4,7 @@
   {
    "default": null,
    "id": "LAW-CF-01",
-   "note": "Two printed times with two referents: the brigade joined its division about noon (Longstreet); the 4th Alabama reached the scene of action at 3.30 p. m. (Scruggs). Law's own account (B&L-3, about 24 years later, scenario C, inferred, single source) gives 'shortly before noon' at Gettysburg, on the same side of the day as Longstreet's noon. The project's arrival gate for the brigade is the plan ledger's 'about noon'; this conflict does not move any gate (Q04).",
+   "note": "Two printed times with two referents: the brigade joined its division about noon (Longstreet); the 4th Alabama reached the scene of action at 3.30 p. m. (Scruggs). Law's own account (B&L-3, about 24 years later, scenario C, inferred, single source) gives 'shortly before noon' at Gettysburg, on the same side of the day as Longstreet's noon. The project's arrival gate for the brigade is the plan ledger's 'about noon'; this conflict does not move any gate (Q04). DEC-LAW3 adds two scenarios: D, about 2 o'clock P. M. at Gettysburg (Oates 1878 and 1905, one witness) and E, a wait of thirty or forty minutes after an order at about 11 o'clock (Longstreet's later accounts, one witness with A). Law (shortly before noon) and Longstreet (about noon) are two independent witnesses on the same side of noon; Oates and Scruggs are later; no place for the brigade is printed by any of them that is a gazetteer place and not a road. No default; the gate is not moved.",
    "related_conflicts": [
     "T2-048",
     "T2-097",
@@ -38,6 +38,27 @@
      "id": "C",
      "tier": "inferred",
      "value": "shortly before noon: arrived at Gettysburg; the rest of the division on the Chambersburg road about a mile from the town (Law's own account)"
+    },
+    {
+     "basis": "Oates (SHSP vol. 6, 1878): 'it arrived on the field within sight of Gettysburg at about 2 o'clock P. M.'; his book of 1905 repeats it: one witness, written 15 and 42 years later (plan Tier 3)",
+     "citations": [
+      "o78_span_arr",
+      "o05_span_arr"
+     ],
+     "id": "D",
+     "tier": "inferred",
+     "value": "about 2 o'clock P. M.: arrived on the field within sight of Gettysburg (Oates, 1878 and 1905)"
+    },
+    {
+     "basis": "Longstreet (SHSP vol. 5, 1878): 'fully 11 o'clock ... We awaited about forty minutes for these troops'; (book, 1896): 'eleven o'clock ... a wait of thirty minutes'; one witness with scenario A (his report of 1863), written 15 and 33 years later",
+     "citations": [
+      "ls78_eleven",
+      "ls78_forty",
+      "lg96_eleven"
+     ],
+     "id": "E",
+     "tier": "inferred",
+     "value": "a wait of about forty minutes (1878) or thirty minutes (1896) after an order issued at about 11 o'clock; no arrival clock is printed (Longstreet's later accounts)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
@@ -46,7 +67,7 @@
   {
    "default": null,
    "id": "LAW-CF-02",
-   "note": "20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR), twenty-four miles (Law's own account, scenario D, inferred, single source). A length of march is a figure about effort, not a time, and moves no stop; it is carried so that the unit cards do not print one figure for the four.",
+   "note": "20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR), twenty-four miles (Law's own account, scenario D, inferred, single source). A length of march is a figure about effort, not a time, and moves no stop; it is carried so that the unit cards do not print one figure for the four. DEC-LAW3 adds E (between twenty and twenty-five miles, Oates 1878; twenty-five, 1905) and F (twenty-three miles marched, twenty-eight in eleven hours, Longstreet 1896); six figures, one effort, no default.",
    "related_conflicts": [],
    "row": "LAW-002",
    "scenarios": [
@@ -85,6 +106,25 @@
      "id": "D",
      "tier": "inferred",
      "value": "twenty-four miles, left New Guilford at 3 o'clock in the morning (Law's own account)"
+    },
+    {
+     "basis": "Oates (SHSP vol. 6, 1878): 'between twenty and twenty-five miles'; his book of 1905 has 'twenty-five miles': one witness, written 15 and 42 years later (plan Tier 3)",
+     "citations": [
+      "o78_span_move",
+      "o05_span_move"
+     ],
+     "id": "E",
+     "tier": "inferred",
+     "value": "between twenty and twenty-five miles (Oates, 1878); twenty-five miles (Oates, 1905)"
+    },
+    {
+     "basis": "Longstreet (book, 1896): 'Law ... had marched twenty-three miles ... Law completed his march of twenty-eight miles in eleven hours'; a corps commander's figures, written 33 years later (plan Tier 3); single witness",
+     "citations": [
+      "lg96_span_law"
+     ],
+     "id": "F",
+     "tier": "inferred",
+     "value": "twenty-three miles marched, twenty-eight miles in eleven hours to the field (Longstreet, 1896)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
@@ -93,7 +133,7 @@
   {
    "default": null,
    "id": "LAW-CF-03",
-   "note": "Five printed clocks of five referents (4th Alabama, the Texas Brigade on Law's left, the 4th Texas, the 44th Alabama, and Law's own account: the division advanced 'near 5 o'clock p. m.', scenario E, inferred, single source, written about 24 years later). The project's delegated windows C-011 (Hood's step-off) and C-013 (Chamberlain's charge) keep their own scenarios and defaults; this row adds no default and changes neither.",
+   "note": "Five printed clocks of five referents (4th Alabama, the Texas Brigade on Law's left, the 4th Texas, the 44th Alabama, and Law's own account: the division advanced 'near 5 o'clock p. m.', scenario E, inferred, single source, written about 24 years later). The project's delegated windows C-011 (Hood's step-off) and C-013 (Chamberlain's charge) keep their own scenarios and defaults; this row adds no default and changes neither. DEC-LAW3 adds F (about 3.30 p. m. 1905 / between three and four 1878, Oates), G (about 4 p. m., the division drawn up in line, Bryan), H (about 2 or 3 p. m., Benning informed), I (about three o'clock, Hood's decision to move) and J (nearly 5 / 4.45, the 44th Alabama near Devil's Den, Maine at Gettysburg 1898): the hour of the step-off is still not one hour. No default.",
    "related_conflicts": [
     "C-011",
     "C-013"
@@ -147,6 +187,54 @@
      "id": "E",
      "tier": "inferred",
      "value": "near 5 o'clock p. m.: the division advances to the attack (Law's own account)"
+    },
+    {
+     "basis": "Oates (book, 1905): 'about 3.30 o'clock P M., both battalions of artillery opened fire ... within a few minutes our line advanced in quick time'; (SHSP vol. 6, 1878): 'between three and four o'clock P. M.'; Longstreet (B&L-3, 1886): 'the advance was ordered — at half-past 3 o'clock in the afternoon'; two independent witnesses (Oates's two texts are one), written 42, 15 and 23 years later (plan Tier 3)",
+     "citations": [
+      "o05_span_330",
+      "o78_span_34",
+      "lg_bl3_330"
+     ],
+     "id": "F",
+     "tier": "inferred",
+     "value": "about 3.30 p. m.: both battalions of artillery open fire and the line advances within a few minutes (Oates, 1905); half-past 3: the advance is ordered (Longstreet, B&L-3); between three and four o'clock p. m. (Oates, 1878)"
+    },
+    {
+     "basis": "Bryan (report of 1863): 'About 4 p. m. on the 2d instant, General Hood's division was drawn up in line of battle, fronting the heights occupied by the enemy'",
+     "citations": [
+      "br_4"
+     ],
+     "id": "G",
+     "tier": "documented",
+     "value": "about 4 p. m.: the division is drawn up in line of battle, fronting the heights (Bryan, Fifth Texas)"
+    },
+    {
+     "basis": "Benning (report of 1863): 'About 2 or 3 p. m. on July 2 ... I was informed by Major-General Hood that his division ... was about to attack'; the clock of an order received",
+     "citations": [
+      "be_23",
+      "be_hood"
+     ],
+     "id": "H",
+     "tier": "documented",
+     "value": "about 2 or 3 p. m.: Benning is informed that the division is about to attack and will follow Law's brigade (Benning)"
+    },
+    {
+     "basis": "Hood (SHSP vol. 4, 1875): 'in the afternoon — about three o'clock — it was decided ... to proceed to our extreme right ... McLaws moved off, and I followed with my division'; the clock of the start of the march, written twelve years later (plan Tier 3); single witness",
+     "citations": [
+      "ho_three"
+     ],
+     "id": "I",
+     "tier": "inferred",
+     "value": "about three o'clock: it is decided to move to the extreme right and McLaws and Hood move off (Hood, 1875)"
+    },
+    {
+     "basis": "Maine at Gettysburg (1898): 'It was now nearly 5 o'clock, perhaps nearer 4.45, when ... appeared the 44th Alabama'; the Fourth Maine's side of the Plum Run valley, a compiler's narrative (plan Tier 3), single source",
+     "citations": [
+      "mn_span_44"
+     ],
+     "id": "J",
+     "tier": "inferred",
+     "value": "nearly 5 o'clock, perhaps nearer 4.45: the 44th Alabama appears in the wood about 200 yards from Devil's Den (Maine at Gettysburg, 1898)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
@@ -187,7 +275,7 @@
   {
    "default": null,
    "id": "LAW-CF-05",
-   "note": "The layer draws the division at Biesecker's Woods from 15:30 (the plan's clause CL-250, sourced to leads); Law's own account (B&L-3, inferred, single source) prints the Emmitsburg road in front of Round Top at past 4 o'clock. The two are not shown to be one place or two: no default is chosen, and neither becomes a stop (stop-candidates.json).",
+   "note": "The layer draws the division at Biesecker's Woods from 15:30 (the plan's clause CL-250, sourced to leads); Law's own account (B&L-3, inferred, single source) prints the Emmitsburg road in front of Round Top at past 4 o'clock. The two are not shown to be one place or two: no default is chosen, and neither becomes a stop (stop-candidates.json). DEC-LAW3: Oates (1878, 1905) is a second participant for the place and for the hour: the crest of a little ridge with the right of the line directly opposite Great Round Top, about 3.30 p. m. (1905) or between three and four (1878). His clock agrees with the plan's 15:30 and not with Law's past 4; his place is not 'Biesecker's Woods' in any quote; Law and Oates agree that the right of the line stood in front of Round Top across the valley (documented, two independent witnesses, a relation and not a position at a gazetteer place). No default.",
    "related_conflicts": [
     "CL-250"
    ],
@@ -208,10 +296,130 @@
      "id": "B",
      "tier": "inferred",
      "value": "the Emmitsburg road in front of Round Top, past 4 o'clock (Law's own account)"
+    },
+    {
+     "basis": "Oates (SHSP vol. 6, 1878; book, 1905): 'Thus formed, about 3.30 o'clock P M., both battalions of artillery opened fire' (1905); 'between three and four o'clock P. M.' (1878); one witness, plan Tier 3; the clock agrees with the plan's 15:30 for CL-250 (clause sourced to leads), the place is not 'Biesecker's Woods' in any quote",
+     "citations": [
+      "o05_span_formed",
+      "o78_span_34"
+     ],
+     "id": "C",
+     "tier": "inferred",
+     "value": "the crest of a little ridge, the right of the line directly opposite the center of Great Round Top, in advance of and north of the Emmitsburg Road; about 3.30 p. m. (Oates 1905), between three and four o'clock p. m. (Oates 1878)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
    "topic": "Where Hood's division stood before the advance (2 July, 15:30 to past 4 o'clock)"
+  },
+  {
+   "default": null,
+   "id": "LAW-CF-06",
+   "note": "3 o'clock on the morning (Law), 4 o'clock A. M. (Oates 1878), ready at three and in motion near 4 o'clock (Oates 1905), orders at three (Longstreet 1896), no hour (Scruggs, Sheffield). The hour moves no stop and no gate (New Guilford is not in the gazetteer; the arrival gate is 'about noon'); it is carried so that the unit cards do not print one hour for the five. No default.",
+   "related_conflicts": [
+    "T2-048"
+   ],
+   "row": "LAW-011",
+   "scenarios": [
+    {
+     "basis": "Law (B&L-3, about 24 years later): 'At 3 o'clock on the morning of the 2d ... I moved as rapidly as possible toward Gettysburg'; single witness (Law, plan Tier 3)",
+     "citations": [
+      "bl_3am"
+     ],
+     "id": "A",
+     "tier": "inferred",
+     "value": "3 o'clock on the morning of 2 July: the brigade moves (Law)"
+    },
+    {
+     "basis": "Oates (SHSP vol. 6, 1878): 'be ready to move at 4 o'clock A. M. When that hour came, the brigade was put in motion'; one witness with scenario C",
+     "citations": [
+      "o78_span_move"
+     ],
+     "id": "B",
+     "tier": "inferred",
+     "value": "4 o'clock A. M.: the brigade is put in motion when that hour came (Oates, 1878)"
+    },
+    {
+     "basis": "Oates (book, 1905): 'ready to move at three o'clock A. M. It was near 4 o'clock when the brigade was put in motion'; the book revises the article, one witness with scenario B",
+     "citations": [
+      "o05_span_move"
+     ],
+     "id": "C",
+     "tier": "inferred",
+     "value": "ready at three o'clock A. M., in motion near 4 o'clock (Oates, 1905)"
+    },
+    {
+     "basis": "Longstreet (book, 1896): 'Law had received his orders at three in the morning, and had marched twenty-three miles'; a corps commander's later statement of the hour of the order, not of the departure; single witness (Longstreet, plan Tier 3)",
+     "citations": [
+      "lg96_span_law"
+     ],
+     "id": "D",
+     "tier": "inferred",
+     "value": "orders received at three in the morning (Longstreet, 1896); the hour of the departure is not printed"
+    },
+    {
+     "basis": "The two reports of 1863 that name the march print the morning of the 2d and no hour",
+     "citations": [
+      "sc_march",
+      "sh_march"
+     ],
+     "id": "E",
+     "tier": "documented",
+     "value": "the morning of the 2d, no hour (Scruggs, 4th Alabama; Sheffield, 48th Alabama)"
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "The hour at which Law's brigade left New Guilford (2 July)"
+  },
+  {
+   "default": null,
+   "id": "LAW-CF-07",
+   "note": "Oates (1878: near the point from which the advance commenced; 1905: the open field at the foot of the mountain, the valley), Scruggs (the 4th Alabama in the enemy's front about 200 yards), Law (the division's right across Devil's Den and up the north-western slope of Round Top, a breastwork of loose stones): four places for the night, none a gazetteer place held at a printed clock. The plan's night clause CL-255 stays unresolved. No default.",
+   "related_conflicts": [
+    "CL-255"
+   ],
+   "row": "LAW-009",
+   "scenarios": [
+    {
+     "basis": "Oates (SHSP vol. 6, 1878): 'carried back near to the point from which our advance commenced. It was now dark, and here we bivouacked for the night'; plan Tier 3, one witness",
+     "citations": [
+      "o78_span_night"
+     ],
+     "id": "A",
+     "tier": "inferred",
+     "value": "the 15th Alabama bivouacks near the point from which its advance commenced, after dark (Oates, 1878)"
+    },
+    {
+     "basis": "Oates (book, 1905): 'retire to the open field at the foot of the mountain on the line of our advance ... It was dark when my regiment reached the valley, and here we bivouacked for the night'; one witness with scenario A, written 27 years later; plan Tier 3",
+     "citations": [
+      "o05_retire",
+      "o05_bivouac"
+     ],
+     "id": "B",
+     "tier": "inferred",
+     "value": "the 15th Alabama retires to the open field at the foot of the mountain on the line of its advance and bivouacs in the valley, after dark (Oates, 1905)"
+    },
+    {
+     "basis": "Scruggs (4th Alabama, report of 1863): 'about dark, we remained in the enemy's front, some 200 yards distant, during the night'",
+     "citations": [
+      "sc_night"
+     ],
+     "id": "C",
+     "tier": "documented",
+     "value": "the 4th Alabama remains in the enemy's front, some 200 yards distant, during the night (Scruggs)"
+    },
+    {
+     "basis": "Law (B&L-3, 1886): 'At the close of the engagement Hood's division held the hill where the battery had been taken and the ridge to its left, our right extending across Devil's Den and well up on the north-western'; single witness (Law, plan Tier 3); the division, not a regiment",
+     "citations": [
+      "bl_span_night",
+      "bl_breastwork"
+     ],
+     "id": "D",
+     "tier": "inferred",
+     "value": "the division's right extends across Devil's Den and well up on the north-western slope of Round Top, and a breastwork of loose stones is built (Law)"
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "Where the Alabama regiments lay on the night of 2 July"
   }
  ]
 }

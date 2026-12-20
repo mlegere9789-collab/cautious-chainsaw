@@ -418,3 +418,15 @@ STOP_DRAFTS = [
 ]
 STOP_FIXTURE = {'claim_id': 'FIXTURE-GOOD', 'unit_id': 'fixture', 'kind': 'position', 'when': _w('about 4 p. m.', '1863-07-02T16:00:00'), 'place': {'printed': 'Little Round Top', 'gazetteer_ref': 'GZ-009'},
                 'source': {'quote': 'constructed fixture, not a source: at about 4 p. m. the regiment stood on Little Round Top'}}
+
+
+# ---- DEC-LAW3 (2026-12-20): the second-source read (Hood's letter, Oates's article and book, Longstreet's later accounts, Bryan and Benning, Maine at Gettysburg): data in law_lrt_second.py
+import law_lrt_second as _S2  # noqa: E402
+
+CITES.update(_S2.CITES2)
+SOURCES.update(_S2.SOURCES2)
+FCITES.update(_S2.FCITES2)
+WITNESS = dict(_S2.WITNESS)
+_S2.patch_rows(ROWS)
+_S2.patch_conflicts(CONFLICTS)
+STOP_DRAFTS.extend(_S2.STOP_DRAFTS2)
