@@ -17,19 +17,19 @@
     FIGURE_DISAGREE  a casualty or strength figure differs from another accepted line of the same unit, kind and overlapping dates, with neither a shared conflict key nor distinct_basis
     ENLISTED         men "enlisted_only" without a quote (or table columns) that say the officers are left out
     HEDGE            a bound or approximation ("less than", "not more than", "about", "over", "upward of" ...) on a recorded figure without the hedge field
-    Day re-read rules (QC sweep 4; the level of each under --strict is RULE_LEVEL: an error only where the 26 groups hold no hit, otherwise a warning listing the hits):
+    Day re-read rules (QC sweep 4, promoted to errors in day QC 5; RULE_LEVEL is empty: every rule is an error, a line the rule is wrong about carries a waive_rules reason):
     ASOF_REPORT_ARRIVAL  (ERROR) the report of the quote gives one day of 1 to 4 July for the arrival of the unit of the line on the field (a sentence whose subject names the unit: arrived, reached, came,
                      entered the field) and as_of begins earlier
-    ASOF_REPORT_ARRIVAL_OWN  (warning) the same, where the subject is the writer's own command (I, we, my, the battery, the brigade, the artillery): the line is that command only if the unit says so
-    ASOF_SRC_DAY     (warning) a day of as_of that the note or scope cites is named by no day token of the same report (the quote, its anchors, its opening, 20,000 characters either side); a note that says the passage
+    ASOF_REPORT_ARRIVAL_OWN  (ERROR) the same, where the subject is the writer's own command (I, we, my, the battery, the brigade, the artillery): the line is that command only if the unit says so
+    ASOF_SRC_DAY     (ERROR) a day of as_of that the note or scope cites is named by no day token of the same report (the quote, its anchors, its opening, 20,000 characters either side); a note that says the passage
                      gives no day does not claim it
-    ASOF_ENDPOINT    (warning) a range end outside 1 to 4 July 1863 that no day token with its month names in the quote or the report (the first or last day of a month named by the month is read as 'in June')
-    ASOF_SIGNATURE   (warning) a report_signature line whose as_of is not the one dateline (Month D, 1863) of the opening or close of the report
-    ASOF_SIBLING     (warning, group) lines of different units that quote one passage (same source, offset, field) carry different sets of as_of days
-    ASOF_CORPS_DAY1  (warning, group) a line of the Second, Third, Fifth or Sixth Corps whose as_of begins on 1 July with no 1 July in the quote and no stated reason of arrival in the note
-    COMPONENT_CLASH  (warning, group) a one-day casualty line inside the period of another line of the unit, carried only by a FIGURE_DISAGREE waiver: FIGURE_DISAGREE (a rival, needs a key) and CONFLICT_MEMBER
+    ASOF_ENDPOINT    (ERROR) a range end outside 1 to 4 July 1863 that no day token with its month names in the quote or the report (the first or last day of a month named by the month is read as 'in June')
+    ASOF_SIGNATURE   (ERROR) a report_signature line whose as_of is not the one dateline (Month D, 1863) of the opening or close of the report
+    ASOF_SIBLING     (ERROR, group) lines of different units that quote one passage (same source, offset, field) carry different sets of as_of days
+    ASOF_CORPS_DAY1  (ERROR, group) a line of the Second, Third, Fifth or Sixth Corps whose as_of begins on 1 July with no 1 July in the quote and no stated reason of arrival in the note
+    COMPONENT_CLASH  (ERROR, group) a one-day casualty line inside the period of another line of the unit, carried only by a FIGURE_DISAGREE waiver: FIGURE_DISAGREE (a rival, needs a key) and CONFLICT_MEMBER
                      (a component, takes none) cannot both be met
-    WAIVER_TRUTH     (warning) an ASOF_REPORT_DAY waiver that says the day found 'dates other matter' while that day stands in the same paragraph of the report as the quote
+    WAIVER_TRUTH     (ERROR) an ASOF_REPORT_DAY waiver that says the day found 'dates other matter' while that day stands in the same paragraph of the report as the quote
     ASOF_NARROW no longer reads "two days before / after / ago / earlier" (the days between two events are not a span of the as_of)
     WAIVER / ANCHOR  malformed or stale waive_rules (a waiver with no finding to excuse, one that cites hour bounds the line does not have, one that calls an hour "the kit's declared limits"),
                      malformed hedge, distinct_basis or anchor, and an anchor that does not support what it is used for: a person's surname without his initial or given name (another man), a name
@@ -51,7 +51,8 @@ RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAME
 GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
-RULE_LEVEL = {'ASOF_REPORT_ARRIVAL_OWN': 'warning', 'ASOF_SRC_DAY': 'warning', 'ASOF_ENDPOINT': 'warning', 'ASOF_SIGNATURE': 'warning', 'ASOF_SIBLING': 'warning', 'ASOF_CORPS_DAY1': 'warning', 'COMPONENT_CLASH': 'warning', 'WAIVER_TRUTH': 'warning'}
+# Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
+RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
 def level(code):
@@ -646,7 +647,7 @@ def report_arrival_findings(o, entry, lo, ctx):
     """The report of the quote states one day of 1 to 4 July for an arrival on the field (a sentence with an arrival word - arrived, reached, came, entered, got - directly followed by the field, the
     battle-field or Gettysburg, and exactly one day in the sentence) and as_of begins earlier. Two readings, by whom the sentence is about:
     ASOF_REPORT_ARRIVAL      (error) the subject of the sentence names the unit of the line (its search terms): the report says the unit arrived on that day
-    ASOF_REPORT_ARRIVAL_OWN  (warning) the subject is the writer's own command (I, we, my, our, the battery, the brigade, the artillery ...): it is the unit of the line only if the line is that command, which
+    ASOF_REPORT_ARRIVAL_OWN  (ERROR) the subject is the writer's own command (I, we, my, our, the battery, the brigade, the artillery ...): it is the unit of the line only if the line is that command, which
                              a rule cannot decide (a battery detailed away from the brigade, a regiment of another brigade); the hits are listed
     A report with two arrival days of one reading is not judged. The group rule ASOF_ARRIVAL reads the unit's own lines (day QC 4: Martin R221 'The artillery entered the field between 4 and 5 p. m. on the 2d
     instant' under 1 to 3 July)."""

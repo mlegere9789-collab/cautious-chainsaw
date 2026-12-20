@@ -814,7 +814,7 @@ class QC10ScopeDay(unittest.TestCase):
 
 class DayRead(unittest.TestCase):
     """Day QC 4 (the day-resolution re-read of 26 groups): rules proposed by the five re-read lanes. A rule is an ERROR only when it fires on no line of the 26 groups (ASOF_REPORT_ARRIVAL);
-    the others list their hits as warnings (RULE_LEVEL)."""
+    since day QC 5 every one of them is an ERROR (RULE_LEVEL is empty): the hits of the 26 groups were read against their sources, fixed or waived with a reason."""
 
     def rcodes(self, o, entry=REG, **ctx):
         base = {'before': '', 'after': '', 'back': '', 'head': '', 'rpt': '', 'tail': '', 'para_before': ''}
@@ -932,9 +932,9 @@ class DayRead(unittest.TestCase):
                value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'battery'})
         self.assertNotIn('ASOF_REPORT_ARRIVAL', self.rcodes(o, rpt='General Sykes with the Fifth Corps arrived on the field on the 2d.'))
 
-    def test_the_arrival_rule_is_an_error_for_the_named_unit_and_a_warning_for_the_own_command(self):
+    def test_the_arrival_rule_is_an_error_for_the_named_unit_and_for_the_own_command(self):
         self.assertEqual(RU.level('ASOF_REPORT_ARRIVAL'), 'error')
-        self.assertEqual(RU.level('ASOF_REPORT_ARRIVAL_OWN'), 'warning')
+        self.assertEqual(RU.level('ASOF_REPORT_ARRIVAL_OWN'), 'error')
 
     # (f) a waiver that says the day found dates other matter must be true
     def test_the_waiver_says_other_matter_but_the_day_is_in_the_paragraph(self):
@@ -1013,8 +1013,9 @@ class DayRead(unittest.TestCase):
 
     # the levels and the checker
     def test_levels(self):
-        for c in ('ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'WAIVER_TRUTH'):
-            self.assertEqual(RU.level(c), 'warning', c)
+        self.assertEqual(RU.RULE_LEVEL, {})
+        for c in ('ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'WAIVER_TRUTH'):
+            self.assertEqual(RU.level(c), 'error', c)
         self.assertEqual(RU.level('ASOF_NARROW'), 'error')
 
     def test_quote_context_carries_the_report_the_tail_and_the_paragraph(self):
@@ -1032,7 +1033,7 @@ class DayRead(unittest.TestCase):
         self.assertEqual(ctx['para_before'], 'PARA before. ')
         self.assertTrue(ctx['rpt'].startswith('HEAD') and 'QUOTE' in ctx['rpt'])
 
-    def test_a_warning_rule_does_not_reject_the_line(self):
+    def test_a_day_read_rule_rejects_the_line_and_a_waiver_keeps_it(self):
         with open(os.path.join(K.EV, 'examples.jsonl'), encoding='utf-8') as f:
             ex = {o['id']: o for o in map(json.loads, (l for l in f if l.strip()))}
         o = copy.deepcopy(ex['examples:0002'])
@@ -1043,8 +1044,15 @@ class DayRead(unittest.TestCase):
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(o, ensure_ascii=False) + '\n')
         R = C.check_group('examples', p, any_unit=True, strict=True)
-        self.assertIn('ASOF_SRC_DAY', {w['code'] for w in R.warnings})
+        self.assertIn('ASOF_SRC_DAY', {e['code'] for e in R.errors})
+        self.assertNotIn('ASOF_SRC_DAY', {w['code'] for w in R.warnings})
+        self.assertIn(o['id'], R.rejected)
+        o['waive_rules'] = {'ASOF_SRC_DAY': 'The day 28 June 1863 is computed from the sequence of the report, no token of it stands in the passage.'}
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(json.dumps(o, ensure_ascii=False) + '\n')
+        R = C.check_group('examples', p, any_unit=True, strict=True)
         self.assertNotIn('ASOF_SRC_DAY', {e['code'] for e in R.errors})
+        self.assertIn('RULE_WAIVED', {w['code'] for w in R.warnings})
         self.assertNotIn(o['id'], R.rejected)
 
 

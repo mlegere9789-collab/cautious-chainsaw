@@ -258,3 +258,33 @@ Note or conflict-key only (as_of unchanged): `0001`, `0004`, `0007`, `0010`, `00
 
 Note or conflict-key only (as_of unchanged): `0008`, `0010`, `0011`, `0012`, `0014`, `0015`, `0016`, `0018`, `0019`, `0020`, `0023`, `0024`, `0025`, `0029`, `0030`, `0031`, `0032`, `0033`, `0034`, `0035`, `0036`, `0038`, `0039`, `0040`, `0043`, `0044`, `0045`, `0046`, `0047`, `0050`, `0052`, `0056`, `0057`, `0058`, `0061`, `0063`, `0064`, `0065`, `0066`, `0091`
 
+
+## Harmonise and warnings
+
+Owner decisions applied (delegated to Claude per DEC-DELEG-K): (1) a table or return row keeps the PRINTED period as `as_of` (R013 casualty returns 1863-07-01/1863-07-04, officer lists 1863-07-01/1863-07-03, Fox "Regimental Losses" table rows 1863-07-01/1863-07-03); the narrower presence/arrival window of a unit not engaged on 1 July is stated in the row's note. Narrative lines (Fox sketches, regimental histories) keep the narrowing where the source narrates the action. (2) cs-hood:0144 COMPONENT_CLASH stays carried by its true FIGURE_DISAGREE waiver; no rule loosened. (3) Every hit of the eight day-read warning rules was read against the source.
+
+### Convention reverts (commit 814d456f)
+- us-2c-2d3d: 37 return rows and 61 officer-list rows back to the printed span. us-3c-1d: 27 return rows and 29 officer-list rows. us-3c-2d: 25 rows. Officer lists only: us-1c 3, us-2c-1d 27, us-6c 3. The presence window now sits in the note.
+- Other groups (us-5c, us-11c, us-12c, cs-*) already held the convention; their tables were not changed.
+
+### Warning cap discovery
+The checker prints at most 200 warnings per group (`R.warnings[:200]`). Six groups (us-1c, us-2c-1d, us-2c-2d3d, us-3c-1d, cs-early, cs-rodes) had more than 200, so the first count of 272 hits was incomplete. The eight rules were therefore promoted to errors first (`RULE_LEVEL = {}`), which made every remaining hit visible; about 57 further lines surfaced and were worked through the same way (read, fix or waive with a true reason).
+
+### True defects fixed (old -> new as_of or content)
+- us-1c:0679 -> 1863-08-22 (scan p.310 dateline "August 22, 1863"; the circular is "August 12", the report is dated 22 August).
+- cs-johnson:0141: basis report_signature -> report_text (the quoted sentence is not a signature sentence); note added.
+- us-12c:0186 -> 1863-07-02/1863-07-03.
+- us-3c-1d:0254 -> 1863-07-02/1863-07-03 and 0255 declared as the other alternative of conflict key `us-3c-1d-ward-99pa|dress|kearny_badge_share` (A/B); 0386 -> 1862-08-30/1862-08-31; 0404 -> 1864-10-05/1864-10-24 with value.exchange "October 1864"; 0405 note July -> October 1864; 0436 tier -> inferred; Fox table rows 0241/0281 kept at the printed span with a presence note.
+- us-3c-2d:0190 -> 1862-09-27/1862-10-17 (departure Concord 27 Sept; left Fort Corcoran 17 Oct).
+- us-2c-1d:0251/0252 -> 1863-06-01/1863-07-01 (the 14 June day had no source); 0151/0162/0169/0172 narrowed to 1863-07-02/1863-07-03.
+- us-2c-2d3d: 0195 -> 1863-08-03; 0405 -> 1862-02-27; 0406 -> 1863-01-25 ; 0408 -> 1863-04-27 (tier inferred); 0427-0429 -> 1862-05-20/1862-06-03; 0458/0466 -> 1863-06-26/1864-12-31 and 0465 -> the year 1864; 0467-0486 note states the campaign window 1863-06-26/1863-07-16 (not a printed date), tier inferred; 0539 text rewritten to the printed words.
+- us-5c:0229 tier -> inferred; us-6c:0259 stays 1-3 July (a narrowing raised ASOF_REPORT_DAY) with a CORPS_DAY1 waiver (administrative state).
+
+### Flagged-line dispositions (us-2c-2d3d)
+0346/0347 kept 2-3 July with a note (narrowing 0347 conflicted with 0346); 0397, 0412, 0514 waived (printed text carries the day in a form the rule does not match); 0409 waived; 0458 and 0466-0486 start 26 June 1863 is the modelled window, declared in the note, not a printed day; scan p.452 reads "July 2" where OCR reads "Jidy" (0208/0305).
+
+### Harrow conflict set
+`us-2c-2d-harrow|casualties|total-loss-at-gettysburg`: A 0111 768, B 0308 722, C 0537 763, D 0452 764. Reviewed against the sources; a true source conflict, kept as four selectable alternatives, no default picked.
+
+### Rules promoted and status
+All eight rules (ASOF_SRC_DAY, ASOF_ENDPOINT, ASOF_SIGNATURE, ASOF_SIBLING, ASOF_CORPS_DAY1, WAIVER_TRUTH, ASOF_REPORT_ARRIVAL_OWN, COMPONENT_CLASH) are now errors: `RULE_LEVEL` in `tools/bt/kit_evidence_rules.py` is empty; test `DayRead` updated (169 passed). Remaining waived hits (RULE_WAIVED, each with a reason): SRC_DAY 92, ENDPOINT 206, SIGNATURE 5, SIBLING 9, CORPS_DAY1 5, COMPONENT_CLASH 1; WAIVER_TRUTH 0 and ARRIVAL_OWN 0 (no waivers, no hits). All 26 groups pass `--coverage --require-complete` and `--strict` (exit 0, zero ERROR lines); `check_governance.py` exit 0.
