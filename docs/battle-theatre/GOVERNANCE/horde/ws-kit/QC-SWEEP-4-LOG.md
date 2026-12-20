@@ -1433,3 +1433,478 @@ cs-hood:0144 (Oates, the 15th Alabama): a loss of one day (2 July, 17 killed, 54
 - `python -I tools/bt/kit_evidence_check.py --all --strict --coverage --require-complete`: 26 groups, 0 errors, exit 0.
 - `python -I tools/bt/kit_evidence_selftest.py`: 199 checks, 0 failed. `python -m pytest tests/governance/test_kit_evidence_rules.py`: 169 passed.
 - Changed group file: us-2c-1d (line 0336, one waiver removed). No other group file touched; us-2c-2d3d, us-3c-1d and us-3c-2d only listed.
+
+
+## QC-11 fixes
+Source: `horde/ws-kit/qc11/strata-verdicts.jsonl` (30 defect rows), the Day-read rules above and `DAY-REREAD-us-2c-2d3d.md` ('## Harmonise and warnings'), under DEC-DELEG-K. Policy applied (already decided): a table or return row keeps the printed period; a day may only come from the unit's own report; a bound computed from another source is not 'documented' (tier inferred with the basis stated, or the bound goes); an undated statement stays a range with an honest basis; no invented bound; conflicts stay selectable, no default. Every row was checked by me against the source text (OR27 volumes, state volumes, the Early sketch, Clark, Stevens, Walker, the 1861-1862 and 1892 books; the scan of OR27-2 p. 533 and the cavalry reports) before a line was changed. Each group was changed in a scratch copy (`tmp/qc11fix/scratch`), the plain and `--strict` checkers (`--coverage --require-complete`) exited 0 on the copy, and the file was replaced in one step after re-reading its hash (`os.replace` of a temp file in the same folder). Line ids and order are unchanged; the only added lines are 13 new evidence lines appended to the end of `us-cav` (0227 to 0239, below). Nothing downstream was rebuilt. The machine-readable per-line before/after of all 418 changed lines is `horde/ws-kit/qc11/fix-detail.json`; notes to `tmp/qc11fix/`.
+
+### Rows judged (strata sample: 30 rows; 29 are true defects and were fixed, 1 (the Walker lines) is partly true, see its row)
+| row | verified | fix |
+|---|---|---|
+| cs-johnson 0165, 0171, 0193, 0195, 0199, 0201 (+ 78 siblings, 84 lines in all) | true: the Early sentences (offsets 588602 shoes, 588425 small arms) stand in his account of the march of 4 June and the stay at Culpeper to 11 June; cs-early had 4-11 June, cs-johnson 1-30 June, with a waiver citing a return the sentence does not cite | as_of 1863-06-04/1863-06-11 on all 84 lines of the two sentences in cs-johnson (44), cs-pender (17), cs-rodes (23); notes and the ASOF_WIDE waiver now say the same as cs-early's |
+| cs-cav:0166 | true: the passage says Stuart rejoined Lee only on the second day, 2 July; the group's own 0195 has the brigades reach Gettysburg on 2 July | as_of 1863-07-02/1863-07-03, note and waiver say why |
+| cs-cav:0169 (and 0170, same sentence) | true: 'was now commanded' gives the 3 July action, not the day he took command | change.event other, change.date null, detail says the day of assumption is not stated |
+| us-art-reserve-horse:0195, 0197 (+ 0193, 0194, 0196) | true: the footnote to McGilvery's report names no day; the report narrates 2 and 3 July (its 3 p.m. attack of 3 July) | as_of 1863-07-02/1863-07-03, notes rewritten (the footnote belongs to McGilvery's report, not Phillips's), ASOF_WIDE waiver on 0193 |
+| cs-art-3c:0091 | true: the sentence follows 'throughout the two succeeding days' and precedes 'Friday morning' | as_of and period 2-3 July, ASOF_REPORT_DAY waiver says why |
+| us-11c:0206 | true: the sketch ends 'This ended the regiment's active participation' and names no 4 July | as_of and period 1863-07-01/1863-07-03, waiver text adjusted |
+| us-3c-1d:0371, 0294 | true: bounds computed from 'after the battle' and from the arrival report | tier inferred, basis stated in the note |
+| us-3c-1d:0299 | true: the legend names July 2 and July 3 | as_of and period 2-3 July |
+| us-3c-1d:0240 | true (reader's first option taken) | as_of 1863-07-01/1863-07-03, presence window 2-3 July in the note, ASOF_CORPS_DAY1 waiver |
+| us-3c-1d:0318 | true: the oration narrates 2 July and names no 4 July | as_of and period 2-3 July |
+| cs-pickett:0080 | true: 'under 5,000' gives no lower bound | low 0 (the floor of the range, as in cs-cav:0195), high 5000, hedge upper kept, waive_numbers says why; the 4999 is gone |
+| us-2c-2d3d:0454, 0452 (+ 0453) | PARTLY: the waiver wording was true to fix (the captures 'on the second and third days' stand about 250 characters before the quote, not after). The reader's other point (the 2-3 July window is computed) is not right as stated: the same Walker paragraph dates the corps' fighting to 'the second and third days', and the Second Corps divisions reached the field on 2 July (Gibbon, Hays); the 1-3 July alternative would put the figure before the arrival ledger (ASOF_ARRIVAL) | as_of 2-3 July kept, tier documented kept; the note now rests the window on Walker's paragraph and the arrival reports; waivers reworded true |
+| us-2c-1d:0137 | true: distinct_basis gave the line's own period as 07-01/07-03 | and see 'distinct_basis uses' below: it counted the same total as 0117 and 0404; now a conflict set |
+| us-6c:0209 | true: 28 April is computed from another sentence | tier inferred |
+| us-1c:0235 | true: duplicate of 0232 (inferred) with the day read from the next sentence | tier inferred |
+| us-1c:0065 | true: stale waiver and a window wider than the note's own reasoning | as_of 1863-07-03/1863-07-04 (the order of the history), waiver removed, note rewritten; no given name is printed for Major Leavitt: name 'Leavitt' |
+| cs-anderson:0191 | true: 'In the Gettysburg fight' gives no day and 0085/0113 count the same regiment and battle | as_of and period 1863-07-01/1863-07-03, distinct_basis removed, conflict key `cs-3c-anderson-perry-8fl|casualties|loss-1863-07-01_to_1863-07-03` (0085 A, 0191 B, 0113 C): 5/65 against 10/84/94 carried with no default; same-passage lines 0189 (5th Florida) and 0190 (2nd Florida) moved to the same span |
+| cs-anderson:0172, 0173 | true: stale 'span of the battle, 1 to 3 July' sentence beside 'as_of is 2 to 3 July' | stale sentence deleted |
+| us-art-corps:0270, 0271 | true: change.detail asserted 2 July and 'opening of the engagement' | detail says the day is not stated |
+| cs-mclaws:0046 | true, and wider: the footnote 'Funkstown, July 10, 1863' belongs to an asterisk on 'Anderson's brigade' in the casualty table of Hood's division; all 11 roster lines of Patterson's list (OR27-2-R431, 0036-0046) took it | as_of 1863-07-01/1863-07-03 (the battle at Gettysburg, where the wounded were left), Funkstown anchors removed, note says so |
+
+### Pattern sweeps and new checker rules (tools/bt/kit_evidence_rules.py, kit_evidence_check.py; tests: `QC11` in tests/governance/test_kit_evidence_rules.py, 16 tests; 185 pass in the file)
+1. **SAME_PASSAGE_ASOF** (error, group rule): lines that quote one offset of one text carry one set of as_of days per field, across groups and whatever source id each group gives the text (ASOF_SIBLING read one group and one source id, which is why cs-early and cs-johnson disagreed unseen). A waiver of ASOF_SIBLING also covers it. Hits at the end: 0 unwaived (the 4 already-waived ASOF_SIBLING passages stay waived). Data fixed before it was run: the 84 Early lines above.
+2. **NOTE_ASOF_STALE** (error): a note, value note, waiver or distinct_basis that says 'as_of is D1 to D2 Month' (or one day) while the line's as_of is another span; '(was ...)' history is not read. Found 15 lines (cs-heth:0158, cs-pender:0127, us-1c 0011 0038 0106 0262 0453, us-2c-1d 0064 0162 0167 0169 0172, us-5c:0246, us-art-corps:0246, us-art-reserve-horse:0137) besides the cs-anderson, us-1c:0065, us-11c:0206 and us-2c-1d:0137 lines fixed by hand; the stale sentence was deleted on each (us-5c:0246 also had a value note dating the skirmish to 2 July while the line is 3 July). Hits at the end: 0.
+3. **distinct_basis** (115 uses in 18 group/field classes; list reviewed class by class): casualty lines use it for (a) a unit's own single day or the two fighting days against a return's printed 1-4 July, (b) kinds that differ (killed and wounded against killed, wounded and missing), (c) scopes. (a)+(b) are legitimate where the source dates the day or states the kinds. Four hid a conflict: cs-anderson:0191 (above), us-2c-1d:0137 (Hancock 4,323 against the return 4,369 and Walker 4,350: conflict set `us-2c|casualties|total-loss-at-gettysburg`, 0117 A, 0137 B, 0404 C), us-2c-2d3d:0520 (Hays 1,285 against the return 1,291: set `us-2c-3d|casualties|total-loss-at-gettysburg`, 0129 A, 0520 B), us-6c:0160 (Russell: no casualties against the return's 2 wounded: set `us-6c-1d-russell|casualties|total-loss-at-gettysburg`, 0129 A, 0160 B); each had its distinct_basis removed. us-3c-1d:0316 carried a stale period in its distinct_basis (fixed, and NOTE_ASOF_STALE reads it now). The conflict check also now treats a roster line whose engaged is 'not_stated' as no rival of one that states it, and a strength line's officers/enlisted breakdown as detail (`values_differ`, `canon` in kit_evidence_check.py), because the engaged sweep below made the first necessary.
+4. **COMPUTED_BOUND** (error): a documented line whose note or waiver says a bound of as_of comes from another source or report, is the month edge, the last day a state can have been in force, or is read from the next sentence. Hits: cs-rodes 0199 0200, cs-cav 0214 0267, us-11c:0228 (all made inferred) and the lines already made inferred by hand above; two of my own new notes were reworded (us-3c-1d:0318). Bounds counted inside the quoted report ('of yesterday', the weekday, the day after the entry) are not read.
+5. **ENGAGED_YES_UNSUPPORTED** (error), **GIVEN_NAME_UNPRINTED** (error): see the main-sample section.
+The contract region of `kit/evidence/PLAN.md` was regenerated from the checker (only that region; `kit_evidence_plan.py` was not run because it rewrites groups.json from the working tree).
+
+### Mass classes (counts; the per-line values are in fix-detail.json)
+- Early army-wide sentence, one window 4-11 June: cs-johnson: 0164, 0165, 0166, 0167, 0168, 0169, 0170, 0171, 0172, 0173, 0174, 0175, 0176, 0177, 0178, 0179, 0180, 0181, 0182, 0183, 0184, 0185, 0186, 0187, 0188, 0189, 0190, 0191, 0192, 0193, 0194, 0195, 0196, 0197, 0198, 0199, 0200, 0201, 0202, 0203, 0204, 0205, 0206, 0207; cs-pender: 0146, 0147, 0148, 0149, 0150, 0151, 0152, 0153, 0154, 0155, 0156, 0157, 0158, 0159, 0160, 0161, 0162; cs-rodes: 0220, 0222, 0224, 0226, 0228, 0230, 0232, 0234, 0236, 0238, 0240, 0242, 0244, 0246, 0248, 0250, 0252, 0254, 0256, 0258, 0260, 0262, 0264 (84 lines; as_of, note wording, value note wording, ASOF_WIDE waiver text).
+- Sixth Corps derived badge and arms lines, the single day 2 July explained in the note (the day the corps came onto the field, a declared choice, not a source's day): us-6c 0216, 0217, 0218, 0220, 0221, 0222, 0223, 0224, 0225, 0226, 0227, 0229, 0230, 0231, 0232, 0233, 0234, 0235, 0236, 0237, 0238, 0239, 0240, 0241, 0242, 0243, 0244, 0245, 0248, 0251 (30 lines).
+- Stale as_of sentences deleted: 15 lines (listed under pattern 2).
+
+### Lines changed one by one (before to after; [strata row] answers a verdict row, [main row] one of the main sample, the rest are siblings or sweep hits)
+- `cs-anderson:0085` [sibling or sweep] 
+  - conflict: <absent> → {"key": "cs-3c-anderson-perry-8fl/casualties/loss-1863-07-01_to_1863-07-03", "alt": "A"}
+- `cs-anderson:0113` [sibling or sweep] 
+  - conflict: <absent> → {"key": "cs-3c-anderson-perry-8fl/casualties/loss-1863-07-01_to_1863-07-03", "alt": "C"}
+- `cs-anderson:0153` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the index of the same volume prints \"Shelley's (James E.) Infantry\", the given names o…
+- `cs-anderson:0172` [strata row] 
+  - note: Lang's report. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The sentence states no day for the wound, so chan… → Lang's report. The quote does not state the day. The sentence states no day for the wound, so change.date is null. as_of is 2 to 3 July 1863 (was 1-3…
+- `cs-anderson:0173` [strata row] 
+  - note: Lang's report. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The sentence states no day for the wound, so chan… → Lang's report. The quote does not state the day. The sentence states no day for the wound, so change.date is null. as_of is 2 to 3 July 1863 (was 1-3…
+- `cs-anderson:0189` [sibling or sweep] 
+  - value.period: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - as_of: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - note: Confederate Military History vol. XI. The returns give 12 killed, 63 wounded, 75. → Confederate Military History vol. XI. The returns give 12 killed, 63 wounded, 75. The passage says 'In the Gettysburg fight' and gives no day, so as_…
+- `cs-anderson:0190` [sibling or sweep] 
+  - value.period: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - as_of: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - note: Confederate Military History vol. XI; the returns give 11 killed, 70 wounded, 81. The quoted passage does not name the unit by itself; the unit is re… → Confederate Military History vol. XI; the returns give 11 killed, 70 wounded, 81. The passage says 'In the Gettysburg fight' and gives no day, so as_…
+- `cs-anderson:0191` [strata row] 
+  - value.period: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - as_of: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - note: Confederate Military History vol. XI. The returns give 10 killed, 84 wounded, 94. The quoted passage does not name the unit by itself; the unit is re… → Confederate Military History vol. XI. The returns (cs-anderson:0085 and 0113) give 10 killed, 84 wounded, 94 for the same regiment and the same battl…
+  - distinct_basis: This line and cs-anderson:0085 count different things (period 1863-07-02/1863-07-03 against 1863-07-01/1863-07-03), so their figures are not rival va… → <removed>
+  - conflict: <absent> → {"key": "cs-3c-anderson-perry-8fl/casualties/loss-1863-07-01_to_1863-07-03", "alt": "B"}
+- `cs-art-2c:0041` [main row] 
+  - value.rank_printed: Capt. C. I. Kiiine. → Capt.
+- `cs-art-3c:0091` [strata row] 
+  - value.period: 1863-07-02 → 1863-07-02/1863-07-03
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: McIntosh's report: Lieutenants Tullis and Ferrell of Hurt's battery were wounded in the afternoon fighting of 2 July or later (the report puts the ba… → McIntosh's report: Lieutenants Tullis and Ferrell of Hurt's battery were wounded in the afternoon firing that follows 'On Thursday morning, July 2, t…
+  - waive_rules: <absent> → {"ASOF_REPORT_DAY": "the 2 July found before the quote is 'On Thursday morning, July 2, the battalion was put in position'; the quoted sentence names…
+- `cs-cav:0096` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints 'Jolm H. McNeOl' (the OCR of John H. McNeill) and the index of the same volume prints \"McNeill's (John H.…
+- `cs-cav:0166` [strata row] 
+  - as_of: 1863-07-01/1863-07-03 → 1863-07-02/1863-07-03
+  - note: Clark vol. 1, chapter on the Ninth North Carolina (First Cavalry): Hampton twice wounded in front of Gettysburg. The quote does not state the day; as… → Clark vol. 1, chapter on the Ninth North Carolina (First Cavalry): Hampton twice wounded in front of Gettysburg. The quote does not state the day. as…
+  - waive_rules.ASOF_WIDE: the only day near the quote is the afternoon of the 2d of July in an earlier sentence about the brigade's successful fight; the quote gives no day fo… → the only day near the quote is the afternoon of the 2d of July in an earlier sentence about the brigade's successful fight; the quote gives no day fo…
+- `cs-cav:0169` [strata row] 
+  - value.change.event: assumed_command → other
+  - value.change.date: 1863-07-03 → null
+  - value.change.detail: commanded Jenkins' brigade on 3 July → commanded Jenkins' brigade on 3 July (the day of the action Stuart narrates; the sentence does not say on which day he took command)
+  - note: Stuart's report of 3 July. → Stuart's report of 3 July. The sentence says Jenkins was wounded 'the day previous' and that his brigade 'was now commanded' by Colonel Ferguson in t…
+- `cs-cav:0170` [sibling or sweep] 
+  - value.change.event: assumed_command → other
+  - value.change.date: 1863-07-03 → null
+  - value.change.detail: commanded Jenkins' brigade on 3 July → commanded Jenkins' brigade on 3 July (the day of the action Stuart narrates; the sentence does not say on which day he took command)
+  - note: Stuart's report names Colonel Ferguson as of the Sixteenth Virginia Cavalry; the organization table prints no name for the regiment. The report narra… → Stuart's report names Colonel Ferguson as of the Sixteenth Virginia Cavalry; the organization table prints no name for the regiment. The report narra…
+- `cs-cav:0214` [sibling or sweep] 
+  - tier: documented → inferred
+  - note: Early, Causes of Lee's Defeat at Gettysburg (SHSP vol. 4). The passage speaks of the cavalry that went into Pennsylvania with the army; no day is sta… → Early, Causes of Lee's Defeat at Gettysburg (SHSP vol. 4). The passage speaks of the cavalry that went into Pennsylvania with the army; no day is sta…
+- `cs-cav:0267` [sibling or sweep] 
+  - tier: documented → inferred
+  - note: Goldsborough on the Baltimore Light Artillery with Jenkins' brigade at Shippensburg in June 1863. The text gives no day for Shippensburg; it dates on… → Goldsborough on the Baltimore Light Artillery with Jenkins' brigade at Shippensburg in June 1863. The text gives no day for Shippensburg; it dates on…
+- `cs-heth:0132` [main row] 
+  - value.name: John R. Lane → J. R. Lane
+- `cs-heth:0138` [sibling or sweep] 
+  - value.name: John Q. Richardson → Richardson
+- `cs-heth:0158` [sibling or sweep] 
+  - note: General Dix's report of Colonel Spear's expedition (a Union report). Colonel Spear's report names him Lieut. Col. T. L. Hargrove, Forty-fourth North … → General Dix's report of Colonel Spear's expedition (a Union report). Colonel Spear's report names him Lieut. Col. T. L. Hargrove, Forty-fourth North …
+- `cs-hood:0003` [sibling or sweep] 
+  - value.name: Evander M. Law → E. M. Law
+- `cs-hood:0005` [main row] 
+  - value.name: Evander M. Law → E. M. Law
+- `cs-hood:0022` [sibling or sweep] 
+  - value.name: Jerome B. Robertson → J. B. Robertson
+- `cs-hood:0123` [sibling or sweep] 
+  - value.name: Evander M. Law → E. M. Law
+- `cs-johnson:0137` [sibling or sweep] 
+  - as_of: 1863-07-03 → 1863-07-02
+  - note: Lieutenant-Colonel Dungan's report on the 48th Virginia (commanding regiment and Jones' brigade); the loss of 76 equals the footnote of the Addenda r… → Lieutenant-Colonel Dungan's report on the 48th Virginia (commanding regiment and Jones' brigade); the loss of 76 equals the footnote of the Addenda r…
+  - waive_rules: <absent> → {"ASOF_SRC_DAY": "the scan of p. 533 prints 'Late in the evening of the 2d instant' in the sentence before the quote; the OCR text of this volume rea…
+- `cs-johnson:0162` [main row] 
+  - value.period: 1863-07-03 → 1863-07-02
+  - as_of: 1863-07-03 → 1863-07-02
+  - note: Dungan's report on the 48th Virginia; 76 equals the Addenda footnote. The sentence before the quote says the regiment advanced 'late in the evening o… → Dungan's report on the 48th Virginia; 76 equals the Addenda footnote. The sentence before the quote says the regiment advanced 'late in the evening o…
+  - waive_rules: <absent> → {"ASOF_SRC_DAY": "the scan of p. 533 prints 'Late in the evening of the 2d instant' in the sentence before the quote; the OCR text of this volume rea…
+- `cs-mclaws:0009` [sibling or sweep] 
+  - value.name: Joseph B. Kershaw → J. B. Kershaw
+- `cs-mclaws:0011` [sibling or sweep] 
+  - value.name: Paul J. Semmes → P. J. Semmes
+- `cs-mclaws:0036` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": "Funkstown, Md., July 10, 1863.", "offset": 1350597}] → <removed>
+- `cs-mclaws:0037` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": "Funkstown, Md., July 10, 1863.", "offset": 1350597}] → <removed>
+- `cs-mclaws:0038` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": "battalion .!!!!! '. 3 Total ~70 *Funkstown, Md., July 10, 1863. t Including 17 wounded at Williamsport, Md.,", "offset": 1350559}] → <removed>
+- `cs-mclaws:0039` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": "'. 3 Total ~70 *Funkstown, Md., July 10, 1863. t Including 17 wounded at Williamsport, Md.,", "offset": 1350576}] → <removed>
+- `cs-mclaws:0040` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": ".!!!!! '. 3 Total ~70 *Funkstown, Md., July 10, 1863. t Including 17 wounded at Williamsport, Md.,", "offset": 1350569}] → <removed>
+- `cs-mclaws:0041` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+- `cs-mclaws:0042` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": "battalion .!!!!! '. 3 Total ~70 *Funkstown, Md., July 10, 1863. t Including 17 wounded at Williamsport, Md.,", "offset": 1350559}] → <removed>
+- `cs-mclaws:0043` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": ".!!!!! '. 3 Total ~70 *Funkstown, Md., July 10, 1863. t Including 17 wounded at Williamsport, Md.,", "offset": 1350569}] → <removed>
+- `cs-mclaws:0044` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade… → Surgeon Patterson lists the wounded of McLaws division left at Gettysburg by brigade and regiment; the list names the regiment as part of the brigade…
+  - anchor: [{"text": "Funkstown, Md., July 10, 1863.", "offset": 1350597}] → <removed>
+- `cs-mclaws:0045` [sibling or sweep] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Patterson's list of the wounded groups the 13th, 17th, 18th and 21st Mississippi under Barksdale's brigade. → Patterson's list of the wounded groups the 13th, 17th, 18th and 21st Mississippi under Barksdale's brigade. The list prints no date of its own (the f…
+  - anchor: [{"text": "Seventeenth Mississippi Regiment. BARKSDALE'S BRIGADE. Wounded.", "offset": 1351137}, {"text": "battalion .!!!!! '. 3 Total ~70 *Funkstown… → [{"text": "Seventeenth Mississippi Regiment. BARKSDALE'S BRIGADE. Wounded.", "offset": 1351137}]
+- `cs-mclaws:0046` [strata row] 
+  - as_of: 1863-07-10 → 1863-07-01/1863-07-03
+  - note: Patterson's list of the wounded groups the 16th, 18th and 24th Georgia, Cobb's and Phillips legions under Wofford's brigade. → Patterson's list of the wounded groups the 16th, 18th and 24th Georgia, Cobb's and Phillips legions under Wofford's brigade. The list prints no date …
+  - anchor: [{"text": "35 Total 97 WOFFORD'S BRIGADE.", "offset": 1351764}, {"text": "battalion .!!!!! '. 3 Total ~70 *Funkstown, Md., July 10, 1863. t Including… → [{"text": "35 Total 97 WOFFORD'S BRIGADE.", "offset": 1351764}]
+- `cs-mclaws:0057` [sibling or sweep] 
+  - value.name: Paul J. Semmes → P. J. Semmes
+- `cs-mclaws:0058` [sibling or sweep] 
+  - value.name: William T. Wofford → W. T. Wofford
+- `cs-pender:0011` [sibling or sweep] 
+  - value.name: Isaac R. Trimble → J. R. Trimble
+  - note: The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battl… → The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battl…
+- `cs-pender:0126` [sibling or sweep] 
+  - value.name: Isaac R. Trimble → I. R. Trimble
+- `cs-pender:0127` [sibling or sweep] 
+  - note: Lane's brigade was commanded by Col. C. M. Avery of the 33rd North Carolina while Lane commanded the division (Engelhard's report). The quote does no… → Lane's brigade was commanded by Col. C. M. Avery of the 33rd North Carolina while Lane commanded the division (Engelhard's report). The quote does no…
+- `cs-pickett:0007` [sibling or sweep] 
+  - value.name: Richard B. Garnett → R. B. Garnett
+- `cs-pickett:0023` [main row] 
+  - value.name: James L. Kemper → J. L. Kemper
+- `cs-pickett:0039` [sibling or sweep] 
+  - value.name: Lewis A. Armistead → L. A. Armistead
+- `cs-pickett:0054` [sibling or sweep] 
+  - value.name: Montgomery D. Corse → Corse
+- `cs-pickett:0055` [sibling or sweep] 
+  - value.name: Richard B. Garnett → R. B. Garnett
+- `cs-pickett:0058` [sibling or sweep] 
+  - value.name: James L. Kemper → J. L. Kemper
+- `cs-pickett:0059` [sibling or sweep] 
+  - value.name: Lewis A. Armistead → Armistead
+- `cs-pickett:0080` [strata row] 
+  - value.low: 4999 → 0
+  - value.note: less than 5,000 → upper bound only: 'under 5,000'; no lower bound is stated, 0 is the floor of the range
+  - waive_numbers: high 5,000 stated as under; low 4,999 is the integer below it → high 5,000 is the printed figure, stated as 'under'; low 0 is the floor of the range, the source gives no lower bound
+- `cs-rodes:0199` [sibling or sweep] 
+  - tier: documented → inferred
+  - note: Southern Historical Society Papers vol. 4 (1877): the paper on the strength of the armies at Gettysburg, written to answer Bates; it speaks of Rodes'… → Southern Historical Society Papers vol. 4 (1877): the paper on the strength of the armies at Gettysburg, written to answer Bates; it speaks of Rodes'…
+- `cs-rodes:0200` [sibling or sweep] 
+  - tier: documented → inferred
+  - note: Southern Historical Society Papers vol. 4 (1877): the paper on the strength of the armies at Gettysburg, written to answer Bates; it speaks of Rodes'… → Southern Historical Society Papers vol. 4 (1877): the paper on the strength of the armies at Gettysburg, written to answer Bates; it speaks of Rodes'…
+- `us-11c:0061` [sibling or sweep] 
+  - value.name: Alexander Schimmelfennig → Alex. Schimmelfennig
+- `us-11c:0078` [sibling or sweep] 
+  - value.name: Wladimir Krzyzanowski → W. Krzyzanowski
+- `us-11c:0099` [sibling or sweep] 
+  - value.name: Alexander Schimmelfennig → Alex. Schimmelfennig
+- `us-11c:0112` [sibling or sweep] 
+  - value.name: Benjamin Morgan → Benj. Morgan
+- `us-11c:0206` [strata row] 
+  - value.period: 1863-07-01/1863-07-04 → 1863-07-01/1863-07-03
+  - as_of: 1863-07-01/1863-07-04 → 1863-07-01/1863-07-03
+  - note: New York at Gettysburg, vol. 2, the sketch of the 68th New York; the officers are counted from the names given (one captain killed, one wounded, a ca… → New York at Gettysburg, vol. 2, the sketch of the 68th New York; the officers are counted from the names given (one captain killed, one wounded, a ca…
+  - waive_rules.ASOF_REPORT_DAY: The quoted figure is the total for the whole part of the unit in the battle, not one day's; the sentence names no day, and the day the probe found (2… → The quoted figure is the total for the whole part of the unit in the battle, not one day's; the sentence names no day, and the day the probe found (2…
+- `us-11c:0228` [sibling or sweep] 
+  - tier: documented → inferred
+  - note: New York at Gettysburg, vol. 3, the sketch of the 157th New York: officers and men of other corps, after Chancellorsville, "jeeringly spoke of it [th… → New York at Gettysburg, vol. 3, the sketch of the 157th New York: officers and men of other corps, after Chancellorsville, "jeeringly spoke of it [th…
+- `us-12c:0198` [main row] 
+  - value.weapons: [{"printed": "Enfield rifles", "weapon_id": "p1853_enfield", "share": "all", "note": "a wounded Confederate's words to the regiment's lieutenant colo… → [{"printed": "Enfield rifles", "weapon_id": "p1853_enfield", "share": null, "note": "a wounded Confederate's words to the regiment's lieutenant colon…
+  - tier: documented → inferred
+  - note: Eddy (1864) on the field of Antietam: a wounded Confederate addressed Lieutenant Colonel Brundage of the Sixtieth New York; Eddy then speaks of the E… → Eddy (1864) on the field of Antietam: a wounded Confederate addressed Lieutenant Colonel Brundage of the Sixtieth New York; Eddy then speaks of the E…
+- `us-1c:0011` [sibling or sweep] 
+  - note: Col. W. W. Robinson, 7th Wisconsin, in his own report; listed second in the organization table. The quoted passage does not name the unit by itself; … → Col. W. W. Robinson, 7th Wisconsin, in his own report; listed second in the organization table. The quoted passage does not name the unit by itself; …
+- `us-1c:0038` [sibling or sweep] 
+  - note: Second name of the organization table; the report says the command devolved on him when Col. Morrow was wounded. The quoted passage does not name the… → Second name of the organization table; the report says the command devolved on him when Col. Morrow was wounded. The quoted passage does not name the…
+- `us-1c:0065` [strata row] 
+  - value.name: Archibald D. Leavitt → Leavitt
+  - as_of: 1863-07-01/1863-07-04 → 1863-07-03/1863-07-04
+  - note: Small, History of the Sixteenth Maine (1886), a regimental history (basis token state_volume is the nearest); the date of the evening is not in the p… → Small, History of the Sixteenth Maine (1886), a regimental history (basis token state_volume is the nearest); the date of the evening is not in the p…
+  - waive_rules: {"ASOF_REPORT_DAY": "The quoted sentence gives no day of its own, and the day the probe found (2 July, in the 6,000 characters before the quote) belo… → <removed>
+- `us-1c:0106` [sibling or sweep] 
+  - note: The quoted sentence does not print the name; the person is identified by the report's heading or the surrounding passage. The quoted passage does not… → The quoted sentence does not print the name; the person is identified by the report's heading or the surrounding passage. The quoted passage does not…
+- `us-1c:0235` [strata row] 
+  - tier: documented → inferred
+  - note: Curtis: the passage follows the circular that ordered cloth badges sewed on the caps or hats (first division red, I Corps a sphere or round piece) an… → Curtis: the passage follows the circular that ordered cloth badges sewed on the caps or hats (first division red, I Corps a sphere or round piece) an…
+- `us-1c:0262` [sibling or sweep] 
+  - note: Lieut. Col. McFarland, 15 March 1864 (p. 327): on the edge of the ridge west of the Theological Seminary, before the regiment advanced to its place. … → Lieut. Col. McFarland, 15 March 1864 (p. 327): on the edge of the ridge west of the Theological Seminary, before the regiment advanced to its place. …
+- `us-1c:0453` [sibling or sweep] 
+  - note: McFarland, 15 March 1864 (p. 328): the scanned page reads 4.20 p. m. (a second OCR of the page agrees); the OCR text of the volume prints 4.30 p. m..… → McFarland, 15 March 1864 (p. 328): the scanned page reads 4.20 p. m. (a second OCR of the page agrees); the OCR text of the volume prints 4.30 p. m..…
+- `us-1c:0487` [sibling or sweep] 
+  - value.name: William M. Dalgliesh → Wm. M. Dalgliesh
+- `us-1c:0508` [sibling or sweep] 
+  - value.name: George W. Grant → Geo. W. Grant
+- `us-1c:0709` [sibling or sweep] 
+  - value.name: James MacThomson → Mac. Thompson
+- `us-2c-1d:0038` [sibling or sweep] 
+  - value.name: Charles G. Freudenberg → C. G. Freudenberg
+- `us-2c-1d:0064` [sibling or sweep] 
+  - note: Hancock's own report. Rank and order as printed in the organization table (OR27-1-R009 p. 157). He left the corps on 1 July about 1.10 p.m. to take c… → Hancock's own report. Rank and order as printed in the organization table (OR27-1-R009 p. 157). He left the corps on 1 July about 1.10 p.m. to take c…
+- `us-2c-1d:0076` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the cited address names no one; the given name is that of the commander line of the same unit and order the checker compare…
+- `us-2c-1d:0117` [sibling or sweep] 
+  - conflict: <absent> → {"key": "us-2c/casualties/total-loss-at-gettysburg", "alt": "A"}
+- `us-2c-1d:0137` [strata row] 
+  - distinct_basis: This line and us-2c-1d:0117 count different things (period 1863-07-01/1863-07-03 against 1863-07-01/1863-07-04; kinds [] against ['killed', 'wounded'… → <removed>
+  - conflict: <absent> → {"key": "us-2c/casualties/total-loss-at-gettysburg", "alt": "B"}
+- `us-2c-1d:0151` [sibling or sweep] 
+  - note: Fox, Regimental Losses (1889), sketch of the 5th New Hampshire, and the same 177 in his table of regiments with the heaviest percentage of killed ("5… → Fox, Regimental Losses (1889), sketch of the 5th New Hampshire, and the same 177 in his table of regiments with the heaviest percentage of killed ("5…
+- `us-2c-1d:0162` [sibling or sweep] 
+  - note: New York at Gettysburg vol. 2 (the OCR reads "SLxty-tJiird"); the same sentence gives 23 casualties, which is the return's figure. The quoted passage… → New York at Gettysburg vol. 2 (the OCR reads "SLxty-tJiird"); the same sentence gives 23 casualties, which is the return's figure. The quoted passage…
+- `us-2c-1d:0167` [sibling or sweep] 
+  - note: The history dates the fight 'On the evening of the second day, the Fifty-second was engaged from 5 to 8 o'clock' (535 characters before the quote) an… → The history dates the fight 'On the evening of the second day, the Fifty-second was engaged from 5 to 8 o'clock' (535 characters before the quote) an…
+- `us-2c-1d:0169` [sibling or sweep] 
+  - note: Fox, Regimental Losses (1889), sketch of the 140th Pennsylvania. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863.… → Fox, Regimental Losses (1889), sketch of the 140th Pennsylvania. The quote does not state the day. as_of is 2 to 3 July 1863 (was 1 to 3 July): the r…
+- `us-2c-1d:0172` [sibling or sweep] 
+  - note: Fox, Regimental Losses (1889), sketch of the 64th New York: 20 officers where Bradley's report says 19; the 98 lost is the return's figure. The quote… → Fox, Regimental Losses (1889), sketch of the 64th New York: 20 officers where Bradley's report says 19; the 98 lost is the return's figure. The quote…
+- `us-2c-1d:0189` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the given name as 'WiUis' (the OCR of Willis), the OCR garbles the double l; the printed list is the sourc…
+- `us-2c-1d:0205` [sibling or sweep] 
+  - value.name: Charles H. Morgan → C. H. Morgan
+- `us-2c-1d:0215` [sibling or sweep] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both Daniel K. Cross… → Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both Daniel K. Cross…
+  - waive_rules: <absent> → {"ASOF_WIDE": "the anchor names the afternoon of the 2d, the division's first fight; the commendation of the staff is of the whole report, the 2d and…
+- `us-2c-1d:0216` [main row] 
+  - value.role: aide → staff
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both William P. Wils… → Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both William P. Wils…
+  - waive_rules: <absent> → {"ASOF_WIDE": "the anchor names the afternoon of the 2d, the division's first fight; the commendation of the staff is of the whole report, the 2d and…
+- `us-2c-1d:0217` [sibling or sweep] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both George W. Scott… → Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both George W. Scott…
+  - waive_rules: <absent> → {"ASOF_WIDE": "the anchor names the afternoon of the 2d, the division's first fight; the commendation of the staff is of the whole report, the 2d and…
+- `us-2c-1d:0218` [sibling or sweep] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both John Hancock an… → Caldwell's report (p. 381): members of his staff; the OCR reads "[George W7]". Tier inferred: no one passage of the source names both John Hancock an…
+  - waive_rules: <absent> → {"ASOF_WIDE": "the anchor names the afternoon of the 2d, the division's first fight; the commendation of the staff is of the whole report, the 2d and…
+- `us-2c-1d:0252` [sibling or sweep] 
+  - note: The same passage; the patterns of cartridge box and canteen are not named. The quoted passage does not name the unit by itself; the unit is read from… → The same passage; the patterns of cartridge box and canteen are not named. The quoted passage does not name the unit by itself; the unit is read from…
+- `us-2c-1d:0265` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the given names are those of line us-2c-1d:0067 of the same unit and order (a commander …
+- `us-2c-1d:0404` [sibling or sweep] 
+  - conflict: <absent> → {"key": "us-2c/casualties/total-loss-at-gettysburg", "alt": "C"}
+- `us-2c-2d3d:0063` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints 'CaptTwiUiam Plumer' (the OCR joins the rank and garbles William); the name is the printed one"}
+- `us-2c-2d3d:0129` [sibling or sweep] 
+  - conflict: <absent> → {"key": "us-2c-3d/casualties/total-loss-at-gettysburg", "alt": "A"}
+- `us-2c-2d3d:0193` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the table line of the same unit (us-2c-2d3d:0028) prints 'WiUiam ColviU, jr.' (the OCR o…
+- `us-2c-2d3d:0274` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints '^Usha G. Buss' (the OCR of Elisha G. Buss) and the index of the same volume prints 'Buss, Elisha G.'"}
+- `us-2c-2d3d:0339` [main row] 
+  - value.note: ammunition expended while skirmishing on the morning of 4 July → ammunition expended; relieved about 8 a.m. on 4 July after skirmishing from the afternoon of 3 July
+  - note: Joslin's report. → Joslin's report: skirmishers after the repulse of 3 July until relieved 'about 8 a. m. the next day', the morning of 4 July counted from those words …
+  - waive_rules: {"ASOF_SRC_DAY": "Joslin's report gives the days only as 'the following day' (the 3d, after the night of the 2d) and 'about 8 a. m. the next day' (th… → <removed>
+- `us-2c-2d3d:0422` [main row] 
+  - as_of: 1861-10-01/1861-10-19 → 1861-09-26/1861-10-19
+  - note: Cowtan (1882), Fort Monroe, October 1861 (the next sentence is of 19 October). The same book says the boxes of Zouave uniforms were destroyed at Whit… → Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September,…
+  - waive_rules: <absent> → {"ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25…
+- `us-2c-2d3d:0423` [sibling or sweep] 
+  - as_of: 1861-10-01/1861-10-19 → 1861-09-26/1861-10-19
+  - note: Cowtan (1882), Fort Monroe, October 1861 (the next sentence is of 19 October). The same book says the boxes of Zouave uniforms were destroyed at Whit… → Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September,…
+  - waive_rules: <absent> → {"ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25…
+- `us-2c-2d3d:0424` [sibling or sweep] 
+  - as_of: 1861-10-01/1861-10-19 → 1861-09-26/1861-10-19
+  - note: Cowtan (1882), Fort Monroe, October 1861 (the next sentence is of 19 October). The same book says the boxes of Zouave uniforms were destroyed at Whit… → Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September,…
+  - waive_rules: <absent> → {"ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25…
+- `us-2c-2d3d:0425` [sibling or sweep] 
+  - as_of: 1861-10-01/1861-10-19 → 1861-09-26/1861-10-19
+  - note: Cowtan (1882), Fort Monroe, October 1861 (the next sentence is of 19 October). The same book says the boxes of Zouave uniforms were destroyed at Whit… → Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September,…
+  - waive_rules: <absent> → {"ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25…
+- `us-2c-2d3d:0452` [strata row] 
+  - note: Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R0… → Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R0…
+  - waive_rules: <absent> → {"ASOF_SRC_DAY": "Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters before the quote): the days are n…
+- `us-2c-2d3d:0453` [sibling or sweep] 
+  - note: Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R0… → Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R0…
+  - waive_rules.ASOF_SRC_DAY: Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters after the quote): the days are named in words with … → Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters before the quote): the days are named in words with…
+- `us-2c-2d3d:0454` [strata row] 
+  - note: Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R0… → Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R0…
+  - waive_rules.ASOF_SRC_DAY: Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters after the quote): the days are named in words with … → Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters before the quote): the days are named in words with…
+- `us-2c-2d3d:0520` [sibling or sweep] 
+  - distinct_basis: This line and us-2c-2d3d:0129 count different things (period 1863-07-02/1863-07-03 against 1863-07-01/1863-07-04; kinds [] against ['killed', 'wounde… → <removed>
+  - conflict: <absent> → {"key": "us-2c-3d/casualties/total-loss-at-gettysburg", "alt": "B"}
+- `us-3c-1d:0240` [strata row] 
+  - as_of: 1863-07-02/1863-07-03 → 1863-07-01/1863-07-03
+  - note: Danks, address at the 63d's monument (PA-GB-1904 pp. 382-387); he speaks as Colonel Danks in 1889, the rank of the table and of his report of 1863 is… → Danks, address at the 63d's monument (PA-GB-1904 pp. 382-387); he speaks as Colonel Danks in 1889, the rank of the table and of his report of 1863 is…
+  - waive_rules: <absent> → {"ASOF_CORPS_DAY1": "an undated state of the commander 'in this battle': the source gives the battle, not a day, so as_of keeps its span; the regimen…
+- `us-3c-1d:0247` [sibling or sweep] 
+  - value.total: null → 120
+- `us-3c-1d:0294` [strata row] 
+  - tier: documented → inferred
+  - note: Maine at Gettysburg (1898), pp. 151-152, the sketch of the Third Maine: badges "to be worn upon the cap" were invented in the winter of 1863; the Thi… → Maine at Gettysburg (1898), pp. 151-152, the sketch of the Third Maine: badges "to be worn upon the cap" were invented in the winter of 1863; the Thi…
+- `us-3c-1d:0299` [strata row] 
+  - value.period: 1863-07-02 → 1863-07-02/1863-07-03
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Maine at Gettysburg (1898), pp. 191-192, the legend on the monument ("loss, 132"): 3 officers and 37 men killed or mortally wounded, 5 officers and 8… → Maine at Gettysburg (1898), pp. 191-192, the legend on the monument ("loss, 132"): 3 officers and 37 men killed or mortally wounded, 5 officers and 8…
+- `us-3c-1d:0316` [sibling or sweep] 
+  - distinct_basis: This line and us-3c-1d:0121 count different things (period 1863-07-01/1863-07-03 against 1863-07-02; kinds ['killed', 'wounded', 'missing'] against [… → This line and us-3c-1d:0121 count different things (period 1863-07-02/1863-07-03 against 1863-07-02; kinds ['killed', 'wounded', 'missing'] against […
+- `us-3c-1d:0318` [strata row] 
+  - value.period: 1863-07-02/1863-07-04 → 1863-07-02/1863-07-03
+  - as_of: 1863-07-02/1863-07-04 → 1863-07-02/1863-07-03
+  - note: Woodford, oration at the 124th's monument, New York at Gettysburg vol. 2 (1902), p. 863: 95 killed and wounded of 238. as_of is 2 to 4 July (was 1 to… → Woodford, oration at the 124th's monument, New York at Gettysburg vol. 2 (1902), p. 863: 95 killed and wounded of 238. The oration (dedication of 2 J…
+- `us-3c-1d:0324` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the given names are those of line us-3c-1d:0066 of the same unit and order (a commander …
+- `us-3c-1d:0325` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the given names are those of line us-3c-1d:0006 of the same unit and order (a commander …
+- `us-3c-1d:0326` [sibling or sweep] 
+  - waive_rules: <absent> → {"GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the given names are those of line us-3c-1d:0075 of the same unit and order (a commander …
+- `us-3c-1d:0358` [sibling or sweep] 
+  - as_of: 1861-09-01/1862-03-31 → 1861-07-30/1862-03-31
+  - note: Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated (the camp of instruction at Wa… → Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated; as_of runs from 30 July 1861,…
+- `us-3c-1d:0359` [main row] 
+  - as_of: 1861-09-01/1862-03-31 → 1861-07-30/1862-03-31
+  - note: Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated (the camp of instruction at Wa… → Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated; as_of runs from 30 July 1861,…
+- `us-3c-1d:0360` [sibling or sweep] 
+  - as_of: 1861-09-01/1862-03-31 → 1861-07-30/1862-03-31
+  - note: Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated (the camp of instruction at Wa… → Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated; as_of runs from 30 July 1861,…
+- `us-3c-1d:0362` [sibling or sweep] 
+  - as_of: 1861-09-01/1862-03-31 → 1861-07-30/1862-03-31
+  - note: Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated (the camp of instruction at Wa… → Stevens (1892) p. 5, the description of "our uniform" after the roster of the two regiments; the sentence is not dated; as_of runs from 30 July 1861,…
+- `us-3c-1d:0371` [strata row] 
+  - tier: documented → inferred
+  - note: Stevens (1892) pp. 203-204: Colonel (then Captain) Stoughton's account of the days after the battle of Antietam (17 September 1862): on the Sharpsbur… → Stevens (1892) pp. 203-204: Colonel (then Captain) Stoughton's account of the days after the battle of Antietam (17 September 1862): on the Sharpsbur…
+- `us-3c-1d:0373` [sibling or sweep] 
+  - as_of: 1861-09-01/1862-03-31 → 1861-07-30/1862-03-31
+- `us-3c-2d:0071` [sibling or sweep] 
+  - value.name: Francis B. Spinola → F. B. Spinola
+- `us-5c:0040` [sibling or sweep] 
+  - value.name: George L. Prescott → G. L. Prescott
+- `us-5c:0246` [sibling or sweep] 
+  - value.weapons: [{"printed": "Sharps rifles", "weapon_id": "sharps_unspecified_pattern", "share": "all", "note": "at Devil's Den on 2 July 1863; the pattern is not s… → [{"printed": "Sharps rifles", "weapon_id": "sharps_unspecified_pattern", "share": "all", "note": "at Devil's Den in the skirmish of early 3 July 1863…
+  - note: Thomson (1906) on the Bucktails' skirmish at Devil's Den: the passage follows the evening of 2 July ("Early the next day Major Hartshorne ... ordered… → Thomson (1906) on the Bucktails' skirmish at Devil's Den: the passage follows the evening of 2 July ("Early the next day Major Hartshorne ... ordered…
+- `us-6c:0129` [sibling or sweep] 
+  - conflict: <absent> → {"key": "us-6c-1d-russell/casualties/total-loss-at-gettysburg", "alt": "A"}
+- `us-6c:0160` [sibling or sweep] 
+  - distinct_basis: This line and us-6c:0129 count different things (period 1863-07-02/1863-07-04 against 1863-07-01/1863-07-04; kinds [] against ['wounded']), so their … → <removed>
+  - conflict: <absent> → {"key": "us-6c-1d-russell/casualties/total-loss-at-gettysburg", "alt": "B"}
+- `us-6c:0209` [strata row] 
+  - tier: documented → inferred
+  - note: New York at Gettysburg, in the sketch of the 49th New York (vol. 1, section NY1-S081, running heads 383-396): Hooker's order of April 1863 on corps b… → New York at Gettysburg, in the sketch of the 49th New York (vol. 1, section NY1-S081, running heads 383-396): Hooker's order of April 1863 on corps b…
+- `us-art-corps:0246` [sibling or sweep] 
+  - note: Captain McCartney's report of 14 August 1863. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The day: the sente… → Captain McCartney's report of 14 August 1863. The quote does not state the day. The day: the sentence before the quote reads "At about 4 o'clock p. m…
+- `us-art-corps:0270` [strata row] 
+  - value.change.detail: wounded at the opening of the engagement on 2 July → wounded; command passed to 2nd Lt MacConnell (day not stated, Battery I, 5th US, 2-3 July window)
+- `us-art-corps:0271` [strata row] 
+  - value.change.detail: took command when Lieutenant Watson was wounded on 2 July → took command when Lieutenant Watson was wounded (day not stated)
+- `us-art-reserve-horse:0064` [sibling or sweep] 
+  - value.name: James F. Huntington → Huntington
+- `us-art-reserve-horse:0137` [sibling or sweep] 
+  - note: Dow's report for 3 July; the return gives 13 wounded for the two days. The quote does not state the day; as_of is the span of the battle, 1 to 3 July… → Dow's report for 3 July; the return gives 13 wounded for the two days. The quote does not state the day. "This day" is the day of the narrative that …
+- `us-art-reserve-horse:0193` [sibling or sweep] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Taken into action on 2 July: the report this footnote belongs to (Phillips, Battery E) says 'On the morning of the 2d ... At 4 o'clock I was ordered … → Taken into action in the battle of 2 and 3 July: the footnote names no day, and the report it belongs to (McGilvery's, p. 884) narrates the brigade's…
+  - waive_rules: <absent> → {"ASOF_WIDE": "the footnote names no day; the only day near it is July 3 (Captain Irish reporting on the morning of July 3, in the closing paragraph …
+- `us-art-reserve-horse:0194` [sibling or sweep] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Taken into action on 2 July: the report this footnote belongs to (Phillips, Battery E) says 'On the morning of the 2d ... At 4 o'clock I was ordered … → Taken into action in the battle of 2 and 3 July: the footnote names no day, and the report it belongs to (McGilvery's, p. 884) narrates the brigade's…
+- `us-art-reserve-horse:0195` [strata row] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Taken into action on 2 July. The OCR prints 3 officers; the scan reads 2 (the four batteries then add to the printed total of 15 officers). Footnote … → Taken into action in the battle of 2 and 3 July (the footnote names no day; the report it belongs to narrates both days). The OCR prints 3 officers; …
+- `us-art-reserve-horse:0196` [sibling or sweep] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Taken into action on 2 July, one figure for the two batteries serving as one. The OCR prints i officers; the scan reads 5. Footnote to the report of … → Taken into action in the battle of 2 and 3 July (the footnote names no day; the report it belongs to narrates both days), one figure for the two batt…
+- `us-art-reserve-horse:0197` [strata row] 
+  - as_of: 1863-07-02 → 1863-07-02/1863-07-03
+  - note: Taken into action on 2 July, one figure for the two batteries serving as one. The OCR prints i officers; the scan reads 5. Footnote to the report of … → Taken into action in the battle of 2 and 3 July (the footnote names no day; the report it belongs to narrates both days), one figure for the two batt…
+- `us-art-reserve-horse:0249` [sibling or sweep] 
+  - value.name: Philip D. Mason → P. D. Mason
+- `us-cav:0032` [sibling or sweep] 
+  - value.name: William E. Beardsley → Wm. E. Beardsley
+- `us-cav:0203` [sibling or sweep] 
+  - quote: as Town ordered sabres to be drawn, placed himself by his side, in front of the leading squadron → as Town ordered sabres to be drawn, placed himself by his side, in front of the leading squadron. With ranks well closed, with guidons flying and bug…
+  - note: Michigan at Gettysburg, Cavalry Brigade section, the charge of the 1st Michigan on 3 July; a later sentence of the same passage reads "with gleaming … → Michigan at Gettysburg, Cavalry Brigade section, the charge of the 1st Michigan on 3 July: sabres drawn at Town's order and 'with gleaming sabre and …
+  - conflict: <absent> → {"key": "us-cav-3d-custer-1mi/arms/sidearm_sword-1863-07-03", "alt": "A"}
+- `us-cav:0218` [main row] 
+  - unit_ids: ["us-cav-1d-gamble-8il", "us-cav-1d-gamble-12il", "us-cav-1d-gamble-3in", "us-cav-1d-gamble-8ny", "us-cav-1d-devin-6ny", "us-cav-1d-devin-9ny", "us-c… → ["us-cav-1d-gamble-8ny", "us-cav-1d-merritt-6pa", "us-cav-1d-merritt-1us", "us-cav-1d-merritt-2us", "us-cav-1d-merritt-5us", "us-cav-1d-merritt-6us",…
+  - searched: [{"source_id": "OR27-1", "terms": "reports R336 to R367 (Pleasonton, Buford, Gamble, Devin, Merritt, Mason, Cram, Nolan, D. McM. Gregg, Duffie, Wyndh… → [{"source_id": "OR27-1", "terms": "reports R336 to R367 (Pleasonton, Buford, Gamble, Devin, Merritt, Mason, Cram, Nolan, D. McM. Gregg, Duffie, Wyndh…
+
+### New evidence lines (us-cav 0227 to 0239, appended; main sample row us-cav:0218)
+- `us-cav:0227` us-cav-3d-farnsworth-1vt sidearm_sword as_of 1863-07-03 documented: [{"printed": "sabers", "weapon_id": null, "share": null}] | quote: The opposing forces were now completely intermingled, and the contest became a hand-to-hand one, in which our…
+- `us-cav:0228` us-cav-3d-farnsworth-1vt sidearm_sword as_of 1863-07-08 documented: [{"printed": "sabers", "weapon_id": null, "share": null}] | quote: The charge was spiritedly made and sabers freely used, as the heads of my men will attest;
+- `us-cav:0229` us-cav-3d-farnsworth-1wv sidearm_sword as_of 1863-07-03 documented: [{"printed": "sabers", "weapon_id": null, "share": null, "note": "sabered the rebels in the rear"}] | quote: the First Vermont and First West Virginia, led by the gallant Farnsworth, cleared the fence, sabered the rebe…
+- `us-cav:0230` us-cav-2d-gregg-1me sidearm_sword as_of 1863-06-09 documented: [{"printed": "sabers", "weapon_id": null, "share": null, "note": "heavy saber blows"}] | quote: They outnumbered us three to one, but could not withstand the heavy saber blows of the sturdy men of Maine,
+- `us-cav:0231` us-cav-1d-gamble-8il sidearm_sword as_of 1863-06-21 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistol firing of the brigade"}] | quote: repulsing the repeated charges of the enemy by well-directed carbine and pistol firing.
+- `us-cav:0232` us-cav-1d-gamble-12il sidearm_sword as_of 1863-06-21 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistol firing of the brigade"}] | quote: repulsing the repeated charges of the enemy by well-directed carbine and pistol firing.
+- `us-cav:0233` us-cav-1d-gamble-3in sidearm_sword as_of 1863-06-21 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistol firing of the brigade"}] | quote: repulsing the repeated charges of the enemy by well-directed carbine and pistol firing.
+- `us-cav:0234` us-cav-1d-devin-6ny sidearm_sword as_of 1863-07-08 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistols after the carbine ammunition was expended"}] | quote: driving the enemy with their pistols after their carbine ammunition was expended.
+- `us-cav:0235` us-cav-1d-devin-9ny sidearm_sword as_of 1863-07-08 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistols after the carbine ammunition was expended"}] | quote: driving the enemy with their pistols after their carbine ammunition was expended.
+- `us-cav:0236` us-cav-1d-devin-17pa sidearm_sword as_of 1863-07-08 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistols after the carbine ammunition was expended"}] | quote: driving the enemy with their pistols after their carbine ammunition was expended.
+- `us-cav:0237` us-cav-1d-devin-3wvaandc sidearm_sword as_of 1863-07-08 inferred: [{"printed": "pistols", "weapon_id": null, "share": null, "note": "pistols after the carbine ammunition was expended"}] | quote: driving the enemy with their pistols after their carbine ammunition was expended.
+- `us-cav:0238` us-cav-3d-custer-1mi sidearm_sword as_of 1863-07-03 documented: [{"printed": "saber", "weapon_id": null, "share": "all", "note": "'using the saber only'"}] | quote: On July 3, engagement 2 or 3 miles to the right of the Two Taverns, in which this regiment charged in close c…
+- `us-cav:0239` us-cav-3d-custer-6mi sidearm_sword as_of 1863-07-14 documented: [{"printed": "sabers", "weapon_id": null, "share": null, "note": "sabering rebels along the entire line"}] | quote: passed to the right, sabering rebels along the entire line,
+
+
+## QC-11 fixes (main sample)
+Source: `horde/ws-kit/qc11/main-verdicts.jsonl` (20 defect rows) and the 'weak-ok' items of its verdict rows. Same method and checks as '## QC-11 fixes' above (every row read against the source before a line was changed; scratch copy, both checkers exit 0, one-step replacement); the per-line before/after of every line is in the list above and in `fix-detail.json`.
+
+### Rows judged (20 of 20 true defects, all fixed)
+| row | verified | fix |
+|---|---|---|
+| cs-art-2c:0041 | true: rank_printed carried the OCR of the name | rank_printed 'Capt.' |
+| cs-heth:0132 | true: 'John R. Lane' printed nowhere in OR27-2 (Heth's report says 'Lieutenant-Colonel Lane', Jones the initials) | name 'J. R. Lane' |
+| cs-hood:0005 (0003, 0123) | true: 'Evander' occurs in neither OR27 volume | name 'E. M. Law' on the three lines |
+| cs-pickett:0023 (+6 lines) | true: OR27-2 prints 'J. L. Kemper' only | 'J. L. Kemper'; Garnett, Armistead, Corse likewise (see the name sweep) |
+| cs-johnson:0162 | true: I cropped the scan of OR27-2 p. 533 (pdf 539, 300 dpi): 'Late in the evening of the 2d instant'; the text layer reads 3d | as_of and period 1863-07-02, note and ASOF_SRC_DAY waiver say the scan reads 2d; same-passage line cs-johnson:0137 (the 210 men) also 2 July. Conflict set `cs-2c-johnson-jones-48va|...` unchanged (0162 alt C is 2 July now) |
+| cs-johnson:0182, cs-rodes:0230 | true: the Early sentences (see above) | 4-11 June on all 84 lines |
+| us-12c:0198 | true: a wounded Confederate's remark, not a statement of the regiment's arms | tier inferred, share null, note says so |
+| us-1c:0112, us-2c-2d3d:0048/0062/0076, us-3c-1d:0010/0039, us-3c-2d:0012 | true: an organization-table row prints a unit and its commander; it states no engagement (PLAN: 'engaged' is yes only where a source says so; the table marks 'Not engaged' for the exceptions) | engaged not_stated on every roster line whose quote and anchors state no engagement: army-hq: 0031, 0034; us-1c: 0001, 0002, 0004, 0006, 0009, 0012, 0014, 0021, 0023, 0027, 0031, 0034, 0036, 0039, 0043, 0045, 0048, 0050, 0053, 0055, 0058, 0061, 0063, 0066, 0069, 0072, 0074, 0077, 0080, 0082, 0085, 0089, 0092, 0096, 0098, 0102, 0105, 0109, 0112, 0115, 0119, 0123, 0125; us-2c-1d: 0001, 0004, 0006, 0009, 0011, 0014, 0016, 0018, 0020, 0023, 0025, 0027, 0030, 0033, 0035, 0037, 0040, 0042, 0046, 0049, 0052, 0055, 0058, 0060, 0069, 0254; us-2c-2d3d: 0015, 0018, 0021, 0024, 0027, 0031, 0034, 0036, 0039, 0041, 0044, 0046, 0048, 0050, 0054, 0057, 0059, 0062, 0065, 0066, 0068, 0070, 0072, 0074, 0076, 0078, 0081, 0083, 0088, 0090, 0092, 0094, 0098, 0100, 0104, 0106, 0327; us-3c-1d: 0001, 0004, 0007, 0010, 0013, 0015, 0019, 0021, 0024, 0026, 0029, 0031, 0034, 0036, 0039, 0041, 0044, 0046, 0049, 0052, 0054, 0057, 0059, 0061; us-3c-2d: 0008, 0010, 0012, 0014, 0016, 0018, 0020, 0023, 0025, 0032, 0036, 0038, 0040, 0043, 0045, 0047, 0050, 0052, 0056, 0058, 0061, 0064 (154 lines); army-hq:0030 (the ambulance corps 'acted ... during those days of severe labor') keeps yes. Rule ENGAGED_YES_UNSUPPORTED; 0 hits left |
+| us-3c-1d:0010 (and 15 like it) | true: value.detail lists regiments that are outside the quote | the 16 brigade or division lines of us-2c-1d, us-2c-2d3d, us-3c-1d, us-3c-2d whose detail names units the quote does not carry now begin 'Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words:' |
+| us-2c-1d:0216 | true: 'aide' is printed for Cross only; the commendation covers both days of the report | role 'staff', as_of 1863-07-02/1863-07-03 on 0215-0218 (same sentence), ASOF_WIDE waiver |
+| us-2c-2d3d:0339 | true: the report does not say when the ammunition ran out | value note 'ammunition expended; relieved about 8 a.m. on 4 July after skirmishing from the afternoon of 3 July', note and stale waiver rewritten |
+| us-2c-2d3d:0422 (0423-0425) | true: the squad landed 'on the night of the 26th' of September, the uniform follows 'about this time' | as_of 1861-09-26/1861-10-19 on the four lines, ASOF_ENDPOINT waiver (the OCR prints 2Gth) |
+| us-3c-1d:0359 (0358, 0360, 0362, 0373) | true: the sentence is undated; 1 September is unsupported | as_of 1861-07-30/1862-03-31 (30 July 1861, the earliest date the passage prints for the regiments; March 1862, when the First left the camp), the note says it is a declared window |
+| us-cav:0218 | true: R365 (1st Vermont, offsets 3569407 and 3576881), R359 (1st Maine 3469090, 1st Vermont and 1st West Virginia 3494738), R338 (Gamble) and R339 (Devin) state the use of sabers or pistols | 13 new evidence lines below, the gap narrowed to the units without a statement and its search text made true, us-cav:0203 quote extended to the sentence that carries the pistol and set against Custer's 'saber only' as a conflict |
+
+### Sweeps of the main sample
+- **Name expansions** (1,922 commander and officer lines of the 26 groups read; a first mechanical pass flagged 72, 43 survived a reading of their quotes): 34 lines now keep the printed form (cs-heth, cs-hood, cs-mclaws, cs-pender, cs-pickett, us-11c, us-1c, us-2c-1d, us-3c-2d, us-5c, us-art-reserve-horse, us-cav) because no text printed the given name beside the surname in the cited source ('Evander', 'Jerome', 'Joseph', 'Paul', 'Isaac', 'Richard', 'James L.', 'Lewis', 'Francis' ...): printed initials, or the surname. 11 lines keep the full name with a stated reason (GIVEN_NAME_UNPRINTED waivers) (the OCR garbles the printed given name, the index of the volume prints it, or the surname-only quote shares one commander value with a table line that prints it). Rule **GIVEN_NAME_UNPRINTED** (error, waivable): every given name of value.name must be printed by the quote, an anchor or within four words before the surname of the cited text (a word 75 per cent alike counts); 0 unwaived hits. Names in notes were not touched.
+- **Engaged**: see the row above; 154 lines, rule ENGAGED_YES_UNSUPPORTED.
+- **Cavalry arms R336-R367**: every hit of sabre|saber|revolver|pistol|sword|lance in the 32 reports was read (36 hits). New lines: 1st Vermont 3 July (Farnsworth's charge, 'our sabers were effectually used') and 8 July (Boonsborough, 'sabers freely used'); 1st West Virginia 3 July ('sabered the rebels in the rear'); 1st Maine 9 June ('heavy saber blows'); Gamble's 8th Illinois, 12th Illinois, 3d Indiana, 21 June (Upperville, 'carbine and pistol firing', inferred: a brigade statement); Devin's 6th and 9th New York, 17th Pennsylvania, 3d West Virginia, 8 July (Boonsborough, pistols after the carbines were spent, inferred); 1st Michigan 3 July (Custer: 'using the saber only', conflict alternative B against the Michigan volume's 'gleaming sabre and flashing pistol', alternative A, whose quote now carries the pistol sentence it rests on); 6th Michigan 14 July (Falling Waters, 'sabering rebels along the entire line'). Not attributed to a regiment, so not turned into regiment lines: R336 Pleasonton ('the saber used freely'), R337 Buford ('sabers were used with success'), R344 D. McM. Gregg ('charged with drawn sabers'); the gap text says so. The days Gamble and Devin report were wrong in my first reading (Devin's passage is Boonsborough 8 July, not 1 July); the quotes were read in place before the lines were written.
+- **Weak-ok items**: the Sixth Corps derived lines (30, single day 2 July with no note): the note now says the day is the day the corps came onto the field, a declared choice; us-2c-1d:0151 had two contradictory as_of sentences (stale one deleted); us-2c-1d:0252 start of the range stated as the month edge, not a printed day (the note says it); us-3c-1d:0247 total 120 (printed 'a total of one hundred and twenty'; 1 + 27 + 92) now carried. The other weak-ok rows were judged: the given names printed in the same volume's table (us-1c:0040, 0107, 0131, us-2c-1d:0306, us-2c-2d3d:0095, 0218, us-3c-1d:0018, 0038, 0184, us-5c:0040 (now the printed 'G. L. Prescott'), us-art-corps:0045, 0058, 0255, us-cav:0128) are a name printed in the volume of the cited report and not beside the quote: the new rule accepts them (the name is within the cited text) and no line was changed; cs-anderson:0192/0193, cs-hood:0136, us-12c:0221, us-5c:0244, cs-cav:0267 (made inferred by COMPUTED_BOUND) were read and kept with their notes.
+
+### Checks
+- `python -I tools/bt/kit_evidence_check.py --all --coverage --require-complete` (plain): 26 groups, 0 errors, exit 0. The same with `--strict`: 26 groups, 0 errors, exit 0. `python tools/bt/check_governance.py`: exit 0. `python -I tools/bt/kit_evidence_selftest.py`: 199 checks, 0 failed. `python -m pytest tests/governance/test_kit_evidence_rules.py`: 185 passed (16 new).
+- Checker code: kit_evidence_rules.py (5 rules: SAME_PASSAGE_ASOF, NOTE_ASOF_STALE, COMPUTED_BOUND, ENGAGED_YES_UNSUPPORTED, GIVEN_NAME_UNPRINTED), kit_evidence_check.py (the group passes, `other_group_lines`, `values_differ`/`canon`), kit_evidence_lib.py (contract text), PLAN.md contract region.
+- Not done: no rebuild of the kit tables from the evidence (the verified tables read the old values until the next rebuild); no line of the other groups' working-tree changes was touched.

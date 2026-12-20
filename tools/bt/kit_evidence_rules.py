@@ -26,6 +26,15 @@
     ASOF_ENDPOINT    (ERROR) a range end outside 1 to 4 July 1863 that no day token with its month names in the quote or the report (the first or last day of a month named by the month is read as 'in June')
     ASOF_SIGNATURE   (ERROR) a report_signature line whose as_of is not the one dateline (Month D, 1863) of the opening or close of the report
     ASOF_SIBLING     (ERROR, group) lines of different units that quote one passage (same source, offset, field) carry different sets of as_of days
+    SAME_PASSAGE_ASOF (ERROR, group, QC 11) lines that quote one passage of one text (the same file and offset, whatever the group or the source id each group calls it by) for one field carry the same set of as_of days
+                     (ASOF_SIBLING reads only one group and one source id: the Early shoe sentence stood 4 to 11 June in cs-early and 1 to 30 June in cs-johnson); a waiver of ASOF_SIBLING also covers it
+    NOTE_ASOF_STALE  (ERROR, group, QC 11) a note, value note, waiver or distinct_basis says 'as_of is D1 to D2 Month' (or 'as_of is D Month') and the line's as_of is another span: a stale sentence left from an earlier
+                     reading ('(was ...)' and 'as_of was' are history and are not read)
+    COMPUTED_BOUND   (ERROR, group, QC 11) a tier documented line whose note or waiver says that a day or bound of as_of comes from another source or report, is the month edge, is the last day the state can have been
+                     in force, or is read from the next sentence: a bound the quoted source does not give is inferred, not documented (make the line inferred, or remove the bound)
+    ENGAGED_YES_UNSUPPORTED (ERROR, group, QC 11) a roster line with engaged 'yes' whose quote and anchors state no engagement (a table row that prints a unit and its commander says nothing of engagement: not_stated)
+    GIVEN_NAME_UNPRINTED (ERROR, QC 11) a commander or officer line whose value.name carries a given name (not an initial) that neither the quote, an anchor nor the cited text prints beside the surname:
+                     keep the printed form (initials, or the surname); an expansion belongs to a line of its own that quotes the passage that prints it
     ASOF_CORPS_DAY1  (ERROR, group) a line of the Second, Third, Fifth or Sixth Corps whose as_of begins on 1 July with no 1 July in the quote and no stated reason of arrival in the note
     COMPONENT_CLASH  (ERROR, group) a one-day casualty line inside the period of another line of the unit, carried only by a FIGURE_DISAGREE waiver: FIGURE_DISAGREE (a rival, needs a key) and CONFLICT_MEMBER
                      (a component, takes none) cannot both be met
@@ -47,8 +56,9 @@ Optional members of an evidence line that these rules read:
 import collections, datetime, difflib, functools, itertools, re
 
 RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY',
-              'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH')
-GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
+              'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH',
+              'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED', 'GIVEN_NAME_UNPRINTED')
+GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
 # Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
@@ -922,6 +932,56 @@ def hedge_findings(o, anchor_text):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
+_NAME_STOP = {'jr', 'sr', 'ii', 'iii'}
+_NAME_IDX = {}
+
+
+def _fz(a, b):
+    return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+
+
+def _surname_contexts(ntext, sur):
+    key = (id(ntext), sur)
+    got = _NAME_IDX.get(key)
+    if got is None:
+        got = []
+        for m in re.finditer(re.escape(sur[:max(3, len(sur) - 2)]), ntext, re.I):
+            w = re.match(r"[A-Za-z'\-]+", ntext[m.start():m.start() + len(sur) + 3])
+            if w and _fz(w.group(0), sur) >= 0.8:
+                got.append(ntext[max(0, m.start() - 45):m.start()])
+        _NAME_IDX[key] = got
+    return got
+
+
+def given_name_findings(o, anchor_text, ctx):
+    """GIVEN_NAME_UNPRINTED: for a commander or officer line, every given name of value.name (a word of two letters or more before the surname) must be printed by the quote, an anchor, or the cited text within
+    four words before the surname (OCR spellings count: a word 75 per cent alike). ctx['ntext'] is the normalized cited text."""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    if o.get('field') not in ('commander', 'officer') or not isinstance(v.get('name'), str) or not isinstance(ctx, dict) or not isinstance(ctx.get('ntext'), str):
+        return []
+    toks = [t for t in re.findall(r"[A-Za-z][A-Za-z'\.\-]*", v['name']) if t.lower().rstrip('.') not in _NAME_STOP]
+    if len(toks) < 2:
+        return []
+    sur = toks[-1].rstrip('.')
+    here = re.findall(r"[A-Za-z]+", (o.get('quote') or '') + ' ' + (anchor_text or ''))
+    ctxs = None
+    out = []
+    for g in toks[:-1]:
+        g = g.rstrip('.')
+        if len(g) < 2:
+            continue
+        if any(_fz(w, g) >= 0.75 for w in here):
+            continue
+        if ctxs is None:
+            ctxs = _surname_contexts(ctx['ntext'], sur)
+        if any(_fz(w, g) >= 0.75 for pre in ctxs for w in re.findall(r"[A-Za-z]+", pre)[-4:]):
+            continue
+        out.append(g)
+    if out:
+        return [('GIVEN_NAME_UNPRINTED', 'the given name %s of %r is printed by neither the quote, an anchor nor the cited text beside the surname: keep the printed form (initials or the surname) and quote the passage that prints the full name on a line of its own' % (', '.join(out), v['name']))]
+    return []
+
+
 def line_findings(o, entry, anchor_text='', anchors=None, ctx=None):
     """[(code, message)] of the content rules for one evidence line that has a quote, before waivers. anchors: [{"text", "ctx"}] (ctx: the source text around the anchor); ctx: {"before", "after"} the
     source text 400 characters before and 300 after the quote (inside the report)."""
@@ -933,6 +993,7 @@ def line_findings(o, entry, anchor_text='', anchors=None, ctx=None):
     if a:
         out += report_arrival_findings(o, entry, a[0], ctx)
     out += names_findings(o, entry, anchor_text, anchors)
+    out += given_name_findings(o, anchor_text, ctx)
     out += enlisted_findings(o, anchor_text)
     out += hedge_findings(o, anchor_text)
     return out
@@ -1363,6 +1424,135 @@ def sibling_findings(lines):
                 for lid, _o in ms:
                     out[lid] = 'quotes the same passage (one source, one offset, one field) as lines of other units that carry other as_of days (%s): one passage, one as_of (or say in waive_rules why this unit\'s share of the sentence is another day)' % shown
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# QC 11: same passage across groups; stale as_of sentences; computed bounds on documented lines; engaged yes without a statement
+def _src_key(o, paths):
+    p = paths.get((o.get('source_id')))
+    return p
+
+
+def same_passage_findings(lines, paths, others):
+    """{id: message}: SAME_PASSAGE_ASOF. lines: [(id, obj)] of the group under check; paths: {source_id: local_path} of this group; others: [(group, id, obj, local_path)] of the lines of the other groups
+    (superseded lines left out). Lines whose quote starts at one offset of one text (the local path, not the source id each group gives it) for one field and kit field carry one set of as_of days per unit;
+    the lines of the units whose set is not the commonest one are named (a tie names them all). Table rows are dated by their heading and are not compared."""
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    for lid, o in lines:
+        if o.get('type') == 'evidence' and isinstance(o.get('offset'), int) and o.get('unit_id') and isinstance(o.get('as_of'), str) and o.get('basis') not in TABLE_BASES and o.get('quote_mode') != 'image_row':
+            p = _src_key(o, paths)
+            if p:
+                by[(p, o['offset'], o.get('field'), o.get('kit_field'))][o['unit_id']].append((lid, o, True))
+    for g, lid, o, p in others:
+        if isinstance(o.get('offset'), int) and o.get('unit_id') and isinstance(o.get('as_of'), str) and o.get('basis') not in TABLE_BASES and o.get('quote_mode') != 'image_row' and p:
+            k = (p, o['offset'], o.get('field'), o.get('kit_field'))
+            if k in by:
+                by[k][o['unit_id']].append((lid, o, False))
+    out = {}
+    for _k, units in by.items():
+        if len(units) < 2:
+            continue
+        sets = {u: frozenset(o['as_of'] for _l, o, _x in ms) for u, ms in units.items()}
+        cnt = collections.Counter(sets.values())
+        if len(cnt) < 2:
+            continue
+        top = cnt.most_common(1)[0]
+        ref = top[0] if list(cnt.values()).count(top[1]) == 1 else None
+        shown = ', '.join('%s as_of %s' % (ms[0][0], ' + '.join(sorted(a[:21] for a in sets[u]))) for u, ms in list(units.items())[:4])
+        for u, ms in units.items():
+            if ref is None or sets[u] != ref:
+                for lid, _o, local in ms:
+                    if local:
+                        out[lid] = 'quotes the same passage (one text, one offset, one field; any group) as lines of other units that carry other as_of days (%s): one passage, one as_of (or say in waive_rules why this unit\'s share of the sentence is another day)' % shown
+    return out
+
+
+_MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+_MONTH_NO = {m: i for i, m in enumerate(_MONTHS, 1)}
+_M_RE = '|'.join(_MONTHS)
+_STALE_RE = re.compile(r"\bas_of(?: and (?:the )?period)? (?:is|are|stays|stay|remains) (?:the (?:span|range|window)(?: of the battle)?,? |the battle at Gettysburg,? |that itinerary,? |the day,? )?"
+                       r"(\d{1,2})(?: (%s))?(?: ?(?:to|-|\u2013) ?(\d{1,2}) (%s))?(?: (\d{4}))?" % (_M_RE, _M_RE))
+
+
+def _stale_texts(o):
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    out = [('note', o.get('note')), ('value.note', v.get('note')), ('distinct_basis', o.get('distinct_basis'))]
+    w = o.get('waive_rules') if isinstance(o.get('waive_rules'), dict) else {}
+    out += [('waive_rules.%s' % k, r) for k, r in w.items()]
+    return [(n, t) for n, t in out if isinstance(t, str)]
+
+
+def note_stale_findings(lines):
+    """{id: message}: NOTE_ASOF_STALE: a sentence of the note, value note, waiver or distinct_basis that says 'as_of is 1 to 3 July 1863' (or 'as_of is 3 July') while the line's as_of is another span.
+    A later sentence that corrects it ('as_of is 2 to 3 July (was 1 to 3 July)') is no excuse for the stale one: the stale sentence goes. Dates are compared as days (the year defaults to the as_of's)."""
+    out = {}
+    for lid, o in lines:
+        a = parse_asof(o.get('as_of')) if isinstance(o.get('as_of'), str) else None
+        if not a or o.get('type') != 'evidence':
+            continue
+        lo, hi = a[0], a[1]
+        for nm, t in _stale_texts(o):
+            for m in _STALE_RE.finditer(t):
+                d1, m1, d2, m2, y = m.groups()
+                year = int(y) if y else lo.year
+                try:
+                    if d2 is None:
+                        if m1 is None:
+                            continue
+                        x = y_ = datetime.date(year, _MONTH_NO[m1], int(d1))
+                    else:
+                        mm2 = _MONTH_NO[m2]
+                        mm1 = _MONTH_NO[m1] if m1 else mm2
+                        x, y_ = datetime.date(year, mm1, int(d1)), datetime.date(year, mm2, int(d2))
+                except ValueError:
+                    continue
+                if (x, y_) != (lo.date() if hasattr(lo, 'date') else lo, hi.date() if hasattr(hi, 'date') else hi):
+                    out[lid] = 'the %s says %r but as_of is %s: a stale sentence (delete it, or say what the line holds now)' % (nm, m.group(0), o['as_of'][:21])
+                    break
+            if lid in out:
+                break
+    return out
+
+
+_COMPUTED_RE = re.compile(r"(?:come|comes|came|taken|read|computed|counted|derived|calculated)[^.;]{0,40}\bfrom (?:other|another) (?:sources?|reports?|passages?)\b|\bmonth edge\b|\bedge of (?:the )?month\b|"
+                          r"\b(?:last|first) day it can have been\b|\bread from the next sentence\b|\bcomputed from (?:other|another)\b|\ba different source\b", re.I)
+
+
+def computed_bound_findings(lines):
+    """{id: message}: COMPUTED_BOUND: a documented line (not a table row, not derived) whose note or waiver says that a day or bound of its as_of comes from another source or report, is the month edge, is the last
+    day the state can have been in force or is read from the next sentence. The source of the quote does not give the bound: the line is inferred (or the bound goes). A bound counted inside the quoted report
+    ('yesterday', the weekday, the day after the entry) is not read."""
+    out = {}
+    for lid, o in lines:
+        if o.get('type') != 'evidence' or o.get('tier') != 'documented' or o.get('basis') in TABLE_BASES or o.get('basis') == 'derived':
+            continue
+        for nm, t in _stale_texts(o):
+            if nm.startswith('distinct_basis'):
+                continue
+            m = _COMPUTED_RE.search(t)
+            if m:
+                out[lid] = 'tier documented, but the %s says a bound of as_of is not the quoted source\'s (%r): a bound another source or a month edge gives is inferred (make the line inferred, or remove the bound)' % (nm, m.group(0)[:60])
+                break
+    return out
+
+
+_ENGAGE_RE = re.compile(r"\bengag|\bin action\b|\bfought\b|\bfighting\b|\bkilled\b|\bwounded\b|casualt|\blosses?\b|\blost\b|\battack|\bcharge|\brepuls|\bskirmish|\bassault|\bunder fire\b|\bcannonad|\bbattle\b|"
+                        r"\bdefen[cs]e|\bcaptured\b|\bprisoners?\b|\bpicket|\bsupport|\bheld\b|\bposition\b|\bfire\b|\bshot\b|\bseverely\b|\bacted\b", re.I)
+
+
+def engaged_findings(lines):
+    """{id: message}: ENGAGED_YES_UNSUPPORTED: a roster line whose value.engaged is 'yes' while neither its quote nor its anchors state that the unit fought (engaged, in action, killed, wounded, a loss, a charge, a position
+    held ...). An organization table prints a unit and its commander (and marks 'Not engaged' only for the exceptions): engaged is not_stated there, never yes by absence."""
+    out = {}
+    for lid, o in lines:
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        if o.get('type') != 'evidence' or o.get('field') != 'roster' or v.get('engaged') != 'yes':
+            continue
+        text = (o.get('quote') or '') + ' ' + ' '.join(a.get('text', '') for a in (o.get('anchor') or []) if isinstance(a, dict))
+        if not _ENGAGE_RE.search(text):
+            out[lid] = 'value.engaged is yes but neither the quote nor an anchor states that the unit fought: the table row prints the unit and its commander only (engaged not_stated, or quote the passage that shows it engaged)'
+    return out
+
 
 
 CORPS_NOT_ON_1_JULY = ('us-2c', 'us-3c', 'us-5c', 'us-6c')

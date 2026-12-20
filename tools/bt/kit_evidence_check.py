@@ -47,14 +47,32 @@ def sin(x, container):
     return isinstance(x, str) and x in container
 
 
-def canon(v):
+BREAKDOWN_KEYS = {'strength': ('officers', 'enlisted', 'companies')}     # a breakdown one line gives and another does not is detail, not a different figure (same low, high and men)
+
+
+def canon(v, field=None):
+    drop = set(BREAKDOWN_KEYS.get(field, ()))
+    if field == 'roster':
+        drop.add('engaged')               # roster lines are compared on the unit and, apart, on what they state of engagement (see values_differ): 'not_stated' says nothing a line stating it could contradict
+
     def strip(x):
         if isinstance(x, dict):
-            return {k: strip(y) for k, y in x.items() if k not in NONSUBSTANTIVE}
+            return {k: strip(y) for k, y in x.items() if k not in NONSUBSTANTIVE and (x is not v or k not in drop)}
         if isinstance(x, list):
             return [strip(y) for y in x]
         return x
     return json.dumps(strip(v), sort_keys=True, ensure_ascii=False)
+
+
+def values_differ(members):
+    """True when the lines of one identity state different values of the quantity. Roster lines: the unit as printed must agree, and so must the engagement the lines that state it give (yes / no / partly);
+    a line whose engaged is 'not_stated' is no rival of a line that states it."""
+    if len({canon(o['value'], o.get('field')) for _l, o in members}) > 1:
+        return True
+    if members and members[0][1].get('field') == 'roster':
+        stated = {o['value'].get('engaged') for _l, o in members if isinstance(o.get('value'), dict) and o['value'].get('engaged') not in (None, 'not_stated')}
+        return len(stated) > 1
+    return False
 
 
 def identity(o):
@@ -112,6 +130,44 @@ class Kit:
 
 def is_lead(rec):
     return bool(rec.get('lead')) or rec.get('class') in K.LEAD_CLASSES
+
+
+_OTHERS = {}
+
+
+def other_group_lines(group):
+    """[(group, id, obj, local_path)]: every evidence line of the other groups' evidence files (a line another line supersedes is left out), cached by file stamp. A line that does not parse is skipped:
+    its own group's check reports it."""
+    out = []
+    reg = {sid: rec.get('local_path') for sid, rec in K.registry().items()}
+    for fn in sorted(os.listdir(K.EV)):
+        if not fn.endswith('.jsonl') or fn in ('examples.jsonl',) or fn[:-6] == group:
+            continue
+        fp = os.path.join(K.EV, fn)
+        st = (os.path.getmtime(fp), os.path.getsize(fp))
+        hit = _OTHERS.get(fp)
+        if hit is None or hit[0] != st:
+            objs, declared = [], {}
+            with open(fp, encoding='utf-8') as f:
+                for raw in f:
+                    if not raw.strip():
+                        continue
+                    try:
+                        o = json.loads(raw)
+                    except ValueError:
+                        continue
+                    if isinstance(o, dict):
+                        objs.append(o)
+                        if o.get('type') == 'source' and isinstance(o.get('id'), str):
+                            declared[o['id']] = o.get('local_path')
+            sup = {o['supersedes'] for o in objs if isinstance(o.get('supersedes'), str)}
+            rows = []
+            for o in objs:
+                if o.get('type') == 'evidence' and isinstance(o.get('id'), str) and o['id'] not in sup:
+                    rows.append((fn[:-6], o['id'], o, declared.get(o.get('source_id')) or reg.get(o.get('source_id'))))
+            hit = _OTHERS[fp] = (st, rows)
+        out.extend(hit[1])
+    return out
 
 
 def check_group(group, path, any_unit=False, want_diff=False, strict=False):
@@ -213,20 +269,25 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                 R.err(order[lid], lid, 'CONFLICT', 'conflict set %r needs at least two lines of one unit and field with different alt labels' % key)
     in_set = {lid for ms in sets.values() for lid, _o in ms}
     for ident, members in groups_by_id.items():
-        vals = {canon(o['value']) for _l, o in members}
-        if len(vals) > 1 and not all(lid in in_set for lid, _o in members):
+        if values_differ(members) and not all(lid in in_set for lid, _o in members):
             ids = ', '.join(l for l, _o in members)
             for lid, _o in members[1:]:
                 if lid not in in_set:
                     R.err(order[lid], lid, 'CONFLICT', 'lines %s state different values of the same quantity %s and declare no conflict (set conflict: {"key", "alt"} on each, or supersede the wrong line)' % (ids, ' '.join(str(x) for x in ident)))
     if strict:
         live = [(lid, o) for lid, o in active if lid not in R.rejected and isinstance(o.get('value'), dict) and o.get('unit_id')]
+        paths = {sid: rec.get('local_path') for sid, rec in list(K.registry().items()) + list(R.declared.items())}
+        same_passage = RU.same_passage_findings(live, paths, other_group_lines(R.group))
         for lid, msg in RU.disagreements(live, in_set).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
         for code, found in (('CONFLICT_MEMBER', RU.conflict_membership(live)), ('ASOF_ARRIVAL', RU.arrival_findings(live)), ('ASOF_SIBLING', RU.sibling_findings(live)),
-                            ('ASOF_CORPS_DAY1', RU.corps_day1_findings(live)), ('COMPONENT_CLASH', RU.component_clash(live))):
+                            ('ASOF_CORPS_DAY1', RU.corps_day1_findings(live)), ('COMPONENT_CLASH', RU.component_clash(live)),
+                            ('SAME_PASSAGE_ASOF', same_passage), ('NOTE_ASOF_STALE', RU.note_stale_findings(live)), ('COMPUTED_BOUND', RU.computed_bound_findings(live)),
+                            ('ENGAGED_YES_UNSUPPORTED', RU.engaged_findings(live))):
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
+                if code == 'SAME_PASSAGE_ASOF' and 'ASOF_SIBLING' in good and code not in good:
+                    good = dict(good, **{code: good['ASOF_SIBLING']})            # one reason covers both readings of the same shared sentence
                 if code in good:
                     R.warn(order[lid], lid, 'RULE_WAIVED', '%s: %s' % (code, good[code]))
                 elif RU.level(code) == 'warning':
@@ -619,7 +680,7 @@ def quote_context(src, start, end):
         tail = raw[max(rs, re_ - RU.PROBE_HEAD):re_]
     pb = back.rsplit('\n\n', 1)[-1] if '\n\n' in back else (back if blo == 0 or (rid is not None and blo == rs) else '')       # the paragraph of the quote before it (empty when the paragraph is longer than the window)
     return {'before': raw[lo:start] if lo < start else '', 'after': raw[end:hi] if hi > end else '',
-            'back': back, 'head': head, 'rpt': raw[rlo:rhi], 'tail': tail, 'para_before': pb}
+            'back': back, 'head': head, 'rpt': raw[rlo:rhi], 'tail': tail, 'para_before': pb, 'ntext': getattr(src, 'ntext', None)}
 
 
 def check_anchors(R, n, o, src, E):

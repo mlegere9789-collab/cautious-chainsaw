@@ -1056,5 +1056,118 @@ class DayRead(unittest.TestCase):
         self.assertNotIn(o['id'], R.rejected)
 
 
+
+class QC11(unittest.TestCase):
+    """QC 11 pattern sweeps: SAME_PASSAGE_ASOF, NOTE_ASOF_STALE, COMPUTED_BOUND, ENGAGED_YES_UNSUPPORTED, GIVEN_NAME_UNPRINTED and the two comparisons of the conflict check."""
+
+    # --- SAME_PASSAGE_ASOF: one text, one offset, one field, any group
+    def _passage(self, unit, asof, lid, offset=588602, field='dress', kit='shoes', **kw):
+        o = ev(id=lid, unit_id=unit, field=field, kit_field=kit, as_of=asof, offset=offset, source_id=kw.pop('source_id', 'S'), value={'items': []}, **kw)
+        return (lid, o)
+
+    def test_same_text_under_two_source_ids_with_two_windows(self):
+        # the Early shoe sentence: cs-early called the text cs-early:0131, cs-johnson called it cs-johnson:0148; one file, one offset
+        mine = [self._passage('a', '1863-06-01/1863-06-30', 'g:0001', source_id='g:0148')]
+        others = [('h', 'h:0001', self._passage('b', '1863-06-04/1863-06-11', 'h:0001', source_id='h:0131')[1], 'tmp/early.txt')]
+        got = RU.same_passage_findings(mine, {'g:0148': 'tmp/early.txt'}, others)
+        self.assertEqual(list(got), ['g:0001'])
+
+    def test_same_text_with_one_window_is_fine(self):
+        mine = [self._passage('a', '1863-06-04/1863-06-11', 'g:0001', source_id='g:0148')]
+        others = [('h', 'h:0001', self._passage('b', '1863-06-04/1863-06-11', 'h:0001', source_id='h:0131')[1], 'tmp/early.txt')]
+        self.assertEqual(RU.same_passage_findings(mine, {'g:0148': 'tmp/early.txt'}, others), {})
+
+    def test_other_offsets_other_fields_and_other_texts_are_not_compared(self):
+        mine = [self._passage('a', '1863-06-01/1863-06-30', 'g:0001', source_id='g:0148')]
+        others = [('h', 'h:0001', self._passage('b', '1863-06-04/1863-06-11', 'h:0001', offset=1, source_id='h:0131')[1], 'tmp/early.txt'),
+                  ('h', 'h:0002', self._passage('b', '1863-06-04/1863-06-11', 'h:0002', field='arms', kit='weapon', source_id='h:0131')[1], 'tmp/early.txt'),
+                  ('h', 'h:0003', self._passage('b', '1863-06-04/1863-06-11', 'h:0003', source_id='h:0131')[1], 'tmp/other.txt')]
+        self.assertEqual(RU.same_passage_findings(mine, {'g:0148': 'tmp/early.txt'}, others), {})
+
+    def test_table_rows_are_not_compared(self):
+        mine = [self._passage('a', '1863-07-01/1863-07-03', 'g:0001', basis='organization_table')]
+        others = [('h', 'h:0001', self._passage('b', '1863-07-02/1863-07-03', 'h:0001', basis='organization_table')[1], 'tmp/early.txt')]
+        self.assertEqual(RU.same_passage_findings(mine, {'S': 'tmp/early.txt'}, others), {})
+
+    # --- NOTE_ASOF_STALE
+    def test_stale_as_of_sentence_in_the_note(self):
+        o = ev(as_of='1863-07-02/1863-07-03', note='The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. as_of is 2 to 3 July 1863 (was 1 to 3 July): arrival.')
+        self.assertEqual(list(RU.note_stale_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_stale_as_of_sentence_in_a_waiver_and_a_single_day(self):
+        o = ev(as_of='1863-07-01/1863-07-04', waive_rules={'ASOF_REPORT_DAY': 'the sentence names no day, so as_of stays the span 1 to 2 July, the days the text supports.'})
+        self.assertEqual(list(RU.note_stale_findings([('t:0001', o)])), ['t:0001'])
+        o = ev(as_of='1863-07-03', note='as_of is 2 July 1863 because the report says so.')
+        self.assertEqual(list(RU.note_stale_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_history_in_parentheses_and_matching_statements_are_not_read(self):
+        o = ev(as_of='1863-07-02/1863-07-03', note='as_of is 2 to 3 July 1863 (was 1 to 3 July): the corps reached the field on 2 July; as_of was 1863-07-01/1863-07-03 before.')
+        self.assertEqual(RU.note_stale_findings([('t:0001', o)]), {})
+        o = ev(as_of='1863-06-12/1863-07-22', note='as_of is 12 June to 22 July 1863.')
+        self.assertEqual(RU.note_stale_findings([('t:0001', o)]), {})
+
+    def test_stale_period_sentence_of_a_distinct_basis(self):
+        o = ev(as_of='1863-07-02/1863-07-03', distinct_basis='as_of and period are 1 to 3 July 1863 here, so the figures differ.')
+        self.assertEqual(list(RU.note_stale_findings([('t:0001', o)])), ['t:0001'])
+
+    # --- COMPUTED_BOUND
+    def test_documented_line_with_a_bound_from_another_source(self):
+        for text in ("the days 27 to 30 June come from other sources, as the note says", "The end 30 June 1863 is the month edge", "the day is read from the next sentence", "is the last day it can have been in force",
+                     "the start is the day Ewell's report gives, a different source"):
+            o = ev(note=text)
+            self.assertEqual(list(RU.computed_bound_findings([('t:0001', o)])), ['t:0001'], text)
+
+    def test_inferred_line_table_row_and_internal_count_are_fine(self):
+        self.assertEqual(RU.computed_bound_findings([('t:0001', ev(tier='inferred', note='The end 30 June is the month edge.'))]), {})
+        self.assertEqual(RU.computed_bound_findings([('t:0001', ev(basis='organization_table', note='the month edge'))]), {})
+        self.assertEqual(RU.computed_bound_findings([('t:0001', ev(note="the report says 'of yesterday', so the day is counted from its dateline"))]), {})
+
+    # --- ENGAGED_YES_UNSUPPORTED
+    def _roster(self, engaged, quote, **kw):
+        return ev(field='roster', unit_id='u', value={'designation': '149th Pennsylvania', 'kind': 'regiment', 'engaged': engaged}, quote=quote, **kw)
+
+    def test_yes_on_a_commander_row_is_unsupported(self):
+        o = self._roster('yes', '149th Pennsylvania: Lieut. Col. Walton Dwight Capt. James Glenn.')
+        self.assertEqual(list(RU.engaged_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_yes_with_a_statement_or_not_stated_is_fine(self):
+        self.assertEqual(RU.engaged_findings([('t:0001', self._roster('yes', 'The 149th Pennsylvania was engaged on the 1st and lost 336 killed and wounded.'))]), {})
+        self.assertEqual(RU.engaged_findings([('t:0001', self._roster('yes', '149th Pennsylvania: Lieut. Col. Walton Dwight.', anchor=[{'text': 'The regiment fought on Seminary Ridge', 'offset': 5}]))]), {})
+        self.assertEqual(RU.engaged_findings([('t:0001', self._roster('not_stated', '149th Pennsylvania: Lieut. Col. Walton Dwight.'))]), {})
+
+    # --- GIVEN_NAME_UNPRINTED
+    def _name(self, name, quote):
+        return ev(quote=quote, value={'name': name, 'rank': 'Brigadier General', 'order': 1})
+
+    def test_a_given_name_the_text_does_not_print(self):
+        nt = 'Law\'s Brigade. Brig. Gen. E. M. Law. Hood moved on General Law. Lieut. Col. Jones.'
+        got = RU.given_name_findings(self._name('Evander M. Law', 'Brig. Gen. E. M. Law.'), '', {'ntext': nt})
+        self.assertEqual([c for c, _m in got], ['GIVEN_NAME_UNPRINTED'])
+
+    def test_a_given_name_the_quote_or_the_text_prints_is_fine(self):
+        nt = 'Col. Walton Dwight. Capt. James Glenn. In the Index: John B. Gordon, Brig. Gen.'
+        self.assertEqual(RU.given_name_findings(self._name('John B. Gordon', 'Brig. Gen. J. B. Gordon.'), '', {'ntext': nt}), [])
+        self.assertEqual(RU.given_name_findings(self._name('Walton Dwight', 'Col. Walton Dwight.'), '', {'ntext': 'x'}), [])
+        self.assertEqual(RU.given_name_findings(self._name('E. M. Law', 'Brig. Gen. E. M. Law.'), '', {'ntext': 'x'}), [])        # initials are the printed form
+        self.assertEqual(RU.given_name_findings(self._name('William Colvill, jr.', 'Col. WiUiam ColviU, jr.'), '', {'ntext': 'x'}), [])       # OCR spelling counts
+
+    # --- the conflict check: not_stated engagement and a breakdown are no rival values
+    def _members(self, *vals, field='roster'):
+        return [('t:%04d' % i, {'field': field, 'value': v}) for i, v in enumerate(vals, 1)]
+
+    def test_roster_not_stated_is_no_rival_of_yes(self):
+        a = {'designation': 'X', 'kind': 'company', 'place': 'P', 'engaged': 'not_stated', 'detail': 'one'}
+        b = {'designation': 'X', 'kind': 'company', 'place': 'P', 'engaged': 'yes', 'detail': 'two'}
+        self.assertFalse(C.values_differ(self._members(a, b)))
+        c = dict(b, engaged='no')
+        self.assertTrue(C.values_differ(self._members(b, c)))
+        self.assertTrue(C.values_differ(self._members(a, dict(b, place='Q'))))
+
+    def test_strength_breakdown_is_detail_not_a_second_figure(self):
+        a = {'low': 104, 'high': 104, 'men': 'officers_and_men', 'scope': 'battery'}
+        b = dict(a, officers=4)
+        self.assertFalse(C.values_differ(self._members(a, b, field='strength')))
+        self.assertTrue(C.values_differ(self._members(a, dict(b, high=105), field='strength')))
+
 if __name__ == '__main__':
     unittest.main()
