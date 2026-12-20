@@ -1,0 +1,48 @@
+# Timeline verification lane, 2026-12-20 (task under DEC-DELEG-K)
+
+Governing rule: `tools/bt/merge_timeline_verification.py` evaluate(), rule v4, unchanged. A row is `verified` only when the record's verdict is `confirmed`, every
+sub-claim is documented and supported by a non-lead, non-secondary-only source whose quotation is re-read at its stored offsets, nothing remains unsupported, no
+scenario or open conflict is carried and no default is recorded. The plan's ledger rule (E.1, section C.7) is applied on top for memoirs: a Tier 3 account
+(written years later) is one witness and is carried at `inferred`, never `documented` (DEC-LAW2); only OR27 reports, 1863 reports and dispatches carry `documented`.
+
+Result: **25 verified before, 26 after** (T1-025). Batch 1 (40 rows): 0 verified, yield 0 percent, below the 20 percent stop line: stopped after one batch.
+
+## Part 1: the 22 EG-TL lead rows (`egtl-22.proposals.jsonl`, `egtl-22.summary.json`, built by `build_egtl22.py`)
+Every lead quotation of register/EG-TL-<row>.md was cut again from the held text with `tools/bt/tl_cite_text.py` (raw offsets, file sha256, printed page from the running
+heads, page image where one was read: the NPS Slyder guide page 25 table of 2 July, 74 / 81 / 76 under 7:00 a.m. / 2:00 p.m. / 9:00 p.m.). 34 citations, 0 re-read
+failures. Each row is assembled in the established correction-record format and evaluated with the real seed row and conflict overlay. **0 of 22 verify.** Per row
+what is missing is in `tlv.what_is_missing`; the common causes:
+* the lead is a single Tier 3 witness (Jacobs Jan 1864, Law 1887, Cullen 1875, McLaws 1896, Hood 1875, Warren 1872, Kidd 1908, Hinman, Bachelder) or a modern
+  secondary text (NPS guides and studies, Duncan 1914, Norton 1913): sub-claims stay `inferred`;
+* the row carries an open conflict (C-005, C-006, C-007, C-045, the T2-018 morning/evening and the T2-176 fire day, T2-053 dawn accounts, T2-113 '3/10 clear'):
+  rule v4 clause 3 blocks every row with scenarios; the selectable alternatives are written with their citations, no default;
+* the row prints a detail no held text states (T2-053 south breeze, T2-073 fog burning off slowly, T2-148 Co. A arms, T2-121 the hour, T2-133 the clock, T2-060
+  Johnston's two reports, T1-018 fires/lights/sentries, T1-138 the neighbour's fences, T1-207/T2-033 a camp and the unit, T2-031 night activity of civilians,
+  T2-022 St. Francis Xavier and the Old Dorm date, T2-069 950 patients and the morning, T2-178 the date each hospital was set up).
+* T2-018 morning scenario: its NPS article text (tmp/tl-04/acq/NPS-ART-GATEWAY) is not in this checkout, so that quotation was NOT re-found in this run; it is carried
+  from the T1-188 record with a pointer, and flagged.
+Nothing in `timeline_corrections` was changed for these rows; the proposals are a sidecar for the verification lane.
+
+## Part 2: batch 1 (`batch-01.jsonl`, `batch-01.proposals.jsonl`, `batch-01.summary.json`, built by `build_batch01.py`)
+Selection: the 33 rows whose own record says an Official Records passage exists but was 'not isolated / not re-checked' (excluding T2-022, done in part 1) plus 7
+arrival/march rows of Jun 30 and Jul 2. For every row the seed and record were read; 10 rows got a targeted OR27 search in this run (`or27_searched_this_run`).
+Outcome 0/40: each row's seed claim contains a plan-supplied element no OR27 passage states (a clock hour, a count, a place name, a motive, a uniform, 'no council of
+war'), or the OR27 itself disagrees. New evidence found and kept as proposals (evaluated, not merged):
+* T2-016: OR27 prints the VI Corps march as 30 / 32 / 33 / 33-35 / 35 miles and the start as just before dark / about 9 p.m. / about 10 p.m.: a conflict inside the Tier 2
+  reports (7 new citations, 8 scenarios, no default);
+* T2-125: Alexander p.429-430 (about 4 p.m., the four batteries, Gilbert, 500 yards, half an hour, 116 horses) and Cabell p.375 (edge of the wood) now quoted; only the row
+  note's '36 guns' and 'Houck's Ridge' (W-D2, a lead) stay unsupported.
+
+## T1-025 (verified; `apply_t1_025.py`)
+Found by scanning the `confirmed` rows for a block that lies outside the seed claim. The seed says 'Hour not stated'; the record had added the 03:00 delivery and 'just
+after daylight' (MEADE-LL-v2, secondary) and the camp at Ballinger's Creek, and the QC of 2026-11-24 demoted it for exactly that. Those additions are removed from the
+claim (not relabelled) and kept in `corrected_claim.context_not_claimed`, unverified. The claim now stands on three OR27 passages re-found at their stored offsets:
+Meade's dispatch headed Frederick, Md., June 28, 7 a.m. (order received and obeyed), Hancock p.367 ('who had that day assumed command'), the Itinerary footnote
+(relinquished the Fifth Corps to Sykes, assumed command, relieving Hooker). Window: end 07:00, no start. DELEGATED decision under DEC-DELEG-K, reversible: restore the
+record from git history of timeline_corrections/tl-01.jsonl.
+
+## Not done, named
+* The claim ledger (GOVERNANCE/claim_ledger.json) is stale for its inputs at HEAD (kit evidence under edit by another lane); it was not rebuilt here and T1-025's change
+  adds to that. Its 3 test failures and `test_kit_evidence_rules` pre-exist this work.
+* Product placement: none. The viewer reads a row's status only for the Events-card pill; windows come from timeline_windows.jsonl, which `tools/bt/timewindows.py`
+  regenerates identical (line endings only), and check_arrivals passes. No bench run was needed.
