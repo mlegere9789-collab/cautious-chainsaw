@@ -139,7 +139,7 @@ test('node registry: voice groups are released when their sources end (no growth
 test('ambient beds start with the weather on the effects bus and fade when sound goes silent; a storm brings thunder claps as events (plausible-procedural)', async () => {
   const { A, log } = await mk({ recordPlans: true }); await A.start(); const eng = A.audio.engine;
   A.update(frame(6000, { weather: { tempF: 70, wind: { mph: [2, 6] }, precip: { kind: 'rain', intensity: 0.6 } }, sun: { band: 4 } })); assert.ok(eng.beds.has('rain') && eng.beds.has('wind'), [...eng.beds.keys()].join());
-  const rain = eng.beds.get('rain'); assert.ok(log.conn.some(([x, y]) => x === rain.g && y === A.mixer.chan.effects), 'a bed is on the effects bus');
+  const rain = eng.beds.get('rain'); assert.ok(log.conn.some(([x, y]) => x === rain.g && (y === A.mixer.chan.effects || (y === A.mixer.beds && log.conn.some(([a, b]) => a === A.mixer.beds && b === A.mixer.chan.effects)))), 'a bed is on the effects bus (directly, or through the masking duck gain that feeds it)');
   const g0 = rain.g.gain.target; A.update(frame(6000.1, { playing: false })); assert.equal(rain.g.gain.target, 0, `the bed fades when paused (was ${g0})`); clean();
   const { A: B } = await mk({ recordPlans: true }); await B.start(); const storm = { tempF: 75, wind: { mph: [2, 6] }, precip: { kind: 'storm', intensity: 0.9 } }; let t = 6000; B.update(frame(t, { speed: 8, weather: storm }));
   for (let i = 0; i < 900; i++) { t += 0.8; B.update(frame(t, { speed: 8, weather: storm })); }

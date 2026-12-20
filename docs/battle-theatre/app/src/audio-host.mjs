@@ -24,6 +24,17 @@ export const LOOKAHEAD_S = 30;          // engine look-ahead (battle seconds); e
 export const PRIME_WINDOW_S = 12;       // re-emit window after a jump: sounds in flight (FIRE_EVENT 'Seeking')
 export const EMIT_SLACK_S = 2;          // an event may be stamped at most this far after the clock (frame ordering); later events are dropped, never queued
 export const STALE_S = 40;              // events older than this have arrived everywhere in range already
+// Masking duck (a mix decision, not history): while a loud gun or burst is sounding AT THE LISTENER (its arrival time, after the distance / speed of sound delay, so a far gun ducks nothing until its report
+// arrives), the quiet beds (wind, insects, rain, the murmur of a camp) are pulled down by up to 8 dB, quickly on the attack and slowly on the release, the way a loud sound masks a quiet one. Voices,
+// signals and the guns themselves are never ducked. It changes loudness only, never what sounds or when.
+export const DUCK_FLOOR = 0.4, DUCK_START_DB = -36, DUCK_FULL_DB = -8, DUCK_ATTACK_S = 0.05, DUCK_RELEASE_S = 0.9, DUCK_WINDOW_S = [0.35, 0.05];
+/** Bed gain (0..1) for the loudest voice reaching the listener now, as a linear amplitude: 1 below -36 dB, DUCK_FLOOR at -8 dB and above, linear in dB between. */
+export function duckLevel(peakLin) {
+  const db = peakLin > 0 ? 20 * Math.log10(peakLin) : -200; if (db <= DUCK_START_DB) return 1; if (db >= DUCK_FULL_DB) return DUCK_FLOOR;
+  return 1 - (1 - DUCK_FLOOR) * (db - DUCK_START_DB) / (DUCK_FULL_DB - DUCK_START_DB);
+}
+/** The loudest of `list` ([{at, peak}] in battle seconds) sounding at the listener within the window around `now`. */
+export function duckPeak(list, now) { let p = 0; for (const e of list) if (e.at >= now - DUCK_WINDOW_S[0] && e.at <= now + DUCK_WINDOW_S[1] && e.peak > p) p = e.peak; return p; }
 export const CHANNELS = Object.freeze(['music', 'effects', 'voices']);
 export const CHANNEL_INFO = Object.freeze({
   music: 'Music: the bugle and drum signals only (no period music exists in the record, none is invented)',
@@ -90,9 +101,13 @@ function makeMixer(realCtx, settings) {
   });
   master = proxy.createGain(); const mute = proxy.createGain(); master.connect(mute); mute.connect(realCtx.destination);
   const chan = {}; for (const c of CHANNELS) chan[c] = proxy.createGain();
+  const beds = proxy.createGain(); beds.connect(chan.effects);       // the quiet beds (setBed, folded beds) pass through here: the masking duck acts on this one gain
   const set = (param, v) => { const now = realCtx.currentTime || 0; if (param.setTargetAtTime) param.setTargetAtTime(v, now, 0.03); else param.value = v; };
   const mixer = {
-    ctx: proxy, reg, master, mute, chan,
+    ctx: proxy, reg, master, mute, chan, beds,
+    /** Move the bed gain toward `level` (attack when it falls, release when it rises). */
+    duck(level) { const now = realCtx.currentTime || 0, g = beds.gain; if (g.setTargetAtTime) g.setTargetAtTime(level, now, level < (mixer._duck ?? 1) ? DUCK_ATTACK_S : DUCK_RELEASE_S); else g.value = level; mixer._duck = level; },
+    withBeds(engine, fn) { const prev = engine.dryBus; engine.dryBus = beds; try { return fn(); } finally { engine.dryBus = prev; } },
     apply(st) { set(master.gain, taper(st.master)); set(mute.gain, st.muted ? 0 : 1); for (const c of CHANNELS) set(chan[c].gain, taper(st[c])); },
     /** Connect the channel buses to the engine's dry bus (after the engine exists). */
     attach(engine) { mixer.dry = engine.dryBus; for (const c of CHANNELS) chan[c].connect(engine.dryBus); },
@@ -190,11 +205,20 @@ export class AudioHost {
     const self = this, reg = mixer.reg, sched = eng.schedule.bind(eng), flight = eng.scheduleFlight.bind(eng), bed = eng.setBed.bind(eng), folded = eng.scheduleFoldedBed.bind(eng);
     eng.schedule = (v) => {
       if (!(v.tFire <= self.battleNow + EMIT_SLACK_S)) { self.stats.causalityViolations++; return null; }          // a voice from an event after the clock: never scheduled
-      const r = reg.group(() => mixer.withBus(eng, categoryOf(v.soundId), () => sched(v))); if (r) self.stats.scheduled++; return r;
+      const r = reg.group(() => mixer.withBus(eng, categoryOf(v.soundId), () => sched(v))); if (r) { self.stats.scheduled++; self._noteLoud(v); } return r;
     };
     eng.scheduleFlight = (f) => reg.group(() => mixer.withBus(eng, 'effects', () => flight(f)));
-    eng.setBed = (...a) => mixer.withBus(eng, 'effects', () => bed(...a));
-    eng.scheduleFoldedBed = (...a) => mixer.withBus(eng, 'effects', () => folded(...a));
+    eng.setBed = (...a) => mixer.withBeds(eng, () => bed(...a));
+    eng.scheduleFoldedBed = (...a) => mixer.withBeds(eng, () => folded(...a));
+  }
+  // loud guns and bursts, by the time they reach the listener (the plan's tArrive), for the masking duck
+  _noteLoud(v) {
+    if (!v || !(v.kind === 'shot' || v.kind === 'burst') || !Number.isFinite(v.tArrive)) return; const peak = (v.gainLin || 0) * channelGain(this.settings, categoryOf(v.soundId));
+    (this.loud || (this.loud = [])).push({ at: v.tArrive, peak }); if (this.loud.length > 400) this.loud.splice(0, this.loud.length - 400);
+  }
+  _duck(tS) {
+    const m = this.mixer; if (!m) return; const L = this.loud || []; for (let i = L.length - 1; i >= 0; i--) if (L[i].at < tS - 3) L.splice(i, 1);
+    const level = duckLevel(duckPeak(L, tS)); if (Math.abs(level - (m._duck ?? 1)) > 0.005) { m.duck(level); this.stats.ducked = (this.stats.ducked || 0) + 1; } this.duckLevelNow = level;
   }
   _guarded(audio) {
     const self = this, ok = (t) => {
@@ -240,7 +264,7 @@ export class AudioHost {
     const wasActive = this.active; this.active = true;
     if (!wasActive) this._prime(tS);
     if (envDue) { this.envAt = frame.t; this._environment(frame, tS, listener, !wasActive); }
-    const r = this.audio.pump(LOOKAHEAD_S);
+    const r = this.audio.pump(LOOKAHEAD_S); this._duck(tS);
     if (r && r !== this.lastR) { this.lastR = r; if (this.recordPlans && r.voices) for (const v of r.voices) this.plans.push(v); }
     return '';
   }
