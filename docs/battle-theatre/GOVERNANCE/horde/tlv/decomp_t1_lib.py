@@ -22,6 +22,7 @@ FILES = {
     'longstreet': ('LONGSTREET-1896', 'Longstreet, From Manassas to Appomattox (1896)', L('ws9/LONGSTREET-1896__frommanassastoap00longuoft_djvu.txt')),
     'sent0908': ('ADAMS-SENTINEL-1863-09-08', 'Adams Sentinel, 8 Sep 1863', L('ws9/ADAMS-SENTINEL-1863-09-08__adams-sentinel-1863-09-08_djvu.txt')),
     'sent0721': ('ADAMS-SENTINEL-1863-07-21', 'Adams Sentinel, 21 Jul 1863', L('ws9/ADAMS-SENTINEL-1863-07-21__adams-sentinel-1863-07-21_djvu.txt')),
+    'ussc': ('USSC-GETTYSBURG-1863', 'Sanitary Commission, Report on the operations at Gettysburg (1863)', L('medical/USSC-GETTYSBURG-1863/reportonoperatio00doug_djvu.txt')),
     'bach73': ('BACH-WHATTOSEE-1873', 'Bachelder, Gettysburg: What to See (1873)', L('ws9/BACH-WHATTOSEE-1873__gettysburgwhatto00bach_djvu.txt')),
 }
 OR27ALL = None  # default of R.look: the three OR27 volumes
@@ -95,6 +96,10 @@ def recut(r, rid, key, pieces, new_key=None, pick=None, page=None):
     text at raw offsets (several pieces joined with ' ... ' where the passage crosses a page head or an OCR-damaged word)."""
     c = next(x for x in BASE[rid]['citations'] if x['key'] == key)
     path = os.path.join(ROOT, c['source_file'])
+    if pick is None:
+        hs = T.find_all(path, pieces[0] if isinstance(pieces, list) else pieces)
+        near = [i for i, h in enumerate(hs) if abs(h[0] - (c.get('text_offset') or 0)) < 400]
+        pick = near[0] if len(hs) > 1 and near else None
     n = T.cite_text(path, pieces, 'd_' + (new_key or key), c.get('source_id'), c.get('work'), page or c.get('printed_page'), c.get('page_basis'), pick=pick, author=c.get('author'))
     for k in ('part', 'report_id', 'source_class', 'evidence_class', 'library_index'):
         if c.get(k) is not None:
@@ -102,3 +107,35 @@ def recut(r, rid, key, pieces, new_key=None, pick=None, page=None):
     n['recut_of'] = '%s/%s (the stored offsets no longer gave the quotation)' % (rid, key)
     r.cites[n['key']] = n
     return n['key']
+
+
+def nc_tail(r, marker, why):
+    """Declare the text of the printed row from `marker` to its end as not claimed (text of a period summary that the page extraction ran into the row)."""
+    s = r.seed['text_raw']
+    i = s.index(marker)
+    r.notclaimed(s[i:], why)
+
+
+NC_TAIL = "the period summary of the plan (corrections carried from the research, what the animation must show, the gaps and the sources to acquire) which the page extraction ran into this row; it is not a claim of this row"
+
+
+# drafting aid: in a dry run a citation key that is not in the row's record is reported (all at once) instead of stopping the run
+if os.environ.get('TLV_DRY'):
+    import atexit
+    _MISSING = []
+    _orig_use = R._use
+
+    def _use_dry(self, keys):
+        ok = []
+        for k in keys:
+            try:
+                ok += _orig_use(self, [k])
+            except KeyError:
+                _MISSING.append((self.id, k, sorted(self.cmap)[:40]))
+        return ok
+    R._use = _use_dry
+
+    def _report():
+        for m in _MISSING:
+            print('MISSING KEY', m[0], m[1], '| keys of the row:', ','.join(m[2]))
+    atexit.register(_report)
