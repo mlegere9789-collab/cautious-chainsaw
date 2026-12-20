@@ -204,7 +204,11 @@ class OnDisk(unittest.TestCase):
         for r in self.rows:
             if r['status'] == 'verified':
                 n += 1; self.assertEqual(set(self.els[r['id']]['counts']), {'verified'}, r['id'])
-        self.assertGreaterEqual(n, 26)
+        # a row verified before the cut into elements may be demoted by it (the cut can only add blockers), but only because one of its printed parts is not verified
+        lost = [i for i in self.base['verified_ids'] if self.rows_by_id[i]['status'] != 'verified']
+        for i in lost:
+            self.assertNotEqual(set(self.els[i]['counts']), {'verified'}, '%s lost its verified status without an element that is not verified' % i)
+        self.assertGreaterEqual(n + len(lost), 26)
     def test_rule_v4_outcome_of_every_row_is_unchanged_or_only_stricter(self):
         was = set(self.base['verified_ids']); now = {r['id'] for r in self.rows if r['status'] == 'verified'}
         self.assertTrue(was <= now or all(self.els[i]['row_status'] != 'verified' for i in was - now), 'a previously verified row was lost')
