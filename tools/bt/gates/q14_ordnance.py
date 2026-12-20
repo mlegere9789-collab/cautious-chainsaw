@@ -492,8 +492,20 @@ def layer_guns_on(g, key):
     return [c for d in days for c in at(d)] if days else sorted({st['count'] for st in steps})
 
 
+def entry_guns_on(members, key):
+    """The guns the layer draws for the members of one printed entry together on each day a table key covers (the members' lists add up step by step; a member that is not drawn adds 0). A member whose schedule has another
+    number of steps than the first cannot be added day by day: the sum is then unknown ([-1]) and never passes."""
+    lists = [layer_guns_on(m['guns'], key) if (m.get('enter_min') is not None) else [0] for m in members]
+    n = max(len(x) for x in lists)
+    lists = [x * n if len(x) == 1 else x for x in lists]
+    if any(len(x) != n for x in lists):
+        return [-1]
+    return [sum(c) for c in zip(*lists)]
+
+
 def q145_counts(rec, env, D, K, rows, rowmap):
     vb = K.get('vb')
+    bats_by_id = {x['id']: x for x in D['batteries']}
     vbu = {}
     table_ok = vb is not None and vb.get('schema') in VB_SCHEMAS
     if table_ok:
@@ -523,7 +535,7 @@ def q145_counts(rec, env, D, K, rows, rowmap):
         if t is None or t.get('unverified') or not (t.get('range_by_date') or {}):
             rec.item('Q14/Q14.5/%s/default' % bid, 'BLOCKED-INPUT', 'input missing: the verified battery table has %s for this battery' % ('no row' if t is None else 'no verified gun count (status %s)' % t.get('status')), ev, **kw)
             continue
-        cmp_ = []
+        cmp_, shared_dates = [], []
         for d, st in sorted(t['range_by_date'].items()):
             end = date_end_min(d)
             if d == 'undated':                          # a figure the record states for the unit without a date (the table's own key): it holds at any time the unit is on the field
@@ -531,9 +543,13 @@ def q145_counts(rec, env, D, K, rows, rowmap):
             else:
                 present = (b.get('enter_min') is not None and end is not None and b['enter_min'] <= end)
             by_day = layer_guns_on(g, d) if present else [0]          # a battery with a schedule (guns by date, DEC-DELEG-K K7) states the count of every day the key covers; each must lie inside the figure
+            mates = sorted({m for s_, r in st.items() if s_ in ('present', 'engaged') for m in r.get('shared_with') or []})
+            if mates:                                               # the figure is the ENTRY's (one printed entry for a consolidated battery: Hunt's "Ricketts' (F and G ... six 3-inch)"): the members together draw it, never a copy each
+                by_day = entry_guns_on([b] + [bats_by_id[m] for m in mates if m in bats_by_id], d)
+                shared_dates.append(d)
             have = by_day[0] if len(set(by_day)) == 1 else by_day
             ok = all(any(r['low'] <= h <= r['high'] for s_, r in st.items() if s_ in ('present', 'engaged')) for h in by_day)
-            cmp_.append({'date': d, 'layer_guns': have, 'present': present, 'table': {s_: [r['low'], r['high']] for s_, r in st.items()}, 'ok': ok})
+            cmp_.append(dict({'date': d, 'layer_guns': have, 'present': present, 'table': {s_: [r['low'], r['high']] for s_, r in st.items()}, 'ok': ok}, **({'entry_members': [b['id']] + mates} if mates else {})))
         types = set(x['type_id'] for x in g['types'])
         cand = set()
         for f in t.get('guns') or []:
@@ -541,7 +557,8 @@ def q145_counts(rec, env, D, K, rows, rowmap):
                 cand |= set(pc.get('type_candidates') or [])
                 if pc.get('type_id'):                    # a type the table names outright is allowed as much as one it only lists as a candidate
                     cand.add(pc['type_id'])
-        conds2 = [cond('the count equals a verified total for every date the table has', all(c['ok'] for c in cmp_), json.dumps([c for c in cmp_ if not c['ok']][:2])),
+        conds2 = [cond('the count%s equals a verified total for every date the table has' % (' (summed over the members of the consolidated entry the table prints once: %s)' % ', '.join(sorted({m for c in cmp_ for m in c.get('entry_members', [])})) if shared_dates else ''),
+                       all(c['ok'] for c in cmp_), json.dumps([c for c in cmp_ if not c['ok']][:2])),
                   cond('the type is one the verified figures allow', (not cand) or (not types) or types <= cand, 'layer %s, table %s' % (sorted(types), sorted(cand)))]
         bad2 = first_failed(conds2)
         ev2 = dict(ev, table_dates=cmp_, conditions=conds + conds2)

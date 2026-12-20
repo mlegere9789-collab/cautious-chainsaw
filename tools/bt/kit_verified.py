@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kit_evidence_lib as K
 import kit_evidence_check as C
+import kit_shared_entries as SH
 
 KIT = os.path.join(K.BT, 'kit')
 SCHEMA_OOB, SCHEMA_BAT = 'kit-verified-oob-1', 'kit-verified-batteries-1'
@@ -103,6 +104,17 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                 for u in (o.get('unit_ids') if o.get('unit_ids') is not None else [o.get('unit_id')]):
                     for f in (o.get('fields') if o.get('fields') is not None else [o.get('field')]):
                         gaps_by[(u, f)].append({'id': o['id'], 'result': o['result'], 'searched': o['searched'], 'note': o.get('note'), 'register_proposal': o.get('register_proposal')})
+    # a figure that a report prints once for a consolidated battery (Ricketts' F and G) is held by the evidence once per roster unit: it is the ENTRY's, carried once with its members (kit_shared_entries.py)
+    all_lines = [o for ls_ in lines_by_unit.values() for o in ls_]
+    shared = SH.shared_lines(all_lines, 'guns')
+    shared_entries = {}
+    for o in all_lines:
+        if o['id'] in shared:
+            v = o['value']
+            e = shared_entries.setdefault((shared[o['id']], o.get('as_of'), v['state'], o.get('quote')), {'units': list(shared[o['id']]), 'field': 'guns', 'as_of': o.get('as_of'), 'state': v['state'], 'scope': v.get('scope', 'battery'), 'total': v.get('total'),
+                                                                                                           'printed': ' + '.join(str(p_.get('printed')) for p_ in v['pieces']), 'quote': o.get('quote'), 'cite': cite_of(o), 'evidence_ids': {}})
+            e['evidence_ids'][o['unit_id']] = o['id']
+    shared_entries = [dict(e, evidence_ids=dict(sorted(e['evidence_ids'].items()))) for _, e in sorted(shared_entries.items(), key=lambda kv: (kv[0][0], str(kv[0][1]), kv[0][2]))]
     roster_ids = {e['unit_id'] for g in gdoc['groups'] for e in g['units'] if e['in_roster']}
     aliases = crosswalk_aliases(roster_ids)
     kit_art = json.load(open(os.path.join(KIT, 'artillery_batteries.json'), encoding='utf-8'))['batteries']
@@ -192,13 +204,22 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                     b['kit_card'] = [{'id': c['id'], 'guns_printed': c['guns_printed'], 'guns_status': c['guns_status'], 'tier': c['tier'], 'weak_source': c['weak_source'], 'source_keys': c['source_keys']} for c in cards]
                 b['status'] = field_status(gl_lines, gaps_by.get((uid, 'guns')))
                 figs = [{'as_of': o.get('as_of'), 'state': o['value']['state'], 'scope': o['value'].get('scope', 'battery'), 'pieces': o['value']['pieces'], 'total': o['value'].get('total'), 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o),
-                         **({'alt': o['conflict']['alt']} if o.get('conflict') else {})} for o in sorted(gl_lines, key=lambda x: (x.get('as_of') or '', x['value']['state'], x['id']))]
+                         **({'alt': o['conflict']['alt']} if o.get('conflict') else {}), **({'shared_with': [x for x in shared[o['id']] if x != uid]} if o['id'] in shared else {})} for o in sorted(gl_lines, key=lambda x: (x.get('as_of') or '', x['value']['state'], x['id']))]
                 b['guns'] = figs
                 by_date = collections.OrderedDict()
                 for fg in figs:
                     if fg['total'] is not None:
                         r = by_date.setdefault(fg['as_of'] or 'undated', {}).setdefault(fg['state'], {'low': fg['total'], 'high': fg['total'], 'lines': 0})
                         r['low'], r['high'], r['lines'] = min(r['low'], fg['total']), max(r['high'], fg['total']), r['lines'] + 1
+                        sw = fg.get('shared_with') or None
+                        if r['lines'] == 1:
+                            r['shared_with'] = sw
+                        elif r['shared_with'] != sw:              # a bucket that mixes the entry's figure with a figure of the unit alone cannot say whose count it is: refuse, never guess
+                            raise SystemExit('kit_verified: %s %s %s mixes a figure of a consolidated entry with another figure: resolve it in the evidence before building' % (uid, fg['as_of'], fg['state']))
+                for st_ in by_date.values():
+                    for r in st_.values():
+                        if not r['shared_with']:
+                            del r['shared_with']
                 b['range_by_date'] = by_date
                 b['unverified'] = b['status'] in ('unverified', 'gap')
                 (formations if e['level'] != 'battery' and not uid.startswith(('US.ART.', 'CS.ART.')) else bats)[uid] = b
@@ -212,8 +233,9 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
         ('inputs', inputs), ('totals', dict(units=len(units), evidence_lines_used=n_ev, rejected_lines=rejected, **{k: counts[k] for k in ('verified', 'partly', 'unverified')})), ('units', units), ('roster_additions', extra_units), ('reconstructions_not_verified', recon)])
     bc = collections.Counter(b['status'] for b in bats.values())
     bat = collections.OrderedDict([('schema', SCHEMA_BAT), ('_doc', 'Verified batteries: guns by date and state as the record states them, with tier and citation ids. A battery without a non-lead source is unverified. kit_card shows what the kit tables hold now, for comparison only.'),
-        ('rules', {'comparison': 'proposed for gate Q14: a drawn battery passes when its gun count equals a total of its figures for the date asked (state present or engaged), or the battery is unverified', 'status': 'verified, inferred, conflict, gap or unverified (as for the order of battle)'}),
-        ('inputs', inputs), ('totals', dict(batteries=len(bats), formations=len(formations), **{k: bc[k] for k in ('verified', 'inferred', 'conflict', 'gap', 'unverified')})), ('batteries', bats), ('formations', formations)])
+        ('rules', {'comparison': 'proposed for gate Q14: a drawn battery passes when its gun count equals a total of its figures for the date asked (state present or engaged), or the battery is unverified', 'status': 'verified, inferred, conflict, gap or unverified (as for the order of battle)',
+                    'shared_entries': 'a figure that a report prints ONCE for a consolidated battery (Ricketts\' Batteries F and G: "six 3-inch") is held once per roster unit by the evidence; here it is the ENTRY\'s: every line and every range_by_date bucket of it carries shared_with (the other units of the entry), and `shared_entries` lists each such entry once. A comparison sums the figure over the members: it is never the count of each (tools/bt/kit_shared_entries.py)'}),
+        ('inputs', inputs), ('totals', dict(batteries=len(bats), formations=len(formations), shared_entries=len(shared_entries), **{k: bc[k] for k in ('verified', 'inferred', 'conflict', 'gap', 'unverified')})), ('shared_entries', shared_entries), ('batteries', bats), ('formations', formations)])
     if write:
         os.makedirs(out_dir, exist_ok=True)
         for name, doc in (('verified_oob.json', oob), ('verified_batteries.json', bat)):

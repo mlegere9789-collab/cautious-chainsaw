@@ -26229,7 +26229,7 @@
    "R13"
   ],
   "cat": "evidence missing (units of the emplacement not in the roster, counts not found, membership not named in the plan)",
-  "desc": "kit/emplacement_guns.json (tools/bt/kit_emplacements.py) records what the plan prints for each emplacement (batteries, guns, types, dates) with every printed string checked against structures.json, and gate Q14.5 compares it with the layer. Open rows (G-01, G-02, G-03, G-04, G-08, G-11, G-13, G-14, G-15, G-16, G-17, G-18): G-01, G-04 and G-16 name batteries that the plan's own kit table lists and the roster lacks (2nd US A; Chesapeake, Alleghany, 1st Maryland; Hurt's guns); G-03 names Ricketts' F and G, for which the Official Records print one entry of six guns (Hunt, p. 234) and the roster has two units that the verified table credits six each, so the product draws twelve; G-08 and G-15 name batteries the product draws no guns for; G-14 prints a count for the whole Confederate line that the drawn guns do not reach; G-02, G-11, G-13 and G-18 print totals and do not name the members; G-17 prints nothing comparable.",
+  "desc": "kit/emplacement_guns.json (tools/bt/kit_emplacements.py) records what the plan prints for each emplacement (batteries, guns, types, dates) with every printed string checked against structures.json, and gate Q14.5 compares it with the layer. Open rows (G-01, G-02, G-04, G-08, G-11, G-13, G-14, G-15, G-16, G-17, G-18): G-01, G-04 and G-16 name batteries that the plan's own kit table lists and the roster lacks (2nd US A; Chesapeake, Alleghany, 1st Maryland; Hurt's guns); G-03 names Ricketts' F and G, one consolidated battery (Hunt, p. 234, prints one entry of six guns; the Pennsylvania volume says \"consolidated Battery F & G\"): the layer shares the entry's six between the two roster units, so the product draws six (register entry q14-consolidated-entry-split) and G-03 passes on the sum of the two units; G-08 and G-15 name batteries the product draws no guns for; G-14 prints a count for the whole Confederate line that the drawn guns do not reach; G-02, G-11, G-13 and G-18 print totals and do not name the members; G-17 prints nothing comparable.",
   "why": "The plan's own sources for these rows are weak (Stone Sentinels, forums) and the roster and counts of the missing batteries are record work that the Official Records and battery histories must settle; the plan does not name the members of the assembled lines.",
   "searched": "No source search has been made for this entry by the proposing tool: the dated search log of GATE-SPEC 1.4 (register/search_logs/<id>.json) is owed. The gate record states what the checker found in the repository, not what a source says.",
   "subst": "None: the rows stay FAIL or BLOCKED-INPUT; nothing is added to the roster and no membership is chosen.",
@@ -26690,5 +26690,28 @@
   "marking": "Items name the anchors; tier inferred.",
   "impact": "-",
   "owner_q": "None."
+ },
+ {
+  "id": "EG-0993",
+  "proposed_id": "q14-consolidated-entry-split",
+  "status": "open",
+  "proposed_file": "register/proposed/q14-triage/q14-consolidated-entry-split.md",
+  "title": "A consolidated battery is one printed entry but two roster units: the division of its guns and rounds between them is not in the record",
+  "rows": [],
+  "rids": [
+   "R13",
+   "R03"
+  ],
+  "cat": "evidence missing (division of one printed figure between the roster units of a consolidated battery)",
+  "desc": "Three batteries of the Artillery Reserve served as one consolidated battery each, and the order of battle and the reports print them as one entry: 1st Pennsylvania Batteries F and G (Capt. R. Bruce Ricketts; Hunt p. 234 \"Ricketts' (F and G, First Pennsylvania, six 3-inch)\", p. 238 \"Ricketts' (F, First Pennsylvania, six 3-inch)\"; Ricketts' own report, OR27-1-R328 p. 895: \"my battery\", \"I expended 1,200 rounds\"; the Pennsylvania volume: \"consolidated Battery F & G, 3 officers & 141 men\"), 3rd US Batteries F and K (Lieut. John G. Turnbull; Hunt p. 235 \"six 12-pounders\") and Pennsylvania Independent Batteries C and F (Capt. James Thompson; Hunt p. 235 \"six 3-inch\", p. 238 \"five 3-inch\"). The roster expands each printed token into one unit per battery (flag expanded_from_printed_token) and the kit evidence held every figure once per unit, so the verified table credited the one printed entry to both units and the product drew it twice (12 guns for Ricketts, 2,400 rounds). The figure is the entry's: kit/verified_batteries.json now carries it once with `shared_with` (and `shared_entries`), the layer shares it between the members (an even split, the remainder to the first member) and the expenditure file does the same for rounds. No source divides the guns or the rounds between the batteries (Ricketts names two lieutenants who \"fought their sections\"; no section is counted), so each member's share is a plausible-procedural split; the entry's own total stays documented. The same duplication exists in kit/verified_oob.json (not yet entry-aware, a Q01 follow-up): strength (consolidated Battery F and G, 144 officers and men; consolidated Batteries C and F, 105), casualties (Ricketts 23; the pair F and K 24 on the printed table) and horses are credited to each unit of a pair; the layer draws a procedural share of the corps figure for each unit and so does not copy them, but the Q01 comparison of those figures needs the same sum over the members.",
+  "why": "The record prints the consolidated battery's guns once and says nothing of how many belonged to each of the two batteries; the evidence does not exist to be searched for beyond what the Official Records and the Pennsylvania volume print.",
+  "searched": "2026-12-20: OR27-1 (Hunt's report R028 pp. 234, 235, 238; Ricketts' own report R328 p. 895; the organization table R009 pp. 167-168) and Pennsylvania at Gettysburg (PA2-S036 pp. 1048, 1155-1159), read in the local text of the sources; every quotation above is an accepted line of kit/evidence (us-art-reserve-horse:0069-0072, 0159-0162, 0147-0148, 0172-0175, 0200-0203, 0231-0232). No source gives a count of guns or rounds for either battery of a pair alone.",
+  "subst": "Even split of the entry's documented total between the roster units (3 and 3 of six; 3 and 2 of five), the remainder to the first member, marked plausible-procedural on the layer record (guns.shared_entry), in the verified table (shared_with) and in the expenditure file (shared_with, entry_rounds); the members' total always equals the entry's figure.",
+  "recon": "One consolidated battery with the entry's documented total, drawn as two sections of its two roster units.",
+  "tier": "plausible-procedural",
+  "competing": "- (the sources agree on the entry's total; no source gives a division, so none is in conflict with another)",
+  "marking": "The battery card of each member shows the entry's figure, its members and the tier of the split.",
+  "impact": "-",
+  "owner_q": "None needed to draw the entry once. Optional: carry each consolidated battery as a single roster unit."
  }
 ]

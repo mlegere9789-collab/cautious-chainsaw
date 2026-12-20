@@ -11,6 +11,7 @@ import collections, datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import kit_shared_entries as SH
 BT = os.path.normpath(os.path.join(HERE, '..', '..', 'docs', 'battle-theatre'))
 OUT = os.path.join(BT, 'app', 'data', 'ordnance-expenditure.json')
 
@@ -31,7 +32,7 @@ def build():
     import kit_evidence_check as C
     import kit_evidence_lib as K
     roster = {u['id'] for u in json.load(open(os.path.join(BT, 'history', 'units.json'), encoding='utf-8'))['units'] if u.get('arm') == 'artillery' and u.get('level') == 'battery'}
-    by, not_roster, files = collections.defaultdict(list), [], {}
+    by, not_roster, files, accepted = collections.defaultdict(list), [], {}, []
     for g in K.groups_doc()['groups']:
         p = os.path.join(K.EV, g['id'] + '.jsonl')
         if not os.path.exists(p):
@@ -40,6 +41,7 @@ def build():
         files[g['id']] = K.sha256_file(p)[:16]
         for lid in sorted(R.accepted):
             o = R.lines[lid]
+            accepted.append(o)
             v = o.get('value') or {}
             if o.get('field') != 'ammunition' or o.get('tier') != 'documented' or not isinstance(v.get('rounds_expended'), int) or isinstance(v.get('rounds_expended'), bool):
                 continue
@@ -50,18 +52,33 @@ def build():
                 by[o['unit_id']].append(line)
             else:
                 not_roster.append(dict(line, unit_id=o.get('unit_id')))
+    # a figure that a report prints once for a consolidated battery (Ricketts: "I expended 1,200 rounds" for Batteries F and G) is held once per roster unit by the evidence: it is the entry's, so each member takes
+    # its share of it (even, the remainder to the first member: plausible-procedural) and the members together never exceed what the report prints
+    shared = SH.shared_lines(accepted, 'ammunition')
+    for uid in by:
+        for ln in by[uid]:
+            if ln['evidence_id'] in shared:
+                mem = list(shared[ln['evidence_id']])
+                ln['shared_with'] = [m for m in mem if m != uid]
+                ln['share'] = SH.split(ln['rounds_expended'], len(mem), mem.index(uid))
     batteries = collections.OrderedDict()
     for uid in sorted(by):
         lines = sorted(by[uid], key=lambda x: x['evidence_id'])
         ds = [days(x.get('as_of')) for x in lines]
         overlap = any(d is None for d in ds) or any(ds[i] & ds[j] for i in range(len(ds)) for j in range(i + 1, len(ds)))
+        own = lambda x: x.get('share', x['rounds_expended'])          # the share of a line that belongs to a consolidated entry, else the figure
         if len(lines) == 1:
-            total, basis = lines[0]['rounds_expended'], 'one documented line'
+            total, basis = own(lines[0]), 'one documented line'
         elif overlap:
             total, basis = None, 'several lines whose dates overlap or are missing: no total (a round may be counted twice)'
         else:
-            total, basis = sum(x['rounds_expended'] for x in lines), 'the sum of lines on different days'
-        batteries[uid] = collections.OrderedDict([('rounds_expended', total), ('basis', basis), ('lines', lines)])
+            total, basis = sum(own(x) for x in lines), 'the sum of lines on different days'
+        extra = []
+        if total is not None and any('share' in x for x in lines):
+            sw = sorted({m for x in lines for m in x.get('shared_with', [])})
+            extra = [('shared_with', sw), ('entry_rounds', sum(x['rounds_expended'] for x in lines))]
+            basis += ('; the report prints it once for the consolidated battery (%s together): this unit takes its even share, plausible-procedural, the figure of the entry is documented' % ', '.join(sorted([uid] + sw)))
+        batteries[uid] = collections.OrderedDict([('rounds_expended', total), ('basis', basis)] + extra + [('lines', lines)])
     return collections.OrderedDict([
         ('schema', 'ordnance-expenditure-1'),
         ('_doc', 'Rounds documented as fired by a battery of the roster (Official Records and state volumes), from the accepted `ammunition` lines of the kit evidence; built by tools/bt/build_expenditure.py. '

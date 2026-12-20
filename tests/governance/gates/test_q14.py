@@ -951,8 +951,9 @@ class RealData(unittest.TestCase):
         self.assertEqual(by['G-14'], 'FAIL')                  # the Confederate side draws fewer guns than the lowest printed figure of the line
         self.assertEqual(by['G-17'], 'BLOCKED-INPUT')         # the row prints nothing comparable
         g3 = [i for i in gs if i['id'].endswith('/G-03/default')][0]
-        self.assertEqual(g3['result'], 'FAIL')                # Hunt prints ONE entry (six 3-inch) for Ricketts' F and G; the roster has two units and the product draws 12
-        self.assertIn('one printed entry', g3['reason'])
+        self.assertEqual(g3['result'], 'PASS')                # Hunt prints ONE entry (six 3-inch) for Ricketts' F and G: the layer shares it between the two roster units (3 + 3), it no longer draws 12
+        ok = [c['name'] for c in g3['evidence']['conditions'] if c['v'] == 'ok' and 'prints one entry' in c['name']]
+        self.assertTrue(ok and all('6 guns, and the product draws 6' in n for n in ok), ok)
         for k in ('G-05', 'G-06', 'G-07', 'G-09', 'G-10', 'G-12'):
             if by[k] == 'PASS':                                # a PASS names the anchors it used for each named battery, both of them for a row that prints a name and a commander
                 i = [x for x in gs if x['id'].endswith('/%s/default' % k)][0]

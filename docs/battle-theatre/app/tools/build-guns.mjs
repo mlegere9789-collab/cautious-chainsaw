@@ -63,12 +63,30 @@ export function alternativesOf(b) {
   return { default: null, selectable: true, alternatives: alts, common, firing_totals: totals, agree_on_count: firing.length > 0 && totals.length === 1 };
 }
 export { scheduleCountAt } from '../src/history/guns-schedule.mjs';
+// A printed entry that stands for ONE consolidated battery (Hunt: "Ricketts' (F and G, First Pennsylvania, six 3-inch)"; the roster has a unit for F and one for G) is held by the verified table once per member, every line and
+// range bucket carrying `shared_with` (tools/bt/kit_verified.py, kit_shared_entries.py). The figure is the ENTRY's: the members together draw it once. The sources give no division between the members (Ricketts' report
+// says only that Lieutenant Brockway of F and Lieutenant Fence of G "fought their sections"): the share of a member is the even split, the remainder to the first member (the rule the structure plan already uses for a
+// combined kit entry), plausible-procedural and marked as such on the record; the entry's own figure stays documented.
+// the record of one member of a shared entry: its share of the count, of the range and of every step of the schedule; the entry's figure, members and tiers are named on the record
+function shareRecord(rec, members, id, hi, lo) {
+  const k = members.length, at = members.indexOf(id), sh = n => entryShare(n, k, at), schedule = rec.schedule ? { ...rec.schedule, steps: rec.schedule.steps.map(st => ({ ...st, count: sh(st.count), entry_count: st.count })),
+    transitions: rec.schedule.transitions.map(t => ({ ...t, entry_guns: t.guns, shared_with: members.filter(m => m !== id) })), peak: sh(rec.schedule.peak), least: sh(rec.schedule.least), entry_peak: rec.schedule.peak, entry_least: rec.schedule.least } : null;
+  const one = rec.guns.length === 1 ? [{ ...rec.guns[0], count: sh(rec.guns[0].count) }] : [];                 // a single named type keeps its type at the member's count; several types cannot be divided without a choice: the type stays open
+  const what = `${rec.guns_printed} (${hi === lo ? hi : `${lo} to ${hi}`} for the entry)`;
+  return { ...rec, total: sh(hi), range: [sh(lo), sh(hi)], guns: one, type_open: !one.length, tier: 'plausible-procedural', ...(schedule ? { schedule } : {}),
+    shared_entry: { members, entry_total: hi, entry_range: [lo, hi], entry_tier: 'documented', share: sh(hi), split: 'even, the remainder to the first member (order of the unit ids)', split_tier: 'plausible-procedural',
+      basis: `the report prints ${what} ONCE for the consolidated battery of ${members.join(' and ')} (the evidence holds the line once for each); the members together draw the entry's figure, never a copy each. How the guns divide between the members is not stated in the record: this member's share of it is a plausible-procedural split, marked as such` },
+    basis: `${rec.basis}. One figure for ${members.length} roster units (${members.join(', ')}): ${sh(hi)} of the entry's ${hi} are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)` };
+}
+export const entryShare = (total, k, at) => Math.floor(total / k) + (at < total % k ? 1 : 0);
+const sharedMembers = (b, id) => [...new Set([id, ...(b.guns || []).flatMap(g => g.shared_with || [])])].sort();
 export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = null) {
-  const kitBy = new Map(kitMatched.map(m => [m.history, m])), rows = (gbd && gbd.batteries) || {};
+  const kitBy = new Map(kitMatched.map(m => [m.history, m])), rows = (gbd && gbd.batteries) || {}, ids = new Set(hist.map(u => u.id));
   const out = [], rep = report || { scheduled: [], alternatives: [], unscheduled: [] }, skip = (id, reason) => { if (rows[id]) rep.unscheduled.push({ id, reason }); };
   for (const u of hist) {
     const b = (vb.batteries || {})[u.id] || (u.level === 'artillery_battalion' ? (vb.formations || {})[u.id] : null);       // a battalion of the roster that has no batteries of its own is a leaf: its row is in the table's `formations` block
     const alt = b && b.status === 'conflict' && rows[u.id] ? alternativesOf(b) : null;
+    const isShared = !!b && (b.guns || []).some(g => g.shared_with && g.shared_with.length), members = isShared ? sharedMembers(b, u.id).filter(m => ids.has(m)) : [u.id];
     if (!b || (b.status !== 'verified' && !alt) || b.unverified || !Object.keys(b.range_by_date || {}).length) { if (b && rows[u.id]) skip(u.id, `the verified table gives status ${b.status}${b.unverified ? ' (unverified)' : ''} with no verified count`); continue; }
     let lo = -Infinity, hi = Infinity, used = 0; const dates = {};
     for (const [d, st] of Object.entries(b.range_by_date)) {
@@ -101,12 +119,13 @@ export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = nul
     const pieces = last.pieces, schedule = sched && !sched.gap && sched.steps.length ? { steps: sched.steps, transitions: sched.transitions, peak: sched.peak, least: sched.least, documented_days: sched.documented_days, tier: sched.tier,
       held_basis: 'between two documented days the count is held unchanged (inferred); before the first documented day the first count holds' } : null;
     if (sched && !sched.gap) rep.scheduled.push({ id: u.id, name: u.name, steps: sched.steps.map(s => [s.from_day, s.count]), transitions: sched.transitions.length, per_date: scheduled });
-    out.push({ history: u.id, history_name: u.name, total: hi, range: [lo, hi], guns, type_open: !guns.length, type_candidates: cand,
+    const rec = { history: u.id, history_name: u.name, total: hi, range: [lo, hi], guns, type_open: !guns.length, type_candidates: cand,
       guns_printed: pieces.map(p => p.printed).join(' + '), tier: 'documented', weak_source: false, dates,
       source_keys: [...new Set(lines.map(f => (f.cite || {}).source_id).filter(Boolean))].sort(), evidence_ids: lines.map(f => f.evidence_ids[0]).filter(Boolean),
       ...(schedule ? { schedule } : {}), ...(alt ? { conflict_alternatives: { default: null, selectable: true, agree_on_count: true, alternatives: alt.alternatives } } : {}),
       basis: scheduled ? `documented in the verified battery table by date: the count changes on documented dates (${sched.steps.map(s => `${s.count} from day ${s.from_day}`).join(', ')}; days since 1863-06-01); the most drawn at once is ${hi}`
-        : `documented in the verified battery table: one count (${lo === hi ? hi : `${lo} to ${hi}, the top is drawn`}) lies inside the documented figures of all ${used} date(s) in the states present or engaged${alt ? '; the sources conflict on the wording of the figure (' + alt.alternatives.map(a => a.id).join(', ') + ') but every alternative states this count' : ''}` });
+        : `documented in the verified battery table: one count (${lo === hi ? hi : `${lo} to ${hi}, the top is drawn`}) lies inside the documented figures of all ${used} date(s) in the states present or engaged${alt ? '; the sources conflict on the wording of the figure (' + alt.alternatives.map(a => a.id).join(', ') + ') but every alternative states this count' : ''}` };
+    out.push(members.length > 1 ? shareRecord(rec, members, u.id, hi, lo) : rec);
   }
   return out;
 }

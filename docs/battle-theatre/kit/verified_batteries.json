@@ -3,48 +3,202 @@
  "_doc": "Verified batteries: guns by date and state as the record states them, with tier and citation ids. A battery without a non-lead source is unverified. kit_card shows what the kit tables hold now, for comparison only.",
  "rules": {
   "comparison": "proposed for gate Q14: a drawn battery passes when its gun count equals a total of its figures for the date asked (state present or engaged), or the battery is unverified",
-  "status": "verified, inferred, conflict, gap or unverified (as for the order of battle)"
+  "status": "verified, inferred, conflict, gap or unverified (as for the order of battle)",
+  "shared_entries": "a figure that a report prints ONCE for a consolidated battery (Ricketts' Batteries F and G: \"six 3-inch\") is held once per roster unit by the evidence; here it is the ENTRY's: every line and every range_by_date bucket of it carries shared_with (the other units of the entry), and `shared_entries` lists each such entry once. A comparison sums the figure over the members: it is never the count of each (tools/bt/kit_shared_entries.py)"
  },
  "inputs": {
   "groups_json_sha256_16": "0f8769adf9294086",
   "evidence_files": {
-   "us-1c": "bbb25e3011c9972a",
-   "us-2c-1d": "082e4149f376b2da",
-   "us-2c-2d3d": "65765bdbd4c2ab71",
-   "us-3c-1d": "507b5a2700dab5f1",
-   "us-3c-2d": "909859351b3c20d4",
-   "us-5c": "0958cba9b58bd116",
+   "us-1c": "6e7d65ab63936cc9",
+   "us-2c-1d": "a9c2564e49587829",
+   "us-2c-2d3d": "5dc294e9a4867b01",
+   "us-3c-1d": "17e4705949a59efe",
+   "us-3c-2d": "7bc853f3554dbd2b",
+   "us-5c": "7b5bd111ba51c869",
    "us-6c": "b2264aa13939724d",
-   "us-11c": "e736c3dcc68582a6",
-   "us-12c": "b125543b90c1374a",
-   "us-art-corps": "fdabfe56784ef790",
-   "us-art-reserve-horse": "ae7edad980b95fb9",
+   "us-11c": "c3387fc552f17ada",
+   "us-12c": "01fcc00e4f3143c2",
+   "us-art-corps": "f6b74de6cdaadd34",
+   "us-art-reserve-horse": "5dd41b3003330ede",
    "us-cav": "1760f1fc7cf2d85e",
    "army-hq": "863f235fd0bd6bbf",
    "cs-mclaws": "ccdd45e41d72a1a1",
-   "cs-pickett": "e4409b04c90df30f",
+   "cs-pickett": "36df1ff3c3fb681e",
    "cs-hood": "ec1b74142c331b46",
    "cs-early": "e27dbe1e11ceb150",
-   "cs-johnson": "0b64ee4ba81f4121",
-   "cs-rodes": "d147d13107d1dc63",
+   "cs-johnson": "8b31a67117b1d138",
+   "cs-rodes": "e77082f970b65a0d",
    "cs-anderson": "b6821e7566340f90",
-   "cs-heth": "61a90ba83828b5c6",
-   "cs-pender": "4a0125f3c4785898",
+   "cs-heth": "309e321b9ba09e48",
+   "cs-pender": "5f4e11d61385c444",
    "cs-art-1c": "4371a412d5eab90a",
-   "cs-art-2c": "4647d135630edd0a",
-   "cs-art-3c": "d6c605dfa09025e8",
-   "cs-cav": "9a7646e4c5b758f2"
+   "cs-art-2c": "663c54d9a5ec6bdb",
+   "cs-art-3c": "f706b1d76dc3dc20",
+   "cs-cav": "5363124c4baa996f"
   }
  },
  "totals": {
   "batteries": 131,
   "formations": 33,
+  "shared_entries": 6,
   "verified": 67,
   "inferred": 23,
   "conflict": 7,
   "gap": 32,
   "unverified": 2
  },
+ "shared_entries": [
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "guns",
+   "as_of": "1863-07-02",
+   "state": "present",
+   "scope": "battery",
+   "total": 6,
+   "printed": "six 3-inch",
+   "quote": "Ricketts' (F and G, First Pennsylvania, six 3-inch)",
+   "cite": {
+    "id": "us-art-reserve-horse:0172",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R028",
+    "printed_page": 234,
+    "offset": 772359
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0172",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0173"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "guns",
+   "as_of": "1863-07-03",
+   "state": "present",
+   "scope": "battery",
+   "total": 6,
+   "printed": "six 3-inch",
+   "quote": "Ricketts' (F, First Pennsylvania, six 3-inch)",
+   "cite": {
+    "id": "us-art-reserve-horse:0174",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R028",
+    "printed_page": 238,
+    "offset": 788134
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0174",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0175"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "field": "guns",
+   "as_of": "1863-07-02",
+   "state": "present",
+   "scope": "battery",
+   "total": 6,
+   "printed": "six 3-inch",
+   "quote": "Thompson's (C and F, Pennsylvania, six 3-inch)",
+   "cite": {
+    "id": "us-art-reserve-horse:0159",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R028",
+    "printed_page": 235,
+    "offset": 777053
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0159",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0160"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "field": "guns",
+   "as_of": "1863-07-03",
+   "state": "present",
+   "scope": "battery",
+   "total": 5,
+   "printed": "five 3-inch",
+   "quote": "Thompson's (C and F, Pennsylvania, five 3-inch)",
+   "cite": {
+    "id": "us-art-reserve-horse:0161",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R028",
+    "printed_page": 238,
+    "offset": 789618
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0161",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0162"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-ransom-3usf",
+    "us-art-reserve-ransom-3usk"
+   ],
+   "field": "guns",
+   "as_of": "1863-07-02",
+   "state": "present",
+   "scope": "battery",
+   "total": 6,
+   "printed": "six 12-pounders",
+   "quote": "(F and K, Third United States, six 12-pounders)",
+   "cite": {
+    "id": "us-art-reserve-horse:0147",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R028",
+    "printed_page": 235,
+    "offset": 777361
+   },
+   "evidence_ids": {
+    "us-art-reserve-ransom-3usf": "us-art-reserve-horse:0147",
+    "us-art-reserve-ransom-3usk": "us-art-reserve-horse:0148"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-ransom-3usf",
+    "us-art-reserve-ransom-3usk"
+   ],
+   "field": "guns",
+   "as_of": "1863-07-02",
+   "state": "recovered",
+   "scope": "battery",
+   "total": 4,
+   "printed": "four guns left on the field and afterward brought off by infantry",
+   "quote": "Four guns were left on the field, but were afterward brought off by infantry.",
+   "cite": {
+    "id": "us-art-reserve-horse:0149",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R315",
+    "printed_page": 873,
+    "offset": 3077453
+   },
+   "evidence_ids": {
+    "us-art-reserve-ransom-3usf": "us-art-reserve-horse:0149",
+    "us-art-reserve-ransom-3usk": "us-art-reserve-horse:0150"
+   }
+  }
+ ],
  "batteries": {
   "us-1c-art-2me": {
    "name": "2nd ME",
@@ -3324,7 +3478,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 235,
       "offset": 777361
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-ransom-3usk"
+     ]
     },
     {
      "as_of": "1863-07-02",
@@ -3353,7 +3510,10 @@
       "report_id": "OR27-1-R315",
       "printed_page": 873,
       "offset": 3077453
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-ransom-3usk"
+     ]
     }
    ],
    "range_by_date": {
@@ -3361,12 +3521,18 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-ransom-3usk"
+      ]
      },
      "recovered": {
       "low": 4,
       "high": 4,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-ransom-3usk"
+      ]
      }
     }
    },
@@ -3422,7 +3588,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 235,
       "offset": 777361
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-ransom-3usf"
+     ]
     },
     {
      "as_of": "1863-07-02",
@@ -3451,7 +3620,10 @@
       "report_id": "OR27-1-R315",
       "printed_page": 873,
       "offset": 3077453
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-ransom-3usf"
+     ]
     }
    ],
    "range_by_date": {
@@ -3459,12 +3631,18 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-ransom-3usf"
+      ]
      },
      "recovered": {
       "low": 4,
       "high": 4,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-ransom-3usf"
+      ]
      }
     }
    },
@@ -4046,7 +4224,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 235,
       "offset": 777053
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-mcgilvery-paf"
+     ]
     },
     {
      "as_of": "1863-07-03",
@@ -4075,7 +4256,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 238,
       "offset": 789618
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-mcgilvery-paf"
+     ]
     }
    ],
    "range_by_date": {
@@ -4083,14 +4267,20 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      }
     },
     "1863-07-03": {
      "present": {
       "low": 5,
       "high": 5,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      }
     }
    },
@@ -4146,7 +4336,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 235,
       "offset": 777053
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-mcgilvery-pac"
+     ]
     },
     {
      "as_of": "1863-07-03",
@@ -4175,7 +4368,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 238,
       "offset": 789618
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-mcgilvery-pac"
+     ]
     }
    ],
    "range_by_date": {
@@ -4183,14 +4379,20 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      }
     },
     "1863-07-03": {
      "present": {
       "low": 5,
       "high": 5,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      }
     }
    },
@@ -4665,7 +4867,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 234,
       "offset": 772359
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1pag"
+     ]
     },
     {
      "as_of": "1863-07-03",
@@ -4694,7 +4899,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 238,
       "offset": 788134
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1pag"
+     ]
     }
    ],
    "range_by_date": {
@@ -4702,14 +4910,20 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      }
     },
     "1863-07-03": {
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      }
     }
    },
@@ -4765,7 +4979,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 234,
       "offset": 772359
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1paf"
+     ]
     },
     {
      "as_of": "1863-07-03",
@@ -4794,7 +5011,10 @@
       "report_id": "OR27-1-R028",
       "printed_page": 238,
       "offset": 788134
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1paf"
+     ]
     }
    ],
    "range_by_date": {
@@ -4802,14 +5022,20 @@
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      }
     },
     "1863-07-03": {
      "present": {
       "low": 6,
       "high": 6,
-      "lines": 1
+      "lines": 1,
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      }
     }
    },
@@ -7852,7 +8078,7 @@
      }
     },
     {
-     "as_of": "1863-07-02",
+     "as_of": "1863-07-03",
      "state": "engaged",
      "scope": "section",
      "pieces": [
@@ -7910,7 +8136,7 @@
       "lines": 1
      }
     },
-    "1863-07-02": {
+    "1863-07-03": {
      "engaged": {
       "low": 2,
       "high": 2,

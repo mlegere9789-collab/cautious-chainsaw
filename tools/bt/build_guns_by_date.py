@@ -21,8 +21,9 @@ FIRING = ('present', 'engaged')
 
 
 def entry(g):
-    return {'as_of': g.get('as_of'), 'state': g.get('state'), 'scope': g.get('scope'), 'total': g.get('total'), 'tier': g.get('tier'),
-            'evidence_ids': list(g.get('evidence_ids') or []), 'cite': g.get('cite')}
+    return dict({'as_of': g.get('as_of'), 'state': g.get('state'), 'scope': g.get('scope'), 'total': g.get('total'), 'tier': g.get('tier'),
+                 'evidence_ids': list(g.get('evidence_ids') or []), 'cite': g.get('cite')},
+                **({'shared_with': list(g['shared_with'])} if g.get('shared_with') else {}))        # a line of a consolidated entry (Ricketts' F and G) is the entry's figure, not the unit's own
 
 
 def varies(row):

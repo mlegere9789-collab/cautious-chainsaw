@@ -97,9 +97,10 @@ def shared_entries(units, vb):
     for u in units:
         for e in (vb.get(u) or {}).get('guns') or []:
             c = e.get('cite') or {}
-            if e.get('state') != 'present' or e.get('scope', 'battery') != 'battery' or c.get('offset') is None or e.get('total') is None:
+            if e.get('state') != 'present' or e.get('scope', 'battery') != 'battery' or e.get('total') is None or (c.get('offset') is None and not e.get('shared_with')):
                 continue
-            k = (c.get('source_id'), c.get('report_id'), c.get('printed_page'), c.get('offset'), e.get('as_of'), e.get('total'))
+            # the table's own marker (`shared_with`, kit_verified.py: the units of one consolidated entry) groups the members whatever their cites; without it the same cite, date and figure does
+            k = ('entry', tuple(sorted([u] + list(e.get('shared_with') or []))), e.get('as_of'), e.get('total')) if e.get('shared_with') else (c.get('source_id'), c.get('report_id'), c.get('printed_page'), c.get('offset'), e.get('as_of'), e.get('total'))
             seen.setdefault(k, {'units': [], 'as_of': e.get('as_of'), 'total': e['total'], 'report': c.get('report_id'), 'page': c.get('printed_page'), 'printed': ' + '.join(str(p.get('printed')) for p in e.get('pieces') or [])})
             if u not in seen[k]['units']:
                 seen[k]['units'].append(u)

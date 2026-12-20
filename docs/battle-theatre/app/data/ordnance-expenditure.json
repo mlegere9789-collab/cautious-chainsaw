@@ -9,32 +9,32 @@
  },
  "inputs": {
   "evidence_files": {
-   "us-1c": "bbb25e3011c9972a",
-   "us-2c-1d": "082e4149f376b2da",
-   "us-2c-2d3d": "65765bdbd4c2ab71",
-   "us-3c-1d": "507b5a2700dab5f1",
-   "us-3c-2d": "909859351b3c20d4",
-   "us-5c": "0958cba9b58bd116",
+   "us-1c": "6e7d65ab63936cc9",
+   "us-2c-1d": "a9c2564e49587829",
+   "us-2c-2d3d": "5dc294e9a4867b01",
+   "us-3c-1d": "17e4705949a59efe",
+   "us-3c-2d": "7bc853f3554dbd2b",
+   "us-5c": "7b5bd111ba51c869",
    "us-6c": "b2264aa13939724d",
-   "us-11c": "e736c3dcc68582a6",
-   "us-12c": "b125543b90c1374a",
-   "us-art-corps": "fdabfe56784ef790",
-   "us-art-reserve-horse": "ae7edad980b95fb9",
+   "us-11c": "c3387fc552f17ada",
+   "us-12c": "01fcc00e4f3143c2",
+   "us-art-corps": "f6b74de6cdaadd34",
+   "us-art-reserve-horse": "5dd41b3003330ede",
    "us-cav": "1760f1fc7cf2d85e",
    "army-hq": "863f235fd0bd6bbf",
    "cs-mclaws": "ccdd45e41d72a1a1",
-   "cs-pickett": "e4409b04c90df30f",
+   "cs-pickett": "36df1ff3c3fb681e",
    "cs-hood": "ec1b74142c331b46",
    "cs-early": "e27dbe1e11ceb150",
-   "cs-johnson": "0b64ee4ba81f4121",
-   "cs-rodes": "d147d13107d1dc63",
+   "cs-johnson": "8b31a67117b1d138",
+   "cs-rodes": "e77082f970b65a0d",
    "cs-anderson": "b6821e7566340f90",
-   "cs-heth": "61a90ba83828b5c6",
-   "cs-pender": "4a0125f3c4785898",
+   "cs-heth": "309e321b9ba09e48",
+   "cs-pender": "5f4e11d61385c444",
    "cs-art-1c": "4371a412d5eab90a",
-   "cs-art-2c": "4647d135630edd0a",
-   "cs-art-3c": "d6c605dfa09025e8",
-   "cs-cav": "9a7646e4c5b758f2"
+   "cs-art-2c": "663c54d9a5ec6bdb",
+   "cs-art-3c": "f706b1d76dc3dc20",
+   "cs-cav": "5363124c4baa996f"
   }
  },
  "batteries": {
@@ -300,8 +300,12 @@
    ]
   },
   "us-art-reserve-huntington-1paf": {
-   "rounds_expended": 1200,
-   "basis": "one documented line",
+   "rounds_expended": 600,
+   "basis": "one documented line; the report prints it once for the consolidated battery (us-art-reserve-huntington-1paf, us-art-reserve-huntington-1pag together): this unit takes its even share, plausible-procedural, the figure of the entry is documented",
+   "shared_with": [
+    "us-art-reserve-huntington-1pag"
+   ],
+   "entry_rounds": 1200,
    "lines": [
     {
      "evidence_id": "us-art-reserve-horse:0231",
@@ -311,13 +315,21 @@
      "part": 1,
      "report_id": "OR27-1-R328",
      "printed_page": 895,
-     "offset": 3157347
+     "offset": 3157347,
+     "shared_with": [
+      "us-art-reserve-huntington-1pag"
+     ],
+     "share": 600
     }
    ]
   },
   "us-art-reserve-huntington-1pag": {
-   "rounds_expended": 1200,
-   "basis": "one documented line",
+   "rounds_expended": 600,
+   "basis": "one documented line; the report prints it once for the consolidated battery (us-art-reserve-huntington-1paf, us-art-reserve-huntington-1pag together): this unit takes its even share, plausible-procedural, the figure of the entry is documented",
+   "shared_with": [
+    "us-art-reserve-huntington-1paf"
+   ],
+   "entry_rounds": 1200,
    "lines": [
     {
      "evidence_id": "us-art-reserve-horse:0232",
@@ -327,18 +339,22 @@
      "part": 1,
      "report_id": "OR27-1-R328",
      "printed_page": 895,
-     "offset": 3157347
+     "offset": 3157347,
+     "shared_with": [
+      "us-art-reserve-huntington-1paf"
+     ],
+     "share": 600
     }
    ]
   },
   "us-art-reserve-huntington-wvc": {
-   "rounds_expended": 1200,
+   "rounds_expended": 1120,
    "basis": "one documented line",
    "lines": [
     {
      "evidence_id": "us-art-reserve-horse:0233",
      "as_of": "1863-07-02/1863-07-03",
-     "rounds_expended": 1200,
+     "rounds_expended": 1120,
      "source_id": "OR27-1",
      "part": 1,
      "report_id": "OR27-1-R329",
