@@ -14,6 +14,7 @@ import { mountLayersBlock, mountStructScenarios } from './structures-ui.mjs';
 import { soundPanel, mountSoundBlock } from './sound-panel.mjs';
 import { mountExtToggles } from './ext-panel.mjs';
 import { epilogueCard, epilogueGapsBlock } from './epilogue-ui.mjs';
+import { elementsPill, elementsBlock } from './tl-elements.mjs';
 import { sceneMarks, sceneMarksHtml, loadSceneMarkData } from './scene-marks.mjs';
 
 export const PANELS = Object.create(null);      // no inherited names: an added panel called "constructor" or "valueOf" is only a name (ui/ext-panel.mjs, chrome.mjs look panels up by name)
@@ -49,11 +50,11 @@ function eventDetail(e, th) {
   const mk = eventMarks(e, th);
   const alt = e.alternatives.length ? `<tr><th>Other times given</th><td>${e.alternatives.map(a => esc(a.text)).join('; ')}</td></tr>` : '';
   const win = e.earliest != null && e.latest != null && e.latest !== e.earliest ? `<tr><th>Window</th><td>${fmtShort(e.earliest)} to ${fmtShort(e.latest)} · default ${e.t != null ? fmtShort(e.t) : '—'}</td></tr>` : '';
-  return `<div class="card-body" style="padding:0;margin-bottom:6px"><h3 style="margin-top:4px">Selected event</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${pill(e.tier)}<span class="pill">${esc(e.id)}</span>${mk.pills}${isUnverified(e) ? '<span class="pill" data-status="seeded_unverified" title="Timeline rows stay unverified until checked against a primary source">Seeded, unverified</span>' : '<span class="pill" data-status="verified" title="Supported by a non-lead source; see the register entry">Source-checked</span>'}</div>
+  return `<div class="card-body" style="padding:0;margin-bottom:6px"><h3 style="margin-top:4px">Selected event</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${pill(e.tier)}<span class="pill">${esc(e.id)}</span>${mk.pills}${isUnverified(e) ? '<span class="pill" data-status="seeded_unverified" title="Timeline rows stay unverified until checked against a primary source">Seeded, unverified</span>' : '<span class="pill" data-status="verified" title="Supported by a non-lead source; see the register entry">Source-checked</span>'}${elementsPill(e)}</div>
     <p style="font-size:13.5px;line-height:1.5;color:var(--text)">${esc(e.text)}</p>${e.notes ? `<p class="mini" style="margin-top:6px">${esc(e.notes)}</p>` : ''}
     <table class="table" style="margin-top:8px"><tr><th>Time as printed</th><td>${esc(e.raw)}${e.parse === 'phrase_only' ? ' · no clock time, so it is not placed on the minute scale' : ''}</td></tr>${win}${alt}
     <tr><th>Source row</th><td>Plan page ${e.page ?? '—'}${e.weak ? ' · weak-source flag' : ''}</td></tr></table>
-    <div class="actions" style="margin-top:10px">${e.register ? regLink(e.register, 'Open the evidence-gap entry') : ''}</div>${mk.block}</div>`;
+    <div class="actions" style="margin-top:10px">${e.register ? regLink(e.register, 'Open the evidence-gap entry') : ''}</div>${mk.block}${elementsBlock(e, { glyph: glyphSVG, regLink })}</div>`;
 }
 PANELS.events = {
   title: 'Timeline events',
