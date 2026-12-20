@@ -3508,3 +3508,77 @@ Source: `horde/ws-kit/qc12/strata-verdicts.jsonl` (21 defect rows of 337) and `q
 - `us-cav:0230` [sibling or sweep]
   - tier: documented → inferred
   - note: Kilpatrick's report of 10 June on the part taken by his brigade in the cavalry action 'of yesterday' (Brandy Station, 9 … → Kilpatrick's report of 10 June on the part taken by his brigade in the cavalry action 'of yesterday' (Brandy Station, 9 …
+
+## QC-13 fixes
+Source: `horde/ws-kit/qc13/main-verdicts.jsonl` (26 defect rows of 300, commit acafeeda) and `qc13/strata-verdicts.jsonl` (29 defect rows of 340, commit 9f9f22f7), the QC-12 method (`## QC-12 fixes`), under DEC-DELEG-K. Policy applied (already decided): a table row keeps its printed period; a day only from the unit's own report; an undated statement stays a range or carries no date, with an honest basis; a computed bound is tier inferred; a qualified figure is a one-sided bound or an approximation; a detail, role, name or company must be in the quote or in an anchored passage of the same report (an anchor with the exact quote is added, or the claim is removed); notes say what the source says and not how a line was made; conflicts stay selectable, no default picked. Every one of the 55 rows was checked by me against the source (the OR27 text layer and the scanned page for p. 283, the state volumes, Clark, Battles and Leaders, the Confederate Military History) before a line was changed. **All 55 rows were true**; two were true in part (marked). Each group was changed in a scratch copy, the plain and `--strict` checkers (`--coverage --require-complete`, the rules committed at HEAD) exited 0 on the copy, and the file was replaced in one step after re-reading its hash (`os.replace` of a temp file in the same folder; none of the evidence files was changed by another lane meanwhile, and the diff against HEAD holds only the ids listed in `qc13/fix-detail.json`). Line ids and order are unchanged; 83 lines are appended. `tools/bt/kit_evidence_rules.py` and the other checker files were not touched (another lane owns them: their uncommitted rule file `kit_evidence_qc13.py` and the edits of the checker are in the working tree; the checks above and the counts below run the checker as committed at HEAD, in `tmp/qc13fix/head_root`). Machine-readable before/after of every changed or new line: `horde/ws-kit/qc13/fix-detail.json` (209 changed, 83 new: 34 evidence lines and 49 gap lines, in 24 groups). Notes and scripts: `tmp/qc13fix/`.
+
+### Rows judged
+| row | verified | fix |
+|---|---|---|
+| main cs-art-2c:0093 | true: Alexander's 'three batteries carrying 13 guns' stands in his account of 3 July but dates nothing | as_of 1 to 3 July (as the undated Pendleton line 0089), note says the statement is undated |
+| main cs-art-3c:0025 | true: 'Brunson commanded ... until Pegram joined' is Walker's report (line 0107 quotes it) | sentence dropped from the roster detail |
+| main cs-art-3c:0071, strata cs-art-3c:0071 | true: the day is Walker's, not Garnett's | tier inferred, as_of 13 to 14 July (the night), basis in the note |
+| main cs-cav:0261 | true: no battery or battalion named in Stuart's sentence | tier inferred, reasoning in the note |
+| main cs-cav:0268 | true: the Jenkins clause is on another page (offset 701238) | anchor with the exact sentence added; 'in June 1863' and 'battalion' removed (neither is in the quote or the anchor) |
+| main cs-heth:0039 | true: the row prints '7th Tennessee, Lieut. Col. S. G. Shep- ard.' in readable text | quote extended to the row (as line 0038), tier documented, false sentence removed |
+| main cs-heth:0127 | true, and the detail also carried Jones' own report (not on the line) | change.date null, role and the R550 clauses out of the value, the index entry of No. 550 named in the note |
+| main cs-hood:0161 | true; the shoes remark (R465) is Taylor's battery, not a listed unit, the reader was right on R462 and the regex missed two more | three new flag lines (20th Georgia R462, 1st Texas R454, 5th Texas R457), gap narrowed to 15 units and re-searched with the field's words, a gap for the other dress fields of the three, split by kit field |
+| main cs-mclaws:0029 | true: initials and rank are in the table row, not in the footnote | quote is the row's name and rank (ocr_corrected from the scan, p. 283, read by me), the footnote is the anchor |
+| main cs-pender:0137 | true | as_of 1 to 3 July |
+| main cs-pickett:0121 | true | 15 inferred division-level lines (BL-3, Alexander, 3 July), gap kept for regiment-level statements with the bayonet search stated |
+| main cs-rodes:0182 | true | as_of 27 to 30 June, tier inferred, basis in the note |
+| main us-11c:0221, 0223 (+0219, 0225; strata us-11c:0219) | true: the sentence speaks of the whole march | as_of 12 June to 1 July as the sibling 0218 reads the next sentence, anchor of the report heading added |
+| main us-12c:0227 (+22 lines of the First and Second Division badge) | true: 'five-pointed' is not in the quote | printed words follow the quote (23 lines) |
+| main us-1c:0083 | true | anchor with Wheelock's own sentence; Baxter's 'escaped and rejoined' on a new officer line quoting R052 |
+| main us-1c:0574 (+0570 to 0573) | true: Morrow's report is of 1 July | as_of 1 July for the five commendation lines of that passage, report heading anchored |
+| main us-2c-1d:0022 (+14 lines of the table) | true | 'signs the report' roles of 15 table lines and the event roles ('after X fell', 'also commanded') of 8 more reworded to what the table prints (order of succession) |
+| main us-2c-1d:0455 | true (the gap listed all 18 units for every dress field) | split by kit field, each gap lists the units that lack a line of that field; the same for 0260 and seven more gaps (see sweeps) |
+| main us-2c-2d3d:0027 | true | anchor on the table footnote (OCR '3d Company', the scan reads '2d'; the detail says 'a company') |
+| main us-2c-2d3d:0252 | true | company removed from the officer line; Seeley's sentence on a new line with the report heading anchored |
+| main us-2c-2d3d:0377 (+0375, 0376) | true | tier inferred, note says the issue is undated and that the page prints the departure of 28 May |
+| main us-3c-1d:0047, us-6c:0093 | true | role says 'listed first under the regiment' |
+| main us-3c-1d:0076 | true: role and Bowen's clause are on line 0077 | role removed, change.detail limited to Birney's sentence |
+| main us-3c-1d:0233 | true | name Nelson, rank Acting Adjutant as printed |
+| strata cs-art-3c:0015 | true | role without 'indisposition', as_of the report period 15 June to 27 July (both printed), tier documented |
+| strata cs-rodes:0268, 0269 | true | 0268 carries no date (after the first issue of July 1861, 'a little later'); 0269 as_of 1 January to 12 December 1861 (the year and the printed 12 December) |
+| strata us-12c:0246 | true | two items as line 0245 |
+| strata us-1c:0250, 0251 (+0249) | true | no date, basis in the note |
+| strata us-2c-2d3d:0435 | true | as_of 4 to 11 December 1862 ('the next day' after 'December 3d'), tier inferred |
+| strata us-2c-2d3d:0184 | true | note says 2 July is Hays's day for the move to Gettysburg |
+| strata us-2c-2d3d:0176 | true | no date |
+| strata us-2c-2d3d:0179 | true in part: 'a fraction of over 300 men' gives no number of the four companies | the over-300 is read as the regiment's, scope and basis changed, tier inferred |
+| strata us-3c-1d:0127, 0407, 0386 | true | stale history sentences removed (also 0128, 0290, 0296, 0404) |
+| strata us-5c:0231 | true | split: Harper's Ferry muskets 20 to 27 September 1861, new line for the Springfield muskets without a date; waiver reason corrected |
+| strata us-5c:0223 | true | note: one clean sentence |
+| strata us-art-reserve-horse:0271 | true | as_of 29 June to 23 August (the report's own date), also 0272 |
+| strata cs-art-2c:0123 | true | rank_printed 'Captain' (and 43 siblings) |
+| strata us-1c:0106 | true | note says the heading anchor names the man and the regiment; tier documented stays |
+| strata us-1c:0156 | true: 'nine companies' is not in R037 | scope without it |
+| strata us-1c:0282 | true | combined figure (killed and wounded 440), missing 457 |
+| strata us-1c:0529 | true | role staff (and the 'aide' of 0215, 0217, 0218) |
+| strata us-1c:0502 | read, no defect (upper bound 0 to 100) | unchanged |
+| strata us-11c:0165 | true | low = high = 6000; the hedge words of the rule have no word for 'hardly over' (the lower-bound word 'over' would misread it), so the HEDGE rule is waived with that reason |
+| strata us-3c-1d:0292 | true | tier inferred, carry-forward basis stated |
+| strata us-3c-2d:0207, 0209 (+0206, 0208, 0210) | true: the quote names the regiments | the false sentence removed, all five tier inferred (the days are carried from the arrival reports) |
+| strata cs-heth:0171 | true | see 'Gaps' |
+| strata us-11c:0268 | true | see 'Gaps' |
+
+### Gaps (cs-heth:0171, us-11c:0268 and the gaps of the same class)
+- **cs-heth:0171** (bayonet, 17 units): Jones's report of Pettigrew's brigade (R550, offset 2391305) says 'driving the enemy at the point of the bayonet' (the QC-12 search left R550 out of its list): four inferred lines for the 11th, 26th, 47th and 52nd North Carolina; Clark vol. 2 (26th NC chapter): Lane's 'I am going to give them the bayonet' (inferred line for the 26th); Battles and Leaders vol. 3 and the Confederate Military History of Mississippi: Davis's brigade 'crossed bayonets with the Iron Brigade': four inferred lines (2d, 11th, 42d Mississippi, 55th North Carolina). Gap narrowed to nine units, searched list extended with the actual `bayonet` search over every history on disk (137 hits in the seven histories of the group, those within 4,000 characters of Gettysburg read; the hits of other units, Little Round Top, Falling Waters, Shiloh and Raymond are not statements of these regiments).
+- **us-11c:0268** (flag, 26 units): state-volume sections searched for flag|colors|color-bearer|standard|banner|guidon: new lines for the 45th NY (flags saved on 1 July), the 54th NY (color bearer Sergt. Henry Michel killed on the evening of 2 July), the 154th NY (State colors borne off on 1 July) and the 134th NY (national and state colors found lying on the ground, borne off by Capt. Cheney); gap narrowed to 22 units. Not covered, said in the gap: the 136th NY section (the index spans the rest of its volume) and the Connecticut, Illinois, Ohio and Wisconsin regiments (no volume that separates them).
+- **cs-hood:0161**: see the row; **cs-pickett:0121**: see the row.
+- **Same class, same file: a gap that lists units for which the file holds a line of that field.** Dress gaps with kit_field '*' listing units with dress lines: cs-anderson:0222, cs-art-1c:0114, cs-early:0190, cs-heth:0173, us-1c:0719, us-2c-1d:0260 and 0455, us-art-corps:0307 and my own cs-hood:0175 were split by kit field (49 new gap lines): each gap lists the units without a line of its field, the units with no dress line at all stay in the '*' gap, and a field whose words the searched terms never held (flags, in most) gets no gap, so no claim is made for it. Per-field and arms gaps with stale unit lists were trimmed: us-1c:0362, 0370, 0372; us-2c-1d:0256, 0258, 0259, 0452; cs-early:0189. Left as they are: cs-early:0188, cs-pender:0166 and cs-pickett:0121 (bayonet, every unit has an inferred army- or division-level line; the gap says no statement of a single regiment) and the field-level gaps of strength, officers, commanders and horses whose notes say which figure is open.
+
+### Sweeps of the sibling classes (counts of lines changed)
+1. **rank_printed with a name in it**: 43 artillery lines (cs-art-2c 25, cs-art-3c 18) and us-cav:0032 now carry the printed rank only.
+2. **Role of a table line that the table does not print** (report signature, 'after X fell', 'also commanded', 'from the evening of 1 July', 'adjutant'): 23 lines in us-2c-1d, us-2c-2d3d, us-3c-1d, us-6c; 3 inferred artillery roles (cs-art-2c:0016, 0017, cs-art-3c:0014).
+3. **'No passage of the same report ties X to the unit in readable text'** where the unit's designation is printed in the row just before the quote: 14 lines (cs-anderson 2, cs-heth 8, cs-hood 3, cs-pender 1) now say that, tier inferred; cs-heth:0039 is documented.
+4. **'five-pointed'**: 23 badge lines of the Twelfth Corps (0227 included); the quote of us-12c:0210 says it.
+5. **Invented as_of bounds**: cs-cav:0245 to 0248 (a June-July window with month edges), us-5c:0229, us-3c-1d:0436 carry no date; us-2c-2d3d:0458, 0466 begin with the year 1863, not the first day the Theatre models.
+6. **A documented line whose day comes from another report**: cs-art-1c:0099 is tier inferred (the 26 June of Cabell's report).
+7. **History of the line in free text** ('the earlier line gave', 'earlier recorded', '(was ...)', 'superseded by', the gap-restatement parentheses): 7 gap notes of us-2c-1d and 16 lines of us-1c, us-2c-2d3d, us-3c-1d, us-3c-2d, us-art-corps, us-art-reserve-horse; 0 left by the same words (test below).
+8. **Same passage, same days**: us-11c pack_state lines (4), us-1c Morrow lines (5), us-art-reserve-horse:0271 and 0272.
+9. Read, no change: hedge words of every strength line ('hardly/barely/scarcely/little over': only us-11c:0165), `combined` of every killed-and-wounded casualty line (only us-1c:0282 filed it under wounded), 'aide' roles (us-2c-1d:0215, 0217, 0218 became staff; us-3c-1d:0187 is 'aides-de-camp' in the text before the quote).
+
+### Checks
+`kit_evidence_check.py <group> --coverage --require-complete` plain and `--strict`, rules as committed at HEAD: exit 0 on each of the 26 groups; `--all` strict exit 0 (the `--all` plain run was killed twice by the memory limit of the shared machine while other jobs ran, and exited 0 when run alone). `kit_evidence_selftest.py` 199 checks, 0 failed; `pytest tests/governance/test_kit_evidence_rules.py` all passed; the new content tests in `tests/governance/test_kit_evidence_qc13fix.py` (11) pass. The working-tree checker of the other lane (uncommitted, with `CLAIM_TOKENS_IN_SUPPORT`) was not used as the gate: it fails on lines this task did not touch.
