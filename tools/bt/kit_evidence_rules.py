@@ -17,6 +17,20 @@
     FIGURE_DISAGREE  a casualty or strength figure differs from another accepted line of the same unit, kind and overlapping dates, with neither a shared conflict key nor distinct_basis
     ENLISTED         men "enlisted_only" without a quote (or table columns) that say the officers are left out
     HEDGE            a bound or approximation ("less than", "not more than", "about", "over", "upward of" ...) on a recorded figure without the hedge field
+    Day re-read rules (QC sweep 4; the level of each under --strict is RULE_LEVEL: an error only where the 26 groups hold no hit, otherwise a warning listing the hits):
+    ASOF_REPORT_ARRIVAL  (ERROR) the report of the quote gives one day of 1 to 4 July for the arrival of the unit of the line on the field (a sentence whose subject names the unit: arrived, reached, came,
+                     entered the field) and as_of begins earlier
+    ASOF_REPORT_ARRIVAL_OWN  (warning) the same, where the subject is the writer's own command (I, we, my, the battery, the brigade, the artillery): the line is that command only if the unit says so
+    ASOF_SRC_DAY     (warning) a day of as_of that the note or scope cites is named by no day token of the same report (the quote, its anchors, its opening, 20,000 characters either side); a note that says the passage
+                     gives no day does not claim it
+    ASOF_ENDPOINT    (warning) a range end outside 1 to 4 July 1863 that no day token with its month names in the quote or the report (the first or last day of a month named by the month is read as 'in June')
+    ASOF_SIGNATURE   (warning) a report_signature line whose as_of is not the one dateline (Month D, 1863) of the opening or close of the report
+    ASOF_SIBLING     (warning, group) lines of different units that quote one passage (same source, offset, field) carry different sets of as_of days
+    ASOF_CORPS_DAY1  (warning, group) a line of the Second, Third, Fifth or Sixth Corps whose as_of begins on 1 July with no 1 July in the quote and no stated reason of arrival in the note
+    COMPONENT_CLASH  (warning, group) a one-day casualty line inside the period of another line of the unit, carried only by a FIGURE_DISAGREE waiver: FIGURE_DISAGREE (a rival, needs a key) and CONFLICT_MEMBER
+                     (a component, takes none) cannot both be met
+    WAIVER_TRUTH     (warning) an ASOF_REPORT_DAY waiver that says the day found 'dates other matter' while that day stands in the same paragraph of the report as the quote
+    ASOF_NARROW no longer reads "two days before / after / ago / earlier" (the days between two events are not a span of the as_of)
     WAIVER / ANCHOR  malformed or stale waive_rules (a waiver with no finding to excuse, one that cites hour bounds the line does not have, one that calls an hour "the kit's declared limits"),
                      malformed hedge, distinct_basis or anchor, and an anchor that does not support what it is used for: a person's surname without his initial or given name (another man), a name
                      or a unit that is not tied to the person, a calendar day without the year of the line in the text around it (a day of 1862 is not a day of 1863), a designation matched
@@ -30,10 +44,18 @@ Optional members of an evidence line that these rules read:
                     kinds are read from the value and from the quote ("killed, wounded, and missing"), and such lines are one quantity with two figures: give both one conflict key
     waive_rules     {"<RULE CODE>": "<reason, 25+ characters>"}  the line is correct as it stands; the reason is read by a reviewer (reported as the warning RULE_WAIVED)
 """
-import datetime, difflib, itertools, re
+import collections, datetime, difflib, functools, itertools, re
 
-RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY')
-GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
+RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY',
+              'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH')
+GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
+# Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
+# A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
+RULE_LEVEL = {'ASOF_REPORT_ARRIVAL_OWN': 'warning', 'ASOF_SRC_DAY': 'warning', 'ASOF_ENDPOINT': 'warning', 'ASOF_SIGNATURE': 'warning', 'ASOF_SIBLING': 'warning', 'ASOF_CORPS_DAY1': 'warning', 'COMPONENT_CLASH': 'warning', 'WAIVER_TRUTH': 'warning'}
+
+
+def level(code):
+    return RULE_LEVEL.get(code, 'error')
 SHAPE_CODES = ('WAIVER', 'ANCHOR')
 HARD_CODES = ('ASOF_HOUR', 'ANCHOR', 'ASOF_PERIOD')          # findings that a waiver cannot excuse: an hour the text does not give is invented; a wrong anchor is repaired or removed
 # bases whose date is printed in the heading of the table, not in the quoted row
@@ -233,7 +255,16 @@ def _seq(s):
     return sorted(set(days)), len(set(days)) > 1
 
 
+@functools.lru_cache(maxsize=4096)
+def _dm_cached(text):
+    return _day_mentions(text)
+
+
 def day_mentions(text):
+    return _dm_cached(text or '')
+
+
+def _day_mentions(text):
     """Days the text names, digits or spelled ordinals ("the sixteenth of January"); a number followed by a clock word ("6 P. M.") is not a day."""
     p1, m1 = _day_mentions_raw(text)
     base = ' '.join(re.sub(r'[^a-z0-9 ]', ' ', text.lower().replace('-', ' ')).split())
@@ -281,6 +312,18 @@ SPAN_PHRASES = re.compile(
     r"\b(?:(?:two|three|four|five|six|seven|eight|nine|ten|\d+) days|the (?:whole|entire) (?:battle|campaign|time|engagement|action|period)|during the (?:battle|engagement|fight|action|campaign|march|three|whole|entire|siege|week)"
     r"|throughout|since (?:we|the|leaving|crossing|entering|our|June|July|May)|from the day|all (?:day|night|the day|the time)|day and night|every day|nearly every day|for (?:several|many|some|a few|the last|the past) days"
     r"|(?:entire|whole) campaign|within the last few days|the last few days|during the last|through the (?:battle|campaign|three)|the three days|the two days)\b", re.I)
+OFFSET_AFTER = re.compile(r"\s*,?\s*(?:before|ago|earlier|previous(?:ly)?|prior|after|later|hence)\b", re.I)
+
+
+def span_phrase(text):
+    """The first span phrase of the text that is a span of the statement: "two days" in "rejoined his regiment but two days before" (day-QC 4) counts the days between two events, it is not a span of the as_of."""
+    for m in SPAN_PHRASES.finditer(text or ''):
+        if re.match(r'(?:two|three|four|five|six|seven|eight|nine|ten|\d+) days$', m.group(0), re.I) and OFFSET_AFTER.match(text, m.end()):
+            continue
+        return m
+    return None
+
+
 CLOCK = re.compile(r"\b\d{1,2}(?::\d{2})?\s*(?:o'?\s?clock|a\.?\s?m\b|p\.?\s?m\b|m\b\.?)|\bnoon\b|\bmidnight\b|\b\d{3,4}\s*hours?\b|\b\d{1,2}\.\d{2}\s*(?:a|p)\.?\s?m", re.I)
 
 
@@ -452,7 +495,7 @@ def asof_findings(o, anchor_text, ctx=None):
     pts, multis = day_mentions(stated)
     quoted = q + ' ' + anc
     if point:
-        sp = SPAN_PHRASES.search(stated if o.get('basis') not in TABLE_BASES else quoted)
+        sp = span_phrase(stated if o.get('basis') not in TABLE_BASES else quoted)
         pts_q, multis = day_mentions(quoted)
         named_here = any((m is None or m == lo.month) and day == lo.day for m, day in pts_q)      # a span phrase beside the stated day ("during the action of July 1") does not widen the statement
         if sp and not named_here:
@@ -483,7 +526,176 @@ def asof_findings(o, anchor_text, ctx=None):
         d = lo
         if not any((m is None or m == d.month) and day == d.day for m, day in pts):
             out.append(('ASOF_POINT', 'as_of is the single day %s but neither the quote nor the note names that day (a statement without a date takes the range it supports)' % o['as_of'][:10]))
+    # day re-read rules: the day of as_of is read in the source of the same report, not in the note
+    out += src_day_findings(o, lo, hi, q, anc, ctx)
+    out += endpoint_findings(o, lo, hi, q, anc, ctx)
+    out += signature_findings(o, lo, hi, ctx)
+    out += waiver_truth_findings(o, lo, hi, ctx)
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# day re-read rules (QC sweep 4): the days of as_of are read against the source text of the same report, not against the engineer's note
+BATTLE_DAYS = (datetime.date(1863, 7, 1), datetime.date(1863, 7, 4))
+REPORT_WINDOW = 20000      # characters of the report before and after the quote in which a day of the note must be found (the whole report when it is shorter)
+
+
+def _days_in_range(pts, lo, hi):
+    """{date}: the days of lo..hi that the day tokens name (month-aware; a token without a month takes the month of either end of the range)."""
+    out = set()
+    for m, d in pts:
+        for c in _month_candidates(m, d, lo, hi):
+            if lo <= c <= hi:
+                out.add(c)
+    return out
+
+
+def _own_text(o):
+    """The words of the line that the engineer wrote: note, basis_note, the scope and the note of the value."""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    return ' '.join(x for x in (o.get('note'), o.get('basis_note'), v.get('scope'), v.get('note')) if isinstance(x, str))
+
+
+def _source_text(q, anc, ctx):
+    return ' '.join((q, anc, (ctx or {}).get('head') or '', (ctx or {}).get('rpt') or ''))
+
+
+ENTRY_HEAD = re.compile(r'(?m)^\s*(\d{1,2})(?:st|nd|rd|th|d)?\s*\.\s*[\u2014\u2013-]')       # a diary or itinerary entry: "23d. - Obtained 503 new arms"
+NOTE_NO_DAY = re.compile(r"\b(?:does not|do not|did not|doesn'?t|never)\s+(?:state|give|name|date|say)\b[^.;]{0,40}\b(?:day|date)\b|\bno (?:day|date)\b|\b(?:states|gives|names|dates|says) no (?:one )?(?:day|date)\b"
+                         r"|\bundated\b|\b(?:day|date) is not (?:given|named|stated)\b|\bnames but no day\b|\bbut no day\b|\bwithout (?:a|any) (?:day|date)\b", re.I)
+
+
+def source_days(q, anc, ctx):
+    """Day tokens (month or None, day) of the source text around the quote: the quote, its anchors, the opening of the report and the report within REPORT_WINDOW characters, with the day heads of a diary."""
+    text = _source_text(q, anc, ctx)
+    pts = set(day_mentions(text)[0])
+    for m in ENTRY_HEAD.finditer(text):
+        pts.add((None, int(m.group(1))))
+    return pts
+
+
+def _month_named(text, month):
+    name = max((k for k, v in _MON.items() if v == month), key=len)
+    return re.search(r'(?<![a-z])' + name + r'(?![a-z])', text, re.I) is not None
+
+
+def src_day_findings(o, lo, hi, q, anc, ctx):
+    """ASOF_SRC_DAY: a day of as_of that the note (or scope) cites must be found in the source text of the same report (the quote, an anchor, the opening of the report, or the report within 20,000
+    characters of the quote), not only in the engineer's note or in another report's heading. The note may say that the day is inferred; the source must still name it."""
+    if not (ctx or {}).get('rpt') or o.get('basis') in TABLE_BASES:
+        return []
+    own = _own_text(o)
+    if NOTE_NO_DAY.search(own):
+        return []                                           # the note itself says that the passage gives no day: it does not claim that the source names it
+    cited = _days_in_range(day_mentions(own)[0], lo, hi)
+    if not cited:
+        return []
+    found = _days_in_range(source_days(q, anc, ctx), lo, hi)
+    if cited & found:
+        return []
+    return [('ASOF_SRC_DAY', 'the note or scope cites %s of as_of %s but no day token of it stands in the report of the quote (the quote, its anchors, the opening of the report, %d characters either side): the day is stated by the note alone' % (', '.join(sorted(d.isoformat() for d in cited)), o['as_of'][:21], REPORT_WINDOW))]
+
+
+def endpoint_findings(o, lo, hi, q, anc, ctx):
+    """ASOF_ENDPOINT: an end of a range as_of outside 1 to 4 July 1863 (a march, a dress period, a month) that no day token of the quote or the report names: the bound was not read from the text.
+    A bound inside the battle is the battle's own day and is judged by the other as_of rules."""
+    if not (ctx or {}).get('rpt') or lo == hi or o.get('basis') in TABLE_BASES:
+        return []
+    pts = source_days(q, anc, ctx)
+    text = _source_text(q, anc, ctx)
+    out = []
+    for e in sorted({lo, hi}):
+        if BATTLE_DAYS[0] <= e <= BATTLE_DAYS[1]:
+            continue
+        month_edge = e.day == 1 or (e + datetime.timedelta(days=1)).month != e.month         # the first or last day of a month: the bound of "in June", supported by the month named
+        if month_edge and _month_named(text, e.month):
+            continue
+        if not any(m == e.month and d == e.day for m, d in pts):
+            out.append(('ASOF_ENDPOINT', 'the as_of bound %s of the range %s is named by no day token (with its month) of the quote or of the report of the quote' % (e.isoformat(), o['as_of'][:21])))
+    return out[:1]
+
+
+DATELINE = re.compile(r'\b(' + _MONRE + r')\.?\s+(\d{1,2})(?:st|nd|rd|th|d)?\s*,?\s*(?:A\.\s?D\.\s*)?(1863)\b', re.I)
+
+
+def signature_findings(o, lo, hi, ctx):
+    """ASOF_SIGNATURE: a line on the basis report_signature takes the date of the report: the one dateline (Month D, 1863) that the opening or the close of the report prints. A report with no
+    legible dateline, or with two datelines, is not judged."""
+    if o.get('basis') != 'report_signature' or not (ctx or {}).get('rpt'):
+        return []
+    days = set()
+    for text in ((ctx or {}).get('head') or '', (ctx or {}).get('tail') or ''):
+        for m in DATELINE.finditer(text):
+            try:
+                days.add(datetime.date(int(m.group(3)), _MON[m.group(1).lower()], int(m.group(2))))
+            except ValueError:
+                pass
+    if len(days) != 1:
+        return []
+    d = next(iter(days))
+    if lo == hi == d:
+        return []
+    return [('ASOF_SIGNATURE', 'the line is the signature of a report dated %s (the dateline of the report) but as_of is %s: as_of is the date of the report (the day the report describes goes in the note)' % (d.isoformat(), o['as_of'][:21]))]
+
+
+_ARRIVE_RPT = re.compile(r"\b(?:arriv(?:ed|ing)|reach(?:ed|ing)|came|entered|entering|got)\b(?:\s+(?:near|at|on|upon|to|in|into|within))?\s+(?:the\s+)?(?:battle[- ]?field|battle[- ]?ground|field|ground|Gettysburg)\b(?!\s+of\s+(?!battle\b|action\b))", re.I)
+_OWN_SUBJECT = re.compile(r"\b(?:I|we|my|our)\b[^.;:]{0,100}$|\b(?:the|this)\s+(?:battery|brigade|division|regiment|artillery|command|corps|column|battalion|squadron|train|section)\b[^.;:]{0,60}$", re.I)
+
+
+def report_arrival_findings(o, entry, lo, ctx):
+    """The report of the quote states one day of 1 to 4 July for an arrival on the field (a sentence with an arrival word - arrived, reached, came, entered, got - directly followed by the field, the
+    battle-field or Gettysburg, and exactly one day in the sentence) and as_of begins earlier. Two readings, by whom the sentence is about:
+    ASOF_REPORT_ARRIVAL      (error) the subject of the sentence names the unit of the line (its search terms): the report says the unit arrived on that day
+    ASOF_REPORT_ARRIVAL_OWN  (warning) the subject is the writer's own command (I, we, my, our, the battery, the brigade, the artillery ...): it is the unit of the line only if the line is that command, which
+                             a rule cannot decide (a battery detailed away from the brigade, a regiment of another brigade); the hits are listed
+    A report with two arrival days of one reading is not judged. The group rule ASOF_ARRIVAL reads the unit's own lines (day QC 4: Martin R221 'The artillery entered the field between 4 and 5 p. m. on the 2d
+    instant' under 1 to 3 July)."""
+    if o.get('field') not in ARRIVAL_FIELDS or o.get('basis') in TABLE_BASES or not (ctx or {}).get('rpt'):
+        return []
+    rpt = ctx['rpt']
+    named, own = {}, {}
+    for m in _ARRIVE_RPT.finditer(rpt):
+        after = rpt[m.start():m.end() + 110]
+        end = re.search(r'\.\s+(?=[A-Z])', after[m.end() - m.start():])         # the day of the sentence of the arrival word, not of the next
+        pts, multis = day_mentions(after[:m.end() - m.start() + end.start()] if end else after)
+        dd = {d for mo, d in pts if mo in (None, 7) and 1 <= d <= 4}
+        if len(dd) != 1 or multis:
+            continue
+        pre = rpt[max(0, m.start() - 160):m.start()]
+        cut = max(pre.rfind('. '), pre.rfind('; '), pre.rfind(': '))
+        subj = pre[cut + 2:] if cut >= 0 else pre
+        day = datetime.date(1863, 7, next(iter(dd)))
+        said = ' '.join((subj + m.group(0)).split())[-80:]
+        if entry is not None and names_unit(entry, subj):
+            named.setdefault(day, said)
+        elif _OWN_SUBJECT.search(subj):
+            own.setdefault(day, said)
+    for code, days in (('ASOF_REPORT_ARRIVAL', named), ('ASOF_REPORT_ARRIVAL_OWN', own)):
+        if len(days) == 1:
+            d = next(iter(days))
+            if lo < d:
+                return [(code, 'as_of %s begins before %s, the day the report of the quote gives for the arrival on the field ("...%s"): as_of begins on the day of arrival' % (o['as_of'][:21], d.isoformat(), days[d]))]
+        if len(days) > 1:
+            return []
+    return []
+
+
+OTHER_MATTER = re.compile(r"\bother (?:matter|material|business|events?|subjects?)\b", re.I)
+
+
+def waiver_truth_findings(o, lo, hi, ctx):
+    """WAIVER_TRUTH (day QC 4): an ASOF_REPORT_DAY waiver that says the day the probe found 'dates other matter' is untrue when that day stands in the same paragraph of the report as the quote
+    (the paragraph before the quote is `para_before`); the waiver is repaired (as_of is that day) or says what is true."""
+    r = (o.get('waive_rules') or {}).get('ASOF_REPORT_DAY') if isinstance(o.get('waive_rules'), dict) else None
+    if not isinstance(r, str) or not OTHER_MATTER.search(r):
+        return []
+    pb = (ctx or {}).get('para_before')
+    if not pb:
+        return []
+    named = _days_in_range(day_mentions(pb)[0], lo, hi)
+    if len(named) == 1:
+        return [('WAIVER_TRUTH', 'waive_rules.ASOF_REPORT_DAY says the day found dates other matter, but %s stands in the same paragraph as the quote (the %d characters of the paragraph before it): the waiver is not true' % (next(iter(named)).isoformat(), len(pb)))]
+    return []
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
@@ -716,6 +928,9 @@ def line_findings(o, entry, anchor_text='', anchors=None, ctx=None):
         return []
     out = []
     out += asof_findings(o, anchor_text, ctx)
+    a = parse_asof(o.get('as_of'))
+    if a:
+        out += report_arrival_findings(o, entry, a[0], ctx)
     out += names_findings(o, entry, anchor_text, anchors)
     out += enlisted_findings(o, anchor_text)
     out += hedge_findings(o, anchor_text)
@@ -1117,4 +1332,95 @@ def arrival_findings(lines):
         u = o.get('unit_id')
         if a and u in arr and o.get('field') in ARRIVAL_FIELDS and o.get('basis') not in TABLE_BASES and a[0] < arr[u]:
             out[lid] = 'as_of %s begins before %s, the day the unit\'s own lines give for its arrival on the field: as_of begins on the day of arrival' % (o['as_of'][:21], arr[u].isoformat())
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# day re-read rules of the group (QC sweep 4)
+def sibling_findings(lines):
+    """{id: message}: ASOF_SIBLING: lines of different units that quote the same passage (one source, one offset) for the same field carry one set of as_of days: the passage says one thing of the day
+    (QC sweep 4: the same sentence read as 1 to 3 July for one regiment and as 2 July for its neighbours). Each unit's set of as_of values is compared with the commonest set; the lines of a unit whose
+    set differs are named (a tie names them all). Table rows are dated by their heading and are not compared."""
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    for lid, o in lines:
+        if o.get('type') == 'evidence' and isinstance(o.get('source_id'), str) and isinstance(o.get('offset'), int) and o.get('unit_id') and isinstance(o.get('as_of'), str) \
+                and o.get('basis') not in TABLE_BASES and o.get('quote_mode') != 'image_row':
+            by[(o['source_id'], o['offset'], o.get('field'), o.get('kit_field'))][o['unit_id']].append((lid, o))
+    out = {}
+    for _k, units in by.items():
+        if len(units) < 2:
+            continue
+        sets = {u: frozenset(o['as_of'] for _l, o in ms) for u, ms in units.items()}
+        cnt = collections.Counter(sets.values())
+        if len(cnt) < 2:
+            continue
+        top = cnt.most_common(1)[0]
+        ref = top[0] if list(cnt.values()).count(top[1]) == 1 else None
+        shown = ', '.join('%s as_of %s' % (ms[0][0], ' + '.join(sorted(a[:21] for a in sets[u]))) for u, ms in list(units.items())[:4])
+        for u, ms in units.items():
+            if ref is None or sets[u] != ref:
+                for lid, _o in ms:
+                    out[lid] = 'quotes the same passage (one source, one offset, one field) as lines of other units that carry other as_of days (%s): one passage, one as_of (or say in waive_rules why this unit\'s share of the sentence is another day)' % shown
+    return out
+
+
+CORPS_NOT_ON_1_JULY = ('us-2c', 'us-3c', 'us-5c', 'us-6c')
+CORPS_NAME = {'us-2c': 'Second', 'us-3c': 'Third', 'us-5c': 'Fifth', 'us-6c': 'Sixth'}
+_ARRIVAL_WORD = re.compile(r"\b(?:arriv|reach|came|marched|march(?:ing)?\b|bivouac|encamp|halted|joined|moved up|crossed|en route|position)", re.I)
+
+
+def _corps_of(uid):
+    for c in CORPS_NOT_ON_1_JULY:
+        if uid == c or uid.startswith(c + '-'):
+            return c
+    return None
+
+
+def corps_day1_findings(lines):
+    """{id: message}: ASOF_CORPS_DAY1: a line of a unit of the Second, Third, Fifth or Sixth Corps (not on the field on 1 July, PDF B.2.4) whose as_of begins on 1 July (not a table row, which is dated by
+    its heading). It is read as dated when the quote or an anchor names 1 July, or when the line's own note or scope names 1 July together with a word of arrival or march (the reason is stated). A
+    waiver says why the line stands (the corps part that was on the field, a detachment, a headquarters)."""
+    out = {}
+    for lid, o in lines:
+        u = o.get('unit_id')
+        a = parse_asof(o.get('as_of'))
+        if not u or not a or o.get('type') != 'evidence' or o.get('basis') in TABLE_BASES or o.get('field') not in ARRIVAL_FIELDS or not _corps_of(u):
+            continue
+        if a[0] != datetime.date(1863, 7, 1):
+            continue
+        texts = [o.get('quote')] + [x.get('text') for x in (o.get('anchor') or []) if isinstance(x, dict)]
+        if any(isinstance(t, str) and any((m in (None, 7)) and d == 1 for m, d in day_mentions(t)[0]) for t in texts):
+            continue
+        own = _own_text(o)
+        if any((m in (None, 7)) and d == 1 for m, d in day_mentions(own)[0]) and _ARRIVAL_WORD.search(own):
+            continue
+        out[lid] = 'as_of begins on 1 July but the unit belongs to the %s Corps, which was not on the field on 1 July (arrival ledger, PDF B.2.4): as_of begins on the day the unit reached the field, or the note says why the line starts on 1 July' % CORPS_NAME[_corps_of(u)]
+    return out
+
+
+def component_clash(lines):
+    """{id: message}: COMPONENT_CLASH: a casualty line of one day inside the period of another line of the unit (the return of the whole battle) with figures all within the total, carried only by a
+    FIGURE_DISAGREE waiver. The key rules cannot hold both: FIGURE_DISAGREE reads it as a rival of the return (so it needs a key), CONFLICT_MEMBER reads it as a component of the return (so it takes none).
+    The line is listed so that the owner decides how the checker reads it."""
+    out = {}
+    cas = [(lid, o) for lid, o in lines if o.get('field') == 'casualties' and o.get('unit_id') and isinstance(o.get('value'), dict) and o.get('basis') != 'derived']
+    for lid, o in cas:
+        good, _bad = waivers(o)
+        if 'FIGURE_DISAGREE' not in good:
+            continue
+        d1 = _dates(o, True)
+        if not d1 or d1[0] != d1[1]:
+            continue
+        a = cas_facts(o['value'], quote_kinds(o.get('quote')) if o.get('quote_mode') != 'image_row' else None)
+        for lid2, o2 in cas:
+            if lid2 == lid or o2['unit_id'] != o['unit_id']:
+                continue
+            d2 = _dates(o2, True)
+            if not d2 or d2 == d1 or not (d2[0] <= d1[0] <= d2[1]):
+                continue
+            b = cas_facts(o2['value'], quote_kinds(o2.get('quote')) if o2.get('quote_mode') != 'image_row' else None)
+            sh = [k for k in a if k in b]
+            if sh and any(a[k] != b[k] for k in sh):
+                out[lid] = 'one day %s inside the period %s..%s of %s (%s): FIGURE_DISAGREE reads the pair as rivals (a key) and CONFLICT_MEMBER reads it as a component of a total (no key); the line is carried by a FIGURE_DISAGREE waiver' % (d1[0], d2[0], d2[1], lid2, 'figures within the total' if all(a[k] <= b[k] for k in sh) else 'a figure above the total')
+                break
     return out

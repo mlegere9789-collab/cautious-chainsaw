@@ -223,11 +223,14 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
         live = [(lid, o) for lid, o in active if lid not in R.rejected and isinstance(o.get('value'), dict) and o.get('unit_id')]
         for lid, msg in RU.disagreements(live, in_set).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
-        for code, found in (('CONFLICT_MEMBER', RU.conflict_membership(live)), ('ASOF_ARRIVAL', RU.arrival_findings(live))):
+        for code, found in (('CONFLICT_MEMBER', RU.conflict_membership(live)), ('ASOF_ARRIVAL', RU.arrival_findings(live)), ('ASOF_SIBLING', RU.sibling_findings(live)),
+                            ('ASOF_CORPS_DAY1', RU.corps_day1_findings(live)), ('COMPONENT_CLASH', RU.component_clash(live))):
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
                 if code in good:
                     R.warn(order[lid], lid, 'RULE_WAIVED', '%s: %s' % (code, good[code]))
+                elif RU.level(code) == 'warning':
+                    R.warn(order[lid], lid, code, msg)
                 else:
                     R.err(order[lid], lid, code, msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
@@ -581,7 +584,7 @@ def check_evidence(R, n, o, units, order, kit, cat):
         anchor_text, anchor_recs = check_anchors(R, n, o, src, E)
         errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)))
         for c, m in errs_r:
-            E(c, m)
+            (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:
             W('RULE_WAIVED', '%s: %s' % (c, o['waive_rules'][c]))
     if kit is not None and tier in ('documented', 'inferred') and entry is not None:
@@ -608,8 +611,15 @@ def quote_context(src, start, end):
     if rid is not None and isinstance(rs, int) and isinstance(re_, int):
         blo = max(blo, rs)
         head = raw[rs:min(re_, rs + RU.PROBE_HEAD)]
+    back = raw[blo:start] if blo < start else ''
+    rlo, rhi = max(0, start - RU.REPORT_WINDOW), min(len(raw), end + RU.REPORT_WINDOW)
+    tail = ''
+    if rid is not None and isinstance(rs, int) and isinstance(re_, int):
+        rlo, rhi = max(rlo, rs), min(rhi, re_)
+        tail = raw[max(rs, re_ - RU.PROBE_HEAD):re_]
+    pb = back.rsplit('\n\n', 1)[-1] if '\n\n' in back else (back if blo == 0 or (rid is not None and blo == rs) else '')       # the paragraph of the quote before it (empty when the paragraph is longer than the window)
     return {'before': raw[lo:start] if lo < start else '', 'after': raw[end:hi] if hi > end else '',
-            'back': raw[blo:start] if blo < start else '', 'head': head}
+            'back': back, 'head': head, 'rpt': raw[rlo:rhi], 'tail': tail, 'para_before': pb}
 
 
 def check_anchors(R, n, o, src, E):
@@ -695,7 +705,7 @@ def contract_markdown():
         'hedge': '`{"word", "bound"}`: the bound word of the quote ("less than", "about", "over" ...) and its kind (`upper`, `lower`, `approx`); required when the quote hedges a recorded figure',
         'distinct_basis': 'a sentence saying how this figure differs in kind or period from another accepted line of the unit with a different figure (checked: period, scope or kinds must differ); the alternative is a shared `conflict` key',
         'moment': 'the time of day (morning, forenoon, noon, afternoon, evening, night, dusk, dawn; "earlier in the day" and "later in the day" with the day named in the note) of a line that gives one unit at one of two moments of one day, with a single-day `as_of` and a `distinct_basis`; lines of one unit with different moments are an order in time, never alternatives of a `conflict` set',
-        'waive_rules': '`{"<RULE>": "<reason>"}` (ASOF_NARROW, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE, CONFLICT_MEMBER, ASOF_ARRIVAL): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver'}
+        'waive_rules': '`{"<RULE>": "<reason>"}` (%s): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver. Rules at the level warning (%s) list their hits and keep the line; a waiver turns the hit into a RULE_WAIVED warning' % (', '.join(RU.RULE_CODES), ', '.join(sorted(RU.RULE_LEVEL)))}
     req = K.REQUIRED_KEYS['evidence']
     for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
               'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'example']:
@@ -747,7 +757,7 @@ def main(argv):
     ap.add_argument('--any-unit', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--contract', action='store_true')
-    ap.add_argument('--strict', action='store_true', help='also apply the content rules of kit_evidence_rules.py (ASOF_NARROW, ASOF_HOUR, ASOF_WIDE, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE)')
+    ap.add_argument('--strict', action='store_true', help='also apply the content rules of kit_evidence_rules.py (ASOF_NARROW, ASOF_HOUR, ASOF_WIDE, ASOF_REPORT_DAY, ASOF_POINT, ASOF_REPORT_ARRIVAL, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE; warnings: ASOF_SRC_DAY, ASOF_ENDPOINT, ASOF_SIGNATURE, ASOF_SIBLING, ASOF_CORPS_DAY1, COMPONENT_CLASH, WAIVER_TRUTH)')
     a = ap.parse_args(argv)
     if a.contract:
         print(contract_markdown())

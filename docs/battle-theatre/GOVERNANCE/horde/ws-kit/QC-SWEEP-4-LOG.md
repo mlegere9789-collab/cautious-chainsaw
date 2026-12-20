@@ -1360,3 +1360,76 @@ Not made a rule: a line whose group siblings use 2 to 3 July and which starts at
 - us-3c-2d: 0083
 - us-5c: 0243
 - us-art-corps: 0224
+
+
+## Day-read rules
+Source: the "Proposed rules" of the five day re-read logs (DAY-REREAD-cs-johnson, cs-anderson, us-5c, us-art-corps, us-1c). Code: tools/bt/kit_evidence_rules.py and kit_evidence_check.py (the strict mode), contract text in kit_evidence_lib.py (ERRORS and WARNINGS) and PLAN.md (contract region, regenerated from the checker). Tests: tests/governance/test_kit_evidence_rules.py, class `DayRead` (39 tests). Nothing was loosened except the one false positive named under (h).
+
+### Red first
+The 39 new tests were run against the rules, checker and lib of HEAD (copies in a scratch root, same sources): 23 fail, 16 pass. The 16 that pass are the negatives (a rule must not fire: a day found in the report, a table row, a month range) and the two regression tests of (j) and (k), which show that the old code already holds (see below). After the change all 39 pass (169 tests of the file, 0 failures). The failures on HEAD:
+```
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_a_day_cited_by_the_note_alone
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_a_month_range_named_by_its_month
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_a_pair_with_no_waiver_is_left_to_the_other_rules
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_a_range_end_no_day_token_supports
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_a_stated_reason_clears_it
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_a_warning_rule_does_not_reject_the_line
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_component_of_the_return_carried_by_a_waiver
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_levels - At...
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_other_corps_and_other_days_are_not_read
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_other_passages_and_table_rows_are_not_compared
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_quote_context_carries_the_report_the_tail_and_the_paragraph
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_second_corps_unit_starting_on_1_july
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_signature_with_the_day_of_the_battle
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_table_rows_are_not_read
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_the_arrival_rule_is_an_error_for_the_named_unit_and_a_warning_for_the_own_command
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_the_report_gives_the_arrival_day
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_the_report_names_the_unit_that_arrived
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_the_same_passage_for_two_units_with_two_days
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_the_same_passage_with_one_day_is_fine
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_the_waiver_says_other_matter_but_the_day_is_in_the_paragraph
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_two_days_after_and_ago_are_not_spans
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_two_days_before_an_event_is_not_a_span
+FAILED tests/governance/test_kit_evidence_rules.py::DayRead::test_two_units_with_the_same_two_days_are_fine
+23 failed, 16 passed, 130 deselected in 0.63s
+```
+Recall against the data before the re-reads (the six pre-re-read versions of 23 groups, run through the new rules): ASOF_REPORT_ARRIVAL_OWN reads Martin R221 (us-art-corps:0207, 0208, 0228, 0230: "The artillery entered the field between 4 and 5 p. m. on the 2d instant") (Cowan R239, us-art-corps:0231, "I arrived near the battle-field" with the day four words away, is not read: the sentence lists two days); ASOF_SIGNATURE reads cs-hood:0126 and 0133 (as_of 2 to 3 July under a signature of 8 August); ASOF_SIBLING reads cs-cav:0168 to 0170 and the badge cluster of us-11c/us-12c; ASOF_CORPS_DAY1 reads 39 lines of the four corps before the re-read, 9 after it.
+
+### Which rule is an error and which a warning
+Judged by the firing on the 26 groups as they stand (all 26 pass `--coverage --require-complete` plain and `--strict`, exit 0; 0 errors, warnings only):
+
+| rule | proposal | level | why |
+|---|---|---|---|
+| ASOF_REPORT_ARRIVAL | (e) a sentence of the report whose subject names the unit says the unit reached the field on one day of 1 to 4 July; as_of begins earlier | **error** | fires on no line of the 26 groups |
+| ASOF_REPORT_ARRIVAL_OWN | (e) the same where the subject is the writer's own command (I, we, my, the battery, the brigade, the artillery) | warning | 1 hit (us-12c:0186, "this brigade reached Gettysburg" in a letter that is about another unit's brigade): the line is that command only if the unit says so; a first version that read every line of the report fired on 5 lines that were not defects (a battery detailed away from the brigade; a farm field that is not the field of battle) |
+| ASOF_SRC_DAY | (a) a day the note or scope cites for as_of is named by no day token of the same report (quote, anchors, opening, 20,000 characters either side) | warning | 92 hits, 17 of them in the three groups still being read; in many the OCR garbles the day of an entry ("25i(A Jime"); a note that says the passage gives no day, and a diary entry head ("23d. -"), do not fire |
+| ASOF_ENDPOINT | (b) a range end outside 1 to 4 July 1863 that no day token with its month names in the quote or report | warning | 208 hits, 50 in the three groups; most are bounds read from a campaign or a circular (the badge cluster 15 April to 3 July, 12 June to 22 July, 24 to 27 June); the first or last day of a month with the month named is read as "in June" and does not fire |
+| ASOF_SIGNATURE | (d) a report_signature line takes the one dateline (Month D, 1863) of the opening or close of the report | warning | 7 hits (3 in the three groups); true defects are among them (us-1c:0679 August range under a dateline of 13 August; cs-johnson:0141 basis report_signature on a sentence that is not a signature) and a report whose dateline is garbled or two-dated is not judged, so it stays a list for a reader |
+| ASOF_SIBLING | (c) lines of different units that quote the same passage (same source, offset, field) carry the same set of as_of days | warning | 11 hits (5 in the three groups); the badge lines of us-11c and us-12c differ on purpose (the date of the issue against the inferred wear) |
+| ASOF_CORPS_DAY1 | (i) a line of the Second, Third, Fifth or Sixth Corps whose as_of begins on 1 July with no 1 July in the quote and no 1 July with an arrival word in the note | warning | 9 hits (2 in the three groups); not mechanically decidable (a whole-battle figure may begin on the arrival evening); six are Fox lines of Caldwell's division of the Second Corps ("as_of is the span of the battle, 1 to 3 July") |
+| WAIVER_TRUTH | (f) an ASOF_REPORT_DAY waiver that says the day found "dates other matter" while the day stands in the paragraph of the quote | warning | 1 hit, in a group that is still being read (us-2c-2d3d:0539); it did not reproduce the cs-cav:0195 case on the old data (the day stood in an earlier paragraph of the same article) |
+| COMPONENT_CLASH | (g) a one-day casualty line inside the return period carried only by a FIGURE_DISAGREE waiver | warning | 1 hit (cs-hood:0144); this is a decision of the owner on how the checker reads the pair (below) |
+| ASOF_NARROW exemption | (h) "N days before / after / ago / earlier / later" is not a span of the as_of | error rule, exempted | only exemption; one stale waiver fell with it and was deleted (us-2c-1d:0336, "two days before the beginning of this movement"; the group file was changed in a scratch copy, both checkers exited 0, and it was replaced in one step) |
+| (j) muster_or_roll against estimate_in_report | not a rival | no code | already so: `_identity` includes the basis, and `_STRENGTH_KIND` puts a roll count and an estimate in different families, so neither CONFLICT nor FIGURE_DISAGREE reads them as rivals; the regression test passes on HEAD. A conflict set that an author fills with both kinds (us-2c-2d3d:0151 against 0152 and 0431) is a source conflict the Law asks to carry, and a rule against it was tried and dropped |
+| (k) guns identity with piece count or kind | declined | no code | the count of the pieces is the quantity under test: two counts of one battery on one day (4 against 6) must collide, or the conflict goes undetected; the type is likewise a figure the sources may dispute. The test `test_two_gun_counts_of_one_battery_on_one_day_still_collide` records it. The us-1c proposal 3 (a descriptive scope or a `section_of` key for two sections of one battery) is a change of the schema, not of a rule, and is left to the owner |
+
+Not one warning rule can be an error yet: each has hits in the groups us-2c-2d3d, us-3c-1d, us-3c-2d (read by a lane that is still working there) or has hits that are not defects. When those three groups are clean, a rule whose hits are all fixed is promoted by deleting its entry in `RULE_LEVEL` (kit_evidence_rules.py).
+
+### The one decision for the owner (g)
+cs-hood:0144 (Oates, the 15th Alabama): a loss of one day (2 July, 17 killed, 54 wounded, 90 missing) inside the return of 1 to 3 July. FIGURE_DISAGREE reads it as a rival of the return and asks for a conflict key; CONFLICT_MEMBER reads it as a component of a total and forbids a key. The line is carried by a FIGURE_DISAGREE waiver whose reason says so. COMPONENT_CLASH lists it. Not changed: making FIGURE_DISAGREE skip components would loosen that rule, and the anderson proposal (the component rule not to apply to a missing count against a return with no missing column) would narrow CONFLICT_MEMBER; either needs a recorded decision.
+
+### Hits (warnings; ids by group)
+- `ASOF_REPORT_ARRIVAL_OWN` (1 lines): us-12c 0186
+- `ASOF_SIGNATURE` (7 lines): us-1c 0679; us-2c-2d3d (listed only, lane still working) 0195, 0207; us-3c-2d (listed only, lane still working) 0074; cs-johnson 0141; cs-cav 0177, 0182
+- `ASOF_SIBLING` (11 lines): us-2c-2d3d (listed only, lane still working) 0219, 0220, 0225, 0458, 0466; us-11c 0227; us-12c 0211, 0237; cs-cav 0168, 0169, 0170
+- `ASOF_CORPS_DAY1` (9 lines): us-2c-1d 0151, 0157, 0162, 0169, 0172, 0179; us-2c-2d3d (listed only, lane still working) 0336; us-3c-1d (listed only, lane still working) 0295; us-6c 0259
+- `COMPONENT_CLASH` (1 lines): cs-hood 0144
+- `WAIVER_TRUTH` (1 lines): us-2c-2d3d (listed only, lane still working) 0539
+- `ASOF_SRC_DAY` (92 lines): us-1c 0015, 0238, 0316, 0459, 0467, 0480, 0481, 0483, 0484, 0485, 0545; us-2c-1d 0283, 0404, 0405; us-2c-2d3d (listed only, lane still working) 0195, 0196, 0208, 0305, 0339, 0450, 0451, 0453, 0454, 0510; us-3c-1d (listed only, lane still working) 0224, 0241, 0281, 0372, 0397, 0409, 0414; us-5c 0155, 0177, 0178, 0180, 0181, 0184, 0193, 0272; us-6c 0111, 0112, 0165; us-art-reserve-horse 0136, 0235, 0268; us-cav 0187, 0188, 0192, 0193, 0198; cs-mclaws 0133, 0134, 0135, 0136, 0137, 0138, 0139, 0140, 0141, 0142, 0143, 0144; cs-pickett 0054; cs-hood 0125, 0127, 0128, 0130; cs-early 0126, 0135; cs-johnson 0135, 0136, 0139; cs-rodes 0199, 0200, 0204; cs-anderson 0186, 0187; cs-heth 0127, 0133, 0134, 0154; cs-pender 0124, 0125; cs-art-1c 0099; cs-art-2c 0080, 0126; cs-art-3c 0018, 0073, 0109; cs-cav 0206, 0256, 0263
+- `ASOF_ENDPOINT` (208 lines): us-1c 0249, 0250, 0251, 0252, 0253, 0254, 0255, 0291, 0408, 0694, 0705, 0706; us-2c-1d 0239, 0240, 0241, 0251, 0252, 0335, 0338, 0339, 0380, 0382, 0383; us-2c-2d3d (listed only, lane still working) 0351, 0353, 0357, 0380, 0381, 0382, 0397, 0405, 0408, 0412, 0430, 0435, 0458, 0465, 0466, 0467, 0468, 0469, 0470, 0471, 0472, 0473, 0474, 0475, 0476, 0477, 0478, 0479, 0480, 0481, 0482, 0483, 0484, 0485, 0486, 0514; us-3c-1d (listed only, lane still working) 0352, 0369, 0371, 0386, 0404, 0427, 0428, 0429, 0430, 0431, 0436; us-3c-2d (listed only, lane still working) 0079, 0182, 0190; us-5c 0229, 0231, 0235, 0237, 0238, 0242, 0243, 0244, 0271; us-6c 0247, 0253, 0255; us-11c 0228; us-12c 0193, 0194, 0211, 0212, 0213, 0214, 0215, 0216, 0217, 0218, 0219, 0220, 0221, 0225, 0226, 0227, 0228, 0229, 0230, 0231, 0232, 0233, 0234, 0235, 0236, 0237, 0238, 0245, 0246, 0247; us-art-corps 0292, 0293, 0294, 0295, 0296; us-art-reserve-horse 0271, 0272; us-cav 0132; cs-mclaws 0058; cs-early 0138, 0141, 0144, 0147, 0150, 0153, 0156, 0159, 0162, 0165, 0168, 0171, 0174, 0177, 0180, 0183, 0186; cs-rodes 0185, 0199, 0200, 0221, 0223, 0225, 0227, 0229, 0231, 0233, 0235, 0237, 0239, 0241, 0243, 0245, 0247, 0249, 0251, 0253, 0255, 0257, 0259, 0261, 0263, 0265, 0268, 0269; cs-anderson 0197, 0198, 0199, 0200, 0201, 0202, 0203, 0204, 0205, 0206, 0207, 0208, 0209, 0210, 0211, 0212, 0213, 0214, 0215, 0216, 0217; cs-heth 0128, 0155; cs-art-1c 0109; cs-art-3c 0015, 0018, 0087, 0088, 0109; cs-cav 0186, 0214, 0223, 0245, 0246, 0247, 0248, 0267, 0269
+
+### Checks
+- `python -I tools/bt/kit_evidence_check.py --all --coverage --require-complete` (plain): 26 groups, 0 errors, exit 0.
+- `python -I tools/bt/kit_evidence_check.py --all --strict --coverage --require-complete`: 26 groups, 0 errors, exit 0.
+- `python -I tools/bt/kit_evidence_selftest.py`: 199 checks, 0 failed. `python -m pytest tests/governance/test_kit_evidence_rules.py`: 169 passed.
+- Changed group file: us-2c-1d (line 0336, one waiver removed). No other group file touched; us-2c-2d3d, us-3c-1d and us-3c-2d only listed.

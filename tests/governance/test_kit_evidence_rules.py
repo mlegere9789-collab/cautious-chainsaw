@@ -812,5 +812,241 @@ class QC10ScopeDay(unittest.TestCase):
         self.assertNotIn('ASOF_WIDE', wcodes(self.line('88th Pennsylvania on 1 July', basis='organization_table')))
 
 
+class DayRead(unittest.TestCase):
+    """Day QC 4 (the day-resolution re-read of 26 groups): rules proposed by the five re-read lanes. A rule is an ERROR only when it fires on no line of the 26 groups (ASOF_REPORT_ARRIVAL);
+    the others list their hits as warnings (RULE_LEVEL)."""
+
+    def rcodes(self, o, entry=REG, **ctx):
+        base = {'before': '', 'after': '', 'back': '', 'head': '', 'rpt': '', 'tail': '', 'para_before': ''}
+        base.update(ctx)
+        return sorted({c for c, _m in RU.line_findings(o, entry, '', ctx=base)})
+
+    # (a) a day cited in the note must be found in the source of the same report
+    def test_a_day_cited_by_the_note_alone(self):
+        o = ev(as_of='1863-07-03', tier='inferred', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='The report is of 3 July.')
+        self.assertIn('ASOF_SRC_DAY', self.rcodes(o, rpt='Report of the battle of July 2. The brigade lay in the wood.'))
+
+    def test_a_day_cited_by_the_note_and_found_in_the_report(self):
+        o = ev(as_of='1863-07-03', tier='inferred', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='The report is of 3 July.')
+        self.assertNotIn('ASOF_SRC_DAY', self.rcodes(o, rpt='On the 3d the brigade lay in the wood.'))
+
+    def test_a_note_that_says_the_passage_gives_no_day(self):
+        o = ev(as_of='1863-07-01/1863-07-03', tier='inferred', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863.')
+        self.assertNotIn('ASOF_SRC_DAY', self.rcodes(o, rpt='The brigade lay in the wood.'))
+
+    def test_a_diary_entry_head_is_a_day_of_the_source(self):
+        o = ev(as_of='1863-06-23', tier='inferred', quote='Obtained 503 new arms from Winchester.', note='Kershaw entry for 23 June.')
+        self.assertNotIn('ASOF_SRC_DAY', self.rcodes(o, rpt='22d. - Returned to camp.\n\n23d. - Obtained 503 new arms from Winchester.'))
+
+    def test_a_table_line_is_not_read_for_note_days(self):
+        o = ev(as_of='1863-07-03', basis='organization_table', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='The table is of 3 July.')
+        self.assertNotIn('ASOF_SRC_DAY', self.rcodes(o, rpt='The brigade lay in the wood.'))
+
+    # (b) an end of the range that no day token supports
+    def test_a_range_end_no_day_token_supports(self):
+        o = ev(as_of='1863-06-04/1863-07-19', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertIn('ASOF_ENDPOINT', self.rcodes(o, rpt='When the division reached Darkesville the men were barefooted.'))
+
+    def test_the_range_ends_named_in_the_report(self):
+        o = ev(as_of='1863-06-04/1863-07-19', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertNotIn('ASOF_ENDPOINT', self.rcodes(o, rpt='We left camp on June 4 and reached Darkesville on the 19th of July.'))
+
+    def test_a_month_range_named_by_its_month(self):
+        o = ev(as_of='1863-06-01/1863-06-30', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertNotIn('ASOF_ENDPOINT', self.rcodes(o, rpt='In June the army marched north.'))
+        self.assertIn('ASOF_ENDPOINT', self.rcodes(o, rpt='The army marched north.'))
+
+    def test_the_days_of_the_battle_are_not_read(self):
+        o = ev(as_of='1863-07-01/1863-07-03', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertNotIn('ASOF_ENDPOINT', self.rcodes(o, rpt='The army fought.'))
+
+    # (c) lines quoting the same passage for different units share an as_of
+    def sib(self, lid, unit, as_of, offset=100, **kw):
+        o = ev(id=lid, unit_id=unit, as_of=as_of, offset=offset, source_id='S', **kw)
+        return (lid, o)
+
+    def test_the_same_passage_for_two_units_with_two_days(self):
+        out = RU.sibling_findings([self.sib('t:1', 'a', '1863-07-02'), self.sib('t:2', 'b', '1863-07-02'), self.sib('t:3', 'c', '1863-07-01/1863-07-03')])
+        self.assertEqual(sorted(out), ['t:3'])
+
+    def test_the_same_passage_with_one_day_is_fine(self):
+        self.assertEqual(RU.sibling_findings([self.sib('t:1', 'a', '1863-07-02'), self.sib('t:2', 'b', '1863-07-02')]), {})
+
+    def test_two_units_with_the_same_two_days_are_fine(self):
+        L = [self.sib('t:1', 'a', '1863-07-02'), self.sib('t:2', 'a', '1863-07-04'), self.sib('t:3', 'b', '1863-07-02'), self.sib('t:4', 'b', '1863-07-04')]
+        self.assertEqual(RU.sibling_findings(L), {})
+
+    def test_other_passages_and_table_rows_are_not_compared(self):
+        self.assertEqual(RU.sibling_findings([self.sib('t:1', 'a', '1863-07-02'), self.sib('t:2', 'b', '1863-07-03', offset=500)]), {})
+        self.assertEqual(RU.sibling_findings([self.sib('t:1', 'a', '1863-07-02', basis='casualty_return'), self.sib('t:2', 'b', '1863-07-03', basis='casualty_return')]), {})
+
+    # (d) the signature of a report takes the date of the report
+    def test_signature_with_the_day_of_the_battle(self):
+        o = ev(basis='report_signature', as_of='1863-07-02', quote='W. W. WHITE, Colonel, Commanding Brigade.', value={'name': 'W. W. White', 'rank': 'Colonel', 'order': 1})
+        c = self.rcodes(o, rpt='x', head='Headquarters Anderson\'s Brigade, August 8, 1863. Sir: I have the honor to report', tail='W. W. WHITE, Colonel.')
+        self.assertIn('ASOF_SIGNATURE', c)
+
+    def test_signature_with_the_date_of_the_report(self):
+        o = ev(basis='report_signature', as_of='1863-08-08', quote='W. W. WHITE, Colonel, Commanding Brigade.', value={'name': 'W. W. White', 'rank': 'Colonel', 'order': 1})
+        self.assertNotIn('ASOF_SIGNATURE', self.rcodes(o, rpt='x', head='Headquarters Anderson\'s Brigade, August 8, 1863. Sir:'))
+
+    def test_a_report_with_no_legible_dateline_is_not_judged(self):
+        o = ev(basis='report_signature', as_of='1863-07-02', quote='W. W. WHITE, Colonel, Commanding Brigade.', value={'name': 'W. W. White', 'rank': 'Colonel', 'order': 1})
+        self.assertNotIn('ASOF_SIGNATURE', self.rcodes(o, rpt='x', head='Headquarters Anderson\'s Brigade, August 2;). ]Sf)3.'))
+        self.assertNotIn('ASOF_SIGNATURE', self.rcodes(o, rpt='x', head='Headquarters, August 8, 1863.', tail='Camp, August 9, 1863.'))
+
+    # (e) the report states the day the unit entered the field
+    def test_the_report_gives_the_arrival_day(self):
+        o = ev(field='casualties', basis='report_statement', as_of='1863-07-01/1863-07-03', quote='The battery lost 6 men slightly wounded.',
+               value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'battery'})
+        c = self.rcodes(o, rpt='The artillery entered the field between 4 and 5 p. m. on the 2d instant. The battery lost 6 men slightly wounded.')
+        self.assertIn('ASOF_REPORT_ARRIVAL_OWN', c)
+        self.assertNotIn('ASOF_REPORT_ARRIVAL', c)
+
+    def test_the_report_names_the_unit_that_arrived(self):
+        o = ev(field='casualties', basis='report_statement', as_of='1863-07-01/1863-07-03', quote='The regiment lost 6 men slightly wounded.',
+               value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'regiment'})
+        c = self.rcodes(o, rpt='The Fifty-seventh Pennsylvania reached the field at 4 p. m. on the 2d instant. The regiment lost 6 men slightly wounded.')
+        self.assertIn('ASOF_REPORT_ARRIVAL', c)
+        self.assertNotIn('ASOF_REPORT_ARRIVAL_OWN', c)
+
+    def test_a_field_that_is_not_the_battle_field(self):
+        o = ev(field='strength', basis='taken_into_action', as_of='1863-07-01', quote='though numbering only 346 men and 24 officers',
+               value={'low': 370, 'high': 370, 'men': 'officers_and_men', 'scope': 'regiment'})
+        c = self.rcodes(o, rpt='It was perhaps 4 o\'clock when our brigade reached the margin of the field; on the 2d the line was re-formed.')
+        self.assertNotIn('ASOF_REPORT_ARRIVAL_OWN', c)
+        self.assertNotIn('ASOF_REPORT_ARRIVAL', c)
+
+    def test_the_range_begins_on_the_day_of_arrival(self):
+        o = ev(field='casualties', basis='report_statement', as_of='1863-07-02/1863-07-03', quote='The battery lost 6 men slightly wounded.',
+               value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'battery'})
+        self.assertNotIn('ASOF_REPORT_ARRIVAL_OWN', self.rcodes(o, rpt='The artillery entered the field between 4 and 5 p. m. on the 2d instant.'))
+
+    def test_two_arrival_days_in_a_report_are_not_judged(self):
+        o = ev(field='casualties', basis='report_statement', as_of='1863-07-01/1863-07-03', quote='The battery lost 6 men slightly wounded.',
+               value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'battery'})
+        self.assertNotIn('ASOF_REPORT_ARRIVAL_OWN', self.rcodes(o, rpt='We arrived on the field on the 1st. The battery arrived on the field on the 2d.'))
+
+    def test_another_units_arrival_is_not_this_units(self):
+        o = ev(field='casualties', basis='report_statement', as_of='1863-07-01/1863-07-03', quote='The battery lost 6 men slightly wounded.',
+               value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'battery'})
+        self.assertNotIn('ASOF_REPORT_ARRIVAL', self.rcodes(o, rpt='General Sykes with the Fifth Corps arrived on the field on the 2d.'))
+
+    def test_the_arrival_rule_is_an_error_for_the_named_unit_and_a_warning_for_the_own_command(self):
+        self.assertEqual(RU.level('ASOF_REPORT_ARRIVAL'), 'error')
+        self.assertEqual(RU.level('ASOF_REPORT_ARRIVAL_OWN'), 'warning')
+
+    # (f) a waiver that says the day found dates other matter must be true
+    def test_the_waiver_says_other_matter_but_the_day_is_in_the_paragraph(self):
+        o = ev(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.',
+               waive_rules={'ASOF_REPORT_DAY': 'the sentence names no day and the day the probe found (2 July) dates other matter in the report; the span stays'})
+        c = self.rcodes(o, back='The brigade marched at dawn on July 2 and formed in line. ', para_before='The brigade marched at dawn on July 2 and formed in line. ')
+        self.assertIn('WAIVER_TRUTH', c)
+
+    def test_the_waiver_says_other_matter_and_the_day_is_in_another_paragraph(self):
+        o = ev(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.',
+               waive_rules={'ASOF_REPORT_DAY': 'the sentence names no day and the day the probe found (2 July) dates other matter in the report; the span stays'})
+        c = self.rcodes(o, back='The brigade marched at dawn on July 2.\n\nThe ammunition was counted. ', para_before='The ammunition was counted. ')
+        self.assertNotIn('WAIVER_TRUTH', c)
+
+    # (g) one day inside the return period, carried by a FIGURE_DISAGREE waiver
+    def test_component_of_the_return_carried_by_a_waiver(self):
+        a = cas('t:0001', 30, as_of='1863-07-02', period='1863-07-02', waive_rules={'FIGURE_DISAGREE': 'the report counts the one day of the fight, the return the three days of the battle'})
+        b = cas('t:0002', 60, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03')
+        self.assertEqual(sorted(RU.component_clash([a, b])), ['t:0001'])
+
+    def test_a_pair_with_no_waiver_is_left_to_the_other_rules(self):
+        a = cas('t:0001', 30, as_of='1863-07-02', period='1863-07-02')
+        b = cas('t:0002', 60, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03')
+        self.assertEqual(RU.component_clash([a, b]), {})
+
+    # (h) a span word that counts the days between two events is not a span of the as_of
+    def test_two_days_before_an_event_is_not_a_span(self):
+        o = ev(as_of='1863-07-02', quote='He rejoined the Fifty-seventh Pennsylvania, Colonel Smith, but two days before the battle and took command.', note='The day is 2 July.')
+        self.assertNotIn('ASOF_NARROW', codes(o))
+
+    def test_two_days_after_and_ago_are_not_spans(self):
+        for ph in ('three days after the fight', 'two days ago', 'four days earlier'):
+            o = ev(as_of='1863-07-02', quote='Colonel Smith took command of the Fifty-seventh Pennsylvania %s.' % ph, note='The day is 2 July.')
+            self.assertNotIn('ASOF_NARROW', codes(o), ph)
+
+    def test_a_real_span_still_flags(self):
+        o = ev(as_of='1863-07-02', quote='For two days the Fifty-seventh Pennsylvania, Colonel Smith, held the hill.', note='The day is 2 July.')
+        self.assertIn('ASOF_NARROW', codes(o))
+
+    # (i) corps that were not on the field on 1 July
+    def cd(self, uid, as_of, **kw):
+        o = ev(unit_id=uid, field='strength', basis='taken_into_action', as_of=as_of, tier='inferred', value={'low': 100, 'high': 100, 'men': 'not_stated'}, **kw)
+        return ('t:0001', o)
+
+    def test_second_corps_unit_starting_on_1_july(self):
+        L = [self.cd('us-2c-1d-cross-5nh', '1863-07-01/1863-07-03', quote='At Gettysburg it lost 80 out of 177 engaged.', note='The quote does not state the day; the span of the battle.')]
+        self.assertEqual(sorted(RU.corps_day1_findings(L)), ['t:0001'])
+
+    def test_a_stated_reason_clears_it(self):
+        L = [self.cd('us-2c-1d-cross-5nh', '1863-07-01/1863-07-03', quote='At Gettysburg it lost 80 out of 177 engaged.', note='The brigade reached the field on the evening of 1 July (the address).')]
+        self.assertEqual(RU.corps_day1_findings(L), {})
+        L = [self.cd('us-2c-1d-cross-5nh', '1863-07-01', quote='On the 1st of July the regiment marched to Gettysburg.')]
+        self.assertEqual(RU.corps_day1_findings(L), {})
+
+    def test_other_corps_and_other_days_are_not_read(self):
+        self.assertEqual(RU.corps_day1_findings([self.cd('us-1c-1d-cutler-56pa', '1863-07-01/1863-07-03', note='x')]), {})
+        self.assertEqual(RU.corps_day1_findings([self.cd('us-2c-1d-cross-5nh', '1863-07-02/1863-07-03', note='x')]), {})
+
+    def test_table_rows_are_not_read(self):
+        o = self.cd('us-5c-1d-tilton-18ma', '1863-07-01/1863-07-04', note='x')[1]
+        o['basis'] = 'organization_table'
+        self.assertEqual(RU.corps_day1_findings([('t:0001', o)]), {})
+
+    # (j) a muster or roll count and an estimate of the same day are not rivals: already so, kept so
+    def test_muster_and_estimate_are_not_rivals(self):
+        a = ev(id='t:0001', field='strength', basis='muster_or_roll', as_of='1863-07-02', value={'low': 833, 'high': 833, 'men': 'not_stated', 'scope': 'regiment'})
+        b = ev(id='t:0002', field='strength', basis='estimate_in_report', as_of='1863-07-02', value={'low': 1000, 'high': 1000, 'men': 'not_stated', 'scope': 'regiment'})
+        self.assertNotEqual(C.identity(a), C.identity(b))
+        self.assertEqual(RU.disagreements([('t:0001', a), ('t:0002', b)], set()), {})
+
+    # (k) guns: the piece count is the quantity; it stays out of the identity (two counts of one battery on one day are a conflict to carry)
+    def test_two_gun_counts_of_one_battery_on_one_day_still_collide(self):
+        a = gun_line('t:0001', 4)[1]
+        b = gun_line('t:0002', 6)[1]
+        self.assertEqual(C.identity(a), C.identity(b))
+
+    # the levels and the checker
+    def test_levels(self):
+        for c in ('ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'WAIVER_TRUTH'):
+            self.assertEqual(RU.level(c), 'warning', c)
+        self.assertEqual(RU.level('ASOF_NARROW'), 'error')
+
+    def test_quote_context_carries_the_report_the_tail_and_the_paragraph(self):
+        raw = 'HEAD July 2.\n\n' + 'x' * 30 + '\n\nPARA before. QUOTE tail ' + 'y' * 50 + '\n\nSigned, August 8, 1863.'
+
+        class Src:
+            def __init__(self):
+                self.raw = raw
+
+            def record_at(self, off):
+                return 'R1', 0, len(raw)
+        start = raw.index('QUOTE')
+        ctx = C.quote_context(Src(), start, start + 5)
+        self.assertIn('Signed, August 8, 1863.', ctx['tail'])
+        self.assertEqual(ctx['para_before'], 'PARA before. ')
+        self.assertTrue(ctx['rpt'].startswith('HEAD') and 'QUOTE' in ctx['rpt'])
+
+    def test_a_warning_rule_does_not_reject_the_line(self):
+        with open(os.path.join(K.EV, 'examples.jsonl'), encoding='utf-8') as f:
+            ex = {o['id']: o for o in map(json.loads, (l for l in f if l.strip()))}
+        o = copy.deepcopy(ex['examples:0002'])
+        o['as_of'] = '1863-06-28'
+        o.pop('waive_rules', None)
+        o['note'] = 'The day is 28 June 1863, a day the report does not name.'
+        p = os.path.join(TMP, 'dayread.jsonl')
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(json.dumps(o, ensure_ascii=False) + '\n')
+        R = C.check_group('examples', p, any_unit=True, strict=True)
+        self.assertIn('ASOF_SRC_DAY', {w['code'] for w in R.warnings})
+        self.assertNotIn('ASOF_SRC_DAY', {e['code'] for e in R.errors})
+        self.assertNotIn(o['id'], R.rejected)
+
+
 if __name__ == '__main__':
     unittest.main()
