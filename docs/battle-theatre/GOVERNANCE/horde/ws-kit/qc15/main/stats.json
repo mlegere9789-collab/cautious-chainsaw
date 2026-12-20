@@ -1,0 +1,223 @@
+{
+ "seed": 20261222,
+ "snapshot": "6127ccbf",
+ "population_evidence_lines": 6416,
+ "sample": 300,
+ "defects": 19,
+ "rate_pct": 6.33,
+ "wilson95_pct": [
+  4.09,
+  9.68
+ ],
+ "target_pct": 2.0,
+ "by_primary_class": {
+  "cut_or_garbled_value_note": {
+   "n": 4,
+   "rate_pct": 1.33,
+   "wilson95_pct": [
+    0.52,
+    3.38
+   ]
+  },
+  "fact_in_value_not_in_quote_or_anchor": {
+   "n": 1,
+   "rate_pct": 0.33,
+   "wilson95_pct": [
+    0.06,
+    1.86
+   ]
+  },
+  "corrupted_name_rank_number_unit": {
+   "n": 6,
+   "rate_pct": 2.0,
+   "wilson95_pct": [
+    0.92,
+    4.29
+   ]
+  },
+  "note_wrong_or_stale": {
+   "n": 3,
+   "rate_pct": 1.0,
+   "wilson95_pct": [
+    0.34,
+    2.9
+   ]
+  },
+  "anchor_not_supporting": {
+   "n": 1,
+   "rate_pct": 0.33,
+   "wilson95_pct": [
+    0.06,
+    1.86
+   ]
+  },
+  "wrong_as_of_or_false_day_sentence": {
+   "n": 1,
+   "rate_pct": 0.33,
+   "wilson95_pct": [
+    0.06,
+    1.86
+   ]
+  },
+  "process_word_in_note": {
+   "n": 3,
+   "rate_pct": 1.0,
+   "wilson95_pct": [
+    0.34,
+    2.9
+   ]
+  }
+ },
+ "secondary_classes": {
+  "process_word_in_note_any": 4,
+  "note": "us-2c-2d3d:0194 carries a duplicated sentence (primary) and a revision trace (process)"
+ },
+ "watch_entries": 73,
+ "sensitivity_if_label_run_together_and_table_context_watches_counted": {
+  "extra_lines": 9,
+  "defects": 28,
+  "rate_pct": 9.33,
+  "wilson95_pct": [
+   6.54,
+   13.16
+  ],
+  "lines": [
+   "cs-mclaws:0072",
+   "cs-mclaws:0102",
+   "cs-mclaws:0108",
+   "us-6c:0018",
+   "us-cav:0058",
+   "us-art-reserve-horse:0002",
+   "cs-mclaws:0039",
+   "us-art-corps:0016",
+   "army-hq:0021"
+  ]
+ },
+ "per_group": {
+  "army-hq": {
+   "sampled": 4,
+   "defects": 0
+  },
+  "cs-anderson": {
+   "sampled": 7,
+   "defects": 2
+  },
+  "cs-art-1c": {
+   "sampled": 6,
+   "defects": 0
+  },
+  "cs-art-2c": {
+   "sampled": 4,
+   "defects": 0
+  },
+  "cs-art-3c": {
+   "sampled": 5,
+   "defects": 0
+  },
+  "cs-cav": {
+   "sampled": 17,
+   "defects": 0
+  },
+  "cs-early": {
+   "sampled": 7,
+   "defects": 1
+  },
+  "cs-heth": {
+   "sampled": 8,
+   "defects": 0
+  },
+  "cs-hood": {
+   "sampled": 10,
+   "defects": 1
+  },
+  "cs-johnson": {
+   "sampled": 9,
+   "defects": 0
+  },
+  "cs-mclaws": {
+   "sampled": 8,
+   "defects": 0
+  },
+  "cs-pender": {
+   "sampled": 6,
+   "defects": 0
+  },
+  "cs-pickett": {
+   "sampled": 5,
+   "defects": 0
+  },
+  "cs-rodes": {
+   "sampled": 13,
+   "defects": 0
+  },
+  "us-11c": {
+   "sampled": 11,
+   "defects": 1
+  },
+  "us-12c": {
+   "sampled": 11,
+   "defects": 0
+  },
+  "us-1c": {
+   "sampled": 27,
+   "defects": 3
+  },
+  "us-2c-1d": {
+   "sampled": 23,
+   "defects": 0
+  },
+  "us-2c-2d3d": {
+   "sampled": 23,
+   "defects": 3
+  },
+  "us-3c-1d": {
+   "sampled": 21,
+   "defects": 2
+  },
+  "us-3c-2d": {
+   "sampled": 7,
+   "defects": 1
+  },
+  "us-5c": {
+   "sampled": 6,
+   "defects": 0
+  },
+  "us-6c": {
+   "sampled": 12,
+   "defects": 0
+  },
+  "us-art-corps": {
+   "sampled": 17,
+   "defects": 2
+  },
+  "us-art-reserve-horse": {
+   "sampled": 20,
+   "defects": 0
+  },
+  "us-cav": {
+   "sampled": 13,
+   "defects": 3
+  }
+ },
+ "defect_ids": [
+  "us-3c-2d:0072",
+  "cs-hood:0148",
+  "us-2c-2d3d:0194",
+  "cs-anderson:0152",
+  "us-cav:0210",
+  "us-1c:0262",
+  "cs-anderson:0025",
+  "us-2c-2d3d:0204",
+  "us-cav:0212",
+  "us-11c:0278",
+  "us-1c:0537",
+  "us-1c:0195",
+  "us-3c-1d:0145",
+  "us-art-corps:0260",
+  "cs-early:0114",
+  "us-cav:0022",
+  "us-3c-1d:0255",
+  "us-art-corps:0273",
+  "us-2c-2d3d:0201"
+ ]
+}
