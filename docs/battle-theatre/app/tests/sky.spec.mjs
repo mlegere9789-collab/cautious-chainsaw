@@ -1,5 +1,6 @@
 // Gate Q10 (night visibility) and the sky: at night times the rendered frame keeps a minimum luminance and contrast with the placeholder units in view, the sky is
 // dimmed (not blackened), and the light direction follows the project's sun and moon table. The luminance floor is a parameter (Settings).
+// Fixture camera (changed 2026-12-20, thresholds NOT changed): the sky and night assertions run from an eye above the tree crowns (a test checks it); the original in-crown view stays as a reported, informational check.
 //   node --test docs/battle-theatre/app/tests/sky.spec.mjs
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { startServer, launch, open, enter, outFile } from './lib.mjs';
@@ -16,23 +17,58 @@ async function lumaStats(buf) {
     const p5 = pc(.05), p95 = pc(.95); return { mean: sum / n, p5, p50: pc(.5), p95, dark: dark / n, michelson: (p95 - p5) / (p95 + p5 + 1e-6) }; }, buf.toString('base64'));
 }
 async function at(t) { await page.locator('#bt-slider').fill(String(Math.floor(t))); await page.evaluate(() => document.activeElement && document.activeElement.blur()); await frames(6); return page.screenshot({ clip: region }); }
-async function lookAtUnits() {
-  await page.evaluate(() => { const a = window.btApp, th = a.theatre, st = a.stage; a.setTime(46890); }); await frames(3);
-  await page.evaluate(() => { const a = window.btApp, th = a.theatre, st = a.stage; const i = st.w.units.findIndex((u, k) => st.present[k] && u.kind === 'line' && u.team === 0 && k > 8); th.controls.flyTo(th.viewFor(st.cx[i], st.cz[i], { dist: 55, height: 7 }), 0); }); await frames(3);
+// The fixture camera. 'crown' is the gate's original view (a line unit, 55 m back, 7 m up): at that spot the eye is INSIDE a tree crown (eye about 24 m, crown top about 34 m), so the frame is a picture of leaves,
+// day and night alike, and no sky or tone model can give it contrast. 'open' is the same view with the eye lifted to CROWN_CLEAR_M above the top of the crown it would sit in (src/director.mjs canopyIndex, the
+// tree list of the vegetation layer) and the pitch re-aimed at the same unit. The assertions of Q10 (below) run on 'open'; 'crown' frames are kept as a reported, informational check.
+const CROWN_CLEAR_M = 4;
+async function lookAtUnits(mode = 'open') {
+  await page.evaluate(() => { const a = window.btApp; a.setTime(46890); }); await frames(3);
+  const info = await page.evaluate(async ([mode, clear]) => { const a = window.btApp, th = a.theatre, st = a.stage, m = await import('./src/director.mjs'), tr = th.vegetation && th.vegetation.trees && th.vegetation.trees();
+    const i = st.w.units.findIndex((u, k) => st.present[k] && u.kind === 'line' && u.team === 0 && k > 8), v = th.viewFor(st.cx[i], st.cz[i], { dist: 55, height: 7 }), can = tr && tr.n ? m.canopyIndex(tr, th.T.h.bind(th.T)) : null, top0 = can ? can(v.x, v.z) : null;
+    if (mode === 'open' && can && top0 > -Infinity) { v.y = Math.max(v.y, top0 + clear); v.pitch = Math.atan2(th.T.h(st.cx[i], st.cz[i]) + 3 - v.y, Math.hypot(st.cx[i] - v.x, st.cz[i] - v.z)); }
+    th.controls.flyTo(v, 0); return { unit: i, x: v.x, z: v.z, eyeAsked: v.y, groundAtEye: th.T.h(v.x, v.z), trees: tr ? tr.n : 0, crownTopAtAsk: top0 }; }, [mode, CROWN_CLEAR_M]); await frames(3);
+  const now = await page.evaluate(async () => { const th = window.btApp.theatre, m = await import('./src/director.mjs'), tr = th.vegetation && th.vegetation.trees && th.vegetation.trees(), c = th.cam, can = tr && tr.n ? m.canopyIndex(tr, th.T.h.bind(th.T)) : null; return { eye: c.y, x: c.x, z: c.z, crownTop: can ? can(c.x, c.z) : null }; });
+  return { ...info, ...now };
 }
 
+test('the fixture camera of the sky assertions is above the crown top at its position (and the in-crown view really is inside a crown)', async () => {
+  const crown = await lookAtUnits('crown'), open = await lookAtUnits('open');
+  console.log(`# fixture camera: in-crown view eye ${crown.eye.toFixed(1)} m, crown top there ${crown.crownTop > -Infinity ? crown.crownTop.toFixed(1) : 'none'} m (ground ${crown.groundAtEye.toFixed(1)}); open view eye ${open.eye.toFixed(1)} m, crown top there ${open.crownTop > -Infinity ? open.crownTop.toFixed(1) : 'none'} m, ${open.trees} trees in the layer`);
+  rows.push({ fixtureCheck: true, crown: { eye: +crown.eye.toFixed(2), crownTop: crown.crownTop > -Infinity ? +crown.crownTop.toFixed(2) : null }, open: { eye: +open.eye.toFixed(2), crownTop: open.crownTop > -Infinity ? +open.crownTop.toFixed(2) : null }, clearance: CROWN_CLEAR_M });
+  assert.ok(open.trees > 0, 'the vegetation layer lists trees (the crown test is not vacuous)');
+  assert.ok(crown.crownTop > crown.eye, `the gate's original camera stands inside a crown (eye ${crown.eye.toFixed(1)} m under the crown top ${crown.crownTop} m): that is why its frames are leaves`);
+  assert.ok(open.crownTop === -Infinity || open.eye >= open.crownTop + CROWN_CLEAR_M - 0.01, `the fixture camera is above the crown top at its position (eye ${open.eye.toFixed(1)} m, crown top ${open.crownTop} m, clearance ${CROWN_CLEAR_M} m)`);
+  assert.ok(open.eye > open.groundAtEye + 3, 'and above the ground');
+});
+
+// The assertions of Q10 on the open camera (thresholds as they always were: mean 24, p5 6, under 2 percent near black, contrast 0.2, night under 0.75 of the day). The same night times on the in-crown camera follow
+// in the next test, reported and not asserted.
+const NIGHT_TIMES = [[7, 3, 20, 30], [7, 3, 22, 0], [7, 3, 23, 30], [7, 4, 1, 0], [7, 4, 2, 30], [7, 4, 3, 30], [7, 2, 0, 30], [7, 2, 23, 0], [7, 6, 1, 30], [7, 9, 0, 30]];
+async function nightFrame(m, d, h, mm) {
+  const t = minOf(m, d, h, mm), s = await lumaStats(await at(t)), env = await page.evaluate(() => { const th = window.btApp.theatre, sm = th.sample; return { sunAlt: sm.sunAlt, moonAlt: sm.moonAlt, moonIllum: sm.moonIllum, moonUp: sm.moonUp, exposure: th.light.exposure, src: sm.src, cloud: th.wx.cloud }; });
+  return { t: `${d} Jul ${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, s, env };
+}
+const rowOf = (fixture, f) => ({ fixture, t: f.t, sunAlt: +f.env.sunAlt.toFixed(1), moonAlt: +f.env.moonAlt.toFixed(1), moonIllum: +f.env.moonIllum.toFixed(0), exposure: +f.env.exposure.toFixed(2), ...Object.fromEntries(Object.entries(f.s).map(([k, v]) => [k, +v.toFixed(3)])) });
+const line = (tag, f) => `# ${tag} ${f.t}  sun ${f.env.sunAlt.toFixed(0)}° moon ${f.env.moonUp ? f.env.moonAlt.toFixed(0) + '° ' + f.env.moonIllum.toFixed(0) + '%' : 'down'}  exposure ${f.env.exposure.toFixed(2)}  mean luma ${f.s.mean.toFixed(1)}  p5 ${f.s.p5}  p95 ${f.s.p95}  contrast ${f.s.michelson.toFixed(2)}  near-black pixels ${(f.s.dark * 100).toFixed(1)}%`;
+
 test('night frames keep luminance and contrast with units in view (Q10), and are dimmer than the day', async () => {
-  await lookAtUnits(); const day = await lumaStats(await at(minOf(7, 3, 13, 30)));
-  const times = [[7, 3, 20, 30], [7, 3, 22, 0], [7, 3, 23, 30], [7, 4, 1, 0], [7, 4, 2, 30], [7, 4, 3, 30], [7, 2, 0, 30], [7, 2, 23, 0], [7, 6, 1, 30], [7, 9, 0, 30]];
-  console.log(`# day 3 Jul 13:30: mean luma ${day.mean.toFixed(1)}/255, p5 ${day.p5}, p95 ${day.p95}, contrast ${day.michelson.toFixed(2)}`);
-  for (const [m, d, h, mm] of times) {
-    const t = minOf(m, d, h, mm), s = await lumaStats(await at(t)), env = await page.evaluate(() => { const th = window.btApp.theatre, sm = th.sample; return { sunAlt: sm.sunAlt, moonAlt: sm.moonAlt, moonIllum: sm.moonIllum, moonUp: sm.moonUp, exposure: th.light.exposure, src: sm.src, cloud: th.wx.cloud }; });
-    rows.push({ t: `${d} Jul ${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, sunAlt: +env.sunAlt.toFixed(1), moonAlt: +env.moonAlt.toFixed(1), moonIllum: +env.moonIllum.toFixed(0), exposure: +env.exposure.toFixed(2), ...Object.fromEntries(Object.entries(s).map(([k, v]) => [k, +v.toFixed(3)])) });
-    console.log(`# night ${d} Jul ${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}  sun ${env.sunAlt.toFixed(0)}° moon ${env.moonUp ? env.moonAlt.toFixed(0) + '° ' + env.moonIllum.toFixed(0) + '%' : 'down'}  exposure ${env.exposure.toFixed(2)}  mean luma ${s.mean.toFixed(1)}  p5 ${s.p5}  p95 ${s.p95}  contrast ${s.michelson.toFixed(2)}  near-black pixels ${(s.dark * 100).toFixed(1)}%`);
-    assert.ok(env.sunAlt < -6, `${d} Jul ${h}:${mm} is night`);
-    assert.ok(s.mean >= 24, `mean luminance ${s.mean.toFixed(1)} below the floor of 24/255`); assert.ok(s.p5 >= 6, `5th percentile ${s.p5}`); assert.ok(s.dark < 0.02, `${(s.dark * 100).toFixed(1)}% of pixels are near black`); assert.ok(s.michelson >= 0.2, `contrast ${s.michelson.toFixed(2)}`);
-    assert.ok(s.mean < day.mean * 0.75, `night frame not dimmer than the day (${s.mean.toFixed(1)} vs ${day.mean.toFixed(1)})`);
+  await lookAtUnits('open'); const day = await lumaStats(await at(minOf(7, 3, 13, 30))); rows.push({ fixture: 'open', t: '3 Jul 13:30 (day)', ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, +v.toFixed(3)])) });
+  console.log(`# day 3 Jul 13:30 (open camera): mean luma ${day.mean.toFixed(1)}/255, p5 ${day.p5}, p95 ${day.p95}, contrast ${day.michelson.toFixed(2)}`);
+  const bad = [];      // every frame is measured and reported before the test fails: one failing time does not hide the others
+  for (const [m, d, h, mm] of NIGHT_TIMES) {
+    const f = await nightFrame(m, d, h, mm), s = f.s; rows.push(rowOf('open', f)); console.log(line('night (open camera)', f));
+    assert.ok(f.env.sunAlt < -6, `${d} Jul ${h}:${mm} is night`);
+    const why = []; if (!(s.mean >= 24)) why.push(`mean luminance ${s.mean.toFixed(1)} below the floor of 24/255`); if (!(s.p5 >= 6)) why.push(`5th percentile ${s.p5}`); if (!(s.dark < 0.02)) why.push(`${(s.dark * 100).toFixed(1)}% of pixels are near black`); if (!(s.michelson >= 0.2)) why.push(`contrast ${s.michelson.toFixed(2)}`);
+    if (!(s.mean < day.mean * 0.75)) why.push(`night frame not dimmer than the day (${s.mean.toFixed(1)} vs ${day.mean.toFixed(1)})`);
+    if (why.length) bad.push(`${f.t}: ${why.join('; ')}`);
   }
+  assert.deepEqual(bad, [], `Q10 frame failures (open camera, thresholds unchanged):\n  ${bad.join('\n  ')}`);
+});
+
+test('INFORMATIONAL (reported, not asserted): the same night frames from the gate\'s original in-crown camera, where the picture is leaves', async () => {
+  const c = await lookAtUnits('crown'); const day = await lumaStats(await at(minOf(7, 3, 13, 30))); rows.push({ fixture: 'in-crown', informational: true, t: '3 Jul 13:30 (day)', eye: +c.eye.toFixed(1), crownTop: +c.crownTop.toFixed(1), ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, +v.toFixed(3)])) });
+  console.log(`# INFO day 3 Jul 13:30 (in-crown camera, eye ${c.eye.toFixed(1)} m inside crown top ${c.crownTop.toFixed(1)} m): mean luma ${day.mean.toFixed(1)}, p5 ${day.p5}, p95 ${day.p95}, contrast ${day.michelson.toFixed(2)}`);
+  for (const [m, d, h, mm] of NIGHT_TIMES) { const f = await nightFrame(m, d, h, mm); rows.push({ ...rowOf('in-crown', f), informational: true }); console.log(line('INFO night (in-crown camera)', f)); assert.ok(f.env.sunAlt < -6 && Number.isFinite(f.s.mean)); }
 });
 
 test('the luminance floor is a parameter: raising it brightens the night monotonically, and its lowest setting still leaves the night visible', async () => {

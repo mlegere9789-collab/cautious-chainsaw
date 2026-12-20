@@ -65,3 +65,15 @@ test('labels: a crowd of units gets no two overlapping words, but every unit kee
   for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) assert.ok(!(B[i][0] < B[j][0] + B[j][2] && B[i][0] + B[i][2] > B[j][0] && B[i][1] < B[j][1] + B[j][3] && B[i][1] + B[i][3] > B[j][1]));
   assert.ok(log.filter(e => e[0] === 'closePath').length >= 12, 'all 12 units are marked even where their words were left out');
 });
+
+test('narrow window (a tablet): the gap tray stands on top of the evidence legend when it would overlap it, never over its text; with no legend rectangle, or room beside it, the place is unchanged', () => {
+  const run = avoid => { const m = mk({ men: 6 }); m.ov.avoid = avoid; m.ov.draw(0, { objects: false, gaps: { units: 3, works: 1 } }); const r = m.log.filter(e => e[0] === 'fillRect').map(e => e[1]).find(r => r[2] > 300); return { x: r[0], y: r[1], w: r[2], h: r[3] }; };
+  const base = run(null), cl = run({ right: 300, top: 560 });
+  assert.equal(base.y, 610, 'the old place without a legend rectangle'); assert.ok(cl.y + cl.h <= 560 - 8 + 0.5, `the tray ends above the legend: ${cl.y + cl.h}`); assert.equal(cl.x, base.x); assert.equal(cl.w, base.w);
+  assert.equal(run({ right: base.x - 20, top: 560 }).y, 610, 'room beside the legend: unchanged');
+});
+
+test('cinema view with the film chapter list at the top: the gap tray stands below the list (it is at the top right and the list is centred, so on a desktop they met); without a list it stays at the inset', () => {
+  const run = below => { const m = mk({ men: 6 }); m.ov.cinema = true; m.ov.insetTop = 100; m.ov.cineBelow = below; m.ov.draw(0, { objects: false, gaps: { units: 3, works: 1 } }); return m.log.filter(e => e[0] === 'fillRect').map(e => e[1]).find(r => r[2] > 300)[1]; };
+  assert.equal(run(0), 114); assert.equal(run(undefined), 114); assert.equal(run(160), 160); assert.equal(run(90), 114, 'never above the inset');
+});

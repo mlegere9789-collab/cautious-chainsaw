@@ -138,3 +138,94 @@ No unit, gun, horse, wagon, flag, earthwork or soldier was added, moved or given
 4. **Cannonade smoke quantity** waits on the batteries the layer places.
 5. **Real-GPU check** of the shadow change, the smoke look, DOF/motion blur cost, the WebGPU shader path (only compiled on SwiftShader), and the **listening review**.
 6. Night-model constants (moon illuminance law, twilight table) to be checked against their sources.
+
+---
+
+# Round 3 (2026-12-20, same day): Q10 fixture camera, night constants and the moon, the ground that is not loaded, Little Round Top, layout evidence
+
+All pictures: software GL (SwiftShader), LOOKED AT one by one; folder `cinema-2026-12-20/round3/`. Real-GPU performance and the listening review remain owed. Nothing was deployed. Decisions: `decision_log.md` DEC-CIN3 (CIN3-1 to CIN3-7), all DELEGATED under DEC-DELEG-K and reversible. No milestone is claimed.
+
+## 1. Q10: the gate's camera was inside a crown; with a valid camera the gate is still FAIL on two frames
+
+**Change (`app/tests/sky.spec.mjs`).** The fixture camera (a line unit, 55 m back, 7 m up) stands in a tree crown: eye 24.4 m, crown top 34.3 m (the vegetation layer's own tree list, 124,570 trees). The sky, night and floor assertions now run from the same view with the eye 4 m above the crown top it would sit in (eye 38.3 m) and the pitch re-aimed at the same unit. **Every threshold is unchanged** (mean 24, p5 6, under 2 percent below 8, Michelson 0.2, night under 0.75 of the day, lowest floor setting at least 12). New subtest: the fixture camera is above the crown top at its position (and the original really is inside one). The in-crown frames are kept as a separate subtest, reported and not asserted (INFORMATIONAL). The failing assertions are now all collected before the test fails, so one bad time no longer hides the rest.
+
+Result of the run (`tools/horde/bench.sh node --test docs/battle-theatre/app/tests/sky.spec.mjs`, stored as `round3/q10-run.log` and `round3/results-sky.json`): 6 subtests ok (camera above the crowns; in-crown frames reported; floor is a monotone parameter and the lowest setting stays visible; light follows the table; day/night strip; no console errors) and **1 FAIL: the night-frame assertions**, on two of the ten times, on the mean only:
+
+| Time (LMT) | open camera: mean / p5 / Michelson | in-crown (as before): mean / p5 / Michelson | moon |
+|---|---|---|---|
+| 3 Jul 13:30 (day) | 85.0 / 33 / 0.73 | 38.2 / 18 / 0.42 | |
+| 3 Jul 20:30 | 33.1 / 17 / 0.46 | 30.1 / 15 / 0.36 | down |
+| **3 Jul 22:00** | **23.3** / 14 / 0.53 | 15.5 / 12 / 0.11 | 7 deg, 88 % |
+| 3 Jul 23:30 | 28.3 / 15 / 0.60 | 15.9 / 12 / 0.14 | 22 deg, 88 % |
+| 4 Jul 01:00 | 33.8 / 18 / 0.54 | 23.6 / 13 / 0.45 | 34 deg, 87 % |
+| 4 Jul 02:30 | 36.7 / 19 / 0.53 | 37.1 / 17 / 0.40 | 41 deg |
+| 4 Jul 03:30 | 38.3 / 20 / 0.51 | 39.0 / 18 / 0.40 | 41 deg |
+| 2 Jul 00:30 | 38.2 / 19 / 0.56 | 40.3 / 18 / 0.41 | 31 deg, 98 % |
+| 2 Jul 23:00 | 30.2 / 14 / 0.63 | 15.8 / 11 / 0.15 | 22 deg, 94 % |
+| 6 Jul 01:30 | 26.6 / 15 / 0.55 | 16.5 / 12 / 0.29 | 33 deg, 68 % |
+| **9 Jul 00:30** | **19.5** / 13 / 0.50 | 14.0 / 12 / 0.08 | 5 deg, 37 % |
+
+The "was 30.1 against 28.7" failure of 20:30 is gone for the reason the round 2 note gave: the day frame of the crown camera was a green blob (38.2), so the night frame could not be "under 0.75 of the day"; the open day frame is 85.0 (limit 63.8) and the night frame 33.1. No near-black pixels anywhere (0.0 percent in all ten). In the crown camera the contrast of the night frames is 0.08 to 0.15 at four times and the picture is leaves; with an open view it is 0.50 to 0.63 everywhere.
+
+**What the failing limit means.** The plan gives no number: p. 114 B.10.5 calls the readability floor "an artistic exposure choice, applied on top of a physically motivated light setup", the boost factors "artistic, not physical", the default "the readable setting required by the owner"; p. 136 Q10 asks for "minimum luminance and contrast". Mean 24 of 255 is DD-G03 (delegated, 2026-11-11, "the owner may tighten or replace; never loosened by Claude"), written first into `sky.spec.mjs`. It is a proxy for "a viewer can identify units, activity and terrain": 23.3 against 24 at 22:00 is 3 percent short with a 5th percentile of 14 and no dark pixels, and 19.5 at 9 Jul 00:30 is a moon 5 degrees up on a 37 percent crescent; both are the darkest of the ten times. I did not tune anything to make them pass. The Settings dial is a weak lever (`tests/night-floor-sweep.mjs`, panel closed, open camera; `round3/night-floor-sweep.json`):
+
+| Time (LMT) | moon | floor 0.34 (default) | 0.38 | 0.42 | 0.46 | 0.50 |
+|---|---|---|---|---|---|---|
+| 3 Jul 21:15 | below horizon, 88 % | 30.4 | 31.7 | 33.0 | 34.3 | 35.5 |
+| 3 Jul 22:00 | 7 deg up, 88 % | **23.3** | 24.1 | 24.9 | 25.6 | 26.4 |
+| 9 Jul 00:30 | 5 deg up, 37 % | **19.5** | 20.2 | 20.9 | 21.5 | 22.2 |
+
+(mean luma of the open-camera frame, 0 to 255; about +0.7 mean for each +0.04 of floor)
+
+So the default 0.34 misses by 0.7 at 22:00, a setting of about 0.38 would pass it, and 9 Jul 00:30 does not pass within the dial's range (the dial's own maximum is 0.6). The darkest night minutes of the full gate (every night minute, DD-G10) are therefore not reachable by the setting; the gate stays FAIL there until the renderer lifts the floor at low moon with a tone curve (real-GPU frames to judge it). Two further observations: (a) `sky.spec.mjs`'s floor subtest measures its frames with the Settings panel open over part of the clip, so its absolute numbers (27.7 to 36.0 over the dial, against 33.8 at 0.34 with the panel closed at the same time, 4 Jul 01:00; the panel-open frame at the default is 31.5) include interface pixels; I left that test as it is (it passes either way: 27.7 against a floor of 12) and say so; (b) the same times on the in-crown fixture show the contrast collapse of round 2 (Michelson 0.08 to 0.15 at four times): a gate that measures leaves cannot measure the sky, which is why the open camera carries the assertions and the in-crown frames are only reported.
+
+Pictures of the open fixture frames: `night-open-day-1330.jpg`, `night-open-2200.jpg`, `night-open-9jul-0030.jpg` (the gate's own camera, `tests/night-probe.mjs` with `OPEN=1`).
+
+## 2. Moon phase and the night constants (R18)
+
+`environment/MOON-PHASE-1863-CHECK.md` and `moon_phase_check_1863.json` (script `tools/bt/check_moon_phase.mjs`). The phase was verified by computation three ways: the table (astropy) and Meeus (`astro.mjs`) agree to 0.02 percentage points and 0.02 degrees at ten minutes of 1 to 4 July; a phase interpolation from the NASA/Espenak principal phases held in `data-src/environment/astro_by_day.json` (full moon 1 Jul 06:46 UT) is within 1.2 points (its linear model's known bias). Illuminated fraction: 98.9 percent on the night of 1 July, 94.9 to 94.3 on 2 July, 88.3 to 87.5 on 3 July; the moon rose about 21:00 on 2 July (3 degrees up at 21:00) and between 21:00 and 22:00 on 3 July (7 degrees up at 22:00), as the plan says. The constants of `environment.mjs` could not be checked against their papers: the reference hosts (NASA eclipse pages, USNO API, ADS, specsim docs) are refused by the session's network settings or do not resolve, and no circumvention was tried; they have to be allowed for a live check. What the held plan allows: the zenith full moon (0.263 lux in the code) agrees with the plan's 0.26; **two disagree**: moonlight at 30 to 40 degrees and 90 to 99 percent (plan 0.1 to 0.2 lux, model 0.044 to 0.108) and the cloud factor (plan 3 to 10 times less under 7/10 cumulus or overcast, model 1.6 at cloud 0.7 and 2.2 at 1.0). The plan calls both inferred. Nothing was changed (a change would darken the night and move Q10 the wrong way with no source behind it); the twilight table and starlight have no source held. All of it stays plausible-procedural; register proposal `cinema3-night-model-constants`.
+
+## 3. The ground that is not loaded (McPherson Ridge and much more)
+
+The 190 m of round 2 understated it. With the real layer (`app/tools/ground-edge-probe.mjs`): at 1 Jul 10:00 **all 33** drawn units present stand outside the loaded 6,160 x 6,123 m ground (farthest 2,698 m); at 16:00 97 of 133 (86 of them more than 500 m outside; 88 north of the edge); on 2 July 16:30, 88 of 414; on 3 July 13:00, 30 of 434. Many are marches that begin off the ground (arrival is a march), but 28 of the 78 gazetteer places have their centre outside it too: Oak Hill 1,167 m, Herr Ridge 895 m, Barlow's Knoll 841 m, the Railroad Cuts 607 m, Oak Ridge 527 m (first-day places, all north or west). **Can the held sources extend it?** Not honestly. The terrain is built from the 3DEP block cache (`tmp/look-dev/basemap/cache/dem/z15`, 327 MB), which is not in this checkout; the National Map host is refused by the session's network settings. Held beyond the box (lng -77.34 to -77.146, lat 39.758 to 39.876): the aerial photograph (could cover it), a grey hillshade with 3x to 6x vertical exaggeration (not invertible) and 10 ft contours smoothed and simplified. A surface interpolated from the contours is possible but is another method with a visible quality step at the seam (about 1 to 2 m vertical error on slopes, more on flats and summits) and would force a re-framing of every baked coordinate (124,570 trees, structures, works); that is an owner choice. Registered as `cinema3-terrain-extent-first-day` (open gap); the film shot keeps its caption "no terrain there". The route that keeps one method: allow the 3DEP host, rerun `build-terrain.py` with a wider box, re-run Q03, Q16, Q21 and the performance gate.
+
+## 4. Little Round Top at 17:30: root cause
+
+`app/tools/layer-probe.mjs` (real layer, default scenario): at 17:30 the 20th Maine is at x -27, z 2096 (Little Round Top) and the 15th and 47th Alabama at x -1509, z 2025 and x -1553, z 2029: 1,483 to 1,527 m apart. **Root cause is the data, not the code.** The only clause that moves Hood's division on 2 July afternoon is CL-250 "Jul 2 15:30 Biesecker's Woods" (a stop); CL-251 "16:30 step-off" has no place; CL-252 (Law commands at the base of Big Round Top) has a date and no clock; CL-255 (night) names two places and schedules none. The layer marches a unit between stops and holds it at the last one; no stop sends Law's regiments to the Round Tops. No code was changed and nothing was invented. Registered as `cinema3-law-brigade-lrt-march`: transcribe Law's brigade from OR 27 part 2 and the regimental accounts (placement lane).
+
+## 5. After-fix cinema pictures and widths
+
+`round3/ui-*.jpg`, `round3/ui-stats.json`; capture `tests/cinema-ui.mjs`. **No horizontal scroll at 390, 768 or 1440 px** (`scrollWidth` equals `innerWidth` in each: 390, 768, 1440; the chapter list sits inside the screen: x 10 w 370, x 23 w 722, x 270 w 900). Looking at them one by one found two layout collisions that round 2 had not caught, fixed here (CIN3-6): at 768 px outside the cinema view the open-gap tray, drawn on the canvas, ran across the evidence legend and hid part of its text; in the cinema view on a desktop the chapter list lay across the tray. The tray now stands on top of the legend when they meet and below the chapter list in the cinema view (`overlay.mjs`, `theatre.mjs`; two tests in `overlay-marks.test.mjs`, 9 pass). Still visible and not changed: on a touch tablet the on-screen joystick and the two scroll buttons lie over the legend and the right end of the tray (pre-existing touch controls); on the phone the tray sits near the line of units in the first film shot; the chapter chips are clipped at the right edge and scroll sideways (by design).
+
+## 6. Summer canopy before and after the shadow change
+
+`tests/cinema-canopy.mjs` renders the same views twice in the same browser build, once with the vegetation module as it stood before the shadow change (`ext/vegetation/gl.mjs` from commit 814d456f, served by a route override; the live file equals HEAD) and once with the current one, and differences the two frames pixel by pixel (`round3/canopy-stats.json`, `round3/canopy-*-before.jpg` / `-after.jpg`; software GL, so this shows the shader path, not a real GPU).
+
+| View (date, hour, sun) | mean abs difference (0 to 255) | pixels differing by more than 6 | by more than 24 |
+|---|---|---|---|
+| summer, Biesecker's Woods, 2 Jul 18:45, sun 7 deg | 0.002 | 0.006 % | 0.002 % |
+| summer, Pitzer's Woods, 2 Jul 18:30, sun 10 deg | 0.009 | 0.044 % | 0.007 % |
+| summer, Culp's Hill, 2 Jul 18:45, sun 7 deg | 0 | 0 | 0 |
+| summer, Wheatfield, 2 Jul 19:00, sun 5 deg | 0 | 0 | 0 |
+| **epilogue, 19 Nov 12:00 (bare crowns), control** | **1.524** | **4.68 %** | **3.60 %** |
+
+Result: in leaf-on summer the change is invisible (at most 0.009 of 255 on average, 0.007 % of pixels by more than 24; I looked at all eight summer frames and cannot tell them apart), so the shadow change does not touch the summer picture. The bare-crown control, which the change was meant for, differs clearly (3.6 % of pixels): the mean luma goes from 104.4 to 105.9, the crown shadows on the ground lose most of the scattered speckle and read as solid shadow shapes under the bare trees. Which of the two a real GPU shows is not known from software GL; that check stays on the real-GPU list. The camera and the sun are identical in each before/after pair (listed in the stats file), so the difference is not a moved view.
+
+## Checks (round 3)
+
+- Node tests, all green: overlay-marks 9 (2 new), director 16, night 5, grade 5, label-placer 7, scene-marks 4, audio-duck 3, audio-host 18, audio3d 38, fx3d 43, weather3d 16, unit 14, structures3d 14, vegetation-shell 7, vegetation-scene 3; `check_governance.py` passes.
+- Q23: FAIL, identical to rounds 1 and 2 (PASS 67 / FAIL 33 / NOT-RUN 2 / N/A 6 of 108). Q03: FAIL, identical (1,408 items: PASS 950, FAIL 453, NOT-RUN 1, BLOCKED-INPUT 3, N/A 1). Logs `round3/q23.log`, `round3/q03.log`.
+- Q10: FAIL (night frames, two of ten times, mean only), see section 1.
+
+## Law check (round 3)
+
+No unit, gun, horse, wagon, flag, earthwork or soldier was added, moved or given an earlier arrival; no night constant, default floor or gate threshold was changed (the Q10 camera moved, its thresholds did not, and the in-crown frames are kept in the report); no height was invented beyond the loaded ground; no number was taken from memory into a claim (the constants are labelled unsourced and the sources that could not be reached are named); no host was circumvented; nothing deployed.
+
+## What is left, ranked (after round 3)
+
+1. **Ground extent** (section 3): allow the 3DEP host (or decide on the contour route) and re-run the terrain build and its gates; 1 July north and west of the town is mostly off the ground.
+2. **Q10 on the darkest minutes**: a renderer-side floor at low moon (tone curve), judged on real-GPU frames; then the full every-minute run of DD-G10.
+3. **Law's brigade placement** (section 4): transcribe from OR 27 part 2.
+4. **Night constants** (section 2): allow the reference hosts; cite or replace each constant; decide on the plan's lux and cloud figures.
+5. Real-GPU check of the shadow change, smoke look, lens, the WebGPU path; the listening review.
+6. Touch controls over the legend and tray on a tablet; chapter chips clipped at the right edge.

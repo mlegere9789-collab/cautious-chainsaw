@@ -255,7 +255,8 @@ export class Theatre {
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
     const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(u => u.tier === 'open gap' && !u.drawn).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
-    this.overlay.cinema = !!st.cinema; this.overlay.insetTop = st.cinema ? Math.max(0, (this.cssH - this.cssW / 2) / 2) : 0; this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
+    this.overlay.cinema = !!st.cinema; { const now = performance.now(); if (!this._avT || now - this._avT > 400) { this._avT = now; const lg = this.root && this.root.querySelector('#bt-legend'), r = lg && lg.getClientRects().length ? lg.getBoundingClientRect() : null; this.overlay.avoid = r ? { right: r.right, top: r.top } : null; const cl = this.root && this.root.querySelector('#bt-cine-list'), cr = cl && cl.children.length && cl.getClientRects().length ? cl.getBoundingClientRect() : null; this.overlay.cineBelow = cr ? cr.bottom + 8 : 0; } }
+     this.overlay.insetTop = st.cinema ? Math.max(0, (this.cssH - this.cssW / 2) / 2) : 0; this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
     if (this.structs) drawStructureMarks(this, this.overlay);
     this.drawRain(dt, wx);
     const p6 = performance.now(); this.bus.emit('frame', dt);
