@@ -321,3 +321,16 @@ a:hover { color: #fff; }
 .pill[data-elements="partial"] { color: var(--warn); border-color: rgba(224, 178, 80, .5); }
 .table tr[data-gap="true"] th { color: var(--gap); }
 .table tr[data-element-status="verified"] th { color: var(--good); }
+
+/* units with no documented position: listed, marked with the open-gap glyph and outline pattern, never drawn on the map */
+.gap-unit { display: grid; grid-template-columns: 18px 1fr; gap: 4px 12px; padding: 10px 6px 10px 4px; border-top: 1px dashed rgba(239, 125, 107, .45); }
+.gap-unit .when { grid-column: 2; font: 600 12px/1.2 var(--sans); color: var(--gap); }
+.gap-unit .when b { font-weight: 700; }
+.gap-unit .what { grid-column: 2; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.gap-unit .glyph { grid-row: 1 / span 2; margin-top: 2px; }
+.gap-note { padding: 8px 4px; text-align: left; font-size: 12.5px; }
+[data-part-tiers] .pill[data-part-tier="documented"] { color: var(--good); border-color: rgba(111, 207, 151, .5); }
+[data-part-tiers] .pill[data-part-tier="inferred"] { color: var(--warn); border-color: rgba(224, 178, 80, .5); }
+[data-part-tiers] .pill[data-part-tier="plausible-procedural"] { color: var(--proc); border-color: rgba(183, 156, 242, .5); }
+[data-part-tiers] .pill[data-part-tier="open gap"] { color: var(--gap); border-color: rgba(239, 125, 107, .5); border-style: dashed; }
+[data-tier-stronger] { color: var(--gap); }

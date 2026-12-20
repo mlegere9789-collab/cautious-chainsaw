@@ -1,9 +1,12 @@
 // Sections of the unit card added by contract 1.3: losses (ranges with their basis), guns, formation, and the per-figure kit manifests. Pure HTML builders over the layer and the stage.
 import { fmtShort, fmtTime, isoToMin } from '../clock.mjs';
-import { esc, pill, fmtN } from './util.mjs';
+import { esc, pill, fmtN, regLink } from './util.mjs';
 import { FIELD_ORDER } from '../history/manifest.mjs';
 import { horseRange, horseLossRange, dismountRecord, dismountShare, dismountCounts, HOLDER, LED, HORSE_LOSS } from '../history/cavalry.mjs';
 import { ROUND_RULE } from '../anim3d/gun-round.mjs';
+import { kitLine, WEAPON_FIELDS } from './kit-links.mjs';
+import { URLS } from '../config.mjs';
+import { glyphSVG } from '../overlay.mjs';
 
 const rng = r => (r.min === r.max ? fmtN(r.min) : `${fmtN(r.min)}-${fmtN(r.max)}`);
 const FATE_LABEL = { killed: 'Killed', wounded: 'Wounded', missing: 'Missing' };
@@ -87,7 +90,8 @@ export function figuresSection(th, u, t) {
     const list = s.by_field[f], label = id => { const it = L.figures.kit.items[id]; return it && it.label ? it.label.split(':')[0] : nice(id); };
     const txt = list.slice(0, 3).map(r => `${esc(r.items.map(label).join(' + '))} <span class="mini">(${fmtN(r.count)})</span>`).join('; ') + (list.length > 3 ? `; <span class="mini">+${list.length - 3} more</span>` : '');
     const tiers = [...new Set(list.map(r => r.tier))];
-    return `<tr><th>${esc(nice(f))}</th><td>${txt}<br><span class="mini">${tiers.map(esc).join(', ')}</span></td></tr>`;
+    const kitLines = WEAPON_FIELDS.includes(f) ? [...new Set(list.slice(0, 3).flatMap(r => r.items))].map(id => `<br>${kitLine(L.figures.kit, id, { glyph: glyphSVG, regLink, fileHref: file => URLS.kit + file.replace(/^kit\//, '') })}`).join('') : '';
+    return `<tr><th>${esc(nice(f))}</th><td>${txt}<br><span class="mini">${tiers.map(esc).join(', ')}</span>${kitLines}</td></tr>`;
   }).join('');
   const flags = Object.entries(s.flags).map(([f, n]) => `${esc(f)} (${fmtN(n)})`).join('; ');
   return head + src + `<p class="mini">On ${esc(s.date)}: ${fmtN(s.n)} manifests; weakest field tier ${esc(s.weakest_tier)}.</p><table class="table">${rows}</table>${flags ? `<p class="mini">Flags: ${flags}</p>` : ''}` + val + sup;

@@ -118,8 +118,8 @@
   "subst": "Deduplicate by event key at ledger build",
   "recon": "Use row IDs, not the total, as the coverage unit",
   "tier": "inferred",
-  "competing": "691 stated; distinct count TBD",
-  "marking": "n/a",
+  "competing": "691 stated (plan rows); distinct count not established; computed from the rows: 14 marked carry-over by the plan, 14 timed July 2 rows inside the overlap stretches the plan names",
+  "marking": "The Events panel (search box, counter and a note above the list) and the About panel state that the timeline's rows are plan rows, not distinct events: \"691 rows, not 691 distinct events\" (the product total of 705 adds the 14 rows of the epilogue chapter, named as such). The note gives the two counts that can be computed from the rows: the rows the plan itself marks \"(carry-over)\" (14, read from the printed time cell) and the rows of the July 2 table that print one clock inside the stretches the plan says another table also covers (14), and says that how many rows restate the same event has not been established, so no count of distinct events is shown. The note links this entry. Tested: app/tests/ui-marks.test.mjs.",
   "impact": "Coverage report",
   "owner_q": "",
   "rec": "",
@@ -27493,5 +27493,49 @@
   "rows": [
    "T2-178"
   ]
+ },
+ {
+  "id": "EG-UI-0001",
+  "title": "Units with no documented position have no map marker (108 open-gap units)",
+  "rids": [
+   "R03",
+   "R11",
+   "R20"
+  ],
+  "cat": "evidence missing (position)",
+  "desc": "108 units of the order of battle are open gaps: no report, ledger or troop-map label the project holds gives them a place at any time, so they are not drawn and the evidence overlay (which draws a mark only for a unit present on the stage) has no mark for them on the map. PDF B.2 says gap nodes surface as map markers in the evidence layer; a map marker needs a place and no place may be invented (Law cl. 4).",
+  "why": "A marker at a guessed point would state a position the record does not give. Where an unplaced unit's marker should stand (for instance at its formation's own marker, never at a guessed point) is a choice about the product the owner has not made (Q23-TRIAGE.md, item 35).",
+  "searched": "Position claims read for these units: see EG-0005 and APPROACH-AUDIT.md (claim by claim). No new position search was made for this entry; it records the marking, not a position.",
+  "subst": "The product lists every such unit in Views, Units under the heading \"Position not documented\", each with the open-gap glyph and outline pattern and its register entry, and draws a tray on the map that states the count (\"Open gap: 108 units and 1 work on the record have no place (position not documented), so they are not drawn\") and points to that list. No place is invented.",
+  "recon": "A per-unit marker on the map at a documented place only; none exists for these units.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "Views, Units: one list entry per unit with the open-gap glyph, the words \"position not documented\" and its register entry (app/src/ui/panels.mjs gapUnitsHtml; tested in app/tests/ui-marks.test.mjs). Map: the gap tray of the evidence overlay (app/src/overlay.mjs drawGapTray) with the count. Not marked on the map unit by unit.",
+  "impact": "108 units (their figures are not drawn); the count is on the map tray and in the list.",
+  "owner_q": "Where does the marker of a unit with no documented position stand on the map (a tray entry, the formation marker, or none)? Absent a decision the units stay listed and counted, not placed.",
+  "rec": "Keep the list and the tray; do not place a marker without a documented place.",
+  "status": "open"
+ },
+ {
+  "id": "EG-UI-0002",
+  "title": "Kit weapons rows that are gaps and are named by no register entry (bowie knife, M1840 heavy saber, M1840 NCO sword, M1850 foot officer sword; three unit assignments; artillery round totals)",
+  "rids": [
+   "R10",
+   "R17",
+   "R04"
+  ],
+  "cat": "evidence missing (weapons table rows)",
+  "desc": "Eight open-gap members of kit/weapons.json are named by no register entry (EG-0979 names the other nine open-gap members): weapons.bowie_knife, weapons.m1840_heavy_saber, weapons.m1840_nco_sword, weapons.m1850_foot_officer_sword; assignments.UA-125NY, assignments.UA-6MN-FLAG, assignments.UA-MICH-1-7; artillery.round_totals. The first two are items of figure manifests that the unit card shows (both reach the cards of drawn units; app/tests/ui-marks.test.mjs asserts it); the kit rows say \"otherwise not retrieved\" and \"specs gap\" (gap id G17).",
+  "why": "The kit table holds no specification, issue window or source for these rows (the rows say so themselves). The rows are the kit pipeline's (kit_*.py modules), not edited by this task.",
+  "searched": "No new source search was made for this entry: it records that the rows have no entry and that the card marks them. The method of EG-0979 (search of the pinned manuals, register/search_logs/) was not run for these rows.",
+  "subst": "The card ties each weapon of a manifest to its kit row and prints \"Gap G17\" with an open mark \"no register entry names this gap yet\" until a link exists (app/src/ui/kit-links.mjs, tested). No specification is invented.",
+  "recon": "Each row stays a gap until a non-lead source states its specification and issue window; the item is drawn as the manifest names it, marked.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "Figure manifests section of the unit card: the kit row of each weapon, its gap id and the open mark; see app/src/ui/kit-links.mjs.",
+  "impact": "Cavalry sabers and sidearms on the cards of cavalry units; three unit assignments and the round totals are not shown on cards.",
+  "owner_q": "No owner decision is needed to keep the gap marked and open. It closes by a source, or by a link of these rows to this entry in kit/weapons.json (the generator tools/bt/kit_weapons_data.py), which is not done here.",
+  "rec": "Link the nine EG-0979 rows and these eight rows by a register key in kit/weapons.json so that gate Q23.8 can read the link in the data.",
+  "status": "open"
  }
 ]

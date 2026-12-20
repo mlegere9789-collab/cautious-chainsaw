@@ -14,7 +14,7 @@ import { mountLayersBlock, mountStructScenarios } from './structures-ui.mjs';
 import { soundPanel, mountSoundBlock } from './sound-panel.mjs';
 import { mountExtToggles } from './ext-panel.mjs';
 import { epilogueCard, epilogueGapsBlock } from './epilogue-ui.mjs';
-import { elementsPill, elementsBlock } from './tl-elements.mjs';
+import { elementsPill, elementsBlock, partTiersHtml, rowCounts, rowCountPlaceholder, rowCountLine, rowCountAbout, rowCountNote, timelineTotals } from './tl-elements.mjs';
 import { sceneMarks, sceneMarksHtml, loadSceneMarkData } from './scene-marks.mjs';
 
 export const PANELS = Object.create(null);      // no inherited names: an added panel called "constructor" or "valueOf" is only a name (ui/ext-panel.mjs, chrome.mjs look panels up by name)
@@ -45,12 +45,12 @@ function epilogueDetail(e, th) {
     <p style="font-size:13.5px;line-height:1.5;color:var(--text)">${esc(e.text)}</p>${e.notes ? `<p class="mini" style="margin-top:6px">${esc(e.notes)}</p>` : ''}
     <table class="table" style="margin-top:8px"><tr><th>Time as printed</th><td>${esc(e.raw)}</td></tr><tr><th>Source row</th><td>Plan page ${e.page}, B.12.2</td></tr></table>${epilogueCard(e, th.epilogue)}</div>`;
 }
-function eventDetail(e, th) {
+export function eventDetail(e, th) {
   if (e.chapter === 'epilogue' && th.epilogue) return epilogueDetail(e, th);
   const mk = eventMarks(e, th);
   const alt = e.alternatives.length ? `<tr><th>Other times given</th><td>${e.alternatives.map(a => esc(a.text)).join('; ')}</td></tr>` : '';
   const win = e.earliest != null && e.latest != null && e.latest !== e.earliest ? `<tr><th>Window</th><td>${fmtShort(e.earliest)} to ${fmtShort(e.latest)} · default ${e.t != null ? fmtShort(e.t) : '—'}</td></tr>` : '';
-  return `<div class="card-body" style="padding:0;margin-bottom:6px"><h3 style="margin-top:4px">Selected event</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${pill(e.tier)}<span class="pill">${esc(e.id)}</span>${mk.pills}${isUnverified(e) ? '<span class="pill" data-status="seeded_unverified" title="Timeline rows stay unverified until checked against a primary source">Seeded, unverified</span>' : '<span class="pill" data-status="verified" title="Supported by a non-lead source; see the register entry">Source-checked</span>'}${elementsPill(e)}</div>
+  return `<div class="card-body" style="padding:0;margin-bottom:6px"><h3 style="margin-top:4px">Selected event</h3><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span class="mini">Plan's tier</span>${pill(e.tier)}<span class="pill">${esc(e.id)}</span>${mk.pills}${isUnverified(e) ? '<span class="pill" data-status="seeded_unverified" title="Timeline rows stay unverified until checked against a primary source">Seeded, unverified</span>' : '<span class="pill" data-status="verified" title="Supported by a non-lead source; see the register entry">Source-checked</span>'}${elementsPill(e)}</div>${partTiersHtml(e, { glyph: glyphSVG })}
     <p style="font-size:13.5px;line-height:1.5;color:var(--text)">${esc(e.text)}</p>${e.notes ? `<p class="mini" style="margin-top:6px">${esc(e.notes)}</p>` : ''}
     <table class="table" style="margin-top:8px"><tr><th>Time as printed</th><td>${esc(e.raw)}${e.parse === 'phrase_only' ? ' · no clock time, so it is not placed on the minute scale' : ''}</td></tr>${win}${alt}
     <tr><th>Source row</th><td>Plan page ${e.page ?? '—'}${e.weak ? ' · weak-source flag' : ''}</td></tr></table>
@@ -60,13 +60,13 @@ PANELS.events = {
   title: 'Timeline events',
   render(body, th) {
     own('events', th, ps => {
-      const f = { q: '', tiers: new Set(TIERS), day: 'all', timed: false };
+      const f = { q: '', tiers: new Set(TIERS), day: 'all', timed: false }, RC = rowCounts(th.timeline), TT = timelineTotals(th.timeline);
       const days = [...new Set(th.timeline.map(e => e.date).filter(d => d != null))].sort((a, b) => a - b);
-      body.innerHTML = `<input class="field" type="search" placeholder="Search ${th.timeline.length} events" aria-label="Search events" data-autofocus id="ev-q">
+      body.innerHTML = `<input class="field" type="search" placeholder="${esc(rowCountPlaceholder(RC))}" aria-label="Search the timeline rows" data-autofocus id="ev-q">
         <div class="seg" role="group" aria-label="Evidence tier">${TIERS.map(t => `<button type="button" data-tier="${t}" aria-pressed="true">${glyphSVG(t, 12)} ${esc(TIER_STYLE[t].label)}</button>`).join('')}</div>
         <div style="display:flex;gap:10px;margin:8px 0 2px"><select class="field" id="ev-day" aria-label="Day" style="flex:1;height:38px"><option value="all">All days</option>${days.map(d => `<option value="${d}">${fmtDate(d)}</option>`).join('')}</select>
         <label class="check" style="flex:none"><input type="checkbox" id="ev-timed"> Timed only</label></div>
-        ${th.epilogue ? epilogueGapsBlock(th.epilogue) : ''}<p class="mini" id="ev-count" aria-live="polite"></p><div id="ev-pin"></div><ul class="list" id="ev-list"></ul>`;
+        ${th.epilogue ? epilogueGapsBlock(th.epilogue) : ''}<p class="mini" id="ev-count" aria-live="polite"></p>${rowCountNote(RC, regLink)}<p class="mini" data-part-totals>Parts of the rows checked one by one: ${fmtN(TT.verified)} of ${fmtN(TT.parts)} are verified; ${fmtN(TT.checked)} of ${fmtN(TT.rows)} rows are source-checked, the rest stay seeded and unverified.</p><div id="ev-pin"></div><ul class="list" id="ev-list"></ul>`;
       const list = body.querySelector('#ev-list'), pin = body.querySelector('#ev-pin'), count = body.querySelector('#ev-count');
       const inRange = e => e.t != null && e.t >= BATTLE.from && e.t < BATTLE.to;
       function draw() {
@@ -76,7 +76,7 @@ PANELS.events = {
           const key = e.date == null ? 'none' : e.date; if (key !== last) { last = key; html += `<li class="day-h" role="presentation">${e.date == null ? 'Date not given' : fmtDate(e.date, true)}${e.chapter === 'epilogue' ? ' <span class="mini">· epilogue chapter</span>' : e.date != null && (e.date < BATTLE.from || e.date >= BATTLE.to) ? ' <span class="mini">· outside the scrubber</span>' : ''}</li>`; }
           html += `<li><button type="button" class="item" data-id="${e.id}" ${e.id === cur ? 'aria-current="true"' : ''}><span class="glyph">${glyphSVG(e.tier, 14)}</span><span class="when">${timeLabel(e)} · ${esc(e.id)}</span><span class="what">${esc(e.label)}</span></button></li>`;
         }
-        list.innerHTML = html || '<li class="empty">No event matches.</li>'; count.textContent = `${rows.length} of ${th.timeline.length} events`;
+        list.innerHTML = html || '<li class="empty">No event matches.</li>'; count.textContent = rowCountLine(rows.length, RC);
       }
       const showPin = () => { pin.innerHTML = th.state.event ? eventDetail(th.state.event, th) : ''; };
       ps.on(body.querySelector('#ev-q'), 'input', debounce(th, e => { f.q = e.target.value; draw(); }, 120));
@@ -98,7 +98,10 @@ PANELS.events = {
 export function gapUnitsHtml(th, ql = '') {
   const gap = th.layer.units.filter(u => u.tier === 'open gap' && !u.drawn && (!ql || u.name.toLowerCase().includes(ql) || u.id.toLowerCase().includes(ql)));
   if (!gap.length) return '';
-  return `<li class="day-h" role="presentation" data-gap-units>Open gap: ${gap.length} units with no place on the record (not drawn)</li>` + gap.map(u => `<li class="gap-unit" data-gap-unit="${esc(u.id)}" data-tier="open gap"><span class="glyph">${glyphSVG('open gap', 14)}</span><span class="when">${esc(u.short)} · ${u.side === 'union' ? 'Union' : 'Confederate'} · open gap</span><span class="what">${esc(u.name)}${u.register ? ' · ' + regLink(u.register, 'Register ' + u.register) : ''}</span></li>`).join('');
+  const total = th.layer.units.filter(u => u.tier === 'open gap' && !u.drawn).length;
+  return `<li class="day-h" role="presentation" data-gap-units>Position not documented: ${ql ? `${gap.length} of ${total}` : gap.length} units (open gap)</li>`
+    + `<li class="empty gap-note" role="presentation">The record gives no place for these units, so none is drawn and no place is guessed. Each is listed here with the open-gap mark and its register entry.</li>`
+    + gap.map(u => `<li class="gap-unit" data-gap-unit="${esc(u.id)}" data-tier="open gap"><span class="glyph">${glyphSVG('open gap', 14)}</span><span class="when">${esc(u.short)} · ${u.side === 'union' ? 'Union' : 'Confederate'} · <b>position not documented</b></span><span class="what">${esc(u.name)} · ${u.register ? regLink(u.register, 'Register ' + u.register) : '<span class="mini" data-gap-unregistered>no register entry names this gap</span>'}</span></li>`).join('');
 }
 
 // ================= Views (camera bookmarks)
@@ -235,7 +238,7 @@ PANELS.info = {
         <h3>What comes from records</h3>
         <dl><dt>${ic('sun')} The sky</dt><dd>The sun and moon are computed for the real place and minute, in local mean time (no standard time existed in 1863). Night is dimmed but never black.</dd>
         <dt>${ic('cloud')} Conditions</dt><dd>Weather and temperature come from the weather record loaded with the page. Where it has nothing for a date, it says so.</dd>
-        <dt>${ic('events')} The timeline</dt><dd>${th.timeline.length} rows, each marked with how well it is supported. A row with no clock time is shown as "time not recorded" and is not placed on the minute scale.</dd>
+        <dt>${ic('events')} The timeline</dt><dd>${esc(rowCountAbout(rowCounts(th.timeline)))} ${rowCountNote(rowCounts(th.timeline), regLink, 'span', false)}</dd>
         <dt>${ic('pin')} Places to fly to</dt><dd>${th.bookmarks.tour.length} tour stops and ${th.bookmarks.monuments.length} monuments from the site's Walkthrough and Monuments sections. They are used only as camera positions.</dd></dl>
         <h3>The ground</h3><p>${esc(GROUND_NOTE)}</p>
         ${th.structs ? `<h3>Structures</h3><p>Fences, walls, buildings, roads and the railway are drawn from the 1863 base-map layers, each with its own error and tier (click one for its card; Views has a switch for every class and lists what is not drawn). They are a reconstruction. Where only a point is known the place is marked with a pole, never a building; heights, roofs, colours and fence styles are generic and marked so; a change the record dates only to a day is shown half and half for that day. Works and pre-existing walls have no mapped line and stay rings at the place named.</p>` : ''}

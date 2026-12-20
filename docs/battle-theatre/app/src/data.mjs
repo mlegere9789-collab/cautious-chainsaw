@@ -19,12 +19,13 @@ export async function loadTimeline() {
     const s = seedById.get(w.id); let cells = (s?.text_raw || '').split(' | ');
     let head = cells.shift(); while (cells.length && (head.split('(').length > head.split(')').length)) head += ' ' + cells.shift();       // a time that wraps inside a bracket
     const ti = cells.findIndex(c => c.trim().toLowerCase() === w.tier), what = ti >= 0 ? cells.slice(0, ti) : cells, after = ti >= 0 ? cells.slice(ti + 1) : [];
+    const carry = /\(carry-?\s*over\)/i.test(head) || (cells.length > 0 && /\(carry-?\s*over\)/i.test(cells[0]));       // the plan's own mark on the row: its printed time cell ends "(carry-over)" (the cell can wrap onto the next one)
     const text = tidy(what.join(' ')), notes = tidy(after.join(' '));
     const timed = w.default != null;
     return {
       id: w.id, tier: w.tier, raw: w.raw, date: w.date ? isoToMin(w.date) : null, t: timed ? w.default : null, earliest: w.earliest, latest: w.latest, approx: !!w.approx,
       phrase: w.phrase, band: w.band, parse: w.parse_status, alternatives: w.alternatives || [], text, notes, label: text.length > 96 ? text.slice(0, text.lastIndexOf(' ', 96)) + '...' : text,
-      page: s?.page ?? null, status: s?.status || 'seeded_unverified', elements: elsById.get(w.id) || null, weak: !!s?.weak_source_flag, register: reg.has('EG-TL-' + w.id) ? 'EG-TL-' + w.id : null,
+      page: s?.page ?? null, status: s?.status || 'seeded_unverified', carry, elements: elsById.get(w.id) || null, weak: !!s?.weak_source_flag, register: reg.has('EG-TL-' + w.id) ? 'EG-TL-' + w.id : null,
     };
   });
   rows.sort((a, b) => (a.t ?? (a.date ?? 1e9) + 0.5) - (b.t ?? (b.date ?? 1e9) + 0.5) || a.id.localeCompare(b.id));
