@@ -16,6 +16,7 @@ import kit_evidence_rules as RU
 import kit_evidence_qc12 as Q12
 import kit_evidence_rowsum as RS
 import kit_evidence_qc13 as Q13
+import kit_evidence_qc14 as Q14
 
 EV = K.EV
 RESULTS = ('not_found', 'ocr_unreadable', 'source_unavailable', 'host_blocked', 'page_missing')
@@ -316,7 +317,7 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                 R.err(order[lid], lid, 'GAP_TERMS_COVER_FIELD', msg)
         for lid, o in R.lines.items():                                                                       # QC 13: a gap says what was run, and the run covered all held sources
             if isinstance(o, dict) and o.get('type') == 'gap':
-                for code, msg in Q13.gap_scope_findings(o) + Q13.gap_search_findings(o):
+                for code, msg in Q13.gap_scope_findings(o) + Q13.gap_search_findings(o) + Q14.gap_findings(o):
                     (R.warn if RU.level(code) == 'warning' else R.err)(order[lid], lid, code, msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
@@ -667,7 +668,7 @@ def check_evidence(R, n, o, units, order, kit, cat):
         for c, m in RU.shape_errors(o):
             E(c, m)
         anchor_text, anchor_recs = check_anchors(R, n, o, src, E)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o, entry, anchor_recs))
+        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o, entry, anchor_recs) + Q14.line_findings(o, entry, anchor_recs, src, start, end))
         for c, m in errs_r:
             (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:
