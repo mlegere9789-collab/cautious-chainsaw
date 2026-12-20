@@ -6,6 +6,7 @@
 // The grade is presentation only: it adds no content and moves no unit. It is a modern film look, not a claim about how 1863 looked (said in the About panel).
 export const VIGNETTE_MAX = 0.12, CINEMA_VIGNETTE_MAX = 0.16, VIGNETTE_INNER = 0.58, NIGHT_KEEP = 0.6;
 const clamp01 = v => Math.min(1, Math.max(0, v));
+export const SHADOW_LIFT = 12, SKY_AMBIENT = [0.16, 0.22, 0.34];      // levels (of 255) of blue at full adaptation; the renderer's sky ambient colour (render/prototype/src/shaders.mjs, amb: the upward end)
 export function computeGrade(tint, { cinema = false } = {}) {
   const m = [1, 1, 1], mix = (c, k) => { for (let i = 0; i < 3; i++) m[i] *= 1 - k * (1 - c[i] / 255); };
   mix([64, 86, 150], tint.night); mix([255, 205, 150], tint.warm); mix([188, 196, 208], tint.grey);
@@ -15,6 +16,9 @@ export function computeGrade(tint, { cinema = false } = {}) {
   // lift: cool at night, warm at golden hour (screen adds this colour: channel values stay below 48, a lift not a wash)
   const night = clamp01(tint.night), warm = clamp01(tint.warm / 0.16);
   const lift = [Math.round(6 * night + 40 * warm), Math.round(9 * night + 22 * warm), Math.round(22 * night + 6 * warm)];
+  // shadow lift (plausible-procedural, with the low-light adaptation it follows: tint.shadow is 0 unless the adaptation is lifting the exposure): a gain scales the whole picture, so the shadow sides stay near navy (5th percentile 14 to 17 of 255 at the dark minutes).
+  // A little more of the night sky's own ambient light, in its colour (the renderer's sky ambient 0.16, 0.22, 0.34: hue kept), is screened over, which lifts the dark pixels by up to SHADOW_LIFT levels in blue and leaves bright ones almost alone (a screen adds less the brighter the pixel is). Bounded, zero by day, at dusk and on bright nights.
+  const sh = clamp01(tint.shadow || 0); if (sh > 0) for (let i = 0; i < 3; i++) lift[i] += Math.round(10 * sh * SHADOW_LIFT * SKY_AMBIENT[i] / SKY_AMBIENT[2]) / 10;
   // vignette: a little deeper at the ends of the day, where the eye wants the frame closed in; capped
   const cap = cinema ? CINEMA_VIGNETTE_MAX : VIGNETTE_MAX, ends = clamp01(Math.max(night, warm)), vignette = +(cap * (0.55 + 0.45 * ends)).toFixed(3);
   return { mul, lift, vignette };

@@ -47,18 +47,32 @@ export const nightLum = lux => 0.05 + 0.30 * Math.min(1, Math.max(0, (Math.log10
 // Basis (for the Settings panel and the register): PDF p. 114 B.10.5 criterion 3, readability floor: "an artistic exposure choice, applied on top of a physically motivated light setup, and is stated openly"; the owner's
 // requirement 11 (night looks like night, but every soldier, fire, gun and bit of activity stays visible); gate Q10 (minimum luminance and contrast). Values are tuned to those, not measured in 1863 or taken from a camera standard.
 export const NIGHT_ADAPT = Object.freeze({
-  tier: 'plausible-procedural', label: 'Low-light adaptation: raises the exposure on the darkest nights (a low moon, starlight alone) so units and ground stay readable',
-  basis: 'Presentation choice, not a historical fact. PDF p. 114 B.10.5 criterion 3 (readability floor): "an artistic exposure choice, applied on top of a physically motivated light setup, and is stated openly"; owner requirement 11 and gate Q10 (night is night but every soldier, gun and activity stays readable). Constants tuned to the readability requirement, not measured.',
-  knee: 0.03, exponent: 0.33, soft: 0.7, gainMax: 2.2, bend: 0.62, ceiling: 0.78, fixedKey: 2.8, moonEdge: -0.3, moonRamp: 1.0,
+  tier: 'plausible-procedural', label: 'Low-light adaptation: raises the exposure on the darkest nights (a low moon, starlight alone) and lifts the shadows a little toward the night sky\'s colour, so units and ground stay readable',
+  basis: 'Presentation choice, not a historical fact. PDF p. 114 B.10.5 criterion 3 (readability floor): "an artistic exposure choice, applied on top of a physically motivated light setup, and is stated openly"; owner requirement 11 and gate Q10 (night is night but every soldier, gun and activity stays readable). Constants tuned to the readability requirement, not measured. The shadow lift (grade.mjs SHADOW_LIFT) is part of it: at most 12 of 255 levels in the sky ambient colour, in proportion to the gain in play.',
+  knee: 0.03, exponent: 0.33, soft: 0.7, gainMax: 2.2, bend: 0.62, ceiling: 0.78, fixedKey: 2.8, keyFrom: -0.833, keyTo: 12,
 });
 // the lifted exposure bends smoothly (tanh) onto the ceiling instead of clipping on it, so the floor dial keeps raising the picture all the way up: strictly increasing, C1, equal to its input below `bend`, never above `ceiling`.
 const softCeiling = x => { const { bend, ceiling } = NIGHT_ADAPT; return x <= bend ? x : bend + (ceiling - bend) * Math.tanh((x - bend) / (ceiling - bend)); };
-// keyShift (e-folds, 0 by default) moves the knee: with no moon up the renderer lights the scene from a fixed high key (55 degrees, see light() below), which already makes the ground read brighter than under a low moon (open-camera frame means
-// 28.5 moonless against 19.5 to 23 under a low moon at the same illuminance, 2026-12-20 probes), so a night with no moon is lifted by far less; the shift fades out as a function of the moon's ALTITUDE (not of the moon-up flag, so the lift is continuous in time): none above `moonEdge` + `moonRamp` (0.7 degrees), all of it below `moonEdge` (-0.3 degrees, near where the flag turns on), a smoothstep between (about four minutes at moonrise). The key light itself still jumps at the flag; the lift is in place about two to four minutes later.
+// The renderer's key light at night (light() below) is a blend of two lights, by the MOON'S ALTITUDE and not by the moon-up flag: a fixed high key (55 degrees up, from 200 degrees) while no moon is up, the moon's own direction
+// (its altitude held at 22 degrees or more) once it is well up, and a smooth blend between, from the horizon (-0.833 degrees, where the table's flag turns) to `keyTo` (12 degrees, about 50 minutes after a moonrise): a smoothstep, zero slope at both ends,
+// so nothing in the key steps or turns suddenly at a moonrise or a moonset (the earlier rule switched the whole key at the flag: a swing of 80 to 93 degrees in a minute and a fall of the frame mean from 28.5 to 21.9 at 3 Jul 21:16).
+// keyShift (e-folds, 0 by default) moves the knee: with no moon up the renderer lights the scene from the fixed high key, which already makes the ground read brighter than under a low moon (open-camera frame means
+// 28.5 moonless against 19.5 to 23 under a low moon at the same illuminance, 2026-12-20 probes), so a night with no moon is lifted by far less; the shift is `fixedKey` times the fixed key's share (1 - the weight above), so the lift and the key light change together, continuously.
+export const moonKeyWeight = alt => smooth(NIGHT_ADAPT.keyFrom, NIGHT_ADAPT.keyTo, alt);
 export function nightAdaptGain(lux, keyShift = 0) {
   const { knee, exponent, soft, gainMax } = NIGHT_ADAPT, x = Math.log(knee / Math.max(lux, 1e-9)) - keyShift;
   if (!(x > 0)) return 1; const sx = x < soft ? x * x / (2 * soft) : x - soft / 2;
   return Math.min(gainMax, Math.exp(exponent * sx));
+}
+
+// the direction between unit vectors a and b at weight w, along the arc between them (equal turning for equal steps of w). Used for the night key (the fixed high key and the moon). Exactly a at w <= 0 and exactly b at w >= 1, so the minutes outside the moon's ramp
+// are the earlier ones to the digit; both lights are always above the horizon (alt 22 and 55 degrees), so the arc is never a half turn. (The twilight blend of sun key and night key stays the earlier straight blend on purpose: a straight blend turns the key up to 7.4 degrees
+// a minute at a sunrise with the moon opposite, but it is continuous, and changing it would change the golden hour and dawn frames, which are held as they were.)
+export function blendDir(a, b, w) {
+  if (!(w > 0)) return [a[0], a[1], a[2]]; if (!(w < 1)) return [b[0], b[1], b[2]];
+  const d = Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), th = Math.acos(d), sn = Math.sin(th);
+  if (sn < 1e-9) return [a[0], a[1], a[2]]; const ka = Math.sin((1 - w) * th) / sn, kb = Math.sin(w * th) / sn;
+  return [a[0] * ka + b[0] * kb, a[1] * ka + b[1] * kb, a[2] * ka + b[2] * kb];
 }
 
 export class Environment {
@@ -93,16 +107,18 @@ export class Environment {
     out.nightLux = nightLux(s, cloud); out.lum = dayW * (1 - 0.32 * cloud) + (1 - dayW) * nightLum(out.nightLux); out.dayW = dayW;
     out.exposure = Math.min(1.05, floor + (1 - floor) * out.lum);
     // low-light adaptation (NIGHT_ADAPT above): a gain on the exposure that is 1 in daylight and bright night; never below the exposure the floor dial gave. opts.nightAdapt (or env.nightAdapt, the Settings switch) = false gives the earlier formula.
-    out.exposureBase = out.exposure; out.adapt = 1;
-    if ((opts.nightAdapt ?? this.nightAdapt) !== false) { const keyShift = NIGHT_ADAPT.fixedKey * (1 - smooth(NIGHT_ADAPT.moonEdge, NIGHT_ADAPT.moonEdge + NIGHT_ADAPT.moonRamp, s.moonAlt)); out.adapt = 1 + (nightAdaptGain(nightLux(s, 0), keyShift) - 1) * (1 - dayW); out.exposure = Math.max(out.exposure, softCeiling(out.exposure * out.adapt)); }
-    const sunAlt = Math.max(s.sunAlt, 9) * R, sunAz = s.sunAz * R, nAlt = Math.max(s.moonUp ? s.moonAlt : 55, 22) * R, nAz = (s.moonUp ? s.moonAz : 200) * R;
-    // world axes: x east, z south, y up. direction TO the light.
+    const kw = moonKeyWeight(s.moonAlt); out.keyMoon = kw; out.exposureBase = out.exposure; out.adapt = 1;
+    if ((opts.nightAdapt ?? this.nightAdapt) !== false) { const keyShift = NIGHT_ADAPT.fixedKey * (1 - kw); out.adapt = 1 + (nightAdaptGain(nightLux(s, 0), keyShift) - 1) * (1 - dayW); out.exposure = Math.max(out.exposure, softCeiling(out.exposure * out.adapt)); }
+    const sunAlt = Math.max(s.sunAlt, 9) * R, sunAz = s.sunAz * R, mAlt = Math.max(s.moonAlt, 22) * R, mAz = s.moonAz * R, fAlt = 55 * R, fAz = 200 * R;
+    // world axes: x east, z south, y up. direction TO the light. The night key: the fixed high key and the moon, blended along the arc by the moon's altitude (moonKeyWeight; exactly the fixed key with no moon, exactly the moon from 12 degrees up); the sun key joins it by dayW as before.
     const sd = [Math.sin(sunAz) * Math.cos(sunAlt), Math.sin(sunAlt), -Math.cos(sunAz) * Math.cos(sunAlt)];
-    const nd = [Math.sin(nAz) * Math.cos(nAlt), Math.sin(nAlt), -Math.cos(nAz) * Math.cos(nAlt)];
-    const v = [0, 1, 2].map(i => sd[i] * dayW + nd[i] * (1 - dayW)), l = Math.hypot(v[0], v[1], v[2]) || 1;
+    const md = [Math.sin(mAz) * Math.cos(mAlt), Math.sin(mAlt), -Math.cos(mAz) * Math.cos(mAlt)], fd = [Math.sin(fAz) * Math.cos(fAlt), Math.sin(fAlt), -Math.cos(fAz) * Math.cos(fAlt)];
+    const nd = blendDir(fd, md, kw), v = [0, 1, 2].map(i => sd[i] * dayW + nd[i] * (1 - dayW)), l = Math.hypot(v[0], v[1], v[2]) || 1;      // the sun/night blend of the twilight is the earlier straight blend, untouched: dusk, dawn and day frames are the earlier ones to the digit wherever the moon key is not in its ramp
     out.sunDir = [v[0] / l, v[1] / l, v[2] / l];
     const warm = smooth(-6, 0, s.sunAlt) * (1 - smooth(0, 12, s.sunAlt)), night = 1 - smooth(-10, 2, s.sunAlt);
-    out.tint = { night: night * (0.8 - 0.2 * moonLum), warm: warm * 0.16, grey: cloud * dayW * 0.14 };   // grade laid over the canvas
+    // shadow: how much of the low-light adaptation is in play, 0 (none: day, twilight, bright night, adaptation off) to 1 (the full gain). The grade (grade.mjs) lifts the shadows a little toward the night sky's ambient colour in proportion to it
+    // (plausible-procedural, the same basis as the gain: a gain scales the whole picture and leaves the shadow sides near navy; this raises them, hue kept, and nothing else).
+    out.tint = { night: night * (0.8 - 0.2 * moonLum), warm: warm * 0.16, grey: cloud * dayW * 0.14, shadow: Math.min(1, Math.max(0, (out.adapt - 1) / (NIGHT_ADAPT.gainMax - 1))) };   // grade laid over the canvas
     return out;
   }
   weatherAt(min, choices = {}) { return this._wx(min, choices); }

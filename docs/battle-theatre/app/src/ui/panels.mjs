@@ -268,7 +268,7 @@ PANELS.settings = {
         ${rng('st-floor', 'Night floor (never black)', 0.15, 0.6, 0.01, S.nightFloor, v => Math.round(v * 100) + '%')}
         <p class="mini">The darkest the picture is allowed to get. Lower is darker; the sky is always dimmed at night, never blackened.</p>
         <label class="check"><input type="checkbox" id="st-adapt" ${S.nightAdapt !== false ? 'checked' : ''}> Low-light adaptation ${pill(NIGHT_ADAPT.tier)}</label>
-        <p class="mini" id="st-adapt-note">${esc(NIGHT_ADAPT.label)}. Only the darkest minutes are lifted (a low moon, starlight alone); bright nights, twilight and day are unchanged, and the colour stays blue. ${esc(NIGHT_ADAPT.basis)}</p>
+        <p class="mini" id="st-adapt-note">${esc(NIGHT_ADAPT.label)}. Only the darkest minutes are lifted (a low moon, starlight alone); bright nights, twilight and day are unchanged, and the colour stays blue. (The night key light itself blends between the fixed high key and the moon with the moon\'s altitude, whatever this switch says, so nothing jumps at a moonrise.) ${esc(NIGHT_ADAPT.basis)}</p>
         <h3>Picture</h3>
         ${rng('st-scale', 'Resolution', 0.5, 1, 0.05, S.renderScale, v => Math.round(v * 100) + '%')}
         ${rng('st-near', 'Close-up detail distance', 20, 90, 5, S.nearR, v => v + ' m')}
