@@ -47,7 +47,7 @@ export async function init(ctx) {
   }
   s.offs.push(th.bus.on('scenario', () => { if (S) { startPlanner(S); S.tq = null; retree(S); } }));
   mountChip(s);
-  th.vegetation = { model, check: opts => checkVegetation(model, opts), stateAt: (id, t, choices) => stateAt(model, id, t, choices || effChoices(S)), status: () => statusOf(), setOn: v => (S ? S.toggle.set(!!v) : false), setOverlay: v => (S ? S.tierToggle.set(!!v) : false), setShell: v => (S && S.shellToggle ? S.shellToggle.set(!!v) : false), pick: (x, z) => pickUnit(S, x, z),
+  th.vegetation = { model, trees: () => (S && S.on && S.trees ? { data: S.trees.data, n: S.trees.n, stride: 9 } : null), check: opts => checkVegetation(model, opts), stateAt: (id, t, choices) => stateAt(model, id, t, choices || effChoices(S)), status: () => statusOf(), setOn: v => (S ? S.toggle.set(!!v) : false), setOverlay: v => (S ? S.tierToggle.set(!!v) : false), setShell: v => (S && S.shellToggle ? S.shellToggle.set(!!v) : false), pick: (x, z) => pickUnit(S, x, z),
     whenReady: () => whenReady(), choose: (id, key) => choose(id, key), planner: () => S && S.planner, effChoices: () => effChoices(S),
     card: (id, t) => { const s = S; if (!s) return null; const u = s.model.unit(id); return u ? unitCard(s, u, t == null ? s.t : t) : null; } };
 }
@@ -161,8 +161,13 @@ function mountChip(s) {
   const th = s.th, left = th.root && th.root.querySelector('#bt-left'); if (!left) return;
   const el = document.createElement('div'); el.id = 'veg-chip'; el.className = 'legend'; el.setAttribute('aria-label', 'Vegetation of July 1863 is shown'); el.style.cssText = 'margin-top:0;align-items:center';
   const c = s.model.data.meta.counts, tiers = s.model.data.meta.tiers.field_crops;
-  el.innerHTML = `<span>${s.ctx.tierMark('plausible-procedural')}</span><span><b style="color:var(--text)">Vegetation of 1863 shown</b></span><span>A reconstruction: ${tiers.documented || 0} documented field, ${tiers.inferred || 0} placed by a rule and ${tiers['plausible-procedural'] || 0} drawn from the district's crop mix; every tree is placed by a seeded scatter.</span><span><button type="button" class="btn-s" data-veg="about" style="min-height:28px">About it</button> <button type="button" class="btn-s" data-veg="tiers" style="min-height:28px">Show tiers</button> <button type="button" class="btn-s" data-veg="hide" style="min-height:28px">Hide</button></span>`;
-  el.addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-veg]') : null; if (!b || !S) return; if (b.dataset.veg === 'hide') S.toggle.set(false); else if (b.dataset.veg === 'about') S.panel.open(); else if (b.dataset.veg === 'tiers') S.tierToggle.set(!(S.gl && S.gl.on.overlay)); }, { signal: s.ac.signal });
+  // The notice reads in full on first view (about 8 s), then folds to one line (the tier mark and the title stay; "Details" opens it again). Nothing is withheld: the mark, the tier and the open question are on the line,
+  // the full text, the panel, the tier overlay and the hide switch one click away. In the cinema view it stays folded.
+  const full = `<span class="veg-detail">A reconstruction: ${tiers.documented || 0} documented field, ${tiers.inferred || 0} placed by a rule and ${tiers['plausible-procedural'] || 0} drawn from the district's crop mix; every tree is placed by a seeded scatter.</span><span class="veg-detail"><button type="button" class="btn-s" data-veg="about" style="min-height:28px">About it</button> <button type="button" class="btn-s" data-veg="tiers" style="min-height:28px">Show tiers</button> <button type="button" class="btn-s" data-veg="hide" style="min-height:28px">Hide</button></span>`;
+  el.innerHTML = `<span>${s.ctx.tierMark('plausible-procedural')}</span><span><b style="color:var(--text)">Vegetation of 1863 shown</b></span><span class="veg-more"><button type="button" class="btn-s" data-veg="more" aria-expanded="true" style="min-height:26px">Details</button></span>${full}`;
+  const fold = on => { el.classList.toggle('veg-compact', on); const b = el.querySelector('[data-veg=more]'); if (b) { b.setAttribute('aria-expanded', String(!on)); b.textContent = on ? 'Details' : 'Fold'; } };
+  el.addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-veg]') : null; if (!b || !S) return; if (b.dataset.veg === 'hide') S.toggle.set(false); else if (b.dataset.veg === 'about') S.panel.open(); else if (b.dataset.veg === 'more') { clearTimeout(s.foldT); fold(!el.classList.contains('veg-compact')); } else if (b.dataset.veg === 'tiers') S.tierToggle.set(!(S.gl && S.gl.on.overlay)); }, { signal: s.ac.signal });
+  s.foldT = setTimeout(() => fold(true), 8000);
   const clock = left.querySelector('.clockface'); if (clock) clock.after(el); else left.prepend(el); s.chip = el; el.hidden = !s.on;
 }
 
@@ -232,7 +237,7 @@ function renderPanel(box, th, sc) {
 export function dispose() {
   const s = S; S = null; if (!s) return;
   if (s.retreeTimer) { clearTimeout(s.retreeTimer); s.retreeTimer = null; }
-  try { s.ac.abort(); } catch { /* gone */ }
+  try { clearTimeout(s.foldT); s.ac.abort(); } catch { /* gone */ }
   stopPump(s);
   for (const off of s.offs || []) { try { off(); } catch { /* the bus is gone */ } }
   if (s.hook) s.hook(); if (s.gl) s.gl.destroy(); if (s.chip) s.chip.remove();

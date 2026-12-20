@@ -14,6 +14,29 @@ export const band = alt => alt >= -0.833 ? 0 : alt >= -6 ? 1 : alt >= -12 ? 2 : 
 export const BAND_NAMES = ['Day', 'Civil twilight', 'Nautical twilight', 'Astronomical twilight', 'Night'];
 const isoKey = day => { const p = parts(day * 1440); return `1863-${String(p.month).padStart(2, '0')}-${String(p.dom).padStart(2, '0')}`; };
 
+// ---- night illuminance. A model of the light that reaches level ground, in lux, from three sources. These are physical formulas applied to the project's own sun and moon positions (the dates are real: the moon's
+// illuminated share and altitude come from the ephemeris table, or from astro.mjs for 7-14 Jul); the constants are textbook values written from memory (Krisciunas and Schaefer 1991 for the moon's magnitude against
+// phase angle, 0.21 mag per air mass for V-band extinction, a Rozenberg-style air mass, the usual twilight and starlight illuminances) and are NOT re-checked against the papers in this repository. They set the look
+// of the night only (render parameters, plausible-procedural), never a historical fact.
+export const LUX_STAR = 0.001;                                     // clear starlight and airglow on the ground, order of magnitude
+export function moonLux(illumPct, altDeg) {
+  if (!(altDeg > 0)) return 0;
+  const f = Math.min(1, Math.max(0, illumPct / 100)), a = Math.acos(2 * f - 1) / R;                        // phase angle in degrees: 0 = full
+  const mag = -12.73 + 0.026 * a + 4e-9 * a ** 4, lux0 = 10 ** (-0.4 * (mag + 14.18));                        // 0.26 lux at full moon, outside the air
+  const sn = Math.sin(altDeg * R), X = 1 / (sn + 0.025 * Math.exp(-11 * sn)), ext = 10 ** (-0.4 * 0.21 * X);   // air mass and extinction
+  return lux0 * ext * sn;                                                                                     // on a horizontal surface
+}
+export function twilightLux(sunAltDeg) {                           // sky light after sunset: log-linear between the usual values (0 deg 400 lux, -6 3.4, -12 0.008, -18 0.0005), 0 above the horizon handled by the day branch
+  const pts = [[0, 2.6], [-6, 0.53], [-12, -2.1], [-18, -3.3]]; if (sunAltDeg >= 0) return 400; if (sunAltDeg <= -18) return 0;
+  for (let i = 0; i < 3; i++) if (sunAltDeg >= pts[i + 1][0]) { const t = (sunAltDeg - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return 10 ** (pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t); }
+  return 0;
+}
+export function nightLux(s, cloud = 0.3) {
+  const sky = 1 - 0.55 * Math.min(1, Math.max(0, cloud));         // cloud takes up to about half of the moon's and the twilight's light (an overcast night is dimmer, not black)
+  return LUX_STAR + (twilightLux(s.sunAlt) + (s.moonUp ? moonLux(s.moonIllum, s.moonAlt) : 0)) * sky;
+}
+export const nightLum = lux => 0.05 + 0.30 * Math.min(1, Math.max(0, (Math.log10(lux) + 3.2) / 3.6));       // -3.2 (starlight) to +0.4 (end of civil twilight): 0.05 to 0.35
+
 export class Environment {
   constructor(eph, weather) {
     this.segs = eph.segments.map(s => ({
@@ -41,7 +64,9 @@ export class Environment {
   light(s, opts = {}, wx = null, out = {}) {
     const floor = opts.nightFloor ?? 0.34, cloud = wx && wx.cloud != null ? wx.cloud : 0.3;
     const dayW = smooth(-4, 10, s.sunAlt), moonLum = s.moonUp ? (s.moonIllum / 100) * smooth(0, 25, s.moonAlt) : 0;
-    out.lum = dayW * (1 - 0.32 * cloud) + (1 - dayW) * (0.06 + 0.16 * moonLum); out.dayW = dayW;
+    // night: the relative scene luminance from the horizontal illuminance of the real sky of that minute (moon phase and altitude from the ephemeris table or the formula, twilight, starlight, cloud),
+    // mapped by its logarithm (the eye's response) onto 0.05 to 0.35 (the earlier moon term spanned 0.06 to 0.22; the mapping is a look choice, not a measurement). Day is untouched.
+    out.nightLux = nightLux(s, cloud); out.lum = dayW * (1 - 0.32 * cloud) + (1 - dayW) * nightLum(out.nightLux); out.dayW = dayW;
     out.exposure = Math.min(1.05, floor + (1 - floor) * out.lum);
     const sunAlt = Math.max(s.sunAlt, 9) * R, sunAz = s.sunAz * R, nAlt = Math.max(s.moonUp ? s.moonAlt : 55, 22) * R, nAz = (s.moonUp ? s.moonAz : 200) * R;
     // world axes: x east, z south, y up. direction TO the light.

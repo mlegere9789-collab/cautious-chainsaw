@@ -158,7 +158,13 @@ void main() {
   vWp = wp; vN = nrm; vInfo = vec4(ib.x, ib.y, leaf * (1.0 - 0.75 * stripT), stripT); vPart = m.z; vV = m.y; gl_Position = vp * vec4(wp, 1.0);
 }`;
 const TREE_SHADOW_VS = `${TREE_VS_BODY}
-void main() { vec3 wp, nrm; float leaf, stripT, keep; treeGeom(wp, nrm, leaf, stripT, keep); if (ib.y > keep || m.z < 0.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
+flat out float vCov;
+void main() { vec3 wp, nrm; float leaf, stripT, keep; treeGeom(wp, nrm, leaf, stripT, keep); vCov = leaf * (1.0 - 0.75 * stripT); if (ib.y > keep || m.z < 0.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
+// A crown that is thin or bare (the November epilogue, a stripped wood) casts the shadow of what is there, not of a solid ball: the shadow pass drops fragments with the same cover curve the colour pass uses to dither the crown,
+// and the shadow filter averages the holes into a lighter, softer shadow. A full canopy (cover 0.9 and up) keeps every fragment, exactly as before.
+const TREE_SHADOW_FS = `#version 300 es
+precision highp float; flat in float vCov; out vec4 o;
+void main() { float c = clamp(vCov, 0.0, 1.0), keepP = 0.10 + 0.90 * smoothstep(0.0, 0.9, c); if (keepP < 0.999) { float h = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); if (h > keepP) discard; } o = vec4(0.0); }`;
 const TREE_FS = /* glsl */`
 uniform vec3 uSpA[24]; uniform vec3 uSpB[24];
 in vec3 vWp; in vec3 vN; flat in vec4 vInfo; flat in float vPart; in float vV; out vec4 o;
@@ -203,7 +209,7 @@ export class VegGL {
     const H = COMMON, made = [];
     try {
       const mk = (name, vs, fs) => { const p = R.prog(name, vs, fs); made.push(p); return p; };
-      this.P = { decal: mk('veg-decal', H + DECAL_VS, H + DECAL_FS), tree: mk('veg-tree', H + TREE_VS, H + TREE_FS), shadow: mk('veg-tree-shadow', H + TREE_SHADOW_VS, '#version 300 es\nprecision highp float; out vec4 o; void main() { o = vec4(0.0); }') };
+      this.P = { decal: mk('veg-decal', H + DECAL_VS, H + DECAL_FS), tree: mk('veg-tree', H + TREE_VS, H + TREE_FS), shadow: mk('veg-tree-shadow', H + TREE_SHADOW_VS, TREE_SHADOW_FS) };
       R.finishProgs();
     } catch (e) {
       // a program that failed to compile or link stays in the renderer's list, and the renderer's own check of the list would then fail for every layer that starts after this one: take ours out

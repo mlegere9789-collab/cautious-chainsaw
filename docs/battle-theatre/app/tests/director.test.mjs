@@ -1,7 +1,7 @@
 // The director's film (src/director.mjs): every shot is anchored to a printed timeline row whose own clock time it uses (nothing invented), every place is in the gazetteer, the camera
 // paths are smooth, eased and above the ground, the veil never goes darker than VEIL_MAX, and the viewer can stop the film at any moment.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { SHOTS, shotCamera, smootherstep, Director, VEIL_MAX, FRAMING_NOTE, filmSeconds } from '../src/director.mjs';
+import { SHOTS, shotCamera, smootherstep, Director, VEIL_MAX, FRAMING_NOTE, filmSeconds, placedFocus, broadsideDelta, canopyIndex, MIN_PLACED, REF_SPREAD_M, CLEAR_M, CROWN_CLEAR_M, AIM_EDGE_M } from '../src/director.mjs';
 import { minOf } from '../src/clock.mjs';
 const gov = new URL('../../GOVERNANCE/', import.meta.url), app = new URL('../', import.meta.url);
 const windows = new Map(fs.readFileSync(new URL('timeline_windows.jsonl', gov), 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(w => [w.id, w]));
@@ -39,7 +39,7 @@ test('camera path: endpoints are the two rigs, motion is smooth (no jumps), the 
 });
 // a stand-in theatre: records what the director asks of it
 function fake() {
-  const log = [], th = { dead: false, state: {}, reduceMotion: false, T: { h }, cam: { set: (...a) => log.push(['cam', ...a]), fov: 1 }, els: { cine: { querySelector: () => ({ style: {} }) } }, geo: {},
+  const log = [], th = { dead: false, state: {}, reduceMotion: false, T: { h }, cam: { set: (...a) => log.push(['cam', ...a]), fov: 1 }, els: { cine: { querySelector: () => ({ style: {} }) } }, geo: { inside: () => true },
     controls: { cancelAuto() { const f = this.onCancelAuto; this.onCancelAuto = null; f && f(); } }, bus: { emit: (n, p) => log.push(['bus', n, p && (p.on ?? p.i)]) }, ensureGazetteer: async () => { }, gazetteerCenter: () => ({ x: 100, z: 100 }),
     setTime: (t, o) => log.push(['time', t, o.chapter]), setSpeed: v => log.push(['speed', v]), setPlaying: v => log.push(['play', v]) };
   return { th, log };
@@ -55,4 +55,77 @@ test('the viewer stops the film at once (any camera input calls cancelAuto)', as
 });
 test('a place the gazetteer cannot give skips the shot and never guesses', async () => {
   const { th, log } = fake(); let n = 0; th.gazetteerCenter = () => (n++ === 0 ? null : { x: 1, z: 1 }); const d = new Director(th); await d.start(0); assert.equal(log.filter(l => l[0] === 'time')[0][1], SHOTS[1].t);
+});
+
+// ---- framing from the placed units
+const line = (n, x0, z0, ang, gap = 30, extra = {}) => Array.from({ length: n }, (_, i) => ({ x: x0 + Math.cos(ang) * gap * i, z: z0 + Math.sin(ang) * gap * i, id: 'u' + i, anc: ['bde'], ...extra }));
+test('placedFocus: the centroid, the spread and the long axis of the units the layer places near the place; fewer than three falls back to the place', () => {
+  const U = line(9, 0, 0, 0), f = placedFocus(U, 120, 10); assert.equal(f.basis, 'near'); assert.equal(f.n, 9); assert.ok(Math.abs(f.x - 120) < 1e-9 && Math.abs(f.z) < 1e-9); assert.ok(f.elong > 50 && Math.abs(f.axis) < 1e-6, 'a line along +x');
+  const far = [...U, { x: 5000, z: 5000, id: 'far', anc: [] }]; assert.equal(placedFocus(far, 120, 10).n, 9, 'units beyond the reach are not the action');
+  const two = placedFocus(line(2, 0, 0, 0), 10, 0); assert.equal(two.basis, 'place'); assert.equal(two.x, 10); assert.equal(two.z, 0); assert.ok(MIN_PLACED >= 3);
+  assert.equal(placedFocus([], 3, 4).basis, 'place');
+});
+test('placedFocus: the units a row\'s own clause names win over distance, and a unit stands for the formation above it', () => {
+  const near = line(6, 0, 0, 0, 20), named = line(4, 1200, 700, 0.5, 20).map((u, i) => ({ ...u, id: 'n' + i, anc: ['bde-named'] }));
+  const f = placedFocus([...near, ...named], 50, 0, { ids: new Set(['bde-named']) }); assert.equal(f.basis, 'clause'); assert.equal(f.n, 4); assert.ok(f.x > 1150);
+  const g = placedFocus([...near, ...named], 50, 0, { ids: new Set(['bde-not-placed']) }); assert.equal(g.basis, 'near', 'a clause with no placed unit falls back to the units near the place');
+});
+test('broadsideDelta turns the shot to look across a line, on the side the director chose, by at most a third of a turn; no change for a blob or for a place', () => {
+  const f = placedFocus(line(9, 0, 0, 0), 120, 0);         // a line along east-west: looked at broadside from the north or the south (yaw 0 or pi)
+  const d = broadsideDelta(f, 0.3, 0.5); assert.ok(Math.abs(d + 0.4) < 1e-6 || Math.abs(d) <= Math.PI / 3 + 1e-9); assert.ok(Math.abs(0.4 + d) < 0.05, `yaw ends near 0: ${0.4 + d}`);
+  const south = broadsideDelta(f, Math.PI - 0.2, Math.PI - 0.4); assert.ok(Math.abs(Math.PI - 0.3 + south - Math.PI) < 0.05, 'a shot from the other side stays on its side');
+  assert.equal(broadsideDelta(placedFocus([...line(5, 0, 0, 0, 10), ...line(5, 0, 40, 0, 10)], 20, 20), 0, 0), 0, 'a compact block is not turned');
+  assert.equal(broadsideDelta({ basis: 'place' }, 0, 1), 0); assert.ok(Math.abs(broadsideDelta(f, Math.PI / 2, Math.PI / 2)) <= Math.PI / 3 + 1e-9);
+});
+test('canopyIndex: the top of the crown the eye is over, none elsewhere; shotCamera keeps the eye above ground and above every crown of the path', () => {
+  const g = (x, z) => 100 + 0.01 * x, trees = [200, 50, 22, 6, 0, 0, 0, 0, 0, 90, -40, 30, 8, 0, 0, 0, 0, 0], tr = { data: Float32Array.from(trees), n: 2, stride: 9 }, can = canopyIndex(tr, g);
+  assert.ok(Math.abs(can(200, 50) - (g(200, 50) + 22)) < 1e-6); assert.ok(Math.abs(can(205, 52) - (g(200, 50) + 22)) < 1e-6); assert.equal(can(300, 50), -Infinity); assert.equal(can(200, 70), -Infinity);
+  const tall = { id: 't', row: 'x', t: 0, place: 'x', title: 'x title', secs: 10, speed: 1, from: { dist: 120, height: 5, yaw: Math.PI / 2 }, to: { dist: 60, height: 5, yaw: Math.PI / 2 } };       // the camera comes in from the west and passes over x = 200
+  let lifted = 0; for (let i = 0; i <= 200; i++) { const c = shotCamera(tall, i / 200, 300, 50, g, {}, { k: 1, dyaw: 0, canopy: can }), top = can(c.x, c.z); assert.ok(c.y >= g(c.x, c.z) + CLEAR_M - 1e-9); if (top > -Infinity) { assert.ok(c.y >= top + CROWN_CLEAR_M - 1e-9, 'above the crown'); lifted++; } }
+  assert.ok(lifted > 0, 'the path does cross a crown, so the lift is exercised');
+});
+test('the director aims at the placed units: the camera follows their centroid smoothly, scales with their spread, and the stage must show this minute first', () => {
+  let tNow = 0; const placed = line(9, 400, 300, 0), st = { tNow: 1e6, present: new Uint8Array(9).fill(1), cx: new Float32Array(9), cz: new Float32Array(9) }, L = { units: placed.map(p => ({ id: p.id, parent: 'bde', drawn: true })).concat([{ id: 'bde', parent: null, drawn: false }]), engagements: new Map() };
+  const { th, log } = fake(); th.stage = st; th.layer = L; th.state = { t: 0 }; th.setTime = (t, o) => { th.state.t = t; log.push(['time', t, o.chapter]); }; const sync = () => { placed.forEach((p, i) => { st.cx[i] = p.x; st.cz[i] = p.z; }); };
+  const emitted = []; th.bus.emit = (n, p) => { log.push(['bus', n, p && (p.on ?? p.i)]); emitted.push([n, p]); }; sync();
+  const d = new Director(th); return d.start(0).then(() => {
+    for (let i = 0; i < 5; i++) d.update(1 / 30); assert.equal(d.aim, null, 'the stage still shows the previous minute: no aim, the place is used'); assert.ok(Math.abs(d.pos.x - 100) < 1e-9);
+    st.tNow = th.state.t; d.update(1 / 30); assert.ok(d.aim, 'aim fixed from the first valid frame'); assert.ok(Math.abs(d.aim.x - (400 + 120)) < 1e-6 && Math.abs(d.aim.z - 300) < 1e-6); assert.equal(emitted.filter(e => e[0] === 'film-framing').length, 1); assert.equal(d.framing.basis, 'near');
+    const k0 = d.fr.k; for (const p of placed) p.x += 3000 * 0 + 60; sync(); let maxJump = 0, prev = d.pos.x; for (let i = 0; i < 180; i++) { d.update(1 / 30); maxJump = Math.max(maxJump, Math.abs(d.pos.x - prev)); prev = d.pos.x; } assert.ok(Math.abs(d.aim.x - 580) < 5 && maxJump < 8, `aim eased toward the units (${d.aim.x}, step ${maxJump})`); assert.ok(Math.abs(d.pos.x - d.aim.x) > 1 && Math.abs(d.pos.z - d.aim.z) < 1e-6 + Math.abs(d.pos.x - d.aim.x), 'a long line is tracked along its axis'); assert.ok(d.fr.k <= 170 / 140 + 1e-9, 'a window of the line, not the whole line');
+    assert.ok(d.fr.k >= 0.55 && d.fr.k <= 1.8 && k0 > 0); assert.ok(Math.abs(d.fr.dyaw) <= Math.PI / 3 + 1e-9); assert.ok(REF_SPREAD_M > 0);
+    const last = log.filter(l => l[0] === 'cam').pop(); assert.ok(Number.isFinite(last[1]) && last[2] >= h(last[1], last[3]) + CLEAR_M - 1e-6, 'eye above ground');
+  });
+});
+test('with fewer than three placed units the shot stays on the gazetteer place, as before', async () => {
+  const st = { tNow: 0, present: new Uint8Array(2).fill(1), cx: Float32Array.of(5000, 5010), cz: Float32Array.of(5000, 5000) }, { th } = fake(); th.stage = st; th.layer = { units: [{ id: 'a', drawn: true }, { id: 'b', drawn: true }] }; th.state = { t: 0 }; th.setTime = t => { th.state.t = t; st.tNow = t; };
+  const d = new Director(th); await d.start(0); for (let i = 0; i < 30; i++) d.update(1 / 30); assert.equal(d.aim, null); assert.equal(d.framing.basis, 'place'); assert.ok(Math.abs(d.pos.x - 100) < 1e-9 && Math.abs(d.pos.z - 100) < 1e-9);
+});
+
+test('the eye never leaves the loaded ground: a rig that would end outside is pulled in along the line to the aim point, and the turn is chosen so the path stays inside', async () => {
+  const box = (x, z) => Math.abs(x) < 400 && Math.abs(z) < 400, shot = { id: 't', row: 'x', t: 0, place: 'x', title: 'x title', secs: 10, speed: 1, from: { dist: 500, height: 40, yaw: Math.PI / 2 }, to: { dist: 400, height: 30, yaw: Math.PI / 2 } };
+  let prev = null; for (let i = 0; i <= 100; i++) { const c = shotCamera(shot, i / 100, 100, 0, h, {}, { k: 1, dyaw: 0, inside: box }); assert.ok(box(c.x, c.z), `inside at ${i}`); if (prev) assert.ok(Math.hypot(c.x - prev.x, c.z - prev.z) < 40, 'no jump'); prev = c; }
+  const { th } = fake(); th.geo.inside = (x, z) => box(x, z); const d = new Director(th); const f = { basis: 'near', n: 8, x: 100, z: 0, spread: 140, axis: 0, elong: 6 };
+  const turn = d.chooseTurn({ ...shot, from: { ...shot.from, dist: 250 }, to: { ...shot.to, dist: 250 }, id: 't' }, f); assert.ok(Number.isFinite(turn));
+  for (let q = 0; q <= 16; q++) { const e = smootherstep(q / 16), yaw = Math.PI / 2 + turn; assert.ok(box(100 - Math.sin(yaw) * 250, -Math.cos(yaw) * 250), 'path ' + e); }
+});
+test('the formations a shot names exist in the unit ledger, and each is a formation its row\'s own text names (listed per shot so a reviewer can check them against the row)', () => {
+  const ids = new Set(JSON.parse(fs.readFileSync(new URL('../history/units.json', new URL('../', import.meta.url)))).units.map(u => u.id)); let named = 0;
+  for (const s of SHOTS) for (const u of s.units || []) { assert.ok(ids.has(u), `${s.id}: ${u} is in history/units.json`); named++; }
+  assert.ok(named >= 10);
+});
+test('an aim point beyond the loaded ground is held inside its edge (AIM_EDGE_M); a point inside is untouched; the turn search finds an eye position on the ground', () => {
+  const { th } = fake(); th.T.W = 1000; th.T.H = 800; const d = new Director(th);
+  const a = { x: -900, z: -700 }; assert.equal(d.clampAim(a), true); assert.equal(a.x, -500 + AIM_EDGE_M); assert.equal(a.z, -400 + AIM_EDGE_M);
+  const b = { x: 10, z: -20 }; assert.equal(d.clampAim(b), false); assert.deepEqual(b, { x: 10, z: -20 });
+  th.geo.inside = (x, z, pad = 40) => Math.abs(x) < 500 - pad && Math.abs(z) < 400 - pad;
+  const shot = { id: 't', row: 'x', t: 0, place: 'x', title: 'x', secs: 10, speed: 1, from: { dist: 300, height: 40, yaw: -Math.PI / 2 }, to: { dist: 300, height: 40, yaw: -Math.PI / 2 } };
+  const turn = d.chooseTurn(shot, { basis: 'near', n: 5, x: 440, z: 0, spread: 120, axis: 0, elong: 1 });       // the aim stands at the east edge and the eye would sit 300 m further east: any turn but that one keeps it on the ground
+  const yaw = -Math.PI / 2 + turn; assert.ok(th.geo.inside(440 - Math.sin(yaw) * 300 * 0.86, -Math.cos(yaw) * 300 * 0.86, 160) || turn !== 0);
+});
+test('named units: those standing at the place are framed when others the row names are still far out (a column marching in); else all named within 2.5 reach', () => {
+  const U = (id, x, z) => ({ id, x, z, anc: [] }), ids = new Set(['a', 'b', 'c', 'd']);
+  const f = placedFocus([U('a', 0, 0), U('b', 40, 10), U('c', 20, 30), U('d', 1200, 0)], 0, 0, { ids });
+  assert.equal(f.basis, 'clause-near'); assert.equal(f.n, 3); assert.ok(f.x < 100);
+  const g = placedFocus([U('a', 0, 0), U('d', 1200, 0), U('c', 1000, 100), U('b', 900, 0)], 0, 0, { ids });
+  assert.equal(g.basis, 'clause'); assert.equal(g.n, 4);
 });

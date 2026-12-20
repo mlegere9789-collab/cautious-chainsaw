@@ -270,6 +270,8 @@ PANELS.settings = {
         ${rng('st-scale', 'Resolution', 0.5, 1, 0.05, S.renderScale, v => Math.round(v * 100) + '%')}
         ${rng('st-near', 'Close-up detail distance', 20, 90, 5, S.nearR, v => v + ' m')}
         ${rng('st-mid', 'Mid detail distance', 120, 500, 20, S.midR, v => v + ' m')}
+        <label class="check"><input type="checkbox" id="st-dof" ${S.lensDof !== false ? 'checked' : ''}> Cinema view: depth of field (soft distance behind the subject)</label>
+        <label class="check"><input type="checkbox" id="st-blur" ${S.lensBlur !== false ? 'checked' : ''}> Cinema view: motion blur on camera moves</label>
         <h3>Marks</h3>
         <label class="check"><input type="checkbox" id="st-works" ${S.works ? 'checked' : ''}> Show works (fences, earthworks)</label>
         <label class="check"><input type="checkbox" id="st-motion" ${th.reduceMotion ? 'checked' : ''}> Reduce motion (no flights, no rain streaks)</label>
@@ -279,6 +281,8 @@ PANELS.settings = {
       bind('st-scale', v => { S.renderScale = v; th.sizeCanvas(true); }, v => Math.round(v * 100) + '%');
       bind('st-near', v => { S.nearR = v; th.host.setLod(S.nearR, S.midR); }, v => v + ' m');
       bind('st-mid', v => { S.midR = v; th.host.setLod(S.nearR, S.midR); }, v => v + ' m');
+      ps.on(body.querySelector('#st-dof'), 'change', e => { S.lensDof = e.target.checked; });
+      ps.on(body.querySelector('#st-blur'), 'change', e => { S.lensBlur = e.target.checked; });
       ps.on(body.querySelector('#st-works'), 'change', e => { S.works = e.target.checked; });
       ps.on(body.querySelector('#st-motion'), 'change', e => { S.reduceMotion = e.target.checked; });
       mountSoundBlock(body, th, ps);

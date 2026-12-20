@@ -16,6 +16,7 @@ import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
 import { Director } from './director.mjs';
+const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
 import { computeGrade, vignetteCSS } from './grade.mjs';
 import { Controls } from './controls.mjs';
 import { Overlay } from './overlay.mjs';
@@ -45,7 +46,7 @@ export class Theatre {
   constructor(tpl, opts = {}) {
     this.tpl = tpl; this.opts = opts; this.scope = new Scope('theatre'); this.bus = new Bus(); this.dead = false; this.ready = false; this.root = null; this.host = null;
     this.state = { t: minOf(7, 1, 12), chapter: 'battle', playing: false, speed: 1, rate: 0, scenario: DEFAULT_SCENARIO(), overlay: true, cinema: false, film: false, selected: -1, selectedObj: -1, layers: DEFAULT_LAYERS(), structPD: {}, structChoice: {}, hover: -1, event: null, panel: null, follow: false,
-      settings: { nightFloor: DEFAULTS.nightFloor, renderScale: DEFAULTS.renderScale, nearR: DEFAULTS.nearR, midR: DEFAULTS.midR, reduceMotion: null, labels: true, works: true, lightLock: false } };
+      settings: { lensDof: true, lensBlur: true, nightFloor: DEFAULTS.nightFloor, renderScale: DEFAULTS.renderScale, nearR: DEFAULTS.nearR, midR: DEFAULTS.midR, reduceMotion: null, labels: true, works: true, lightLock: false } };
     this.perf = { frames: [], cpu: [], gpu: [], long: [], longEntry: [], n: 0, maxKeep: 1500, phase: { light: 0, stage: 0, upload: 0, structs: 0, fx: 0, ext: 0, render: 0, overlay: 0, ui: 0 } }; this.anim = { t: 60, rate: 1 }; this.needSeek = true; this.needFx = true; this.light = {}; this.sample = {}; this.wx = null; this.lastLightKey = '';
     this.counters = { frames: 0, uploads: 0, replays: 0 };
   }
@@ -164,7 +165,7 @@ export class Theatre {
     on = !!on; if (on === this.state.cinema) return; this.state.cinema = on; this.root.dataset.cinema = on ? 'on' : 'off'; this.els.cine.hidden = !on; this.lastLightKey = ''; this.closePanel?.(false); if (!on) this.director?.stop('left');
     this.bus.emit('cinema', on); this.announce(on ? 'Cinema view. Press Escape to leave.' : 'Cinema view off.');
   }
-  async playFilm() { if (!this.director) this.director = new Director(this); this.setCinema(true); await this.director.start(0); }
+  async playFilm(from = 0) { if (!this.director) this.director = new Director(this); this.setCinema(true); if (this.director.active) this.director.goto(from); else await this.director.start(from); }
   // ---- time
   setTime(min, o = {}) {
     const ch = o.chapter || this.state.chapter; const t = clampT(min, ch);
@@ -237,7 +238,7 @@ export class Theatre {
     const smp = this.env.sample(st.t, this.sample), wx = (this._wxT === undefined || Math.abs(st.t - this._wxT) > 0.5 || this._wxDirty) ? (this._wxDirty = false, this._wxT = st.t, this.wx = this.env.weatherAt(st.t, st.scenario.choices)) : this.wx;
     const lt = this.env.light(smp, { nightFloor: S.nightFloor }, wx, this.light);
     if (S.lightLock && this._lock) { Object.assign(lt, this._lock); }
-    this.host.setLight(lt.sunDir, lt.exposure); this.applyGrade(lt, smp);
+    this.host.setLight(lt.sunDir, lt.exposure); this.applyGrade(lt, smp); this.applyLens(dt);
     const p1 = performance.now();
     // stage (units, guns) at this time
     this.stage.animT = this.anim.t; const stats = this.stage.apply(st.t); const p2 = performance.now();
@@ -277,6 +278,17 @@ export class Theatre {
     const st = this.state, stage = this.stage, anim = this.anim.t;
     this.host.replayFx(this.cam, anim, a => stage.applyGunsAt(st.t - (anim - a) / 60));
     stage.applyGunsAt(st.t); stage.apply(st.t);
+  }
+  // Lens of the cinema view: depth of field focused on what the camera looks at (the director's aim, else the ground at the middle of the picture) and motion blur from the camera's own move. The prototype's post
+  // pass runs its eight taps either way, so the options cost no extra pass; both are off outside the cinema view and under reduced motion, and each has a switch in Settings. A look, not a record.
+  applyLens(dt) {
+    const R = this.host && this.host.R; if (!R || !R.o || !R.o.flags) return; const S = this.state.settings, on = this.state.cinema && !this.reduceMotion, c = this.cam;
+    const dof = on && S.lensDof !== false ? 1 : 0, mb = on && S.lensBlur !== false ? 1 : 0; R.o.flags.dof = dof; R.o.flags.mblur = mb; R.o.dofStrength = LENS.dof; R.o.mblurStrength = LENS.blur;
+    if (!dof) return;
+    let target = 120; const d = this.director;
+    if (d && d.active && d.pos) target = Math.hypot(d.pos.x - c.x, this.T.h(d.pos.x, d.pos.z) + 3 - c.y, d.pos.z - c.z);
+    else { const f = c.fwd; let t = 20; for (; t < 2500; t += 25) if (c.y + f[1] * t < this.T.h(c.x + f[0] * t, c.z + f[2] * t)) break; target = Math.min(t, 2500); }
+    const k = this._focus == null ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) / 0.35); this._focus = (this._focus ?? target) + (target - (this._focus ?? target)) * k; R.focus = Math.max(8, this._focus);
   }
   applyGrade(lt, smp) {
     const g = computeGrade(lt.tint, { cinema: !!this.state.cinema }), key = g.mul.join(',') + '|' + g.lift.join(',') + '|' + g.vignette;

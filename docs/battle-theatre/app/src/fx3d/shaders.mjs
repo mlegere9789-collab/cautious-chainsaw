@@ -27,7 +27,7 @@ uniform mat4 uVP; uniform vec3 uCam; uniform vec3 uRight; uniform vec3 uUp; unif
 uniform vec4 uLight;        // x ambient, y direct, z albedo, w Henyey-Greenstein g
 uniform vec2 uKappa;        // extinction m2/kg: smoke, dust
 uniform vec4 uExtra;        // x exposure floor (night is never black), y soft-particle scale, z/w near/far
-out vec2 vUV; out vec4 vCol; out float vOD; out float vKind; out float vViewZ; out float vRs; out float vSeed;
+out vec2 vUV; out vec4 vCol; out float vOD; out float vKind; out float vViewZ; out float vRs; out float vSeed; out vec3 vSunV; out vec3 vFloor;
 const float SPRITE_K = ${C.SPRITE_K.toFixed(4)};
 uint fmix(uint h){ h ^= h >> 16u; h *= 0x85ebca6bu; h ^= h >> 13u; h *= 0xc2b2ae35u; h ^= h >> 16u; return h; }
 uint hash4(uint a, uint b, uint c, uint d){ uint h = fmix(a ^ 0x9e3779b9u); h = fmix((h ^ b) + 0x7f4a7c15u); h = fmix((h ^ c) + 0x94d049bbu); h = fmix((h ^ d) + 0xbf58476du); return h; }
@@ -52,7 +52,7 @@ void main(){
   float n = max(a5.x, 1.0), A1 = a5.y, A2 = a5.z; bool uncertain = a5.w > 0.5;
   float age = uNow - a0.w;
   vec2 q = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2.0 - 1.0; vUV = q; vSeed = float(seed & 0xffffu);
-  vec3 c = a0.xyz; vec3 right = uRight, up = uUp; float size = 0.0; vKind = 0.0; vOD = 0.0; vCol = vec4(0.0); vRs = 1.0;
+  vec3 c = a0.xyz; vec3 right = uRight, up = uUp; float size = 0.0; vKind = 0.0; vOD = 0.0; vCol = vec4(0.0); vRs = 1.0; vFloor = vec3(0.0); vSunV = vec3(uSun.x * 0.0, 0.0, 1.0);
   uint ui = uint(i);
   float jit = u01(seed, ui, 3u, 4u), ph = u01(seed, ui, 4u, 4u);
   if (age < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }                               // nothing exists before its cause
@@ -76,7 +76,8 @@ void main(){
     vec3 lit = vec3(uLight.z * (uLight.x + uLight.y * hgPhase(cosT, uLight.w) * shadow));
     lit = max(lit, vec3(uLight.z * uExtra.x));                                                     // luminance floor: never black (gate Q10)
     vec3 tint = vKind > 0.5 ? vec3(0.78, 0.70, 0.58) : (ty == 13 ? vec3(0.42, 0.40, 0.40) : vec3(1.0));
-    vCol = vec4(lit * tint, 1.0);
+    vCol = vec4(lit * tint, 1.0); vFloor = vec3(uLight.z * uExtra.x) * tint;
+    vSunV = vec3(dot(uSun, uRight), dot(uSun, uUp), -dot(uSun, cross(uUp, uRight)));           // the light in the sprite's own frame (x right, y up, z toward the viewer): the puff is shaded as a lit ball
   } else if (ty == 3){                                                                              // muzzle blast ring: sprites on a circle normal to the barrel
     vec3 ax = normalize(a2.xyz + vec3(1e-6)); vec3 t1 = normalize(cross(ax, vec3(0.0, 1.0, 0.0)) + vec3(1e-5)); vec3 t2 = cross(ax, t1);
     float R = A1 * A2 * (1.0 - exp(-age / A2)); float th = 6.2831853 * (float(i) + ph) / n;
@@ -120,7 +121,7 @@ export const GLSL_FRAG = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D uDepth;   // linear view depth of the opaque scene (metres), same size as the target
 uniform vec4 uExtra;        // x exposure floor, y soft-particle scale (1 = fade over the sprite radius), z/w unused
-in vec2 vUV; in vec4 vCol; in float vOD; in float vKind; in float vViewZ; in float vRs; in float vSeed;
+in vec2 vUV; in vec4 vCol; in float vOD; in float vKind; in float vViewZ; in float vRs; in float vSeed; in vec3 vSunV; in vec3 vFloor;
 layout(location = 0) out vec4 outColor;
 float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)) + vSeed) * 43758.5453); }
 float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hsh(i), hsh(i + vec2(1.0, 0.0)), f.x), mix(hsh(i + vec2(0.0, 1.0)), hsh(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -128,10 +129,14 @@ void main(){
   float r2 = dot(vUV, vUV);
   if (vKind < 1.5){                                                                                  // smoke and dust: premultiplied alpha, optical depth profile (1 - r^2)^2
     if (r2 > 1.0) discard;
-    float er = 0.7 + 0.6 * vnoise(vUV * 3.0 + vSeed);                                                // noise erosion keeps the edge from reading as a disc
+    float n1 = vnoise(vUV * 3.0 + vSeed), n2 = vnoise(vUV * 7.3 + vSeed * 1.7), n3 = vnoise(vUV * 15.0 + vSeed * 2.3);
+    float er = 0.7 + 0.6 * (0.6 * n1 + 0.28 * n2 + 0.12 * n3);                                       // three octaves of erosion (mean 1, as before: the optical depth is the same): billowed edges, not a disc
     float a = 1.0 - exp(-vOD * er * (1.0 - r2) * (1.0 - r2));
     float scene = texelFetch(uDepth, ivec2(gl_FragCoord.xy), 0).r; float soft = clamp((scene - vViewZ) / (vRs * uExtra.y + 1e-3), 0.0, 1.0);
-    a *= soft; outColor = vec4(vCol.rgb * a, a);
+    // look only: the puff is shaded as a ball lit from the light's side (its normal bent by the noise), denser middles a little greyer; the colour never falls below the night floor of the vertex stage
+    vec3 nrm = normalize(vec3(vUV, sqrt(max(1.0 - r2, 0.0))) + vec3(0.45 * (n2 - 0.5), 0.45 * (n3 - 0.5), 0.0));
+    float shade = (0.80 + 0.42 * smoothstep(-0.55, 0.9, dot(nrm, normalize(vSunV)))) * mix(1.0, 0.84, clamp(0.22 * vOD * (1.0 - r2), 0.0, 1.0));
+    a *= soft; outColor = vec4(max(vCol.rgb * shade, vFloor) * a, a);
   } else if (vKind < 2.5){                                                                           // flash jet: additive, hot core to orange tip
     float cx = abs(vUV.y); float prof = exp(-4.0 * cx * cx) * (1.0 - 0.5 * max(vUV.x, 0.0)); outColor = vec4(vCol.rgb * prof, 0.0);
   } else if (vKind < 3.5){                                                                           // flame tongue
@@ -158,7 +163,7 @@ struct U { vp: mat4x4<f32>, cam: vec4<f32>, right: vec4<f32>, up: vec4<f32>, sun
 @group(0) @binding(2) var<storage, read> cum: array<u32>;
 @group(0) @binding(3) var<storage, read> wind: array<vec2<f32>>;
 @group(0) @binding(4) var sceneDepth: texture_2d<f32>;
-struct VOut { @builtin(position) pos: vec4<f32>, @location(0) uv: vec2<f32>, @location(1) col: vec4<f32>, @location(2) od: f32, @location(3) kind: f32, @location(4) viewz: f32, @location(5) rs: f32, @location(6) seed: f32, };
+struct VOut { @builtin(position) pos: vec4<f32>, @location(0) uv: vec2<f32>, @location(1) col: vec4<f32>, @location(2) od: f32, @location(3) kind: f32, @location(4) viewz: f32, @location(5) rs: f32, @location(6) seed: f32, @location(7) sunv: vec3<f32>, @location(8) flr: vec3<f32>, };
 fn windDisp(age: f32) -> vec2<f32> {
   if (age <= 0.0) { return vec2<f32>(0.0); }
   var f = select(1.0 + log(age / ${C.WIND_AGE0.toFixed(2)}) / log(${C.WIND_AGE_R.toFixed(2)}), age / ${C.WIND_AGE0.toFixed(2)}, age <= ${C.WIND_AGE0.toFixed(2)});
@@ -168,7 +173,7 @@ fn windDisp(age: f32) -> vec2<f32> {
 fn hgPhase(c: f32, g: f32) -> f32 { return (1.0 - g * g) / (4.0 * pow(1.0 + g * g - 2.0 * g * c, 1.5)) + 0.75; }
 fn F(e: u32, k: u32) -> f32 { return ev[e * GSTRIDE + k]; }
 @vertex fn vs(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VOut {
-  var o: VOut; o.pos = vec4<f32>(2.0, 2.0, 2.0, 1.0); o.uv = vec2<f32>(0.0); o.col = vec4<f32>(0.0); o.od = 0.0; o.kind = 0.0; o.viewz = 0.0; o.rs = 1.0; o.seed = 0.0;
+  var o: VOut; o.pos = vec4<f32>(2.0, 2.0, 2.0, 1.0); o.uv = vec2<f32>(0.0); o.col = vec4<f32>(0.0); o.od = 0.0; o.kind = 0.0; o.viewz = 0.0; o.rs = 1.0; o.seed = 0.0; o.sunv = vec3<f32>(0.0, 0.0, 1.0); o.flr = vec3<f32>(0.0);
   let nev = u32(u.now_first_nev.z); let s = ii;
   var lo: u32 = 0u; var hi: u32 = nev - 1u;
   for (var it: u32 = 0u; it < 15u; it = it + 1u) { if (lo >= hi) { break; } let m = (lo + hi + 1u) >> 1u; if (cum[m] <= s) { lo = m; } else { hi = m - 1u; } }
@@ -201,7 +206,8 @@ fn F(e: u32, k: u32) -> f32 { return ev[e * GSTRIDE + k]; }
     var lit = u.light.z * (u.light.x + u.light.y * hgPhase(cosT, u.light.w) * shadow);
     lit = max(lit, u.light.z * u.extra.x);
     var tint = vec3<f32>(1.0); if (dusty) { tint = vec3<f32>(0.78, 0.70, 0.58); } else if (ty == 13) { tint = vec3<f32>(0.42, 0.40, 0.40); }
-    o.col = vec4<f32>(vec3<f32>(lit) * tint, 1.0);
+    o.col = vec4<f32>(vec3<f32>(lit) * tint, 1.0); o.flr = vec3<f32>(u.light.z * u.extra.x) * tint;
+    o.sunv = vec3<f32>(dot(sun, right), dot(sun, up), -dot(sun, cross(up, right)));
   } else if (ty == 3) {
     let ax = normalize(v0 + vec3<f32>(1e-6)); let t1 = normalize(cross(ax, vec3<f32>(0.0, 1.0, 0.0)) + vec3<f32>(1e-5)); let t2 = cross(ax, t1);
     let R = A1 * A2 * (1.0 - exp(-age / A2)); let th = 6.2831853 * (f32(i) + ph) / n; let f = 1.0 - exp(-age / tauD); let w = windDisp(age);
@@ -242,10 +248,13 @@ fn vnoise(p: vec2<f32>, seed: f32) -> f32 { let i = floor(p); var f = fract(p); 
   let r2 = dot(fin.uv, fin.uv);
   if (fin.kind < 1.5) {
     if (r2 > 1.0) { discard; }
-    let er = 0.7 + 0.6 * vnoise(fin.uv * 3.0 + vec2<f32>(fin.seed), fin.seed);
+    let n1 = vnoise(fin.uv * 3.0 + vec2<f32>(fin.seed), fin.seed); let n2 = vnoise(fin.uv * 7.3 + vec2<f32>(fin.seed * 1.7), fin.seed); let n3 = vnoise(fin.uv * 15.0 + vec2<f32>(fin.seed * 2.3), fin.seed);
+    let er = 0.7 + 0.6 * (0.6 * n1 + 0.28 * n2 + 0.12 * n3);
     var a = 1.0 - exp(-fin.od * er * (1.0 - r2) * (1.0 - r2));
     let scene = textureLoad(sceneDepth, vec2<i32>(fin.pos.xy), 0).r; let soft = clamp((scene - fin.viewz) / (fin.rs * u.extra.y + 1e-3), 0.0, 1.0);
-    a = a * soft; return vec4<f32>(fin.col.rgb * a, a);
+    let nrm = normalize(vec3<f32>(fin.uv, sqrt(max(1.0 - r2, 0.0))) + vec3<f32>(0.45 * (n2 - 0.5), 0.45 * (n3 - 0.5), 0.0));
+    let shade = (0.80 + 0.42 * smoothstep(-0.55, 0.9, dot(nrm, normalize(fin.sunv)))) * mix(1.0, 0.84, clamp(0.22 * fin.od * (1.0 - r2), 0.0, 1.0));
+    a = a * soft; return vec4<f32>(max(fin.col.rgb * shade, fin.flr) * a, a);
   } else if (fin.kind < 2.5) {
     let cx = abs(fin.uv.y); let prof = exp(-4.0 * cx * cx) * (1.0 - 0.5 * max(fin.uv.x, 0.0)); return vec4<f32>(fin.col.rgb * prof, 0.0);
   } else if (fin.kind < 3.5) {
