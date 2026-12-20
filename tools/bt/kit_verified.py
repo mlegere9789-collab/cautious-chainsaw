@@ -29,6 +29,15 @@ def crosswalk_aliases(roster_ids):
     return {v['kit']: u for u, v in sorted(cw.items()) if v.get('kit') and v.get('how') == 'alias' and u in roster_ids}
 
 
+def presence_engaged(values):
+    """The engagement of a unit from its roster values: a line whose engaged is not_stated (a table row that prints the unit and its commander) says nothing a line stating it could contradict, so it is left out
+    when any line states yes, no or partly (the checker reads the lines the same way, kit_evidence_check.values_differ); the lines that state it must agree, yes with partly is partly, anything else is a conflict."""
+    eng = sorted({x.get('engaged') or 'not_stated' for x in values})
+    stated = [e for e in eng if e != 'not_stated']
+    eng = stated or eng
+    return eng[0] if len(eng) == 1 else 'partly' if set(eng) <= {'yes', 'partly'} else 'conflict'
+
+
 def cite_of(o):
     d = {'id': o['id'], 'source_id': o.get('source_id'), 'part': o.get('part'), 'report_id': o.get('report_id'), 'printed_page': o.get('printed_page'), 'offset': o.get('offset')}
     return {k: v for k, v in d.items() if v is not None}
@@ -175,8 +184,7 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
             ro = by.get('roster', [])
             if ro:
                 v = [o['value'] for o in ro]
-                eng = sorted({x.get('engaged', 'not_stated') for x in v})
-                rec['presence'] = {'engaged': eng[0] if len(eng) == 1 else 'partly' if set(eng) <= {'yes', 'partly'} else 'conflict', 'designations': sorted({x['designation'] for x in v}), 'tier': tier_of(ro), 'evidence_ids': [o['id'] for o in ro], 'cite': [cite_of(o) for o in ro[:3]]}
+                rec['presence'] = {'engaged': presence_engaged(v), 'designations': sorted({x['designation'] for x in v}), 'tier': tier_of(ro), 'evidence_ids': [o['id'] for o in ro], 'cite': [cite_of(o) for o in ro[:3]]}
             cm = sorted(by.get('commander', []), key=lambda o: (o['value']['order'], (o.get('conflict') or {}).get('alt', ''), o['id']))
             if cm:
                 rec['commanders'] = [dict({'order': o['value']['order'], 'name': o['value']['name'], 'rank': o['value']['rank'], 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o)}, **{k: o['value'][k] for k in ('rank_printed', 'role', 'change', 'from', 'to') if o['value'].get(k) is not None},

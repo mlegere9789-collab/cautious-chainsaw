@@ -2,7 +2,7 @@
 Seven classes of defect that sampling kept missing are now checker ERRORS: ASOF_NARROW, ASOF_POINT, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE
 (plus WAIVER for a malformed waiver and ANCHOR for an anchor that is not in the source).
 Run: python3 -I tests/governance/test_kit_evidence_rules.py"""
-import copy, json, os, sys, unittest
+import copy, datetime, json, os, sys, unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt'))
@@ -1168,6 +1168,716 @@ class QC11(unittest.TestCase):
         b = dict(a, officers=4)
         self.assertFalse(C.values_differ(self._members(a, b, field='strength')))
         self.assertTrue(C.values_differ(self._members(a, dict(b, high=105), field='strength')))
+
+
+class MutationKills(unittest.TestCase):
+    """Chk audit (mutation check of the day-read rules): each test below kills a mutant of kit_evidence_rules.py or kit_evidence_check.py that the earlier tests let live (a guard of the rule removed, a condition forced).
+    tmp/chkaudit/mutate.py makes the mutants; every test here passes on the real code and fails on its mutant."""
+
+    def rc(self, o, entry=REG, **ctx):
+        base = {'before': '', 'after': '', 'back': '', 'head': '', 'rpt': '', 'tail': '', 'para_before': ''}
+        base.update(ctx)
+        return sorted({c for c, _m in RU.line_findings(o, entry, '', ctx=base)})
+
+    # --- ASOF_SRC_DAY: a note that cites no day of the range, or a line with no report text, is not judged
+    def test_src_day_needs_a_report_and_a_cited_day(self):
+        o = ev(as_of='1863-07-03', tier='inferred', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='The report is of 3 July.')
+        self.assertNotIn('ASOF_SRC_DAY', self.rc(o, rpt=''))
+        self.assertEqual(RU.src_day_findings(o, *RU.parse_asof(o['as_of'])[:2], 'q', '', None), [])
+        o = ev(as_of='1863-07-03', tier='inferred', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='Colonel Smith commanded the regiment.')
+        self.assertNotIn('ASOF_SRC_DAY', self.rc(o, rpt='The brigade lay in the wood on the left.'))
+
+    # --- ASOF_ENDPOINT
+    def test_endpoint_needs_a_report_and_skips_table_rows(self):
+        o = ev(as_of='1863-06-04/1863-07-19', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertNotIn('ASOF_ENDPOINT', self.rc(o, rpt=''))
+        o = ev(as_of='1863-06-04/1863-07-19', basis='organization_table', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertNotIn('ASOF_ENDPOINT', self.rc(o, rpt='The army marched.'))
+
+    def test_endpoint_month_named_clears_only_a_month_edge(self):
+        o = ev(as_of='1863-06-04/1863-06-19', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertIn('ASOF_ENDPOINT', self.rc(o, rpt='In June the army marched north.'))
+
+    def test_endpoint_token_must_have_the_day_and_the_month(self):
+        o = ev(as_of='1863-06-04/1863-06-19', quote='The men of the Fifty-seventh Pennsylvania were barefooted, Colonel Smith.')
+        self.assertIn('ASOF_ENDPOINT', self.rc(o, rpt='We left camp on June 4 and came to the river on July 19.'))      # the day with another month
+        self.assertIn('ASOF_ENDPOINT', self.rc(o, rpt='We left camp on June 4 and came to the river on June 20.'))      # the month with another day
+        self.assertNotIn('ASOF_ENDPOINT', self.rc(o, rpt='We left camp on June 4 and came to the river on June 19.'))
+
+    # --- ASOF_SIGNATURE
+    def test_signature_needs_the_report(self):
+        o = ev(basis='report_signature', as_of='1863-07-02', quote='W. W. WHITE, Colonel, Commanding Brigade.', value={'name': 'W. W. White', 'rank': 'Colonel', 'order': 1})
+        self.assertNotIn('ASOF_SIGNATURE', self.rc(o, rpt='', head="Headquarters, August 8, 1863. Sir:"))
+        self.assertEqual(RU.signature_findings(o, datetime.date(1863, 7, 2), datetime.date(1863, 7, 2), None), [])
+
+    # --- ASOF_REPORT_ARRIVAL and _OWN
+    def arr_line(self, **kw):
+        base = dict(field='casualties', basis='report_statement', as_of='1863-07-01/1863-07-03', quote='The battery lost 6 men slightly wounded.', value={'killed': {}, 'wounded': {'total': 6}, 'missing': {}, 'total': 6, 'scope': 'battery'})
+        base.update(kw)
+        return ev(**base)
+
+    def test_arrival_only_for_the_fields_that_hold_a_presence(self):
+        o = self.arr_line(field='commander', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1})
+        self.assertFalse({'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN'} & set(self.rc(o, rpt='The artillery entered the field between 4 and 5 p. m. on the 2d instant.')))
+
+    def test_arrival_skips_table_rows(self):
+        o = self.arr_line(basis='casualty_return')
+        self.assertFalse({'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN'} & set(self.rc(o, rpt='The artillery entered the field between 4 and 5 p. m. on the 2d instant.')))
+
+    def test_arrival_day_must_be_a_day_of_july_one_to_four(self):
+        for txt in ('The artillery entered the field on the 20th instant.', 'The artillery entered the field on June 2.', 'The artillery entered the field on the 2d and 3d.'):
+            self.assertFalse({'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN'} & set(self.rc(self.arr_line(), rpt=txt)), txt)
+
+    def test_arrival_of_another_unit_is_neither_reading(self):
+        o = self.arr_line()
+        c = self.rc(o, rpt='General Sykes with the Fifth Corps arrived on the field on the 2d.')
+        self.assertFalse({'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN'} & set(c))
+
+    def test_arrival_subject_is_the_sentence_of_the_arrival_word(self):
+        o = self.arr_line()
+        c = self.rc(o, entry=REG, rpt='The Fifty-seventh Pennsylvania lay in the wood. General Sykes arrived on the field on the 2d.')
+        self.assertNotIn('ASOF_REPORT_ARRIVAL', c)
+
+    def test_arrival_without_a_unit_entry_reads_the_own_command(self):
+        o = self.arr_line()
+        got = sorted({c for c, _m in RU.line_findings(o, None, '', ctx={'before': '', 'after': '', 'back': '', 'head': '', 'rpt': 'The artillery entered the field on the 2d instant.', 'tail': '', 'para_before': ''})})
+        self.assertIn('ASOF_REPORT_ARRIVAL_OWN', got)
+
+    def test_arrival_two_days_of_the_named_unit_stop_the_reading(self):
+        o = self.arr_line(as_of='1863-07-01/1863-07-03')
+        c = self.rc(o, rpt='The Fifty-seventh Pennsylvania arrived on the field on the 1st. The Fifty-seventh Pennsylvania arrived on the field on the 2d. We arrived on the field on the 3d.')
+        self.assertFalse({'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN'} & set(c))
+
+
+    def test_a_list_of_days_with_one_day_of_the_battle_is_no_single_arrival_day(self):
+        txt = 'The artillery entered the field on July 2, 20 and 25.'
+        self.assertFalse({'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN'} & set(self.rc(self.arr_line(), rpt=txt)))
+        L = [('t:1', ev(id='t:1', unit_id='a', field='strength', basis='taken_into_action', as_of='1863-07-02', value={'low': 1, 'high': 1, 'men': 'not_stated'}, quote='The brigade arrived on the field on July 2, 20 and 25.')),
+             ('t:2', ev(id='t:2', unit_id='a', field='strength', basis='taken_into_action', as_of='1863-07-01', value={'low': 1, 'high': 1, 'men': 'not_stated'}))]
+        self.assertEqual(RU.unit_arrivals(L), {})
+
+    # --- GIVEN_NAME_UNPRINTED: what the rule does not read
+    def test_given_name_reads_commander_and_officer_lines_with_a_name(self):
+        nt = 'x'
+        o = ev(field='dress', kit_field='coat', value={'name': 'Evander M. Law', 'items': []}, quote='Law.')
+        self.assertEqual(RU.given_name_findings(o, '', {'ntext': nt}), [])
+        o = ev(field='officer', value={'rank': 'Colonel', 'role': 'field'}, quote='Law.')
+        self.assertEqual(RU.given_name_findings(o, '', {'ntext': nt}), [])
+        o = ev(field='officer', value={'name': 'Evander M. Law', 'rank': 'Colonel', 'role': 'field'}, quote='Brig. Gen. Law.')
+        self.assertEqual([c for c, _m in RU.given_name_findings(o, '', {'ntext': nt})], ['GIVEN_NAME_UNPRINTED'])
+
+    def test_given_name_in_an_anchor_and_initials_without_a_dot_are_printed_forms(self):
+        o = ev(quote='Col. Dwight.', value={'name': 'Walton Dwight', 'rank': 'Colonel', 'order': 1})
+        self.assertEqual(RU.given_name_findings(o, 'Lieut. Col. Walton Dwight', {'ntext': 'x'}), [])
+        self.assertEqual([c for c, _m in RU.given_name_findings(o, '', {'ntext': 'x'})], ['GIVEN_NAME_UNPRINTED'])
+        o = ev(quote='Brig. Gen. Law.', value={'name': 'E. M. Law', 'rank': 'Brigadier General', 'order': 1})
+        self.assertEqual(RU.given_name_findings(o, '', {'ntext': 'x'}), [])           # the initials are the printed form; the quote need not carry them
+
+    # --- ASOF_REPORT_DAY (the probe)
+    def probe_line(self, **kw):
+        base = dict(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.')
+        base.update(kw)
+        return ev(**base)
+
+    def test_probe_asks_about_a_range_only_and_not_for_a_span_phrase(self):
+        back = 'The brigade marched at dawn on July 2 and formed in line. '
+        self.assertIn('ASOF_REPORT_DAY', self.rc(self.probe_line(), back=back))
+        self.assertNotIn('ASOF_REPORT_DAY', self.rc(self.probe_line(as_of='1863-07-02'), back=back))
+        self.assertNotIn('ASOF_REPORT_DAY', self.rc(self.probe_line(quote='During the three days the Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.'), back=back))
+
+    def test_probe_leaves_it_to_the_near_window_and_to_lists_of_days(self):
+        back = 'The brigade marched at dawn on July 2 and formed in line. '
+        o = self.probe_line(quote='On July 5 and 6 the Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.')
+        self.assertNotIn('ASOF_REPORT_DAY', self.rc(o, back=back))                              # a list of days stands in the near window
+        self.assertNotIn('ASOF_REPORT_DAY', self.rc(self.probe_line(), back='The fighting of July 2 and 6 was severe. '))     # a list of days stands in the probe text
+
+    # --- ASOF_WIDE
+    def wd(self, **kw):
+        base = dict(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.')
+        base.update(kw)
+        return ev(**base)
+
+    def test_wide_reads_days_inside_the_range_only(self):
+        o = self.wd(quote='On July 2 the Fifty-seventh Pennsylvania, Colonel Smith, fought. On June 20 it marched.')
+        self.assertIn('ASOF_WIDE', self.rc(o))
+
+    def test_wide_a_span_phrase_in_the_quote_and_a_list_of_days_are_not_read(self):
+        o = self.wd(quote='During the three days the Fifty-seventh Pennsylvania, Colonel Smith, fought; on July 2 it was relieved.')
+        self.assertNotIn('ASOF_WIDE', self.rc(o))
+        o = self.wd(quote='On July 2 and 8 the Fifty-seventh Pennsylvania, Colonel Smith, fought.')
+        self.assertNotIn('ASOF_WIDE', self.rc(o))
+
+    def test_wide_value_days_are_read_when_the_text_names_no_day_of_the_range(self):
+        v = {'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'change': {'event': 'wounded', 'date': '1863-07-02', 'detail': 'x'}}
+        self.assertIn('ASOF_WIDE', self.rc(self.wd(value=v)))
+        self.assertNotIn('ASOF_WIDE', self.rc(self.wd(value=v, as_of='1863-07-02')))              # one day against one day
+        v2 = dict(v, change={'event': 'wounded', 'date': '1863-07-10', 'detail': 'x'})
+        self.assertNotIn('ASOF_WIDE', self.rc(self.wd(value=v2)))                                  # a day outside the range is another rule's
+        self.assertNotIn('ASOF_WIDE', self.rc(self.wd(value=v, quote='On July 2 and 3 the Fifty-seventh Pennsylvania, Colonel Smith, was wounded.')))
+
+    # --- WAIVER_TRUTH
+    def test_waiver_truth_reads_only_the_other_matter_reason(self):
+        o = ev(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.',
+               waive_rules={'ASOF_REPORT_DAY': 'the sentence names no day and the day the probe found (2 July) is a day of other fighting; the span stays'})
+        c = self.rc(o, back='The brigade marched at dawn on July 2 and formed in line. ', para_before='The brigade marched at dawn on July 2 and formed in line. ')
+        self.assertNotIn('WAIVER_TRUTH', c)
+        o = ev(as_of='1863-07-01/1863-07-03', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.', waive_rules={'ASOF_NARROW': 'x' * 30})
+        self.assertEqual(RU.waiver_truth_findings(o, datetime.date(1863, 7, 1), datetime.date(1863, 7, 3), {'para_before': 'July 2'}), [])
+
+    # --- ASOF_ARRIVAL (unit's own lines)
+    def test_unit_arrival_counts_one_day_of_july_in_a_sentence(self):
+        def line(lid, unit, as_of, field='strength', **kw):
+            return (lid, ev(id=lid, unit_id=unit, field=field, basis='taken_into_action', as_of=as_of, value={'low': 1, 'high': 1, 'men': 'not_stated'}, **kw))
+        for txt in ('The brigade arrived on the field on the 20th instant.', 'The brigade arrived on the field on June 2.', 'The brigade arrived on the field on the 2d and 3d.'):
+            L = [line('t:1', 'a', '1863-07-02', quote=txt, note='n'), line('t:2', 'a', '1863-07-01')]
+            self.assertEqual(RU.unit_arrivals(L), {}, txt)
+        L = [line('t:1', 'a', '1863-07-02', quote='The brigade arrived on the field on the 2d instant.'), line('t:2', 'a', '1863-07-01')]
+        self.assertEqual(list(RU.arrival_findings(L)), ['t:2'])
+
+    def test_unit_arrival_needs_a_unit_an_evidence_line_and_an_arrival_field(self):
+        def line(lid, unit, as_of, field, **kw):
+            return (lid, ev(id=lid, unit_id=unit, field=field, basis='taken_into_action', as_of=as_of, value={'low': 1, 'high': 1, 'men': 'not_stated'}, **kw))
+        L = [line('t:1', None, '1863-07-02', 'strength', quote='The brigade arrived on the field on the 2d instant.'), line('t:2', None, '1863-07-01', 'strength')]
+        self.assertEqual(RU.unit_arrivals(L), {})
+        gap = ('t:3', {'type': 'gap', 'unit_id': 'a', 'quote': 'The brigade arrived on the field on the 2d instant.', 'note': 'x'})
+        self.assertEqual(RU.unit_arrivals([gap]), {})
+        L = [line('t:1', 'a', '1863-07-02', 'strength', quote='The brigade arrived on the field on the 2d instant.'), line('t:2', 'a', '1863-07-01', 'commander')]
+        L[1][1]['value'] = {'name': 'John Smith', 'rank': 'Colonel', 'order': 1}
+        self.assertEqual(RU.arrival_findings(L), {})
+        L = [line('t:1', 'a', '1863-07-02', 'strength', quote='The brigade arrived on the field on the 2d instant.'), ('t:2', ev(id='t:2', unit_id='a', field='strength', as_of=None))]
+        self.assertEqual(RU.arrival_findings(L), {})
+
+    # --- ASOF_SIBLING and SAME_PASSAGE_ASOF: what makes two lines the same passage
+    def sb(self, lid, unit, as_of, offset=100, **kw):
+        o = ev(id=lid, unit_id=unit, as_of=as_of, offset=offset, source_id=kw.pop('source_id', 'S'), **kw)
+        return (lid, o)
+
+    def test_sibling_ignores_lines_that_are_not_comparable(self):
+        base = [self.sb('t:1', 'a', '1863-07-02'), self.sb('t:2', 'b', '1863-07-02')]
+        for mut in ({'type': 'gap'}, {'unit_id': None}, {'quote_mode': 'image_row'}, {'offset': None}, {'source_id': None}, {'as_of': None}):
+            odd = self.sb('t:3', 'c', '1863-07-03')
+            odd[1].update(mut)
+            self.assertNotIn('t:3', RU.sibling_findings(base + [odd]), mut)
+        self.assertIn('t:3', RU.sibling_findings(base + [self.sb('t:3', 'c', '1863-07-03')]))
+
+    def test_sibling_one_unit_alone_and_equal_sets_do_not_flag(self):
+        self.assertEqual(RU.sibling_findings([self.sb('t:1', 'a', '1863-07-02'), self.sb('t:2', 'a', '1863-07-03')]), {})
+        self.assertEqual(RU.sibling_findings([self.sb('t:1', 'a', '1863-07-02'), self.sb('t:2', 'b', '1863-07-02')]), {})
+
+    def test_sibling_a_tie_names_every_unit(self):
+        got = RU.sibling_findings([self.sb('t:1', 'a', '1863-07-02'), self.sb('t:2', 'b', '1863-07-03')])
+        self.assertEqual(sorted(got), ['t:1', 't:2'])
+
+    def test_sibling_the_commonest_set_is_the_reference(self):
+        got = RU.sibling_findings([self.sb('t:1', 'a', '1863-07-02'), self.sb('t:2', 'b', '1863-07-02'), self.sb('t:3', 'c', '1863-07-03')])
+        self.assertEqual(sorted(got), ['t:3'])
+
+    def sp(self, lid, unit, as_of, offset=100, **kw):
+        return (lid, ev(id=lid, unit_id=unit, as_of=as_of, offset=offset, source_id='S', **kw))
+
+    def test_same_passage_ignores_lines_that_are_not_comparable(self):
+        paths = {'S': 'tmp/a.txt'}
+        base = [self.sp('t:1', 'a', '1863-07-02'), self.sp('t:2', 'b', '1863-07-02')]
+        for mut in ({'type': 'gap'}, {'unit_id': None}, {'quote_mode': 'image_row'}, {'offset': None}, {'as_of': None}, {'basis': 'organization_table'}, {'source_id': 'NOPE'}):
+            odd = self.sp('t:3', 'c', '1863-07-03')
+            odd[1].update(mut)
+            self.assertNotIn('t:3', RU.same_passage_findings(base + [odd], paths, []), mut)
+        self.assertIn('t:3', RU.same_passage_findings(base + [self.sp('t:3', 'c', '1863-07-03')], paths, []))
+
+    def test_same_passage_other_group_lines_are_compared_only_when_comparable(self):
+        paths = {'S': 'tmp/a.txt'}
+        mine = [self.sp('t:1', 'a', '1863-07-02')]
+        def other(lid, unit, asof, **kw):
+            o = self.sp(lid, unit, asof)[1]
+            o.update(kw)
+            return ('h', lid, o, 'tmp/a.txt')
+        self.assertEqual(sorted(RU.same_passage_findings(mine, paths, [other('h:1', 'b', '1863-07-03')])), ['t:1', ])
+        for mut in ({'unit_id': None}, {'quote_mode': 'image_row'}, {'offset': None}, {'as_of': None}, {'basis': 'organization_table'}, {'offset': 7}):
+            self.assertEqual(RU.same_passage_findings(mine, paths, [other('h:1', 'b', '1863-07-03', **mut)]), {}, mut)
+        self.assertEqual(RU.same_passage_findings(mine, paths, [('h', 'h:1', other('h:1', 'b', '1863-07-03')[2], None)]), {})
+
+    def test_same_passage_one_unit_alone_and_a_tie(self):
+        paths = {'S': 'tmp/a.txt'}
+        self.assertEqual(RU.same_passage_findings([self.sp('t:1', 'a', '1863-07-02'), self.sp('t:2', 'a', '1863-07-03')], paths, []), {})
+        self.assertEqual(sorted(RU.same_passage_findings([self.sp('t:1', 'a', '1863-07-02'), self.sp('t:2', 'b', '1863-07-03')], paths, [])), ['t:1', 't:2'])
+        self.assertEqual(sorted(RU.same_passage_findings([self.sp('t:1', 'a', '1863-07-02'), self.sp('t:2', 'b', '1863-07-02'), self.sp('t:3', 'c', '1863-07-03')], paths, [])), ['t:3'])
+        self.assertEqual(RU.same_passage_findings([self.sp('t:1', 'a', '1863-07-02'), self.sp('t:2', 'b', '1863-07-02')], paths, []), {})
+
+
+
+class ChkAuditConflicts(unittest.TestCase):
+    """Chk audit (a): the two loosenings of the conflict check keep what they were made for and no more, and the waivers of the group rules are read for staleness."""
+
+    def members(self, *vals, field='strength'):
+        return [('t:%04d' % i, {'field': field, 'value': v}) for i, v in enumerate(vals, 1)]
+
+    BASE = {'low': 104, 'high': 104, 'men': 'officers_and_men', 'scope': 'battery'}
+
+    def test_two_breakdowns_of_one_figure_that_disagree_are_a_second_statement(self):
+        a, b = dict(self.BASE, officers=4, enlisted=100), dict(self.BASE, officers=5, enlisted=99)
+        self.assertTrue(C.values_differ(self.members(a, b)))
+        self.assertTrue(C.values_differ(self.members(dict(self.BASE, officers=4), dict(self.BASE, officers=5))))
+        self.assertTrue(C.values_differ(self.members(dict(self.BASE, enlisted=100), dict(self.BASE, enlisted=99))))
+        self.assertTrue(C.values_differ(self.members(dict(self.BASE, companies=8), dict(self.BASE, companies=10))))
+
+    def test_a_breakdown_one_line_gives_and_another_leaves_out_is_detail(self):
+        a = dict(self.BASE, officers=4, enlisted=100, companies=1)
+        self.assertFalse(C.values_differ(self.members(a, dict(self.BASE))))
+        self.assertFalse(C.values_differ(self.members(a, dict(a), dict(self.BASE))))
+        self.assertFalse(C.values_differ(self.members(dict(self.BASE, officers=4), dict(self.BASE, enlisted=100))))
+
+    def test_the_breakdown_is_read_for_strength_lines_only(self):
+        a = {'designation': 'X', 'kind': 'company', 'engaged': 'yes', 'officers': 4}
+        b = dict(a, officers=5)
+        self.assertTrue(C.values_differ(self.members(a, b, field='roster')))       # an unknown key of a roster value is still part of the value
+
+    def test_not_stated_engagement_is_no_rival_but_two_stated_ones_are(self):
+        a = {'designation': 'X', 'kind': 'company', 'engaged': 'not_stated'}
+        for x, y in (('yes', 'no'), ('yes', 'partly'), ('no', 'partly')):
+            self.assertTrue(C.values_differ(self.members(dict(a, engaged=x), dict(a, engaged=y), field='roster')), (x, y))
+        self.assertFalse(C.values_differ(self.members(a, dict(a, engaged='no'), dict(a, engaged='not_stated'), field='roster')))
+        self.assertFalse(C.values_differ(self.members(dict(a, engaged='yes'), dict(a, engaged='yes'), field='roster')))
+
+    def test_the_verified_table_reads_not_stated_the_way_the_conflict_check_does(self):
+        import kit_verified as V
+        e = lambda *xs: [{'engaged': x} for x in xs]
+        self.assertEqual(V.presence_engaged(e('not_stated', 'yes')), 'yes')
+        self.assertEqual(V.presence_engaged(e('no', 'not_stated', 'not_stated')), 'no')
+        self.assertEqual(V.presence_engaged(e('yes', 'partly')), 'partly')
+        self.assertEqual(V.presence_engaged(e('yes', 'no')), 'conflict')
+        self.assertEqual(V.presence_engaged(e('not_stated', 'not_stated')), 'not_stated')
+        self.assertEqual(V.presence_engaged([{}]), 'not_stated')
+
+    # a waiver of a group rule on a line the rule does not find is stale
+    def test_stale_group_waiver_is_named(self):
+        o = ev(waive_rules={'ASOF_CORPS_DAY1': 'a reason that is long enough to count here'})
+        self.assertEqual(list(RU.stale_group_waivers([('t:0001', o)], {})), ['t:0001'])
+        self.assertEqual(RU.stale_group_waivers([('t:0001', o)], {'ASOF_CORPS_DAY1': {'t:0001'}}), {})
+
+    def test_a_sibling_waiver_covers_the_same_passage_reading_and_back(self):
+        o = ev(waive_rules={'ASOF_SIBLING': 'a reason that is long enough to count here'})
+        self.assertEqual(RU.stale_group_waivers([('t:0001', o)], {'SAME_PASSAGE_ASOF': {'t:0001'}}), {})
+        o = ev(waive_rules={'SAME_PASSAGE_ASOF': 'a reason that is long enough to count here'})
+        self.assertEqual(RU.stale_group_waivers([('t:0001', o)], {'ASOF_SIBLING': {'t:0001'}}), {})
+        self.assertEqual(list(RU.stale_group_waivers([('t:0001', o)], {'SAME_PASSAGE_ASOF': {'t:0002'}})), ['t:0001'])
+
+    def test_line_rule_waivers_are_left_to_resolve(self):
+        o = ev(waive_rules={'ASOF_WIDE': 'a reason that is long enough to count here', 'FIGURE_DISAGREE': 'a reason that is long enough to count here'})
+        self.assertEqual(RU.stale_group_waivers([('t:0001', o)], {}), {})
+
+    def test_stale_group_waiver_through_check_group(self):
+        with open(os.path.join(K.EV, 'examples.jsonl'), encoding='utf-8') as f:
+            ex = {o['id']: o for o in map(json.loads, (l for l in f if l.strip()))}
+        o = copy.deepcopy(ex['examples:0002'])
+        o['waive_rules'] = dict(o.get('waive_rules') or {}, ASOF_CORPS_DAY1='a reason that is long enough to count here, but the rule finds nothing')
+        p = os.path.join(TMP, 'stale-group.jsonl')
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(json.dumps(o, ensure_ascii=False) + '\n')
+        R = C.check_group('examples', p, any_unit=True, strict=True)
+        self.assertIn('WAIVER', {e['code'] for e in R.errors if e['id'] == o['id']})
+
+
+
+class ChkAuditNewRules(unittest.TestCase):
+    """Chk audit (d): rules for defect classes that sampling found and no rule detected (BREAKDOWN_SUM and DUPLICATE_LINE have no hit in the 26 groups; PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED are advisory)."""
+
+    def sline(self, lid='t:0001', **v):
+        val = {'low': 104, 'high': 104, 'men': 'officers_and_men', 'scope': 'battery'}
+        val.update(v)
+        return (lid, ev(id=lid, field='strength', basis='taken_into_action', value=val))
+
+    def test_breakdown_that_does_not_add_up(self):
+        self.assertEqual(list(RU.breakdown_findings([self.sline(officers=4, enlisted=99)])), ['t:0001'])
+        self.assertEqual(list(RU.breakdown_findings([self.sline(officers=5, enlisted=100)])), ['t:0001'])
+
+    def test_breakdown_that_adds_up_or_is_not_given_whole(self):
+        self.assertEqual(RU.breakdown_findings([self.sline(officers=4, enlisted=100)]), {})
+        self.assertEqual(RU.breakdown_findings([self.sline(officers=4)]), {})
+        self.assertEqual(RU.breakdown_findings([self.sline(officers=4, enlisted=99, men='enlisted_only')]), {})
+        self.assertEqual(RU.breakdown_findings([self.sline(low=100, high=110, officers=4, enlisted=102)]), {})
+        self.assertEqual(list(RU.breakdown_findings([self.sline(low=100, high=110, officers=4, enlisted=107)])), ['t:0001'])
+        o = ev(id='t:0002', field='casualties', value={'officers': 1, 'enlisted': 2, 'men': 'officers_and_men', 'low': 9, 'high': 9})
+        self.assertEqual(RU.breakdown_findings([('t:0002', o)]), {})
+
+    def dl(self, lid, **kw):
+        o = ev(id=lid, field='dress', kit_field='shoes', offset=10, as_of='1863-06-04', value={'items': [{'printed': 'shoes', 'item_id': None, 'share': None}]})
+        o.update(kw)
+        return (lid, o)
+
+    def test_two_lines_of_one_value_from_one_place_are_a_duplicate(self):
+        got = RU.duplicate_findings([self.dl('t:0001'), self.dl('t:0002', note='another note')])
+        self.assertEqual(list(got), ['t:0002'])
+
+    def test_lines_that_differ_in_any_member_of_the_place_or_the_value_are_not_duplicates(self):
+        base = self.dl('t:0001')
+        for kw in ({'offset': 11}, {'as_of': '1863-06-05'}, {'unit_id': 'v'}, {'source_id': 'T'}, {'kit_field': 'coat'}, {'field': 'arms'}, {'moment': 'morning'}, {'part': 2},
+                   {'value': {'items': [{'printed': 'boots', 'item_id': None, 'share': None}]}}):
+            self.assertEqual(RU.duplicate_findings([base, self.dl('t:0002', **kw)]), {}, kw)
+        self.assertEqual(RU.duplicate_findings([base, ('t:0003', {'type': 'gap', 'id': 't:0003'})]), {})
+        odd = self.dl('t:0004')
+        odd[1]['offset'] = None
+        self.assertEqual(RU.duplicate_findings([odd, self.dl('t:0005', offset=None)]), {})
+        self.assertEqual(RU.duplicate_findings([self.dl('t:0006', unit_id=None), self.dl('t:0007', unit_id=None)]), {})
+
+    def test_process_language_in_the_free_text(self):
+        for field, text in (('note', 'as_of is 2 July 1863 (was 1863-07-01/1863-07-03; QC 10): the report says so'), ('note', 'the day was read again at the day re-read'), ('note', 'the range is the engineer\'s reading of the narrative'),
+                            ('note', 'the old note said the first day'), ('note', 'as_of was 14 June to 1 July 1863; the address'), ('note', 'it is 2 July (was the span 1-3 July)')):
+            o = ev(**{field: text})
+            self.assertEqual(list(RU.process_trace_findings([('t:0001', o)])), ['t:0001'], text)
+        o = ev(value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'note': 'the engineer reads it; QC 4'})
+        self.assertEqual(list(RU.process_trace_findings([('t:0001', o)])), ['t:0001'])
+        o = ev(waive_rules={'ASOF_WIDE': 'the span stays, as the day re-read found no day in the sentence'})
+        self.assertEqual(list(RU.process_trace_findings([('t:0001', o)])), ['t:0001'])
+        o = ev(value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'detail': 'QC 5 changed it'})
+        self.assertEqual(list(RU.process_trace_findings([('t:0001', o)])), ['t:0001'])
+        o = ev(basis_note='the day re-read')
+        self.assertEqual(list(RU.process_trace_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_plain_notes_are_not_process_language(self):
+        for text in ('Colonel Smith (was wounded at Fair Oaks) took the regiment.', 'The engineer brigade built the bridge.', 'as_of is the span of the battle, 1 to 3 July 1863.', 'the report was written on 8 August'):
+            self.assertEqual(RU.process_trace_findings([('t:0001', ev(note=text))]), {}, text)
+
+    def roster(self, engaged, quote, **kw):
+        return ev(field='roster', value={'designation': '12th Vermont', 'kind': 'regiment', 'engaged': engaged}, quote=quote, **kw)
+
+    def test_engaged_no_without_a_statement(self):
+        o = self.roster('no', '12th Vermont, Col. Asa P. Blunt.')
+        self.assertEqual(list(RU.engaged_no_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_engaged_no_with_a_statement_or_another_value(self):
+        self.assertEqual(RU.engaged_no_findings([('t:0001', self.roster('no', 'Guarding corps trains, and not engaged in the battle.'))]), {})
+        self.assertEqual(RU.engaged_no_findings([('t:0001', self.roster('no', '12th Vermont, Col. Asa P. Blunt.', anchor=[{'text': 'Guarding trains', 'offset': 5}]))]), {})
+        self.assertEqual(RU.engaged_no_findings([('t:0001', self.roster('not_stated', '12th Vermont, Col. Asa P. Blunt.'))]), {})
+        self.assertEqual(RU.engaged_no_findings([('t:0001', self.roster('yes', '12th Vermont, Col. Asa P. Blunt.'))]), {})
+        o = ev(field='commander', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'engaged': 'no'})
+        self.assertEqual(RU.engaged_no_findings([('t:0001', o)]), {})
+
+
+    def test_a_line_that_says_not_engaged_must_not_hide_behind_not_stated(self):
+        for q in ('Guarding corps trains, and not engaged in the battle.', 'The regiment took no part in the fight.', 'It was not in action on the 2d.', 'The brigade was not in the battle.'):
+            o = self.roster('not_stated', q)
+            self.assertEqual(list(RU.engaged_misread_findings([('t:0001', o)])), ['t:0001'], q)
+        o = self.roster('not_stated', '12th Vermont, Col. Asa P. Blunt.', anchor=[{'text': 'the regiment was not engaged', 'offset': 5}])
+        self.assertEqual(list(RU.engaged_misread_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_not_stated_without_such_words_and_other_values_are_fine(self):
+        self.assertEqual(RU.engaged_misread_findings([('t:0001', self.roster('not_stated', '12th Vermont, Col. Asa P. Blunt.'))]), {})
+        self.assertEqual(RU.engaged_misread_findings([('t:0001', self.roster('no', 'Guarding corps trains, and not engaged in the battle.'))]), {})
+        o = ev(field='commander', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'engaged': 'not_stated'}, quote='not engaged')
+        self.assertEqual(RU.engaged_misread_findings([('t:0001', o)]), {})
+        self.assertEqual(RU.engaged_misread_findings([('t:0001', dict(self.roster('not_stated', 'not engaged'), type='gap'))]), {})
+
+    def test_levels_of_the_new_rules(self):
+        self.assertEqual(RU.RULE_LEVEL, {})
+        self.assertEqual(RU.level('PROCESS_TRACE'), 'warning')
+        self.assertEqual(RU.level('ENGAGED_NO_UNSUPPORTED'), 'warning')
+        self.assertEqual(RU.level('BREAKDOWN_SUM'), 'error')
+        self.assertEqual(RU.level('DUPLICATE_LINE'), 'error')
+        self.assertEqual(RU.level('ENGAGED_MISREAD'), 'error')
+        for c in ('BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD'):
+            self.assertIn(c, RU.RULE_CODES)
+            self.assertIn(c, K.ERRORS)
+
+    def test_a_unit_the_roster_lacks_is_compared_with_its_own_lines(self):
+        def line(lid, low, name='12th Vermont', parent='us-1c-3d-stannard'):
+            return (lid, ev(id=lid, unit_id=None, unit_name=name, parent_unit_id=parent, field='strength', basis='present_for_duty', as_of='1863-02-15', value={'low': low, 'high': low, 'men': 'not_stated'}))
+        ident = C.identity
+        self.assertEqual(ident(line('t:1', 856)[1]), ident(line('t:2', 900)[1]))
+        self.assertNotEqual(ident(line('t:1', 856)[1]), ident(line('t:2', 856, name='15th Vermont')[1]))
+        self.assertNotEqual(ident(line('t:1', 856)[1]), ident(line('t:2', 856, parent='us-1c-3d-other')[1]))
+        self.assertNotEqual(ident(line('t:1', 856)[1]), ident(dict(line('t:2', 856)[1], unit_id='real')))
+
+
+
+class MutationKills2(unittest.TestCase):
+    """Chk audit, second round: the guards of ASOF_NARROW/POINT/HOUR, COMPONENT_CLASH, ASOF_CORPS_DAY1, NOTE_ASOF_STALE, COMPUTED_BOUND and the new rules."""
+
+    def rc(self, o, entry=REG, **ctx):
+        base = {'before': '', 'after': '', 'back': '', 'head': '', 'rpt': '', 'tail': '', 'para_before': ''}
+        base.update(ctx)
+        return sorted({c for c, _m in RU.line_findings(o, entry, '', ctx=base)})
+
+    # --- as_of rules: hour, span words, periods, table and image rows
+    def test_a_stated_hour_is_no_invented_hour_and_the_text_around_the_quote_counts(self):
+        o = ev(as_of='1863-07-02T16:00', quote='The Fifty-seventh Pennsylvania, Colonel Smith, advanced on the 2d.')
+        self.assertIn('ASOF_HOUR', self.rc(o))
+        self.assertNotIn('ASOF_HOUR', self.rc(o, before='At 4 p. m. '))
+        self.assertNotIn('ASOF_HOUR', self.rc(o, after=' At 4 p. m. the line moved.'))
+        o = ev(as_of='1863-07-02T16:00', quote='At 4 p. m. on the 2d the Fifty-seventh Pennsylvania, Colonel Smith, advanced.')
+        self.assertNotIn('ASOF_HOUR', self.rc(o))
+
+    def test_an_as_of_that_cannot_be_read_is_not_judged(self):
+        for a in ('garbage', None):
+            self.assertEqual([c for c in self.rc(ev(as_of=a)) if c.startswith('ASOF')], [], a)
+
+    def test_a_span_phrase_in_the_note_of_a_table_row_is_not_read(self):
+        o = ev(as_of='1863-07-02', basis='organization_table', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='the command on the 2d, during the three days of the battle')
+        self.assertNotIn('ASOF_NARROW', self.rc(o))
+        o = ev(as_of='1863-07-02', quote='Colonel Smith commanded the Fifty-seventh Pennsylvania.', note='the command on the 2d, during the three days of the battle')
+        self.assertIn('ASOF_NARROW', self.rc(o))
+
+    def test_a_span_phrase_beside_the_stated_day_does_not_widen_a_single_day(self):
+        o = ev(as_of='1863-07-01', quote='During the action of the 1st the Fifty-seventh Pennsylvania, Colonel Smith, was in command.')
+        self.assertNotIn('ASOF_NARROW', self.rc(o))
+        o = ev(as_of='1863-07-01', quote='During the action of June 1 the Fifty-seventh Pennsylvania, Colonel Smith, was in command.')
+        self.assertIn('ASOF_NARROW', self.rc(o))
+
+    def test_several_days_together_against_a_single_day_and_a_covering_range(self):
+        o = ev(as_of='1863-07-02', quote='On July 2 and 3 the Fifty-seventh Pennsylvania, Colonel Smith, fought.')
+        self.assertIn('ASOF_NARROW', self.rc(o))
+        o = ev(as_of='1863-07-01/1863-07-03', quote='On July 1, 2 and 3 the Fifty-seventh Pennsylvania, Colonel Smith, fought.')
+        self.assertNotIn('ASOF_NARROW', self.rc(o))
+
+    def test_as_of_narrower_than_the_period_at_either_end(self):
+        v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': 5, 'period': '1863-07-01/1863-07-04'}
+        for a in ('1863-07-01/1863-07-03', '1863-07-02/1863-07-04'):
+            o = ev(field='casualties', basis='report_statement', value=v, as_of=a, quote='The Fifty-seventh Pennsylvania lost 5 in the three days of the battle.')
+            self.assertIn('ASOF_NARROW', self.rc(o), a)
+        o = ev(field='casualties', basis='report_statement', value=v, as_of='1863-07-01/1863-07-04', quote='The Fifty-seventh Pennsylvania lost 5 in the three days of the battle.')
+        self.assertNotIn('ASOF_NARROW', self.rc(o))
+
+    def test_image_rows_are_not_read_for_the_day_of_the_text(self):
+        o = ev(as_of='1863-07-01/1863-07-03', quote_mode='image_row', quote='On July 2 the Fifty-seventh Pennsylvania, Colonel Smith, fought.')
+        self.assertNotIn('ASOF_WIDE', self.rc(o))
+        o = ev(as_of='1863-07-02', quote_mode='image_row', quote='Fifty-seventh Pennsylvania, Colonel Smith.')
+        self.assertNotIn('ASOF_POINT', self.rc(o))
+        o = ev(as_of='1863-07-02', quote='Fifty-seventh Pennsylvania, Colonel Smith.')
+        self.assertIn('ASOF_POINT', self.rc(o))
+
+    def test_a_point_day_needs_the_right_month(self):
+        o = ev(as_of='1863-07-02', quote='On June 2 the Fifty-seventh Pennsylvania, Colonel Smith, marched.')
+        self.assertIn('ASOF_POINT', self.rc(o))
+        o = ev(as_of='1863-07-02', quote='On July 2 the Fifty-seventh Pennsylvania, Colonel Smith, marched.')
+        self.assertNotIn('ASOF_POINT', self.rc(o))
+
+    # --- the guards the first round left (checked through the rule functions directly where as_of rules never reach them)
+    def test_clash_guards_two_lines_without_a_unit_a_field_or_a_readable_day(self):
+        w = {'FIGURE_DISAGREE': 'the report counts the one day of the fight, the return the three days of the battle'}
+        a = cas('t:0001', 30, as_of='1863-07-02', period='1863-07-02', waive_rules=w, unit_id=None)
+        b = cas('t:0002', 60, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03', unit_id=None)
+        self.assertEqual(RU.component_clash([a, b]), {})
+        v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': 30, 'period': '1863-07-02'}
+        a = ('t:0001', ev(id='t:0001', field='dress', kit_field='coat', value=dict(v), as_of='1863-07-02', waive_rules=w))
+        b = cas('t:0002', 60, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03')
+        self.assertEqual(RU.component_clash([a, b]), {})
+        bad = ('t:0001', ev(id='t:0001', field='casualties', basis='report_statement', value={'killed': {}, 'wounded': {}, 'missing': {}, 'total': 30}, as_of='garbage', waive_rules=w))
+        self.assertEqual(RU.component_clash([bad, cas('t:0002', 60)]), {})
+        self.assertEqual(RU.component_clash([cas('t:0002', 60), ('t:0003', dict(bad[1], id='t:0003', as_of='garbage'))]), {})
+        c = cas('t:0002', 60, as_of='garbage')
+        self.assertEqual(RU.component_clash([cas('t:0001', 30, as_of='1863-07-02', period='1863-07-02', waive_rules=w), c]), {})
+
+    def test_clash_reads_the_kinds_the_quote_names_except_in_an_image_row(self):
+        w = {'FIGURE_DISAGREE': 'the report counts the one day of the fight, the return the three days of the battle'}
+        def line(lid, total, as_of, quote, **kw):
+            v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': total, 'period': as_of}
+            return (lid, ev(id=lid, field='casualties', basis='report_statement', value=v, as_of=as_of, quote=quote, **kw))
+        a = line('t:0001', 30, '1863-07-02', 'The regiment lost 30 killed.', waive_rules=w)
+        b = line('t:0002', 60, '1863-07-01/1863-07-03', 'The regiment lost 60 killed.')
+        self.assertEqual(sorted(RU.component_clash([a, b])), ['t:0001'])
+        a_img = (a[0], dict(a[1], quote_mode='image_row'))
+        self.assertEqual(RU.component_clash([a_img, b]), {})
+        b_img = (b[0], dict(b[1], quote_mode='image_row'))
+        self.assertEqual(RU.component_clash([a, b_img]), {})
+
+    def test_probe_and_widen_are_asked_about_ranges_only(self):
+        o = ev(as_of='1863-07-02', quote='The Fifty-seventh Pennsylvania, Colonel Smith, expended 240 rounds in all.')
+        d = datetime.date(1863, 7, 2)
+        self.assertEqual(RU.probe_findings(o, d, d, o['quote'], '', {'back': 'The brigade marched on July 2.'}), [])
+        o2 = dict(o, as_of='1863-07-01/1863-07-03')
+        self.assertEqual(len(RU.probe_findings(o2, datetime.date(1863, 7, 1), datetime.date(1863, 7, 3), o['quote'], '', {'back': 'The brigade marched on July 2.'})), 1)
+        v = {'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'change': {'event': 'wounded', 'date': '1863-07-02', 'detail': 'x'}}
+        o3 = ev(as_of='1863-07-02', value=v, quote='The Fifty-seventh Pennsylvania, Colonel Smith, was wounded.')
+        self.assertEqual(RU.widen_findings(o3, d, d, o3['quote'], '', {}), [])
+
+    def test_scope_day_not_read_for_a_span_or_a_list_of_days(self):
+        def sc(text):
+            return ev(as_of='1863-07-01/1863-07-03', value={'low': 10, 'high': 10, 'men': 'not_stated', 'scope': text})
+        lo, hi = datetime.date(1863, 7, 1), datetime.date(1863, 7, 3)
+        self.assertEqual(len(RU.scope_day_findings(sc('regiment on 2 July'), lo, hi)), 1)
+        self.assertEqual(RU.scope_day_findings(sc('regiment, 2 July, in the three days'), lo, hi), [])
+        self.assertEqual(RU.scope_day_findings(sc('regiment on July 2 and 8'), lo, hi), [])
+
+    # --- COMPONENT_CLASH
+    def clash_pair(self, **kw_a):
+        a = cas('t:0001', 30, as_of='1863-07-02', period='1863-07-02', waive_rules={'FIGURE_DISAGREE': 'the report counts the one day of the fight, the return the three days of the battle'})
+        b = cas('t:0002', 60, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03')
+        a[1].update(kw_a)
+        return [a, b]
+
+    def test_clash_is_read_for_casualty_lines_of_a_unit_only(self):
+        self.assertEqual(sorted(RU.component_clash(self.clash_pair())), ['t:0001'])
+        for kw in ({'field': 'strength', 'value': {'low': 30, 'high': 30, 'men': 'not_stated'}}, {'basis': 'derived'}, {'unit_id': None}, {'value': None}):
+            self.assertEqual(RU.component_clash(self.clash_pair(**kw)), {}, kw)
+
+    def test_clash_needs_a_one_day_line_inside_the_period_of_another_with_other_figures(self):
+        a, b = self.clash_pair()
+        self.assertEqual(RU.component_clash([cas('t:0001', 30, as_of='1863-07-01/1863-07-02', period='1863-07-01/1863-07-02', waive_rules=a[1]['waive_rules']), b]), {})       # a range is no one day
+        self.assertEqual(RU.component_clash([a, cas('t:0002', 60, as_of='1863-07-02', period='1863-07-02')]), {})               # the same day is no containing period
+        self.assertEqual(RU.component_clash([a, cas('t:0002', 60, as_of='1863-07-03/1863-07-04', period='1863-07-03/1863-07-04')]), {})      # a period that does not hold the day
+        self.assertEqual(RU.component_clash([a, cas('t:0002', 30, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03')]), {})       # the same figure
+        c = cas('t:0002', 60, as_of='1863-07-01/1863-07-03', period='1863-07-01/1863-07-03', unit_id='other')
+        self.assertEqual(RU.component_clash([a, c]), {})                                                                         # another unit
+        self.assertEqual(RU.component_clash([a]), {})
+        v = {'killed': {'total': 3}, 'wounded': {}, 'missing': {}, 'total': None, 'period': '1863-07-01/1863-07-03'}
+        d = ('t:0002', ev(id='t:0002', field='casualties', basis='report_statement', value=v, as_of='1863-07-01/1863-07-03'))
+        self.assertEqual(RU.component_clash([a, d]), {})                                                                         # no kind in common
+
+    def test_clash_message_says_whether_the_day_is_within_the_total(self):
+        got = RU.component_clash(self.clash_pair())
+        self.assertIn('figures within the total', got['t:0001'])
+        a, b = self.clash_pair()
+        a[1]['value']['total'] = 90
+        self.assertIn('a figure above the total', RU.component_clash([a, b])['t:0001'])
+
+    # --- ASOF_CORPS_DAY1
+    def day1(self, uid='us-2c-1d-cross-5nh', as_of='1863-07-01/1863-07-03', **kw):
+        o = ev(unit_id=uid, field='strength', basis='taken_into_action', as_of=as_of, tier='inferred', value={'low': 100, 'high': 100, 'men': 'not_stated'}, quote='At Gettysburg it lost 80 out of 177 engaged.', note='The quote does not state the day.')
+        o.update(kw)
+        return [('t:0001', o)]
+
+    def test_corps_day1_reads_evidence_lines_with_a_unit_and_a_day_and_a_presence_field(self):
+        self.assertEqual(list(RU.corps_day1_findings(self.day1())), ['t:0001'])
+        for kw in ({'type': 'gap'}, {'unit_id': None}, {'as_of': None}, {'field': 'commander', 'value': {'name': 'John Smith', 'rank': 'Colonel', 'order': 1}}):
+            self.assertEqual(RU.corps_day1_findings(self.day1(**kw)), {}, kw)
+
+    def test_corps_day1_a_first_of_july_in_the_text_clears_it_and_other_days_and_months_do_not(self):
+        self.assertEqual(RU.corps_day1_findings(self.day1(anchor=[{'text': 'On July 1 the regiment marched toward Gettysburg', 'offset': 5}])), {})
+        self.assertEqual(RU.corps_day1_findings(self.day1(quote='On July 1 the regiment lay near Taneytown.')), {})
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(quote='On June 1 the regiment lay near Taneytown.'))), ['t:0001'])
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(quote='On the 2d the regiment lay near Taneytown.'))), ['t:0001'])
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(anchor=[{'text': 'On the 2d the regiment marched', 'offset': 5}]))), ['t:0001'])
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(anchor=None))), ['t:0001'])
+
+    def test_corps_day1_the_note_clears_it_only_with_an_arrival_word_and_the_first_of_july(self):
+        self.assertEqual(RU.corps_day1_findings(self.day1(note='The brigade marched on 1 July.')), {})
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(note='The brigade was on the field on 1 July.'))), ['t:0001'])
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(note='The brigade marched on the 2d of July.'))), ['t:0001'])
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(note='The brigade marched on June 1.'))), ['t:0001'])
+        self.assertEqual(list(RU.corps_day1_findings(self.day1(quote=None, note='The brigade marched on June 1.'))), ['t:0001'])
+
+    # --- NOTE_ASOF_STALE
+    def test_stale_sentence_reads_evidence_lines_with_a_readable_as_of(self):
+        t = 'as_of is 1 to 3 July 1863 here.'
+        self.assertEqual(list(RU.note_stale_findings([('t:0001', ev(as_of='1863-07-02', note=t))])), ['t:0001'])
+        self.assertEqual(RU.note_stale_findings([('t:0001', ev(as_of='garbage', note=t))]), {})
+        self.assertEqual(RU.note_stale_findings([('t:0001', dict(ev(as_of='1863-07-02', note=t), type='gap'))]), {})
+        self.assertEqual(RU.note_stale_findings([('t:0001', ev(as_of='1863-07-02', note='as_of is 3 because the report says so.'))]), {})          # a day with no month is not read
+
+    def test_stale_sentence_year_hours_and_the_first_stale_sentence(self):
+        self.assertEqual(list(RU.note_stale_findings([('t:0001', ev(as_of='1863-07-02', note='as_of is 2 July 1862.'))])), ['t:0001'])
+        self.assertEqual(RU.note_stale_findings([('t:0001', ev(as_of='1863-07-02', note='as_of is 2 July 1863.'))]), {})
+        self.assertEqual(RU.note_stale_findings([('t:0001', ev(as_of='1863-07-02T16:00', note='as_of is 2 July 1863.'))]), {})
+        got = RU.note_stale_findings([('t:0001', ev(as_of='1863-07-02', note='as_of is 1 July 1863.', waive_rules={'ASOF_WIDE': 'as_of is 3 July 1863 here, a stale sentence too'}))])
+        self.assertIn('note', got['t:0001'])
+        self.assertNotIn('waive_rules', got['t:0001'])
+
+    # --- COMPUTED_BOUND
+    def test_computed_bound_reads_documented_evidence_lines_that_are_not_derived_and_not_distinct_basis(self):
+        t = 'the end is the month edge'
+        self.assertEqual(list(RU.computed_bound_findings([('t:0001', ev(note=t))])), ['t:0001'])
+        self.assertEqual(RU.computed_bound_findings([('t:0001', dict(ev(note=t), type='gap'))]), {})
+        self.assertEqual(RU.computed_bound_findings([('t:0001', ev(note=t, basis='derived'))]), {})
+        self.assertEqual(RU.computed_bound_findings([('t:0001', ev(distinct_basis='the periods differ: the end is the month edge here'))]), {})
+        self.assertEqual(list(RU.computed_bound_findings([('t:0001', ev(waive_rules={'ASOF_ENDPOINT': 'the end is the month edge of June, as the note says'}))])), ['t:0001'])
+
+    # --- the new rules read evidence lines of their field only
+    def test_the_new_rules_skip_other_types_and_fields(self):
+        gap = {'type': 'gap', 'id': 't:0001', 'unit_id': 'u', 'offset': 5, 'field': 'strength', 'value': {'men': 'officers_and_men', 'low': 1, 'high': 1, 'officers': 5, 'enlisted': 5}, 'note': 'QC 5'}
+        self.assertEqual(RU.breakdown_findings([('t:0001', gap)]), {})
+        self.assertEqual(RU.duplicate_findings([('t:0001', gap), ('t:0002', dict(gap, id='t:0002'))]), {})
+        r = dict(gap, field='roster', value={'engaged': 'yes', 'designation': 'x', 'kind': 'regiment'}, quote='x')
+        self.assertEqual(RU.engaged_findings([('t:0001', r)]), {})
+        self.assertEqual(RU.engaged_no_findings([('t:0001', dict(r, value=dict(r['value'], engaged='no')))]), {})
+        c = ev(field='commander', value={'name': 'John Smith', 'rank': 'Colonel', 'order': 1, 'engaged': 'yes'}, quote='Colonel Smith.')
+        self.assertEqual(RU.engaged_findings([('t:0001', c)]), {})
+
+    def test_breakdown_ignores_a_boolean_and_names_the_figure(self):
+        o = ev(field='strength', value={'low': 104, 'high': 104, 'men': 'officers_and_men', 'officers': True, 'enlisted': 99})
+        self.assertEqual(RU.breakdown_findings([('t:0001', o)]), {})
+        o = ev(field='strength', value={'low': 100, 'high': 110, 'men': 'officers_and_men', 'officers': 4, 'enlisted': 120})
+        self.assertIn('100 to 110', RU.breakdown_findings([('t:0001', o)])['t:0001'])
+        o = ev(field='strength', value={'low': 104, 'high': 104, 'men': 'officers_and_men', 'officers': 4, 'enlisted': 120})
+        got = RU.breakdown_findings([('t:0001', o)])['t:0001']
+        self.assertIn('not to the figure 104', got)
+
+
+class ChkAuditIdentity(unittest.TestCase):
+    """Chk audit (b): what makes two evidence lines one quantity (kit_evidence_check.identity), and the helpers of the conflict check; mutants of these survived the old tests."""
+
+    def line(self, **kw):
+        o = {'type': 'evidence', 'id': 't:0001', 'unit_id': 'u', 'field': 'roster', 'value': {'designation': 'X', 'kind': 'regiment'}, 'basis': 'report_text', 'tier': 'documented', 'as_of': '1863-07-02', 'source_id': 'S', 'quote': 'x'}
+        o.update(kw)
+        return o
+
+    def test_roster_is_one_quantity_whatever_the_day_the_basis_or_the_value(self):
+        a = self.line()
+        self.assertEqual(C.identity(a), C.identity(self.line(as_of='1863-07-03', basis='organization_table', value={'designation': 'Y', 'kind': 'brigade'})))
+        self.assertNotEqual(C.identity(a), C.identity(self.line(unit_id='v')))
+        self.assertNotEqual(C.identity(a), C.identity(self.line(field='arms', kit_field='weapon')))
+
+    def test_commander_is_one_quantity_per_order_and_officer_per_name_and_role(self):
+        c = lambda **kw: self.line(field='commander', value=dict({'name': 'John Smith', 'rank': 'Colonel', 'order': 1}, **kw))
+        self.assertEqual(C.identity(c()), C.identity(self.line(field='commander', as_of='1863-07-01', value={'name': 'Jane Doe', 'rank': 'Colonel', 'order': 1})))
+        self.assertNotEqual(C.identity(c()), C.identity(c(order=2)))
+        o = lambda **kw: self.line(field='officer', value=dict({'name': 'John Smith', 'rank': 'Captain', 'role': 'company'}, **kw))
+        self.assertEqual(C.identity(o()), C.identity(o(rank='Major', company='E')))
+        self.assertEqual(C.identity(o()), C.identity(self.line(field='officer', value={'name': 'JOHN SMITH', 'role': 'company'})))        # the name is read without case
+        self.assertNotEqual(C.identity(o()), C.identity(o(name='Jane Doe')))
+        self.assertNotEqual(C.identity(o()), C.identity(o(role='staff')))
+
+    def test_strength_casualties_arms_guns_and_the_rest(self):
+        s = lambda **kw: self.line(field='strength', basis='taken_into_action', value=dict({'low': 1, 'high': 1, 'men': 'officers_and_men'}, **kw))
+        self.assertEqual(C.identity(s()), C.identity(s(low=2, high=2)))
+        self.assertNotEqual(C.identity(s()), C.identity(s(men='enlisted_only')))
+        self.assertNotEqual(C.identity(s()), C.identity(dict(s(), as_of='1863-07-03')))
+        self.assertNotEqual(C.identity(s()), C.identity(dict(s(), basis='present_for_duty')))
+        k = lambda **kw: self.line(field='casualties', basis='report_statement', as_of='1863-07-02', value=dict({'killed': {}, 'wounded': {}, 'missing': {}, 'total': 1, 'period': '1863-07-02'}, **kw))
+        self.assertEqual(C.identity(k()), C.identity(dict(k(total=2), as_of='1863-07-05')))                  # a casualty line is one quantity per basis and period, not per as_of
+        self.assertNotEqual(C.identity(k()), C.identity(k(period='1863-07-01/1863-07-03')))
+        self.assertNotEqual(C.identity(k()), C.identity(dict(k(), basis='casualty_return')))
+        d = lambda **kw: self.line(**dict({'field': 'dress', 'kit_field': 'shoes', 'value': {'items': []}}, **kw))
+        self.assertNotEqual(C.identity(d()), C.identity(d(kit_field='coat')))
+        self.assertNotEqual(C.identity(d()), C.identity(d(as_of='1863-07-03')))
+        self.assertEqual(C.identity(d()), C.identity(d(basis='state_volume')))
+        a = lambda **kw: self.line(**dict({'field': 'arms', 'kit_field': 'weapon', 'value': {'weapons': []}}, **kw))
+        self.assertNotEqual(C.identity(a()), C.identity(a(kit_field='bayonet')))
+        self.assertNotEqual(C.identity(a()), C.identity(d()))
+        g = lambda **kw: self.line(field='guns', value=dict({'pieces': [], 'total': 4, 'state': 'present', 'scope': 'battery'}, **kw))
+        self.assertEqual(C.identity(g()), C.identity(g(total=6)))
+        self.assertNotEqual(C.identity(g()), C.identity(g(state='engaged')))
+        self.assertNotEqual(C.identity(g()), C.identity(g(scope='section')))
+        h = lambda **kw: self.line(field='horses', value={'present': 1}, **kw)
+        self.assertEqual(C.identity(h()), C.identity(h(basis='report_statement')))
+        self.assertNotEqual(C.identity(h()), C.identity(h(as_of='1863-07-03')))
+        self.assertEqual(C.identity(h()), C.identity(dict(h(), value={'present': 1, 'state': 'engaged', 'scope': 'section'})))      # state and scope belong to the identity of guns only
+
+    def test_a_moment_makes_a_quantity_of_its_own_and_blank_is_none(self):
+        a = self.line(field='strength', basis='taken_into_action', value={'low': 1, 'high': 1, 'men': 'not_stated'})
+        self.assertNotEqual(C.identity(a), C.identity(dict(a, moment='Morning')))
+        self.assertEqual(C.identity(dict(a, moment='Morning')), C.identity(dict(a, moment='  morning ')))
+        self.assertEqual(C.identity(a), C.identity(dict(a, moment='   ')))
+        self.assertEqual(C.identity(a), C.identity(dict(a, moment=5)))
+
+    def test_a_unit_without_an_id_is_named_by_its_name_under_its_parent_and_without_either_it_is_none(self):
+        a = self.line(unit_id=None, unit_name=' 12th Vermont ', parent_unit_id='p')
+        self.assertEqual(C.identity(a), C.identity(dict(a, unit_name='12th Vermont')))
+        self.assertNotEqual(C.identity(a), C.identity(dict(a, parent_unit_id='q')))
+        n = self.line(unit_id=None)
+        self.assertEqual(C.identity(n), C.identity(dict(n, unit_name='   ')))
+        self.assertEqual(C.identity(n), C.identity(dict(n, unit_name=7)))
+        self.assertNotEqual(C.identity(n), C.identity(a))
+
+    def test_the_value_comparison_helpers(self):
+        self.assertFalse(C.values_differ([]))
+        none = [('t:1', {'field': 'strength', 'value': None}), ('t:2', {'field': 'strength', 'value': None})]
+        self.assertFalse(C.values_differ(none))
+        self.assertFalse(C.values_differ([('t:1', {'field': 'roster', 'value': None}), ('t:2', {'field': 'roster', 'value': 'text'})] [:1]))
+        self.assertNotEqual(C.canon({'engaged': 'yes'}, 'strength'), C.canon({'engaged': 'no'}, 'strength'))
+        self.assertEqual(C.canon({'engaged': 'yes'}, 'roster'), C.canon({'engaged': 'no'}, 'roster'))
+        self.assertNotEqual(C.canon({'low': 1, 'extra': {'officers': 5}}, 'strength'), C.canon({'low': 1, 'extra': {'officers': 6}}, 'strength'))
+        self.assertEqual(C.canon({'items': [{'printed': 'a', 'note': 'one'}]}, 'dress'), C.canon({'items': [{'printed': 'a', 'note': 'two'}]}, 'dress'))
+        self.assertNotEqual(C.canon({'items': [{'printed': 'a'}]}, 'dress'), C.canon({'items': [{'printed': 'b'}]}, 'dress'))
+
 
 if __name__ == '__main__':
     unittest.main()

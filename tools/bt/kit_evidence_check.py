@@ -69,6 +69,11 @@ def values_differ(members):
     a line whose engaged is 'not_stated' is no rival of a line that states it."""
     if len({canon(o['value'], o.get('field')) for _l, o in members}) > 1:
         return True
+    if members and members[0][1].get('field') in BREAKDOWN_KEYS:
+        # a breakdown that one line gives and another leaves out is detail; two lines that both give it must give the same (4 officers and 100 men against 5 officers and 99 men is a second statement of the figure)
+        for k in BREAKDOWN_KEYS[members[0][1]['field']]:
+            if len({json.dumps(o['value'][k], sort_keys=True) for _l, o in members if isinstance(o.get('value'), dict) and o['value'].get(k) is not None}) > 1:
+                return True
     if members and members[0][1].get('field') == 'roster':
         stated = {o['value'].get('engaged') for _l, o in members if isinstance(o.get('value'), dict) and o['value'].get('engaged') not in (None, 'not_stated')}
         return len(stated) > 1
@@ -83,7 +88,7 @@ def identity(o):
 
 
 def _identity(o):
-    f, v, u = o['field'], o.get('value') or {}, o.get('unit_id')
+    f, v, u = o['field'], o.get('value') or {}, o.get('unit_id') or ('name:%s|%s' % (o['unit_name'].strip(), o.get('parent_unit_id')) if isinstance(o.get('unit_name'), str) and o['unit_name'].strip() else None)       # a unit the roster lacks is named by unit_name under its parent: its lines are compared with each other
     kf, ao = o.get('kit_field'), o.get('as_of')
     if f == 'roster':
         return (u, f)
@@ -249,7 +254,7 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
     active = [(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded and o.get('tier') in ('documented', 'inferred')]
     groups_by_id = collections.defaultdict(list)
     for lid, o in active:
-        if o.get('unit_id') is None or not isinstance(o.get('value'), dict):
+        if (o.get('unit_id') is None and not (isinstance(o.get('unit_name'), str) and o['unit_name'].strip())) or not isinstance(o.get('value'), dict):
             continue
         groups_by_id[identity(o)].append((lid, o))
     sets = collections.defaultdict(list)
@@ -280,10 +285,13 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
         same_passage = RU.same_passage_findings(live, paths, other_group_lines(R.group))
         for lid, msg in RU.disagreements(live, in_set).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
+        fired = {}
         for code, found in (('CONFLICT_MEMBER', RU.conflict_membership(live)), ('ASOF_ARRIVAL', RU.arrival_findings(live)), ('ASOF_SIBLING', RU.sibling_findings(live)),
                             ('ASOF_CORPS_DAY1', RU.corps_day1_findings(live)), ('COMPONENT_CLASH', RU.component_clash(live)),
                             ('SAME_PASSAGE_ASOF', same_passage), ('NOTE_ASOF_STALE', RU.note_stale_findings(live)), ('COMPUTED_BOUND', RU.computed_bound_findings(live)),
-                            ('ENGAGED_YES_UNSUPPORTED', RU.engaged_findings(live))):
+                            ('ENGAGED_YES_UNSUPPORTED', RU.engaged_findings(live)), ('BREAKDOWN_SUM', RU.breakdown_findings(live)), ('DUPLICATE_LINE', RU.duplicate_findings(live)),
+                            ('PROCESS_TRACE', RU.process_trace_findings(live)), ('ENGAGED_NO_UNSUPPORTED', RU.engaged_no_findings(live)), ('ENGAGED_MISREAD', RU.engaged_misread_findings(live))):
+            fired.setdefault(code, set()).update(found)
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
                 if code == 'SAME_PASSAGE_ASOF' and 'ASOF_SIBLING' in good and code not in good:
@@ -294,6 +302,8 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                     R.warn(order[lid], lid, code, msg)
                 else:
                     R.err(order[lid], lid, code, msg)
+        for lid, msg in RU.stale_group_waivers(live, fired).items():          # a waiver of a group rule that finds nothing on its line (the line-level rules report theirs in RU.resolve)
+            R.err(order[lid], lid, 'WAIVER', msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]

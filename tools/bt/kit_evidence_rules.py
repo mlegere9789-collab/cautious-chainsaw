@@ -35,6 +35,9 @@
     ENGAGED_YES_UNSUPPORTED (ERROR, group, QC 11) a roster line with engaged 'yes' whose quote and anchors state no engagement (a table row that prints a unit and its commander says nothing of engagement: not_stated)
     GIVEN_NAME_UNPRINTED (ERROR, QC 11) a commander or officer line whose value.name carries a given name (not an initial) that neither the quote, an anchor nor the cited text prints beside the surname:
                      keep the printed form (initials, or the surname); an expansion belongs to a line of its own that quotes the passage that prints it
+    Chk audit rules (ERROR, group): BREAKDOWN_SUM (a strength line whose officers and enlisted men do not add to its figure), DUPLICATE_LINE (two lines of one unit, field, day, source and offset that state one value:
+                     the figure would be counted twice).  Advisory (a warning, listed until the lines are repaired): PROCESS_TRACE (a note or waiver that says how or when the line was made: 'QC 10', 'day re-read',
+                     'the engineer's reading', '(was 1863-07-01/1863-07-03)'), ENGAGED_NO_UNSUPPORTED (engaged no where neither the quote nor an anchor says the unit was not engaged: a footnote marker is not the footnote).
     ASOF_CORPS_DAY1  (ERROR, group) a line of the Second, Third, Fifth or Sixth Corps whose as_of begins on 1 July with no 1 July in the quote and no stated reason of arrival in the note
     COMPONENT_CLASH  (ERROR, group) a one-day casualty line inside the period of another line of the unit, carried only by a FIGURE_DISAGREE waiver: FIGURE_DISAGREE (a rival, needs a key) and CONFLICT_MEMBER
                      (a component, takes none) cannot both be met
@@ -53,20 +56,25 @@ Optional members of an evidence line that these rules read:
                     kinds are read from the value and from the quote ("killed, wounded, and missing"), and such lines are one quantity with two figures: give both one conflict key
     waive_rules     {"<RULE CODE>": "<reason, 25+ characters>"}  the line is correct as it stands; the reason is read by a reviewer (reported as the warning RULE_WAIVED)
 """
-import collections, datetime, difflib, functools, itertools, re
+import collections, datetime, difflib, functools, itertools, json, re
 
 RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY',
               'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH',
-              'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED', 'GIVEN_NAME_UNPRINTED')
-GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
+              'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED', 'GIVEN_NAME_UNPRINTED',
+              'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD')
+GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
+               'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
 # Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
+ADVISORY = ('PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED')     # chk audit: rules whose hits are listed as warnings until the lines they find are repaired (RULE_LEVEL stays empty: no rule of the day-read set is lowered)
+
+
 def level(code):
-    return RULE_LEVEL.get(code, 'error')
+    return 'warning' if code in ADVISORY else RULE_LEVEL.get(code, 'error')
 SHAPE_CODES = ('WAIVER', 'ANCHOR')
 HARD_CODES = ('ASOF_HOUR', 'ANCHOR', 'ASOF_PERIOD')          # findings that a waiver cannot excuse: an hour the text does not give is invented; a wrong anchor is repaired or removed
 # bases whose date is printed in the heading of the table, not in the quoted row
@@ -1553,6 +1561,121 @@ def engaged_findings(lines):
             out[lid] = 'value.engaged is yes but neither the quote nor an anchor states that the unit fought: the table row prints the unit and its commander only (engaged not_stated, or quote the passage that shows it engaged)'
     return out
 
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# chk audit: figures that do not add, duplicated lines, process language in the free text, engaged no without a statement
+def breakdown_findings(lines):
+    """{id: message}: BREAKDOWN_SUM: a strength line of officers_and_men whose value gives both officers and enlisted men: the two must add to the figure (low and high)."""
+    out = {}
+    for lid, o in lines:
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        if o.get('type') != 'evidence' or o.get('field') != 'strength' or v.get('men') != 'officers_and_men':
+            continue
+        of, en, lo, hi = v.get('officers'), v.get('enlisted'), v.get('low'), v.get('high')
+        if all(isinstance(x, int) and not isinstance(x, bool) for x in (of, en, lo, hi)) and not lo <= of + en <= hi:
+            out[lid] = 'the officers (%d) and the enlisted men (%d) add to %d, not to the figure %s: one of the three was misread' % (of, en, of + en, lo if lo == hi else '%d to %d' % (lo, hi))
+    return out
+
+
+_DUP_DROP = {'note', 'text_figure', 'scope', 'label_read', 'row', 'detail', 'rank_printed', 'caliber_in'}
+
+
+def _dup_value(x):
+    if isinstance(x, dict):
+        return {k: _dup_value(y) for k, y in x.items() if k not in _DUP_DROP}
+    if isinstance(x, list):
+        return [_dup_value(y) for y in x]
+    return x
+
+
+def duplicate_findings(lines):
+    """{id: message}: DUPLICATE_LINE: a later line of one unit, field, kit field, day, moment, source and offset that states the value an earlier line states (the notes and the printed form may differ): the figure
+    is carried twice, so a count of lines (or a sum over them) is wrong. Supersede or delete one of them; a second reading of another passage has another offset."""
+    first, out = {}, {}
+    for lid, o in lines:
+        if o.get('type') != 'evidence' or not o.get('unit_id') or not isinstance(o.get('offset'), int):
+            continue
+        key = (o['unit_id'], o.get('field'), o.get('kit_field'), o.get('as_of'), o.get('moment'), o.get('source_id'), o.get('offset'), o.get('part'), json.dumps(_dup_value(o.get('value')), sort_keys=True, ensure_ascii=False))
+        if key in first:
+            out[lid] = 'the same value of %s %s on %s from the same source and offset as %s: the line is a duplicate (supersede or delete one)' % (o['unit_id'], o.get('field'), o.get('as_of'), first[key])
+        else:
+            first[key] = lid
+    return out
+
+
+_TRACE_RE = re.compile(r"\bQC[ -]?\d+\b|\bday re-?read\b|\bre-?read(?:ing)?\b|(?-i:\bthe engineer(?:'s|\s+(?:read|reads|took|takes|chose|sets?|has))\b)|\bthe old note\b|\bthe first reading\b|\bas_of was\b|\bwas (?:the span|the single day)\b"
+                       r"|\((?:was|were|had been)\b[^)]{0,80}?(?:\d{4}-\d\d-\d\d|\d{1,2}(?:st|nd|rd|th|d)? ?(?:to|-|\u2013) ?\d{1,2}|\bJuly\b|\bJune\b|single day|the span)[^)]{0,80}\)", re.I)
+
+
+def process_trace_findings(lines):
+    """{id: message}: PROCESS_TRACE (advisory): a note, value note, detail, scope, distinct_basis or waiver that says how or when the line was made ('(was 1863-07-01/1863-07-03; QC 10)', 'day re-read', 'the
+    engineer's reading'). The free text of a line can reach shipped data (the unit card reads kit/evidence_index.json) and the packer's copy audit does not know these words: say what the source states."""
+    out = {}
+    for lid, o in lines:
+        for nm, t in _stale_texts(o) + [(n, v) for n, v in (('value.detail', (o.get('value') or {}).get('detail') if isinstance(o.get('value'), dict) else None), ('value.scope', (o.get('value') or {}).get('scope') if isinstance(o.get('value'), dict) else None), ('basis_note', o.get('basis_note'))) if isinstance(v, str)]:
+            m = _TRACE_RE.search(t)
+            if m:
+                out[lid] = 'the %s says how or when the line was made (%r): say what the source states; the history of an earlier reading does not belong in the data' % (nm, m.group(0)[:40])
+                break
+    return out
+
+
+_NOT_ENGAGED_RE = re.compile(r"not engaged|no part|not in (?:the )?(?:battle|action|fight)|(?:was|were) not|did not|remained|guard(?:ing)?|left|detached|absent|westminster|at (?:york|hanover|harrisburg|washington|baltimore)|no (?:first )?brigade|trains?\b|provost|\bnot\b", re.I)
+
+
+def engaged_no_findings(lines):
+    """{id: message}: ENGAGED_NO_UNSUPPORTED (advisory): a roster line with value.engaged no whose quote and anchors say nothing of the unit being absent from the fight (not engaged, guarding the trains, left at ...): a footnote
+    marker beside the name is not the footnote; quote the footnote, or anchor it (the mirror of ENGAGED_YES_UNSUPPORTED)."""
+    out = {}
+    for lid, o in lines:
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        if o.get('type') != 'evidence' or o.get('field') != 'roster' or v.get('engaged') != 'no':
+            continue
+        text = (o.get('quote') or '') + ' ' + ' '.join(a.get('text', '') for a in (o.get('anchor') or []) if isinstance(a, dict))
+        if not _NOT_ENGAGED_RE.search(text):
+            out[lid] = 'value.engaged is no but neither the quote nor an anchor says the unit was absent from the fight: the line prints the unit (and a footnote marker); quote or anchor the footnote that says it was not engaged'
+    return out
+
+
+
+_NOT_ENGAGED_STATED = re.compile(r"\bnot engaged\b|\btook no part\b|\bno part in\b|\bnot in action\b|\b(?:was|were) not (?:in|at) the (?:battle|fight|engagement|action)\b|\bnot (?:in|at) the (?:battle|engagement)\b", re.I)
+
+
+def engaged_misread_findings(lines):
+    """{id: message}: ENGAGED_MISREAD: a roster line with value.engaged not_stated whose quote or anchor says that the unit was not engaged (took no part, not in action). A line that states no engagement is no rival
+    of one that does (the conflict check reads not_stated as saying nothing), so a line that does state it must not hide behind not_stated: the value is no."""
+    out = {}
+    for lid, o in lines:
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        if o.get('type') != 'evidence' or o.get('field') != 'roster' or v.get('engaged') != 'not_stated':
+            continue
+        text = (o.get('quote') or '') + ' ' + ' '.join(a.get('text', '') for a in (o.get('anchor') or []) if isinstance(a, dict))
+        m = _NOT_ENGAGED_STATED.search(text)
+        if m:
+            out[lid] = 'value.engaged is not_stated but the quote or an anchor says %r: the line states the engagement (no), and a line that states it is a rival of a line that says yes' % m.group(0)
+    return out
+
+
+STALE_CHECKED = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
+                 'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD')
+
+
+def stale_group_waivers(lines, fired):
+    """{id: message}: WAIVER for a waive_rules entry of a group rule (STALE_CHECKED) whose rule has no finding on the line. resolve() reports a stale waiver of a line rule; the group rules are judged over a whole group, so
+    their waivers were never read: a waiver left after the line changed (a corps rule waiver on a commander line, which the rule never reads) excused nothing and said something untrue. fired: {code: set of ids}, the lines each
+    group rule found before its waiver was read. A waiver of ASOF_SIBLING also covers SAME_PASSAGE_ASOF (one reason for both readings of one sentence) and the other way round."""
+    out = {}
+    for lid, o in lines:
+        good, _bad = waivers(o)
+        for k in good:
+            if k not in STALE_CHECKED:
+                continue
+            alias = {'ASOF_SIBLING': 'SAME_PASSAGE_ASOF', 'SAME_PASSAGE_ASOF': 'ASOF_SIBLING'}.get(k)
+            if lid not in fired.get(k, ()) and not (alias and lid in fired.get(alias, ())):
+                out[lid] = 'waive_rules.%s: the line has no %s finding, so there is nothing to waive (a stale waiver of a group rule: delete it)' % (k, k)
+                break
+    return out
 
 
 CORPS_NOT_ON_1_JULY = ('us-2c', 'us-3c', 'us-5c', 'us-6c')
