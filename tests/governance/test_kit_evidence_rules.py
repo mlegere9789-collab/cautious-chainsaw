@@ -1933,12 +1933,40 @@ class QC12(unittest.TestCase):
         self.assertIn('t:0001', Q12.digits_waiver_findings([('t:0001', o)], rec))
         o['waive_numbers'] = 'the OCR prints 339; the scan reads 239'
         self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {}), {})
-        o['quote_mode'] = 'ocr_corrected'
-        o['waive_numbers'] = '360 is the sum of the printed 21 and 239'
+
+    def test_the_scan_check_covers_every_source_family_and_every_quote_mode(self):
+        # QC-SWEEP-4: the rule was written for exact quotes of the Official Records; a state volume, a regimental history, Fox and SHSP have text layers that misread digits just as much
+        for sid in ('NY-GB-1900', 'PA-GB-1914-v2', 'FOX-1889', 'SHSP-04', 'ME-GB-1898', 'MN-1ST-1916', 'us-1c:0215', 'FREMANTLE-1864', 'ALEXANDER-1907'):
+            o = ev(id='t:0001', source_id=sid, field='strength', quote='14 officers and 318 men.', waive_numbers='332 is the sum of 14 + 318')
+            self.assertIn('t:0001', Q12.digits_waiver_findings([('t:0001', o)], {}), sid)
+            self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {'t:0001': {'sha': Q12.quote_sha(o['quote'])}}), {}, sid)
+        for mode in ('exact', 'ocr_corrected', 'image_row'):
+            o = ev(id='t:0001', source_id='OR27-1', quote_mode=mode, field='strength', quote='21 officers and 239 enlisted men.', waive_numbers='260 is the sum of the printed 21 and 239')
+            self.assertIn('t:0001', Q12.digits_waiver_findings([('t:0001', o)], {}), mode)
+
+    def test_a_quote_of_spelled_out_numbers_is_read_on_the_scan_too(self):
+        o = ev(id='t:0001', source_id='PA-GB-1914a', field='strength', quote='fourteen officers and one hundred and twenty men', waive_numbers='134 is the sum of fourteen and one hundred and twenty')
+        self.assertIn('t:0001', Q12.digits_waiver_findings([('t:0001', o)], {}))
+
+    def test_a_derived_line_quotes_no_page(self):
+        o = ev(id='t:0001', source_id=None, basis='derived', quote='derived from t:0002', waive_numbers='a sum of two lines')
         self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {}), {})
-        o['quote_mode'] = 'exact'
-        o['quote'] = 'twenty-one officers and two hundred and thirty-nine enlisted men'      # no digit, nothing to misread
+
+    def test_a_waiver_that_says_the_scan_was_read_needs_no_record(self):
+        o = ev(id='t:0001', source_id='NY-GB-1900', quote='KILLED 2, WOUNDED 15, MISSING 33 TOTAL, 20', waive_numbers='the OCR prints 33 for the missing figure 3: the scan prints 3')
         self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {}), {})
+
+    def test_the_shipped_record_covers_every_waiver_of_the_26_groups(self):
+        import glob
+        lines = []
+        for f in sorted(glob.glob(os.path.join(Q12.os.path.dirname(Q12.SCAN_RECORD), '..', '..', '..', 'kit', 'evidence', '*.jsonl'))):
+            if os.path.basename(f).startswith('examples'):
+                continue
+            for ln in open(f, encoding='utf-8'):
+                if ln.strip():
+                    o = json.loads(ln)
+                    lines.append((o.get('id'), o))
+        self.assertEqual(Q12.digits_waiver_findings(lines), {})
 
     # --- GAP_TERMS_COVER_FIELD
     def test_gap_for_bayonets_must_search_bayonets(self):
@@ -2065,3 +2093,104 @@ class ChkAuditIdentity(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+import kit_evidence_rowsum as RS
+
+
+class RowArithmetic(unittest.TestCase):
+    """ROW_ARITHMETIC: a printed total and its components in one value must add."""
+
+    def cas(self, **kw):
+        v = {'killed': {}, 'wounded': {}, 'missing': {}, 'total': None, 'period': '1863-07-01/1863-07-03'}
+        v.update(kw)
+        return ev(id='t:0001', field='casualties', basis='casualty_return', value=v)
+
+    def hit(self, o):
+        return list(RS.row_arithmetic_findings([('t:0001', o)]))
+
+    def test_officers_and_enlisted_of_a_kind_add_to_its_figure(self):
+        self.assertEqual(self.hit(self.cas(killed={'officers': 1, 'enlisted': 6, 'total': 7})), [])
+        self.assertEqual(self.hit(self.cas(killed={'officers': 1, 'enlisted': 6, 'total': 8})), ['t:0001'])
+
+    def test_the_three_kinds_add_to_the_total(self):
+        ok = self.cas(killed={'total': 2}, wounded={'total': 15}, missing={'total': 3}, total=20)
+        self.assertEqual(self.hit(ok), [])
+        bad = self.cas(killed={'total': 2}, wounded={'total': 15}, missing={'total': 33}, total=20)
+        self.assertEqual(self.hit(bad), ['t:0001'])
+
+    def test_it_holds_for_every_tier_and_quote_mode(self):
+        for mode in ('exact', 'ocr_corrected', 'image_row'):
+            for tier in ('documented', 'inferred'):
+                o = self.cas(killed={'total': 115}, wounded={'total': 429}, missing={'total': 284}, total=838)
+                o['quote_mode'], o['tier'] = mode, tier
+                self.assertEqual(self.hit(o), ['t:0001'], (mode, tier))
+
+    def test_a_combined_figure_stands_for_the_kinds_it_covers(self):
+        o = self.cas(missing={'total': 457}, total=897, combined=[{'kinds': ['killed', 'wounded'], 'total': 440}])
+        self.assertEqual(self.hit(o), [])
+        o['value']['total'] = 898
+        self.assertEqual(self.hit(o), ['t:0001'])
+        o = self.cas(killed={'officers': 1, 'enlisted': 27}, total=120, combined=[{'kinds': ['wounded', 'missing'], 'total': 92}])
+        self.assertEqual(self.hit(o), [])
+
+    def test_a_combined_figure_adds_its_officers_and_enlisted(self):
+        o = self.cas(total=89, combined=[{'kinds': ['killed', 'wounded'], 'total': 89, 'officers': 7, 'enlisted': 82}])
+        self.assertEqual(self.hit(o), [])
+        o['value']['combined'][0]['enlisted'] = 83
+        self.assertEqual(self.hit(o), ['t:0001'])
+
+    def test_a_row_adds_to_its_aggregate(self):
+        o = self.cas(killed={'total': 130}, wounded={'total': 328}, missing={'total': 308}, total=820, row=[130, 328, 308, 820], row_columns=['killed', 'wounded', 'missing', 'aggregate'])
+        self.assertEqual(self.hit(o), ['t:0001'])                                       # 766 against 820: the kinds and the row
+
+    def test_a_print_that_does_not_add_is_accepted_with_its_reason(self):
+        o = self.cas(killed={'total': 130}, wounded={'total': 328}, missing={'total': 308}, total=820)
+        o['waive_numbers'] = 'the printed row does not add: 130+328+308 is 766, the printed aggregate is 820'
+        self.assertEqual(self.hit(o), [])
+
+    def test_gun_counts_add_to_the_total(self):
+        v = {'pieces': [{'printed': 'a', 'count': 6}, {'printed': 'b', 'count': 6}, {'printed': 'c', 'count': 5}], 'total': 17, 'state': 'present'}
+        o = ev(id='t:0001', field='guns', basis='report_text', value=v)
+        self.assertEqual(self.hit(o), [])
+        v['total'] = 16
+        self.assertEqual(self.hit(o), ['t:0001'])
+        v['pieces'][0]['count'] = None
+        self.assertEqual(self.hit(o), [])
+
+    def test_serviceable_and_unserviceable_horses_add_to_present(self):
+        o = ev(id='t:0001', field='horses', basis='report_text', value={'present': 100, 'serviceable': 90, 'unserviceable': 10})
+        self.assertEqual(self.hit(o), [])
+        o['value']['unserviceable'] = 11
+        self.assertEqual(self.hit(o), ['t:0001'])
+        del o['value']['present']
+        self.assertEqual(self.hit(o), [])
+
+    def test_the_identity_of_a_strength_row(self):
+        o = ev(id='t:0001', field='strength', basis='abstract_return', value={'low': 100, 'high': 100, 'men': 'aggregate', 'row': [60, 40, 100], 'identity': {'sum': [0, 1], 'equals': 2}})
+        self.assertEqual(self.hit(o), [])
+        o['value']['row'] = [60, 41, 100]
+        self.assertEqual(self.hit(o), ['t:0001'])
+
+    def test_a_kind_without_a_figure_counts_nothing_and_a_total_alone_is_not_checked(self):
+        self.assertEqual(self.hit(self.cas(total=100)), [])
+        self.assertEqual(self.hit(self.cas(killed={'total': 3}, wounded={'total': 12}, total=15)), [])
+
+
+class RowArithmeticOnTheData(unittest.TestCase):
+    def test_the_26_groups_hold_no_row_that_does_not_add(self):
+        import glob
+        lines = []
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(Q12.SCAN_RECORD), '..', '..', '..', 'kit', 'evidence', '*.jsonl'))):
+            if os.path.basename(f).startswith('examples'):
+                continue
+            sup = set()
+            rows = []
+            for ln in open(f, encoding='utf-8'):
+                if ln.strip():
+                    o = json.loads(ln)
+                    rows.append(o)
+                    if o.get('supersedes'):
+                        sup.update(o['supersedes'] if isinstance(o['supersedes'], list) else [o['supersedes']])
+            lines += [(o['id'], o) for o in rows if o.get('type') == 'evidence' and o['id'] not in sup]
+        self.assertEqual(RS.row_arithmetic_findings(lines), {})

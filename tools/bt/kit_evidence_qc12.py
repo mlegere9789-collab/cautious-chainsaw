@@ -223,19 +223,19 @@ def load_scan_record(path=None):
 
 
 def digits_waiver_findings(lines, record=None):
-    """{id: message}: DIGITS_WAIVER_NOT_SCANNED. A line with waive_numbers, quote_mode absent or exact, from an Official Records volume (the text layer misreads digits) is accepted when the waiver says the scan was read
-    or digit-scan-record.json holds a record for the line whose sha is that of the quote now."""
+    """{id: message}: DIGITS_WAIVER_NOT_SCANNED. A line with waive_numbers whose quote was taken from a printed source (an Official Records volume, a state volume, a regimental history, Fox, SHSP ...: the text layer of the
+    scan misreads digits and spells numbers wrongly, whatever the book) is accepted when the waiver says the scan was read or digit-scan-record.json holds a record for the line whose sha is that of the quote now.
+    Every quote mode (exact, ocr_corrected, image_row) and a quote with spelled-out numbers are covered: the waiver says a figure is not in the quote as the text layer has it, which is the case where the scan must have
+    been read. Lines with no source_id (derived lines) quote no page."""
     rec = load_scan_record() if record is None else record
     out = {}
     for lid, o in lines:
-        if o.get('type') != 'evidence' or not isinstance(o.get('waive_numbers'), str) or (o.get('quote_mode') or 'exact') != 'exact':
+        if o.get('type') != 'evidence' or not isinstance(o.get('waive_numbers'), str) or not o.get('source_id') or o.get('example'):
             continue
-        if not str(o.get('source_id') or '').startswith('OR27') or not re.search(r'\d', str(o.get('quote') or '')):
-            continue                                   # a quote without a digit has no digit to misread
         if _SCAN_WORD.search(o['waive_numbers']):
             continue
         r = rec.get(lid)
         if isinstance(r, dict) and r.get('sha') == quote_sha(o.get('quote')):
             continue
-        out[lid] = 'waive_numbers waives the number check on an exact quote of the OCR text layer of an Official Records volume, and the scan was not read for it (the waiver does not say so and digit-scan-record.json has no record for this quote): read the scan (kit_digit_recheck.py) and record it, or correct the quote'
+        out[lid] = 'waive_numbers waives the number check on a quote of the text layer of a printed source, and the scan was not read for it (the waiver does not say so and digit-scan-record.json has no record for this quote): read the scan (kit_digit_scan_all.py, kit_digit_recheck.py) and record it, or correct the quote'
     return out

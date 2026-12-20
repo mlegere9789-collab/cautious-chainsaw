@@ -116,7 +116,7 @@ def page_words(png_path, cache_dir):
     im = Image.open(png_path).convert('L')
     k = PAGE_DPI / RENDER_DPI
     small = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-    tmp = os.path.join(cache_dir, key + '.300.png')
+    tmp = os.path.join(cache_dir, key + '.%d.300.png' % os.getpid())
     small.save(tmp)
     words = parse_tsv(tesseract(tmp, 4, dpi=PAGE_DPI))
     os.remove(tmp)
@@ -124,9 +124,9 @@ def page_words(png_path, cache_dir):
         for a in ('x', 'y', 'w', 'h'):
             w[a] = round(w[a] / k)
     os.makedirs(cache_dir, exist_ok=True)
-    with open(cp + '.tmp', 'w', encoding='utf-8') as f:
+    with open(cp + '.%d.tmp' % os.getpid(), 'w', encoding='utf-8') as f:
         json.dump(words, f)
-    os.replace(cp + '.tmp', cp)
+    os.replace(cp + '.%d.tmp' % os.getpid(), cp)
     return words
 
 
