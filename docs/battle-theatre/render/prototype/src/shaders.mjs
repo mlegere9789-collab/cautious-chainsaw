@@ -296,12 +296,22 @@ fn aces(x: vec3f) -> vec3f { let a = 2.51; let b = 0.03; let c = 2.43; let d = 0
   var vel = vec2f(0.0);
   if (useMB) { let ndc = vec4f(in.uv.x * 2.0 - 1.0, 1.0 - in.uv.y * 2.0, dr, 1.0); let w = F.invVp * ndc; let wp = w.xyz / w.w; let pc = F.prevVp * vec4f(wp, 1.0); let pn = pc.xy / pc.w; vel = (ndc.xy - pn) * vec2f(0.5, -0.5) * F.misc2.z; let vl = length(vel * dims); if (vl > 24.0) { vel = vel * 24.0 / vl; } }
   var coc = 0.0; if (useDOF) { let l2 = select(lin, 4000.0, dr >= 0.99999); coc = clamp(F.misc2.y * abs(l2 - F.misc2.x) / l2 * 0.5 * dims.y * 0.002, 0.0, 14.0); }
+  // depth-aware gather (round 6; the same as the WebGL2 post pass): the radius is the pixel's own blur or the blur of a nearer thing close by that reaches it; every tap counts by how far ITS blur reaches and
+  // by 1 / its disc area, and a tap behind the pixel cannot blur over a nearer, sharper one.
+  let lc = select(lin, 4000.0, dr >= 0.99999); var R = coc; let isz = vec2i(dims);
+  if (useDOF) { for (var k = 0; k < 12; k++) { let ring = select(12.0, 7.0, k < 6); let a = f32(k) * 1.0472 + select(0.5236, 0.0, k < 6); let q = clamp(px + vec2i(round(vec2f(cos(a), sin(a)) * ring)), vec2i(0), isz - vec2i(1)); let d = textureLoad(depthT, q, 0); let l = select(linDepth(d), 4000.0, d >= 0.99999);
+      if (l < lc * 0.98) { let c = clamp(F.misc2.y * abs(l - F.misc2.x) / l * 0.5 * dims.y * 0.002, 0.0, 14.0); if (c >= ring * 0.8) { R = max(R, c); } } } }
   var acc = vec3f(0.0); var wsum = 0.0;
-  let nT = 8;
-  for (var i = 0; i < nT; i++) {
-    let t = (f32(i) + 0.5) / f32(nT) - 0.5; var o = vel * t;
-    if (useDOF) { let ang = f32(i) * 2.39996; let r = sqrt((f32(i) + 0.5) / f32(nT)) * coc; o += vec2f(cos(ang), sin(ang)) * r / dims; }
-    acc += textureSampleLevel(hdr, clampS, in.uv + o, 0.0).rgb; wsum += 1.0;
+  if (useDOF && R >= 0.6) {
+    let nG = 12; let wc = 1.0 / max(coc * coc, 1.0); acc = textureSampleLevel(hdr, clampS, in.uv, 0.0).rgb * wc; wsum = wc;
+    for (var i = 0; i < nG; i++) {
+      let ang = f32(i) * 2.39996; let r = sqrt((f32(i) + 0.5) / f32(nG)) * R; let d2 = vec2f(cos(ang), sin(ang)) * r; let t = (f32(i) + 0.5) / f32(nG) - 0.5; let q = clamp(px + vec2i(round(d2)), vec2i(0), isz - vec2i(1));
+      let d = textureLoad(depthT, q, 0); let l = select(linDepth(d), 4000.0, d >= 0.99999); var c = clamp(F.misc2.y * abs(l - F.misc2.x) / l * 0.5 * dims.y * 0.002, 0.0, 14.0); if (l > lc) { c = min(c, coc); }
+      let cover = clamp(c - r + 1.0, 0.0, 1.0); let w = cover / max(c * c, 1.0); acc += textureSampleLevel(hdr, clampS, in.uv + d2 / dims + vel * t, 0.0).rgb * w; wsum += w;
+    }
+  } else {
+    let nT = 8;
+    for (var i = 0; i < nT; i++) { let t = (f32(i) + 0.5) / f32(nT) - 0.5; acc += textureSampleLevel(hdr, clampS, in.uv + vel * t, 0.0).rgb; wsum += 1.0; }
   }
   col = acc / wsum;
   col += textureSampleLevel(bloomT, clampS, in.uv, 0.0).rgb * 0.18;

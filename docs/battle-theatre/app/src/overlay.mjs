@@ -40,8 +40,8 @@ export class Overlay {
     return n;
   }
   draw(tMin, opts) {
-    const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h);
-    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.gapTray = null; this.labelsPlaced = 0; this.labelsSkipped = 0;
+    const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h); if (this.cinema && this.claims) for (const b of this.claims) this.placer.boxes.push(b);       // the film's own words (caption, legend, notice) are claimed first: a label never prints over them
+    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
       for (let i = 0, nU = units.length; i < nU; i++) {                      // the layer's units (a drawn gun's detachment is appended after them and has no card)
@@ -88,7 +88,13 @@ export class Overlay {
     const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} ${g.units === 1 ? 'unit' : 'units'}`); if (g.works > 0) parts.push(`${g.works} ${g.works === 1 ? 'work' : 'works'}`);
     const t1 = parts.length === 1 && (g.units + g.works) === 1 ? `Open gap: ${parts[0]} on the record has no place, so it is not drawn.` : `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = this.dockExtra > 0 ? 'Each is a mark in the strip above the time controls, “Position not documented” (not the field), and is listed in Views, Units, with its register entry.' : 'Views, Units lists each one as “position not documented”, with its register entry.';
     c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = this.cinema ? Math.max(this.insetTop + 14, this.cineBelow || 0) : Math.max(8, H - 190 - this.dockExtra), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the bottom; the text wraps to the width in a narrow window (never cut off)
-    const wrap = t => { const out = []; let cur = ''; for (const w of t.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (cur && c.measureText(tr).width > bw - 40) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; };
+    const wrap2 = (t, mw) => { const out = []; let cur = ''; for (const w of t.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (cur && c.measureText(tr).width > mw) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; }, wrap = t => wrap2(t, bw - 40);
+    if (this.cinema) {                  // film view: the same statement in one quiet line (the first sentence in full, then where each one is listed); the mark, its outline pattern and the counts are the same
+      const t3 = t1 + ' ' + (this.dockExtra > 0 ? 'Marked in the strip above the time controls and listed in Views, Units.' : 'Listed in Views, Units.'); c.font = '11.5px system-ui, sans-serif'; const w3 = Math.min(W - 2 * x, c.measureText(t3).width + 44), L = wrap2(t3, w3 - 44), h3 = 10 + 15 * L.length, bx3 = Math.max(x, W - w3 - x), by3 = by;
+      c.globalAlpha = .82; c.fillStyle = 'rgba(14,14,25,.78)'; c.fillRect(bx3, by3, w3, h3); c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.strokeRect(bx3, by3, w3, h3); c.setLineDash([]); c.globalAlpha = 1;
+      GLYPH.square(c, bx3 + 15, by3 + h3 / 2, 6); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#ecebe6'; L.forEach((l, q) => c.fillText(l, bx3 + 30, by3 + 15 + 15 * q)); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works }; this.gapTrayCompact = true; if (this.placer) this.placer.boxes.push([bx3, by3, w3, h3]); return;
+    }
     const L1 = wrap(t1), L2 = wrap(t2), nl = L1.length + L2.length, bh = Math.max(44, 12 + 16 * nl); let by2 = this.cinema ? by : Math.max(8, Math.min(by, H - 190 - this.dockExtra - (bh - 44)));
     const av = this.avoid; if (!this.cinema && av && bx < av.right + 8 && by2 + bh > av.top - 8) by2 = Math.max(8, av.top - 8 - bh);        // a window too narrow to keep the tray right of the evidence legend (a tablet): the tray stands on top of the legend, never over its text
     c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(bx, by2, bw, bh); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(bx, by2, bw, bh); c.setLineDash([]);

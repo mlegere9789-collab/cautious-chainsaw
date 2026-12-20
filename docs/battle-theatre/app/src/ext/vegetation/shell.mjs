@@ -135,8 +135,7 @@ void main() {
       keep = length(d) * 2.0 < t;
     }
     if (!keep) discard;
-    float vis = (uVisitOn > 0.5) ? textureLod(uVisit, (xz - uGrid.xy) * uGrid.zw, 0.0).r : 1.0e9;
-    float trV = vis < 1.0e8 ? smoothstep(vis, vis + 25.0, uT) : 0.0;
+    float trV = (uVisitOn > 0.5) ? visitSoft(uVisit, uGrid, uT, xz) : 0.0;
     float n0 = vn2(xz * 0.045), n1b = vn2(xz * 0.31);
     float pch = n0 * 0.55 + n1b * 0.45;
     float trampled = max(smoothstep(pch - 0.12, pch + 0.12, s1.y * 1.25), trV);

@@ -80,3 +80,17 @@ export function stageProvider(stage) {
     },
   };
 }
+
+// ---- how the table of first visits is READ by the picture (the GLSL `visitSoft` in gl.mjs is the port of this; tests/vegetation-visit-soft.test.mjs holds the two together) ----
+// Every cell says the minute any formation first stood on it. The shader needs "trampled yet" at a point: each cell gives smoothstep(first visit, first visit + RAMP, t) (0 for a cell nobody walked on), and
+// the point takes the cubic blend of the four cells around it, after the lattice has been bent by `bend` metres (a low-frequency noise in the shader, at most BEND_M / 2 either way). The table is not changed.
+export const VISIT_SOFT = { ramp: 25, bendM: 9, bendFreq: 0.13 };
+const sstep = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+export const cellTrampled = (v, t) => (v < 1e8 ? sstep(v, v + VISIT_SOFT.ramp, t) : 0);
+export function visitSoft(grid, t, x, z, bx = 0, bz = 0) {
+  const { nx, nz, cell, x0, z0, visit } = grid, gx = (x + bx - x0) / cell - 0.5, gz = (z + bz - z0) / cell - 0.5, i0 = Math.floor(gx), j0 = Math.floor(gz);
+  let fx = gx - i0, fz = gz - j0; fx = fx * fx * (3 - 2 * fx); fz = fz * fz * (3 - 2 * fz);
+  const at = (i, j) => cellTrampled(visit[Math.min(nz - 1, Math.max(0, j)) * nx + Math.min(nx - 1, Math.max(0, i))], t);
+  const a = at(i0, j0), b = at(i0 + 1, j0), c = at(i0, j0 + 1), d = at(i0 + 1, j0 + 1);
+  return (a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fz;
+}

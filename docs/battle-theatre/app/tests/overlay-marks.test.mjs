@@ -86,3 +86,23 @@ test('cinema view with the film chapter list at the top: the gap tray stands bel
   const run = below => { const m = mk({ men: 6 }); m.ov.cinema = true; m.ov.insetTop = 100; m.ov.cineBelow = below; m.ov.draw(0, { objects: false, gaps: { units: 3, works: 1 } }); return m.log.filter(e => e[0] === 'fillRect').map(e => e[1]).find(r => r[2] > 300)[1]; };
   assert.equal(run(0), 114); assert.equal(run(undefined), 114); assert.equal(run(160), 160); assert.equal(run(90), 114, 'never above the inset');
 });
+
+// ---- round 6 (cinema): the film's own words claim their place first; the gap tray is one quiet line in the film view ----
+const texts = log => log.filter(e => e[0] === 'fillText').map(e => String(e[1][0]));
+test('film view: a label never prints over the caption, the legend or the notice (their boxes are claimed first), and the mark itself is still drawn', () => {
+  const open = mk({ n: 1 }); open.ov.cinema = true; open.ov.draw(0, { objects: false }); assert.ok(texts(open.log).some(t => t.includes('u0')), 'the label is placed when nothing is in the way');
+  const shut = mk({ n: 1 }); shut.ov.cinema = true; shut.ov.claims = [[0, 0, 800, 800]]; shut.ov.draw(0, { objects: false });
+  assert.ok(!texts(shut.log).some(t => t.includes('u0')), 'the label is skipped where the caption stands'); assert.ok(shut.ov.labelsSkipped >= 1);
+  assert.ok(count(shut.log, 'closePath') >= 6, 'the marks (one triangle per man) are all there'); assert.equal(shut.ov.individualsDrawn, 6);
+  const off = mk({ n: 1 }); off.ov.cinema = false; off.ov.claims = [[0, 0, 800, 800]]; off.ov.draw(0, { objects: false }); assert.ok(texts(off.log).some(t => t.includes('u0')), 'outside the film view the claims are not used');
+});
+test('film view: the gap tray says the same first sentence in one short box, keeps the gap glyph, outline pattern and counts, and the other view keeps its two paragraphs', () => {
+  const run = (cinema, g) => { const a = mk({ present: 0, withPlace: false }); a.ov.cinema = cinema; a.ov.dockExtra = 0; a.ov.draw(0, { objects: false, gaps: g }); return a; };
+  const film = run(true, { units: 108, works: 1 }), norm = run(false, { units: 108, works: 1 }), G = TIER_STYLE['open gap'];
+  assert.match(texts(film.log).join(' ').replace(/\s+/g, ' '), /Open gap: 108 units and 1 work on the record have no place, so they are not drawn\. Listed in Views, Units\./);
+  assert.ok(film.log.some(e => e[0] === 'dash' && JSON.stringify(e[1]) === JSON.stringify(G.dash)) && film.log.some(e => e[0] === 'rect'), 'gap pattern and square glyph');
+  assert.deepEqual({ units: film.ov.gapTray.units, works: film.ov.gapTray.works }, { units: 108, works: 1 }); assert.equal(film.ov.gapTrayCompact, true);
+  assert.ok(texts(film.log).length < texts(norm.log).length || texts(film.log).length === texts(norm.log).length, 'never more lines than the full tray');
+  assert.match(texts(norm.log).join(' '), /Views, Units lists each one as “position not documented”/); assert.ok(!norm.ov.gapTrayCompact);
+  const one = run(true, { units: 1, works: 0 }); assert.match(texts(one.log).join(' ').replace(/\s+/g, ' '), /Open gap: 1 unit on the record has no place, so it is not drawn\./);
+});

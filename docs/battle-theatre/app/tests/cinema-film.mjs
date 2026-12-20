@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { startServer, launch, open, enter, wait } from './lib.mjs';
 const OUT = path.resolve(process.argv[2] || 'tmp/cinema-film'), ONLY = process.argv[3] ? process.argv[3].split(',').map(Number) : null, US = process.argv[4] ? process.argv[4].split(',').map(Number) : [0.5]; fs.mkdirSync(OUT, { recursive: true });
-const S = await startServer(10797), B = await launch(), { ctx, page, log } = await open(B, S.base, { scale: 2 }); const res = { shots: {}, errors: [] };
+const S = await startServer(10797), B = await launch(), { ctx, page, log } = await open(B, S.base, { scale: +process.env.BT_SCALE || 2 }); const res = { shots: {}, errors: [] };
 try {
   await enter(page); const frames = n => page.evaluate(n => window.btApp.frames(n), n);
   const n = await page.evaluate(async () => (await import('./src/director.mjs')).SHOTS.length);

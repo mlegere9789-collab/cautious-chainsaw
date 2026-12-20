@@ -151,8 +151,18 @@ vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59
 void main() { ivec2 px = ivec2(gl_FragCoord.xy); vec2 dims = scr.xy; float dr = texelFetch(uDepthT, px, 0).r; float lin = linDepth(dr); bool useMB = misc2.z > 0.0; bool useDOF = misc2.y > 0.0; vec2 vel = vec2(0.0);
   if (useMB) { vec4 ndc = vec4(vUv.x * 2.0 - 1.0, vUv.y * 2.0 - 1.0, dr * 2.0 - 1.0, 1.0); vec4 w = invVp * ndc; vec3 wp = w.xyz / w.w; vec4 pc = prevVp * vec4(wp, 1.0); vec2 pn = pc.xy / pc.w; vel = (ndc.xy - pn) * vec2(0.5, 0.5) * misc2.z; float vl = length(vel * dims); if (vl > 24.0) vel = vel * 24.0 / vl; }
   float coc = 0.0; if (useDOF) { float l2 = dr >= 0.99999 ? 4000.0 : lin; coc = clamp(misc2.y * abs(l2 - misc2.x) / l2 * 0.5 * dims.y * 0.002, 0.0, 14.0); }
-  vec3 acc = vec3(0.0); const int nT = 8; for (int i = 0; i < nT; i++) { float t = (float(i) + 0.5) / float(nT) - 0.5; vec2 of = vel * t; if (useDOF) { float ang = float(i) * 2.39996; float r = sqrt((float(i) + 0.5) / float(nT)) * coc; of += vec2(cos(ang), sin(ang)) * r / dims; } acc += textureLod(uHdr, vUv + of, 0.0).rgb; }
-  vec3 col = acc / float(nT); col += textureLod(uBloom, vUv, 0.0).rgb * 0.18; vec2 v = vUv - 0.5; col *= 1.0 - dot(v, v) * 0.55; col *= misc.z; vec3 oo = pow(aces(col), vec3(1.0 / 2.2)); float g = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5; oo += g * (1.0 / 255.0); o = vec4(oo, 1.0); }`;
+  // depth-aware gather (round 6): the radius is the pixel's own blur or, if a nearer thing close by is blurred wide enough to reach it, that blur (so a blurred foreground has a soft edge over what is behind it);
+  // every tap counts by how far ITS blur reaches (cover) and by 1 / its disc area, and a tap behind the pixel cannot blur over a nearer, sharper one (no dark ring around a crown, no bleeding of the far into the near).
+  float lc = dr >= 0.99999 ? 4000.0 : lin; float R = coc;
+  if (useDOF) { ivec2 isz = ivec2(dims); for (int k = 0; k < 12; k++) { float ring = k < 6 ? 7.0 : 12.0; float a = float(k) * 1.0472 + (k < 6 ? 0.0 : 0.5236); ivec2 q = clamp(px + ivec2(round(vec2(cos(a), sin(a)) * ring)), ivec2(0), isz - 1); float d = texelFetch(uDepthT, q, 0).r; float l = d >= 0.99999 ? 4000.0 : linDepth(d);
+      if (l < lc * 0.98) { float c = clamp(misc2.y * abs(l - misc2.x) / l * 0.5 * dims.y * 0.002, 0.0, 14.0); if (c >= ring * 0.8) R = max(R, c); } } }
+  vec3 acc = vec3(0.0); float wsum = 0.0;
+  if (useDOF && R >= 0.6) { ivec2 isz = ivec2(dims); const int nG = 12; float wc = 1.0 / max(coc * coc, 1.0); acc = textureLod(uHdr, vUv, 0.0).rgb * wc; wsum = wc;
+    for (int i = 0; i < nG; i++) { float ang = float(i) * 2.39996; float r = sqrt((float(i) + 0.5) / float(nG)) * R; vec2 d2 = vec2(cos(ang), sin(ang)) * r; float t = (float(i) + 0.5) / float(nG) - 0.5; ivec2 q = clamp(px + ivec2(round(d2)), ivec2(0), isz - 1);
+      float d = texelFetch(uDepthT, q, 0).r; float l = d >= 0.99999 ? 4000.0 : linDepth(d); float c = clamp(misc2.y * abs(l - misc2.x) / l * 0.5 * dims.y * 0.002, 0.0, 14.0); if (l > lc) c = min(c, coc);
+      float cover = clamp(c - r + 1.0, 0.0, 1.0); float w = cover / max(c * c, 1.0); acc += textureLod(uHdr, vUv + d2 / dims + vel * t, 0.0).rgb * w; wsum += w; } }
+  else { const int nT = 8; for (int i = 0; i < nT; i++) { float t = (float(i) + 0.5) / float(nT) - 0.5; acc += textureLod(uHdr, vUv + vel * t, 0.0).rgb; } wsum = float(nT); }
+  vec3 col = acc / wsum; col += textureLod(uBloom, vUv, 0.0).rgb * 0.18; vec2 v = vUv - 0.5; col *= 1.0 - dot(v, v) * 0.55; col *= misc.z; vec3 oo = pow(aces(col), vec3(1.0 / 2.2)); float g = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5; oo += g * (1.0 / 255.0); o = vec4(oo, 1.0); }`;
 
 export class GLRenderer {
   static async create(canvas, world, opts = {}) { const r = new GLRenderer(canvas, world, opts); await r.init(); return r; }

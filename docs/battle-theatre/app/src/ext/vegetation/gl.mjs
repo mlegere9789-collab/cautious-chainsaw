@@ -47,6 +47,17 @@ float hv2(vec2 p) { ivec2 q = ivec2(floor(p)); return hsh((uint(q.x + 8192) * 73
 float vn2(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f); return mix(mix(hv2(i), hv2(i + vec2(1.0, 0.0)), u.x), mix(hv2(i + vec2(0.0, 1.0)), hv2(i + vec2(1.0, 1.0)), u.x), u.y); }
 vec3 terrN(vec3 p) { float e = 3.0; float hx = hAt(p.x + e, p.z) - hAt(p.x - e, p.z); float hz = hAt(p.x, p.z + e) - hAt(p.x, p.z - e); return normalize(vec3(-hx, 2.0 * e, -hz)); }
 const vec4 HID = vec4(2.0, 2.0, 2.0, 1.0);
+// The table of first visits (plan.mjs) has one value per 8 m cell and is read without filtering (a float texture has none in WebGL2), so a field trampled by marching men showed the lattice: square steps
+// of ground. visitSoft reads the four cells around the point and blends what each says (trampled yet, 0 to 1) with the smooth step of the cubic, after bending the lattice by up to half a cell with a
+// low-frequency noise, so the edge of the trampled ground is a ragged line, not a staircase. Which cells were walked on, and when, is exactly the table's: nothing is added or moved, only the look of the edge
+// (plausible-procedural, like the matted straw itself). A cell nobody walked on (1e9) counts as 0.
+float visitCell(sampler2D tex, ivec2 c, ivec2 sz, float t) { float v = texelFetch(tex, clamp(c, ivec2(0), sz - 1), 0).r; return v < 1.0e8 ? smoothstep(v, v + 25.0, t) : 0.0; }
+float visitSoft(sampler2D tex, vec4 grid, float t, vec2 xz) {
+  ivec2 sz = textureSize(tex, 0); vec2 bend = (vec2(vn2(xz * 0.13), vn2(xz * 0.13 + 41.0)) - 0.5) * 9.0;
+  vec2 g = (xz + bend - grid.xy) * grid.zw * vec2(sz) - 0.5; ivec2 i0 = ivec2(floor(g)); vec2 f = fract(g); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(visitCell(tex, i0, sz, t), visitCell(tex, i0 + ivec2(1, 0), sz, t), f.x), mix(visitCell(tex, i0 + ivec2(0, 1), sz, t), visitCell(tex, i0 + ivec2(1, 1), sz, t), f.x), f.y);
+}
+
 float hln(float x, float period, float w) { float d = abs(fract(x / period) - 0.5) * 2.0; return smoothstep(1.0 - w, 1.0, d); }      // a thin line at every whole period
 vec3 s2l(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }                 // the data's colours are sRGB (0 to 1); the renderer lights linear albedo (the same 2.2 the structures use)
 `;
@@ -73,8 +84,7 @@ void main() {
   if (crop == 0) alb = mix(alb, s2l(s3.yzw), 0.9 * smoothstep(70.0, 520.0, dist));      // seen from far off, a wood is its canopy (in winter its bare crowns), not its floor; close to, the floor
   float n1 = vn2(xz * 0.045), n2 = vn2(xz * 0.31), n3 = vn2(xz * 1.9), n4 = vn2(xz * 7.3);
   bool ground = crop >= 1 && crop <= 7;
-  float vis = (uVisitOn > 0.5 && ground) ? textureLod(uVisit, (xz - uGrid.xy) * uGrid.zw, 0.0).r : 1.0e9;
-  float trV = vis < 1.0e8 ? smoothstep(vis, vis + 25.0, uT) : 0.0;
+  float trV = (uVisitOn > 0.5 && ground) ? visitSoft(uVisit, uGrid, uT, xz) : 0.0;
   float pch = n1 * 0.55 + n2 * 0.45;
   float trU = ground ? smoothstep(pch - 0.12, pch + 0.12, tr * 1.25) : 0.0;
   float trampled = max(trU, trV);

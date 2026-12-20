@@ -129,3 +129,9 @@ test('named units: those standing at the place are framed when others the row na
   const g = placedFocus([U('a', 0, 0), U('d', 1200, 0), U('c', 1000, 100), U('b', 900, 0)], 0, 0, { ids });
   assert.equal(g.basis, 'clause'); assert.equal(g.n, 4);
 });
+
+test('round 6: the shots whose subject is the men come in to 110 to 190 m (a man is then 10 pixels or more), every shot is still a push-in, and no shot ends lower than the crane clearance', () => {
+  const close = ['mcpherson', 'devils-den', 'round-top', 'cannonade', 'angle'];
+  for (const id of close) { const s = SHOTS.find(x => x.id === id); assert.ok(s, id); assert.ok(s.to.dist >= 110 && s.to.dist <= 190, `${id} closes to ${s.to.dist} m`); assert.ok(s.to.height >= 12, `${id} ends ${s.to.height} m up`); }
+  for (const s of SHOTS) { assert.ok(s.to.dist < s.from.dist, `${s.id} pushes in`); assert.ok(s.to.height >= CLEAR_M + 8, `${s.id} ends clear of the ground`); }
+});
