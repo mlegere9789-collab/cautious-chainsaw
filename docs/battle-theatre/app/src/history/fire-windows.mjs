@@ -1,4 +1,4 @@
-// THE FIRE WINDOWS OF THE RECORD, AS A SCENARIO SEES THEM (app/data/gun-fire-record.json, built by tools/bt/build_gun_record.py; DEC-DELEG-K K8 and K9).
+// THE FIRE WINDOWS OF THE RECORD, AS A SCENARIO SEES THEM (app/data/gun-fire-record.json; DEC-DELEG-K K8 and K9).
 // A pure function of (record, the scenario's choices, the helpers of the layer): no clock but the record's, no state.
 //
 //  * A window without a `conflict` is one source's reading and is played as it is.
