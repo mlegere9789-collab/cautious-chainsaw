@@ -12,10 +12,20 @@
 import { RANGE_TABLE_YD } from './ballistics.mjs';
 
 export const YD = 0.9144;
+// Every band carries its own source and tier (review of bc1c97fb: "every band source-cited"). `figure` is what a manual PRINTS; `use` is what the product does with it. A band whose limit no manual prints is plausible-procedural, and says so.
+export const BAND_SRC = {
+  double_canister: { src: ['ART-FA-101'], tier: 'inferred', figure: '150', note: 'ART-FA-101: "In emergencies, double charges of canister may be used at 150 or 160 yards, with a single cartridge": the figure is printed, the manual makes it an emergency use. The plan (p. 80, state 10) prints "about 100 yd": a SOURCE CONFLICT (the kit carries it, kit/weapons.json ammunition_choice) whose default view is the owner\'s (PENDING OWNER); this product uses the manual\'s 150 until it is decided.' },
+  canister: { src: ['ART-FA-101', 'ART-FA-100'], tier: 'inferred', figure: '350', note: 'ART-FA-101: "the use of canister should begin at 350 yards, and the rapidity of the fire increase as the range diminishes"; ART-FA-100: three canisters a minute.' },
+  shot_350_500: { src: ['ART-FA-101'], tier: 'inferred', figure: '350 to 500', note: 'ART-FA-101: "Solid shot should be used from 350 yards upwards"; spherical case "ought not, as a general rule, to be used for a less range than 500 yards".' },
+  case: { src: ['ART-FA-101', 'ART-GB-22'], tier: 'inferred', figure: '500 to 800 (12-pdr)', note: 'ART-FA-101: case not inside 500 yd; ART-GB-22 (Gibbon): "12-pound schrapnell are effective up to 800 yards". The choice of case over shot or shell in this band is not printed: inferred. For a piece that is no 12-pounder no effective limit is printed: the band runs to the top of its case table, plausible-procedural.' },
+  shell: { src: [], tier: 'plausible-procedural', figure: 'none', note: 'No manual read prints which of shell or solid shot a piece loads beyond the effective range of its case: shell to the top of its table, plausible-procedural (register gap).' },
+  shot_far: { src: ['ART-FA-101'], tier: 'plausible-procedural', figure: 'none', note: 'ART-FA-101 prints no upper limit for solid shot ("from 350 yards upwards"); the top of the shot table is the product\'s limit (nothing beyond a printed table is invented).' },
+};
 export const ROUND_RULE = {
-  canister_inside_yd: 350, double_canister_inside_yd: 150, solid_shot_to_yd: 500,
+  canister_inside_yd: 350, double_canister_inside_yd: 150, solid_shot_to_yd: 500, case_effective_to_yd_12pdr: 800,
   src: ['ART-FA-101', 'ART-FA-100', 'ART-GB-22'], tier: 'inferred',
-  basis: 'Instruction for Field Artillery Part I Art. III (ART-FA-101): canister begins at 350 yd, solid shot from 350 yd upward, double canister may be used at 150 or 160 yd, spherical case not inside 500 yd; ranges beyond 500 yd by the printed range tables (the case, shell and shot tables of anim3d/ballistics.mjs). The nearest enemy unit in the scene is the target (no per-shot target is documented): inferred.',
+  plan_double_canister_yd: 100,
+  basis: 'Instruction for Field Artillery Part I Art. III (ART-FA-101): canister begins at 350 yd, solid shot from 350 yd upward, double canister may be used in emergencies at 150 or 160 yd (the plan prints about 100: a conflict, PENDING OWNER), spherical case not inside 500 yd; case to 800 yd for a 12-pounder (Gibbon, ART-GB-22), then shell and solid shot to the top of the printed tables (no source for that order: plausible-procedural). The nearest enemy unit in the scene is the target (no per-shot target is documented): inferred.',
 };
 // canister is served faster: no fuze is cut and the manual's planning figure is three canisters a minute against two solid shot (ART-FA-100). The 21 s floor keeps every interval of one gun above 20 s (3 a minute) with the pace spread and jitter below.
 export const CANISTER_CYCLE = { min: 21, max: 30, basis: 'ART-FA-100: with sufficient deliberation for pointing, three canisters per minute against two solid shot (a 20 s cycle against a 30 s one); no fuze is cut for canister (plan state 10); the upper end is the base cycle\'s lower end. Inferred.' };
@@ -29,16 +39,18 @@ export const isCanister = r => r === 'canister' || r === 'double_canister';
 
 // the round for a range in yards. pieceId: a key of RANGE_TABLE_YD, or null when the piece has no printed table (the canister bands need none; beyond them there is no table, so no round).
 export function chooseRound(rangeYd, pieceId) {
-  const R = ROUND_RULE, out = { round: null, band: null, tier: R.tier, src: R.src };
+  const R = ROUND_RULE, out = { round: null, band: null, band_id: null, tier: R.tier, src: R.src };
   if (!(rangeYd >= 0) || !isFinite(rangeYd)) return out;
-  if (rangeYd < R.double_canister_inside_yd) { out.round = 'double_canister'; out.band = 'double canister inside 150 yd'; return out; }
-  if (rangeYd <= R.canister_inside_yd) { out.round = 'canister'; out.band = 'canister inside 350 yd'; return out; }
+  const take = (round, id, band) => { out.round = round; out.band_id = id; out.band = band; out.tier = BAND_SRC[id].tier; out.src = BAND_SRC[id].src; return out; };
+  if (rangeYd < R.double_canister_inside_yd) return take('double_canister', 'double_canister', 'double canister inside 150 yd (an emergency use)');
+  if (rangeYd <= R.canister_inside_yd) return take('canister', 'canister', 'canister inside 350 yd');
   if (!pieceId || !RANGE_TABLE_YD[pieceId]) return out;             // no printed table for this piece: no round beyond the canister bands, no impact
   const shotTop = tableTopYd(pieceId, 'shot'), caseTop = tableTopYd(pieceId, 'case'), shellTop = tableTopYd(pieceId, 'shell');
-  if (rangeYd <= R.solid_shot_to_yd) { if (shotTop && rangeYd <= shotTop) { out.round = 'shot'; out.band = 'solid shot from 350 yd (case not inside 500 yd)'; } return out; }
-  if (caseTop && rangeYd <= caseTop) { out.round = 'case'; out.band = 'spherical case beyond 500 yd'; }
-  else if (shellTop && rangeYd <= shellTop) { out.round = 'shell'; out.band = 'shell beyond the case table'; }
-  else if (shotTop && rangeYd <= shotTop) { out.round = 'shot'; out.band = 'solid shot beyond the case and shell tables'; }
+  if (rangeYd <= R.solid_shot_to_yd) return shotTop && rangeYd <= shotTop ? take('shot', 'shot_350_500', 'solid shot from 350 yd (case not inside 500)') : out;
+  const twelve = /12pdr/.test(pieceId), caseTo = twelve ? Math.min(caseTop, R.case_effective_to_yd_12pdr) : caseTop;      // Gibbon: a 12-pounder's case is effective to 800 yd (ART-GB-22); no figure for another piece
+  if (caseTo && rangeYd <= caseTo) { take('case', 'case', 'spherical case beyond 500 yd'); if (!twelve) out.tier = 'plausible-procedural'; return out; }
+  if (shellTop && rangeYd <= shellTop) return take('shell', 'shell', 'shell beyond the effective range of case, to the top of its table');
+  if (shotTop && rangeYd <= shotTop) return take('shot', 'shot_far', 'solid shot to the top of the shot table');
   return out;
 }
 // the cycle of a round: canister's faster cycle or the base cycle the caller passes

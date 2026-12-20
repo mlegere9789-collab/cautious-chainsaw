@@ -89,6 +89,8 @@ CAUSE = collections.OrderedDict([
         'a round and range choice for the fire plan is a scope decision of the owner (request bt-q14-targets-and-per-date-guns.md; register entry q14-drill-state-timing); the variant is not faked with an unselected round')),
     ('drill-state-casualty-absent', ('product', 'No element of the product plays the detachment\'s casualty / melee state (the casualty clips are the figures\' falls; nothing kills a detachment member at the piece, explodes a caisson or clubs with a sponge staff).',
         'open product work (the plan\'s state 12 is documented); the gate is not loosened')),
+    ('drill-state-not-in-scenario', ('record', 'The product can play the state (clips named by the crowd driver, a slice builder that produces it) but no piece of the REAL layer plays it: no serving piece is followed by a retreat (state 11) and no enemy unit reaches a piece or loses a man of a detachment (state 12). The plan documents both (Bigelow\'s retirement by prolonge and the hand-to-hand fight at Trostle\'s, B.6.14.3).',
+        'scenario content, not product code: the layer has no dated retreat or loss event for a detachment; adding one needs the source row (Bigelow, the 21st Mississippi at Trostle\'s) and its position. The gate is not loosened and a constructed piece does not count; the state stays FAIL until a real piece plays it')),
     ('drill-state-machine-fails', ('-', 'The summary item of the drill machine: it fails because states of the plan are not played (the causes are those of the per-state items).',
         'follows the per-state causes')),
     ('unclassified', ('-', 'No class matches: add one.', '-')),
@@ -205,6 +207,8 @@ def classify(it, bat=None, form=None):
         if res == 'FAIL' and sub[2:3] == ['drill-state-machine']:
             return 'drill-state-machine-fails'
         if res == 'FAIL' and sub[2:3] == ['drill-state'] and len(sub) > 3:
+            if 'real scenario' in r.lower() and 'play' in r.lower():
+                return 'drill-state-not-in-scenario'
             if sub[3] == '10':
                 return 'drill-state-canister-variant-absent'
             if sub[3] == '12':

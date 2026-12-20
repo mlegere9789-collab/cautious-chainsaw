@@ -801,6 +801,36 @@ class DrillStates(unittest.TestCase):                  # Q14.7 the drill state m
         self.assertEqual(one(out, 'Q14.7', 'drill-state/07')['result'], 'PASS')
         self.assertEqual(one(out, 'Q14.7', 'drill-state-machine')['result'], 'FAIL')
 
+    def test_a_state_the_product_can_play_but_no_piece_of_the_real_scenario_plays_fails_whatever_the_node_child_says(self):
+        # review of bc1c97fb: states 1, 8, 10, 11 and 12 passed on code presence and a constructed probe. The dump's own measurement of the REAL scenario decides, read here independently of the status the node child states.
+        def none(dr):
+            for n in ('11', '12'):
+                dr['real_play']['states'].pop(n)          # status stays 'driven' (a lying or old node child): the gate still fails the two states
+        out = run(D=self._dump(none))
+        for n in ('11', '12'):
+            r = one(out, 'Q14.7', 'drill-state/%s' % n)
+            self.assertEqual(r['result'], 'FAIL', n)
+            self.assertIn('REAL scenario', r['reason'])
+        self.assertEqual(one(out, 'Q14.7', 'drill-state/10')['result'], 'PASS')
+        m = one(out, 'Q14.7', 'drill-state-machine')
+        self.assertEqual(m['result'], 'FAIL')
+        self.assertIn('11', m['reason'])
+
+    def test_a_dump_with_no_real_scenario_measurement_passes_no_state(self):
+        def drop(dr):
+            del dr['real_play']
+        out = run(D=self._dump(drop))
+        for n in range(1, 13):
+            self.assertEqual(one(out, 'Q14.7', 'drill-state/%02d' % n)['result'], 'FAIL', n)
+
+    def test_the_status_not_in_scenario_fails_the_state(self):
+        def mark(dr):
+            dr['states'][10].update({'status': 'not_in_scenario', 'reason': 'capable, no piece plays it'})
+            dr['real_play']['states'].pop('11')
+        r = one(run(D=self._dump(mark)), 'Q14.7', 'drill-state/11')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('capable', r['reason'])
+
     def test_a_state_that_is_absent_fails(self):
         def off(dr):
             dr['states'][9].update({'status': 'absent', 'reason': 'no canister variant'})
@@ -964,10 +994,12 @@ class RealData(unittest.TestCase):
     def test_the_drill_state_machine_is_compared_state_by_state_with_the_real_product(self):
         ds = {i['id'].split('/')[3]: i for i in self.rec['items'] if '/drill-state/' in i['id']}
         self.assertEqual(sorted(ds), ['%02d' % n for n in range(1, 13)])
-        for n in ('%02d' % k for k in range(1, 13)):          # the crowd driver plays every state: the unlimber and prolonge windows, the recoil, the canister slice (the round by range), the casualty and the melee
+        for n in ('%02d' % k for k in range(1, 11)):          # the real scenario's pieces (the 14 guns of XII Corps that serve on 3 July) play states 1 to 10: the unlimber window, the cycle steps, the recoil, the canister slice
             self.assertEqual(ds[n]['result'], 'PASS', n)
+        for n in ('11', '12'):                                # no serving piece of the real layer retires by the prolonge, is overrun or loses a man: capable on a constructed piece, absent from the scenario: FAIL, never PASS
+            self.assertEqual(ds[n]['result'], 'FAIL', n)
         m = [i for i in self.rec['items'] if i['id'].endswith('drill-state-machine/default')][0]
-        self.assertEqual(m['result'], 'PASS')
+        self.assertEqual(m['result'], 'FAIL')
 
     def test_the_runner_writes_no_pass_flag_and_leaves_requirements_json_alone(self):
         with open(self.req, 'rb') as f:
@@ -992,6 +1024,48 @@ class RealDataInjectedDefect(unittest.TestCase):
         self.assertTrue(bad, 'the changed range was not found')
         self.assertIn('1900', bad[0]['reason'])
         self.assertEqual(code, 1)
+
+
+class RealDataDrillDefects(unittest.TestCase):
+    """Defects and a positive control injected into the REAL crowd driver (the real node child on the real layer): the drill states are read from what the real pieces play (review of bc1c97fb)."""
+
+    @staticmethod
+    def _run(js):
+        d = tempfile.mkdtemp(prefix='q14-drill-mut-')
+        mut = os.path.join(d, 'mutate.mjs')
+        app = 'file://' + F.ROOT.replace('\\', '/') + '/docs/battle-theatre/app/src/'
+        with open(mut, 'w', encoding='utf-8') as f:
+            f.write(js.replace('APP/', app))
+        out_dir = os.path.join(d, 'out')
+        code = Q.main(['--out', out_dir, '--quiet', '--mutate', mut, '--scenarios', 'default'])
+        with open(os.path.join(out_dir, 'Q14.json'), encoding='utf-8') as f:
+            rec = json.load(f)
+        return code, {i['id'].split('/')[3]: i for i in rec['items'] if '/drill-state/' in i['id']}, rec
+
+    def test_a_recoil_that_never_plays_and_a_round_rule_that_never_picks_canister_fail_states_8_and_10_on_the_real_scenario(self):
+        code, ds, rec = self._run("""import { UnitAnimator } from 'APP/anim3d/unit-anim.mjs';
+import { ROUND_RULE } from 'APP/anim3d/gun-round.mjs';
+export function mutateLayer() { UnitAnimator.prototype.pieceRecoil = () => null; ROUND_RULE.canister_inside_yd = 0; ROUND_RULE.double_canister_inside_yd = 0; }
+""")
+        for n in ('08', '10'):
+            self.assertEqual(ds[n]['result'], 'FAIL', n)
+        for n in ('01', '02', '03', '04', '05', '06', '07', '09'):
+            self.assertEqual(ds[n]['result'], 'PASS', n)
+        self.assertEqual(code, 1)
+
+    def test_states_11_and_12_pass_when_real_pieces_retreat_and_are_overrun_and_not_before(self):
+        # positive control: the real battery 4th US F is given a retreat 40 minutes into its fire and its pieces an enemy that closes on them. The same gate then PASSes 11 and 12 from what the real pieces play.
+        code, ds, rec = self._run("""import { Stage } from 'APP/stage.mjs';
+import { GunScene } from 'APP/crowd/gun-scene.mjs';
+export function mutateLayer() {
+  const us = Stage.prototype.unitSegments; Stage.prototype.unitSegments = function (i) { const b = us.call(this, i); if (this.layer.units[i].id !== 'us-12c-art-4usf') return b; const out = []; for (const s of b) { out.push(s); if (s.activity === 'fire' || s.activity === 'serve_guns') out.push({ t0: s.t0 + 2400, activity: 'retreat', speed: 1.1, night: false }); } return out; };
+  const pr = GunScene.prototype.profile; GunScene.prototype.profile = function (ui, t0, t1, o) { const p = pr.call(this, ui, t0, t1, o); const par = this.st.extra[ui - this.nL].parent; if (this.st.layer.units[par].id !== 'us-12c-art-5usk') return p; return [{ t: t0, d: 400, tx: 400, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 600, d: 400, tx: 400, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 1200, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 2400, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }]; };
+}
+""")
+        for n in ('11', '12'):
+            self.assertEqual(ds[n]['result'], 'PASS', n)
+        m = [i for i in rec['items'] if i['id'].endswith('drill-state-machine/default')][0]
+        self.assertEqual(m['result'], 'PASS')
 
 
 if __name__ == '__main__':

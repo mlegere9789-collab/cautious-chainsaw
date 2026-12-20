@@ -11,12 +11,14 @@ import { Stage } from '../src/stage.mjs';
 import { AnimSystem, FirePlan } from '../src/anim3d/index.mjs';
 import { CrowdAnim, pieceRoundsCap } from '../src/crowd/anim.mjs';
 import { gunParts, gunRuns, gunRoundVariants, shotsOf } from '../src/crowd/gun-slices.mjs';
-import { chooseRound, ROUND_RULE, CANISTER_CYCLE, CANISTER_PACE, OVERRUN_M, YD, isCanister } from '../src/anim3d/gun-round.mjs';
+import { chooseRound, ROUND_RULE, BAND_SRC, CANISTER_CYCLE, CANISTER_PACE, OVERRUN_M, YD, isCanister } from '../src/anim3d/gun-round.mjs';
 import { UNLIMBER_S, PROLONGE_S } from '../src/anim3d/gun-detach.mjs';
 import { drillMachine } from '../src/anim3d/gun-drill-states.mjs';
 import { CORE } from '../src/crowd/clips.mjs';
-import { gunImpact, levelFireTimeS, elevationForRange } from '../src/anim3d/ballistics.mjs';
+import { gunImpact, levelFireTimeS, elevationForRange, RANGE_TABLE_YD } from '../src/anim3d/ballistics.mjs';
 import { gunsRows } from '../src/ui/card-sections.mjs';
+import { measureGunPlay } from '../src/crowd/gun-play.mjs';
+import { GunScene } from '../src/crowd/gun-scene.mjs';
 
 const NAP = 'napoleon_12pdr_m1857', BASE = { min: 30, max: 60 };
 const skeleton = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/figures3d/skeleton.json'), 'utf8'));
@@ -32,11 +34,24 @@ test('the round rule is the manual\'s: every band is a figure the Instruction fo
   const r = y => chooseRound(y, NAP).round;
   assert.deepEqual([50, 149, 150, 300, 350].map(r), ['double_canister', 'double_canister', 'canister', 'canister', 'canister']);
   assert.deepEqual([351, 450, 500].map(r), ['shot', 'shot', 'shot']);
-  assert.deepEqual([501, 1000, 1130].map(r), ['case', 'case', 'case']);
-  assert.deepEqual([1131, 1300].map(r), ['shell', 'shell']); assert.deepEqual([1301, 1680].map(r), ['shot', 'shot']);
+  assert.deepEqual([501, 700, 800].map(r), ['case', 'case', 'case'], 'a 12-pounder\'s case is effective to 800 yd (Gibbon, ART-GB-22), not to the top of its table');
+  assert.deepEqual([801, 1130, 1300].map(r), ['shell', 'shell', 'shell']); assert.deepEqual([1301, 1680].map(r), ['shot', 'shot']);
   assert.equal(r(1681), null, 'beyond every printed table there is no round and no target'); assert.equal(chooseRound(Infinity, NAP).round, null); assert.equal(chooseRound(NaN, NAP).round, null);
   assert.equal(chooseRound(300, null).round, 'canister', 'the canister bands need no table'); assert.equal(chooseRound(800, null).round, null, 'a piece with no printed table has no round beyond them');
   assert.equal(chooseRound(800, 'not_a_piece').round, null);
+});
+
+test('every band names its source and tier; the figure a band rests on is printed in the item it cites, and a band whose limit no manual prints is plausible-procedural, not inferred (review of bc1c97fb)', () => {
+  const J2 = J('drill/drill_artillery.json').items, text = id => { const it = J2.find(i => i.id === id); return it.paraphrase + ' ' + it.verbatim + ' ' + (it.verbatim2 || ''); };
+  const probe = { 100: 'double_canister', 300: 'canister', 400: 'shot_350_500', 700: 'case', 1000: 'shell', 1400: 'shot_far' };
+  for (const [yd, id] of Object.entries(probe)) { const c = chooseRound(+yd, NAP); assert.equal(c.band_id, id, yd + ' yd'); assert.deepEqual(c.src, BAND_SRC[id].src); assert.equal(c.tier, BAND_SRC[id].tier); }
+  for (const id of ['double_canister', 'canister', 'shot_350_500', 'case']) assert.ok(BAND_SRC[id].src.length && BAND_SRC[id].tier === 'inferred', id);
+  for (const id of ['shell', 'shot_far']) assert.equal(BAND_SRC[id].tier, 'plausible-procedural', id + ': no manual prints this limit');
+  assert.deepEqual(BAND_SRC.shell.src, [], 'a band with no source cites none');
+  const fig = { double_canister: [ROUND_RULE.double_canister_inside_yd, 'ART-FA-101'], canister: [ROUND_RULE.canister_inside_yd, 'ART-FA-101'], shot_350_500: [ROUND_RULE.solid_shot_to_yd, 'ART-FA-101'], case: [ROUND_RULE.case_effective_to_yd_12pdr, 'ART-GB-22'] };
+  for (const [id, [n, item]] of Object.entries(fig)) { assert.ok(BAND_SRC[id].src.includes(item), id); assert.ok(new RegExp('\\b' + n + '\\b').test(text(item)), `${n} is not in ${item}: ${text(item)}`); }
+  assert.match(text('ART-FA-101'), /In emergencies/i); assert.match(BAND_SRC.double_canister.note, /emergenc/i, 'the manual makes double canister an emergency use: said'); assert.match(BAND_SRC.double_canister.note, /about 100/, 'the plan prints about 100 yd: the conflict is named, not silently resolved'); assert.equal(ROUND_RULE.plan_double_canister_yd, 100);
+  const six = chooseRound(700, '6pdr_field_gun'); assert.equal(six.round, 'shot', 'a 6-pounder has no case table: solid shot to the top of its table'); assert.equal(six.tier, 'plausible-procedural');
 });
 
 test('canister is served faster (3 a minute against 2, ART-FA-100) and no gun of any cycle fires more than 3 shots in 60 s', () => {
@@ -48,7 +63,7 @@ test('canister is served faster (3 a minute against 2, ART-FA-100) and no gun of
     assert.ok(k > 200, 'a plan of two hours has its shots');
     let j = 0; const ts = []; for (let q = 0; q <= c.lastCycle(0); q++) ts.push(c.shotTime(0, q)); let mx = 0; for (let a = 0; a < ts.length; a++) { while (ts[a] - ts[j] >= 60) j++; mx = Math.max(mx, a - j + 1); } assert.ok(mx <= 3, `seed ${seed}: ${mx} shots in 60 s`);
   }
-  assert.ok(minIv >= 20, `shortest interval between two canister shots ${minIv.toFixed(3)} s`);
+  assert.ok(minIv >= 20, `shortest interval between two canister shots ${minIv.toFixed(3)} s`); assert.ok(CANISTER_CYCLE.min >= 60 / 3, 'the manual\'s three canisters a minute is the fastest cycle (ART-FA-100): no cycle is declared shorter than 20 s'); assert.ok(CANISTER_PACE.floorS >= 20 && CANISTER_PACE.floorS < 21);
   assert.ok(sc / 40 < 0.7 * (sb / 40), `canister mean cycle ${(sc / 40).toFixed(1)} s against ${(sb / 40).toFixed(1)} s`);
 });
 
@@ -58,11 +73,12 @@ test('slices: an enemy that closes from 1,500 m is met with shell, case, shot, c
   assert.deepEqual(seq, ['shot', 'shell', 'case', 'shot', 'canister', 'double_canister', 'melee'], 'a monotone approach through every band of the manual\'s tables (1,640 yd is inside the shot table, 1,300 shell, 1,130 case, 500 shot, 350 canister, 150 double)');
   assert.ok(seq.includes('canister') && seq.includes('double_canister') && seq[seq.length - 1] === 'melee');
   const blip = prof([[0, 300], [60, 300], [120, 900], [180, 300], [240, 300], [300, 300]]); assert.deepEqual(gunRuns(blip, NAP, 300).map(r => r.key), ['canister'], 'one sample is not a change');
-  const two = prof([[0, 300], [60, 300], [120, 900], [180, 900], [240, 300], [300, 300]]); assert.deepEqual(gunRuns(two, NAP, 300).map(r => r.key), ['canister', 'case', 'canister']);
+  const two = prof([[0, 300], [60, 300], [120, 600], [180, 600], [240, 300], [300, 300]]); assert.deepEqual(gunRuns(two, NAP, 300).map(r => r.key), ['canister', 'case', 'canister']);
   assert.deepEqual(gunRuns(prof([[0, Infinity], [60, Infinity]]), NAP, 120).map(r => r.key), ['none'], 'no enemy on the field: no round, no target');
+  assert.deepEqual(gunRuns(prof([[0, 300], [60, 300], [120, 300], [180, 900]]), NAP, 240).map(r => r.key), ['canister'], 'a last sample alone is not a change either (the stretch ends there)');
   const g = { t0: 0, activity: 'serve_guns', speed: 0, night: false }, parts = gunParts(g, 1800, { profile: P, pieceId: NAP, cap: 448, first: true, nextAct: null, base: BASE, seed: 1863, unitId: 'US-X#gun0', state: { fired: 0 } });
   assert.deepEqual(parts.map(p => p.activity), runs.map(r => r.melee ? 'melee' : 'serve_guns')); assert.equal(parts[0].t0, 0);
-  for (const p of parts) if (p.plan) { assert.equal(p.plan.round, p.round); assert.equal(p.plan.tier, 'inferred'); assert.equal(p.plan.weaponId, NAP); if (p.round) { assert.ok(p.plan.target && p.plan.origin); assert.equal(p.plan.roundBasis, ROUND_RULE.basis); } if (isCanister(p.round)) assert.ok(p.plan.cycleMin === CANISTER_CYCLE.min); else assert.equal(p.plan.cycleMin, 30); }
+  for (const p of parts) if (p.plan) { assert.equal(p.plan.round, p.round); const bt = p.round ? chooseRound(p.plan.target.x / YD, NAP).tier : 'inferred'; assert.equal(p.plan.tier, bt === 'plausible-procedural' ? bt : 'inferred'); assert.equal(p.plan.weaponId, NAP); if (p.round) { assert.ok(p.plan.target && p.plan.origin); assert.ok(p.plan.roundBasis.endsWith(ROUND_RULE.basis)); assert.match(p.plan.roundBasis, /ART-FA-101|no source/); } if (isCanister(p.round)) assert.ok(p.plan.cycleMin === CANISTER_CYCLE.min); else assert.equal(p.plan.cycleMin, 30); }
   assert.ok(parts.filter(p => p.plan && isCanister(p.round)).length >= 2);
 });
 
@@ -140,13 +156,14 @@ test('state 12: a man of the detachment who falls lies where he fell (the librar
   const P = parts[2].plan; assert.ok(P && P.startS >= parts[2].t0 - 1e-9);
 });
 
-test('the drill machine of the product: states 1, 8, 10, 11 and 12 are driven (the clip ids are named by the crowd driver, the variant is found by running the slice builder)', () => {
+test('the drill machine of the product, CAPABILITY only: states 1, 8, 10, 11 and 12 can be played (the clip ids are named by the crowd driver, the variant is found by running the slice builder); whether the real scenario plays them is measured below', () => {
   const lib = new AnimSystem({ skeleton }).lib, APP = path.join(BT, 'app');
   const text = ['src/crowd/anim.mjs', 'src/crowd/crowd.mjs', 'src/crowd/clips.mjs', 'src/anim3d/unit-anim.mjs'].map(f => fs.readFileSync(path.join(APP, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1')).join('\n');
   const named = lib.order.filter(id => new RegExp("['\"`]" + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "['\"`]").test(text)), crowd = [...new Set([...CORE, ...named])];
   const crew = Object.fromEntries(lib.order.filter(i => i.startsWith('gun_crew_')).map(i => [i, lib.def(i).meta.segments.map(x => x.id)]));
   assert.deepEqual(gunRoundVariants(), ['canister']);
-  const m = drillMachine({ crowdClipIds: crowd, libraryClipIds: lib.order, crewSegments: crew, variants: gunRoundVariants() }), by = n => m.find(s => s.n === n);
+  const all = Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => [n, { pieces: 1, figures: 1 }]));
+  const m = drillMachine({ crowdClipIds: crowd, libraryClipIds: lib.order, crewSegments: crew, variants: gunRoundVariants(), realPlay: all }), by = n => m.find(s => s.n === n);
   for (const n of [1, 8, 10, 11, 12]) assert.equal(by(n).status, 'driven', `state ${n}: ${by(n).reason}`);
 });
 
@@ -185,7 +202,7 @@ test('a man of a drawn piece\'s detachment who is lost falls at his post: the st
 
 test('marked in the product: the unit card of a drawn battery states the round rule, its sources and its tier (inferred)', () => {
   const html = gunsRows({ guns: { status: 'drawn', count: 6, printed: '6 Napoleons', limbers: 'limbers have no model', crew_per_gun: 9, tier: 'inferred', weak_source: false } });
-  assert.match(html, /canister/i); assert.match(html, /350 yd/); assert.match(html, /ART-FA-101/); assert.match(html, /nearest enemy/i); assert.match(html, /data-tier="inferred"|Inferred/i);
+  assert.match(html, /<dt>Round<\/dt><dd>[^]*?canister[^]*?data-tier="inferred"[^]*?plausible-procedural/i, 'the Round row carries the round rule, its tier and the bands no source prints'); assert.match(html, /canister/i); assert.match(html, /350 yd/); assert.match(html, /ART-FA-101/); assert.match(html, /nearest enemy/i); assert.match(html, /emergency/); assert.match(html, /about 100/); assert.match(html, /800 yd/); assert.match(html, /plausible-procedural/i, 'the bands no source prints are marked'); assert.match(html, /data-tier="inferred"|Inferred/i);
 });
 
 test('a shot inside the first printed range (canister at 111 yd) has an impact: level fire, the time from the nearest printed reading, nothing invented beyond the tables', () => {
@@ -193,6 +210,12 @@ test('a shot inside the first printed range (canister at 111 yd) has an impact: 
   assert.ok(a && a.elevDeg === 0 && a.flightS > 0.1 && a.flightS < 0.6 && a.kind === 'canister' && a.tier === 'inferred', JSON.stringify(a)); assert.ok(b.flightS > a.flightS && b.flightS < c.flightS, 'longer range, longer time, still less than the 1 degree reading');
   assert.equal(elevationForRange(M(111), NAP, 'shot'), 0); assert.ok(Math.abs(levelFireTimeS(M(620), NAP, 'shot') / c.flightS - 1) < 1e-3, 'the level-fire speed is the 1 degree reading\'s, so the two meet (to cos 1 degree)');
   assert.equal(gunImpact(NAP, 'shot', M(1681), 0, {}), null); assert.ok(Number.isNaN(levelFireTimeS(10, '24pdr_howitzer', 'shot')) === true, 'a howitzer has no solid-shot table'); assert.equal(gunImpact('24pdr_howitzer', 'shot', 600, 0, {}), null);
+});
+
+test('flight time never falls as the range grows, for every piece and round with a table (review of bc1c97fb: 0.75 s at 325 yd, then 0.14 s at 330 yd); every level-fire time says it is level fire, from the nearest reading, inferred', () => {
+  for (const [w, T] of Object.entries(RANGE_TABLE_YD)) for (const r of ['shot', 'shell', 'case']) { if (!T[r]) continue; let prev = 0; for (let yd = 1; yd <= 1700; yd++) { const o = gunImpact(w, r, yd * YD, 0, {}); if (!o) break; assert.ok(o.flightS >= prev - 1e-9, `${w} ${r}: ${prev.toFixed(3)} s then ${o.flightS.toFixed(3)} s at ${yd} yd`); assert.equal(o.tier, 'inferred'); prev = o.flightS; } }
+  const first = (w, r) => RANGE_TABLE_YD[w][r].find(x => x[0] > 0)[1];
+  for (const [w, r] of [[NAP, 'shot'], ['6pdr_field_gun', 'shot'], ['24pdr_howitzer', 'shell']]) { const lo = gunImpact(w, r, (first(w, r) - 1) * YD, 0, {}), hi = gunImpact(w, r, (first(w, r) + 1) * YD, 0, {}); assert.equal(lo.flightBasis, 'level_fire_nearest_reading'); assert.equal(hi.flightBasis, 'vacuum_from_printed_range'); assert.ok(Math.abs(hi.flightS / lo.flightS - 1) < 0.02, `${w}: ${lo.flightS} against ${hi.flightS} at the first reading above 0 degrees`); }
 });
 
 test('the gunner\'s Fire step starts at the plan\'s shot (the recoil of state 8 follows the lanyard, not the other way round), in every cycle of a piece, whatever the cycle\'s length', () => {
@@ -212,4 +235,41 @@ test('state 8 reaches the renderer: a piece whose crew is animated recoils when 
   assert.equal(g[o + 4], Math.fround(1e12)); const x = animT + g[o + 5]; assert.ok(Math.abs(x - 0.3) < 0.02, 'time since the shot, as the shader reads it: ' + x);
   stage.apply((ts + 0.3) / 60, animT + 0.05); stage.apply((ts + 0.35) / 60, animT + 0.05); assert.ok(Math.abs(animT + 0.05 + g[o + 5] - 0.35) < 0.02, 'it tracks the clock');
   stage.apply((ts + 6) / 60, animT + 5.7); assert.ok(animT + 5.7 + g[o + 5] > 5, 'long after the shot the shader\'s recoil is spent (and it does not fire on its own period)'); assert.equal(g[o + 4], Math.fround(1e12));
+});
+
+// ---- what the REAL scenario plays (crowd/gun-play.mjs): the measurement the gate reads. Review of bc1c97fb: states 11 and 12 passed on constructed data; the real layer has no retreat after a serving piece, no enemy on a piece and no loss of a gunner.
+const realWorld = async () => { const raw = loadRawFromDisk(), TM = terrainMeta(), { T } = await nodeWorld(), geo = makeGeo(T), L = createRealHistory({ raw, T: TM, helpers: { civilDawn: m => m + 4 * 60 + 3 } }), world = worldFromUnits(T, geo, L), stage = new Stage({ layer: L, world, T, geo }); return { L, world, stage }; };
+test('the real scenario: the 14 guns of XII Corps play states 1 to 10; nothing in the real layer plays 11 (prolonge retire) or 12 (casualty / melee)', async () => {
+  const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
+  const P = measureGunPlay(new CrowdAnim({ skeleton, world, layer: L, stage }));
+  assert.equal(P.pieces_serving, 14, 'the layer has fire events for the guns of three XII Corps batteries only'); assert.deepEqual(P.batteries, ['us-12c-art-1nym', 'us-12c-art-4usf', 'us-12c-art-5usk']);
+  for (let n = 1; n <= 10; n++) assert.equal(P.states[n] && P.states[n].pieces, 14, 'state ' + n);
+  assert.ok(P.states[1].figures >= 14 * 2 && P.states[2].figures >= 14 * 5, 'figures, not only pieces'); assert.equal(P.states[11], undefined); assert.equal(P.states[12], undefined);
+});
+test('the measurement sees what the real pipeline does: a retreat after the service plays state 11 in the real pieces, an enemy on the piece or a lost gunner plays state 12', async () => {
+  const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
+  const bi = L.units.findIndex(u => u.id === 'us-12c-art-4usf'), seg0 = stage.unitSegments.bind(stage), nL = L.units.length;
+  const base = new CrowdAnim({ skeleton, world, layer: L, stage }), fire = seg0(bi).find(s => s.activity === 'fire' || s.activity === 'serve_guns'); assert.ok(fire, 'the battery has a serving segment');
+  // (a) a retreat dated 40 minutes into the real fire: the same pieces, the same plans, the prolonge window before the retreat
+  stage.unitSegments = i => { const b = seg0(i); if (i !== bi) return b; const out = []; for (const s of b) { out.push(s); if (s === fire) out.push({ t0: fire.t0 + 2400, activity: 'retreat', speed: 1.1, night: false }); } return out; };
+  const R = new CrowdAnim({ skeleton, world, layer: L, stage }), pr = measureGunPlay(R); assert.equal(pr.states[11] && pr.states[11].pieces, 6, 'the six pieces of the battery retire'); assert.equal(pr.states[12], undefined); assert.equal(pr.states[1].pieces, 14);
+  stage.unitSegments = seg0;
+  // (b) an enemy unit that closes to the piece: the real scene's profile replaced for one battery's pieces
+  const M = new CrowdAnim({ skeleton, world, layer: L, stage }), prof0 = M.scene.profile.bind(M.scene), par = ui => world.units[ui].parent;
+  M.scene.profile = (ui, t0, t1, o) => par(ui) !== bi ? prof0(ui, t0, t1, o) : [{ t: t0, d: 400, tx: 400, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 600, d: 400, tx: 400, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 1200, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 1800, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 2400, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }];
+  const pm = measureGunPlay(M); assert.equal(pm.states[12] && pm.states[12].pieces, 6); assert.equal(pm.states[11], undefined);
+  // (c) a lost gunner of a real battery
+  const w = world.units[bi], ev = { type: 'state', unit: L.units[bi].id, t: fire.t0 / 60 + 20, agent: w.count + 9 * 1 + 0, fate: 'killed', strength_now: 1, killed: 1, wounded: 0, missing: 0, down: 1 }, real = L.both.bind(L);
+  L.both = o => { const r = real(o); return { ...r, events: [...r.events, ev] }; }; stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
+  const pc = measureGunPlay(new CrowdAnim({ skeleton, world, layer: L, stage })); assert.equal(pc.states[12] && pc.states[12].pieces, 1); assert.equal(pc.states[12].figures, 1); void nL;
+});
+
+// the fine look: a column that closes 300 m in a minute is looked at every 10 s in the minute it reaches the piece, so that melee starts when it arrives, not at the next whole minute
+test('the scene profile samples every 10 s in the minute an enemy reaches a piece within 600 m, and melee starts within 10 s of the arrival', () => {
+  const U = [{ id: 'A', children: [], drawn: true }, { id: 'B', children: [], drawn: true }], T = { from: -Infinity, to: null };
+  const fake = { nL: 2, layer: { units: U }, team: [0, 1], count: [100, 100], cache: { at: () => ({ u: [{ k: 'a' }, { k: 'b' }] }), build() {} }, presence: { A: T, B: T }, extra: [{ parent: 0, dx: 0, dz: 0 }], _pos: (r, t, o) => { if (r.k === 'a') { o[0] = 0; o[1] = 0; } else { o[0] = Math.max(0, 1000 - 5 * t); o[1] = 0; } }, _heading: () => 0 };
+  const sc = new GunScene(fake), P = sc.profile(2, 0, 400), arrive = (1000 - OVERRUN_M) / 5;                 // 194 s
+  assert.ok(P.length > 400 / 60 + 3, 'more than one sample a minute near the piece'); assert.ok(P.some(x => x.t > 60 && x.t < 120), 'a sample every 10 s inside the minute that ends within 600 m');
+  const runs = gunRuns(P, NAP, 400), m = runs.find(r => r.melee); assert.ok(m && m.t0 >= arrive && m.t0 - arrive <= 10, `melee starts at ${m && m.t0}, the column is on the piece at ${arrive}`);
+  const far = sc.profile(2, 0, 60, {}); assert.equal(far.length, 2, 'beyond 600 m a minute is one sample');
 });

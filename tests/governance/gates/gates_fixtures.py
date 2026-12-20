@@ -208,7 +208,8 @@ def q14_drill(driven=True):
     steps = [{'id': 'sponge', 'w': 4, 'tier': 'documented', 'src': ['ART-FA-15', 'ART-FA-21']}, {'id': 'load', 'w': 2.5, 'tier': 'plausible-procedural', 'src': ['ART-FA-31']}, {'id': 'ram', 'w': 3, 'tier': 'documented', 'src': ['ART-FA-15', 'ART-FA-22']},
              {'id': 'point', 'w': 5, 'tier': 'plausible-procedural', 'src': ['ART-FA-12']}, {'id': 'ready', 'w': 2.2, 'tier': 'plausible-procedural', 'src': ['ART-FA-42']}, {'id': 'fire', 'w': 0.4, 'tier': 'documented', 'src': ['ART-FA-44']},
              {'id': 'run_up', 'w': 2.4, 'tier': 'plausible-procedural', 'src': ['ART-FA-14']}]
-    return {'states': states, 'plan_states': [{'n': n, 'name': nm} for n, nm in PLAN_STATES], 'cycle_order': list(CYCLE), 'crew_segments': {'gun_crew_n1': list(CYCLE), 'gun_crew_gunner': list(CYCLE)}, 'steps': steps, 'crowd_clip_basis': 'fixture'}
+    real = {'scenario': 'pdf-recommended', 'pieces_serving': 14, 'pieces_total': 335, 'states': {str(n): {'pieces': 14, 'figures': 126, 'first_t': 1.0, 'last_t': 2.0} for n, _ in PLAN_STATES}}      # what the REAL scenario's pieces play (crowd/gun-play.mjs)
+    return {'states': states, 'plan_states': [{'n': n, 'name': nm} for n, nm in PLAN_STATES], 'cycle_order': list(CYCLE), 'crew_segments': {'gun_crew_n1': list(CYCLE), 'gun_crew_gunner': list(CYCLE)}, 'steps': steps, 'crowd_clip_basis': 'fixture', 'real_play': real}
 
 
 def q14_items():

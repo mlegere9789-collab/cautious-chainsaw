@@ -14,7 +14,7 @@ import { UNLIMBER_S, PROLONGE_S } from '../anim3d/gun-detach.mjs';
 
 // the runs of a profile: [{ t0, t1, key, round, melee, range_m, target, origin }] covering [t0, end)
 export function gunRuns(profile, pieceId, end) {
-  const keyOf = s => !(s.d < Infinity) ? 'none' : s.d <= OVERRUN_M ? 'melee' : (chooseRound(s.d / YD, pieceId).round || 'none');
+  const rnd = s => chooseRound(s.d / YD, pieceId), keyOf = s => !(s.d < Infinity) ? 'none' : s.d <= OVERRUN_M ? 'melee' : (rnd(s).round || 'none');
   const keys = profile.map(keyOf);
   for (let pass = 0; pass < 2; pass++) for (let j = 1; j + 1 < keys.length; j++) if (keys[j] !== keys[j - 1] && keys[j - 1] === keys[j + 1]) keys[j] = keys[j - 1];       // a single sample is not a change
   if (keys.length > 1 && keys[keys.length - 1] !== keys[keys.length - 2]) keys[keys.length - 1] = keys[keys.length - 2];
@@ -22,7 +22,8 @@ export function gunRuns(profile, pieceId, end) {
   for (let j = 0; j < profile.length; j++) {
     if (j && keys[j] === keys[j - 1]) continue;
     const s = profile[j], key = keys[j], melee = key === 'melee', round = melee || key === 'none' ? null : key;
-    runs.push({ t0: s.t, t1: Infinity, key, round, melee, range_m: s.d < Infinity ? s.d : null, target: round ? { x: s.tx, z: s.tz } : null, origin: round ? { x: s.gx, z: s.gz } : null, unit: s.unit });
+    const rr = round ? chooseRound(s.d / YD, pieceId) : null;
+    runs.push({ t0: s.t, t1: Infinity, key, round, melee, band: rr && rr.band, tier: rr ? rr.tier : null, src: rr ? rr.src : [], range_m: s.d < Infinity ? s.d : null, target: round ? { x: s.tx, z: s.tz } : null, origin: round ? { x: s.gx, z: s.gz } : null, unit: s.unit });
   }
   runs.forEach((r, q) => { r.t1 = q + 1 < runs.length ? runs[q + 1].t0 : end; });
   return runs;
@@ -39,8 +40,8 @@ export function gunParts(g, end, o) {
     const canister = isCanister(r.round), unl = o.first && q === 0, pro = retire && q === last;
     const startS = unl ? g.t0 + UNLIMBER_S : q === 0 ? g.t0 : r.t0, endS = pro ? r.t1 - PROLONGE_S : r.t1;
     const pace = canister ? CANISTER_PACE : {}, remaining = Math.max(0, o.cap - st.fired);
-    const plan = FirePlan.create({ unitId: o.unitId, n: 1, seed: o.seed, mode: 'by_piece', startS, endS, cycleS: canister ? CANISTER_CYCLE : o.base, weapon: 'cannon', fireAtFrac: 0.72, tier: 'inferred', maxShots: remaining,
-      round: r.round, roundBasis: r.round ? ROUND_RULE.basis : '', weaponId: o.pieceId || null, target: r.target, origin: r.origin, ...pace });
+    const plan = FirePlan.create({ unitId: o.unitId, n: 1, seed: o.seed, mode: 'by_piece', startS, endS, cycleS: canister ? CANISTER_CYCLE : o.base, weapon: 'cannon', fireAtFrac: 0.72, tier: r.tier === 'plausible-procedural' ? r.tier : 'inferred', maxShots: remaining,
+      round: r.round, roundBasis: r.round ? `${r.band} (${r.src.join(', ') || 'no source'}; ${r.tier}). ` + ROUND_RULE.basis : '', weaponId: o.pieceId || null, target: r.target, origin: r.origin, ...pace });
     st.fired += shotsOf(plan);
     const drill = unl || pro ? { ...(unl ? { unlimber: [g.t0, g.t0 + UNLIMBER_S] } : {}), ...(pro ? { prolonge: [r.t1 - PROLONGE_S, r.t1] } : {}) } : null;
     parts.push({ ...g, t0: q === 0 ? g.t0 : r.t0, plan, drill, round: r.round });

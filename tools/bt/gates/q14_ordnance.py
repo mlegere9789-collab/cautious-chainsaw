@@ -684,6 +684,14 @@ def q147_crew(rec, env, D, K, ocr, rows):
     q147_drill(rec, env, D, K, ocr, rows)
 
 
+def n_real_pieces(dr, n):
+    """Pieces of the real scenario that play state n, read from the dump's own measurement (crowd/gun-play.mjs); 0 when the dump has none. Read here as well as in gun-drill-states.mjs: the status the node child states is not trusted alone."""
+    try:
+        return int(((dr.get('real_play') or {}).get('states') or {}).get(str(n), {}).get('pieces', 0))
+    except (TypeError, ValueError):
+        return 0
+
+
 def q147_drill(rec, env, D, K, ocr, rows):
     """Q14.7 the drill state machine of a gun detachment: the twelve states the plan prints (B.6.14.3, pp. 79-80; the kit holds them in weapons.json artillery.crew.states) against the machine list the product
     states for itself (anim3d/gun-drill-states.mjs, read by the node child from the real clip library and crowd driver). One item per state; a state passes only when the product's crowd driver plays it, its name is the
@@ -716,6 +724,8 @@ def q147_drill(rec, env, D, K, ocr, rows):
             continue
         conds = [cond('the product names the state as the plan prints it (%r)' % ks['state'], pst['name'] == ks['state'], 'product %r' % pst['name']),
                  cond('the product\'s crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)', pst['status'] == 'driven', '%s: %s' % (pst['status'], pst['reason'])),
+                 cond('the REAL scenario\'s pieces play the state (the crowd driver run over every piece of the real layer: pieces, figures; a capability shown only on a constructed piece does not count)', n_real_pieces(dr, n) > 0,
+                      'real scenario %r: %s piece(s), %s figure(s) of %s serving piece(s) play it%s' % ((dr.get('real_play') or {}).get('scenario'), n_real_pieces(dr, n), ((dr.get('real_play') or {}).get('states', {}).get(str(n)) or {}).get('figures', 0), (dr.get('real_play') or {}).get('pieces_serving'), '' if n_real_pieces(dr, n) else '; ' + str(pst.get('reason') or 'the dump has no real-scenario measurement'))),
                  cond('every manual item the state cites is found again in the OCR text of the manual', all(phr[i] == 'found' for i in pst.get('src', [])) and (bool(pst.get('src')) or ks.get('tier') == 'documented'),
                       json.dumps({i: phr[i] for i in pst.get('src', [])}) if pst.get('src') else 'the state cites no manual item (allowed only where the plan documents the state from other sources: tier %s)' % ks.get('tier'))]
         el = pst['element']
@@ -737,7 +747,7 @@ def q147_drill(rec, env, D, K, ocr, rows):
             rec.item(iid, 'FAIL', 'state %d (%s): ' % (n, ks['state']) + '; '.join(bad), ev, **kw('drill-state-%d' % n))
             results.append('FAIL')
         else:
-            rec.item(iid, 'PASS', 'state %d (%s) is played by the crowd driver (%s), its name is the plan\'s and its manual items were found again in the OCR text' % (n, ks['state'], el.get('id') or ', '.join(el.get('ids', []))), ev, **kw('drill-state-%d' % n))
+            rec.item(iid, 'PASS', 'state %d (%s) is played by the crowd driver (%s) in %d piece(s) of the real scenario, its name is the plan\'s and its manual items were found again in the OCR text' % (n, ks['state'], el.get('id') or ', '.join(el.get('ids', [])), n_real_pieces(dr, n)), ev, **kw('drill-state-%d' % n))
             results.append('PASS')
     extra = sorted(set(prod) - {k['n'] for k in kit_states})
     fails = results.count('FAIL') + (1 if extra else 0)

@@ -36,12 +36,17 @@ export const PLAN_DRILL_STATES = [
 export const CYCLE_ORDER = ['sponge', 'load', 'ram', 'point', 'ready', 'fire', 'run_up'];
 // the least change of one pose channel (degrees of a joint, metres of a body offset) over a step for a figure to count as acting in it: a hold, a rounding or a smoothing residue is under it; the lightest authored act (the gunner's lanyard pull) is over it
 export const MIN_STEP_MOTION = 0.5;
+// why a capable state can be absent from the real scenario (what the layer lacks), stated for the report; the reason is derived from the measurement, this text only names the missing content
+const NOT_IN_SCENARIO = {
+  11: 'no serving piece of the layer is followed by a retreat activity (the layer holds no retire-by-prolonge event; the plan documents Bigelow at Trostle\'s)',
+  12: 'no enemy unit comes within the hand-to-hand distance of a serving piece and the layer has no loss event for a man of a detachment (the plan documents the fight at Trostle\'s)',
+};
 
 // ctx: { crowdClipIds: Set|Array (the clips the crowd driver bakes and plays), libraryClipIds: Set|Array (every clip of the library),
 //        crewSegments: { clipId: [segment ids in order] } (the segments of each gun_crew_* clip), variants: Array (crew cycle variants the product has: crowd/gun-slices.mjs gunRoundVariants()),
-//        crewMotion: { clipId: { segment id: largest change of any pose channel of the clip's evaluated pose inside the segment } } (measured from the clip itself by the caller) }
+//        realPlay: { n: { pieces, figures } } (crowd/gun-play.mjs measureGunPlay(...).states: what the REAL scenario's pieces play), crewMotion: { clipId: { segment id: largest change of any pose channel of the clip's evaluated pose inside the segment } } (measured from the clip itself by the caller) }
 export function drillMachine(ctx) {
-  const crowd = new Set(ctx.crowdClipIds || []), lib = new Set(ctx.libraryClipIds || []), crew = ctx.crewSegments || {}, variants = new Set(ctx.variants || []);
+  const rp = ctx.realPlay || null, crowd = new Set(ctx.crowdClipIds || []), lib = new Set(ctx.libraryClipIds || []), crew = ctx.crewSegments || {}, variants = new Set(ctx.variants || []);
   const crewIds = Object.keys(crew).filter(k => crowd.has(k));
   return PLAN_DRILL_STATES.map(s => {
     const e = s.element; let status = 'absent', reason = '', ids = [];
@@ -64,6 +69,10 @@ export function drillMachine(ctx) {
       if (variants.has(e.id)) status = 'driven';
       else reason = 'the product has no such variant: no slice of a piece\'s service chooses canister by range with a faster cycle (crowd/gun-slices.mjs gunRoundVariants finds none)';
     } else reason = 'no element of the product plays this state';
-    return { n: s.n, name: s.name, plan_tier: s.plan_tier, element: e, status, reason, clip_ids: ids, src: e.src || [] };
+    // the second test, on the REAL scenario: a state that the product can play but that no piece of the scenario ever plays is not "driven" (a capability shown on a constructed piece is no behaviour of this product's battle)
+    const real = rp ? rp[s.n] || { pieces: 0, figures: 0 } : null, capable = status === 'driven';
+    if (capable && !rp) { status = 'unmeasured'; reason = 'no measurement of the real scenario was given: what the crowd driver makes the real pieces play is not known'; }
+    else if (capable && !(real.pieces > 0)) { status = 'not_in_scenario'; reason = `the product can play this state (${e.kind === 'variant' ? 'the slice builder produces it' : 'the clips are named by the crowd driver'}), but no piece of the real scenario plays it: ${NOT_IN_SCENARIO[s.n] || 'nothing in the layer calls for it'}`; }
+    return { n: s.n, name: s.name, plan_tier: s.plan_tier, element: e, status, capable, reason, clip_ids: ids, src: e.src || [], real_play: real };
   });
 }

@@ -48,6 +48,14 @@ class Triage(unittest.TestCase):
         b['evidence']['layer_guns'] = {'status': 'not_drawn', 'count': 6}
         self.assertEqual(T.classify(b, {'us-y': {'status': 'verified'}}, {}), 'count-stated-battery-not-drawn')
 
+    def test_a_drill_state_the_product_can_play_but_no_real_piece_plays_is_a_scenario_gap_not_a_product_defect(self):
+        it = {'check': 'Q14.7', 'result': 'FAIL', 'id': 'Q14/Q14.7/drill-state/11/default', 'reason': 'state 11 (Prolonge retire): the REAL scenario pieces play the state (the crowd driver run over every piece): real scenario pdf-recommended: 0 piece(s), 0 figure(s) of 14 serving piece(s) play it', 'evidence': {}}
+        self.assertEqual(T.classify(it, {}, {}), 'drill-state-not-in-scenario')
+        self.assertIn('drill-state-not-in-scenario', T.CAUSE); self.assertEqual(T.CAUSE['drill-state-not-in-scenario'][0], 'record')
+        it['id'] = 'Q14/Q14.7/drill-state/12/default'; self.assertEqual(T.classify(it, {}, {}), 'drill-state-not-in-scenario')
+        it['reason'] = 'state 10 (Canister variant): the product has no such variant'; it['id'] = 'Q14/Q14.7/drill-state/10/default'
+        self.assertEqual(T.classify(it, {}, {}), 'drill-state-canister-variant-absent')
+
     def test_the_written_triage_is_what_the_generator_gives(self):
         before = json.load(open(T.BEFORE, encoding='utf-8'))
         now = {'run_id': RESULT['run_id'], 'counts': RESULT['counts'], 'rows': T.tally(RESULT, BAT, FORM), 'covered': sorted(i['id'] for i in RESULT['items'] if i['result'] == 'COVERED')}

@@ -25,7 +25,8 @@ const { ClipLibrary } = await imp('src/anim3d/library.mjs');
 const { CORE } = await imp('src/crowd/clips.mjs');
 const { drillMachine, PLAN_DRILL_STATES, CYCLE_ORDER, MIN_STEP_MOTION } = await imp('src/anim3d/gun-drill-states.mjs');
 const { GUN_STEPS } = await imp('src/anim3d/drill-tables.mjs');
-const { gunRoundVariants } = await imp('src/crowd/gun-slices.mjs');          // the crew-cycle variants the slice builder of the crowd driver produces, found by running it (state 10)
+const { gunRoundVariants } = await imp('src/crowd/gun-slices.mjs');
+const { measureGunPlay } = await imp('src/crowd/gun-play.mjs');          // the states the REAL scenario's pieces play, counted over the real layer (Q14.7)          // the crew-cycle variants the slice builder of the crowd driver produces, found by running it (state 10)
 const { Spec } = await imp('src/anim3d/figure-pose.mjs');
 const YD = 0.9144;
 
@@ -69,7 +70,8 @@ for (const id of Object.keys(crewSegments)) {
     crewMotion[id][sg.id] = Math.round(m * 1000) / 1000;
   }
 }
-const drill = { states: drillMachine({ crowdClipIds, libraryClipIds: lib.order, crewSegments, crewMotion, variants: gunRoundVariants() }), crew_motion: crewMotion, min_step_motion: MIN_STEP_MOTION, plan_states: PLAN_DRILL_STATES.map(x => ({ n: x.n, name: x.name })), cycle_order: CYCLE_ORDER, crew_segments: crewSegments, steps: GUN_STEPS.map(x => ({ id: x.id, w: x.w, tier: x.tier, src: x.src })),
+const drillCtx = { crowdClipIds, libraryClipIds: lib.order, crewSegments, crewMotion, variants: gunRoundVariants() };          // what the product CAN play; what the real scenario DOES play is measured below (crowd/gun-play.mjs) and joined in `drill`
+const drillRest = { crew_motion: crewMotion, min_step_motion: MIN_STEP_MOTION, plan_states: PLAN_DRILL_STATES.map(x => ({ n: x.n, name: x.name })), cycle_order: CYCLE_ORDER, crew_segments: crewSegments, steps: GUN_STEPS.map(x => ({ id: x.id, w: x.w, tier: x.tier, src: x.src })),
   crowd_clip_basis: 'crowd/clips.mjs CORE (' + CORE.length + ' clips) plus the library clip ids named as string literals in the code (comments removed) of src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs', crowd_named_beyond_core: named.filter(id => !CORE.includes(id)).sort() };
 
 // ---- ballistics (the product's own table and functions)
@@ -125,6 +127,11 @@ for (const sc of scenarios) {
   }
   plans[sc.id] = list;
 }
+
+// ---- what the real (default) scenario's pieces play: the crowd driver run over every piece of the real layer, the states counted (a capability on a constructed piece does not count: gun-drill-states.mjs)
+st.loadScenario({ id: scenarios[0].id, choices: scenarios[0].choices, optionText: scenarios[0].optionText }); D.reset();
+const play = measureGunPlay(D);
+const drill = { states: drillMachine({ ...drillCtx, realPlay: play.states }), real_play: { scenario: scenarios[0].id, ...play }, ...drillRest };
 
 writeOut(args.out, { schema: 'q14-layer-dump/1', layer: { id: layer.meta.id, units: U.length }, scenarios: scenarios.map(s => s.id),
   scenario_set: { id: kind, kind, count: scenarios.length, complete: false, note: kind === 'default' ? 'the default scenario only' : kind === 'ofat' ? 'default and every value of every linked conflict taken alone, not the Cartesian product inside the interaction groups' : 'default and the six sample scenarios of history.test.mjs: a sample, never S*' },
