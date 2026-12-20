@@ -1,0 +1,1424 @@
+"""Precision search of ALL held texts for the not_found gap lines (GAP_SEARCH_ALL_SOURCES, second generation).
+
+The first generation (kit_gap_search.py) listed every passage in which a unit's search term stood within 220 characters of a word of the field. It listed 108,968 passages for 318 gaps,
+most of them noise (a number and a state matched cavalry and heavy artillery; a surname matched other men; rosters, case histories and other campaigns), and it MISSED statements whose unit
+was named by a heading or a table row and whose figure stood further away (a monument inscription, a table of 30 June). This tool replaces the proximity test by structure:
+
+  1. a unit is found by its FULL designation as the text prints it (number + state, any printed form: 20th, 20 th, Twentieth, 20th Me.; regiment, volunteers, state-volunteers fillers; the arm
+     word that follows is read: a number and state followed by Cavalry, Artillery, Battery, Heavy, Sharpshooters or Engineers is another body of the name and is set aside by rule X1_ARM, a battery
+     is found by its letter plus the regiment or by its number, or by its commander's name with the word battery; a brigade by its commander's name and the word brigade (or command, or division)
+     and its corps or regiments in the context (rule X5_CONTEXT));
+  2. the SCOPE of a mention is read from its place on the page: a heading or a table row (the mention opens the line) governs the lines that follow until the next heading or row of another
+     unit (monument inscriptions, tables, 'heading then list'); a mention inside a sentence governs that sentence and the one around it;
+  3. a passage is a candidate when the scope holds a STATEMENT of the field (a word of the field of the gap, and for a figure field a figure next to it; for an officer field a rank and a name);
+     a mention whose scope holds no such statement is set aside by rule X2_SCOPE;
+  4. each rule that sets a mention aside is MEASURED: a seeded random sample of at least 400 set-aside mentions is read against the text (a wider window than the scope is shown) and the
+     statements of the gap's field for the gap's unit that the rule hid are counted; the 95% Clopper-Pearson interval of the miss rate goes into the record. A rule is accepted for a gap only
+     when the upper bound is under 1%.
+
+    python3 -I tools/bt/kit_gap_search2.py scan           scan every held text for the designations and names of the gap units (cached in tmp/mech/gs2)
+    python3 -I tools/bt/kit_gap_search2.py search [--group G]   candidate passages and set-aside counts per gap (tmp/mech/gs2/search.json)
+    python3 -I tools/bt/kit_gap_search2.py sample --rule R --n 400 --seed S        the seeded sample of set-aside mentions of a rule (for reading)
+    python3 -I tools/bt/kit_gap_search2.py interval K N          the 95% Clopper-Pearson interval of K misses in N draws
+"""
+import argparse, collections, gzip, hashlib, json, math, os, pickle, random, re, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+import kit_evidence_lib as K
+import kit_evidence_rules as RU
+import kit_evidence_qc12 as Q12
+import kit_gap_search as G1
+
+GS2 = os.path.join(ROOT, 'tmp', 'mech', 'gs2')
+ENGINE = 'precision-1'
+SCAN_VERSION = 3
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# number and state words (raw-text regexes)
+_ONES = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth',
+         'eighteenth', 'nineteenth']
+_TENSO = {20: 'twentieth', 30: 'thirtieth', 40: 'fortieth', 50: 'fiftieth', 60: 'sixtieth', 70: 'seventieth', 80: 'eightieth', 90: 'ninetieth'}
+_TENSC = {2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty', 6: 'sixty', 7: 'seventy', 8: 'eighty', 9: 'ninety'}
+
+
+def ordwords(n):
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENSO[n]] if n % 10 == 0 else [_TENSC[n // 10] + ' ' + _ONES[n % 10]]
+    if n == 100:
+        return ['one hundredth']
+    return ['one hundred and ' + w for w in ordwords(n - 100)] + ['one hundred ' + w for w in ordwords(n - 100)]
+
+
+WORDMAP = {}
+for _n in range(1, 200):
+    for _w in ordwords(_n):
+        WORDMAP[_w] = _n
+
+
+def trie_regex(words):
+    """One regex for a word list as a prefix tree (the flat alternation of 400 spelled ordinals was twelve times slower on the 657 MB corpus)."""
+    root = {}
+    for w in words:
+        n = root
+        for ch in w:
+            n = n.setdefault(ch, {})
+        n['$'] = 1
+
+    def rx(n):
+        if list(n) == ['$']:
+            return ''
+        alts, opt = [], False
+        for ch, sub in sorted(n.items()):
+            if ch == '$':
+                opt = True
+                continue
+            alts.append((re.escape(ch) if ch != ' ' else r'[\s-]+') + rx(sub))
+        s = alts[0] if len(alts) == 1 else '(?:' + '|'.join(alts) + ')'
+        return '(?:' + s + ')?' if opt else s
+    return '(?:' + rx(root) + ')'
+
+
+WORDRE = trie_regex(list(WORDMAP))
+
+STATES = collections.OrderedDict([
+    ('new york', ['new\\s+york', 'n\\.?\\s?y\\.?']), ('pennsylvania', ['pennsylvania', 'penn\\.?', 'penna\\.?', 'pa\\.?', 'p\\.\\s?v\\.?']),
+    ('massachusetts', ['massachusetts', 'mass\\.?']), ('new jersey', ['new\\s+jersey', 'n\\.?\\s?j\\.?']), ('new hampshire', ['new\\s+hampshire', 'n\\.?\\s?h\\.?']),
+    ('maine', ['maine', 'me\\.?']), ('vermont', ['vermont', 'vt\\.?']), ('connecticut', ['connecticut', 'conn\\.?']), ('rhode island', ['rhode\\s+island', 'r\\.?\\s?i\\.?']),
+    ('michigan', ['michigan', 'mich\\.?']), ('wisconsin', ['wisconsin', 'wis\\.?']), ('minnesota', ['minnesota', 'minn\\.?']), ('indiana', ['indiana', 'ind\\.?']), ('ohio', ['ohio']),
+    ('illinois', ['illinois', 'ill\\.?']), ('maryland', ['maryland', 'md\\.?']), ('delaware', ['delaware', 'del\\.?']), ('united states', ['united\\s+states', 'u\\.?\\s?s\\.?']),
+    ('virginia', ['virginia', 'va\\.?']), ('west virginia', ['west\\s+virginia', 'w\\.?\\s?va\\.?']), ('kentucky', ['kentucky', 'ky\\.?']), ('missouri', ['missouri', 'mo\\.?']),
+    ('iowa', ['iowa']), ('california', ['california']), ('district of columbia', ['district\\s+of\\s+columbia'])])
+STATEKEYS = list(STATES)
+_ALLSTATE = '|'.join('(?P<s%d>%s)' % (i, '|'.join(v)) for i, (_k, v) in enumerate(STATES.items()))
+_NUM = r'(?:(?P<d>\d{1,3})\s?(?:st|nd|rd|th|d|\.)?|(?P<w>%s))' % WORDRE
+_MID = r"(?:[\s,.]{0,3}(?:regiment|regt|reg|reg't)\.?)?[\s,.]{0,3}"
+MASTER = re.compile(r'(?<![\w.])(?<!\d,)' + _NUM + _MID + r'(?:of\s+)?(?:' + _ALLSTATE + r')(?![a-z])', re.I)
+
+
+def scan_designations(text):
+    """[(n, state, start, end)] of every 'number + state' in the raw text, in any printed form."""
+    out = []
+    for m in MASTER.finditer(text):
+        if m.group('d'):
+            n = int(m.group('d'))
+        else:
+            n = WORDMAP.get(re.sub(r'[\s-]+', ' ', m.group('w').lower()))
+            if n is None:
+                continue
+        for i in range(len(STATEKEYS)):
+            if m.group('s%d' % i):
+                out.append((n, STATEKEYS[i], m.start(), m.end()))
+                break
+    return out
+
+
+# the word after a designation: another arm sets the mention aside (X1_ARM) for an infantry unit; the unit's own arm word is accepted
+ARM_WORDS = [('cav', r'cav(?:alry)?\b|mounted|dragoons|lancers|hussars|horse\b'), ('heavy', r'heavy|h\.\s?art|h\.\s?a\b'), ('art', r'light\s+art|artillery|art\b|battery|batt?y?\b|btry|battalion\s+of\s+art'),
+             ('sharp', r'sharp\s?shooters|sharpshooters|s\.\s?s\b|\bsharp\b'), ('eng', r'engineers?|eng\b'), ('inf', r'inf(?:antry)?\b|infy|volunteers?|vols?\b|v\.\s?v|regulars')]
+_AFTER = re.compile(r"[\s,.;:()\-]{0,4}(?:(?:vol(?:unteer)?s?|state|veteran|vet|zouaves?|reserves?|independent|new)\b\.?[\s,.;:()\-]{0,4}){0,3}(.{0,40})", re.I | re.S)
+
+
+def arm_after(text, end):
+    """The arm word printed after a designation: 'cav', 'heavy', 'art', 'sharp', 'eng', 'inf' or None (nothing printed)."""
+    m = _AFTER.match(text, end)
+    tail = (m.group(1) if m else '')[:34]
+    first = re.match(r'\s*([A-Za-z.]+(?:\s+[A-Za-z.]+){0,2})', tail)
+    t = first.group(1) if first else ''
+    for k, rx in ARM_WORDS:
+        if re.match(r'(?:%s)' % rx, t, re.I):
+            return k
+    return None
+
+
+_LET = r'([A-M])(?:\s*(?:,|and|&|\+)\s*([A-M]))?'
+
+
+def battery_letters_before(text, start):
+    """The battery letters printed before a designation: 'Battery E, 1st New York', 'Btry. D, 5th U.S.', '(D, First New York' and '(F and K, Third United States' (the form of the reports)."""
+    pre = text[max(0, start - 40):start]
+    m = re.search(r'(?:batter(?:y|ies)|btrys?\.?|batt\.?)\s+' + _LET + r'\s*[,.(]?\s*(?:of\s+)?(?:the\s+)?$', pre, re.I)
+    if not m:
+        m = re.search(r'[(\s]' + _LET + r'\s*,\s*(?:the\s+)?$', pre)
+    return tuple(x.upper() for x in m.groups() if x) if m else ()
+
+
+def company_letters_before(text, start):
+    pre = text[max(0, start - 30):start]
+    m = re.search(r'(?:co\.|company|companies)\s+' + _LET + r'\s*[,.(]?\s*(?:of\s+)?(?:the\s+)?$', pre, re.I)
+    return tuple(x.upper() for x in m.groups() if x) if m else ()
+
+
+def battery_letters_after(text, end):
+    post = text[end:end + 70]
+    m = re.match(r'[\s,.;:()\-]{0,4}(?:light\s+|independent\s+|volunteer\s+)?(?:artillery|art\.?|battery|btry\.?)?[\s,.;:()\-]{0,3}(?:batter(?:y|ies)|btrys?\.?|batt\.?)\s+' + _LET + r'\b', post, re.I)
+    return tuple(x.upper() for x in m.groups() if x) if m else ()
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# units: the specification of how a body is named
+PA_RESERVES = {1: 30, 2: 31, 3: 32, 4: 33, 5: 34, 6: 35, 7: 36, 8: 37, 9: 38, 10: 39, 11: 40, 12: 41}
+SURNAME_STOP = {'brigade', 'division', 'corps', 'army', 'battery', 'artillery', 'reserve', 'horse', 'the', 'and', 'von', 'van', 'de', 'wounded', 'first', 'second', 'third'}
+
+
+def _term_designations(terms):
+    out = []
+    for t in terms:
+        n = RU.nt(t)
+        m = re.match(r'^(\d+) (.+)$', n)
+        if m and m.group(2) in STATES:
+            out.append((int(m.group(1)), m.group(2)))
+    return list(dict.fromkeys(out))
+
+
+def commander_surnames(entry):
+    """Surnames of the commanders by which a brigade or a battery is named in the reports ('Cutler's', 'Hall's')."""
+    out = []
+    for t in entry.get('search_terms') or []:
+        m = re.match(r"^([A-Za-z][A-Za-z' .\-]*?)['\u2019]s$", t.strip())
+        if m:
+            out.append(m.group(1).split()[-1])
+    return list(dict.fromkeys(out))
+
+
+def unit_spec(uid, units):
+    """{'id', 'kind', 'desig': [(n, state)], 'arm', 'letters': [...], 'names': [...], 'ctx': [...]} : how the unit is named in a text."""
+    e = units[uid]
+    lv = e.get('level')
+    nm = e.get('name') or ''
+    sp = {'id': uid, 'level': lv, 'name': nm, 'arm': e.get('arm'), 'desig': [], 'letters': (), 'names': [], 'ctx': [], 'kind': None}
+    if lv in ('regiment', 'battalion') and e.get('search_terms'):
+        d = _term_designations(e['search_terms'])
+        sp['desig'] = d
+        sp['kind'] = 'reg'
+        m = re.match(r'^(\d+)(?:st|nd|rd|th) PA Reserves$', nm)
+        if m and int(m.group(1)) in PA_RESERVES:
+            sp['desig'] = list(dict.fromkeys(d + [(PA_RESERVES[int(m.group(1))], 'pennsylvania')]))
+            sp['reserves'] = int(m.group(1))
+        if e.get('arm') == 'cavalry':
+            sp['want'] = 'cav'
+        elif 'Sharpshooters' in nm:
+            sp['want'] = 'sharp'
+        elif 'Bn' in nm:
+            sp['want'] = 'inf'
+        else:
+            sp['want'] = 'inf'
+    elif lv == 'battery':
+        d = _term_designations(e.get('search_terms') or [])
+        sp['desig'] = d
+        sp['kind'] = 'battery'
+        sp['letters'] = tuple(re.findall(r'(?:^|\s)([A-M])(?=$|\s|&)', re.sub(r'^\d+\w*\s+\w+\s*', '', nm))) or ()
+        sp['names'] = commander_surnames(e)
+        sp['want'] = 'art'
+    elif lv in ('brigade', 'division', 'artillery_brigade'):
+        sp['kind'] = 'name'
+        sp['names'] = commander_surnames(e)
+    return sp
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# the Clopper-Pearson interval
+def _beta_cdf_inv(p, a, b):
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if _betai(a, b, mid) < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def _betai(a, b, x):
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    bt = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x))
+    if x < (a + 1) / (a + b + 2):
+        return bt * _betacf(a, b, x) / a
+    return 1 - bt * _betacf(b, a, 1 - x) / b
+
+
+def _betacf(a, b, x):
+    qab, qap, qam = a + b, a + 1, a - 1
+    c, d = 1.0, 1 - qab * x / qap
+    d = 1 / (d if abs(d) > 1e-30 else 1e-30)
+    h = d
+    for m in range(1, 300):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1 + aa * d
+        d = 1 / (d if abs(d) > 1e-30 else 1e-30)
+        c = 1 + aa / c
+        c = c if abs(c) > 1e-30 else 1e-30
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1 + aa * d
+        d = 1 / (d if abs(d) > 1e-30 else 1e-30)
+        c = 1 + aa / c
+        c = c if abs(c) > 1e-30 else 1e-30
+        de = d * c
+        h *= de
+        if abs(de - 1) < 3e-14:
+            break
+    return h
+
+
+def clopper_pearson(k, n, conf=0.95):
+    """Two-sided exact interval for k misses in n draws: (lower, upper)."""
+    al = 1 - conf
+    lo = 0.0 if k == 0 else _beta_cdf_inv(al / 2, k, n - k + 1)
+    hi = 1.0 if k == n else _beta_cdf_inv(1 - al / 2, k + 1, n - k)
+    return lo, hi
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# names: brigades, divisions and batteries known by the surname of their commander
+UNIT_WORDS = {'brigade': 'brigade', 'brig': 'brigade', 'division': 'division', 'div': 'division', 'command': 'brigade', 'battery': 'battery', 'section': 'battery', 'guns': 'battery', 'artillery': 'battery',
+              'battalion': 'battalion'}
+_AFTER_NAME = re.compile(r"(?:['\u2019]s?|['\u2019])?[\s,]+(?:[A-Za-z.]{2,12}[\s,]+){0,2}?(brigade|brig|division|div|command|battery|section|guns|artillery|battalion)\b", re.I)
+_BEFORE_NAME = re.compile(r"(brigade|division|battery|command)\s+(?:of\s+|under\s+|commanded\s+by\s+|belonging\s+to\s+)?(?:(?:Brig|Brigadier|Gen|General|Col|Colonel|Capt|Captain|Lieut|Lieutenant|Maj|Major|Lt)\.?\s+){0,3}(?:[A-Z][a-z]{0,12}\.?\s+){0,3}$", re.I)
+
+
+def name_regex(surnames):
+    alt = '|'.join(sorted({re.escape(s) for s in surnames}, key=len, reverse=True))
+    return re.compile(r"(?<![A-Za-z])(%s)(?![A-Za-z])" % alt)
+
+
+def scan_names(text, rx):
+    """[(surname, start, end, kind)] of capitalised surnames that name a unit: followed (within two words) by brigade, division, command, battery, section, guns, artillery or battalion, or preceded by
+    'brigade of (Gen.) ' / 'battery under (Capt.) '. kind is 'brigade', 'division', 'battery' or 'battalion'."""
+    out = []
+    for m in rx.finditer(text):
+        a = _AFTER_NAME.match(text, m.end())
+        if a:
+            out.append((m.group(1), m.start(), m.end(), UNIT_WORDS[a.group(1).lower()]))
+            continue
+        b = _BEFORE_NAME.search(text[max(0, m.start() - 70):m.start()])
+        if b:
+            out.append((m.group(1), m.start(), m.end(), UNIT_WORDS[b.group(1).lower()]))
+    return out
+
+
+def all_gap_units(groups=None):
+    """{uid: entry} for every unit named by a not_found gap of the Union groups (us-*.jsonl and army-hq)."""
+    units = G1.all_units()
+    out = collections.OrderedDict()
+    for g, o in G1.load_gaps():
+        if not (g.startswith('us-') or g == 'army-hq'):
+            continue
+        if groups and g not in groups:
+            continue
+        for i in G1.gap_units(o):
+            if i in units:
+                out.setdefault(i, units[i])
+    return out, units
+
+
+def needed_designations(specs):
+    s = set()
+    for sp in specs.values():
+        for d in sp['desig']:
+            s.add(d)
+    return s
+
+
+def needed_surnames(specs, units=None):
+    s = set()
+    for sp in specs.values():
+        for n in sp['names']:
+            if n.lower() not in SURNAME_STOP and len(n) >= 3:
+                s.add(n)
+    if units:
+        for sp in specs.values():
+            cur, k = units.get(sp['id']), 0
+            while cur and k < 2:
+                par = units.get(cur.get('parent'))
+                if not par or par.get('level') in ('corps', 'army'):
+                    break
+                for n in commander_surnames(par):
+                    if n.lower() not in SURNAME_STOP and len(n) >= 3:
+                        s.add(n)
+                cur, k = par, k + 1
+    return s
+
+
+def _raw_bytes(p):
+    with open(p, 'rb') as f:
+        b = f.read()
+    return gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
+
+
+def read_doc(rel, kind=None):
+    """The text of a held file as the offsets of the evidence lines count it (characters; a gzip file is decompressed; a file named .gz that is not gzip is read as it is)."""
+    p = os.path.join(ROOT, rel)
+    if kind == 'gz' or rel.endswith('.gz'):
+        return _raw_bytes(p).decode('utf-8', errors='replace')
+    with open(p, encoding='utf-8', errors='replace', newline='') as f:
+        return f.read()
+
+
+HELD_DIRS = re.compile(r'^(library|kit-[a-z0-9-]+/lib|units-[a-z0-9-]+/[a-z0-9]+|tl-\d+/(acq|dl)|fence-\d+/dl|kit-plan/ia|digits2/(hocr|alt)|law\d*)(/|$)')
+SKIP_DIRS = ('mech', 'b1863', 'cinema', 'gunfire', 'snap-', 'r2', 'chkaudit', 'qc')
+
+
+def corpus_files2():
+    """[(relpath, kind)] of every text held on disk: the files of the first index (tmp/library and the ledger paths) and the texts the workstreams fetched into tmp/kit-*/lib, tmp/units-*, tmp/tl-*, tmp/fence-*,
+    tmp/kit-plan/ia and tmp/digits2 (the first index did not hold these: 301 files, 330 MB), and the local path of every source line of the evidence files."""
+    out = dict(G1.corpus_files())
+    tmp = os.path.join(ROOT, 'tmp')
+    for dp, dn, fn in os.walk(tmp):
+        rel = os.path.relpath(dp, tmp)
+        if rel.startswith(SKIP_DIRS):
+            dn[:] = []
+            continue
+        for f in fn:
+            p = os.path.join(dp, f)
+            rr = os.path.relpath(p, tmp)
+            if HELD_DIRS.match(rr):
+                if f.endswith('.txt'):
+                    out.setdefault(os.path.relpath(p, ROOT).replace(os.sep, '/'), 'txt')
+                elif f.endswith('_searchtext.txt.gz'):
+                    out.setdefault(os.path.relpath(p, ROOT).replace(os.sep, '/'), 'gz')
+    for fn in sorted(os.listdir(K.EV)):
+        if fn.endswith('.jsonl') and fn != 'examples.jsonl':
+            with open(os.path.join(K.EV, fn), encoding='utf-8') as f:
+                for raw in f:
+                    if '"type": "source"' in raw:
+                        o = json.loads(raw)
+                        lp = o.get('local_path')
+                        if isinstance(lp, str) and lp.endswith('.txt') and os.path.isfile(os.path.join(ROOT, lp)):
+                            out.setdefault(lp, 'txt')
+    return sorted(out.items())
+
+
+def doc_list():
+    """Held texts without byte-identical copies: [[rel, kind, [copies]]]."""
+    seen, out = {}, []
+    for rel, kind in corpus_files2():
+        full = os.path.join(ROOT, rel)
+        h = hashlib.sha1(_raw_bytes(full)).hexdigest()
+        if h in seen:
+            out[seen[h]][2].append(rel)
+            continue
+        seen[h] = len(out)
+        out.append([rel, kind, []])
+    return out
+
+
+def corpus_id(docs):
+    h = hashlib.sha256()
+    n = 0
+    for rel, kind, copies in docs:
+        sz = os.path.getsize(os.path.join(ROOT, rel))
+        h.update(('%s|%d\n' % (rel, sz)).encode())
+        n += sz
+    return h.hexdigest()[:12], len(docs), n
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# scan: every held text once, the designations and names of the gap units, cached per text
+def specs_for(groups=None):
+    ents, units = all_gap_units(groups)
+    return {uid: unit_spec(uid, units) for uid in ents}, units
+
+
+def scan_key(rel):
+    return hashlib.sha1(rel.encode()).hexdigest()[:20]
+
+
+# bodies the number-and-state form cannot name (batteries known by state and letter, companies, a legion): the printed forms
+_ST = r"(?:the\s+)?"
+EXTRA_PATTERNS = {
+    'us-12c-art-pae': [r"Batter(?:y|ies)\s+(?:[A-Z]\s*(?:and|&|,)\s*)?E\b[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+E\b", r"Independent\s+Battery\s+E\b"],
+    'us-art-reserve-mcgilvery-pac': [r"Batter(?:y|ies)\s+C(?:\s*(?:and|&|,)\s*F)?[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+C\b", r"Independent\s+Batter(?:y|ies)\s+C\b", r"Independent\s+Batteries\s+C\s*(?:and|&)\s*F\b"],
+    'us-art-reserve-mcgilvery-paf': [r"Batter(?:y|ies)\s+(?:C\s*(?:and|&|,)\s*)?F[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+F\b", r"Independent\s+Batter(?:y|ies)\s+F\b", r"Independent\s+Batteries\s+C\s*(?:and|&)\s*F\b"],
+    'us-art-reserve-huntington-wvc': [r"Battery\s+C,?\s+(?:of\s+the\s+)?(?:1st\s+|First\s+)?West\s+Virginia", r"West\s+Virginia\s+(?:Light\s+)?(?:Artillery\s+)?Battery\s+C\b", r"1st\s+West\s+Virginia\s+(?:Light\s+)?Artillery,?\s+Battery\s+C\b"],
+    'us-art-reserve-fitzhugh-mda': [r"Battery\s+A,?\s+(?:of\s+the\s+)?(?:1st\s+|First\s+)?Maryland", r"Maryland\s+(?:Light\s+)?(?:Artillery\s+)?Battery\s+A\b", r"1st\s+Maryland\s+(?:Light\s+)?Artillery,?\s+Battery\s+A\b"],
+    'US.ART.9th_Mich': [r"(?:9th|Ninth)\s+(?:Michigan|Mich\.)\s+(?:Light\s+|Independent\s+)*Batter(?:y|ies)", r"9th\s+Michigan\s+Artillery"],
+    'us-2c-2d-1comass': [r"(?:1st|First)\s+(?:Co\.|Company)\s+(?:of\s+)?Massachusetts\s+(?:Sharp-?\s?shooters|Volunteers)", r"Andrew\s+Sharp-?\s?shooters", r"Massachusetts\s+Sharp-?\s?shooters"],
+    'US.MN_CO_L': [r"Company\s+L,?\s+(?:of\s+the\s+)?(?:1st|First)\s+(?:Regiment\s+)?Minnesota", r"(?:1st|First)\s+Minnesota[^.]{0,40}Company\s+L\b", r"Minnesota\s+(?:Company\s+L|Sharp-?\s?shooters)"],
+    'US.CAV.PURNELL_A': [r"Purnell\s+Legion", r"Company\s+A,?\s+Purnell"],
+    'US.CAV.3WV': [r"(?:3d|3rd|Third)\s+West\s+Virginia\s+Cavalry", r"Conger'?s?\s+(?:company|squadron|command)"],
+}
+_EXTRA_RX = {u: re.compile('|'.join('(?:%s)' % x for x in v), re.I) for u, v in EXTRA_PATTERNS.items()}
+
+
+def scan_one(args):
+    rel, kind, need, surn = args
+    cp = os.path.join(GS2, 'scan', scan_key(rel) + '.pkl')
+    t = read_doc(rel, kind)
+    des = [x for x in scan_designations(t) if (x[0], x[1]) in need]
+    nm = scan_names(t, name_regex(surn)) if surn else []
+    ex = [(u, m.start(), m.end()) for u, rx in _EXTRA_RX.items() for m in rx.finditer(t)]
+    return rel, {'len': len(t), 'des': des, 'names': nm, 'extra': ex}
+
+
+def cmd_scan(groups=None, procs=4):
+    from multiprocessing import Pool
+    specs, _units = specs_for(groups)
+    need, surn = needed_designations(specs), needed_surnames(specs, _units)
+    os.makedirs(os.path.join(GS2, 'scan'), exist_ok=True)
+    docs = doc_list()
+    meta = {'need': sorted(need), 'surnames': sorted(surn), 'docs': [[d[0], d[1], d[2]] for d in docs]}
+    sig = hashlib.sha1(json.dumps([SCAN_VERSION, meta['need'], meta['surnames'], [d[0] for d in docs]], sort_keys=True).encode()).hexdigest()[:12]
+    out_path = os.path.join(GS2, 'scan-%s.pkl' % sig)
+    if os.path.exists(out_path):
+        print('scan cached', out_path)
+        return out_path
+    items = [(d[0], d[1], need, surn) for d in docs]
+    res = {}
+    t0 = time.time()
+    with Pool(procs) as pool:
+        for k, (rel, r) in enumerate(pool.imap_unordered(scan_one, items, chunksize=1)):
+            res[rel] = r
+            if k % 200 == 0:
+                print(k, len(items), '%.0fs' % (time.time() - t0), flush=True)
+    with open(out_path + '.tmp', 'wb') as f:
+        pickle.dump({'meta': meta, 'docs': res}, f, protocol=4)
+    os.replace(out_path + '.tmp', out_path)
+    print('scan done %.0fs: %d designation mentions, %d name mentions' % (time.time() - t0, sum(len(v['des']) for v in res.values()), sum(len(v['names']) for v in res.values())))
+    return out_path
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# scope of a mention: heading or table row (governs the lines that follow), inline (the sentence and its neighbours)
+_NUMTOK = r'(?:\d[\d,]*|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)(?:[\s-]+(?:and\s+)?(?:one|two|three|four|five|six|seven|eight|nine|hundred|thousand))*)'
+UNIT_LINE = re.compile(r'\n[ \t]*(?:\d{1,3}\s?(?:st|nd|rd|th|d)\b|%s\b)[^\n]{0,70}?(?:%s)' % (WORDRE, _ALLSTATE.replace('?P<s', '?:__').replace('(?:__', '(?:')), re.I)
+CAPS_HEAD = re.compile(r'\n[ \t]*[A-Z0-9][A-Z0-9 .,\'\u2019*&-]{8,80}(?:INFANTRY|CAVALRY|ARTILLERY|BATTERY|BRIGADE|REGIMENT|DIVISION|CORPS|VOLUNTEERS)[A-Z .,*]{0,20}(?=\n)')
+HEAD_MAX, HEAD_MIN, INLINE_BACK, INLINE_FWD = 3000, 300, 250, 450
+
+
+def line_bounds(t, s):
+    ls = t.rfind('\n', 0, s) + 1
+    le = t.find('\n', s)
+    return ls, (len(t) if le < 0 else le)
+
+
+def mention_kind(t, s, e):
+    """'heading' (a short line that opens with the mention), 'row' (the mention opens the line and figures follow on it) or 'inline'."""
+    ls, le = line_bounds(t, s)
+    if t[ls:s].strip(' \t.,;:-\u2014()[]*\u2022') != '':
+        return 'inline'
+    line = t[ls:le].strip()
+    rest = t[e:le]
+    if len(line) <= 90 and not re.search(r'[a-z]{3,}\s+[a-z]{3,}\s+[a-z]{3,}', rest):
+        return 'heading'
+    if re.search(r'\d{2,}', rest) and len(re.findall(r'\d[\d,]*', rest)) >= 2:
+        return 'row'
+    return 'inline'
+
+
+def region_of(t, s, e, kind=None):
+    """(kind, lo, hi): the text a mention governs."""
+    kind = kind or mention_kind(t, s, e)
+    if kind in ('heading', 'row'):
+        ls, le = line_bounds(t, s)
+        hi_cap = min(len(t), le + HEAD_MAX)
+        seg = t[le:hi_cap]
+        cut = None
+        for rx in (UNIT_LINE, CAPS_HEAD):
+            m = rx.search(seg)
+            if m and m.start() >= 0 and (cut is None or m.start() < cut):
+                cut = m.start()
+        hi = hi_cap if cut is None else le + cut                      # the next unit's heading or row ends the scope, however near
+        if kind == 'row':
+            hi = min(hi, le + 400)
+        return kind, ls, min(hi, len(t))
+    lo = max(0, s - INLINE_BACK)
+    hi = min(len(t), e + INLINE_FWD)
+    pb = t.rfind('\n\n', lo, s)
+    if pb >= 0:
+        lo = pb + 2
+    pf = t.find('\n\n', e, hi)
+    if pf >= 0:
+        hi = pf
+    return 'inline', lo, hi
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# a statement of a field in a scope
+_SP = r'(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)'
+SPELLED = r'(?:%s(?:[\s-]+(?:and[\s]+)?%s)*)' % (_SP, _SP)
+FIG = r'(?:\d[\d,.]*|%s)' % SPELLED
+RANK_NAME = re.compile(r"(?:Lieut(?:enant)?\.?[\s-]*Col(?:onel)?\.?|Col(?:onel)?\.?|Maj(?:or)?\.?|Capt(?:ain)?\.?|Lieut(?:enant)?\.?|Brig(?:adier)?\.?[\s-]*Gen(?:eral)?\.?|Gen(?:eral)?\.?|Adjt\.?|Surg(?:eon)?\.?)\s+(?:[A-Z][\w.'\u2019-]*\s+){0,3}[A-Z][a-z]{2,}")
+COMPANY_OFFICER = re.compile(r"(?:Capt(?:ain)?\.?|Lieut(?:enant)?\.?(?![\s-]*Col)|Lieutenants?)\s+(?:[A-Z][\w.'\u2019-]*\s+){0,3}[A-Z][a-z]{2,}")
+SHAPE = {
+    'strength': [r'(?<![\d,])%s\s*(?:officers\s+and\s+|enlisted\s+|effective\s+)?(?:men|muskets|rifles|bayonets|sabres|sabers|effectives?|strong|present|aggregate|guns)\b' % FIG,
+                 r'(?:strength|numbered|numbering|aggregate|present for duty|effectives?|carried into|took into|taken into|went into|brought into|engaged|for duty|present)[^.;]{0,50}?(?<![\d,])%s(?![\d,])' % FIG],
+    'casualties': [r'%s[^.;]{0,25}?(?:killed|wounded|missing|captured|prisoners|casualties)' % FIG, r'(?:killed|wounded|missing|loss|lost|casualties)[^.;]{0,40}?(?<![\d,])%s(?![\d,])' % FIG],
+    'horses': [r'%s\s*(?:\w+\s+){0,2}(?:horses?|mules?)' % FIG, r'(?:horses?|mules?)[^.;]{0,30}?(?<![\d,])%s(?![\d,])' % FIG],
+    'guns': [r'%s\s+(?:[\w-]+\s+){0,3}(?:guns?|pieces|howitzers?|napoleons?|parrotts?|cannon)\b' % FIG, r'(?:guns?|pieces|howitzers?|cannon)[^.;]{0,30}?(?<![\d,])%s(?![\d,])' % FIG],
+}
+SHAPE = {k: [re.compile(x, re.I) for x in v] for k, v in SHAPE.items()}
+TABLE_FIG = re.compile(r'(?<![\d,])\d{2,5}(?![\d,])')
+TABLE_WORDS = {'strength': re.compile(r'present|effective|aggregate|strength|officers|men\b|engaged|for duty|numbered|muster|inscription', re.I),
+               'casualties': re.compile(r'killed|wounded|missing|loss|casualt|captured', re.I), 'horses': re.compile(r'horses|mules', re.I), 'guns': re.compile(r'guns|pieces|howitzer|napoleon|parrott', re.I)}
+ENTRY_VOCAB = re.compile(r"\b(?:enl|must|disch|transf|desert|Res|Priv|Corpl|Sergt|Serg|Musician|Wagoner|Drummer|prisoner|exchanged|paroled|mustered|discharged|promoted|detached|furlough|de-?\s?serted|substitute|reenl|re-enl|Pt|Amputation|Excision|Resection|Specs?|Died|Died of)\b", re.I)
+SENSE_NOT = re.compile(r"shoe-?makers?|boot-?makers?|booth|bootes|coat[- ]of[- ]arms|address(?:es|ed)?|dress[- ]parade|dressed? (?:the|his|their) (?:line|ranks)|dress(?:ing)? (?:on|to) the|under arms|stack(?:ed|ing)? arms|take up arms|taken up arms|took up arms|in arms\b", re.I)
+
+
+def entry_grammar(t, s, e):
+    """True when the mention stands inside an entry about one soldier (a roster line, a case history): at least three entry words of the roster or case-history vocabulary within 220 characters."""
+    seg = t[max(0, s - 220):min(len(t), e + 220)]
+    return len(ENTRY_VOCAB.findall(seg)) >= 3
+
+
+ABBREV = {'col', 'lieut', 'lt', 'maj', 'capt', 'gen', 'brig', 'sergt', 'serg', 'sgt', 'corp', 'corpl', 'cpl', 'co', 'cos', 'com', 'comdg', 'cmdg', 'adjt', 'surg', 'asst', 'regt', 'reg', 'inf', 'cav', 'art', 'batt',
+          'btry', 'div', 'vols', 'vol', 'st', 'mr', 'mrs', 'dr', 'hon', 'rev', 'no', 'nos', 'pa', 'pvt', 'gov', 'jr', 'sr', 'ny', 'nj', 'mass', 'conn', 'me', 'vt', 'md', 'va', 'ill', 'ind', 'mich', 'wis', 'minn', 'u', 's', 'c'}
+_BOUND = re.compile(r'([.!?])["\u201d\u2019)]?\s+(?=["\u201c\u2018(\[]?[A-Z])')
+
+
+def _is_boundary(text, m):
+    if m.group(1) != '.':
+        return True
+    w = re.search(r'([A-Za-z]+)$', text[max(0, m.start() - 12):m.start()])
+    if not w:
+        return True
+    tok = w.group(1)
+    if len(tok) == 1 or tok.lower() in ABBREV:
+        return False
+    return True
+
+
+def sentences(region):
+    """[(start, end)] of the sentences of a region (a full stop after an abbreviation or an initial does not end one; a blank line does)."""
+    out = []
+    for part_start, part in _paragraphs(region):
+        last = 0
+        for m in _BOUND.finditer(part):
+            if _is_boundary(part, m):
+                out.append((part_start + last, part_start + m.start() + 1))
+                last = m.end()
+        out.append((part_start + last, part_start + len(part)))
+    return [x for x in out if x[1] > x[0]]
+
+
+def _paragraphs(region):
+    pos = 0
+    for blank in re.finditer(r'\n[ \t]*\n', region):
+        yield pos, region[pos:blank.start()]
+        pos = blank.end()
+    yield pos, region[pos:]
+
+
+CUE = {
+    ('arms', 'weapon'): re.compile(r"armed|arming|equipped|issued|exchang|furnished|supplied|provided|received|drew|calibre|caliber|\.5\d|\.6\d|rifled|smooth|springfield|enfield|sharps|spencer|henry|colt|remington|burnside|austrian|lorenz|belgian|whitworth|minie|harper|flint|percussion|buck and ball|new arms|old arms|breech|repeating|revolving|muzzle|small[- ]arms", re.I),
+    ('dress', 'headgear'): re.compile(r"wore|wear|worn|dress|uniform|clad|clothed|attire|garb|issued|furnished|supplied|new|old|black|blue|gray|grey|red|white|brown|dark|felt|straw|slouch|forage|hardee|zouave|fez|turban|hats? and|caps? and|bareheaded|headgear", re.I),
+    ('dress', None): re.compile(r"wore|wear|worn|dress|uniform|clad|clothed|attire|garb|issued|furnished|supplied|new|old|ragged|tattered|barefoot|shoeless|black|blue|gray|grey|red|white|brown|dark|zouave|lost|left|threw|discarded|carried|carrying|piled|stripped|naked|worn out", re.I),
+    ('dress', 'badge'): re.compile(r"badge|insignia|mark|worn|wore|distinguish|emblem|device|sleeve|breast|cap|hat|pinned|sewed|trefoil|corps", re.I),
+    ('dress', 'flag_or_instrument'): re.compile(r".", re.I),
+}
+for _k in list(CUE):
+    if CUE[_k].pattern != '.':
+        CUE[_k] = re.compile(r'\b(?:%s)' % CUE[_k].pattern, re.I)
+SENSE_FLAG = re.compile(r"(?<![\w-])standard(?![\w-])(?!.{0,25}(?:bear|bore|color|flag|staff|regiment|captur|lost|saved|rais))|(?<![\w-])band(?![\w-])(?!.{0,6}(?:play|music|brass|regiment|drum))|instrument(?:s)?\s+of|colors? of (?:the )?(?:\w+ ){0,2}(?:horse|cloth)|(?<!color )(?<!state )(?<!national )(?<!regimental )(?<!the )\bcolors?\b(?= of (?:his|her|their) (?:cheeks|face))", re.I)
+
+
+def item_hits(region, field, kit_field, frx):
+    """Item fields (arms, dress, flag): a word of the field in a sentence that carries a cue of possession, issue, wear or use; the words of another sense do not count."""
+    out = []
+    kf = kit_field
+    cue = CUE.get((field, kf)) or (CUE.get((field, None)) if field == 'dress' else None)
+    for a, b in sentences(region):
+        sent = region[a:b]
+        for m in frx.finditer(sent):
+            lo, hi = max(0, m.start() - 40), min(len(sent), m.end() + 40)
+            if SENSE_NOT.search(sent[lo:hi]):
+                continue
+            if field == 'dress' and kf == 'flag_or_instrument' and SENSE_FLAG.search(sent[max(0, m.start() - 12):m.end() + 40]):
+                continue
+            if cue is not None and not (cue.search(sent[:m.start()]) or cue.search(sent[m.end():])):
+                continue
+            out.append((a + m.start(), m.group()))
+    return out
+
+
+def stmt_hits(region, field, kit_field, frx, kind='inline', header=''):
+    """[(pos, term)] positions in the region where the field is stated: the words of the field with a figure (a figure field), a rank and a name (an officer or commander field), a word of the item in a
+    sentence with a cue (arms, dress, flag); the words of another sense (a trade, a coat of arms, an address) do not count."""
+    out = []
+    if field in ('commander', 'officer'):
+        for m in frx.finditer(region):
+            lo, hi = max(0, m.start() - 70), min(len(region), m.end() + 90)
+            if field == 'officer':
+                if COMPANY_OFFICER.search(region, lo, hi) and re.search(r'\b(?:Co\.|Company|company)\b', region[max(0, lo - 60):hi + 60]):
+                    out.append((m.start(), m.group()))
+            elif RANK_NAME.search(region, lo, hi) and re.search(r'command|devolv|succeed|assum|took charge|in charge', region[max(0, m.start() - 80):m.end() + 120], re.I):
+                out.append((m.start(), m.group()))
+        return out
+    if field in SHAPE:
+        for rx in SHAPE[field]:
+            for m in rx.finditer(region):
+                if field == 'horses' and re.match(r'horse\s+guards', m.group(), re.I):
+                    continue
+                out.append((m.start(), m.group()[:20]))
+        if not out and kind in ('row', 'heading') and TABLE_FIG.search(region[:600]) and (TABLE_WORDS[field].search(region) or (header and TABLE_WORDS[field].search(header) and len(TABLE_FIG.findall(region[:300])) >= 2)):
+            m = TABLE_FIG.search(region[:600])
+            out.append((m.start(), 'table'))
+        return sorted(set(out))
+    return item_hits(region, field, kit_field, frx)
+
+
+NEXT_REF = re.compile(r"\s*(?:It|They|Its|Their|This|These|The\s+(?:regiment|battalion|battery|brigade|command|division|men|colonel|company|companies|squadron))\b")
+
+
+def sentence_window(region, s_rel, e_rel):
+    """(lo, hi) of the sentence of the mention in a region, widened over the next sentence when that one opens with a pronoun or a word for the body ('It numbered ...', 'The regiment was armed ...')
+    or names no other number-and-state ('The orders were to unsling knapsacks, fix bayonets ...': the sentence goes on about the same body)."""
+    sents = sentences(region)
+    k = next((i for i, (a, b) in enumerate(sents) if a <= s_rel < b), None)
+    if k is None:
+        return 0, len(region)
+    lo, hi = sents[k]
+    if k + 1 < len(sents):
+        na, nb = sents[k + 1]
+        if NEXT_REF.match(region, na) or not scan_designations(region[na:nb]):
+            hi = nb
+    return lo, hi
+
+
+HEADER_WORDS = re.compile(r'officers|aggregate|present|effective|strength|for duty|total|killed|wounded|missing|\bmen\b|enlisted|captured|horses|guns|pieces', re.I)
+
+
+def table_header(text, s, back=4000):
+    """The nearest line above a table row that names two or more columns (officers, men, aggregate, present, killed, wounded, missing ...): the header the figures of the row stand under."""
+    lo = max(0, s - back)
+    seg = text[lo:s]
+    best = ''
+    for m in re.finditer(r'[^\n]+', seg):
+        line = m.group()
+        if len(set(w.lower() for w in HEADER_WORDS.findall(line))) >= 2 and len(re.findall(r'\d', line)) < len(line) * 0.4:
+            best = line
+    return best
+
+
+def hits_in_sentence(region, s_rel, e_rel, field, kf, frx, kind):
+    lo, hi = sentence_window(region, s_rel, e_rel)
+    return [(lo + p, w) for p, w in stmt_hits(region[lo:hi], field, kf, frx, kind)]
+
+
+def field_word_near(t, s, e, gap, width=220):
+    """The old test: a word of the gap's field within `width` characters of the mention (the eligibility of a set-aside mention for the measured sample)."""
+    seg = t[max(0, s - width):min(len(t), e + width)]
+    return any(rx.search(seg) for _f, _kf, rx in gap['fields'])
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# mentions of a unit in a text, with the rules that set a mention aside
+class Reservoir:
+    """Seeded uniform sample of a stream (algorithm R) with the total count."""
+
+    def __init__(self, k, seed):
+        self.k, self.n, self.items = k, 0, []
+        self.rng = random.Random(seed)
+
+    def add(self, item):
+        self.n += 1
+        if len(self.items) < self.k:
+            self.items.append(item)
+        else:
+            j = self.rng.randrange(self.n)
+            if j < self.k:
+                self.items[j] = item
+
+
+def reserve_ok(text, s, e):
+    return bool(re.search(r'reserve', text[max(0, s - 25):min(len(text), e + 40)], re.I))
+
+
+def kind_is_reg(sp):
+    return sp['kind'] == 'reg'
+
+
+def classify_designation(sp, text, n, state, s, e):
+    """('accept', form) or ('X1_ARM', why): is the number-and-state mention at s:e the unit of the spec, or another body of the name?"""
+    arm = arm_after(text, e)
+    lb, la = battery_letters_before(text, s), battery_letters_after(text, e)
+    if kind_is_reg(sp) and lb and company_letters_before(text, s):
+        lb = ()
+    kind = sp['kind']
+    if state == 'united states' and arm is None and kind == 'reg':
+        return 'X1_ARM', 'a regular regiment of that number is named by its arm'
+    if kind == 'reg':
+        if sp.get('reserves') and (n, state) == (sp['desig'][0]):
+            if not reserve_ok(text, s, e):
+                return 'X1_ARM', 'reserves not printed'
+        want = sp.get('want', 'inf')
+        if lb or la:
+            return 'X1_ARM', 'battery letters %s' % (lb or la,)
+        if want == 'inf':
+            if arm in ('cav', 'heavy', 'art', 'sharp', 'eng'):
+                return 'X1_ARM', arm
+        elif want == 'cav':
+            if arm in ('heavy', 'art', 'sharp', 'eng', 'inf'):
+                return 'X1_ARM', arm
+        elif want == 'sharp':
+            if arm in ('cav', 'heavy', 'art', 'eng', 'inf'):
+                return 'X1_ARM', arm
+        return 'accept', arm or 'none'
+    if kind == 'battery':
+        letters = sp['letters']
+        got = lb or la
+        if got:
+            if letters and set(letters) & set(got):
+                return 'accept', 'letters'
+            return 'X1_ARM', 'other battery %s' % (got,)
+        if arm == 'art' and not letters:
+            return 'accept', 'numbered battery'
+        if arm in ('heavy', 'cav', 'inf', 'sharp', 'eng') or arm is None:
+            return 'X1_ARM', 'no battery word' if arm is None else arm
+        return 'X1_ARM', 'regiment of artillery without a battery letter'
+    return 'X1_ARM', 'no spec'
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# the search: candidate cards and set-aside counts per gap
+def us_gaps(groups=None):
+    """[{'id','group','units','fields': [(field, kit_field, compiled regex)], 'gap'}] of the not_found gaps of the Union groups."""
+    out = []
+    for g, o in G1.load_gaps():
+        if not (g.startswith('us-') or g == 'army-hq'):
+            continue
+        if groups and g not in groups:
+            continue
+        fl = []
+        for f, kf, rx in G1.gap_field_regexes(o):
+            fl.append((f, kf, re.compile(rx, re.I)))
+        out.append({'id': o['id'], 'group': g, 'units': G1.gap_units(o), 'fields': fl, 'gap': o})
+    return out
+
+
+def card_key(text, s, e):
+    seg = text[max(0, s - 90):e + 90]
+    return hashlib.sha1(re.sub(r'[^a-z0-9]+', '', seg.lower())[:150].encode()).hexdigest()[:14]
+
+
+def sp_reserve_ok(e, sec_n):
+    m = re.match(r'^(\d+)(?:st|nd|rd|th) PA Reserves$', e.get('name') or '')
+    return bool(m and PA_RESERVES.get(int(m.group(1))) == sec_n)
+
+
+def own_segments(uid, units, specs):
+    """[(rel, start, end, label)] of the texts that are the unit's own: its sections in the state volumes and its own reports of the Official Records."""
+    import statevol_index as SI
+    e = units[uid]
+    out = []
+    secs = {}
+    try:
+        import statevol_find as SV
+        idx = SV.index()
+        secs = {s['id']: s for s in idx['sections']}
+    except Exception:
+        pass
+    want_n = None
+    for t in e.get('search_terms') or []:
+        mm = re.match(r'^(\d+) ', RU.nt(t))
+        if mm:
+            want_n = int(mm.group(1))
+            break
+    for sid in e.get('state_sections') or []:
+        sc = secs.get(sid)
+        if not sc:
+            continue
+        sec_n = sc.get('number')
+        if sec_n is None:
+            mm = re.match(r'^(\d+) ', RU.nt(sc.get('title_ocr') or ''))
+            sec_n = int(mm.group(1)) if mm else None
+        if want_n is not None and sec_n is not None and sec_n != want_n and not (sp_reserve_ok(e, sec_n)):
+            continue                                  # the plan's mapping names a section of another regiment
+        v = SI.VOLUMES[sc['volume']]
+        rel = os.path.relpath(os.path.join(SI.RAW_DIR, v['file'] + '_djvu.txt'), ROOT).replace(os.sep, '/')
+        out.append((rel, sc['start'], sc['end'], sid))
+    own = (e.get('reports') or {}).get('own') or []
+    if own:
+        import or27_find as F
+        for rid in own:
+            m = re.match(r'^OR27-(\d)-R\d+$', rid)
+            if not m:
+                continue
+            part = int(m.group(1))
+            P = F.get_part(part)
+            for r in P.records:
+                if r['id'] == rid:
+                    src = K.registry()['OR27-%d' % part]
+                    out.append((src['local_path'], r['start_offset'], r['end_offset'], rid))
+    return out
+
+
+_ROMAN_ORD = {'i': ('first', '1st'), 'ii': ('second', '2d', '2nd'), 'iii': ('third', '3d', '3rd'), 'v': ('fifth', '5th'), 'vi': ('sixth', '6th'), 'xi': ('eleventh', '11th'), 'xii': ('twelfth', '12th')}
+
+
+def corps_tokens(uid, units):
+    """Words by which the corps of the unit is printed: 'eleventh corps', '11th army corps', 'xi corps'; 'artillery reserve'; 'cavalry corps'."""
+    cur, seen = units.get(uid), 0
+    while cur and cur.get('level') != 'corps' and seen < 8:
+        cur = units.get(cur.get('parent'))
+        seen += 1
+    if not cur:
+        return []
+    nm = (cur.get('name') or '').lower()
+    m = re.match(r'^([ivx]+) corps$', nm)
+    if m and m.group(1) in _ROMAN_ORD:
+        return [r'(?:%s)\s+(?:army\s+)?corps' % '|'.join(list(_ROMAN_ORD[m.group(1)]) + [m.group(1)])]
+    if 'artillery reserve' in nm:
+        return [r'artillery\s+reserve|reserve\s+artillery']
+    if 'cavalry' in nm:
+        return [r'cavalry\s+(?:corps|division)']
+    return []
+
+
+def context_regex(uid, units, specs):
+    own_names = {n.lower() for n in commander_surnames(units[uid])}
+    """The words that make a surname the unit's: its corps, the commander of its division, the commander of its artillery brigade, its own designation and those of its regiments."""
+    toks = list(corps_tokens(uid, units))
+    e = units[uid]
+    par = units.get(e.get('parent')) if e else None
+    if par:
+        for sn in commander_surnames(par):
+            if sn.lower() not in own_names:
+                toks.append(re.escape(sn))
+        gp = units.get(par.get('parent'))
+        if gp and gp.get('level') in ('division', 'artillery_brigade'):
+            for sn in commander_surnames(gp):
+                if sn.lower() not in own_names:
+                    toks.append(re.escape(sn))
+    for t in e.get('search_terms') or []:
+        n = RU.nt(t)
+        if re.match(r'^\d+ ', n):
+            toks.append(re.escape(t).replace('\\ ', r'\s+'))
+    for cid, ce in units.items():
+        if ce.get('parent') == uid and ce.get('level') in ('regiment', 'battalion'):
+            for t in (ce.get('search_terms') or [])[:2]:
+                if re.match(r'^\d+ ', RU.nt(t)) or re.match(r'^[A-Z][a-z]+(?:-[a-z]+)? ', t):
+                    toks.append(re.escape(t).replace('\\ ', r'\s+'))
+    toks = [x for x in dict.fromkeys(toks) if x]
+    return re.compile('|'.join('(?:%s)' % x for x in toks), re.I) if toks else None
+
+
+# single-regiment histories held whole: every sentence of them is the regiment's own
+WHOLE_DOC_OWN = {
+    'tmp/library/rosters/MW/historyoftwentyf00curt_djvu.txt': 'us-1c-1d-meredith-24mi',
+    'tmp/library/conflicts/C-035/kidd_personalrecollec00kidd.txt': 'us-cav-3d-custer-6mi',
+    'tmp/library/rosters/REG/historyoffirstre00sevi_djvu.txt': 'us-2c-3d-smyth-1de',
+    'tmp/library/rosters/REG/augustussecond00woodrich_djvu.txt': 'us-6c-3d-eustis-2ri',
+    'tmp/library/rosters/REG/briefaccountofse53smit_djvu.txt': 'us-2c-1d-brooke-2de',
+    'tmp/library/ws9/MN-1ST-1916__historyoffirstre00minn_djvu.txt': 'us-2c-2d-harrow-1mn',
+}
+def own_end(text, lo, hi, sp):
+    """A section of a state volume may run on into the next regiment's text when the index missed a heading: the own scope ends at the first line that is a heading of another regiment (a short line that
+    opens with another number and a state or an arm)."""
+    want = {n for n, _st in sp['desig']}
+    seg = text[lo:hi]
+    for n, st, s_, e_ in scan_designations(seg):
+        if s_ < 400 or n in want:
+            continue
+        ls, le = line_bounds(seg, s_)
+        if seg[ls:s_].strip(' \t.,*') == '' and len(seg[ls:le].strip()) <= 70:
+            return lo + ls
+    return hi
+
+
+SUBJECT = re.compile(r"\b(?:regiment|regt|battalion|battery|company|companies|command|brigade|we|our|us|men|boys|each man|every man|colonel|squadron|troop|troops)\b", re.I)
+RESERVOIR_K = 3000
+RULES = collections.OrderedDict([
+    ('X0_FORM', 'a passage of the first index (a unit term within 220 characters of a word of the field) in which the unit is named by a form the precision search does not accept as the unit: a bare brigade or division number, a bare surname, a partial designation'),
+    ('X1_ARM', 'the number and state are followed by (or are printed with the letters of) another arm: cavalry, artillery, battery, heavy artillery, sharpshooters or engineers of the same number are another body'),
+    ('X2_SCOPE', 'the unit is named (full designation, its arm) but the scope the mention governs (the line and the lines of a heading or table row up to the next unit, or the sentence and its neighbours) holds no statement of the field of the gap'),
+    ('X3_ENTRY', 'the mention stands in an entry about one soldier (a roster line, a case history: three or more words of the roster or case-history vocabulary within 220 characters) and the gap is not about officers'),
+    ('X7_OWN', 'in a section or report held to be the unit\'s own the unit is not named, so a hit counts only when its sentence has a subject of the regiment (regiment, company, command, brigade, we, our, us, men, colonel ...): a sentence of the book about other bodies is set aside'),
+    ('X5_CONTEXT', 'a surname that names a brigade, division or battery has none of the unit\'s own context (its corps, division commander or regiments) within 1,200 characters'),
+])
+
+
+def run_search(scan_path, out_path, groups=None, seed=20261220):
+    with open(scan_path, 'rb') as f:
+        scan = pickle.load(f)
+    specs, units = specs_for(groups)
+    gaps = us_gaps(groups)
+    gaps_of = collections.defaultdict(list)
+    for g in gaps:
+        for u in g['units']:
+            gaps_of[u].append(g)
+    by_desig = collections.defaultdict(list)
+    for uid, sp in specs.items():
+        if sp['kind'] in ('reg', 'battery'):
+            for d in sp['desig']:
+                by_desig[d].append(uid)
+    canon = {}
+    for rel, kind, copies in scan['meta']['docs']:
+        canon[rel] = rel
+        for c in copies:
+            canon[c] = rel
+    kinds = {rel: kind for rel, kind, _c in scan['meta']['docs']}
+    res = {r: Reservoir(RESERVOIR_K, seed + i) for i, r in enumerate(RULES)}
+    counts = collections.defaultdict(lambda: collections.Counter())     # gid -> counter of dispositions
+    cards = {}                                                           # key -> card
+    seen_sig = {}
+    t0 = time.time()
+    own = {uid: own_segments(uid, units, specs) for uid in specs if gaps_of.get(uid)}
+    for rel0, uid0 in WHOLE_DOC_OWN.items():
+        if uid0 in own and rel0 in canon:
+            own[uid0].append((rel0, 0, scan['docs'][canon[rel0]]['len'], 'whole'))
+    todo = collections.defaultdict(list)                                 # rel -> [('m', uid, n, st, s, e) | ('o', uid, lo, hi, label)]
+    for rel, d in scan['docs'].items():
+        for n, st, s, e in d['des']:
+            for uid in by_desig.get((n, st), ()):
+                if gaps_of.get(uid):
+                    todo[rel].append(('m', uid, n, st, s, e))
+    for uid, segs in own.items():
+        for rel, lo, hi, label in segs:
+            todo[canon.get(rel, rel)].append(('o', uid, lo, hi, label))
+    by_name = collections.defaultdict(list)
+    ctx = {}
+    for uid, sp in specs.items():
+        if sp['kind'] in ('name', 'battery') and gaps_of.get(uid):
+            for nm in sp['names']:
+                if nm.lower() not in SURNAME_STOP and len(nm) >= 3:
+                    by_name[nm].append(uid)
+            ctx[uid] = context_regex(uid, units, specs)
+    parent_gaps = collections.defaultdict(list)       # brigade or division uid -> gaps of arms and dress items of the units under it
+    for g in gaps:
+        if not any(f in ('arms', 'dress') for f, _kf, _rx in g['fields']):
+            continue
+        for u in g['units']:
+            cur, k = units.get(u), 0
+            while cur and k < 2:
+                par = units.get(cur.get('parent'))
+                if not par or par.get('level') in ('corps', 'army'):
+                    break
+                if par['unit_id'] not in specs:
+                    specs[par['unit_id']] = unit_spec(par['unit_id'], units)
+                if g not in parent_gaps[par['unit_id']]:
+                    parent_gaps[par['unit_id']].append(g)
+                cur, k = par, k + 1
+    for uid in parent_gaps:
+        sp = specs[uid]
+        for nm in sp['names']:
+            if nm.lower() not in SURNAME_STOP and len(nm) >= 3 and uid not in by_name[nm]:
+                by_name[nm].append(uid)
+        if uid not in ctx:
+            ctx[uid] = context_regex(uid, units, specs)
+    for rel, d in scan['docs'].items():
+        for uid_, s_, e_ in d.get('extra', ()):
+            if gaps_of.get(uid_):
+                todo[rel].append(('x', uid_, s_, e_))
+        for nm, s_, e_, kd_ in d['names']:
+            for uid in by_name.get(nm, ()):
+                todo[rel].append(('n', uid, nm, s_, e_, kd_))
+    elig = collections.Counter()
+    for k, (rel, items) in enumerate(sorted(todo.items())):
+        text = read_doc(rel, kinds[rel])
+        for it in items:
+            if it[0] == 'm':
+                _t, uid, n, st, s, e = it
+                sp = specs[uid]
+                verdict, why = classify_designation(sp, text, n, st, s, e)
+                if verdict != 'accept':
+                    for g in gaps_of[uid]:
+                        if field_word_near(text, s, e, g):
+                            counts[g['id']]['X1_ARM'] += 1
+                            res['X1_ARM'].add((g['id'], uid, rel, s, e, why))
+                    continue
+                kind, lo, hi = region_of(text, s, e)
+                region = text[lo:hi]
+                key0 = card_key(text, s, e)
+                entry = None
+                hdr = None
+                for g in gaps_of[uid]:
+                    hits = []
+                    for f, kf, rx in g['fields']:
+                        if kind == 'inline':
+                            hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                        else:
+                            if hdr is None:
+                                hdr = table_header(text, s) if len(TABLE_FIG.findall(region[:300])) >= 2 else ''
+                            hits += stmt_hits(region, f, kf, rx, kind, hdr)
+                    if not hits:
+                        if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
+                            counts[g['id']]['X2_SCOPE'] += 1
+                            res['X2_SCOPE'].add((g['id'], uid, rel, s, e, kind))
+                        continue
+                    if entry is None:
+                        entry = entry_grammar(text, s, e)
+                    if entry and not any(f == 'officer' for f, _kf, _rx in g['fields']):
+                        counts[g['id']]['X3_ENTRY'] += 1
+                        res['X3_ENTRY'].add((g['id'], uid, rel, s, e, kind))
+                        continue
+                    counts[g['id']]['candidate'] += 1
+                    ck = (uid, key0)
+                    c = cards.get(ck)
+                    if c is None:
+                        c = cards[ck] = {'uid': uid, 'rel': rel, 's': s, 'e': e, 'kind': kind, 'lo': lo, 'hi': hi, 'form': why, 'gaps': {}}
+                    c['gaps'][g['id']] = sorted(set((lo + p, w.lower()) for p, w in hits))[:12]
+            elif it[0] == 'x':
+                _t, uid, s, e = it
+                kind, lo, hi = region_of(text, s, e)
+                region = text[lo:hi]
+                key0 = card_key(text, s, e)
+                for g in gaps_of[uid]:
+                    hits = []
+                    for f, kf, rx in g['fields']:
+                        if kind == 'inline':
+                            hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                        else:
+                            hits += stmt_hits(region, f, kf, rx, kind)
+                    if not hits:
+                        if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
+                            counts[g['id']]['X2_SCOPE'] += 1
+                            res['X2_SCOPE'].add((g['id'], uid, rel, s, e, kind))
+                        continue
+                    counts[g['id']]['candidate'] += 1
+                    ck = (uid, key0)
+                    c = cards.get(ck)
+                    if c is None:
+                        c = cards[ck] = {'uid': uid, 'rel': rel, 's': s, 'e': e, 'kind': kind, 'lo': lo, 'hi': hi, 'form': 'extra', 'gaps': {}}
+                    c['gaps'][g['id']] = sorted(set((lo + p, w.lower()) for p, w in hits))[:12]
+            elif it[0] == 'n':
+                _t, uid, nm, s, e, kd_ = it
+                gl_ = list(gaps_of.get(uid, [])) + [g for g in parent_gaps.get(uid, []) if g not in gaps_of.get(uid, [])]
+                cx = ctx.get(uid)
+                want_battery = specs[uid]['kind'] == 'battery'
+                win = text[max(0, s - 1200):min(len(text), e + 1200)]
+                if specs[uid]['level'] != 'artillery_brigade' and (kd_ == 'battery') != want_battery:
+                    for g in gl_:
+                        if field_word_near(text, s, e, g):
+                            counts[g['id']]['X1_ARM'] += 1
+                            res['X1_ARM'].add((g['id'], uid, rel, s, e, 'name of a %s' % kd_))
+                    continue
+                if cx is None or not cx.search(win):
+                    for g in gl_:
+                        if field_word_near(text, s, e, g):
+                            counts[g['id']]['X5_CONTEXT'] += 1
+                            res['X5_CONTEXT'].add((g['id'], uid, rel, s, e, nm))
+                    continue
+                kind, lo, hi = region_of(text, s, e, 'inline')
+                region = text[lo:hi]
+                key0 = card_key(text, s, e)
+                for g in gl_:
+                    hits = []
+                    for f, kf, rx in g['fields']:
+                        hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                    if not hits:
+                        if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
+                            counts[g['id']]['X2_SCOPE'] += 1
+                            res['X2_SCOPE'].add((g['id'], uid, rel, s, e, 'name'))
+                        continue
+                    counts[g['id']]['candidate'] += 1
+                    ck = (uid, key0)
+                    c = cards.get(ck)
+                    if c is None:
+                        c = cards[ck] = {'uid': uid, 'rel': rel, 's': s, 'e': e, 'kind': 'name', 'lo': lo, 'hi': hi, 'form': nm, 'gaps': {}}
+                    c['gaps'][g['id']] = sorted(set((lo + p, w.lower()) for p, w in hits))[:12]
+            else:
+                _t, uid, lo, hi, label = it
+                if label != 'whole':
+                    hi = own_end(text, lo, hi, specs[uid])
+                seg = text[lo:hi]
+                for g in gaps_of[uid]:
+                    hits = []
+                    for f, kf, rx in g['fields']:
+                        hits += stmt_hits(seg, f, kf, rx, 'own')
+                    if hits:
+                        sents = sentences(seg)
+                        kept = []
+                        for h in hits:
+                            sent = next((seg[a:b] for a, b in sents if a <= h[0] < b), seg[max(0, h[0] - 150):h[0] + 150])
+                            if SUBJECT.search(sent):
+                                kept.append(h)
+                        if not kept:
+                            counts[g['id']]['X7_OWN'] += 1
+                            res['X7_OWN'].add((g['id'], uid, rel, lo + hits[0][0], lo + hits[0][0] + 5, label))
+                        hits = kept
+                    if not hits:
+                        counts[g['id']]['own_none'] += 1
+                        continue
+                    pos = sorted(set(p for p, _w in hits))
+                    clusters, cur = [], [pos[0]]
+                    for p in pos[1:]:
+                        if p - cur[-1] <= 400:
+                            cur.append(p)
+                        else:
+                            clusters.append(cur)
+                            cur = [p]
+                    clusters.append(cur)
+                    for cl in clusters:
+                        a = lo + cl[0]
+                        key0 = card_key(text, a, a + 10)
+                        counts[g['id']]['own_candidate'] += 1
+                        ck = (uid, 'own:' + key0)
+                        c = cards.get(ck)
+                        if c is None:
+                            c = cards[ck] = {'uid': uid, 'rel': rel, 's': a, 'e': lo + cl[-1], 'kind': 'own:' + label, 'lo': lo, 'hi': hi, 'form': 'own', 'gaps': {}}
+                        c['gaps'][g['id']] = [[lo + p, w.lower()] for p, w in sorted(set(hits)) if cl[0] <= p <= cl[-1]][:12]
+        if k % 100 == 0:
+            print('search %d/%d docs %.0fs, cards %d' % (k, len(todo), time.time() - t0, len(cards)), flush=True)
+    out = {'engine': ENGINE, 'scan': os.path.basename(scan_path), 'seed': seed, 'counts': {g: dict(c) for g, c in counts.items()},
+           'rules': {r: {'total': res[r].n, 'sample': res[r].items} for r in RULES}, 'cards': list(cards.values())}
+    with open(out_path, 'w', encoding='utf-8') as f:
+        json.dump(out, f)
+    print('search done: %d cards; set aside: %s' % (len(cards), {r: res[r].n for r in RULES}))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# bodies no designation names (support troops, the defaults of an army and arm): found by the phrase that names them in a sentence
+_UNION = r"(?:union|federal|northern|yankee|loyal)"
+_CONF = r"(?:confederate|rebel|southern|secesh)"
+PHRASES = collections.OrderedDict([
+    ('US.SUP.AMBULANCE', r"ambulance[\s-]+(?:corps|men|drivers?|attendants?|train|service)"),
+    ('US.SUP.STRETCHER', r"stretcher[\s-]*bearers?|litter[\s-]*bearers?|bearers? of the wounded|hospital bearers?"),
+    ('US.SUP.MEDICAL', r"hospital stewards?|(?:regimental |assistant |acting )?surgeons?|medical (?:officers?|staff|department|corps|men)"),
+    ('CS.SUP.MEDICAL', r"%s\s+(?:surgeons?|medical (?:officers?|staff|department))|(?:surgeons?|medical (?:officers?|staff)) of the %s" % (_CONF, _CONF)),
+    ('US.SUP.MUSICIAN', r"musicians?|(?:regimental|brigade|brass|field)[\s-]+(?:band|music)|drum(?:mers?|\s+corps)|buglers?|fifers?|trumpeters?"),
+    ('US.SUP.PROVOST', r"provost[\s-]+(?:guards?|marshal'?s? guard|brigade)|military police|patrol guards?"),
+    ('US.SUP.ENGINEER', r"pioneers?|(?:corps|battalion|brigade|regiment|troops|companies|company) of engineers|engineer (?:corps|battalion|brigade|regiment|troops)|pontoniers?|pontoon (?:train|bridge|corps)|sappers?"),
+    ('US.SUP.SIGNAL', r"signal[\s-]+(?:corps|officers?|men|detachment|party|station)|signalmen"),
+    ('US.SUP.TEAMSTER', r"teamsters?|wagoners?|muleteers?|wagon[\s-]*(?:masters?|drivers?)|train guards?"),
+    ('US.SUP.SUTLER', r"sutlers?"),
+    ('US.SUP.ORDNANCE', r"ordnance[\s-]+(?:sergeants?|officers?|department|train|men)"),
+    ('default.union.infantry', r"%s\s+(?:infantry|infantrymen|soldiers?|troops|army|regiments|volunteers)|army of the potomac|rank and file" % _UNION),
+    ('default.union.xi_corps_german', r"(?:eleventh|11th|xi)\s+(?:army\s+)?corps|germans?\b|dutchmen|german (?:regiments?|troops|soldiers)"),
+    ('default.union.officers', r"%s\s+officers|officers of the %s army|shoulder[\s-]?straps" % (_UNION, _UNION)),
+    ('default.union.artillery', r"%s\s+(?:artillery|artillerymen|gunners|cannoneers|batteries)" % _UNION),
+    ('default.union.cavalry', r"%s\s+(?:cavalry|cavalrymen|troopers)" % _UNION),
+    ('default.confederate.infantry', r"%s\s+(?:infantry|infantrymen|soldiers?|troops|army|regiments|volunteers)|army of northern virginia|lee'?s? (?:army|infantry|men)|johnnies|johnny rebs?" % _CONF),
+    ('default.confederate.officers', r"%s\s+officers|officers of the %s army" % (_CONF, _CONF)),
+    ('default.confederate.artillery', r"%s\s+(?:artillery|artillerymen|gunners|cannoneers|batteries)" % _CONF),
+    ('default.confederate.cavalry', r"%s\s+(?:cavalry|cavalrymen|troopers)|stuart'?s? (?:cavalry|horsemen|troopers)" % _CONF),
+])
+_PHRASE_RX = re.compile('|'.join('(?P<p%d>%s)' % (i, v) for i, v in enumerate(PHRASES.values())), re.I)
+_PHRASE_IDS = list(PHRASES)
+_PHRASE_GAPS = None
+
+
+def phrase_one(args):
+    rel, kind, gapids = args
+    text = read_doc(rel, kind)
+    gaps = {g['id']: g for g in us_gaps(['army-hq']) if g['id'] in gapids}
+    gaps_of = collections.defaultdict(list)
+    for g in gaps.values():
+        for u in g['units']:
+            gaps_of[u].append(g)
+    cards, counts = {}, collections.Counter()
+    elig = collections.defaultdict(list)
+    for m in _PHRASE_RX.finditer(text):
+        uid = next(_PHRASE_IDS[i] for i in range(len(_PHRASE_IDS)) if m.group('p%d' % i))
+        s, e = m.start(), m.end()
+        if not gaps_of.get(uid):
+            continue
+        kd, lo, hi = region_of(text, s, e, 'inline')
+        region = text[lo:hi]
+        key0 = card_key(text, s, e)
+        for g in gaps_of[uid]:
+            hits = []
+            for f, kf, rx in g['fields']:
+                hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kd)
+            if not hits:
+                if any(rx.search(region) for _f, _kf, rx in g['fields']):
+                    counts[(g['id'], 'X2_SCOPE')] += 1
+                    elig['X2_SCOPE'].append((g['id'], uid, rel, s, e, 'phrase'))
+                continue
+            counts[(g['id'], 'candidate')] += 1
+            c = cards.setdefault((uid, key0), {'uid': uid, 'rel': rel, 's': s, 'e': e, 'kind': 'phrase', 'lo': lo, 'hi': hi, 'form': m.group().lower()[:30], 'gaps': {}})
+            c['gaps'][g['id']] = sorted(set((lo + p, w.lower()) for p, w in hits))[:12]
+    return rel, list(cards.values()), dict(counts), dict(elig)
+
+
+def cmd_phrases(procs=4, out_path=None, seed=20261220):
+    from multiprocessing import Pool
+    gaps = [g['id'] for g in us_gaps(['army-hq']) if g['id'].split(':')[1] >= '0047']
+    docs = doc_list()
+    items = [(d[0], d[1], gaps) for d in docs]
+    cards, counts = [], collections.Counter()
+    res = Reservoir(RESERVOIR_K, seed + 99)
+    t0 = time.time()
+    with Pool(procs) as pool:
+        for k, (rel, cs, cn, el) in enumerate(pool.imap_unordered(phrase_one, items, chunksize=1)):
+            cards += cs
+            for key, v in cn.items():
+                counts[key] += v
+            for it in el.get('X2_SCOPE', []):
+                res.add(it)
+            if k % 200 == 0:
+                print('phrases %d/%d %.0fs cards %d' % (k, len(items), time.time() - t0, len(cards)), flush=True)
+    seen, uniq = set(), []
+    for c in cards:
+        k = (c['uid'], card_key(read_doc(c['rel']), c['s'], c['e'])) if False else (c['uid'], c['rel'], c['s'])
+        if k not in seen:
+            seen.add(k)
+            uniq.append(c)
+    out = {'engine': ENGINE, 'seed': seed, 'counts': {'%s|%s' % k: v for k, v in counts.items()}, 'x2_total': res.n, 'x2_sample': res.items, 'cards': uniq}
+    with open(out_path or os.path.join(GS2, 'phrases.json'), 'w', encoding='utf-8') as f:
+        json.dump(out, f)
+    print('phrases done %.0fs: %d cards, X2 %d' % (time.time() - t0, len(uniq), res.n))
+
+
+POSITIONAL = {'us-6c-2d-1brig': (r'(?:First|1st|1)\s+Brigade', [r'(?:Second|2d|2nd)\s+Division', r'(?:Sixth|6th|VI)\s+(?:Army\s+)?Corps|Howe'])}
+
+
+def positional_cards(docs, gaps, window=400):
+    """A brigade known only by its place (First Brigade of the Second Division of the Sixth Corps): the words of the place within the window and, in the scope of the mention, a statement of the field."""
+    cards = []
+    reg = K.registry()
+    rels = set()
+    for sid, rec in reg.items():
+        lp = rec.get('local_path')
+        if isinstance(lp, str) and lp.endswith('.txt'):
+            rels.add(lp)
+    canon = {}
+    for rel, kind, copies in docs:
+        canon[rel] = (rel, kind)
+        for c in copies:
+            canon[c] = (rel, kind)
+    done = set()
+    for lp in sorted(rels):
+        if lp not in canon or canon[lp][0] in done:
+            continue
+        done.add(canon[lp][0])
+        rel, kind = canon[lp]
+        text = read_doc(rel, kind)
+        for uid, (rx, ctxs) in POSITIONAL.items():
+            gl = [g for g in gaps if uid in g['units']]
+            for m in re.finditer(rx, text):
+                win = text[max(0, m.start() - window):m.end() + window]
+                if not all(re.search(c, win, re.I) for c in ctxs):
+                    continue
+                kd, lo, hi = region_of(text, m.start(), m.end(), 'inline')
+                region = text[lo:hi]
+                for g in gl:
+                    hits = []
+                    for f, kf, frx in g['fields']:
+                        hits += hits_in_sentence(region, m.start() - lo, m.end() - lo, f, kf, frx, kd)
+                    if hits:
+                        cards.append({'uid': uid, 'rel': rel, 's': m.start(), 'e': m.end(), 'kind': 'positional', 'lo': lo, 'hi': hi, 'form': m.group(), 'gaps': {g['id']: sorted(set((lo + p, w.lower()) for p, w in hits))[:12]}})
+    return cards
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# the record: cards read, rules measured
+def gap_sig2(gap, corpus):
+    units = sorted(G1.gap_units(gap))
+    return hashlib.sha256('\n'.join([ENGINE, corpus, json.dumps(units), G1.field_regex(gap)]).encode()).hexdigest()[:16]
+
+
+def load_cards(paths):
+    """Every card of the search outputs with its key (unit + hash of the text around it), cards of one passage merged."""
+    cards = []
+    for p in paths:
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as f:
+                d = json.load(f)
+            cards += d['cards'] if isinstance(d, dict) else d
+    byrel = collections.defaultdict(list)
+    for c in cards:
+        byrel[c['rel']].append(c)
+    for rel, cs in byrel.items():
+        t = read_doc(rel)
+        for c in cs:
+            own = c['kind'].startswith('own')
+            c['ck'] = c['uid'] + '|' + ('own:' if own else '') + card_key(t, c['s'], c['s'] + 10 if own else c['e'])
+    merged = {}
+    for c in cards:
+        if c['ck'] in merged:
+            for g, h in c['gaps'].items():
+                merged[c['ck']]['gaps'].setdefault(g, h)
+        else:
+            merged[c['ck']] = c
+    return list(merged.values())
+
+
+def build_precision(cards, disp, counts, rules, corpus, extra_counts=None, units_per_gap=None):
+    """The `precision` section of the record: rules (measured), passages (read), gaps."""
+    gaps = {g['id']: g for g in us_gaps()}
+    P = {'engine': ENGINE, 'corpus': corpus, 'date': time.strftime('%Y-%m-%d'), 'rules': rules, 'passages': {}, 'gaps': {}}
+    by_gap = collections.defaultdict(list)
+    for c in cards:
+        for g in c['gaps']:
+            by_gap[g].append(c)
+    for gid, g in gaps.items():
+        cks, missing = [], []
+        for c in by_gap.get(gid, []):
+            d = disp.get(c['ck'])
+            if d is None or d['v'] not in ('n', 'u', 'f', 'p', 'l', 'x', 'S'):
+                missing.append(c['ck'])
+                continue
+            cks.append(c['ck'])
+            if c['ck'] not in P['passages']:
+                P['passages'][c['ck']] = {'source': c['rel'], 'offset': c['s'], 'unit_id': c['uid'], 'verdict': VERDICT_CODE[d['v']], 'reason': d.get('r') or ''}
+        sa = {r: n for r, n in ((counts.get(gid) or {}).items()) if r in RULES and n}
+        for r, n in (extra_counts or {}).get(gid, {}).items():
+            if n:
+                sa[r] = sa.get(r, 0) + n
+        P['gaps'][gid] = {'sig': gap_sig2(g['gap'], corpus['id']), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa, 'passages': sorted(cks), 'unread': len(missing)}
+    return P
+
+
+VERDICT_CODE = {'n': 'not_a_statement', 'u': 'not_this_unit', 'f': 'not_this_field', 'p': 'other_period', 'l': 'lead_only', 'x': 'no_figure', 'S': 'not_a_statement'}
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# apply: record, scope and note of the gaps of a group
+RECORD = G1.RECORD
+VERDICT_WORDS = {'not_a_statement': 'give no statement of the field of the unit', 'not_this_unit': 'name another man, body or regiment of the number', 'other_period': 'belong to another campaign or year',
+                 'not_this_field': 'state another field', 'lead_only': 'come from a source that is only a lead', 'no_figure': 'give no figure'}
+OLD_SENTENCE = re.compile(r'\s*(?:Searched in all held texts|Held texts searched in full)[^\n]*$', re.S)
+
+
+def rule_text_short(r):
+    return {'X0_FORM': 'a bare number, surname or partial designation', 'X1_ARM': 'another arm or battery of the number', 'X2_SCOPE': 'a mention whose scope holds no statement of the field',
+            'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies'}.get(r, r)
+
+
+def gap_note(old_note, g, rec_gap, passages, rules, corpus):
+    """The note of a gap after the precision search: what was kept of the old note (the reasons from the sources), and what the search found, with counts."""
+    keep = OLD_SENTENCE.sub('', old_note or '').rstrip()
+    verdicts = collections.Counter(passages[ck]['verdict'] for ck in rec_gap['passages'])
+    n = rec_gap['read']
+    sa = rec_gap['set_aside']
+    parts = []
+    parts.append('Held texts searched in full (%d files): every mention of the unit by its full designation (number and state as printed with the arm it names; for a battery its letters or its commander\'s name; for a brigade its commander\'s name '
+                 'with the corps or regiments of the brigade near), the unit\'s own sections and reports, and the lines under a heading or table row of the unit were read for a statement of the field.' % corpus['files'])
+    if n:
+        why = '; '.join('%d %s' % (v, VERDICT_WORDS[k]) for k, v in sorted(verdicts.items(), key=lambda kv: -kv[1]))
+        parts.append('%d passages state something in the words of the field within that scope; all %d were read and none states the field for this unit in July 1863 (%s).' % (n, n, why))
+    else:
+        parts.append('No mention of the unit has a statement in the words of the field in its scope.')
+    if sa:
+        bits = []
+        for r, c in sorted(sa.items(), key=lambda kv: -kv[1]):
+            ru = rules.get(r) or {}
+            bits.append('%d (%s)' % (c, rule_text_short(r)))
+        parts.append('Further mentions set aside: %s; each class was read in a random sample of %d (%d missed; the miss rate is under %.1f%% at 95%% confidence).' % (', '.join(bits), min((rules.get(r) or {}).get('sample', 0) for r in sa),
+                     max((rules.get(r) or {}).get('misses', 0) for r in sa), 100 * max((rules.get(r) or {}).get('upper95', 0) for r in sa)))
+    return (keep + ' ' if keep else '') + ' '.join(parts)
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('cmd', choices=('scan', 'search', 'phrases', 'interval'))
+    ap.add_argument('--group')
+    ap.add_argument('--scan')
+    ap.add_argument('--out')
+    ap.add_argument('rest', nargs='*')
+    ap.add_argument('--procs', type=int, default=4)
+    a = ap.parse_args(argv)
+    if a.cmd == 'scan':
+        cmd_scan(procs=a.procs)
+    elif a.cmd == 'phrases':
+        cmd_phrases(a.procs)
+    elif a.cmd == 'search':
+        run_search(a.scan or cmd_scan(), a.out or os.path.join(GS2, 'search.json'), [a.group] if a.group else None)
+    elif a.cmd == 'interval':
+        k, n = int(a.rest[0]), int(a.rest[1])
+        lo, hi = clopper_pearson(k, n)
+        print('%d misses in %d: 95%% interval %.4f to %.4f' % (k, n, lo, hi))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
