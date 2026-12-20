@@ -1,7 +1,8 @@
 """GAP_SEARCH_ALL_SOURCES, second generation: what the checker reads of the precision search (tools/bt/kit_gap_search2.py).
 
 A not_found gap of the Union groups carries `scope.precision` {engine, index, sig, candidates, read, set_aside}; the record (gap-search-record.json.gz, section `precision`) holds
-    corpus     {id, files, bytes}                                           the held texts the search ran over (the first index held 2,143 files; the texts fetched by the workstreams were added)
+    corpus     {id, files, bytes}                                           the held texts the first search ran over (the first index held 2,143 files; the texts fetched by the workstreams were added)
+    corpora    {id: {files, bytes}}                                         every corpus a later search ran over (a gap's scope names one of them; `corpus` stays the first)
     rules      {rule id: {text, population, sample, seed, misses, lower95, upper95, method}}    each rule that sets a mention aside, with the miss rate measured by reading a seeded random sample of
                                                                                                    at least 300 mentions it set aside (a miss is a statement of the gap's field for the gap's unit
                                                                                                    that the rule hid); a rule counts only with upper95 under 1%
@@ -102,7 +103,8 @@ def precision_findings(gap, record):
     if not isinstance(P, dict) or P.get('engine') != pv['engine']:
         return [(code, 'gap-search-record.json holds no precision search of engine %s' % pv['engine'])]
     out = []
-    if (P.get('corpus') or {}).get('id') != pv['index']:
+    known = {(P.get('corpus') or {}).get('id')} | set((P.get('corpora') or {}))      # the record names the corpus of its first search and every later corpus a search ran over (a held text added later is a new corpus, not an edit of the old one)
+    if pv['index'] not in known:
         out.append('the gap names corpus %s but the record was made with %s' % (pv['index'], (P.get('corpus') or {}).get('id')))
     r = (P.get('gaps') or {}).get(gap.get('id'))
     if not isinstance(r, dict):

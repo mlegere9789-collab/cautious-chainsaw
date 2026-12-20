@@ -1577,7 +1577,7 @@ def cmd_apply(plan_path, scratch_dir):
                     if d is None or d['v'] in ('S',):
                         raise SystemExit('card %s of %s has no final verdict (%s)' % (c['ck'], gid, d and d['v']))
                     cks.append(c['ck'])
-                    P_pas[c['ck']] = {'source': c['rel'], 'offset': c['s'], 'unit_id': c['uid'], 'verdict': VERDICT_CODE[d['v']], 'reason': d.get('r') or ''}
+                    P_pas[c['ck']] = {'source': c['rel'], 'offset': c['s'], 'unit_id': c['uid'], 'verdict': VERDICT_CODE[d['v']], 'reason': sub_nums(d.get('r') or '')}
             sa = {r: n for r, n in counts.get(gid, {}).items() if n}
             if x0c.get(gid):
                 sa['X0_FORM'] = x0c[gid]
@@ -1627,7 +1627,10 @@ def cmd_apply(plan_path, scratch_dir):
             rec = json.load(f)
         rec_sha = _sha(rec_path)
         P = rec.setdefault('precision', {'engine': ENGINE, 'rules': {}, 'passages': {}, 'gaps': {}})
-        P['engine'], P['corpus'], P['date'] = ENGINE, corpus, time.strftime('%Y-%m-%d')
+        P['engine'], P['date'] = ENGINE, time.strftime('%Y-%m-%d')
+        if not P.get('corpus'):
+            P['corpus'] = corpus                                       # the corpus of the first search stays at `corpus` (other lanes' apply compares it); later corpora are listed under `corpora`
+        P.setdefault('corpora', {})[corpus['id']] = {'files': corpus['files'], 'bytes': corpus['bytes']}
         for r in used_rules:
             if r in measured:
                 P['rules'][r] = _rule_entry(r, measured[r], rule_totals.get(r, 0))

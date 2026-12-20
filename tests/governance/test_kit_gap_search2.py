@@ -206,6 +206,13 @@ class Checker(unittest.TestCase):
         rec['precision']['corpus']['id'] = 'other'
         self.assertIn('corpus', self.run_it(gap, rec)[0][1])
 
+    def test_a_gap_may_name_a_later_corpus_listed_under_corpora(self):
+        gap, rec = good_record()
+        rec['precision']['corpus']['id'] = 'first'
+        self.assertIn('corpus', self.run_it(gap, rec)[0][1])
+        rec['precision']['corpora'] = {'cid': {'files': 2, 'bytes': 2}}
+        self.assertEqual(self.run_it(gap, rec), [])
+
     def test_no_rule_is_needed_for_a_gap_that_set_nothing_aside(self):
         gap, rec = good_record(aside={})
         self.assertEqual(self.run_it(gap, rec), [])
