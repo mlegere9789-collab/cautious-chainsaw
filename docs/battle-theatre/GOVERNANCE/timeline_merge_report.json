@@ -2,10 +2,10 @@
  "rule_version": 4,
  "summary": {
   "rows": 691,
-  "verified": 24,
-  "seeded_unverified": 667,
+  "verified": 23,
+  "seeded_unverified": 668,
   "with_shard_evidence": 691,
-  "not_promoted": 667,
+  "not_promoted": 668,
   "rows_without_shard_close_out": 0,
   "verified_ids": [
    "T1-002",
@@ -30,28 +30,27 @@
    "T3-043",
    "T3-056",
    "T3-080",
-   "T3-096",
-   "T3-118"
+   "T3-096"
   ],
-  "elements": 4484,
+  "elements": 4511,
   "element_status": {
-   "conflict": 568,
+   "conflict": 573,
    "contradicted": 22,
-   "gap": 1001,
-   "inferred": 127,
-   "partial": 1083,
-   "plausible_procedural": 354,
+   "gap": 997,
+   "inferred": 130,
+   "partial": 1097,
+   "plausible_procedural": 358,
    "secondary_only": 6,
-   "verified": 1323
+   "verified": 1328
   },
-  "rows_decomposed": 682
+  "rows_decomposed": 691
  },
  "publication_wording": [
   {
    "pattern": "\\bas recorded by the shard \\(verdict",
    "replacement": "as recorded in the source check (verdict",
    "why": "the note of an element row: the verdict is the one recorded for the row by the source check",
-   "count": 5
+   "count": 1
   },
   {
    "pattern": "\\bshard audit entry\\b",
@@ -12583,12 +12582,16 @@
    ]
   },
   "T3-118": {
-   "state": "verified",
+   "state": "not_promoted",
    "gaps": [],
    "element_counts": {
-    "verified": 2
+    "partial": 2,
+    "verified": 3
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is partial: a held source states part of it; the rest is a gap",
+    "element 2 (place) is partial: a held source states part of it; the rest is a gap"
+   ]
   },
   "T3-119": {
    "state": "not_promoted",
@@ -13585,9 +13588,17 @@
     "remains unsupported: 1 item(s)"
    ],
    "element_counts": {
+    "partial": 3,
+    "conflict": 1,
     "gap": 1
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is partial: a held source states part of it; the rest is a gap",
+    "element 2 (place) is partial: a held source states part of it; the rest is a gap",
+    "element 3 (action) is partial: a held source states part of it; the rest is a gap",
+    "element 4 (action) is conflict: held sources disagree: carried as scenarios, no default",
+    "element 5 (action) is gap: no held source states it"
+   ]
   },
   "T3-165": {
    "state": "not_promoted",
@@ -13606,9 +13617,18 @@
     "2 scenario(s) carried (source conflict, no default)"
    ],
    "element_counts": {
-    "gap": 4
+    "plausible_procedural": 2,
+    "conflict": 1,
+    "partial": 1,
+    "gap": 1
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is plausible_procedural: a procedural reconstruction, marked as such (no source states it)",
+    "element 2 (place) is plausible_procedural: a procedural reconstruction, marked as such (no source states it)",
+    "element 3 (action) is conflict: held sources disagree: carried as scenarios, no default",
+    "element 4 (action) is partial: a held source states part of it; the rest is a gap",
+    "element 5 (action) is gap: no held source states it"
+   ]
   },
   "T3-166": {
    "state": "not_promoted",
@@ -13620,9 +13640,16 @@
     "remains unsupported: 1 item(s)"
    ],
    "element_counts": {
-    "gap": 1
+    "gap": 3,
+    "plausible_procedural": 2
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is gap: no held source states it",
+    "element 2 (place) is gap: no held source states it",
+    "element 3 (unit) is gap: no held source states it",
+    "element 4 (action) is plausible_procedural: a procedural reconstruction, marked as such (no source states it)",
+    "element 5 (action) is plausible_procedural: a procedural reconstruction, marked as such (no source states it)"
+   ]
   },
   "T3-167": {
    "state": "not_promoted",
@@ -13633,9 +13660,16 @@
     "remains unsupported: 1 item(s)"
    ],
    "element_counts": {
-    "gap": 1
+    "gap": 2,
+    "partial": 3
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is gap: no held source states it",
+    "element 2 (place) is partial: a held source states part of it; the rest is a gap",
+    "element 3 (unit) is partial: a held source states part of it; the rest is a gap",
+    "element 4 (action) is partial: a held source states part of it; the rest is a gap",
+    "element 5 (plan note) is gap: no held source states it"
+   ]
   },
   "T3-168": {
    "state": "not_promoted",
@@ -13646,10 +13680,14 @@
     "remains unsupported: 1 item(s)"
    ],
    "element_counts": {
-    "verified": 1,
-    "gap": 1
+    "gap": 1,
+    "verified": 2,
+    "partial": 1
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is gap: no held source states it",
+    "element 4 (action) is partial: a held source states part of it; the rest is a gap"
+   ]
   },
   "T3-169": {
    "state": "not_promoted",
@@ -13663,10 +13701,17 @@
     "4 scenario(s) carried (source conflict, no default)"
    ],
    "element_counts": {
+    "partial": 3,
     "verified": 1,
-    "gap": 2
+    "conflict": 2
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is partial: a held source states part of it; the rest is a gap",
+    "element 2 (place) is partial: a held source states part of it; the rest is a gap",
+    "element 4 (action) is conflict: held sources disagree: carried as scenarios, no default",
+    "element 5 (action) is partial: a held source states part of it; the rest is a gap",
+    "element 6 (plan note) is conflict: held sources disagree: carried as scenarios, no default"
+   ]
   },
   "T3-170": {
    "state": "not_promoted",
@@ -13677,9 +13722,14 @@
     "remains unsupported: 1 item(s)"
    ],
    "element_counts": {
-    "gap": 1
+    "inferred": 3,
+    "verified": 1
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 1 (time) is inferred: tier inferred: reasoned from a held source, not stated by it",
+    "element 3 (unit) is inferred: tier inferred: reasoned from a held source, not stated by it",
+    "element 4 (action) is inferred: tier inferred: reasoned from a held source, not stated by it"
+   ]
   },
   "T3-171": {
    "state": "not_promoted",
@@ -13690,10 +13740,12 @@
     "remains unsupported: 1 item(s)"
    ],
    "element_counts": {
-    "verified": 1,
-    "gap": 1
+    "verified": 4,
+    "conflict": 1
    },
-   "element_gaps": []
+   "element_gaps": [
+    "element 5 (action) is conflict: held sources disagree: carried as scenarios, no default"
+   ]
   },
   "T3-172": {
    "state": "not_promoted",
@@ -14069,12 +14121,14 @@
     "2 scenario(s) carried (source conflict, no default)"
    ],
    "element_counts": {
-    "verified": 4,
+    "verified": 3,
     "conflict": 1,
+    "partial": 1,
     "gap": 1
    },
    "element_gaps": [
     "element 3 (unit) is conflict: held sources disagree: carried as scenarios, no default",
+    "element 4 (unit) is partial: a held source states part of it; the rest is a gap",
     "element 6 (action) is gap: no held source states it"
    ]
   },

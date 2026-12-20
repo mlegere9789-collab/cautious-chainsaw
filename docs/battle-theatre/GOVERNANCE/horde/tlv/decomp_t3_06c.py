@@ -110,12 +110,13 @@ def T3_153():
 def T3_154():
     r = R('T3-154', tags='W-MP; W-RET')
     r.cite_re('cp_10', 1, r"At 10 o.clock we moved down the enemy.s left to Emmitsburg; thence up through a mountain gap to Monterey Springs", expect='R367')
+    r.cite_re('ki_ord', 1, r"On the morning of the 4th, I received orders from headquarters Cavalry Corps to move with my division to Emmitsburg, where I would find Colonel Huey.s brigade", expect='R359')
     r.cite_re('ki_mp', 1, r"Ewell.s large train was entirely destroyed, save eight forges, thirty wagons, and a few ambulances", expect='R359')
     s_f = r.look("Kilpatrick's division reaching Fairfield on Jul 4 or 5", r"Kilpatrick.{0,300}Fairfield|Fairfield.{0,300}Kilpatrick", read=RD.get('154f'))
     r.el('time', 'Jul 4 10:00', "Capehart (First West Virginia, Kilpatrick's division): at 10 o'clock we moved down the enemy's left to Emmitsburg", DOC, SUP, ['cp_10'])
     r.el('place', 'Gettysburg area', "Capehart: the command moved down the enemy's left to Emmitsburg; thence up through a mountain gap to Monterey Springs", DOC, PART, ['cp_10'])
     r.el('unit', 'Kilpatrick', "Capehart's regiment belongs to Kilpatrick's division, whose route is given in the passage", DOC, PART, ['cp_10'])
-    r.el('action', 'Moves out in pursuit;', "Capehart: at 10 o'clock we moved down the enemy's left to Emmitsburg", DOC, SUP, ['cp_10'])
+    r.el('action', 'Moves out in pursuit;', "Capehart: at 10 o'clock we moved down the enemy's left to Emmitsburg; Kilpatrick: on the morning of the 4th I received orders from headquarters Cavalry Corps to move with my division to Emmitsburg, where I would find Colonel Huey's brigade", DOC, SUP, ['cp_10', 'ki_ord'])
     r.el('action', 'later reaches Fairfield.', "Kilpatrick's division reaches Fairfield", DOC, CONF, ['cp_10'], scenario=['A', 'B'], search=[s_f], note="the reports have Emmitsburg and Monterey Pass; the Fairfield Gap action was a separate action; carried both, none chosen")
     r.notclaimed('-', "the plan's empty note cell")
     return r
