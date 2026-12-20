@@ -3773,3 +3773,65 @@ QC 14 (`qc14-ledger/`, seed 20261220) read 300 of the 2,804 change units and fou
 **Shared files.** The evidence files, `kit_evidence_check.py` and `kit_evidence_rules.py` were edited by three other lanes at the same time; several of their commits carried this lane's edits of the working tree (the hits lane moved some restored claims of this lane, for instance us-art-reserve-horse:0273's `attached`, into the note of the line). Every edit here re-read the file before the replacement; the final state was verified by the 26 checks below.
 
 **Checks.** `kit_evidence_check.py <group> --coverage --require-complete` and `--strict`, one group at a time: 26 of 26 groups exit 0 (0 errors). `kit_evidence_selftest.py`: 199 checks, 0 failed. `pytest tests/governance/test_kit_evidence_rules.py tests/governance/test_kit_evidence_qc13.py tests/governance/test_kit_evidence_qc14.py`: all pass. `check_governance.py`: ok.
+
+## Gap search, precision and US remainder
+
+Task: finish the US gap groups (`us-*.jsonl`, army-hq 0055-0068) by building a search that names the unit as the text prints it, measuring every exclusion, and reading what it surfaces. This section says what was done, what was measured, what was found and what is not done. Nothing here is a claim that the US gaps are all resolved: nine groups are done; four are not (below).
+
+### The first index, corrected
+
+The first index (kit_gap_search.py: 220 characters around a word of the unit and a word of the field) searched 2,143 texts. It omitted 301 held texts (330 MB) under `tmp/kit-*/lib`, `tmp/units-*`, `tmp/tl-*`, `tmp/fence-*/dl`, `tmp/kit-plan/ia` and `tmp/digits2`. Two of the statements found below stand in texts the first index never saw (the Maryland monument commission's report; Vautier's history of the 88th Pennsylvania). Every gap note that says "(2143 files)" is a note of the first index. The groups done here carry the new corpus in their notes (2,386 texts, byte-identical copies counted once, 820,226,808 bytes, corpus id 3e8b769d13c2). The groups not done (us-art-corps, us-2c-2d3d, us-cav, army-hq) and every item-field gap of every group (arms, dress, flags) still carry the old claim and are to be read as searched over the 2,143 texts only.
+
+### The search (tools/bt/kit_gap_search2.py, engine precision-1)
+
+- Corpus: the first index's files, the held directories it omitted and the local paths of the source lines; copies identical in content are counted once.
+- A mention is accepted when it prints the unit's number and state with the arm it names (ordinal forms and spelled forms; OCR forms measured against the text), and for batteries by their letters or the commander's name, for brigades and divisions by the commander's name with the corps, division or regiments near. Another arm of the number (`1 Massachusetts` followed by Cavalry or Heavy Artillery), another battery of the letter, a regular regiment without its arm word, a PA Reserves number and the like are set aside by the rule X1_ARM.
+- Scope is structure-aware: the sentence of the mention and the next sentence when it opens with a pronoun or names no other unit; the lines a heading or a table row governs up to the next unit (with the table's header above the row); the unit's own sections in the state volumes and its own reports (cut at the next regiment heading); a monument inscription as one statement across its sentences; footnotes. Figure fields need a statement shape (a figure with strength words, a casualty row, a horse or gun count), rank fields a rank and a name, item fields a cue word.
+- Printed forms where the designation carries a qualifier: the 1st Maryland Eastern Shore is printed 'First Regiment Eastern Shore Maryland', "1st Reg't Eastern Shore Maryland" and 'First Eastern Shore Regiment'; it is read over every text by that form (FORMS). The battery patterns accept the letter in quotation marks (`Battery "A"`).
+
+### Measured exclusion rules (Clopper-Pearson, two-sided 95%, seeded samples, every item read against the text)
+
+| rule | what it sets aside | population | read | misses | upper bound |
+|---|---|---|---|---|---|
+| X0_FORM | a passage of the first index that no mention of the unit by its printed form reproduces | 26,496 | 398 (of 400; 2 are reproduced by the final scan) | 0 | 0.92% |
+| X1_ARM | another arm, battery or name-kind of the number | 37,555 | 399 | 0 | 0.92% |
+| X2_SCOPE | the mention is by full designation but its scope holds no statement of the field (figure and rank fields only) | 49,469 | 430 | 0 | 0.85% |
+| X5_CONTEXT | a surname of a commander without the unit's corps, division or regiments within 1,200 characters | 6,681 | 400 | 0 | 0.92% |
+
+The rule X2_SCOPE was also read over item fields (arms, dress, flags): 3 statements were hidden in 140 item mentions read (an inventory of arms of the 10th New York Cavalry; a sentence before the mention on the colors of the 57th Pennsylvania; borrowed muskets of the 3rd Indiana). It fails there and is not used for any item gap: the item gaps are not dispositioned. X3_ENTRY (roster and medical entry grammar, 538 passages) and X7_OWN (an own-section sentence without a regiment subject, 68) are small: they were promoted to cards and read in full (606 passages, 548 distinct) instead of being used as exclusion rules.
+
+Misses found outside the samples (these are not counted in the table; they are why the rules were extended):
+- The monument inscription of the 1st Maryland Eastern Shore ('Effective strength July 3d, 1863. 583') stands in the Maryland commission's report in a form the designation did not match; found by reading a neighbouring passage. Rule added: FORMS (read over every text), test class PrintedForms.
+- The inscription of Rigby's Battery A, 1st Maryland ('Strength at Gettysburg. Officers 4. Enlisted men 102') was set aside because the strength words stand in a later sentence of the inscription and the battery is printed with the letter in quotation marks. Rule added: an inscription block is one statement (INSCR_CUE within 1,800 characters), quotation marks around a battery letter (EXTRA_PATTERNS); the search was run again over a new scan and the cards that the new rule and the new scan surfaced were read for every group done.
+- The letter of the Adjutant General for the 119th Pennsylvania ('the return for June 30, 1863, shows 25 officers and 441 men') was first surfaced by the final search.
+The samples were drawn before these rules; the remaining population of each rule is a subset of the one sampled, so the sample stands for it, but the three misses above are evidence that the true rate is not zero: the bound is a bound on the sampled classes, not a proof that no statement was hidden. Where the final search put cards before me that the first had not, they were read.
+
+### Reading, by group (passages read are the cards of figure and rank fields: strength, casualties, horses, guns, commander, officer)
+
+| group | gaps dispositioned | cards read | lines added |
+|---|---|---|---|
+| us-11c | 0255, 0256 | 57 | 2 (Gilsa's and Ames's brigades, Vautier's table) |
+| us-3c-1d | 0446-0451 | 144 | 1 (two companies of the 2d Sharpshooters, 48 engaged) |
+| us-3c-2d | 0213-0215 | 161 | 0 |
+| us-12c | 0248 | 147 | 4 (1st Maryland Eastern Shore 583 / 500 / 600; 1st Potomac Home Brigade 739) |
+| us-art-reserve-horse | 0280-0284 | 232 | 1 (Rigby's battery 106) |
+| us-5c | 0275, 0276 | 453 | 3 (9th Pennsylvania Reserves 377; 140th New York 526; 1st Michigan 261) |
+| us-2c-1d | 0261-0264, 0456-0459 | 357 | 1 (57th New York 175 engaged) |
+| us-6c | 0261-0263 | 478 | 1 (119th Pennsylvania 466 present for duty on 30 June) |
+| us-1c | 0375, 0680, 0681, 0682, 0720, 0721 | 275 | 3 (Iron Brigade 1806, Cutler's brigade 1636, 13th Vermont 663 strong on 11 July) |
+
+36 gaps; 2,304 cards read for them, 78 more cards of the Eastern Shore form, 1,627 passages of the four samples (and 140 item-field passages that failed). The distinct cards read in all, with the 606 promoted ones and the cards of the groups not finished, are 2,888; their verdicts: 2,128 give no statement of the field of the unit, 286 state another field, 208 name another man, body or regiment, 203 belong to another campaign or year, 29 are already a line, 22 are statements of item fields or of groups not finished (listed under 'Not done'), 12 come from a lead only (a National Park Service report that gives 111, 123, 124 and 146 men for four batteries without a basis: kept as a lead in the gap note, no figure used).
+
+Lines added, 16 evidence lines and 4 source lines (ids in the groups): the figure of a table of Vautier (as_of 1 July, inferred: the table gives no basis of its figures and no source for a row; the rows of Paul's, Biddle's, Coster's, Amsberg's and Krzyzanowski's brigades are damaged and are not read); monument inscriptions (Maryland, Michigan, New York, Pennsylvania, Vermont); the letter of the Adjutant General for the 119th Pennsylvania; Schenck's dispatches of 25 June and 11 July. The Iron Brigade has two figures (1,800 in Dawes's book, 1,806 in Vautier's table) declared as a conflict set, no default. The digits that decide were read on the page scan for the 140th New York ('Number engaged, 526'; another OCR text prints 126) and the 57th New York ('Total number engaged, 175'); the Eastern Shore 583 and the Potomac Home Brigade 739 are read in the text with the casualty sums of the same inscriptions checked (5+18+2=25; 23+80+1=104); the 9th Pennsylvania Reserves 377 is read in two OCR texts that agree, the 1st Michigan 261 in one text whose parts add (21+240=261; 1+4+6+27+4=42); no scan was held for them.
+
+Three of the candidate lines turned out to be lines the group already had (the 11th Pennsylvania 23+269 present for duty on 30 June, us-1c:0387; the 107th Pennsylvania 25+230, us-1c:0159; the 11th Pennsylvania figure was also in the gap's unit list): the gap lists of us-1c held units that already had a line. The 107th was dropped from the gaps it stood in; the 11th was left, because its line is a return of 30 June and the gap asks for the men taken into action.
+
+### The rule and its error level
+
+`GAP_SEARCH_ALL_SOURCES` stays a warning for every gap that has not been dispositioned; for a gap of a union group whose scope carries a `precision` record it is an error (per gap, not per group): the record (`gap-search-record.json.gz`, section `precision`) must hold the engine, the corpus (id, files, bytes), each rule with its population, sample, misses and interval, each passage read with its verdict, and the gap's counts. A rule enters a gap only if its recomputed upper bound is under 1% and its sample is at least 300; the note of a gap names each rule by its class and the bound. Files: tools/bt/kit_gap_precision.py (checker side), kit_evidence_qc13.py (delegation; the old checks stay), kit_evidence_check.py (error level). Tests: tests/governance/test_kit_gap_search2.py (38 pass: designations, arms, batteries, names, scope, inscription blocks, printed forms, intervals, checker cases, error level per gap, the five QC-13 gap defect lines still fail `GAP_SCOPE_DECLARED`). The applier (`kit_gap_search2.py apply`) edits one group at a time on a scratch copy, runs both checkers on it, compares the strict errors with the ones already standing in the file (it adds none), re-reads the file hash and replaces both files only if unchanged.
+
+### Not done
+
+- us-art-corps (603 cards), us-2c-2d3d (592), us-cav (2,638) and army-hq gaps 0047-0068 (the phrase search for support bodies and defaults was run, not read): their gaps keep the first index's claim and stay warnings.
+- Every item-field gap (arms, dress, flags, ammunition, detachments) of every group: the exclusion rule X2_SCOPE fails there. Statements found while reading and not entered because their gap is an item gap or their unit has no gap here: flags of the 17th Maine, 40th New York, 141st Pennsylvania, 99th Pennsylvania, 4th Maine, 106th Pennsylvania, 7th Maine, 62nd New York; the Michigan at Gettysburg inscriptions of the 4th Michigan (present for duty 27 officers, 376 men) and the 16th Michigan (17 officers, 349 men); the Michigan cavalry summaries and the 5th New York Cavalry (us-cav).
+- The rows of Paul's and Biddle's brigades in Vautier's table sum with the other rows to the printed total (9,558: 2,766 left for the two); their individual digits are damaged and no scan was read.
