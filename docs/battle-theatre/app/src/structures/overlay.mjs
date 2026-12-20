@@ -34,7 +34,8 @@ export function drawStructureMarks(th, ov) {
   for (const o of m.objects) {
     if (o.cls !== 'markers' || !on.markers || o.dropped) continue; const d = dist(o.c[0], o.c[1]); if (d > 420 || labels > 14) continue;
     if (!ov.project(o.c[0], T.h(o.c[0], o.c[1]) + 6, o.c[1], p) || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue; labels++;
-    c.fillStyle = 'rgba(14,14,25,.78)'; const txt = o.name.length > 46 ? o.name.slice(0, 44) + '…' : o.name, w = c.measureText(txt).width; c.fillRect(p[0] + 8, p[1] - 15, w + 10, 17); c.fillStyle = (TIER_STYLE[o.tier] || TIER_STYLE['plausible-procedural']).color; c.fillText(txt, p[0] + 13, p[1] - 3);
+    const txt = o.name.length > 46 ? o.name.slice(0, 44) + '…' : o.name, w = c.measureText(txt).width; if (ov.placer && !ov.placer.claim(p[0] + 8, p[1] - 15, w + 10, 17)) { ov.labelsSkipped++; labels--; continue; }       // words only: the marker's glyph is drawn above and is never skipped
+    ov.labelsPlaced++; c.fillStyle = 'rgba(14,14,25,.78)'; c.fillRect(p[0] + 8, p[1] - 15, w + 10, 17); c.fillStyle = (TIER_STYLE[o.tier] || TIER_STYLE['plausible-procedural']).color; c.fillText(txt, p[0] + 13, p[1] - 3);
   }
   // hospital badges
   if (!m._hosp) m._hosp = m.objects.filter(o => !o.dropped && (o.cls === 'buildings' || o.cls === 'markers') && o.rec && m.hospitalsOf(o, 0).length);

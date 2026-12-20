@@ -15,6 +15,8 @@ import { createRealHistory } from './history/real.mjs';
 import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
+import { Director } from './director.mjs';
+import { computeGrade, vignetteCSS } from './grade.mjs';
 import { Controls } from './controls.mjs';
 import { Overlay } from './overlay.mjs';
 import { mountChrome } from './ui/chrome.mjs';
@@ -22,6 +24,7 @@ import { mountDock } from './ui/dock.mjs';
 import { mountPanels } from './ui/panels.mjs';
 import { mountCard } from './ui/card.mjs';
 import { mountObjectCard } from './ui/object-card.mjs';
+import { mountCinema } from './ui/cinema.mjs';
 import { mountSoundBadge } from './ui/sound-panel.mjs';
 import { Extensions } from './ui/extensions.mjs';
 import { mountExtensionsUI } from './ui/ext-panel.mjs';
@@ -41,7 +44,7 @@ async function extFileThere(path) { const u = new URL('./ext/' + path, import.me
 export class Theatre {
   constructor(tpl, opts = {}) {
     this.tpl = tpl; this.opts = opts; this.scope = new Scope('theatre'); this.bus = new Bus(); this.dead = false; this.ready = false; this.root = null; this.host = null;
-    this.state = { t: minOf(7, 1, 12), chapter: 'battle', playing: false, speed: 1, rate: 0, scenario: DEFAULT_SCENARIO(), overlay: true, selected: -1, selectedObj: -1, layers: DEFAULT_LAYERS(), structPD: {}, structChoice: {}, hover: -1, event: null, panel: null, follow: false,
+    this.state = { t: minOf(7, 1, 12), chapter: 'battle', playing: false, speed: 1, rate: 0, scenario: DEFAULT_SCENARIO(), overlay: true, cinema: false, film: false, selected: -1, selectedObj: -1, layers: DEFAULT_LAYERS(), structPD: {}, structChoice: {}, hover: -1, event: null, panel: null, follow: false,
       settings: { nightFloor: DEFAULTS.nightFloor, renderScale: DEFAULTS.renderScale, nearR: DEFAULTS.nearR, midR: DEFAULTS.midR, reduceMotion: null, labels: true, works: true, lightLock: false } };
     this.perf = { frames: [], cpu: [], gpu: [], long: [], longEntry: [], n: 0, maxKeep: 1500, phase: { light: 0, stage: 0, upload: 0, structs: 0, fx: 0, ext: 0, render: 0, overlay: 0, ui: 0 } }; this.anim = { t: 60, rate: 1 }; this.needSeek = true; this.needFx = true; this.light = {}; this.sample = {}; this.wx = null; this.lastLightKey = '';
     this.counters = { frames: 0, uploads: 0, replays: 0 };
@@ -53,7 +56,7 @@ export class Theatre {
     const sc = this.scope, t0 = performance.now();
     this.root = this.tpl.content.firstElementChild.cloneNode(true); document.body.appendChild(this.root);
     const q = s => this.root.querySelector(s);
-    this.els = { stage: q('#bt-stage'), canvas: q('#bt-canvas'), overlay: q('#bt-overlay'), rain: q('#bt-rain'), grade: q('#bt-grade'), loading: q('#bt-loading'), step: q('#bt-loading-step'), bar: q('#bt-loading-bar'), live: q('#bt-live'),
+    this.els = { stage: q('#bt-stage'), canvas: q('#bt-canvas'), overlay: q('#bt-overlay'), rain: q('#bt-rain'), grade: q('#bt-grade'), gradeLift: q('#bt-grade-lift'), vignette: q('#bt-vignette'), cine: q('#bt-cine'), loading: q('#bt-loading'), step: q('#bt-loading-step'), bar: q('#bt-loading-bar'), live: q('#bt-live'),
       back: q('#bt-back'), drawer: q('#bt-drawer'), card: q('#bt-card') };
     // long tasks (the user-visible freezes) are recorded for the whole visit
     if (typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('longtask')) {
@@ -114,7 +117,7 @@ export class Theatre {
       step('Building the controls', 0.9); await idle(); if (this.dead) return;
       this.controls = new Controls({ cam, canvas: this.els.canvas, T: this.T, scope: sc, reduceMotion: () => this.reduceMotion, onTap: (x, y, type) => this.tap(x, y, type), onHover: (x, y) => this.hoverAt(x, y), onMove: done => { if (done) this.bus.emit('camera-settled'); } });
       this.overlay = new Overlay({ canvas: this.els.overlay, stage: this.stage, layer: this.layer, cam, T: this.T, scope: sc }); this.sizeCanvas(true);
-      const m0 = performance.now(); mountChrome(this); const m1 = performance.now(); mountDock(this); const m2 = performance.now(); mountPanels(this); mountCard(this); mountObjectCard(this); if (this.audio) { try { mountSoundBadge(this); } catch (e) { console.warn('sound badge not mounted:', e); } }
+      const m0 = performance.now(); mountChrome(this); const m1 = performance.now(); mountDock(this); const m2 = performance.now(); mountPanels(this); mountCard(this); mountCinema(this); mountObjectCard(this); if (this.audio) { try { mountSoundBadge(this); } catch (e) { console.warn('sound badge not mounted:', e); } }
       this.setView('overview', true); this.installResize(); this.installKeys(); this.perf.mount = { chrome: m1 - m0, dock: m2 - m1, rest: performance.now() - m2 };
       // the added layers and panels (docs/EXT-CONTRACT.md): src/ext/index.mjs lists module paths; now that the renderer, the effects and the sound exist (and the controls and panels too),
       // each module is imported and its init(ctx) awaited, in the order of the list. A module that fails is logged and skipped. No list: nothing happens. ?ext=off skips all of it.
@@ -154,6 +157,14 @@ export class Theatre {
     if (announce) this.announce('Sources updated. ' + (scenarioIsDefault(sc, this.conflicts) ? 'Following the delegated defaults, reversible by the owner.' : 'Your choices are in effect.'));
     return info;
   }
+  // ---- cinema: the panels away, the frame closed in (letterbox, vignette), a caption; the director's film on top of it. Presentation only: no unit, mark or gap is added or removed, and the tier marks stay.
+  async ensureGazetteer() { if (this._gz) return; try { const r = await fetch(URLS.data + 'gazetteer.json'); const j = await r.json(); this._gz = new Map(j.places.map(p => [p.name, p.center])); } catch (e) { this._gz = new Map(); console.warn('gazetteer for the film not read:', e); } }
+  gazetteerCenter(name) { const c = this._gz && this._gz.get(name); if (!c) return null; const [x, z] = this.geo.xz(c.lng, c.lat); return this.geo.inside(x, z, 0) ? { x, z } : null; }
+  setCinema(on) {
+    on = !!on; if (on === this.state.cinema) return; this.state.cinema = on; this.root.dataset.cinema = on ? 'on' : 'off'; this.els.cine.hidden = !on; this.lastLightKey = ''; this.closePanel?.(false); if (!on) this.director?.stop('left');
+    this.bus.emit('cinema', on); this.announce(on ? 'Cinema view. Press Escape to leave.' : 'Cinema view off.');
+  }
+  async playFilm() { if (!this.director) this.director = new Director(this); this.setCinema(true); await this.director.start(0); }
   // ---- time
   setTime(min, o = {}) {
     const ch = o.chapter || this.state.chapter; const t = clampT(min, ch);
@@ -221,7 +232,7 @@ export class Theatre {
     if (this.needSeek) this._seekedForAudio = true;
     if (this.needSeek) { this.anim.t = 40 + (st.t * 60) % 7200; this.needSeek = false; this.stage.rebase(); }
     if (this.anim.t > 2e5) { this.anim.t = 40 + (st.t * 60) % 7200; this.needFx = true; this.stage.rebase(); }
-    const p0 = performance.now(); this.controls.update(dt);
+    const p0 = performance.now(); if (this.director?.active) this.director.update(dt); this.controls.update(dt);
     // sky and light
     const smp = this.env.sample(st.t, this.sample), wx = (this._wxT === undefined || Math.abs(st.t - this._wxT) > 0.5 || this._wxDirty) ? (this._wxDirty = false, this._wxT = st.t, this.wx = this.env.weatherAt(st.t, st.scenario.choices)) : this.wx;
     const lt = this.env.light(smp, { nightFloor: S.nightFloor }, wx, this.light);
@@ -243,7 +254,7 @@ export class Theatre {
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
     const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(u => u.tier === 'open gap' && !u.drawn).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
-    this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
+    this.overlay.cinema = !!st.cinema; this.overlay.insetTop = st.cinema ? Math.max(0, (this.cssH - this.cssW / 2) / 2) : 0; this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
     if (this.structs) drawStructureMarks(this, this.overlay);
     this.drawRain(dt, wx);
     const p6 = performance.now(); this.bus.emit('frame', dt);
@@ -268,9 +279,8 @@ export class Theatre {
     stage.applyGunsAt(st.t); stage.apply(st.t);
   }
   applyGrade(lt, smp) {
-    const m = [1, 1, 1], mix = (c, k) => { for (let i = 0; i < 3; i++) m[i] *= 1 - k * (1 - c[i] / 255); };
-    mix([64, 86, 150], lt.tint.night); mix([255, 205, 150], lt.tint.warm); mix([188, 196, 208], lt.tint.grey);
-    const key = m.map(v => Math.round(v * 255)).join(','); if (key !== this.lastLightKey) { this.lastLightKey = key; this.els.grade.style.background = `rgb(${key})`; }
+    const g = computeGrade(lt.tint, { cinema: !!this.state.cinema }), key = g.mul.join(',') + '|' + g.lift.join(',') + '|' + g.vignette;
+    if (key !== this.lastLightKey) { this.lastLightKey = key; const E = this.els; E.grade.style.background = `rgb(${g.mul.join(',')})`; if (E.gradeLift) E.gradeLift.style.background = `rgb(${g.lift.join(',')})`; if (E.vignette) E.vignette.style.background = vignetteCSS(g); this.gradeNow = g; }
   }
   drawRain(dt, wx) {
     const cv = this.els.rain, k = wx && wx.precip ? wx.precip.intensity : 0;

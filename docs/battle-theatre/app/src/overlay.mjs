@@ -1,6 +1,9 @@
 // 2D layer over the battlefield: evidence marks (tier colour + outline pattern + glyph, so tier never depends on colour alone), the selected unit with its
 // position uncertainty, labels, placeholder objects (works), and hit testing for clicks. Reads the stage's per-frame unit table; draws nothing else.
 import { TIER_STYLE } from './config.mjs';
+import { LabelPlacer, ellipsize } from './label-placer.mjs';
+
+export const LABEL_MAX_W = 260;      // css px: a longer label is cut with an ellipsis (the whole name is on the card)
 
 const GLYPH = {
   circle(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); },
@@ -21,7 +24,7 @@ export class Overlay {
   constructor({ canvas, stage, layer, cam, T, scope }) {
     this.cv = canvas; this.c = canvas.getContext('2d'); this.stage = stage; this.layer = layer; this.cam = cam; this.T = T; this.show = false; this.selected = -1; this.hover = -1; this.dpr = 1; this.w = 0; this.h = 0;
     this.tmp = { x: 0, z: 0, c: 1, s: 0, b: null }; this.sx = new Float32Array(8); this.proj = [0, 0, 0]; this.screen = new Float32Array(stage.n * 3); this.objectsOn = true; this.tMin = 0; this.sigma = 0; this.individualsDrawn = 0; this.gapTray = null;
-    this.ids = layer.units; this.font = '12px system-ui, sans-serif';
+    this.ids = layer.units; this.font = '12px system-ui, sans-serif'; this.placer = new LabelPlacer(1, 1); this.labelsPlaced = 0; this.labelsSkipped = 0; this.insetTop = 0; this.cinema = false;
     scope.add(() => { this.cv.width = 0; this.c = null; });
   }
   resize(w, h, dpr) { this.dpr = dpr; this.w = w; this.h = h; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); }
@@ -37,8 +40,8 @@ export class Overlay {
     return n;
   }
   draw(tMin, opts) {
-    const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin;
-    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.gapTray = null;
+    const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h);
+    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.gapTray = null; this.labelsPlaced = 0; this.labelsSkipped = 0;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
       for (let i = 0, nU = units.length; i < nU; i++) {                      // the layer's units (a drawn gun's detachment is appended after them and has no card)
@@ -52,13 +55,20 @@ export class Overlay {
         }
         if (!drawn) { const r = 5; GLYPH[S.glyph](c, p[0], p[1], r); c.fillStyle = S.color + '55'; c.fill(); this.halo(c, 3.2); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
         if (big && p[2] < INDIVIDUAL_MARK_DIST && st.individualPlace) this.drawIndividuals(c, i);                 // the plausible-procedural mark on every individual soldier (EG-0001)
-        if (p[2] < 420 && labels < 14) { labels++; c.fillStyle = '#ecebe6'; c.globalAlpha = .85; c.fillText(units[i].short, p[0] + 8, p[1] - 6); c.globalAlpha = 1; }
+        if (p[2] < 420 && labels < 14) { if (this.label(c, units[i].short, p[0] + 8, p[1] - 6, '#ecebe6', 12, .9)) labels++; }
       }
     }
     if (opts.objects) this.drawObjects(c, opts);
     if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);
     if (this.hover >= 0 && this.hover !== this.selected && st.present[this.hover]) this.ring(c, this.hover, '#ffffff', 1.4, false);
     if (this.selected >= 0 && st.present[this.selected]) this.ring(c, this.selected, '#e8d5a3', 2.2, true);
+  }
+  // one text label: cut to LABEL_MAX_W, claimed against the labels already placed this frame (priority = call order), drawn with a dark outline so it reads over grass, fields and the night picture.
+  // (x, y) is the text baseline start, as for fillText. Returns whether it was drawn. The tier mark it belongs to is drawn by the caller and is never affected.
+  label(c, text, x, y, color, px, alpha) {
+    c.font = px + 'px system-ui, sans-serif'; const mw = t => c.measureText(t).width, t = ellipsize(text, LABEL_MAX_W, mw);
+    const ok = t && this.placer.claim(x - 2, y - px, mw(t) + 4, px + 4); if (!ok) { this.labelsSkipped++; c.font = this.font; return false; }
+    this.labelsPlaced++; c.globalAlpha = alpha; c.lineJoin = 'round'; c.lineWidth = 3.2; c.strokeStyle = 'rgba(8,10,18,.72)'; c.strokeText(t, x, y); c.fillStyle = color; c.fillText(t, x, y); c.globalAlpha = 1; c.lineWidth = 1.4; c.font = this.font; return true;
   }
   // a dark underlay beneath a mark, so that a mark in any tier colour stays legible over grass, fields and the night picture (the mark's glyph and outline pattern still carry the tier)
   halo(c, w) { c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.6)'; c.lineWidth = w; c.stroke(); c.lineWidth = 1.4; }
@@ -77,7 +87,7 @@ export class Overlay {
   drawGapTray(c, g) {
     const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} units`); if (g.works > 0) parts.push(`${g.works} works`);
     const t1 = `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = 'Views, Units lists each one with its register entry.';
-    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = Math.max(8, H - 190), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the left
+    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = this.cinema ? this.insetTop + 14 : Math.max(8, H - 190), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the left
     c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(bx, by, bw, 44); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(bx, by, bw, 44); c.setLineDash([]);
     GLYPH.square(c, bx + 16, by + 22, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
     c.fillStyle = '#ecebe6'; c.fillText(t1, bx + 32, by + 18); c.fillStyle = '#c9c7bd'; c.fillText(t2, bx + 32, by + 34); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works };
@@ -101,7 +111,7 @@ export class Overlay {
         let g = this.objPts.get(o.id); if (!g) { g = geo.xz(o.at.lng, o.at.lat); this.objPts.set(o.id, g); }
         const r = o.at.sigma_m; c.beginPath(); let ok = true, f0 = null;
         for (let k = 0; k <= 36; k++) { const a = k / 36 * 6.2832, wx = g[0] + Math.cos(a) * r, wz = g[1] + Math.sin(a) * r; if (!this.project(wx, T.h(wx, wz) + 1.5, wz, p)) { ok = false; break; } if (!f0) f0 = [p[0], p[1], p[2]]; k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
-        if (ok) { c.lineWidth = 1.6; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; if (f0 && f0[2] < 1800) { c.fillStyle = S.color; c.font = '11.5px system-ui'; c.fillText(`${o.name} · at ${o.at.place} (no mapped line)${o.pre_existing ? '' : ` · ${Math.round(prog * 100)}% built`}`, f0[0] + 6, f0[1] - 6); } }
+        if (ok) { c.lineWidth = 1.6; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; if (f0 && f0[2] < 1800) this.label(c, `${o.name} · at ${o.at.place} (no mapped line)${o.pre_existing ? '' : ` · ${Math.round(prog * 100)}% built`}`, f0[0] + 6, f0[1] - 6, S.color, 11.5, 1); }
         continue;
       }
       let pts = this.objPts.get(o.id); if (!pts) { pts = o.line.map(q => geo.xz(q.lng, q.lat)); this.objPts.set(o.id, pts); }
@@ -114,7 +124,7 @@ export class Overlay {
       }
       this.halo(c, (o.pre_existing ? 2 : 3) + 2); c.lineWidth = o.pre_existing ? 2 : 3; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
       if (first) { GLYPH[S.glyph](c, first[0], first[1], 5); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }       // the glyph of the tier at the start of the line
-      if (first && first[2] < 900) { c.fillStyle = S.color; c.font = '11.5px system-ui'; c.fillText(o.name + (o.pre_existing ? '' : ` (${Math.round(prog * 100)}% built)`), first[0] + 6, first[1] - 6); }
+      if (first && first[2] < 900) this.label(c, o.name + (o.pre_existing ? '' : ` (${Math.round(prog * 100)}% built)`), first[0] + 6, first[1] - 6, S.color, 11.5, 1);
     }
   }
   // click -> unit index (or -1): footprint containing the point, else the nearest mark within 22 px

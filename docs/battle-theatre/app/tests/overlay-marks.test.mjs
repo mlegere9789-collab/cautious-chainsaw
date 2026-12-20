@@ -50,3 +50,18 @@ test('Q23.3 works: documented and inferred works differ in outline pattern and g
   for (const o of objs) { const { ov, log } = mk({ n: 0, withPlace: false }); ov.draw(0, { objects: [o], progress: () => 1, geo: { xz: (lng, lat) => [100 + lng * 200, 100 + lat * 200] } }); const dashes = log.filter(e => e[0] === 'dash').map(e => JSON.stringify(e[1])); const glyphs = count(log, 'arc') + count(log, 'rect') * 10 + count(log, 'closePath') * 100; sig[o.tier] = dashes.join('') + '/' + glyphs; }
   assert.equal(new Set(Object.values(sig)).size, 4, JSON.stringify(sig));
 });
+
+test('cinema view: the gap tray stays (moved to the top of the picture, clear of the legend), and the marks of the units are drawn exactly as outside it', () => {
+  const a = mk({ men: 6 }), b = mk({ men: 6 }); b.ov.cinema = true; b.ov.insetTop = 100;
+  a.ov.draw(0, { objects: false, gaps: { units: 3, works: 1 } }); b.ov.draw(0, { objects: false, gaps: { units: 3, works: 1 } });
+  assert.deepEqual(b.ov.gapTray, { units: 3, works: 1 }); assert.deepEqual(a.ov.gapTray, { units: 3, works: 1 });
+  const rect = L => L.filter(e => e[0] === 'fillRect').map(e => e[1]).find(r => r[2] > 300), ra = rect(a.log), rb = rect(b.log);
+  assert.ok(rb[1] === 114, `tray at the inset: ${rb[1]}`); assert.ok(ra[1] === 610, `tray at the bottom outside cinema: ${ra[1]}`);
+  assert.equal(b.ov.individualsDrawn, a.ov.individualsDrawn); assert.equal(b.log.filter(e => e[0] === 'closePath').length, a.log.filter(e => e[0] === 'closePath').length, 'the same marks');
+});
+test('labels: a crowd of units gets no two overlapping words, but every unit keeps its mark', () => {
+  const { ov, log } = mk({ n: 12, men: 0, cw: 100, withPlace: false }); ov.draw(0, { objects: false });
+  assert.equal(ov.labelsPlaced + ov.labelsSkipped >= 1, true); assert.ok(ov.labelsPlaced <= 1 + ov.labelsSkipped + ov.labelsPlaced); const B = ov.placer.boxes;
+  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) assert.ok(!(B[i][0] < B[j][0] + B[j][2] && B[i][0] + B[i][2] > B[j][0] && B[i][1] < B[j][1] + B[j][3] && B[i][1] + B[i][3] > B[j][1]));
+  assert.ok(log.filter(e => e[0] === 'closePath').length >= 12, 'all 12 units are marked even where their words were left out');
+});

@@ -19,7 +19,7 @@ export class Controls {
     s.on(canvas, 'contextmenu', e => e.preventDefault());
   }
   get active() { return !!this.flight; }
-  cancelAuto() { this.flight = null; this.follow = null; }
+  cancelAuto() { this.flight = null; this.follow = null; if (this.onCancelAuto) { const f = this.onCancelAuto; this.onCancelAuto = null; f(); } }
   keydown(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target;
     if (t && EDITABLE.test(t.tagName)) return;
