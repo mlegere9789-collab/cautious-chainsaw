@@ -26,7 +26,7 @@ a search record or a scenario.
 
 Run: python3 -I tools/bt/merge_timeline_verification.py [--check] [--no-cache]
   (no flag) merge and write; --check: exit 1 if the file on disk differs from what the evidence yields, or any verified row fails re-check."""
-import glob, hashlib, json, os, re, sys
+import copy, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 G = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE')
@@ -34,6 +34,7 @@ SEED = os.path.join(G, 'timeline_seed.jsonl')
 CORR = os.path.join(G, 'timeline_corrections')
 REPORT = os.path.join(G, 'timeline_merge_report.json')
 DECOMP = os.path.join(G, 'timeline_decomposition')              # optional: decomposition records (one atomic-element list per row), *.jsonl
+DECOMP_FIX = os.path.join(G, 'timeline_decomposition_corrections')   # optional: later corrections of single elements of a decomposition record (appended, never a rewrite of the lane's file), *.jsonl
 ELEMENTS = os.path.join(G, 'timeline_elements.jsonl')           # output: the per-element result of every row
 REGISTER_INDEX = os.path.join(G, 'register_index.json')
 ELEMENT_SCHEMA = 1
@@ -406,6 +407,87 @@ def evaluate(corr, seed, cache, stats, overlay=None, decomp=None, register_ids=N
     return promote, block
 
 
+FIX_ELEMENT_FIELDS = {'claim', 'tier', 'support', 'citations', 'note', 'scenario', 'register', 'search'}   # what a correction may change in an element (never n, facet or seed_span: the cut of the seed text stays)
+
+
+def load_decompositions(ids=None):
+    """{row id: decomposition record} of GOVERNANCE/timeline_decomposition/*.jsonl (one record per row; a second record for a row, or one for a row not in the seed, is refused)."""
+    decomp = {}
+    for p in sorted(glob.glob(os.path.join(DECOMP, '*.jsonl'))):
+        for r in load_jsonl(p):
+            if r['id'] in decomp:
+                raise SystemExit('duplicate decomposition for %s' % r['id'])
+            if ids is not None and r['id'] not in ids:
+                raise SystemExit('decomposition for an id not in the seed: %s' % r['id'])
+            decomp[r['id']] = r
+    return decomp
+
+
+def load_decomposition_corrections():
+    out = []
+    for p in sorted(glob.glob(os.path.join(DECOMP_FIX, '*.jsonl'))):
+        out.extend(load_jsonl(p))
+    return out
+
+
+def apply_decomposition_correction(base, fix):
+    """A copy of the decomposition record `base` with the correction record `fix` applied. A correction names the row (`id`), a `date` and a `reason`, and holds any of: `citations` (replace the
+    citation of the same key, else append), `searched_append` (searches added after the existing ones) and `element_updates` ([{n, <fields>}], one entry per element, fields in FIX_ELEMENT_FIELDS).
+    The cut of the seed text (n, facet, seed_span) cannot change, an element that does not exist is refused, so is a reference to a citation or a search the record does not hold, and a correction
+    that changes nothing. ValueError on any of these."""
+    if fix.get('id') != base.get('id'):
+        raise ValueError('correction for %r applied to %r' % (fix.get('id'), base.get('id')))
+    for k in ('date', 'reason'):
+        if not str(fix.get(k) or '').strip():
+            raise ValueError('correction of %s has no %s' % (base.get('id'), k))
+    if not (fix.get('citations') or fix.get('searched_append') or fix.get('element_updates')):
+        raise ValueError('correction of %s changes nothing' % base.get('id'))
+    out = copy.deepcopy(base)
+    cites = out.setdefault('citations', [])
+    for c in fix.get('citations') or []:
+        if not c.get('key'):
+            raise ValueError('correction of %s: a citation without a key' % base.get('id'))
+        for i, old in enumerate(cites):
+            if old.get('key') == c['key']:
+                cites[i] = copy.deepcopy(c)
+                break
+        else:
+            cites.append(copy.deepcopy(c))
+    out.setdefault('searched', []).extend(copy.deepcopy(fix.get('searched_append') or []))
+    keys = {c.get('key') for c in cites}
+    byn = {e.get('n'): e for e in out.get('elements') or []}
+    seen = set()
+    for u in fix.get('element_updates') or []:
+        n = u.get('n')
+        if n not in byn:
+            raise ValueError('correction of %s: no element %r' % (base.get('id'), n))
+        if n in seen:
+            raise ValueError('correction of %s: element %r twice' % (base.get('id'), n))
+        seen.add(n)
+        bad = sorted(set(u) - FIX_ELEMENT_FIELDS - {'n'})
+        if bad:
+            raise ValueError('correction of %s element %s: field(s) %s cannot be changed here' % (base.get('id'), n, ', '.join(bad)))
+        byn[n].update({k: copy.deepcopy(v) for k, v in u.items() if k != 'n'})
+    for e in out.get('elements') or []:
+        for k in e.get('citations') or []:
+            if k not in keys:
+                raise ValueError('correction of %s element %s: citation %r is not in the record' % (base.get('id'), e.get('n'), k))
+        for i in e.get('search') or []:
+            if not (isinstance(i, int) and 0 <= i < len(out['searched'])):
+                raise ValueError('correction of %s element %s: search %r does not exist' % (base.get('id'), e.get('n'), i))
+    return out
+
+
+def corrected_decompositions(ids=None):
+    """The decomposition records with the correction files applied in file order (a later correction of the same element wins)."""
+    decomp = load_decompositions(ids)
+    for fx in load_decomposition_corrections():
+        if fx.get('id') not in decomp:
+            raise ValueError('correction for a row without a decomposition: %s' % fx.get('id'))
+        decomp[fx['id']] = apply_decomposition_correction(decomp[fx['id']], fx)
+    return decomp
+
+
 ELEMENT_ROWS = []   # the per-element lines of the last build()
 
 
@@ -424,14 +506,10 @@ def build(use_cache=True):
     if extra:
         raise SystemExit('corrections for ids not in the seed: %s' % extra[:5])
     overlay = {r['id']: r['conflict_updates'] for r in load_jsonl(OVERLAY)} if os.path.exists(OVERLAY) else {}
-    decomp = {}
-    for p in sorted(glob.glob(os.path.join(DECOMP, '*.jsonl'))):
-        for r in load_jsonl(p):
-            if r['id'] in decomp:
-                raise SystemExit('duplicate decomposition for %s' % r['id'])
-            if r['id'] not in ids:
-                raise SystemExit('decomposition for an id not in the seed: %s' % r['id'])
-            decomp[r['id']] = r
+    try:
+        decomp = corrected_decompositions(ids)
+    except ValueError as ex:
+        raise SystemExit(str(ex))
     register_ids = {e['id'] for e in json.load(open(REGISTER_INDEX, encoding='utf-8'))} if os.path.exists(REGISTER_INDEX) else None
     cache = {}
     if use_cache and os.path.exists(CACHE):
