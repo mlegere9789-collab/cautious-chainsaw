@@ -1,0 +1,160 @@
+{
+ "_doc": "Source conflicts between OR27 reports about Law's brigade (2 July 1863). Every scenario is carried; no default is chosen (Law cl. 6). status PENDING OWNER means no owner or delegated decision exists on a view.",
+ "conflicts": [
+  {
+   "default": null,
+   "id": "LAW-CF-01",
+   "note": "Two printed times with two referents: the brigade joined its division about noon (Longstreet); the 4th Alabama reached the scene of action at 3.30 p. m. (Scruggs). The project's arrival gate for the brigade is the plan ledger's 'about noon'; this conflict does not move any gate (Q04).",
+   "related_conflicts": [
+    "T2-048",
+    "T2-097",
+    "C-011"
+   ],
+   "row": "LAW-003",
+   "scenarios": [
+    {
+     "basis": "Longstreet: 'joined about noon on the 2d' (the brigade; the place of the division is not printed)",
+     "citations": [
+      "lo_noon"
+     ],
+     "id": "A",
+     "tier": "documented",
+     "value": "about noon: joined its division"
+    },
+    {
+     "basis": "Scruggs: 'arrived at the scene of action at 3.30 p. m.' (one regiment; the place of the scene of action is not printed)",
+     "citations": [
+      "sc_330"
+     ],
+     "id": "B",
+     "tier": "documented",
+     "value": "3.30 p. m.: arrived at the scene of action"
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "When Law's brigade reached the field (2 July)"
+  },
+  {
+   "default": null,
+   "id": "LAW-CF-02",
+   "note": "20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR). A length of march is a figure about effort, not a time, and moves no stop; it is carried so that the unit cards do not print one figure for the three.",
+   "related_conflicts": [],
+   "row": "LAW-002",
+   "scenarios": [
+    {
+     "basis": "Sheffield (48th Alabama): 'a distance of 20 miles'",
+     "citations": [
+      "sh_march"
+     ],
+     "id": "A",
+     "tier": "documented",
+     "value": "20 miles"
+    },
+    {
+     "basis": "Scruggs (4th Alabama): 'a rapid and fatiguing march of about 24 miles'",
+     "citations": [
+      "sc_330"
+     ],
+     "id": "B",
+     "tier": "documented",
+     "value": "about 24 miles"
+    },
+    {
+     "basis": "Perry (44th Alabama): 'marched without interruption 2i miles to reach the battle-field'; the OCR cannot say whether the figure is 21, 24 or another",
+     "citations": [
+      "pe_miles"
+     ],
+     "id": "C",
+     "tier": "open gap",
+     "value": "'2i miles' (OCR)"
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "Length of Law's march from New Guilford"
+  },
+  {
+   "default": null,
+   "id": "LAW-CF-03",
+   "note": "Four printed clocks of four referents (4th Alabama, the Texas Brigade on Law's left, the 4th Texas, the 44th Alabama). The project's delegated windows C-011 (Hood's step-off) and C-013 (Chamberlain's charge) keep their own scenarios and defaults; this row adds no default and changes neither.",
+   "related_conflicts": [
+    "C-011",
+    "C-013"
+   ],
+   "row": "LAW-007",
+   "scenarios": [
+    {
+     "basis": "Scruggs (4th Alabama, left of Law's brigade): arrival 3.30 p. m., then the order to move forward",
+     "citations": [
+      "sc_330",
+      "sc_order"
+     ],
+     "id": "A",
+     "tier": "inferred",
+     "value": "from 3.30 p. m.: the 4th Alabama is at the scene of action and ordered forward"
+    },
+    {
+     "basis": "Work (1st Texas) and Manning (3rd Arkansas): 'about 4 p. m.', 'about 4 o'clock'; the brigade on Law's left",
+     "citations": [
+      "wo_4",
+      "ma_4"
+     ],
+     "id": "B",
+     "tier": "inferred",
+     "value": "about 4 p. m.: the Texas Brigade is ordered forward"
+    },
+    {
+     "basis": "Bane (4th Texas, which closed on Law's right): 'About 4.30 p. m.'",
+     "citations": [
+      "ba_430"
+     ],
+     "id": "C",
+     "tier": "inferred",
+     "value": "about 4.30 p. m.: the 4th Texas is ordered to advance"
+    },
+    {
+     "basis": "Perry (44th Alabama): 'It was now past .5 p. m.'",
+     "citations": [
+      "pe_5"
+     ],
+     "id": "D",
+     "tier": "inferred",
+     "value": "past 5 p. m.: the 44th Alabama is on the heights as Benning comes up"
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "The clock of the Alabama regiments' attack on the mountain"
+  },
+  {
+   "default": null,
+   "id": "LAW-CF-04",
+   "note": "About 4 p. m. (Rice, Chamberlain) or between 4 and 6 p. m. (Barnes). The Union clock and the Confederate clock were reported to differ by about 20 minutes (the plan's own note); no correction is applied.",
+   "related_conflicts": [
+    "C-013"
+   ],
+   "row": "LAW-008",
+   "scenarios": [
+    {
+     "basis": "Rice: 'ordered into position at about 4 p. m.'; Chamberlain: 'Somewhere near 4 p. m.' for the movement of the division",
+     "citations": [
+      "ri_4",
+      "ch_4"
+     ],
+     "id": "A",
+     "tier": "documented",
+     "value": "about 4 p. m."
+    },
+    {
+     "basis": "Barnes: 'Between 4 and 6 o'clock in the afternoon, orders were received from General Sykes to move toward the left'",
+     "citations": [
+      "ba_46"
+     ],
+     "id": "B",
+     "tier": "documented",
+     "value": "between 4 and 6 p. m."
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "When the defenders of Little Round Top moved into position (Union clock)"
+  }
+ ]
+}
