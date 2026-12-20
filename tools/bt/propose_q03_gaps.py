@@ -133,15 +133,14 @@ def build(res):
             'For each item: a dated source (a manual edition, an Ordnance report, a clothing regulation, a patent or contract date with evidence of issue) giving the first and last date of use; recorded through tools/bt/build_kit_data.py with validity_source_keys and a tier.',
             'Whether an item whose window no source gives may carry an open window (valid_to open) marked plausible-procedural, or stays failing the census until a source is read.', ['R10', 'R17'],
             'The census item names the missing members; the kit card marks an item without a window.'))
-    its = by.get('cavalry-badge-wrong-corps')
-    if its:
-        A(entry('q03-cavalry-badge-unsourced', 'The crossed-sabers Cavalry Corps badge in the default Union cavalry kit is unsourced and refused by the validator', 'evidence missing (badge not sourced)',
-            'The kit item badge_CAV_crossed_sabers is labelled "UNSOURCED, memory only" and is offered to the default Union cavalry unit as a minority option. The validator refuses it (WRONG_BADGE_CORPS: the default cavalry unit has no corps), so two spec entries fail on %d scene day(s) (the same two every day).' % len(its),
-            'No source read gives a Cavalry Corps badge for July 1863 (EG-0015 lists "cavalry sabers" among its open questions). A badge that is memory only cannot be shown as valid on a date (Law cl.4).',
-            SEARCH_OWED, 'None: the validator is not changed and the entries are not removed by this task.', 'The default cavalry soldier is drawn without a badge (the other option, badge_none, is the majority position of the kit).', 'plausible-procedural',
-            'A source for a cavalry badge in 1863 (a General Order, Dyer, a surviving badge with its dating), or the owner\'s decision to drop the unsourced option from the kit.',
-            'Whether the unsourced crossed-sabers option is removed from the default Union cavalry kit until a source is read.', ['R10', 'R17'],
-            'The item is marked unsourced on the kit card; the manifest flag lists it where drawn.'))
+    # DEC-DELEG-K6 dropped the unsourced crossed-sabers option from the default Union cavalry kit, so the gate record holds no item of this class any more; the source is still owed, so the entry stays open
+    A(entry('q03-cavalry-badge-unsourced', 'The crossed-sabers Cavalry Corps badge in the default Union cavalry kit is unsourced and refused by the validator', 'evidence missing (badge not sourced)',
+        'The kit item badge_CAV_crossed_sabers is labelled "UNSOURCED, memory only". It was offered to the default Union cavalry unit as a minority option and the validator refused it (WRONG_BADGE_CORPS: the default cavalry unit has no corps; two spec entries failed on 19 scene days). DEC-DELEG-K6 dropped the option from the default Union cavalry kit: no cavalry badge is drawn and the gate record holds %d item(s) of this class now.' % len(by.get('cavalry-badge-wrong-corps') or []),
+        'No source read gives a Cavalry Corps badge for July 1863 (EG-0015 lists "cavalry sabers" among its open questions). A badge that is memory only cannot be shown as valid on a date (Law cl.4).',
+        SEARCH_OWED, 'DEC-DELEG-K6: the unsourced option is dropped from the default Union cavalry kit (kit_src_union.py); the catalogue item stays as the record of the dropped option; the validator is not changed.', 'The default cavalry soldier is drawn without a badge until a Cavalry Corps badge of July 1863 is sourced.', 'plausible-procedural',
+        'A source for a cavalry badge in 1863 (a General Order, Dyer, a surviving badge with its dating); only then may the option return to the kit.',
+        'None open: the option is dropped (DEC-DELEG-K6); the owner may reverse that once a source is read.', ['R10', 'R17'],
+        'No cavalry badge is drawn; the catalogue card marks the dropped item unsourced.'))
     its = by.get('epilogue-no-manifest')
     if its:
         A(entry('q03-epilogue-dress-no-kit', 'The epilogue (18 and 19 November 1863): no civilian dress class and no Lincoln record in the kit', 'evidence missing (no kit class)',
@@ -215,11 +214,11 @@ def build(res):
     if by.get('vehicle-type-no-validity'):
         ks = sorted({i['id'].split('/')[3] for i in by['vehicle-type-no-validity']})
         A(entry('q03-vehicle-validity', 'Artillery train vehicles: no valid_from, valid_to or army on the type records', 'evidence missing (validity of the vehicle types)',
-            '%d Q03.7 item(s): the train draws %s for both armies; the type records of app/data/artillery-train.json carry no valid_from, valid_to or army. The printed manual FIELDART-1863 (the 1863 printing of the 1860 text) is the source of the limber and caisson rules for the Union; the battery wagon and forge rest on forum quotes (weak).' % (len(by['vehicle-type-no-validity']), ', '.join(ks)),
-            'A manual\'s print date shows the type was in the Union\'s book by 1863 but states no first or last date of use and nothing about the Confederate army; no source read gives the Confederate limber, caisson, battery wagon or forge types or their validity.',
-            SEARCH_OWED, 'None: no window is written without a source; the vehicles are drawn marked inferred.', 'The vehicles are drawn from the manual\'s rules, marked inferred; the army is not stated.', 'inferred',
-            'The Ordnance Manual of the United States and an ordnance manual of the Confederate States, or equivalents, with the pattern and date of the carriage, the limber and the caisson; a source for the battery wagon and forge that is not a forum.',
-            'Whether a vehicle type documented for the Union only may be drawn for the Confederate army, marked inferred, until a Confederate source is read.', ['R04', 'R17'],
+            '%d Q03.7 item(s): the train draws %s for both armies; those type records of app/data/artillery-train.json carry no valid_from, valid_to or army. The limber and caisson were given their window and army by DEC-DELEG-K6 (valid_from 1860-03-06, the date the Union Instruction for Field Artillery was approved, documented; valid_to open, plausible-procedural; Confederate use inferred) and pass; the battery wagon and forge rest on forum quotes (weak), no non-lead source has been read, so no window is written.' % (len(by['vehicle-type-no-validity']), ', '.join(ks)),
+            'The approval date of the manual shows the limber and caisson types were in the Union\'s book from 1860 but states no last date of use and nothing about the Confederate army; no source read gives the battery wagon or forge types, nor any Confederate vehicle source.',
+            SEARCH_OWED, 'DEC-DELEG-K6: limber and caisson carry valid_from (documented), an open end marked plausible-procedural and army union (documented) plus confederate (inferred). The battery wagon and forge get no window without a source.', 'The battery wagon and forge are drawn from the manual\'s rules, marked inferred; the army is not stated.', 'inferred',
+            'A non-lead source for the battery wagon and forge (the Ordnance Manual of the United States, or equivalent) and an ordnance source of the Confederate States for the Confederate vehicles.',
+            'Open only for the battery wagon, the forge and a Confederate source: the Union-only type may be drawn for the Confederate army, marked inferred (DEC-DELEG-K6).', ['R04', 'R17'],
             'The vehicle type is marked inferred on the battery card.'))
     return out
 

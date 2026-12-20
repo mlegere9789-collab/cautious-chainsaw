@@ -35,8 +35,8 @@ CAUSE = collections.OrderedDict([
         'product defect fixed in app/src/figures3d/flags.mjs: starsOn(dateISO) = unionStarsOn, flagPattern takes { date } and draws that many stars (35 arranged 5 x 7, plausible-procedural). Test: tests/figures3d-evidence.test.mjs')),
     ('kit-validity-missing', ('record', 'K.9: 248 of 249 kit items (items, weapons, artillery pieces) carry no valid_from and valid_to; a validity the data does not state cannot be shown to include a scene date.',
         'research owed for every item (a non-lead source for each window; none is invented): register entry q03-kit-validity-windows (proposal), request bt-q03-kit-validity-and-vehicles.md. The census stays FAIL')),
-    ('cavalry-badge-wrong-corps', ('record', 'The default Union cavalry kit offers the crossed-sabers badge ("UNSOURCED, memory only" in the kit) which the validator refuses (WRONG_BADGE_CORPS: the default cavalry unit has no corps); the same two spec entries fail on every scene day.',
-        'research owed (a source for a Cavalry Corps badge in July 1863) or an owner decision to drop the unsourced option: register entry q03-cavalry-badge-unsourced (proposal). The validator is not changed')),
+    ('cavalry-badge-wrong-corps', ('record', 'CLOSED IN THE CODE (DEC-DELEG-K6): the crossed-sabers badge ("UNSOURCED, memory only") was dropped from the default Union cavalry kit, so the validator no longer meets it; any item that reappears is still a record gap (the validator refuses WRONG_BADGE_CORPS).',
+        'research owed (a source for a Cavalry Corps badge in July 1863, then the option may return): register entry q03-cavalry-badge-unsourced stays open for that source. The validator is not changed')),
     ('epilogue-no-manifest', ('record', 'No manifest exists for the epilogue crowd or Lincoln on 18 and 19 November 1863: the kit has no civilian dress class and no Lincoln record.',
         'new kit content with evidence owed (civilian dress and Lincoln, from sources): register entry q03-epilogue-dress-no-kit (proposal), request bt-q03-kit-validity-and-vehicles.md')),
     # ---- Q03.3 (structures)
@@ -65,8 +65,8 @@ CAUSE = collections.OrderedDict([
         'terrain workstream plus owner decisions: request bt-q03-turntable-audit-and-ground.md (the ground audit contract is bt-gates-q03-ground-audit-contract.md); register entry q03-ground-modern-landscape (proposal)')),
     ('ground-audit-missing', ('owner', 'The ground audit file (GOVERNANCE/ground_audit/audit.json) that classifies the terrain and aerial layers does not exist.', 'as ground-is-modern; the contract is in requests/bt-gates-q03-ground-audit-contract.md')),
     # ---- Q03.7 (vehicles)
-    ('vehicle-type-no-validity', ('record', 'The artillery train draws limbers, caissons, battery wagons and forges for both armies; the type records carry no valid_from, valid_to or army.',
-        'research owed: the repository holds the printed Union manual (FIELDART-1863, 1863 printing of the 1860 text) for the limber and caisson but no source for the dates of validity or for the Confederate army, and the wagon and forge rest on forum quotes; nothing is written without a source. Register entry q03-vehicle-validity (proposal)')),
+    ('vehicle-type-no-validity', ('record', 'The battery wagon and the forge carry no valid_from, valid_to or army (limber and caisson were given their windows by DEC-DELEG-K6 from the printed manual); the wagon and forge rest on forum quotes only.',
+        'research owed: a non-lead source for the battery wagon and the forge (the printed manual FIELDART-1863 is the source of the limber and caisson only); no window is written without a source. Register entry q03-vehicle-validity (proposal) stays open for these two types and for a Confederate source')),
     ('unclassified', ('-', 'No class matches: add one.', '-')),
 ])
 

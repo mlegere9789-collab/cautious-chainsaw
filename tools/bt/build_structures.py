@@ -178,8 +178,11 @@ for r in DB.R_ROWS:
 
 # ---- extra structures named by the schedule
 for r in DO.EXTRA_STRUCTS:
-    structures.append(dict(id=r['id'], section='B.8.7', kind=r['kind'], name=r['name'], location=None, preexisting=None, description=None, dimensions=None, parse_status='parsed',
-                           parse_note=r['parse_note'], tier=None, source_keys=[], conflicts=[], gaps=[]))
+    ex = dict(id=r['id'], section='B.8.7', kind=r['kind'], name=r['name'], location=None, preexisting=r.get('preexisting'), description=r.get('description'), dimensions=None, parse_status='parsed',
+              parse_note=r['parse_note'], tier=None, source_keys=[], conflicts=[], gaps=[])
+    if r.get('existence_basis'):                                  # an existence statement from a source read for the basemap registry (never from the PDF row): kept apart from the PDF fields
+        ex.update(existence_basis=r['existence_basis'], existence_tier=r['existence_tier'], existence_keys=list(r['existence_keys']))
+    structures.append(ex)
 for r in DS.EPI_ROWS:
     sid = r['structs'][0]
     structures.append(dict(id=sid, section='B.12.3', kind=DO.EPI_STRUCT_KIND, name=r['element'], location=None, preexisting=None, description=r['state'], dimensions=None,

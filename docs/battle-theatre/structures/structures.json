@@ -4196,8 +4196,8 @@
    "kind": "railroad",
    "name": "Railroad",
    "location": null,
-   "preexisting": null,
-   "description": null,
+   "preexisting": true,
+   "description": "The Gettysburg Railroad (Hanover and Gettysburg Railroad) built 1858 to the Carlisle Street station: in service in July 1863, the line east of the borough that schedule row S-076 shows cut and repaired.",
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Object of S-076 (\"Railroad\"); no B.8.4 row beyond the trestle.",
@@ -4205,6 +4205,12 @@
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
+   "existence_basis": "basemap registry RL-001 (docs/basemap1863/features/roads-rail-water/railways.geojson): NPS Treatment Philosophy, the 1863 Landscape (2004) p. 19 \"The Hanover and Gettysburg Railroad reached Gettysburg in 1858\"; NPS Cultural Landscapes Inventory, Gettysburg Landscape p. 64 \"By 1863 railroad tracks for the Gettysburg and Hanover Railroad had reached the town from the east\". Both quoted from the registry, not re-read here: inferred.",
+   "existence_tier": "inferred",
+   "existence_keys": [
+    "NPS-TREAT-2004",
+    "NPS-CLI-GETT"
+   ],
    "schedule_rows": [
     "S-076"
    ]

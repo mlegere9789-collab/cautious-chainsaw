@@ -158,10 +158,32 @@
   "limber": {
    "per_gun": 1,
    "tier": "inferred",
+   "valid_from": "1860-03-06",
+   "valid_from_tier": "documented",
+   "valid_from_basis": "the limber is a carriage the Union's Instruction for Field Artillery prescribes (ART-FA-09, ART-FA-71, ART-FA-72), a regulation book approved 6 March 1860 and printed in 1863 (drill/drill_artillery.json, source FIELDART-1863): the type is fixed in the book from that date; no first date of use is stated, so the date is the book's, not an invention date",
+   "valid_to": "open",
+   "valid_to_tier": "plausible-procedural",
+   "valid_to_basis": "no source read gives an end of the type; the end is left open and marked plausible-procedural (DEC-DELEG-K K6, EG-0966)",
+   "army": ["union", "confederate"],
+   "army_basis": {
+    "union": {"tier": "documented", "manual_item_ids": ["ART-FA-09", "ART-FA-71", "ART-FA-72"], "basis": "printed in the Union manual named above"},
+    "confederate": {"tier": "inferred", "manual_item_ids": [], "basis": "no Confederate source has been read for this type: it is drawn for the Confederate army marked inferred, never documented, until one is (DEC-DELEG-K K6, EG-0966)"}
+   },
    "basis": "PDF B.6.14.4: carries one ammunition chest; the piece is limbered to it; FIELDART-1863 para 96 / ART-FA-09 and ART-FA-72 (documented, printed manual): the limber stands behind the unlimbered piece with the end of its pole 6 yards from the end of the trail handspike"
   },
   "caisson": {
    "tier": "inferred",
+   "valid_from": "1860-03-06",
+   "valid_from_tier": "documented",
+   "valid_from_basis": "the caisson is a carriage the Union's Instruction for Field Artillery prescribes (ART-FA-07, ART-FA-55, ART-FA-80, ART-FA-81), a regulation book approved 6 March 1860 and printed in 1863 (drill/drill_artillery.json, source FIELDART-1863): the type is fixed in the book from that date; no first date of use is stated, so the date is the book's, not an invention date",
+   "valid_to": "open",
+   "valid_to_tier": "plausible-procedural",
+   "valid_to_basis": "no source read gives an end of the type; the end is left open and marked plausible-procedural (DEC-DELEG-K K6, EG-0966)",
+   "army": ["union", "confederate"],
+   "army_basis": {
+    "union": {"tier": "documented", "manual_item_ids": ["ART-FA-07", "ART-FA-55", "ART-FA-80", "ART-FA-81"], "basis": "printed in the Union manual named above"},
+    "confederate": {"tier": "inferred", "manual_item_ids": [], "basis": "no Confederate source has been read for this type: it is drawn for the Confederate army marked inferred, never documented, until one is (DEC-DELEG-K K6, EG-0966)"}
+   },
    "basis": "PDF B.6.14.4: two-wheeled, two chests and a spare wheel, with its own limber (drawn as one vehicle with its team); FIELDART-1863 ART-FA-80: no positive rule for caissons in action"
   },
   "battery_wagon": {

@@ -170,7 +170,10 @@ EXTRA_STRUCTS = [
  dict(id='ENV-plum-run', kind='terrain', name='Plum Run and low ground', parse_note='Object of S-069; terrain, not a structure.'),
  dict(id='GROUP-hospital-sites', kind='group', name='Hospital sites (all)', parse_note='Object of S-070 is generic; covers the H-nn sites.'),
  dict(id='PERSON-armistead', kind='person_state', name='Armistead', parse_note='Object of S-072 is a person, not a structure.'),
- dict(id='RD-gettysburg-railroad', kind='railroad', name='Railroad', parse_note='Object of S-076 ("Railroad"); no B.8.4 row beyond the trestle.'),
+ dict(id='RD-gettysburg-railroad', kind='railroad', name='Railroad', parse_note='Object of S-076 ("Railroad"); no B.8.4 row beyond the trestle.',
+      preexisting=True, existence_tier='inferred', existence_keys=['NPS-TREAT-2004', 'NPS-CLI-GETT'],
+      description='The Gettysburg Railroad (Hanover and Gettysburg Railroad) built 1858 to the Carlisle Street station: in service in July 1863, the line east of the borough that schedule row S-076 shows cut and repaired.',
+      existence_basis='basemap registry RL-001 (docs/basemap1863/features/roads-rail-water/railways.geojson): NPS Treatment Philosophy, the 1863 Landscape (2004) p. 19 "The Hanover and Gettysburg Railroad reached Gettysburg in 1858"; NPS Cultural Landscapes Inventory, Gettysburg Landscape p. 64 "By 1863 railroad tracks for the Gettysburg and Hanover Railroad had reached the town from the east". Both quoted from the registry, not re-read here: inferred.'),
 ]
 EPI_STRUCT_KIND = 'epilogue_state'
 
