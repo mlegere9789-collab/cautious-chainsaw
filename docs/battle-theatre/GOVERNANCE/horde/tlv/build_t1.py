@@ -6,7 +6,7 @@ import build_t2, decomp_lib as D
 
 _rec = D.R.record
 # wording of the working record that must not be carried into a shipped record (the quotation and its reading are never touched)
-CLEAN = [(re.compile(r'; line of the web workstream[^)]*'), ''), (re.compile(r'saved by the web-evidence workstream'), 'saved from the web evidence'), (re.compile(r'web-evidence workstream'), 'web evidence')]
+CLEAN = [(re.compile(r'horde/tl-\d+/closeout/tools/sunpos\.py'), 'the closing computation'), (re.compile(r'horde/tl-\d+/closeout/astro_check\.py and horde/tl-\d+/astro_check\.json'), 'the astronomical check'), (re.compile(r'horde/[^\s,;)]+'), 'the project record'), (re.compile(r'; line of the web workstream[^)]*'), ''), (re.compile(r'saved by the web-evidence workstream'), 'saved from the web evidence'), (re.compile(r'web-evidence workstream'), 'web evidence')]
 
 
 def _clean(o, key=None):
