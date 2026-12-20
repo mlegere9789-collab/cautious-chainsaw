@@ -17,6 +17,9 @@ import kit_evidence_qc12 as Q12
 import kit_evidence_rowsum as RS
 import kit_evidence_qc13 as Q13
 import kit_evidence_qc14 as Q14
+import kit_evidence_qc15 as Q15
+QC15 = os.environ.get('KIT_QC15') == '1'      # TEMPORARY while the evidence files are repaired: the QC-15 rules run when KIT_QC15=1; the default flips to on when the repair is done
+import kit_gap_precision as GP
 
 EV = K.EV
 RESULTS = ('not_found', 'ocr_unreadable', 'source_unavailable', 'host_blocked', 'page_missing')
@@ -297,7 +300,8 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                             ('PROCESS_TRACE', RU.process_trace_findings(live)), ('ENGAGED_NO_UNSUPPORTED', RU.engaged_no_findings(live)), ('ENGAGED_MISREAD', RU.engaged_misread_findings(live)),
                             ('DISTINCT_BASIS_VS_CONFLICT', Q12.distinct_basis_findings(live)), ('SAME_PASSAGE_TIER', Q12.same_passage_tier_findings(live, paths)), ('DETAIL_UNITS_IN_QUOTE', Q12.detail_units_findings(live)),
                             ('RANK_PRINTED_FORM', {k: v for k, v in Q12.rank_printed_findings(live).items() if v.startswith('RANK_PRINTED_FORM')}), ('RANK_NOT_PRINTED', {k: v for k, v in Q12.rank_printed_findings(live).items() if v.startswith('RANK_NOT_PRINTED')}),
-                            ('DIGITS_WAIVER_NOT_SCANNED', Q12.digits_waiver_findings(live)), ('ROW_ARITHMETIC', RS.row_arithmetic_findings(live))):
+                            ('DIGITS_WAIVER_NOT_SCANNED', Q12.digits_waiver_findings(live)), ('ROW_ARITHMETIC', RS.row_arithmetic_findings(live)),
+                            ('NOTE_COPIED_FAR', Q15.copied_groups(dict(live)) if QC15 else {})):
             fired.setdefault(code, set()).update(found)
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
@@ -318,7 +322,7 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
         for lid, o in R.lines.items():                                                                       # QC 13: a gap says what was run, and the run covered all held sources
             if isinstance(o, dict) and o.get('type') == 'gap':
                 for code, msg in Q13.gap_scope_findings(o) + Q13.gap_search_findings(o) + Q14.gap_findings(o):
-                    (R.warn if RU.level(code) == 'warning' else R.err)(order[lid], lid, code, msg)
+                    (R.warn if RU.level(code) == 'warning' and not (code == 'GAP_SEARCH_ALL_SOURCES' and GP.error_level(R.group, o)) else R.err)(order[lid], lid, code, msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]
@@ -668,7 +672,8 @@ def check_evidence(R, n, o, units, order, kit, cat):
         for c, m in RU.shape_errors(o):
             E(c, m)
         anchor_text, anchor_recs = check_anchors(R, n, o, src, E)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o, entry, anchor_recs) + Q14.line_findings(o, entry, anchor_recs, src, start, end))
+        o_n = Q15.rules_view(o, R.lines)         # a name carried from the line this one supersedes is read as the name the line's own quote prints (SUPERSEDE_NAME judges the carry)
+        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + (Q15.line_findings(o, R.lines) if QC15 else []))
         for c, m in errs_r:
             (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:
