@@ -8,7 +8,8 @@ import { hash4 } from '../../../sim/rng.mjs';
 import { cycleDurations, cycleDurationsArr, CYCLE_STEPS, NOMINAL_CYCLE_S } from './musketry.mjs';
 import { GAITS } from './locomotion.mjs';
 import { MARCH, stepM, stepsPerMin, REACTION_S } from './drill-tables.mjs';
-import { GUN_CYCLE_NOMINAL_S } from './clips-artillery.mjs';
+import { GUN_CYCLE_NOMINAL_S, gunSegments } from './clips-artillery.mjs';
+import { MELEE } from './gun-detach.mjs';
 import { smooth, clamp } from './qmath.mjs';
 import { gaitId } from './library.mjs';
 import { VARIANTS } from './variants.mjs';
@@ -23,6 +24,7 @@ const U = 4294967296;
 const MOUNT_T = { walk: 1.10, trot: 0.66, canter: 0.56, gallop: 0.46 };
 const FALL_END = { back: 'back', front: 'front', side_left: 'side_left', side_right: 'side_right', knee_first: 'front', spin: 'back', clutch_wound: 'side_left', drop_rifle: 'back' };
 const FALL_STYLES = ['back', 'front', 'side_left', 'side_right', 'knee_first', 'spin', 'clutch_wound', 'drop_rifle'];
+const GUN_STATE_OF = { sponge: 2, load: 3, ram: 4, point: 5, ready: 6, fire: 7, run_up: 9 };
 const ROLE_ORDER = ['gunner', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'chief'];
 const BLEND_S = { march: 0.35, stand: 0.30, fire: 0.30, camp: 0.5, work: 0.4, default: 0.3 };
 const RATE_CLAMP = [0.85, 1.15];
@@ -49,7 +51,8 @@ class Slot { constructor() { this.c = 0; this.d = new Float64Array(1); } get t()
 export class Seg {
   constructor(s) {
     this.t0 = s.t0; this.activity = s.activity; this.speed = s.speed ?? 0; this.route = !!s.route; this.posture = s.posture || 'stand'; this.plan = s.plan || null; this.night = !!s.night; this.carry = s.carry || ''; this.dismounted = !!s.dismounted; this.dm = s.dm || 0; this.roles = null;
-    this.surface = s.surface || ''; this.lengthM = s.lengthM || 0; this.mode = s.mode || ''; this.i = 0; this.prev = null; this.kind = ''; this.g = null; this.phi0 = 0; this.blend = 0.3; this.cid = null; this.cidx = null; this.gi = 0; this.mr = 1;
+    this.surface = s.surface || ''; this.lengthM = s.lengthM || 0; this.mode = s.mode || ''; this.drill = s.drill || null;       // drill: a gun detachment's state windows { unlimber: [t0, t1], prolonge: [t0, t1] } (plan B.6.14.3 states 1 and 11)
+     this.i = 0; this.prev = null; this.kind = ''; this.g = null; this.phi0 = 0; this.blend = 0.3; this.cid = null; this.cidx = null; this.gi = 0; this.mr = 1;
   }
 }
 export class UnitAnimator {
@@ -70,6 +73,8 @@ export class UnitAnimator {
     this.nomStart = {}; { let t = 0; for (const s of CYCLE_STEPS) { this.nomStart[s] = t; t += this.nomD[s]; } }
     this.actD = {}; this.actStart = {}; this.iFall = FALL_STYLES.map(st => this.idx('fall_' + st)); this.iLie = { dead: {}, wounded: {} }; for (const e of ['back', 'front', 'side_left', 'side_right']) { this.iLie.dead[e] = this.idx('lie_dead_' + e); this.iLie.wounded[e] = this.idx('lie_wounded_' + e); }
     this.iGun = ROLE_ORDER.map(r => this.idx('gun_crew_' + r)); this.iRider = {}; this.iHorse = {}; for (const g of ['walk', 'trot', 'canter', 'gallop']) { this.iRider[g] = this.idx('rider_' + g); this.iHorse[g] = this.idx('horse_' + g); }
+    this.iGunDrill = { key: this.idx('limber_key_pintle'), raiseGunner: this.idx('unlimber_trail_raise_gunner'), raiseNo5: this.idx('unlimber_trail_raise_no5'), prolongeNo5: this.idx('prolonge_uncoil_no5'), prolongeGunner: this.idx('prolonge_toggle_gunner'), club: this.idx('clubbed_musket') };
+    this.gunSteps = gunSegments(GUN_CYCLE_NOMINAL_S); this.gunFireT = this.gunSteps.find(x => x.id === 'fire').t0; this.recoil = lib.gunRecoilCurve('gun_recoil');                       // state 8: the carriage travel of the library clip gun_recoil
     this.iHolder = this.idx('horse_holder'); this.iHorseFall = this.idx('horse_fall'); this.iRiderCarry = this.idx('rider_sabre_carry'); this.iRiderCarbine = this.idx('rider_carbine_fire'); this.iHorseIdle = this.idx('horse_idle'); this.iLitterF = this.idx('carry_litter_front'); this.iLitterR = this.idx('carry_litter_rear');
     this.iStandShoulder = this.idx('stand_shoulder'); this.iStandOrder = this.idx('stand_order'); this.iStandRss = this.idx('stand_rss'); this.iStandRest = this.idx('stand_rest'); this.iReady = this.idx('ready_from_shoulder'); this.iShoulderReady = this.idx('shoulder_from_ready');
     this.iFire = { fire_cycle_stand: this.idx('fire_cycle_stand'), fire_cycle_kneel: this.idx('fire_cycle_kneel'), fire_cycle_lie: this.idx('fire_cycle_lie') }; this.iWork = ['dig_shovel', 'dig_shovel', 'chop_axe', 'lay_stone', 'march_carry_rail'].map(id => this.idx(id));
@@ -99,7 +104,7 @@ export class UnitAnimator {
     const a = s.activity;
     if (this.cav && s.dm > 0 && (a === 'fire' || a === 'skirmish' || a === 'stand' || a === 'halt' || a === 'halt_mounted' || a === 'rest')) return 'dismount';       // ws10: part of the regiment fights afoot, the horses are led to the rear
     if (a === 'fire' || a === 'skirmish') return this.arm === 'cavalry' && s.dismounted !== true ? 'mounted_fire' : 'fire';
-    if (a === 'serve_guns') return 'guns'; if (a === 'march' || a === 'double_quick' || a === 'advance' || a === 'retreat' || a === 'charge' || a === 'wounded_walk') return this.arm === 'cavalry' && !s.dismounted ? 'mounted' : 'march';
+    if (a === 'serve_guns') return 'guns'; if (a === 'melee') return 'melee'; if (a === 'march' || a === 'double_quick' || a === 'advance' || a === 'retreat' || a === 'charge' || a === 'wounded_walk') return this.arm === 'cavalry' && !s.dismounted ? 'mounted' : 'march';
     if (a === 'gallop' || a === 'walk' || a === 'trot' || a === 'canter') return 'mounted'; if (a === 'build_works' || a === 'bury') return 'work'; if (a === 'camp' || a === 'night_camp' || a === 'picket') return 'camp';
     if (a === 'carry_wounded') return 'litter'; if (a === 'rest') return 'rest'; if (a === 'halt_mounted') return 'mounted_stand'; return 'stand';
   }
@@ -178,6 +183,7 @@ export class UnitAnimator {
       case 'march': return this._march(seg, k, t, A, out);
       case 'fire': return this._fire(seg, k, t, A);
       case 'guns': return this._guns(seg, k, t, A);
+      case 'melee': return this._melee(seg, k, t, A);
       case 'mounted': return this._mounted(seg, k, t, A, out);
       case 'mounted_stand': { A.c = this.iRiderCarry; Ad[0] = t + this.vphase[k] * 3; if (out) { out.h = this.iHorseIdle; out.d[SEL_TH] = t + this.vphase[k] * 6; } return; }
       case 'mounted_fire': { A.c = this.iRiderCarbine; Ad[0] = (t - seg.t0 + this.vphase[k] * 2) % 1.6; if (out) { out.h = this.iHorseIdle; out.d[SEL_TH] = t; } return; }
@@ -200,12 +206,60 @@ export class UnitAnimator {
     const f = (((t - seg.t0) / T) * seg.mr * (0.97 + 0.06 * this.vphase[k]) + this.vphase[k]) % 1;
     A.c = this.iRider[gait]; A.d[0] = f * T; if (out) { out.h = this.iHorse[gait]; out.d[SEL_TH] = f * T; out.d[SEL_RATE] = 1; }
   }
+  // the gun detachment's drill (plan B.6.14.3, the twelve states; module header of gun-drill-states.mjs). A figure of a crew group is in one of: 1 unlimber (the window after the piece comes into action: the gunner keys and, with No. 5,
+  // raises the trail; the rest wait), 2-7 and 9 the cycle clip's steps (sponge, load, ram, point, prime, fire, run-up), 11 prolonge retire (the window before the piece retires by the prolonge: No. 5 uncoils, the gunner fixes the
+  // toggle), 12 casualty (a fall, from the stage's loss events) and melee (segment kind 'melee'). State 8 (recoil) is the PIECE's: pieceRecoil(). State 10 is the round of the plan (plan.round).
   _guns(seg, k, t, A) {
-    const plan = seg.plan, g = Math.floor(k / this.cpg), ri = Math.min(ROLE_ORDER.length - 1, k % this.cpg), Ad = A.d;
+    const plan = seg.plan, g = Math.floor(k / this.cpg), ri = Math.min(ROLE_ORDER.length - 1, k % this.cpg), Ad = A.d, dr = seg.drill;
+    if (dr) {
+      const D = this.iGunDrill;
+      if (dr.unlimber && t >= dr.unlimber[0] && t < dr.unlimber[1]) {
+        const tau = t - dr.unlimber[0];
+        if (ri === 0) { if (tau < 2.5) { A.c = D.key; Ad[0] = tau; return; } if (tau < 6) { A.c = D.raiseGunner; Ad[0] = tau - 2.5; return; } }
+        else if (ri === 5 && tau >= 2.5 && tau < 6) { A.c = D.raiseNo5; Ad[0] = tau - 2.5; return; }
+        A.c = this.iStandOrder; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 6; return;
+      }
+      if (dr.prolonge && t >= dr.prolonge[0]) {
+        const tau = t - dr.prolonge[0];
+        if (ri === 5 && tau < 3.5) { A.c = D.prolongeNo5; Ad[0] = tau; return; }
+        if (ri === 0 && tau >= 3 && tau < 6) { A.c = D.prolongeGunner; Ad[0] = tau - 3; return; }
+        A.c = this.iStandOrder; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 6; return;
+      }
+    }
     if (!plan || g >= plan.n || t < plan.startS - 4) { A.c = this.iStandOrder; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 6; return; }
     plan.locate(g, t, this.loc);
-    if (this.loc[0] < 0) { A.c = this.iStandOrder; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 6; return; }
-    A.c = this.iGun[ri]; Ad[0] = ((t - this.loc[1]) / this.loc[2]) * GUN_CYCLE_NOMINAL_S;
+    if (this.loc[0] < 0 || (this.loc[0] === this.loc[3] && t >= this.loc[1] + this.loc[2])) { A.c = this.iStandOrder; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 6; return; }   // before the first cycle, and after the last (the plan ended, or the stock of rounds is spent: the men stand easy)
+    A.c = this.iGun[ri]; this._gunClipT(plan, g, t); Ad[0] = this.wv[2];
+  }
+  // cycle time -> time in the crew clip (baked at the nominal 40 s): the clip's Fire step starts at the plan's shot of that cycle (the plan puts the shot at a fraction of the cycle, the clip at the weight of its steps: unwarped the gunner pulled the lanyard seconds after the
+  // piece fired), the cycle before it is stretched to meet it and the cycle after it likewise. Reads this.loc (the cycle of t).
+  _gunClipT(plan, g, t) {                                  // writes this.wv[2] (no double crosses the call: nothing is boxed)
+    const L = this.loc, wv = this.wv, f = (t - L[1]) / L[2], tf = this.gunFireT; let fs = plan.fa[g] / L[2]; if (fs > 0.95) fs = 0.95; else if (fs < 0.05) fs = 0.05;
+    wv[2] = f < fs ? f / fs * tf : tf + (f - fs) / (1 - fs) * (GUN_CYCLE_NOMINAL_S - tf);
+  }
+  // melee (plan state 12): an enemy unit is on the piece; the men swing at it with what they hold (clubbed_musket: the one clubbing clip of the library; sponge staffs and handspikes are the plan's words and have no clip of their own).
+  // Each man swings at his own pace with a pause between swings; nobody is added: the men are the detachment's.
+  _melee(seg, k, t, A) {
+    const T = MELEE.swingS + MELEE.pauseS[0] + (MELEE.pauseS[1] - MELEE.pauseS[0]) * this.vpick[k], r = this.vrate[k], x = ((t - seg.t0) * r + this.vphase[k] * T) % T;
+    A.c = this.iGunDrill.club; A.d[0] = Math.min(x, this.cDur[this.iGunDrill.club]);
+  }
+  // the state number (1 to 12) a figure of a crew group is in at t, derived from the same segments and plan that clipAt reads. A fallen man is in 12. Pure.
+  gunState(k, t) {
+    const ft = this.fallT ? this.fallT[k] : Infinity; if (ft <= t) return 12;
+    const si = this.segIndexAt(t), seg = si >= 0 ? this.segs[si] : null; if (!seg) return 0;
+    if (seg.kind === 'melee') return 12; if (seg.kind !== 'guns') return 0;
+    const dr = seg.drill; if (dr && dr.unlimber && t >= dr.unlimber[0] && t < dr.unlimber[1]) return 1; if (dr && dr.prolonge && t >= dr.prolonge[0]) return 11;
+    const plan = seg.plan, g = Math.floor(k / this.cpg); if (!plan || g >= plan.n || t < plan.startS - 4) return 0;
+    plan.locate(g, t, this.loc); if (this.loc[0] < 0 || t >= this.loc[1] + this.loc[2]) return 0;
+    this._gunClipT(plan, g, t); const f = this.wv[2], S = this.gunSteps; for (let q = 0; q < S.length; q++) if (f < S[q].t1) return GUN_STATE_OF[S[q].id]; return GUN_STATE_OF.run_up;
+  }
+  // the PIECE's own state 8 at t: the carriage rolls back after each shot (the library clip gun_recoil, read from the baked clip: library.mjs gunRecoilCurve): { sinceS, backM } of the latest shot of piece g within the clip's length, or null
+  pieceRecoil(g, t, out = { sinceS: 0, backM: 0 }) {
+    const si = this.segIndexAt(t), seg = si >= 0 ? this.segs[si] : null, plan = seg && seg.kind === 'guns' ? seg.plan : null; if (!plan || g >= plan.n) return null;
+    plan.locate(g, t, this.loc); const k = this.loc[0]; if (k < 0) return null;
+    let ts = plan.shotTime(g, k); if (ts > t) { if (k === 0) return null; ts = plan.shotTime(g, k - 1); }
+    const rc = this.recoil; if (!rc) return null; const dt = t - ts; if (dt < 0 || dt >= rc.dur) return null;
+    const x = Math.min(rc.n - 1, dt * rc.fps), i = Math.floor(x), j = Math.min(rc.n - 1, i + 1); out.sinceS = dt; out.backM = rc.back[i] + (rc.back[j] - rc.back[i]) * (x - i); return out;
   }
   // fire: the Ready-Aim-Fire-Load cycle time-warped to the plan's cycle; before the first cycle the Ready motion, after the last the return to shoulder arms
   _fire(seg, k, t, A) {

@@ -964,12 +964,10 @@ class RealData(unittest.TestCase):
     def test_the_drill_state_machine_is_compared_state_by_state_with_the_real_product(self):
         ds = {i['id'].split('/')[3]: i for i in self.rec['items'] if '/drill-state/' in i['id']}
         self.assertEqual(sorted(ds), ['%02d' % n for n in range(1, 13)])
-        for n in ('02', '03', '04', '05', '06', '07', '09'):
+        for n in ('%02d' % k for k in range(1, 13)):          # the crowd driver plays every state: the unlimber and prolonge windows, the recoil, the canister slice (the round by range), the casualty and the melee
             self.assertEqual(ds[n]['result'], 'PASS', n)
-        for n in ('01', '08', '10', '11', '12'):
-            self.assertEqual(ds[n]['result'], 'FAIL', n)
         m = [i for i in self.rec['items'] if i['id'].endswith('drill-state-machine/default')][0]
-        self.assertEqual(m['result'], 'FAIL')
+        self.assertEqual(m['result'], 'PASS')
 
     def test_the_runner_writes_no_pass_flag_and_leaves_requirements_json_alone(self):
         with open(self.req, 'rb') as f:

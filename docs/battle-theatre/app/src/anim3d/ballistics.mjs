@@ -18,11 +18,17 @@ export function elevationForRange(rangeM, weaponId, round = 'shot') {
   return NaN;                                    // beyond the printed table: no impact is invented
 }
 export function flightTimeS(rangeM, elevDeg) { const th = elevDeg * Math.PI / 180; if (!(th > 0) || !isFinite(th)) return NaN; const v2 = rangeM * G / Math.sin(2 * th); return 2 * Math.sqrt(v2) * Math.sin(th) / G; }
+// Level fire, inside the first printed range at 0 degrees (the Napoleon's 325 yd: canister and close shot fly level to the target, the vacuum formula has no time at 0 degrees): the speed is the one the NEAREST printed reading above 0 degrees implies
+// (v_eff^2 = R g / sin 2 theta, the same derivation as above), the time is range / speed. Inferred, a lower bound like every time here; where the table has no 0 degree reading the elevation itself is the first row's and the formula above applies.
+export function levelFireTimeS(rangeM, weaponId, round = 'shot') {
+  const T = RANGE_TABLE_YD[weaponId] || RANGE_TABLE_YD[GENERIC], tab = T[round] || T.shot; if (!tab) return NaN;
+  const row = tab.find(([e]) => e > 0); if (!row) return NaN; const th = row[0] * Math.PI / 180, v = Math.sqrt(row[1] * YD * G / Math.sin(2 * th)); return rangeM / v;
+}
 export const FUZE_MAX_S = 5.5;
 // impact descriptor for one gun shot at a target point: returns null when the range is beyond the printed tables
 export function gunImpact(weaponId, round, rangeM, fuzeErrorS = 0, out = {}) {
-  const e = elevationForRange(rangeM, weaponId, round === 'canister' || round === 'double_canister' ? 'shot' : round === 'shell' ? 'shell' : round === 'case' ? 'case' : 'shot'); if (!isFinite(e)) return null;
-  const T = flightTimeS(rangeM, e); if (!isFinite(T)) return null;
+  const tr = round === 'canister' || round === 'double_canister' ? 'shot' : round === 'shell' ? 'shell' : round === 'case' ? 'case' : 'shot', e = elevationForRange(rangeM, weaponId, tr); if (!isFinite(e)) return null;
+  const T = e === 0 ? levelFireTimeS(rangeM, weaponId, tr) : flightTimeS(rangeM, e); if (!isFinite(T)) return null;
   out.elevDeg = e; out.flightS = T; out.kind = round === 'shell' ? 'shell_burst' : round === 'case' ? 'case_burst' : round === 'canister' || round === 'double_canister' ? 'canister' : 'solid_strike';
   out.fuze = round === 'shell' || round === 'case' ? 'time' : round === 'shot' ? 'none' : 'none'; out.fuzeS = out.fuze === 'time' ? Math.min(FUZE_MAX_S, Math.max(0, T + fuzeErrorS)) : 0; out.burstAtS = out.fuze === 'time' ? out.fuzeS : T; out.tier = 'inferred'; return out;
 }

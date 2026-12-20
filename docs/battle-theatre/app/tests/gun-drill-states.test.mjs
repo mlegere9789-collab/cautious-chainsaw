@@ -42,10 +42,12 @@ test('clip states: driven when the crowd plays them, library_only when only the 
   assert.equal(by(base(), 8).status, 'absent');
   assert.equal(by(base({ libraryClipIds: ['gun_recoil'] }), 8).status, 'library_only');
 });
-test('the canister variant is driven only when the product has the variant; the casualty state has no element', () => {
+test('the canister variant is driven only when the product has the variant; the casualty / melee state is driven only when its clips are in the library', () => {
   assert.equal(by(base(), 10).status, 'absent');
   assert.equal(by(base({ variants: ['canister'] }), 10).status, 'driven');
   assert.equal(by(base({ variants: ['canister'], libraryClipIds: ['x'] }), 12).status, 'absent');
+  const cl = PLAN_DRILL_STATES[11].element.ids; assert.equal(by(base({ crowdClipIds: ['gun_crew_a', 'gun_crew_b', ...cl], libraryClipIds: cl }), 12).status, 'driven');
+  assert.equal(by(base({ libraryClipIds: cl }), 12).status, 'library_only');
 });
 test('the machine is deterministic and carries the plan names exactly', () => {
   assert.deepEqual(base(), base());

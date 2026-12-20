@@ -3,6 +3,7 @@ import { fmtShort, fmtTime, isoToMin } from '../clock.mjs';
 import { esc, pill, fmtN } from './util.mjs';
 import { FIELD_ORDER } from '../history/manifest.mjs';
 import { horseRange, horseLossRange, dismountRecord, dismountShare, dismountCounts, HOLDER, LED, HORSE_LOSS } from '../history/cavalry.mjs';
+import { ROUND_RULE } from '../anim3d/gun-round.mjs';
 
 const rng = r => (r.min === r.max ? fmtN(r.min) : `${fmtN(r.min)}-${fmtN(r.max)}`);
 const FATE_LABEL = { killed: 'Killed', wounded: 'Wounded', missing: 'Missing' };
@@ -38,7 +39,7 @@ export function lossLive(th, i, t) {
 // ---- guns
 export function gunsRows(u) {
   const g = u.guns; if (!g || g.status === 'not_applicable') return '';
-  if (g.status === 'drawn') return `<div class="row"><dt>Guns</dt><dd>${fmtN(g.count)} drawn (${esc(g.printed)}), each with a detachment of ${g.crew_per_gun} (gunner and Nos. 1-8)<br><span class="mini">${esc(g.limbers)}. ${pill(g.tier || 'open gap')}${g.weak_source ? ', weak source' : ''}. The renderer has one gun model: the type is named here, not shown.</span></dd></div>`;
+  if (g.status === 'drawn') return `<div class="row"><dt>Guns</dt><dd>${fmtN(g.count)} drawn (${esc(g.printed)}), each with a detachment of ${g.crew_per_gun} (gunner and Nos. 1-8)<br><span class="mini">${esc(g.limbers)}. ${pill(g.tier || 'open gap')}${g.weak_source ? ', weak source' : ''}. The renderer has one gun model: the type is named here, not shown.</span></dd></div><div class="row"><dt>Round</dt><dd>${esc(`canister inside ${ROUND_RULE.canister_inside_yd} yd (double inside ${ROUND_RULE.double_canister_inside_yd}), solid shot to ${ROUND_RULE.solid_shot_to_yd} yd, case or shell beyond, within the printed table (${ROUND_RULE.src.join(', ')})`)}<br><span class="mini">The round at each minute is chosen by the distance to the nearest enemy unit in the scene; no per-shot target is recorded. ${pill(ROUND_RULE.tier)}</span></dd></div>`;
   return `<div class="row"><dt>Guns</dt><dd>not drawn: ${esc(g.reason)}<br>${pill(g.tier || 'open gap')}</dd></div>`;
 }
 

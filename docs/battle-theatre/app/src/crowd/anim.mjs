@@ -8,6 +8,9 @@
 import { LED, dismountRecord, dismountShare, dismountWindows } from '../history/cavalry.mjs';
 import { AnimSystem, FirePlan, ClipSel } from '../anim3d/index.mjs';
 import { gunsOnField } from '../history/guns-schedule.mjs';
+import { RANGE_TABLE_YD } from '../anim3d/ballistics.mjs';
+import { GunScene } from './gun-scene.mjs';
+import { gunParts } from './gun-slices.mjs';
 
 const FIRE_CYCLE = { min: 20, max: 30, basis: 'ANIM3D-NOTES 2.3: battle rate of a rifle-musket (kit/weapons.json rate_rounds_per_min; PDF 2-3 a minute), weak sources; the tempo of a real unit at a real minute is an open gap (G-ANIM-01)' };
 const GUN_CYCLE = { min: 30, max: 60, basis: 'ANIM3D-NOTES 2.3: Gibbon 30-40 s (6-pdr), 60 s (12-pdr); Light Artillery Board 2 solid shot a minute (ART-GB-20, ART-GB-21)' };
@@ -25,7 +28,7 @@ export function pieceRoundsCap(g) {
 export class CrowdAnim {
   constructor({ skeleton, world, layer, stage, seed = 1863 }) {
     this.world = world; this.layer = layer; this.stage = stage; this.seed = seed; this.nL = layer.units.length;
-    this.anim = new AnimSystem({ skeleton, seed }); this.byId = new Map(); world.units.forEach((_, ui) => this.byId.set(this.unitId(ui), ui)); this.lib = this.anim.lib; this.ua = new Array(world.units.length).fill(null); this.version = -1; this.sel = new ClipSel(); this.built = 0;
+    this.scene = new GunScene(stage); stage.gunSince = (ui, tSec) => { const ua = this.ua[ui]; if (!ua) return NaN; const r = ua.pieceRecoil(0, tSec, this._rc || (this._rc = { sinceS: 0, backM: 0 })); return r ? r.sinceS : -1; }; this.anim = new AnimSystem({ skeleton, seed }); this.byId = new Map(); world.units.forEach((_, ui) => this.byId.set(this.unitId(ui), ui)); this.lib = this.anim.lib; this.ua = new Array(world.units.length).fill(null); this.version = -1; this.sel = new ClipSel(); this.built = 0;
   }
   unitId(ui) { const u = this.world.units[ui]; return ui < this.nL ? this.layer.units[ui].id : `${this.layer.units[u.parent].id}#gun${u.gun}`; }
   // forget every animator (a scenario change moves arrivals, activities and losses)
@@ -53,13 +56,21 @@ export class CrowdAnim {
       segs.length = 0; segs.push(...out);
     }
     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
+    const out = [], fired = { fired: 0 };                              // the rounds a piece fires over all its slices stay inside its stock (gate Q14.6)
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
+      if (g.activity === 'serve_guns' && crew) {                         // a piece: its serving stretch is cut by the round (state 10) and by an enemy on top of it (state 12), see gun-slices.mjs
+        const pieceId = this._pieceId(lu), first = !(s > 0 && segs[s - 1].activity === 'serve_guns');
+        out.push(...gunParts(g, end, { profile: this.scene.profile(ui, g.t0, end), pieceId, cap: pieceRoundsCap(lu.guns), first, nextAct: segs[s + 1] ? segs[s + 1].activity : null, base: GUN_CYCLE, seed: this.seed, unitId: this.unitId(ui), state: fired })); continue;
+      }
       if (g.activity === 'fire') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: w.count, seed: this.seed, mode: 'at_will', startS: g.t0 + (g.dm ? LED.led_s : 0), endS: end, cycleS: FIRE_CYCLE, files: Math.max(1, Math.ceil(w.count / 2)), ranks: 2, weapon: 'long_arm', tier: 'plausible-procedural' });
       else if (g.activity === 'serve_guns') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: crew ? 1 : Math.max(1, Math.floor(w.count / CREW_PER_GUN)), seed: this.seed, mode: 'by_piece', startS: g.t0, endS: end, cycleS: GUN_CYCLE, weapon: 'cannon', fireAtFrac: 0.72, tier: 'inferred', maxShots: crew ? pieceRoundsCap(lu.guns) : Infinity });
+      out.push(g);
     }
-    return segs;
+    return out;
   }
+  // the piece's table key (anim3d/ballistics.mjs RANGE_TABLE_YD) when the layer names ONE type for the battery and the product holds a printed table for it; null otherwise (no table: no round beyond the canister bands, no impact)
+  _pieceId(lu) { const t = lu.guns && lu.guns.types; return t && t.length === 1 && RANGE_TABLE_YD[t[0].type_id] ? t[0].type_id : null; }
   // ws10: where the record prints that part of a cavalry regiment fought afoot (history/cavalry.mjs DISMOUNTS), and the unit's engagement windows lie inside the record's range and the unit stands, the standing segment
   // becomes one dismounted segment (activity fire, dm = the printed share); the horses are led back over LED.led_s. No window = no hour printed = no dismounting (EG-CAV-04). Returns the new segment list or null.
   _dismounts(lu, segs) {
@@ -84,6 +95,7 @@ export class CrowdAnim {
     ua = this.anim.addUnit({ unitId: this.unitId(ui), n: w.count, arm: lu.arm === 'cavalry' ? 'cavalry' : 'infantry', crewPerGun: this.world.crewPerGun || CREW_PER_GUN, gaitBasis: lu.arm === 'cavalry' ? 'wheeler_1863' : lu.arm === 'artillery' ? 'fa_1863' : undefined, variation: k => s1[(first + k) * 4 + 3] });      // DD-10: Wheeler 1863 for cavalry, the 1863 field artillery manual for horse artillery; modern_range stays selectable
     ua.setSegments(this._segsOf(ui));
     if (ui < this.nL) { const fi = this.stage.fallInfo(ui); if (fi) { const fallT = new Float64Array(w.count).fill(Infinity), fate = new Uint8Array(w.count); for (let j = 0; j < fi.t.length; j++) if (fi.anim[j] && fi.agent[j] < w.count) { fallT[fi.agent[j]] = fi.t[j]; fate[fi.agent[j]] = fi.fate[j]; } ua.setFalls(fallT, fate); } }
+    if (ui >= this.nL && this.stage.crewFallInfo) { const fi = this.stage.crewFallInfo(ui); if (fi) { const fallT = new Float64Array(w.count).fill(Infinity), fate = new Uint8Array(w.count); for (let j = 0; j < fi.t.length; j++) if (fi.anim[j] && fi.agent[j] < w.count) { fallT[fi.agent[j]] = fi.t[j]; fate[fi.agent[j]] = fi.fate[j]; } ua.setFalls(fallT, fate); } }      // a man of a detachment who falls (state 12): one of the nine, none is added
     this.ua[ui] = ua; this.built++; return ua;
   }
   // the clip selection of figure k of world unit ui at t (a ClipSel: a, b, h = clip INDICES, times and weight in .d)

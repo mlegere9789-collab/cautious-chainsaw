@@ -52,7 +52,7 @@ export class Stage {
     this.sold0 = Float32Array.from(world.sold);                        // the slots as built (the first layout): the rewrite restores from here
     this.turnBox = this._turnBoxes();                                      // [widest lateral reach, rearmost, foremost] of the same figures: the corners that a rigid turn swings (turnTimeFor)
     this.present = new Uint8Array(this.n); this.gunLive = new Uint8Array(this.n).fill(1); this.act = new Array(this.n).fill(null); this.sig = new Float32Array(this.n); this.cx = new Float32Array(this.n); this.cz = new Float32Array(this.n); this.ch = new Float32Array(this.n);
-    this.dirtyUnits = true; this.dirtyGuns = true; this.dirtySlots = false; this.dirtyFalls = false; this.builtTo = -Infinity; this.rejected = [];
+    this.gunSince = null; this.dirtyUnits = true; this.dirtyGuns = true; this.dirtySlots = false; this.dirtyFalls = false; this.builtTo = -Infinity; this.rejected = [];
     this.animT = undefined; this.rebaseFlag = true; this.unsupported = []; this.detail = []; this.dt = new Array(this.nL).fill(null); this.track = new Array(this.nL).fill(null);
     for (let i = 0; i < this.nL; i++) { const u = world.units[i]; u.r0 = u.radius; }
     this.stats = { units: 0, soldiers: 0, union: 0, confederate: 0, mounted: 0, guns: 0, down: 0 };
@@ -137,7 +137,7 @@ export class Stage {
     const reducer = (state, e) => { const i = idx.get(e.unit), cur = state.u[i]; const nxt = this._step(cur, e); if (nxt === cur) return state; const u = state.u.slice(); u[i] = nxt; return { u }; };
     const cache = new EventCache({ init: () => ({ u: new Array(nL).fill(null) }), reducer, snapshotEvery: 1800, seed: SEED, scenario: scenario?.id || 'pdf-recommended', presence });
     this.track = new Array(nL).fill(null); this.unsupported = [];
-    const falls = new Map(), lossEv = new Map();
+    const falls = new Map(), lossEv = new Map(), crewLoss = new Map();       // crewLoss: crew unit index -> the falls of the men of that detachment (a crew man is one of the battery's own figures: one-to-one, none is added)
     // the legs of every unit (seconds, metres), so that a heading change dated at the very start of a leg (the unit turns as it steps off) knows the speed of that leg: events of one instant are applied in the order given, the turn before the path
     const legsBy = new Map();
     for (const e of events) if (e.type === 'path' && e.wp.length > 1) { let v = 0, prev = null; for (const w of e.wp) { const [x, z] = geo.xz(w.lng, w.lat); if (prev && w.t > prev.t) v = Math.max(v, Math.hypot(x - prev.x, z - prev.z) / ((w.t - prev.t) * 60)); prev = { x, z, t: w.t }; } if (!legsBy.has(e.unit)) legsBy.set(e.unit, []); legsBy.get(e.unit).push({ t0: e.wp[0].t * 60, t1: e.wp[e.wp.length - 1].t * 60, v }); }
@@ -153,12 +153,16 @@ export class Stage {
       }
       if (e.type === 'state') {
         const w = W.units[i];
-        if (!(e.agent < (w ? w.count : 0))) { this.unsupported.push({ unit: e.unit, state: e.agent, t: e.t, reason: 'the figure is not one of the unit’s drawn figures (a crew figure of a drawn gun is not given a fall)' }); continue; }
+        if (!(e.agent < (w ? w.count : 0))) {
+          const cf = w && w.guns ? this._crewFigure(i, e.agent) : null;
+          if (cf) { if (!crewLoss.has(cf.ui)) crewLoss.set(cf.ui, []); crewLoss.get(cf.ui).push({ agent: cf.k, t: ev.t, fate: FATE_CODE[e.fate] }); continue; }      // a man of a drawn piece's detachment: he falls at his post (state 12 of the gun drill); the unit's loss accounting is unchanged
+          this.unsupported.push({ unit: e.unit, state: e.agent, t: e.t, reason: 'the figure is not one of the unit’s drawn figures (a crew figure of a drawn gun is not given a fall)' }); continue; }
         ev.loss = { strength_now: e.strength_now, killed: e.killed, wounded: e.wounded, missing: e.missing, down: e.down };
         if (!lossEv.has(i)) lossEv.set(i, []); lossEv.get(i).push({ agent: e.agent, t: ev.t, fate: FATE_CODE[e.fate] });
       }
       if (cache.add(ev) && i != null) { if (!this.track[i]) this.track[i] = []; this.track[i].push(ev); }
     }
+    this.crewLoss = new Map(); for (const [cu, le] of crewLoss) { le.sort((a, b) => a.t - b.t || a.agent - b.agent); this.crewLoss.set(cu, { t: Float64Array.from(le, x => x.t), agent: Int32Array.from(le, x => x.agent), fate: Uint8Array.from(le, x => x.fate), anim: Uint8Array.from(le, x => x.fate === 2 ? 0 : 1) }); }
     this.cache = cache; this.builtTo = -Infinity; this.rejected = cache.rejected; this.dirtyUnits = this.dirtyGuns = true;
     // fall plans per unit and the units whose slots the stage rewrites (those with men to fall, those with a second layout)
     this.dt = new Array(nL).fill(null); this.detail = [];
@@ -197,6 +201,14 @@ export class Stage {
     return (this.segs[i] = out);
   }
   // the men who fall in unit i: { t (seconds), agent, fate (0 killed, 1 wounded), anim } sorted by time; missing men are listed with anim 0 (they do not fall in the picture)
+  // the detachment of piece g of battery i is made of the battery's last 9 x guns figures (agent >= its own count): { ui: the crew group's world index, k: the man's post }, or null
+  _crewFigure(i, agent) {
+    const w = this.w.units[i], cpg = this.w.crewPerGun || 9, c = agent - w.count, g = Math.floor(c / cpg); if (!(c >= 0) || g >= w.guns) return null;
+    if (!this.crewUi) { this.crewUi = new Map(); this.extra.forEach((e, j) => this.crewUi.set(e.parent * 1000 + e.k, this.nL + j)); }
+    const ui = this.crewUi.get(i * 1000 + g); return ui == null ? null : { ui, k: c % cpg };
+  }
+  // the men who fall at the guns of crew group ui (a world index >= the layer's): the same shape as fallInfo, or null
+  crewFallInfo(ui) { return (this.crewLoss && this.crewLoss.get(ui)) || null; }
   fallInfo(i) { const d = this.dt[i], L = d && d.loss; if (!L) return null; return { t: L.t, agent: L.agent, fate: L.fate, anim: L.anim }; }
   _restoreUnit(i) { const w = this.w.units[i], s = this.w.sold, s1 = this.w.sold1, s0 = this.sold0; for (let a = 0; a < w.count; a++) { const g = w.first + a; s[g * 4] = s0[g * 4]; s[g * 4 + 1] = s0[g * 4 + 1]; s1[g * 4] = FALL_NEVER; } w.radius = w.r0; }
   _heading(rec, t) { return rec.head == null ? 0 : angleLerp(rec.headFrom, rec.head, smooth((t - rec.actT) / (rec.turnS || TURN_S))); }
@@ -239,9 +251,12 @@ export class Stage {
     for (let i = 0; i < this.n; i++) {
       const gi = this.gunOf[i]; if (gi < 0) continue; const o = gi * 8;
       const on = this.present[i] === 1 && (i < nL || this.gunLive[i] === 1), firing = on && this.act[i] === 'serve_guns';
-      const nx = on ? this.cx[i] : HIDDEN, nz = on ? this.cz[i] : HIDDEN, np = firing ? g0[o + 4] : 1e12;
+      let np = firing ? g0[o + 4] : 1e12, ph = g0[o + 5]; const nx = on ? this.cx[i] : HIDDEN, nz = on ? this.cz[i] : HIDDEN;
+      // a detachment's piece whose crew is animated recoils when ITS plan shoots (plan state 8: the carriage rolls back after the gunner's shot), not on the prototype's own period: the period is switched off and the phase is the shot's (the shader reads
+      // x = (animT + phase) mod period as the time since the shot). gunSince (set by the crowd driver): seconds since the piece's latest shot, -1 none within the recoil, NaN the crew is not animated now (the prototype's period stands).
+      if (firing && i >= nL && this.gunSince) { const s = this.gunSince(i, tSec); if (s === s) { np = 1e12; ph = s >= 0 ? -(animT - s) : g[o + 5]; } }
       if (on) guns++;
-      if (g[o] !== Math.fround(nx) || g[o + 1] !== Math.fround(nz) || g[o + 4] !== Math.fround(np)) { g[o] = nx; g[o + 1] = nz; g[o + 2] = on ? this.ch[i] : g0[o + 2]; g[o + 4] = np; this.dirtyGuns = true; }
+      if (g[o] !== Math.fround(nx) || g[o + 1] !== Math.fround(nz) || g[o + 4] !== Math.fround(np) || g[o + 5] !== Math.fround(ph)) { g[o] = nx; g[o + 1] = nz; g[o + 2] = on ? this.ch[i] : g0[o + 2]; g[o + 4] = np; g[o + 5] = ph; this.dirtyGuns = true; }
     }
     this.stats = { units, soldiers, union: uni, confederate: con, mounted, guns, down };
     return this.stats;

@@ -148,7 +148,7 @@ SPECS = [
       'Seven men: No. 3 serves the vent and attends the trail, No. 4 fires, No. 6 serves ammunition to No. 5 at the limber; eight men: No. 7 assists No. 6.', ocr_quality='clean',
       verbatim2='Eight men. No. T assists No. 6 ; the other numbers as before'),
     # ---------------------------------------------------------------- limbering / unlimbering
-    S('ART-FA-70', 'limbering', FA, 'para 115', 'the gunner com- mands: Hait, Limber up; upon which the limber halts,',
+    S('ART-FA-70', 'limbering', FA, 'para 115', 'Hait, Limber up; upon which the limber halts,',
       'Limbering to the front ("Limber to the front"): No. 1 passes the sponge on its hook to No. 3 who keys it; the piece is brought about by hand (gunner and No. 5 on the trail, Nos. 1-2 on the muzzle, Nos. 3-4 on the wheels); the limber passes to its place; the gunner commands "Halt, limber up" and the lunette is run onto the pintle and keyed.',
       ocr_quality='minor-noise', verbatim2='place the lunette upon the pintle ; the gunner then puts in the key,'),
     S('ART-FA-71', 'unlimbering', FA, 'para 126', 'the gunner takes out the key, and, assisted by No. 5, raises the trail',

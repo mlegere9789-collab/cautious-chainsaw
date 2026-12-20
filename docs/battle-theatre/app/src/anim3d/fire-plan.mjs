@@ -39,7 +39,9 @@ export class FirePlan {
     const cs = o.cycleS || { min: 20, max: 30 }; this.cycleMin = cs.min; this.cycleMax = cs.max; this.basis = cs.basis || ''; this.tier = o.tier || 'inferred';
     this.files = o.files || Math.max(1, Math.ceil(this.n / (o.ranks || 2))); this.ranks = o.ranks || 2; this.companies = o.companies || 10;
     this.paceSpread = o.paceSpread ?? 0.06; this.firstSpread = o.firstShotSpreadS ?? 0.35;
-    this.floor = this.weapon === 'cannon' ? 0.6 * this.cycleMin : cycleDurations(0, PAUSE_S).floor;                       // loading floor for muzzle-loaders
+    this.floor = o.floorS ?? (this.weapon === 'cannon' ? 0.6 * this.cycleMin : cycleDurations(0, PAUSE_S).floor);        // loading floor for muzzle-loaders (a plan may state its own: canister's 3 a minute, gun-round.mjs)
+    this.jitterFrac = o.jitterFrac ?? 0.15;                                          // the bound of the cycle jitter as a fraction of the cycle (default 0.15)
+    this.round = o.round ?? null; this.roundBasis = o.roundBasis ?? ''; this.weaponId = o.weaponId ?? null; this.target = o.target ?? null; this.origin = o.origin ?? null;   // guns: the round the detachment loads and where it fires (gun-round.mjs); null = not stated (nothing is invented)
     this.breech = this.weapon !== 'long_arm' && this.weapon !== 'cannon';        // carbines, repeaters and revolvers have no nine-time loading: their cycle is the plan's seconds per round, no floor
     this.maxShots = o.maxShots ?? Infinity;                                          // shots one figure may fire in all (the stock of a gun: gate Q14.6); lastCycle never passes it
     this.fireAtFrac = o.fireAtFrac ?? null;                                         // guns: the Fire step lies at a fraction of the cycle (see clips-artillery.mjs gunSegments)
@@ -53,7 +55,7 @@ export class FirePlan {
       const r = rnd(this.seed, this.uid, i, 1), cyc = this.cycleMin + (this.cycleMax - this.cycleMin) * r; // each man's own pace inside the declared range
       const d = (rnd(this.seed, this.uid, i, 2) * 2 - 1) * this.paceSpread; this.figPace[i] = d;
       const C = Math.max(this.breech ? 0.5 : lo, cyc * (1 + d)); this.cycleBase[i] = C;
-      this.fa[i] = this.fireAtFrac != null ? this.fireAtFrac * C : this.fireAt; this.slack[i] = this.breech ? 0.15 * C : Math.min(0.15 * C, Math.max(0, (C - lo) / 2)); this.figOff[i] = this._offset(i, C);
+      this.fa[i] = this.fireAtFrac != null ? this.fireAtFrac * C : this.fireAt; this.slack[i] = this.breech ? 0.15 * C : Math.min(this.jitterFrac * C, Math.max(0, (C - lo) / 2)); this.figOff[i] = this._offset(i, C);
     }
   }
   // start offset of figure i's cycle 0 boundary relative to startS (seconds)

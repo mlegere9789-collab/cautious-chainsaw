@@ -50,6 +50,12 @@ export class ClipLibrary {
         out[rig.OFF_TRANS + ts * 3 + 2] = -z; const roll = -z / 0.725; for (const w of ['wheel_L', 'wheel_R']) { const b = rig.index[w], s = rig.coreSlot[b]; const h = roll / 2; out[s * 4] = Math.sin(h); out[s * 4 + 3] = Math.cos(h); }
         const bar = rig.index.barrel, bs = rig.coreSlot[bar]; const lift = t < back ? -1.4 * Math.sin(Math.PI * t / back) * Math.PI / 180 : 0; out[bs * 4] = Math.sin(lift / 2); out[bs * 4 + 3] = Math.cos(lift / 2); return out; } };
   }
+  // the carriage travel of the clip gun_recoil, read from the baked clip itself (plan state 8): { dur, fps, n, back: Float32Array } with back[i] = metres the carriage has rolled back at frame i. null when the skeleton has no gun rig.
+  gunRecoilCurve(id = 'gun_recoil') {
+    if (this._recoil !== undefined) return this._recoil; const rig = this.gunRig; if (!rig || !this.defs.has(id)) return (this._recoil = null);
+    const c = this.get(id), o = rig.OFF_TRANS + rig.transSlot[rig.index.carriage] * 3 + 2, back = new Float32Array(c.n); for (let i = 0; i < c.n; i++) back[i] = -c.data[i * rig.frameLen + o];
+    return (this._recoil = { dur: c.dur, fps: c.fps, n: c.n, back });
+  }
   has(id) { return this.defs.has(id); }
   def(id) { const d = this.defs.get(id); if (!d) throw new Error('unknown clip ' + id); return d; }
   rigFor(def) { return def.rig === 'horse' ? this.horseRig : def.rig === 'gun' ? this.gunRig : this.rig; }
