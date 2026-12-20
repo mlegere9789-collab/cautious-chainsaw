@@ -35,7 +35,7 @@ for i, (L, uid) in enumerate(zip(labels_j1h.L, MAP)):
                       transform='docs/battle-theatre/terrain/troopmaps/transform_loc99447494_july1_v2.json (affine, 12 hand controls, leave-one-out 37.7 m)', sigma_transform_m=T),
              activity=f"The sheet prints the label \"{L['text']}\" for this {L['kind']} at this place" + ('; ' + L['note'] if L['note'] else ''),
              source=dict(report_id='LOC-99447494', report_no=None, author=SRC, printed_page=None, interpolated=False, quote=L['text'], crop=L['crop'], crop_spec='tools/bt/troopmaps/crops_j1.json (docs/battle-theatre/terrain/troopmaps/crops_j1/)'),
-             tier='inferred', render_flag=0, weak_source=True, flag_single_source=True, claim_support_verified=True, ocr_uncertain=False, conflicts_with=[],
+             tier='inferred', render_flag=1, weak_source=True, flag_single_source=True, claim_support_verified=True, ocr_uncertain=False, conflicts_with=[],
              note=(PROV + ". The sheet itself prints this unit label at this place and its own time label (the window above), but tier is 'inferred' because the sheet's author, date and publication cannot be established. "
                    "Unit assignment by the commander surname or formation name printed (matches units.json). Single source; Warren-derived topography; position is a map symbol accurate to the stated sigma only if the 12-control affine holds (sheet scale 1950 ft to the inch, about 1.93 m per px)."),
              placement_refs=[], fidelity_check='read_by_eye_in_plain_crop')

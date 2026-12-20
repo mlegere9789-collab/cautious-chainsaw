@@ -9853,7 +9853,10 @@
     "documented": "An Army Heritage bibliography states that Company L (Minnesota) was attached to the 1st Minnesota Infantry; the 1st Minnesota note elsewhere lists Co. L Sharps. Treat as a sharpshooter detachment with Sharps (weak). Many other sharpshooter detachments existed; only this one was identified.",
     "open": "uniform not described",
     "default": "default Union infantry dress (inferred); NOT Berdan green",
-    "tier": "weak"
+    "tier": "inferred",
+    "tier_printed": "weak",
+    "weak_source": true,
+    "tier_note": "printed 'weak': tier inferred, weak (the rule of kit_reference.py for a printed 'weak' row)"
    }
   },
   "US.20ME": {
@@ -17143,7 +17146,10 @@
     "documented": "The Confederacy fielded about 16 sharpshooter battalions drawn from regiments; dress was butternut or gray with slouch hats and a mix of issue, civilian and captured clothing. The Enfield P1853 was the most common prized rifle; also the Enfield musketoon, the Whitworth (.451) and the Kerr .442",
     "open": "Gaps: Wright's/Georgia, Pegram's, Wilcox's sharpshooters; Law's Alabama sharpshooters; Devil's Den",
     "default": "ordinary dress; Enfield P1853; Whitworth only as a flagged plausible-procedural exception",
-    "tier": "weak"
+    "tier": "inferred",
+    "tier_printed": "weak",
+    "weak_source": true,
+    "tier_note": "printed 'weak': tier inferred, weak (the rule of kit_reference.py for a printed 'weak' row)"
    },
    "conditional_items": [
     {
@@ -17240,7 +17246,10 @@
     "documented": "The Confederacy fielded about 16 sharpshooter battalions drawn from regiments; dress was butternut or gray with slouch hats and a mix of issue, civilian and captured clothing. The Enfield P1853 was the most common prized rifle; also the Enfield musketoon, the Whitworth (.451) and the Kerr .442",
     "open": "Gaps: Wright's/Georgia, Pegram's, Wilcox's sharpshooters; Law's Alabama sharpshooters; Devil's Den",
     "default": "ordinary dress; Enfield P1853; Whitworth only as a flagged plausible-procedural exception",
-    "tier": "weak"
+    "tier": "inferred",
+    "tier_printed": "weak",
+    "weak_source": true,
+    "tier_note": "printed 'weak': tier inferred, weak (the rule of kit_reference.py for a printed 'weak' row)"
    },
    "conditional_items": [
     {
@@ -17337,7 +17346,10 @@
     "documented": "The Confederacy fielded about 16 sharpshooter battalions drawn from regiments; dress was butternut or gray with slouch hats and a mix of issue, civilian and captured clothing. The Enfield P1853 was the most common prized rifle; also the Enfield musketoon, the Whitworth (.451) and the Kerr .442; SC sharpshooter battalion: more than 200 rounds each by the morning of July 3",
     "open": "Gaps: Wright's/Georgia, Pegram's, Wilcox's sharpshooters; Law's Alabama sharpshooters; Devil's Den",
     "default": "ordinary dress; Enfield P1853; Whitworth only as a flagged plausible-procedural exception",
-    "tier": "weak"
+    "tier": "inferred",
+    "tier_printed": "weak",
+    "weak_source": true,
+    "tier_note": "printed 'weak': tier inferred, weak (the rule of kit_reference.py for a printed 'weak' row)"
    },
    "conditional_items": [
     {
@@ -17434,7 +17446,10 @@
     "documented": "The Confederacy fielded about 16 sharpshooter battalions drawn from regiments; dress was butternut or gray with slouch hats and a mix of issue, civilian and captured clothing. The Enfield P1853 was the most common prized rifle; also the Enfield musketoon, the Whitworth (.451) and the Kerr .442",
     "open": "Gaps: Wright's/Georgia, Pegram's, Wilcox's sharpshooters; Law's Alabama sharpshooters; Devil's Den",
     "default": "ordinary dress; Enfield P1853; Whitworth only as a flagged plausible-procedural exception",
-    "tier": "weak"
+    "tier": "inferred",
+    "tier_printed": "weak",
+    "weak_source": true,
+    "tier_note": "printed 'weak': tier inferred, weak (the rule of kit_reference.py for a printed 'weak' row)"
    },
    "conditional_items": [
     {
@@ -20741,7 +20756,11 @@
     ],
     "general": [
      "m1850_foot_officer_sword"
-    ]
+    ],
+    "tier": "plausible-procedural",
+    "source_keys": [],
+    "weak_source": null,
+    "tier_note": "the rank-to-sword table cites no source, and the specifications of both swords are a gap (weapons.json, gap G17, register EG-0979): the assignment is the product's own rule, marked plausible-procedural"
    },
    "branch_colors": {
     "infantry": "sky blue",
@@ -20788,7 +20807,14 @@
      }
     ],
     "pdf_recommended_default": "regulation colour (dark blue), conflict flagged",
-    "owner_decision": "PENDING OWNER"
+    "owner_decision": "PENDING OWNER",
+    "tier": "inferred",
+    "source_keys": [
+     "CSA-Regs",
+     "Wiki-CSUnif"
+    ],
+    "weak_source": true,
+    "tier_note": "a conflict between the 1861 regulation (primary) and Wikipedia (weak) that the product carries as a conflict with no default chosen (PENDING OWNER); the stripe itself rests on Wikipedia alone, so the item is marked inferred, never documented"
    },
    "sash": {
     "printed": "sash red for infantry and artillery, yellow for cavalry [Wiki-CSUnif]",

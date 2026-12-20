@@ -334,9 +334,25 @@ def register_check(env, rec):
     return idx, files
 
 
-def gaps(env, rec, sc, app, cc, reg_open_files):
+def register_by_row(reg_idx, reg_open_files):
+    """Timeline row id -> the open register entries (with a file) that the register itself ties to the row: its index record names the row in `rows`, or it is the entry that the seed opened for that one row
+    (title `Timeline open gap <row id>`). The Events rows carry no register field of their own; no link is made from a similarity of words."""
+    out = {}
+    for e in reg_idx:
+        if e.get('id') in reg_open_files:
+            linked = list(e.get('rows') or [])
+            m = re.match(r'^Timeline open gap (T\d-\d{3})$', str(e.get('title') or '').strip())
+            if m:
+                linked.append(m.group(1))
+            for r in dict.fromkeys(linked):
+                out.setdefault(r, []).append(e['id'])
+    return out
+
+
+def gaps(env, rec, sc, app, cc, reg_open_files, reg_idx=()):
     style = ((app or {}).get('style') or {}).get('tiers') or {}
     marker = style.get('open gap')
+    by_row = register_by_row(reg_idx, reg_open_files)
     for cid in sorted(sc.classes):
         ms = sc.members(cid)
         if not ms or sc.classes[cid].get('conflicts') or sc.classes[cid].get('exempt') or sc.classes[cid].get('register_entries'):
@@ -344,6 +360,10 @@ def gaps(env, rec, sc, app, cc, reg_open_files):
         g = [m for m in ms if m['tier'] == 'open gap']
         if not g:
             continue
+        if sc.classes[cid]['source'].get('kind') == 'timeline':          # an Events row names its register entries only through the register index (`rows` of the entry): read that link, never invent one
+            for m in g:
+                if not m['register_ids'] and m['id'].startswith('timeline:'):
+                    m['register_ids'] = by_row.get(m['id'].split(':', 1)[1], [])
         bad = [(m['id'], 'an open gap with no register entry' if not m['register_ids'] else 'register entry %s is not open or has no file' % ', '.join(r for r in m['register_ids'] if r not in reg_open_files)) for m in g
                if not m['register_ids'] or not all(r in reg_open_files for r in m['register_ids'])]
         miss_style = marker is None
@@ -429,7 +449,7 @@ def main(argv=None):
     substitutes(env, rec, app, reg_idx)
     individuals(env, rec, reg_files, app)
     rec.item('Q23/Q23.6/night', 'NOT-RUN', 'legibility of the marks at night needs frames at night times with the overlay on (Q10.6, T-Q10-8): not run here', {'looked_at': False}, check='Q23.6', renderer_class='swgl')
-    gaps(env, rec, sc, app, cc, open_files)
+    gaps(env, rec, sc, app, cc, open_files, reg_idx)
     if layer:
         rec.extra['layer'] = layer.get('layer')
     if app:

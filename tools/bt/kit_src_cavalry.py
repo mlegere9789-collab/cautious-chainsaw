@@ -59,7 +59,7 @@ def cav(uid, name, army, parent, commander, *, cos=None, keys=(), ua=None, prese
         if longs:
             if uid in ("US.CAV.5MICH", "US.CAV.6MICH"):
                 share = "all" if uid.endswith("5MICH") else "some"
-                ents = [A("spencer_repeater", share, "from 1863-07-03" + ("; two companies / part of the 6th (PDF)" if share == "some" else ""), valid_from="1863-07-03", disputed_window={"from": "1863-06-30", "to": "1863-07-02"})]
+                ents = [A("spencer_repeater", share, "from 1863-07-03" + ("; two companies / part of the 6th (PDF)" if share == "some" else ""), valid_from="1863-07-03", disputed_window={"from": "1863-06-30", "to": "1863-07-02"}, tier=eff_tier("documented", list(a["source_keys"]))[0])]    # its own tier, as its siblings carry theirs (Q23.2): the effective tier of the assignment row
                 if share == "some":
                     ents += [A("sharps_carbine", "most", "arms of the 6th Michigan's other companies are not stated; inferred default (B.6.10 1st/7th Michigan row)", tier="plausible-procedural", flagged=True),
                              A("burnside_carbine", "some", "same: inferred default", tier="plausible-procedural", flagged=True)]
@@ -209,7 +209,7 @@ HORSES = [
     {"fact": "Serviceability", "detail": "10th NY 303 serviceable and 191 unserviceable for 460 men; 6th US about 500 serviceable of about 1,072 assigned; an 8th NY company 56 men with 43 horses", "source_keys": ["HistoryNet-LackHorses", "RegCav-6thUS"]},
     {"fact": "Famous mounts", "detail": "Buford \"Grey Eagle\" (old, white); Custer lost two horses on July 3 (second in the 1st Michigan melee; the first at the Rummel fence, replaced by a bugler's horse) and had another shot at Hunterstown; Stuart's horses exhausted", "source_keys": ["Wiki-Buford", "Wiki-Day3Cav", "Wiki-Hunterstown", "Wiki-Stuart"]},
     {"fact": "Confederate", "detail": "Exhausted horses; Dover capture of more than 1,000 horses", "source_keys": ["Wiki-Hanover"]},
-    {"fact": "Gaps", "detail": "Horse colours and types; Traveller is not cavalry; Old Baldy is a Meade horse, not cavalry", "source_keys": []},
+    {"fact": "Gaps", "detail": "Horse colours and types; Traveller is not cavalry; Old Baldy is a Meade horse, not cavalry", "source_keys": [], "register": ["EG-FIG-0007"]},
 ]
 for h in HORSES:
     h["tier"], h["weak_source"], _ = eff_tier("documented", h["source_keys"]) if h["source_keys"] else ("gap", None, None)

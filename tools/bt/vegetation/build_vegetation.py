@@ -862,7 +862,7 @@ def witness_trees(farms, gz, claims):
     if tl:
         d, ln, p = nearest_on(tl, farms['trostle'])
         pt = Point(p.x, p.y - 9.0)
-        out.append({'id': 'WT-01', 'name': 'Large oak south of the Trostle lane (Sickles and his staff, 2 July)', 'species': 'oak', 'h_m': [20, 26], 'r_m': [8, 10], 'lnglat': [round(v, 6) for v in TO_LL.transform(pt.x, pt.y)], 'pos_err_m': 60, 'pos_tier': 'inferred', 'claims': ['VC-NPSX-CLI-ERR-p095-08'],
+        out.append({'id': 'WT-01', 'name': 'Large oak south of the Trostle lane (Sickles and his staff, 2 July)', 'species': 'oak', 'h_m': [20, 26], 'r_m': [8, 10], 'lnglat': [round(v, 6) for v in TO_LL.transform(pt.x, pt.y)], 'pos_err_m': 60, 'pos_tier': 'inferred', 'tier': 'inferred', 'claims': ['VC-NPSX-CLI-ERR-p095-08'],
                     'basis': 'the point of the lane nearest the Trostle farmstead, 9 m to the south; the lane line is the repository\'s (Warren), the farmstead the 2023 outline of the surviving house: the tree stood somewhere along the lane, which the claim does not fix'})
     # the large tree at the junction of the Codori farm lane and the Emmitsburg Road (VC-NPSX-CLI-ERR-p095-03)
     cl = [to_m(shape(f['geometry'])) for f in lanes if f['properties']['id'] in ('LN-004',)]
@@ -874,7 +874,7 @@ def witness_trees(farms, gz, claims):
         if j.geom_type != 'Point':
             j = j.centroid
         pt = Point(j.x - 6.0, j.y + 4.0)
-        out.append({'id': 'WT-02', 'name': 'Large tree at the Codori lane and the Emmitsburg Road (Confederate sharpshooter, 3 July)', 'species': 'oak', 'h_m': [16, 22], 'r_m': [6, 9], 'lnglat': [round(v, 6) for v in TO_LL.transform(pt.x, pt.y)], 'pos_err_m': 50, 'pos_tier': 'inferred', 'claims': ['VC-NPSX-CLI-ERR-p095-03'],
+        out.append({'id': 'WT-02', 'name': 'Large tree at the Codori lane and the Emmitsburg Road (Confederate sharpshooter, 3 July)', 'species': 'oak', 'h_m': [16, 22], 'r_m': [6, 9], 'lnglat': [round(v, 6) for v in TO_LL.transform(pt.x, pt.y)], 'pos_err_m': 50, 'pos_tier': 'inferred', 'tier': 'inferred', 'claims': ['VC-NPSX-CLI-ERR-p095-03'],
                     'basis': 'the junction of the lane line (LN-004) and the Emmitsburg Road line (RD-003) of the repository; the claim says only "near the junction"; the species is not stated and the oak is a plain assumption'})
     # three trees the National Park Service reports name: the later memorials of the site's own list serve only as the locators of two of them
     mon = {m['no']: m for m in load(os.path.join(BT, 'app', 'data', 'site-memorials.json'))['monuments']}

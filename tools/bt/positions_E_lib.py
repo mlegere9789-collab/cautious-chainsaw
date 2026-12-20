@@ -91,7 +91,7 @@ def verify_quote(volkey, sec_id, quote):
 
 def add(unit_id, kind, when, place, activity, volkey, sec_id, quote, tier, author=None, approx=None, t_iso=None, date=None,
         road=None, gaz=None, conflicts=None, note='', ocr_uncertain=False, ocr_note=None, weak_source=False, fidelity_note='',
-        reasoning=None, render_flag=0, extra_quote=None, flag_single_source=True):
+        reasoning=None, render_flag=None, extra_quote=None, flag_single_source=True):
     """when: printed time phrase (or None); place: printed place phrase (or None)."""
     assert unit_id in UNITS, 'unit id not in units.json: ' + unit_id
     assert kind in KINDS, kind
@@ -127,7 +127,7 @@ def add(unit_id, kind, when, place, activity, volkey, sec_id, quote, tier, autho
                    'author': author, 'printed_page': page, 'interpolated': bool(interp), 'quote': norm_query(quote), 'quote_offset': o,
                    'ocr_note': ocr_note or ('section OCR grade %s (word share %.2f)' % (sec['ocr_grade'], sec['ocr_word_share'])),
                    'cite': '%s, %s, p. %s%s' % (V.v['cite'], sec['title_ocr'].split(' | ')[0], page, ' (interpolated)' if interp else '')},
-        'tier': tier, 'render_flag': render_flag, 'weak_source': weak_source, 'claim_support_verified': True, 'ocr_uncertain': ocr_uncertain,
+        'tier': tier, 'render_flag': ({'documented': 0, 'inferred': 1, 'plausible-procedural': 2}[tier] if render_flag is None else render_flag), 'weak_source': weak_source, 'claim_support_verified': True, 'ocr_uncertain': ocr_uncertain,
         'conflicts_with': conflicts or [], 'note': note, 'flag_single_source': flag_single_source,
         'fidelity_check': 'passed_full_read', 'fidelity_note': fidelity_note or 'Full section read (approach and July 1-3 narrative); quote verified present inside the cited section by code; page from the page model at the quote offset.',
     }

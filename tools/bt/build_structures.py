@@ -165,8 +165,8 @@ for r in DB.F_ROWS:
 for r in DB.R_ROWS:
     rec = dict(id=r['id'], section='B.8.4', kind=('avenue_not_in_1863' if r['id'] == 'RD-avenues' else 'road'), name=r['name'], location=None,
                preexisting=(False if r['id'] == 'RD-avenues' else True), exists_in_1863=r.get('exists_in_1863', True), description=r['notes'], dimensions=None,
-               gap_printed=r['gap'], parse_status='parsed', tier=None, tier_printed=None,
-               tier_note='B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).')
+               gap_printed=r['gap'], parse_status='parsed', tier='plausible-procedural', tier_printed=None,
+               tier_note='B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.')
     rec['source_keys'] = split_keys(r['src']) if r.get('src') else []
     rec['weak_source'] = bool(rec['source_keys']) and all(weak_kind(k) for k in rec['source_keys'])
     rec['conflicts'] = []
@@ -203,6 +203,10 @@ for r in DS.EPI_ROWS:
     sched_by_obj.setdefault(r['structs'][0], []).append(r['id'])
 for s in structures:
     s['schedule_rows'] = sorted(set(sched_by_obj.get(s['id'], [])))
+    if s.get('tier') is None and s['section'] in ('B.8.7', 'B.12.3'):          # a stub the state schedule names (Q23.2): it has no row of its own in the PDF and cites no source, so it is never above inferred; its states carry the tier and the source keys of its schedule rows
+        s['tier'] = 'inferred'
+        s['tier_note'] = 'a stub named by schedule row(s) %s, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)' % ', '.join(s['schedule_rows'])
+        s['reasoning'] = 'the object exists in this record only because the plan\'s schedule row(s) %s name it as the object of a state change; nothing else is known of it here' % ', '.join(s['schedule_rows'])
 
 meta_common = dict(source=PDF, sections='B.7.2, B.7.3, B.7.5, B.8.2, B.8.3, B.8.4, B.8.5, B.8.6, B.8.7, B.12.3',
                    status='seeded_unverified: transcribed from the PDF text; no primary source read',

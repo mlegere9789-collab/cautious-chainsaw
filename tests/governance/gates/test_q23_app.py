@@ -106,6 +106,42 @@ class Q23App(unittest.TestCase):
         self.assertNotEqual(a['stroke'], b['stroke'], 'the two tiers still differ in colour')
         self.assertNotEqual(a['dash'], b['dash'], 'and now also in the outline pattern: ' + json.dumps([a, b]))
 
+    def with_objects(self, objs):
+        with open(self.objects, 'w') as f:
+            json.dump(objs, f)
+        try:
+            return self.run_child()
+        finally:
+            with open(self.objects, 'w') as f:
+                json.dump(OBJECTS, f)
+
+    def test_a_work_built_inside_the_battle_is_sampled_not_missed(self):
+        # Q23 triage (OBJ-E-01, E-05, E-06): the minute scale starts on 1 June and the battle is minutes 43200 to 48960; a grid that stops at 20 days (28800) never saw a work built on 1 to 3 July and
+        # reported it as "never present". A work built in 30 minutes at minute 44160 (1 July 16:00) must be drawn and marked like any other.
+        w = dict(OBJECTS[1], id='W-BATTLE', built={'from': 44160, 'to': 44190, 'start_known': True, 'mode': 'partial'})
+        oo = self.with_objects([w])['overlay_objects']
+        self.assertEqual(oo['problems'], [], oo['problems'])
+        self.assertTrue(oo['per'][0]['paths'], 'the work built on 1 July was not drawn')
+
+    def test_a_work_with_no_place_is_marked_by_the_gap_tray_and_the_tray_is_read_back(self):
+        # OBJ-P-11 (James Warfield's stone walls) has neither a line nor a place in the record: nothing can be drawn on the map, so its mark is the gap tray, which the child draws with the real count and reads back.
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertEqual(oo['problems'], [], oo['problems'])
+        self.assertEqual(oo['no_place_marked_by_tray'], ['W-NOPLACE'])
+        self.assertIn('1 works', oo['tray_text'])
+
+    def test_a_work_with_no_place_is_a_problem_when_the_overlay_draws_no_tray(self):
+        self.edit('overlay.mjs', 'if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);', '')
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'neither a mapped line nor a place' in p for p in oo['problems']), oo['problems'])
+
+    def test_a_work_that_is_never_present_is_still_reported(self):
+        w = dict(OBJECTS[1], id='W-NEVER', built={'never': True})
+        oo = self.with_objects([w])['overlay_objects']
+        self.assertTrue(any('W-NEVER' in p and 'never present' in p for p in oo['problems']), oo['problems'])
+
     # ------------------------------------------------------------------------------------------ injected defects
     def test_two_tiers_that_differ_by_colour_alone_are_reported(self):
         self.edit('config.mjs', "'inferred':             { color: '#e0b250', dash: [7, 4],  glyph: 'diamond',  label: 'Inferred' }", "'inferred':             { color: '#e0b250', dash: [2, 4],  glyph: 'triangle',  label: 'Inferred' }")

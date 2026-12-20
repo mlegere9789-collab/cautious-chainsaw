@@ -3912,9 +3912,9 @@
    "dimensions": null,
    "gap_printed": "Surface, width, grade",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [
     "Wiki-Battlefield"
    ],
@@ -3938,9 +3938,9 @@
    "dimensions": null,
    "gap_printed": "1863 surface not stated",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [],
    "weak_source": false,
    "conflicts": [],
@@ -3962,9 +3962,9 @@
    "dimensions": null,
    "gap_printed": "1863 width",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [],
    "weak_source": false,
    "conflicts": [],
@@ -3991,9 +3991,9 @@
    "dimensions": null,
    "gap_printed": "Width",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [],
    "weak_source": false,
    "conflicts": [],
@@ -4015,9 +4015,9 @@
    "dimensions": null,
    "gap_printed": "Surface, width",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [],
    "weak_source": false,
    "conflicts": [],
@@ -4039,9 +4039,9 @@
    "dimensions": null,
    "gap_printed": "n/a",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [],
    "weak_source": false,
    "conflicts": [],
@@ -4064,9 +4064,9 @@
    "dimensions": null,
    "gap_printed": "Open gap",
    "parse_status": "parsed",
-   "tier": null,
+   "tier": "plausible-procedural",
    "tier_printed": null,
-   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer).",
+   "tier_note": "B.8.4 prints no tier column; roads are rendered from the 1863 vector layer with a generic surface tagged plausible-procedural until a source is found (B.8.4 footer). The record carries that tier (Q23.2): the surface is the weakest part and the product reads it from this field.",
    "source_keys": [],
    "weak_source": false,
    "conflicts": [],
@@ -4087,13 +4087,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Named only in schedule row S-033; no B.8.2/B.8.3 row.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-033"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-033, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-033 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "ENV-evergreen-cemetery",
@@ -4106,13 +4108,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Named in S-045 and in the gatehouse row; the cemetery itself has no B.8.2 row.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-045"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-045, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-045 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "ENV-confederate-position",
@@ -4125,13 +4129,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Object of S-067; not a structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-067"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-067, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-067 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "ENV-plum-run",
@@ -4144,13 +4150,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Object of S-069; terrain, not a structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-069"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-069, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-069 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "GROUP-hospital-sites",
@@ -4163,13 +4171,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Object of S-070 is generic; covers the H-nn sites.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-070"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-070, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-070 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "PERSON-armistead",
@@ -4182,13 +4192,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Object of S-072 is a person, not a structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-072"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-072, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-072 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "RD-gettysburg-railroad",
@@ -4201,7 +4213,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Object of S-076 (\"Railroad\"); no B.8.4 row beyond the trestle.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
@@ -4213,7 +4225,9 @@
    ],
    "schedule_rows": [
     "S-076"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-076, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-076 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-080-land",
@@ -4226,7 +4240,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-080 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4234,7 +4248,9 @@
    ],
    "schedule_rows": [
     "S-080"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-080, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-080 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-081-reburials",
@@ -4247,7 +4263,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-081 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4255,7 +4271,9 @@
    ],
    "schedule_rows": [
     "S-081"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-081, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-081 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-082-layout",
@@ -4268,7 +4286,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-082 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4276,7 +4294,9 @@
    ],
    "schedule_rows": [
     "S-082"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-082, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-082 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-083-platform",
@@ -4289,7 +4309,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-083 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4297,7 +4317,9 @@
    ],
    "schedule_rows": [
     "S-083"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-083, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-083 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-084-surrounding-ground",
@@ -4310,7 +4332,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-084 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4318,7 +4340,9 @@
    ],
    "schedule_rows": [
     "S-084"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-084, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-084 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-085-season",
@@ -4331,7 +4355,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-085 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4339,7 +4363,9 @@
    ],
    "schedule_rows": [
     "S-085"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-085, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-085 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-086-sun-sky",
@@ -4352,7 +4378,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-086 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4360,7 +4386,9 @@
    ],
    "schedule_rows": [
     "S-086"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-086, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-086 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-087-crowd",
@@ -4373,7 +4401,7 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-087 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [
@@ -4381,7 +4409,9 @@
    ],
    "schedule_rows": [
     "S-087"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-087, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-087 name it as the object of a state change; nothing else is known of it here"
   },
   {
    "id": "WS-088-torch-lit-evening",
@@ -4394,13 +4424,15 @@
    "dimensions": null,
    "parse_status": "parsed",
    "parse_note": "Epilogue world-state element introduced by schedule row S-088 (Nov 1863); not a B.8.2 structure.",
-   "tier": null,
+   "tier": "inferred",
    "source_keys": [],
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
     "S-088"
-   ]
+   ],
+   "tier_note": "a stub named by schedule row(s) S-088, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
+   "reasoning": "the object exists in this record only because the plan's schedule row(s) S-088 name it as the object of a state change; nothing else is known of it here"
   }
  ]
 }

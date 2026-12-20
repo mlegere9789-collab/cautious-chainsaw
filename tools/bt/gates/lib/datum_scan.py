@@ -139,6 +139,12 @@ def select(doc, path):
     return []
 
 
+def is_wrapper(d):
+    """A dict that holds nothing of its own: it is empty (`fields: {}` of an absent unit) or every value is a dict and every one of those is itself a member with a `tier` (`fields`, `pieces`). It is a container of marked members, not a
+    datum, so it is not judged as an untiered member; a dict with any scalar, list or untiered child of its own is content and stays a member (Q23.2: "every item", not every wrapper)."""
+    return all(isinstance(v, dict) and 'tier' in v for v in d.values())
+
+
 def walk_members(doc, cid, fname, tiernames, fields=None, skip_paths=()):
     """Every dict with a `tier` key is a member; a dict without `tier` inside a container whose dicts mostly have one is a member with no tier."""
     out = []
@@ -157,7 +163,7 @@ def walk_members(doc, cid, fname, tiernames, fields=None, skip_paths=()):
             vals = [v for v in o.values() if isinstance(v, dict)]
             if len(vals) >= 3 and sum(1 for v in vals if 'tier' in v) * 2 > len(vals):
                 for k, v in o.items():
-                    if isinstance(v, dict) and 'tier' not in v and not any((path + '.' + str(k)).startswith(s) for s in skip_paths):
+                    if isinstance(v, dict) and 'tier' not in v and not is_wrapper(v) and not any((path + '.' + str(k)).startswith(s) for s in skip_paths):
                         out.append(normalize(dict(v, tier=None), cid, rec_id(path + '.' + str(k)), fields, tiernames))
         elif isinstance(o, list):
             dl = [v for v in o if isinstance(v, dict)]
@@ -165,7 +171,7 @@ def walk_members(doc, cid, fname, tiernames, fields=None, skip_paths=()):
                 visit(v, '%s[%d]' % (path, i))
             if len(dl) >= 3 and sum(1 for v in dl if 'tier' in v) * 2 > len(dl):
                 for i, v in enumerate(o):
-                    if isinstance(v, dict) and 'tier' not in v:
+                    if isinstance(v, dict) and 'tier' not in v and not is_wrapper(v):
                         out.append(normalize(dict(v, tier=None), cid, rec_id('%s[%d]' % (path, i)), fields, tiernames))
 
     visit(doc, '$')

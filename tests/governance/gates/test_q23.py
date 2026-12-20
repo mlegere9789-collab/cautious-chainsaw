@@ -237,6 +237,41 @@ class Q23(unittest.TestCase):
         del W.things(w)[3]['register']
         self.fails(self.go(w), 'no usable register entry', 'Q23/Q23.8/t.things')
 
+    def timeline_world(self, rows, entries):
+        # the Events rows are a datum class of kind `timeline`; a row carries no register field, its register entries are the ones whose index record names it in `rows` (Q23 triage, 47 of 57 open-gap rows)
+        w = self.w()
+        w['fixture/datum_classes.json']['classes'].append({'id': 't.timeline', 'label': 'timeline rows', 'source': {'kind': 'timeline', 'file': BT + 'GOVERNANCE/timeline_seed.jsonl'}, 'files': [], 'visible': True, 'claims': True})
+        w[BT + 'GOVERNANCE/timeline_seed.jsonl'] = [{'id': i, 'tier': tier, 'text_raw': 'x | y | -'} for i, tier in rows]
+        for eid, status, listed in entries:
+            w[GOV + 'register_index.json'].append({'id': eid, 'status': status, 'tier': 'plausible-procedural', 'marking': 'tier glyph 2', 'searched': 'searched', 'rows': listed})
+            w[GOV + 'register/%s.md' % eid] = '# %s\n\n| Field | Content |\n|---|---|\n| ID | %s |\n| Confidence tier | plausible-procedural |\n| Product marking | tier glyph 2 |\n| Status | %s |\n' % (eid, eid, status)
+        return w
+
+    def test_open_gap_timeline_row_listed_by_an_open_register_entry_has_its_entry(self):
+        rec = self.go(self.timeline_world([('T1-001', 'open gap')], [('EG-7001', 'open', ['T1-001'])]))
+        self.assertEqual(fx.items_by_id(rec)['Q23/Q23.8/t.timeline']['result'], 'PASS', fx.items_by_id(rec)['Q23/Q23.8/t.timeline']['reason'])
+
+    def test_open_gap_timeline_row_that_no_register_entry_lists_is_fail(self):
+        it = self.fails(self.go(self.timeline_world([('T1-001', 'open gap'), ('T1-002', 'open gap')], [('EG-7001', 'open', ['T1-001'])])), 'no usable register entry', 'Q23/Q23.8/t.timeline')
+        self.assertEqual(it['evidence']['first'], ['timeline:T1-002'])
+
+    def test_open_gap_timeline_row_with_the_entry_the_seed_opened_for_it_has_its_entry(self):
+        # 10 of the 57 rows are in no `rows` list: the seed opened one entry per open-gap row, titled `Timeline open gap <row id>`
+        w = self.timeline_world([('T1-001', 'open gap')], [])
+        w[GOV + 'register_index.json'].append({'id': 'EG-TL-T1-001', 'status': 'open', 'tier': 'inferred', 'title': 'Timeline open gap T1-001', 'marking': 'Evidence-layer marker', 'searched': 'PDF B.2'})
+        w[GOV + 'register/EG-TL-T1-001.md'] = '# EG-TL-T1-001\n\n| Field | Content |\n|---|---|\n| ID | EG-TL-T1-001 |\n| Confidence tier | inferred |\n| Product marking | Evidence-layer marker |\n| Status | open |\n'
+        rec = self.go(w)
+        self.assertEqual(fx.items_by_id(rec)['Q23/Q23.8/t.timeline']['result'], 'PASS')
+
+    def test_a_similar_title_for_another_row_is_no_link(self):
+        w = self.timeline_world([('T1-001', 'open gap')], [])
+        w[GOV + 'register_index.json'].append({'id': 'EG-TL-T1-002', 'status': 'open', 'tier': 'inferred', 'title': 'Timeline open gap T1-002', 'marking': 'Evidence-layer marker', 'searched': 'PDF B.2'})
+        w[GOV + 'register/EG-TL-T1-002.md'] = '# EG-TL-T1-002\n\n| Field | Content |\n|---|---|\n| ID | EG-TL-T1-002 |\n| Confidence tier | inferred |\n| Product marking | Evidence-layer marker |\n| Status | open |\n'
+        self.fails(self.go(w), 'no usable register entry', 'Q23/Q23.8/t.timeline')
+
+    def test_open_gap_timeline_row_listed_only_by_a_closed_entry_is_fail(self):
+        self.fails(self.go(self.timeline_world([('T1-001', 'open gap')], [('EG-7001', 'closed', ['T1-001'])])), 'no usable register entry', 'Q23/Q23.8/t.timeline')
+
     def test_open_gap_units_that_are_not_drawn_have_no_map_marker(self):
         w = self.w()
         W.layer(w)['classes']['layer.units'].append(W.rec('unit:u3', 'open gap', ['SRC-A'], register_ids=['EG-0001'], extra={'drawn': False}))

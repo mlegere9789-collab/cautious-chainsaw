@@ -109,6 +109,8 @@ INVENTORY = {
                          "pdf_defect": "The by-type rows as printed sum to 360 Union / 286 Confederate, not the printed totals 366 / 282 (differences -6 / +4); both the rows and the totals are kept as printed; the sums above are recomputed from the printed rows"},
 }
 BATTERY_ARMAMENT_KNOWN = {
+    "tier": "inferred", "tier_printed": "documented",
+    "tier_note": "printed as documented from Stone Sentinels and one report; no extract of any of these pages was checked against the claim (claim_support_verified is false for each source key of the kit), so the record is marked inferred until the support is read (Law cl.4)",
     "printed": "Known Gettysburg gun types by battery (Stone Sentinels unless noted): Cushing (Bty A, 4th US) six 3-inch rifles; Hazlett (Bty D, 5th US) six 10-pdr Parrotts; 2nd Connecticut four 14-pdr James rifles and two 12-pdr howitzers; 5th NY (Taft) six 20-pdr Parrotts; W.Va. Bty C four 10-pdr Parrotts; Calef (Bty A, 2nd US) six 3-inch rifles; Smith's 4th NY six 10-pdr Parrotts (monument); Hart's 15th NY four Napoleons; Bigelow's 9th Mass six Napoleons; Rorty's 1st NY B four 10-pdr Parrotts (Hazard's report); Woodruff's 1st US I six \"light 12-pdrs\"; Brown's 1st RI B six light 12-pdrs; Arnold's 1st RI A six 3-inch (Hazard's report, Iron Brigader). Remaining Union and Confederate types are in the order-of-battle tables below.",
     "source_keys": ["SS-Cushing-7888", "SS-Hazlett-10491", "SS-NYArt-1958", "SS-Calef-7820", "IronBrigader-Hazard"],
 }
@@ -168,6 +170,8 @@ AMMO_CHOICE = {"printed": "Union tactical ammunition choices (documented): Bigel
 # ---------------------------------------------------------------------------------------------------------------
 # B.6.14.3 Crew roles and the drill as animation states
 CREW = {
+    "tier": "inferred", "tier_printed": "documented",
+    "tier_note": "the drill sequence is printed as documented (NPS Fort Scott), but the plan says the timing of the twelve states is inferred and no extract of the sources was checked against each role (claim_support_verified is false for each source key of the kit): the record carries the weakest part, inferred; the cycle time and the crew-size conflict carry their own tier and basis below",
     "printed_sequence": "Documented sequence (NPS Fort Scott artillery drill page, a Union-pattern light-artillery demonstration): commands are commence firing, load, ready, fire, cease firing. No. 1 sponges while No. 3 thumbs the vent; No. 2 takes the round from No. 5 and puts it in the muzzle; No. 1 rams; the gunner sights; No. 3 moves the trail with the trailspike on the gunner's direction; No. 5 fetches the next round from Nos. 6 and 7 at the limber (No. 6 cuts the fuzes); the gunner steps clear and calls ready; No. 3 pricks the cartridge through the vent; No. 4 hooks the friction primer to the lanyard, inserts it and pulls the lanyard taut on \"Fire\"; after firing the piece is run back up. CVBT adds: No. 2 also uses the worm staff after firing; No. 6 tends the chest; No. 7 hands rounds; spare men handle horses; the prolonge is a long rope on the trail used to move the piece without hitching up.",
     "commands": ["commence firing", "load", "ready", "fire", "cease firing"],
     "roles": [

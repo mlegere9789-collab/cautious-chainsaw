@@ -482,7 +482,7 @@ unit("US.MN_CO_L", "Minnesota Company L (sharpshooter detachment attached to the
      hierarchy_printed="attached to the 1st Minnesota Infantry (II Corps, 2nd Div, 1st Bde)", corps="II", division="2nd", brigade="1st", group="sharpshooter_company",
      inherits="default.union.infantry", opens=[O("OPEN-MNCOL", "Minnesota Co. L: uniform, rifles; many other sharpshooter detachments existed, only this one identified", ["G13"], ["AHC-USSS-Bib", "Wiki-1MN"])],
      printed={"documented": "An Army Heritage bibliography states that Company L (Minnesota) was attached to the 1st Minnesota Infantry; the 1st Minnesota note elsewhere lists Co. L Sharps. Treat as a sharpshooter detachment with Sharps (weak). Many other sharpshooter detachments existed; only this one was identified.",
-              "open": "uniform not described", "default": "default Union infantry dress (inferred); NOT Berdan green", "tier": "weak"},
+              "open": "uniform not described", "default": "default Union infantry dress (inferred); NOT Berdan green", "tier": "inferred", "tier_printed": "weak", "weak_source": True, "tier_note": "printed 'weak': tier inferred, weak (the rule of kit_reference.py for a printed 'weak' row)"},
      fields={"weapon": F([A("sharps_unspecified_pattern", "all")], "inferred", ["AHC-USSS-Bib", "Wiki-1MN"], printed_weak=True, printed_raw="Treat as a sharpshooter detachment with Sharps (weak)",
                          assignment_id="UA-MNCOL", flagged=True, note="Sharps pattern (rifle vs carbine) not stated"),
              "badge": badge_field("II", "2nd")}, forbidden_tags=["berdan_green"], weapon_assignment_ids=["UA-MNCOL"])

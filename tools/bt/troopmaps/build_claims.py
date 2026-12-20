@@ -115,7 +115,7 @@ with open(out, 'w', encoding='utf8') as f:
                  activity='The map prints the label "%s" for this %s at this place' % (r['text'], 'brigade (movement arrow)' if r['kind'] == 'arrow' else r['kind']) + ('; ' + r['note'] if r['note'] else ''),
                  source=dict(report_id='BACHELDER-1876-S%d' % N, report_no=None, author='J. B. Bachelder (positions compiled for the War Department from official reports, private letters and consultations; topography Warren survey); Boston 1876; LOC 99447491',
                              printed_page=None, interpolated=False, quote=r['text'], crop=r['crop'], crop_spec='tools/bt/troopmaps/crops_%s.json' % sheet),
-                 tier='documented' if name_match else 'inferred', render_flag=0, weak_source=False, flag_single_source=True, claim_support_verified=True,
+                 tier='documented' if name_match else 'inferred', render_flag=0 if name_match else 1, weak_source=False, flag_single_source=True, claim_support_verified=True,
                  ocr_uncertain=bool(re.search(r'\[|\.\.\.|\?', r['text'] + r['note'])), conflicts_with=[],
                  note=('Single source. Compiled map, tier 2 (contemporary map) per PDF E.1 but compiled 13 years after the battle from the OR and testimony, so not independent of the OR. Day-level position (DEC-010). '
                        + ('Unit assignment: name matches the commander recorded in units.json. ' if name_match else 'Unit assignment is INFERRED: the printed name does not match a commander recorded in units.json for this unit; assigned through the commander chain/ordinal (see activity note). ')
