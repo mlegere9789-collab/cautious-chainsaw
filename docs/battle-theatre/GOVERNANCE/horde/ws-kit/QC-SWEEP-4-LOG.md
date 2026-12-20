@@ -4125,3 +4125,47 @@ The finding of the cs-cav lane (X2_SCOPE_CS hides commander statements): none of
 
 ### Checks
 cs-art-1c, cs-johnson, cs-rodes exit 0 plain (`--coverage --require-complete`) and `--strict`.
+
+## Gap search, art-corps and cav
+
+Groups us-art-corps (gaps 0307-0316) and us-cav (gaps 0214-0226), corpus 6772fbdf3452 (2,397 texts: the 2,386 of the first corpus and the 11 later library texts, scanned and merged; 820,362,576 bytes). Engine tools/bt/kit_gap_search2.py (precision-1; now with the context sections, `context` and `recall` commands). Two rounds: the cards of the engine (read in full), then the context sections (built and measured here; read in part).
+
+### Round 1: the cards of the engine
+- 5,152 cards read (us-art-corps 802, us-cav 4,350; 273 of them the promoted X3_ENTRY and X7_OWN items, read in full). Verdicts: 3,836 not a statement, 593 another unit, 450 another period, 267 another field (including the statements entered as lines), 6 lead only (National Park Service text, never used as a source).
+- 27 lines in the commit of round 1 (Waterman's battery C 1st Rhode Island guns, battery B 1st Pennsylvania 114 present, the Pennsylvania cavalry returns of 30 June and the commission's table, 1st Maine, 6th Michigan, arms of the 18th Pennsylvania, 7th and 6th Michigan, 5th New York, 3d Pennsylvania, 5th Michigan).
+- Engine misses found: the name damaged by the OCR ('1STH' for 18th, 'Seventeeth'), texts without newlines (the hocr of Pennsylvania at Gettysburg), tables whose labels the text layer separates from the figures, and units named only by their context (the next round).
+- The measured rules (X0_FORM, X1_ARM, X2_SCOPE, X2_ITEM, X5_CONTEXT) were measured once for all Union groups (samples of 398 to 430 reads, none a miss, upper 95% bound at most 0.92%), not on a stratified sample of these two groups; stated here as it is.
+
+### Recheck of X2_SCOPE on a commander gap (message of the cs-cav lane)
+The only commander field in these groups is gap 0312 (Battery E, 1st New York, fields commander, strength, casualties, horses, guns). Its 40 set-aside mentions of X2_SCOPE (34 distinct passages) were read in full: none states the commander of the battery at Gettysburg (they name the earlier Battery E of Wheeler, broken up in 1862, the battery in rows of the returns, and the tablets). The gap is applied with X2_SCOPE promoted for it, so its note counts them as read. No other gap of the two groups has a commander, officer or name field.
+
+### Round 2: the context sections
+Built in kit_gap_search2.py (`run_context`, `header_reports`, `recall_test`). A card is a cluster of hits (400 characters apart at most) of the field in a section:
+- own: the whole of a section or report of the unit: the ledger's own reports and state sections, the reports of the Official Records whose header names the unit although the ledger does not list them (a regiment or battery by its designation in the author's command; a brigade or division by its ordinal with its corps and division, or by its commander's surname with an OCR slip of one letter and the corps), the commander reports of a brigade or division, and whole books whose declared title or title page names one body (a sentence needs a subject of the body, a figure needs the campaign within 2,500 characters);
+- head: the lines after a heading naming the unit beyond the 3,000 characters a heading governs, to the next heading of another body;
+- ord: a bare ordinal of the unit ('the Eleventh') or 'the battery' inside the section opened by a mention of its brigade, division or battery commander (8,000 characters, to the next other brigade, division or battery);
+- cont: the text after a mention by full designation, up to the next designation of another body (5,000 characters), with a subject of the body or a pronoun;
+- batt: a battery named by the possessive of its commander in a list; corps: the badge of the corps, for the dress gaps.
+The figure cards of ord, cont, head and own sections need the campaign (Gettysburg, 1863 or a day of the campaign) within 2,500 characters of the hit.
+
+Recall, measured on statements known to exist: a seeded sample of 300 evidence lines of the Union groups (strength, casualties, horses, guns, arms, dress; quotes of the text layer of held texts), each searched as a gap of its unit and field; found = a card of that unit and text with a hit within 1,500 characters of the quote (or an item of the promoted rules).
+- final sample (seed 271828, drawn after the last change of the engine): engine alone 111 of 300 (37.0%, 95% interval 31.5% to 42.7%); engine with the context sections 199 of 300 (66.3%, 95% interval 60.7% to 71.7%). By field, found of n: strength 68/97, casualties 31/46, horses 7/9, guns 21/29, arms 24/39, dress 48/80. Found by mechanism (a line can be found by more than one): own 115, cont 57, corps 11, head 9, ord 7, batt 7.
+- earlier runs of two other seeds (20261221, 31415926), whose misses were read to find the causes: engine 101 to 115 of 300, engine with context 213 (before the volume filters) and 191 to 207 (after each of five volume changes). The sample of seed 31415926 was therefore examined; the sample of the final run was not.
+- Recall is not high. 101 of 300 known statements are still not reached: a brigade or division named by a nickname (Irish, Iron Brigade) or in the report of its acting commander; books of a regiment whose title does not name it; table rows whose labels the text layer separates from the figures; sentences without a figure ('the only casualty in the brigade'); item sentences without a cue of possession, issue or wear; and about 4% of the lines set aside by the measured rules. The record keeps the 300 lines (precision.context_search in gap-search-record.json.gz).
+
+Cards of the context sections of the two groups: 20,553 (own 8,745, corps 4,337, cont 3,940, ord 2,218, head 1,295, batt 18). Read: own sections and reports of the unit in full (all that are not whole books), the 18 batt cards, and two seeded samples of 350 groups each of the other cards (figure cards X8_CTX_FIG: population 4,772 groups; item cards X8_CTX_ITEM: population 6,484 groups), 1,835 cards in all.
+- Samples: figure cards, 1 group in 350 states the field for a unit (1st New Jersey Cavalry, 'about 250 strong' at Brandy Station); item cards, 14 in 350 (the badge of the corps in 11 groups, the carbines and sabres of the 6th Pennsylvania, the sabre and carbines of the 1st Pennsylvania as first armed, the cavalry without badges). The rates exceed 1% (upper 95% bounds 1.6% and 6.5%), so these classes are NOT used as exclusion rules: their cards stay unread and each gap note says how many (counts in the notes).
+- 18,718 cards are unread and kept in docs/battle-theatre/GOVERNANCE/horde/ws-kit/ctx-unread-art-cav.json.gz (unit, text, offsets, gaps) for another lane. By the rates of the samples more statements remain among them; the gaps of these two groups are therefore "not found in the engine's cards, the unit's sections and reports and a sample of the rest", not "not found in the held texts". Stated plainly: this is not complete.
+
+### Lines (round 2)
+- us-cav: 1 source line (Annals of the Sixth Pennsylvania Cavalry) and 9 evidence lines: 1st Pennsylvania, drawn sabers on 3 July (address in Pennsylvania at Gettysburg) and four companies on 16 July; 18th Pennsylvania, an old sabre and pistols from April 1863; 4th Pennsylvania, 250 horses on leaving Gettysburg; 1st New Jersey, 'about 250 strong' (Beaumont) and the saber 'generally' used, both at Brandy Station; 6th Pennsylvania, carbines and sabres (newspaper of 13 June in the Annals); the cavalry without corps badges (General Orders 53, 12 May 1863).
+- us-art-corps: 36 lines of the badge of the corps for the batteries of corps 1, 2, 3, 5, 6, 11 and 12 (circular of 21 March 1863, inferred for the battery from its corps). By the rule that a gap of every dress item lists no unit with a dress line, gap 0307 left the file and nine gaps of single items (0355 to 0363: headgear, coat, trousers, shoes, shirt, sash, accoutrements, pack, flags and instruments) took its 36 units; 56 passages new to those narrower gaps were read.
+- Not entered, with the reason: the 1st Pennsylvania's first arms (sabre, pistol, carbines; a history of the Reserve Corps) because the text gives no day; the 12th Illinois (upper bound of 130 men on 8 June) and the 1st Vermont (840 present, about 600 in the ranks, without a day); distribution of Spencer carbines to Buford's division (not named for a regiment).
+
+### Checks
+Both groups pass `kit_evidence_check.py <group> --coverage --require-complete` and `--strict`; `kit_evidence_selftest.py` 199 checks, 0 failed; 517 tests of the kit evidence and gap search (tests/governance, 8 new for the context search) pass; `check_governance.py` exits 0.
+
+### Not done
+- the 18,718 unread context cards (above); the recall of the context search (66.3%) is far from complete;
+- no stratified sample of the existing rules on these two groups;
+- 2,143-file notes of other groups' gaps are not mine to update; those of these two groups carry the 2,397-text corpus.

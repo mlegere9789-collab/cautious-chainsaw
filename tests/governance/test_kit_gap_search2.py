@@ -324,5 +324,61 @@ class ItemFields(unittest.TestCase):
         self.assertEqual(pt['g:0007']['note'], 'see 0014')
 
 
+class ContextSearch(unittest.TestCase):
+    def test_slip_of_one_letter_in_a_surname_of_a_report_header(self):
+        self.assertTrue(S._lev1('HaU', 'Hall'))
+        self.assertTrue(S._lev1('Eowley', 'Rowley'))
+        self.assertTrue(S._lev1('Hobart', 'Hobar'))
+        self.assertFalse(S._lev1('Ward', 'Wood'))
+
+    def test_clusters_of_hits_are_400_apart_at_most(self):
+        self.assertEqual(S._clusters([10, 300, 650, 2000]), [[10, 300, 650], [2000]])
+        self.assertEqual(S._clusters([]), [])
+
+    def test_bare_ordinal_of_the_unit_but_not_a_full_designation(self):
+        r = S.ordinal_regexes({'desig': [(11, 'pennsylvania')]})
+        self.assertTrue(r.search('the Eleventh lost 20 men'))
+        self.assertTrue(r.search('the 11th was ordered'))
+        self.assertIsNone(r.search('the 111th and 21,000 men, 11,000 men'))
+        self.assertTrue(S.BARE_STOP.match(' Pennsylvania'))
+        self.assertTrue(S.BARE_STOP.match(' Corps'))
+        self.assertIsNone(S.BARE_STOP.match(' lost 20 men'))
+
+    def test_bare_battery(self):
+        self.assertTrue(S.BARE_BATTERY.search('The battery lost four horses'))
+        self.assertTrue(S.BARE_BATTERY.search('my guns were silenced'))
+        self.assertIsNone(S.BARE_BATTERY.search('the batteries opened'))
+
+    def test_guns_of_a_battery_stated_by_the_calibre(self):
+        import re
+        rx = re.compile('guns|pieces|pounder|inch', re.I)
+        for t in ["Stevens' (Fifth Maine, six 12-pounders)", "Taft's six 20-pounder Parrotts", 'four 3-inch guns', 'six 3-inch']:
+            self.assertTrue(S.stmt_hits(t, 'guns', None, rx, 'inline'), t)
+        self.assertFalse(S.stmt_hits('the guns were silent', 'guns', None, rx, 'inline'))
+
+    def test_badge_words_of_a_corps(self):
+        self.assertTrue(S.BADGE_WORDS.search('the Twelfth Corps wore a star'))
+        self.assertTrue(S.BADGE_WORDS.search('the badge was a trefoil'))
+        self.assertIsNone(S.BADGE_WORDS.search('the corps marched at dawn'))
+
+    def test_division_and_brigade_numbers(self):
+        u = units()
+        self.assertEqual(S.division_number('us-3c-1d-ward'), 1)
+        self.assertEqual(S.ordinal_of('us-3c-1d-ward', u), 2)
+        self.assertEqual(S.ordinal_of('us-1c-3d', u), 3)
+
+    def test_recall_population_is_quotes_of_the_text_layer_in_held_texts(self):
+        pop = S.recall_population(['us-cav'])
+        self.assertTrue(pop)
+        for p in pop[:50]:
+            self.assertTrue(os.path.isfile(os.path.join(S.ROOT, p['rel'])))
+            self.assertGreater(p['end'], p['offset'])
+            self.assertIn(p['field'], S.RECALL_FIELDS)
+
+    def test_recall_interval_of_a_count(self):
+        lo, hi = S.clopper_pearson(97, 300)
+        self.assertTrue(0.26 < lo < 0.30 and 0.37 < hi < 0.40, (lo, hi))
+
+
 if __name__ == '__main__':
     unittest.main()

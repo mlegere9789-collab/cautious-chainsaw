@@ -552,7 +552,7 @@ SHAPE = {
                  r'(?:strength|numbered|numbering|aggregate|present for duty|effectives?|carried into|took into|taken into|went into|brought into|engaged|for duty|present)[^.;]{0,50}?(?<![\d,])%s(?![\d,])' % FIG],
     'casualties': [r'%s[^.;]{0,25}?(?:killed|wounded|missing|captured|prisoners|casualties)' % FIG, r'(?:killed|wounded|missing|loss|lost|casualties)[^.;]{0,40}?(?<![\d,])%s(?![\d,])' % FIG],
     'horses': [r'%s\s*(?:\w+\s+){0,2}(?:horses?|mules?)' % FIG, r'(?:horses?|mules?)[^.;]{0,30}?(?<![\d,])%s(?![\d,])' % FIG],
-    'guns': [r'%s\s+(?:[\w-]+\s+){0,3}(?:guns?|pieces|howitzers?|napoleons?|parrotts?|cannon)\b' % FIG, r'(?:guns?|pieces|howitzers?|cannon)[^.;]{0,30}?(?<![\d,])%s(?![\d,])' % FIG],
+    'guns': [r'%s\s+(?:[\w-]+\s+){0,3}(?:guns?|pieces|howitzers?|napoleons?|parrotts?|cannon)\b' % FIG, r'%s\s+(?:[\w-]+\s+){0,2}(?:\d+-?\s?pound(?:er)?s?|\d+-?\s?inch|rifled|smooth-?bores?|rifles)\b' % FIG, r'(?:guns?|pieces|howitzers?|cannon)[^.;]{0,30}?(?<![\d,])%s(?![\d,])' % FIG],
 }
 SHAPE = {k: [re.compile(x, re.I) for x in v] for k, v in SHAPE.items()}
 TABLE_FIG = re.compile(r'(?<![\d,])\d{2,5}(?![\d,])')
@@ -954,6 +954,8 @@ RULES = collections.OrderedDict([
     ('X2_ITEM', 'the unit is named (full designation, its arm) but the whole passage around the mention (the paragraph, up to 250 characters before and 450 after, or the lines a heading or table row governs) holds no statement of the item of the gap (a word of the item in a sentence with a cue of possession, issue, wear or use); the gaps of arms, dress and flags only'),
     ('X3_ENTRY', 'the mention stands in an entry about one soldier (a roster line, a case history: three or more words of the roster or case-history vocabulary within 220 characters) and the gap is not about officers'),
     ('X7_OWN', 'in a section or report held to be the unit\'s own the unit is not named, so a hit counts only when its sentence has a subject of the regiment (regiment, company, command, brigade, we, our, us, men, colonel ...): a sentence of the book about other bodies is set aside'),
+    ('X8_CTX_FIG', 'a card of the context-section search for a figure gap (a section or book of the unit, the lines after a heading, a bare ordinal inside the section of its brigade, the text after a mention) not read: the cards are a seeded sample of which the cards read state nothing of the field for the unit'),
+    ('X8_CTX_ITEM', 'a card of the context-section search for an arms, dress or flag gap (a section or book of the unit, the lines after a heading, a bare ordinal inside the section of its brigade, the text after a mention, the badge of the corps) not read: the cards are a seeded sample of which the cards read state nothing of the item for the unit'),
     ('X5_CONTEXT', 'a surname that names a brigade, division or battery has none of the unit\'s own context (its corps, division commander or regiments) within 1,200 characters'),
     ('X2_PHRASE', 'a body named by its function (the Union army, the Confederates, surgeons, musicians): the phrase is in a sentence that holds no word of the field, while the paragraph around it (up to 250 characters before and 450 after) does'),
     ('X6_SELF', 'a body named by its function, whose only word of the field lies inside the matched phrase itself (bugle in bugler, band in bandage): the passage holds no other word of the field'),
@@ -1051,6 +1053,8 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                 todo[rel].append(('n', uid, nm, s_, e_, kd_))
     elig = collections.Counter()
     for k, (rel, items) in enumerate(sorted(todo.items())):
+        if rel not in kinds:                                              # a search over part of the corpus (the recall test)
+            continue
         text = read_doc(rel, kinds[rel])
         for it in items:
             if it[0] == 'm':
@@ -1429,7 +1433,7 @@ OLD_SENTENCE = re.compile(r'\s*(?:Searched in all held texts|Held texts searched
 
 def rule_text_short(r):
     return {'X0_FORM': 'a bare number, surname or partial designation', 'X1_ARM': 'another arm or battery of the number', 'X2_SCOPE': 'a mention whose scope holds no statement of the field', 'X2_ITEM': 'a mention whose passage holds no statement of the item',
-            'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies',
+            'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X8_CTX_FIG': 'a card of the context sections for a figure, not read (a sample was)', 'X8_CTX_ITEM': 'a card of the context sections for an item, not read (a sample was)', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies',
             'X2_PHRASE': 'a mention of a body named by its function whose sentence holds no word of the field (the paragraph around it does)', 'X6_SELF': 'a mention whose only word of the field lies inside the matched phrase itself'}.get(r, r)
 
 
@@ -1682,9 +1686,563 @@ def cmd_apply(plan_path, scratch_dir):
     return 2
 
 
+# ------------------------------------------------------------------------------------------------------------------------------
+# context sections: a unit named only by its number inside the narrative of its brigade or division ('the Eleventh' in the Third Brigade's section)
+CTX_WINDOW = 8000
+_STATE_ALT = '|'.join(v for _k, vs in STATES.items() for v in vs)
+BARE_STOP = re.compile(r"[\s,]*(?:regiment|regt\.?|reg\.?)?[\s,]*(?:(?:%s)(?![a-z])|corps|army|division|brigade|battalion|battery|cavalry|artillery|infantry|sharpshooters|engineers|of\s+(?:january|february|march|april|may|june|july|august|september|october|november|december)|day\b|hour|o'clock)" % _STATE_ALT, re.I)
+
+
+def ordinal_regexes(sp):
+    """The bare forms of the unit's number: '11th', '11 th', 'Eleventh' (the number alone, the state not printed)."""
+    forms = set()
+    for n, _st in sp['desig']:
+        forms.add(r"(?<![\d,.$])%d\s?(?:st|nd|rd|th|d)\b" % n)
+        for w, v in WORDMAP.items():
+            if v == n:
+                forms.add(r"(?<![A-Za-z])%s(?![A-Za-z-])" % re.sub(r'\s+', r'[\\s-]+', w))
+    return re.compile('|'.join(sorted(forms)), re.I) if forms else None
+
+
+BARE_BATTERY = re.compile(r"(?<![A-Za-z])(?:the|this|our|my|his)\s+(?:battery|section|guns|pieces)(?![A-Za-z])", re.I)
+
+
+def context_anchors(uid, units):
+    """The commanders' surnames of the unit's parents up to the division (a battery: its own commander and its artillery brigade's)."""
+    names, cur, k = set(), units.get(uid), 0
+    if units.get(uid, {}).get('level') == 'battery':
+        for sn in commander_surnames(units[uid]):
+            if sn.lower() not in SURNAME_STOP and len(sn) >= 3:
+                names.add(sn)
+    while cur and k < 3:
+        par = units.get(cur.get('parent'))
+        if not par or par.get('level') in ('corps', 'army'):
+            break
+        for sn in commander_surnames(par):
+            if sn.lower() not in SURNAME_STOP and len(sn) >= 3:
+                names.add(sn)
+        cur, k = par, k + 1
+    return names
+
+
+CTX_HEADMAX = 30000
+CTX_KINDS = ('own', 'head', 'ord', 'batt', 'cont', 'corps')
+CONT_WINDOW = 5000
+PERIOD_RX = re.compile(r'gettysburg|\b1863\b|\bjuly\s+[1-5]\b|\bjune\s+(?:1[5-9]|2\d|30)\b|\bhagerstown\b|\bwilliamsport\b|\bwestminster\b|\bhanover\b', re.I)
+PRONOUN_RX = re.compile(r"(?<![A-Za-z])(?:It|Its|They|Their|Itself)(?![A-Za-z])")
+BOOK_OWN = ('title page', 'declared title', 'whole')
+_SENT_EDGE = re.compile(r'[.!?]["\u201d\u2019)]?\s+(?=["\u201c\u2018(\[]?[A-Z])')
+
+
+def subject_near(text, pos, reach=400):
+    """True when the sentence of text[pos] has a subject of the regiment or battery (SUBJECT)."""
+    a = max(0, pos - reach)
+    left = text[a:pos]
+    cut = [m.end() for m in _SENT_EDGE.finditer(left)]
+    a = a + cut[-1] if cut else a
+    right = text[pos:pos + reach]
+    m = _SENT_EDGE.search(right)
+    b = pos + (m.start() + 1 if m else len(right))
+    return bool(SUBJECT.search(text[a:b]))
+BADGE_WORDS = re.compile(r'badge|trefoil|crescent|lozenge|insignia|maltese|greek cross|diamond|emblem|disk\b|\bstar\b', re.I)
+TITLE_DOC_MAX = 2600000
+
+
+def _clusters(pos, gap=400):
+    pos = sorted(set(pos))
+    out, cur = [], [pos[0]] if pos else []
+    for p in pos[1:]:
+        if p - cur[-1] <= gap:
+            cur.append(p)
+        else:
+            out.append(cur)
+            cur = [p]
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _lev1(a, b):
+    """True when the two words differ by at most one letter (an OCR slip: 'HaU' for 'Hall', 'Eowley' for 'Rowley')."""
+    a, b = re.sub(r'(?<=[a-z])U', 'll', a).lower(), b.lower()           # 'HaU' for 'Hall'
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) <= 1
+    if len(a) < len(b):
+        a, b = b, a
+    return any(a[:i] + a[i + 1:] == b for i in range(len(a)))
+
+
+def ordinal_of(uid, units):
+    """The ordinal of a brigade among the brigades of its division (the order of the plan's table), of a division among those of its corps (its id: '-2d')."""
+    e = units[uid]
+    if e.get('level') == 'division':
+        m = re.search(r'-(\d)d(?:$|-)', uid)
+        return int(m.group(1)) if m else None
+    sib = [k for k, v in units.items() if v.get('parent') == e.get('parent') and v.get('level') == 'brigade']
+    return sib.index(uid) + 1 if uid in sib and len(sib) < 6 else None
+
+
+def division_number(uid):
+    m = re.search(r'-(\d)d(?:-|$)', uid)
+    return int(m.group(1)) if m else None
+
+
+_REPORT_CACHE = {}
+
+
+def or_records():
+    """[(local_path, record)] of the reports of the Official Records parts held (27-1, 27-2, 27-3)."""
+    if not _REPORT_CACHE:
+        import or27_find as F
+        reg = K.registry()
+        out = []
+        for part in (1, 2, 3):
+            sid = 'OR27-%d' % part
+            if sid not in reg:
+                continue
+            try:
+                P = F.get_part(part)
+            except Exception:
+                continue
+            for r in P.records:
+                if r.get('kind') == 'report':
+                    out.append((reg[sid]['local_path'], r))
+        _REPORT_CACHE['r'] = out
+    return _REPORT_CACHE['r']
+
+
+def header_reports(uid, units, specs):
+    """The reports of the Official Records whose header (its author, his command, the head of the report) names the unit although the ledger does not list them as its own: a regiment or battery named by its
+    designation in the author's command ('Report of Col. X, Eighty-third Pennsylvania Infantry', not 'commanding Third Brigade'); a brigade or division by its commander's surname (an OCR slip allowed) with the
+    corps of the unit and the word brigade or division in the first 1,200 characters of the report."""
+    sp = specs[uid]
+    e = units[uid]
+    out = []
+    ctok = None
+    if sp['kind'] == 'name':
+        toks = corps_tokens(uid, units)
+        ctok = re.compile('|'.join(toks), re.I) if toks else None
+    words = [n for n in sp['names'] if len(n) >= 3 and n.lower() not in SURNAME_STOP]
+    for rel, r in or_records():
+        scope = r.get('unit_scope') or ''
+        if sp['kind'] in ('reg', 'battery'):
+            if re.search(r'commanding\s+(?:\w+\s+){0,3}(?:brigade|division|corps|artillery)', scope, re.I) or re.search(r'brig|div', scope[-40:], re.I):
+                continue
+            for n, st, s_, e_ in scan_designations(scope):
+                if (n, st) in sp['desig'] and classify_designation(sp, scope, n, st, s_, e_)[0] == 'accept':
+                    out.append((rel, r['start_offset'], r['end_offset'], r['id']))
+                    break
+        elif ctok is not None:
+            if rel not in _DOC_CACHE:
+                _DOC_CACHE[rel] = read_doc(rel)
+            head = _DOC_CACHE[rel][r['start_offset']:r['start_offset'] + 1200]
+            on = ordinal_of(uid, units) if sp['level'] in ('brigade', 'division') else None
+            ok = False
+            if on:
+                forms = r'(?:%s|%d(?:st|d|nd|rd|th))' % (_ONES[on], on)
+                if sp['level'] == 'brigade':
+                    dn = division_number(uid)
+                    ok = bool(dn) and bool(re.search(r'commanding\s+%s\s+brig' % forms, scope, re.I)) and bool(re.search(r'(?:%s|%d(?:st|d|nd|rd|th))\s+div' % (_ONES[dn], dn), head, re.I))
+                else:
+                    ok = bool(re.search(r'commanding\s+(?:\w+\s+){0,2}%s\s+div' % forms, scope, re.I))
+                ok = ok and bool(ctok.search(head))
+            if not ok and words:
+                last = re.sub(r'[^A-Za-z -]', '', r.get('author') or '').split()
+                ok = bool(last) and any(_lev1(last[-1], w) for w in words) and bool(ctok.search(head)) and bool(re.search(r'brig|div' if sp['level'] != 'division' else r'div', head, re.I))
+            if ok:
+                out.append((rel, r['start_offset'], r['end_offset'], r['id']))
+    return out
+
+
+_DOC_CACHE = {}
+
+
+def _own_ctx_segments(uid, units, specs):
+    """The unit's own segments (own_segments) and, for a brigade or division, the reports of its commander the ledger lists as commander_match: whole, not cut at a heading and not filtered by the subject of a sentence."""
+    segs = list(own_segments(uid, units, specs))
+    e = units[uid]
+    if specs[uid]['kind'] == 'name':
+        import or27_find as F
+        have = {x[3] for x in segs}
+        for rid in (e.get('reports') or {}).get('commander_match') or []:
+            m = re.match(r'^OR27-(\d)-R\d+$', rid)
+            if not m or rid in have:
+                continue
+            P = F.get_part(int(m.group(1)))
+            for r in P.records:
+                if r['id'] == rid:
+                    segs.append((K.registry()['OR27-%s' % m.group(1)]['local_path'], r['start_offset'], r['end_offset'], rid))
+    have = {x[3] for x in segs}
+    segs += [x for x in header_reports(uid, units, specs) if x[3] not in have]
+    return segs
+
+
+def run_context(scan_path, out_path, groups=None, window=CTX_WINDOW, engine_path=None):
+    """The context sections: statements in a text the unit is not named in sentence by sentence but whose section is the unit's.
+    own   the whole of a section or report held to be the unit's own (the sentence needs no subject of the regiment: 'The loss is 136'), and the reports of the commander of a brigade or division;
+    head  the lines that follow a heading naming the unit beyond the 3,000 characters a heading governs, to the next heading of another body (30,000 characters at most);
+    ord   'the Eleventh' or 'the battery' inside the section of its brigade, division or battery commander, which opens at a mention of the commander's surname with the word brigade, division or battery;
+    batt  a battery named by the possessive of its commander and its state in a list of batteries ('Stevens' (Fifth Maine, six 12-pounders)').
+    A card is a cluster of hits (400 characters apart at most) of the field in the section."""
+    with open(scan_path, 'rb') as f:
+        scan = pickle.load(f)
+    specs, units = specs_for(groups)
+    gaps = us_gaps(groups)
+    gaps_of = collections.defaultdict(list)
+    for g in gaps:
+        for u in g['units']:
+            gaps_of[u].append(g)
+    canon = {}
+    for rel, kind, copies in scan['meta']['docs']:
+        canon[rel] = rel
+        for c in copies:
+            canon[c] = rel
+    kinds = {rel: kind for rel, kind, _c in scan['meta']['docs']}
+    skip = collections.defaultdict(list)                   # (uid, canonical rel, gid) -> hit positions of the engine's cards
+    if engine_path:
+        with open(engine_path, encoding='utf-8') as f:
+            for c in json.load(f)['cards']:
+                for gid, hl in c['gaps'].items():
+                    skip[(c['uid'], canon.get(c['rel'], c['rel']), gid)] += [h[0] for h in hl]
+    cards, counts, t0 = {}, collections.defaultdict(collections.Counter), time.time()
+
+    def add(uid, rel, text, lo, hi, g, hits, kind, form):
+        """hits: [(pos relative to text[lo:hi], word)]"""
+        if kind in ('cont', 'ord', 'head', 'own') and not str(form).startswith('OR27') and all(f in FIGRANK_FIELDS for f, _kf, _rx in g['fields']):
+            hits = [x for x in hits if PERIOD_RX.search(text, max(0, lo + x[0] - 2500), lo + x[0] + 2500)]     # a figure of the campaign: the page names Gettysburg, 1863 or a day of the campaign
+            if not hits:
+                counts[g['id']]['ctx_off_period'] += 1
+                return
+        pos = sorted(set(p for p, _w in hits))
+        sk = skip.get((uid, rel, g['id']), ())
+        for cl in _clusters(pos):
+            a_, b_ = lo + cl[0], lo + cl[-1]
+            if any(a_ - 300 <= q <= b_ + 300 for q in sk):
+                counts[g['id']]['ctx_in_engine_card'] += 1
+                continue
+            key0 = card_key(text, a_, a_ + 10)
+            ck = (uid, kind + ':' + key0)
+            c = cards.get(ck)
+            if c is None:
+                c = cards[ck] = {'uid': uid, 'rel': rel, 's': a_, 'e': b_, 'kind': 'ctx:' + kind, 'lo': lo, 'hi': hi, 'form': form, 'gaps': {}}
+            c['gaps'][g['id']] = [[lo + p, w.lower()] for p, w in sorted(set(hits)) if cl[0] <= p <= cl[-1]][:12]
+            counts[g['id']]['ctx_' + kind] += 1
+
+    def seg_hits(seg, g, kind='own'):
+        hits = []
+        for f, kf, rx in g['fields']:
+            hits += stmt_hits(seg, f, kf, rx, kind)
+        return hits
+
+    todo = collections.defaultdict(list)
+    # own
+    for uid in specs:
+        if not gaps_of.get(uid):
+            continue
+        for rel, lo, hi, label in _own_ctx_segments(uid, units, specs):
+            if canon.get(rel, rel) in scan['docs']:
+                todo[canon.get(rel, rel)].append(('own', uid, lo, hi, label))
+    for rel0, uid0 in WHOLE_DOC_OWN.items():
+        if uid0 in specs and gaps_of.get(uid0) and rel0 in canon and canon[rel0] in scan['docs']:
+            todo[canon[rel0]].append(('own', uid0, 0, scan['docs'][canon[rel0]]['len'], 'whole'))
+    by_desig = collections.defaultdict(list)
+    for uid, sp in specs.items():
+        if sp['kind'] in ('reg', 'battery') and gaps_of.get(uid):
+            for d in sp['desig']:
+                by_desig[d].append(uid)
+    for rel, d in scan['docs'].items():
+        for n, st, s_, e_ in d['des']:
+            for uid in by_desig.get((n, st), ()):
+                todo[rel].append(('des', uid, n, st, s_, e_))
+    anchors = {uid: context_anchors(uid, units) for uid, sp in specs.items() if sp['kind'] in ('reg', 'battery') and gaps_of.get(uid)}
+    bare = {uid: (ordinal_regexes(specs[uid]) if specs[uid]['kind'] == 'reg' else BARE_BATTERY) for uid in anchors}
+    titled = {}                                          # a source declared with a title that names one body ('Service with the Sixth Wisconsin Volunteers'): the history of that body
+    for fn in sorted(os.listdir(K.EV)):
+        if not fn.endswith('.jsonl') or fn == 'examples.jsonl':
+            continue
+        with open(os.path.join(K.EV, fn), encoding='utf-8') as f:
+            for raw in f:
+                if '"type":"source"' not in raw[:30] and '"type": "source"' not in raw[:30]:
+                    continue
+                o = json.loads(raw)
+                if o.get('local_path') and o.get('title'):
+                    titled[o['local_path'].replace(os.sep, '/')] = o['title']
+    for sid, r in K.registry().items():
+        if r.get('local_path') and r.get('title'):
+            titled.setdefault(r['local_path'].replace(os.sep, '/'), r['title'])
+    for rp, title in titled.items():
+        cr = canon.get(rp)
+        if cr is None or cr not in scan['docs'] or scan['docs'][cr]['len'] > TITLE_DOC_MAX:
+            continue
+        dd = {(n, st) for n, st, _s, _e in scan_designations(title)}
+        dd = {x for x in dd if x in by_desig}
+        if len(dd) == 1:
+            for uid in by_desig[next(iter(dd))]:
+                todo[cr].append(('own', uid, 0, scan['docs'][cr]['len'], 'declared title'))
+    for rel, d in scan['docs'].items():                  # a book whose title page names one body: the history of that body
+        if d['len'] > TITLE_DOC_MAX:
+            continue
+        early = {(n, st) for n, st, s_, _e in d['des'] if s_ < 4000}
+        if len(early) == 1:
+            for uid in by_desig.get(next(iter(early)), ()):
+                todo[rel].append(('own', uid, 0, d['len'], 'title page'))
+    for rel, d in scan['docs'].items():
+        if any(x[3] in ('brigade', 'division', 'battery') for x in d['names']):
+            todo[rel].append(('names',))
+    badge_units = {}                                       # corps token regex -> [(uid, gap)] of the gaps that ask for the badge of the corps
+    for uid in specs:
+        for g in gaps_of.get(uid, ()):
+            if any(f == 'dress' and kf in (None, '*', 'badge') for f, kf, _rx in g['fields']):
+                toks = corps_tokens(uid, units)
+                if toks:
+                    badge_units.setdefault('|'.join(toks), []).append((uid, g))
+    badge_rx = {k: re.compile(k, re.I) for k in badge_units}
+    if badge_rx:
+        for rel in scan['docs']:
+            todo[rel].append(('corps',))
+    BATT_NUM = r"(?:\d+|one|two|three|four|five|six|eight)[\s-]+(?:\w+[\s-]+)?(?:pound|guns?|pieces|howitzers?|rifles?|parrotts?|napoleons?|inch)"
+    for k, (rel, items) in enumerate(sorted(todo.items())):
+        text = read_doc(rel, kinds[rel])
+        full = None
+        for it in items:
+            if it[0] == 'own':
+                _t, uid, lo, hi, label = it
+                for g in gaps_of[uid]:
+                    h = seg_hits(text[lo:hi], g)
+                    if h and label in BOOK_OWN:                        # a whole book: a hit counts when its sentence has a subject of the unit (the book is about many bodies) and, for a figure, the page is of the campaign
+                        h = [x for x in h if subject_near(text, lo + x[0])]
+                        if h and all(f in FIGRANK_FIELDS for f, _kf, _rx in g['fields']):
+                            h = [x for x in h if PERIOD_RX.search(text, max(0, lo + x[0] - 2500), lo + x[0] + 2500)]
+                    if h:
+                        add(uid, rel, text, lo, hi, g, h, 'own', label)
+            elif it[0] == 'des':
+                _t, uid, n, st, s_, e_ = it
+                sp = specs[uid]
+                verdict, why = classify_designation(sp, text, n, st, s_, e_)
+                if sp['kind'] == 'battery' and verdict != 'accept' and why in ('no battery word', 'regiment of artillery without a battery letter'):
+                    pre = text[max(0, s_ - 40):s_]
+                    post = text[e_:e_ + 80]
+                    if (re.search(r"[A-Z][a-z]+['\u2019]s?\s*\(\s*$", pre) or re.search(r"^\s*[,)]", post)) and re.search(BATT_NUM, post, re.I) or (re.search(r"(?:^|[;:(])\s*$", pre) and re.search(r"^\s*,\s*(?:\w+\s+){0,2}(?:\d+|%s)\s+(?:officers|men|guns|horses|pieces|killed|wounded)" % _SP, post, re.I)):
+                        for g in gaps_of[uid]:
+                            lo, hi = max(0, s_ - 300), min(len(text), e_ + 500)
+                            h = seg_hits(text[lo:hi], g, 'inline')
+                            if h:
+                                add(uid, rel, text, lo, hi, g, h, 'batt', 'commander possessive')
+                    continue
+                if verdict != 'accept':
+                    continue
+                if mention_kind(text, s_, e_) != 'heading':
+                    # a mention in a sentence: the text that follows it up to the next mention of another body (5,000 characters at most), past the 450 characters an inline mention governs
+                    _k, lo0, hi0 = region_of(text, s_, e_)
+                    wend = min(len(text), e_ + CONT_WINDOW)
+                    mine = {(x, y) for x, y in sp['desig']}
+                    for n2, st2, a2, b2 in scan_designations(text[hi0:wend]):
+                        if (n2, st2) not in mine and a2 > 0:
+                            wend = hi0 + a2
+                            break
+                    if wend - hi0 < 120:
+                        continue
+                    for g in gaps_of[uid]:
+                        h = seg_hits(text[hi0:wend], g, 'inline')
+                        h = [x for x in h if subject_near(text, hi0 + x[0]) or PRONOUN_RX.search(text, max(0, hi0 + x[0] - 160), hi0 + x[0] + 60)]    # the sentence speaks of the body (regiment, battery, we, it, its)
+                        if h:
+                            add(uid, rel, text, hi0, wend, g, h, 'cont', 'after a mention')
+                    continue
+                _k, lo, hi = region_of(text, s_, e_)
+                seg = text[hi:hi + CTX_HEADMAX]
+                cut = None
+                for rx in (UNIT_LINE, CAPS_HEAD):
+                    m = rx.search(seg)
+                    if m and (cut is None or m.start() < cut):
+                        cut = m.start()
+                end = hi + (len(seg) if cut is None else cut)
+                if end - hi < 200:
+                    continue
+                for g in gaps_of[uid]:
+                    h = seg_hits(text[hi:end], g, 'heading')
+                    if h:
+                        add(uid, rel, text, hi, end, g, h, 'head', 'heading section')
+            elif it[0] == 'corps':
+                for k_, rx_ in badge_rx.items():
+                    for m in rx_.finditer(text):
+                        lo = max(0, m.start() - 300)
+                        hi = min(len(text), m.end() + 400)
+                        seg = text[lo:hi]
+                        bm = BADGE_WORDS.search(seg, max(0, m.start() - lo - 150), m.end() - lo + 200)
+                        if not bm:
+                            continue
+                        for uid, g in badge_units[k_]:
+                            add(uid, rel, text, lo, hi, g, [(m.start() - lo, bm.group())], 'corps', 'badge of the corps')
+            else:
+                d = scan['docs'][rel]
+                nm = [x for x in d['names'] if x[3] in ('brigade', 'division', 'battery')]
+                fulld = sorted((s_, e_) for _n, _st, s_, e_ in d['des'])
+                for uid, sns in anchors.items():
+                    if not sns or bare[uid] is None:
+                        continue
+                    mine = [x for x in nm if x[0] in sns]
+                    if not mine:
+                        continue
+                    others = [x[1] for x in nm if x[0] not in sns]
+                    seen_end = -1
+                    for _nm, s0, _e0, _kd in mine:
+                        if s0 < seen_end:
+                            continue
+                        hi = min(len(text), s0 + window)
+                        nxt = [o for o in others if s0 + 20 < o < hi]
+                        if nxt:
+                            hi = min(nxt)
+                        seen_end = hi
+                        for m in bare[uid].finditer(text, s0, hi):
+                            s_, e_ = m.start(), m.end()
+                            if specs[uid]['kind'] == 'reg' and (any(a_ <= s_ < b_ for a_, b_ in fulld if a_ - 2 <= s_ <= b_) or BARE_STOP.match(text, e_)):
+                                continue
+                            kind, lo, hi2 = region_of(text, s_, e_, 'inline')
+                            region = text[lo:hi2]
+                            for g in gaps_of[uid]:
+                                h = []
+                                for f, kf, rx in g['fields']:
+                                    h += scope_hits(region, s_ - lo, e_ - lo, f, kf, rx, 'inline')
+                                if h:
+                                    add(uid, rel, text, lo, hi2, g, h, 'ord', 'context:' + _nm)
+        if k % 200 == 0:
+            print('context %d/%d docs %.0fs, cards %d' % (k, len(todo), time.time() - t0, len(cards)), flush=True)
+    out = {'engine': ENGINE + '-context', 'scan': os.path.basename(scan_path), 'window': window, 'counts': {g: dict(c) for g, c in counts.items()}, 'cards': list(cards.values())}
+    with open(out_path, 'w', encoding='utf-8') as f:
+        json.dump(out, f)
+    print('context done: %d cards' % len(cards))
+    return out
+
+
+# the recall of the search: statements known to exist (the evidence lines of the union groups) searched for as the gaps are searched
+RECALL_FIELDS = ('strength', 'casualties', 'horses', 'guns', 'commander', 'officer', 'arms', 'dress')
+
+
+def recall_population(groups=None):
+    """[{'id','unit','field','kit_field','rel','offset','end','group'}] of evidence lines that a search by unit and field could be asked to find: a unit the engine names (regiment, battery, brigade, division), a text held on disk, a
+    quote of the text layer (not a table row read from the scan)."""
+    units = G1.all_units()
+    reg = K.registry()
+    out = []
+    for fn in sorted(os.listdir(K.EV)):
+        if not fn.endswith('.jsonl') or fn == 'examples.jsonl':
+            continue
+        grp = fn[:-6]
+        if not (grp.startswith('us-')) or (groups and grp not in groups):
+            continue
+        decl, rows = {}, []
+        with open(os.path.join(K.EV, fn), encoding='utf-8') as f:
+            for raw in f:
+                if not raw.strip():
+                    continue
+                o = json.loads(raw)
+                if o.get('type') == 'source':
+                    decl[o['id']] = o
+                elif o.get('type') == 'evidence':
+                    rows.append(o)
+        for o in rows:
+            if o.get('field') not in RECALL_FIELDS or o.get('quote_mode') == 'image_row' or o.get('unit_id') not in units or o.get('tier') not in ('documented', 'inferred'):
+                continue
+            rec = reg.get(o.get('source_id')) or decl.get(o.get('source_id'))
+            lp = (rec or {}).get('local_path')
+            if not lp or not os.path.isfile(os.path.join(ROOT, lp)) or not isinstance(o.get('offset'), int) or not o.get('quote'):
+                continue
+            out.append({'id': o['id'], 'unit': o['unit_id'], 'field': o['field'], 'kit_field': o.get('kit_field'), 'rel': lp.replace(os.sep, '/'), 'offset': o['offset'], 'end': o['offset'] + len(o['quote']), 'group': grp})
+    return out
+
+
+def recall_test(n=300, seed=20261221, scan_path=None, groups=None, window=CTX_WINDOW, workdir=None, fields=None, tag=''):
+    """A seeded sample of n known statements; for each, a synthetic gap of its unit and field is searched over the text it stands in by the engine alone and by the engine with the context sections; a statement is
+    found when a card of the unit has a hit within 1,500 characters of the quote (or its region holds the quote). Returns the record."""
+    global us_gaps, specs_for
+    pop = recall_population(groups)
+    scan_path = scan_path or sorted((os.path.join(GS2, x) for x in os.listdir(GS2) if x.startswith('scan-') and x.endswith('.pkl')), key=os.path.getmtime)[-1]
+    with open(scan_path, 'rb') as f:
+        scan = pickle.load(f)
+    canon = {}
+    for rel, kind, copies in scan['meta']['docs']:
+        canon[rel] = rel
+        for c in copies:
+            canon[c] = rel
+    pop = [p for p in pop if p['rel'] in canon and (not fields or p['field'] in fields) and unit_spec(p['unit'], G1.all_units())['kind']]
+    rng = random.Random(seed)
+    sample = rng.sample(pop, min(n, len(pop)))
+    workdir = workdir or os.path.join(GS2, 'recall')
+    os.makedirs(workdir, exist_ok=True)
+    units = G1.all_units()
+    sp_all = {u: unit_spec(u, units) for u in sorted({p['unit'] for p in sample})}
+    need, surn = needed_designations(sp_all), needed_surnames(sp_all, units)
+    mini_docs = sorted({canon[p['rel']] for p in sample})
+    kinds0 = {rel: kind for rel, kind, _c in scan['meta']['docs']}
+    copies0 = {rel: c for rel, _k, c in scan['meta']['docs']}
+    mini = {'meta': {'need': sorted(need), 'surnames': sorted(surn), 'docs': [[d, kinds0[d], copies0[d]] for d in mini_docs]}, 'docs': {}}
+    for d in mini_docs:
+        r_, v_ = scan_one((d, kinds0[d], need, surn))
+        mini['docs'][r_] = v_
+    mp = os.path.join(workdir, 'mini-%s%d-%d.pkl' % (tag, seed, n))
+    with open(mp, 'wb') as f:
+        pickle.dump(mini, f, protocol=4)
+    syn = []
+    for k, p in enumerate(sample):
+        g = {'field': p['field'], 'kit_field': p['kit_field']}
+        syn.append({'id': 'T:%04d' % k, 'group': 'T', 'units': [p['unit']], 'fields': [(f, kf, re.compile(rx, re.I)) for f, kf, rx in G1.gap_field_regexes(g)], 'gap': g})
+    save = (us_gaps, specs_for)
+    try:
+        us_gaps = lambda groups=None: syn
+        uids = sorted({p['unit'] for p in sample})
+        specs_for = lambda groups=None: (dict(sp_all), units)
+        r1 = run_search(mp, os.path.join(workdir, 'engine.json'), None)
+        r2 = run_context(mp, os.path.join(workdir, 'context.json'), None, window)
+    finally:
+        us_gaps, specs_for = save
+    def found(cards, gid, p):
+        for c in cards:
+            if canon.get(c['rel'], c['rel']) != canon[p['rel']] or c['uid'] != p['unit'] or gid not in c['gaps']:
+                continue
+            if any(p['offset'] - 1500 <= pos <= p['end'] + 1500 for pos, _w in c['gaps'][gid]):
+                return True
+            if c['kind'] in ('heading', 'row') and c['lo'] <= p['offset'] < c['hi']:
+                return True
+        return False
+
+    def promoted(r, gid, p):
+        """X3_ENTRY and X7_OWN are read in full: an item of them near the statement is a card."""
+        for rid in ('X3_ENTRY', 'X7_OWN'):
+            for g_, u_, rel_, s_, e_, _why in r['rules'][rid]['sample']:
+                if g_ == gid and u_ == p['unit'] and canon.get(rel_, rel_) == canon[p['rel']] and p['offset'] - 1500 <= s_ <= p['end'] + 1500:
+                    return True
+        return False
+
+    def aside(r, gid, p):
+        out = []
+        for rid in RULES:
+            if rid in ('X3_ENTRY', 'X7_OWN'):
+                continue
+            for g_, u_, rel_, s_, e_, _why in r['rules'][rid]['sample']:
+                if g_ == gid and u_ == p['unit'] and canon.get(rel_, rel_) == canon[p['rel']] and p['offset'] - 1500 <= s_ <= p['end'] + 1500:
+                    out.append(rid)
+                    break
+        return out
+    res = []
+    for k, p in enumerate(sample):
+        gid = 'T:%04d' % k
+        e = found(r1['cards'], gid, p) or promoted(r1, gid, p)
+        by = sorted({kd for kd in CTX_KINDS if found([c for c in r2['cards'] if c['kind'] == 'ctx:' + kd], gid, p)})
+        c = e or bool(by)
+        res.append(dict(p, engine=e, context=c, by=by, aside=[] if c else aside(r1, gid, p)))
+    ne = sum(1 for x in res if x['engine'])
+    nb = sum(1 for x in res if x['context'])
+    out = {'n': len(res), 'seed': seed, 'fields': fields, 'engine_found': ne, 'both_found': nb, 'engine_ci': clopper_pearson(len(res) - ne, len(res)), 'both_ci': clopper_pearson(len(res) - nb, len(res)), 'lines': res}
+    return out
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=('scan', 'search', 'phrases', 'apply', 'interval'))
+    ap.add_argument('cmd', choices=('scan', 'search', 'phrases', 'apply', 'interval', 'context', 'recall'))
     ap.add_argument('--group')
     ap.add_argument('--scan')
     ap.add_argument('--out')
@@ -1699,6 +2257,14 @@ def main(argv):
         cmd_phrases(a.procs)
     elif a.cmd == 'search':
         run_search(a.scan or cmd_scan(), a.out or os.path.join(GS2, 'search.json'), [a.group] if a.group else None)
+    elif a.cmd == 'context':
+        run_context(a.scan or cmd_scan(), a.out or os.path.join(GS2, 'context.json'), [a.group] if a.group else None, engine_path=a.rest[0] if a.rest else None)
+    elif a.cmd == 'recall':
+        fl = a.rest[2].split(',') if len(a.rest) > 2 else None
+        r = recall_test(int(a.rest[0]) if a.rest else 300, int(a.rest[1]) if len(a.rest) > 1 else 20261221, a.scan, fields=fl, tag=(a.rest[2][:3] if fl else ''))
+        with open(a.out or os.path.join(GS2, 'recall.json'), 'w', encoding='utf-8') as f:
+            json.dump(r, f)
+        print('recall n=%d engine %d (miss CI %.4f-%.4f) engine+context %d (miss CI %.4f-%.4f)' % (r['n'], r['engine_found'], r['engine_ci'][0], r['engine_ci'][1], r['both_found'], r['both_ci'][0], r['both_ci'][1]))
     elif a.cmd == 'interval':
         k, n = int(a.rest[0]), int(a.rest[1])
         lo, hi = clopper_pearson(k, n)
