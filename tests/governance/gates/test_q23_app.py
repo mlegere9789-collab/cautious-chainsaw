@@ -129,7 +129,8 @@ class Q23App(unittest.TestCase):
         oo = self.with_objects([nop])['overlay_objects']
         self.assertEqual(oo['problems'], [], oo['problems'])
         self.assertEqual(oo['no_place_marked_by_tray'], ['W-NOPLACE'])
-        self.assertIn('1 works', oo['tray_text'])
+        self.assertIn('1 work ', oo['tray_text'])
+        self.assertNotIn('1 works', oo['tray_text'])      # one work: the singular, not "1 works"
 
     def test_a_work_with_no_place_is_a_problem_when_the_overlay_draws_no_tray(self):
         self.edit('overlay.mjs', 'if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);', '')
@@ -204,8 +205,8 @@ class Q23App(unittest.TestCase):
         self.assertTrue(any('W-NOPLACE' in p and 'does not count the works' in p for p in oo['problems']), oo['problems'])
 
     def test_the_tray_must_state_the_exact_count(self):
-        # "11 works" is not "1 works": the count is matched as a whole number
-        self.edit('overlay.mjs', 'if (g.works > 0) parts.push(`${g.works} works`);', 'if (g.works > 0) parts.push(`1${g.works} works`);')
+        # "11 work" is not "1 work": the count is matched as a whole number
+        self.edit('overlay.mjs', "if (g.works > 0) parts.push(`${g.works} ${g.works === 1 ? 'work' : 'works'}`);", "if (g.works > 0) parts.push(`1${g.works} ${g.works === 1 ? 'work' : 'works'}`);")
         nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
         oo = self.with_objects([nop])['overlay_objects']
         self.assertTrue(any('W-NOPLACE' in p and 'does not state the count of works' in p for p in oo['problems']), oo['problems'])

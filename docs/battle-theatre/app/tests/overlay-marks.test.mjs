@@ -44,6 +44,15 @@ test('Q23.8: with open-gap items that have no place, the overlay draws the gap t
   assert.deepEqual(ov.gapTray, { units: 108, works: 3 });
   const none = mk({ present: 0, withPlace: false }); none.ov.draw(0, { objects: false, gaps: { units: 0, works: 0 } }); assert.equal(count(none.log, 'fillText'), 0); assert.equal(none.ov.gapTray, null);
 });
+test('Q23.8 grammar: the gap tray says "1 work" and "1 unit" in the singular, with "has" and "it", and "works", "units", "have", "they" otherwise', () => {
+  const say = g => { const { ov, log } = mk({ present: 0, withPlace: false }); ov.draw(0, { objects: false, gaps: g }); return log.filter(e => e[0] === 'fillText').map(e => e[1][0]).join(' ').replace(/\s+/g, ' '); };
+  assert.match(say({ units: 0, works: 1 }), /Open gap: 1 work on the record has no place, so it is not drawn\./);
+  assert.match(say({ units: 1, works: 0 }), /Open gap: 1 unit on the record has no place, so it is not drawn\./);
+  assert.match(say({ units: 108, works: 1 }), /Open gap: 108 units and 1 work on the record have no place, so they are not drawn\./);
+  assert.match(say({ units: 1, works: 2 }), /Open gap: 1 unit and 2 works on the record have no place, so they are not drawn\./);
+  assert.match(say({ units: 0, works: 3 }), /Open gap: 3 works on the record have no place, so they are not drawn\./);
+  assert.doesNotMatch(say({ units: 108, works: 1 }), /1 works|1 units/);
+});
 test('Q23.3 works: documented and inferred works differ in outline pattern and glyph, not only in colour', () => {
   const objs = ['documented', 'inferred', 'plausible-procedural', 'open gap'].map((tier, i) => ({ id: 'W' + i, name: 'w' + i, tier, pre_existing: true, line: [{ lng: 0, lat: 0 }, { lng: 1, lat: 1 }] }));
   const sig = {};

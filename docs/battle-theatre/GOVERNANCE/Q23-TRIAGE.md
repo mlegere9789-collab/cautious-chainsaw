@@ -99,6 +99,8 @@ The marking read "no total of 691 is shown anywhere in the product". `app/src/ui
 
 ### R2 see the table (26 rows).
 
+**Remedy filed (DEC-DELEG-K, 2026-12-20):** the 26 `EG-TL-<row>` entries now exist (`register/EG-TL-T1-018.md` ... `EG-TL-T2-178.md`, index entries with `rows`, dated search logs in `register/search_logs/EG-TL-<row>.json`), each stating what is missing, what the card shows, the tier (`inferred` for the four rows whose conflict readings are selectable, `plausible-procedural` for the rest, the tier of the earlier per-row entry; none documented), and a search made on 2026-12-20 over every held text (`tools/bt/timeline_gap_search.py`, record `horde/egtl/search_record.json`, 90 searches over 2,123 files and the ledgers) with the reading of the hits. Writer: `tools/bt/register_timeline_gaps.py` (data in `register_timeline_gaps_data.py` and `register_timeline_gaps_read.py`; it re-finds every quotation of a lead in its text and refuses to write one it cannot find; no other index entry is touched). The search found passages that bear on 22 of the 26 rows (none was found for T1-206, T1-208, T2-024, T2-027); they are recorded in each entry as leads for the verification lane and **no timeline row changed tier**. Q23 run through `tools/horde/bench.sh` after: **79 PASS, 21 FAIL**, the one item that changed is `gov.timeline` FAIL to PASS (57 of 57 open gaps now have the open entry the card links); no other item changed. One defect the filing found and records in the entry of T1-018 and did not fix: the card of T1-018 shows no audit-tier pill (the overlay builder reads `tier_change`, which that row's record lacks), so its card shows the plan's tier `documented` alone with the entry link.
+
 ### R3 see the table (works).
 
 ### R4 The data fixes

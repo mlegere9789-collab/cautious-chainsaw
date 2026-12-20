@@ -206,7 +206,7 @@ await guard('overlay_objects', async () => {
     ov2.resize(1600, 900, 1); ov2.show = true; ov2.draw(0, { objects: false, gaps: { units: 0, works: n } });
     trayText = log2.filter(e => e[0] === 'fillText').map(e => e[1][0]).join(' | ');
     if (!ov2.gapTray) trayWhy.push('the overlay draws no gap tray');
-    if (!new RegExp('(^|[^0-9])' + n + ' works').test(trayText)) trayWhy.push('the gap tray does not state the count of works (' + n + ')');
+    if (!new RegExp('(^|[^0-9])' + n + (n === 1 ? ' work' : ' works') + '\\b').test(trayText)) trayWhy.push('the gap tray does not state the count of works (' + n + ')');
     if (!log2.some(e => e[0] === 'setLineDash' && JSON.stringify(e[1]) === JSON.stringify(TIER_STYLE['open gap'].dash))) trayWhy.push('the gap tray is not drawn with the open-gap outline pattern');
     trayOk = !trayWhy.length;
   }

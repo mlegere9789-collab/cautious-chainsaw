@@ -85,8 +85,8 @@ export class Overlay {
   }
   // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
   drawGapTray(c, g) {
-    const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} units`); if (g.works > 0) parts.push(`${g.works} works`);
-    const t1 = `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = 'Views, Units lists each one with its register entry.';
+    const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} ${g.units === 1 ? 'unit' : 'units'}`); if (g.works > 0) parts.push(`${g.works} ${g.works === 1 ? 'work' : 'works'}`);
+    const t1 = parts.length === 1 && (g.units + g.works) === 1 ? `Open gap: ${parts[0]} on the record has no place, so it is not drawn.` : `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = 'Views, Units lists each one with its register entry.';
     c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = this.cinema ? Math.max(this.insetTop + 14, this.cineBelow || 0) : Math.max(8, H - 190), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the bottom; the text wraps to the width in a narrow window (never cut off)
     const wrap = t => { const out = []; let cur = ''; for (const w of t.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (cur && c.measureText(tr).width > bw - 40) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; };
     const L1 = wrap(t1), L2 = wrap(t2), nl = L1.length + L2.length, bh = Math.max(44, 12 + 16 * nl); let by2 = this.cinema ? by : Math.max(8, Math.min(by, H - 190 - (bh - 44)));

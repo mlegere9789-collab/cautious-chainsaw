@@ -2,6 +2,7 @@
 // structures look over time (Sources). Pure DOM; every listener goes through the panel's scope.
 import { CLASSES, CLASS_LABEL } from '../structures/model.mjs';
 import { esc } from './util.mjs';
+const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;           // "1 ring", "2 rings"
 
 export function mountLayersBlock(body, th, ps) {
   const S = th.structs; const host = document.createElement('div'); host.id = 'ly-block'; body.prepend(host);
@@ -11,8 +12,8 @@ export function mountLayersBlock(body, th, ps) {
   host.innerHTML = `<h3 style="margin-top:0">Structures (reconstruction)</h3>
     <p class="mini" style="margin-bottom:8px">Drawn from the 1863 base-map layers, each with its own error and tier; click one for its card. Where only a point exists a labelled pole is drawn, never a building.</p>
     ${CLASSES.map(k => `<label class="check"><input type="checkbox" data-layer="${k}" ${L[k] ? 'checked' : ''}> ${esc(CLASS_LABEL[k])} <span class="mini">· ${esc(count[k])}</span></label>`).join('')}
-    <label class="check"><input type="checkbox" data-layer="works" ${S2.works ? 'checked' : ''}> Works (rings at the place named; no work has a mapped line) <span class="mini">· ${th.layer.objects.filter(o => !o.pre_existing && (o.at || o.line)).length} rings</span></label>
-    <details style="margin:10px 0"><summary class="mini" style="cursor:pointer">Not drawn, and why (${d.notDrawn.length} records, ${d.notDrawnGroups.reduce((a, g) => a + g.n, 0)} map features)</summary>
+    <label class="check"><input type="checkbox" data-layer="works" ${S2.works ? 'checked' : ''}> Works (rings at the place named; no work has a mapped line) <span class="mini">· ${pl(th.layer.objects.filter(o => !o.pre_existing && (o.at || o.line)).length, 'ring', 'rings')}</span></label>
+    <details style="margin:10px 0"><summary class="mini" style="cursor:pointer">Not drawn, and why (${pl(d.notDrawn.length, 'record', 'records')}, ${pl(d.notDrawnGroups.reduce((a, g) => a + g.n, 0), 'map feature', 'map features')})</summary>
       <p class="mini" style="margin:8px 0 4px"><b>Records with no geometry or no role in the picture</b></p><ul class="mini" style="margin:0 0 8px 16px;line-height:1.45">${d.notDrawn.map(r => `<li><code>${esc(r.id)}</code> ${esc(r.name.length > 70 ? r.name.slice(0, 68) + '…' : r.name)}: ${esc(r.reason)}</li>`).join('')}</ul>
       <p class="mini" style="margin:8px 0 4px"><b>Map features</b></p><ul class="mini" style="margin:0 0 8px 16px;line-height:1.45">${d.notDrawnGroups.map(g => `<li>${g.n} × ${esc(g.layer)}: ${esc(g.reason)} <span class="mini">(${esc(g.ids.slice(0, 3).join(', '))}${g.n > 3 ? ', …' : ''})</span></li>`).join('')}</ul></details>`;
   for (const cb of host.querySelectorAll('input[data-layer]')) ps.on(cb, 'change', () => {
