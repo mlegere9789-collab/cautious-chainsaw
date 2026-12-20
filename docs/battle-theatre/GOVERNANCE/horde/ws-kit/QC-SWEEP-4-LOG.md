@@ -4320,3 +4320,56 @@ Gaps: the units with a new line left their gaps (0214 loses the 1st Vermont, 1st
 
 ### Not done
 - The first and last thirds of the list are the other lanes'; their counts are merged into the same gap notes. Statements of another period are listed, not entered, by the convention of the earlier lane. The 5th Michigan figure (770) and the 7th (29 and 432) wait for a scan of Isham. Passages for units that belong to other groups (Artillery Reserve, the brigades) were not handed to those groups' gaps.
+
+## Context cards, first third
+
+The 18,718 unread context cards of us-art-corps and us-cav (docs/battle-theatre/GOVERNANCE/horde/ws-kit/ctx-unread-art-cav.json.gz) were divided in three by lanes. This lane took the first third on the grouping the last-third lane used and the coordinator confirmed: cards grouped by (lowest gap id of the card, kit_gap_search2.card_key of the card's own text from its start to its end), sorted by that pair, N = 10,932 groups, first third = indices 0 to 3,643 = 3,644 groups = 8,388 cards (us-art-corps 0308 to 0316 in full, and us-art-corps 0355 with the cards of 0356 to 0363 up to the card key ad545c9f6eeccd). No card of a us-cav gap lies in this third, so the us-cav file is not touched by this lane. The definition and the way the reading went are in ctx-read/first/PARTITION.json (the first pass used a different grouping, by the key of the first ten characters of the hit, 9,537 groups; it read 6,503 of the third's cards and 1,859 beyond it; the 1,885 cards of the third that pass had not reached, 653 groups of 0355, were read afterwards, 156 of them also read by the middle-third lane, and counted here as read by this lane).
+
+### Verdicts (every card read in the text around its hit; groups of identical copies once; files ctx-read/first/verdicts-*.jsonl, verdicts-sup-*.jsonl, verdicts-sup2-*.jsonl)
+| verdict | groups | cards |
+|---|---|---|
+| statement of the field for a unit (entered as lines) | 4 | 5 |
+| not a statement | 1,169 | 2,903 |
+| another unit | 1,760 | 4,067 |
+| another period | 341 | 699 |
+| another field | 363 | 706 |
+| lead only (cultural-landscape reports of the National Park Service) | 7 | 8 |
+
+By gap (cards, groups, verdicts of the cards of the third that carry the gap; N not a statement, U other unit, F other field, P other period, L lead, S statement):
+
+| gap | cards | groups | verdicts |
+|---|---|---|---|
+| us-art-corps:0308 | 2754 | 1178 | N 295, U 1809, F 467, P 176, L 7 |
+| us-art-corps:0309 | 334 | 162 | N 38, U 190, F 74, P 31, L 1 |
+| us-art-corps:0310 | 875 | 531 | N 283, U 422, F 99, P 69, S 2 |
+| us-art-corps:0311 | 261 | 206 | N 52, U 91, F 80, P 37, L 1 |
+| us-art-corps:0312 | 141 | 141 | N 50, U 30, F 22, P 39 |
+| us-art-corps:0313 | 30 | 30 | N 27, U 1, P 1, S 1 |
+| us-art-corps:0314 | 33 | 33 | N 23, P 10 |
+| us-art-corps:0315 | 39 | 39 | N 23, U 2, P 12, S 2 |
+| us-art-corps:0316 | 65 | 65 | N 46, P 19 |
+| us-art-corps:0355 to 0363 (each) | 4063 | 1415 | N 2125, U 1591, F 12, P 335 |
+
+### Lines added (us-art-corps, ids 0365 to 0368; sources us-art-corps:0002 History of Battery B (Rhodes) and 0003 History of Battery E (Lewis), both in the Rhode Island series)
+- 0365 and 0366: Batteries C and G of the First Rhode Island (Sixth Corps), casualties at Gettysburg: 'Batteries C and G, although engaged, had no loss' (History of Battery E, the summary of the battle, offset 611739). Documented, basis state volume, zero in every column, as_of 1 to 3 July; the note says the Sixth Corps came up on 2 July. Both units left gap 0310 (casualties); the plural designation is waived for TIER_UNIT with the reason stated in the line.
+- 0367: Battery E of the First Rhode Island (Third Corps), headgear: the battery was ordered to sew on the crown of the caps a red diamond, the badge of the First Division of the Third Corps (letter of Birney, 16 April 1863; History of Battery E). Inferred, as_of 16 April 1863 with the day item; it is of the spring before Chancellorsville, so gap 0313 (headgear of the battery for the battle) stands and its note names the line.
+- 0368: Battery B of the First Rhode Island (Second Corps), trousers: on 1 June 1863 the quartermaster-sergeant exchanged new pants and jackets for those worn by the artillerymen (History of Battery B, p. 185), the new ones being infantry issue ('those sent us were for infantry'). Inferred; gap 0315 (trousers of Battery B) left the file.
+Gap notes: every gap of the third carries this lane's counts added to the others' (read, not read, and the sentence on the first third); 0308 to 0316 have no unread card left; 0355 to 0363 keep 27 unread cards that neither this third nor the middle-third lane's rows reach (the middle-third lane's first group lies at index 3,289 of the order, its last row before index 7,287). For 0355 to 0363, 995 of this third's cards lie in groups the middle-third lane also read and were counted once. Gap 0310 lost units 1ric and 1rig (scope, signature and the record entry recomputed).
+
+### Statements seen and not entered
+- Battery B, First Rhode Island, 17 August 1863: 3 officers and 72 enlisted men with 37 detached infantrymen (109 enlisted), aggregate 160: six weeks after the battle, a different day from the gap.
+- Battery B, about 31 December 1862: 128 present (other campaign); Battery E (Rhode Island), Birney's letter of 16 April 1863: '136 men and three officers present' (before Chancellorsville); hats issued on 23 February 1863 and the felt Kossuth hats of 17 October 1861 'soon discarded' (other period).
+- Battery E, First New York, 10 June 1862: 'fifty-three men fit for duty' and the 1861 passages (other period).
+- Fifth Massachusetts Battery: 4 guns, 118 men on 23 May 1863 (the battery is not one of the units of these gaps).
+- Toombs (New Jersey Troops, 1888) lists Battery B of the First New Jersey under the Third Corps diamond: the badge is not a field of gaps 0355 to 0363 (the existing inferred badge line stands).
+- Wainwright, 'Breck's four guns', and Reynolds' battery of five guns: Battery L, First New York, whose guns lines exist; Battery E is only attached.
+- Cushing's 65 horses and the strengths and guns of batteries in the National Park Service cultural-landscape reports (7 groups): lead only, no non-lead source of the number.
+- The guidon bearer of Battery A on 3 July 1863 (Aldrich): read in this lane (first verdict 'name another man'), changed to a statement after the middle-third lane entered it as line 0364; the cards lie outside this third and are counted there.
+- Aldie, 17 June 1863, First Massachusetts Cavalry (161 of 300, 20 killed or wounded, 57 missing, 90 prisoners): already in us-cav:0251 and the note of gap 0215; not for the days of the gaps.
+
+### Checks
+`kit_evidence_check.py us-art-corps --coverage --require-complete` and `--strict` exit 0 after the edit (atomic replace, file hash re-read; the gap-search record written after it); tests/governance test_kit_gap_search2 and test_kit_evidence_rules green (356 passed); `check_governance.py` exit 0. No line of this lane rests on a number read from a damaged text layer (0365 and 0366 state no loss, 0367 and 0368 state no count), so no scan was needed; the scan host of the archive copies was not reachable (HTTP 403) and was not tried by other routes.
+
+### Not done
+- The middle-third lane grouped by card key alone (9,587 groups) and its rows (3,196, with the key of the first and the last) run from index 3,289 to index 6,958 of the 10,932-group order, so they overlap this third (348 groups, 995 cards) and stop 329 indices before the last third begins at 7,288. From the figures of the notes (this third holds 4,063 cards of gap 0355, the middle third's reading counts 2,823, 995 of them shared), 27 cards of 0355 to 0363 are in neither verdict file; that is an inference from the counts, not a card-by-card match. The coordinator should assign the groups 6,959 to 7,287 and those 27 cards.
+- Reading is of the window around each hit; a statement farther than about 170 characters from every hit would have been missed. The early rates of the first lane (1 of 350 figure groups, 14 of 350 item groups) are not borne out in this third: 4 statement groups of 3,644 (0.11%).
