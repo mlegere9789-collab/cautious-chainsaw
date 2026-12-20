@@ -1,0 +1,74 @@
+"""Gap search of the army-hq group (gaps 0055-0068, 0046) and of the own-population rules of us-2c-2d3d: what the record and the gap lines hold.
+Run: python3 -I tests/governance/test_kit_gap_search_hq.py"""
+import gzip, json, os, sys, unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt'))
+import kit_gap_precision as GP
+import kit_gap_search2 as S
+
+EV = os.path.join(ROOT, 'docs', 'battle-theatre', 'kit', 'evidence')
+
+
+def gaps(group):
+    out = {}
+    with open(os.path.join(EV, group + '.jsonl'), encoding='utf-8') as f:
+        for raw in f:
+            if raw.strip():
+                o = json.loads(raw)
+                if o.get('type') == 'gap':
+                    out[o['id']] = o
+    return out
+
+
+def record():
+    with gzip.open(S.RECORD, 'rt', encoding='utf-8') as f:
+        return json.load(f)
+
+
+class ArmyHq(unittest.TestCase):
+    def test_every_gap_but_the_roster_gap_carries_a_valid_precision_record(self):
+        rec = record()
+        for gid, g in gaps('army-hq').items():
+            if gid == 'army-hq:0046' or 'carries no search record of its own' in g['note']:
+                continue
+            self.assertTrue(GP.has_precision(g), gid)
+            self.assertEqual(GP.precision_findings(g, rec), [], gid)
+            self.assertTrue(GP.error_level('army-hq', g), gid)
+
+    def test_dress_gaps_of_units_with_lines_are_per_field(self):
+        gs = gaps('army-hq')
+        per = [g for g in gs.values() if 'carries no search record of its own' in g['note']]
+        self.assertEqual(len(per), 10)
+        for g in per:
+            self.assertNotEqual(g['kit_field'], '*')
+            self.assertFalse(GP.has_precision(g))
+
+    def test_the_roster_gap_states_what_was_not_read(self):
+        g = gaps('army-hq')['army-hq:0046']
+        self.assertFalse(GP.has_precision(g))
+        self.assertEqual(sorted(g['unit_ids']), ['CS.OTHERS', 'US.SUP.MUSICIAN'])
+        self.assertIn('were not read', g['note'])
+
+    def test_the_phrase_rules_are_accepted(self):
+        rules = record()['precision']['rules']
+        for rid in ('X2_PHRASE', 'X6_SELF'):
+            self.assertEqual(GP.rule_findings(rid, rules.get(rid)), [], rid)
+            self.assertIn(rid, S.RULES)
+
+
+class Own2c2d3d(unittest.TestCase):
+    def test_the_own_population_rules_are_accepted_and_used(self):
+        rec = record()
+        rules = rec['precision']['rules']
+        for rid in ('X1_ARM_2C', 'X2_SCOPE_2C', 'X2_ITEM_2C'):
+            self.assertEqual(GP.rule_findings(rid, rules.get(rid)), [], rid)
+            self.assertGreaterEqual(rules[rid]['sample'], 369)
+        for gid, g in gaps('us-2c-2d3d').items():
+            if GP.has_precision(g):
+                self.assertEqual(GP.precision_findings(g, rec), [], gid)
+                self.assertTrue(set(g['scope']['precision']['set_aside']) <= {'X1_ARM_2C', 'X2_SCOPE_2C', 'X2_ITEM_2C'}, gid)
+
+
+if __name__ == '__main__':
+    unittest.main()
