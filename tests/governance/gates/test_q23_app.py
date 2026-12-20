@@ -137,6 +137,93 @@ class Q23App(unittest.TestCase):
         oo = self.with_objects([nop])['overlay_objects']
         self.assertTrue(any('W-NOPLACE' in p and 'neither a mapped line nor a place' in p for p in oo['problems']), oo['problems'])
 
+    # ---- Q23 review: the works overlay is drawn at several of the times a work is present, and the gap tray is read through the product's own caller
+    def test_a_mark_that_goes_missing_after_the_first_time_is_a_problem(self):
+        # a work that is present all along (a wall that pre-exists) used to be drawn at minute 0 only: a mark lost on 2 July (minute 44280 on) was never seen
+        self.edit('overlay.mjs', 'const prog = progress(o, this.tMin); if (prog <= 0) continue;', 'const prog = progress(o, this.tMin); if (prog <= 0 || this.tMin > 44000) continue;')
+        oo = self.run_child()['overlay_objects']
+        self.assertTrue(any(p.startswith('O-1: nothing drawn at') for p in oo['problems']), oo['problems'])
+
+    def test_a_colour_that_changes_after_the_first_time_is_a_problem(self):
+        self.edit('overlay.mjs', "const prog = progress(o, this.tMin); if (prog <= 0) continue; const S = TIER_STYLE[o.tier] || TIER_STYLE['plausible-procedural'];",
+                  "const prog = progress(o, this.tMin); if (prog <= 0) continue; const S = this.tMin > 44000 ? TIER_STYLE['documented'] : (TIER_STYLE[o.tier] || TIER_STYLE['plausible-procedural']);")
+        oo = self.run_child()['overlay_objects']
+        self.assertTrue(any(p.startswith('O-2: outline colour') and 'at minute' in p for p in oo['problems']), oo['problems'])
+
+    def test_a_clean_overlay_checks_each_work_at_several_times(self):
+        oo = self.run_child()['overlay_objects']
+        self.assertEqual(oo['problems'], [])
+        self.assertTrue(all(r['times_checked'] >= 3 and r['times_undrawn'] == 0 for r in oo['per']), [(r['id'], r.get('times_checked')) for r in oo['per']])
+
+    def test_a_mark_lost_only_at_the_last_time_a_work_is_present_is_a_problem(self):
+        self.edit('overlay.mjs', 'const prog = progress(o, this.tMin); if (prog <= 0) continue;', 'const prog = progress(o, this.tMin); if (prog <= 0 || this.tMin >= 100800) continue;')
+        oo = self.run_child()['overlay_objects']
+        self.assertTrue(any(p.startswith('O-1: nothing drawn at 1 of') for p in oo['problems']), oo['problems'])
+
+    def test_a_mark_lost_only_at_noon_on_2_july_is_a_problem(self):
+        # minute 45360 is 2 July 12:00 (the battle is minutes 43200 to 48960): every sixth hour of the battle is drawn
+        self.edit('overlay.mjs', 'const prog = progress(o, this.tMin); if (prog <= 0) continue;', 'const prog = progress(o, this.tMin); if (prog <= 0 || this.tMin === 45360) continue;')
+        oo = self.run_child()['overlay_objects']
+        self.assertTrue(any(p.startswith('O-1: nothing drawn at 1 of') for p in oo['problems']), oo['problems'])
+
+    def test_a_mark_lost_at_one_of_the_evenly_spaced_times_is_a_problem(self):
+        self.edit('overlay.mjs', 'const prog = progress(o, this.tMin); if (prog <= 0) continue;', 'const prog = progress(o, this.tMin); if (prog <= 0 || this.tMin === 11190) continue;')
+        oo = self.run_child()['overlay_objects']
+        self.assertTrue(any(p.startswith('O-1: nothing drawn at 1 of') for p in oo['problems']), oo['problems'])
+
+    def test_a_work_present_only_late_in_the_span_is_found_by_the_grid(self):
+        # no build window, so no edge: only the 70-day grid can find it (60 days after 1 June); a grid of 20 days reports it as never present
+        w = dict(OBJECTS[1], id='W-LATE', built=None, present_between=[86400, 90000])
+        oo = self.with_objects([w])['overlay_objects']
+        self.assertEqual(oo['problems'], [], oo['problems'])
+        self.assertTrue(oo['per'][0]['paths'])
+
+    def test_the_tray_is_not_credited_when_the_caller_cannot_be_read(self):
+        os.unlink(os.path.join(self.app, 'src', 'theatre.mjs'))
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'cannot be read' in p for p in oo['problems']), oo['problems'])
+
+    def test_the_tray_is_not_credited_when_the_overlay_does_not_record_that_it_drew_one(self):
+        self.edit('overlay.mjs', 'this.gapTray = { units: g.units, works: g.works };', '')
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'draws no gap tray' in p for p in oo['problems']), oo['problems'])
+
+    def test_the_tray_is_not_credited_when_the_product_never_passes_it_to_the_overlay(self):
+        self.edit('theatre.mjs', ', gaps: gp });', ' });')
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'does not pass `gaps`' in p for p in oo['problems']), oo['problems'])
+        self.assertEqual(oo['no_place_marked_by_tray'], [])
+
+    def test_the_tray_is_not_credited_when_the_product_counts_no_works_for_it(self):
+        self.edit('theatre.mjs', 'works: this.layer.objects.filter(o => !(o.line || o.at)).length', 'works: 0')
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'does not count the works' in p for p in oo['problems']), oo['problems'])
+
+    def test_the_tray_must_state_the_exact_count(self):
+        # "11 works" is not "1 works": the count is matched as a whole number
+        self.edit('overlay.mjs', 'if (g.works > 0) parts.push(`${g.works} works`);', 'if (g.works > 0) parts.push(`1${g.works} works`);')
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'does not state the count of works' in p for p in oo['problems']), oo['problems'])
+
+    def test_the_tray_must_use_the_open_gap_outline_pattern(self):
+        self.edit('overlay.mjs', "c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(bx, by2, bw, bh); c.setLineDash([]);", "c.strokeStyle = S.color; c.lineWidth = 1.2; c.strokeRect(bx, by2, bw, bh);")
+        self.edit('overlay.mjs', "GLYPH.square(c, bx + 16, by2 + bh / 2, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);", "GLYPH.square(c, bx + 16, by2 + bh / 2, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.stroke();")
+        nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
+        oo = self.with_objects([nop])['overlay_objects']
+        self.assertTrue(any('W-NOPLACE' in p and 'outline pattern' in p for p in oo['problems']), oo['problems'])
+
+    def test_a_work_with_an_at_that_has_no_coordinates_is_not_covered_by_the_tray(self):
+        # the product counts it as placed (`!(o.line || o.at)` is false), so the tray does not count it, and the ring cannot be drawn: it stays a problem
+        bad = dict(OBJECTS[0], id='W-NOLNG', at={'sigma_m': 40, 'place': 'z'}, line=None)
+        oo = self.with_objects([bad])['overlay_objects']
+        self.assertTrue(any('W-NOLNG' in p and 'no coordinates' in p for p in oo['problems']), oo['problems'])
+        self.assertEqual(oo['no_place_marked_by_tray'], [])
+
     def test_a_work_that_is_never_present_is_still_reported(self):
         w = dict(OBJECTS[1], id='W-NEVER', built={'never': True})
         oo = self.with_objects([w])['overlay_objects']

@@ -109,7 +109,7 @@ const glyphOf = ops => ops.includes('arc') ? 'circle' : ops.includes('rect') ? '
 
 let layerUnits = null, layerObjects = null, layerObjectProgress = null;
 if (UNITS_IN) layerUnits = JSON.parse(fs.readFileSync(UNITS_IN, 'utf8'));                                            // stand-in lists (tests): {id, short, tier} and works
-if (OBJECTS_IN) { layerObjects = JSON.parse(fs.readFileSync(OBJECTS_IN, 'utf8')); layerObjectProgress = (o, t) => (o.built && o.built.never ? 0 : o.built && Number.isFinite(o.built.from) ? (t > o.built.from && t <= o.built.from + 60 ? 0.5 : 0) : 0.5); }   // stand-ins: a work with a build window is present for the hour after its start; one without is always present
+if (OBJECTS_IN) { layerObjects = JSON.parse(fs.readFileSync(OBJECTS_IN, 'utf8')); layerObjectProgress = (o, t) => (Array.isArray(o.present_between) ? (t >= o.present_between[0] && t <= o.present_between[1] ? 0.5 : 0) : o.built && o.built.never ? 0 : o.built && Number.isFinite(o.built.from) ? (t > o.built.from && t <= o.built.from + 60 ? 0.5 : 0) : 0.5); }   // stand-ins: a work with `present_between` [from, to] is present in that span only; a work with a build window is present for the hour after its start; one without is always present
 if (!NO_LAYER) {
   const { loadRawFromDisk, terrainMeta } = await imp('tools/history-report.mjs');
   const { createRealHistory } = await imp('src/history/real.mjs');
@@ -163,30 +163,55 @@ await guard('overlay_objects', async () => {
   const geo = { xz: (lng, lat) => [(lng + 77.3) * 9000 % 1500 + 40, (lat - 39.78) * 9000 % 1500 + 40] };
   const per = [], notDrawable = [];
   // the minute scale starts on 1 June (the battle is minutes 43200 to 48960 and the layer's last minute is 70 days): the grid covers the whole span, and each object's own build window adds its edges
-  // (a work built inside half an hour, or one whose window opens on a minute between two grid points, is never missed)
+  // (a work built inside half an hour, or one whose window opens on a minute between two grid points, is never missed). A work is then drawn at SEVERAL of the times at which it is present (the first, the last,
+  // every sixth hour of the battle, and eight evenly spaced ones), never at its first time only: a mark that goes missing or changes colour later (on 2 July, say) is a problem, whichever time the work first appears.
   const times = []; for (let m = 0; m <= 70 * 1440; m += 30) times.push(m);
+  const battle = []; for (let m = 43200; m <= 48960; m += 360) battle.push(m);
+  const productPlaceless = new Set(objs.filter(o => !(o.line || o.at)).map(o => o.id));       // the product's own count of works for the gap tray (theatre.mjs: `!(o.line || o.at)`)
+  const pickTimes = present => { const s = new Set([present[0], present[present.length - 1]]); for (const b of battle) if (present.includes(b)) s.add(b); for (let k = 1; k <= 8; k++) s.add(present[Math.floor(k * (present.length - 1) / 9)]); return [...s].sort((a, b) => a - b); };
+  const lateProblems = [];
   for (const o of objs) {
     const prog = (oo, t) => (layerObjectProgress ? layerObjectProgress(oo, t) : 0.5);
     const edges = []; if (o.built) for (const e of [o.built.from, o.built.to]) if (Number.isFinite(e)) edges.push(e, e + 1, e + 30);
-    const t = edges.concat(times).find(tt => prog(o, tt) > 0);
-    if (t === undefined) { per.push({ id: o.id, tier: o.tier, pre_existing: !!o.pre_existing, has_line: !!o.line, paths: [], never_present: true }); continue; }
+    const present = [...new Set(edges.concat(times, battle))].sort((a, b) => a - b).filter(tt => prog(o, tt) > 0);
+    if (!present.length) { per.push({ id: o.id, tier: o.tier, pre_existing: !!o.pre_existing, has_line: !!o.line, paths: [], never_present: true }); continue; }
     if (!o.line && !(o.at && o.at.lng != null)) { notDrawable.push(o.id); per.push({ id: o.id, tier: o.tier, pre_existing: !!o.pre_existing, has_line: false, paths: [], no_place: true }); continue; }
-    const before = log.length;
-    ov.tMin = t;
-    ov.drawObjects(c, { objects: [o], progress: prog, geo });
-    const ps = paths(log.slice(before));
-    per.push({ id: o.id, tier: o.tier, pre_existing: !!o.pre_existing, has_line: !!o.line, paths: ps.map(p => ({ glyph: glyphOf(p.ops), stroke: p.stroke, dash: p.dash })) });
+    const S0 = TIER_STYLE[o.tier] || TIER_STYLE['plausible-procedural'], chk = pickTimes(present);
+    let first = null, undrawn = [], wrongColour = false;
+    for (const t of chk) {
+      const before = log.length;
+      ov.tMin = t;
+      ov.drawObjects(c, { objects: [o], progress: prog, geo });
+      const ps = paths(log.slice(before));
+      if (!ps.length) { undrawn.push(t); continue; }
+      if (!first) first = ps;
+      for (const p of ps) if (p.stroke !== S0.color && !wrongColour) { wrongColour = true; lateProblems.push(o.id + ': outline colour ' + p.stroke + ' is not ' + S0.color + ' of tier ' + o.tier + ' at minute ' + t); }
+    }
+    if (undrawn.length && first) lateProblems.push(o.id + ': nothing drawn at ' + undrawn.length + ' of the ' + chk.length + ' sampled times at which the work is present (first at minute ' + undrawn[0] + ')');
+    per.push({ id: o.id, tier: o.tier, pre_existing: !!o.pre_existing, has_line: !!o.line, paths: (first || []).map(p => ({ glyph: glyphOf(p.ops), stroke: p.stroke, dash: p.dash })), times_checked: chk.length, times_undrawn: undrawn.length });
   }
   // an object with neither a line nor a place cannot carry a mark on the map; it is marked by the gap tray (Overlay.drawGapTray: "N works on the record have no place, so they are not drawn", the Units/Views list names each one with its tier).
-  // The tray is drawn here with the real count and read back: only when it is not drawn, or does not state the count, does an object without a place stay a problem.
-  let trayOk = false, trayText = '';
+  // The tray is drawn here with the PRODUCT's own count of such works and read back, and the product's caller (theatre.mjs) is read for the two things the tray depends on: it passes `gaps` to Overlay.draw, and its `works` count is taken from
+  // the layer's objects that have neither a line nor a place. Only when all of that holds does an object without a place stay marked; otherwise each one is a problem.
+  let trayOk = false, trayText = '', trayWhy = [];
   if (notDrawable.length) {
+    const n = productPlaceless.size;
+    for (const id of notDrawable) if (!productPlaceless.has(id)) trayWhy.push(id + ': it has an `at` with no coordinates, so no ring can be drawn, and the product counts it as placed, so the gap tray does not count it');
+    let th = ''; try { th = fs.readFileSync(path.join(APP, 'src', 'theatre.mjs'), 'utf8'); } catch (e) { trayWhy.push('theatre.mjs (the caller of Overlay.draw) cannot be read'); }
+    if (th) {
+      if (!/overlay\.draw\([^;]*\bgaps:\s*[A-Za-z_$][\w$]*/.test(th)) trayWhy.push('theatre.mjs does not pass `gaps` to Overlay.draw, so the gap tray is never drawn in the product');
+      if (!/works:\s*this\.layer\.objects\.filter\(o => !\(o\.line \|\| o\.at\)\)\.length/.test(th)) trayWhy.push('theatre.mjs does not count the works with neither a line nor a place for the gap tray');
+    }
     const { c: c2, log: log2 } = recorder(), ov2 = new ovl.Overlay({ canvas: { getContext: () => c2, width: 1600, height: 900 }, stage: { n: 0, present: new Uint8Array(0), cx: new Float32Array(0), cz: new Float32Array(0), sig: new Float32Array(0) }, layer: { units: [] }, cam: { vp }, T, scope: { add() {} } });
-    ov2.resize(1600, 900, 1); ov2.show = true; ov2.draw(0, { objects: false, gaps: { units: 0, works: notDrawable.length } });
+    ov2.resize(1600, 900, 1); ov2.show = true; ov2.draw(0, { objects: false, gaps: { units: 0, works: n } });
     trayText = log2.filter(e => e[0] === 'fillText').map(e => e[1][0]).join(' | ');
-    trayOk = !!ov2.gapTray && new RegExp(notDrawable.length + ' works').test(trayText) && log2.some(e => e[0] === 'setLineDash' && JSON.stringify(e[1]) === JSON.stringify(TIER_STYLE['open gap'].dash));
+    if (!ov2.gapTray) trayWhy.push('the overlay draws no gap tray');
+    if (!new RegExp('(^|[^0-9])' + n + ' works').test(trayText)) trayWhy.push('the gap tray does not state the count of works (' + n + ')');
+    if (!log2.some(e => e[0] === 'setLineDash' && JSON.stringify(e[1]) === JSON.stringify(TIER_STYLE['open gap'].dash))) trayWhy.push('the gap tray is not drawn with the open-gap outline pattern');
+    trayOk = !trayWhy.length;
   }
-  const problems = trayOk ? [] : notDrawable.map(i => i + ': the object has neither a mapped line nor a place, so the overlay draws no mark for it'), colourOnly = [];
+  const problems = trayOk ? [] : notDrawable.map(i => i + ': the object has neither a mapped line nor a place, so the overlay draws no mark for it' + (trayWhy.length ? ' (' + trayWhy.join('; ') + ')' : '')), colourOnly = [];
+  problems.push(...lateProblems);
   const sig = p => JSON.stringify([p.glyph === 'polygon' ? 'line' : p.glyph, p.dash]);
   const byTier = {};
   for (const r of per) { const S = TIER_STYLE[r.tier] || TIER_STYLE['plausible-procedural']; if (!r.paths.length) { if (!r.no_place) problems.push(r.id + (r.never_present ? ': the object is never present at the sampled times (progress 0), so no mark is drawn' : ': nothing drawn')); continue; } byTier[r.tier] ||= new Map(); for (const p of r.paths) { byTier[r.tier].set(sig(p) + (r.pre_existing ? '|pre' : '|built'), r.id); if (p.stroke !== S.color) problems.push(r.id + ': outline colour ' + p.stroke + ' is not ' + S.color + ' of tier ' + r.tier); } }

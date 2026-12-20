@@ -140,21 +140,29 @@ class GapLinks(unittest.TestCase):
 
 
 class RegisterMarking(unittest.TestCase):
-    def test_eg_0006_has_a_non_placeholder_marking_in_file_and_index(self):
-        ph = {'', '-', 'none', 'n/a', 'na', 'null', 'tbd', 'todo', 'unknown'}
-        m = re.search(r'^\| Product marking \| (.*?) \|$', read('docs', 'battle-theatre', 'GOVERNANCE', 'register', 'EG-0006.md'), re.M).group(1).strip()
-        self.assertNotIn(m.lower(), ph)
-        e = next(x for x in jload('GOVERNANCE', 'register_index.json') if x['id'] == 'EG-0006')
-        self.assertNotIn(str(e['marking']).strip().lower(), ph)
-        self.assertEqual(e['marking'], m, 'file and index say the same')
+    """Q23.7, EG-0006 (Q23 review): the first triage wrote `No product content ... no total of 691 is shown anywhere in the product`. The product prints `th.timeline.length` (691 rows) in the Events search box, the
+    Events counter and the About panel, so the statement was false and the entry's marking is again the placeholder `n/a` (Q23.7 FAIL for EG-0006) until the product marks the count or the owner decides."""
 
-    def test_the_marking_statement_is_true_the_product_shows_no_691_total(self):
-        # EG-0006's marking says that no total of 691 is shown anywhere in the product: if the product ever prints it, the statement is false and this test says so
-        hits = []
+    def marking(self):
+        return re.search(r'^\| Product marking \| (.*?) \|$', read('docs', 'battle-theatre', 'GOVERNANCE', 'register', 'EG-0006.md'), re.M).group(1).strip()
+
+    def test_file_and_index_say_the_same(self):
+        e = next(x for x in jload('GOVERNANCE', 'register_index.json') if x['id'] == 'EG-0006')
+        self.assertEqual(e['marking'], self.marking())
+
+    def test_a_marking_that_says_no_total_is_shown_is_only_allowed_while_the_product_prints_no_row_count(self):
+        shown = []
         for fn in glob.glob(os.path.join(BT, 'app', 'src', '**', '*.mjs'), recursive=True):
-            if re.search(r'\b691\b', open(fn, encoding='utf-8').read()):
-                hits.append(os.path.relpath(fn, BT))
-        self.assertEqual(hits, [], hits)
+            if re.search(r'\$\{[^}]*\btimeline\.length\b[^}]*\}', open(fn, encoding='utf-8').read()):
+                shown.append(os.path.relpath(fn, BT))
+        says_none = re.search(r'(?i)no total[^.]*is shown|shown nowhere|not shown anywhere', self.marking())
+        if says_none:
+            self.assertEqual(shown, [], 'the marking says no row total is shown, but these files print the number of timeline rows: %s' % shown)
+
+    def test_the_product_does_print_the_row_total_so_the_statement_of_absence_must_not_return(self):
+        # pins the fact the statement contradicted: the Events panel and the About panel print the number of rows
+        src = read('docs', 'battle-theatre', 'app', 'src', 'ui', 'panels.mjs')
+        self.assertRegex(src, r'\$\{th\.timeline\.length\}')
 
 
 class WrapperIsNotAMember(unittest.TestCase):
@@ -190,6 +198,36 @@ class WrapperIsNotAMember(unittest.TestCase):
         doc = {'u': {'presence': {'tier': 'documented'}, 'fields': {'a': {'tier': 'inferred'}, 'b': {'x': 1}}, 'printed': {'tier': 'documented'}}}
         ids = self.members(doc)
         self.assertIn('f.json:$.u.fields', ids)
+
+
+    def test_a_child_whose_tier_is_a_list_or_a_dict_is_no_member_so_it_must_not_make_its_parent_a_wrapper(self):
+        # Q23 review: with the first rule the parent was dropped and the child was never a member either, so a tier the product cannot read passed unseen
+        for bad in (['inferred'], {'value': 'inferred'}):
+            doc = {'u': {'presence': {'tier': 'documented'}, 'fields': {'a': {'tier': bad}}, 'printed': {'tier': 'documented'}}}
+            self.assertIn('f.json:$.u.fields', self.members(doc), repr(bad))
+
+    def test_a_wrapped_member_with_no_tier_value_is_still_reported(self):
+        doc = {'u': {'presence': {'tier': 'documented'}, 'fields': {'a': {'tier': None}}, 'printed': {'tier': 'documented'}}}
+        m = {x['id']: x for x in self.ds.walk_members(doc, 'x', 'f.json', {})}
+        self.assertIn('f.json:$.u.fields.a', m)
+        self.assertIsNone(m['f.json:$.u.fields.a']['tier'])
+
+    def test_the_stripped_member_of_a_wrapper_of_three_is_found_by_the_sibling_rule(self):
+        doc = {'pieces': {'p1': {'tier': 'inferred'}, 'p2': {'tier': 'inferred'}, 'p3': {'note': 'no tier'}}}
+        self.assertIn('f.json:$.pieces.p3', self.members(doc))
+
+    def test_the_names_fields_and_pieces_give_no_exemption(self):
+        # a dict called `fields` or `pieces` that holds a scalar, a list or an untiered dict is content and is reported like any other
+        for name in ('fields', 'pieces'):
+            for body in ({'n': 1}, {'l': [1]}, {'d': {'x': 1}}, {'a': {'tier': 'inferred'}, 'n': 1}):
+                doc = {'u': {'presence': {'tier': 'documented'}, name: body, 'printed': {'tier': 'documented'}}}
+                self.assertIn('f.json:$.u.' + name, self.members(doc), (name, body))
+
+    def test_a_wrapper_inside_a_list_of_records_is_dropped_only_when_every_child_is_a_tiered_member(self):
+        recs = [{'tier': 'inferred'}, {'tier': 'documented'}, {'tier': 'inferred'}, {'a': {'tier': 'inferred'}}, {'a': {'x': 1}}]
+        ids = self.members({'rows': recs})
+        self.assertNotIn('f.json:$.rows[3]', ids)
+        self.assertIn('f.json:$.rows[4]', ids)
 
 
 if __name__ == '__main__':

@@ -140,9 +140,9 @@ def select(doc, path):
 
 
 def is_wrapper(d):
-    """A dict that holds nothing of its own: it is empty (`fields: {}` of an absent unit) or every value is a dict and every one of those is itself a member with a `tier` (`fields`, `pieces`). It is a container of marked members, not a
+    """A dict that holds nothing of its own: it is empty (`fields: {}` of an absent unit) or every value is a dict and every one of those is itself a member with a scalar `tier` (`fields`, `pieces`; a `tier` that is a dict or a list makes no member, so the parent stays one). It is a container of marked members, not a
     datum, so it is not judged as an untiered member; a dict with any scalar, list or untiered child of its own is content and stays a member (Q23.2: "every item", not every wrapper)."""
-    return all(isinstance(v, dict) and 'tier' in v for v in d.values())
+    return all(isinstance(v, dict) and 'tier' in v and not isinstance(v['tier'], (dict, list)) for v in d.values())      # a child whose `tier` is a dict or a list is NOT a member (visit() skips it), so it must not make its parent a wrapper: that would hide it
 
 
 def walk_members(doc, cid, fname, tiernames, fields=None, skip_paths=()):

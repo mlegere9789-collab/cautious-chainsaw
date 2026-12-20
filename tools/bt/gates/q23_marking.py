@@ -334,25 +334,28 @@ def register_check(env, rec):
     return idx, files
 
 
-def register_by_row(reg_idx, reg_open_files):
-    """Timeline row id -> the open register entries (with a file) that the register itself ties to the row: its index record names the row in `rows`, or it is the entry that the seed opened for that one row
-    (title `Timeline open gap <row id>`). The Events rows carry no register field of their own; no link is made from a similarity of words."""
+TL_PRODUCT_RULE = re.compile(r"register:\s*reg\.has\('EG-TL-'\s*\+\s*w\.id\)\s*\?\s*'EG-TL-'\s*\+\s*w\.id")
+
+
+def register_by_row(env, rec, reg_idx):
+    """Timeline row id -> the register entries that the PRODUCT shows on the row's card. The Events rows carry no register field of their own: app/src/data.mjs `loadTimeline` sets a row's `register` to
+    `EG-TL-<row id>` when the register index holds that id, and the card prints that one link (panels.mjs). That is the only link the viewer is given, so it is the only one counted here: an entry that merely lists the row in its
+    own `rows` (the register's side of a tie) is not shown on the row and does not make the gap linked in the product. Whether the entry is open and has a file is judged afterwards, for every link (`gaps`). When the product's rule cannot be read, no row is linked."""
+    p = os.path.join(env.bt, 'app', 'src', 'data.mjs')
+    if not os.path.isfile(p) or not TL_PRODUCT_RULE.search(rec.read_text(p, 'the product link of a timeline row to the register')):
+        return {}
     out = {}
     for e in reg_idx:
-        if e.get('id') in reg_open_files:
-            linked = list(e.get('rows') or [])
-            m = re.match(r'^Timeline open gap (T\d-\d{3})$', str(e.get('title') or '').strip())
-            if m:
-                linked.append(m.group(1))
-            for r in dict.fromkeys(linked):
-                out.setdefault(r, []).append(e['id'])
+        m = re.match(r'^EG-TL-(T\d-\d{3})$', str(e.get('id') or ''))
+        if m:
+            out.setdefault(m.group(1), []).append(e['id'])
     return out
 
 
 def gaps(env, rec, sc, app, cc, reg_open_files, reg_idx=()):
     style = ((app or {}).get('style') or {}).get('tiers') or {}
     marker = style.get('open gap')
-    by_row = register_by_row(reg_idx, reg_open_files)
+    by_row = register_by_row(env, rec, reg_idx)
     for cid in sorted(sc.classes):
         ms = sc.members(cid)
         if not ms or sc.classes[cid].get('conflicts') or sc.classes[cid].get('exempt') or sc.classes[cid].get('register_entries'):
@@ -360,7 +363,7 @@ def gaps(env, rec, sc, app, cc, reg_open_files, reg_idx=()):
         g = [m for m in ms if m['tier'] == 'open gap']
         if not g:
             continue
-        if sc.classes[cid]['source'].get('kind') == 'timeline':          # an Events row names its register entries only through the register index (`rows` of the entry): read that link, never invent one
+        if sc.classes[cid]['source'].get('kind') == 'timeline':          # an Events row has no register field; its link is the one the product shows (`EG-TL-<row id>`, data.mjs): read that link, never invent one
             for m in g:
                 if not m['register_ids'] and m['id'].startswith('timeline:'):
                     m['register_ids'] = by_row.get(m['id'].split(':', 1)[1], [])
