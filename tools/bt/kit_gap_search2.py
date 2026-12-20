@@ -1430,7 +1430,7 @@ def rule_text_short(r):
             'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies'}.get(r, r)
 
 
-def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None):
+def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None, phrase=None):
     """The note of a gap after the precision search: what was kept of the old note (the reasons from the sources; `prefix` replaces it), and what the search found, with counts."""
     keep = prefix if prefix is not None else OLD_SENTENCE.sub('', old_note or '').rstrip()
     verdicts = collections.Counter(passages[ck]['verdict'] for ck in rec_gap['passages'])
@@ -1438,6 +1438,8 @@ def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None):
     sa = rec_gap['set_aside']
     parts = ['Held texts searched in full (%d files): each mention of the unit by its full designation (number and state as printed, with the arm it names; a battery by its letters or its commander\'s name; a brigade by its '
              'commander\'s name with its corps or regiments near), the unit\'s own sections and reports, and the lines that a heading or a table row of the unit governs.' % corpus['files']]
+    if phrase:                                  # a body no designation names (support troops, the defaults of an army and arm): found by the phrases that name it
+        parts = ['Held texts searched in full (%d files) for the phrases that name this body by its function (%s): every mention whose passage (the paragraph, up to 250 characters before and 450 after, or the lines a heading governs) holds a word of the field.' % (corpus['files'], phrase)]
     if n:
         why = '; '.join('%d %s' % (v, VERDICT_WORDS[k]) for k, v in sorted(verdicts.items(), key=lambda kv: -kv[1]))
         nl = sum(1 for ck in rec_gap['passages'] if str(passages[ck].get('reason') or '').startswith('entered as line'))
@@ -1587,7 +1589,7 @@ def cmd_apply(plan_path, scratch_dir):
                           'field_terms': G1.field_regex(g), 'passages': len(cks) + sum(sa.values()), 'parent_level': 0,
                           'precision': {'engine': ENGINE, 'index': cid, 'sig': gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
             P_gaps[gid]['sig'] = g['scope']['precision']['sig']
-            g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, note_prefix.get(gid))
+            g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, note_prefix.get(gid), plan.get('phrase'))
         for gid, units_out in plan.get('drop_only', {}).items():
             g = gaps_by_id[gid]
             if isinstance((g.get('scope') or {}).get('precision'), dict):
@@ -1616,7 +1618,11 @@ def cmd_apply(plan_path, scratch_dir):
                 for fld, add in pt.pop('__append__', {}).items():
                     o[fld] = (o.get(fld) or '').rstrip() + ' ' + add
                 o.update(pt)
-        out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if ((o.get('id') in changed and o.get('type') == 'gap') or o.get('id') in patched) else raw for o, raw in zip(lines, raw_lines)]
+        removed = set(plan.get('remove_gaps', ()))           # a gap whose every unit now has a line (the passage read states the field): the gap line leaves the file
+        for gid in removed:
+            if gaps_by_id.get(gid) is None:
+                raise SystemExit('remove_gaps: %s is not a gap of %s' % (gid, group))
+        out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if ((o.get('id') in changed and o.get('type') == 'gap') or o.get('id') in patched) else raw for o, raw in zip(lines, raw_lines) if o.get('id') not in removed]
         out_lines += [json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in new_lines]
         data = ''.join(x + '\n' for x in out_lines).encode('utf-8')
         scratch = os.path.join(scratch_dir, group + '.jsonl')
