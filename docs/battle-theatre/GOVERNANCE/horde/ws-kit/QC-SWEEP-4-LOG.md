@@ -4400,3 +4400,86 @@ The last unfinished part of army-hq: the ten per-field dress gaps 0155-0164 and 
 
 ### Checks
 army-hq and cs-art-1c exit 0 plain and `--strict`; `kit_evidence_selftest.py` 199 checks, 0 failed; the kit evidence tests of tests/governance (test_kit_gap_search_hq.py, test_kit_gap_search2.py among them) green; `check_governance.py` no fails.
+
+## Context cards, closing and reading-quality check
+
+The 18,718 queued context cards of us-art-corps and us-cav (ctx-unread-art-cav.json.gz) were read in thirds by three readings whose groupings differ (first third by card key of the card's own text, second third by card key alone, last third by group and gap; the first reading also read 1,859 cards beyond its third in its first pass, which grouped by the first ten characters of the hit). This closing does four things: it matches every card to the verdict rows by text, unit and gap and lists the cards no row covers; it reads those cards; it recomputes the read counts of every gap note from the union, so that a card read twice is counted once; and it re-reads a seeded sample of 600 'no statement' verdicts in wider windows. Everything is in ctx-read/closing/ (reconcile.py, uncovered.json, verdicts-closing.jsonl, gap_counts.py, gap_counts.json, sample.py, quality_sample.json, quality_result.json, make_closing_verdicts.py, newlines.py, apply_closing.py).
+
+### Coverage reconciliation (reconcile.py; uncovered.json, coverage_summary.json, coverage_by_card.json.gz)
+A card is covered by a row of a reading when the card key of its text segment (kit_gap_search2.card_key, 90 characters either side of the hit cluster, 150 letters and digits) is that of the row and, where the row carries them, the gap and the unit are the card's (rows of the first reading's first pass carry key only: its key is that of the first ten characters of the hit; rows of the sup and sup2 files carry key and gap; rows of the second third carry key, first gap and the units; rows of the last third list the cards themselves). The earlier round's 1,835 reads are not in the queue (the queue is what that round had not read: 20,553 context cards minus 1,835) and cannot overlap it.
+- Rows and cards covered: first third 3,179 + 497 + 156 rows (10,247 cards: 8,362 by the first pass, 1,432 by the sup rows, 454 by the sup2 rows, with overlaps), second third 3,196 rows (5,395 cards), last third 3,644 rows (5,038 cards). The sum is 20,680 card readings for 18,329 cards: 2,351 readings counted a card a second time (2,352 cards were read by two readings, 15,977 by one).
+- Not covered by any row: 389 cards in 331 groups (the first reading estimated 329 groups): 387 cards of us-cav 0218 (the groups at indices 6,959 to 7,287 of the order lie between the second third's last row and the last third's first), 1 of us-cav 0214 and 1 of us-cav 0215. No card of us-art-corps is uncovered: the 27 cards of 0355 to 0363 that the first reading's count left in doubt are covered by rows of its first pass (the key of the first ten characters), and all of them were read again here (nine card groups of the First Rhode Island batteries, 'own' and 'cont' cards: a clothing issue, a flag of truce, a list; none states the field for a unit; the issue of 'hats' on 23 February 1863 is of Battery B, which is no unit of the gap).
+- A caution on the first reading's first pass: its rows carry no unit, and 5,550 of the 6,464 cards that only this pass covers lie in groups of one passage with more than one unit; the verdict stands for the passage.
+
+### The uncovered cards read (verdicts-closing.jsonl)
+Every card was read in the text around its hit (170 characters either side of each of up to five hits) and, for every group that could state the field, in the sentence and paragraph (700 to 3,500 characters). Classes as in the three readings; N, U and P were assigned by hand to the nearest class: statement 11 groups (18 cards: 9 groups = 4 lines, 2 groups already entered), not a statement 93 (124), another man, body or regiment 178 (197), another period or campaign 49 (50). The cards of Rodenbough's chapter of Beverly Ford were first put in 'another period' on the years of the book; opened to the paragraph they are statements of the Second United States (below).
+
+### Lines added (us-cav 0299 to 0302, us-art-corps 0371; all inferred; both checkers exit 0)
+- us-cav:0299 the Second United States Cavalry at Beverly Ford (Rodenbough, Merritt's recollections, Fifth Period 1863): 'we rode pell-mell, with sabres in hand, at the astonished enemy', the horsemen of the Second 'dealt sabre-blows and pistol-shots on every side'; the day, 9 June 1863, is that of the dispatch the chapter prints nine thousand characters on (not within the 6,000 characters of an as_of_basis item), so the line is inferred with the day in the note. The unit left gap 0218.
+- us-cav:0300 the Eighth New York Cavalry at Beverly Ford (Hard, History of the Eighth Illinois Cavalry, a neighbouring regiment's history): the order to draw sabres at the ford and the squadron that 'rushed upon the rebels with drawn sabres'; day 9 June 1863 (the book names 'the 9th of June' on a later page). The unit left gap 0218.
+- us-cav:0301 the First Pennsylvania Cavalry at Brandy Station (Pennsylvania at Gettysburg vol. 2, PA2-S022, pp. 797-798): 'the Confederates using the pistol, and our men the saber'; the page counts the day ('June the 7th ... two days later'), so the rule ASOF_SRC_DAY is waived with that reason. The statement is also printed in Bates and Hinman (Camp and Field), named as second printings in the verdicts.
+- us-cav:0302 the Eighteenth Pennsylvania Cavalry at Hanover, 30 June 1863 (Pennsylvania at Gettysburg vol. 2, PA2-S029, p. 895): 'hand-to-hand contests were had with the sabre'.
+- us-art-corps:0371 the Third New York Battery (Harn's), found in the quality sample: six rifled guns after the two added ten-pounder Parrotts (New York at Gettysburg vol. 3, NY3-S025, p. 1284), as of 3 May 1863 (Marye's Heights); the spring before Chancellorsville, not 1 to 3 July, so the battery stays in gap 0311. (Other lines of this commit's files, 0369 and 0370, are of the commander-gap audit.)
+
+### Statements seen and not entered
+- The 8th New York's leveled pistols (9 October 1863, a prisoner's memoir) and the 10th New York's charge with the saber near Auburn (14 October 1863, its report): after the campaign.
+- Captain Tewksbury's squadron of the 1st Massachusetts 'not numbering over eighty men' at Stevensburg, 9 June 1863: a squadron (Companies E and G), not the regiment.
+- Captain Flint's detachment of the 1st Vermont firing carbines mounted at Miskell's Farm (the morning after 31 March 1863; quality sample, second third): the passage lies in a part of the scan of New York at Gettysburg vol. 2 (NY2-S030) whose running head is 'The Campaign of Chancellorsville'; no declared source carries it and the figure is of a detachment.
+- The 1st New Jersey's 'men gripping hard their sabres' at Brandy Station (Toombs): the saber of the regiment that day is entered from Beaumont's report (line 0272). The 5th New York 'crossing sabres' at Hanover: an idiom, the unit has its line 0257. Kidd: the First Michigan 'distinctively a saber regiment', the Fifth and Sixth armed with Spencer rifles: lines 0203 and 0238 (First Michigan) and 0196, 0197 and 0255 (Fifth and Sixth) stand for those units.
+- The Third New York Battery's four ten-pounder rifled guns at Fredericksburg (December 1862): another period.
+
+### The read counts of the gap notes (gap_counts.json; the notes rewritten)
+The notes carried sums of the readings: 0220 read '4,786' of 4,510 passages with '-276 not read', 0221 and 0223 '-3', 0224 '-2' (the second third's cards added to the last third's, which already held them), and 1,937 cards of 0355 to 0363 read by both the first and second thirds were added once as '995' in the notes of the first reading and again in the sums of the second. They are recomputed from the union of the verdict files: surfaced N = read in the first round (N minus the queued cards of the gap) + the cards of the queue, and every card of the queue is read; none is unread. The check against the commit that queued the cards (38fcb771) gives the same first-round counts for all 29 gaps. The verdicts are counted once per card (a card the readings put in different 'no statement' classes counts as 'differ': 1,668 for each of 0355 to 0363, 98 for 0220, 34 for 0219).
+
+| gap | passages surfaced | read in the first round | cards queued | cards read by one / two readings | by the closing reading alone | unread |
+|---|---|---|---|---|---|---|
+| us-art-corps:0308 | 3,158 | 404 | 2,754 | 2,754 / 0 | 0 | 0 |
+| us-art-corps:0309 | 367 | 33 | 334 | 334 / 0 | 0 | 0 |
+| us-art-corps:0310 | 974 | 99 | 875 | 875 / 0 | 0 | 0 |
+| us-art-corps:0311 | 281 | 20 | 261 | 261 / 0 | 0 | 0 |
+| us-art-corps:0312 | 238 | 97 | 141 | 141 / 0 | 0 | 0 |
+| us-art-corps:0313 | 32 | 2 | 30 | 30 / 0 | 0 | 0 |
+| us-art-corps:0314 | 34 | 1 | 33 | 33 / 0 | 0 | 0 |
+| us-art-corps:0316 | 67 | 2 | 65 | 65 / 0 | 0 | 0 |
+| us-art-corps:0355 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0356 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0357 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0358 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0359 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0360 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0361 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0362 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-art-corps:0363 | 6,390 | 472 | 5,918 | 3,981 / 1,937 | 0 | 0 |
+| us-cav:0214 | 2,326 | 237 | 2,089 | 2,088 / 0 | 1 | 0 |
+| us-cav:0215 | 268 | 18 | 250 | 246 / 3 | 1 | 0 |
+| us-cav:0216 | 467 | 25 | 442 | 442 / 0 | 0 | 0 |
+| us-cav:0217 | 243 | 12 | 231 | 231 / 0 | 0 | 0 |
+| us-cav:0218 | 504 | 48 | 456 | 69 / 0 | 387 | 0 |
+| us-cav:0219 | 467 | 51 | 416 | 374 / 42 | 0 | 0 |
+| us-cav:0220 | 4,510 | 311 | 4,199 | 3,892 / 307 | 0 | 0 |
+| us-cav:0221 | 35 | 6 | 29 | 25 / 4 | 0 | 0 |
+| us-cav:0222 | 30 | 1 | 29 | 27 / 2 | 0 | 0 |
+| us-cav:0223 | 35 | 6 | 29 | 25 / 4 | 0 | 0 |
+| us-cav:0224 | 83 | 10 | 73 | 68 / 5 | 0 | 0 |
+| us-cav:0225 | 59 | 2 | 57 | 57 / 0 | 0 | 0 |
+
+Each gap note now says that every card of its context search was read, the window of the reading (170 characters either side of up to five hits; a statement farther than 170 characters from every hit on a card not opened wider could have been missed) and the recall of the search: 66.3% of 300 known statements, 95% interval 60.7% to 71.7%, marked provisional (the log has no section 'Gap search recall' yet).
+
+### Reading quality (quality_sample.json, quality_result.json; seed 20261220)
+200 rows drawn at random from the rows with verdict N, U or F of each reading (first third 3,495 rows of its three verdict files, second third 3,082, last third 2,295), the card behind each re-read in the text around its first hit and a second hit where one lay farther (200 to 260 characters either side, wider than the readings' 170) and, for every card that could state the field, in 700 to 3,500 characters. A miss is a statement of the gap's field for a unit of the gap that the verdict hid.
+| reading | rows re-read | misses | rate | 95% Clopper-Pearson |
+|---|---|---|---|---|
+| first third | 200 | 1 | 0.5% | 0.01% to 2.75% |
+| second third | 200 | 1 | 0.5% | 0.01% to 2.75% |
+| last third | 200 | 0 | 0% | 0% to 1.83% |
+| all | 600 | 2 | 0.33% | 0.04% to 1.20% |
+The two misses: the first third's verdict 'another field' on the Third New York Battery's six guns of spring 1863 (gap 0311; entered as us-art-corps:0371) and the second third's verdict 'not a statement' on Flint's detachment firing carbines (gap 0216; not entered, above). The windows are those of the card's hits: a statement farther than the window from every hit on a card was not tested, and the sample says nothing of the passages the search did not surface as cards (recall above).
+
+### Checks
+`kit_evidence_check.py us-cav` and `us-art-corps`, `--coverage --require-complete` and `--strict`, exit 0 (us-cav 301 lines, us-art-corps 369 lines); tests/governance test_kit_gap_search2 and test_kit_evidence_rules green (356 passed). The files were replaced atomically on scratch copies after both checkers, with the hash of each re-read before the replace (the other readings' uncommitted lines 0369 and 0370 and the 0312 gap note of the commander audit were read in and kept).
+
+### Not done
+- The classes of the 389 cards of the closing reading (N, U, P) are assigned by hand to the nearest class; only the statements were checked line by line.
+- The reading windows of the three readings (170 characters) were not widened for the 18,329 cards they covered: the quality sample (600 rows) is the check, with the limits above.
+- The recall of the context search is still the provisional 66.3%; the figure of the recall measurement replaces it when it lands.
+- Flint's carbines (1 April 1863) wait for a declared source that carries the passage.
