@@ -311,7 +311,30 @@ def recheck_quote(quote, words, im, cache_dir, crop_path=None):
         for k, (printed, dig) in enumerate(qnums):
             rec = {'stored': printed, 'stored_digits': dig, 'token': t, 'votes': {}, 'aligned': wi is not None}
             if wi is None:
-                rec['verdict'] = 'unaligned'
+                # QC 12: a number the aligner could not map to one page word is read against the numbers of the whole located region (us-12c:0148: the text layer printed 339, the scan prints 239, and the
+                # number stayed 'unaligned' and unchecked): the stored number must stand among them, else a number one digit away is a discrepancy lead
+                tail = 0
+                for m_ in reversed(mp):
+                    if m_ is not None:
+                        break
+                    tail += 1
+                lead = 0
+                for m_ in mp:
+                    if m_ is not None:
+                        break
+                    lead += 1
+                reg_nums = [dg for w in words[max(0, first - lead - 2):last + 1 + tail + 2] for (_p, dg) in numbers_in(w['text'])]
+                if dig in reg_nums:
+                    rec['votes']['R'] = dig
+                    rec['verdict'] = 'ok'
+                else:
+                    near = [x for x in reg_nums if len(x) == len(dig) and x != dig and sum(a != b for a, b in zip(x, dig)) <= 1]
+                    if near:
+                        rec['votes']['R'] = near[0]
+                        rec['second'] = near[0]
+                        rec['verdict'] = 'discrepancy:medium'
+                    else:
+                        rec['verdict'] = 'unaligned'
                 res.append(rec)
                 continue
             wd = words[wi]

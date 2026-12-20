@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kit_evidence_lib as K
 import kit_evidence_rules as RU
+import kit_evidence_qc12 as Q12
 
 EV = K.EV
 RESULTS = ('not_found', 'ocr_unreadable', 'source_unavailable', 'host_blocked', 'page_missing')
@@ -290,7 +291,10 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                             ('ASOF_CORPS_DAY1', RU.corps_day1_findings(live)), ('COMPONENT_CLASH', RU.component_clash(live)),
                             ('SAME_PASSAGE_ASOF', same_passage), ('NOTE_ASOF_STALE', RU.note_stale_findings(live)), ('COMPUTED_BOUND', RU.computed_bound_findings(live)),
                             ('ENGAGED_YES_UNSUPPORTED', RU.engaged_findings(live)), ('BREAKDOWN_SUM', RU.breakdown_findings(live)), ('DUPLICATE_LINE', RU.duplicate_findings(live)),
-                            ('PROCESS_TRACE', RU.process_trace_findings(live)), ('ENGAGED_NO_UNSUPPORTED', RU.engaged_no_findings(live)), ('ENGAGED_MISREAD', RU.engaged_misread_findings(live))):
+                            ('PROCESS_TRACE', RU.process_trace_findings(live)), ('ENGAGED_NO_UNSUPPORTED', RU.engaged_no_findings(live)), ('ENGAGED_MISREAD', RU.engaged_misread_findings(live)),
+                            ('DISTINCT_BASIS_VS_CONFLICT', Q12.distinct_basis_findings(live)), ('SAME_PASSAGE_TIER', Q12.same_passage_tier_findings(live, paths)), ('DETAIL_UNITS_IN_QUOTE', Q12.detail_units_findings(live)),
+                            ('RANK_PRINTED_FORM', {k: v for k, v in Q12.rank_printed_findings(live).items() if v.startswith('RANK_PRINTED_FORM')}), ('RANK_NOT_PRINTED', {k: v for k, v in Q12.rank_printed_findings(live).items() if v.startswith('RANK_NOT_PRINTED')}),
+                            ('DIGITS_WAIVER_NOT_SCANNED', Q12.digits_waiver_findings(live))):
             fired.setdefault(code, set()).update(found)
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
@@ -304,6 +308,10 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                     R.err(order[lid], lid, code, msg)
         for lid, msg in RU.stale_group_waivers(live, fired).items():          # a waiver of a group rule that finds nothing on its line (the line-level rules report theirs in RU.resolve)
             R.err(order[lid], lid, 'WAIVER', msg)
+        for lid, o in R.lines.items():                                                                       # QC 12: a gap searched with other words says nothing of its field
+            msg = Q12.gap_terms_findings(o) if isinstance(o, dict) and o.get('type') == 'gap' else None
+            if msg:
+                R.err(order[lid], lid, 'GAP_TERMS_COVER_FIELD', msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]

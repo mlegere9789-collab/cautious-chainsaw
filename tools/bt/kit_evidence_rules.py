@@ -61,16 +61,16 @@ import collections, datetime, difflib, functools, itertools, json, re
 RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY',
               'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH',
               'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED', 'GIVEN_NAME_UNPRINTED',
-              'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD')
+              'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'QUALIFIED_FIGURE_BOUND', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'GAP_TERMS_COVER_FIELD')
 GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
-               'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
+               'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
 # Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
-ADVISORY = ('PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED')     # chk audit: rules whose hits are listed as warnings until the lines they find are repaired (RULE_LEVEL stays empty: no rule of the day-read set is lowered)
+ADVISORY = ()     # rules whose hits are listed as warnings (none: PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED were advisory until QC 12, when their hits were repaired)
 
 
 def level(code):
@@ -872,8 +872,8 @@ def enlisted_findings(o, anchor_text):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # hedges
-UPPER = ('less than', 'fewer than', 'not more than', 'no more than', 'not exceeding', 'under', 'scarcely')
-LOWER = ('over', 'upward of', 'upwards of', 'more than', 'at least', 'not less than', 'exceeding', 'did not fall short of', 'not fall short of')
+UPPER = ('less than', 'fewer than', 'not more than', 'no more than', 'not exceeding', 'under', 'scarcely', 'not over', 'could not have been greater than', 'not greater than', 'no greater than', 'at most', 'not above')
+LOWER = ('over', 'upward of', 'upwards of', 'more than', 'at least', 'not less than', 'exceeding', 'did not fall short of', 'not fall short of', 'in excess of', 'exceeded')
 APPROX = ('about', 'nearly', 'almost', 'approximately', 'around')
 BOUND_WORDS = UPPER + LOWER + APPROX
 BOUND_KIND = {w: 'upper' for w in UPPER}
@@ -936,6 +936,17 @@ def hedge_findings(o, anchor_text):
             out.append(('HEDGE', 'hedge.word %r is not in the quote' % h.get('word')))
         elif BOUND_KIND[w] != h.get('bound'):
             out.append(('HEDGE', 'hedge.bound for "%s" is %s, not %r' % (w, BOUND_KIND[w], h.get('bound'))))
+        elif found and found[0][0] != w:
+            out.append(('HEDGE', 'the quote says "%s %s" before the figure but hedge.word is %r (the word that qualifies the figure is the hedge)' % (found[0][0], found[0][1], h.get('word'))))
+    if f == 'strength':
+        lo, hi = v.get('low'), v.get('high')
+        kind = h.get('bound') if isinstance(h, dict) else None
+        if kind == 'upper' and (hi is None or lo == hi):
+            out.append(('QUALIFIED_FIGURE_BOUND', 'hedge says the figure is an upper bound ("%s") but low and high are both %s: a bound is one-sided, give low 0 (no lower end is stated) and high the bound; an other end that the quote does not give is an invented bound' % (h.get('word'), lo)))
+        elif kind == 'lower' and hi is not None:
+            out.append(('QUALIFIED_FIGURE_BOUND', 'hedge says the figure is a lower bound ("%s") but high is %s: a bound is one-sided, give high null (no upper end is stated) and low the bound; an other end that the quote does not give is an invented bound' % (h.get('word'), hi)))
+        elif hi is None and kind != 'lower':
+            out.append(('QUALIFIED_FIGURE_BOUND', 'high null (no upper end) belongs only to a lower bound: the line carries a hedge with bound lower ("over", "upward of", "at least") or it states both ends'))
     return out
 
 
@@ -1212,7 +1223,7 @@ def _differ(o1, o2):
             return None
         if (v1['low'], v1['high']) == (v2['low'], v2['high']):
             return None
-        if _hedged_compatible(o1, o2, v1['high'], v2['high']) or _hedged_compatible(o1, o2, v1['low'], v2['low']):
+        if (v1['high'] is not None and v2['high'] is not None and _hedged_compatible(o1, o2, v1['high'], v2['high'])) or _hedged_compatible(o1, o2, v1['low'], v2['low']):
             return None
         return 'strength %s-%s against %s-%s' % (v1['low'], v1['high'], v2['low'], v2['high'])
     return None
@@ -1523,7 +1534,10 @@ def note_stale_findings(lines):
 
 
 _COMPUTED_RE = re.compile(r"(?:come|comes|came|taken|read|computed|counted|derived|calculated)[^.;]{0,40}\bfrom (?:other|another) (?:sources?|reports?|passages?)\b|\bmonth edge\b|\bedge of (?:the )?month\b|"
-                          r"\b(?:last|first) day it can have been\b|\bread from the next sentence\b|\bcomputed from (?:other|another)\b|\ba different source\b", re.I)
+                          r"\b(?:last|first) day it can have been\b|\bread from the next sentence\b|\bcomputed from (?:other|another)\b|\ba different source\b|"
+                          r"\bthe day (?:[A-Z][\w.']*'s |New York at Gettysburg )[\w' ]{0,20}(?:report )?(?:gives|puts|prints)\b|\bthe day the note takes from\b|\bcomputed from that sequence\b|"
+                          r"\bday after that entry\b|\bnot a printed token\b|"
+                          r"\bcomputed (?:from|as)\b|\bis counted from\b|\bbeyond the [\d,]+ characters\b|\bis read as \d|\bis the reading of '|\bonly by sequence\b|\bfarther than the rule reads\b", re.I)
 
 
 def computed_bound_findings(lines):
@@ -1544,8 +1558,8 @@ def computed_bound_findings(lines):
     return out
 
 
-_ENGAGE_RE = re.compile(r"\bengag|\bin action\b|\bfought\b|\bfighting\b|\bkilled\b|\bwounded\b|casualt|\blosses?\b|\blost\b|\battack|\bcharge|\brepuls|\bskirmish|\bassault|\bunder fire\b|\bcannonad|\bbattle\b|"
-                        r"\bdefen[cs]e|\bcaptured\b|\bprisoners?\b|\bpicket|\bsupport|\bheld\b|\bposition\b|\bfire\b|\bshot\b|\bseverely\b|\bacted\b", re.I)
+_ENGAGE_RE = re.compile(r"\bengag|\bin action\b|\bfought\b|\bfighting\b|\bkilled\b|\bwounded\b|casualt|\blosses?\b|\blost\b|\battack|\bcharge|\brepuls|\bskirmish|\bassault|\bunder fire\b|\bcannonad|"
+                        r"\bdefen[cs]e|\bcaptured\b|\bprisoners?\b", re.I)      # QC 12: battle, position, held, support, fire, shot, acted, severely and 'picket' (which matched the surname Pickett) say nothing of a fight
 
 
 def engaged_findings(lines):
@@ -1604,7 +1618,7 @@ def duplicate_findings(lines):
     return out
 
 
-_TRACE_RE = re.compile(r"\bQC[ -]?\d+\b|\bday re-?read\b|\bre-?read(?:ing)?\b|(?-i:\bthe engineer(?:'s|\s+(?:read|reads|took|takes|chose|sets?|has))\b)|\bthe old note\b|\bthe first reading\b|\bas_of was\b|\bwas (?:the span|the single day)\b"
+_TRACE_RE = re.compile(r"\bQC[ -]?\d+\b|\bday re-?read\b|\bre-?read(?:ing)?\b|(?-i:\bthe engineer(?:'s|\s+(?:read|reads|took|takes|chose|sets?|has))\b)|\bthe old note\b|\bthe first reading\b|\bas_of was\b|\bwas (?:the span|the single day)\b|\bday-read(?: QC)?\b|\bon re-?reading\b"
                        r"|\((?:was|were|had been)\b[^)]{0,80}?(?:\d{4}-\d\d-\d\d|\d{1,2}(?:st|nd|rd|th|d)? ?(?:to|-|\u2013) ?\d{1,2}|\bJuly\b|\bJune\b|single day|the span)[^)]{0,80}\)", re.I)
 
 
@@ -1658,7 +1672,7 @@ def engaged_misread_findings(lines):
 
 
 STALE_CHECKED = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
-                 'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD')
+                 'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED')
 
 
 def stale_group_waivers(lines, fired):

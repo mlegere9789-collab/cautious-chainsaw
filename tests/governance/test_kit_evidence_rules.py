@@ -1047,7 +1047,7 @@ class DayRead(unittest.TestCase):
         self.assertIn('ASOF_SRC_DAY', {e['code'] for e in R.errors})
         self.assertNotIn('ASOF_SRC_DAY', {w['code'] for w in R.warnings})
         self.assertIn(o['id'], R.rejected)
-        o['waive_rules'] = {'ASOF_SRC_DAY': 'The day 28 June 1863 is computed from the sequence of the report, no token of it stands in the passage.'}
+        o['waive_rules'] = {'ASOF_SRC_DAY': 'The day 28 June 1863 is the day the heading of the report gives, and no token of it stands in the passage.'}
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(o, ensure_ascii=False) + '\n')
         R = C.check_group('examples', p, any_unit=True, strict=True)
@@ -1120,7 +1120,7 @@ class QC11(unittest.TestCase):
     def test_inferred_line_table_row_and_internal_count_are_fine(self):
         self.assertEqual(RU.computed_bound_findings([('t:0001', ev(tier='inferred', note='The end 30 June is the month edge.'))]), {})
         self.assertEqual(RU.computed_bound_findings([('t:0001', ev(basis='organization_table', note='the month edge'))]), {})
-        self.assertEqual(RU.computed_bound_findings([('t:0001', ev(note="the report says 'of yesterday', so the day is counted from its dateline"))]), {})
+        self.assertEqual(list(RU.computed_bound_findings([('t:0001', ev(note="the report says 'of yesterday', so the day is counted from its dateline"))])), ['t:0001'])           # QC 12: a day counted from a dateline is computed, not printed: inferred
 
     # --- ENGAGED_YES_UNSUPPORTED
     def _roster(self, engaged, quote, **kw):
@@ -1479,7 +1479,7 @@ class ChkAuditConflicts(unittest.TestCase):
 
 
 class ChkAuditNewRules(unittest.TestCase):
-    """Chk audit (d): rules for defect classes that sampling found and no rule detected (BREAKDOWN_SUM and DUPLICATE_LINE have no hit in the 26 groups; PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED are advisory)."""
+    """Chk audit (d): rules for defect classes that sampling found and no rule detected (BREAKDOWN_SUM and DUPLICATE_LINE have no hit in the 26 groups; PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED stand at error since QC 12)."""
 
     def sline(self, lid='t:0001', **v):
         val = {'low': 104, 'high': 104, 'men': 'officers_and_men', 'scope': 'battery'}
@@ -1569,8 +1569,8 @@ class ChkAuditNewRules(unittest.TestCase):
 
     def test_levels_of_the_new_rules(self):
         self.assertEqual(RU.RULE_LEVEL, {})
-        self.assertEqual(RU.level('PROCESS_TRACE'), 'warning')
-        self.assertEqual(RU.level('ENGAGED_NO_UNSUPPORTED'), 'warning')
+        self.assertEqual(RU.level('PROCESS_TRACE'), 'error')
+        self.assertEqual(RU.level('ENGAGED_NO_UNSUPPORTED'), 'error')
         self.assertEqual(RU.level('BREAKDOWN_SUM'), 'error')
         self.assertEqual(RU.level('DUPLICATE_LINE'), 'error')
         self.assertEqual(RU.level('ENGAGED_MISREAD'), 'error')
@@ -1801,6 +1801,173 @@ class MutationKills2(unittest.TestCase):
         self.assertIn('not to the figure 104', got)
 
 
+import kit_evidence_qc12 as Q12
+
+
+class QC12(unittest.TestCase):
+    """QC 12: one-sided bounds (QUALIFIED_FIGURE_BOUND), DISTINCT_BASIS_VS_CONFLICT, SAME_PASSAGE_TIER, DETAIL_UNITS_IN_QUOTE, RANK_PRINTED_FORM, RANK_NOT_PRINTED, DIGITS_WAIVER_NOT_SCANNED, GAP_TERMS_COVER_FIELD, COMPUTED_BOUND words."""
+
+    # --- QUALIFIED_FIGURE_BOUND
+    def _str(self, low, high, quote, hedge=None, **kw):
+        o = strength(low, high, basis='estimate_in_report', quote=quote, **kw)
+        o['value']['high'] = high
+        if hedge:
+            o['hedge'] = hedge
+        return o
+
+    def test_upper_bound_with_low_equal_high_is_an_invented_end(self):
+        o = self._str(250, 250, 'The Fifty-seventh Pennsylvania could not have been greater than two hundred and fifty', {'word': 'could not have been greater than', 'bound': 'upper'})
+        self.assertIn('QUALIFIED_FIGURE_BOUND', codes(o))
+
+    def test_upper_bound_from_zero_is_one_sided(self):
+        o = self._str(0, 250, 'The Fifty-seventh Pennsylvania could not have been greater than two hundred and fifty', {'word': 'could not have been greater than', 'bound': 'upper'})
+        self.assertEqual([c for c in codes(o) if c in ('QUALIFIED_FIGURE_BOUND', 'HEDGE')], [])
+
+    def test_the_phrase_could_not_have_been_greater_than_is_a_hedge_word(self):
+        o = self._str(0, 250, 'The Fifty-seventh Pennsylvania could not have been greater than two hundred and fifty')
+        self.assertIn('HEDGE', codes(o))
+
+    def test_lower_bound_has_no_upper_end(self):
+        o = self._str(4000, 4000, 'The Fifty-seventh Pennsylvania numbered on paper upward of 4,000 men for duty', {'word': 'upward of', 'bound': 'lower'})
+        self.assertIn('QUALIFIED_FIGURE_BOUND', codes(o))
+        o = self._str(4000, None, 'The Fifty-seventh Pennsylvania numbered on paper upward of 4,000 men for duty', {'word': 'upward of', 'bound': 'lower'})
+        self.assertNotIn('QUALIFIED_FIGURE_BOUND', codes(o))
+
+    def test_null_high_belongs_to_a_lower_bound_only(self):
+        o = self._str(300, None, 'The Fifty-seventh Pennsylvania had 300 men')
+        self.assertIn('QUALIFIED_FIGURE_BOUND', codes(o))
+
+    def test_the_word_before_the_figure_is_the_hedge(self):
+        # 'not over 830' is an upper bound; hedge.word over (a lower bound) was recorded for it
+        o = self._str(0, 830, 'The Fifty-seventh Pennsylvania numbering together not over 830 men and officers', {'word': 'over', 'bound': 'lower'})
+        self.assertIn('HEDGE', codes(o))
+        o = self._str(0, 830, 'The Fifty-seventh Pennsylvania numbering together not over 830 men and officers', {'word': 'not over', 'bound': 'upper'})
+        self.assertEqual([c for c in codes(o) if c in ('QUALIFIED_FIGURE_BOUND', 'HEDGE')], [])
+
+    def test_schema_accepts_null_high(self):
+        errs = []
+        K.check_value(K.FIELD_SPECS['strength'], {'low': 4000, 'high': None, 'men': 'not_stated'}, 'value', errs)
+        self.assertEqual(errs, [])
+        errs = []
+        K.check_value(K.FIELD_SPECS['strength'], {'low': None, 'high': 4000, 'men': 'not_stated'}, 'value', errs)
+        self.assertTrue(errs)
+
+    def test_approximation_keeps_both_ends_equal(self):
+        o = self._str(400, 400, 'The Fifty-seventh Pennsylvania had about 400 men', {'word': 'about', 'bound': 'approx'})
+        self.assertNotIn('QUALIFIED_FIGURE_BOUND', codes(o))
+
+    # --- DISTINCT_BASIS_VS_CONFLICT
+    def _c(self, lid, total, alt=None, period='1863-07-01/1863-07-03', distinct=None, key='u|casualties|loss'):
+        lid_, o = cas(lid, total, as_of=period)
+        if alt:
+            o['conflict'] = {'key': key, 'alt': alt}
+        if distinct:
+            o['distinct_basis'] = distinct
+        return (lid_, o)
+
+    def test_distinct_basis_against_a_member_of_its_own_set(self):
+        a = self._c('t:0001', 83, 'A')
+        b = self._c('t:0002', 161, 'B', distinct='This line and t:0001 count different things (kinds [] against [killed, wounded]), so their figures are not rival values of one quantity.')
+        self.assertEqual(list(Q12.distinct_basis_findings([a, b])), ['t:0002'])
+
+    def test_distinct_basis_against_a_line_that_restates_a_member(self):
+        a = self._c('t:0001', 75, 'A')
+        x = self._c('t:0003', 75)                      # the return, not in the set, the same figure as A
+        b = self._c('t:0002', 102, 'B', distinct='This line and t:0003 count different things (kinds [] against [killed, wounded]), so their figures are not rival values of one quantity.')
+        self.assertEqual(list(Q12.distinct_basis_findings([a, x, b])), ['t:0002'])
+
+    def test_a_true_distinct_basis_is_left_alone(self):
+        a = self._c('t:0001', 75, 'A', period='1863-07-02')
+        x = self._c('t:0003', 300, period='1863-07-01/1863-07-04')    # a different figure of another period, in no set
+        b = self._c('t:0002', 80, 'B', period='1863-07-02', distinct='This line and t:0003 count different things (period 1863-07-02 against 1863-07-01/1863-07-04), so they are not rival values.')
+        self.assertEqual(Q12.distinct_basis_findings([a, x, b]), {})
+
+    # --- SAME_PASSAGE_TIER
+    def test_one_passage_one_tier(self):
+        a = ev(id='t:0001', field='strength', quote='about 6,000 muskets, or less than 7,000', offset=96505, tier='inferred', as_of='1863-06-27/1863-06-30')
+        b = ev(id='t:0002', field='strength', quote='about 6,000 muskets, or less than 7,000', offset=96505, tier='documented', as_of='1863-06-27/1863-06-30')
+        got = Q12.same_passage_tier_findings([('t:0001', a), ('t:0002', b)], {'S': 'tmp/a.txt'})
+        self.assertEqual(list(got), ['t:0002'])
+        b['field'] = 'commander'; a['field'] = 'commander'                       # two persons of one sentence are named one by one
+        self.assertEqual(Q12.same_passage_tier_findings([('t:0001', a), ('t:0002', b)], {'S': 'tmp/a.txt'}), {})
+
+    # --- DETAIL_UNITS_IN_QUOTE
+    def _roster(self, detail, quote='Second Brigade. Col. Henry L. Eustis.'):
+        return ev(id='t:0001', field='roster', quote=quote, value={'designation': 'Second Brigade', 'kind': 'brigade', 'detail': detail})
+
+    def test_units_the_quote_does_not_print(self):
+        o = self._roster('Regiments: 7th, 10th and 37th Massachusetts; 2d Rhode Island.')
+        self.assertEqual(list(Q12.detail_units_findings([('t:0001', o)])), ['t:0001'])
+
+    def test_prefixed_or_printed_units_are_fine(self):
+        o = self._roster('Read from the table entries that follow the heading, not from the quoted words: Regiments: 7th, 10th and 37th Massachusetts.')
+        self.assertEqual(Q12.detail_units_findings([('t:0001', o)]), {})
+        o = self._roster('7th and 10th Massachusetts.', quote='7th and 10th Massachusetts. Col. Henry L. Eustis.')
+        self.assertEqual(Q12.detail_units_findings([('t:0001', o)]), {})
+
+    # --- RANK_PRINTED_FORM and RANK_NOT_PRINTED
+    def test_garbled_rank_printed(self):
+        o = ev(quote='ARTILLERY RESERVE. Col. J. Thompson Brown.', value={'name': 'J. Thompson Brown', 'rank': 'Colonel', 'rank_printed': 'Cul. J. Thompson Beown.', 'order': 1})
+        self.assertIn('t:0001', Q12.rank_printed_findings([('t:0001', o)]))
+        o['value']['rank_printed'] = 'Col.'
+        self.assertEqual(Q12.rank_printed_findings([('t:0001', o)]), {})
+        o['value']['rank_printed'] = 'Col. J. Thompson Brown.'
+        self.assertEqual(Q12.rank_printed_findings([('t:0001', o)]), {})
+
+    def test_first_lieutenant_over_a_printed_lieut(self):
+        o = ev(quote='Lieut. Albert S. Sheldon.', value={'name': 'Albert S. Sheldon', 'rank': 'First Lieutenant', 'rank_printed': 'Lieut.', 'order': 1})
+        self.assertIn('t:0001', Q12.rank_printed_findings([('t:0001', o)]))
+        o['value']['rank'] = 'Lieutenant'
+        self.assertEqual(Q12.rank_printed_findings([('t:0001', o)]), {})
+        o['value']['rank'] = 'First Lieutenant'
+        o['quote'] = '1st Lieut. Albert S. Sheldon.'
+        self.assertEqual(Q12.rank_printed_findings([('t:0001', o)]), {})
+
+    # --- DIGITS_WAIVER_NOT_SCANNED
+    def test_waive_numbers_needs_a_scan_check(self):
+        o = ev(id='t:0001', source_id='OR27-1', field='strength', quote='21 officers and 339 enlisted men.', waive_numbers='360 is the sum of the printed 21 and 339')
+        self.assertIn('t:0001', Q12.digits_waiver_findings([('t:0001', o)], {}))
+        rec = {'t:0001': {'sha': Q12.quote_sha(o['quote'])}}
+        self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], rec), {})
+        o['quote'] = '21 officers and 239 enlisted men.'                            # the quote changed: the record is stale
+        self.assertIn('t:0001', Q12.digits_waiver_findings([('t:0001', o)], rec))
+        o['waive_numbers'] = 'the OCR prints 339; the scan reads 239'
+        self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {}), {})
+        o['quote_mode'] = 'ocr_corrected'
+        o['waive_numbers'] = '360 is the sum of the printed 21 and 239'
+        self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {}), {})
+        o['quote_mode'] = 'exact'
+        o['quote'] = 'twenty-one officers and two hundred and thirty-nine enlisted men'      # no digit, nothing to misread
+        self.assertEqual(Q12.digits_waiver_findings([('t:0001', o)], {}), {})
+
+    # --- GAP_TERMS_COVER_FIELD
+    def test_gap_for_bayonets_must_search_bayonets(self):
+        g = {'type': 'gap', 'id': 't:0009', 'field': 'arms', 'kit_field': 'bayonet', 'result': 'not_found', 'searched': [{'source_id': 'OR27-2', 'terms': 'regex Enfield|Springfield|rifle|musket'}]}
+        self.assertIsNotNone(Q12.gap_terms_findings(g))
+        g['searched'].append({'source_id': 'OR27-2', 'terms': 'regex bayonet: 16 hits'})
+        self.assertIsNone(Q12.gap_terms_findings(g))
+
+    def test_gap_for_flags_must_search_flags(self):
+        g = {'type': 'gap', 'id': 't:0009', 'field': 'dress', 'kit_field': 'flag_or_instrument', 'result': 'not_found', 'searched': [{'source_id': 'OR27-1', 'terms': 'regex uniform|jacket|overcoat|shoes'}]}
+        self.assertIsNotNone(Q12.gap_terms_findings(g))
+        g['searched'][0]['terms'] += ' and flag|colors|banner|drum|bugle'
+        self.assertIsNone(Q12.gap_terms_findings(g))
+
+    # --- COMPUTED_BOUND: bounds read from another report or computed from a sequence
+    def test_computed_bound_words(self):
+        for t in ("the end 7 July is the day Ewell's report gives for the corps", 'the day 2 July is computed from that sequence, as the note says',
+                  '2 July is the day the note takes from New York at Gettysburg'):
+            o = ev(id='t:0001', field='casualties', note=t)
+            self.assertEqual(list(RU.computed_bound_findings([('t:0001', o)])), ['t:0001'], t)
+        for t in ("Friday of that week is 3 July, computed from the weekday", 'the day is computed as 21 June', '9 June is counted from yesterday', "the start is the reading of 'mid-February 1863'",
+                  "Dow's report gives the day only by sequence", 'the bounds are printed 23,000 characters after, beyond the 20,000 characters the rule reads', "'first week in April' is read as 1 to 7 April"):
+            o = ev(id='t:0001', field='casualties', note=t)
+            self.assertEqual(list(RU.computed_bound_findings([('t:0001', o)])), ['t:0001'], t)
+        o = ev(id='t:0001', field='casualties', note="The quote is read as killed and wounded, and the day is printed in the quote.")
+        self.assertEqual(RU.computed_bound_findings([('t:0001', o)]), {})
+
+
+
 class ChkAuditIdentity(unittest.TestCase):
     """Chk audit (b): what makes two evidence lines one quantity (kit_evidence_check.identity), and the helpers of the conflict check; mutants of these survived the old tests."""
 
@@ -1877,6 +2044,23 @@ class ChkAuditIdentity(unittest.TestCase):
         self.assertNotEqual(C.canon({'low': 1, 'extra': {'officers': 5}}, 'strength'), C.canon({'low': 1, 'extra': {'officers': 6}}, 'strength'))
         self.assertEqual(C.canon({'items': [{'printed': 'a', 'note': 'one'}]}, 'dress'), C.canon({'items': [{'printed': 'a', 'note': 'two'}]}, 'dress'))
         self.assertNotEqual(C.canon({'items': [{'printed': 'a'}]}, 'dress'), C.canon({'items': [{'printed': 'b'}]}, 'dress'))
+
+    # --- ENGAGED_YES_UNSUPPORTED without the weak words; PROCESS_TRACE stands at error
+    def _yes(self, quote):
+        return ev(id='t:0001', field='roster', quote=quote, value={'designation': 'x', 'kind': 'regiment', 'engaged': 'yes'})
+
+    def test_weak_words_do_not_support_engaged_yes(self):
+        for q in ('Organization of the army at the battle of Gettysburg, July 1-3, 1863.', 'attended by Colonel Cabell with the divisions of Hood, McLaws and Pickett', 'the ambulance corps acted in the most commendable manner',
+                  'held its position in support of the battery'):
+            self.assertEqual(list(RU.engaged_findings([('t:0001', self._yes(q))])), ['t:0001'], q)
+        for q in ('The regiment was engaged on the 2d.', 'it lost 14 killed and wounded', 'it fought on the left'):
+            self.assertEqual(RU.engaged_findings([('t:0001', self._yes(q))]), {}, q)
+
+    def test_process_words_are_errors(self):
+        for t in ('as_of is 2 July 1863 (day-read QC): the report says so.', 'The range is the engineer\'s reading of the narrative.', 'as_of is 2 July (was 1 to 3 July; QC 10).'):
+            o = ev(id='t:0001', note=t)
+            self.assertEqual(list(RU.process_trace_findings([('t:0001', o)])), ['t:0001'], t)
+        self.assertEqual(RU.level('PROCESS_TRACE'), 'error')
 
 
 if __name__ == '__main__':

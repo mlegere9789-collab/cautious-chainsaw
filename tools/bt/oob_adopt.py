@@ -182,7 +182,7 @@ def candidates(tu, evidence=None):
             why = 'not the fighting strength (%s)' % basis
         if why is None and men not in TOTAL_MEN + MUSKET_MEN:
             why = 'men kind %s is not a total strength' % men
-        out.append({'key': basis + '|' + men, 'basis': basis, 'men': men, 'as_of': as_of, 'low': min(f['low'] for f in figs), 'high': max(f['high'] for f in figs), 'figs': figs, 'hedge': hedge, 'dist': dist, 'why': why})
+        out.append({'key': basis + '|' + men, 'basis': basis, 'men': men, 'as_of': as_of, 'low': min(f['low'] for f in figs), 'high': (None if any(f['high'] is None for f in figs) else max(f['high'] for f in figs)), 'figs': figs, 'hedge': hedge, 'dist': dist, 'why': why})
     if any(c['why'] is None and c['dist'] == 0 and not (c['hedge'] and c['hedge']['kind'] in ('upper', 'lower')) for c in out):
         for c in out:
             if c['why'] is None and c['dist']:

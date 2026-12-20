@@ -194,8 +194,16 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                 figs = [dict({'basis': o['basis'], 'men': o['value']['men'], 'low': o['value']['low'], 'high': o['value']['high'], 'as_of': o.get('as_of'), 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o)},
                              **{k: o['value'][k] for k in ('officers', 'enlisted', 'companies', 'scope') if o['value'].get(k) is not None}, **({'alt': o['conflict']['alt']} if o.get('conflict') else {}), **({'shared_with': sw_of(sh_oob['strength'], o, uid)} if sw_of(sh_oob['strength'], o, uid) else {})) for o in sorted(sg, key=lambda x: (x['basis'], x.get('as_of') or '', x['id']))]
                 ranges = collections.OrderedDict()
+                bounds = collections.OrderedDict()                  # QC 12: a lower bound ("over 4,000": high null) is a bound, never a range: it has no upper end to take the maximum of
                 for key in sorted({(o['basis'], o['value']['men']) for o in sg}):
-                    ks_ = [o for o in sg if (o['basis'], o['value']['men']) == key]
+                    ks_all = [o for o in sg if (o['basis'], o['value']['men']) == key]
+                    open_ = [o for o in ks_all if o['value']['high'] is None]
+                    if open_:
+                        bb = [o for o in open_ if o['tier'] == 'documented'] or open_
+                        bounds['%s|%s' % key] = {'kind': 'lower', 'low': min(o['value']['low'] for o in bb), 'tier': tier_of(bb), 'lines': len(bb), 'evidence_ids': [o['id'] for o in bb], 'basis': basis_text('strength', key[0], key[1].replace('_', ' '), bb)}
+                    ks_ = [o for o in ks_all if o['value']['high'] is not None]
+                    if not ks_:
+                        continue
                     best = [o for o in ks_ if o['tier'] == 'documented'] or ks_
                     by_date = collections.OrderedDict()               # figures of one kind at different moments (men marching in the morning, men left in the evening) are not one range
                     for o in sorted(best, key=lambda x: (x.get('as_of') or '', x['id'])):
@@ -203,7 +211,7 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                         r['low'], r['high'], r['lines'] = min(r['low'], o['value']['low']), max(r['high'], o['value']['high']), r['lines'] + 1
                     ranges['%s|%s' % key] = {'low': min(o['value']['low'] for o in best), 'high': max(o['value']['high'] for o in best), 'tier': tier_of(best), 'lines': len(best), 'basis': basis_text('strength', key[0], key[1].replace('_', ' '), best),
                                              'by_as_of': by_date, 'spans_dates': len(by_date) > 1, **({'shared_with': range_sw(sh_oob['strength'], best, uid, 'strength')} if range_sw(sh_oob['strength'], best, uid, 'strength') else {})}
-                rec['strength'] = {'figures': figs, 'ranges': ranges}
+                rec['strength'] = {'figures': figs, 'ranges': ranges, **({'bounds': bounds} if bounds else {})}
             cs = by.get('casualties', [])
             if cs:
                 tot = lambda o: cas_total(o['value'])
