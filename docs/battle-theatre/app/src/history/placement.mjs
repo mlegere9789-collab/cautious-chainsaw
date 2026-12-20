@@ -190,7 +190,9 @@ export class Placement {
     const out = this.entriesOf(this.po, id);
     return out.filter(p => !out.some(q => q.depth < p.depth && Math.abs(q.tm - p.tm) < 90)).map(p => p.e);
   }
-  activitiesOf(id) { return this.entriesOf(this.act, id).map(p => p.e); }
+  // activities bearing on a unit. A clause that a formation above names for its infantry (a march or the double quick of an attack, no unit named) is not the activity of an artillery unit under it: the gait of an
+  // artillery battalion is its path's, and the clause would replace its own printed opening of fire when both fall on the same instant (cs-1c-mclaws-cabell: AC-24 serve_guns 16:00 against AC-15 double_quick 16:30)
+  activitiesOf(id) { const arty = (this.by.get(id) || {}).arm === 'artillery'; return this.entriesOf(this.act, id).filter(p => !(arty && p.depth > 0 && (p.e.activity === 'double_quick' || p.e.activity === 'march'))).map(p => p.e); }
   // printed changes of formation bearing on a unit (contract 1.3): transcribed clauses that carry a `formation` (kind formation, or a stop whose phrase also says “deploys”), for the unit or a
   // formation above it, not before the unit's own gate. { id, formation, t (iso), tm (minutes), stop (the PO entry the clause drives, or null: then the change is at the clause time) }
   formationsOf(id) {

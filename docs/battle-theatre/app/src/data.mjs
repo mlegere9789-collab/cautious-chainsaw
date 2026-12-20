@@ -38,6 +38,7 @@ export const loadOverlay = () => getJSON(URLS.data + 'timeline-overlay.json').ca
 
 // ---- source conflicts: C-001..C-047 (PDF B.2.5) and the weather file's carried conflicts; every printed value is carried
 export async function loadConflicts() {
+  const gunc = await getJSON(URLS.data + 'gun-conflicts.json').catch(e => { console.warn('gun conflicts not read:', e.message || e); return null; });
   const [reg, wx, defaults] = await Promise.all([getJSON(URLS.gov + 'conflict_register.json'), getJSON(URLS.env + 'weather_timeline.json'), getJSON(URLS.data + 'conflict-defaults.json').catch(e => { console.warn('delegated defaults not read, the plan\'s values are the default view:', e.message || e); return null; })]);
   const out = [];
   // six rows of the register wrap their printed columns over more than four cells; these are the same words cut at the column boundaries (checked below against the printed text)
@@ -64,6 +65,11 @@ export async function loadConflicts() {
     if (c.id === 'CF-JUL2-CLOUD-2PM') { options.length = 1; options.push({ key: 'opt0', label: 'Read as 3/10 covered (mostly clear)', text: '3/10 covered' }, { key: 'opt1', label: 'Read as 7/10 covered (mostly cloud)', text: '7/10 covered' }); }
     out.push({ id: c.id, kind: 'weather', topic: c.element, printed: { values: (c.candidates || []).map(k => `${k.source}: ${k.value_mph != null ? k.value_mph + ' mph' : k.schedule || k.state || k.statement || k.reading}`).join('; '), recommended: c.pdf_handling, others: (c.agreed || []).join('; ') }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION' });
   }
+  for (const c of (gunc && gunc.conflicts_carried) || []) {           // the gun detachment's source conflicts (data/gun-conflicts.json): the plan's value is the recommended one, every printed value is selectable, nothing is defaulted
+    const options = [{ key: 'recommended', label: 'PDF recommended, pending owner', text: c.pdf_handling || '' }];
+    c.candidates.forEach((k, i) => options.push({ key: 'opt' + i, label: `${k.source}: ${k.value_yd} yd`, text: `${k.source}: ${k.value_yd} yd` }));
+    out.push({ id: c.id, kind: 'gun', topic: c.element, printed: { values: c.candidates.map(k => `${k.source}: ${k.value_yd} yd`).join('; '), recommended: c.pdf_handling, others: (c.agreed || []).join('; ') }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: c.register });
+  }
   applyDelegatedDefaults(out, defaults);          // the 47 delegated defaults (data/conflict-defaults.json); every other value stays selectable
   return out;
 }
@@ -80,9 +86,9 @@ export const timelineWindowsHref = URLS.gov + 'timeline_windows.jsonl';
 // ---- the real history layer's inputs (read-only). The kit file is optional: a layer without it says 'kit not available' on its cards.
 export async function loadHistoryData() {
   const opt = async (url) => { try { return await getJSON(url); } catch { return null; } };
-  const [placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation] = await Promise.all([
+  const [placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation, gunRecord] = await Promise.all([
     opt(URLS.data + 'placement-claims.json'), opt(URLS.data + 'sibling-approach.json'), opt(URLS.data + 'daypositions.json'), getJSON(URLS.hist + 'units.json'), getJSON(URLS.hist + 'arrivals.json'), getJSON(URLS.hist + 'not_on_field.json'), getJSON(URLS.gov + 'conflicts_structured.json'),
     getJSON(URLS.data + 'gazetteer.json'), getJSON(URLS.data + 'placement.json'), opt(URLS.structures + 'structures.json'), opt(URLS.structures + 'works_stages.json'), opt(URLS.kit + 'kit_specs.json'),
-    opt(URLS.data + 'engagements.json'), opt(URLS.data + 'casualty-sources.json'), opt(URLS.data + 'battery-guns.json'), opt(URLS.kit + 'weapons.json'), opt(URLS.kit + 'artillery_batteries.json'), opt(URLS.kit + 'cavalry_units.json'), opt(URLS.data + 'kit-crosswalk.json'), opt(URLS.data + 'figures-validation.json')]);
-  return { placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation };
+    opt(URLS.data + 'engagements.json'), opt(URLS.data + 'casualty-sources.json'), opt(URLS.data + 'battery-guns.json'), opt(URLS.kit + 'weapons.json'), opt(URLS.kit + 'artillery_batteries.json'), opt(URLS.kit + 'cavalry_units.json'), opt(URLS.data + 'kit-crosswalk.json'), opt(URLS.data + 'figures-validation.json'), opt(URLS.data + 'gun-fire-record.json')]);
+  return { placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation, gunRecord };
 }

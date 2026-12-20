@@ -10,9 +10,14 @@ export const SAMPLE_S = 60, FINE_S = 10, FINE_NEAR_M = 600, MOVING_M = 15, HORIZ
 const NEVER = { from: Infinity, to: null };
 
 export class GunScene {
-  constructor(stage) {
-    this.st = stage; this.nL = stage.nL; this.o2 = [0, 0, 0]; this.fieldCache = new Map(); this.cands = [null, null];
+  // record: app/data/gun-fire-record.json (or null): the windows in which a report prints the range of a battery's fire (gun-fire-record.json `windows` with a range_yd)
+  constructor(stage, record = null) {
+    this.st = stage; this.nL = stage.nL; this.o2 = [0, 0, 0]; this.fieldCache = new Map(); this.cands = [null, null]; this.record = record;
+    this.docs = ((record && record.windows) || []).filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2);
   }
+  // the documented range window of battery `bid` at tSec ({ id, lo_yd, hi_yd, tier }) or null: the half-open window [from, to)
+  docAt(bid, tSec) { for (const w of this.docs) if (w.units.includes(bid) && tSec >= w.from_min * 60 && tSec < w.to_min * 60) return { id: w.id, lo_yd: w.range_yd[0], hi_yd: w.range_yd[1], tier: w.tier }; return null; }
+  _bid(ui) { const e = this.st.extra[ui - this.nL]; return e ? this.st.layer.units[e.parent].id : null; }
   // the layer units that can be a target for a piece of team `team` (0 Union, 1 Confederate): leaf units that are drawn with figures
   _cands(team) {
     if (this.cands[team]) return this.cands[team];
@@ -23,10 +28,10 @@ export class GunScene {
   // the centres of the enemy units present at tSec: { n, x, z, unit } (memoised: a battery's pieces ask the same minutes)
   field(team, tSec) {
     const key = team + ':' + tSec, c = this.fieldCache.get(key); if (c) return c;
-    const st = this.st, rec = st.cache.at(tSec), pres = st.presence, U = st.layer.units, cand = this._cands(team), o2 = this.o2, f = { n: 0, x: new Float64Array(cand.length), z: new Float64Array(cand.length), unit: new Int32Array(cand.length) };
+    const st = this.st, rec = st.cache.at(tSec), pres = st.presence, U = st.layer.units, cand = this._cands(team), o2 = this.o2, f = { n: 0, x: new Float64Array(cand.length), z: new Float64Array(cand.length), s: new Float64Array(cand.length), unit: new Int32Array(cand.length) };
     for (let q = 0; q < cand.length; q++) {
       const j = cand[q], r = rec.u[j], p = pres[U[j].id] || NEVER; if (!r || !(tSec >= p.from) || (p.to != null && tSec > p.to)) continue;
-      st._pos(r, tSec, o2); f.x[f.n] = o2[0]; f.z[f.n] = o2[1]; f.unit[f.n] = j; f.n++;
+      st._pos(r, tSec, o2); f.x[f.n] = o2[0]; f.z[f.n] = o2[1]; f.s[f.n] = o2[2] || 0; f.unit[f.n] = j; f.n++;
     }
     if (this.fieldCache.size > 4096) this.fieldCache.clear(); this.fieldCache.set(key, f); return f;
   }
@@ -35,29 +40,31 @@ export class GunScene {
     const st = this.st, e = st.extra[ui - this.nL]; if (!e) return false;
     const rec = st.cache.at(tSec).u[e.parent], p = st.presence[st.layer.units[e.parent].id] || NEVER; if (!rec || !(tSec >= p.from) || (p.to != null && tSec > p.to)) return false;
     st._pos(rec, tSec, this.o2); const h = st._heading(rec, tSec), c = Math.cos(h), s = Math.sin(h);
-    out[0] = this.o2[0] + e.dx * c + e.dz * s; out[1] = this.o2[1] - e.dx * s + e.dz * c; return true;
+    out[0] = this.o2[0] + e.dx * c + e.dz * s; out[1] = this.o2[1] - e.dx * s + e.dz * c; out[2] = this.o2[2] || 0; return true;       // out[2]: the piece's position uncertainty (1 sigma, m): the placement of its battery
   }
-  // the nearest enemy unit to piece ui at tSec: { t, d (m), tx, tz (the enemy centre), gx, gz (the piece), unit } or null (the piece is not on the field, or no enemy unit is)
+  // the nearest enemy unit to piece ui at tSec: { t, d (m), sig (m, the combined 1-sigma position uncertainty of the piece and that enemy: the stage's own sigma_m of the two placements), tx, tz (the enemy centre), gx, gz (the piece), unit } or null (the piece is not on the field, or no enemy unit is)
   nearest(ui, tSec) {
-    const g = [0, 0]; if (!this.gunAt(ui, tSec, g)) return null;
+    const g = [0, 0, 0]; if (!this.gunAt(ui, tSec, g)) return null;
     const team = this.st.team[this.st.extra[ui - this.nL].parent], f = this.field(team, tSec); if (!f.n) return null;
     let best = Infinity, bi = -1; for (let q = 0; q < f.n; q++) { const d = Math.hypot(f.x[q] - g[0], f.z[q] - g[1]); if (d < best) { best = d; bi = q; } }
-    return { t: tSec, d: best, tx: f.x[bi], tz: f.z[bi], gx: g[0], gz: g[1], unit: f.unit[bi] };
+    return { t: tSec, d: best, sig: Math.hypot(g[2], f.s[bi]), tx: f.x[bi], tz: f.z[bi], gx: g[0], gz: g[1], unit: f.unit[bi] };
   }
   // samples of nearest() over [t0, t1): one a minute, and one every 10 s in a minute that starts or ends within 600 m of an enemy that is closing or opening the range by more than 15 m, or that crosses the melee distance (a column closes 100 to 400 m in a minute, so the minute in which it reaches the piece is looked at
   // closely). A sample with no enemy on the field has d = Infinity. The list always has a sample at t0.
   profile(ui, t0, t1, opt = {}) {
     const step = opt.stepS ?? SAMPLE_S, fine = opt.fineS ?? FINE_S, near = opt.nearM ?? FINE_NEAR_M, end = Math.min(t1, t0 + (opt.horizonS ?? HORIZON_S)), out = [];
     if (end < Infinity) this.st.cache.build(end);                                    // the snapshots reach the horizon: each sample replays at most one snapshot interval of events
-    const at = t => nearestOrNone(this, ui, t); let prev = at(t0); out.push(prev);
+    const bid = this._bid(ui), at = t => { const r = nearestOrNone(this, ui, t); const doc = this.docAt(bid, t); if (doc) r.doc = doc; return r; }; let prev = at(t0); out.push(prev);
     for (let t = t0 + step; t < end + 1e-9; t += step) {
       const cur = at(t);
       const lo = Math.min(prev.d, cur.d), hi = Math.max(prev.d, cur.d);
       if (lo <= near && (hi - lo > MOVING_M || (lo <= OVERRUN_M && hi > OVERRUN_M) || hi === Infinity)) for (let u = t - step + fine; u < t - 1e-9; u += fine) out.push(at(u));
       out.push(cur); prev = cur;
     }
-    return out;
+    // the edges of a documented window are samples of their own: a run begins and ends at the printed clock
+    for (const w of this.docs) if (w.units.includes(bid)) for (const e of [w.from_min * 60, w.to_min * 60]) if (e > t0 && e < end && !out.some(x => x.t === e)) out.push(at(e));
+    return out.sort((a, b) => a.t - b.t);
   }
 }
-function nearestOrNone(S, ui, t) { return S.nearest(ui, t) || { t, d: Infinity, tx: NaN, tz: NaN, gx: NaN, gz: NaN, unit: -1 }; }
+function nearestOrNone(S, ui, t) { return S.nearest(ui, t) || { t, d: Infinity, sig: 0, tx: NaN, tz: NaN, gx: NaN, gz: NaN, unit: -1 }; }
 export { OVERRUN_M };

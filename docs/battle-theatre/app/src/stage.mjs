@@ -127,6 +127,7 @@ export class Stage {
 
   // ---- history -> event cache (seconds). Positions become render-frame metres here, once, so the cache state is final.
   loadScenario(scenario) {
+    this.choices = (scenario && scenario.choices) || {};              // the scenario's choices on the source conflicts: the crowd driver reads the ones that reach it (CF-GUN-DOUBLE-CANISTER, crowd/anim.mjs)
     const { arrivals, events } = this.layer.both(scenario), n = this.n, nL = this.nL, geo = this.geo, W = this.w;
     for (const i of this.detail) this._restoreUnit(i);                // a unit the previous scenario rewrote goes back to the slots as built
     const presence = {}, lastLeave = new Map();

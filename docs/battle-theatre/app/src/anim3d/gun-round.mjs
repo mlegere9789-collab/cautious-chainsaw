@@ -2,7 +2,7 @@
 //
 // The rule is the Instruction for Field Artillery's own (1863, Part I Art. III, drill/drill_artillery.json ART-FA-101, printed page 43: "canister should begin at 350 yards"; solid shot is used from 350 yd upward;
 // "double charges of canister may be used at 150 or 160 yards"; spherical case "should not be used inside 500 yd"; ART-FA-100: two solid shot or three canisters a minute) and the range tables the product already holds
-// (anim3d/ballistics.mjs RANGE_TABLE_YD: the printed ranges of the Instruction, p. 43-44, and Gibbon's appendix). Inside 350 yd the round is canister (double canister inside 150 yd); from 350 to 500 yd solid shot;
+// (anim3d/ballistics.mjs RANGE_TABLE_YD: the printed ranges of the Instruction, p. 43-44, and Gibbon's appendix). Inside 350 yd the round is canister (double canister inside the scenario's figure: 150 or 160 yd in the manual, about 100 in the plan); from 350 to 500 yd solid shot;
 // beyond 500 yd spherical case while the case table reaches, then shell while the shell table reaches, then solid shot to the top of the shot table; beyond the top of every printed table there is NO round and no
 // target (nothing is invented where the table is silent: `gunImpact` returns null there too).
 //
@@ -12,9 +12,20 @@
 import { RANGE_TABLE_YD } from './ballistics.mjs';
 
 export const YD = 0.9144;
+// THE SOURCE CONFLICT OF DOUBLE CANISTER (review of 18d9e829; Law cl. 3/6: carried as a selectable scenario value, never silently resolved). The Instruction for Field Artillery prints it as an EMERGENCY use at "150 or 160 yards"
+// (ART-FA-101); the plan (p. 80, state 10; kit/weapons.json ammunition_choice) prints "about 100 yd" (Cushing on 3 July, a lead source). The scenario panel lists it as CF-GUN-DOUBLE-CANISTER (app/data/gun-conflicts.json) with the
+// plan's value as `recommended` (PENDING OWNER, the convention of every carried conflict: the key an unset choice means) and each printed value under its own key. No default is chosen by the code or by this record.
+export const DOUBLE_CANISTER_ID = 'CF-GUN-DOUBLE-CANISTER';
+export const DOUBLE_CANISTER_VIEWS = {
+  recommended: { yd: 100, label: 'PDF recommended, pending owner: about 100 yd (plan B.6.14.3 state 10)' },
+  opt0: { yd: 150, label: 'Instruction for Field Artillery (ART-FA-101): 150 yd' },
+  opt1: { yd: 160, label: 'Instruction for Field Artillery (ART-FA-101): 160 yd' },
+  opt2: { yd: 100, label: 'Plan v2 (state 10), Cushing on 3 July: about 100 yd' },
+};
+export const doubleCanisterYd = choice => (DOUBLE_CANISTER_VIEWS[choice] || DOUBLE_CANISTER_VIEWS.recommended).yd;
 // Every band carries its own source and tier (review of bc1c97fb: "every band source-cited"). `figure` is what a manual PRINTS; `use` is what the product does with it. A band whose limit no manual prints is plausible-procedural, and says so.
 export const BAND_SRC = {
-  double_canister: { src: ['ART-FA-101'], tier: 'inferred', figure: '150', note: 'ART-FA-101: "In emergencies, double charges of canister may be used at 150 or 160 yards, with a single cartridge": the figure is printed, the manual makes it an emergency use. The plan (p. 80, state 10) prints "about 100 yd": a SOURCE CONFLICT (the kit carries it, kit/weapons.json ammunition_choice) whose default view is the owner\'s (PENDING OWNER); this product uses the manual\'s 150 until it is decided.' },
+  double_canister: { src: ['ART-FA-101'], tier: 'inferred', figure: '150', note: 'ART-FA-101: "In emergencies, double charges of canister may be used at 150 or 160 yards, with a single cartridge": the figure is printed, the manual makes it an emergency use. The plan (p. 80, state 10) prints "about 100 yd": a SOURCE CONFLICT (the kit carries it, kit/weapons.json ammunition_choice) whose default view is the owner\'s (PENDING OWNER); it is a selectable scenario value (CF-GUN-DOUBLE-CANISTER) and the product starts on the plan\'s value, pending the owner.' },
   canister: { src: ['ART-FA-101', 'ART-FA-100'], tier: 'inferred', figure: '350', note: 'ART-FA-101: "the use of canister should begin at 350 yards, and the rapidity of the fire increase as the range diminishes"; ART-FA-100: three canisters a minute.' },
   shot_350_500: { src: ['ART-FA-101'], tier: 'inferred', figure: '350 to 500', note: 'ART-FA-101: "Solid shot should be used from 350 yards upwards"; spherical case "ought not, as a general rule, to be used for a less range than 500 yards".' },
   case: { src: ['ART-FA-101', 'ART-GB-22'], tier: 'inferred', figure: '500 to 800 (12-pdr)', note: 'ART-FA-101: case not inside 500 yd; ART-GB-22 (Gibbon): "12-pound schrapnell are effective up to 800 yards". The choice of case over shot or shell in this band is not printed: inferred. For a piece that is no 12-pounder no effective limit is printed: the band runs to the top of its case table, plausible-procedural.' },
@@ -38,11 +49,12 @@ export function tableTopYd(pieceId, round) { const T = RANGE_TABLE_YD[pieceId], 
 export const isCanister = r => r === 'canister' || r === 'double_canister';
 
 // the round for a range in yards. pieceId: a key of RANGE_TABLE_YD, or null when the piece has no printed table (the canister bands need none; beyond them there is no table, so no round).
-export function chooseRound(rangeYd, pieceId) {
+export function chooseRound(rangeYd, pieceId, opts) {
   const R = ROUND_RULE, out = { round: null, band: null, band_id: null, tier: R.tier, src: R.src };
   if (!(rangeYd >= 0) || !isFinite(rangeYd)) return out;
   const take = (round, id, band) => { out.round = round; out.band_id = id; out.band = band; out.tier = BAND_SRC[id].tier; out.src = BAND_SRC[id].src; return out; };
-  if (rangeYd < R.double_canister_inside_yd) return take('double_canister', 'double_canister', 'double canister inside 150 yd (an emergency use)');
+  const dbl = opts && opts.doubleInsideYd != null ? opts.doubleInsideYd : DOUBLE_CANISTER_VIEWS.recommended.yd;                  // the scenario's view of the conflict (CF-GUN-DOUBLE-CANISTER)
+  if (rangeYd < dbl) return take('double_canister', 'double_canister', `double canister inside ${dbl} yd (an emergency use; source conflict, selectable)`);
   if (rangeYd <= R.canister_inside_yd) return take('canister', 'canister', 'canister inside 350 yd');
   if (!pieceId || !RANGE_TABLE_YD[pieceId]) return out;             // no printed table for this piece: no round beyond the canister bands, no impact
   const shotTop = tableTopYd(pieceId, 'shot'), caseTop = tableTopYd(pieceId, 'case'), shellTop = tableTopYd(pieceId, 'shell');

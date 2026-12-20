@@ -26207,7 +26207,7 @@
    "R13"
   ],
   "cat": "timing inferred (no documented seconds per state)",
-  "desc": "The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate compares the twelve states with a machine list derived from the product's own clip set (app/src/anim3d/gun-drill-states.mjs): seven are stepped through by the crowd driver and five (unlimber, recoil, canister variant, prolonge retire, casualty / melee) are not (gate Q14.7); the canister variant needs a round and a range that no fire plan carries (owner decision).",
+  "desc": "The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate compares the twelve states with a machine list derived from the product's own clip set AND with what the pieces of the real scenario play (app/src/anim3d/gun-drill-states.mjs, app/src/crowd/gun-play.mjs): the 29 guns that serve in the real scenario (XII Corps 1st NY M, 4th US F, 5th US K on 3 July from the Muhlenberg report; Cabell's battalion on 2 July) play states 1 to 10 (unlimber, the cycle steps, the recoil, and a canister slice only where a range is documented or exceeds the combined position uncertainty; EG-GUN-04, inferred); the product can also play state 11 (prolonge retire, from a dated record event) and state 12 (casualty, melee) but no piece of the real layer retires on the field in the real scenario (Bigelow's retirement by prolonge, McGilvery R318 p. 882, is recorded as an event of the 9th Massachusetts battery, which the layer places at the Artillery Reserve park on 2 July, not at Trostle's) and none loses a man at a minute (McGilvery's casualties are an undated aggregate), so both stay FAIL (gate Q14.7; EG-GUN-03). The double canister band is a source conflict carried as the selectable CF-GUN-DOUBLE-CANISTER with no default (EG-GUN-01).",
   "why": "No manual read prints the duration of each state; Gibbon and the Instruction give only a cycle (two shot or three canister a minute).",
   "searched": "No source search has been made for this entry by the proposing tool: the dated search log of GATE-SPEC 1.4 (register/search_logs/<id>.json) is owed. The gate record states what the checker found in the repository, not what a source says.",
   "subst": "The product's clips follow the printed sequence with the cycle from the fire plan (30 to 60 s).",
@@ -26713,5 +26713,95 @@
   "marking": "The battery card of each member shows the entry's figure, its members and the tier of the split.",
   "impact": "-",
   "owner_q": "None needed to draw the entry once. Optional: carry each consolidated battery as a single roster unit."
+ },
+ {
+  "id": "EG-GUN-01",
+  "status": "open",
+  "title": "Double canister range: the manual prints 150 or 160 yd, the plan about 100 yd",
+  "rows": [],
+  "rids": [
+   "R13"
+  ],
+  "cat": "source conflict (range band of a round)",
+  "desc": "Two positions on the range inside which a piece fires double canister: the Instruction for Field Artillery 1863 prints \"150 or 160 yards\" (the manual itself gives two figures) and the plan, B.6.14, says about 100 yd. The product carries the conflict as the selectable scenario value CF-GUN-DOUBLE-CANISTER (app/data/gun-conflicts.json; options recommended = the plan's about 100 yd, opt0 = manual 150 yd, opt1 = manual 160 yd, opt2 = plan 100 yd). Decision K8: no default is picked; an unset choice draws the plan's figure, which is the convention of every other carried conflict (the plan's recommended value, logged PENDING OWNER). NOTE: commit 18d9e829 had drawn the manual's 150 yd; K8 replaces that with the unset = plan convention, so a viewer who never opens the panel now sees 100 yd.",
+  "why": "The two sources differ by 50 to 60 yd and no report names the range at which a given battery changed to double canister.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list).",
+  "subst": "chooseRound(rangeYd, pieceId, {doubleInsideYd}) reads the choice; the layer lists CF-GUN-DOUBLE-CANISTER among linkedConflicts.",
+  "recon": "Both positions selectable; none preferred.",
+  "tier": "documented",
+  "competing": "recommended (plan, 100 yd) PENDING OWNER; opt0 150; opt1 160; opt2 100.",
+  "marking": "Scenario panel (conflict list) and the gun card show the round basis and the band source.",
+  "impact": "Which gun switches from canister to double canister, and when.",
+  "owner_q": "The default view of the band (150, 160 or about 100 yd) is the owner's (Law cl. 6).",
+  "rec": "Owner decision; no report is expected to settle it.",
+  "id_label": "EG-GUN-01"
+ },
+ {
+  "id": "EG-GUN-02",
+  "status": "open",
+  "title": "Rounds in the chest by kind: no sourced chest for the rifle, 3-inch, 12-pounder howitzer or type-open pieces",
+  "rows": [],
+  "rids": [
+   "R13"
+  ],
+  "cat": "evidence missing (stock by round kind)",
+  "desc": "A per-piece total (448 for a 12-pounder Napoleon: ORD-BATT-WAR 1,344 per light-12 battery over 6 guns) cannot say how many of the rounds are canister. The product derives a per-kind stock only where a printed chest exists (drill/ordnance_tables.json: ORD-CHEST-LT12 = 12 shot, 12 case, 4 shell, 4 canister = 32; ORD-CHEST-6 = 25/20/0/5 = 50), scaled to the piece total (448 -> 168 shot, 168 case, 56 shell, 56 canister; arithmetic on documented figures, tier inferred), or from the expended-by-kind lines of a report (app/data/ordnance-expenditure.json by_type, e.g. 1st NY Light 52 canister; carried into data/battery-guns.json by tools/build-guns.mjs). A double canister round spends two canister. For the 10-pounder Parrott, the 3-inch rifle, the 12-pounder howitzer and every piece whose type the record leaves open (4th US F, 5th US K: candidates 12pdr howitzer / Napoleon; the printed \"light 12-pounder\" of the Muhlenberg report is an uncertain OCR reading) NO chest figure is held; the piece keeps only the total cap (gap shown on the card), and nothing is invented.",
+  "why": "The ordnance manuals print chests for the 6-pounder and the light 12-pounder only; no chest of the rifled pieces is in the held texts.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list). The ordnance tables, the manuals in tmp/library and the ledgers were searched for a chest of the Parrott, 3-inch and howitzer.",
+  "subst": "Total cap (448 for a Napoleon) with the gap marked; canister is not capped separately for those pieces.",
+  "recon": "Per-kind stock for Napoleon and 6-pounder pieces; expended-by-kind lines where a report has them.",
+  "tier": "inferred",
+  "competing": "Chest scaling (inferred) against a report's own count (documented); where both exist the report count is the cap.",
+  "marking": "Gun card: \"stock by kind\" row names the basis, or the gap.",
+  "impact": "Pieces that are not Napoleons can still run on canister beyond a plausible chest; the card says so.",
+  "owner_q": "None; a sourced chest for the rifled pieces would close it.",
+  "rec": "Find the Ordnance Manual 1861 table of rounds per chest of the 3-inch and the 10-pounder Parrott and the howitzer, read and quote it.",
+  "id_label": "EG-GUN-02"
+ },
+ {
+  "id": "EG-GUN-03",
+  "status": "open",
+  "title": "Firing windows are documented for the XII Corps batteries only; other batteries with drawn guns have none in the layer",
+  "rows": [],
+  "rids": [
+   "R13",
+   "R03"
+  ],
+  "cat": "evidence missing (when and at what range a battery fired)",
+  "desc": "Of 54 batteries with guns drawn (335 pieces) the layer now holds fire windows for 4 (29 pieces): 1st NY Light M, 4th US F and 5th US K of XII Corps (Muhlenberg, OR27-1 R314 p. 869-870: \"At 4.30 a. m. the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened, and fired for fifteen minutes without intermission at a range of from 600 to 800 yards\"; \"Commenced at 5.30 a. m., and continued firing at intervals until 10 a. m.\"; Hunt R028 p. 238 and Williams R272 p. 775 agree on the 600 to 800 yd and the fifteen minutes) and, by the placement table, Cabell's battalion on 2 July at 16:00 (15 guns). Before this lane only 14 pieces fired because the placement clause for XII Corps was unbounded and Cabell's clause was dropped by two defects in the clause code (a clause at exactly the start of a march leg, and an inherited corps double-quick clause that outranked the battalion's own). The remaining 50 batteries (306 pieces) are NOT given a firing time: 29 batteries (167 pieces) have a clocked engagement or fire claim in the ledgers positions_A..E that is not yet read into a window (e.g. 5th Maine, 1st NY Light L, 5th US C, the McGilvery, Taft, Huntington and FitzHugh groups, Poague) and each needs a per-report reading; 19 batteries (131 pieces) have only unclocked claims; 2 (8 pieces: Alexander's Madison Light and Bath batteries) have none. Other open items: the round fired by the XII Corps batteries is not named in any report (shell and case are the manuals' use at 600 to 800 yd; tier inferred); the start of the 3 July bombardment differs between Slocum 4 a.m., Geary 3.30, Ruger 4.30 and Candy 3.45 (carried, not resolved; the window uses Muhlenberg's 04:30); the pause 04:45 to 05:30 and the \"at intervals\" cadence to 10:00 are plausible-procedural; Rigby's Maryland A is documented as firing from daylight on 3 July (R332 p. 899: 211 shell rounds, \"about three hours\") but its stage position is unverified and daylight has no clock convention, so it is not wired; the 9th Massachusetts battery stands at the Artillery Reserve park (Spangler) on 2 July in the layer, not at Trostle's, so Bigelow's documented retirement by prolonge (McGilvery R318 p. 882: \"Captain Bigelow retired by prolonge, firing canister\", about a quarter to 6 p. m.; Milton R320 p. 886: \"prolonges were fixed ... we retired 300 yards\") is recorded as an event but cannot play on the field; its casualties (McGilvery: \"one officer killed and the others wounded, and more than half his men either killed or wounded\") are an undated aggregate and name no gunner at a minute, so states 11 and 12 of the gate Q14.7 stay FAIL.",
+  "why": "The reports of artillery commanders give clock times for some engagements only; the others say \"afternoon\" or name no hour; no report here gives per-gun times.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list).",
+  "subst": "Windows for the XII Corps batteries from the Muhlenberg report; the Cabell clause from the placement table; every other battery stays without a window, shown as a gap in the card.",
+  "recon": "Where a clocked engagement is read from a report the window is documented; the round and the cadence stay inferred.",
+  "tier": "plausible-procedural",
+  "competing": "Start of the 3 July fire: Slocum 4 a.m., Geary 3.30, Ruger 4.30, Candy 3.45 (not resolved).",
+  "marking": "Tier per part: windows and Bigelow's retirement documented, round inferred, cadence and pause plausible-procedural (the entry shows the weakest). Windows carry a source id and a tier; a battery with no window shows the gap, not a firing pose.",
+  "impact": "Fewer guns fire than the history had; the smoke and the sound of the others are missing until their windows are read.",
+  "owner_q": "None; the reading of the remaining reports is work, not a decision.",
+  "rec": "Read the 29 clocked ledger claims into windows, one report at a time, with verified quotes; then the 19 unclocked.",
+  "id_label": "EG-GUN-03"
+ },
+ {
+  "id": "EG-GUN-04",
+  "status": "open",
+  "title": "Range between a battery and the nearest enemy unit is an estimate of two uncertain positions",
+  "rows": [],
+  "rids": [
+   "R13",
+   "R03"
+  ],
+  "cat": "precision (positional uncertainty of the range basis)",
+  "desc": "The old range basis was the distance between the guns on the stage and the nearest enemy unit centre. The XII Corps batteries are placed at the gazetteer place \"Culp's Hill\" with an uncertainty (sigma) of 490 m and the 32nd NC (Daniel's brigade, 125 m) stands 101 to 135 m from the guns, so the distance is far below the combined uncertainty of about 506 m: the computed range was an artefact and every round came out canister or double canister for six hours. The rule now: a documented range of a window (600 to 800 yd for the XII Corps batteries) wins; otherwise the computed range counts only when it exceeds the combined sigma of the two positions; inside the sigma the range is marked unresolved, no round is named by the range and no melee is drawn. The sigma values are the stage's own (unitSegments). The shape of the uncertainty is an assumption (plausible-procedural).",
+  "why": "The record places the batteries on a hill and a brigade on a slope, not at metres.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list).",
+  "subst": "Range from the window where one is documented; \"unresolved\" otherwise.",
+  "recon": "Combined sigma (root of the sum of squares) as the resolution limit.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "Card: range basis (documented / computed / unresolved) with the sigma.",
+  "impact": "Guns with an unresolved range keep the cycle but name no round.",
+  "owner_q": "None.",
+  "rec": "Refine the gun placements from the positions ledgers and the Culp's Hill batteries' own reports.",
+  "id_label": "EG-GUN-04"
  }
 ]

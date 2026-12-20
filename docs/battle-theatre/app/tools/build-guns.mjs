@@ -140,9 +140,15 @@ function gbdReport(gbd, rep, units) {
 
 // The rounds a battery of the roster is documented to have fired (app/data/ordnance-expenditure.json, built by tools/bt/build_expenditure.py from the accepted ammunition lines of the kit evidence; gate Q14.6):
 // a fire plan of the product stops at the figure. A battery whose lines overlap has no total and is left out (the Instruction's allowance applies to it).
+// the printed expenditure BY KIND of round (gun-stock.mjs: a piece fires no more of a kind than its share of what the report prints): only when every line of the battery prints its kinds, summed over the lines (a line with no kinds would make the sum a lower bound)
+function byTypeOf(lines) {
+  if (!lines.length || !lines.every(l => l.by_type && Object.keys(l.by_type).length)) return {};
+  const t = {}; for (const l of lines) for (const [k, n] of Object.entries(l.by_type)) t[k] = (t[k] || 0) + n;
+  return { by_type: Object.fromEntries(Object.entries(t).sort(([a], [z]) => a.localeCompare(z))) };
+}
 function expenditureOf() {
   const f = path.join(BT, 'app/data/ordnance-expenditure.json'); if (!fs.existsSync(f)) return {};
-  const out = {}; for (const [u, b] of Object.entries(J('app/data/ordnance-expenditure.json').batteries || {}).sort(([a], [z]) => a.localeCompare(z))) if (Number.isInteger(b.rounds_expended)) out[u] = { rounds: b.rounds_expended, basis: b.basis, evidence_ids: b.lines.map(l => l.evidence_id) };
+  const out = {}; for (const [u, b] of Object.entries(J('app/data/ordnance-expenditure.json').batteries || {}).sort(([a], [z]) => a.localeCompare(z))) if (Number.isInteger(b.rounds_expended)) out[u] = { rounds: b.rounds_expended, basis: b.basis, evidence_ids: b.lines.map(l => l.evidence_id), ...byTypeOf(b.lines) };
   return out;
 }
 

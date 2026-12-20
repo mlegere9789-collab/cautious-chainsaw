@@ -11,6 +11,9 @@ import { gunsOnField } from '../history/guns-schedule.mjs';
 import { RANGE_TABLE_YD } from '../anim3d/ballistics.mjs';
 import { GunScene } from './gun-scene.mjs';
 import { gunParts } from './gun-slices.mjs';
+import { DOUBLE_CANISTER_ID, doubleCanisterYd } from '../anim3d/gun-round.mjs';
+import { typeCaps } from '../anim3d/gun-stock.mjs';
+import { UNLIMBER_S, PROLONGE_S } from '../anim3d/gun-detach.mjs';
 
 const FIRE_CYCLE = { min: 20, max: 30, basis: 'ANIM3D-NOTES 2.3: battle rate of a rifle-musket (kit/weapons.json rate_rounds_per_min; PDF 2-3 a minute), weak sources; the tempo of a real unit at a real minute is an open gap (G-ANIM-01)' };
 const GUN_CYCLE = { min: 30, max: 60, basis: 'ANIM3D-NOTES 2.3: Gibbon 30-40 s (6-pdr), 60 s (12-pdr); Light Artillery Board 2 solid shot a minute (ART-GB-20, ART-GB-21)' };
@@ -28,8 +31,12 @@ export function pieceRoundsCap(g) {
 export class CrowdAnim {
   constructor({ skeleton, world, layer, stage, seed = 1863 }) {
     this.world = world; this.layer = layer; this.stage = stage; this.seed = seed; this.nL = layer.units.length;
-    this.scene = new GunScene(stage); stage.gunSince = (ui, tSec) => { const ua = this.ua[ui]; if (!ua) return NaN; const r = ua.pieceRecoil(0, tSec, this._rc || (this._rc = { sinceS: 0, backM: 0 })); return r ? r.sinceS : -1; }; this.anim = new AnimSystem({ skeleton, seed }); this.byId = new Map(); world.units.forEach((_, ui) => this.byId.set(this.unitId(ui), ui)); this.lib = this.anim.lib; this.ua = new Array(world.units.length).fill(null); this.version = -1; this.sel = new ClipSel(); this.built = 0;
+    this.scene = new GunScene(stage, layer.gunRecord || null); stage.gunSince = (ui, tSec) => { const ua = this.ua[ui]; if (!ua) return NaN; const r = ua.pieceRecoil(0, tSec, this._rc || (this._rc = { sinceS: 0, backM: 0 })); return r ? r.sinceS : -1; }; this.anim = new AnimSystem({ skeleton, seed }); this.byId = new Map(); world.units.forEach((_, ui) => this.byId.set(this.unitId(ui), ui)); this.lib = this.anim.lib; this.ua = new Array(world.units.length).fill(null); this.version = -1; this.sel = new ClipSel(); this.built = 0;
   }
+  // the scenario's view of the double canister conflict (CF-GUN-DOUBLE-CANISTER): the range in yards inside which a piece loads a double charge; an unset choice is the plan's value, pending the owner
+  get doubleInsideYd() { return doubleCanisterYd(((this.stage && this.stage.choices) || {})[DOUBLE_CANISTER_ID]); }
+  // the dated retirements by prolonge of the record (app/data/gun-fire-record.json `events`) of battery `bid`: [{ t (s), id }]
+  _retreats(bid) { const rec = this.layer.gunRecord; return rec && rec.events ? rec.events.filter(e => e.unit === bid && e.kind === 'prolonge_retire').map(e => ({ t: e.at_min * 60, id: e.id })) : []; }
   unitId(ui) { const u = this.world.units[ui]; return ui < this.nL ? this.layer.units[ui].id : `${this.layer.units[u.parent].id}#gun${u.gun}`; }
   // forget every animator (a scenario change moves arrivals, activities and losses)
   reset() { for (const ua of this.ua) if (ua) this.anim.units.delete(ua.unitId); this.anim.unitList.length = 0; this.ua.fill(null); this.built = 0; this.version = this.stage.segsVersion; }
@@ -55,13 +62,17 @@ export class CrowdAnim {
       }
       segs.length = 0; segs.push(...out);
     }
+    if (crew) for (const ev of this._retreats(lu.id)) {          // a dated retirement by prolonge (state 11): the piece that is serving at that minute stops serving, the retreat runs to the end of its stretch
+      for (let s = 0; s < segs.length; s++) { const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity; if (g.activity === 'serve_guns' && ev.t > g.t0 + UNLIMBER_S + PROLONGE_S && ev.t < end) { segs.splice(s + 1, 0, { t0: ev.t, activity: 'retreat', speed: 0, night: g.night, event: ev.id }); break; } }
+    }
     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
     const out = [], fired = { fired: 0 };                              // the rounds a piece fires over all its slices stay inside its stock (gate Q14.6)
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
       if (g.activity === 'serve_guns' && crew) {                         // a piece: its serving stretch is cut by the round (state 10) and by an enemy on top of it (state 12), see gun-slices.mjs
         const pieceId = this._pieceId(lu), first = !(s > 0 && segs[s - 1].activity === 'serve_guns');
-        out.push(...gunParts(g, end, { profile: this.scene.profile(ui, g.t0, end), pieceId, cap: pieceRoundsCap(lu.guns), first, nextAct: segs[s + 1] ? segs[s + 1].activity : null, base: GUN_CYCLE, seed: this.seed, unitId: this.unitId(ui), state: fired })); continue;
+        const cap = pieceRoundsCap(lu.guns), caps = typeCaps({ pieceId, total: cap, guns: lu.guns.count, byType: lu.guns.rounds_documented && lu.guns.rounds_documented.by_type });
+        out.push(...gunParts(g, end, { profile: this.scene.profile(ui, g.t0, end), pieceId, cap, typeCaps: caps, doubleInsideYd: this.doubleInsideYd, first, nextAct: segs[s + 1] ? segs[s + 1].activity : null, base: GUN_CYCLE, seed: this.seed, unitId: this.unitId(ui), state: fired })); continue;
       }
       if (g.activity === 'fire') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: w.count, seed: this.seed, mode: 'at_will', startS: g.t0 + (g.dm ? LED.led_s : 0), endS: end, cycleS: FIRE_CYCLE, files: Math.max(1, Math.ceil(w.count / 2)), ranks: 2, weapon: 'long_arm', tier: 'plausible-procedural' });
       else if (g.activity === 'serve_guns') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: crew ? 1 : Math.max(1, Math.floor(w.count / CREW_PER_GUN)), seed: this.seed, mode: 'by_piece', startS: g.t0, endS: end, cycleS: GUN_CYCLE, weapon: 'cannon', fireAtFrac: 0.72, tier: 'inferred', maxShots: crew ? pieceRoundsCap(lu.guns) : Infinity });

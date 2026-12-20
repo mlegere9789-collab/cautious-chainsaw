@@ -387,6 +387,7 @@ def rate_ceiling(K, ocr, weapon):
 def q144_rates(rec, env, D, K, ocr, rows, gap_entries=None):
     gap_entries = gap_entries or GAP_ENTRIES
     rate_cache = {}
+    seen = {}
     scen = D['plans']
     for sid_ in sorted(scen):
         bad = []
@@ -400,6 +401,9 @@ def q144_rates(rec, env, D, K, ocr, rows, gap_entries=None):
             if p['window_s'] == 0:
                 continue
             iid = 'Q14/Q14.4/%s:%s/%s' % (p['animator'], p['activity'], sid_)
+            seen[iid] = seen.get(iid, 0) + 1
+            if seen[iid] > 1:
+                iid += '#%d' % seen[iid]                    # a piece with a second plan of the same activity (a second fire window): its own item, never the same id
             if sid_ != 'default':
                 if ceil is not None and mx > ceil:
                     bad.append({'unit': p['animator'], 'activity': p['activity'], 'max_in_60s': mx, 'ceiling': ceil})
@@ -511,10 +515,11 @@ def q145_counts(rec, env, D, K, rows, rowmap):
     if table_ok:
         vbu = dict(vb.get('formations') or {})       # a battalion (or group, brigade) that is a leaf of the roster has no batteries under it: its row is in the table's `formations` block
         vbu.update(vb.get('batteries') or {})           # a battery row wins over a formation row of the same id
-    fired = {}
+    fired, fired_by = {}, {}
     for p in D['plans'].get('default', []):
         if p['activity'] == 'serve_guns':
-            fired[p['unit']] = fired.get(p['unit'], 0) + p['n']
+            fa = fired_by.setdefault(p['unit'], {})                      # a piece with several plans (cycle slices, fire windows) is ONE piece fired: count each animator once
+            fa[p['animator']] = max(fa.get(p['animator'], 0), p['n']); fired[p['unit']] = sum(fa.values())
     for b in sorted(D['batteries'], key=lambda x: x['id']):
         bid = b['id']
         g = b['guns']
@@ -616,8 +621,9 @@ def q146_expenditure(rec, env, D, K, rows):
         for p in D['plans'][sid_]:
             if p['activity'] != 'serve_guns' or p['window_s'] == 0:
                 continue
-            e = per.setdefault(p['unit'], {'pieces': 0, 'shots': 0, 'window_s': p['window_s']})
-            e['pieces'] += p['n']
+            e = per.setdefault(p['unit'], {'pieces': 0, 'shots': 0, 'window_s': p['window_s'], 'by_animator': {}})
+            e['by_animator'][p['animator']] = max(e['by_animator'].get(p['animator'], 0), p['n'])      # a piece with several plans (slices, fire windows) is ONE piece: the stock ceiling counts it once
+            e['pieces'] = sum(e['by_animator'].values())
             e['shots'] += p['shots']
         bad = []
         for unit, e in sorted(per.items()):

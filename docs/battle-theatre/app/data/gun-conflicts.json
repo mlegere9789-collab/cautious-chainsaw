@@ -1,0 +1,20 @@
+{
+ "schema": "gun-conflicts-1",
+ "_doc": "Source conflicts of the gun detachment that are carried as selectable scenario values (the same shape and the same handling as the weather file's conflicts_carried_as_ranges: environment/weather_timeline.json). Read by src/data.mjs loadConflicts; the value reaches the crowd driver through the scenario's choices (src/crowd/anim.mjs doubleInsideYd, src/anim3d/gun-round.mjs DOUBLE_CANISTER_VIEWS). No default is chosen: an unset choice is the plan's value, PENDING OWNER (Decision Log DEC-DELEG-K K8).",
+ "conflicts_carried": [
+  {
+   "id": "CF-GUN-DOUBLE-CANISTER",
+   "element": "range inside which a gun loads a double charge of canister",
+   "candidates": [
+    { "value_yd": 150, "source": "Instruction for Field Artillery 1860 (ART-FA-101: \"double charges of canister may be used at 150 or 160 yards\", an emergency use)" },
+    { "value_yd": 160, "source": "Instruction for Field Artillery 1860 (ART-FA-101: \"150 or 160 yards\")" },
+    { "value_yd": 100, "source": "Plan v2 B.6.14.3 state 10 (\"about 100 yd\"; Cushing on 3 July, Warfare History Network: a lead source)" }
+   ],
+   "agreed": ["canister inside 350 yd (ART-FA-101); a double charge is two canisters in one round"],
+   "pdf_note": "The plan prints about 100 yd; the manual prints 150 or 160 yd and makes it an emergency use.",
+   "pdf_handling": "PDF recommended, pending owner: about 100 yd (plan B.6.14.3 state 10).",
+   "tier": "documented",
+   "register": "EG-GUN-01"
+  }
+ ]
+}

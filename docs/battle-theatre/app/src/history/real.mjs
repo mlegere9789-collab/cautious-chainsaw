@@ -156,6 +156,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     'OR27-CAS': { key: 'OR27-CAS', label: 'OR vol. 27 casualty figures (Return of Casualties, Letterman), confirmed by the claim check', kind: 'primary', weak: false, citation: 'library/or27_claim_checks.json items n and s: Union total 23,049 (one OCR-read cell) and Letterman’s wounded 14,193; Guild’s Confederate columns are partly garbled and are not used for fractions. A second witness has not been compared.' },
     'PDF-TL': { key: 'PDF-TL', label: 'Plan v2 Part B.2 master timeline rows (seeded_unverified)', kind: 'secondary', weak: false, citation: 'GOVERNANCE/timeline_seed.jsonl and timeline_windows.jsonl: rows stay unverified until checked against a primary source; library/timeline_audit_T*.jsonl holds the OR27 verdict of each row. docs/battle-theatre/app/data/engagements.json.' },
     'KIT-VERIFIED-GUNS': { key: 'KIT-VERIFIED-GUNS', label: 'Verified battery table: guns documented in the Official Records and state volumes', kind: 'primary', weak: false, citation: 'docs/battle-theatre/kit/verified_batteries.json (kit-verified-batteries-1, every line re-matched in its stored source text); docs/battle-theatre/app/data/battery-guns.json `verified`. A battery takes a count only where one count lies inside the documented figures of every date; a count that differs by date or a conflict set is not adopted.' },
+    'OR27-GUNS': { key: 'OR27-GUNS', label: 'OR vol. 27: fire windows, ranges and dated events printed by the artillery reports', kind: 'primary', weak: false, citation: 'docs/battle-theatre/app/data/gun-fire-record.json, built by tools/bt/build_gun_record.py: every window and range names its report, printed page and quote, found again in the OCR text of the Official Records. A battery with no entry has no documented window: its fire follows the placement clauses and no firing time is invented.' },
     'KIT-GUNS': { key: 'KIT-GUNS', label: 'Kit data: gun counts stated for batteries (PDF B.6.14)', kind: 'secondary', weak: false, citation: 'docs/battle-theatre/kit/artillery_batteries.json; docs/battle-theatre/app/data/battery-guns.json. Gun types are stated for 29 of 125 batteries; the rest are a PDF gap and are drawn without guns.' },
 
     'PDF-B3': { key: 'PDF-B3', label: 'Plan v2 Part B.3: order of battle', kind: 'secondary', weak: true, citation: 'Gettysburg Total War animation plan, version 2, B.3 (pp. 64-65). The PDF itself calls the unit counts "not sourced" and takes the lists from a fetched order of battle; regimental commanders were stripped. docs/battle-theatre/history/units.json.' },
@@ -321,7 +322,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const figures = createFigures({ raw, units, enterOf });
 
   // ---- arrivals ---------------------------------------------------------------------------------------------------------------------------
-  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043');
+  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); linked.add('CF-GUN-DOUBLE-CANISTER');
   const gateTier = (eff, u) => (eff.tier === 'open gap' ? 'open gap' : eff.inherited && eff.tier === 'documented' ? 'inferred' : eff.tier);
   function arrivalsFor(scenario) {
     const out = [];
@@ -503,16 +504,25 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       }
       // activities: only where a clause names one; applied when the unit stands still (a clause that falls inside a march waits for its end), after it is on the field and before it leaves
       const stopIds = new Set([...plan.stops.map(x => x.po), ...(plan.skipped || []).filter(x => x.reason === 'already at this place').map(x => x.entry)]);
+      // the battery's own windows of fire from the reports (gun-fire-record.json): they decide when it serves its guns; a placement clause that opens fire without an end does not (the record holds the end)
+      const gw = ((raw.gunRecord || {}).windows || []).filter(w => w.units.includes(id));
       for (const a of placement.activitiesOf(id)) {
+        if (gw.length && a.activity === 'serve_guns') { actNotes.push({ unit: id, activity: a.id, skipped: 'the record of fire windows holds this battery: its windows decide, not a clause with no end' }); continue; }
         if (a.stop && !stopIds.has(a.stop)) { actNotes.push({ unit: id, activity: a.id, skipped: 'the unit does not carry the stop this activity belongs to' }); continue; }
         let ta = isoToMin(a.t); const atStop = a.stop && arrived.has(a.stop) ? arrived.get(a.stop) : null; if (atStop != null) ta = Math.max(ta, atStop);
         if (a.place && !a.stop) {                                                    // an activity at a place happens when the unit is at the place, never before the clause's time
           const pid = gaz.resolve(a.place).id, hit = stood.find(x => x.pid === pid && ta < x.to); if (!hit) { actNotes.push({ unit: id, activity: a.id, skipped: 'the unit is not at ' + a.place + ' at or after the clause time' }); continue; } ta = Math.max(ta, hit.from);
         }
         if (ta < t0) { actNotes.push({ unit: id, activity: a.id, skipped: 'before the unit enters the map' }); continue; }
-        const leg = legs.find(([f, to]) => ta > f && ta < to); if (leg) ta = leg[1];
+        const leg = legs.find(([f, to]) => ta >= f && ta < to); if (leg) ta = leg[1];                // a clause that falls inside a march, or at the very step-off, waits for the march to end (at the step-off the leg's own events, written after it at the same instant, would replace it)
         if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: a.id, skipped: 'after the unit has left' }); continue; }
         push({ t: ta, unit: id, type: 'activity', activity: a.activity, heading_deg: headingAt(id, ta, ev, plan), ...ACT_TAG });
+      }
+      for (const w of gw) for (const [tm, act] of [[w.from_min, 'serve_guns'], [w.to_min, 'stand']]) {
+        let ta = tm; if (ta < t0) { actNotes.push({ unit: id, activity: w.id, skipped: 'before the unit enters the map' }); continue; }
+        const leg = legs.find(([f, to]) => ta >= f && ta < to); if (leg) ta = leg[1];
+        if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: w.id, skipped: 'after the unit has left' }); continue; }
+        push({ t: ta, unit: id, type: 'activity', activity: act, heading_deg: headingAt(id, ta, ev, plan), tier: w.tier, sources: ['OR27-GUNS'], window: w.id });
       }
       // changes of formation (contract 1.3): only where a clause prints one (“deploys”); at the clause time, or when the unit has arrived at the place the clause drives, or when its march ends
       for (const f of placement.formationsOf(id)) {
@@ -558,6 +568,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       note: 'Units, arrival windows and conflict scenarios come from the PDF ledger; positions only where a road of approach and a dated place are printed and resolve in the gazetteer. Everything else is an open gap, marked as such.' },
     units, sources, objects: ob.list, arrivals: s => both(s).arrivals, events: s => both(s).events, both,
     kit: id => kit(id), objectProgress: ob.progress, objectsSkipped: ob.skipped, slotOf, dayPositions: dayPos, dayClaims: dayPos ? dayPos.claims : null,
+    gunRecord: raw.gunRecord || null,
     engagements: new Map(((raw.engagements || {}).clauses || []).map(c => [c.id, c])), figureValidation: id => ((raw.figuresValidation || {}).units || {})[id] || null,
     figures, rendererSupport: RENDERER_SUPPORT, figureVari: figures ? (id, k) => figures.vari(id, k) : undefined,
     gunsFor,

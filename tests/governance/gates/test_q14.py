@@ -994,9 +994,9 @@ class RealData(unittest.TestCase):
     def test_the_drill_state_machine_is_compared_state_by_state_with_the_real_product(self):
         ds = {i['id'].split('/')[3]: i for i in self.rec['items'] if '/drill-state/' in i['id']}
         self.assertEqual(sorted(ds), ['%02d' % n for n in range(1, 13)])
-        for n in ('%02d' % k for k in range(1, 11)):          # the real scenario's pieces (the 14 guns of XII Corps that serve on 3 July) play states 1 to 10: the unlimber window, the cycle steps, the recoil, the canister slice
+        for n in ('%02d' % k for k in range(1, 10)):          # the real scenario's pieces (the 29 guns that serve: XII Corps on 3 July, Cabell on 2 July) play states 1 to 9: the unlimber window, the cycle steps, the recoil
             self.assertEqual(ds[n]['result'], 'PASS', n)
-        for n in ('11', '12'):                                # no serving piece of the real layer retires by the prolonge, is overrun or loses a man: capable on a constructed piece, absent from the scenario: FAIL, never PASS
+        for n in ('10', '11', '12'):                          # state 10 (canister) was played only on a range artefact (review of 18d9e829, EG-GUN-04); no real piece has a resolved range inside 350 yd, so it is absent from the scenario now                                # no serving piece of the real layer retires by the prolonge, is overrun or loses a man: capable on a constructed piece, absent from the scenario: FAIL, never PASS
             self.assertEqual(ds[n]['result'], 'FAIL', n)
         m = [i for i in self.rec['items'] if i['id'].endswith('drill-state-machine/default')][0]
         self.assertEqual(m['result'], 'FAIL')
@@ -1054,15 +1054,15 @@ export function mutateLayer() { UnitAnimator.prototype.pieceRecoil = () => null;
         self.assertEqual(code, 1)
 
     def test_states_11_and_12_pass_when_real_pieces_retreat_and_are_overrun_and_not_before(self):
-        # positive control: the real battery 4th US F is given a retreat 40 minutes into its fire and its pieces an enemy that closes on them. The same gate then PASSes 11 and 12 from what the real pieces play.
+        # positive control: the real battery 4th US F is given a retreat 10 minutes into its fire, and 5th US K an enemy that stands 150 m off (canister, state 10) and then closes on the pieces. The same gate then PASSes 10, 11 and 12 from what the real pieces play.
         code, ds, rec = self._run("""import { Stage } from 'APP/stage.mjs';
 import { GunScene } from 'APP/crowd/gun-scene.mjs';
 export function mutateLayer() {
-  const us = Stage.prototype.unitSegments; Stage.prototype.unitSegments = function (i) { const b = us.call(this, i); if (this.layer.units[i].id !== 'us-12c-art-4usf') return b; const out = []; for (const s of b) { out.push(s); if (s.activity === 'fire' || s.activity === 'serve_guns') out.push({ t0: s.t0 + 2400, activity: 'retreat', speed: 1.1, night: false }); } return out; };
-  const pr = GunScene.prototype.profile; GunScene.prototype.profile = function (ui, t0, t1, o) { const p = pr.call(this, ui, t0, t1, o); const par = this.st.extra[ui - this.nL].parent; if (this.st.layer.units[par].id !== 'us-12c-art-5usk') return p; return [{ t: t0, d: 400, tx: 400, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 600, d: 400, tx: 400, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 1200, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 2400, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }]; };
+  const us = Stage.prototype.unitSegments; Stage.prototype.unitSegments = function (i) { const b = us.call(this, i); if (this.layer.units[i].id !== 'us-12c-art-4usf') return b; const out = []; for (const s of b) { out.push(s); if (s.activity === 'fire' || s.activity === 'serve_guns') out.push({ t0: s.t0 + 600, activity: 'retreat', speed: 1.1, night: false }); } return out; };
+  const pr = GunScene.prototype.profile; GunScene.prototype.profile = function (ui, t0, t1, o) { const p = pr.call(this, ui, t0, t1, o); const par = this.st.extra[ui - this.nL].parent; if (this.st.layer.units[par].id !== 'us-12c-art-5usk') return p; return [{ t: t0, d: 150, tx: 150, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 300, d: 150, tx: 150, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 450, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }, { t: t0 + 800, d: 8, tx: 8, tz: 0, gx: 0, gz: 0, unit: 1 }]; };
 }
 """)
-        for n in ('11', '12'):
+        for n in ('10', '11', '12'):
             self.assertEqual(ds[n]['result'], 'PASS', n)
         m = [i for i in rec['items'] if i['id'].endswith('drill-state-machine/default')][0]
         self.assertEqual(m['result'], 'PASS')

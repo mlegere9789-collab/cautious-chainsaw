@@ -83,7 +83,7 @@ test('the train and the works fade out over the band of their 350 m limit: a dit
   for (const d of ds) { const p = at(d); g.push(p.x, p.z, T.h(p.x, p.z), 0, nB, d, 0, 0); }
   const lists = { artillery: { guns: new Float32Array(g), limbers: [], caissons: [], wagons: [], horses: [], drivers: [] }, works: { crew: [] }, workMesh: null }; crowd.setExtrasSource(() => lists);
   try {
-    crowd.prepare(c0, ANIM_T); const F = crowd.frameData, u32 = new Uint32Array(F.inst.buffer, F.inst.byteOffset, F.instBytes / 4), want = ds.map(d => edgeRange(Math.hypot(at(d).x - c0.x, at(d).z - c0.z), 350, crowd.lod.band));
+    crowd.prepare(c0, ANIM_T); const F = crowd.frameData, u32 = new Uint32Array(F.inst.buffer, F.inst.byteOffset, F.instBytes / 4), want = ds.map(d => edgeRange(Math.hypot(Math.fround(at(d).x) - c0.x, Math.fround(at(d).z) - c0.z), 350, crowd.lod.band));      // the guns travel in a Float32Array: the distance is that of the rounded position (a 1e-4 m rounding moves a dither step at a quantum edge)
     const first = new Map(); first.set(crowd.ex.carriage.firstIndex, 'carriage'); first.set(crowd.ex.tube.firstIndex, 'tube'); const got = [];
     for (const d of F.draws) if (first.get(d.first) === 'carriage') for (let q = 0; q < d.n; q++) { const r = d.off / 48 + q; got.push({ x: new Float32Array(u32.buffer, u32.byteOffset + r * 48, 12)[0], P: u32[r * 12 + 11] }); }
     const drawn = want.filter(w => w >= 0); assert.equal(got.length, drawn.length, `${got.length} guns drawn of ${ds.length}: the one beyond ${350 * 1.075} m is not`); assert.ok(want[want.length - 1] === -1 && want[0] === 0, 'full inside, nothing beyond');
