@@ -231,9 +231,9 @@ class Checker(unittest.TestCase):
         self.assertNotIn('cs-zz', GP.STRICT_GROUPS)             # a Confederate group not yet in STRICT_GROUPS keeps the Union rule: an error only for a gap with a precision record
         self.assertTrue(GP.error_level('cs-zz', a))
         self.assertFalse(GP.error_level('cs-zz', b))
-        self.assertNotIn('army-hq', GP.STRICT_GROUPS)
+        self.assertIn('army-hq', GP.STRICT_GROUPS)               # army-hq joined STRICT_GROUPS when all of its 32 gaps carried a valid precision record: an error with a record or without one
         self.assertTrue(GP.error_level('army-hq', a))
-        self.assertFalse(GP.error_level('army-hq', b))
+        self.assertTrue(GP.error_level('army-hq', b))
 
 class PrintedForms(unittest.TestCase):
     """A unit whose printed form puts a qualifier where the number-and-state designation expects the arm is read over every text by its own form."""

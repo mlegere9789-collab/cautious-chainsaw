@@ -27,11 +27,10 @@ def record():
 
 
 class ArmyHq(unittest.TestCase):
-    def test_every_gap_but_the_roster_gap_carries_a_valid_precision_record(self):
+    def test_every_gap_carries_a_valid_precision_record_and_is_strict(self):
         rec = record()
+        self.assertIn('army-hq', GP.STRICT_GROUPS)
         for gid, g in gaps('army-hq').items():
-            if gid == 'army-hq:0046':
-                continue
             self.assertTrue(GP.has_precision(g), gid)
             self.assertEqual(GP.precision_findings(g, rec), [], gid)
             self.assertTrue(GP.error_level('army-hq', g), gid)
@@ -59,11 +58,21 @@ class ArmyHq(unittest.TestCase):
         g = gaps('army-hq')['army-hq:0161']
         self.assertEqual(g['unit_ids'], ['US.SUP.TEAMSTER'])
 
-    def test_the_roster_gap_states_what_was_not_read(self):
+    def test_the_roster_gap_carries_a_record_and_its_musician_rules_are_accepted(self):
         g = gaps('army-hq')['army-hq:0046']
-        self.assertFalse(GP.has_precision(g))
+        self.assertTrue(GP.has_precision(g))
         self.assertEqual(sorted(g['unit_ids']), ['CS.OTHERS', 'US.SUP.MUSICIAN'])
-        self.assertIn('were not read', g['note'])
+        self.assertNotIn('were not read', g['note'])
+        rec = record()
+        self.assertEqual(GP.precision_findings(g, rec), [])
+        rules = rec['precision']['rules']
+        used = set(g['scope']['precision']['set_aside'])
+        self.assertEqual(used, {'X3_ENTRY_MUS', 'X2_NOUNIT_MUS', 'X2_NOORG_MUS', 'X2_NOANCHOR_MUS'})
+        for rid in used:
+            self.assertEqual(GP.rule_findings(rid, rules.get(rid)), [], rid)
+            self.assertGreaterEqual(rules[rid]['sample'], 400)
+            self.assertIn(rid, S.RULES)
+        self.assertGreaterEqual(g['scope']['precision']['read'], 2800)
 
     def test_the_phrase_rules_are_accepted(self):
         rules = record()['precision']['rules']
