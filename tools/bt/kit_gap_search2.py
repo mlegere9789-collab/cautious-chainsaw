@@ -1259,10 +1259,13 @@ def cmd_phrases(procs=4, out_path=None, seed=20261220):
 
 
 POSITIONAL = {'us-6c-2d-1brig': (r'(?:First|1st|1)\s+Brigade', [r'(?:Second|2d|2nd)\s+Division', r'(?:Sixth|6th|VI)\s+(?:Army\s+)?Corps|Howe'])}
+# a unit whose printed form puts a qualifier where the number-and-state designation expects the arm: the 1st Maryland Eastern Shore is printed 'First Regiment Eastern Shore Maryland Volunteers', "1st Reg't Eastern Shore Maryland" and 'First Eastern Shore Regiment'; read over every held text
+FORMS = {'us-12c-1d-lockwood-1mdeasternshore': (r"Eastern\s+Shore\s+(?:Maryland|Md\.?|Regiment|Reg'?t\.?|Volunteers|Infantry)", [r"Maryland|Md\.|Wallace|Comegys|Lockwood"])}
 
 
-def positional_cards(docs, gaps, window=400):
-    """A brigade known only by its place (First Brigade of the Second Division of the Sixth Corps): the words of the place within the window and, in the scope of the mention, a statement of the field."""
+def positional_cards(docs, gaps, window=400, table=None, every_text=False):
+    """A brigade known only by its place (First Brigade of the Second Division of the Sixth Corps): the words of the place within the window and, in the scope of the mention, a statement of the field.
+    With a table of forms (FORMS) and every_text, the printed form is read over every held text."""
     cards = []
     reg = K.registry()
     rels = set()
@@ -1270,6 +1273,9 @@ def positional_cards(docs, gaps, window=400):
         lp = rec.get('local_path')
         if isinstance(lp, str) and lp.endswith('.txt'):
             rels.add(lp)
+    if every_text:
+        rels = {rel for rel, kind, copies in docs}
+    table = POSITIONAL if table is None else table
     canon = {}
     for rel, kind, copies in docs:
         canon[rel] = (rel, kind)
@@ -1282,18 +1288,25 @@ def positional_cards(docs, gaps, window=400):
         done.add(canon[lp][0])
         rel, kind = canon[lp]
         text = read_doc(rel, kind)
-        for uid, (rx, ctxs) in POSITIONAL.items():
+        for uid, (rx, ctxs) in table.items():
             gl = [g for g in gaps if uid in g['units']]
             for m in re.finditer(rx, text):
                 win = text[max(0, m.start() - window):m.end() + window]
                 if not all(re.search(c, win, re.I) for c in ctxs):
                     continue
-                kd, lo, hi = region_of(text, m.start(), m.end(), 'inline')
+                if every_text:
+                    # a printed form read as a whole: the field's words anywhere within 1200 characters before and 1500 after (an inscription, a table row and its header, the sentences around)
+                    kd, lo, hi = 'inline', max(0, m.start() - 1200), min(len(text), m.end() + 1500)
+                else:
+                    kd, lo, hi = region_of(text, m.start(), m.end(), 'inline')
                 region = text[lo:hi]
                 for g in gl:
                     hits = []
                     for f, kf, frx in g['fields']:
-                        hits += hits_in_sentence(region, m.start() - lo, m.end() - lo, f, kf, frx, kd)
+                        if every_text:
+                            hits += [(mm.start(), mm.group()) for mm in frx.finditer(region)]
+                        else:
+                            hits += hits_in_sentence(region, m.start() - lo, m.end() - lo, f, kf, frx, kd)
                     if hits:
                         cards.append({'uid': uid, 'rel': rel, 's': m.start(), 'e': m.end(), 'kind': 'positional', 'lo': lo, 'hi': hi, 'form': m.group(), 'gaps': {g['id']: sorted(set((lo + p, w.lower()) for p, w in hits))[:12]}})
     return cards

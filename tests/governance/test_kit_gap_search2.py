@@ -219,6 +219,28 @@ class Checker(unittest.TestCase):
         self.assertFalse(GP.error_level('cs-hood', a))
         self.assertTrue(GP.error_level('army-hq', a))
 
+class PrintedForms(unittest.TestCase):
+    """A unit whose printed form puts a qualifier where the number-and-state designation expects the arm is read over every text by its own form."""
+    def forms(self):
+        import re
+        rx, ctx = S.FORMS['us-12c-1d-lockwood-1mdeasternshore']
+        return re.compile(rx, re.I), [re.compile(c, re.I) for c in ctx]
+
+    def test_the_eastern_shore_forms_are_found(self):
+        rx, ctx = self.forms()
+        for text in ("1st Reg't Eastern Shore Maryland Vol. Infantry. Col. Jas. Wallace.",
+                     "First Regiment Eastern Shore Maryland Volunteers",
+                     "Colonel First, Regt. Eastern Shore Maryland Vols.",
+                     "the 1st Eastern Shore Regiment of Infantry, Maryland Volunteers",
+                     "First Eastern Shore Infantry, Maryland"):
+            m = rx.search(text) or rx.search(text.replace('Infantry', 'Infantry Md.'))
+            self.assertTrue(m and any(c.search(text) for c in ctx), text)
+
+    def test_other_regiments_are_not(self):
+        rx, ctx = self.forms()
+        self.assertIsNone(rx.search("the Eastern Shore of Virginia was occupied"))
+        self.assertIsNone(rx.search("Second Potomac Home Brigade, Maryland Volunteers"))
+
 
 class Qc13Fixtures(unittest.TestCase):
     def test_the_five_qc13_gap_defect_lines_still_fail_as_they_did(self):
