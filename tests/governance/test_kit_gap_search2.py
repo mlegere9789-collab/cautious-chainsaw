@@ -210,19 +210,14 @@ class Checker(unittest.TestCase):
         gap, rec = good_record(aside={})
         self.assertEqual(self.run_it(gap, rec), [])
 
-    def test_error_level_only_when_every_gap_of_the_group_is_dispositioned(self):
+    def test_error_level_for_a_dispositioned_gap_of_a_union_group_only(self):
         a, _ = good_record('us-1c:0001')
         b, _ = good_record('us-1c:0002')
-        lines = {'us-1c:0001': a, 'us-1c:0002': b}
-        self.assertTrue(GP.error_level('us-1c', lines))
         del b['scope']['precision']
-        self.assertFalse(GP.error_level('us-1c', lines))
-        self.assertFalse(GP.error_level('cs-hood', {'x': a}))
-
-    def test_army_hq_counts_the_union_gaps_only(self):
-        a, _ = good_record('army-hq:0055')
-        c = {'type': 'gap', 'id': 'army-hq:0046', 'result': 'not_found', 'scope': {}}
-        self.assertTrue(GP.error_level('army-hq', {'army-hq:0055': a, 'army-hq:0046': c}))
+        self.assertTrue(GP.error_level('us-1c', a))
+        self.assertFalse(GP.error_level('us-1c', b))
+        self.assertFalse(GP.error_level('cs-hood', a))
+        self.assertTrue(GP.error_level('army-hq', a))
 
 
 class Qc13Fixtures(unittest.TestCase):

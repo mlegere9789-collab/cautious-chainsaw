@@ -136,11 +136,7 @@ def union_group(group):
     return isinstance(group, str) and (group.startswith('us-') or group == 'army-hq')
 
 
-def error_level(group, lines):
-    """GAP_SEARCH_ALL_SOURCES is an error for a Union group when every not_found gap of the group (of army-hq: every Union gap, those that name no Confederate body) is dispositioned by the precision search."""
-    if not union_group(group):
-        return False
-    gaps = [o for o in lines.values() if isinstance(o, dict) and o.get('type') == 'gap' and o.get('result') == 'not_found']
-    if group == 'army-hq':
-        gaps = [o for o in gaps if str(o.get('id', '')).split(':')[-1] >= '0047']          # 0046 names Confederate bodies with two Union ones: the Confederate lane's
-    return bool(gaps) and all(has_precision(o) for o in gaps)
+def error_level(group, gap):
+    """GAP_SEARCH_ALL_SOURCES is an error for a gap of a Union group once the gap is dispositioned by the precision search (its scope declares it): every passage the search surfaced is read or set aside by a rule
+    whose miss rate was measured. A gap not yet dispositioned stays at the level of the first index (a warning) until its passages are read."""
+    return union_group(group) and has_precision(gap)

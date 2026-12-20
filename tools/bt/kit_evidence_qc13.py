@@ -787,7 +787,7 @@ def line_findings(o, entry, anchors=None):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES (read the record that tools/bt/kit_gap_search.py writes; the index is never run by the checker)
-RECORD_PATH = os.path.join(K.BT, 'GOVERNANCE', 'horde', 'ws-kit', 'gap-search-record.json.gz')
+RECORD_PATH = os.environ.get('KIT_GAP_RECORD') or os.path.join(K.BT, 'GOVERNANCE', 'horde', 'ws-kit', 'gap-search-record.json.gz')      # the environment names a scratch copy of the record when an edit is checked before it replaces the file
 GAP_VERDICTS = ('not_this_unit', 'not_this_field', 'not_a_statement', 'no_figure', 'other_period', 'lead_only')
 SCOPE_KEYS = {'index', 'sources', 'sig', 'unit_terms', 'field_terms', 'passages', 'parent_level', 'precision'}
 _REC = {}

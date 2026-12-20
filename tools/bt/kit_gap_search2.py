@@ -1374,33 +1374,168 @@ def rule_text_short(r):
             'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies'}.get(r, r)
 
 
-def gap_note(old_note, g, rec_gap, passages, rules, corpus):
-    """The note of a gap after the precision search: what was kept of the old note (the reasons from the sources), and what the search found, with counts."""
-    keep = OLD_SENTENCE.sub('', old_note or '').rstrip()
+def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None):
+    """The note of a gap after the precision search: what was kept of the old note (the reasons from the sources; `prefix` replaces it), and what the search found, with counts."""
+    keep = prefix if prefix is not None else OLD_SENTENCE.sub('', old_note or '').rstrip()
     verdicts = collections.Counter(passages[ck]['verdict'] for ck in rec_gap['passages'])
     n = rec_gap['read']
     sa = rec_gap['set_aside']
-    parts = []
-    parts.append('Held texts searched in full (%d files): every mention of the unit by its full designation (number and state as printed with the arm it names; for a battery its letters or its commander\'s name; for a brigade its commander\'s name '
-                 'with the corps or regiments of the brigade near), the unit\'s own sections and reports, and the lines under a heading or table row of the unit were read for a statement of the field.' % corpus['files'])
+    parts = ['Held texts searched in full (%d files): each mention of the unit by its full designation (number and state as printed, with the arm it names; a battery by its letters or its commander\'s name; a brigade by its '
+             'commander\'s name with its corps or regiments near), the unit\'s own sections and reports, and the lines that a heading or a table row of the unit governs.' % corpus['files']]
     if n:
         why = '; '.join('%d %s' % (v, VERDICT_WORDS[k]) for k, v in sorted(verdicts.items(), key=lambda kv: -kv[1]))
-        parts.append('%d passages state something in the words of the field within that scope; all %d were read and none states the field for this unit in July 1863 (%s).' % (n, n, why))
+        parts.append('%d passages state something in the words of the field within that scope; all %d were read and none states the field for the unit in July 1863 (%s).' % (n, n, why))
     else:
-        parts.append('No mention of the unit has a statement in the words of the field in its scope.')
+        parts.append('No mention of the unit has a statement in the words of the field within that scope.')
     if sa:
-        bits = []
-        for r, c in sorted(sa.items(), key=lambda kv: -kv[1]):
-            ru = rules.get(r) or {}
-            bits.append('%d (%s)' % (c, rule_text_short(r)))
-        parts.append('Further mentions set aside: %s; each class was read in a random sample of %d (%d missed; the miss rate is under %.1f%% at 95%% confidence).' % (', '.join(bits), min((rules.get(r) or {}).get('sample', 0) for r in sa),
-                     max((rules.get(r) or {}).get('misses', 0) for r in sa), 100 * max((rules.get(r) or {}).get('upper95', 0) for r in sa)))
+        bits = ['%d %s' % (c, rule_text_short(r)) for r, c in sorted(sa.items(), key=lambda kv: -kv[1])]
+        lo_n = min((rules.get(r) or {}).get('sample', 0) for r in sa)
+        hi = max((rules.get(r) or {}).get('upper95', 0) for r in sa)
+        parts.append('Further mentions were set aside by classes whose miss rate was measured by reading a random sample of at least %d of each class (none hid a statement of the field for its unit; under %.2f%% at 95%% confidence): %s.' % (lo_n, 100 * hi, '; '.join(bits)))
     return (keep + ' ' if keep else '') + ' '.join(parts)
+
+
+def _sha(path):
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def _rule_entry(rid, m, total):
+    k, n = m['misses'], m['read']
+    lo, hi = clopper_pearson(k, n)
+    return {'text': RULES.get(rid, ''), 'population': total, 'sample': n, 'seed': m.get('seed'), 'misses': k, 'lower95': round(lo, 5), 'upper95': round(hi, 5), 'method': 'Clopper-Pearson, two-sided 95%',
+            'applies_to': m.get('applies_to', 'every gap'), 'note': m.get('note', '')}
+
+
+def _write_atomic(path, data, expect_sha):
+    """Replace `path` by `data` only when its bytes are still those of expect_sha (another lane edits the same files): re-read the hash immediately before the replace."""
+    tmp = path + '.%d.tmp' % os.getpid()
+    with open(tmp, 'wb') as f:
+        f.write(data)
+    if _sha(path) != expect_sha:
+        os.remove(tmp)
+        return False
+    os.replace(tmp, path)
+    return True
+
+
+def cmd_apply(plan_path, scratch_dir):
+    """Apply a plan to a group file and to the record: the gaps of the plan are dispositioned by the precision search (scope and note), the units of the plan that now have a line leave their gaps, the new lines are
+    appended, both checkers must exit 0 on a scratch copy, and the files are replaced only if they did not change meanwhile."""
+    import subprocess
+    with open(plan_path, encoding='utf-8') as f:
+        plan = json.load(f)
+    group = plan['group']
+    gpath = os.path.join(K.EV, group + '.jsonl')
+    cards = load_cards(plan['cards'])
+    disp = {}
+    with open(plan['disp'], encoding='utf-8') as f:
+        for raw in f:
+            o = json.loads(raw)
+            disp[o['ck']] = o
+    searches = [json.load(open(p, encoding='utf-8')) for p in plan['search']]
+    with open(os.path.join(GS2, searches[0]['scan']), 'rb') as f:
+        smeta = pickle.load(f)['meta']
+    cid, nfiles, nbytes = corpus_id(smeta['docs'])                     # the corpus the search ran over (the scan's list of texts), not the files on disk now
+    corpus = {'id': cid, 'files': nfiles, 'bytes': nbytes}
+    counts = collections.defaultdict(collections.Counter)
+    for sd in searches:
+        for gid, v in sd['counts'].items():
+            for r, n in v.items():
+                if r in RULES and r not in plan.get('promoted_rules', ()):
+                    counts[gid][r] += n
+    x0 = json.load(open(plan['x0'], encoding='utf-8')) if plan.get('x0') else {'items': []}
+    x0c = collections.Counter(i[0] for i in x0['items'])
+    measured = json.load(open(plan['rules'], encoding='utf-8'))
+    rule_totals = {}
+    for sd in searches:
+        for r, v in sd['rules'].items():
+            rule_totals[r] = max(rule_totals.get(r, 0), v['total'])
+    rule_totals['X0_FORM'] = len(x0['items'])
+    for attempt in range(3):
+        base_sha = _sha(gpath)
+        with open(gpath, encoding='utf-8') as f:
+            raw_lines = [x.rstrip('\n') for x in f if x.strip()]
+        lines = [json.loads(x) for x in raw_lines]
+        changed = set()
+        gaps_by_id = {o['id']: o for o in lines if o.get('type') == 'gap'}
+        units = G1.all_units()
+        P_gaps, P_pas, used_rules = {}, {}, set()
+        for gid in plan['gaps']:
+            g = gaps_by_id[gid]
+            changed.add(gid)
+            orig_units = G1.gap_units(g)
+            drop = set(plan.get('drop_units', {}).get(gid, []))
+            keep = [u for u in orig_units if u not in drop]
+            if g.get('unit_ids') is not None:
+                g['unit_ids'] = keep
+            else:
+                g['unit_id'] = keep[0]
+            fams = us_gaps([group])
+            spec = next(x for x in fams if x['id'] == gid)
+            cks = []
+            for c in cards:
+                if gid in c['gaps'] and c['uid'] in keep:
+                    d = disp.get(c['ck'])
+                    if d is None or d['v'] in ('S',):
+                        raise SystemExit('card %s of %s has no final verdict (%s)' % (c['ck'], gid, d and d['v']))
+                    cks.append(c['ck'])
+                    P_pas[c['ck']] = {'source': c['rel'], 'offset': c['s'], 'unit_id': c['uid'], 'verdict': VERDICT_CODE[d['v']], 'reason': d.get('r') or ''}
+            sa = {r: n for r, n in counts.get(gid, {}).items() if n}
+            if x0c.get(gid):
+                sa['X0_FORM'] = x0c[gid]
+            used_rules |= set(sa)
+            P_gaps[gid] = {'sig': None, 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa, 'passages': sorted(cks), 'units_searched': orig_units, 'units_with_a_line': sorted(drop)}
+            g['scope'] = {'index': cid, 'sources': 'all held texts (%d files, %s bytes)' % (nfiles, format(nbytes, ',')), 'sig': G1.gap_sig(g), 'unit_terms': sorted({t for u in keep for t in G1.unit_term_list(units.get(u) or {}, units)}),
+                          'field_terms': G1.field_regex(g), 'passages': len(cks) + sum(sa.values()), 'parent_level': 0,
+                          'precision': {'engine': ENGINE, 'index': cid, 'sig': gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
+            P_gaps[gid]['sig'] = g['scope']['precision']['sig']
+            g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, plan.get('note_prefix', {}).get(gid))
+        out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if (o.get('id') in changed and o.get('type') == 'gap') else raw for o, raw in zip(lines, raw_lines)]
+        out_lines += [json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in plan.get('new_lines', [])]
+        data = ''.join(x + '\n' for x in out_lines).encode('utf-8')
+        scratch = os.path.join(scratch_dir, group + '.jsonl')
+        with open(scratch, 'wb') as f:
+            f.write(data)
+        rec_path = RECORD
+        with gzip.open(rec_path, 'rt', encoding='utf-8') as f:
+            rec = json.load(f)
+        rec_sha = _sha(rec_path)
+        P = rec.setdefault('precision', {'engine': ENGINE, 'rules': {}, 'passages': {}, 'gaps': {}})
+        P['engine'], P['corpus'], P['date'] = ENGINE, corpus, time.strftime('%Y-%m-%d')
+        for r in used_rules:
+            if r in measured:
+                P['rules'][r] = _rule_entry(r, measured[r], rule_totals.get(r, 0))
+        P['passages'].update(P_pas)
+        P['gaps'].update(P_gaps)
+        rec_scratch = os.path.join(scratch_dir, 'record.json.gz')
+        with gzip.GzipFile(rec_scratch, 'wb', mtime=0) as fb:
+            fb.write((json.dumps(rec, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n').encode('utf-8'))
+        # the checkers read the record at its place: run them with the scratch record through the environment of the process
+        env = dict(os.environ, KIT_GAP_RECORD=rec_scratch)
+        ok = True
+        for extra in (['--coverage', '--require-complete'], ['--strict']):
+            r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'kit_evidence_check.py'), group, '--file', scratch, '--quiet'] + extra, env=env, capture_output=True, text=True)
+            print(group, extra, 'exit', r.returncode)
+            if r.returncode != 0:
+                print(r.stdout[-3000:], r.stderr[-1500:])
+                ok = False
+        if not ok:
+            return 1
+        done_g = _write_atomic(gpath, data, base_sha)
+        with open(rec_scratch, 'rb') as f:
+            rdata = f.read()
+        done_r = _write_atomic(rec_path, rdata, rec_sha)
+        if done_g and done_r:
+            print('applied', group, 'gaps', len(plan['gaps']), 'new lines', len(plan.get('new_lines', [])))
+            return 0
+        print('a file changed meanwhile; applying again on the new content', done_g, done_r)
+    return 2
 
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=('scan', 'search', 'phrases', 'interval'))
+    ap.add_argument('cmd', choices=('scan', 'search', 'phrases', 'apply', 'interval'))
     ap.add_argument('--group')
     ap.add_argument('--scan')
     ap.add_argument('--out')
@@ -1409,6 +1544,8 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.cmd == 'scan':
         cmd_scan(procs=a.procs)
+    elif a.cmd == 'apply':
+        return cmd_apply(a.rest[0], a.rest[1])
     elif a.cmd == 'phrases':
         cmd_phrases(a.procs)
     elif a.cmd == 'search':
