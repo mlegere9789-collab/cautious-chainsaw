@@ -4281,3 +4281,42 @@ Gaps: the units with a new line left their gaps (0214 loses the 2d United States
 ### Not done
 - The first lane's cards read before this lane (1,835) and the first and second thirds of the list are not mine; gap 0214 to 0218 counts of those thirds are added by the other lanes into the same notes.
 - The reading is of windows around the hits; a statement more than 170 characters from every hit and not within the zoomed cards would have been missed. The sample rates of the first lane (1 of 350 figure groups, 14 of 350 item groups) are not borne out here as dress statements: 0 of about 3,000 item cards for a regiment in July 1863 (the badge, band and guidon statements sit in other years or in the 1st Massachusetts sections).
+
+## Context cards, second third
+
+The unread context cards of us-art-corps and us-cav (docs/battle-theatre/GOVERNANCE/horde/ws-kit/ctx-unread-art-cav.json.gz, 18,718 cards) were divided in three by lanes. This lane took the second third: card groups (cards with the same normalised ±90-character segment, 9,587 groups) sorted by (first gap, card key), indices 3195 to 6390 = 3,196 groups = 5,725 cards (first gap us-art-corps 0355, then us-cav 0214 to 0218). Every card of the third was read; groups of identical copies were read once.
+
+### Verdicts (per group; files ctx-read/second/verdicts-AAAA-BBBB.jsonl, one row per group with its cards, gap, verdict and note)
+| verdict | groups |
+|---|---|
+| statement of the field for a unit (duplicates of one statement counted) | 24 |
+| not a statement of the field | 2,555 |
+| another unit | 169 |
+| another period (1861, 1862 and 1864 or later; not entered, as in the earlier lanes) | 89 |
+| another field | 358 |
+| lead only | 1 |
+
+Cards read by gap (this lane): us-art-corps 0355 to 0362 2,823 each, 0363 2,823 (3 statement cards: the guidon bearer of Battery A); us-cav 0214 1,682, 0215 179, 0216 442, 0217 231, 0218 44, 0219 8, 0220 276, 0221 3, 0223 3, 0224 2 (gap 0226 had left the file).
+
+### Lines added
+- us-art-corps:0364 the 1st Rhode Island Light Artillery, Battery A: Captain Arnold sent the guidon bearer, John F. Leach, to General Hunt on 3 July 1863 (Aldrich, p. 218): flag_or_instrument, inferred; the unit left gap 0363.
+- us-cav:0288 to 0290 sources (Vermont in the Civil War vol. 2, Michigan in the War 1882, Isham's sketch of the Seventh Michigan Cavalry).
+- us-cav:0291 the 1st New Jersey Cavalry at Brandy Station, 9 June 1863: 4 field officers, 14 line officers and 281 enlisted men, 299 (Janeway, OR27-1 p. 1055, digits read on the scanned page); 0292 the same regiment's 259 enlisted men in the first charge (Pyne), carried as a conflict set with 0291 and with line 0271 (Beaumont, about 250), no default.
+- us-cav:0293 and 0294 the 1st Vermont Cavalry, 28 June 1863: 840 present for duty and about 600 in the ranks (Benedict p. 592, scan read); 0295 aggregate 1,034 in January 1863 (p. 581, scan read).
+- us-cav:0296 the 1st Michigan Cavalry: lost 80 men and 11 officers at Gettysburg out of 300 (Michigan in the War; two text copies agree; no scan held).
+- us-cav:0297 the 10th New York Cavalry: 75 to 250 for duty, frequently reduced, in 1863 and 1864 (New York at Gettysburg vol. 3, p. 1176, scan read).
+- us-cav:0298 the 1st West Virginia Cavalry: Spencer rifles received in the spring of 1863 (Lang).
+Gaps: the units with a new line left their gaps (0214 loses the 1st Vermont, 1st Michigan and 10th New York, 0216 the 1st West Virginia, us-art-corps 0363 the 1st Rhode Island Battery A); the scope signatures and the record entries were recomputed. Every gap of the third carries this lane's counts added to the others' (read and not read), merged at the time of the edit.
+
+### Statements seen and not entered
+- Isham p. 28, present for duty at Gettysburg: 7th Michigan 29 officers and 432 men (461), 5th 770, 1st 502, 6th 611: the number words are damaged in the text layer ('>even hundretl', 'ti\'e hundred ami two', 'six hundml') and no scan of the book is held (the host of the archive copy is not reachable), so none is entered; the 5th and 7th stay in gap 0214.
+- Alexander (1907), 'about 300 men of the 1st W. Va. and the 1st Vt.' in Farnsworth's charge: parts of two regiments, a Confederate memoir; not a strength of either.
+- Gamble's brigade (about 1,200 or 1,600), Buford's division (about 3,000), Duffie's division 1,600, Gregg's division 2,400, a force of about 5,000, Custer's brigade armed with breech-loading carbines, Gamble's brigade with the 'new Spencer carbine': brigades and divisions, not units of these gaps.
+- Ricketts' battery guidon on 2 July 1863 (1st Pennsylvania F and G): a unit of the Artillery Reserve group, not of us-art-corps; passages are in Bates, Pennsylvania at Gettysburg and New York at Gettysburg.
+- Another period (89 groups): carbines of the 1st Vermont, 1st Pennsylvania and 6th New York Cavalry in 1862 (the 1st Pennsylvania passage prints 'November' without a year), the 1st Vermont aggregate of November 1863 (951 and 713), the 10th New York Cavalry in December 1861 (735), the guidon bearer of Battery A in 1862 and October 1863, Battery E (Rhode Island) in 1861 and 1865. A general passage on the uniform of United States cavalry (1st Massachusetts Cavalry history) names no regiment of the gap.
+
+### Checks
+`kit_evidence_check.py us-art-corps` and `us-cav`, `--coverage --require-complete` and `--strict`, exit 0 after the edit (atomic replace with the file hash re-read; ids continue after the last lane's lines).
+
+### Not done
+- The first and last thirds of the list are the other lanes'; their counts are merged into the same gap notes. Statements of another period are listed, not entered, by the convention of the earlier lane. The 5th Michigan figure (770) and the 7th (29 and 432) wait for a scan of Isham. Passages for units that belong to other groups (Artillery Reserve, the brigades) were not handed to those groups' gaps.
