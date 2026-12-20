@@ -4,7 +4,7 @@
   {
    "default": null,
    "id": "LAW-CF-01",
-   "note": "Two printed times with two referents: the brigade joined its division about noon (Longstreet); the 4th Alabama reached the scene of action at 3.30 p. m. (Scruggs). The project's arrival gate for the brigade is the plan ledger's 'about noon'; this conflict does not move any gate (Q04).",
+   "note": "Two printed times with two referents: the brigade joined its division about noon (Longstreet); the 4th Alabama reached the scene of action at 3.30 p. m. (Scruggs). Law's own account (B&L-3, about 24 years later, scenario C, inferred, single source) gives 'shortly before noon' at Gettysburg, on the same side of the day as Longstreet's noon. The project's arrival gate for the brigade is the plan ledger's 'about noon'; this conflict does not move any gate (Q04).",
    "related_conflicts": [
     "T2-048",
     "T2-097",
@@ -29,6 +29,15 @@
      "id": "B",
      "tier": "documented",
      "value": "3.30 p. m.: arrived at the scene of action"
+    },
+    {
+     "basis": "Law (B&L-3, about 24 years later): 'arrived there shortly before noon' and 'found the other brigades of Hood's division resting about a mile from the town, on the Chambersburg road'; single source (Law, B&L-3, plan Tier 3)",
+     "citations": [
+      "bl_span_noon"
+     ],
+     "id": "C",
+     "tier": "inferred",
+     "value": "shortly before noon: arrived at Gettysburg; the rest of the division on the Chambersburg road about a mile from the town (Law's own account)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
@@ -37,7 +46,7 @@
   {
    "default": null,
    "id": "LAW-CF-02",
-   "note": "20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR). A length of march is a figure about effort, not a time, and moves no stop; it is carried so that the unit cards do not print one figure for the three.",
+   "note": "20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR), twenty-four miles (Law's own account, scenario D, inferred, single source). A length of march is a figure about effort, not a time, and moves no stop; it is carried so that the unit cards do not print one figure for the four.",
    "related_conflicts": [],
    "row": "LAW-002",
    "scenarios": [
@@ -67,6 +76,15 @@
      "id": "C",
      "tier": "open gap",
      "value": "'2i miles' (OCR)"
+    },
+    {
+     "basis": "Law (B&L-3, about 24 years later): 'At 3 o'clock on the morning of the 2d ... I moved ... toward Gettysburg, and arrived there shortly before noon, having marched the intervening distance of twenty-four miles in that time'; single source (Law, B&L-3, plan Tier 3)",
+     "citations": [
+      "bl_3am"
+     ],
+     "id": "D",
+     "tier": "inferred",
+     "value": "twenty-four miles, left New Guilford at 3 o'clock in the morning (Law's own account)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
@@ -75,7 +93,7 @@
   {
    "default": null,
    "id": "LAW-CF-03",
-   "note": "Four printed clocks of four referents (4th Alabama, the Texas Brigade on Law's left, the 4th Texas, the 44th Alabama). The project's delegated windows C-011 (Hood's step-off) and C-013 (Chamberlain's charge) keep their own scenarios and defaults; this row adds no default and changes neither.",
+   "note": "Five printed clocks of five referents (4th Alabama, the Texas Brigade on Law's left, the 4th Texas, the 44th Alabama, and Law's own account: the division advanced 'near 5 o'clock p. m.', scenario E, inferred, single source, written about 24 years later). The project's delegated windows C-011 (Hood's step-off) and C-013 (Chamberlain's charge) keep their own scenarios and defaults; this row adds no default and changes neither.",
    "related_conflicts": [
     "C-011",
     "C-013"
@@ -119,6 +137,16 @@
      "id": "D",
      "tier": "inferred",
      "value": "past 5 p. m.: the 44th Alabama is on the heights as Benning comes up"
+    },
+    {
+     "basis": "Law (B&L-3, about 24 years later): 'It was near 5 o'clock p. M. when we advanced to the attack. The artillery on both sides had been warmly engaged for about fifteen minutes'; single source (Law, B&L-3, plan Tier 3)",
+     "citations": [
+      "bl_near5",
+      "bl_artillery"
+     ],
+     "id": "E",
+     "tier": "inferred",
+     "value": "near 5 o'clock p. m.: the division advances to the attack (Law's own account)"
     }
    ],
    "status": "PENDING OWNER (no default picked)",
@@ -155,6 +183,35 @@
    ],
    "status": "PENDING OWNER (no default picked)",
    "topic": "When the defenders of Little Round Top moved into position (Union clock)"
+  },
+  {
+   "default": null,
+   "id": "LAW-CF-05",
+   "note": "The layer draws the division at Biesecker's Woods from 15:30 (the plan's clause CL-250, sourced to leads); Law's own account (B&L-3, inferred, single source) prints the Emmitsburg road in front of Round Top at past 4 o'clock. The two are not shown to be one place or two: no default is chosen, and neither becomes a stop (stop-candidates.json).",
+   "related_conflicts": [
+    "CL-250"
+   ],
+   "row": "LAW-004",
+   "scenarios": [
+    {
+     "basis": "The plan's key-position clause 'Jul 2 15:30 Biesecker's Woods' for Hood's division; its source keys are EPP, PADRE and HN-UCA (leads), not an OR27 report or Law's account; carried as the value the layer draws today, not as a source of the held texts",
+     "citations": [],
+     "id": "A",
+     "tier": "inferred",
+     "value": "Biesecker's Woods, 15:30 (the project's placement ledger row, CL-250)"
+    },
+    {
+     "basis": "Law (B&L-3): 'soon reached the Emmitsburg road in front of Round Top. Here our line of battle was formed' and 'It was now past 4 o'clock in the afternoon and our troops were in position for the attack'; single source (Law, B&L-3, plan Tier 3)",
+     "citations": [
+      "bl_span_past4"
+     ],
+     "id": "B",
+     "tier": "inferred",
+     "value": "the Emmitsburg road in front of Round Top, past 4 o'clock (Law's own account)"
+    }
+   ],
+   "status": "PENDING OWNER (no default picked)",
+   "topic": "Where Hood's division stood before the advance (2 July, 15:30 to past 4 o'clock)"
   }
  ]
 }

@@ -1,0 +1,198 @@
+{
+ "_doc": "Workstream bt-law2 (2026-12-20, DEC-LAW2): the search for the Gettysburg reports of Law, Hood and Warren that the held OR27 lacks, and what it found. Files live under tmp/library/law2/ (untracked); every hash and size is computed from the file by tools/bt/law_lrt_acquire_record.py. 'held_or27' states exactly which volumes and printed pages are held. A failed lookup is recorded under blocked_or_failed and is not retried by another route.",
+ "items": [
+  {
+   "id": "OR27-2-ILL",
+   "queue_source": "DEC-LAW2",
+   "title": "The War of the rebellion (Official Records), Series I, vol. 27, part 2 (University of Illinois scan, 1132 leaves)",
+   "archive_identifier": "warofrebellion272unit",
+   "volume": "27 pt 2",
+   "date": "1880 (imprint)",
+   "url": "https://archive.org/cors/warofrebellion272unit/warofrebellion272unit_djvu.txt",
+   "details_url": "https://archive.org/details/warofrebellion272unit",
+   "bytes": 3880513,
+   "sha256": "144f88d2399c99feecccba69b42128f9ae1c3b5ab1eef965904f2e1ba04a1e02",
+   "fetched_at": "2026-12-20",
+   "local_path": "tmp/library/law2/warofrebellion272unit_djvu.txt",
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "ocr_quality": "UNVERIFIED raw djvu text",
+   "role": "second witness of the part the held Cornell scan holds (cu31924077728255): contents, index and reports of the Confederate side"
+  },
+  {
+   "id": "OR27-2-ILL-CO",
+   "queue_source": "DEC-LAW2",
+   "title": "The war of the rebellion: a compilation of the official records ... Series I, vol. 27, part 2 (Harold B. Lee Library scan, 1146 leaves)",
+   "archive_identifier": "warofrebellionco272unit",
+   "volume": "27 pt 2",
+   "date": "1880 (imprint)",
+   "url": "https://archive.org/cors/warofrebellionco272unit/warofrebellionco272unit_djvu.txt",
+   "details_url": "https://archive.org/details/warofrebellionco272unit",
+   "bytes": 3942586,
+   "sha256": "b31739105c5e886a372998737e01e513cb9877c8c2713dac85be24fa281a6c12",
+   "fetched_at": "2026-12-20",
+   "local_path": "tmp/library/law2/warofrebellionco272unit_djvu.txt",
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "ocr_quality": "UNVERIFIED raw djvu text",
+   "role": "third witness of part 2"
+  },
+  {
+   "id": "OR27-1-ILL",
+   "queue_source": "DEC-LAW2",
+   "title": "The War of the rebellion (Official Records), Series I, vol. 27, part 1 (University of Illinois scan, 1190 leaves)",
+   "archive_identifier": "warofrebellion271unit",
+   "volume": "27 pt 1",
+   "date": "1880 (imprint)",
+   "url": "https://archive.org/cors/warofrebellion271unit/warofrebellion271unit_djvu.txt",
+   "details_url": "https://archive.org/details/warofrebellion271unit",
+   "bytes": 3970479,
+   "sha256": "4a388b6291bb972d2c8c0086d3d29973b288e0008408f6ef869a75ac6f25ff63",
+   "fetched_at": "2026-12-20",
+   "local_path": "tmp/library/law2/warofrebellion271unit_djvu.txt",
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "ocr_quality": "UNVERIFIED raw djvu text",
+   "role": "second witness of the part the held Cornell scan holds (cu31924077699761): contents, index and reports of the Union side"
+  },
+  {
+   "id": "NORTON-1913",
+   "queue_source": "DEC-LAW2",
+   "title": "The attack and defense of Little Round Top, Gettysburg, July 2, 1863, by Oliver Willcox Norton (Neale, 1913)",
+   "archive_identifier": "littleroundtop00nortrich",
+   "volume": null,
+   "date": "1913",
+   "url": "https://archive.org/cors/littleroundtop00nortrich/littleroundtop00nortrich_djvu.txt",
+   "details_url": "https://archive.org/details/littleroundtop00nortrich",
+   "bytes": 747776,
+   "sha256": "426705cf9589606d21125c8ba3a2a76ee17bfeb1ac72bc1dff5c56970107ed19",
+   "fetched_at": "2026-12-20",
+   "local_path": "tmp/library/law2/littleroundtop00nortrich_djvu.txt",
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "ocr_quality": "UNVERIFIED raw djvu text",
+   "role": "book-class secondary account by a Union participant; states that Law, Hood and Warren made no official report of Gettysburg and prints the Warren letters"
+  }
+ ],
+ "held_or27": {
+  "_doc": "The three held scans of Series I vol. 27 (Cornell University Library copies on archive.org), as the scans and the project's index (library/or27_index.json) show them. The reports asked for are not printed in the volumes: the printed contents and index of the held scans and of the two Illinois/Lee witnesses carry no Report of Law, Hood or Warren for Gettysburg (counted by tools/bt/law_lrt.py, searches of kind scan_absence in horde/law-lrt/verify.json). Whether every leaf of each held scan is present is not claimed beyond leaves_in_item and the first and last printed page the index found.",
+  "parts": {
+   "1": {
+    "archive_identifier": "cu31924077699761",
+    "local_path": "tmp/library/or27/cu31924077699761_djvu.txt",
+    "bytes": 4015765,
+    "sha256": "5c041e6ebc70cd4e33a325b411c7bec0b22ffa6dedbb71fbd4943fb57977a6ca",
+    "leaves_in_item": 1192,
+    "first_printed_page_found": 3,
+    "last_printed_page_found": 1072,
+    "records_indexed": 378,
+    "contents": "Series I vol. 27 part 1: Union reports, numbered 1 to 378 in its printed contents (378 entries parsed by tools/bt/or27_index.py)"
+   },
+   "2": {
+    "archive_identifier": "cu31924077728255",
+    "local_path": "tmp/library/or27/cu31924077728255_djvu.txt",
+    "bytes": 3946453,
+    "sha256": "3d89c8396d3360cfe180d112d73f685603c95f68379d9dfb5a4f899133c86995",
+    "leaves_in_item": 1128,
+    "first_printed_page_found": 6,
+    "last_printed_page_found": 1020,
+    "records_indexed": 294,
+    "contents": "Series I vol. 27 part 2: Confederate reports, numbered 379 to 589 in its printed contents (211 entries parsed)"
+   },
+   "3": {
+    "archive_identifier": "cu31924077700262",
+    "local_path": "tmp/library/or27/cu31924077700262_djvu.txt",
+    "bytes": 3406812,
+    "sha256": "3c7212f2954d83606e38fb00337fcaf78f85193b56b79a341d1f28659f4d93c1",
+    "leaves_in_item": 1252,
+    "first_printed_page_found": 4,
+    "last_printed_page_found": 1120,
+    "records_indexed": 2158,
+    "contents": "Series I vol. 27 part 3: correspondence, orders and returns (no contents list; 2158 documents found by dateline)"
+   }
+  }
+ },
+ "searches": [
+  {
+   "host": "archive.org",
+   "locator": "services/search/beta/page_production (service_backend=fts)",
+   "query": "\"Report of Maj. Gen. John B. Hood\"",
+   "date": "2026-12-20",
+   "result": "4 hits, all page 1 of four scans of OR vol. 21 (Fredericksburg: heading \"No. 299. Report of Maj. Gen. John B. Hood, C. S. Army, commanding Hood's division\"); none in vol. 27"
+  },
+  {
+   "host": "archive.org",
+   "locator": "services/search/beta/page_production (service_backend=fts)",
+   "query": "\"Report of Brig. Gen. E. M. Law\"",
+   "date": "2026-12-20",
+   "result": "2 hits: OR vol. 21 \"No. 300. Report of Brig. Gen. E. M. Law ... commanding Law's brigade\" (Fredericksburg) and a 1989 guide citing it; none in vol. 27"
+  },
+  {
+   "host": "archive.org",
+   "locator": "services/search/beta/page_production (service_backend=fts)",
+   "query": "\"Report of Brig. Gen. G. K. Warren\"",
+   "date": "2026-12-20",
+   "result": "0 hits"
+  },
+  {
+   "host": "archive.org",
+   "locator": "services/search/beta/page_production (service_backend=fts)",
+   "query": "\"Report of Maj. Gen. John B. Hood\" Gettysburg \"Round Top\"",
+   "date": "2026-12-20",
+   "result": "0 hits"
+  },
+  {
+   "host": "archive.org",
+   "locator": "services/search/beta/page_production (service_backend=fts)",
+   "query": "\"Neither Law nor Hood made any official report\"",
+   "date": "2026-12-20",
+   "result": "9 hits, all editions of Norton (1913) and its 1992 reprint; no other book"
+  }
+ ],
+ "blocked_or_failed": [
+  {
+   "id": "HATHI-CATALOG",
+   "host": "catalog.hathitrust.org",
+   "locator": "/api/volumes/brief/oclc/1767805.json",
+   "date": "2026-12-20",
+   "response": "no connection: the session network settings do not allow this host (proxy: connect_rejected, HTTP 403)",
+   "action": "not retried, no other route tried"
+  },
+  {
+   "id": "HATHI-BABEL",
+   "host": "babel.hathitrust.org",
+   "locator": "/cgi/pt?id=coo.31924077728255 and /cgi/ls?q1=... (full-text search)",
+   "date": "2026-12-20",
+   "response": "HTTP 403 (twice, one request each, one second apart)",
+   "action": "recorded as failed; not retried, no bot-block circumvention"
+  },
+  {
+   "id": "LOC-GOV",
+   "host": "www.loc.gov",
+   "locator": "/search/?q=hood+report+gettysburg&fo=json, then /collections/civil-war-maps/?fo=json",
+   "date": "2026-12-20",
+   "response": "first request: no connection (curl code 000); one later request: HTTP 429",
+   "action": "recorded as failed; not retried"
+  },
+  {
+   "id": "GUTENBERG-SEARCH",
+   "host": "www.gutenberg.org",
+   "locator": "/ebooks/search/?query=hood+advance+retreat",
+   "date": "2026-12-20",
+   "response": "HTTP 200, but the page asks automated clients not to scrape it (catalog.rdf.bz2 is the sanctioned route)",
+   "action": "not used: no catalogue scrape; no Gutenberg text of the Gettysburg reports of Law, Hood or Warren is known to exist (OR27 is not on Gutenberg)"
+  },
+  {
+   "id": "IA-WARREN-REPORT",
+   "host": "archive.org",
+   "locator": "full-text search \"Report of Brig. Gen. G. K. Warren\" (and \"Warren's Report of the Operations\")",
+   "date": "2026-12-20",
+   "response": "0 hits for the first; the second finds only a bibliography line of a 1999 book (lending copy, not public domain) citing \"General G. K. Warren's Report of the Operations in which He Took Part Connected with the Battle of Gettysburg\" and unrelated 1888-1905 regimental histories (Warren, 5 April 1865)",
+   "action": "no public-domain text of such a Warren report found; the title is recorded as an unresolved lead (not a source), see register law-lrt-no-law-or-hood-report"
+  },
+  {
+   "id": "IA-WARREN-IN-OR27",
+   "host": "archive.org",
+   "locator": "warofrebellionco271unit metadata (guessed identifier)",
+   "date": "2026-12-20",
+   "response": "HTTP 200 with a 2-byte body (no such item)",
+   "action": "nothing fetched"
+  }
+ ]
+}

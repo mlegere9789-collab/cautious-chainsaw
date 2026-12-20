@@ -17,5 +17,5 @@
 | Review status | internal review only (DEC-006: no public review label) |
 | Owner decision requested | None needed to start the transcription (placement lane). |
 | Agent recommendation | Assign the transcription of Law's brigade (15th, 44th, 47th, 48th Alabama, 4th and 5th Texas) for 2 July 15:30 to 19:30 to the placement lane. |
-| Status | open (evidence searched again 2026-12-20: still no sourced place or clock; gaps law-lrt-no-law-or-hood-report, law-lrt-no-road-or-hour-of-the-march, law-lrt-no-place-or-clock-for-the-advance) |
+| Status | open (evidence searched again 2026-12-20, twice: the held OR27, then Law's own account B&L-3 (DEC-LAW2); still no sourced stop-eligible place and clock for the 15th and 47th Alabama; the reports of Law and Hood do not exist (Law: 'it was afterward neglected'); gaps law-lrt-no-law-or-hood-report, law-lrt-no-road-or-hour-of-the-march, law-lrt-no-place-or-clock-for-the-advance, law-lrt-bl3-single-participant-account) |
 | Owner decision and date | (filled only from the Decision Log) |

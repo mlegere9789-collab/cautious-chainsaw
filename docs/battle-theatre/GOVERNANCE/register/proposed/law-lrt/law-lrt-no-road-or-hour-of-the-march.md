@@ -9,13 +9,13 @@
 | Why literal 100% is not possible or blocked | The held reports print no start hour and no road; a march needs both for a documented time-distance path. |
 | Evidence searched | 2026-12-20, tools/bt/law_lrt.py (computed, see GOVERNANCE/horde/law-lrt/verify.json): 'Willoughby', 'Slyder', 'Plum Run', 'Devil's Den', 'Round Top', 'Sugar Loaf' in R430, R432 and R442-R462: 0 matches; clocks in R443-R447: 2 matches (3.30 p. m. in R443; the past '.5 p. m.' in R445). |
 | Autonomous substitute applied | None: the layer keeps its noon edge-of-ground entry for the brigade (Longstreet 'joined about noon'), a conservative gate; no road is drawn for the march. |
-| Strongest evidence-based reconstruction | From a source that prints it (Law's account, regimental histories, Hood's report): hour, road and halts; register each as inferred unless two non-lead sources agree. |
+| Strongest evidence-based reconstruction | Law's own account (B&L-3, Tier 3, single source, DEC-LAW2) prints the hour of the departure ('At 3 o'clock on the morning of the 2d'), the length ('twenty-four miles') and the arrival ('shortly before noon'), and for the later move of the division 'traversing the angle between the Chambersburg and Emmitsburg roads'; it names no road of the march from New Guilford. Carried as inferred sub-claims and as scenario D of LAW-CF-02 and C of LAW-CF-01, no default. The road and the halts remain open: a regimental history or Hood's letter read in full may print them. |
 | Confidence tier | open gap |
-| Competing values | Length of march: 20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR): carried as scenarios in LAW-002 and conflict LAW-CF-02, no default. |
+| Competing values | Length of march: 20 miles (Sheffield), about 24 miles (Scruggs), '2i miles' (Perry, OCR), twenty-four miles (Law, B&L-3): carried as scenarios in LAW-002 and conflict LAW-CF-02, no default. Arrival: about noon (Longstreet) / 3.30 p. m. (Scruggs) / shortly before noon (Law): LAW-003, LAW-CF-01. |
 | Product marking | Open gap marked on the brigade's unit cards (route and start hour unknown). |
 | Visual and audio impact | None. |
 | Review status | internal review only (DEC-006: no public review label) |
 | Owner decision requested | None needed to look further (placement lane); any default view of a conflict stays PENDING OWNER. |
 | Agent recommendation | Assign to the placement lane with the Law/Hood report lookup (law-lrt-no-law-or-hood-report). |
-| Status | open |
+| Status | open (hour of the departure now printed by one Tier 3 source; road and halts still open) |
 | Owner decision and date | (filled only from the Decision Log) |
