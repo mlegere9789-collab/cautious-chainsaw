@@ -1,4 +1,4 @@
-// Printed clocks and named periods of a claim, shared by tools/claim-ledger.mjs (build) and placement.mjs (the loader re-checks every claim-driven entry against the claim's own words).
+// Printed clocks and named periods of a claim, shared by the claim ledger build and placement.mjs (the loader re-checks every claim-driven entry against the claim's own words).
 // ---- printed clocks ---------------------------------------------------------------------------------------------------------------------------
 // The clocks a printed `when` string states, as { h12 (0-11), min, mer ('a'|'p'|null) }; used to check the ledger's t_iso against the printed words.
 const NUM = String.raw`(\d{1,2})(?:[.:]\s*\.?\s*(\d{2}))?`;

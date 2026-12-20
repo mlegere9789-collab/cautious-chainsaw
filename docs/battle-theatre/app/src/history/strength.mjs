@@ -10,8 +10,8 @@
 export const BASIS_PRINTED = 'single figure printed in the PDF B.3 table (Stone Sentinels, caveats in B.1; a weak source); the PDF declares no range, so none is given (C-047)';
 export const BASIS_PROCEDURAL = 'plausible-procedural: corps figure shared by regiment count, Busey and Martin not available';
 // A printed entry that the roster expands into one unit per battery (Hunt: "Ricketts' (F and G, First Pennsylvania, six 3-inch)") is ONE battery: the units record it as `entry` {members, printed}
-// (tools/bt/oob_adopt.py, from kit/verified_oob.json). It takes one share of the pool, not one per member; the members divide that share evenly, the remainder to the first member (order of the unit ids),
-// the rule the guns and the rounds of the same entry use (tools/build-guns.mjs). How the entry divides between its batteries is not in the record: the split is plausible-procedural.
+// (from kit/verified_oob.json). It takes one share of the pool, not one per member; the members divide that share evenly, the remainder to the first member (order of the unit ids),
+// the rule the guns and the rounds of the same entry use. How the entry divides between its batteries is not in the record: the split is plausible-procedural.
 export const entryShare = (total, k, at) => Math.floor(total / k) + (at < total % k ? 1 : 0);
 export const entryMembers = u => (u && u.entry && Array.isArray(u.entry.members) && u.entry.members.length > 1 ? [...u.entry.members].sort() : null);
 

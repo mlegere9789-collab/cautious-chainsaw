@@ -168,7 +168,7 @@ function gbdReport(gbd, rep, units) {
   const ids = new Set(units.map(u => u.id)), seen = new Set([...rep.scheduled.map(r => r.id), ...rep.unscheduled.map(r => r.id), ...(rep.single_count || []).map(r => r.id)]), un = [...rep.unscheduled];
   for (const id of Object.keys(gbd.batteries || {}).sort()) if (!seen.has(id)) un.push({ id, reason: ids.has(id) ? 'a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)' : 'not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery' });
   const by = (a, z) => a.id.localeCompare(z.id);
-  return { rows: Object.keys(gbd.batteries || {}).length, basis: 'kit/guns_by_date.json (tools/bt/build_guns_by_date.py, DEC-DELEG-K K7)', scheduled: rep.scheduled.sort(by), single_count: (rep.single_count || []).sort(by), alternatives: rep.alternatives.sort(by).map(a => ({ id: a.id, name: a.name, default: null, selectable: true, agree_on_count: a.agree_on_count, firing_totals: a.firing_totals, alternatives: a.alternatives })), unscheduled: un.sort(by) };
+  return { rows: Object.keys(gbd.batteries || {}).length, basis: 'kit/guns_by_date.json (DEC-DELEG-K K7)', scheduled: rep.scheduled.sort(by), single_count: (rep.single_count || []).sort(by), alternatives: rep.alternatives.sort(by).map(a => ({ id: a.id, name: a.name, default: null, selectable: true, agree_on_count: a.agree_on_count, firing_totals: a.firing_totals, alternatives: a.alternatives })), unscheduled: un.sort(by) };
 }
 
 // The rounds a battery of the roster is documented to have fired (app/data/ordnance-expenditure.json, built by tools/bt/build_expenditure.py from the accepted ammunition lines of the kit evidence; gate Q14.6):
@@ -207,7 +207,7 @@ export function build() {
   }
   return {
     version: 1,
-    _doc: 'Gun counts as STATED in the kit data (PDF B.6.14), keyed to the batteries of the order of battle. A battery not listed here has no stated gun count and is drawn without guns (its card says so); no default count (the 4-gun Confederate default of the PDF is a total check only) is ever applied. Built by app/tools/build-guns.mjs.',
+    _doc: 'Gun counts as STATED in the kit data (PDF B.6.14), keyed to the batteries of the order of battle. A battery not listed here has no stated gun count and is drawn without guns (its card says so); no default count (the 4-gun Confederate default of the PDF is a total check only) is ever applied.',
     kit_counts: { batteries_in_kit: Object.keys(ab.batteries).length, with_stated_guns: stated.length },
     matched: matched.sort((a, b) => a.history.localeCompare(b.history)), combined, unmatched,
     verified: verifiedGuns(vbDoc, [...hist, ...leafBattalions], matched, gbd, gbdRep).sort((a, b) => a.history.localeCompare(b.history)),

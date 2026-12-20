@@ -1,6 +1,6 @@
-// A port of tools/bt/check_structures.py `state_at` (the pure function of PDF gates Q07, Q08, Q09): the state of a structure, wall, fence or work at a time, in a named scenario.
+// A port of the reference `state_at` of the structures check (the pure function of PDF gates Q07, Q08, Q09): the state of a structure, wall, fence or work at a time, in a named scenario.
 // The result depends only on (id, time, scenario, seed) and the three JSON files, so scrubbing in any order gives the same answers. tests/structures3d.test.mjs checks this port
-// against the Python function for every record, part and scenario at a grid of times; any difference fails the test. Times are naive local mean time, as printed.
+// against the reference function for every record, part and scenario at a grid of times; any difference fails the test. Times are naive local mean time, as printed.
 const MIN = 60000;
 export const parseIso = s => { if (!s) return null; const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(s); if (!m) throw new Error('bad time ' + s); return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]); };
 export const isoOf = ms => new Date(ms).toISOString().slice(0, 16);
@@ -8,7 +8,7 @@ const isEnd = ms => { const d = new Date(ms); return d.getUTCHours() === 23 && d
 const endOf = ms => (ms != null && isEnd(ms) ? ms + MIN : ms);
 const P = parseIso;
 
-// ---- sha256 (synchronous, for the seeded stage shares of a work; the same bytes as Python's hashlib.sha256)
+// ---- sha256 (synchronous, for the seeded stage shares of a work; the same bytes as the reference sha256)
 const K256 = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
 export function sha256(bytes) {
   const l = bytes.length, nb = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(nb); m.set(bytes); m[l] = 0x80; const dv = new DataView(m.buffer); dv.setUint32(nb - 4, (l * 8) >>> 0); dv.setUint32(nb - 8, Math.floor(l * 8 / 4294967296));

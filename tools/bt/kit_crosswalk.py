@@ -71,7 +71,7 @@ def main():
             put(hid, None, 'default', 'no kit battery of that name' if not c else 'several kit batteries of that name'); continue
         if hid in inv:
             if len(inv[hid]) == 1:
-                put(hid, inv[hid][0], 'kit_presence', 'tools/bt/kit_presence.py crosswalk'); continue
+                put(hid, inv[hid][0], 'kit_presence', 'the kit presence crosswalk (alias table and unique-suffix rule)'); continue
             put(hid, None, 'default', 'several kit units resolve to this unit: %s' % inv[hid]); continue
         p = u.get('parent')                          # a regiment takes the record of its brigade when the brigade has one
         if p and p in inv and len(inv[p]) == 1 and by[p]['level'] == 'brigade':

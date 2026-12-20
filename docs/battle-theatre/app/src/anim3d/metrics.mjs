@@ -1,4 +1,4 @@
-// Measurements on baked clips, shared by tests/anim3d.test.mjs and tools/measure-anim3d.mjs. Node only (no browser, no GPU). Distances in metres.
+// Measurements on baked clips, shared by the animation tests. Node only (no browser, no GPU). Distances in metres.
 //  footSlip            stance-foot ground-point drift while a clip is moved at speed v (G5)
 //  vertexStep          largest vertex displacement between two frames of a synthetic skinned mesh (G3/G4 stand-in for the FIGURES mesh)
 //  loopSeam            displacement across the loop wrap against the clip's own largest step (G4)

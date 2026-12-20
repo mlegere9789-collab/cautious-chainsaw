@@ -12,7 +12,7 @@ export const RANGE_TABLE_YD = { // elevation (degrees) -> range (yards), shot un
 };
 const GENERIC = 'napoleon_12pdr_m1857';
 export function elevationForRange(rangeM, weaponId, round = 'shot') {
-  const T = RANGE_TABLE_YD[weaponId] || RANGE_TABLE_YD[GENERIC], tab = T[round] || T.shot; if (!tab) return NaN;          // a piece with no table for this round (a howitzer's solid shot): no impact is invented
+  const T = RANGE_TABLE_YD[weaponId] || RANGE_TABLE_YD[GENERIC], tab = T[round] || T.shot; if (!tab) return NaN;          // a piece with no table for this projectile (a howitzer's solid shot): no impact is invented
   const rows = tab.map(([e, y]) => [e, y * YD]);
   if (rangeM <= rows[0][1]) return rows[0][0]; for (let i = 1; i < rows.length; i++) if (rangeM <= rows[i][1]) { const [e0, r0] = rows[i - 1], [e1, r1] = rows[i]; return e0 + (e1 - e0) * (rangeM - r0) / (r1 - r0); }
   return NaN;                                    // beyond the printed table: no impact is invented

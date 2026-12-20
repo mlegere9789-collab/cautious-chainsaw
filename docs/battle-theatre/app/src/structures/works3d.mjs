@@ -3,7 +3,7 @@
 // carries a work crew while it is being built, and is never pre-placed. A pre-existing wall or fence (PDF B.7.3: the Angle wall and the rest) is present from the first frame and has NO construction
 // state at all. Pure data: no GPU. `works.at(tMin, choice)` is a pure function of (time, scenario choice): scrubbing in any order gives the same lists.
 //
-// What is real and what is procedural (data/works3d.json, GOVERNANCE/horde/ws6-structures/proposed-register/ws6-EG-06..09):
+// What is real and what is procedural (data/works3d.json, register entries ws6-EG-06..09):
 //  * TIMES: only the state engine (src/structures/state.mjs, the port of check_structures.state_at). A work whose engine state is resolved by a clock window is split into stages by the seeded procedure
 //    of PDF B.7.4 (assumption 1, plausible-procedural); each segment of the work starts within a seeded offset (assumption 2) and still ends at the work's finish. A window with no clock is NOT turned
 //    into a build: 'indeterminate' shows layout marks only (a ghost, uncertain), 'under construction, stage not resolved' shows a half-built segment marked uncertain; no stand-in crew works in a window

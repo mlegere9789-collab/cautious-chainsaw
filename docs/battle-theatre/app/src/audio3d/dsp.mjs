@@ -82,7 +82,7 @@ export function spectralCentroid(buf, sr, start = 0, n = 8192) { const { freqs, 
 export { makeRng };
 
 /**
- * Same measurement as audio/mixer-bench/tools/analyze-pilot.mjs (so synthesized and recorded sounds can be compared on one scale): Hann 4096 frames, hop 2048, averaged power spectrum of the
+ * Same measurement as the pilot analysis (so synthesized and recorded sounds can be compared on one scale): Hann 4096 frames, hop 2048, averaged power spectrum of the
  * loudest `win` seconds. Returns { centroidHz (power weighted), rolloff95Hz, bandsDb (octave bands), startSample }.
  */
 export function measureSpectrum(buf, sr, win = 0.4) {

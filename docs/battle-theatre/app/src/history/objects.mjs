@@ -1,5 +1,5 @@
 // Structures and works as layer objects. Source: structures/structures.json (P-01..P-14 pre-existing walls and fences) and structures/works_stages.json (E-01..E-18 works).
-// The timing rule mirrors tools/bt/check_structures.py `state_at` (default scenario), tested against it in tests/history.test.mjs:
+// The timing rule mirrors the reference `state_at` of the structures check (default scenario), tested against it in tests/history.test.mjs:
 //  * a pre-existing feature is never given a construction animation (PDF B.7.3): it is present from frame one;
 //  * a work is absent until its start and complete at its finish. Full clock mode (a printed start clock and a finish clock): drawn growing from the start to the finish. Partial mode
 //    (only a bound on the start): it is absent until the latest bound of its start, then drawn as under construction up to its finish, never earlier;

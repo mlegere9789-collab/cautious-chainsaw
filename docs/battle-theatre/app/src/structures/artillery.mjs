@@ -3,7 +3,7 @@
 // order gives the same lists (gate Q12); an entity of a battery exists only while the battery is on the field AND the time is not before the battery's earliest documented arrival (gate Q04):
 // it arrives with the battery's march, never as a spawn.
 //
-// What is drawn and why (data/artillery-train.json carries every value with its tier and source; GOVERNANCE/horde/ws6-structures/proposed-register/ has the open items):
+// What is drawn and why (data/artillery-train.json carries every value with its tier and source; the register entries ws6-EG-01.. have the open items):
 //  * guns: the stage draws the 124 pieces whose count the kit data STATES (src/world-from-units.mjs). This module draws the pieces of the other drawn batteries: the printed PDF default (Union six, Confederate
 //    four; B.6.14.4/B.6.14.6) marked plausible-procedural, the four counts of the Official Records that the kit leaves as gaps (tier inferred), a joined kit entry's printed total divided evenly, and for a
 //    battalion the number of batteries the kit lists times the Confederate fill. A unit with no basis for a count (Cutts's and Poague's battalions) gets none and says why. Policy `stated_only` draws no
@@ -35,7 +35,7 @@ export function planArtillery({ units, train, batteryGuns, arrivals = null }) {
     const stated = u.guns && u.guns.status === 'drawn' ? u.guns.count : 0, m = matched.get(u.id), c = combined.get(u.id), bn = train.battalions[u.id], orc = train.or_counts[u.id];
     let fill = null;     // the count under the plausible_fill policy when the kit states none: { count, batteries, source, tier, basis, type_id }
     if (!stated) {
-      if (orc && typeof orc === 'object') fill = { count: orc.count, batteries: 1, source: 'or_report', tier: train.or_counts.tier, basis: `Official Records, read by shard terrain-1, not re-verified here: ${orc.cite}`, type_id: orc.type_id };
+      if (orc && typeof orc === 'object') fill = { count: orc.count, batteries: 1, source: 'or_report', tier: train.or_counts.tier, basis: `Official Records, read in an earlier source check and not re-verified here: ${orc.cite}`, type_id: orc.type_id };
       else if (c && c.total) {
         const members = (c.history || []).filter(h => idx.has(h) && units[idx.get(h)].drawn), k = members.length || 1, at = members.indexOf(u.id), share = Math.floor(c.total / k) + (at === 0 ? c.total % k : 0);
         fill = { count: share, batteries: 1, source: 'combined_entry_split', tier: 'plausible-procedural', basis: `the kit entry “${c.kit_name}” prints ${c.total} (${c.guns_printed}) for ${(c.history || []).length} roster batteries: the printed total is kept and divided evenly between the ${k} drawn ones`, type_id: (c.guns[0] || {}).type_id || null };

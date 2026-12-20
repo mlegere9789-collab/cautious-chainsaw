@@ -1,6 +1,6 @@
 // ACWII mod provider (Battle Theatre figures): a data-driven, INERT-BY-DEFAULT adapter between the figure system and the cleared ACW mod assets of data/figures3d/acw/.
 // Rights: owner-reported verbal permission from the mod author, 2026-11-11; no written text on file (decision log DEC-DELEG-F). The mod author can license only files he made, so every mod file was
-// decided by evidence (tools/bt/acw/policy.py): the manifest lists every inclusion and exclusion with its codes. Result of that decision today: NO mod mesh is cleared (every soldier/officer/gun
+// decided by evidence: the manifest lists every inclusion and exclusion with its codes. Result of that decision today: NO mod mesh is cleared (every soldier/officer/gun
 // mesh is base-game derived, a placeholder, unverified or unevidenced), so the procedural figures stay and the gap is registered (EG-FIG-0012); only the mod-painted Confederate shell-jacket texture
 // sheets (Subversion committer ACW_Primergy, no base-game marker) are cleared, and they are used as LEAD colour swatches, never as proof of what a regiment wore (EG-FIG-0011).
 // Tier of everything from this module: plausible-procedural (a swatch is a lead colour of the mod artist). Never documented. One-to-one instancing, LOD and the mobile budget are untouched:

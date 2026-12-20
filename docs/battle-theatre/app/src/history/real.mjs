@@ -51,13 +51,13 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const am = new ArrivalModel({ units: U, arrivals: raw.arrivals, notOnField: raw.notOnField });
   const gaz = new Gazetteer(raw.gazetteer);
   const { strengths, pools, claimed } = allocateStrengths(U);
-  // the layer adopts the verified table (tools/bt/oob_adopt.py, written into history/units.json by build_arrivals.py): a leaf unit on the field whose documented range is adopted carries that range, its basis key and date
+  // the layer adopts the verified table (written into history/units.json): a leaf unit on the field whose documented range is adopted carries that range, its basis key and date
   // and is drawn at the top of the range (contract strengthDrawn); a conflict set or an unresolved date keeps the procedural share and carries every alternative, none chosen. Nothing else changes an instanced count.
   const adoptedIds = new Set(), priorDrawn = new Map([...strengths].map(([k, v]) => [k, v.drawn]));
   for (const u of U) {
     const sv = u.strength_verified, prior = strengths.get(u.id);
     if (!sv || !prior || !onField(u) || u.children.length) continue;
-    // a figure that is the ENTRY's (the printed entry of several roster units: sv.shared_with, oob_adopt.py) is drawn once between the members on the field: each takes an even share, the remainder to the first member
+    // a figure that is the ENTRY's (the printed entry of several roster units: sv.shared_with) is drawn once between the members on the field: each takes an even share, the remainder to the first member
     // (plausible-procedural split; the entry's own figure stays documented and is named on the record), so the members together draw exactly the entry's figure and never a copy each
     const mem = sv.shared_with ? [...new Set([u.id, ...sv.shared_with])].sort().filter(id => by.has(id) && onField(by.get(id))) : null, k = mem && mem.length > 1 ? mem.length : 1, at = k > 1 ? mem.indexOf(u.id) : 0, sh = n => (k > 1 ? entryShare(n, k, at) : n);
     const entryRec = k > 1 ? { members: mem, entry_min: sv.min ?? null, entry_max: sv.max ?? null, entry_tier: 'documented', split: 'even, the remainder to the first member (order of the unit ids)', split_tier: 'plausible-procedural' } : null;
@@ -65,7 +65,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       adoptedIds.add(u.id);
       strengths.set(u.id, { min: sh(sv.min), max: sh(sv.max), drawn: sh(sv.max), kind: sv.exact === false ? 'approximate' : sv.min === sv.max ? 'documented' : 'ranged', basis: k > 1 ? `${sv.basis} This unit draws ${sh(sv.max)} of the entry's ${sv.max}${sv.min === sv.max ? '' : ` (range ${sh(sv.min)} to ${sh(sv.max)} of ${sv.min} to ${sv.max})`}: an even split, plausible-procedural; the entry's figure is documented.` : sv.basis, tier: k > 1 ? 'plausible-procedural' : 'documented', sources: sv.sources.slice(), weak_source: false, ...(entryRec ? { shared_entry: { ...entryRec, share: sh(sv.max) } } : {}), pool_owner: prior.pool_owner, basis_key: sv.basis_key, ...(sv.as_of ? { as_of: sv.as_of } : {}), alternatives: sv.alternatives, shares_replaced: prior.drawn, ...(sv.figure_kind ? { figure_kind: sv.figure_kind } : {}), ...(sv.hedge ? { hedge: sv.hedge } : {}), ...(sv.composition ? { composition: sv.composition } : {}), ...(sv.officers_documented === false ? { officers_documented: false } : {}), ...(sv.flag ? { flag: sv.flag } : {}), ...(sv.pre_battle_days != null ? { pre_battle_days: sv.pre_battle_days } : {}) });
     } else if (sv.status === 'bound_only') {
-      // a documented bound ('less than', 'not more than', 'over') is not a count (oob_adopt.py): no figure is adopted, the procedural share stays, clamped to the bound, and the unit is flagged
+      // a documented bound ('less than', 'not more than', 'over') is not a count: no figure is adopted, the procedural share stays, clamped to the bound, and the unit is flagged
       const b = sv.bound, own = k > 1 ? mem.reduce((t, id) => t + (priorDrawn.get(id) || 0), 0) : prior.drawn, whole = b.kind === 'upper' ? Math.max(b.low ?? 0, Math.min(own, b.value)) : Math.max(own, b.value), clamped = sh(whole);
       strengths.set(u.id, { ...prior, drawn: clamped, ...(entryRec ? { shared_entry: { ...(prior.shared_entry || {}), ...entryRec, share: clamped } } : {}), basis: `${prior.basis} ${sv.basis}`, shares_replaced: prior.drawn, selection_status: 'bound_only', selection_note: sv.note, bound: b, alternatives: sv.alternatives, flag: 'bound_only' });
     } else strengths.set(u.id, { ...prior, selection_status: sv.status, alternatives: sv.alternatives, selection_note: sv.note, ...(prior.shared_entry ? { shared_entry: { ...prior.shared_entry, entry_alternatives: (sv.alternatives || []).map(a => ({ key: a.key, low: a.low, high: a.high, tier: a.tier })) } } : {}) });

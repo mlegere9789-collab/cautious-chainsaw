@@ -11,7 +11,7 @@ import structures_data_other as DO
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'docs', 'battle-theatre', 'structures')
 os.makedirs(OUT, exist_ok=True)
-PDF = 'Gettysburg Total War animation plan, version 2 (tmp/pdf/plan-clean.txt)'
+PDF = 'Gettysburg Total War animation plan, version 2 (BIBLE/plan-clean.txt)'
 NULLISH = {'none', 'none given', 'n/a', 'unknown', 'no dimensions documented', ''}
 DATE_RE = re.compile(r'^\d\d-\d\d( \d\d:\d\d)?(/end)?$')
 

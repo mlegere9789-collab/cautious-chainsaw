@@ -39,7 +39,7 @@ export function build(CLAUSES = ALL_CLAUSES) {
   if (errors.length) { console.error(errors.join('\n')); throw new Error('engagements.json does not hold: ' + errors.length + ' problem(s)'); }
   return {
     version: 1,
-    _doc: 'Printed engagement windows of formations, from rows of the PDF master timeline (seeded_unverified), built by app/tools/build-engagements.mjs from app/tools/engagement-clauses.mjs. Time is minutes since 1863-06-01 00:00 LMT. A unit takes the windows of every formation above it. Nothing here is a casualty figure.',
+    _doc: 'Printed engagement windows of formations, from rows of the PDF master timeline (seeded_unverified). Time is minutes since 1863-06-01 00:00 LMT. A unit takes the windows of every formation above it. Nothing here is a casualty figure.',
     conventions: { time_unit: 'minutes since 1863-06-01 00:00 local mean time', window_basis: ['timeline_window', 'point_plus_printed_duration'], tier: 'inferred (rows are seeded_unverified; never documented)' },
     clauses,
   };

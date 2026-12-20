@@ -9,7 +9,7 @@
 //    f * nvPad + v with nvPad = ceil(nv / W) * W. Size = frames * nvPad * 8 B (RGBA16F). Memory per clip is therefore frames x vertices x 8 B: 909 vertices x 224 rows x 16 B = 3.26 MB in the prototype (render/PLAN.md), which
 //    is why VAT is for LOD2/LOD3 and props only.
 // 3. POSE BUFFER for the compute-skinning path: one storage buffer of baked core-joint quaternions and translations per frame (rig.frameLen floats per frame, layout rig.nCore*4 quats | nTrans*3 | 7 extras), a clip table
-//    (offset, frames, fps, loop, duration) and per-instance state (clipA, tA, clipB, tB, w, ...). The kernel (WGSL below, UNVERIFIED on a GPU in this round) samples both clips, nlerps, runs FK in bone order
+//    (offset, frames, fps, loop, duration) and per-instance state (clipA, tA, clipB, tB, w, ...). The kernel (WGSL below, UNVERIFIED on a GPU) samples both clips, nlerps, runs FK in bone order
 //    (parents precede children) and writes skin matrices into the 3x4 layout of 1. cpuPose() is the reference implementation the kernel mirrors and the tests check.
 import { sampleClip, blendFrames } from './clipdef.mjs';
 
@@ -77,7 +77,7 @@ export function cpuPose(lib, layout, inst, outMats) { // inst = { clipA, tA, cli
   sample(inst.clipA, inst.tA, A); if (inst.clipB >= 0 && inst.w > 0) { sample(inst.clipB, inst.tB, B); blendFrames(rig, A, A, B, inst.w); }
   rig.expandFrame(A, pose); rig.fk(pose, fk); rig.skin(fk, outMats, null); return outMats;
 }
-export const WGSL_POSE_KERNEL = `// UNVERIFIED on a GPU in this round (no browser/GPU runs allowed): mirrors cpuPose() in bake.mjs.
+export const WGSL_POSE_KERNEL = `// UNVERIFIED on a GPU (no browser/GPU runs allowed): mirrors cpuPose() in bake.mjs.
 // storage: frames: array<f32>; table: array<ClipEntry>; inst: array<Inst>; parent: array<i32>; localOff: array<vec4<f32>>; coreSlot: array<i32>; out: array<vec4<f32>> (3 vec4 per bone per instance)
 struct ClipEntry { floatOffset: u32, frames: u32, fps: f32, loop: u32 };
 struct Inst { clipA: u32, clipB: i32, tA: f32, tB: f32, w: f32, pad0: f32, pad1: f32, pad2: f32 };

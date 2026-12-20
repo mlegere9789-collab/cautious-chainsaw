@@ -1,4 +1,4 @@
-// The elements of a timeline row: what each atomic part of the row rests on (DEC-TLV-ELEMENTS, GOVERNANCE/timeline_elements.jsonl, built by tools/bt/merge_timeline_verification.py).
+// The elements of a timeline row: what each atomic part of the row rests on (DEC-TLV-ELEMENTS, GOVERNANCE/timeline_elements.jsonl).
 // Pure functions of a timeline row (data.mjs loadTimeline gives `e.elements`) -> HTML strings; no DOM, no fetch. Unit-tested in node (tests/tl-elements.test.mjs).
 // A row is "Source-checked" only when every one of its elements is verified; an element no held source states is shown as a marked gap, never left out (Law cl.7).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "_doc": "Parameters of the artillery train (guns beyond the 124 stated ones, limbers, caissons, teams of horses and drivers, battery wagon and forge) read by app/src/structures/artillery.mjs. Every value is copied from the PDF text (BIBLE/plan-clean.txt B.6.14.4 and B.6.14.6, pages 78-82), from the printed manuals read for drill/ (FIELDART-1863 paras 95-96, 118, 126 and the Field Service chapter; drill/drill_artillery.json item ids) or is a labelled plausible-procedural parameter. Nothing here is a measured 1863 fact unless its tier says documented. Law cl.4: no count is invented; where the record gives none, the count comes from a printed default of the PDF and is marked plausible-procedural (Evidence-Gap Register entries GOVERNANCE/horde/ws6-structures/proposed-register/ws6-EG-01..).",
- "status": "seeded_unverified: no source was opened by this workstream; the manual items are the ones docs/battle-theatre/drill/ already extracted",
+ "_doc": "Parameters of the artillery train (guns beyond the 124 stated ones, limbers, caissons, teams of horses and drivers, battery wagon and forge) read by app/src/structures/artillery.mjs. Every value is copied from the PDF text (BIBLE/plan-clean.txt B.6.14.4 and B.6.14.6, pages 78-82), from the printed manuals read for drill/ (FIELDART-1863 paras 95-96, 118, 126 and the Field Service chapter; drill/drill_artillery.json item ids) or is a labelled plausible-procedural parameter. Nothing here is a measured 1863 fact unless its tier says documented. Law cl.4: no count is invented; where the record gives none, the count comes from a printed default of the PDF and is marked plausible-procedural (Evidence-Gap Register entries ws6-EG-01..).",
+ "status": "seeded_unverified: no source was opened for these values; the manual items are the ones docs/battle-theatre/drill/ already extracted",
  "scenario_defaults": {
   "gun_policy": "plausible_fill",
   "caisson_rule": "teams_row",
@@ -24,26 +24,26 @@
   }
  },
  "or_counts": {
-  "_doc": "Counts the Official Records give for four batteries the kit data leaves as gaps, as read by shard terrain-1 (GOVERNANCE/horde/terrain-1/proposed-register/terrain-1-EG-17.md: Hunt p.229-231, Osborn p.747). The raw OR text is not in this checkout, so this workstream could not re-verify them: tier inferred, not documented. Using them is a patch of the kit gap rows that the owner has not authorised (EG-17 owner decision requested); they are applied only under plausible_fill and are shown as such.",
+  "_doc": "Counts the Official Records give for four batteries the kit data leaves as gaps, as read in source check terrain-1 (register entry terrain-1-EG-17: Hunt p.229-231, Osborn p.747). The raw OR text is not held with the data, so these counts could not be re-verified: tier inferred, not documented. Using them is a patch of the kit gap rows that the owner has not authorised (EG-17 owner decision requested); they are applied only under plausible_fill and are shown as such.",
   "us-1c-art-2me": {
    "count": 6,
    "type_id": "3inch_ordnance_rifle",
-   "cite": "OR27-1-R028 Hunt p.229-230 (shard terrain-1)"
+   "cite": "OR27-1-R028 Hunt p.229-230 (source check terrain-1)"
   },
   "us-1c-art-5me": {
    "count": 6,
    "type_id": "napoleon_12pdr_m1857",
-   "cite": "OR27-1-R028 Hunt p.229-231 (shard terrain-1; the shard prints 'six 12-pdr')"
+   "cite": "OR27-1-R028 Hunt p.229-231 (source check terrain-1; the report prints 'six 12-pdr')"
   },
   "us-1c-art-4usb": {
    "count": 6,
    "type_id": "napoleon_12pdr_m1857",
-   "cite": "OR27-1-R028 Hunt p.229-231 (shard terrain-1; 'six 12-pdr'; the same shard records four on the evening of 1 July, two disabled: a conflict carried, not resolved)"
+   "cite": "OR27-1-R028 Hunt p.229-231 (source check terrain-1; 'six 12-pdr'; the same report records four on the evening of 1 July, two disabled: a conflict carried, not resolved)"
   },
   "us-11c-art-1nyi": {
    "count": 6,
    "type_id": "3inch_ordnance_rifle",
-   "cite": "OR27-1-R264 Osborn p.747 (shard terrain-1; the same shard records four of six serving on the evening of 1 July)"
+   "cite": "OR27-1-R264 Osborn p.747 (source check terrain-1; the same report records four of six serving on the evening of 1 July)"
   },
   "tier": "inferred"
  },

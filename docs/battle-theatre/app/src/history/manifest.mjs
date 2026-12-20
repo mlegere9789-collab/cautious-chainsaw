@@ -1,6 +1,6 @@
-// Per-figure kit manifests (PDF B.6.12). A LINE-FOR-LINE PORT of manifest_for and its helpers in tools/bt/check_kit.py (which stays the reference and the validator): the same integer mixing
-// (sim/rng.mjs = the Python port), the same draws in the same order, so a manifest made here is bit-identical to the one Python makes for the same (soldier id, unit, seed, date, rank, role, variant).
-// tests/manifest.test.mjs compares both on golden cases. The B.6.12 validator itself is NOT ported: tools/bt/check_figures.py runs it, in Python, over
+// Per-figure kit manifests (PDF B.6.12). A LINE-FOR-LINE PORT of the reference implementation of manifest_for and its helpers (which stays the reference and the validator): the same integer mixing
+// (sim/rng.mjs = the port of the reference generator), the same draws in the same order, so a manifest made here is bit-identical to the one the reference makes for the same (soldier id, unit, seed, date, rank, role, variant).
+// tests/manifest.test.mjs compares both on golden cases. The B.6.12 validator itself is NOT ported: the reference runs it over
 // the figures the shell actually draws (the exported list).
 // Determinism: Math.imul / >>> 0 only, no clock, no Math.random.
 import { hash4, rand, strId } from '../../../sim/rng.mjs';
@@ -17,7 +17,7 @@ const BATTLE_WEAPON_KINDS = ['long_arm', 'carbine', 'repeater'];
 const TIER_RANK = { documented: 3, inferred: 2, 'plausible-procedural': 1, gap: 0 };
 const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const truthy = v => !(v === undefined || v === null || v === false || v === 0 || v === '');
-const pyRound6 = x => { const y = x * 1e6, f = Math.floor(y), d = y - f; const m = d === 0.5 ? (f % 2 === 0 ? f : f + 1) : Math.round(y); return m / 1e6; };      // Python round(x, 6): ties to even
+const pyRound6 = x => { const y = x * 1e6, f = Math.floor(y), d = y - f; const m = d === 0.5 ? (f % 2 === 0 ? f : f + 1) : Math.round(y); return m / 1e6; };      // the reference rounds x to 6 places, ties to even
 export const soldierSeed = (projectSeed, soldierId) => hash4(projectSeed >>> 0, strId(soldierId), 0, 0);
 // the wear level of a soldier's manifest (an inferred tuning parameter: no source quantifies soiling); manifestFor stores it, the shell reads it for the renderer's variation scalar without building the rest
 export const wearLevel = seed => pyRound6(rand(seed, 99, 0, 1));
@@ -80,7 +80,7 @@ function rankAllowsItem(kit, iid, rank, unit) {
   if (SWORD_IDS.includes(iid) && unit.branch !== 'cavalry') return false;
   return true;
 }
-// resolve a field for a (unit, date, rank, variant, soldier variant) once: the spec, its owner and the entries that survive the rank, pile and kepi rules. Same code as the Python loop body, run once per key.
+// resolve a field for a (unit, date, rank, variant, soldier variant) once: the spec, its owner and the entries that survive the rank, pile and kepi rules. Same code as the reference loop body, run once per key.
 function fieldPlan(kit, unitId, u, field, date, variant, rank, sv, army) {
   const key = `${unitId}|${field}|${date}|${variant}|${rank}|${sv}`; kit._fp = kit._fp || new Map(); if (kit._fp.has(key)) return kit._fp.get(key);
   const [spec, ents, owner] = resolveField(kit, unitId, field, date, variant, rank, sv); let res = null;
@@ -97,7 +97,7 @@ function fieldPlan(kit, unitId, u, field, date, variant, rank, sv, army) {
   kit._fp.set(key, res); return res;
 }
 const NA_BAYONET = (owner) => ({ items: ['bayonet_none_not_applicable'], tier: 'inferred', source_keys: [], weak_source: null, owner, assignment_id: null, captured: [], pile_ids: [] });
-// -> the manifest of one soldier. Throws (as the Python raises ValueError) for a disputed unit with no variant chosen and for a unit that was not at Gettysburg.
+// -> the manifest of one soldier. Throws (as the reference raises ValueError) for a disputed unit with no variant chosen and for a unit that was not at Gettysburg.
 export function manifestFor(kit, { soldierId, unitId, seed, date = '1863-07-02', rank = 'private', role = 'rifleman', variant = null }) {
   const u = kit.units[unitId]; if (!u) throw new Error('unknown kit unit ' + unitId);
   if (u.variants && !variant) throw new Error(`unit ${unitId} is disputed (${(u.dispute_ids || []).join(',')}): a scenario variant must be selected, no default is chosen: ${Object.keys(u.variants).join(', ')}`);

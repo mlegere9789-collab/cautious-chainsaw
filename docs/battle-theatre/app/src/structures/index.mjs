@@ -11,7 +11,7 @@ const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new 
 export async function loadStructureInputs(raw) {
   const [data, sched, hospitals] = await Promise.all([getJSON(URLS.data + 'structures3d.json'), getJSON(URLS.structures + 'state_schedule.json'), getJSON(URLS.structures + 'hospitals.json')]);
   const structures = raw && raw.structures ? raw.structures : await getJSON(URLS.structures + 'structures.json'), works = raw && raw.works ? raw.works : await getJSON(URLS.structures + 'works_stages.json');
-  // workstream 6 inputs (the artillery train and the construction states of the works): optional, a failure is reported in ws6Errors and never stops the structures from drawing
+  // artillery-train and works inputs (the artillery train and the construction states of the works): optional, a failure is reported in ws6Errors and never stops the structures from drawing
   const opt = async url => { try { return await getJSON(url); } catch (e) { return { error: String(e.message || e) }; } };
   const [train, works3d] = await Promise.all([opt(URLS.data + 'artillery-train.json'), opt(URLS.data + 'works3d.json')]);
   const batteryGuns = raw && raw.batteryGuns ? raw.batteryGuns : await opt(URLS.data + 'battery-guns.json'), gazetteer = raw && raw.gazetteer ? raw.gazetteer : await opt(URLS.data + 'gazetteer.json');
@@ -25,7 +25,7 @@ export class Structures {
     const t0 = performance.now(); this.model = buildModel({ data: inputs.data, T, engine: this.engine, workObjs: th.layer.objects || [], workProgress: (o, t) => th.layer.objectProgress(o, t) }); this.buildMs = performance.now() - t0; this.gpu = null; this.ms = { update: 0, prepare: 0 };
     this.pd = inputs.sched.pdf_defaults_log || [];
   }
-  // ---- workstream 6 draw lists: the artillery train (guns beyond the stated ones, limbers, caissons, teams) and the construction states of the works (src/structures/artillery.mjs, works3d.mjs).
+  // ---- artillery and works draw lists: the artillery train (guns beyond the stated ones, limbers, caissons, teams) and the construction states of the works (src/structures/artillery.mjs, works3d.mjs).
   // Pure functions of (time, the stage's unit events, the viewer's choices): the pose is read from the stage's own reducer at the asked time, so no stage.apply is needed first. Nothing is computed per frame unless the host asks: call drawLists(tMin), or pass a pose function.
   ws6() {
     const th = this.th, sc = th.state && th.state.scenario, key = JSON.stringify(sc && sc.choices || {}) + '|' + (sc && sc.id || '');
@@ -37,7 +37,7 @@ export class Structures {
       const plan = planArtillery({ units, train: I.train, batteryGuns: I.batteryGuns, arrivals: both.arrivals }); w.plan = plan;
       w.train = new ArtilleryTrain({ plan, train: I.train, units });
       w.works = buildWorks3D({ data: I.works3d, inputs: I, T: this.T, gaz: new Gazetteer(I.gazetteer), units, events: both.events });
-    } catch (e) { w.error = String(e.message || e); console.warn('workstream 6 lists not built:', w.error); }
+    } catch (e) { w.error = String(e.message || e); console.warn('artillery and works lists not built:', w.error); }
     return this._w6 = w;
   }
   stagePose() { return stagePoseAt(this.th.stage, this.th.layer.units.map(u => u.id), this.inputs.train && this.inputs.train.layout ? this.inputs.train.layout.train_turn_s : 240); }

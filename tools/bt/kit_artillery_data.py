@@ -247,7 +247,7 @@ TEAMS = [
      "printed": "5 officers, 20 NCOs, 6 artificers, 2 buglers, 52 drivers, 70 cannoneers (150 enlisted). A 12-pdr battery adds 6 caissons (12 total) and 18 drivers. Horses (12-pdr): draught 36 gun, 72 caisson, 6 battery wagon, 6 forge, 10 spare; saddle 8 sergeants, 6 artificers, 2 buglers, 2 spare; stated total 149 (the items sum to 148).",
      "values": {"officers": 5, "ncos": 20, "artificers": 6, "buglers": 2, "drivers": 52, "cannoneers": 70, "enlisted_total": 150, "twelve_pdr_battery_adds": {"caissons": 6, "caissons_total": 12, "drivers": 18},
                 "horses_12pdr": {"draught": {"gun": 36, "caisson": 72, "battery_wagon": 6, "forge": 6, "spare": 10}, "saddle": {"sergeants": 8, "artificers": 6, "buglers": 2, "spare": 2}, "stated_total": 149}},
-     "source_keys": ["CWTalk-BatteryTOE"], "arithmetic_note": "the items sum to 148 against the stated 149 (PDF defect carried; checked by build_kit_data.py)"},
+     "source_keys": ["CWTalk-BatteryTOE"], "arithmetic_note": "the items sum to 148 against the stated 149 (PDF defect carried; checked by the kit build)"},
     {"id": "typical_size", "item": "Typical size", "printed": "Union batteries usually six guns (some four), Confederate often four; 100-150 men. This line is unverified background knowledge in the notes.",
      "values": {"union_guns": [4, 6], "union_usual": 6, "confederate_guns_often": 4, "men": [100, 150]}, "source_keys": [], "tier": "plausible-procedural", "note": "Notes, flagged unverified"},
 ]

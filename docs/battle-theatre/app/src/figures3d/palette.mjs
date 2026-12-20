@@ -46,7 +46,7 @@ export const GLOBAL_MATERIALS = (() => {
   for (let i = 0; i < 64; i++) if (!t[i]) t[i] = [128, 128, 128, 0.8, 0];
   return t;
 })();
-// Skin shading approximated in the procedural material (the product shader reproduces it; tools/figures3d-sheets.mjs applies it in the inspection renders): wrapped diffuse (light bleeds past the terminator)
+// Skin shading approximated in the procedural material (the product shader reproduces it): wrapped diffuse (light bleeds past the terminator)
 // plus a red-orange scatter band at the terminator, strongest on thin skin (ears, nostril wings, lids, lips: vertex flag 255 = thin). All numbers are PLAUSIBLE-PROCEDURAL tuning values (F-SKIN-SSS); no skin measurement was read.
 export const SKIN_SSS = { materials: [MAT.SKIN, MAT.LIP, MAT.NAIL, MAT.TONGUE, MAT.GUM], wrap: 0.42, scatter_rgb: [0.80, 0.28, 0.17], scatter_width: 0.26, scatter_strength: 0.16, thin_boost: 1.6, kind: 'wrapped diffuse + terminator scatter (sum of two Gaussians approximated by one tinted band)', tier: 'plausible-procedural' };
 export const HORSE_COATS = [{ name: 'bay', rgb: hex('#6a4326'), mane: hex('#1c1511') }, { name: 'dark_bay', rgb: hex('#4a2d1a'), mane: hex('#150f0c') }, { name: 'chestnut', rgb: hex('#8a4a22'), mane: hex('#6e3a1a') }, { name: 'black', rgb: hex('#1d1b1c'), mane: hex('#121011') },

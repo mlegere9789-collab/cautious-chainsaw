@@ -1,4 +1,4 @@
-// Arrival windows from the ledger data (history/arrivals.json, units.json): the JavaScript twin of tools/bt/check_arrivals.py (gate_time, presence_ok), plus
+// Arrival windows from the ledger data (history/arrivals.json, units.json): the JavaScript twin of the arrivals check (gate_time, presence_ok), plus
 // the scenario rule for the source conflicts. Pure functions of (data, scenario): same input, same output, in any order of evaluation.
 //
 // Times are minutes since 1863-06-01 00:00 LMT (clock.mjs). A gate is { earliest, default, latest } (latest may equal default).

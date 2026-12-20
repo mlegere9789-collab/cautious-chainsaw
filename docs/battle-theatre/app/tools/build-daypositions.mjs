@@ -20,6 +20,9 @@ const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 // the render flag is a function of the tier (tools/bt/validate_provenance.py: 0, 1, 2 for documented, inferred, plausible-procedural; gate Q23.2): a ledger row that carries another flag for its tier (troopmap_* rows written with the default 0) is digested with the flag of its tier, the ledger is not edited
 const RENDER_FLAG = { documented: 0, inferred: 1, 'plausible-procedural': 2 };
+// The shipped digest names the reading, not the programs and folders of the working repository (copy audit, GOVERNANCE/FINAL-ACCEPTANCE.md): a program path in a basis is cut out, a crop list is named by its file.
+export const pubWords = s => typeof s === 'string' ? s.replace(/ \((?:docs\/battle-theatre\/)?tools\/[^)]*\)/g, '').replace(/(?:docs\/battle-theatre\/)?tools\/bt\/troopmaps\/(crops_\w+\.json)/g, '$1').replace(/docs\/battle-theatre\//g, '') : s;
+const pubDeep = o => o && typeof o === 'object' ? (Array.isArray(o) ? o.map(pubDeep) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, pubDeep(v)]))) : pubWords(o);
 export function digestOf(c, sheet, seminary) {
   const g = c.geo || {}, s = c.source || {}, w = c.when || {}, p = c.place || {};
   return {
@@ -28,10 +31,10 @@ export function digestOf(c, sheet, seminary) {
     printed: p.printed ?? null, quote: s.quote || '', quote_words: words(s.quote), sheet_title: w.printed ?? null,
     date: w.date ?? null, t_iso: w.t_iso ?? null, t_start_iso: w.t_start_iso ?? null, t_end_iso: w.t_end_iso ?? null, approx: w.approx === true, clock_attachment: w.clock_attachment ?? null, line_state: w.line_state ?? null,
     // the line state read by eye (library/LINE-STATES-NOTES.md; v7, DEC-018): the legend state of the bar the label belongs to, the states of a mixed label, what was seen, the crop, the method tag, and the clock or time word printed beside the line (verbatim)
-    line_states: Array.isArray(w.line_states) ? w.line_states.slice() : null, line_state_basis: w.line_state_basis ?? null, line_state_crop: w.line_state_crop ?? null, line_state_read: w.line_state_read ?? null, line_state_prev: w.line_state_prev ?? null,
+    line_states: Array.isArray(w.line_states) ? w.line_states.slice() : null, line_state_basis: pubWords(w.line_state_basis ?? null), line_state_crop: w.line_state_crop ?? null, line_state_read: w.line_state_read ?? null, line_state_prev: pubDeep(w.line_state_prev ?? null),
     printed_clock_near_line: w.printed_clock_near_line ?? null, line_clock: lineClockOf(w),
     lng: g.lng, lat: g.lat, sigma_m: g.sigma_m, sigma_transform_m: g.sigma_transform_m ?? null, basis: g.basis ?? null, scan_px: g.scan_px ?? null, label_px: g.label_px ?? null, scan: g.scan ?? null,
-    crop: s.crop ?? null, crop_spec: s.crop_spec ?? null, report: s.report_id ?? null,
+    crop: s.crop ?? null, crop_spec: pubWords(s.crop_spec ?? null), report: s.report_id ?? null,
     activity: c.activity || '',
     nw_of_seminary: (sheet === 'J2' || sheet === 'J3') && g.lat > seminary.lat && g.lng < seminary.lng,
   };

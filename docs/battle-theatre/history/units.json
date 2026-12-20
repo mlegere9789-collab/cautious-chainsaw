@@ -1,7 +1,7 @@
 {
- "_doc": "Unit tree from PDF B.2.4 (ledger rows) and B.3 (order of battle). Names, commanders and figures are as printed (smart quotes kept); regiment commanders are not in the PDF and are not supplied. ids: see tools/bt/oob_units.py. status: on_field | partly_on_field | never_on_field | never_main_field. Regiment lists are expanded from the printed lists (flags record inherited state and ranges). strength: PDF B.3 corps table (Stone Sentinels figures, caveats B.1), single printed figures, no range declared.",
+ "_doc": "Unit tree from PDF B.2.4 (ledger rows) and B.3 (order of battle). Names, commanders and figures are as printed (smart quotes kept); regiment commanders are not in the PDF and are not supplied. ids: see the order-of-battle unit table. status: on_field | partly_on_field | never_on_field | never_main_field. Regiment lists are expanded from the printed lists (flags record inherited state and ranges). strength: PDF B.3 corps table (Stone Sentinels figures, caveats B.1), single printed figures, no range declared.",
  "meta": {
-  "source_text": "tmp/pdf/plan-clean.txt (= docs/battle-theatre/BIBLE/plan-clean.txt)",
+  "source_text": "BIBLE/plan-clean.txt (the text of the plan, PDF B.2.4 and B.3)",
   "counts": {
    "units_total": 726,
    "by_army_level": {
@@ -58,7 +58,7 @@
     "strength_no_eligible_figure": 13,
     "strength_no_documented_range": 38
    },
-   "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here (tools/bt/oob_adopt.py)",
+   "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here",
    "sources": {
     "OR27-1": {
      "label": "The War of the Rebellion: Official Records, Series I, volume 27 (Gettysburg campaign), part 1",

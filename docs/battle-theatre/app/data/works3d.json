@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_doc": "Construction states of the field works for app/src/structures/works3d.mjs. The TIMES come only from the state engine (src/structures/state.mjs: the port of tools/bt/check_structures.py state_at over structures/works_stages.json and structures/state_schedule.json, gate Q08); this file adds no time except the labelled conventions below (afternoon, evening, night) and the windows of the delegated decisions DD-02..DD-05 (see dd_note). The FOOTPRINTS are plausible-procedural: no work of the record has a mapped line in the repository (only a named place with its sigma), so each is drawn as a contour-following line of the printed or assumed length anchored at the gazetteer place, marked plausible-procedural and shown with the place's sigma. The PROFILES are drawn only from the sourced description (PDF B.7.4: log close-fence with stone and earth, about 5 ft high, Culp's Hill: tier inferred) or from labelled assumptions (plausible-procedural); nothing is taken from the modern lidar surface of Culp's Hill or Little Round Top or from the rebuilt walls (PDF B.7.6, works_stages.json modern_profile_rule). No source was opened by this workstream.",
+ "_doc": "Construction states of the field works for app/src/structures/works3d.mjs. The TIMES come only from the state engine (src/structures/state.mjs: the port of the reference state_at over structures/works_stages.json and structures/state_schedule.json, gate Q08); this file adds no time except the labelled conventions below (afternoon, evening, night) and the windows of the delegated decisions DD-02..DD-05 (see dd_note). The FOOTPRINTS are plausible-procedural: no work of the record has a mapped line in the repository (only a named place with its sigma), so each is drawn as a contour-following line of the printed or assumed length anchored at the gazetteer place, marked plausible-procedural and shown with the place's sigma. The PROFILES are drawn only from the sourced description (PDF B.7.4: log close-fence with stone and earth, about 5 ft high, Culp's Hill: tier inferred) or from labelled assumptions (plausible-procedural); nothing is taken from the modern lidar surface of Culp's Hill or Little Round Top or from the rebuilt walls (PDF B.7.6, works_stages.json modern_profile_rule). No source was opened for this file.",
  "status": "seeded_unverified",
  "params": {
   "segment_run_m": 40,
@@ -46,7 +46,7 @@
     "basis": "the labelled convention of src/history/placement.mjs PERIODS (night = 20:04), owner may replace"
    }
   },
-  "default_basis": "Defaults follow the delegated decisions of GOVERNANCE/decisions/DELEGATED-DECISIONS-2026-11-11.md (DD-02, DD-03, DD-04, DD-05): where the Official Records contradict the PDF the default is the OR reading and the PDF reading stays selectable (scenario 'default' = the PDF row as printed). Every such default is labelled 'Default chosen under delegated authority, reversible by the owner'. The OR evidence is the shards' second-witness extraction (the raw OR scan is not in this checkout)."
+  "default_basis": "Defaults follow the delegated decisions of GOVERNANCE/decisions/DELEGATED-DECISIONS-2026-11-11.md (DD-02, DD-03, DD-04, DD-05): where the Official Records contradict the PDF the default is the OR reading and the PDF reading stays selectable (scenario 'default' = the PDF row as printed). Every such default is labelled 'Default chosen under delegated authority, reversible by the owner'. The OR evidence is a second-witness extraction (the raw OR scan is not held with the data)."
  },
  "works": {
   "E-01": {
@@ -266,7 +266,7 @@
    "length_basis": "four lunettes of 30 m (one for each battery the record names: Wiedrich, Ricketts, Stewart, Battery L 1st NY): assumption; the lunette plan is not in the repository, so each is a straight run",
    "height_m": 1.0,
    "height_tier": "plausible-procedural",
-   "height_basis": "no height in the record; the OR describes 'a small earthwork thrown up in its front' for each gun (shard terrain-1, G-03)",
+   "height_basis": "no height in the record; the OR describes 'a small earthwork thrown up in its front' for each gun (source check terrain-1, G-03)",
    "profile_tier": "plausible-procedural",
    "material": "earth",
    "builders": [],
@@ -318,7 +318,7 @@
    "along_m": 0,
    "length_m": 320,
    "length_tier": "plausible-procedural",
-   "length_basis": "four regiment fronts of 80 m (Harrow's brigade, the 69th PA): assumption; the OR gives no length (shard fence-1, EG-08)",
+   "length_basis": "four regiment fronts of 80 m (Harrow's brigade, the 69th PA): assumption; the OR gives no length (source check fence-1, EG-08)",
    "height_m": 1.0,
    "height_tier": "plausible-procedural",
    "height_basis": "no height in the record; 'slight breastwork' (Hancock p.370): a stand-in, NOT the 48-52 in. of the rebuilt park walls",
@@ -452,7 +452,7 @@
    "along_m": 0,
    "length_m": 160,
    "length_tier": "plausible-procedural",
-   "length_basis": "two regiment fronts of 80 m: assumption (the OR gives no length: shard terrain-2, P-14)",
+   "length_basis": "two regiment fronts of 80 m: assumption (the OR gives no length: source check terrain-2, P-14)",
    "height_m": 1.0,
    "height_tier": "plausible-procedural",
    "height_basis": "no height in the record; NOT derived from the rehabilitated Little Round Top or Round Top walls (PDF B.7.6)",
@@ -475,7 +475,7 @@
      "begin_latest": "1863-07-03T12:00",
      "begin_gran": "clock",
      "finish_latest": "1863-07-03T12:00",
-     "label": "DD-05: stone walls BUILT on the night of 2 July and the morning of 3 July on the Round Top ridge (shard terrain-2, P-14); the night starts at the 20:04 convention (placement PERIODS) and the window ends with the morning; the PDF's 'used, not built' is scenario pdf_used_not_built. The two named P-14 walls (Chamberlain's sharpshooters, 20th Maine Co. B) stay open gap and are not drawn"
+     "label": "DD-05: stone walls BUILT on the night of 2 July and the morning of 3 July on the Round Top ridge (source check terrain-2, P-14); the night starts at the 20:04 convention (placement PERIODS) and the window ends with the morning; the PDF's 'used, not built' is scenario pdf_used_not_built. The two named P-14 walls (Chamberlain's sharpshooters, 20th Maine Co. B) stay open gap and are not drawn"
     }
    },
    "structure": {
@@ -524,7 +524,7 @@
   "E-16": "no works at Devil's Den (Ward lacked time or inclination)",
   "E-18": "open gap: no Confederate works found for 2-3 July",
   "G-03": "drawn as E-12 (the same prepared lunettes, row S-026)",
-  "G-12": "prepared in line (Cushing's battery): the PDF rule says built on screen, but no schedule row or work record prints a window for it and no OR report mentions an earthwork (shard terrain-1, EG-12): not drawn, open gap, never pre-placed",
+  "G-12": "prepared in line (Cushing's battery): the PDF rule says built on screen, but no schedule row or work record prints a window for it and no OR report mentions an earthwork (source check terrain-1, EG-12): not drawn, open gap, never pre-placed",
   "G-11": "DD-04 splits G-11 into 11a (2 July evening, improvised: no earth) and 11b (3 July slight earthwork, McGilvery OR pp.882-884): 11b has no usable place (the gazetteer's only 'Plum Run' entry has a sigma of 4.6 km) and no window beyond the date: carried in the register, not drawn (ws6-EG-09)",
   "G-18": "split by DD-04: the earthworks at Stevens' Knoll battery are drawn as X-E01; the OR also documents earthworks of the XII Corps batteries (Whittier p.361) with no window of their own: carried in the register, not drawn"
  },

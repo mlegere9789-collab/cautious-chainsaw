@@ -1,5 +1,5 @@
 // Markers of the timeline rows and the source catalog. Pure functions of (overlay, row, choices); no DOM, no fetch. Unit-tested in node (tests/timeline-overlay.test.mjs).
-// The overlay (data/timeline-overlay.json) is built by tools/bt/build_timeline_overlay.mjs from the register and the timeline correction files.
+// The overlay (data/timeline-overlay.json) is made from the register and the timeline correction files.
 export const NO_DEFAULT = 'none', EVERY = 'range';
 export const catalogOf = ov => (ov && ov.catalog) || [];
 export const tlConflictsOf = ov => ((ov && ov.conflicts) || []).map(c => ({ ...c, kind: 'timeline', options: [{ key: NO_DEFAULT, label: 'No default chosen (values carried; none selected)' }, ...c.options, { key: EVERY, label: 'Show every value (no single value chosen)' }] }));

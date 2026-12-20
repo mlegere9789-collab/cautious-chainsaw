@@ -70,7 +70,7 @@ export function mountedRate(b, gi, sp) { if (!b.scale) return 1; const r = sp / 
 export const CHARGE_SCHEDULE = { src: 'GS-WHEELER-1863 paras 292, 410-411', tier: 'documented', phases: [{ gait: 'walk', paces: 20 }, { gait: 'trot', paces: 60 }, { gait: 'gallop', paces: 80 }, { gait: 'charge', paces: 60 }], totalPaces: 220, totalM: 220 * YARD_M,
   note: 'the pace of the charge ("quicken the gallop to nearly full speed", para 189) has no printed speed; the horses must not be fatigued, "it should be as short as possible" (p. 210)' };
 
-// the table written to data/anim3d/gait-sources.json (build-anim3d.mjs)
+// the table in data/anim3d/gait-sources.json
 export function gaitTable() {
   const bases = {}; for (const [id, B] of Object.entries(GAIT_BASES)) { const b = gaitBasis(id), cl = {};
     GAIT_NAMES.forEach((g, i) => { cl[g] = { clipSpeed_ms: HORSE_GAITS[g].speed, cadenceAt_ms: B.speeds ? (g === 'gallop' ? b.b2 : B.speeds[g === 'canter' ? 'gallop' : g]) : null, cadenceFactor: B.speeds ? mountedRate(b, i, g === 'gallop' ? b.b2 : B.speeds[g === 'canter' ? 'gallop' : g]) : 1 }; });

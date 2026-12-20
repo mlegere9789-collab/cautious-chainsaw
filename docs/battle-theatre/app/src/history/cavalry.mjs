@@ -1,4 +1,4 @@
-// CAVALRY HORSES AND DISMOUNTED CAVALRY (workstream ws10: riders, horses, horse casualties, led horses, horse-holders).
+// CAVALRY HORSES AND DISMOUNTED CAVALRY (riders, horses, horse casualties, led horses, horse-holders).
 // Pure functions and constants, no I/O, no random-number call: every choice is a hash of (seed, unit, figure), so the same time gives the same pixels (scrub purity, Q12).
 //
 // What the record holds and what it does not (Law cl.3, cl.4, cl.7; every number below carries its tier and its basis):

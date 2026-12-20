@@ -70,7 +70,7 @@ export function gunParts(g, end, o) {
 }
 
 // the round variants the slice builder can produce, FOUND BY RUNNING IT on a synthetic piece: one that sits 300 m (328 yd) from an enemy unit for ten minutes and then 1,000 m (1,094 yd) for ten more. Used by the gate's node child
-// (tools/bt/gates/q14_layer.mjs) so that the drill machine's state 10 is derived from behaviour, not from a flag: the variant exists when the canister slice has a shorter cycle than the other.
+// so that the drill machine's state 10 is derived from behaviour, not from a flag: the variant exists when the canister slice has a shorter cycle than the other.
 export function gunRoundVariants() {
   const prof = []; for (let t = 0; t <= 1200; t += 60) prof.push({ t, d: t < 600 ? 300 : 1000, tx: t < 600 ? 300 : 1000, tz: 0, gx: 0, gz: 0, unit: 0 });
   const base = { min: 30, max: 60 }, parts = gunParts({ t0: 0, activity: 'serve_guns' }, 1200, { profile: prof, pieceId: 'napoleon_12pdr_m1857', cap: 448, first: false, nextAct: null, base, seed: 1863, unitId: 'probe#gun0', state: { fired: 0 } });

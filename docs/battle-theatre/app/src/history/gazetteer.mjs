@@ -1,5 +1,5 @@
-// GAZETTEER: named places of the battlefield with coordinates taken ONLY from files of this repository (data/gazetteer.json, built by
-// tools/build-gazetteer.mjs from docs/basemap1863 roads, water, landcover and structures layers and the site's tour stops and monuments).
+// GAZETTEER: named places of the battlefield with coordinates taken ONLY from files of this repository (data/gazetteer.json, from
+// docs/basemap1863 roads, water, landcover and structures layers and the site's tour stops and monuments).
 // A place is never a point claim: every entry carries sigma_m (a radius from the feature size or from the spread of the features that name it)
 // and the list of source files it came from. A name this module cannot resolve returns null; the caller records it as an open gap. Nothing is guessed.
 //

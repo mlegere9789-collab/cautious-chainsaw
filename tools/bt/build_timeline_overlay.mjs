@@ -8,6 +8,8 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const here = path.dirname(fileURLToPath(import.meta.url)), BT = path.resolve(here, '../../docs/battle-theatre');
 const G = path.join(BT, 'GOVERNANCE'), OUT = path.join(BT, 'app/data/timeline-overlay.json');
 const TIER_ORDER = ['documented', 'inferred', 'plausible-procedural', 'open gap'];
+// Text copied out of a register entry into the shipped overlay says what the sources say, not how the work was divided (copy audit, GOVERNANCE/FINAL-ACCEPTANCE.md): the working words are reworded here, the entries are not rewritten.
+export const pub = t => typeof t === 'string' ? t.replace(/\bthe shard run\b/g, 'the source-check run') : t;
 const jl = f => fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
 const fields = f => { const o = {}; for (const l of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const m = /^\| ([^|]+?) \| (.*) \|$/.exec(l); if (m && !(m[1] in o)) o[m[1]] = m[2]; } return o; };
 const title = f => /^# [^:]+: (.*)$/m.exec(fs.readFileSync(f, 'utf8'))[1];
@@ -24,7 +26,7 @@ const CATALOG = [          // status wording is the register's own: "records dis
   { reg: 'EG-0139', title: 'NPS Historic Vegetation Study', status: 'not located', tail: 'Search IRMA by title for the Pickett\'s Charge CLR before any fence or field claim relies on it.' },
 ];
 export function build() {
-  const cat = CATALOG.map(c => { const f = fields(path.join(G, 'register', c.reg + '.md')); return { register: c.reg, title: c.title, status: c.status, tier: f['Confidence tier'].split(' ')[0], detail: f['Description'], note: c.tail }; });
+  const cat = CATALOG.map(c => { const f = fields(path.join(G, 'register', c.reg + '.md')); return { register: c.reg, title: c.title, status: c.status, tier: f['Confidence tier'].split(' ')[0], detail: pub(f['Description']), note: c.tail }; });
   const corr = {}; for (const f of fs.readdirSync(path.join(G, 'timeline_corrections')).filter(n => /^tl-\d+\.jsonl$/.test(n))) for (const d of jl(path.join(G, 'timeline_corrections', f))) corr[d.id] = d;
   const updates = Object.fromEntries(jl(path.join(G, 'timeline_conflict_updates.jsonl')).map(u => [u.id, u.conflict_updates]));
   const rows = {}, conflicts = [];
