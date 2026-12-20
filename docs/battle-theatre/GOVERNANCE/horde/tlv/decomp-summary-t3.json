@@ -1,0 +1,76 @@
+{
+ "rows_cut": 104,
+ "elements": 658,
+ "by_status": {
+  "conflict": 92,
+  "contradicted": 1,
+  "gap": 155,
+  "inferred": 15,
+  "partial": 225,
+  "plausible_procedural": 19,
+  "verified": 151
+ },
+ "rows_verified_by_rule_v4": [
+  "T3-020",
+  "T3-043",
+  "T3-056",
+  "T3-080",
+  "T3-096"
+ ],
+ "newly_verified_rows": [],
+ "rows_all_elements_verified_but_record_open": [
+  "T3-030"
+ ],
+ "rows_seed_fully_covered": 104,
+ "per_file": {
+  "tlv-t3-1": {
+   "rows": 28,
+   "elements": 199,
+   "by_status": {
+    "conflict": 31,
+    "contradicted": 1,
+    "gap": 40,
+    "inferred": 1,
+    "partial": 73,
+    "plausible_procedural": 11,
+    "verified": 42
+   }
+  },
+  "tlv-t3-2": {
+   "rows": 31,
+   "elements": 187,
+   "by_status": {
+    "conflict": 26,
+    "gap": 37,
+    "inferred": 7,
+    "partial": 62,
+    "plausible_procedural": 2,
+    "verified": 53
+   }
+  },
+  "tlv-t3-3": {
+   "rows": 27,
+   "elements": 165,
+   "by_status": {
+    "conflict": 19,
+    "gap": 54,
+    "inferred": 4,
+    "partial": 46,
+    "plausible_procedural": 6,
+    "verified": 36
+   }
+  },
+  "tlv-t3-4": {
+   "rows": 18,
+   "elements": 107,
+   "by_status": {
+    "conflict": 16,
+    "gap": 24,
+    "inferred": 3,
+    "partial": 44,
+    "verified": 20
+   }
+  }
+ },
+ "note": "rows_verified_by_rule_v4: rows of the series that the unchanged rule makes verified (they were verified before the cut and stay verified; none is new). rows_all_elements_verified_but_record_open: every element verified, the record itself carries scenarios or a partial verdict, so rule v4 keeps the row open; no record was edited."
+}
