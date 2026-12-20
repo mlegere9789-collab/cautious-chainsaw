@@ -619,6 +619,9 @@ for _k in list(CUE):
 SENSE_FLAG = re.compile(r"(?<![\w-])standard(?![\w-])(?!.{0,25}(?:bear|bore|color|flag|staff|regiment|captur|lost|saved|rais))|(?<![\w-])band(?![\w-])(?!.{0,6}(?:play|music|brass|regiment|drum))|instrument(?:s)?\s+of|colors? of (?:the )?(?:\w+ ){0,2}(?:horse|cloth)|(?<!color )(?<!state )(?<!national )(?<!regimental )(?<!the )\bcolors?\b(?= of (?:his|her|their) (?:cheeks|face))", re.I)
 
 
+FLAGWORD = re.compile(r'(?:flag|colou?rs?|banner|standard|guidon|drum|bugle|fife|band|instrument)', re.I)
+
+
 def item_hits(region, field, kit_field, frx):
     """Item fields (arms, dress, flag): a word of the field in a sentence that carries a cue of possession, issue, wear or use; the words of another sense do not count."""
     out = []
@@ -630,9 +633,10 @@ def item_hits(region, field, kit_field, frx):
             lo, hi = max(0, m.start() - 40), min(len(sent), m.end() + 40)
             if SENSE_NOT.search(sent[lo:hi]):
                 continue
-            if field == 'dress' and kf == 'flag_or_instrument' and SENSE_FLAG.search(sent[max(0, m.start() - 12):m.end() + 40]):
+            flaglike = field == 'dress' and kf in (None, '*') and FLAGWORD.match(m.group())     # a gap of every dress field also asks for the colors and instruments: their words need no garment cue
+            if field == 'dress' and (kf == 'flag_or_instrument' or flaglike) and SENSE_FLAG.search(sent[max(0, m.start() - 12):m.end() + 40]):
                 continue
-            if cue is not None and not (cue.search(sent[:m.start()]) or cue.search(sent[m.end():])):
+            if cue is not None and not flaglike and not (cue.search(sent[:m.start()]) or cue.search(sent[m.end():])):
                 continue
             out.append((a + m.start(), m.group()))
     return out
@@ -947,10 +951,25 @@ RULES = collections.OrderedDict([
     ('X0_FORM', 'a passage of the first index (a unit term within 220 characters of a word of the field) in which the unit is named by a form the precision search does not accept as the unit: a bare brigade or division number, a bare surname, a partial designation'),
     ('X1_ARM', 'the number and state are followed by (or are printed with the letters of) another arm: cavalry, artillery, battery, heavy artillery, sharpshooters or engineers of the same number are another body'),
     ('X2_SCOPE', 'the unit is named (full designation, its arm) but the scope the mention governs (the line and the lines of a heading or table row up to the next unit, or the sentence and its neighbours) holds no statement of the field of the gap'),
+    ('X2_ITEM', 'the unit is named (full designation, its arm) but the whole passage around the mention (the paragraph, up to 250 characters before and 450 after, or the lines a heading or table row governs) holds no statement of the item of the gap (a word of the item in a sentence with a cue of possession, issue, wear or use); the gaps of arms, dress and flags only'),
     ('X3_ENTRY', 'the mention stands in an entry about one soldier (a roster line, a case history: three or more words of the roster or case-history vocabulary within 220 characters) and the gap is not about officers'),
     ('X7_OWN', 'in a section or report held to be the unit\'s own the unit is not named, so a hit counts only when its sentence has a subject of the regiment (regiment, company, command, brigade, we, our, us, men, colonel ...): a sentence of the book about other bodies is set aside'),
     ('X5_CONTEXT', 'a surname that names a brigade, division or battery has none of the unit\'s own context (its corps, division commander or regiments) within 1,200 characters'),
 ])
+
+
+FIGRANK_FIELDS = ('strength', 'casualties', 'horses', 'guns', 'commander', 'officer')
+
+
+def x2_rule(g):
+    """The rule that sets a mention aside for lack of a statement in its scope: X2_SCOPE (sentence and its neighbours) for the figure and rank fields, X2_ITEM (the whole passage) for arms, dress and flags (the sentence scope hid 3 statements in 140 item mentions)."""
+    return 'X2_SCOPE' if all(f in FIGRANK_FIELDS for f, _kf, _rx in g['fields']) else 'X2_ITEM'
+
+
+def scope_hits(region, s_rel, e_rel, f, kf, rx, kind):
+    if kind == 'inline' and f in FIGRANK_FIELDS:
+        return hits_in_sentence(region, s_rel, e_rel, f, kf, rx, kind)
+    return stmt_hits(region, f, kf, rx, kind)
 
 
 def run_search(scan_path, out_path, groups=None, seed=20261220):
@@ -1051,7 +1070,7 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                     hits = []
                     for f, kf, rx in g['fields']:
                         if kind == 'inline':
-                            hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                            hits += scope_hits(region, s - lo, e - lo, f, kf, rx, kind)
                         else:
                             if hdr is None:
                                 hdr = table_header(text, s) if len(TABLE_FIG.findall(region[:300])) >= 2 else ''
@@ -1060,8 +1079,8 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                         hits = [(s - lo + p, w) for p, w in inscription_hits(text, s, e, g)]
                     if not hits:
                         if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
-                            counts[g['id']]['X2_SCOPE'] += 1
-                            res['X2_SCOPE'].add((g['id'], uid, rel, s, e, kind))
+                            counts[g['id']][x2_rule(g)] += 1
+                            res[x2_rule(g)].add((g['id'], uid, rel, s, e, kind))
                         continue
                     if entry is None:
                         entry = entry_grammar(text, s, e)
@@ -1084,15 +1103,15 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                     hits = []
                     for f, kf, rx in g['fields']:
                         if kind == 'inline':
-                            hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                            hits += scope_hits(region, s - lo, e - lo, f, kf, rx, kind)
                         else:
                             hits += stmt_hits(region, f, kf, rx, kind)
                     if not hits:
                         hits = [(s - lo + p, w) for p, w in inscription_hits(text, s, e, g)]
                     if not hits:
                         if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
-                            counts[g['id']]['X2_SCOPE'] += 1
-                            res['X2_SCOPE'].add((g['id'], uid, rel, s, e, kind))
+                            counts[g['id']][x2_rule(g)] += 1
+                            res[x2_rule(g)].add((g['id'], uid, rel, s, e, kind))
                         continue
                     counts[g['id']]['candidate'] += 1
                     ck = (uid, key0)
@@ -1124,13 +1143,13 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                 for g in gl_:
                     hits = []
                     for f, kf, rx in g['fields']:
-                        hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                        hits += scope_hits(region, s - lo, e - lo, f, kf, rx, kind)
                     if not hits:
                         hits = [(s - lo + p, w) for p, w in inscription_hits(text, s, e, g)]
                     if not hits:
                         if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
-                            counts[g['id']]['X2_SCOPE'] += 1
-                            res['X2_SCOPE'].add((g['id'], uid, rel, s, e, 'name'))
+                            counts[g['id']][x2_rule(g)] += 1
+                            res[x2_rule(g)].add((g['id'], uid, rel, s, e, 'name'))
                         continue
                     counts[g['id']]['candidate'] += 1
                     ck = (uid, key0)
@@ -1407,7 +1426,7 @@ OLD_SENTENCE = re.compile(r'\s*(?:Searched in all held texts|Held texts searched
 
 
 def rule_text_short(r):
-    return {'X0_FORM': 'a bare number, surname or partial designation', 'X1_ARM': 'another arm or battery of the number', 'X2_SCOPE': 'a mention whose scope holds no statement of the field',
+    return {'X0_FORM': 'a bare number, surname or partial designation', 'X1_ARM': 'another arm or battery of the number', 'X2_SCOPE': 'a mention whose scope holds no statement of the field', 'X2_ITEM': 'a mention whose passage holds no statement of the item',
             'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies'}.get(r, r)
 
 
@@ -1421,7 +1440,11 @@ def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None):
              'commander\'s name with its corps or regiments near), the unit\'s own sections and reports, and the lines that a heading or a table row of the unit governs.' % corpus['files']]
     if n:
         why = '; '.join('%d %s' % (v, VERDICT_WORDS[k]) for k, v in sorted(verdicts.items(), key=lambda kv: -kv[1]))
-        parts.append('%d passages state something in the words of the field within that scope; all %d were read and none states the field for the unit in July 1863 (%s).' % (n, n, why))
+        nl = sum(1 for ck in rec_gap['passages'] if str(passages[ck].get('reason') or '').startswith('entered as line'))
+        if nl:
+            parts.append('%d passages state something in the words of the field within that scope; all %d were read; %d of them state an item of a unit and are entered as lines (counted below as passages that state another field of the unit), and none of the others states the field for the unit in July 1863 (%s).' % (n, n, nl, why))
+        else:
+            parts.append('%d passages state something in the words of the field within that scope; all %d were read and none states the field for the unit in July 1863 (%s).' % (n, n, why))
     else:
         parts.append('No mention of the unit has a statement in the words of the field within that scope.')
     if sa:
@@ -1466,6 +1489,32 @@ def error_keys(text):
     return out
 
 
+def _renumber(plan, group, lines):
+    """New lines of a plan carry the id 'NEW:k'; their numbers are taken after the last number of the file as it stands now (another lane appends to the same file), and '{NEW:k}' in a note or patch becomes that number."""
+    nums = [int(o['id'].split(':')[1]) for o in lines if isinstance(o.get('id'), str) and o['id'].startswith(group + ':')]
+    mx = max(nums) if nums else 0
+    mp, news = {}, []
+    for o in plan.get('new_lines', []):
+        key = o.get('id')
+        if isinstance(key, str) and key.startswith('NEW:'):
+            nid = '%s:%04d' % (group, mx + 1 + len(mp))
+            mp[key] = nid
+            o = dict(o, id=nid)
+        news.append(o)
+
+    def sub(x):
+        if isinstance(x, str):
+            for k, v in mp.items():
+                x = x.replace('{' + k + '}', v.split(':')[1])
+            return x
+        if isinstance(x, list):
+            return [sub(y) for y in x]
+        if isinstance(x, dict):
+            return {a: sub(b) for a, b in x.items()}
+        return x
+    return [sub(o) for o in news], sub(plan.get('note_prefix', {})), sub(plan.get('patch_lines', {}))
+
+
 def cmd_apply(plan_path, scratch_dir):
     """Apply a plan to a group file and to the record: the gaps of the plan are dispositioned by the precision search (scope and note), the units of the plan that now have a line leave their gaps, the new lines are
     appended, both checkers must exit 0 on a scratch copy, and the files are replaced only if they did not change meanwhile."""
@@ -1504,6 +1553,7 @@ def cmd_apply(plan_path, scratch_dir):
         with open(gpath, encoding='utf-8') as f:
             raw_lines = [x.rstrip('\n') for x in f if x.strip()]
         lines = [json.loads(x) for x in raw_lines]
+        new_lines, note_prefix, patched = _renumber(plan, group, lines)
         changed = set()
         gaps_by_id = {o['id']: o for o in lines if o.get('type') == 'gap'}
         units = G1.all_units()
@@ -1537,13 +1587,18 @@ def cmd_apply(plan_path, scratch_dir):
                           'field_terms': G1.field_regex(g), 'passages': len(cks) + sum(sa.values()), 'parent_level': 0,
                           'precision': {'engine': ENGINE, 'index': cid, 'sig': gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
             P_gaps[gid]['sig'] = g['scope']['precision']['sig']
-            g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, plan.get('note_prefix', {}).get(gid))
-        patched = plan.get('patch_lines', {})
+            g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, note_prefix.get(gid))
         for o in lines:
             if o.get('id') in patched:
-                o.update(patched[o['id']])
+                pt = dict(patched[o['id']])
+                for fld, pairs in pt.pop('__replace__', {}).items():
+                    for a, b in pairs:
+                        if a not in (o.get(fld) or ''):
+                            raise SystemExit('patch of %s: the text to replace is not in %s: %r' % (o['id'], fld, a[:80]))
+                        o[fld] = o[fld].replace(a, b, 1)
+                o.update(pt)
         out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if ((o.get('id') in changed and o.get('type') == 'gap') or o.get('id') in patched) else raw for o, raw in zip(lines, raw_lines)]
-        out_lines += [json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in plan.get('new_lines', [])]
+        out_lines += [json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in new_lines]
         data = ''.join(x + '\n' for x in out_lines).encode('utf-8')
         scratch = os.path.join(scratch_dir, group + '.jsonl')
         with open(scratch, 'wb') as f:
@@ -1590,7 +1645,7 @@ def cmd_apply(plan_path, scratch_dir):
             rdata = f.read()
         done_r = _write_atomic(rec_path, rdata, rec_sha)
         if done_g and done_r:
-            print('applied', group, 'gaps', len(plan['gaps']), 'new lines', len(plan.get('new_lines', [])))
+            print('applied', group, 'gaps', len(plan['gaps']), 'new lines', len(new_lines))
             return 0
         print('a file changed meanwhile; applying again on the new content', done_g, done_r)
     return 2
