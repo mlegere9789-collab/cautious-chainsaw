@@ -208,7 +208,7 @@ def from_kit(F, out):
         text = v.get('statement') if isinstance(v, dict) and isinstance(v.get('statement'), str) else json.dumps(v, sort_keys=True, ensure_ascii=False)
         sid = o.get('source_id')
         if o.get('quote') and sid:
-            spans, why = F.find(sid, o['quote'], o.get('offset') if isinstance(o.get('offset'), int) else None, ocr=o.get('quote_mode') in ('ocr_corrected', 'image_row'))
+            spans, why = F.find(sid, (o.get('image_read') or {}).get('ocr_reading') or o['quote'], o.get('offset') if isinstance(o.get('offset'), int) else None, ocr=o.get('quote_mode') in ('ocr_corrected', 'image_row'))
         else:
             spans, why = [], 'the evidence line records no quote' if not o.get('quote') else 'the evidence line names no source'
         out.append(row('CL-KIT-%s' % o['id'], 'kit:%s:%s' % (o.get('unit_id'), o.get('field')), text, o.get('tier'), sid, spans, why, 'kit-evidence:%s' % o.get('field'),

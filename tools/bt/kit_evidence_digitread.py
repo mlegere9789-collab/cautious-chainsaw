@@ -1,0 +1,201 @@
+"""QC 15 (part 2), DEC-OCR-DIGIT: a quote that corrects a digit or an ordinal to the scan's printed reading.
+
+The `ocr_corrected` mode matches a corrected quote to the text layer token by token and asks 0.5 similarity of every token (kit_evidence_lib.Source.fuzzy), so a figure the OCR prints as '3' where the
+page prints '2', or an ordinal '2il' for '2d', could not be corrected: the line had to keep the text layer's quote and a waiver. A line may now correct such a token when it carries
+
+    image_read   {"pdf_page", "dpi" (>= 300), "pdf", "pdf_sha256", "crop": {"file", "sha256", "box"}, "ocr_reading", "printed_reading", "changes": [{"ocr", "printed"}]}
+                 pdf + pdf_sha256: the volume the page is of; crop.file: the crop of the page at that dpi (a PNG kept under GOVERNANCE/horde/ws-kit/digit-reads/, its sha256 checked), crop.box = [x0, y0, x1, y1]
+                 in pixels of the grey render of the page; ocr_reading = the text layer's words (found exactly in the source at the offset); printed_reading = what the page prints (must be the quote);
+                 changes = every place where the two differ (the OCR tokens, the printed tokens)
+    a matching entry in GOVERNANCE/horde/ws-kit/digit-scan-record.json   {"sha" (of the quote), "verdict": "corrected", "pdf_page", "crop_sha256", "corrections": [the same changes], ...}
+
+and the rules are these (code IMAGE_READ; none can be waived):
+  1. quote_mode is ocr_corrected, an `image` block with the same pdf_page and dpi is present, and the crop file exists and has the stated hash;
+  2. the OCR reading is in the source text exactly at the stated offset (so the quote is anchored where the text layer is);
+  3. the token difference between the OCR reading and the quote is exactly `changes`, nothing more: every change is a replacement whose printed side is made of digit tokens (a figure, a figure with commas,
+     an ordinal such as 2d / 3rd / 86th, a calibre such as 3-inch), or, token for token, of a digit token or a punctuation-only difference of a word ('Hurtt,' for 'Hurtt.', ';' for ':': a mark the OCR
+     misread beside the digits it corrects); a word or a name cannot be changed this way (use the plain ocr_corrected mode, whose tokens must match the text layer closely);
+  4. printed_reading is the quote;
+  5. the scan record holds the same correction for this quote (its hash), the same crop and the same changes.
+NUMBERS and every rule that reads the quote then read the corrected text. `python tools/bt/kit_evidence_digitread.py --verify-images` re-renders each page from the volume at the stated dpi and compares the crop
+pixel by pixel (the volume lives under tmp/ and is not always present: the lines whose volume is missing are listed, not failed)."""
+import difflib, hashlib, json, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import kit_evidence_lib as K
+import kit_evidence_qc12 as Q12
+
+ROOT = K.ROOT
+READ_DIR = os.path.join('docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'ws-kit', 'digit-reads')
+MIN_DPI = 300
+_PUNCT = ".,;:()[]'\"!?"
+_PRINTED_TOKEN = re.compile(r'^\d+(?:,\d{3})*(?:\.\d+)?(?:st|nd|rd|th|d)?(?:-(?:inch|pounder|pdr))?$', re.I)
+KEYS = {'pdf_page', 'dpi', 'pdf', 'pdf_sha256', 'crop', 'ocr_reading', 'printed_reading', 'changes'}
+SHA_RE = re.compile(r'^[0-9a-f]{64}$')
+
+
+def printed_token_ok(tok):
+    t = tok.strip(_PUNCT)
+    return bool(t) and bool(_PRINTED_TOKEN.match(t))
+
+
+def punct_only(a, b):
+    """True when two tokens without a digit differ only in punctuation or case-less marks ('Hurtt,' and 'Hurtt.', ';' and ':')."""
+    if re.search(r'\d', a) or re.search(r'\d', b) or a == b:
+        return False
+    return re.sub(r'[\W_]', '', a).casefold() == re.sub(r'[\W_]', '', b).casefold()
+
+
+def change_ok(a, b):
+    """A change is allowed when every printed token is a digit token, or the two sides have the same number of tokens and each pair is a digit token or a punctuation-only difference."""
+    at, bt = a.split(), b.split()
+    if bt and all(printed_token_ok(t) for t in bt):
+        return True
+    return len(at) == len(bt) and all(printed_token_ok(y) or punct_only(x, y) for x, y in zip(at, bt))
+
+
+def token_diff(ocr_text, printed_text):
+    """[(ocr tokens joined, printed tokens joined, kind)] for every place where the two texts differ; kind 'replace', 'insert' or 'delete'."""
+    a, b = K.norm(ocr_text).split(), K.norm(printed_text).split()
+    out = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag != 'equal':
+            out.append((' '.join(a[i1:i2]), ' '.join(b[j1:j2]), tag))
+    return out
+
+
+def crop_path(rel):
+    return os.path.join(ROOT, rel)
+
+
+def verify(o, src, lid, off):
+    """-> (start, end, errors) for an ocr_corrected line that carries image_read. start, end = the text layer's span of the OCR reading (None when it was not found); errors = [message]."""
+    err = []
+    ir = o.get('image_read')
+    if not isinstance(ir, dict) or set(ir) != KEYS:
+        return None, None, ['image_read is {%s}' % ', '.join(sorted(KEYS))]
+    q = o.get('quote')
+    im = o.get('image')
+    if not (isinstance(im, dict) and im.get('pdf_page') == ir['pdf_page'] and im.get('dpi') == ir['dpi']):
+        err.append('image_read.pdf_page and dpi are those of the image block of the line')
+    if not (isinstance(ir['dpi'], int) and MIN_DPI <= ir['dpi'] <= 600 and isinstance(ir['pdf_page'], int)):
+        err.append('image_read.dpi is an integer from %d to 600 (the page was read at 300 dpi or more), pdf_page an integer' % MIN_DPI)
+    if not (isinstance(ir['pdf'], str) and ir['pdf'] and isinstance(ir['pdf_sha256'], str) and SHA_RE.match(ir['pdf_sha256'])):
+        err.append('image_read.pdf names the volume (path) and pdf_sha256 is its sha256')
+    cr = ir['crop']
+    if not (isinstance(cr, dict) and set(cr) == {'file', 'sha256', 'box'} and isinstance(cr['file'], str) and isinstance(cr['sha256'], str) and SHA_RE.match(cr['sha256'])
+            and isinstance(cr['box'], list) and len(cr['box']) == 4 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in cr['box']) and cr['box'][0] < cr['box'][2] and cr['box'][1] < cr['box'][3]):
+        err.append('image_read.crop is {"file", "sha256", "box": [x0, y0, x1, y1]} (pixels of the grey render of the page at the stated dpi)')
+    else:
+        if not cr['file'].replace('\\', '/').startswith(READ_DIR.replace('\\', '/') + '/') or '..' in cr['file']:
+            err.append('image_read.crop.file lies under %s' % READ_DIR.replace('\\', '/'))
+        else:
+            p = crop_path(cr['file'])
+            if not os.path.isfile(p):
+                err.append('the crop %s does not exist' % cr['file'])
+            elif K.sha256_file(p) != cr['sha256']:
+                err.append('the crop %s has not the stated sha256' % cr['file'])
+    ocr, printed, changes = ir['ocr_reading'], ir['printed_reading'], ir['changes']
+    if not (isinstance(ocr, str) and isinstance(printed, str) and isinstance(changes, list) and changes and all(isinstance(c, dict) and set(c) == {'ocr', 'printed'} and isinstance(c['ocr'], str) and isinstance(c['printed'], str) and c['ocr'] and c['printed'] for c in changes)):
+        err.append('image_read.ocr_reading and printed_reading are strings and changes is a non-empty list of {"ocr", "printed"}')
+        return None, None, err
+    if not isinstance(q, str) or K.norm(printed) != K.norm(q):
+        err.append('image_read.printed_reading is not the quote (the quote is what the page prints)')
+    hits = src.locate(ocr)
+    good = [h for h in hits if h['start'] == off]
+    start = end = None
+    if not good:
+        err.append('image_read.ocr_reading is not in the text layer at offset %d (it is the words of the text layer, copied exactly, OCR errors and all)' % off)
+    else:
+        start, end = good[0]['start'], good[0]['end']
+    diff = token_diff(ocr, q if isinstance(q, str) else printed)
+    declared = [(K.norm(c['ocr']), K.norm(c['printed'])) for c in changes]
+    found = [(a, b) for a, b, _t in diff]
+    if any(t != 'replace' for _a, _b, t in diff):
+        err.append('the quote and the OCR reading differ by an inserted or a deleted word (%s): only a replaced digit or ordinal can be corrected this way' % '; '.join('%r -> %r' % (a, b) for a, b, t in diff if t != 'replace'))
+    elif found != declared:
+        err.append('the difference between the OCR reading and the quote is %s; image_read.changes declares %s: the quote may differ from the text layer by the declared digits and ordinals and by nothing else' % (found, declared))
+    else:
+        for a, b in found:
+            if not change_ok(a, b):
+                err.append('the change %r -> %r is not a digit or an ordinal (a figure, a figure with commas, 2d, 3rd, 86th, 3-inch) or a punctuation mark of a word: a word or a name is corrected in the plain ocr_corrected mode' % (a, b))
+            if K.norm(a) == K.norm(b):
+                err.append('a change %r -> %r changes nothing' % (a, b))
+    # the scan record
+    ent = Q12.load_scan_record().get(lid)
+    if not isinstance(ent, dict):
+        err.append('digit-scan-record.json has no entry for %s: the correction is recorded there (verdict corrected, the hash of the quote, the crop and the changes)' % lid)
+    else:
+        if ent.get('sha') != Q12.quote_sha(q):
+            err.append('the entry of %s in digit-scan-record.json is for another quote (sha %s, the quote now is %s)' % (lid, ent.get('sha'), Q12.quote_sha(q)))
+        if ent.get('verdict') != 'corrected':
+            err.append('the entry of %s in digit-scan-record.json has verdict %r, not corrected' % (lid, ent.get('verdict')))
+        if isinstance(cr, dict) and ent.get('crop_sha256') != cr.get('sha256'):
+            err.append('the entry of %s in digit-scan-record.json names another crop' % lid)
+        if ent.get('corrections') != changes:
+            err.append('the corrections of the entry of %s in digit-scan-record.json are not the changes of the line' % lid)
+        if ent.get('pdf_page') != ir['pdf_page']:
+            err.append('the entry of %s in digit-scan-record.json is for another page (%s)' % (lid, ent.get('pdf_page')))
+    return start, end, err
+
+
+# --- re-rendering (not part of the check run: the volumes live under tmp/) ---------------------------------------------------------------------------------------------------------------------
+def render_gray(pdf, page, dpi):
+    import tempfile
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as td:
+        pre = os.path.join(td, 'p')
+        subprocess.run(['pdftoppm', '-f', str(page), '-l', str(page), '-r', str(dpi), '-gray', '-png', '-singlefile', pdf, pre], check=True)
+        im = Image.open(pre + '.png')
+        im.load()
+        return im
+
+
+def verify_image(o):
+    """-> (status, message) for one line with image_read: 'ok', 'pdf_missing', or 'FAIL'. Re-renders the page and compares the crop with the stored file pixel by pixel."""
+    from PIL import Image
+    ir = o['image_read']
+    pdf = os.path.join(ROOT, ir['pdf'])
+    if not os.path.isfile(pdf):
+        return 'pdf_missing', '%s is not held here' % ir['pdf']
+    if K.sha256_file(pdf) != ir['pdf_sha256']:
+        return 'FAIL', 'the volume %s has not the stated sha256' % ir['pdf']
+    pg = render_gray(pdf, ir['pdf_page'], ir['dpi'])
+    x0, y0, x1, y1 = ir['crop']['box']
+    if x1 > pg.width or y1 > pg.height:
+        return 'FAIL', 'the crop box %s is outside the page (%d x %d)' % (ir['crop']['box'], pg.width, pg.height)
+    mine = pg.crop((x0, y0, x1, y1)).convert('L')
+    theirs = Image.open(crop_path(ir['crop']['file'])).convert('L')
+    if mine.size != theirs.size or mine.tobytes() != theirs.tobytes():
+        return 'FAIL', 'the stored crop is not the stated box of page %d of %s at %d dpi' % (ir['pdf_page'], ir['pdf'], ir['dpi'])
+    return 'ok', ''
+
+
+def main(argv):
+    import glob
+    if argv[:1] != ['--verify-images']:
+        print(__doc__)
+        return 2
+    ids = set(argv[1:])
+    bad = miss = ok = 0
+    for f in sorted(glob.glob(os.path.join(K.EV, '*.jsonl'))):
+        if os.path.basename(f).startswith('examples'):
+            continue
+        for ln in open(f, encoding='utf-8'):
+            if not ln.strip():
+                continue
+            o = json.loads(ln)
+            if o.get('type') != 'evidence' or 'image_read' not in o or (ids and o['id'] not in ids):
+                continue
+            st, msg = verify_image(o)
+            print('%-28s %s %s' % (o['id'], st, msg))
+            ok += st == 'ok'
+            miss += st == 'pdf_missing'
+            bad += st == 'FAIL'
+    print('image_read lines: %d verified, %d volume not held, %d FAILED' % (ok, miss, bad))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

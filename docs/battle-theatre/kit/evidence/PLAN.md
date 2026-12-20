@@ -142,6 +142,7 @@ One file per group: `docs/battle-theatre/kit/evidence/<group>.jsonl`, UTF-8, LF,
 | `quote`* | 12 to 600 characters copied from the source text (whitespace may be collapsed; a row label of an `image_row` line may be as short as 3); the shortest passage that supports exactly this claim |
 | `quote_mode` | `exact` (default), `ocr_corrected`, `image_row` |
 | `image` | `{"pdf_page", "dpi"}`: the scanned page you read, required by `ocr_corrected` and `image_row` |
+| `image_read` | `{"pdf_page", "dpi", "pdf", "pdf_sha256", "crop": {"file", "sha256", "box"}, "ocr_reading", "printed_reading", "changes": [{"ocr", "printed"}]}`: an `ocr_corrected` line that corrects a digit or an ordinal of the text layer to what the page prints (DEC-OCR-DIGIT); the page was read at 300 dpi or more, the crop is kept under GOVERNANCE/horde/ws-kit/digit-reads/, the OCR reading is found exactly at the offset, the quote differs from it by the declared changes (digits and ordinals only) and nothing else, and digit-scan-record.json holds the same correction (verdict `corrected`) |
 | `checks` | free list of identities you verified by hand (the tool checks casualty rows itself) |
 | `conflict` | `{"key": "<unit>|<field>|<detail>", "alt": "A"}`: the line is one alternative of a source conflict; give every alternative the same key |
 | `supersedes` | id of an earlier line of this file that this line replaces |
@@ -216,6 +217,7 @@ One file per group: `docs/battle-theatre/kit/evidence/<group>.jsonl`, UTF-8, LF,
 | `CONFLICT` | conflict is malformed, or two active lines of one quantity disagree and no conflict is declared |
 | `GAP` | a gap line needs searched (source ids and terms) and result |
 | `DECLARE` | a source declaration is malformed or its file is missing or its sha256 differs |
+| `IMAGE_READ` | a digit or an ordinal corrected to the scan (image_read, DEC-OCR-DIGIT): the page was read at 300 dpi or more; the crop file exists with its hash; the OCR reading is in the text layer at the offset; the quote differs from it only by the declared digit or ordinal tokens; digit-scan-record.json holds the same correction (verdict corrected); image_read is for quote_mode ocr_corrected only (no waiver) |
 | `PROCEDURAL` | a plausible-procedural line needs a note and a register_proposal |
 | `TABLE` | a documented line quotes a table row whose figures the OCR scrambled: use quote_mode image_row |
 | `ASOF_NARROW` | as_of (or its hour) is narrower than what the quote and note state: a point date for a stated span, an hour the text does not state, a range that misses days the text names, or an as_of that does not cover the period of the value (waive_rules) |
@@ -268,6 +270,7 @@ One file per group: `docs/battle-theatre/kit/evidence/<group>.jsonl`, UTF-8, LF,
 | code | meaning |
 |---|---|
 | `OCR_CORRECTED` | quote_mode ocr_corrected: the quote differs from the OCR text; a reviewer re-reads the page image |
+| `OCR_DIGIT_CORRECTED` | information: the quote corrects a digit or an ordinal of the text layer to the printed reading (image_read, scan record) |
 | `HYPHEN` | the quote matched only with line-end hyphenation ignored |
 | `PAGE_END` | the quote runs over a page break; give printed_page_end |
 | `PAGE_RANGE` | the page model of a state volume knows only a range of pages; the page given is the engineer's reading of the running heads |

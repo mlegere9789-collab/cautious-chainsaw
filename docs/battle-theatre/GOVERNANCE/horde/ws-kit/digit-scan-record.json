@@ -20,16 +20,50 @@
    "method": "kit_digit_recheck.py (tesseract, 400 dpi scan): every number of the quote agrees with the scan or is a dispositioned OCR-noise lead; read 2026-12-20"
   },
   "cs-art-3c:0092": {
-   "sha": "e7924b966f5243ce",
+   "sha": "983eb1439bfaf1a6",
    "page": 678,
    "source_id": "OR27-2",
-   "method": "kit_digit_recheck.py (tesseract, 400 dpi scan): every number of the quote agrees with the scan or is a dispositioned OCR-noise lead; read 2026-12-20"
+   "pdf_page": 684,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "10",
+    "37"
+   ],
+   "corrections": [
+    {
+     "ocr": "lu",
+     "printed": "10"
+    }
+   ],
+   "crop_sha256": "02c418b99ef40a9c7dee0bad8e59a58b56c368890a3718b3a263852c008ed97b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0092.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 684 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '10' where the text layer prints 'lu'; DEC-OCR-DIGIT"
   },
   "cs-johnson:0136": {
-   "sha": "f7467b305865f9ca",
+   "sha": "2b4e436cf4c02251",
    "page": 528,
    "source_id": "OR27-2",
-   "method": "kit_digit_recheck.py (tesseract, 400 dpi scan): every number of the quote agrees with the scan or is a dispositioned OCR-noise lead; read 2026-12-20"
+   "pdf_page": 534,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "114",
+    "1",
+    "2",
+    "12"
+   ],
+   "corrections": [
+    {
+     "ocr": "lit",
+     "printed": "114"
+    }
+   ],
+   "crop_sha256": "379d73936837af8652e8e47735be3776143d2e7042c2064b7c39099b8bafd2c8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0136.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 534 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '114' where the text layer prints 'lit'; DEC-OCR-DIGIT"
   },
   "us-11c:0167": {
    "sha": "4b82ed008e9ccffd",
@@ -170,10 +204,31 @@
    "method": "kit_digit_recheck.py (tesseract, 400 dpi scan): every number of the quote agrees with the scan or is a dispositioned OCR-noise lead; read 2026-12-20"
   },
   "us-art-reserve-horse:0128": {
-   "sha": "cb0ce5bde6db6b17",
+   "sha": "1f0996f4793d3229",
    "page": 886,
    "source_id": "OR27-1",
-   "method": "kit_digit_recheck.py (tesseract, 400 dpi scan): every number of the quote agrees with the scan or is a dispositioned OCR-noise lead; read 2026-12-20"
+   "pdf_page": 910,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "1",
+    "1",
+    "6",
+    "2",
+    "6",
+    "9",
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "C",
+     "printed": "6"
+    }
+   ],
+   "crop_sha256": "afcb517a2050b2e43ba22002176e10b3da7608d5855bd5708a73c9817742ff57",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0128.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 910 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '6' where the text layer prints 'C'; DEC-OCR-DIGIT"
   },
   "us-art-reserve-horse:0193": {
    "sha": "06bf60e172b33aa0",
@@ -1695,36 +1750,52 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item newyorkatgettysb0001unse, PDF page 478): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-11c:0204": {
-   "sha": "a1f3fd0b6c5e0838",
+   "sha": "09f5dbeccbf2869f",
    "page": "426-428",
    "source_id": "NY-GB-1900",
-   "archive_id": "newyorkatgettysb0001unse",
+   "pdf_page": 503,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
-    "2",
-    "15",
-    "33",
+    "2,",
+    "15,",
+    "3",
     "20"
    ],
-   "leaf": 503,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item newyorkatgettysb0001unse, PDF page 503) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it",
-   "note": "scan prints Missing 3; the text layer reads '3;' as 33; Killed 2, Wounded 15, Total 20 agree"
+   "corrections": [
+    {
+     "ocr": "33",
+     "printed": "3;"
+    }
+   ],
+   "crop_sha256": "f9705523186aebf263f92eb2cc3b164359f3abbdd389c983773419ae80a8e36e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0204.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 503 of newyorkatgettysb0001unse.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '3;' where the text layer prints '33'; DEC-OCR-DIGIT"
   },
   "us-11c:0205": {
-   "sha": "c09f4695b2437bef",
+   "sha": "b067b84e57854e92",
    "page": 374,
    "source_id": "NY-GB-1900",
-   "archive_id": "newyorkatgettysb0001unse",
+   "pdf_page": 438,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
-    "35",
+    "11,",
+    "35,",
     "164",
     "210"
    ],
-   "leaf": 438,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item newyorkatgettysb0001unse, PDF page 438) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "II,",
+     "printed": "11,"
+    }
+   ],
+   "crop_sha256": "e644b1111bffae61f65dd278ad4634dd5f913d8dca9cb3eb74095b7c10d05b50",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0205.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 438 of newyorkatgettysb0001unse.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '11,' where the text layer prints 'II,'; DEC-OCR-DIGIT"
   },
   "us-11c:0206": {
    "sha": "6740257261e9aa7d",
@@ -2415,39 +2486,59 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item servsixthwiscon00dawerich, PDF page 189) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
   },
   "us-1c:0285": {
-   "sha": "d07dff40adc0bcee",
+   "sha": "2d6a6c2c92d9e110",
    "page": "985-987",
    "source_id": "NY-GB-1902-v3",
-   "archive_id": "cu31924052145475",
+   "pdf_page": 75,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
-    "6",
+    "76",
     "146",
     "79",
     "301",
     "380"
    ],
-   "leaf": 75,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item cu31924052145475, PDF page 75) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it",
-   "note": "scan prints 76 (killed and mortally wounded), 146, 79, 301, 380; the text layer reads 76 as ^6"
+   "corrections": [
+    {
+     "ocr": "^6",
+     "printed": "76"
+    }
+   ],
+   "crop_sha256": "e5d003c2fbbc0fdb5a8070006d6196b73dfb008bbd05a0c9b06e1cb34c93cfe1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0285.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 75 of cu31924052145475.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '76' where the text layer prints '^6'; DEC-OCR-DIGIT"
   },
   "us-1c:0286": {
-   "sha": "30c004ab4756202f",
+   "sha": "eb721f754e630428",
    "page": "678-682",
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 238,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "2",
     "2",
+    "1",
     "4",
     "15",
     "44"
    ],
-   "leaf": 238,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 238) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "i",
+     "printed": "1"
+    },
+    {
+     "ocr": "killed^",
+     "printed": "killed,"
+    }
+   ],
+   "crop_sha256": "11075f5ef7b56ee891410b4ca2e153b45c3377aca76cfc322e2226e86bb1fb5a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0286.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 238 of finalreportonba00chatgoog.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '1'; 'killed,' where the text layer prints 'i'; 'killed^'; DEC-OCR-DIGIT"
   },
   "us-1c:0287": {
    "sha": "b199f8f15c09ae5c",
@@ -2921,19 +3012,28 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 172) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-1c:0462": {
-   "sha": "b96232465c3eea16",
+   "sha": "2b320a9af2bfd710",
    "page": 642,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 207,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "375",
     "35",
+    "111",
     "24"
    ],
-   "leaf": 207,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 207) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "in;",
+     "printed": "111;"
+    }
+   ],
+   "crop_sha256": "bc4eef1a582fc964cb708b3235a6c30a48c619345d8276896f6589ca57c32ee1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0462.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 207 of finalreportonba00chatgoog.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '111;' where the text layer prints 'in;'; DEC-OCR-DIGIT"
   },
   "us-1c:0463": {
    "sha": "c677232b4deac6d8",
@@ -2997,91 +3097,131 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item reglossescivilwar00foxwrich, PDF page 172): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-1c:0468": {
-   "sha": "b5aa587ca192c3b1",
+   "sha": "209498463180c7f2",
    "page": null,
    "source_id": "us-1c:0221",
-   "archive_id": "vermontincivilwa02bene",
+   "pdf_page": 446,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "856",
     "831",
     "777",
     "753",
-    "84"
+    "684"
    ],
-   "leaf": 446,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item vermontincivilwa02bene, PDF page 446) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "G84",
+     "printed": "684"
+    }
+   ],
+   "crop_sha256": "a1521ead8bd4986750cee612edc93e70c8caf6742b32e969bbc1060c932df41b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0468.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 446 of vermontincivilwa02bene.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '684' where the text layer prints 'G84'; DEC-OCR-DIGIT"
   },
   "us-1c:0469": {
-   "sha": "b5aa587ca192c3b1",
+   "sha": "209498463180c7f2",
    "page": null,
    "source_id": "us-1c:0221",
-   "archive_id": "vermontincivilwa02bene",
+   "pdf_page": 446,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "856",
     "831",
     "777",
     "753",
-    "84"
+    "684"
    ],
-   "leaf": 446,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item vermontincivilwa02bene, PDF page 446) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "G84",
+     "printed": "684"
+    }
+   ],
+   "crop_sha256": "a1521ead8bd4986750cee612edc93e70c8caf6742b32e969bbc1060c932df41b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0469.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 446 of vermontincivilwa02bene.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '684' where the text layer prints 'G84'; DEC-OCR-DIGIT"
   },
   "us-1c:0470": {
-   "sha": "b5aa587ca192c3b1",
+   "sha": "209498463180c7f2",
    "page": null,
    "source_id": "us-1c:0221",
-   "archive_id": "vermontincivilwa02bene",
+   "pdf_page": 446,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "856",
     "831",
     "777",
     "753",
-    "84"
+    "684"
    ],
-   "leaf": 446,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item vermontincivilwa02bene, PDF page 446) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "G84",
+     "printed": "684"
+    }
+   ],
+   "crop_sha256": "a1521ead8bd4986750cee612edc93e70c8caf6742b32e969bbc1060c932df41b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0470.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 446 of vermontincivilwa02bene.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '684' where the text layer prints 'G84'; DEC-OCR-DIGIT"
   },
   "us-1c:0471": {
-   "sha": "57625b523f68d10e",
+   "sha": "df75b8607b7f6832",
    "page": null,
    "source_id": "us-1c:0221",
-   "archive_id": "vermontincivilwa02bene",
+   "pdf_page": 446,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "15",
     "856",
     "831",
     "777",
     "753",
-    "84"
+    "684"
    ],
-   "leaf": 446,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item vermontincivilwa02bene, PDF page 446) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it; the quote was extended at the front by \"the morning reports of February 15th\" and the same render (leaf 446, printed page 426) was read again for it: the print reads \"morning reports of February 15th gave as present for duty\""
+   "corrections": [
+    {
+     "ocr": "G84",
+     "printed": "684"
+    }
+   ],
+   "crop_sha256": "a1521ead8bd4986750cee612edc93e70c8caf6742b32e969bbc1060c932df41b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0471.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 446 of vermontincivilwa02bene.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '684' where the text layer prints 'G84'; DEC-OCR-DIGIT"
   },
   "us-1c:0472": {
-   "sha": "57625b523f68d10e",
+   "sha": "df75b8607b7f6832",
    "page": null,
    "source_id": "us-1c:0221",
-   "archive_id": "vermontincivilwa02bene",
+   "pdf_page": 446,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "15",
     "856",
     "831",
     "777",
     "753",
-    "84"
+    "684"
    ],
-   "leaf": 446,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item vermontincivilwa02bene, PDF page 446) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it; the quote was extended at the front by \"the morning reports of February 15th\" and the same render (leaf 446, printed page 426) was read again for it: the print reads \"morning reports of February 15th gave as present for duty\""
+   "corrections": [
+    {
+     "ocr": "G84",
+     "printed": "684"
+    }
+   ],
+   "crop_sha256": "a1521ead8bd4986750cee612edc93e70c8caf6742b32e969bbc1060c932df41b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0472.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 446 of vermontincivilwa02bene.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '684' where the text layer prints 'G84'; DEC-OCR-DIGIT"
   },
   "us-1c:0475": {
    "sha": "75e1bef89c580cee",
@@ -4897,32 +5037,50 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item reglossescivilwar00foxwrich, PDF page 319) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-2c-2d3d:0321": {
-   "sha": "dd4b1f6e2de8b577",
+   "sha": "b6cfe98e313974da",
    "page": "312-313",
    "source_id": "FOX-1889",
-   "archive_id": "reglossescivilwar00foxwrich",
+   "pdf_page": 325,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "18",
-    "83"
+    "83",
+    "1"
    ],
-   "leaf": 325,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item reglossescivilwar00foxwrich, PDF page 325) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "i",
+     "printed": "1"
+    }
+   ],
+   "crop_sha256": "681e02ea50c410d222dc3af19414bfad5dc65ee61e83f1144334e3e3f1873c51",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0321.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 325 of reglossescivilwar00foxwrich.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '1' where the text layer prints 'i'; DEC-OCR-DIGIT"
   },
   "us-2c-2d3d:0322": {
-   "sha": "65b2003ccd9b8acb",
+   "sha": "5c87cf5139641d87",
    "page": 310,
    "source_id": "FOX-1889",
-   "archive_id": "reglossescivilwar00foxwrich",
+   "pdf_page": 322,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "5",
-    "41"
+    "41",
+    "1"
    ],
-   "leaf": 322,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item reglossescivilwar00foxwrich, PDF page 322) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "i",
+     "printed": "1"
+    }
+   ],
+   "crop_sha256": "ba023b449564143e31a4e1eef18066d7cd6802ce170a07a8150313e25a7f16c9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0322.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 322 of reglossescivilwar00foxwrich.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '1' where the text layer prints 'i'; DEC-OCR-DIGIT"
   },
   "us-2c-2d3d:0325": {
    "sha": "fefda0e545f4643a",
@@ -5583,19 +5741,27 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item reglossescivilwar00foxwrich, PDF page 133) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-2c-2d3d:0539": {
-   "sha": "14b35051650dd9be",
+   "sha": "1b31df347d84de2a",
    "page": 402,
    "source_id": "FOX-1889",
-   "archive_id": "reglossescivilwar00foxwrich",
+   "pdf_page": 414,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
-    "5",
+    "51",
     "173",
     "224"
    ],
-   "leaf": 414,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item reglossescivilwar00foxwrich, PDF page 414) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "5 i",
+     "printed": "51"
+    }
+   ],
+   "crop_sha256": "03893eb5994d86700d9998f66e01cf3922f602a18bb0d61386e1dbbf0ca3a73d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0539.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 414 of reglossescivilwar00foxwrich.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '51' where the text layer prints '5 i'; DEC-OCR-DIGIT"
   },
   "us-2c-2d3d:0540": {
    "sha": "bb5ebfefda3e35b1",
@@ -6292,18 +6458,27 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item newyorkatgettysb0001unse, PDF page 69): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-3c-1d:0311": {
-   "sha": "4201db4bc3a32fe0",
+   "sha": "740f05a6883d927f",
    "page": "696-701",
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 265,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
+    "11",
     "51",
     "4"
    ],
-   "leaf": 265,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 265) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "II",
+     "printed": "11"
+    }
+   ],
+   "crop_sha256": "9e6151b17f6655f55679b03696602e62551e32ba3ad0f044eacb7758744293eb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0311.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 265 of finalreportonba00chatgoog.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '11' where the text layer prints 'II'; DEC-OCR-DIGIT"
   },
   "us-3c-1d:0313": {
    "sha": "08f90c79993a96a7",
@@ -7496,13 +7671,16 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item historyofeightyt00judso, PDF page 67) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-5c:0225": {
-   "sha": "1690b050595c524a",
+   "sha": "a18e780cb2a589ee",
    "page": null,
    "source_id": "us-5c:0214",
-   "archive_id": "historyofeightyt00judso",
+   "pdf_page": 67,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "20",
-    "8",
+    "358",
     "44",
     "321",
     "83",
@@ -7511,10 +7689,23 @@
     "188",
     "1141"
    ],
-   "leaf": 67,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item historyofeightyt00judso, PDF page 67) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "*j8",
+     "printed": "358"
+    },
+    {
+     "ocr": "44t.h",
+     "printed": "44th"
+    },
+    {
+     "ocr": "Y„",
+     "printed": "Y.,"
+    }
+   ],
+   "crop_sha256": "88ca3f778942331a05b2ffc1d2b0fcd5d9798b94f1e84e5d0feec8b9cae648b3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-5c-0225.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 67 of historyofeightyt00judso.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '358'; '44th'; 'Y.,' where the text layer prints '*j8'; '44t.h'; 'Y„'; DEC-OCR-DIGIT"
   },
   "us-5c:0226": {
    "sha": "1690b050595c524a",
@@ -8512,6 +8703,462 @@
    "reading": "visual+tesseract",
    "verdict": "agree",
    "method": "read by eye on a 400 dpi render of the scanned page (OR27-1, printed page 873) at the printed row or sentence of the line; the row figures of value.row (or the figures or number words of the passage) agree with the print"
+  },
+  "cs-hood:0153": {
+   "sha": "0e1d913927213466",
+   "page": 427,
+   "source_id": "OR27-2",
+   "pdf_page": 433,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "2",
+    "21",
+    "4",
+    "73",
+    "4"
+   ],
+   "corrections": [
+    {
+     "ocr": "3",
+     "printed": "2"
+    }
+   ],
+   "crop_sha256": "1469367eb1f3ded2a59833aa60867e0c37c30faf3034b9e86513aefcff9895c4",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-hood-0153.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 433 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2' where the text layer prints '3'; DEC-OCR-DIGIT"
+  },
+  "us-art-reserve-horse:0195": {
+   "sha": "66c96844a557ebdc",
+   "page": 884,
+   "source_id": "OR27-1",
+   "pdf_page": 908,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "2",
+    "68"
+   ],
+   "corrections": [
+    {
+     "ocr": "3",
+     "printed": "2"
+    }
+   ],
+   "crop_sha256": "5d161d491ab91d41af2094eecd3a8c6e4584adc7a7f54a6cacabde80470aeb1a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0195.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 908 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2' where the text layer prints '3'; DEC-OCR-DIGIT"
+  },
+  "us-art-reserve-horse:0196": {
+   "sha": "6566473f71bc60d7",
+   "page": 884,
+   "source_id": "OR27-1",
+   "pdf_page": 908,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "5",
+    "100"
+   ],
+   "corrections": [
+    {
+     "ocr": "i",
+     "printed": "5"
+    }
+   ],
+   "crop_sha256": "5d161d491ab91d41af2094eecd3a8c6e4584adc7a7f54a6cacabde80470aeb1a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0196.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 908 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '5' where the text layer prints 'i'; DEC-OCR-DIGIT"
+  },
+  "us-art-reserve-horse:0197": {
+   "sha": "6566473f71bc60d7",
+   "page": 884,
+   "source_id": "OR27-1",
+   "pdf_page": 908,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "5",
+    "100"
+   ],
+   "corrections": [
+    {
+     "ocr": "i",
+     "printed": "5"
+    }
+   ],
+   "crop_sha256": "5d161d491ab91d41af2094eecd3a8c6e4584adc7a7f54a6cacabde80470aeb1a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0197.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 908 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '5' where the text layer prints 'i'; DEC-OCR-DIGIT"
+  },
+  "cs-cav:0042": {
+   "sha": "112d6d6b3f861187",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "2il Virginia.",
+     "printed": "2d Virginia,"
+    }
+   ],
+   "crop_sha256": "7ef560d785132349086d85496ab5424a9f502dc2f75a1e2024d759a2c4d366db",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0042.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d Virginia,' where the text layer prints '2il Virginia.'; DEC-OCR-DIGIT"
+  },
+  "cs-cav:0069": {
+   "sha": "1de0b4eaed5e7211",
+   "page": 291,
+   "source_id": "OR27-2",
+   "pdf_page": 297,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "2(1",
+     "printed": "2d"
+    }
+   ],
+   "crop_sha256": "90df9e269610d31fa46d70fa5b35abf72b1ece1edcc8949acebb03a9f9f18a0c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0069.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 297 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d' where the text layer prints '2(1'; DEC-OCR-DIGIT"
+  },
+  "cs-rodes:0048": {
+   "sha": "7a65f466c612cf76",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "; Maj,",
+     "printed": ": Maj."
+    },
+    {
+     "ocr": "W, Hurtt,",
+     "printed": "W. Hurtt."
+    }
+   ],
+   "crop_sha256": "ba5e2c6c44a8d68bb5020ca255cb8479f86862fed7151a31f263d25c2eaf2341",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0048.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints ': Maj.'; 'W. Hurtt.' where the text layer prints '; Maj,'; 'W, Hurtt,'; DEC-OCR-DIGIT"
+  },
+  "cs-art-1c:0014": {
+   "sha": "a86e4446d4333e40",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "A, Capt, B,",
+     "printed": "A. Capt. B."
+    }
+   ],
+   "crop_sha256": "8f87b85604a521cd502a5c69d0d8c7abcc9f3d51daebf846e1bec7c23aa1cf1f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0014.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'A. Capt. B.' where the text layer prints 'A, Capt, B,'; DEC-OCR-DIGIT"
+  },
+  "cs-cav:0253": {
+   "sha": "d282e32a7dfbe3f1",
+   "page": 766,
+   "source_id": "OR27-2",
+   "pdf_page": 772,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "68",
+    "40",
+    "50",
+    "39"
+   ],
+   "corrections": [
+    {
+     "ocr": "J^",
+     "printed": "40"
+    },
+    {
+     "ocr": "^^",
+     "printed": "50"
+    }
+   ],
+   "crop_sha256": "a92a2baf128ba5ba407dfae3587b5a7b287a431df3bc245599f88874df140ad2",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0253.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 772 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '40'; '50' where the text layer prints 'J^'; '^^'; DEC-OCR-DIGIT"
+  },
+  "cs-cav:0254": {
+   "sha": "d282e32a7dfbe3f1",
+   "page": 766,
+   "source_id": "OR27-2",
+   "pdf_page": 772,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "68",
+    "40",
+    "50",
+    "39"
+   ],
+   "corrections": [
+    {
+     "ocr": "J^",
+     "printed": "40"
+    },
+    {
+     "ocr": "^^",
+     "printed": "50"
+    }
+   ],
+   "crop_sha256": "a92a2baf128ba5ba407dfae3587b5a7b287a431df3bc245599f88874df140ad2",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0254.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 772 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '40'; '50' where the text layer prints 'J^'; '^^'; DEC-OCR-DIGIT"
+  },
+  "cs-cav:0263": {
+   "sha": "177f0fc69f8a47c8",
+   "page": 655,
+   "source_id": "OR27-2",
+   "pdf_page": 661,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "3"
+   ],
+   "corrections": [
+    {
+     "ocr": "iS-inch",
+     "printed": "3-inch"
+    }
+   ],
+   "crop_sha256": "c056836536c0b77fa546d6dc9e48f96941ef7118ce505effb9cf493cf96b6cf1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0263.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 661 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '3-inch' where the text layer prints 'iS-inch'; DEC-OCR-DIGIT"
+  },
+  "cs-heth:0112": {
+   "sha": "527d8febf26e8b30",
+   "page": 645,
+   "source_id": "OR27-2",
+   "pdf_page": 651,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "8,000"
+   ],
+   "corrections": [
+    {
+     "ocr": "S.OOO",
+     "printed": "8,000"
+    }
+   ],
+   "crop_sha256": "015bf5ff67755c006c2da2e8ddaedc53bb8b71365879e8036aa32eb7f87797df",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-heth-0112.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 651 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '8,000' where the text layer prints 'S.OOO'; DEC-OCR-DIGIT"
+  },
+  "cs-heth:0116": {
+   "sha": "e3b1df0bf50f0b29",
+   "page": 645,
+   "source_id": "OR27-2",
+   "pdf_page": 651,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "80"
+   ],
+   "corrections": [
+    {
+     "ocr": "8()",
+     "printed": "80"
+    }
+   ],
+   "crop_sha256": "efe78163c3b738c5cb40884af712e89171ea06bba64a01f357d4fe4198d7a487",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-heth-0116.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 651 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '80' where the text layer prints '8()'; DEC-OCR-DIGIT"
+  },
+  "cs-johnson:0135": {
+   "sha": "2b4e436cf4c02251",
+   "page": 528,
+   "source_id": "OR27-2",
+   "pdf_page": 534,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "114",
+    "1",
+    "2",
+    "12"
+   ],
+   "corrections": [
+    {
+     "ocr": "lit",
+     "printed": "114"
+    }
+   ],
+   "crop_sha256": "379d73936837af8652e8e47735be3776143d2e7042c2064b7c39099b8bafd2c8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0135.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 534 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '114' where the text layer prints 'lit'; DEC-OCR-DIGIT"
+  },
+  "cs-johnson:0163": {
+   "sha": "7cf5b39a41753191",
+   "page": 528,
+   "source_id": "OR27-2",
+   "pdf_page": 534,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "47",
+    "7",
+    "34",
+    "6"
+   ],
+   "corrections": [
+    {
+     "ocr": "G",
+     "printed": "6"
+    }
+   ],
+   "crop_sha256": "0ccc5f878e1319ad62c4588d23f753fc788c15b153a876f27ba6d5f98887d191",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0163.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 534 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '6' where the text layer prints 'G'; DEC-OCR-DIGIT"
+  },
+  "cs-anderson:0175": {
+   "sha": "5fff8663d7534f5f",
+   "page": 633,
+   "source_id": "OR27-2",
+   "pdf_page": 639,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "700"
+   ],
+   "corrections": [
+    {
+     "ocr": "TOO",
+     "printed": "700"
+    }
+   ],
+   "crop_sha256": "c211d26aaf38121615a9495e0fa94c7cded05762b47ea0e82df5422212c80f2a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0175.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 639 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '700' where the text layer prints 'TOO'; DEC-OCR-DIGIT"
+  },
+  "cs-art-2c:0109": {
+   "sha": "8b78ab881eb1e28f",
+   "page": 498,
+   "source_id": "OR27-2",
+   "pdf_page": 504,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "2",
+    "5"
+   ],
+   "corrections": [
+    {
+     "ocr": "3",
+     "printed": "2"
+    }
+   ],
+   "crop_sha256": "e671466304f888b1b4e6bca9abe1414a536f5e7111ec984720e56d082f537b7f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0109.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 504 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2' where the text layer prints '3'; DEC-OCR-DIGIT"
+  },
+  "cs-art-2c:0126": {
+   "sha": "6f60977d1628d894",
+   "page": 497,
+   "source_id": "OR27-2",
+   "pdf_page": 503,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "1",
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "3",
+     "printed": "2"
+    }
+   ],
+   "crop_sha256": "545a975c8ec48c0d6dfa35ecc97d2472a84255354d99809cd1cf4df7a6438eb4",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0126.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 503 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2' where the text layer prints '3'; DEC-OCR-DIGIT"
+  },
+  "us-art-reserve-horse:0239": {
+   "sha": "a3c0d398cf854b5d",
+   "page": 1023,
+   "source_id": "OR27-1",
+   "pdf_page": 1047,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "322"
+   ],
+   "corrections": [
+    {
+     "ocr": "333",
+     "printed": "322"
+    }
+   ],
+   "crop_sha256": "bab568ac58b2ecbfdec4be37f92470638b4405f4c7b6683052612e11c26167fd",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0239.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 1047 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '322' where the text layer prints '333'; DEC-OCR-DIGIT"
+  },
+  "us-cav:0187": {
+   "sha": "996719ee2a44174f",
+   "page": 947,
+   "source_id": "OR27-1",
+   "pdf_page": 971,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "12",
+    "242"
+   ],
+   "corrections": [
+    {
+     "ocr": "13",
+     "printed": "12"
+    },
+    {
+     "ocr": "343",
+     "printed": "242"
+    }
+   ],
+   "crop_sha256": "458eb49b2bec855920bf859727f8014351842ecb65ed342fb3b786de26c360cb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-cav-0187.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 971 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '12'; '242' where the text layer prints '13'; '343'; DEC-OCR-DIGIT"
   }
  }
 }

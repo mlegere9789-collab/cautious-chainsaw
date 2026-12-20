@@ -48,6 +48,8 @@ def main(argv):
                 detail.append({'file': os.path.basename(f), 'line': n, 'id': o.get('id'), 'source_id': sid, 'result': 'source_missing', 'error': str(e)[:160]})
                 continue
             q, off = o['quote'], o['offset']
+            if isinstance(o.get('image_read'), dict) and isinstance(o['image_read'].get('ocr_reading'), str):
+                q = o['image_read']['ocr_reading']       # a digit or an ordinal corrected to the scan (DEC-OCR-DIGIT): the text layer's own words stand exactly at the offset
             hits = src.locate(q)
             mode = o.get('quote_mode') or 'exact'
             if any(h['start'] == off for h in hits):

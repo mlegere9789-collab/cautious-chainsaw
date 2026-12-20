@@ -18,6 +18,7 @@ import kit_evidence_rowsum as RS
 import kit_evidence_qc13 as Q13
 import kit_evidence_qc14 as Q14
 import kit_evidence_qc15 as Q15
+import kit_evidence_digitread as DR
 import kit_gap_precision as GP
 
 EV = K.EV
@@ -550,6 +551,14 @@ def check_evidence(R, n, o, units, order, kit, cat):
         start, end = good[0]['start'], good[0]['end']
         if good[0]['via'] == 'hyphen':
             W('HYPHEN', 'matched with line-end hyphenation ignored')
+    elif o.get('image_read') is not None:
+        # DEC-OCR-DIGIT: a digit or an ordinal corrected to the printed reading, on a scan record (kit_evidence_digitread.py)
+        start, end, ierrs = DR.verify(o, src, lid, off)
+        for m in ierrs:
+            E('IMAGE_READ', m)
+        if start is None:
+            return
+        W('OCR_DIGIT_CORRECTED', 'a digit or an ordinal corrected to the scan: %s' % '; '.join('%s -> %s' % (c['ocr'], c['printed']) for c in o['image_read']['changes'] if isinstance(c, dict)))
     else:
         if hits and any(h['start'] == off for h in hits):
             start, end = off, next(h['end'] for h in hits if h['start'] == off)
@@ -560,6 +569,8 @@ def check_evidence(R, n, o, units, order, kit, cat):
                 return
             start, end = fz['start'], fz['end']
             W('OCR_CORRECTED', 'matched at %.3f similarity at offset %d' % (fz['score'], start))
+    if o.get('image_read') is not None and mode != 'ocr_corrected':
+        E('IMAGE_READ', 'image_read belongs to quote_mode ocr_corrected (a digit or an ordinal corrected to the printed reading)')
     if mode in IMAGE_MODES:
         im = o.get('image')
         ok = isinstance(im, dict) and isinstance(im.get('pdf_page'), int) and isinstance(im.get('dpi'), int) and 40 <= im['dpi'] <= 400 and set(im) <= {'pdf_page', 'dpi', 'note'}
@@ -790,7 +801,8 @@ def contract_markdown():
         'part': 'Official Records part (1, 2, 3) of the source, null for other sources', 'report_id': 'the Official Records report (`OR27-1-R037`) or state-volume section (`NY1-S012`) that contains the quote, from the tool',
         'printed_page': 'printed page of the start of the quote, from the tool (leaf map for the Official Records); for a state volume whose page model knows only a range, that range as the string "16-18" or your reading of the running heads as an integer inside it', 'printed_page_end': 'when the quote runs onto the next page', 'offset': 'character offset of the first character of the quote in the source text (UTF-8, newline kept)',
         'quote': '%d to %d characters copied from the source text (whitespace may be collapsed; a row label of an `image_row` line may be as short as 3); the shortest passage that supports exactly this claim' % (K.QUOTE_MIN, K.QUOTE_MAX), 'quote_mode': '`exact` (default), `ocr_corrected`, `image_row`',
-        'image': '`{"pdf_page", "dpi"}`: the scanned page you read, required by `ocr_corrected` and `image_row`', 'checks': 'free list of identities you verified by hand (the tool checks casualty rows itself)',
+        'image': '`{"pdf_page", "dpi"}`: the scanned page you read, required by `ocr_corrected` and `image_row`',
+        'image_read': '`{"pdf_page", "dpi", "pdf", "pdf_sha256", "crop": {"file", "sha256", "box"}, "ocr_reading", "printed_reading", "changes": [{"ocr", "printed"}]}`: an `ocr_corrected` line that corrects a digit or an ordinal of the text layer to what the page prints (DEC-OCR-DIGIT); the page was read at 300 dpi or more, the crop is kept under GOVERNANCE/horde/ws-kit/digit-reads/, the OCR reading is found exactly at the offset, the quote differs from it by the declared changes (digits and ordinals only) and nothing else, and digit-scan-record.json holds the same correction (verdict `corrected`)', 'checks': 'free list of identities you verified by hand (the tool checks casualty rows itself)',
         'conflict': '`{"key": "<unit>|<field>|<detail>", "alt": "A"}`: the line is one alternative of a source conflict; give every alternative the same key', 'supersedes': 'id of an earlier line of this file that this line replaces',
         'derived_from': 'ids of earlier lines this value is computed from (required for `basis: derived`)', 'note': 'why the quote supports the value (required for `inferred` and `plausible-procedural`)', 'register_proposal': 'file name of the proposed register entry (required for `plausible-procedural`)',
         'waive_numbers': 'the reason, when a number of the value cannot appear in the quote (for example a sum of two printed figures)', 'example': 'true only in examples.jsonl',
@@ -801,7 +813,7 @@ def contract_markdown():
         'moment': 'the time of day (morning, forenoon, noon, afternoon, evening, night, dusk, dawn; "earlier in the day" and "later in the day" with the day named in the note) of a line that gives one unit at one of two moments of one day, with a single-day `as_of` and a `distinct_basis`; lines of one unit with different moments are an order in time, never alternatives of a `conflict` set',
         'waive_rules': '`{"<RULE>": "<reason>"}` (%s): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver. Rules at the level warning (%s) list their hits and keep the line; a waiver turns the hit into a RULE_WAIVED warning' % (', '.join(RU.RULE_CODES), ', '.join(sorted(set(RU.RULE_LEVEL) | set(RU.ADVISORY))))}
     req = K.REQUIRED_KEYS['evidence']
-    for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
+    for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'image_read', 'checks',
               'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'as_of_basis', 'example']:
         L.append('| `%s`%s | %s |' % (k, '*' if k in req else '', rules[k]))
     L += ['', '**A gap line** (`type: gap`) records a failed lookup: `id`*, `unit_id` or `unit_ids`*, `field` or `fields`* (a list is allowed), optional `kit_field` (`*` = every dress field), `searched`* (list of `{"source_id", "terms"}`), `result`* (%s), `note`, `register_proposal`, `scope` (a `not_found` gap says what was run over the full-text index of all held texts: `{"index", "sources", "sig", "unit_terms", "field_terms", "passages", "parent_level"}`, written by `tools/bt/kit_gap_search.py`; rules GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES).' % ', '.join('`%s`' % x for x in RESULTS), '']
