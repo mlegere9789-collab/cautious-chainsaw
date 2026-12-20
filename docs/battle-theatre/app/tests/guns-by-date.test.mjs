@@ -43,7 +43,7 @@ test('alternativesOf: every lettered line is an alternative, no default; the cou
 const gbd = J('kit/guns_by_date.json'), bgFile = J('app/data/battery-guns.json');
 test('the data: battery-guns.json is what the builder gives; every row of kit/guns_by_date.json is accounted for as scheduled, carried as alternatives or left out with a reason', () => {
   assert.deepEqual(buildGuns(), bgFile, 'run node docs/battle-theatre/app/tools/build-guns.mjs');
-  const G = bgFile.guns_by_date, ids = new Set([...G.scheduled.map(x => x.id), ...G.alternatives.map(x => x.id), ...G.unscheduled.map(x => x.id)]);
+  const G = bgFile.guns_by_date, ids = new Set([...G.scheduled.map(x => x.id), ...G.single_count.map(x => x.id), ...G.alternatives.map(x => x.id), ...G.unscheduled.map(x => x.id)]);
   assert.equal(G.rows, Object.keys(gbd.batteries).length); for (const id of Object.keys(gbd.batteries)) assert.ok(ids.has(id), id);
   for (const x of G.unscheduled) assert.ok(x.reason && x.reason.length > 20, x.id);
   for (const a of G.alternatives) { assert.equal(a.default, null, a.id); assert.equal(a.selectable, true); assert.ok(a.alternatives.length >= 2 && a.alternatives.every(z => z.evidence_ids.length), a.id); }
@@ -92,4 +92,42 @@ test('crew size (Q14.7): eight and nine are the registered values, nine (the man
   const w8 = worldFromUnits(T, geo, L, { crewPerGun: 8 }), c9 = world.units.filter(u => u.crew), c8 = w8.units.filter(u => u.crew);
   assert.equal(c9.length, c8.length); assert.ok(c9.every(u => u.count === 9) && c8.every(u => u.count === 8)); assert.equal(w8.count, world.count, 'the battery\'s men are the same men: the one that is not at the piece stays with the battery'); assert.equal(w8.units.filter(u => !u.crew).reduce((a, u) => a + u.count, 0), world.units.filter(u => !u.crew).reduce((a, u) => a + u.count, 0) + c9.length); assert.equal(w8.crewPerGun, 8); assert.equal(world.crewPerGun, 9);
   const conf = J('kit/weapons.json').artillery.conflicts.find(c => c.id === 'CONF-CREW-SIZE'); assert.ok(conf && conf.positions.map(p => p.value).sort().join() === '8,9' && conf.positions.find(p => p.value === 9).tier === 'documented' && conf.positions.find(p => p.value === 8).tier === 'inferred');
+});
+
+// Triage Q14C: the guns ENGAGED are a part of the guns PRESENT. A battalion with 13 guns present and 3 engaged has 13 on the field; the two are never intersected as rival estimates of one number.
+import { verifiedGuns } from '../tools/build-guns.mjs';
+const gline = (as_of, state, total, tier = 'documented', scope = 'battalion') => ({ as_of, state, scope, total, tier, pieces: [{ printed: total + ' guns', count: total, type_id: 'napoleon_12pdr_m1857' }], evidence_ids: ['e-' + state + total + (as_of || 'u')], cite: { source_id: 'OR27-2' } });
+const bunit = id => ({ id, name: id, arm: 'artillery', level: 'battery', children: [] });
+const vbOf = (id, lines, rb) => ({ batteries: { [id]: { status: 'verified', unverified: false, guns: lines, range_by_date: rb } } });
+test('a battery with present figures is counted by them: the guns engaged are a floor, not a rival figure (13 present, 3 engaged on the same days: 13 are drawn)', () => {
+  const vb = vbOf('n', [gline(null, 'present', 13), gline('1863-07-02/1863-07-03', 'present', 13), gline('1863-07-01/1863-07-03', 'engaged', 3, 'inferred')],
+    { undated: { present: r(13) }, '1863-07-02/1863-07-03': { present: r(13) }, '1863-07-01/1863-07-03': { engaged: r(3) } });
+  const out = verifiedGuns(vb, [bunit('n')], []); assert.equal(out.length, 1); assert.equal(out[0].total, 13); assert.deepEqual(out[0].range, [13, 13]);
+});
+test('an engaged figure above the present figures is a disagreement of the record: nothing is drawn and the reason says so', () => {
+  const vb = vbOf('m', [gline('1863-07-02', 'present', 6), gline('1863-07-02', 'engaged', 9, 'inferred')], { '1863-07-02': { present: r(6), engaged: r(9) } }), rep = { scheduled: [], alternatives: [], unscheduled: [] };
+  const out = verifiedGuns(vb, [bunit('m')], [], { batteries: { m: {} } }, rep); assert.equal(out.length, 0); assert.match(rep.unscheduled[0].reason, /engaged figure \(9\) exceeds the guns present/);
+});
+test('a battery with engaged figures only keeps them as its counts (no present figure to defer to)', () => {
+  const vb = vbOf('e', [gline('1863-07-01/1863-07-03', 'engaged', 12)], { '1863-07-01/1863-07-03': { engaged: r(12) } }); assert.equal(verifiedGuns(vb, [bunit('e')], [])[0].total, 12);
+});
+test('a section engaged below the battalion total (16 present, 10 engaged on 3 July) does not reduce the count', () => {
+  const vb = vbOf('c', [gline(null, 'present', 16), gline('1863-07-01/1863-07-03', 'engaged', 16, 'inferred'), gline('1863-07-03', 'engaged', 10, 'documented', 'section')],
+    { undated: { present: r(16) }, '1863-07-01/1863-07-03': { engaged: r(16) }, '1863-07-03': { engaged: r(10) } });
+  assert.equal(verifiedGuns(vb, [bunit('c')], [])[0].total, 16);
+});
+test('the per-day schedule uses present figures and checks engaged as a floor', () => {
+  const s = scheduleOf(row({ '1863-07-01': { present: r(6) }, '1863-07-02': { present: r(4) }, '1863-07-01/1863-07-02': { engaged: r(3) } })); assert.ok(!s.gap); assert.deepEqual(s.steps.map(x => x.count), [6, 4]);
+  assert.match(scheduleOf(row({ '1863-07-01': { present: r(6) }, '1863-07-02': { present: r(4) }, '1863-07-02/1863-07-03': { engaged: r(5) } })).gap, /engaged figure of day/);
+});
+import { compositionOf } from '../tools/build-guns.mjs';
+test('composition by class: kept only where the pieces of the documented line add up to the count drawn; a type that is not settled keeps its candidates; a shared entry carries none', () => {
+  const ps = [{ printed: '10-pounder Parrotts', count: 4, type_id: '10pdr_parrott' }, { printed: '3-inch rifles', count: 6, type_id: null, type_candidates: ['3inch_ordnance_rifle', '3inch_navy_rifle'] }, { printed: 'Napoleons', count: 6, type_id: 'napoleon_12pdr_m1857' }];
+  const c = compositionOf(ps, 16); assert.equal(c.length, 3); assert.deepEqual(c[1].type_candidates, ['3inch_ordnance_rifle', '3inch_navy_rifle']); assert.equal(c[1].type_id, null);
+  assert.equal(compositionOf(ps, 15), null, 'the pieces do not add up to the count drawn'); assert.equal(compositionOf([{ printed: 'guns of Page', count: 4 }], 4), null, 'a piece with no type and no candidates');
+  const vb = vbOf('c', [{ ...gline(null, 'present', 16), pieces: ps }], { undated: { present: r(16) } }); const rec = verifiedGuns(vb, [bunit('c')], [])[0]; assert.equal(rec.composition.length, 3); assert.equal(rec.guns.length, 0, 'the world still draws from the resolved types only (the three-inch type is open)');
+});
+test('the data: Carter\'s battalion draws 16 guns of which 10 are rifled (4 Parrotts and 6 three-inch rifles), the plan\'s "ten rifled guns"', () => {
+  const v = bgFile.verified.find(x => x.history === 'cs-2c-rodes-carter'); assert.equal(v.total, 16); assert.ok(v.composition); const rifled = new Set(['10pdr_parrott', '3inch_ordnance_rifle', '3inch_navy_rifle']);
+  assert.equal(v.composition.filter(c => (c.type_id ? [c.type_id] : c.type_candidates).every(t => rifled.has(t))).reduce((n, c) => n + c.count, 0), 10);
 });

@@ -22,6 +22,12 @@ def W(wid, label, category, army, *, printed=None, specs=None, conflicts=None, n
          "valid_from": valid_from, "valid_to": valid_to}
     if keys and printed_tier:
         t, weak, why = eff_tier(printed_tier, keys)
+        if t == "documented" and not kw.get("manual_confirmation"):
+            # Law cl.4 / gate Q14.1: B.6.9 prints a source list per row and no claim-to-source map, and no extract of a cited page was checked against the row's claim
+            # (claim_support_verified is false for every source key of the kit); no manual item of drill/*.json confirms an infantry or cavalry arm. A row stays
+            # 'documented' only with a manual confirmation (the artillery pieces carry theirs); otherwise it carries the tier its evidence has, inferred.
+            t, why = "inferred", ("printed 'documented' on non-lead keys; effective tier inferred: claim support is not verified for any source key of the kit "
+                                  "and no manual item (drill/*.json) confirms the row (Law cl.4); the sources stay named")
         d.update({"tier_printed": "row source list only (no tier printed in B.6.9)", "tier": t, "weak_source": weak,
                   "tier_basis": "row-level source list; claim-to-source map not printed; claim_support_verified false"})
         if why:
@@ -99,6 +105,9 @@ W("whitworth_rifle", "Whitworth rifle", "long_arm", "confederate",
   printed=".451; barrels 33/36/39 in; effective 800-1,000 yd; hexagonal bore; ~$1,000 per cased set. American Rifleman judges Gettysburg use unlikely; popular claim of 2,000 yd is overstated",
   specs={"caliber_in": 0.451, "barrel_in": [33, 36, 39], "effective_range_yd": [800, 1000], "bore": "hexagonal", "price_usd_cased_set_approx": 1000},
   notes="Whitworth rifle in infantry hands by default is an anachronism-list failure (B.6.12 item 2); only a flagged plausible-procedural exception for Confederate sharpshooters.  The two Whitworth GUNS (artillery) are a different item (see artillery pieces).",
+  conflicts=[{"id": "CONF-WHITWORTH-BORE", "topic": "Whitworth rifle bore", "positions": [{"value_in": 0.451, "source": "the plan's table (a Wikipedia-sourced figure, not independently verified)"},
+             {"value_in": 0.438, "source": "Gibbon, The Artillerist's Manual (1860), p. 134: the hexagonal bore measures 0.438 in side to side and 0.49 in angle to angle (OCR reading of tmp/library/misc/bub_gb_8FEkwTZd9FMC_djvu.txt, page image not inspected)"}],
+             "pdf_handling": "The product keeps the plan's .451 as the catalogued value; Gibbon's two measures of the hexagon are recorded as the second position (found by the Q14 triage, tools/bt/q14_search_logs.py ARMS hits)", "status": "carried"}],
   keys=["Wiki-Whitworth", "AR-Guns", "AR-Sharpshooting"], infantry_default_barred=True)
 W("kerr_rifle", "Kerr", "long_arm", "confederate", printed=".442; specs otherwise a gap", specs={"caliber_in": 0.442}, spec_gaps=["specs otherwise a gap"], gap_ids=["G17"], keys=["AR-Sharpshooting"])
 W("enfield_musketoon", "Enfield musketoon", "carbine", "confederate", printed="Named only as a prized sharpshooter arm; specs gap", spec_gaps=["specs gap"], gap_ids=["G17"], keys=["AR-Sharpshooting"], printed_tier=None)

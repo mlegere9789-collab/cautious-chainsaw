@@ -436,7 +436,14 @@ def q144_rates(rec, env, D, K, ocr, rows, gap_entries=None):
             if bad:
                 rec.item(iid, 'FAIL', '%d of %d plans exceed the ceiling in scenario %s' % (len(bad), len(scen[sid_]), sid_), ev, **kw)
             elif has_undocumented:
-                rec.item(iid, 'BLOCKED-INPUT', 'input missing: a documented maximum rate for every weapon class of the plans (a muzzle-loading long arm has none): the plans stay inside the ceilings in scenario %s but that is not a pass' % sid_, ev, **kw)
+                # the same reading as the per-plan item of the default scenario (spec Q14.4: an item that rests on a typical, inferred or lead-sourced figure is COVERED at best, which keeps Q14 INCOMPLETE; X-46): the plans of this scenario
+                # stay inside the plan's typical ceiling, no maximum is documented (W.1 gap), the gap's L3 register entry covers it. COVERED is never a pass and never lifts the verdict.
+                ok, why, states = covered_by_register(env, gap_entries['rate'])
+                ev['register'] = states
+                if ok:
+                    rec.item(iid, 'COVERED', 'every plan stays inside the plan\'s typical ceiling in scenario %s but no maximum is documented for a muzzle-loading long arm (W.1 gap); covered by an L3 register entry, never a pass' % sid_, ev, **kw)
+                else:
+                    rec.item(iid, 'BLOCKED-INPUT', 'input missing: a documented maximum rate for every weapon class of the plans (a muzzle-loading long arm has none) and the gap is not covered (%s): the plans stay inside the ceilings in scenario %s but that is not a pass' % ('; '.join(why), sid_), ev, **kw)
             else:
                 rec.item(iid, 'PASS', 'every plan stays inside the documented maximum in scenario %s' % sid_, ev, **kw)
     if not scen.get('default'):
@@ -541,6 +548,7 @@ def q145_counts(rec, env, D, K, rows, rowmap):
             rec.item('Q14/Q14.5/%s/default' % bid, 'BLOCKED-INPUT', 'input missing: the verified battery table has %s for this battery' % ('no row' if t is None else 'no verified gun count (status %s)' % t.get('status')), ev, **kw)
             continue
         cmp_, shared_dates = [], []
+        has_present = any('present' in st for st in t['range_by_date'].values())        # PRESENT decides the count, ENGAGED is a floor under it (spec: "guns present"; the guns engaged are a part of the guns present, not a rival figure for the same number)
         for d, st in sorted(t['range_by_date'].items()):
             end = date_end_min(d)
             if d == 'undated':                          # a figure the record states for the unit without a date (the table's own key): it holds at any time the unit is on the field
@@ -553,7 +561,13 @@ def q145_counts(rec, env, D, K, rows, rowmap):
                 by_day = entry_guns_on([b] + [bats_by_id[m] for m in mates if m in bats_by_id], d)
                 shared_dates.append(d)
             have = by_day[0] if len(set(by_day)) == 1 else by_day
-            ok = all(any(r['low'] <= h <= r['high'] for s_, r in st.items() if s_ in ('present', 'engaged')) for h in by_day)
+            if has_present:
+                eq = [r for s_, r in st.items() if s_ == 'present']                             # a key that prints a present figure: the count lies inside it
+                fl = [r['low'] for s_, r in st.items() if s_ == 'engaged']                        # the guns engaged on the key are never more than the guns drawn
+                counts = [r for s_, r in st.items() if s_ in ('present', 'engaged')]      # a key with no present or engaged figure (only lost, disabled, captured) states no count of the guns on the field: as before it is not satisfiable here (the layer carries losses as transitions and the gate does not compare them yet)
+                ok = bool(counts) and all(((any(r['low'] <= h <= r['high'] for r in eq)) if eq else True) and all(h >= f for f in fl) for h in by_day)
+            else:
+                ok = all(any(r['low'] <= h <= r['high'] for s_, r in st.items() if s_ in ('present', 'engaged')) for h in by_day)
             cmp_.append(dict({'date': d, 'layer_guns': have, 'present': present, 'table': {s_: [r['low'], r['high']] for s_, r in st.items()}, 'ok': ok}, **({'entry_members': [b['id']] + mates} if mates else {})))
         types = set(x['type_id'] for x in g['types'])
         cand = set()

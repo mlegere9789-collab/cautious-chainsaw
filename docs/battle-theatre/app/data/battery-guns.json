@@ -732,7 +732,42 @@
    "evidence_ids": [
     "cs-art-1c:0087"
    ],
-   "basis": "documented in the verified battery table: one count (15) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    },
+    {
+     "count": 3,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Napoleons"
+    },
+    {
+     "count": 1,
+     "type_id": "24pdr_howitzer",
+     "type_candidates": [],
+     "printed": "24-pounder howitzer"
+    },
+    {
+     "count": 3,
+     "type_id": "12pdr_howitzer",
+     "type_candidates": [],
+     "printed": "12-pounder howitzers"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (15) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "cs-1c-res-art-alexander-bath",
@@ -765,6 +800,14 @@
    ],
    "evidence_ids": [
     "cs-art-1c:0101"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "four Napoleons"
+    }
    ],
    "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
@@ -799,6 +842,14 @@
    ],
    "evidence_ids": [
     "cs-art-1c:0102"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "24pdr_howitzer",
+     "type_candidates": [],
+     "printed": "four 24-pounder howitzers"
+    }
    ],
    "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
   },
@@ -847,7 +898,21 @@
     "cs-art-1c:0091",
     "cs-art-1c:0094"
    ],
-   "basis": "documented in the verified battery table: one count (10) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 8,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "eight Napoleon guns"
+    },
+    {
+     "count": 2,
+     "type_id": "12pdr_howitzer",
+     "type_candidates": [],
+     "printed": "two 12-pounder howitzers"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (10) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "cs-2c-johnson-andrews",
@@ -870,14 +935,6 @@
     "undated": [
      16,
      16
-    ],
-    "1863-07-01/1863-07-03": [
-     16,
-     16
-    ],
-    "1863-07-02": [
-     16,
-     16
     ]
    },
    "source_keys": [
@@ -886,7 +943,133 @@
    "evidence_ids": [
     "cs-art-2c:0091"
    ],
-   "basis": "documented in the verified battery table: one count (16) lies inside the documented figures of all 3 date(s) in the states present or engaged"
+   "engaged_floor": 16,
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (16) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 16, are a part of them)"
+  },
+  {
+   "history": "cs-2c-res-art-nelson",
+   "history_name": "Nelson's battalion",
+   "total": 13,
+   "range": [
+    13,
+    13
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "13 guns in three batteries",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     13,
+     13
+    ],
+    "1863-07-02/1863-07-03": [
+     13,
+     13
+    ]
+   },
+   "source_keys": [
+    "ALEXANDER-1907",
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0089",
+    "cs-art-2c:0093"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 32,
+      "count": 13,
+      "keys": [
+       "undated",
+       "1863-07-02/1863-07-03"
+      ],
+      "evidence_ids": [
+       "cs-art-2c:0089",
+       "cs-art-2c:0093"
+      ],
+      "tier": "documented",
+      "from_min": 44640,
+      "basis": "the documented figures of days 31 to 32 (days since 1863-06-01) allow 13 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 13,
+    "least": 13,
+    "documented_days": [
+     31,
+     32
+    ],
+    "tier": "documented",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "engaged_floor": 3,
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (13) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 3, are a part of them)"
+  },
+  {
+   "history": "cs-2c-rodes-carter",
+   "history_name": "Carter's battalion",
+   "total": 16,
+   "range": [
+    16,
+    16
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     16,
+     16
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0086",
+    "cs-art-2c:0092"
+   ],
+   "engaged_floor": 16,
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    },
+    {
+     "count": 6,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Napoleons"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (16) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 16, are a part of them)"
   },
   {
    "history": "cs-3c-anderson-cutts",
@@ -921,7 +1104,138 @@
    "evidence_ids": [
     "cs-art-3c:0053"
    ],
-   "basis": "documented in the verified battery table: one count (17) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "20pdr_parrott",
+     "type_candidates": [],
+     "printed": "20-pounder Parrotts"
+    },
+    {
+     "count": 3,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles (navy Parrotts, the remarks say)"
+    },
+    {
+     "count": 3,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Napoleons"
+    },
+    {
+     "count": 5,
+     "type_id": "12pdr_howitzer",
+     "type_candidates": [],
+     "printed": "12-pounder howitzers"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (17) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
+  },
+  {
+   "history": "cs-3c-heth-garnett",
+   "history_name": "Garnett's battalion",
+   "total": 11,
+   "range": [
+    11,
+    11
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 12-pounder howitzers",
+   "tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     11,
+     11
+    ],
+    "1863-07-02/1863-07-03": [
+     6,
+     15
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0057"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 32,
+      "count": 11,
+      "keys": [
+       "undated",
+       "1863-07-02/1863-07-03"
+      ],
+      "evidence_ids": [
+       "cs-art-3c:0057",
+       "cs-art-3c:0064",
+       "cs-art-3c:0065"
+      ],
+      "tier": "inferred",
+      "from_min": 44640,
+      "basis": "the documented figures of days 31 to 32 (days since 1863-06-01) allow 11 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 11,
+    "least": 11,
+    "documented_days": [
+     31,
+     32
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "engaged_floor": 9,
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    },
+    {
+     "count": 3,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Napoleons"
+    },
+    {
+     "count": 2,
+     "type_id": "12pdr_howitzer",
+     "type_candidates": [],
+     "printed": "12-pounder howitzers"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (11) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 9, are a part of them)"
   },
   {
    "history": "cs-3c-pender-poague",
@@ -958,7 +1272,8 @@
     "cs-art-3c:0055",
     "cs-art-3c:0067"
    ],
-   "basis": "documented in the verified battery table: one count (16) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (16) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "cs-3c-res-art-mcintosh",
@@ -990,7 +1305,32 @@
    "evidence_ids": [
     "cs-art-3c:0054"
    ],
-   "basis": "documented in the verified battery table: one count (15) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 7,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    },
+    {
+     "count": 2,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_whitworth"
+     ],
+     "printed": "Whitworths"
+    },
+    {
+     "count": 6,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Napoleons"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (15) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "cs-cav-horse-art",
@@ -1018,7 +1358,8 @@
    "evidence_ids": [
     "cs-cav:0261"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-11c-art-13ny",
@@ -1095,6 +1436,17 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "four 3-inch guns"
+    }
+   ],
    "basis": "documented in the verified battery table by date: the count changes on documented dates (4 from day 30, 3 from day 31; days since 1863-06-01); the most drawn at once is 4"
   },
   {
@@ -1154,7 +1506,18 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
-   "basis": "documented in the verified battery table: one count (4 to 6, the top is drawn) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4 to 6, the top is drawn) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-11c-art-1ohi",
@@ -1241,7 +1604,18 @@
      }
     ]
    },
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged; the sources conflict on the wording of the figure (A, B) but every alternative states this count"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them); the sources conflict on the wording of the figure (A, B) but every alternative states this count"
   },
   {
    "history": "us-12c-art-1nym",
@@ -1277,7 +1651,17 @@
    "evidence_ids": [
     "us-art-corps:0159"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "10pdr_parrott"
+     ],
+     "printed": "four 10-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-12c-art-4usf",
@@ -1308,7 +1692,18 @@
    "evidence_ids": [
     "us-art-corps:0160"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-12c-art-5usk",
@@ -1340,7 +1735,18 @@
     "us-art-corps:0278",
     "us-art-corps:0161"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "four 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-1c-art-1nyl",
@@ -1432,6 +1838,17 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
    "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 30, 4 from day 32; days since 1863-06-01); the most drawn at once is 6"
   },
   {
@@ -1510,7 +1927,18 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "four 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-1c-art-4usb",
@@ -1602,7 +2030,18 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "four 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-1c-art-5me",
@@ -1640,7 +2079,18 @@
     "us-art-corps:0111",
     "us-art-corps:0112"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-2c-art-1ria",
@@ -1682,7 +2132,18 @@
     "us-art-corps:0126",
     "us-art-corps:0127"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-2c-art-1rib",
@@ -1778,6 +2239,17 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
    "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 31, 4 from day 32; days since 1863-06-01); the most drawn at once is 6"
   },
   {
@@ -1815,7 +2287,18 @@
    "evidence_ids": [
     "us-art-corps:0131"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-2c-art-4usa",
@@ -1852,7 +2335,18 @@
    "evidence_ids": [
     "us-art-corps:0132"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-3c-art-1njb",
@@ -1888,7 +2382,17 @@
    "evidence_ids": [
     "us-art-corps:0136"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "10pdr_parrott"
+     ],
+     "printed": "six 10-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-3c-art-1nyd",
@@ -1919,7 +2423,18 @@
    "evidence_ids": [
     "us-art-corps:0135"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-3c-art-1rie",
@@ -1950,7 +2465,18 @@
    "evidence_ids": [
     "us-art-corps:0137"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-3c-art-4ny",
@@ -2025,7 +2551,17 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "10pdr_parrott"
+     ],
+     "printed": "six 10-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-3c-art-4usk",
@@ -2084,7 +2620,18 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
-   "basis": "documented in the verified battery table: one count (4 to 6, the top is drawn) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4 to 6, the top is drawn) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-5c-art-1nyc",
@@ -2115,7 +2662,18 @@
    "evidence_ids": [
     "us-art-corps:0144"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "four 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-5c-art-1ohl",
@@ -2146,7 +2704,18 @@
    "evidence_ids": [
     "us-art-corps:0143"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-5c-art-3ma",
@@ -2177,7 +2746,18 @@
    "evidence_ids": [
     "us-art-corps:0141"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-5c-art-5usd",
@@ -2213,7 +2793,17 @@
    "evidence_ids": [
     "us-art-corps:0140"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "10pdr_parrott"
+     ],
+     "printed": "six 10-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-5c-art-5usi",
@@ -2244,7 +2834,18 @@
    "evidence_ids": [
     "us-art-corps:0142"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "four 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-6c-art-1ny",
@@ -2275,7 +2876,18 @@
    "evidence_ids": [
     "us-art-corps:0145"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-fitzhugh-1nj",
@@ -2311,7 +2923,17 @@
    "evidence_ids": [
     "us-art-reserve-horse:0181"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "10pdr_parrott"
+     ],
+     "printed": "six 10-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-fitzhugh-1nyg",
@@ -2353,7 +2975,18 @@
     "us-art-reserve-horse:0182",
     "us-art-reserve-horse:0183"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-fitzhugh-1nyk",
@@ -2384,7 +3017,18 @@
    "evidence_ids": [
     "us-art-reserve-horse:0184"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-fitzhugh-6me",
@@ -2427,7 +3071,18 @@
     "us-art-reserve-horse:0179",
     "us-art-reserve-horse:0178"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "four 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-fitzhugh-mda",
@@ -2464,7 +3119,18 @@
    "evidence_ids": [
     "us-art-reserve-horse:0180"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-huntington-1nh",
@@ -2501,7 +3167,18 @@
    "evidence_ids": [
     "us-art-reserve-horse:0170"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-huntington-1ohh",
@@ -2538,7 +3215,18 @@
    "evidence_ids": [
     "us-art-reserve-horse:0171"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-huntington-1paf",
@@ -2574,7 +3262,8 @@
     "us-art-reserve-horse:0172",
     "us-art-reserve-horse:0174"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged. One figure for 2 roster units (us-art-reserve-huntington-1paf, us-art-reserve-huntington-1pag): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them). One figure for 2 roster units (us-art-reserve-huntington-1paf, us-art-reserve-huntington-1pag): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
    "shared_entry": {
     "members": [
      "us-art-reserve-huntington-1paf",
@@ -2626,7 +3315,8 @@
     "us-art-reserve-horse:0173",
     "us-art-reserve-horse:0175"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged. One figure for 2 roster units (us-art-reserve-huntington-1paf, us-art-reserve-huntington-1pag): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them). One figure for 2 roster units (us-art-reserve-huntington-1paf, us-art-reserve-huntington-1pag): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
    "shared_entry": {
     "members": [
      "us-art-reserve-huntington-1paf",
@@ -2683,7 +3373,17 @@
     "us-art-reserve-horse:0176",
     "us-art-reserve-horse:0177"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "10pdr_parrott"
+     ],
+     "printed": "four 10-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-mcgilvery-15ny",
@@ -2725,7 +3425,18 @@
     "us-art-reserve-horse:0157",
     "us-art-reserve-horse:0158"
    ],
-   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "four 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (4) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-mcgilvery-5ma",
@@ -2767,7 +3478,18 @@
     "us-art-reserve-horse:0153",
     "us-art-reserve-horse:0154"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "six 3-inch"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-mcgilvery-pac",
@@ -2848,6 +3570,7 @@
     "entry_peak": 6,
     "entry_least": 5
    },
+   "composition": null,
    "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 31, 5 from day 32; days since 1863-06-01); the most drawn at once is 6. One figure for 2 roster units (us-art-reserve-mcgilvery-pac, us-art-reserve-mcgilvery-paf): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
    "shared_entry": {
     "members": [
@@ -2945,6 +3668,7 @@
     "entry_peak": 6,
     "entry_least": 5
    },
+   "composition": null,
    "basis": "documented in the verified battery table by date: the count changes on documented dates (6 from day 31, 5 from day 32; days since 1863-06-01); the most drawn at once is 6. One figure for 2 roster units (us-art-reserve-mcgilvery-pac, us-art-reserve-mcgilvery-paf): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
    "shared_entry": {
     "members": [
@@ -3003,7 +3727,18 @@
     "us-art-reserve-horse:0145",
     "us-art-reserve-horse:0146"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-ransom-3usf",
@@ -3080,7 +3815,8 @@
     "entry_peak": 6,
     "entry_least": 6
    },
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged. One figure for 2 roster units (us-art-reserve-ransom-3usf, us-art-reserve-ransom-3usk): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). One figure for 2 roster units (us-art-reserve-ransom-3usf, us-art-reserve-ransom-3usk): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
    "shared_entry": {
     "members": [
      "us-art-reserve-ransom-3usf",
@@ -3173,7 +3909,8 @@
     "entry_peak": 6,
     "entry_least": 6
    },
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present or engaged. One figure for 2 roster units (us-art-reserve-ransom-3usf, us-art-reserve-ransom-3usk): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). One figure for 2 roster units (us-art-reserve-ransom-3usf, us-art-reserve-ransom-3usk): 3 of the entry's 6 are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)",
    "shared_entry": {
     "members": [
      "us-art-reserve-ransom-3usf",
@@ -3231,7 +3968,18 @@
     "us-art-reserve-horse:0168",
     "us-art-reserve-horse:0151"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-ransom-5usc",
@@ -3273,7 +4021,18 @@
     "us-art-reserve-horse:0152",
     "us-art-reserve-horse:0169"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "six 12-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-taft-2ct",
@@ -3319,7 +4078,23 @@
     "us-art-reserve-horse:0166",
     "us-art-reserve-horse:0167"
    ],
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "14pdr_james_rifle",
+     "type_candidates": [],
+     "printed": "four James rifled guns"
+    },
+    {
+     "count": 2,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_howitzer"
+     ],
+     "printed": "two howitzers"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
    "history": "us-art-reserve-taft-5ny",
@@ -3402,13 +4177,47 @@
     "tier": "documented",
     "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
    },
-   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present or engaged"
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "20pdr_parrott"
+     ],
+     "printed": "six 20-pounders"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (6) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   }
  ],
  "guns_by_date": {
   "rows": 33,
   "basis": "kit/guns_by_date.json (tools/bt/build_guns_by_date.py, DEC-DELEG-K K7)",
   "scheduled": [
+   {
+    "id": "cs-2c-res-art-nelson",
+    "name": "Nelson's battalion",
+    "steps": [
+     [
+      31,
+      13
+     ]
+    ],
+    "transitions": 0,
+    "per_date": false
+   },
+   {
+    "id": "cs-3c-heth-garnett",
+    "name": "Garnett's battalion",
+    "steps": [
+     [
+      31,
+      11
+     ]
+    ],
+    "transitions": 0,
+    "per_date": false
+   },
    {
     "id": "us-11c-art-13ny",
     "name": "13th NY",
@@ -3600,6 +4409,14 @@
     ],
     "transitions": 1,
     "per_date": false
+   }
+  ],
+  "single_count": [
+   {
+    "id": "cs-2c-rodes-carter",
+    "name": "Carter's battalion",
+    "count": 16,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (16) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
    }
   ],
   "alternatives": [
@@ -3854,18 +4671,6 @@
    {
     "id": "cs-2c-res-art-1vaartbn",
     "reason": "the verified table gives status inferred with no verified count"
-   },
-   {
-    "id": "cs-2c-res-art-nelson",
-    "reason": "no count lies inside every documented figure of day 30 (1863-06-01 + 30 days): undated 13; 1863-07-01/1863-07-03 3"
-   },
-   {
-    "id": "cs-2c-rodes-carter",
-    "reason": "no count lies inside every documented figure of day 32 (1863-06-01 + 32 days): undated 16; 1863-07-01/1863-07-03 16; 1863-07-03 10"
-   },
-   {
-    "id": "cs-3c-heth-garnett",
-    "reason": "no count lies inside every documented figure of day 31 (1863-06-01 + 31 days): undated 11; 1863-07-02 9; 1863-07-02/1863-07-03 6 to 15"
    },
    {
     "id": "cs-3c-res-art-pegram",

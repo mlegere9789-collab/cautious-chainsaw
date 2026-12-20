@@ -544,7 +544,24 @@
     "bore": "hexagonal",
     "price_usd_cased_set_approx": 1000
    },
-   "conflicts": [],
+   "conflicts": [
+    {
+     "id": "CONF-WHITWORTH-BORE",
+     "topic": "Whitworth rifle bore",
+     "positions": [
+      {
+       "value_in": 0.451,
+       "source": "the plan's table (a Wikipedia-sourced figure, not independently verified)"
+      },
+      {
+       "value_in": 0.438,
+       "source": "Gibbon, The Artillerist's Manual (1860), p. 134: the hexagonal bore measures 0.438 in side to side and 0.49 in angle to angle (OCR reading of tmp/library/misc/bub_gb_8FEkwTZd9FMC_djvu.txt, page image not inspected)"
+      }
+     ],
+     "pdf_handling": "The product keeps the plan's .451 as the catalogued value; Gibbon's two measures of the hexagon are recorded as the second position (found by the Q14 triage, tools/bt/q14_search_logs.py ARMS hits)",
+     "status": "carried"
+    }
+   ],
    "notes": "Whitworth rifle in infantry hands by default is an anachronism-list failure (B.6.12 item 2); only a flagged plausible-procedural exception for Confederate sharpshooters.  The two Whitworth GUNS (artillery) are a different item (see artillery pieces).",
    "spec_gaps": [],
    "gap_ids": [],

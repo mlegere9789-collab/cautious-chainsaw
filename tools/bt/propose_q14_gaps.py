@@ -39,6 +39,8 @@ MAP = collections.OrderedDict([
     ('emplacement-row-nothing-comparable', 'q14-emplacement-guns'),
     ('formation-total-not-split', 'q14-formation-guns-not-split'),
     ('count-differs-by-date', 'q14-guns-by-date'),
+    ('inferred-count-not-adopted', 'q14-guns-by-date'),
+    ('undated-figure-vs-dated-figure', 'q14-guns-by-date'),
     ('conflict-count-not-adopted', 'q14-guns-by-date'),
     ('count-stated-battery-not-drawn', 'q14-battery-not-drawn-no-place'),
     ('army-total-outside-printed-range', 'q14-army-gun-totals'),

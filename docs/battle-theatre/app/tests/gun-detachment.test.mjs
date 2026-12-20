@@ -21,7 +21,7 @@ import { measureGunPlay } from '../src/crowd/gun-play.mjs';
 import { GunScene } from '../src/crowd/gun-scene.mjs';
 
 const NAP = 'napoleon_12pdr_m1857', BASE = { min: 30, max: 60 };
-// the pieces that serve in the real scenario once the windows of the reports are read (DEC-DELEG-K K9; tools/bt/gun_fire_windows.py): 21 batteries, 127 of 335 pieces (K8 had 4 batteries, 29 pieces)
+// the pieces that serve in the real scenario once the windows of the reports are read (DEC-DELEG-K K9; tools/bt/gun_fire_windows.py): 21 batteries, 127 of 362 pieces (K8 had 4 batteries, 29 pieces)
 const PIECES_SERVING = 127, BATTERIES_SERVING = ['cs-1c-mclaws-cabell', 'cs-1c-res-art-alexander-bath', 'cs-1c-res-art-alexander-madisonla', 'cs-2c-johnson-andrews', 'us-12c-art-1nym', 'us-12c-art-4usf', 'us-12c-art-5usk', 'us-1c-art-1nyl', 'us-1c-art-1pab', 'us-3c-art-1njb', 'us-3c-art-4ny', 'us-3c-art-4usk', 'us-5c-art-5usd', 'us-art-reserve-fitzhugh-1nyg', 'us-art-reserve-fitzhugh-mda', 'us-art-reserve-mcgilvery-15ny', 'us-art-reserve-mcgilvery-5ma', 'us-art-reserve-mcgilvery-9ma', 'us-art-reserve-mcgilvery-pac', 'us-art-reserve-mcgilvery-paf', 'us-art-reserve-taft-5ny'];
 const skeleton = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/figures3d/skeleton.json'), 'utf8'));
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));

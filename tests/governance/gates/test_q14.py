@@ -239,6 +239,46 @@ class Rates(unittest.TestCase):                        # Q14.4
         r = one(run(D=D), 'Q14.4', 'plans-scan/sample-1')
         self.assertEqual(r['result'], 'FAIL')
 
+    def _musket_scan(self):
+        D = F.q14_dump()
+        D['scenarios'] = ['default', 'sample-1']
+        m = dict(D['plans']['default'][0], weapon='long_arm', mode='file', activity='fire', animator='us-b1#m0', max_in_60s={'count': 3, 'figure': 0, 't_s': 1.0})
+        D['plans']['sample-1'] = [m]
+        return D
+
+    def _register_root(self, eid, with_log=True):
+        root = tempfile.mkdtemp(prefix='q14-reg-')
+        gov = os.path.join(root, 'docs', 'battle-theatre', 'GOVERNANCE')
+        os.makedirs(os.path.join(gov, 'register', 'search_logs'))
+        entry = {k: 'x' for k in ('title', 'cat', 'desc', 'why', 'searched', 'subst', 'recon', 'tier', 'marking', 'owner_q')}
+        entry.update({'id': eid, 'rids': ['R04'], 'status': 'open'})
+        F.dump_json(os.path.join(gov, 'register_index.json'), [entry])
+        with open(os.path.join(gov, 'register', eid + '.md'), 'w') as f:
+            f.write('x')
+        if with_log:
+            F.dump_json(os.path.join(gov, 'register', 'search_logs', eid + '.json'), [{'source_id': 'HARDEE-1861a', 'locator': 'p. 1', 'date_searched': '2026-12-04', 'result': 'negative', 'note': '0 hits'}])
+        return root
+
+    def test_a_scan_item_of_another_scenario_that_rests_on_the_plans_typical_figure_is_covered_by_the_gap_entry_like_the_default_item_and_never_a_pass(self):
+        # spec Q14.4 / X-46: an item that rests on a typical or lead-sourced figure is COVERED at best (it keeps the verdict INCOMPLETE)
+        out = run(D=self._musket_scan(), root=self._register_root('EG-TEST-R'), gap_entries=dict(Q.GAP_ENTRIES, rate=['EG-TEST-R']))
+        r = one(out, 'Q14.4', 'plans-scan/sample-1')
+        self.assertEqual(r['result'], 'COVERED', r['reason'])
+        self.assertFalse(r['pass'])
+        self.assertNotEqual(out['verdict'], 'PASS')
+
+    def test_a_scan_item_with_no_covering_entry_stays_blocked(self):
+        r = one(run(D=self._musket_scan(), root=self._register_root('EG-TEST-S', with_log=False), gap_entries=dict(Q.GAP_ENTRIES, rate=['EG-TEST-S'])), 'Q14.4', 'plans-scan/sample-1')
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        r = one(run(D=self._musket_scan(), gap_entries=dict(Q.GAP_ENTRIES, rate=[])), 'Q14.4', 'plans-scan/sample-1')
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+
+    def test_a_scan_item_with_a_plan_over_the_ceiling_still_fails_whatever_the_register_says(self):
+        D = self._musket_scan()
+        D['plans']['sample-1'][0]['max_in_60s']['count'] = 4
+        r = one(run(D=D, root=self._register_root('EG-TEST-R'), gap_entries=dict(Q.GAP_ENTRIES, rate=['EG-TEST-R'])), 'Q14.4', 'plans-scan/sample-1')
+        self.assertEqual(r['result'], 'FAIL')
+
 
 D2, D3 = 31 * 1440, 32 * 1440                    # 1863-07-02 and 1863-07-03 as minutes since 1863-06-01
 
@@ -370,6 +410,46 @@ class Counts(unittest.TestCase):                       # Q14.5
         D = self._scheduled([(D2, 4), (D3 + 600, 6)], count=6)   # 4, then 6 from 10:00 on 3 July: the 6 is on the field on a day whose figure is 4
         self.assertEqual(one(run(D=D, vb=self._two_dates(c2=4, c3=4)), 'Q14.5', '/us-b1/')['result'], 'FAIL')
 
+    # ---- Triage Q14C: the guns ENGAGED are a part of the guns PRESENT: a battalion with 13 present and 3 engaged has 13 on the field
+    def _present_engaged(self, present=13, engaged=3):
+        vb = F.q14_vb(count=present, date='1863-07-02/1863-07-03')
+        row = vb['batteries']['us-b1']
+        row['range_by_date']['1863-07-01/1863-07-03'] = {'engaged': {'low': engaged, 'high': engaged, 'lines': 1}}
+        row['guns'].append({'as_of': '1863-07-01/1863-07-03', 'state': 'engaged', 'pieces': row['guns'][0]['pieces'], 'total': engaged, 'tier': 'inferred'})
+        return vb
+
+    def _drawn(self, n):
+        D = F.q14_dump()
+        D['batteries'][0]['guns']['count'] = n
+        D['batteries'][0]['world']['guns'] = n
+        D['plans']['default'][0]['n'] = n
+        return D
+
+    def test_a_battery_with_present_figures_is_compared_with_them_the_guns_engaged_are_a_floor_not_a_rival_count(self):
+        r = one(run(D=self._drawn(13), vb=self._present_engaged(13, 3)), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'PASS', r['reason'])
+
+    def test_drawing_the_engaged_number_when_more_guns_are_present_fails(self):
+        r = one(run(D=self._drawn(3), vb=self._present_engaged(13, 3)), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'FAIL')
+
+    def test_fewer_guns_drawn_than_the_guns_engaged_fails_even_where_the_present_range_allows_it(self):
+        vb = self._present_engaged(13, 3)
+        vb['batteries']['us-b1']['range_by_date']['1863-07-02/1863-07-03']['present'].update({'low': 2, 'high': 13})     # present: 2 to 13, engaged: 3
+        self.assertEqual(one(run(D=self._drawn(3), vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        r = one(run(D=self._drawn(2), vb=vb), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'FAIL')
+
+    def test_a_key_that_states_only_a_loss_is_no_count_of_the_guns_present_and_stays_unsatisfiable_as_before(self):
+        vb = self._present_engaged(13, 3)
+        vb['batteries']['us-b1']['range_by_date']['1863-07-03'] = {'lost': {'low': 2, 'high': 2, 'lines': 1}}
+        self.assertEqual(one(run(D=self._drawn(13), vb=vb), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
+    def test_a_battery_with_engaged_figures_only_is_still_compared_with_them_as_counts(self):
+        vb = F.q14_vb(count=6, date='1863-07-02', state='engaged')
+        self.assertEqual(one(run(vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        self.assertEqual(one(run(D=self._drawn(5), vb=vb), 'Q14.5', '/us-b1/')['result'], 'FAIL')
+
     def test_an_unverified_row_is_blocked_not_failed(self):
         vb = F.q14_vb()
         vb['batteries']['us-b1'].update({'unverified': True, 'range_by_date': {}})
@@ -494,6 +574,33 @@ class Emplacements(unittest.TestCase):                   # Q14.5 per emplacement
         r = self.one([erow('G-90', [ref(guns=KE.GUNS('six Napoleons', 6, ['napoleon_12pdr_m1857']))])])
         self.assertEqual(r['result'], 'FAIL')
         self.assertIn('not among the printed type', r['reason'])
+
+    # ---- Triage Q14C: a printed count BY CLASS ("ten rifled guns") is compared with the guns of that class of the battalion, not with all its guns
+    def _class_world(self, comp):
+        roster, bats, kit = emp_world()
+        bats = [dict(b, guns=dict(b['guns'])) for b in bats]
+        bats[0]['guns']['composition'] = comp
+        return roster, bats, kit
+
+    def _class_row(self, n):
+        return erow('G-90', [ref(guns=KE.GUNS('%d rifled guns' % n, n, None, 'rifled'))])
+
+    def test_a_count_by_class_is_the_count_of_that_class_in_the_composition_not_the_total(self):
+        comp = [{'count': 4, 'type_id': '10pdr_parrott', 'type_candidates': [], 'printed': 'p'}, {'count': 2, 'type_id': 'napoleon_12pdr_m1857', 'type_candidates': [], 'printed': 'n'}]
+        roster, bats, kit = self._class_world(comp)
+        r = self.one([self._class_row(4)], roster=roster, bats=bats, kit=kit)            # 4 rifled of 6 drawn: the row's four
+        self.assertEqual(r['result'], 'PASS', r['reason'])
+        r = self.one([self._class_row(6)], roster=roster, bats=bats, kit=kit)            # the total is 6 but the class count is 4
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('4 rifled guns', r['reason'])
+
+    def test_a_count_by_class_with_no_composition_or_a_type_partly_in_the_class_blocks_never_fails_on_the_total(self):
+        roster, bats, kit = self._class_world(None)
+        self.assertEqual(self.one([self._class_row(4)], roster=roster, bats=bats, kit=kit)['result'], 'BLOCKED-INPUT')
+        roster, bats, kit = self._class_world([{'count': 6, 'type_id': None, 'type_candidates': ['10pdr_parrott', 'napoleon_12pdr_m1857'], 'printed': 'x'}])
+        r = self.one([self._class_row(6)], roster=roster, bats=bats, kit=kit)
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertIn('partly inside', r['reason'])
 
     def test_a_printed_type_the_layer_leaves_open_blocks(self):
         r = self.one([erow('G-90', [ref(regiment=None, commanders=('Latimer',), printed="Latimer's", level='battalion', guns=KE.GUNS('sixteen rifles', 16, ['10pdr_parrott']))])])

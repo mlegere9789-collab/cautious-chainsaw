@@ -58,8 +58,10 @@ class Triage(unittest.TestCase):
 
     def test_the_written_triage_is_what_the_generator_gives(self):
         before = json.load(open(T.BEFORE, encoding='utf-8'))
-        now = {'run_id': RESULT['run_id'], 'counts': RESULT['counts'], 'rows': T.tally(RESULT, BAT, FORM), 'covered': sorted(i['id'] for i in RESULT['items'] if i['result'] == 'COVERED')}
-        self.assertEqual(open(T.OUT, encoding='utf-8', newline='').read(), T.render(now, before), 'run python3 -I tools/bt/q14_triage.py')
+        now = T.snapshot()                       # the scratch tally while horde/q14-triage-now.json exists (the committed Q14.json is rewritten by the chain rebuild), else the committed gate record
+        self.assertEqual(open(T.OUT, encoding='utf-8', newline='').read(), T.render(now, before, T.load_base()), 'run python3 -I tools/bt/q14_triage.py')
+        if not os.path.isfile(T.NOW):
+            self.assertEqual(now, T.snapshot_of(T.RESULT))
 
     def test_the_before_snapshot_counts_the_first_full_record(self):
         before = json.load(open(T.BEFORE, encoding='utf-8'))

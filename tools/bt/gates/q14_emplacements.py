@@ -191,7 +191,32 @@ def evaluate_row(row, ctx):
             per_day[dk] = (sum(min(c) for c in cnt), sum(max(c) for c in cnt))
         lo_s, hi_s = min(v[0] for v in per_day.values()), max(v[1] for v in per_day.values())
         shown = lambda lo, hi: lo if lo == hi else [lo, hi]  # noqa: E731
-        if g and (g.get('count') is not None or g.get('count_range')):
+        class_mode = bool(g and g.get('type_class') and not g.get('types') and (g.get('count') is not None or g.get('count_range')))
+        if class_mode:                                           # "ten rifled guns": the printed count is the count of a CLASS of the battalion's guns, not of all its guns (triage Q14C)
+            lo_p, hi_p = (g['count'], g['count']) if g.get('count') is not None else g['count_range']
+            allowed = set(ctx['type_classes'].get(g['type_class'], []))
+            inside = amb = outside = 0
+            miss = []
+            for uid in top_leaf:
+                comp = bat[uid]['guns'].get('composition')
+                if not comp or sum(c['count'] for c in comp) != hi_s or lo_s != hi_s:
+                    miss.append(uid)
+                    continue
+                for c in comp:
+                    st = set([c['type_id']] if c.get('type_id') else c.get('type_candidates') or [])
+                    if st and st <= allowed:
+                        inside += c['count']
+                    elif st & allowed:
+                        amb += c['count']
+                    else:
+                        outside += c['count']
+            if miss or amb:
+                add('blocked', 'the row prints %s (%s) for %s and the layer cannot split its guns by class: %s' % (g['printed'], g['type_class'], r['printed'], ('no composition of the count drawn for %s' % miss) if miss else '%d guns have a type that is partly inside the class' % amb))
+            elif lo_p <= inside <= hi_p:
+                add('ok', 'the product draws %d %s guns of the %s it draws for %s (%d of other classes); the row prints %s' % (inside, g['type_class'], shown(lo_s, hi_s), r['printed'], outside, g['printed']))
+            else:
+                add('fail', 'the product draws %d %s guns of the %s it draws for %s (%d of other classes); the row prints %s (%s)' % (inside, g['type_class'], shown(lo_s, hi_s), r['printed'], outside, g['printed'], [lo_p, hi_p]))
+        elif g and (g.get('count') is not None or g.get('count_range')):
             lo_p, hi_p = (g['count'], g['count']) if g.get('count') is not None else g['count_range']
             bad_days = {dk: v for dk, v in per_day.items() if not (v[0] >= lo_p and v[1] <= hi_p)}
             if not bad_days:
@@ -204,7 +229,7 @@ def evaluate_row(row, ctx):
                 add('ok', 'the product draws guns (%s) for %s' % (hi_s, r['printed']))
             else:
                 add('fail', 'the row names %s at the emplacement and the product draws no guns for it (the layer states no gun count for the unit)' % r['printed'])
-        if g and (g.get('types') or g.get('type_class')) and hi_s > 0:
+        if g and (g.get('types') or g.get('type_class')) and hi_s > 0 and not class_mode:
             allowed = set(g.get('types') or ctx['type_classes'].get(g['type_class'], []))
             have = {t['type_id'] for u in top_leaf for t in bat[u]['guns'].get('types') or []}
             if not have:
