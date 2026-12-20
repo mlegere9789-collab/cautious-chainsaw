@@ -77,6 +77,20 @@ def tier_of(lines):
     return 'documented' if lines and all(o['tier'] == 'documented' for o in lines) else 'inferred'
 
 
+def sw_of(sh, o, uid):
+    """The other members of the entry that holds this very line (`sh`: line id -> members, kit_shared_entries.shared_lines), or None for a line of the unit alone."""
+    m_ = sh.get(o['id'])
+    return [x for x in m_ if x != uid] if m_ else None
+
+
+def range_sw(sh, lines, uid, field='figure'):
+    """shared_with of a range: that of its lines when every line is the entry's, None when none is. A range that mixes the entry's figure with a figure of the unit alone cannot say whose count it is: refuse, never guess."""
+    sw = {tuple(sw_of(sh, o, uid) or ()) for o in lines}
+    if len(sw) > 1:
+        raise SystemExit('kit_verified: %s %s: a range mixes a figure of a consolidated entry with another figure: resolve it in the evidence before building' % (uid, field))
+    return list(next(iter(sw))) or None
+
+
 def build(ev_dir=K.EV, out_dir=KIT, write=True):
     gdoc = K.groups_doc()
     lines_by_unit = collections.defaultdict(list)
@@ -106,7 +120,12 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                         gaps_by[(u, f)].append({'id': o['id'], 'result': o['result'], 'searched': o['searched'], 'note': o.get('note'), 'register_proposal': o.get('register_proposal')})
     # a figure that a report prints once for a consolidated battery (Ricketts' F and G) is held by the evidence once per roster unit: it is the ENTRY's, carried once with its members (kit_shared_entries.py)
     all_lines = [o for ls_ in lines_by_unit.values() for o in ls_]
-    shared = SH.shared_lines(all_lines, 'guns')
+    groups = SH.entry_groups(all_lines)
+    shared = SH.shared_lines(all_lines, 'guns', groups)
+    OOB_SHARED = ('strength', 'casualties', 'officer', 'horses', 'ammunition', 'detachment')         # the figures of the order of battle table that a report can print once for an entry (gate Q01: summed over the members)
+    sh_oob = {f: SH.shared_lines(all_lines, f, groups) for f in OOB_SHARED}
+    entry_rows = SH.entries(all_lines)
+    entry_of = {u: e for e in entry_rows for u in e['units']}
     shared_entries = {}
     for o in all_lines:
         if o['id'] in shared:
@@ -115,6 +134,15 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                                                                                                            'printed': ' + '.join(str(p_.get('printed')) for p_ in v['pieces']), 'quote': o.get('quote'), 'cite': cite_of(o), 'evidence_ids': {}})
             e['evidence_ids'][o['unit_id']] = o['id']
     shared_entries = [dict(e, evidence_ids=dict(sorted(e['evidence_ids'].items()))) for _, e in sorted(shared_entries.items(), key=lambda kv: (kv[0][0], str(kv[0][1]), kv[0][2]))]
+    oob_shared = {}                                         # (members, field, signature) -> one line of the order of battle table's `shared_entries`
+    for f, m_ in sh_oob.items():
+        for o in all_lines:
+            if o['id'] in m_:
+                e = oob_shared.setdefault((m_[o['id']], f, SH._sig(o)), {'units': list(m_[o['id']]), 'field': f, 'as_of': o.get('as_of'), 'basis': o.get('basis'), 'value': o['value'], 'tier': o['tier'], 'quote': o.get('quote'), 'cite': cite_of(o), 'evidence_ids': {}})
+                e['evidence_ids'][o['unit_id']] = o['id']
+    oob_shared = [dict(e, evidence_ids=dict(sorted(e['evidence_ids'].items()))) for _, e in sorted(oob_shared.items(), key=lambda kv: (kv[0][0], kv[0][1], str(kv[1]['as_of']), kv[1]['evidence_ids'][kv[0][0][0]]))]
+
+
     roster_ids = {e['unit_id'] for g in gdoc['groups'] for e in g['units'] if e['in_roster']}
     aliases = crosswalk_aliases(roster_ids)
     kit_art = json.load(open(os.path.join(KIT, 'artillery_batteries.json'), encoding='utf-8'))['batteries']
@@ -142,6 +170,8 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                 rec['status'] = 'partly'
             else:
                 rec['status'] = 'unverified'
+            if uid in entry_of:                                  # the roster expands one printed entry into one unit per battery: the unit is a member of the entry, whose figures are the members' together
+                rec['entry'] = collections.OrderedDict([('members', entry_of[uid]['units']), ('printed', entry_of[uid]['printed'])])
             ro = by.get('roster', [])
             if ro:
                 v = [o['value'] for o in ro]
@@ -154,7 +184,7 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
             sg = by.get('strength', [])
             if sg:
                 figs = [dict({'basis': o['basis'], 'men': o['value']['men'], 'low': o['value']['low'], 'high': o['value']['high'], 'as_of': o.get('as_of'), 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o)},
-                             **{k: o['value'][k] for k in ('officers', 'enlisted', 'companies', 'scope') if o['value'].get(k) is not None}, **({'alt': o['conflict']['alt']} if o.get('conflict') else {})) for o in sorted(sg, key=lambda x: (x['basis'], x.get('as_of') or '', x['id']))]
+                             **{k: o['value'][k] for k in ('officers', 'enlisted', 'companies', 'scope') if o['value'].get(k) is not None}, **({'alt': o['conflict']['alt']} if o.get('conflict') else {}), **({'shared_with': sw_of(sh_oob['strength'], o, uid)} if sw_of(sh_oob['strength'], o, uid) else {})) for o in sorted(sg, key=lambda x: (x['basis'], x.get('as_of') or '', x['id']))]
                 ranges = collections.OrderedDict()
                 for key in sorted({(o['basis'], o['value']['men']) for o in sg}):
                     ks_ = [o for o in sg if (o['basis'], o['value']['men']) == key]
@@ -164,22 +194,23 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                         r = by_date.setdefault(o.get('as_of') or 'undated', {'low': o['value']['low'], 'high': o['value']['high'], 'lines': 0})
                         r['low'], r['high'], r['lines'] = min(r['low'], o['value']['low']), max(r['high'], o['value']['high']), r['lines'] + 1
                     ranges['%s|%s' % key] = {'low': min(o['value']['low'] for o in best), 'high': max(o['value']['high'] for o in best), 'tier': tier_of(best), 'lines': len(best), 'basis': basis_text('strength', key[0], key[1].replace('_', ' '), best),
-                                             'by_as_of': by_date, 'spans_dates': len(by_date) > 1}
+                                             'by_as_of': by_date, 'spans_dates': len(by_date) > 1, **({'shared_with': range_sw(sh_oob['strength'], best, uid, 'strength')} if range_sw(sh_oob['strength'], best, uid, 'strength') else {})}
                 rec['strength'] = {'figures': figs, 'ranges': ranges}
             cs = by.get('casualties', [])
             if cs:
                 tot = lambda o: cas_total(o['value'])
                 figs = [dict({'basis': o['basis'], 'period': o['value']['period'], 'killed': o['value']['killed'], 'wounded': o['value']['wounded'], 'missing': o['value']['missing'], 'total': tot(o), 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o)},
-                             **({'combined': o['value']['combined']} if o['value'].get('combined') else {})) for o in sorted(cs, key=lambda x: (x['basis'], x['id']))]
+                             **({'combined': o['value']['combined']} if o['value'].get('combined') else {}), **({'shared_with': sw_of(sh_oob['casualties'], o, uid)} if sw_of(sh_oob['casualties'], o, uid) else {})) for o in sorted(cs, key=lambda x: (x['basis'], x['id']))]
                 ranges = collections.OrderedDict()
                 for key in sorted({(o['basis'], o['value']['period']) for o in cs}):
                     ks_ = [o for o in cs if (o['basis'], o['value']['period']) == key and tot(o) is not None]   # a line that gives no aggregate makes no range
                     if ks_:
-                        ranges['%s|%s' % key] = {'total': {'low': min(tot(o) for o in ks_), 'high': max(tot(o) for o in ks_)}, 'tier': tier_of(ks_), 'lines': len(ks_), 'basis': basis_text('casualties', key[0], key[1], ks_)}
+                        ranges['%s|%s' % key] = {'total': {'low': min(tot(o) for o in ks_), 'high': max(tot(o) for o in ks_)}, 'tier': tier_of(ks_), 'lines': len(ks_), 'basis': basis_text('casualties', key[0], key[1], ks_),
+                                                 **({'shared_with': range_sw(sh_oob['casualties'], ks_, uid, 'casualties')} if range_sw(sh_oob['casualties'], ks_, uid, 'casualties') else {})}
                 rec['casualties'] = {'figures': figs, 'ranges': ranges}
             for f in ('officer', 'horses', 'ammunition', 'detachment'):
                 if by.get(f):
-                    rec[f + ('s' if f == 'officer' else '')] = [{'value': o['value'], 'basis': o['basis'], 'as_of': o.get('as_of'), 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o)} for o in sorted(by[f], key=lambda x: x['id'])]
+                    rec[f + ('s' if f == 'officer' else '')] = [{'value': o['value'], 'basis': o['basis'], 'as_of': o.get('as_of'), 'tier': o['tier'], 'evidence_ids': [o['id']], 'cite': cite_of(o), **({'shared_with': sw_of(sh_oob[f], o, uid)} if sw_of(sh_oob[f], o, uid) else {})} for o in sorted(by[f], key=lambda x: x['id'])]
             for f, key in (('arms', 'arms'), ('dress', 'dress')):
                 if by.get(f):
                     d = collections.OrderedDict()
@@ -229,8 +260,9 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
         ('rules', {'ranges': 'low is the lowest and high the highest figure of one kind (basis and men) among its documented lines (inferred lines only when no documented line exists); kinds are never mixed', 'casualty_total': 'the printed aggregate, else the sum of the three kinds when each is stated, else a statement of all three kinds together (officers and men lost), else null (never a partial sum, never 0); a combined statement of two kinds (killed and wounded) is carried in the figures as combined and makes no aggregate; a basis whose lines give no aggregate has figures and no range', 'status': 'verified = roster, commander and strength each verified; partly = some evidence; unverified = none',
                    'comparison': 'proposed for gate Q01: a layer figure passes when it lies inside the range of one kind of its unit; a unit with no verified range is reported unverified (neither pass nor failure). '
                                  'A range with spans_dates true holds figures dated differently (by_as_of gives each date its own low and high): a gate that knows the date of the figure compares it with the by_as_of entry that holds that date, and never passes it on the wide span',
+                   'shared_entries': 'the Official Records print a consolidated battery ONCE ("1st Pennsylvania Light, Batteries F and G") and the roster expands the printed token into one unit per battery: `entries` lists each such printed entry, a unit row names it in `entry`, and a figure line or range that the evidence holds identically for every member carries `shared_with` (the other members) and is listed once in `shared_entries`. The figure is the ENTRY\'s: a comparison sums the layer over the members and compares the sum with it; it is never the figure of each member (tools/bt/kit_shared_entries.py)',
                    'strength_by_as_of': 'by_as_of: each as_of of the lines of one kind with its own low, high and number of lines (undated lines under "undated"); spans_dates is true when there is more than one'}),
-        ('inputs', inputs), ('totals', dict(units=len(units), evidence_lines_used=n_ev, rejected_lines=rejected, **{k: counts[k] for k in ('verified', 'partly', 'unverified')})), ('units', units), ('roster_additions', extra_units), ('reconstructions_not_verified', recon)])
+        ('inputs', inputs), ('totals', dict(units=len(units), evidence_lines_used=n_ev, rejected_lines=rejected, entries=len(entry_rows), shared_entries=len(oob_shared), **{k: counts[k] for k in ('verified', 'partly', 'unverified')})), ('entries', entry_rows), ('shared_entries', oob_shared), ('units', units), ('roster_additions', extra_units), ('reconstructions_not_verified', recon)])
     bc = collections.Counter(b['status'] for b in bats.values())
     bat = collections.OrderedDict([('schema', SCHEMA_BAT), ('_doc', 'Verified batteries: guns by date and state as the record states them, with tier and citation ids. A battery without a non-lead source is unverified. kit_card shows what the kit tables hold now, for comparison only.'),
         ('rules', {'comparison': 'proposed for gate Q14: a drawn battery passes when its gun count equals a total of its figures for the date asked (state present or engaged), or the battery is unverified', 'status': 'verified, inferred, conflict, gap or unverified (as for the order of battle)',

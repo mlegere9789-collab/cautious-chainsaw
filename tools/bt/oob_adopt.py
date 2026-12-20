@@ -9,6 +9,8 @@ never hand-edited. `apply` adds two optional keys to a unit record and changes n
 
   commanders_verified   [{order, name, rank, tier, evidence_ids, from/to/change/role when the table has them}] the table's commanders with their order of succession, for a unit whose commander lines
                         include a documented line (a unit with inferred lines only is left with the printed commanders). The printed commanders (`commanders_printed`) stay as the PDF prints them.
+  entry                 {members, printed} for a unit that the roster expands from ONE printed entry (Ricketts' Batteries F and G: one battery, two units; kit_shared_entries.py): its figures are the members' together
+                        (a strength_verified record of such a unit carries `shared_with`, the other members), the layer gives the entry one share and splits it (strength.mjs, real.mjs), the gate sums over the members
   strength_verified     for a leaf unit (no children) that the table gives a strength: either
                         {status: 'adopted', basis_key, min, max, as_of?, tier: 'documented', basis, sources, evidence_ids, alternatives[], selection}   the documented range of one basis kind, or
                         {status: 'conflict' | 'date_unresolved', alternatives[], note}                                                                  nothing is chosen: the layer keeps its procedural share and carries the alternatives
@@ -251,12 +253,14 @@ def strength_record(tu, sources=None, evidence=None):
     if h and h['kind'] in ('upper', 'lower'):
         val = c['high'] if h['kind'] == 'upper' else c['low']
         srcs, cites, ev = _cites(c['figs'], sources)
-        return {'status': 'bound_only', 'flag': 'bound_only', 'tier': 'documented', 'default': None,
+        sw_b = sorted(ranges[c['key']].get('shared_with') or [])
+        return {'status': 'bound_only', 'flag': 'bound_only', 'tier': 'documented', 'default': None, **({'shared_with': sw_b} if sw_b else {}),
                 'bound': {'kind': h['kind'], 'value': val, 'hedge': h['text'] or h['word'], 'basis_key': c['key'], 'as_of': c['as_of'], **({'low': c['low'], 'low_note': 'the table line gives a low end (arithmetic of the same passage, not printed)'} if h['kind'] == 'upper' and c['low'] > 0 else {})},
                 'basis': 'documented bound, not a count: the report says "%s" (%s on %s). The figure drawn stays the procedural share, clamped to the bound (%s %s%s).' % (h['text'] or h['word'], c['key'], c['as_of'], 'at most' if h['kind'] == 'upper' else 'at least', val, ', and at least %s, the table line\'s low end' % c['low'] if h['kind'] == 'upper' and c['low'] > 0 else ''),
                 'sources': srcs, 'cites': cites, 'evidence_ids': ev, 'alternatives': alts,
                 'note': 'only bounds are eligible for this unit: no figure is adopted; the share is clamped to the %s bound %s and the unit is flagged' % (h['kind'], val)}
     lo, hi = c['low'], c['high']
+    sw = sorted(ranges[c['key']].get('shared_with') or [])
     figs = list(c['figs'])
     kind = c['men']
     composition = [{'key': c['key'], 'low': lo, 'high': hi, 'evidence_ids': sorted({e for f in c['figs'] for e in f.get('evidence_ids') or []})}]
@@ -289,6 +293,9 @@ def strength_record(tu, sources=None, evidence=None):
         ' Other documented bases of this unit are carried as alternatives; the record does not rank them.' if len(alts) > 1 else '')
     rec = {'status': 'adopted', 'basis_key': c['key'], 'min': lo, 'max': hi, 'tier': 'documented', 'basis': basis, 'sources': srcs, 'cites': cites, 'evidence_ids': ev, 'alternatives': alts,
            'figure_kind': kind, 'exact': h is None, 'as_of': c['as_of']}
+    if sw:                                               # the range is the ENTRY's (every member of a printed entry holds it): min and max are the entry's, the layer divides them between the members
+        rec['shared_with'] = sw
+        rec['basis'] = rec['basis'].rstrip() + ' One figure for the printed entry of %d roster units (shared with %s): the members together draw it, never a copy each.' % (len(sw) + 1, ', '.join(sw))
     if len(composition) > 1:
         rec['composition'] = composition
     if c['dist']:                                        # a return of the days before the battle (pre-battle window), not a count inside it: flagged on the record and shown in the product
@@ -337,6 +344,7 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
     for u in units:
         u.pop('commanders_verified', None)
         u.pop('strength_verified', None)
+        u.pop('entry', None)
     table = table if table is not None else load_table(table_path)
     if not table:
         return {'applied': False, 'reason': 'kit/verified_oob.json is absent'}
@@ -353,6 +361,8 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
         t = tu.get(u['id'])
         if not t:
             continue
+        if t.get('entry'):
+            u['entry'] = {'members': list(t['entry']['members']), 'printed': t['entry']['printed']}
         c = commanders_record(t)
         if c:
             u['commanders_verified'] = c
@@ -374,10 +384,10 @@ def check(units_path=UNITS, table_path=TABLE):
     bad = []
     if (doc.get('meta') or {}).get('oob_adoption') != summary:
         bad.append('meta.oob_adoption is stale: builder gives %s' % json.dumps(summary.get('counts')))
-    have = {u['id']: (u.get('commanders_verified'), u.get('strength_verified')) for u in doc['units']}
+    have = {u['id']: (u.get('commanders_verified'), u.get('strength_verified'), u.get('entry')) for u in doc['units']}
     for u in fresh:
         h = have.get(u['id'])
-        if h != (u.get('commanders_verified'), u.get('strength_verified')):
+        if h != (u.get('commanders_verified'), u.get('strength_verified'), u.get('entry')):
             bad.append('unit %s: adoption record differs from the verified table' % u['id'])
     return bad
 

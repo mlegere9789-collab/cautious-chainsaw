@@ -43,6 +43,19 @@ export function gunsRows(u) {
   return `<div class="row"><dt>Guns</dt><dd>not drawn: ${esc(g.reason)}<br>${pill(g.tier || 'open gap')}</dd></div>`;
 }
 
+// ---- one printed entry, several roster units (a consolidated battery: Ricketts' F and G). The record prints it once; the roster has a unit for each battery; the members together draw its figures once.
+// Names the entry, its members and what the member draws of it (guns, men), and says which part is documented (the entry's own figure) and which is a plausible-procedural split (the share of a member).
+export function sharedEntryRows(u, nameOf = id => id) {
+  const g = u.guns && u.guns.shared_entry, s = u.strength && u.strength.shared_entry; if (!g && !s) return '';
+  const e = s || g, members = (e.members || []).map(m => esc(nameOf(m))).join(' and '), printed = (s && s.printed) || (g && g.printed) || null;
+  const range = (a, b) => (a === b ? fmtN(a) : `${fmtN(a)} to ${fmtN(b)}`);
+  const lines = [];
+  if (g) lines.push(`guns: ${fmtN(g.share)} of the entry's ${fmtN(g.entry_total)} (${pill(g.entry_tier)} for the entry, ${pill(g.split_tier)} for the split)`);
+  if (s) lines.push(`men: ${fmtN(s.share)}${s.entry_max != null ? ` of the entry's ${range(s.entry_min, s.entry_max)} (${pill(s.entry_tier)} for the entry, ${pill(s.split_tier)} for the split)` : ` of one pool share of ${fmtN(s.entry_share)} that the entry takes (${pill(s.split_tier)}; the entry's own figures are documented but are not the fighting strength, they stay in the table)`}`);
+  const alt = s && Array.isArray(s.entry_alternatives) && s.entry_alternatives.length ? ` The record gives the entry: ${s.entry_alternatives.map(a => `${esc(nice(a.key.split('|')[0]))} ${range(a.low, a.high)} (${esc(a.tier)})`).join('; ')}.` : '';
+  return `<div class="row"><dt>One battery</dt><dd>${printed ? `“${esc(printed)}” is printed once` : 'The record prints this entry once'}, as one battery; the roster has a unit for each of ${members}. Together they draw its figures once, never a copy each. This unit: ${lines.join('; ')}.${alt}<br><span class="mini">How the entry divides between its batteries is not in the record: each member's share is an even split, the remainder to the first member (EG-0993).</span></dd></div>`;
+}
+
 // ---- formation
 export function formationRows(th, u) {
   const f = u.formation, base = { column_fours: 'column of fours', line: 'line', battery: 'battery (block of figures)', mounted_column: 'mounted column' }[f.kind] || nice(f.kind);

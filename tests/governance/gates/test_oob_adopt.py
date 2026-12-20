@@ -248,6 +248,56 @@ class Apply(unittest.TestCase):
         self.assertEqual(again, us)
 
 
+class SharedEntry(unittest.TestCase):
+    """A figure that is the ENTRY's (the printed entry of several roster units, kit_shared_entries.py): the record says so, and the unit names its entry."""
+
+    def shared_row(self, others, tier='documented'):
+        r = row([fig('taken_into_action', 'officers_and_men', 105, 105, tier=tier)])
+        for rg in r['strength']['ranges'].values():
+            rg['shared_with'] = list(others)
+        return r
+
+    def test_an_adopted_range_of_an_entry_carries_the_members_and_says_so(self):
+        r = A.strength_record(self.shared_row(['b']))
+        self.assertEqual((r['status'], r['min'], r['max'], r['shared_with']), ('adopted', 105, 105, ['b']))
+        self.assertIn('printed entry of 2 roster units', r['basis'])
+        self.assertIn('never a copy each', r['basis'])
+
+    def test_a_range_of_a_unit_alone_has_no_marker(self):
+        r = A.strength_record(row([fig('taken_into_action', 'officers_and_men', 105, 105)]))
+        self.assertNotIn('shared_with', r)
+        self.assertNotIn('printed entry', r['basis'])
+
+    def test_a_bound_of_an_entry_carries_the_members(self):
+        r0 = row([fig('taken_into_action', 'officers_and_men', 0, 60)])
+        for rg in r0['strength']['ranges'].values():
+            rg['shared_with'] = ['b']
+        r = A.strength_record(r0)
+        self.assertEqual((r['status'], r['shared_with']), ('bound_only', ['b']))
+
+    def test_apply_names_the_entry_on_each_member_and_check_notices_when_it_is_stale(self):
+        units = [{'id': 'a', 'children': []}, {'id': 'b', 'children': []}, {'id': 'c', 'children': []}]
+        table = {'units': {'a': dict(self.shared_row(['b']), entry={'members': ['a', 'b'], 'printed': 'Batteries A and B'}), 'b': dict(self.shared_row(['a']), entry={'members': ['a', 'b'], 'printed': 'Batteries A and B'}), 'c': row([fig('taken_into_action', 'officers_and_men', 80, 80)])}}
+        A.apply(units, table=table, table_path='/nonexistent', sources_path='/nonexistent')
+        self.assertEqual(units[0]['entry'], {'members': ['a', 'b'], 'printed': 'Batteries A and B'})
+        self.assertEqual(units[1]['entry']['members'], ['a', 'b'])
+        self.assertNotIn('entry', units[2])
+        self.assertEqual(units[0]['strength_verified']['shared_with'], ['b'])
+        units[0]['entry'] = {'members': ['a'], 'printed': 'x'}
+        A.apply(units, table=table, table_path='/nonexistent', sources_path='/nonexistent')
+        self.assertEqual(units[0]['entry']['members'], ['a', 'b'], 'a stale entry is replaced, never kept')
+
+    def test_the_checked_in_units_file_holds_the_entry_of_each_member_of_the_table(self):
+        with open(A.TABLE, encoding='utf-8') as f:
+            table = json.load(f)['units']
+        with open(A.UNITS, encoding='utf-8') as f:
+            doc = json.load(f)
+        have = {u['id']: u.get('entry') for u in doc['units']}
+        for uid, t in table.items():
+            if uid in have:
+                self.assertEqual(have[uid], ({'members': t['entry']['members'], 'printed': t['entry']['printed']} if t.get('entry') else None), uid)
+
+
 class GeneratedLayerData(unittest.TestCase):
     """The checked-in history/units.json is what the builder gives from the checked-in verified table (red until build_arrivals.py calls the adoption)."""
 

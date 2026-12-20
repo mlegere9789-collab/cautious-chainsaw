@@ -108,6 +108,23 @@ MUT = [
  ('q20_cavalry.py', 'test_q20', "arr.get('default') is not None and arr['default'] <= first['start_latest']", "True", 'Q20.2 late arrival ignored'),
  ('q20_cavalry.py', 'test_q20', "arr.get('earliest') is not None and arr['earliest'] >= r['start_earliest']", "True", 'Q20.2 early arrival ignored'),
  ('q20_cavalry.py', 'test_q20', "if kid not in seen_cards:", "if False:", 'Q20.1 unmatched card ignored'),
+ ('q01_oob.py', 'test_q01_shared', "fig = {k: entry_figure(by, m) for k, m in sh_keys.items()}", "fig = {}", 'Q01.3 shared entry: a member is compared alone with the whole entry'),
+ ('q01_oob.py', 'test_q01_shared', "'pt': sum(pts) if pts else None", "'pt': max(pts) if pts else None", 'Q01.3 shared entry: the largest member stands for the sum (a copy for each member passes)'),
+ ('q01_oob.py', 'test_q01_shared', "'lo': sum(los) if ranged else None, 'hi': sum(his) if ranged else None", "'lo': max(los) if ranged else None, 'hi': max(his) if ranged else None", 'Q01.3 shared entry: the largest range stands for the sum of the ranges'),
+ ('q01_oob.py', 'test_q01_shared', "carried = [k for k, r in effm.items() if fig_of(k)[0] == r['low'] and fig_of(k)[1] == r['high']]", "carried = [k for k, r in effm.items() if lo == r['low'] and hi == r['high']]", 'Q01.3 shared entry: a member must carry the whole entry range'),
+ ('q01_oob.py', 'test_q01_shared', "    return (r['low'] <= lo and hi <= r['high']) if lo is not None else (pt is not None and r['low'] <= pt <= r['high'])", "    return True", 'Q01.3 shared entry: the sum is never compared'),
+ ('q01_oob.py', 'test_q01_shared', "            if mem in entries:\n", "            if False:\n", 'Q01.4 shared entry: counted for each member'),
+ ('q01_oob.py', 'test_q01_shared', "            if not set(mem) <= set(leaves):", "            if False:", 'Q01.4 shared entry: summed when only some members are under the unit'),
+ ('q01_oob.py', 'test_q01_shared', "                if entries[mem] != (a, b):", "                if False:", 'Q01.4 shared entry: members that read different dates are not told apart'),
+ ('q01_oob.py', 'test_q01_shared', "        if shared_sw(r):\n            mem = tuple(entry_members(x, r))", "        if False:\n            mem = tuple(entry_members(x, r))", 'Q01.4 shared entry: marker ignored'),
+ ('q01_oob.py', 'test_q01_shared', "if not mem or sorted({uid, *sw}) != sorted(mem):\n                    bad.append", "if False:\n                    bad.append", 'Q01.1 shared entry: a marker that is not the entry\'s members accepted'),
+ ('q01_oob.py', 'test_q01_shared', "if not any(_core(g) == _core(fg) and sorted({m, *shared_sw(g)}) == sorted(mem) for g in holders(tm, f)):", "if not any(_core(g) == _core(fg) for g in holders(tm, f)):", 'Q01.1 shared entry: a member that does not name the entry back accepted'),
+ ('q01_oob.py', 'test_q01_shared', "if not any(_core(g) == _core(fg) and sorted({m, *shared_sw(g)}) == sorted(mem) for g in holders(tm, f)):", "if not any(sorted({m, *shared_sw(g)}) == sorted(mem) for g in holders(tm, f)):", 'Q01.1 shared entry: a member that holds another figure accepted'),
+ ('q01_oob.py', 'test_q01_shared', "                    if tm is None:\n                        bad.append", "                    if False:\n                        bad.append", 'Q01.1 shared entry: a marker naming a unit that is not a row accepted'),
+ ('q01_oob.py', 'test_q01_shared', "            if sw and not all(", "            if False and not all(", 'Q01.1 shared entry: a member that holds other ends of the range accepted'),
+ ('q01_oob.py', 'test_q01_shared', "        if bases != {ent.get('printed')}:", "        if False:", 'Q01.1 shared entry: members that print different designations accepted as one entry'),
+ ('q01_oob.py', 'test_q01_shared', "        if len(cites) > 1:", "        if False:", 'Q01.1 shared entry: members that cite different pages accepted as one entry'),
+ ('q01_oob.py', 'test_q01_shared', "        if uid not in mem or len(mem) < 2:", "        if False:", 'Q01.1 shared entry: an entry of one unit accepted'),
 ]
 only = sys.argv[1] if len(sys.argv) > 1 else None
 res = []
@@ -122,6 +139,7 @@ for fn, tm, old, new, label in MUT:
     env = dict(os.environ, BT_GATES_DIR=d, PYTHONDONTWRITEBYTECODE='1')
     # only the synthetic classes: the real-data classes need the node children (they run against the unmutated python anyway)
     classes = {'test_q01': ['CleanFixture', 'TableMissing', 'UnitSet', 'Strength', 'StrengthOneCondition', 'Rollups', 'Presence', 'OneToOne', 'Commanders', 'TableItself'],
+               'test_q01_shared': ['Strength', 'Rollup', 'Table'],
                'test_q14': ['CleanFixture', 'WeaponsTable', 'Ranges', 'Bands', 'Rates', 'Counts', 'Expenditure', 'Crew', 'Emplacements', 'DrillStates'],
                'test_q20': ['CleanFixture', 'TheSet', 'Times', 'Manifest', 'Horses', 'Arms', 'States']}[tm]
     cmd = [sys.executable, '-m', 'unittest', 'discover', '-s', os.path.join(ROOT, 'tests/governance/gates'), '-p', tm + '.py'] + sum([['-k', c] for c in classes], [])

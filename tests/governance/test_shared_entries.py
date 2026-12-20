@@ -114,5 +114,87 @@ class Tables(unittest.TestCase):
         self.assertEqual(f['shared_entry']['entry_tier'], 'documented')
 
 
+class OobTable(unittest.TestCase):
+    """The order of battle table (kit/verified_oob.json, tools/bt/kit_verified.py): the strength, casualties and horses of a printed entry are the entry's, carried once with their members (the Q01 follow-up)."""
+    GROUPS = Tables.GROUPS
+
+    def t(self):
+        with open(os.path.join(BT, 'kit', 'verified_oob.json'), encoding='utf-8') as f:
+            return json.load(f)
+
+    def test_entries_and_their_members(self):
+        t = self.t()
+        self.assertEqual({tuple(e['units']) for e in t['entries']}, self.GROUPS)
+        self.assertEqual(t['totals']['entries'], 3)
+        for e in t['entries']:
+            for u in e['units']:
+                self.assertEqual(t['units'][u]['entry']['members'], e['units'])
+        self.assertFalse([u for u, r in t['units'].items() if r.get('entry') and u not in {x for g in self.GROUPS for x in g}], 'no other unit is a member of an entry')
+
+    def test_every_figure_of_a_member_that_the_members_hold_alike_is_marked(self):
+        t = self.t()
+        for grp in self.GROUPS:
+            for u in grp:
+                r = t['units'][u]
+                other = [x for x in grp if x != u]
+                for k, rg in ((r.get('strength') or {}).get('ranges') or {}).items():
+                    self.assertEqual(rg.get('shared_with'), other, (u, k))
+                for f in ((r.get('strength') or {}).get('figures') or []) + ((r.get('casualties') or {}).get('figures') or []) + (r.get('horses') or []):
+                    self.assertEqual(f.get('shared_with'), other, (u, f.get('evidence_ids')))
+
+    def test_the_figures_of_the_pairs(self):
+        t = self.t()
+        self.assertEqual({k: (v['low'], v['high']) for k, v in t['units']['us-art-reserve-huntington-1paf']['strength']['ranges'].items()}, {'aggregate_present|officers_and_men': (144, 144)})
+        self.assertEqual({k: (v['low'], v['high']) for k, v in t['units']['us-art-reserve-mcgilvery-paf']['strength']['ranges'].items()}, {'effective_total|officers_and_men': (105, 105), 'taken_into_action|officers_and_men': (105, 105)})
+        self.assertIsNone(t['units']['us-art-reserve-ransom-3usf'].get('strength'), 'a recorded gap: the table holds no strength for Turnbull\'s F and K')
+
+    def test_the_gate_finds_nothing_wrong_with_the_markers(self):
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt', 'gates'))
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt', 'gates', 'lib'))
+        import q01_oob as Q
+        self.assertEqual(Q.shared_defects(self.t()['units']), [])
+
+    def test_a_unit_that_is_not_in_an_entry_is_never_marked(self):
+        t = self.t()
+        members = {x for g in self.GROUPS for x in g}
+        for u, r in t['units'].items():
+            if u in members:
+                continue
+            blob = json.dumps({k: r.get(k) for k in ('strength', 'casualties', 'horses', 'officers', 'ammunition', 'detachments')})
+            self.assertNotIn('shared_with', blob, u)
+
+
+class Builder(unittest.TestCase):
+    """kit_verified.py: the marker helpers, on synthetic lines."""
+
+    def test_a_range_of_the_entrys_lines_is_the_entrys(self):
+        import kit_verified as V
+        a, b = {'id': 'a1', 'unit_id': 'a'}, {'id': 'a2', 'unit_id': 'a'}
+        sh = {'a1': ('a', 'b'), 'a2': ('a', 'b')}
+        self.assertEqual(V.range_sw(sh, [a, b], 'a'), ['b'])
+        self.assertIsNone(V.range_sw({}, [a, b], 'a'))
+
+    def test_a_range_that_mixes_the_entrys_figure_with_the_units_own_is_refused(self):
+        import kit_verified as V
+        a, b = {'id': 'a1', 'unit_id': 'a'}, {'id': 'a2', 'unit_id': 'a'}
+        with self.assertRaises(SystemExit):
+            V.range_sw({'a1': ('a', 'b')}, [a, b], 'a', 'strength')
+
+    def test_entries_are_listed_once_each_with_the_printed_designation(self):
+        ls = [roster('r1', 'us-f', 'F'), roster('r2', 'us-g', 'G'), roster('r3', 'us-h', 'H'), dict(roster('r4', 'us-solo', 'x'), value={'designation': 'Weir, Lieut. G. A. Weir'})]
+        e = S.entries(ls)
+        self.assertEqual(len(e), 1)
+        self.assertEqual((e[0]['units'], e[0]['printed'], e[0]['evidence_ids']), (['us-f', 'us-g', 'us-h'], '1st Pennsylvania Light, Batteries F and G', {'us-f': 'r1', 'us-g': 'r2', 'us-h': 'r3'}))
+        self.assertEqual(e[0]['cite']['report_id'], 'OR27-1-R009')
+
+    def test_figures_of_other_fields_are_shared_by_the_same_rule(self):
+        ls = [roster('r1', 'us-f', 'F'), roster('r2', 'us-g', 'G')]
+        for u, i in (('us-f', 's1'), ('us-g', 's2')):
+            ls.append(dict(CITE, id=i, unit_id=u, field='strength', as_of='1863-07-02', value={'low': 144, 'high': 144, 'men': 'officers_and_men'}, basis='aggregate_present'))
+        self.assertEqual(S.shared_lines(ls, 'strength'), {'s1': ('us-f', 'us-g'), 's2': ('us-f', 'us-g')})
+        ls[3]['value'] = {'low': 140, 'high': 140, 'men': 'officers_and_men'}
+        self.assertEqual(S.shared_lines(ls, 'strength'), {}, 'two different figures are two figures')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

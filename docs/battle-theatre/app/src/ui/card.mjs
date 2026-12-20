@@ -3,7 +3,7 @@ import { fmtDate, fmtTime, fmtShort } from '../clock.mjs';
 import { LABEL_PLACEHOLDER } from '../config.mjs';
 import { validateKit, strengthText } from '../history/contract.mjs';
 import { esc, ic, pill, sidePill, regLink, fmtN } from './util.mjs';
-import { lossSection, lossLive, gunsRows, formationRows, formationLive, figuresSection, provenanceSection, daySection, horseSection } from './card-sections.mjs';
+import { lossSection, lossLive, gunsRows, sharedEntryRows, formationRows, formationLive, figuresSection, provenanceSection, daySection, horseSection } from './card-sections.mjs';
 
 const ACT = { march: 'Marching', double_quick: 'Double-quick', halt: 'Halted', stand: 'Standing', rest: 'Resting', fire: 'Firing', serve_guns: 'Serving the guns', gallop: 'Galloping', build_works: 'Building works', camp: 'In camp' };
 const dms = (v, pos, neg) => `${Math.abs(v).toFixed(5)}° ${v >= 0 ? pos : neg}`;
@@ -26,7 +26,7 @@ export function mountCard(th) {
           <div class="row"><dt>Arrival window</dt><dd>${a ? `opens ${fmtShort(a.earliest)}<br>default ${fmtShort(a.default)}${a.latest > a.default ? `<br>latest ${fmtShort(a.latest)}` : ''}${a.conflict ? `<br>follows ${esc(a.conflict)}` : ''}` : 'not on the field (no arrival)'}</dd></div>
           ${a && a.entry_status ? `<div class="row"><dt>Entry</dt><dd>${esc(a.entry_status)}</dd></div>` : ''}
           <div class="row"><dt>On the field</dt><dd id="cd-on"></dd></div>
-          ${u.stub ? '' : formationRows(th, u)}${u.stub ? '' : gunsRows(u)}
+          ${u.stub ? '' : formationRows(th, u)}${u.stub ? '' : gunsRows(u)}${u.stub ? '' : sharedEntryRows(u, id => (th.layer.units.find(x => x.id === id) || {}).name || id)}
         </dl>
         <p class="mini">Strength basis: ${esc(u.strength.basis)}</p>${a && a.note ? `<p class="mini">Arrival: ${esc(a.note)}</p>` : ''}
         ${u.stub ? '' : lossSection(th, u)}

@@ -6,6 +6,7 @@
   "casualty_total": "the printed aggregate, else the sum of the three kinds when each is stated, else a statement of all three kinds together (officers and men lost), else null (never a partial sum, never 0); a combined statement of two kinds (killed and wounded) is carried in the figures as combined and makes no aggregate; a basis whose lines give no aggregate has figures and no range",
   "status": "verified = roster, commander and strength each verified; partly = some evidence; unverified = none",
   "comparison": "proposed for gate Q01: a layer figure passes when it lies inside the range of one kind of its unit; a unit with no verified range is reported unverified (neither pass nor failure). A range with spans_dates true holds figures dated differently (by_as_of gives each date its own low and high): a gate that knows the date of the figure compares it with the by_as_of entry that holds that date, and never passes it on the wide span",
+  "shared_entries": "the Official Records print a consolidated battery ONCE (\"1st Pennsylvania Light, Batteries F and G\") and the roster expands the printed token into one unit per battery: `entries` lists each such printed entry, a unit row names it in `entry`, and a figure line or range that the evidence holds identically for every member carries `shared_with` (the other members) and is listed once in `shared_entries`. The figure is the ENTRY's: a comparison sums the layer over the members and compares the sum with it; it is never the figure of each member (tools/bt/kit_shared_entries.py)",
   "strength_by_as_of": "by_as_of: each as_of of the lines of one kind with its own low, high and number of lines (undated lines under \"undated\"); spans_dates is true when there is more than one"
  },
  "inputs": {
@@ -43,10 +44,527 @@
   "units": 825,
   "evidence_lines_used": 5843,
   "rejected_lines": 0,
+  "entries": 3,
+  "shared_entries": 12,
   "verified": 223,
   "partly": 590,
   "unverified": 12
  },
+ "entries": [
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "printed": "1st Pennsylvania Light, Batteries F and G",
+   "quote": "1st Pennsylvania Light, Batteries F and G, Capt. R. Bruce Ricketts.",
+   "cite": {
+    "source_id": "OR27-1",
+    "report_id": "OR27-1-R009",
+    "printed_page": 168,
+    "offset": 570271
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0069",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0071"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "printed": "Pennsylvania Light, Batteries C and F",
+   "quote": "Pennsylvania Light, Batteries C and F, Capt. James Thompson.",
+   "cite": {
+    "source_id": "OR27-1",
+    "report_id": "OR27-1-R009",
+    "printed_page": 167,
+    "offset": 569497
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0046",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0048"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-ransom-3usf",
+    "us-art-reserve-ransom-3usk"
+   ],
+   "printed": "3d United States, Batteries F and K",
+   "quote": "3d United States, Batteries F and K, Lieut. John G. Turnbull.",
+   "cite": {
+    "source_id": "OR27-1",
+    "report_id": "OR27-1-R009",
+    "printed_page": 167,
+    "offset": 569006
+   },
+   "evidence_ids": {
+    "us-art-reserve-ransom-3usf": "us-art-reserve-horse:0029",
+    "us-art-reserve-ransom-3usk": "us-art-reserve-horse:0031"
+   }
+  }
+ ],
+ "shared_entries": [
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "ammunition",
+   "as_of": "1863-07-02/1863-07-03",
+   "basis": "report_text",
+   "value": {
+    "rounds_expended": 1200,
+    "rounds_on_hand": null,
+    "by_type": {}
+   },
+   "tier": "documented",
+   "quote": "I expended 1,200 rounds of ammunition",
+   "cite": {
+    "id": "us-art-reserve-horse:0231",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R328",
+    "printed_page": 895,
+    "offset": 3157347
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0231",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0232"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "casualties",
+   "as_of": "1863-07-01/1863-07-04",
+   "basis": "casualty_return",
+   "value": {
+    "killed": {
+     "enlisted": 6
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 13
+    },
+    "missing": {
+     "enlisted": 3
+    },
+    "total": 23,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "battery",
+    "row": [
+     null,
+     6,
+     1,
+     13,
+     null,
+     3,
+     23
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "1st Pennsylvania Light, Batteries F and G"
+   },
+   "tier": "documented",
+   "quote": "Batteries F and Gt",
+   "cite": {
+    "id": "us-art-reserve-horse:0114",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R013",
+    "printed_page": 187,
+    "offset": 607209
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0114",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0115"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "casualties",
+   "as_of": "1863-07-02/1863-07-03",
+   "basis": "report_statement",
+   "value": {
+    "killed": {
+     "total": 6
+    },
+    "wounded": {
+     "total": 14
+    },
+    "missing": {
+     "total": 3
+    },
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "battery"
+   },
+   "tier": "documented",
+   "quote": "The casualties were as follows : Killed, 6 ; wounded, 14 ; missing, 3. Horses killed, 20.",
+   "cite": {
+    "id": "us-art-reserve-horse:0134",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R328",
+    "printed_page": 895,
+    "offset": 3157393
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0134",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0135"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "horses",
+   "as_of": "1863-07-02/1863-07-03",
+   "basis": "report_text",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": null,
+    "killed": 20
+   },
+   "tier": "documented",
+   "quote": "Horses killed, 20.",
+   "cite": {
+    "id": "us-art-reserve-horse:0216",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R328",
+    "printed_page": 895,
+    "offset": 3157478
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0216",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0217"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-huntington-1paf",
+    "us-art-reserve-huntington-1pag"
+   ],
+   "field": "strength",
+   "as_of": "1863-07-02/1863-07-03",
+   "basis": "aggregate_present",
+   "value": {
+    "low": 144,
+    "high": 144,
+    "men": "officers_and_men",
+    "officers": 3,
+    "enlisted": 141,
+    "scope": "consolidated Batteries F and G",
+    "text_figure": "3 officers & 141 men"
+   },
+   "tier": "documented",
+   "quote": "Present at Gettysburg consolidated Battery F & G 3 officers & 141 men",
+   "cite": {
+    "id": "us-art-reserve-horse:0202",
+    "source_id": "PA-GB-1914-v2",
+    "report_id": "PA2-S036",
+    "printed_page": 1048,
+    "offset": 1540455
+   },
+   "evidence_ids": {
+    "us-art-reserve-huntington-1paf": "us-art-reserve-horse:0202",
+    "us-art-reserve-huntington-1pag": "us-art-reserve-horse:0203"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "field": "casualties",
+   "as_of": "1863-07-01/1863-07-04",
+   "basis": "casualty_return",
+   "value": {
+    "killed": {
+     "enlisted": 2
+    },
+    "wounded": {
+     "officers": 5,
+     "enlisted": 18
+    },
+    "missing": {
+     "enlisted": 3
+    },
+    "total": 28,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "battery",
+    "row": [
+     null,
+     2,
+     5,
+     18,
+     null,
+     3,
+     28
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Pennsylvania Light, Batteries C and F"
+   },
+   "tier": "inferred",
+   "quote": "Lieut. Ctol. Frbemak McGilvery.",
+   "cite": {
+    "id": "us-art-reserve-horse:0106",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R013",
+    "printed_page": 187,
+    "offset": 606721
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0106",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0107"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "field": "horses",
+   "as_of": "1863-07-02",
+   "basis": "report_text",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 18,
+    "killed": null,
+    "note": "killed and wounded together; one more horse, the captain's, was shot under him"
+   },
+   "tier": "documented",
+   "quote": "Had also 1 horse shot under me, and 18 more killed and wounded.",
+   "cite": {
+    "id": "us-art-reserve-horse:0211",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R323",
+    "printed_page": 890,
+    "offset": 3141169
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0211",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0212"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "field": "strength",
+   "as_of": "1863-07-02",
+   "basis": "taken_into_action",
+   "value": {
+    "low": 105,
+    "high": 105,
+    "men": "officers_and_men",
+    "officers": 5,
+    "enlisted": 100,
+    "scope": "consolidated Batteries C and F",
+    "text_figure": "5 officers and 100 men"
+   },
+   "tier": "inferred",
+   "quote": "C and F, Pennsylvania Artillery, i officers and 100 men",
+   "cite": {
+    "id": "us-art-reserve-horse:0196",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R319",
+    "printed_page": 884,
+    "offset": 3120162
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0196",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0197"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-mcgilvery-pac",
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "field": "strength",
+   "as_of": "1863-07-02/1863-07-03",
+   "basis": "effective_total",
+   "value": {
+    "low": 105,
+    "high": 105,
+    "men": "officers_and_men",
+    "officers": 5,
+    "enlisted": 100,
+    "scope": "consolidated Batteries C and F",
+    "text_figure": "5 officers and 100 men"
+   },
+   "tier": "inferred",
+   "quote": "Effective strength at Gettysburg (consolidated Battery C and F), 5 officers and 100 men",
+   "cite": {
+    "id": "us-art-reserve-horse:0200",
+    "source_id": "PA-GB-1914-v2",
+    "report_id": "PA2-S036",
+    "printed_page": "1155-1159",
+    "offset": 1779545
+   },
+   "evidence_ids": {
+    "us-art-reserve-mcgilvery-pac": "us-art-reserve-horse:0200",
+    "us-art-reserve-mcgilvery-paf": "us-art-reserve-horse:0201"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-ransom-3usf",
+    "us-art-reserve-ransom-3usk"
+   ],
+   "field": "casualties",
+   "as_of": "1863-07-01/1863-07-04",
+   "basis": "casualty_return",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 8
+    },
+    "wounded": {
+     "enlisted": 14
+    },
+    "missing": {
+     "enlisted": 1
+    },
+    "total": 24,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "battery",
+    "row": [
+     1,
+     8,
+     null,
+     14,
+     null,
+     1,
+     24
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "3d United States, Batteries F and K"
+   },
+   "tier": "documented",
+   "quote": "3d United States, Batteries F and K",
+   "cite": {
+    "id": "us-art-reserve-horse:0098",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R013",
+    "printed_page": 187,
+    "offset": 606484
+   },
+   "evidence_ids": {
+    "us-art-reserve-ransom-3usf": "us-art-reserve-horse:0098",
+    "us-art-reserve-ransom-3usk": "us-art-reserve-horse:0099"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-ransom-3usf",
+    "us-art-reserve-ransom-3usk"
+   ],
+   "field": "casualties",
+   "as_of": "1863-07-02",
+   "basis": "report_statement",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 8
+    },
+    "wounded": {
+     "enlisted": 14
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery"
+   },
+   "tier": "documented",
+   "quote": "with the loss of 1 officer and 8 men killed, 14 men wounded, and 45 horses killed",
+   "cite": {
+    "id": "us-art-reserve-horse:0125",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R315",
+    "printed_page": 873,
+    "offset": 3077353
+   },
+   "evidence_ids": {
+    "us-art-reserve-ransom-3usf": "us-art-reserve-horse:0125",
+    "us-art-reserve-ransom-3usk": "us-art-reserve-horse:0126"
+   }
+  },
+  {
+   "units": [
+    "us-art-reserve-ransom-3usf",
+    "us-art-reserve-ransom-3usk"
+   ],
+   "field": "horses",
+   "as_of": "1863-07-02",
+   "basis": "report_text",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": null,
+    "killed": 45
+   },
+   "tier": "documented",
+   "quote": "and 45 horses killed",
+   "cite": {
+    "id": "us-art-reserve-horse:0205",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R315",
+    "printed_page": 873,
+    "offset": 3077427
+   },
+   "evidence_ids": {
+    "us-art-reserve-ransom-3usf": "us-art-reserve-horse:0205",
+    "us-art-reserve-ransom-3usk": "us-art-reserve-horse:0206"
+   }
+  }
+ ],
  "units": {
   "us-1c": {
    "name": "I Corps",
@@ -261607,6 +262125,13 @@
     "dress": "gap"
    },
    "status": "partly",
+   "entry": {
+    "members": [
+     "us-art-reserve-ransom-3usf",
+     "us-art-reserve-ransom-3usk"
+    ],
+    "printed": "3d United States, Batteries F and K"
+   },
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -261675,7 +262200,10 @@
        "report_id": "OR27-1-R013",
        "printed_page": 187,
        "offset": 606484
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-ransom-3usk"
+      ]
      },
      {
       "basis": "report_statement",
@@ -261700,7 +262228,10 @@
        "report_id": "OR27-1-R315",
        "printed_page": 873,
        "offset": 3077353
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-ransom-3usk"
+      ]
      }
     ],
     "ranges": {
@@ -261711,7 +262242,10 @@
       },
       "tier": "documented",
       "lines": 1,
-      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)"
+      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)",
+      "shared_with": [
+       "us-art-reserve-ransom-3usk"
+      ]
      }
     }
    },
@@ -261737,7 +262271,10 @@
       "report_id": "OR27-1-R315",
       "printed_page": 873,
       "offset": 3077427
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-ransom-3usk"
+     ]
     }
    ],
    "gaps": [
@@ -261887,6 +262424,13 @@
     "dress": "gap"
    },
    "status": "partly",
+   "entry": {
+    "members": [
+     "us-art-reserve-ransom-3usf",
+     "us-art-reserve-ransom-3usk"
+    ],
+    "printed": "3d United States, Batteries F and K"
+   },
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -261955,7 +262499,10 @@
        "report_id": "OR27-1-R013",
        "printed_page": 187,
        "offset": 606484
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-ransom-3usf"
+      ]
      },
      {
       "basis": "report_statement",
@@ -261980,7 +262527,10 @@
        "report_id": "OR27-1-R315",
        "printed_page": 873,
        "offset": 3077353
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-ransom-3usf"
+      ]
      }
     ],
     "ranges": {
@@ -261991,7 +262541,10 @@
       },
       "tier": "documented",
       "lines": 1,
-      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)"
+      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)",
+      "shared_with": [
+       "us-art-reserve-ransom-3usf"
+      ]
      }
     }
    },
@@ -262017,7 +262570,10 @@
       "report_id": "OR27-1-R315",
       "printed_page": 873,
       "offset": 3077427
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-ransom-3usf"
+     ]
     }
    ],
    "gaps": [
@@ -264187,6 +264743,13 @@
     "dress": "gap"
    },
    "status": "partly",
+   "entry": {
+    "members": [
+     "us-art-reserve-mcgilvery-pac",
+     "us-art-reserve-mcgilvery-paf"
+    ],
+    "printed": "Pennsylvania Light, Batteries C and F"
+   },
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -264249,7 +264812,10 @@
       },
       "officers": 5,
       "enlisted": 100,
-      "scope": "consolidated Batteries C and F"
+      "scope": "consolidated Batteries C and F",
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      },
      {
       "basis": "taken_into_action",
@@ -264271,7 +264837,10 @@
       },
       "officers": 5,
       "enlisted": 100,
-      "scope": "consolidated Batteries C and F"
+      "scope": "consolidated Batteries C and F",
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      }
     ],
     "ranges": {
@@ -264288,7 +264857,10 @@
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": false,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      },
      "taken_into_action|officers_and_men": {
       "low": 105,
@@ -264303,7 +264875,10 @@
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": false,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      }
     }
    },
@@ -264334,7 +264909,10 @@
        "report_id": "OR27-1-R013",
        "printed_page": 187,
        "offset": 606721
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      }
     ],
     "ranges": {
@@ -264345,7 +264923,10 @@
       },
       "tier": "inferred",
       "lines": 1,
-      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)"
+      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)",
+      "shared_with": [
+       "us-art-reserve-mcgilvery-paf"
+      ]
      }
     }
    },
@@ -264372,7 +264953,10 @@
       "report_id": "OR27-1-R323",
       "printed_page": 890,
       "offset": 3141169
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-mcgilvery-paf"
+     ]
     }
    ],
    "gaps": [
@@ -264457,6 +265041,13 @@
     "dress": "gap"
    },
    "status": "partly",
+   "entry": {
+    "members": [
+     "us-art-reserve-mcgilvery-pac",
+     "us-art-reserve-mcgilvery-paf"
+    ],
+    "printed": "Pennsylvania Light, Batteries C and F"
+   },
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -264519,7 +265110,10 @@
       },
       "officers": 5,
       "enlisted": 100,
-      "scope": "consolidated Batteries C and F"
+      "scope": "consolidated Batteries C and F",
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      },
      {
       "basis": "taken_into_action",
@@ -264541,7 +265135,10 @@
       },
       "officers": 5,
       "enlisted": 100,
-      "scope": "consolidated Batteries C and F"
+      "scope": "consolidated Batteries C and F",
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      }
     ],
     "ranges": {
@@ -264558,7 +265155,10 @@
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": false,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      },
      "taken_into_action|officers_and_men": {
       "low": 105,
@@ -264573,7 +265173,10 @@
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": false,
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      }
     }
    },
@@ -264604,7 +265207,10 @@
        "report_id": "OR27-1-R013",
        "printed_page": 187,
        "offset": 606721
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      }
     ],
     "ranges": {
@@ -264615,7 +265221,10 @@
       },
       "tier": "inferred",
       "lines": 1,
-      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)"
+      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)",
+      "shared_with": [
+       "us-art-reserve-mcgilvery-pac"
+      ]
      }
     }
    },
@@ -264642,7 +265251,10 @@
       "report_id": "OR27-1-R323",
       "printed_page": 890,
       "offset": 3141169
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-mcgilvery-pac"
+     ]
     }
    ],
    "gaps": [
@@ -266578,6 +267190,13 @@
     "dress": "gap"
    },
    "status": "verified",
+   "entry": {
+    "members": [
+     "us-art-reserve-huntington-1paf",
+     "us-art-reserve-huntington-1pag"
+    ],
+    "printed": "1st Pennsylvania Light, Batteries F and G"
+   },
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -266640,7 +267259,10 @@
       },
       "officers": 3,
       "enlisted": 141,
-      "scope": "consolidated Batteries F and G"
+      "scope": "consolidated Batteries F and G",
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      }
     ],
     "ranges": {
@@ -266657,7 +267279,10 @@
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": false,
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      }
     }
    },
@@ -266688,7 +267313,10 @@
        "report_id": "OR27-1-R013",
        "printed_page": 187,
        "offset": 607209
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      },
      {
       "basis": "report_statement",
@@ -266714,7 +267342,10 @@
        "report_id": "OR27-1-R328",
        "printed_page": 895,
        "offset": 3157393
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      }
     ],
     "ranges": {
@@ -266725,7 +267356,10 @@
       },
       "tier": "documented",
       "lines": 1,
-      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)"
+      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)",
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      },
      "report_statement|1863-07-02/1863-07-03": {
       "total": {
@@ -266734,7 +267368,10 @@
       },
       "tier": "documented",
       "lines": 1,
-      "basis": "stated in a report; 1863-07-02/1863-07-03; as of 1863-07-02/1863-07-03; 1 line (OR27-1-R328)"
+      "basis": "stated in a report; 1863-07-02/1863-07-03; as of 1863-07-02/1863-07-03; 1 line (OR27-1-R328)",
+      "shared_with": [
+       "us-art-reserve-huntington-1pag"
+      ]
      }
     }
    },
@@ -266760,7 +267397,10 @@
       "report_id": "OR27-1-R328",
       "printed_page": 895,
       "offset": 3157478
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1pag"
+     ]
     }
    ],
    "ammunition": [
@@ -266783,7 +267423,10 @@
       "report_id": "OR27-1-R328",
       "printed_page": 895,
       "offset": 3157347
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1pag"
+     ]
     }
    ],
    "gaps": [
@@ -266868,6 +267511,13 @@
     "dress": "gap"
    },
    "status": "verified",
+   "entry": {
+    "members": [
+     "us-art-reserve-huntington-1paf",
+     "us-art-reserve-huntington-1pag"
+    ],
+    "printed": "1st Pennsylvania Light, Batteries F and G"
+   },
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -266930,7 +267580,10 @@
       },
       "officers": 3,
       "enlisted": 141,
-      "scope": "consolidated Batteries F and G"
+      "scope": "consolidated Batteries F and G",
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      }
     ],
     "ranges": {
@@ -266947,7 +267600,10 @@
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": false,
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      }
     }
    },
@@ -266978,7 +267634,10 @@
        "report_id": "OR27-1-R013",
        "printed_page": 187,
        "offset": 607209
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      },
      {
       "basis": "report_statement",
@@ -267004,7 +267663,10 @@
        "report_id": "OR27-1-R328",
        "printed_page": 895,
        "offset": 3157393
-      }
+      },
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      }
     ],
     "ranges": {
@@ -267015,7 +267677,10 @@
       },
       "tier": "documented",
       "lines": 1,
-      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)"
+      "basis": "a row of the Return of Casualties; 1863-07-01/1863-07-04; as of 1863-07-01/1863-07-04; 1 line (OR27-1-R013)",
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      },
      "report_statement|1863-07-02/1863-07-03": {
       "total": {
@@ -267024,7 +267689,10 @@
       },
       "tier": "documented",
       "lines": 1,
-      "basis": "stated in a report; 1863-07-02/1863-07-03; as of 1863-07-02/1863-07-03; 1 line (OR27-1-R328)"
+      "basis": "stated in a report; 1863-07-02/1863-07-03; as of 1863-07-02/1863-07-03; 1 line (OR27-1-R328)",
+      "shared_with": [
+       "us-art-reserve-huntington-1paf"
+      ]
      }
     }
    },
@@ -267050,7 +267718,10 @@
       "report_id": "OR27-1-R328",
       "printed_page": 895,
       "offset": 3157478
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1paf"
+     ]
     }
    ],
    "ammunition": [
@@ -267073,7 +267744,10 @@
       "report_id": "OR27-1-R328",
       "printed_page": 895,
       "offset": 3157347
-     }
+     },
+     "shared_with": [
+      "us-art-reserve-huntington-1paf"
+     ]
     }
    ],
    "gaps": [

@@ -17,7 +17,7 @@ Written by `node docs/battle-theatre/app/tools/history-notes.mjs` from the layer
 | formations above the regiments (armies, corps, divisions, brigades, groups): not drawn, they carry the printed figures | 165 |
 | listed as never or only partly on the field (PDF gating rule 2): not drawn | 14 |
 
-Units with a resolved entry: 439 (418 placed, 21 edge only). Unresolved: 108 leaf units (4 of them headquarters, staff or grouping entries with no figure). Figures drawn: 128,400, one soldier per figure, no cap. Kit manifests: 81 regiments have their own record in `kit/kit_specs.json`, all other units show the default for their army and arm (tier plausible-procedural).
+Units with a resolved entry: 439 (418 placed, 21 edge only). Unresolved: 108 leaf units (4 of them headquarters, staff or grouping entries with no figure). Figures drawn: 128,079, one soldier per figure, no cap. Kit manifests: 81 regiments have their own record in `kit/kit_specs.json`, all other units show the default for their army and arm (tier plausible-procedural).
 
 ## The verified table (Official Records, state volumes): what the layer adopts
 
@@ -62,7 +62,7 @@ The five ledgers `history/positions/positions_{A,B,C,D,E}.jsonl` hold one claim 
 | units at the arrival edge only | 11 | 21 | +10 |
 | open gap (no road of approach) | 476 | 164 | -312 |
 | units drawn | 72 | 383 | +311 |
-| figures drawn (one soldier per figure, no cap) | 21,439 | 110,163 | +88,724 |
+| figures drawn (one soldier per figure, no cap) | 21,439 | 109,842 | +88,403 |
 | approach records | 7 | 43 | +36 |
 | stops (positions) | 61 | 83 | +22 |
 | departures | 0 | 1 | +1 |
@@ -329,7 +329,7 @@ Units with several labels that the line states do not order (the number of label
 | **at the arrival edge only** | 81 | 21 |
 | **open gap**: no road of approach (not drawn) | 164 | 164 |
 | units with a resolved entry (drawn) | 383 | 383 |
-| figures drawn | 110,163 | 110,163 |
+| figures drawn | 109,842 | 109,842 |
 
 No unit gains a road of approach from a day position: the set of drawn units is the same (383), and what changes is where they stand. Of the 383 drawn leaf units, **285** stand at a troop-map day position on at least one day in the default scenario (60 of them have no timed ledger place at all: they were at the arrival edge only before), 77 keep only their ledger places and 21 stay at the arrival edge (no position of any sheet reaches them). **99** leaf units have a single-label day position but no road of approach, so they stay open gaps (the position is recorded on their cards and nowhere in the picture): cs-1c 32, cs-2c 19, us-11c 14, us-3c 6, us-5c 24, us-cav 4. A further 59 open-gap leaf units are named by labels that place nothing (several labels).
 
@@ -448,7 +448,7 @@ At v5, 164 leaf units had no road of approach anywhere on their line of command 
 | placed (a road and a place) | 362 | 418 | +56 |
 | at the arrival edge only | 21 | 21 | +0 |
 | open gap (leaf units, not drawn) | 164 | 108 | -56 |
-| figures drawn (one soldier per figure) | 110,163 | 128,400 | +18,237 |
+| figures drawn (one soldier per figure) | 109,842 | 128,079 | +18,237 |
 | approach records | 43 | 51 | +8 |
 | drawn units, approach tier inferred | 213 | 213 | +0 |
 | drawn units, approach tier plausible-procedural | 170 | 226 | +56 |
@@ -463,10 +463,10 @@ At v5, 164 leaf units had no road of approach anywhere on their line of command 
 | basis of the approach | tier | units | share of the 726 | share of the units drawn | figures | share of the figures drawn |
 |---|---|---|---|---|---|---|
 | documented | documented | 0 | 0.0% | 0.0% | 0 | 0.0% |
-| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 213 | 29.3% | 48.5% | 65,100 | 50.7% |
-| a road printed only for the corps, inherited down the line of command | plausible-procedural | 170 | 23.4% | 38.7% | 45,063 | 35.1% |
+| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 213 | 29.3% | 48.5% | 65,100 | 50.8% |
+| a road printed only for the corps, inherited down the line of command | plausible-procedural | 170 | 23.4% | 38.7% | 44,742 | 34.9% |
 | a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 56 | 7.7% | 12.8% | 18,237 | 14.2% |
-| **all drawn units** | | 439 | 60.5% | 100.0% | 128,400 | 100.0% |
+| **all drawn units** | | 439 | 60.5% | 100.0% | 128,079 | 100.0% |
 
 By tier of the approach: documented 0 (0.0% of the 726), inferred 213 (29.3%), plausible-procedural 226 (31.1%; 170 of them inherit a corps-level road and 56 rest on a modelled road). At v5: inferred 213 (29.3%), plausible-procedural 170 (23.4%). Every drawn unit is plausible-procedural as a unit (its slot, formation and strength share are modelled); the tiers here are those of its road of approach. The position on each day is the troop-map position, documented for the day (DEC-010), for modelled units as for the others.
 
@@ -509,7 +509,7 @@ An approach needs a road, not a clock: its time is the unit's arrival gate (neve
 | placed (a road and a place) | 242 | 362 | +120 |
 | at the arrival edge only | 21 | 21 | +0 |
 | open gap (leaf units, not drawn) | 285 | 164 | -121 |
-| figures drawn (one soldier per figure) | 79,980 | 110,163 | +30,183 |
+| figures drawn (one soldier per figure) | 79,980 | 109,842 | +29,862 |
 | approach records | 32 | 43 | +11 |
 | drawn units, approach tier inferred | 152 | 213 | +61 |
 | drawn units, approach tier plausible-procedural | 111 | 170 | +59 |
@@ -555,7 +555,7 @@ Ledger E (`history/positions/positions_E.jsonl`, 200 claims: 61 documented, 139 
 | open gap (leaf units, not drawn) | 118 | 108 | -10 |
 | not on the field (13 listed by the PDF ledger + documented absences) | 13 | 14 | +1 |
 | of them documented absent from the field (overlay) | 0 | 1 | +1 |
-| figures drawn (one soldier per figure, no cap) | 125,337 | 128,400 | +3,063 |
+| figures drawn (one soldier per figure, no cap) | 125,016 | 128,079 | +3,063 |
 | approach records | 49 | 51 | +2 |
 | stop entries (PO) | 82 | 83 | +1 |
 | ledger-vs-edge offsets (card note, gate not moved) | 346 | 355 | +9 |
@@ -628,7 +628,7 @@ Candidates for "detached from the field" in the five ledgers (a regular-expressi
 | `us-cav-1d` | on field | no | `POS-A-CV1-015` (A, documented, “guard the trains”); `POS-E-US-CAV-1D-003` (E, inferred, “guard the trains”) | no | a formation: its claims concern part of it or a time; not excluded |
 | `us-cav-3d-farnsworth` | on field | no | `POS-A-CV2-024` (A, documented, “not engaged”) | no | a formation: its claims concern part of it or a time; not excluded |
 
-Playwright specs to run once the Release 1 acceptance run has finished (not run here: no browser, no build, no long process while the machine is being measured): `tests/real.spec.mjs` (cards: the E source words, the absent card), `tests/arrival.spec.mjs` (counts, arrivals), `tests/scrub.spec.mjs` (no pop, units enter at their gates), `tests/leak.spec.mjs`, `tests/casualties.spec.mjs`, `tests/ui.spec.mjs` (about panel, card sections), `tests/perf.spec.mjs` (figures drawn rose from 125,337 to 128,400). `python tools/bt/check_figures.py --write` was run (short Python) and `data/figures-validation.json` rewritten for the new drawn set.
+Playwright specs to run once the Release 1 acceptance run has finished (not run here: no browser, no build, no long process while the machine is being measured): `tests/real.spec.mjs` (cards: the E source words, the absent card), `tests/arrival.spec.mjs` (counts, arrivals), `tests/scrub.spec.mjs` (no pop, units enter at their gates), `tests/leak.spec.mjs`, `tests/casualties.spec.mjs`, `tests/ui.spec.mjs` (about panel, card sections), `tests/perf.spec.mjs` (figures drawn rose from 125,016 to 128,079). `python tools/bt/check_figures.py --write` was run (short Python) and `data/figures-validation.json` rewritten for the new drawn set.
 
 ## Strengths
 
@@ -878,11 +878,11 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 
 ### Guns
 
-The kit data states gun types for 29 of 125 batteries. 23 of them match one battery of the roster by name, 4 are combined entries that are NOT split (`US.ART.3rd_US_F_K`, `US.ART.Pa_Independent_C_F`, `US.ART.1st_Pennsylvania_F_G`, `US.ART.1st_NY_K_with_11th_NY_attached`), 2 match no roster battery (`US.ART.2nd_US_A`, `CS.ART.HURT`); 57 roster batteries therefore have a stated count. Of the 73 drawn batteries (`us-1c-art-2me`, `us-1c-art-5me`, `us-1c-art-1nye`, `us-1c-art-1nyl`, `us-1c-art-1pab`, `us-1c-art-4usb`, `us-2c-art-1nyb`, `us-2c-art-1ria`, `us-2c-art-1rib`, `us-2c-art-1usi`, `us-2c-art-4usa`, `us-3c-art-1njb`, `us-3c-art-1nyd`, `us-3c-art-4ny`, `us-3c-art-1rie`, `us-3c-art-4usk`, `us-5c-art-3ma`, `us-5c-art-1nyc`, `us-5c-art-1ohl`, `us-5c-art-5usd`, `us-5c-art-5usi`, `us-6c-art-1maa`, `us-6c-art-1ny`, `us-6c-art-3ny`, `us-6c-art-1ric`, `us-6c-art-1rig`, `us-6c-art-2usd`, `us-6c-art-2usg`, `us-6c-art-5usf`, `us-11c-art-1nyi`, `us-12c-art-1nym`, `us-12c-art-pae`, `us-12c-art-4usf`, `us-12c-art-5usk`, `us-art-reserve-ransom-1ush`, `us-art-reserve-ransom-3usf`, `us-art-reserve-ransom-3usk`, `us-art-reserve-ransom-4usc`, `us-art-reserve-ransom-5usc`, `us-art-reserve-mcgilvery-5ma`, `us-art-reserve-mcgilvery-9ma`, `us-art-reserve-mcgilvery-15ny`, `us-art-reserve-mcgilvery-pac`, `us-art-reserve-mcgilvery-paf`, `us-art-reserve-taft-2ct`, `us-art-reserve-taft-5ny`, `us-art-reserve-huntington-1nh`, `us-art-reserve-huntington-1ohh`, `us-art-reserve-huntington-1paf`, `us-art-reserve-huntington-1pag`, `us-art-reserve-huntington-wvc`, `us-art-reserve-fitzhugh-6me`, `us-art-reserve-fitzhugh-mda`, `us-art-reserve-fitzhugh-1nj`, `us-art-reserve-fitzhugh-1nyg`, `us-art-reserve-fitzhugh-1nyk`, `cs-1c-mclaws-cabell`, `cs-1c-pickett-dearing`, `cs-1c-hood-henry`, `cs-1c-res-art-alexander-ashland`, `cs-1c-res-art-alexander-bedford`, `cs-1c-res-art-alexander-brookssc`, `cs-1c-res-art-alexander-madisonla`, `cs-1c-res-art-alexander-richmond`, `cs-1c-res-art-alexander-bath`, `cs-1c-res-art-washington`, `cs-2c-johnson-andrews`, `cs-2c-rodes-carter`, `cs-3c-anderson-cutts`, `cs-3c-heth-garnett`, `cs-3c-pender-poague`, `cs-3c-res-art-mcintosh`, `cs-3c-res-art-pegram`) 54 has one, so **353 guns are drawn**; each card says "not drawn: no stated gun count". The mechanism (a stated count gives that many pieces, each with the nine-man detachment of the printed manuals, taken from the battery's own figures; limbers, caissons and teams have no model and are listed on the card) is tested on a constructed layer.
+The kit data states gun types for 29 of 125 batteries. 23 of them match one battery of the roster by name, 4 are combined entries that the name match does not split (`US.ART.3rd_US_F_K`, `US.ART.Pa_Independent_C_F`, `US.ART.1st_Pennsylvania_F_G`, `US.ART.1st_NY_K_with_11th_NY_attached`; the verified battery table's one printed entry for such a consolidated battery is shared between its roster units, once, see `shared_entry` on the unit's guns record), 2 match no roster battery (`US.ART.2nd_US_A`, `CS.ART.HURT`); 57 roster batteries therefore have a stated count. Of the 73 drawn batteries (`us-1c-art-2me`, `us-1c-art-5me`, `us-1c-art-1nye`, `us-1c-art-1nyl`, `us-1c-art-1pab`, `us-1c-art-4usb`, `us-2c-art-1nyb`, `us-2c-art-1ria`, `us-2c-art-1rib`, `us-2c-art-1usi`, `us-2c-art-4usa`, `us-3c-art-1njb`, `us-3c-art-1nyd`, `us-3c-art-4ny`, `us-3c-art-1rie`, `us-3c-art-4usk`, `us-5c-art-3ma`, `us-5c-art-1nyc`, `us-5c-art-1ohl`, `us-5c-art-5usd`, `us-5c-art-5usi`, `us-6c-art-1maa`, `us-6c-art-1ny`, `us-6c-art-3ny`, `us-6c-art-1ric`, `us-6c-art-1rig`, `us-6c-art-2usd`, `us-6c-art-2usg`, `us-6c-art-5usf`, `us-11c-art-1nyi`, `us-12c-art-1nym`, `us-12c-art-pae`, `us-12c-art-4usf`, `us-12c-art-5usk`, `us-art-reserve-ransom-1ush`, `us-art-reserve-ransom-3usf`, `us-art-reserve-ransom-3usk`, `us-art-reserve-ransom-4usc`, `us-art-reserve-ransom-5usc`, `us-art-reserve-mcgilvery-5ma`, `us-art-reserve-mcgilvery-9ma`, `us-art-reserve-mcgilvery-15ny`, `us-art-reserve-mcgilvery-pac`, `us-art-reserve-mcgilvery-paf`, `us-art-reserve-taft-2ct`, `us-art-reserve-taft-5ny`, `us-art-reserve-huntington-1nh`, `us-art-reserve-huntington-1ohh`, `us-art-reserve-huntington-1paf`, `us-art-reserve-huntington-1pag`, `us-art-reserve-huntington-wvc`, `us-art-reserve-fitzhugh-6me`, `us-art-reserve-fitzhugh-mda`, `us-art-reserve-fitzhugh-1nj`, `us-art-reserve-fitzhugh-1nyg`, `us-art-reserve-fitzhugh-1nyk`, `cs-1c-mclaws-cabell`, `cs-1c-pickett-dearing`, `cs-1c-hood-henry`, `cs-1c-res-art-alexander-ashland`, `cs-1c-res-art-alexander-bedford`, `cs-1c-res-art-alexander-brookssc`, `cs-1c-res-art-alexander-madisonla`, `cs-1c-res-art-alexander-richmond`, `cs-1c-res-art-alexander-bath`, `cs-1c-res-art-washington`, `cs-2c-johnson-andrews`, `cs-2c-rodes-carter`, `cs-3c-anderson-cutts`, `cs-3c-heth-garnett`, `cs-3c-pender-poague`, `cs-3c-res-art-mcintosh`, `cs-3c-res-art-pegram`) 54 has one, so **335 guns are drawn**; each card says "not drawn: no stated gun count". The mechanism (a stated count gives that many pieces, each with the nine-man detachment of the printed manuals, taken from the battery's own figures; limbers, caissons and teams have no model and are listed on the card) is tested on a constructed layer.
 
 ### Per-figure kit manifests
 
-Every drawn figure (128,400 in 439 units) has a manifest made by `src/history/manifest.mjs`, a line-for-line port of `manifest_for` in `tools/bt/check_kit.py` (golden test: 2,616 reference digests equal). The kit record comes from `data/kit-crosswalk.json` (`tools/bt/kit_crosswalk.py`): by how it was found, 79 units kit presence, 213 units default, 43 units name, 17 units rule, 83 units brigade, 4 units alias; a unit with none uses the default of its army and arm. The B.6.12 validator (Python, `tools/bt/check_figures.py`) ran over all 128,680 figures: 0 fail, 2310 flagged (DISPUTED_FLAGGED 1070, FLAG_BADGE_UNRESOLVED 1019, FLAG_KEPI_PRIVATE_PURCHASE 221), and Python makes the same manifests as the shell. The renderer shows one thing of a manifest: the coat's brightness class follows the wear level (the renderer's per-figure variation scalar); headgear, coat, shirt, trousers, shoes, accoutrements, weapon, bayonet, sword, sash, pack, badge, colours and horse coat colour have no support in the renderer and are listed on the card.
+Every drawn figure (128,079 in 439 units) has a manifest made by `src/history/manifest.mjs`, a line-for-line port of `manifest_for` in `tools/bt/check_kit.py` (golden test: 2,616 reference digests equal). The kit record comes from `data/kit-crosswalk.json` (`tools/bt/kit_crosswalk.py`): by how it was found, 79 units kit presence, 213 units default, 43 units name, 17 units rule, 83 units brigade, 4 units alias; a unit with none uses the default of its army and arm. The B.6.12 validator (Python, `tools/bt/check_figures.py`) ran over all 128,359 figures: 0 fail, 2310 flagged (DISPUTED_FLAGGED 1070, FLAG_BADGE_UNRESOLVED 1019, FLAG_KEPI_PRIVATE_PURCHASE 221), and Python makes the same manifests as the shell. The renderer shows one thing of a manifest: the coat's brightness class follows the wear level (the renderer's per-figure variation scalar); headgear, coat, shirt, trousers, shoes, accoutrements, weapon, bayonet, sword, sash, pack, badge, colours and horse coat colour have no support in the renderer and are listed on the card.
 
 ### Changes of formation
 
@@ -1418,7 +1418,7 @@ The ledger says the head of I Corps is on the Emmitsburg Road at 10:00 and the v
 - **Open gaps after v6.** The leaf units that the sibling-road rule does not draw are listed with their reason in `APPROACH-AUDIT.md`: the Eleventh Corps (the route by Horner’s Mill), Johnson’s division (the road from Scotland), the Second Division of the Third Corps (Black Horse Tavern Road), the Second Corps’ reserve artillery and the cavalry corps (documented siblings disagree), Jones’ battalion (reports disagree), Stuart’s cavalry (only earlier marches printed), and the brigades with a sibling road and no day position. Each needs a period map of the road, a report that names it, or an owner ruling.
 - **The position ledgers** leave 3,628 of 3,703 claims unused; the largest group (1,796) prints a day or a day-part but no clock, which cannot give a place a time. A road printed in a report (Heidlersburg road, Middletown road, Fairfield road, the Scotland road) that the gazetteer does not hold, or holds under two entries, gives no entry point: the roads layer of the repository would need the road, or the owner a ruling on the name.
 - **Departures** need a destination and a road in the gazetteer (the villages Westminster, Taneytown, Emmitsburg and the passes have no coordinates in the repository) and the owner's choice for the “Fairfield road”.
-- **Casualties** are procedural shares of corps and brigade totals (no regimental number exists in the record) and are placed only in the printed windows of the timeline; **guns** are drawn only where a count is stated: 54 of the 73 drawn batteries have one (353 pieces). See `CASUALTIES-NOTES.md`.
+- **Casualties** are procedural shares of corps and brigade totals (no regimental number exists in the record) and are placed only in the printed windows of the timeline; **guns** are drawn only where a count is stated: 54 of the 73 drawn batteries have one (335 pieces). See `CASUALTIES-NOTES.md`.
 - **Gazetteer lines for ridges** (Seminary Ridge, Herr Ridge are proxies); a mapped ridge crest would replace them.
 - Strengths: Busey and Martin and the Official Records are not available; every share is a placeholder for a sourced figure.
 

@@ -38,6 +38,22 @@ def entry_groups(lines):
     return out
 
 
+def entries(lines):
+    """The printed entries of two or more roster units, once each: [{units, printed, quote, cite, evidence_ids{unit: roster line id}}], sorted by units. `printed` is the designation without the battery of the expansion."""
+    by = collections.defaultdict(dict)
+    for o in lines:
+        if o.get('field') != 'roster' or not o.get('unit_id') or not isinstance(o.get('value'), dict) or not o['value'].get('designation'):
+            continue
+        base = SUFFIX.sub('', str(o['value']['designation']))
+        if base != o['value']['designation']:
+            by[(_cite(o), o.get('quote'), base)][o['unit_id']] = o
+    out = []
+    for (cite, quote, base), us in by.items():
+        if len(us) > 1:
+            out.append({'units': sorted(us), 'printed': base, 'quote': quote, 'cite': {k: v for k, v in zip(('source_id', 'report_id', 'printed_page', 'offset'), cite) if v is not None}, 'evidence_ids': {u: us[u]['id'] for u in sorted(us)}})
+    return sorted(out, key=lambda e: e['units'])
+
+
 def _sig(o):
     return (_cite(o), o.get('as_of'), o.get('quote'), json.dumps(o.get('value'), sort_keys=True, ensure_ascii=False))
 

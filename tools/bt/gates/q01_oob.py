@@ -8,10 +8,13 @@ Writes `<out>/Q01.json` (default GOVERNANCE/gate_results), record `bt-gate-resul
 What it compares: the table `kit/verified_oob.json` (schema `kit-verified-oob-1`, built by tools/bt/kit_verified.py from the Official Records) with what the REAL history layer holds, read by the node child
 q01_layer.mjs (the application's own loader, `createRealHistory`, `worldFromUnits` and the `Stage`). Items are (unit, check, scenario):
 
-  Q01.1 the table      exists, schema known, every row well formed, every documented value re-matched in the stored source text in THIS run (K5), no lead source, every K.1 class present
+  Q01.1 the table      exists, schema known, every row well formed, every documented value re-matched in the stored source text in THIS run (K5), no lead source, every K.1 class present,
+                       every figure marked as a printed entry's held identically by every member and naming the entry back
   Q01.2 unit set       the layer's units and the table's units are in bijection through the id map (roster ids), level by level; commander and brigade assignment equal; not-on-the-field rows are never drawn
-  Q01.3 strength       the layer's figure lies in a verified range of the table with the same basis and the layer carries the range, never a collapsed single figure
-  Q01.4 roll-ups       the layer's sum per brigade, division, corps and army lies inside the sum of the table's ranges (and army totals inside the verified totals)
+  Q01.3 strength       the layer's figure lies in a verified range of the table with the same basis and the layer carries the range, never a collapsed single figure.
+                       A range that the table marks `shared_with` is the figure of a printed entry of several roster units (kit_shared_entries.py): the layer figure compared with it is the SUM over the members
+  Q01.4 roll-ups       the layer's sum per brigade, division, corps and army lies inside the sum of the table's ranges (and army totals inside the verified totals). The figure of a printed entry is
+                       added to the table's sum once, however many of its members are under the unit; an entry with a member outside the unit is not summed on half
   Q01.5 presence       every unit has an arrivals record: window, place, route, sources (or, for a unit never on the field, its not-on-the-field record)
   Q01.6 one-to-one     rendered instances equal present strength for every unit, scenario and grid time evaluated; no cap constant in the source
   Q01.7 commander      the commanders and the chain corps/division/brigade equal the table's
@@ -91,6 +94,78 @@ def ranges_of(tu):
 
 def fmt_ranges(tu):
     return {k: [r.get('low'), r.get('high'), r.get('tier')] for k, r in sorted(ranges_of(tu).items())}
+
+
+def shared_sw(x):
+    """The other members of the printed entry that a figure, range or line of the table belongs to (kit_shared_entries.py), [] for the unit's own figure."""
+    return list((x or {}).get('shared_with') or [])
+
+
+def entry_members(uid, x):
+    """All members of the entry of a shared figure or range of unit `uid`, sorted; [uid] for a figure of the unit alone."""
+    return sorted({uid, *shared_sw(x)})
+
+
+def _core(x):
+    """A figure or line without what differs between the members of an entry (their own evidence ids, the member list)."""
+    if isinstance(x, dict):
+        return {k: _core(v) for k, v in x.items() if k not in ('evidence_ids', 'shared_with', 'id')}
+    if isinstance(x, list):
+        return [_core(v) for v in x]
+    return x
+
+
+def shared_defects(units):
+    """Problems of the table's shared-entry markers (kit_verified.py): a marker that names a unit the table does not hold, a member that does not name the entry back, a member whose own row does not hold
+    the identical figure. The sum over the members is only a comparison with the entry's figure if the figure IS the entry's: every member holds it identically."""
+    bad = []
+    import kit_shared_entries as SH  # noqa: PLC0415  (tools/bt is on the path)
+    for uid, t in sorted(units.items()):                    # the entry itself: the members' own roster lines print ONE designation, and say so with one citation
+        ent = t.get('entry')
+        if not ent:
+            continue
+        mem = ent.get('members') or []
+        if uid not in mem or len(mem) < 2:
+            bad.append('%s: its entry %s does not list it among two or more members' % (uid, mem))
+            continue
+        bases, cites = set(), set()
+        for m in mem:
+            tm = units.get(m)
+            if tm is None:
+                bad.append('%s: the entry names %s, which is not a row' % (uid, m))
+                continue
+            if sorted((tm.get('entry') or {}).get('members') or []) != sorted(mem):
+                bad.append('%s: %s does not name the same members of the entry' % (uid, m))
+            pr = tm.get('presence') or {}
+            bases |= {SH.SUFFIX.sub('', d) for d in pr.get('designations') or []}
+            cites |= {json.dumps({k: v for k, v in c.items() if k != 'id'}, sort_keys=True) for c in pr.get('cite') or []}
+        if bases != {ent.get('printed')}:
+            bad.append('%s: the roster lines of the members print %s, the entry says %r' % (uid, sorted(bases), ent.get('printed')))
+        if len(cites) > 1:
+            bad.append('%s: the members\' roster lines are not one printed entry (%d citations)' % (uid, len(cites)))
+    holders = lambda t, f: (list(((t.get(f) or {}).get('figures')) or []) if f in ('strength', 'casualties') else list(t.get(f) or []))
+    for uid, t in sorted(units.items()):
+        mem = (t.get('entry') or {}).get('members')
+        for f in ('strength', 'casualties', 'horses', 'officers', 'ammunition', 'detachments'):
+            for fg in holders(t, f):
+                sw = shared_sw(fg)
+                if not sw:
+                    continue
+                if not mem or sorted({uid, *sw}) != sorted(mem):
+                    bad.append('%s %s: shared_with %s is not the members of its entry %s' % (uid, f, sw, mem))
+                    continue
+                for m in sw:
+                    tm = units.get(m)
+                    if tm is None:
+                        bad.append('%s %s: shared with %s, which is not a row' % (uid, f, m))
+                        continue
+                    if not any(_core(g) == _core(fg) and sorted({m, *shared_sw(g)}) == sorted(mem) for g in holders(tm, f)):
+                        bad.append('%s %s: %s does not hold the identical figure (or does not name the entry back)' % (uid, f, m))
+        for k, r in ranges_of(t).items():
+            sw = shared_sw(r)
+            if sw and not all(((units.get(m) or {}).get('strength') or {}).get('ranges', {}).get(k, {}).get('low') == r.get('low') and ((units.get(m) or {}).get('strength') or {}).get('ranges', {}).get(k, {}).get('high') == r.get('high') for m in sw):
+                bad.append('%s strength %s: a member does not hold the range %s..%s of the entry' % (uid, k, r.get('low'), r.get('high')))
+    return bad
 
 
 def layer_figure(u):
@@ -252,6 +327,8 @@ def check_table(rec, env, T, matcher, evidence, k1, max_words=14):
     # K.1 classes
     absent = [c for c, spec in sorted((k1 or K1_CLASSES).items()) if not k1_has(units, spec if isinstance(spec, dict) else {'name': spec})]
     conds.append(cond('every K.1 unit class has at least one row', not absent, 'absent: ' + ', '.join(absent) if absent else None, absent=absent))
+    bad_sh = shared_defects(units)
+    conds.append(cond('a figure shared by the members of one printed entry is held identically by every member and names the entry back', not bad_sh, '; '.join(bad_sh[:5]) or None, n=len(bad_sh)))
     # documented values: extract re-matched in this run
     reg = None
     try:
@@ -475,6 +552,37 @@ def composed_sum(comp, rs, t, as_of, bk):
     return {'low': sum(p['low'] for p in parts), 'high': sum(p['high'] for p in parts), 'tier': 'documented'}, ''
 
 
+def _inside(r, lo, hi, pt):
+    """A layer figure (a carried range lo..hi, else the point) lies inside the table range r."""
+    return (r['low'] <= lo and hi <= r['high']) if lo is not None else (pt is not None and r['low'] <= pt <= r['high'])
+
+
+def entry_figure(by, members):
+    """The layer's figure of a printed entry: the sum over its members of what the layer holds for each (a carried range lo..hi when EVERY member carries one, else the points drawn).
+    A member the layer does not hold, or holds with no figure, adds nothing and is listed in `missing`: it never stands in for a share."""
+    los, his, pts, missing = [], [], [], []
+    for m in members:
+        lu = by.get(m)
+        if lu is None:
+            missing.append(m)
+            continue
+        l_, h_, p_, _ = layer_figure(lu)
+        if p_ is None and l_ is None:
+            missing.append(m)
+            continue
+        los.append(l_)
+        his.append(h_)
+        pts.append(p_ if p_ is not None else l_)
+    ranged = bool(los) and all(x is not None for x in los) and not missing
+    return {'lo': sum(los) if ranged else None, 'hi': sum(his) if ranged else None, 'pt': sum(pts) if pts else None, 'missing': missing}
+
+
+def _shown(fig, own):
+    if not fig:
+        return own
+    return 'sum over the members of the entry %s' % {k: [v['lo'], v['hi']] if v['lo'] is not None else v['pt'] for k, v in sorted(fig.items())}
+
+
 def q013_strength(rec, ctx, L, T):
     by, tu = ctx['by'], ctx['tu']
     for u in sorted(L['units'], key=lambda x: x['id']):
@@ -530,12 +638,18 @@ def q013_strength(rec, ctx, L, T):
             else:
                 eff[bk] = sub
         effm = {k: v for k, v in eff.items() if k in matching}
-        inside = [k for k, r in eff.items() if r['low'] <= pt <= r['high']] if lo is None else [k for k, r in eff.items() if r['low'] <= lo and hi <= r['high']]
+        # a figure that the table holds for a printed entry of several roster units (Ricketts' Batteries F and G: one battery, two units) is the ENTRY's: the layer figure compared with it is the sum over the members,
+        # never the figure of one member against the whole (a member's share is below it) and never a copy of the entry for each member (the sum is then twice it)
+        sh_keys = {k: entry_members(uid, rs[k]) for k in eff if shared_sw(rs.get(k))}
+        fig = {k: entry_figure(by, m) for k, m in sh_keys.items()}
+        def fig_of(k):
+            return (fig[k]['lo'], fig[k]['hi'], fig[k]['pt']) if k in fig else (lo, hi, pt)
+        inside = [k for k, r in eff.items() if _inside(r, *fig_of(k))]
         drawn_n = u['strength'].get('drawn') or 0
         wide = [k for k, r in eff.items() if r['low'] < r['high']]
-        carried = [k for k, r in effm.items() if lo == r['low'] and hi == r['high']]
+        carried = [k for k, r in effm.items() if fig_of(k)[0] == r['low'] and fig_of(k)[1] == r['high']]
         conds = [cond('same basis: the layer names the basis key or cites a source of the table row', bool(matching), None if matching else 'the layer record (basis_key %r, sources %s) names no basis or source of the table row (%s)' % (u['strength'].get('basis_key'), u['strength'].get('sources'), ', '.join(sorted(rs)))),
-                 cond('the layer figure lies in a verified range', bool(inside), '%s not in %s' % (pt if lo is None else [lo, hi], {k: [r['low'], r['high']] for k, r in (eff or cands).items()}))]
+                 cond('the layer figure lies in a verified range', bool(inside), '%s not in %s' % (_shown(fig, pt if lo is None else [lo, hi]), {k: [r['low'], r['high']] for k, r in (eff or cands).items()}))]
         if as_of or any(r.get('spans_dates') for r in cands.values()):
             conds.append(cond('the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span', not date_notes, '; '.join(date_notes) if date_notes else None))
         if lo is not None and u['drawn'] and drawn_n:
@@ -543,12 +657,14 @@ def q013_strength(rec, ctx, L, T):
         if matching:
             k0 = [k for k in effm if effm[k]['low'] < effm[k]['high']]
             if k0:
-                conds.append(cond('no range is collapsed: the layer carries the table range', bool(carried), 'the layer carries %s, the table range is %s: a collapsed or absent range' % ('no range' if lo is None else [lo, hi], {k: [effm[k]['low'], effm[k]['high']] for k in k0}) if not carried else None))
+                conds.append(cond('no range is collapsed: the layer carries the table range', bool(carried), 'the layer carries %s, the table range is %s: a collapsed or absent range' % ('no range' if lo is None and not fig else _shown(fig, [lo, hi]), {k: [effm[k]['low'], effm[k]['high']] for k in k0}) if not carried else None))
         elif wide:
             conds.append(cond('no range is collapsed: the layer carries the table range', False, 'the table has a range %s and the layer carries %s: collapsed' % ({k: [eff[k]['low'], eff[k]['high']] for k in wide}, 'no range' if lo is None else [lo, hi])))
         bad = first_failed(conds)
         ev = {'conditions': conds, 'layer': {'kind': kind, 'min': lo, 'max': hi, 'point': pt, 'basis': (u['strength'].get('basis') or '')[:160], 'basis_key': u['strength'].get('basis_key'), 'sources': u['strength'].get('sources'), 'tier': u['strength'].get('tier'), 'as_of': as_of},
               'table': {'status': t.get('status'), 'ranges': fmt_ranges(t)}}
+        if fig:
+            ev['entry'] = {k: {'members': sh_keys[k], 'layer_sum': [fig[k]['lo'], fig[k]['hi'], fig[k]['pt']], 'members_without_a_figure': fig[k]['missing']} for k in sorted(fig)}
         if bad:
             mk(rec, ctx, 'Q01.3', uid, 'default', 'FAIL', 'strength: ' + '; '.join(bad), ev)
         else:
@@ -562,6 +678,7 @@ def table_leaf_interval(tu, leaves, kind, by=None):
     has no figure for) cannot use the wide span of such a range: it is listed in `date_problems` and the sum of that kind is not usable (DD-G-OOB-10)."""
     lo = hi = 0
     problems = []
+    entries = {}                                            # members of a printed entry -> (low, high) already added: the entry's figure is added ONCE (kit_shared_entries.py), never once per member
     for x in leaves:
         r = ranges_of(tu.get(x)).get(kind)
         if r is None:
@@ -573,13 +690,24 @@ def table_leaf_interval(tu, leaves, kind, by=None):
             if sub is None:
                 problems.append('%s: no table figure is dated %s (it has %s)' % (x, as_of, sorted(by_date)))
                 continue
-            lo += sub['low']
-            hi += sub['high']
+            a, b = sub['low'], sub['high']
         elif r.get('spans_dates'):
             problems.append('%s: the range spans the dates %s and the layer figure names no date' % (x, sorted(by_date)))
+            continue
         else:
-            lo += r['low']
-            hi += r['high']
+            a, b = r['low'], r['high']
+        if shared_sw(r):
+            mem = tuple(entry_members(x, r))
+            if not set(mem) <= set(leaves):
+                problems.append('%s: the figure is the printed entry of %s and not every member is under this unit, so the share of the members that are is not stated' % (x, ', '.join(mem)))
+                continue
+            if mem in entries:
+                if entries[mem] != (a, b):
+                    problems.append('%s: the members of the entry %s do not read the same figure (%s and %s)' % (x, ', '.join(mem), list(entries[mem]), [a, b]))
+                continue
+            entries[mem] = (a, b)
+        lo += a
+        hi += b
     return lo, hi, problems
 
 

@@ -9,6 +9,11 @@
 //     kind 'none'      : not on the field (gating rule 2) or no pool; drawn = 0
 export const BASIS_PRINTED = 'single figure printed in the PDF B.3 table (Stone Sentinels, caveats in B.1; a weak source); the PDF declares no range, so none is given (C-047)';
 export const BASIS_PROCEDURAL = 'plausible-procedural: corps figure shared by regiment count, Busey and Martin not available';
+// A printed entry that the roster expands into one unit per battery (Hunt: "Ricketts' (F and G, First Pennsylvania, six 3-inch)") is ONE battery: the units record it as `entry` {members, printed}
+// (tools/bt/oob_adopt.py, from kit/verified_oob.json). It takes one share of the pool, not one per member; the members divide that share evenly, the remainder to the first member (order of the unit ids),
+// the rule the guns and the rounds of the same entry use (tools/build-guns.mjs). How the entry divides between its batteries is not in the record: the split is plausible-procedural.
+export const entryShare = (total, k, at) => Math.floor(total / k) + (at < total % k ? 1 : 0);
+export const entryMembers = u => (u && u.entry && Array.isArray(u.entry.members) && u.entry.members.length > 1 ? [...u.entry.members].sort() : null);
 
 const isLeafLevel = u => ['regiment', 'battalion', 'battery', 'company', 'artillery_battalion'].includes(u.level) || (u.level === 'artillery_brigade' && u.children.length === 0 && u.arm === 'artillery') ||
   (u.children.length === 0 && ['brigade'].includes(u.level) && u.status !== 'on_field');
@@ -33,9 +38,12 @@ export function allocateStrengths(units) {
     const sub = figured.filter(o => o !== id && isDescendant(by, o, id) && !figured.some(p => p !== o && p !== id && isDescendant(by, o, p) && isDescendant(by, p, id)));   // figured units directly inside (no figured unit between)
     const subFig = sub.reduce((s, o) => s + figure(by.get(o)), 0), pool = fig - subFig;
     const share = ms.length ? Math.round(pool / ms.length) : 0;
+    const entryOn = new Map(); for (const l of ms) { const g = entryMembers(l); if (g) { const k = g.join('|'); if (!entryOn.has(k)) entryOn.set(k, []); entryOn.get(k).push(l.id); } }     // printed entry -> its members on the field in this pool
+    const mine = l => { const g = entryMembers(l); if (!g || !onField(l)) return null; const on = entryOn.get(g.join('|')).slice().sort(); return { members: g, on_field: on, share: entryShare(share, on.length, on.indexOf(l.id)), printed: l.entry.printed }; };
     pools.push({ owner: id, figure: fig, sub_figured: sub, pool, leaves_on_field: ms.length, leaves_not_on_field: members.get(id).length - ms.length, share, ...printed(id) });
-    for (const l of members.get(id)) out.set(l.id, onField(l) ? { min: null, max: null, drawn: share, kind: 'procedural', basis: `${BASIS_PROCEDURAL}. Share ${share} = ${fmt(pool)} (${by.get(id).name_printed || by.get(id).name} figure${subFig ? ` less ${fmt(subFig)} printed for its sub-units` : ''}) / ${ms.length} leaf units on the field.`, tier: 'plausible-procedural', sources: ['SS-B3', 'PDF-B3'], weak_source: true, pool_owner: id }
-      : { min: null, max: null, drawn: 0, kind: 'none', basis: 'not on the field (PDF B.2.4 gating rule 2): no figure is drawn', tier: 'inferred', sources: ['PDF-B24'], weak_source: false, pool_owner: id });
+    for (const l of members.get(id)) { const e = mine(l); out.set(l.id, onField(l) ? { min: null, max: null, drawn: e ? e.share : share, kind: 'procedural', basis: `${BASIS_PROCEDURAL}. Share ${share} = ${fmt(pool)} (${by.get(id).name_printed || by.get(id).name} figure${subFig ? ` less ${fmt(subFig)} printed for its sub-units` : ''}) / ${ms.length} leaf units on the field.${e ? ` One figure for ${e.members.length} roster units: "${e.printed}" is printed once, as one battery, so it takes this one share between its members (${e.members.join(', ')}); ${e.share} of ${share} are drawn for this unit (an even split, the remainder to the first member: plausible-procedural).` : ''}`, tier: 'plausible-procedural', sources: ['SS-B3', 'PDF-B3'], weak_source: true, pool_owner: id,
+        ...(e ? { shared_entry: { members: e.members, printed: e.printed, entry_share: share, share: e.share, split: 'even, the remainder to the first member (order of the unit ids)', split_tier: 'plausible-procedural', entry_figure_tier: 'plausible-procedural (the pool share); the table\'s figures of the entry are in `alternatives`' } } : {}) }
+      : { min: null, max: null, drawn: 0, kind: 'none', basis: 'not on the field (PDF B.2.4 gating rule 2): no figure is drawn', tier: 'inferred', sources: ['PDF-B24'], weak_source: false, pool_owner: id }); }
   }
   // printed figures on the units that carry them
   for (const id of figured) { const u = by.get(id), p = printed(id); out.set(id, { min: p.figure, max: p.figure, drawn: 0, kind: 'printed', basis: `${BASIS_PRINTED}; "${p.label}", lost ${fmt(p.lost)}`, tier: 'inferred', sources: ['SS-B3', 'PDF-B3'], weak_source: true, lost: p.lost }); }
