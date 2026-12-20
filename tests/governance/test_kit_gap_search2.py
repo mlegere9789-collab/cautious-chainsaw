@@ -223,9 +223,17 @@ class Checker(unittest.TestCase):
         del b['scope']['precision']
         self.assertTrue(GP.error_level('us-1c', a))
         self.assertFalse(GP.error_level('us-1c', b))
-        self.assertTrue(GP.error_level('cs-hood', a))          # the Confederate groups: the same (a gap whose scope carries a precision record)
-        self.assertFalse(GP.error_level('cs-hood', b))
+        for g in ('cs-hood', 'cs-pender', 'cs-early', 'cs-heth', 'cs-anderson', 'cs-mclaws'):    # the groups of STRICT_GROUPS: every not_found gap is an error, with a record or without one
+            self.assertIn(g, GP.STRICT_GROUPS)
+            self.assertTrue(GP.error_level(g, a))
+            self.assertTrue(GP.error_level(g, b))
+        self.assertFalse(GP.error_level('cs-hood', {'type': 'gap', 'result': 'found'}))
+        self.assertNotIn('cs-zz', GP.STRICT_GROUPS)             # a Confederate group not yet in STRICT_GROUPS keeps the Union rule: an error only for a gap with a precision record
+        self.assertTrue(GP.error_level('cs-zz', a))
+        self.assertFalse(GP.error_level('cs-zz', b))
+        self.assertNotIn('army-hq', GP.STRICT_GROUPS)
         self.assertTrue(GP.error_level('army-hq', a))
+        self.assertFalse(GP.error_level('army-hq', b))
 
 class PrintedForms(unittest.TestCase):
     """A unit whose printed form puts a qualifier where the number-and-state designation expects the arm is read over every text by its own form."""

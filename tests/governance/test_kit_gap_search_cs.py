@@ -89,18 +89,19 @@ class Forms(unittest.TestCase):
 class ErrorLevel(unittest.TestCase):
     def test_a_dispositioned_gap_of_a_confederate_group_is_an_error_level_gap(self):
         gap = {'type': 'gap', 'result': 'not_found', 'scope': {'precision': {'engine': 'precision-1'}}}
-        self.assertTrue(GP.error_level('cs-hood', gap))
+        self.assertTrue(GP.error_level('cs-zz', gap))                 # a Confederate group that is not in STRICT_GROUPS: an error only for a gap with a precision record
         self.assertTrue(GP.error_level('us-1c', gap))
         plain = {'type': 'gap', 'result': 'not_found', 'scope': {}}
-        self.assertFalse(GP.error_level('cs-hood', plain))
-        self.assertFalse(GP.error_level('cs-hood', {'type': 'gap', 'result': 'ocr_unreadable', 'scope': {}}))
-        for g in ('cs-art-3c', 'cs-art-2c', 'cs-pickett'):
+        self.assertFalse(GP.error_level('cs-zz', plain))
+        self.assertFalse(GP.error_level('cs-zz', {'type': 'gap', 'result': 'ocr_unreadable', 'scope': {}}))
+        for g in ('cs-art-3c', 'cs-art-2c', 'cs-pickett', 'cs-hood', 'cs-pender', 'cs-early', 'cs-heth', 'cs-anderson', 'cs-mclaws'):
             self.assertTrue(GP.error_level(g, plain), g)
         before = GP.STRICT_GROUPS
-        GP.STRICT_GROUPS = ('cs-hood',)
+        GP.STRICT_GROUPS = ('cs-zz',)
         try:
-            self.assertTrue(GP.error_level('cs-hood', plain))
-            self.assertFalse(GP.error_level('cs-hood', {'type': 'gap', 'result': 'ocr_unreadable', 'scope': {}}))
+            self.assertTrue(GP.error_level('cs-zz', plain))
+            self.assertFalse(GP.error_level('cs-zz', {'type': 'gap', 'result': 'ocr_unreadable', 'scope': {}}))
+            self.assertFalse(GP.error_level('cs-hood', plain))
         finally:
             GP.STRICT_GROUPS = before
 
