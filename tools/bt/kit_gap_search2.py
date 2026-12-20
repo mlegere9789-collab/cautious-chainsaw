@@ -955,6 +955,8 @@ RULES = collections.OrderedDict([
     ('X3_ENTRY', 'the mention stands in an entry about one soldier (a roster line, a case history: three or more words of the roster or case-history vocabulary within 220 characters) and the gap is not about officers'),
     ('X7_OWN', 'in a section or report held to be the unit\'s own the unit is not named, so a hit counts only when its sentence has a subject of the regiment (regiment, company, command, brigade, we, our, us, men, colonel ...): a sentence of the book about other bodies is set aside'),
     ('X5_CONTEXT', 'a surname that names a brigade, division or battery has none of the unit\'s own context (its corps, division commander or regiments) within 1,200 characters'),
+    ('X2_PHRASE', 'a body named by its function (the Union army, the Confederates, surgeons, musicians): the phrase is in a sentence that holds no word of the field, while the paragraph around it (up to 250 characters before and 450 after) does'),
+    ('X6_SELF', 'a body named by its function, whose only word of the field lies inside the matched phrase itself (bugle in bugler, band in bandage): the passage holds no other word of the field'),
 ])
 
 
@@ -1427,7 +1429,8 @@ OLD_SENTENCE = re.compile(r'\s*(?:Searched in all held texts|Held texts searched
 
 def rule_text_short(r):
     return {'X0_FORM': 'a bare number, surname or partial designation', 'X1_ARM': 'another arm or battery of the number', 'X2_SCOPE': 'a mention whose scope holds no statement of the field', 'X2_ITEM': 'a mention whose passage holds no statement of the item',
-            'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies'}.get(r, r)
+            'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies',
+            'X2_PHRASE': 'a mention of a body named by its function whose sentence holds no word of the field (the paragraph around it does)', 'X6_SELF': 'a mention whose only word of the field lies inside the matched phrase itself'}.get(r, r)
 
 
 def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None, phrase=None):
