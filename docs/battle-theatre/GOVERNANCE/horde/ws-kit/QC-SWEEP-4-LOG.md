@@ -4240,3 +4240,44 @@ Each mention read with the words of the field marked; 0 misses in each: X0_FORM_
 
 ### Checks
 `kit_evidence_check.py <group> --coverage --require-complete` and `--strict`: exit 0 for the six groups; `kit_evidence_selftest.py` 199 checks, 0 failed; governance tests of the kit (579 passed, including test_kit_gap_search2, _cs and _items, whose error-level tests were updated for the larger STRICT_GROUPS: a strict group is an error for every not_found gap, a non-strict group only for a gap with a record); `check_governance.py` ok.
+
+## Context cards, last third
+
+The unread context cards of us-art-corps and us-cav (docs/battle-theatre/GOVERNANCE/horde/ws-kit/ctx-unread-art-cav.json.gz, 18,718 cards) were divided in three by lanes. This lane took the last third. Definition used: a card group is the set of cards with the same group, the same lowest gap id and the same card key (kit_gap_search2.card_key of the text and the span of the hit cluster, so a passage printed in several held texts is one group); the 10,932 groups were sorted by (group, gap id, card key) and the indices floor(2N/3) = 7,288 to 10,931 taken: 3,644 groups holding 5,038 cards, all of them of us-cav (gap 0218 from its last keys, then 0219 to 0226 whole; the gaps 0214 to 0217 and all of us-art-corps lie in the first two thirds). Every card was read in the text around its hit (170 characters either side of each of up to five hits; about 60 cards were then opened to 1,000 or more characters, and every statement found was read in the held text at its offset).
+
+### Verdicts (per group; file ctx-read/third/verdicts.jsonl, one row per group with its cards, kind, gaps, verdict and, for a statement, the lines entered)
+| verdict | groups | cards |
+|---|---|---|
+| statement of the field for a unit | 13 | 14 |
+| not a statement of the field | 840 | 1,758 |
+| another unit | 1,432 | 1,699 |
+| another period (1861, 1862, 1864, 1865 and later; the monument and reunion pages) | 1,336 | 1,511 |
+| another field | 23 | 56 |
+
+By gap (cards read, of the cards each gap holds in the list): 0218 25 (the others lie in the second third), 0219 405, 0220 4,199, 0221 29, 0222 29, 0223 29, 0224 73, 0225 57, 0226 240. Kinds: ctx:cont 1,527, ctx:own 1,448, ctx:corps 926, ctx:ord 628, ctx:head 509. The split of the 'not a statement' verdict from 'another unit' and 'another period' was made in the reading and not by rule: a card with no note is 'not a statement'; the other two were noted where the text said it (an infantry history, a year before 1863 or after 1863, a regiment of another name) and some cards that fit both stand in one of them. The statements are 13 of 3,644 groups (0.36%): the item class (dress) gave none for a unit in July 1863 among the 3,100 cards of gap 0220 and the 1st Massachusetts gaps 0221 to 0225, the figure class (horses) 7 groups of 328, the sabre gap 1 of 22, the flag and instrument gap of the 1st Massachusetts 4 of 240 (and the band, found on a card of the shirt, sash and pack gaps).
+
+### Lines added (us-cav, ids 0276 to 0287; all inferred)
+- source 0276: Revised Roster of Vermont Volunteers (1892), the text layer of archive.org cu31924080774148 (decompressed to tmp/kit-us-cav/lib/).
+- 0277 sidearm of the 1st United States Cavalry: 'the First Cavalry, which engaged the enemy with the sabre' in the charge of the Regular Brigade near Upperville, 21 June 1863 (Rodenbough, the book of the Second Dragoons; on the card of the 2d United States).
+- 0278 to 0280 the 2d United States Cavalry at Beverly Ford, 9 June 1863 (Rodenbough's footnote 6 of Merritt's recollections): 225 men engaged (strength), 68 killed and wounded (casualties, combined), 73 horses killed and wounded (horses, carried as lost with the reason in the value).
+- 0281 the 9th New York: 19 horses killed in Major Martin's battalion (Companies F, K, A, H and M) at Beverly Ford, 9 June 1863 (Chenango, the regiment's history); the figure is of the battalion.
+- 0282 the 4th Pennsylvania: 250 horses left Gettysburg, 60 kept up at Marion (Doster's report, OR27-1 p. 1059): the second printing of the count of line 0270.
+- 0283 the 1st Vermont: 95 horses captured with Captain Flint's detachment on 1 April 1863 (the Vermont roster of 1892); before the campaign, kept with that said.
+- 0284 and 0285 the band of the 1st Massachusetts (Crowninshield, appendix): left in camp when the regiment marched in April, with the dismounted men, in the column of 27 June driven back into Washington, a new uniform procured there each man paying for his own; started to the front about 1 September and reached the regiment near Cedar Mountain on 14 September 1863 (so it was not with the regiment in July).
+- 0286 and 0287 the guidons of the 1st Massachusetts: two guidons taken on picket by Company B at White Sulphur Springs, 2 June 1863 (Lieutenant Gleason's diary in Crowninshield); the guidon-bearer of Company G bore the guidon of Company E also at Aldie, 17 June 1863.
+
+Gaps: the units with a new line left their gaps (0214 loses the 2d United States, 0218 the 1st United States, 0219 the 2d United States, the 9th New York and the 1st Vermont); gap 0226 (flag and instrument of the 1st Massachusetts, one unit) left the file; scope signatures and the record entries were recomputed for the three gaps whose units changed. Every gap 0218 to 0225 carries the counts of this lane in its note (read and not read), merged into the counts of the first lane at the time of the edit; the record (context_search) carries them in cards.read_by_kind and read_last_third.
+
+### Statements seen and not entered
+- Colonel Taylor's report of the 1st Pennsylvania (OR27-1 p. 969, two cards): 'Three horses were lost in action' in the retreat from Upperville to Aldie; the text layer prints the day damaged ('On the 33d'), read as the 22d from the 18th, 19th and '31st' before it; the scan was not read, so no line (a named gap, in the note of 0219).
+- The 4th Pennsylvania 'received thirty-five new horses' on 12 and 13 July (history of the regiment): horses received are not a field of the schema.
+- The inspection report of one company (C) of the 9th New York of 16 July 1863 (officers 2, enlisted 50, horses required 8; the errata of the book print 63 and unserviceable 8): a company, with a garbled table, not a regiment.
+- The facings of the Second Dragoons and the yellow of the cavalry (an order of 1862, Rodenbough), the carbines issued to the whole 1st Vermont at the end of 1862 (Vermont in the Civil War), the Cavalry Corps badge described as a sunburst on the monuments (a guide to the monuments, no day of wearing, against the General Orders of 12 May 1863: line 0275) and the 6th Pennsylvania's 365 engaged (already lines): other period, a monument or already entered.
+- Cards for the 1st Massachusetts gaps of dress (shirt, accoutrements, sash, pack, badge) read in the books of the infantry regiments of the same number (the 1st Massachusetts Infantry, the 32d and others) were verdicts 'another unit'.
+
+### Checks
+`kit_evidence_check.py us-cav --coverage --require-complete` and `--strict` exit 0 (286 lines; 260 evidence, 12 gaps, 14 sources); `kit_evidence_selftest.py` 199 checks, 0 failed; tests/governance test_kit_gap_search2, test_kit_gap_search_hq, test_kit_evidence_rules green (363 passed).
+
+### Not done
+- The first lane's cards read before this lane (1,835) and the first and second thirds of the list are not mine; gap 0214 to 0218 counts of those thirds are added by the other lanes into the same notes.
+- The reading is of windows around the hits; a statement more than 170 characters from every hit and not within the zoomed cards would have been missed. The sample rates of the first lane (1 of 350 figure groups, 14 of 350 item groups) are not borne out here as dress statements: 0 of about 3,000 item cards for a regiment in July 1863 (the badge, band and guidon statements sit in other years or in the 1st Massachusetts sections).
