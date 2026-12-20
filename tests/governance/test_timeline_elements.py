@@ -96,7 +96,7 @@ class RuleUnchanged(unittest.TestCase):
 
     def test_block_keeps_the_v4_fields(self):
         p, b = run(rec([sub(1, 'open gap', 'unsupported', [])]))
-        for k in ('shard', 'shard_verdict', 'evidence_hash', 'sub_claims', 'non_lead_citations', 'rule_version', 'state', 'gaps'): self.assertIn(k, b)
+        for k in ('row_group', 'source_verdict', 'evidence_hash', 'sub_claims', 'non_lead_citations', 'rule_version', 'state', 'gaps'): self.assertIn(k, b)
         self.assertEqual(b['rule_version'], 4); self.assertEqual(b['sub_claims'], 1)
         self.assertTrue(any('sub-claim 1' in g for g in b['gaps']))
 

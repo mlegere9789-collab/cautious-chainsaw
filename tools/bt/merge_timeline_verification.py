@@ -51,6 +51,53 @@ SETTLED_CLASSES = {'settled'}   # every other overlay class (irreducible, gap, w
 SEED_NOTE = re.compile(r'\b(vs\.?|unsettled|disputed|conflict\w*|differs?|varies|uncertain|contested)\b', re.I)
 LEAD = re.compile(r'^(WIKI|WP-|EPP|CWT|PADRE|WHB|WOMENHIST|ROSEB|CALEF-CWT|DW|HNN|FORUM|BLOG|AUCTION|EBAY)', re.I)
 
+# PUBLICATION WORDING (copy audit, GOVERNANCE/FINAL-ACCEPTANCE.md): timeline_seed.jsonl, timeline_elements.jsonl and timeline_windows.jsonl SHIP with the site. What the merge publishes says what the
+# sources say, never how the work was divided or checked. The inputs (timeline_corrections, timeline_decomposition, timeline_conflict_updates) are the working record and are never rewritten;
+# the text the merge copies out of them passes through this table, phrase by phrase (meaning kept, the way the work was done left out), and every use is counted in
+# timeline_merge_report.json ("publication_wording"). tools/bt/copy_audit.py runs over the three outputs in check(): a phrase of the working record that is not in this table fails the build.
+PUBLISH_WORDING = [
+    (r'\bas recorded by the shard \(verdict', 'as recorded in the source check (verdict', 'the note of an element row: the verdict is the one recorded for the row by the source check'),
+    (r'\bshard audit entry\b', 'source-audit entry', 'the audit of the quotations of the row'),
+    (r'\bnot read by this shard\b', 'not read in this source check', 'what the source check did not read'),
+    (r', shard (tl-\d+)\)', r', group \1)', 'the group of timeline rows a row belongs to'),
+    (r'\brecomputed by the shard\b', 'recomputed in the source check', 'the ephemeris was recomputed in the source check'),
+    (r'\bread as noon by the shard\b', 'read as noon in the source check', 'an OCR reading of a time'),
+    (r'\(shard audit\)', '(source audit)', 'the audit of the quotations of the row'),
+    (r', per the shard\)', ', as read in the source check)', 'a time given by a report as the source check read it'),
+    (r'\bas the shard read it\b', 'as the source check read it', 'a figure of a report as the source check read it'),
+    (r'\bnew in this shard\b', 'new in this source check', 'a figure first read in this source check'),
+    (r'\bthe web workstream\b', 'the web lookups', 'the web lookups of the record'),
+    (r'\btask brief\b', 'brief', 'the printed row text and the claim cite "the task brief"; the brief is kept, the word for how the work was ordered is not'),
+    (r'\(CLAUDE\.md\)', '(a standing rule of the project)', 'the rule that 1863 profiles are not derived from the rebuilt modern walls'),
+    (r'horde/tl-02/astro_check\.json', 'the astronomical check', 'the almanac check'),
+    (r'\bwith tesseract\b', 'with another OCR program', 'a second OCR reading'),
+    (r'closeout/tools/sunpos\.py', 'the closing computation', 'the Meeus computation of the sun'),
+    (r' \(tools/bt/ephemeris\.py, ', ' (', 'the project ephemeris, two methods'),
+    (r' \(tools/bt/ephemeris\.py\)', '', 'the project ephemeris'),
+    (r'\bare another workstream[’\']s\b', 'are handled elsewhere', 'the strengths and prisoners of a row are carried in their own records'),
+]
+_PUB = [(re.compile(p), r) for p, r, _w in PUBLISH_WORDING]
+PUBLISH_LOG = {}
+
+
+def publish(o):
+    """the published wording of a string, or of every string inside a list or dict (other values unchanged)"""
+    if isinstance(o, str):
+        for i, (rx, rep) in enumerate(_PUB):
+            o, n = rx.subn(rep, o)
+            if n:
+                PUBLISH_LOG[i] = PUBLISH_LOG.get(i, 0) + n
+        return o
+    if isinstance(o, list):
+        return [publish(x) for x in o]
+    if isinstance(o, dict):
+        return {k: publish(v) for k, v in o.items()}
+    return o
+
+
+def publication_report():
+    return [{'pattern': p, 'replacement': r, 'why': w, 'count': PUBLISH_LOG.get(i, 0)} for i, (p, r, w) in enumerate(PUBLISH_WORDING)]
+
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
@@ -297,7 +344,7 @@ def evaluate(corr, seed, cache, stats, overlay=None, decomp=None, register_ids=N
     reasons = []
     v = corr.get('verdict')
     if v != 'confirmed':
-        reasons.append('shard verdict is %s: the sources support %s, not the seed claim as written' % (v, 'a corrected claim' if v == 'corrected' else 'only part of it or none of it'))
+        reasons.append('source verdict is %s: the sources support %s, not the seed claim as written' % (v, 'a corrected claim' if v == 'corrected' else 'only part of it or none of it'))
     if seed.get('tier') != 'documented':
         reasons.append('seed tier is %s, not documented' % seed.get('tier'))
     subs = corr.get('sub_claims') or []
@@ -334,8 +381,8 @@ def evaluate(corr, seed, cache, stats, overlay=None, decomp=None, register_ids=N
                 reasons.append('citation %s: %s' % (k, why))
     er = element_results(corr, seed, {}, {'hits': 0, 'misses': 0}, decomp, register_ids)   # element re-reads are cheap (files are read once) and not persisted in the cache file
     block = {
-        'shard': corr.get('shard'),
-        'shard_verdict': v,
+        'row_group': corr.get('shard'),
+        'source_verdict': v,
         'evidence_hash': sha(json.dumps(corr, sort_keys=True, ensure_ascii=False).encode())[:16],
         'sub_claims': len(subs),
         'non_lead_citations': [{'key': k, 'source_id': cites[k].get('source_id'), 'report_id': cites[k].get('report_id'),
@@ -363,6 +410,7 @@ ELEMENT_ROWS = []   # the per-element lines of the last build()
 
 
 def build(use_cache=True):
+    PUBLISH_LOG.clear()
     seed = load_jsonl(SEED)
     corr = {}
     for s in SHARDS:
@@ -400,15 +448,16 @@ def build(use_cache=True):
         r = dict(r)
         r.pop('verification', None)
         r.pop('conflict_update', None)
+        r['text_raw'] = publish(r['text_raw'])
         if r['id'] in overlay:
-            r['conflict_update'] = overlay[r['id']]
+            r['conflict_update'] = publish(overlay[r['id']])
         c = corr.get(r['id'])
         if c is None:
             r['status'] = 'seeded_unverified'
         else:
             ok, blk = evaluate(c, r, cache, stats, overlay.get(r['id']), decomp.get(r['id']), register_ids)
             r['status'] = 'verified' if ok else 'seeded_unverified'
-            blk = dict(blk)
+            blk = publish(dict(blk))
             el = blk.pop('elements')
             r['verification'] = blk
             rep[r['id']] = {'state': blk['state'], 'gaps': blk['gaps'], 'element_counts': blk['element_counts'], 'element_gaps': blk['element_gaps']}
@@ -446,7 +495,16 @@ def check(rows=None):
         fails.append('timeline_seed.jsonl differs from what the shard evidence yields (run tools/bt/merge_timeline_verification.py)')
     if not os.path.exists(ELEMENTS) or open(ELEMENTS, encoding='utf-8').read() != dump(ELEMENT_ROWS):
         fails.append('timeline_elements.jsonl differs from what the shard evidence yields (run tools/bt/merge_timeline_verification.py)')
+    fails.extend(copy_audit_fails(dump(new), dump(ELEMENT_ROWS)))
     return fails
+
+
+def copy_audit_fails(seed_text, elements_text):
+    """The copy audit (tools/bt/copy_audit.py) over what the merge publishes: a word of the working record that PUBLISH_WORDING does not cover fails the build before it can ship."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import copy_audit
+    rep = copy_audit.audit_files({'GOVERNANCE/timeline_seed.jsonl': seed_text.encode('utf-8'), 'GOVERNANCE/timeline_elements.jsonl': elements_text.encode('utf-8')})
+    return ['copy audit: %s [%s] %s: %s' % (h.file, h.where, h.rule, h.context[:120]) for h in rep.blocking[:20]] + (['copy audit: ... %d hits in all' % len(rep.blocking)] if len(rep.blocking) > 20 else [])
 
 
 def main(argv):
@@ -466,7 +524,7 @@ def main(argv):
     if not os.path.exists(ELEMENTS) or open(ELEMENTS, encoding='utf-8').read() != etext:
         with open(ELEMENTS, 'w', encoding='utf-8', newline='\n') as f:
             f.write(etext)
-    json.dump({'rule_version': RULE_VERSION, 'summary': summ, 'rows': rep}, open(REPORT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    json.dump({'rule_version': RULE_VERSION, 'summary': summ, 'publication_wording': publication_report(), 'rows': rep}, open(REPORT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     json.dump(cache, open(CACHE, 'w', encoding='utf-8'), indent=0)
     print(json.dumps({k: summ[k] for k in summ if k != 'verified_ids'} | {'cache': stats}))
     return 0
