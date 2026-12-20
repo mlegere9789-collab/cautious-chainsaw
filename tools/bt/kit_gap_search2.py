@@ -959,6 +959,8 @@ RULES = collections.OrderedDict([
     ('X5_CONTEXT', 'a surname that names a brigade, division or battery has none of the unit\'s own context (its corps, division commander or regiments) within 1,200 characters'),
     ('X2_PHRASE', 'a body named by its function (the Union army, the Confederates, surgeons, musicians): the phrase is in a sentence that holds no word of the field, while the paragraph around it (up to 250 characters before and 450 after) does'),
     ('X6_SELF', 'a body named by its function, whose only word of the field lies inside the matched phrase itself (bugle in bugler, band in bandage): the passage holds no other word of the field'),
+    ('X3_ENTRY_HQ3', 'a mention of surgeons, the Confederate medical staff or teamsters (the gaps army-hq:0155-0164) that stands in a soldier\'s entry (a roster line or a case history: three or more words of the roster or case-history vocabulary within 220 characters), however near the word of the field'),
+    ('X2_FAR_HQ3', 'a mention of surgeons, the Confederate medical staff or teamsters (the gaps army-hq:0155-0164) outside a soldier\'s entry, whose paragraph holds a word of the field of the gap only more than 100 characters from the mention and not in its sentence'),
 ])
 
 
@@ -1434,7 +1436,8 @@ OLD_SENTENCE = re.compile(r'\s*(?:Searched in all held texts|Held texts searched
 def rule_text_short(r):
     return {'X0_FORM': 'a bare number, surname or partial designation', 'X1_ARM': 'another arm or battery of the number', 'X2_SCOPE': 'a mention whose scope holds no statement of the field', 'X2_ITEM': 'a mention whose passage holds no statement of the item',
             'X5_CONTEXT': 'a surname without the corps, division or regiments of the unit', 'X8_CTX_FIG': 'a card of the context sections for a figure, not read (a sample was)', 'X8_CTX_ITEM': 'a card of the context sections for an item, not read (a sample was)', 'X3_ENTRY': 'a soldier\'s entry', 'X7_OWN': 'a sentence of a regimental section about other bodies',
-            'X2_PHRASE': 'a mention of a body named by its function whose sentence holds no word of the field (the paragraph around it does)', 'X6_SELF': 'a mention whose only word of the field lies inside the matched phrase itself'}.get(r, r)
+            'X2_PHRASE': 'a mention of a body named by its function whose sentence holds no word of the field (the paragraph around it does)', 'X6_SELF': 'a mention whose only word of the field lies inside the matched phrase itself',
+            'X3_ENTRY_HQ3': 'a mention in a soldier\'s entry (a roster line or a case history)', 'X2_FAR_HQ3': 'a mention whose paragraph holds the word of the field only more than 100 characters away'}.get(r, r)
 
 
 def gap_note(old_note, g, rec_gap, passages, rules, corpus, prefix=None, phrase=None):

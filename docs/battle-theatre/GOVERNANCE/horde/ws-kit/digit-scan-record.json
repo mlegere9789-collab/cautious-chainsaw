@@ -1617,16 +1617,12 @@
    "sha": "4a702585346e4a47",
    "page": 931,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
-   "numbers": [
-    "23",
-    "529"
-   ],
-   "leaf": 516,
-   "reading": "visual+tesseract",
-   "verdict": "differs",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 516) and by a second engine (tesseract 5.3.4): every number of the quote was compared; see note",
-   "note": "the scan prints 23 officers (the text layer reads 2^); line corrected: officers 23, quote_mode ocr_corrected, total 552"
+   "pdf_page": 516,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 516): the page prints \"23 officers and 529 men present for duty, including noncombatants\""
   },
   "us-11c:0187": {
    "sha": "7f975812c8e8679e",
@@ -1885,15 +1881,13 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item pennsgettysburg02reynrich, PDF page 615) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
   },
   "us-11c:0211": {
-   "sha": "593a892b490b8827",
+   "sha": "4b68179765e4f172",
    "page": "434-436",
    "source_id": "PA-GB-1914a",
-   "archive_id": "pennsylvaniaatge04penn",
    "numbers": [],
-   "leaf": 512,
-   "reading": "visual+tesseract",
+   "reading": "visual",
    "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item pennsylvaniaatge04penn, PDF page 512) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "method": "read by eye on a 300 dpi render of the scanned page (Pennsylvania at Gettysburg vol. 1 (archive.org page 512)): the extended quote reads as the print does; spelled-out and printed figures of the quote agree with the page"
   },
   "us-11c:0212": {
    "sha": "ab2dc4c24d494465",
@@ -9159,6 +9153,306 @@
    "crop_sha256": "458eb49b2bec855920bf859727f8014351842ecb65ed342fb3b786de26c360cb",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-cav-0187.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 971 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '12'; '242' where the text layer prints '13'; '343'; DEC-OCR-DIGIT"
+  },
+  "cs-art-3c:0107": {
+   "sha": "a9403cfd00e88a06",
+   "page": 610,
+   "source_id": "OR27-2",
+   "pdf_page": 616,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "30,"
+   ],
+   "corrections": [
+    {
+     "ocr": "3U,",
+     "printed": "30,"
+    }
+   ],
+   "crop_sha256": "44d7c6a210f80c46385a8cf6e5a8420c50a63c93485d9071b65bccb7027d6abf",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0107.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 616 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '30,' where the text layer prints '3U,'; DEC-OCR-DIGIT"
+  },
+  "us-3c-1d:0113": {
+   "sha": "df21254842bd8bc3",
+   "page": 178,
+   "source_id": "OR27-1",
+   "pdf_page": 202,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "22",
+    "249",
+    "106",
+    "1278",
+    "12",
+    "344",
+    "2011"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 202): every figure of the row ([22, 249, 106, 1278, 12, 344, 2011]) agrees with the page"
+  },
+  "us-12c:0158": {
+   "sha": "e2153b8600fe688f",
+   "page": 833,
+   "source_id": "OR27-1",
+   "pdf_page": 857,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "98",
+    "1700",
+    "1798"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 857): every figure of the row ([98, 1700, 1798]) agrees with the page"
+  },
+  "us-1c:0208": {
+   "sha": "31f57f0683305c01",
+   "page": 174,
+   "source_id": "OR27-1",
+   "pdf_page": 198,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "1",
+    "20",
+    "11",
+    "130",
+    "91",
+    "253"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 198): every figure of the row ([1, 20, 11, 130, None, 91, 253]) agrees with the page"
+  },
+  "cs-heth:0067": {
+   "sha": "d8ec15a0f5b6aecd",
+   "page": 333,
+   "source_id": "OR27-2",
+   "pdf_page": 339,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "16",
+    "144",
+    "160"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 339): every figure of the row ([16, 144, 160]) agrees with the page"
+  },
+  "us-art-corps:0167": {
+   "sha": "a3b34ee4056b7220",
+   "page": 174,
+   "source_id": "OR27-1",
+   "pdf_page": 198,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "9",
+    "6",
+    "80",
+    "11",
+    "106"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 198): every figure of the row ([None, 9, 6, 80, None, 11, 106]) agrees with the page"
+  },
+  "us-cav:0171": {
+   "sha": "961661d063074533",
+   "page": 186,
+   "source_id": "OR27-1",
+   "pdf_page": 210,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "1",
+    "31",
+    "13",
+    "134",
+    "78",
+    "257"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 210): every figure of the row ([1, 31, 13, 134, None, 78, 257]) agrees with the page"
+  },
+  "cs-cav:0152": {
+   "sha": "77a85b6f2747f608",
+   "page": 714,
+   "source_id": "OR27-2",
+   "pdf_page": 720,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "1",
+    "3",
+    "1",
+    "9",
+    "1",
+    "15"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 720): every figure of the row ([1, 3, 1, 9, None, 1, 15]) agrees with the page"
+  },
+  "cs-hood:0093": {
+   "sha": "d162facc6caf6075",
+   "page": 339,
+   "source_id": "OR27-2",
+   "pdf_page": 345,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "8",
+    "67",
+    "75"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 345): every figure of the row ([8, 67, None, 75]) agrees with the page"
+  },
+  "cs-heth:0069": {
+   "sha": "56cee98835e0b152",
+   "page": 333,
+   "source_id": "OR27-2",
+   "pdf_page": 339,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "32",
+    "170",
+    "202"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 339): every figure of the row ([32, 170, 202]) agrees with the page"
+  },
+  "us-11c:0113": {
+   "sha": "de80da12aeb80571",
+   "page": 182,
+   "source_id": "OR27-1",
+   "pdf_page": 206,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "1",
+    "14",
+    "8",
+    "50",
+    "2",
+    "75"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 206): every figure of the row ([1, 14, 8, 50, None, 2, 75]) agrees with the page"
+  },
+  "us-3c-2d:0099": {
+   "sha": "9e6fe7ea49684cf9",
+   "page": 178,
+   "source_id": "OR27-1",
+   "pdf_page": 202,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "1",
+    "19",
+    "5",
+    "65",
+    "2",
+    "92"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 202): every figure of the row ([1, 19, 5, 65, None, 2, 92]) agrees with the page"
+  },
+  "us-cav:0154": {
+   "sha": "fcf6a0c2bfbee00e",
+   "page": 186,
+   "source_id": "OR27-1",
+   "pdf_page": 210,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "5",
+    "10",
+    "6",
+    "21"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 210): every figure of the row ([None, None, 5, 10, None, 6, 21]) agrees with the page"
+  },
+  "cs-cav:0119": {
+   "sha": "df4fe303a260ebc6",
+   "page": 346,
+   "source_id": "OR27-2",
+   "pdf_page": 352,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "12",
+    "40",
+    "6"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 352): the cells 12, 40 and 6 of the Total of Jones' Brigade agree with the page; the aggregate column is cut off at the right edge of the page, so no aggregate is printed legibly"
+  },
+  "us-art-reserve-horse:0122": {
+   "sha": "5b8e95c0341b709c",
+   "page": 187,
+   "source_id": "OR27-1",
+   "pdf_page": 211,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "2",
+    "34",
+    "36"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 211): every figure of the row ([None, 2, None, 34, None, None, 36]) agrees with the page"
+  },
+  "us-art-reserve-horse:0120": {
+   "sha": "5b8e95c0341b709c",
+   "page": 187,
+   "source_id": "OR27-1",
+   "pdf_page": 211,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [
+    "7",
+    "7"
+   ],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 211): every figure of the row ([None, None, None, 7, None, None, 7]) agrees with the page"
+  },
+  "cs-johnson:0162": {
+   "sha": "d859a3b1df73e716",
+   "page": 533,
+   "source_id": "OR27-2",
+   "pdf_page": 539,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 539): the page prints \"about 210 men and officers\" and \"a loss of 76 killed, wounded, and missing\" and, in the sentence before, \"Late in the evening of the 2d instant\" (the text layer prints 3d)"
+  },
+  "cs-johnson:0137": {
+   "sha": "d859a3b1df73e716",
+   "page": 533,
+   "source_id": "OR27-2",
+   "pdf_page": 539,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 539): the page prints \"about 210 men and officers\" and \"76 killed, wounded, and missing\""
+  },
+  "us-5c:0272": {
+   "sha": "1e8dc4610f3214d9",
+   "page": 601,
+   "source_id": "OR27-1",
+   "pdf_page": "624-625",
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "agree",
+   "numbers": [],
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 624-625): the page prints \"The Ninth Massachusetts, however, was absent, being upon the special duty for which it had been detailed in the morning\" and, on the page before, \"reached Gettysburg at about 7 o'clock in the morning of July 2\""
   }
  }
 }

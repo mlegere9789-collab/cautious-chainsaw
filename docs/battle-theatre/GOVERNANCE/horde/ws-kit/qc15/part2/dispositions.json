@@ -1,0 +1,430 @@
+{
+ "_doc": "QC-15 fixes part 2, item 2: the lines of the population-check (lowered by QC 13, still inferred, as_of days within -700/+400 characters of the quote in the report: 90 on the files as they stood). restored = tier documented again by a longer quote or an anchor (rules run on a scratch copy; the claim read against the held text; no second day, no hedge added); kept = refused, refusing_rule names the rule or the reading of the claim that refuses (the note carries the reason in the words of the source).",
+ "population": 90,
+ "restored_count": 30,
+ "kept_count": 60,
+ "restored": {
+  "cs-hood:0152": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-11c:0173": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-11c:0211": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-1c:0160": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-1c:0169": {
+   "disposition": "restored to documented",
+   "by": "anchor"
+  },
+  "us-1c:0266": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-2c-2d3d:0157": {
+   "disposition": "restored to documented",
+   "by": "anchor"
+  },
+  "us-2c-2d3d:0183": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-2c-2d3d:0318": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-2c-2d3d:0543": {
+   "disposition": "restored to documented",
+   "by": "anchor"
+  },
+  "us-3c-2d:0124": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-3c-2d:0135": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-3c-2d:0144": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-3c-2d:0150": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-3c-2d:0152": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-3c-2d:0154": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-3c-2d:0161": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0146": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0148": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0216": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0288": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0289": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0290": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0291": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0292": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0293": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0294": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0295": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-art-corps:0296": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  },
+  "us-cav:0128": {
+   "disposition": "restored to documented",
+   "by": "longer quote"
+  }
+ },
+ "kept": {
+  "cs-art-1c:0101": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a quote that reaches the day carries three hedged hours); ANCHOR (no year within 300 characters)",
+   "reason": "The report prints 'July 2' 312 characters before the quote (\"We arrived there about 10 a. m. July 2\"); the passage between carries the hedged hours 'about 10 a. m.', 'about one hour' and 'About 4 p.m.', and a quotation reaching the day would carry them, so the day stays outside the quote and the line stays inferred."
+  },
+  "cs-art-3c:0068": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600); ANCHOR (no year within 300 characters)",
+   "reason": "The report prints 'July 1' 578 characters before the quote (\"About 11 a. m. on the morning of July 1\"), more than a quotation of 600 characters can reach together with the quote itself; the sentence of the quote names no day, so the line stays inferred."
+  },
+  "cs-art-3c:0107": {
+   "disposition": "kept inferred",
+   "refusing_rule": "CLAIM_TOKENS_IN_SUPPORT (the given initials are in another report)",
+   "reason": "Walker's report: the full name W. J. Pegram is that of the organization table, a different report; the quote prints the surname only, so the line stays inferred. The day June 30 is now printed in the quote (the scan read at 300 dpi: '3U' is '30')."
+  },
+  "cs-early:0093": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0094": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0095": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0096": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0102": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0103": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0104": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-early:0105": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-hood:0112": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-hood:0113": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-hood:0114": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-hood:0115": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-johnson:0126": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-johnson:0127": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-johnson:0128": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-johnson:0129": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0111": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0112": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0113": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0114": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0120": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0121": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0122": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-mclaws:0123": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-pickett:0067": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-pickett:0068": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-pickett:0069": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-pickett:0070": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-rodes:0143": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-rodes:0144": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-rodes:0145": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "cs-rodes:0146": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (two returns named in the title of the abstract: July 20 and 31)",
+   "reason": "The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "us-11c:0166": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (the text names 2 and 3 July for a one-day line)",
+   "reason": "The one day the sentence prints is 1 July, the day of the losses that reduced the division; the strength is the one the division had for the actions of 2 and 3 July, which the report names as its subject, so no printed day dates the strength itself and the line stays inferred."
+  },
+  "us-11c:0167": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a longer quote adds about 10 o'clock)",
+   "reason": "The day, 'at about 10 o'clock in the evening of July 1', is printed in the sentence after the quote; a quotation that reaches it carries the hedged hour 'about 10 o'clock', so the day stays outside the quote and the line stays inferred."
+  },
+  "us-12c:0091": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600); ANCHOR (no year within 300 characters)",
+   "reason": "The report prints 'At daylight of July 2' 609 characters before the quote; a quotation reaching it would exceed 600 characters, and an anchor on the bare 'July 2' needs a printed year within 300 characters, which that part of the report does not carry."
+  },
+  "us-12c:0092": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600); ANCHOR (no year within 300 characters)",
+   "reason": "The report prints 'At daylight of July 2' 609 characters before the quote; a quotation reaching it would exceed 600 characters, and an anchor on the bare 'July 2' needs a printed year within 300 characters, which that part of the report does not carry."
+  },
+  "us-1c:0168": {
+   "disposition": "kept inferred",
+   "refusing_rule": "TIER (the day is another regiment's statement); ANCHOR (no year within 300 characters)",
+   "reason": "The only day printed near the quote is the one in the statement of the preceding regiment, 393 characters before it with a table between; the sentence of the One hundred and fiftieth names no day, so its day is read from the form of the statements and the line stays inferred."
+  },
+  "us-1c:0197": {
+   "disposition": "kept inferred",
+   "refusing_rule": "the claim itself (a whole-battle row dated to one day)",
+   "reason": "The row of the return carries no day: the Return of Casualties covers the battle (a footnote adds the skirmishes of 4 July), and as_of rests on the footnote that the regiment was transferred on the afternoon of 1 July, so the line stays inferred."
+  },
+  "us-1c:0404": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (nearly all) and the claim itself",
+   "reason": "The printed day ('Nearly all these casualties occurred in the battle of the first day', the sentence after the quote) is said of the casualties and qualified by 'nearly all'; it does not date the strength engaged, so the line stays inferred."
+  },
+  "us-1c:0445": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_WIDE (the range is the engineer's; a documented line needs a printed day)",
+   "reason": "The range is bounded by two printed days that belong to other matter (the death of Captain Leppien on 24 May and the battle of 1 July), not by a printed date of the detail, so the line stays inferred."
+  },
+  "us-2c-1d:0311": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_NARROW (a longer quote names two days for a one-day line)",
+   "reason": "The sentence after the quote moves to 'the morning of the 3d instant'; the loss sentence itself names no day, and a quotation that reaches the next sentence names both 2 and 3 July, so the day of the loss rests on the order of the narrative and the line stays inferred."
+  },
+  "us-2c-1d:0463": {
+   "disposition": "kept inferred",
+   "refusing_rule": "the claim itself (change.date is not in the quote)",
+   "reason": "(the note already says the day of the assumption is not printed)"
+  },
+  "us-2c-2d3d:0160": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a longer quote adds a hedged figure)",
+   "reason": "The day (Friday, July 3rd) is printed 330 characters before the quote, in a passage that carries a second hedged figure ('about 400 feet'); a quotation reaching it would add that hedge, so the line stays inferred."
+  },
+  "us-2c-2d3d:0531": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_DAY_IN_SUPPORT (no printed day near the quote)",
+   "reason": "The skirmish of the Thirty-ninth New York is placed before noon in the narrative that precedes the charge of 'about 4 p. m.'; no sentence near the quote prints its day, so the line stays inferred."
+  },
+  "us-3c-2d:0153": {
+   "disposition": "kept inferred",
+   "refusing_rule": "the claim itself (the printed day belongs to another clause)",
+   "reason": "'In the battle of the second day', the only day Fox prints near the quote, stands in the clause on Colonel Francine's wound that follows it; it is not said of the losses, so the line stays inferred."
+  },
+  "us-3c-2d:0184": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (about the same date)",
+   "reason": "The sentence dates the exchange of muskets only as 'on about the same date' as the arrival of recruits on 5 September, printed before the quote: a hedged date, so the line stays inferred."
+  },
+  "us-6c:0161": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a longer quote adds about 1 1/2 miles)",
+   "reason": "The day ('On July 4') stands 285 characters before the quote; the passage between carries 'about 1½ miles' (the text layer prints '1^'), and a quotation reaching the day would add that hedge, so the line stays inferred."
+  },
+  "us-6c:0162": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a longer quote adds about 1 1/2 miles)",
+   "reason": "The day ('On July 4') stands 285 characters before the quote; the passage between carries 'about 1½ miles' (the text layer prints '1^'), and a quotation reaching the day would add that hedge, so the line stays inferred."
+  },
+  "us-6c:0254": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600)",
+   "reason": "The days (July 1st and July 2d) are printed in the sentences before and after the quote ('July 1st the regiment was at Manchester', 'all day July 2d'); the quoted sentence names no day, and a quotation reaching both would exceed 600 characters, so the line stays inferred."
+  },
+  "us-art-corps:0150": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600)",
+   "reason": "The day ('on the morning of the 1st instant') is printed 674 characters before the quote, more than a quotation of 600 characters can reach, so the line stays inferred."
+  },
+  "us-art-corps:0257": {
+   "disposition": "kept inferred",
+   "refusing_rule": "the claim itself (the printed day is another officer's)",
+   "reason": "The day printed near the quote (July 3) belongs to the wounding of Lieutenant Sheldon of the same battery, in the list of officers named; the sentence on the succession of Rogers names no day, so the day rests on that sequence and the line stays inferred."
+  },
+  "us-art-corps:0298": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600)",
+   "reason": "The day ('at daylight on July 2') is printed 674 characters before the quote; a quotation reaching it would exceed 600 characters, so the line stays inferred."
+  },
+  "us-art-reserve-horse:0204": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a longer quote adds about 8 A. M.)",
+   "reason": "The day (July 2d) is printed in the sentence after the quote, which carries the hedged hour 'about 8 A. M.'; a quotation reaching it would add that hedge, so the line stays inferred."
+  },
+  "us-art-reserve-horse:0219": {
+   "disposition": "kept inferred",
+   "refusing_rule": "HEDGE (a longer quote adds about 8 A. M.)",
+   "reason": "The day (July 2d) is printed in the sentence after the quote, which carries the hedged hour 'about 8 A. M.'; a quotation reaching it would add that hedge, so the line stays inferred."
+  },
+  "us-art-reserve-horse:0261": {
+   "disposition": "kept inferred",
+   "refusing_rule": "ASOF_DAY_IN_SUPPORT / the claim itself",
+   "reason": "The tablet prints 'July 2d' and 'July 3d' for the positions of the battery; the detail of 24 men to Battery H ('during the battle') is not dated by them, so the line stays inferred."
+  },
+  "us-art-reserve-horse:0262": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600)",
+   "reason": "The order to Westminster is printed without a day; the heading 'July 2.' of the entry stands 644 characters before the quote, more than a quotation of 600 characters can reach, so the line stays inferred."
+  },
+  "us-art-reserve-horse:0270": {
+   "disposition": "kept inferred",
+   "refusing_rule": "QUOTE length (600)",
+   "reason": "The order to Westminster is printed without a day; the heading 'July 2.' of the entry stands 559 characters before the quote, and a quotation that reaches it would exceed 600 characters, so the line stays inferred."
+  }
+ }
+}

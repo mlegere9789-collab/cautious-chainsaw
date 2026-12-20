@@ -30,19 +30,34 @@ class ArmyHq(unittest.TestCase):
     def test_every_gap_but_the_roster_gap_carries_a_valid_precision_record(self):
         rec = record()
         for gid, g in gaps('army-hq').items():
-            if gid == 'army-hq:0046' or 'carries no search record of its own' in g['note']:
+            if gid == 'army-hq:0046':
                 continue
             self.assertTrue(GP.has_precision(g), gid)
             self.assertEqual(GP.precision_findings(g, rec), [], gid)
             self.assertTrue(GP.error_level('army-hq', g), gid)
 
-    def test_dress_gaps_of_units_with_lines_are_per_field(self):
+    def test_dress_gaps_of_units_with_lines_are_per_field_and_carry_records(self):
         gs = gaps('army-hq')
-        per = [g for g in gs.values() if 'carries no search record of its own' in g['note']]
+        per = [g for gid, g in gs.items() if '0155' <= gid.split(':')[1] <= '0164']
         self.assertEqual(len(per), 10)
+        rec = record()
         for g in per:
             self.assertNotEqual(g['kit_field'], '*')
-            self.assertFalse(GP.has_precision(g))
+            self.assertTrue(GP.has_precision(g), g['id'])
+            self.assertEqual(GP.precision_findings(g, rec), [], g['id'])
+            self.assertTrue(set(g['scope']['precision']['set_aside']) <= {'X3_ENTRY_HQ3', 'X2_FAR_HQ3'}, g['id'])
+            self.assertNotIn('carries no search record of its own', g['note'])
+
+    def test_the_rules_of_the_three_bodies_are_accepted_with_samples_of_400(self):
+        rules = record()['precision']['rules']
+        for rid in ('X3_ENTRY_HQ3', 'X2_FAR_HQ3'):
+            self.assertEqual(GP.rule_findings(rid, rules.get(rid)), [], rid)
+            self.assertGreaterEqual(rules[rid]['sample'], 400)
+            self.assertIn(rid, S.RULES)
+
+    def test_the_sash_gap_no_longer_lists_the_bodies_with_a_sash_line(self):
+        g = gaps('army-hq')['army-hq:0161']
+        self.assertEqual(g['unit_ids'], ['US.SUP.TEAMSTER'])
 
     def test_the_roster_gap_states_what_was_not_read(self):
         g = gaps('army-hq')['army-hq:0046']
