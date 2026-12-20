@@ -6,6 +6,7 @@ The unit tests give the runner a synthetic layer dump and synthetic kit inputs (
 """
 import json
 import os
+import sys
 import tempfile
 import unittest
 
@@ -38,13 +39,14 @@ def one(out, check, sub):
 
 
 class CleanFixture(unittest.TestCase):
-    def test_every_check_passes_except_the_owed_drill_state_machine_so_the_verdict_is_incomplete(self):
+    def test_every_check_passes_on_the_clean_fixture_including_the_twelve_drill_states(self):
         out = run(vb=F.q14_vb())
         bad = [(i['id'], i['result'], i['reason'][:140]) for i in out['items'] if i['result'] not in ('PASS',)]
-        self.assertEqual([b[0] for b in bad], ['Q14/Q14.7/drill-state-machine/default'], bad)
-        self.assertEqual(out['verdict'], 'INCOMPLETE')
+        self.assertEqual(bad, [], bad)
+        self.assertEqual(out['verdict'], 'PASS')
         for chk in ('Q14.1', 'Q14.2', 'Q14.3', 'Q14.4', 'Q14.5', 'Q14.6', 'Q14.7'):
             self.assertTrue(items(out, chk), chk)
+        self.assertEqual(len(items(out, 'Q14.7', 'drill-state/')), 12)
 
     def test_pass_is_true_only_for_the_result_pass_and_every_item_has_a_reason(self):
         out = run(vb=F.q14_vb())
@@ -393,6 +395,225 @@ class Counts(unittest.TestCase):                       # Q14.5
         self.assertEqual(r['result'], 'BLOCKED-INPUT')
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------- Q14.5 per emplacement
+sys.path.insert(0, os.path.join(F.ROOT, 'tools', 'bt'))
+import kit_emplacements as KE  # noqa: E402
+import q14_emplacements as EM  # noqa: E402
+
+
+def unit(uid, name, commander=None, level='battery', parent='us-art', tier='documented'):
+    return {'id': uid, 'name': name, 'level': level, 'arm': 'artillery', 'parent': parent, 'commanders_printed': [], 'commanders_verified': ([{'name': commander, 'tier': tier, 'evidence_ids': ['ev-' + uid]}] if commander else [])}
+
+
+def bat(uid, name, count=6, types=('napoleon_12pdr_m1857',), enter=31 * 1440 + 100, army='US', parent='us-art'):
+    g = {'status': 'drawn' if count is not None else 'not_drawn', 'count': count, 'types': [{'type_id': t, 'count': count, 'printed_type': t} for t in types], 'printed': None, 'kit_battery': None, 'tier': 'documented', 'weak_source': False, 'sources': [], 'reason': None, 'schedule': None}
+    return {'id': uid, 'name': name, 'army': army, 'level': 'battery', 'parent': parent, 'status': 'on_field', 'drawn': True, 'render': 'moving', 'strength_drawn': 100, 'enter_min': enter, 'guns': g, 'world': {'guns': count or 0, 'crew_groups': 0, 'crew_total': 0}}
+
+
+def erow(rid, refs, total=None, n_batteries=None, pool='refs', side='US', days=(31,)):
+    return {'id': rid, 'refs': refs, 'total': total, 'n_batteries': n_batteries, 'pool': pool, 'side': side, 'days': [{'day': d, 'date': 'x', 'printed': 'x'} for d in days], 'not_compared': [], 'printed': {}}
+
+
+def emp_world():
+    """A roster of one brigade, three batteries (two with the commander Smith: a collision) and a battalion, the layer's unit for each, and the plan's own kit table."""
+    roster = [unit('us-art', 'Artillery Hazard', 'John G. Hazard', 'artillery_brigade', 'us-corps'), unit('us-b1', '4th NY', 'James E. Smith'), unit('us-b2', '9th MA', 'John Bigelow'), unit('us-b4', '15th NY', 'Patrick Smith'),
+              unit('us-bn', "Latimer's", 'J. W. Latimer', 'artillery_battalion', 'us-corps')]
+    bats = [bat('us-b1', '4th NY', 6, ('10pdr_parrott',)), bat('us-b2', '9th MA', 6), bat('us-b4', '15th NY', 4), bat('us-bn', "Latimer's", 16, (), parent='us-corps')]
+    kit = [{'id': 'US.ART.Calef', 'name': '2nd US A', 'commanders_printed': 'Calef'}]
+    return roster, bats, kit
+
+
+def run_emp(rows, roster=None, bats=None, kit=None, vb=None, drop=()):
+    r0, b0, k0 = emp_world()
+    roster, bats, kit = roster if roster is not None else r0, bats if bats is not None else b0, kit if kit is not None else k0
+
+    def mk(K):
+        K['structures'] = {'structures': [{'id': r['id'], 'description': 'd', 'time_printed': 't', 'emplacement_class': 'improvised'} for r in rows]}
+        K['roster'], K['kitbat'] = {'units': roster}, {'batteries': {k['id']: k for k in kit}}
+        K['emp'] = {'type_classes': {'rifled': ['10pdr_parrott']}, 'emplacements': [r for r in rows if r['id'] not in drop]}
+    D = F.q14_dump()
+    D['batteries'] = bats
+    return run(D=D, mutate_k=mk, vb=vb)
+
+
+def ref(rid='G-90.1', printed='Smith 4th NY', regiment='4th NY', battery=None, commanders=('Smith',), guns=None, **kw):
+    return KE.B(rid, printed, regiment, battery, list(commanders), guns, **kw)
+
+
+class Emplacements(unittest.TestCase):                   # Q14.5 per emplacement G-01 .. G-18 (q14_emplacements.py)
+    def one(self, rows, **kw):
+        return one(run_emp(rows, **kw), 'Q14.5', '/%s/' % rows[0]['id'])
+
+    def test_a_named_battery_with_both_anchors_the_printed_count_and_type_passes_and_says_the_mapping_is_inferred(self):
+        r = self.one([erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))])])
+        self.assertEqual(r['result'], 'PASS', r['reason'])
+        self.assertIn('inferred', r['reason'])
+        self.assertEqual(r['evidence']['mapping_tier'], 'inferred')
+        self.assertEqual(r['evidence']['refs'][0]['units'], ['us-b1'])
+        self.assertTrue(r['evidence']['refs'][0]['anchors']['us-b1']['commander']['evidence_ids'])
+
+    def test_a_wrong_mapping_cannot_pass_designation_of_one_unit_commander_of_another(self):
+        for kit in ([], [{'id': 'US.ART.X', 'name': '4th NY', 'commanders_printed': 'Bigelow'}]):
+            r = self.one([erow('G-90', [ref(commanders=('Bigelow',))])], kit=kit)              # the row prints 4th NY and Bigelow: no roster unit is both
+            self.assertNotEqual(r['result'], 'PASS')
+            self.assertEqual(r['evidence']['refs'][0]['units'], [])
+
+    def test_a_commander_alone_that_two_units_share_is_ambiguous_and_blocks_it_never_chooses(self):
+        r = self.one([erow('G-90', [ref(regiment=None, commanders=('Smith',), printed='Smith')])])
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertEqual(sorted(r['evidence']['refs'][0]['candidates']), ['us-b1', 'us-b4'])
+        self.assertEqual(r['evidence']['refs'][0]['units'], [])
+
+    def test_a_reference_that_expects_two_units_and_finds_one_blocks(self):
+        r = self.one([erow('G-90', [ref(regiment=None, commanders=('Bigelow',), printed='Bigelow', expect_units=2)])])
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertEqual(r['evidence']['refs'][0]['status'], 'ambiguous')                                     # one of two expected is neither resolved nor absent
+        self.assertEqual(r['evidence']['refs'][0]['units'], [])
+
+    def test_a_printed_count_the_product_does_not_draw_fails(self):
+        r = self.one([erow('G-90', [ref(guns=KE.GUNS('four 10-pdr Parrotts', 4, ['10pdr_parrott']))])])
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('draws 6 guns', r['reason'])
+
+    def test_a_printed_type_the_product_does_not_draw_fails(self):
+        r = self.one([erow('G-90', [ref(guns=KE.GUNS('six Napoleons', 6, ['napoleon_12pdr_m1857']))])])
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('not among the printed type', r['reason'])
+
+    def test_a_printed_type_the_layer_leaves_open_blocks(self):
+        r = self.one([erow('G-90', [ref(regiment=None, commanders=('Latimer',), printed="Latimer's", level='battalion', guns=KE.GUNS('sixteen rifles', 16, ['10pdr_parrott']))])])
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertIn('leaves the type open', r['reason'])
+
+    def test_a_named_battery_the_product_draws_no_guns_for_fails(self):
+        bats = [bat('us-b1', '4th NY', None, ()), emp_world()[1][1]]
+        r = self.one([erow('G-90', [ref()])], bats=bats)
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('draws no guns', r['reason'])
+
+    def test_a_battery_not_on_the_field_by_the_printed_day_fails(self):
+        bats = [bat('us-b1', '4th NY', 6, ('10pdr_parrott',), enter=32 * 1440 + 5), emp_world()[1][1]]
+        r = self.one([erow('G-90', [ref()], days=(31,))], bats=bats)
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('not on the field', r['reason'])
+
+    def test_a_battery_the_kit_table_lists_and_the_roster_lacks_fails_while_an_unknown_name_blocks(self):
+        calef = KE.B('G-90.1', 'Calef, Battery A, 2nd US', '2nd US', 'A', ['Calef'])
+        self.assertEqual(self.one([erow('G-90', [calef])])['result'], 'FAIL')
+        self.assertEqual(self.one([erow('G-90', [calef])], kit=[])['result'], 'BLOCKED-INPUT')
+
+    def test_a_unit_that_is_not_under_the_container_the_row_names_is_not_used(self):
+        cont = KE.B('G-90.0', 'Latimer', commanders=['Latimer'], level='battalion')
+        r = self.one([erow('G-90', [cont, ref(container='G-90.0')])])                  # us-b1 is a child of us-art, not of Latimer's battalion
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertIn('not under the container', r['reason'])
+
+    def test_a_failing_per_battery_comparison_fails_the_emplacement(self):
+        out = run_emp([erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))])], vb=F.q14_vb(count=4))
+        self.assertEqual(one(out, 'Q14.5', '/us-b1/')['result'], 'FAIL')
+        r = one(out, 'Q14.5', '/G-90/')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('verified battery table FAILs', r['reason'])
+
+    def test_a_formation_pool_with_the_printed_number_of_batteries_and_a_total_inside_passes(self):
+        row = erow('G-90', [KE.B('G-90.1', 'Hazard', commanders=['Hazard'], level='brigade')], total=dict(printed='10-12 guns', lo=10, hi=12, approx=False), n_batteries=dict(printed='two batteries', n=2), pool='children')
+        bats = [bat('us-b1', '4th NY', 6), bat('us-b2', '9th MA', 6)]
+        self.assertEqual(self.one([row], bats=bats)['result'], 'PASS')
+        self.assertEqual(self.one([dict(row, total=dict(printed='6-8 guns', lo=6, hi=8, approx=False))], bats=bats)['result'], 'FAIL')                       # the two batteries draw 12
+        self.assertEqual(self.one([row], bats=bats[:1])['result'], 'FAIL')                                                                                    # one battery on the field where two are printed
+        wide = dict(row, total=dict(printed='6-12 guns', lo=6, hi=12, approx=False))
+        r1 = self.one([wide], bats=bats[:1])                                                                                                                      # the one battery's guns sit inside the total; the number of batteries alone fails it
+        self.assertEqual(r1['result'], 'FAIL')
+        self.assertIn('two batteries', r1['reason'])
+        self.assertEqual(self.one([row], bats=bats + [bat('us-b4', '15th NY', 4)])['result'], 'BLOCKED-INPUT')                                                 # three on the field, the row names two: membership unknown
+
+    def test_a_line_pool_fails_only_when_the_whole_side_draws_fewer_guns_than_the_lowest_printed_figure(self):
+        row = erow('G-91', [], total=dict(printed='80 to 120 guns', lo=80, hi=120, approx=False), pool='side', side='US', days=(32,))
+        self.assertEqual(self.one([row])['result'], 'FAIL')
+        many = [bat('us-m%d' % i, 'x%d' % i, 6) for i in range(20)]
+        self.assertEqual(self.one([row], bats=many)['result'], 'BLOCKED-INPUT')                                  # 120 drawn: no unit is named, so nothing is decided
+        cs = [dict(b, army='CS') for b in many]
+        self.assertEqual(self.one([row], bats=cs)['result'], 'FAIL')                                              # the other side's guns are not this side's
+
+    def test_a_total_of_the_named_units_outside_the_printed_figure_fails_and_inside_it_passes(self):
+        lat = KE.B('G-90.1', "Latimer's battalion", commanders=['Latimer'], level='battalion')
+        self.assertEqual(self.one([erow('G-90', [lat], total=dict(printed='about 16 guns', lo=16, hi=16, approx=True))])['result'], 'PASS')
+        r = self.one([erow('G-90', [lat], total=dict(printed='about 20 guns', lo=20, hi=20, approx=True))])
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('about 20 guns', r['reason'])
+
+    def test_a_printed_number_of_batteries_that_the_roster_does_not_resolve_to_fails(self):
+        cont = KE.B('G-90.0', "Hazard's brigade", commanders=['Hazard'], level='brigade')
+        members = [KE.B('G-90.%d' % (i + 1), n, n, None, [c], container='G-90.0') for i, (n, c) in enumerate((('4th NY', 'Smith'), ('9th MA', 'Bigelow')))]
+        row = erow('G-90', [cont] + members, n_batteries=dict(printed='two batteries', n=2))
+        self.assertEqual(self.one([row])['result'], 'PASS')
+        self.assertEqual(self.one([dict(row, n_batteries=dict(printed='three batteries', n=3))])['result'], 'FAIL')
+
+    def test_a_row_that_prints_nothing_comparable_blocks(self):
+        self.assertEqual(self.one([erow('G-92', [])])['result'], 'BLOCKED-INPUT')
+
+    def test_without_the_machine_record_the_item_is_blocked_with_the_old_reason(self):
+        r = self.one([erow('G-90', [ref()])], drop=('G-90',))
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertIn('no machine record', r['reason'])
+
+    def test_the_resolver_matches_a_designation_by_the_plans_own_abbreviations_and_a_surname_by_its_last_word(self):
+        self.assertEqual(EM.norm_name('9th Mass.'), EM.norm_name('9th MA'))
+        self.assertEqual(EM.norm_name('1st Pennsylvania F&G'), EM.norm_name('1st PA F&G'))
+        self.assertNotEqual(EM.norm_name('4th NY'), EM.norm_name('4th US'))
+        self.assertEqual(EM.surname('P. Woolfolk, jr.'), 'woolfolk')
+        self.assertEqual(EM.surname('John G. Hazard'), 'hazard')
+
+    def test_two_runs_give_identical_emplacement_items(self):
+        rows = [erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))])]
+        a, b = run_emp(rows), run_emp(rows)
+        self.assertEqual(json.dumps(items(a, 'Q14.5', '/G-90/'), sort_keys=True), json.dumps(items(b, 'Q14.5', '/G-90/'), sort_keys=True))
+
+
+class EmplacementRecord(unittest.TestCase):              # kit/emplacement_guns.json and its builder
+    def test_the_checked_in_record_equals_a_fresh_build(self):
+        self.assertEqual(KE.main(['--check']), 0)
+
+    def test_the_record_has_the_eighteen_rows_and_every_printed_string_is_in_the_structures_row(self):
+        doc = KE.build()
+        self.assertEqual([e['id'] for e in doc['emplacements']], ['G-%02d' % i for i in range(1, 19)])
+        with open(os.path.join(KE.BT, 'structures', 'structures.json'), encoding='utf-8') as f:
+            S = {x['id']: x for x in json.load(f)['structures']}
+        for e in doc['emplacements']:
+            text = KE.norm(' | '.join(str(S[e['id']].get(k)) for k in ('name', 'location', 'time_printed', 'evidence_printed')))
+            for r in e['refs']:
+                self.assertIn(KE.norm(r['printed']), text, (e['id'], r['printed']))
+
+    def test_a_printed_string_that_is_not_in_the_row_stops_the_build(self):
+        saved = KE.ROWS[0]['refs'][0]['printed']
+        KE.ROWS[0]['refs'][0]['printed'] = 'Calef, Battery B, 2nd US'
+        try:
+            with self.assertRaises(SystemExit) as c:
+                KE.build()
+            self.assertIn('not in the printed row', str(c.exception))
+        finally:
+            KE.ROWS[0]['refs'][0]['printed'] = saved
+
+    def test_a_count_that_is_not_in_the_printed_figure_stops_the_build(self):
+        g = KE.ROWS[0]['refs'][0]['guns']
+        saved = g['count']
+        g['count'] = 4
+        try:
+            with self.assertRaises(SystemExit):
+                KE.build()
+        finally:
+            g['count'] = saved
+
+    def test_a_day_that_the_time_column_does_not_name_stops_the_build(self):
+        saved = KE.ROWS[1]['days']
+        KE.ROWS[1]['days'] = [('Jul 1 afternoon', 'Jul', 2)]
+        try:
+            with self.assertRaises(SystemExit):
+                KE.build()
+        finally:
+            KE.ROWS[1]['days'] = saved
+
+
 class Expenditure(unittest.TestCase):                  # Q14.6
     def test_a_battery_that_fires_more_than_the_documented_allowance_fails(self):
         D = F.q14_dump()
@@ -428,10 +649,99 @@ class Crew(unittest.TestCase):                         # Q14.7
         self.assertEqual(r['result'], 'FAIL')
         self.assertIn('No. 8', r['reason'])
 
-    def test_the_drill_state_machine_is_owed_and_never_a_pass(self):
-        r = one(run(), 'Q14.7', 'drill-state-machine')
+    def test_without_a_machine_list_in_the_dump_the_drill_state_machine_is_not_run_and_never_a_pass(self):
+        D = F.q14_dump()
+        del D['drill']
+        r = one(run(D=D), 'Q14.7', 'drill-state-machine')
         self.assertEqual(r['result'], 'NOT-RUN')
         self.assertFalse(r['pass'])
+
+
+class DrillStates(unittest.TestCase):                  # Q14.7 the drill state machine (plan B.6.14.3: twelve states)
+    def _dump(self, edit=None):
+        D = F.q14_dump()
+        if edit:
+            edit(D['drill'])
+        return D
+
+    def test_a_state_the_product_does_not_play_fails_and_so_does_the_machine(self):
+        def off(dr):
+            dr['states'][7].update({'status': 'library_only', 'reason': 'the clip exists in the library; the crowd driver does not play it'})
+        out = run(D=self._dump(off))
+        self.assertEqual(one(out, 'Q14.7', 'drill-state/08')['result'], 'FAIL')
+        self.assertIn('library', one(out, 'Q14.7', 'drill-state/08')['reason'])
+        self.assertEqual(one(out, 'Q14.7', 'drill-state/07')['result'], 'PASS')
+        self.assertEqual(one(out, 'Q14.7', 'drill-state-machine')['result'], 'FAIL')
+
+    def test_a_state_that_is_absent_fails(self):
+        def off(dr):
+            dr['states'][9].update({'status': 'absent', 'reason': 'no canister variant'})
+        self.assertEqual(one(run(D=self._dump(off)), 'Q14.7', 'drill-state/10')['result'], 'FAIL')
+
+    def test_a_state_the_product_names_differently_from_the_plan_fails(self):
+        def rename(dr):
+            dr['states'][3]['name'] = 'Ram home'
+        r = one(run(D=self._dump(rename)), 'Q14.7', 'drill-state/04')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('names the state', r['reason'])
+
+    def test_a_plan_with_fewer_than_twelve_states_fails_the_machine(self):
+        def drop(K):
+            K['weapons']['artillery']['crew']['states'] = K['weapons']['artillery']['crew']['states'][:11]
+        r = one(run(mutate_k=drop), 'Q14.7', 'drill-state-machine')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('twelve', r['reason'])
+
+    def test_a_plan_state_the_product_has_no_entry_for_fails(self):
+        def drop(dr):
+            dr['states'] = [s for s in dr['states'] if s['n'] != 5]
+        self.assertEqual(one(run(D=self._dump(drop)), 'Q14.7', 'drill-state/05')['result'], 'FAIL')
+
+    def test_a_product_state_the_plan_does_not_print_fails_the_machine(self):
+        def extra(dr):
+            dr['states'].append(dict(dr['states'][0], n=13, name='Limber up'))
+        out = run(D=self._dump(extra))
+        self.assertEqual(one(out, 'Q14.7', 'drill-state-machine')['result'], 'FAIL')
+        self.assertIn('13', json.dumps(one(out, 'Q14.7', 'drill-state-machine')['evidence']['product_states_not_in_the_plan']))
+
+    def test_crew_clips_that_run_the_steps_out_of_the_plans_order_fail_every_cycle_state(self):
+        def swap(dr):
+            dr['crew_segments']['gun_crew_n1'] = ['sponge', 'ram', 'load', 'point', 'ready', 'fire', 'run_up']
+        out = run(D=self._dump(swap))
+        for n in ('02', '03', '04', '05', '06', '07', '09'):
+            self.assertEqual(one(out, 'Q14.7', 'drill-state/%s' % n)['result'], 'FAIL', n)
+        self.assertEqual(one(out, 'Q14.7', 'drill-state/01')['result'], 'PASS')
+
+    def test_a_step_length_that_is_not_the_printed_motion_count_fails(self):
+        def bad(dr):
+            dr['steps'][0]['w'] = 3                      # the manual prints 4 motions for the sponge
+        r = one(run(D=self._dump(bad)), 'Q14.7', 'drill-state/02')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('motion', r['reason'])
+
+    def test_a_manual_phrase_that_is_not_in_the_ocr_text_fails(self):
+        out = run(ocr=F.FakeOcr(phrase='not_found'))
+        self.assertEqual(one(out, 'Q14.7', 'drill-state/02')['result'], 'FAIL')
+
+    def test_a_manual_text_that_is_not_on_the_machine_is_not_run_and_never_a_pass(self):
+        out = run(ocr=F.FakeOcr(phrase='no_text'))
+        r = one(out, 'Q14.7', 'drill-state/02')
+        self.assertEqual(r['result'], 'NOT-RUN')
+        self.assertFalse(r['pass'])
+        self.assertEqual(one(out, 'Q14.7', 'drill-state-machine')['result'], 'NOT-RUN')
+
+    def test_a_state_that_cites_no_manual_item_passes_only_where_the_plan_documents_it_otherwise(self):
+        def nocite(dr):
+            dr['states'][2]['src'] = []
+        self.assertEqual(one(run(D=self._dump(nocite)), 'Q14.7', 'drill-state/03')['result'], 'FAIL')           # state 3 is inferred in the plan: it needs a manual item
+        def nocite12(dr):
+            dr['states'][11]['src'] = []
+        self.assertEqual(one(run(D=self._dump(nocite12)), 'Q14.7', 'drill-state/12')['result'], 'PASS')          # state 12 is documented in the plan from other sources
+
+    def test_a_manual_item_the_kit_does_not_hold_fails(self):
+        def drop(K):
+            del K['items']['ART-FA-44']
+        self.assertEqual(one(run(mutate_k=drop), 'Q14.7', 'drill-state/07')['result'], 'FAIL')
 
 
 class RegistryAndVersion(unittest.TestCase):          # runner version, threshold registry, diagnostic table
@@ -483,6 +793,28 @@ class RealData(unittest.TestCase):
         self.assertTrue(all(i['result'] in ('BLOCKED-INPUT', 'FAIL') for i in xs))
         self.assertTrue(any(i['result'] == 'BLOCKED-INPUT' and i['reason'].startswith('input missing:') for i in xs))
         self.assertNotEqual(self.rec['verdict'], 'PASS')
+
+    def test_every_emplacement_row_is_compared_with_the_product_and_none_is_blocked_for_a_missing_record(self):
+        gs = [i for i in self.rec['items'] if '/G-' in i['id'] and i['check'] == 'Q14.5']
+        self.assertEqual(len(gs), 18)
+        for i in gs:
+            self.assertNotIn('no machine record', i['reason'], i['id'])
+            self.assertEqual(i['evidence']['mapping_tier'], 'inferred', i['id'])
+        by = {i['id'].split('/')[2]: i['result'] for i in gs}
+        self.assertEqual(by['G-01'], 'FAIL')                  # the plan's kit table lists Calef's battery; the roster has no such unit
+        self.assertEqual(by['G-14'], 'FAIL')                  # the Confederate side draws fewer guns than the lowest printed figure of the line
+        self.assertEqual(by['G-17'], 'BLOCKED-INPUT')         # the row prints nothing comparable
+        self.assertNotIn('BLOCKED-INPUT', {v for k, v in by.items() if k not in ('G-02', 'G-11', 'G-13', 'G-17', 'G-18')})
+
+    def test_the_drill_state_machine_is_compared_state_by_state_with_the_real_product(self):
+        ds = {i['id'].split('/')[3]: i for i in self.rec['items'] if '/drill-state/' in i['id']}
+        self.assertEqual(sorted(ds), ['%02d' % n for n in range(1, 13)])
+        for n in ('02', '03', '04', '05', '06', '07', '09'):
+            self.assertEqual(ds[n]['result'], 'PASS', n)
+        for n in ('01', '08', '10', '11', '12'):
+            self.assertEqual(ds[n]['result'], 'FAIL', n)
+        m = [i for i in self.rec['items'] if i['id'].endswith('drill-state-machine/default')][0]
+        self.assertEqual(m['result'], 'FAIL')
 
     def test_the_runner_writes_no_pass_flag_and_leaves_requirements_json_alone(self):
         with open(self.req, 'rb') as f:

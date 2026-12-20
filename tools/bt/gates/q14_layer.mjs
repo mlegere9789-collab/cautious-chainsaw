@@ -21,6 +21,10 @@ const U = layer.units;
 const { RANGE_TABLE_YD, elevationForRange, flightTimeS, gunImpact } = await imp('src/anim3d/ballistics.mjs');
 const { CREW_POSTS, GUN_INTERVAL_M, GUN_PERIOD_S, CREW_SIZES, CREW_DEFAULT, worldFromUnits } = await imp('src/world-from-units.mjs');
 const { CrowdAnim, CREW_PER_GUN } = await imp('src/crowd/anim.mjs');
+const { ClipLibrary } = await imp('src/anim3d/library.mjs');
+const { CORE } = await imp('src/crowd/clips.mjs');
+const { drillMachine, PLAN_DRILL_STATES, CYCLE_ORDER } = await imp('src/anim3d/gun-drill-states.mjs');
+const { GUN_STEPS } = await imp('src/anim3d/drill-tables.mjs');
 const YD = 0.9144;
 
 // ---- the crew size as a selectable value: the world builder is run with every registered size and the crew figures per detachment are counted (what the viewer's choice reaches)
@@ -42,6 +46,16 @@ U.forEach((u, i) => {
     world: { guns: G, crew_groups: crew.length, crew_total: crew.reduce((s, j) => s + world.units[j].count, 0) } });
   if (G) { if (u.side === 'union') unionGuns += G; else csGuns += G; }
 });
+
+// ---- the drill state machine of a gun detachment (plan B.6.14.3): what the product's clip library and the crowd driver hold, read from the real structures
+//   the crowd set = the clips the crowd bank bakes up front (crowd/clips.mjs CORE) plus every clip id that the code of the crowd driver or the unit animator names as a string literal (what they can select)
+const lib = new ClipLibrary(JSON.parse(fs.readFileSync(path.join(APP, 'data', 'figures3d', 'skeleton.json'), 'utf8')));
+const driverText = ['src/crowd/anim.mjs', 'src/crowd/crowd.mjs', 'src/crowd/clips.mjs', 'src/anim3d/unit-anim.mjs'].map(f => fs.readFileSync(path.join(APP, f), 'utf8')).join('\n');
+const named = lib.order.filter(id => new RegExp("['\"`]" + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "['\"`]").test(driverText));
+const crowdClipIds = [...new Set([...CORE, ...named])].filter(id => lib.has(id));
+const crewSegments = Object.fromEntries(lib.order.filter(id => id.startsWith('gun_crew_')).map(id => [id, (lib.def(id).meta.segments || []).map(x => x.id)]));
+const drill = { states: drillMachine({ crowdClipIds, libraryClipIds: lib.order, crewSegments, variants: [] }), plan_states: PLAN_DRILL_STATES.map(x => ({ n: x.n, name: x.name })), cycle_order: CYCLE_ORDER, crew_segments: crewSegments, steps: GUN_STEPS.map(x => ({ id: x.id, w: x.w, tier: x.tier, src: x.src })),
+  crowd_clip_basis: 'crowd/clips.mjs CORE (' + CORE.length + ' clips) plus the library clip ids named as string literals in src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs', crowd_named_beyond_core: named.filter(id => !CORE.includes(id)).sort() };
 
 // ---- ballistics (the product's own table and functions)
 const rows = [], inverse = [], beyond = [];
@@ -102,4 +116,4 @@ writeOut(args.out, { schema: 'q14-layer-dump/1', layer: { id: layer.meta.id, uni
   batteries, events, drawn_guns: { union: unionGuns, confederate: csGuns }, world: { guns: world.guns ? world.guns.length : null, comp: world.comp },
   ballistics: { table: RANGE_TABLE_YD, rows, inverse, beyond }, plans, crew: { posts: CREW_POSTS.map(p => p[0]), per_gun: CREW_POSTS.length, crowd_per_gun: CREW_PER_GUN, gun_interval_m: GUN_INTERVAL_M, gun_period_s: GUN_PERIOD_S, selectable: CREW_SIZES.length > 1 && CREW_SIZES.every(n => crewBy[n].figures_per_group === n), sizes: CREW_SIZES, default: CREW_DEFAULT, by_size: crewBy,
     selectable_basis: 'worldFromUnits(T, geo, layer, { crewPerGun }) takes every registered size (' + CREW_SIZES.join(', ') + ') and builds that many figures per detachment; the crowd driver reads the size from the world (?crew= in the page); the default is the manual\'s nine (documented), eight is the plan\'s engine rule (inferred)' },
-  window: { from_s: BATTLE.from * 60, to_s: BATTLE.to * 60 } });
+  window: { from_s: BATTLE.from * 60, to_s: BATTLE.to * 60 }, drill });

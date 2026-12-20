@@ -191,6 +191,26 @@ class FakeOcr:
         return {'path': 'fixture', 'sha_ok': True}
 
 
+PLAN_STATES = [(1, 'Unlimber / run in'), (2, 'Sponge (and worm)'), (3, 'Load (carry round)'), (4, 'Ram'), (5, 'Aim and trail shift'), (6, 'Prime'), (7, 'Fire'), (8, 'Recoil roll-back'), (9, 'Run-up'), (10, 'Canister variant'),
+               (11, 'Prolonge retire'), (12, 'Casualty / melee')]
+CYCLE = ['sponge', 'load', 'ram', 'point', 'ready', 'fire', 'run_up']
+
+
+def q14_drill(driven=True):
+    """The machine list the node child reads from the product (gun-drill-states.mjs): by default every state driven; tests turn single states off."""
+    seg = {1: None, 2: 'sponge', 3: 'load', 4: 'ram', 5: 'point', 6: 'ready', 7: 'fire', 9: 'run_up'}
+    src = {1: ['ART-FA-70', 'ART-FA-71', 'ART-FA-73'], 2: ['ART-FA-15', 'ART-FA-21'], 3: ['ART-FA-31', 'ART-FA-52'], 4: ['ART-FA-15', 'ART-FA-22'], 5: ['ART-FA-12', 'ART-FA-13', 'ART-FA-41'], 6: ['ART-FA-42', 'ART-FA-43'], 7: ['ART-FA-44'],
+           8: ['ART-FA-14'], 9: ['ART-FA-14'], 10: ['ART-FA-100', 'ART-FA-101'], 11: ['ART-FA-90', 'ART-FA-93'], 12: []}
+    states = []
+    for n, nm in PLAN_STATES:
+        el = {'kind': 'segment', 'id': seg[n], 'src': src[n]} if seg.get(n) else {'kind': 'clips', 'ids': ['x_%d' % n], 'src': src[n]}
+        states.append({'n': n, 'name': nm, 'plan_tier': 'inferred', 'element': el, 'status': 'driven' if driven else 'absent', 'reason': '' if driven else 'fixture: no element', 'clip_ids': [], 'src': src[n]})
+    steps = [{'id': 'sponge', 'w': 4, 'tier': 'documented', 'src': ['ART-FA-15', 'ART-FA-21']}, {'id': 'load', 'w': 2.5, 'tier': 'plausible-procedural', 'src': ['ART-FA-31']}, {'id': 'ram', 'w': 3, 'tier': 'documented', 'src': ['ART-FA-15', 'ART-FA-22']},
+             {'id': 'point', 'w': 5, 'tier': 'plausible-procedural', 'src': ['ART-FA-12']}, {'id': 'ready', 'w': 2.2, 'tier': 'plausible-procedural', 'src': ['ART-FA-42']}, {'id': 'fire', 'w': 0.4, 'tier': 'documented', 'src': ['ART-FA-44']},
+             {'id': 'run_up', 'w': 2.4, 'tier': 'plausible-procedural', 'src': ['ART-FA-14']}]
+    return {'states': states, 'plan_states': [{'n': n, 'name': nm} for n, nm in PLAN_STATES], 'cycle_order': list(CYCLE), 'crew_segments': {'gun_crew_n1': list(CYCLE), 'gun_crew_gunner': list(CYCLE)}, 'steps': steps, 'crowd_clip_basis': 'fixture'}
+
+
 def q14_items():
     rows = [{'elevation': '0', 'range_ocr': '325', 'range_yd_reading': 325, 'note': ''}, {'elevation': '3', 'range_ocr': '1,200', 'range_yd_reading': 1200, 'note': ''}, {'elevation': '5', 'range_ocr': '1,680', 'range_yd_reading': 1680, 'note': ''}]
     return {
@@ -204,6 +224,23 @@ def q14_items():
         'ART-FA-116': {'id': 'ART-FA-116', 'manual': 'FIELDART-1863', 'verbatim': 'The campaign allowance of ammunition is double what has', 'tier': 'documented'},
         'INF-RATE-01': {'id': 'INF-RATE-01', 'manual': 'CASEY-1862-1', 'verbatim': 'fire at least three rounds in a minute with ease', 'rate': '>= 3 rounds/minute (drill standard)', 'tier': 'documented'},
         'ART-FA-03': {'id': 'ART-FA-03', 'manual': 'FIELDART-1863', 'verbatim': 'No. 1 sponges and rams', 'tier': 'documented'},
+        'ART-FA-12': {'id': 'ART-FA-12', 'manual': 'FIELDART-1863', 'verbatim': 'he gives the command Load', 'tier': 'documented'},
+        'ART-FA-13': {'id': 'ART-FA-13', 'manual': 'FIELDART-1863', 'verbatim': 'the gunner points the piece', 'tier': 'documented'},
+        'ART-FA-14': {'id': 'ART-FA-14', 'manual': 'FIELDART-1863', 'verbatim': 'run up to its former place', 'tier': 'documented'},
+        'ART-FA-21': {'id': 'ART-FA-21', 'manual': 'FIELDART-1863', 'verbatim': 'Sponge. 3 pauses ; 4 motions.', 'tier': 'documented'},
+        'ART-FA-22': {'id': 'ART-FA-22', 'manual': 'FIELDART-1863', 'verbatim': 'Ram. 2 pauses ; 3 motions.', 'tier': 'documented'},
+        'ART-FA-31': {'id': 'ART-FA-31', 'manual': 'FIELDART-1863', 'verbatim': 'the seam of the cartridge', 'tier': 'documented'},
+        'ART-FA-41': {'id': 'ART-FA-41', 'manual': 'FIELDART-1863', 'verbatim': 'taps the right of the trail', 'tier': 'documented'},
+        'ART-FA-42': {'id': 'ART-FA-42', 'manual': 'FIELDART-1863', 'verbatim': 'pricks the cartridge', 'tier': 'documented'},
+        'ART-FA-43': {'id': 'ART-FA-43', 'manual': 'FIELDART-1863', 'verbatim': 'inserts the lanyard hook', 'tier': 'documented'},
+        'ART-FA-44': {'id': 'ART-FA-44', 'manual': 'FIELDART-1863', 'verbatim': 'pulls the lanyard briskly', 'tier': 'documented'},
+        'ART-FA-52': {'id': 'ART-FA-52', 'manual': 'FIELDART-1863', 'verbatim': 'a single round, the shot in the right hand', 'tier': 'documented'},
+        'ART-FA-70': {'id': 'ART-FA-70', 'manual': 'FIELDART-1863', 'verbatim': 'Limber up; upon which the limber halts', 'tier': 'documented'},
+        'ART-FA-71': {'id': 'ART-FA-71', 'manual': 'FIELDART-1863', 'verbatim': 'takes out the key', 'tier': 'documented'},
+        'ART-FA-73': {'id': 'ART-FA-73', 'manual': 'FIELDART-1863', 'verbatim': 'Action right', 'tier': 'documented'},
+        'ART-FA-90': {'id': 'ART-FA-90', 'manual': 'FIELDART-1863', 'verbatim': 'halts 4 yards from the trail', 'tier': 'documented'},
+        'ART-FA-93': {'id': 'ART-FA-93', 'manual': 'FIELDART-1863', 'verbatim': 'limber passes its piece on the right', 'tier': 'documented'},
+        'ART-FA-15': {'id': 'ART-FA-15', 'manual': 'FIELDART-1863', 'verbatim': 'FOUR: RAM; two, three; READY; FIRE', 'tier': 'documented'},
     }
 
 
@@ -216,7 +253,7 @@ def q14_inputs():
                         'ammunition': {'rates_and_ranges': [{'quantity': 'Rate', 'values': {'muzzle_loader_per_min': [2, 3], 'sharps_per_min': [8, 10]}}]},
                         'artillery': {'pieces': pieces, 'conflicts': [{'id': 'CONF-NAP-CANISTER-RANGE', 'manual_check': 'FA manual: canister begins at 350 yd; double canister 150-160 yd'}],
                                       'ammunition_choice': {'range_bands_yd': {'solid_shot_shell_case_beyond': 400, 'canister_inside': [350, 400], 'double_canister_inside': 150}, 'tier': 'inferred', 'manual_check': 'FA: double canister at 150-160 yd'},
-                                      'crew': {'roles': [{'role': 'gunner', 'manual_item_ids': ['ART-FA-03']}, {'role': 'No. 1', 'manual_item_ids': ['ART-FA-03']}]}}},
+                                      'crew': {'roles': [{'role': 'gunner', 'manual_item_ids': ['ART-FA-03']}, {'role': 'No. 1', 'manual_item_ids': ['ART-FA-03']}], 'states': [{'n': n, 'state': nm, 'who': 'x', 'action': 'y', 'tier': 'documented' if n == 12 else 'inferred'} for n, nm in PLAN_STATES]}}},
             'fx': {'weapons': {'rifle_ok': {}}}, 'items': items, 'sources': {}, 'conflicts': {'conflicts': [{'id': 'C-900', 'topic': 'crew of a field piece: eight or nine', 'values': [{'label': '8'}, {'label': '9'}]}]},
             'vb': None, 'plan': 'Total guns on the field (US / CS)\n366 / 282 (StrategyPage)\n366-372 Union, 281-282 Confederate\n', 'structures': {'structures': []}, 'guns': {}}
 
@@ -232,7 +269,7 @@ def q14_dump():
             'inverse': [{'piece': 'napoleon_12pdr_m1857', 'round': 'shot', 'elev_deg': e, 'range_yd': y, 'elev_back': e, 'ok': True, 'flight_s': (None if e == 0 else 5.0)} for e, y in ((0, 325), (3, 1200), (5, 1680))],
             'beyond': [{'piece': 'napoleon_12pdr_m1857', 'round': 'shot', 'top_yd': 1680, 'probe_yd': 1713.6, 'elevation_beyond': 'NaN', 'impact_beyond': None}]}
     return {'schema': 'q14-layer-dump/1', 'scenarios': ['default'], 'scenario_set': {'id': 'fixture', 'complete': True, 'count': 1}, 'batteries': [bat], 'events': [{'scenario': 'default', 'unit': 'us-b1', 'piece': 'napoleon_12pdr_m1857', 'round': 'shot', 'range_m': 900.0, 'range_yd': 984.3, 'elevation_deg': 2.4, 'in_table': True, 'flight_s': 2.0}], 'drawn_guns': {'union': 369, 'confederate': 281}, 'ballistics': ball,
-            'plans': {'default': [plan]}, 'crew': {'posts': ['gunner', 'No. 1'], 'per_gun': 2, 'crowd_per_gun': 9, 'selectable': True, 'selectable_basis': 'fixture'}, 'window': {'from_s': 2160000, 'to_s': 3801600}}
+            'plans': {'default': [plan]}, 'crew': {'posts': ['gunner', 'No. 1'], 'per_gun': 2, 'crowd_per_gun': 9, 'selectable': True, 'selectable_basis': 'fixture'}, 'window': {'from_s': 2160000, 'to_s': 3801600}, 'drill': q14_drill()}
 
 
 def q14_vb(count=6, date='1863-07-02', state='present'):

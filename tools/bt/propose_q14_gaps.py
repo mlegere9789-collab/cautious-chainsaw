@@ -31,6 +31,11 @@ MAP = collections.OrderedDict([
     ('verified-count-gap', 'q14-battery-guns-gap'),
     ('verified-count-unverified', 'q14-battery-guns-gap'),
     ('emplacement-machine-record-missing', 'q14-emplacement-guns'),
+    ('emplacement-battery-not-in-roster', 'q14-emplacement-guns'),
+    ('emplacement-battery-not-drawn', 'q14-emplacement-guns'),
+    ('emplacement-side-guns-below-printed', 'q14-emplacement-guns'),
+    ('emplacement-membership-not-named', 'q14-emplacement-guns'),
+    ('emplacement-row-nothing-comparable', 'q14-emplacement-guns'),
     ('formation-total-not-split', 'q14-formation-guns-not-split'),
     ('count-differs-by-date', 'q14-guns-by-date'),
     ('conflict-count-not-adopted', 'q14-guns-by-date'),
@@ -38,8 +43,9 @@ MAP = collections.OrderedDict([
     ('army-total-outside-printed-range', 'q14-army-gun-totals'),
     ('crew-size-not-selectable', 'q14-crew-size-scenario'),
     ('drill-state-machine-not-run', 'q14-drill-state-timing'),
+    ('drill-state-canister-variant-absent', 'q14-drill-state-timing'),
 ])
-NOT_PROPOSED = {'rifle-rate-over-lead-ceiling', 'table-row-in-formations-not-read', 'table-explicit-type-ignored', 'fired-pieces-without-drawn-count', 'ammunition-over-allowance', 'crew-post-name-mismatch'}   # product defects closed in code
+NOT_PROPOSED = {'drill-state-clips-not-played', 'drill-state-casualty-absent', 'rifle-rate-over-lead-ceiling', 'table-row-in-formations-not-read', 'table-explicit-type-ignored', 'fired-pieces-without-drawn-count', 'ammunition-over-allowance', 'crew-post-name-mismatch'}   # product defects closed in code
 
 
 def collect(res):
@@ -102,13 +108,18 @@ def build(res):
         'The Official Records (vol. 27) and the state volumes read by the kit evidence pass name these batteries without a count of guns.', OWED + ' The kit evidence pass\'s own searches are in its gap lines (kit/evidence/*.jsonl, type gap); they carry no date, so they are not copied into a dated log here.',
         'The layer draws no guns for them and says so on the card; the plan\'s 4-gun Confederate default is a total check only and is never applied.', 'The battery is drawn without guns and marked: the count is an open gap.', 'plausible-procedural',
         'Battery histories, the state volumes (New York at Gettysburg, Pennsylvania at Gettysburg), Hunt\'s report tables or the Union artillery returns of 30 June or 30 July 1863, each read and quoted.', 'None: a count found by research.', ['R03', 'R13'], 'Card: gun count not stated.'))
-    em = subj(by, 'emplacement-machine-record-missing')
-    A(entry('q14-emplacement-guns', 'No machine record of the batteries, gun types and counts at gun emplacements G-01 to G-18', 'evidence missing (machine record of the printed emplacements)',
-        'structures.json holds the plan\'s printed description of each emplacement (%s) but no machine record of the batteries, guns and counts there by time; gate Q14.5 compares the layer with such a record. The plan prints a count for only some (G-01 six 3-inch rifles, G-05 six 10-pdr Parrotts, G-07 four Napoleons, G-10 six Napoleons, G-12 six 3-inch rifles; G-02 and G-04 about 20 guns).' % IDS(em),
-        'A machine record needs the battery ids of the roster, the types and counts per emplacement and the times: the plan prints names and times only for some, and for G-11, G-13 to G-18 no count. The plan\'s own sources for these are weak (Stone Sentinels, forums).',
-        OWED, 'None: the emplacement comparison stays blocked.', 'The emplacement is drawn as the plan prints it, tier as in structures.json.', 'inferred',
-        'A table built from the printed text of B.7.5 (names, counts and times as printed, mapped to roster ids only where unambiguous) and a per-emplacement comparison in the runner; counts the plan does not print stay gaps.',
-        'None for the table; the choice of how a gap emplacement is shown is the owner\'s.', ['R13'], 'The structure card shows the printed description and the tier.'))
+    em = subj(by, 'emplacement-machine-record-missing', 'emplacement-battery-not-in-roster', 'emplacement-battery-not-drawn', 'emplacement-side-guns-below-printed', 'emplacement-membership-not-named', 'emplacement-row-nothing-comparable')
+    A(entry('q14-emplacement-guns', 'Gun emplacements G-01 to G-18: rows the machine record cannot settle (battery not in the roster, guns not drawn, membership not named, nothing comparable)', 'evidence missing (units of the emplacement not in the roster, counts not found, membership not named in the plan)',
+        'kit/emplacement_guns.json (tools/bt/kit_emplacements.py) records what the plan prints for each emplacement (batteries, guns, types, dates) with every printed string checked against structures.json, and gate Q14.5 compares it with the layer. Open rows (%s): G-01, G-04 and G-16 name batteries that the plan\'s own kit table lists and the roster lacks (2nd US A; Chesapeake, Alleghany, 1st Maryland; Hurt\'s guns); G-08 and G-15 name batteries the product draws no guns for; G-14 prints a count for the whole Confederate line that the drawn guns do not reach; G-02, G-11, G-13 and G-18 print totals and do not name the members; G-17 prints nothing comparable.' % ', '.join(em),
+        'The plan\'s own sources for these rows are weak (Stone Sentinels, forums) and the roster and counts of the missing batteries are record work that the Official Records and battery histories must settle; the plan does not name the members of the assembled lines.',
+        OWED, 'None: the rows stay FAIL or BLOCKED-INPUT; nothing is added to the roster and no membership is chosen.', 'The emplacement is drawn as the plan prints it, tier as in structures.json.', 'inferred',
+        'Roster entries (owner decision on the roster) for the batteries the plan\'s table lists; counts found for batteries without one (q14-battery-guns-gap, q14-guns-by-date); a source naming the members of the assembled lines (Official Records: Hunt\'s Artillery Reserve, the corps brigades); counts the plan does not print stay gaps.',
+        'The roster additions are the owner\'s (request bt-q14-targets-and-per-date-guns.md).', ['R13'], 'The structure card shows the printed description and the tier.'))
+    A(entry('q14-emplacement-name-mapping', 'Emplacement rows map to roster units by designation and commander: the mapping is inferred', 'identification inferred (plan row to roster unit)',
+        'The plan prints each emplacement\'s batteries as text (designation and commander); the roster has ids. The gate derives the identity of a plan row to a roster unit per run from two anchors that must both agree where both are printed (designation against the unit name; commander surname against the verified commanders of the unit); an ambiguous or absent match is never guessed (BLOCKED-INPUT) and a battery the plan\'s own kit table lists but the roster lacks is a FAIL. The identity is not a sourced list: every Q14.5 emplacement item that rests on it says so (mapping_tier inferred).',
+        'No source states "this plan row is this roster unit": the mapping is the checker\'s reading of two printed anchors. It is stored nowhere, so no stale mapping can underlie a later PASS.',
+        OWED, 'None: the tier of the mapping is marked inferred in every item; a PASS names the anchors it used.', 'Designation and commander as printed, both required, ambiguity blocks.', 'inferred',
+        'Where the roster and the kit carry an explicit link (app/data/battery-guns.json links history ids and kit ids for the matched batteries), a sourced id link could replace the derived anchors; not available for 2nd US A and Hurt\'s guns.', 'None.', ['R13'], 'Items name the anchors; tier inferred.'))
     ft = subj(by, 'formation-total-not-split')
     A(entry('q14-formation-guns-not-split', 'Group or brigade leaves of the roster whose guns are a total of batteries the roster does not hold', 'roster structure (batteries not in the roster)',
         'The roster has %s as a single leaf; the verified table gives a total for it but its batteries are not roster units, so the layer cannot draw guns for each battery (gate Q14.5).' % IDS(ft),
@@ -136,9 +147,9 @@ def build(res):
         'The two positions are known; the default view is the owner\'s (Law cl.6) and the conflict content is new work in the conflicts register.', OWED, 'The product draws nine (the manuals\' detachment); the plan\'s eight is not selectable.', 'Nine at the piece, marked documented for the manual and inferred for its use at Gettysburg.', 'documented',
         'A conflict row (eight against nine, both citations) in conflicts_structured.json and a scenario value that sets the crew; no default chosen.', 'The default view of the crew size (PENDING OWNER).', ['R03', 'R13'], 'The crew size appears in the scenario panel once it is a conflict.'))
     A(entry('q14-drill-state-timing', 'Timing of the states of a gun detachment is inferred (plan B.6.14.3)', 'timing inferred (no documented seconds per state)',
-        'The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate item that compares the product\'s detachment states with the kit\'s is NOT-RUN: the runner has no machine list of the product\'s states (gate Q14.7).',
+        'The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate compares the twelve states with a machine list derived from the product\'s own clip set (app/src/anim3d/gun-drill-states.mjs): seven are stepped through by the crowd driver and five (unlimber, recoil, canister variant, prolonge retire, casualty / melee) are not (gate Q14.7); the canister variant needs a round and a range that no fire plan carries (owner decision).',
         'No manual read prints the duration of each state; Gibbon and the Instruction give only a cycle (two shot or three canister a minute).', OWED, 'The product\'s clips follow the printed sequence with the cycle from the fire plan (30 to 60 s).', 'The cycle is marked inferred.', 'inferred',
-        'A machine list of the product\'s states (from clips-artillery.mjs) and the comparison in the runner; documented timing only if a report gives it.', 'None.', ['R13'], 'Card: gun cycle tier inferred.'))
+        'The crowd driver playing the five missing states (product work); a round and range choice for the fire plan (owner); documented timing only if a report gives it.', 'None.', ['R13'], 'Card: gun cycle tier inferred.'))
     return out
 
 

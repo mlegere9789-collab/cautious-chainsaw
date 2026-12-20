@@ -34,6 +34,7 @@ for _p in (HERE, os.path.join(HERE, 'lib'), os.path.abspath(os.path.join(HERE, '
 
 from oobgates_common import cond, covered_by_register, first_failed, gate_rows, layer_dump, load_thresholds, runner_version, threshold_value  # noqa: E402
 from pq_common import Env, InputMissing, Record, base_parser, guarded_main, is_placeholder, node_version, sha256_file  # noqa: E402
+import q14_emplacements as EMP  # noqa: E402
 
 GATE = 'Q14'
 VB_REL = 'kit/verified_batteries.json'
@@ -101,7 +102,8 @@ class OcrStore:
 def load_inputs(rec, env, table_path=None):
     K = {}
     for key, rel, role in (('weapons', 'kit/weapons.json', 'data'), ('ord', 'drill/ordnance_tables.json', 'data'), ('art', 'drill/drill_artillery.json', 'data'), ('inf', 'drill/drill_infantry.json', 'data'),
-                           ('fx', 'app/data/fx3d/weapons.json', 'data'), ('guns', 'app/data/battery-guns.json', 'data'), ('structures', 'structures/structures.json', 'data'), ('conflicts', 'GOVERNANCE/conflicts_structured.json', 'data')):
+                           ('fx', 'app/data/fx3d/weapons.json', 'data'), ('guns', 'app/data/battery-guns.json', 'data'), ('structures', 'structures/structures.json', 'data'), ('conflicts', 'GOVERNANCE/conflicts_structured.json', 'data'),
+                           ('roster', 'history/units.json', 'data'), ('emp', 'kit/emplacement_guns.json', 'data'), ('kitbat', 'kit/artillery_batteries.json', 'data')):
         try:
             K[key] = rec.read_json(env.btp(rel), role)
         except InputMissing as e:
@@ -117,7 +119,7 @@ def load_inputs(rec, env, table_path=None):
         K['plan'] = None
     for rel in ('app/src/anim3d/ballistics.mjs', 'app/src/anim3d/fire-plan.mjs', 'app/src/crowd/anim.mjs', 'app/src/world-from-units.mjs', 'app/src/history/real.mjs'):
         rec.add_input(env.btp(rel), 'code')
-    for fn in ('q14_ordnance.py', 'q14_layer.mjs', 'oob_layer_lib.mjs', 'oobgates_common.py'):
+    for fn in ('q14_ordnance.py', 'q14_emplacements.py', 'q14_layer.mjs', 'oob_layer_lib.mjs', 'oobgates_common.py'):
         rec.add_input(os.path.join(HERE, fn), 'runner')
     srcs = {}
     for k in ('ord', 'art', 'inf'):
@@ -562,12 +564,29 @@ def q145_counts(rec, env, D, K, rows, rowmap):
             rec.item(iid, 'PASS', 'the layer draws %d guns, inside the plan\'s printed range %d to %d' % (have, lo, hi), ev, **kw)
         else:
             rec.item(iid, 'FAIL', 'the layer draws %d %s guns; the plan prints %d to %d on the field (p. 79, line %d of the plan text)' % (have, name, lo, hi, tot['line']), ev, **kw)
-    # per emplacement G-01 .. G-18
+    # per emplacement G-01 .. G-18 (q14_emplacements.py: the plan's printed row against the product; the identity of a named battery with a roster unit is derived per run, tier inferred)
     S = (K.get('structures') or {}).get('structures') or []
+    emp = {e['id']: e for e in ((K.get('emp') or {}).get('emplacements') or [])}
+    roster = (K.get('roster') or {}).get('units')
+    kit_b = list(((K.get('kitbat') or {}).get('batteries') or {}).values())
+    bres = {i['id'].split('/')[2]: i['result'] for i in rec.items if i['id'].startswith('Q14/Q14.5/') and i['id'].endswith('/default') and i['id'].count('/') == 3}
+    ctx = None
+    if emp and roster is not None and K.get('kitbat') is not None:
+        ctx = {'roster': roster, 'kit_batteries': kit_b, 'batteries': {b['id']: b for b in D['batteries']}, 'bres': bres, 'type_classes': (K.get('emp') or {}).get('type_classes') or {},
+               'guns_on': lambda b, key: layer_guns_on(b['guns'], key)}
     for s in sorted([x for x in S if str(x.get('id', '')).startswith('G-')], key=lambda x: x['id']):
         gid = s['id']
-        rec.item('Q14/Q14.5/%s/default' % gid, 'BLOCKED-INPUT', 'input missing: no machine record of the batteries, gun types and counts at emplacement %s by time (structures.json holds the printed description only)' % gid,
-                 {'description': str(s.get('description'))[:240], 'time_printed': s.get('time_printed'), 'emplacement_class': s.get('emplacement_class')}, check='Q14.5', scenario='default', subjects=[gid], sub_requirements=sorted(set(rows + [rowmap.get(gid)] if rowmap.get(gid) else rows)))
+        kw = dict(check='Q14.5', scenario='default', subjects=[gid], sub_requirements=sorted(set(rows + [rowmap.get(gid)] if rowmap.get(gid) else rows)))
+        if ctx is None or gid not in emp:
+            miss = [n for n, v in (('kit/emplacement_guns.json (the machine record of the printed row)', K.get('emp')), ('history/units.json', K.get('roster')), ('kit/artillery_batteries.json', K.get('kitbat'))) if not v]
+            rec.item('Q14/Q14.5/%s/default' % gid, 'BLOCKED-INPUT', 'input missing: no machine record of the batteries, gun types and counts at emplacement %s by time (%s)' % (gid, ', '.join(miss) or 'no row %s in the record' % gid),
+                     {'description': str(s.get('description'))[:240], 'time_printed': s.get('time_printed'), 'emplacement_class': s.get('emplacement_class')}, **kw)
+            continue
+        result, reason, ev = EMP.evaluate_row(emp[gid], ctx)
+        ev['emplacement_class'] = s.get('emplacement_class')
+        rec.item('Q14/Q14.5/%s/default' % gid, result, reason, ev, **kw)
+    rec.owe('Q14.5 per emplacement: the PLACE of an emplacement and of a section (a position, a hollow, a ridge) is not compared: the plan row prints no coordinates and structures.json holds dimensions null; the place of a battery is Q06\'s. '
+            'Printed dated losses (disabled, captured, "four of six knocked out") are listed in each item under not_compared with the reason. The identity of a named battery with a roster unit is inferred (register proposal q14-emplacement-name-mapping)')
 
 
 # ======================================================================================== Q14.6
@@ -645,8 +664,75 @@ def q147_crew(rec, env, D, K, ocr, rows):
         rec.item('Q14/Q14.7/crew-posts/default', 'FAIL', 'a manual phrase for a post is not found in the OCR text: %s' % {k: v for k, v in res.items() if v != 'found'}, ev, **kw('crew-posts'))
     else:
         rec.item('Q14/Q14.7/crew-posts/default', 'PASS', 'each of the %d posts has a documented role and its manual phrases were found again in the OCR text' % len(posts), ev, **kw('crew-posts'))
-    rec.item('Q14/Q14.7/drill-state-machine/default', 'NOT-RUN', 'not implemented in this runner: the ten states of one gun detachment (B.6.14.3) and their timing need a machine list of the product\'s detachment states to compare with the kit\'s drill_states; owed', {'kit_drill_states': (K.get('weapons') or {}).get('meta', {}).get('counts', {}).get('drill_states')}, **kw('drill-state-machine'))
-    rec.owe('Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product\'s detachment states)')
+    q147_drill(rec, env, D, K, ocr, rows)
+
+
+def q147_drill(rec, env, D, K, ocr, rows):
+    """Q14.7 the drill state machine of a gun detachment: the twelve states the plan prints (B.6.14.3, pp. 79-80; the kit holds them in weapons.json artillery.crew.states) against the machine list the product
+    states for itself (anim3d/gun-drill-states.mjs, read by the node child from the real clip library and crowd driver). One item per state; a state passes only when the product's crowd driver plays it, its name is the
+    plan's, every manual item it cites is found again in the OCR text and, for the cycle states, the crew clips run the steps in the plan's order. A state the product only holds as a library clip, or not at all, FAILS."""
+    kw = lambda subj: dict(check='Q14.7', scenario='default', subjects=[subj], sub_requirements=rows)  # noqa: E731
+    kit_states = (((K.get('weapons') or {}).get('artillery') or {}).get('crew') or {}).get('states') or []
+    dr = D.get('drill')
+    if dr is None:
+        rec.item('Q14/Q14.7/drill-state-machine/default', 'NOT-RUN', 'the layer dump carries no machine list of the product\'s detachment states (the node child did not read gun-drill-states.mjs)', {'kit_drill_states': len(kit_states)}, **kw('drill-state-machine'))
+        rec.owe('Q14.7: the drill state machine of a gun detachment is not compared (no machine list in the layer dump)')
+        return
+    prod = {s['n']: s for s in dr['states']}
+    order = dr.get('cycle_order') or []
+    segs = dr.get('crew_segments') or {}
+    results = []
+    ids_all = {i for s in dr['states'] for i in s.get('src', [])}
+    phr = {}
+    for i in sorted(ids_all):
+        it = K['items'].get(i)
+        phr[i] = ocr.phrase(it['manual'], it['verbatim']) if it else 'no_item'
+    steps = {x['id']: x for x in dr.get('steps') or []}
+    for ks in kit_states:
+        n = ks['n']
+        pst = prod.get(n)
+        iid = 'Q14/Q14.7/drill-state/%02d/default' % n
+        if pst is None:
+            rec.item(iid, 'FAIL', 'the plan prints state %d (%s) and the product\'s machine list has no such state' % (n, ks['state']), {'kit_state': ks}, **kw('drill-state-%d' % n))
+            results.append('FAIL')
+            continue
+        conds = [cond('the product names the state as the plan prints it (%r)' % ks['state'], pst['name'] == ks['state'], 'product %r' % pst['name']),
+                 cond('the product\'s crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)', pst['status'] == 'driven', '%s: %s' % (pst['status'], pst['reason'])),
+                 cond('every manual item the state cites is found again in the OCR text of the manual', all(phr[i] == 'found' for i in pst.get('src', [])) and (bool(pst.get('src')) or ks.get('tier') == 'documented'),
+                      json.dumps({i: phr[i] for i in pst.get('src', [])}) if pst.get('src') else 'the state cites no manual item (allowed only where the plan documents the state from other sources: tier %s)' % ks.get('tier'))]
+        el = pst['element']
+        if el.get('kind') == 'segment':
+            roles_ok = bool(segs) and all(v == order for v in segs.values())
+            conds.append(cond('every crew clip runs the cycle steps in the plan\'s order (%s)' % ', '.join(order), roles_ok, 'crew clips %s' % {k: v for k, v in segs.items() if v != order}))
+            st = steps.get(el['id'])
+            mc = re.search(r'(\d+)\s+motions', json.dumps([K['items'].get(i, {}).get('verbatim', '') for i in el.get('src', [])]))
+            if st and mc and st.get('tier') == 'documented':
+                conds.append(cond('the step length of a step the manual gives a motion count for equals that count', float(st['w']) == float(mc.group(1)), 'product weight %s, manual %s motions' % (st['w'], mc.group(1))))
+        bad = first_failed(conds)
+        unfound = [i for i in pst.get('src', []) if phr[i] in ('no_text', 'sha_mismatch')]
+        ev = {'plan_state': {'n': n, 'state': ks['state'], 'who': ks.get('who'), 'action': ks.get('action'), 'tier': ks.get('tier')}, 'product': pst, 'manual_items': {i: phr[i] for i in pst.get('src', [])}, 'conditions': conds,
+              'timing': 'inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)'}
+        if bad and unfound and pst['status'] == 'driven' and all(c['ok'] for c in conds if 'OCR' not in c['name']):
+            rec.item(iid, 'NOT-RUN', 'the manual phrases of state %d cannot be re-matched here (OCR text not on this machine)' % n, ev, **kw('drill-state-%d' % n))
+            results.append('NOT-RUN')
+        elif bad:
+            rec.item(iid, 'FAIL', 'state %d (%s): ' % (n, ks['state']) + '; '.join(bad), ev, **kw('drill-state-%d' % n))
+            results.append('FAIL')
+        else:
+            rec.item(iid, 'PASS', 'state %d (%s) is played by the crowd driver (%s), its name is the plan\'s and its manual items were found again in the OCR text' % (n, ks['state'], el.get('id') or ', '.join(el.get('ids', []))), ev, **kw('drill-state-%d' % n))
+            results.append('PASS')
+    extra = sorted(set(prod) - {k['n'] for k in kit_states})
+    fails = results.count('FAIL') + (1 if extra else 0)
+    ev = {'states': len(kit_states), 'results': results, 'product_states_not_in_the_plan': extra, 'crowd_clip_basis': dr.get('crowd_clip_basis')}
+    if len(kit_states) != 12:
+        rec.item('Q14/Q14.7/drill-state-machine/default', 'FAIL', 'the kit holds %d states; the plan prints twelve' % len(kit_states), ev, **kw('drill-state-machine'))
+    elif fails:
+        rec.item('Q14/Q14.7/drill-state-machine/default', 'FAIL', '%d of the 12 plan states are not played by the product: %s' % (fails, [k['n'] for k, r in zip(kit_states, results) if r == 'FAIL']), ev, **kw('drill-state-machine'))
+    elif 'NOT-RUN' in results:
+        rec.item('Q14/Q14.7/drill-state-machine/default', 'NOT-RUN', 'a state\'s manual phrases cannot be re-matched here', ev, **kw('drill-state-machine'))
+    else:
+        rec.item('Q14/Q14.7/drill-state-machine/default', 'PASS', 'all 12 plan states are played by the product', ev, **kw('drill-state-machine'))
+    rec.owe('Q14.7: the timing of the states is inferred (the plan says so; no manual prints seconds per state); only the motion counts of sponge and ram are compared with the manual')
 
 
 # ======================================================================================== the run
@@ -685,7 +771,7 @@ def evaluate(rec, env, D, K, ocr=None, gap_entries=None):
 def run(env, dump=None, inputs=None, ocr=None, write=True, mutate=None, scenarios='sample', argv=None, gap_entries=None, table_path=None):
     rec = Record(GATE, env, renderer_class='mixed', argv=argv)
     rec.tool_versions['node'] = node_version()
-    runner_version(rec, [os.path.join(HERE, fn) for fn in ('q14_ordnance.py', 'q14_layer.mjs', 'oob_layer_lib.mjs', 'oobgates_common.py')])
+    runner_version(rec, [os.path.join(HERE, fn) for fn in ('q14_ordnance.py', 'q14_emplacements.py', 'q14_layer.mjs', 'oob_layer_lib.mjs', 'oobgates_common.py')])
     reg = load_thresholds(env)
     if reg:
         rec.add_input(reg['path'], 'thresholds')

@@ -1,0 +1,60 @@
+// The MACHINE LIST of the states of one gun detachment (plan B.6.14.3, pp. 79-80: "Animation state machine for one gun detachment", states 1 to 12; gate Q14.7).
+//
+// The plan prints twelve states (the notes' list of ten, plus the prolonge retire and casualty / melee rows of the same table). This module is the product's own statement of which element of the
+// product plays each of them, so that the gate can compare the plan with what the product does instead of with a claim:
+//   * `segment`   a step of the crew's gun cycle (drill-tables.mjs GUN_STEPS; clips-artillery.mjs gives every role's clip these steps in this order and loops them);
+//   * `clips`     the clips of the clip library that act the state (clips-g9.mjs, library.mjs);
+//   * `variant`   a variant of the crew cycle (none exists: nothing in the product chooses a round for the crew, so there is no canister crew);
+//   * `none`      no element.
+// `drillMachine(ctx)` DERIVES the status from the real structures it is given (the crowd's clip set, the library's clip ids, the segments of each crew clip), never from a flag written here:
+//   driven        every element is played by the crowd driver (the clip set the crowd bakes and the segments of every crew role clip);
+//   library_only  the clips exist in the clip library but the crowd driver does not play them (nothing starts them at the documented time);
+//   absent        no element in the product.
+// The names of the states are exactly the plan's. The manual items (`src`) are the Instruction for Field Artillery items (drill_artillery.json) that print the action; the plan's own tier of each state is
+// kept as printed (the notes' states are inferred, casualty / melee documented), and the timing of the states is inferred (the plan says so; the manuals print motion counts for sponge and ram only).
+import { GUN_STEPS } from './drill-tables.mjs';
+
+const step = id => GUN_STEPS.find(s => s.id === id);
+const seg = (id) => ({ kind: 'segment', id, src: step(id).src, tier: step(id).tier });
+
+export const PLAN_DRILL_STATES = [
+  { n: 1, name: 'Unlimber / run in', element: { kind: 'clips', ids: ['unlimber_trail_raise_gunner', 'unlimber_trail_raise_no5', 'limber_key_pintle'], src: ['ART-FA-70', 'ART-FA-71', 'ART-FA-73'] }, plan_tier: 'inferred' },
+  { n: 2, name: 'Sponge (and worm)', element: seg('sponge'), plan_tier: 'inferred' },
+  { n: 3, name: 'Load (carry round)', element: seg('load'), plan_tier: 'inferred' },
+  { n: 4, name: 'Ram', element: seg('ram'), plan_tier: 'inferred' },
+  { n: 5, name: 'Aim and trail shift', element: seg('point'), plan_tier: 'inferred' },
+  { n: 6, name: 'Prime', element: seg('ready'), plan_tier: 'inferred' },
+  { n: 7, name: 'Fire', element: seg('fire'), plan_tier: 'inferred' },
+  { n: 8, name: 'Recoil roll-back', element: { kind: 'clips', ids: ['gun_recoil'], src: ['ART-FA-14'] }, plan_tier: 'inferred' },
+  { n: 9, name: 'Run-up', element: seg('run_up'), plan_tier: 'inferred' },
+  { n: 10, name: 'Canister variant', element: { kind: 'variant', id: 'canister', src: ['ART-FA-100', 'ART-FA-101'] }, plan_tier: 'inferred' },
+  { n: 11, name: 'Prolonge retire', element: { kind: 'clips', ids: ['prolonge_uncoil_no5', 'prolonge_toggle_gunner'], src: ['ART-FA-90', 'ART-FA-93'] }, plan_tier: 'inferred' },
+  { n: 12, name: 'Casualty / melee', element: { kind: 'none', src: [] }, plan_tier: 'documented' },
+];
+// the order in which the cycle steps follow one another in the crew loop, and the plan state each step is (the plan: "run the piece back up ... resume at state 2")
+export const CYCLE_ORDER = ['sponge', 'load', 'ram', 'point', 'ready', 'fire', 'run_up'];
+
+// ctx: { crowdClipIds: Set|Array (the clips the crowd driver bakes and plays), libraryClipIds: Set|Array (every clip of the library),
+//        crewSegments: { clipId: [segment ids in order] } (the segments of each gun_crew_* clip), variants: Array (crew cycle variants the product has: none) }
+export function drillMachine(ctx) {
+  const crowd = new Set(ctx.crowdClipIds || []), lib = new Set(ctx.libraryClipIds || []), crew = ctx.crewSegments || {}, variants = new Set(ctx.variants || []);
+  const crewIds = Object.keys(crew).filter(k => crowd.has(k));
+  return PLAN_DRILL_STATES.map(s => {
+    const e = s.element; let status = 'absent', reason = '', ids = [];
+    if (e.kind === 'segment') {
+      ids = crewIds;
+      const have = crewIds.filter(c => (crew[c] || []).includes(e.id));
+      if (crewIds.length && have.length === crewIds.length) status = 'driven';
+      else reason = crewIds.length ? `the step ${e.id} is missing from the crew clip(s) ${crewIds.filter(c => !(crew[c] || []).includes(e.id)).join(', ')}` : 'no gun crew clip is in the crowd clip set';
+    } else if (e.kind === 'clips') {
+      ids = e.ids;
+      if (e.ids.every(i => crowd.has(i))) status = 'driven';
+      else if (e.ids.every(i => lib.has(i))) { status = 'library_only'; reason = `the clip(s) ${e.ids.join(', ')} exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)`; }
+      else reason = `the clip(s) ${e.ids.filter(i => !lib.has(i)).join(', ')} are not in the clip library`;
+    } else if (e.kind === 'variant') {
+      if (variants.has(e.id)) status = 'driven';
+      else reason = 'the crew plays one cycle for every round: nothing in the product chooses a round for a detachment (no fire plan carries a round or a range), so the variant (no fuze cutting, faster cycle) has no element';
+    } else reason = 'no element of the product plays this state (the casualty clips are the figures\' falls, not the detachment\'s deaths, exploding caissons or the clubbing with sponge staffs)';
+    return { n: s.n, name: s.name, plan_tier: s.plan_tier, element: e, status, reason, clip_ids: ids, src: e.src || [] };
+  });
+}

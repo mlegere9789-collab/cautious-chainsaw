@@ -26207,7 +26207,7 @@
    "R13"
   ],
   "cat": "timing inferred (no documented seconds per state)",
-  "desc": "The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate item that compares the product's detachment states with the kit's is NOT-RUN: the runner has no machine list of the product's states (gate Q14.7).",
+  "desc": "The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate compares the twelve states with a machine list derived from the product's own clip set (app/src/anim3d/gun-drill-states.mjs): seven are stepped through by the crowd driver and five (unlimber, recoil, canister variant, prolonge retire, casualty / melee) are not (gate Q14.7); the canister variant needs a round and a range that no fire plan carries (owner decision).",
   "why": "No manual read prints the duration of each state; Gibbon and the Instruction give only a cycle (two shot or three canister a minute).",
   "searched": "No source search has been made for this entry by the proposing tool: the dated search log of GATE-SPEC 1.4 (register/search_logs/<id>.json) is owed. The gate record states what the checker found in the repository, not what a source says.",
   "subst": "The product's clips follow the printed sequence with the cycle from the fire plan (30 to 60 s).",
@@ -26223,22 +26223,22 @@
   "proposed_id": "q14-emplacement-guns",
   "status": "open",
   "proposed_file": "register/proposed/q14-triage/q14-emplacement-guns.md",
-  "title": "No machine record of the batteries, gun types and counts at gun emplacements G-01 to G-18",
+  "title": "Gun emplacements G-01 to G-18: rows the machine record cannot settle (battery not in the roster, guns not drawn, membership not named, nothing comparable)",
   "rows": [],
   "rids": [
    "R13"
   ],
-  "cat": "evidence missing (machine record of the printed emplacements)",
-  "desc": "structures.json holds the plan's printed description of each emplacement (G-01, G-02, G-03, G-04, G-05, G-06, G-07, G-08, G-09, G-10, G-11, G-12, G-13, G-14, G-15, G-16, G-17, G-18) but no machine record of the batteries, guns and counts there by time; gate Q14.5 compares the layer with such a record. The plan prints a count for only some (G-01 six 3-inch rifles, G-05 six 10-pdr Parrotts, G-07 four Napoleons, G-10 six Napoleons, G-12 six 3-inch rifles; G-02 and G-04 about 20 guns).",
-  "why": "A machine record needs the battery ids of the roster, the types and counts per emplacement and the times: the plan prints names and times only for some, and for G-11, G-13 to G-18 no count. The plan's own sources for these are weak (Stone Sentinels, forums).",
+  "cat": "evidence missing (units of the emplacement not in the roster, counts not found, membership not named in the plan)",
+  "desc": "kit/emplacement_guns.json (tools/bt/kit_emplacements.py) records what the plan prints for each emplacement (batteries, guns, types, dates) with every printed string checked against structures.json, and gate Q14.5 compares it with the layer. Open rows (G-01, G-02, G-04, G-08, G-11, G-13, G-14, G-15, G-16, G-17, G-18): G-01, G-04 and G-16 name batteries that the plan's own kit table lists and the roster lacks (2nd US A; Chesapeake, Alleghany, 1st Maryland; Hurt's guns); G-08 and G-15 name batteries the product draws no guns for; G-14 prints a count for the whole Confederate line that the drawn guns do not reach; G-02, G-11, G-13 and G-18 print totals and do not name the members; G-17 prints nothing comparable.",
+  "why": "The plan's own sources for these rows are weak (Stone Sentinels, forums) and the roster and counts of the missing batteries are record work that the Official Records and battery histories must settle; the plan does not name the members of the assembled lines.",
   "searched": "No source search has been made for this entry by the proposing tool: the dated search log of GATE-SPEC 1.4 (register/search_logs/<id>.json) is owed. The gate record states what the checker found in the repository, not what a source says.",
-  "subst": "None: the emplacement comparison stays blocked.",
+  "subst": "None: the rows stay FAIL or BLOCKED-INPUT; nothing is added to the roster and no membership is chosen.",
   "recon": "The emplacement is drawn as the plan prints it, tier as in structures.json.",
   "tier": "inferred",
   "competing": "-",
   "marking": "The structure card shows the printed description and the tier.",
   "impact": "-",
-  "owner_q": "None for the table; the choice of how a gap emplacement is shown is the owner's."
+  "owner_q": "The roster additions are the owner's (request bt-q14-targets-and-per-date-guns.md)."
  },
  {
   "id": "EG-0973",
@@ -26668,5 +26668,27 @@
   "owner_q": "None.",
   "status": "open",
   "proposed_file": "register/proposed/q02-q19-q23-triage/q2x-validity-and-state-schedules.md"
+ },
+ {
+  "id": "EG-0992",
+  "proposed_id": "q14-emplacement-name-mapping",
+  "title": "Emplacement rows map to roster units by designation and commander: the mapping is inferred",
+  "rows": [],
+  "rids": [
+   "R13"
+  ],
+  "cat": "identification inferred (plan row to roster unit)",
+  "desc": "The plan prints each emplacement's batteries as text (designation and commander); the roster has ids. The gate derives the identity of a plan row to a roster unit per run from two anchors that must both agree where both are printed (designation against the unit name; commander surname against the verified commanders of the unit); an ambiguous or absent match is never guessed (BLOCKED-INPUT) and a battery the plan's own kit table lists but the roster lacks is a FAIL. The identity is not a sourced list: every Q14.5 emplacement item that rests on it says so (mapping_tier inferred).",
+  "why": "No source states \"this plan row is this roster unit\": the mapping is the checker's reading of two printed anchors. It is stored nowhere, so no stale mapping can underlie a later PASS.",
+  "searched": "No source search has been made for this entry by the proposing tool: the dated search log of GATE-SPEC 1.4 (register/search_logs/<id>.json) is owed. The gate record states what the checker found in the repository, not what a source says.",
+  "subst": "None: the tier of the mapping is marked inferred in every item; a PASS names the anchors it used.",
+  "recon": "Designation and commander as printed, both required, ambiguity blocks.",
+  "tier": "inferred",
+  "competing": "-",
+  "marking": "Items name the anchors; tier inferred.",
+  "impact": "-",
+  "owner_q": "None.",
+  "status": "open",
+  "proposed_file": "register/proposed/q14-triage/q14-emplacement-name-mapping.md"
  }
 ]

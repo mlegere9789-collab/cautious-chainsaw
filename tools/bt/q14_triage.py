@@ -45,8 +45,18 @@ CAUSE = collections.OrderedDict([
     ('verified-count-gap', ('record', 'The verified table has the battery with status `gap`: the Official Records and state volumes read for the table state no gun count for it.',
         'register entry q14-battery-guns-gap (proposal): search of other reports (state volumes, battery histories) owed; the layer draws no guns for it and says so')),
     ('verified-count-unverified', ('record', 'The verified table has the battery with status `unverified` (no non-lead source for its figure).', 'register entry q14-battery-guns-gap (proposal); research owed')),
-    ('emplacement-machine-record-missing', ('record', 'No machine record of the batteries, gun types and counts at emplacement G-01 to G-18 by time exists: structures.json holds the plan\'s printed description of the emplacement only.',
-        'a machine record built from the printed text of the plan (names and counts as printed, times as printed) is owed and a per-emplacement comparison in the runner: register entry q14-emplacement-guns (proposal); the plan prints no count for most of them')),
+    ('emplacement-machine-record-missing', ('record', 'No machine record of the batteries, gun types and counts at emplacement G-01 to G-18 is loaded (kit/emplacement_guns.json or the roster is missing): the item cannot be compared.',
+        'kit/emplacement_guns.json is built by tools/bt/kit_emplacements.py from the printed text of B.7.5 (every printed string is checked against structures.json); the register entry q14-emplacement-guns records what the plan prints and what it does not')),
+    ('emplacement-battery-not-in-roster', ('record', 'The plan names a battery at the emplacement and the plan\'s own kit table (kit/artillery_batteries.json, plan B.6.14 order of battle) lists it, but the product\'s roster (history/units.json) has no such unit (2nd US A, the Chesapeake, Alleghany and 1st Maryland batteries, Hurt\'s guns): the emplacement names a unit the product does not field.',
+        'roster gap (an owner decision on the roster, not made here: request bt-q14-targets-and-per-date-guns.md; register entry q14-emplacement-guns). Nothing is added to the roster and no unit is invented; the gate FAILs because the plan\'s own table lists a unit the roster lacks')),
+    ('emplacement-battery-not-drawn', ('record', 'The emplacement row names a battery that the roster has (mapped by designation and commander, tier inferred) but the product draws no guns for it, or draws a count that the verified battery table refutes (Parker, Rhett/Gilbert, Carter\'s rifles): the per-battery comparison FAILs and the emplacement with it.',
+        'follows the per-battery causes (verified-count-gap, count-stated-battery-not-drawn, count-differs-by-date): research for the count (register entries q14-battery-guns-gap and q14-guns-by-date); the gate is not loosened')),
+    ('emplacement-side-guns-below-printed', ('record', 'The row prints a count for a whole line (the Confederate line 138-179 guns) and the guns the product draws for every unit of that side on the day are fewer than the lowest printed figure: the batteries without a stated count draw none.',
+        'closes only as counts are found for the batteries (register entries q14-battery-guns-gap, q14-army-gun-totals); no default count is applied')),
+    ('emplacement-membership-not-named', ('record', 'The row prints a total (I Corps guns, McGilvery\'s assembled line, the Union line, Wainwright\'s five batteries) but names no unit, so the total cannot be compared with an unnamed membership: which of the units of the army were at the emplacement is not in the plan.',
+        'a record of the membership from a source (the Official Records name the batteries of Hunt\'s Artillery Reserve and the corps brigades): register entry q14-emplacement-guns; no membership is chosen here')),
+    ('emplacement-row-nothing-comparable', ('record', 'The row prints no battery, gun type, count or total (G-17): there is nothing in it to compare with the product.',
+        'register entry q14-emplacement-guns: the row stays a marked gap until a source gives the content; nothing is invented')),
     ('formation-total-not-split', ('record', 'The roster has a group or brigade (I Corps artillery, Horse Artillery of the cavalry) as one leaf with no batteries under it; the table gives its total (83, 44 guns) but the layer cannot split a total between batteries it does not have.',
         'register entry q14-formation-guns-not-split (proposal): the batteries of the group are named in the reports but not in the roster; adding them is an owner decision on the roster (request bt-q14-targets-and-per-date-guns.md). Nothing is split or invented')),
     ('count-differs-by-date', ('owner', 'The verified table gives a count that the layer does not adopt: guns by date is implemented (DEC-DELEG-K7: the layer holds a count per documented date and draws a battery\'s guns only where every date the table gives for it agrees), but the figures of these batteries disagree with one another (a dated figure against an undated one, or a different count at different times of one day), so no count is adopted and the gate compares 0 with the table.',
@@ -69,8 +79,16 @@ CAUSE = collections.OrderedDict([
         'owner decision and new conflict content (request bt-q14-targets-and-per-date-guns.md): the manuals print nine (gunner and Nos. 1 to 8) with fewer present allowed (ART-FA-01), the plan prints eight; the default view is the owner\'s. EG-0018 names the Confederate crew size as a gap')),
     ('crew-post-name-mismatch', ('product', 'The product names its ninth post `No. 8` while the kit\'s documented role is `chief of caisson` (ART-FA-07, ART-FA-55: "No. 8, the chief of the caisson"): the gate found no documented role for the post.',
         'product defect: app/src/world-from-units.mjs names the post by the kit\'s role key, `chief of caisson` (the clip label of clips-artillery.mjs still says No. 8, chief of the caisson)')),
-    ('drill-state-machine-not-run', ('record', 'The ten states of one gun detachment (B.6.14.3; the kit holds twelve) and their timing are not compared with the product: the runner has no machine list of the product\'s detachment states.',
-        'owed: a machine list of the product\'s detachment states (from the clips of app/src/anim3d/clips-artillery.mjs) and the comparison in the runner (a runner change, not made here); register entry q14-drill-state-timing records that the manuals print no seconds per state (the timing is inferred)')),
+    ('drill-state-machine-not-run', ('record', 'The dump of the product carries no machine list of the detachment states (the layer dump has no `drill` block): the twelve states of B.6.14.3 are not compared.',
+        'q14_layer.mjs writes the block from app/src/anim3d/gun-drill-states.mjs; register entry q14-drill-state-timing records that the manuals print no seconds per state (the timing is inferred)')),
+    ('drill-state-clips-not-played', ('product', 'The clips that act the state exist in the clip library (unlimber, recoil, prolonge) but the crowd driver neither bakes nor plays them: nothing starts them at a documented time, so the product does not step through the state.',
+        'open product work (crowd driver: bake the clips, start them from the fire plan and the move to the emplacement; the manual items ART-FA-14, 70, 71, 73, 90, 93 print the actions). The gate is not loosened; the state stays FAIL until the driver plays it')),
+    ('drill-state-canister-variant-absent', ('owner', 'The canister variant (state 10) needs a crew cycle that depends on the round, and nothing in the product chooses a round or a range for a detachment (the fire plan carries neither; Q14.3 has an empty domain): there is no element to compare.',
+        'a round and range choice for the fire plan is a scope decision of the owner (request bt-q14-targets-and-per-date-guns.md; register entry q14-drill-state-timing); the variant is not faked with an unselected round')),
+    ('drill-state-casualty-absent', ('product', 'No element of the product plays the detachment\'s casualty / melee state (the casualty clips are the figures\' falls; nothing kills a detachment member at the piece, explodes a caisson or clubs with a sponge staff).',
+        'open product work (the plan\'s state 12 is documented); the gate is not loosened')),
+    ('drill-state-machine-fails', ('-', 'The summary item of the drill machine: it fails because states of the plan are not played (the causes are those of the per-state items).',
+        'follows the per-state causes')),
     ('unclassified', ('-', 'No class matches: add one.', '-')),
 ])
 
@@ -127,7 +145,22 @@ def classify(it, bat=None, form=None):
     if c == 'Q14.5':
         bid = sub[2] if len(sub) > 2 else ''
         if re.match(r'G-\d+$', bid):
-            return 'emplacement-machine-record-missing' if res == 'BLOCKED-INPUT' else 'unclassified'
+            if res == 'BLOCKED-INPUT':
+                if 'no machine record' in r or 'machine record' in r and 'missing' in r:
+                    return 'emplacement-machine-record-missing'
+                if 'unnamed membership' in r:
+                    return 'emplacement-membership-not-named'
+                if 'names no battery' in r:
+                    return 'emplacement-row-nothing-comparable'
+                return 'unclassified'
+            if res == 'FAIL':
+                if 'has no such unit' in r:
+                    return 'emplacement-battery-not-in-roster'
+                if 'fewer than the lowest figure' in r:
+                    return 'emplacement-side-guns-below-printed'
+                if 'draws no guns' in r or 'per-battery comparison' in r or 'guns for' in r:
+                    return 'emplacement-battery-not-drawn'
+            return 'unclassified'
         if bid == 'army-total':
             return 'army-total-outside-printed-range' if res == 'FAIL' else 'unclassified'
         if res == 'BLOCKED-INPUT':
@@ -163,6 +196,15 @@ def classify(it, bat=None, form=None):
             return 'crew-post-name-mismatch'
         if res == 'NOT-RUN' and sub[2:3] == ['drill-state-machine']:
             return 'drill-state-machine-not-run'
+        if res == 'FAIL' and sub[2:3] == ['drill-state-machine']:
+            return 'drill-state-machine-fails'
+        if res == 'FAIL' and sub[2:3] == ['drill-state'] and len(sub) > 3:
+            if sub[3] == '10':
+                return 'drill-state-canister-variant-absent'
+            if sub[3] == '12':
+                return 'drill-state-casualty-absent'
+            if 'library_only' in r:
+                return 'drill-state-clips-not-played'
     return 'unclassified'
 
 
