@@ -1538,7 +1538,11 @@ def cmd_apply(plan_path, scratch_dir):
                           'precision': {'engine': ENGINE, 'index': cid, 'sig': gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
             P_gaps[gid]['sig'] = g['scope']['precision']['sig']
             g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, plan.get('note_prefix', {}).get(gid))
-        out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if (o.get('id') in changed and o.get('type') == 'gap') else raw for o, raw in zip(lines, raw_lines)]
+        patched = plan.get('patch_lines', {})
+        for o in lines:
+            if o.get('id') in patched:
+                o.update(patched[o['id']])
+        out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if ((o.get('id') in changed and o.get('type') == 'gap') or o.get('id') in patched) else raw for o, raw in zip(lines, raw_lines)]
         out_lines += [json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in plan.get('new_lines', [])]
         data = ''.join(x + '\n' for x in out_lines).encode('utf-8')
         scratch = os.path.join(scratch_dir, group + '.jsonl')
