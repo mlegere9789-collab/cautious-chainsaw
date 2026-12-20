@@ -164,14 +164,15 @@ def T1_194():
 def T1_195():
     r = R('T1-195', tags='ENV-Astro')
     s_f = look(r, "fog or dew in the low ground along Plum Run, Rock Creek and Marsh Creek on the evening of Jul 1", r"(fog|mist).{0,100}(plum run|rock creek|marsh creek)")
+    s_t = look(r, "the temperature at 21:00 on Jul 1", r"thermometer|fahrenheit|meteorolog")
     r.notclaimed('Sky', NC_LABEL)
     r.notclaimed('Environment', NC_LABEL)
     comp(r, 'time', 'Jul 1 21:00', 'Moon at 21:00 LMT on Jul 1: altitude 9.96 degrees, azimuth 125.11 degrees', ['moon21', 'repo_moon21'])
     comp(r, 'event', 'Moon altitude 10 deg, azimuth 125 (SE),', 'Moon altitude 9.96 degrees, azimuth 125.11 degrees at 21:00 LMT', ['moon21', 'repo_moon21'])
     r.el('event', 'mostly behind cloud;', 'The full moon was veiled by thin clouds that night (Everett); cirro-stratus over the entire sky at 9 p. m. (Jacobs\' record, second-hand)', DOC, CONF, ['ev_moon', 'proj_sky', 'moon_news'], scenario=['S1', 'S2', 'S3'], note='a newspaper narrative (the clear light of the full moon): its page is not held as text in this checkout')
-    r.el('count', 'air 74 F;', 'The thermometer read 74 at 9 p. m.', INF, X, (), note="Jacobs' record is not in a held text")
+    r.el('count', 'air 74 F;', 'The thermometer read 74 at 9 p. m.', INF, X, (), search=[s_t], note="Jacobs' record is not in a held text")
     r.el('event', 'ground fog or dew in low ground (Plum Run, Rock Creek, Marsh Creek)', 'Fog or dew in the low ground at 21:00 along Plum Run, Rock Creek and Marsh Creek; the morning of Jul 2 dawned with considerable fog near Gettysburg (McAllister)', DOC, PART, ['mca_fog'], search=[s_f], note='fog is stated for the morning of Jul 2, not for 21:00 of Jul 1')
-    r.el('plan note', 'inferred', 'The values are inferred', INF, SUP, ['proj_sky'], note="the plan's tier mark of the element")
+    r.notclaimed('inferred', "the plan's tier mark of the row, printed a second time (a duplicate of the extraction); the tier rule is not changed by this record")
     r.el('plan note', 'Alt/az computed; fog inferred', 'The altitude and azimuth of the moon are computed; the fog is inferred', PP, 'computed', ['moon21', 'repo_moon21'])
     return r
 
