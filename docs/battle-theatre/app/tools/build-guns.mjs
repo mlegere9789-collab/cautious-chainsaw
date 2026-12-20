@@ -89,6 +89,18 @@ function shareRecord(rec, members, id, hi, lo) {
 // settled keep their candidates (the three-inch rifle is the ordnance rifle or the Navy rifle). `guns` keeps only the resolved types (the world draws from it); the composition lets a printed count by class (the plan's
 // "ten rifled guns") be compared without choosing a type. Null where the pieces do not add up to the count drawn.
 export const compositionOf = (pieces, total) => { const ps = (pieces || []).map(p => ({ count: p.count, type_id: p.type_id || null, type_candidates: p.type_candidates || [], printed: p.printed })); return ps.length && ps.every(p => Number.isInteger(p.count) && p.count > 0 && (p.type_id || p.type_candidates.length)) && ps.reduce((n, p) => n + p.count, 0) === total ? ps : null; };
+// A figure the record states WITHOUT a date for guns PRESENT (Pendleton's "Artillery in the Army of Northern Virginia, after Gettysburg": what a battalion HAS after the campaign, its losses subtracted) is not a count of the
+// guns on the field on the battle days. Where a dated battalion figure of the battle days (1-3 July) says another count the two are a source conflict: carried as selectable alternatives with NO default and no guns
+// drawn (Law cl. 6). A section is a part of its battalion and a date outside the battle is another day: neither is a rival count. Review of f573c7bc (Garnett: has 11 after 2 guns captured near Falling Waters and 2 turned
+// over; his own report: nine rifled pieces and "the remaining six guns ... upon the field", 15).
+const BATTLE_DAYS = [dayNum(1863, 7, 1), dayNum(1863, 7, 3)];
+export function presentDisagreement(b) {
+  const ls = ((b && b.guns) || []).filter(g => g.state === 'present' && Number.isInteger(g.total) && g.scope !== 'section' && !g.alt);
+  const und = ls.filter(g => !g.as_of), dat = ls.filter(g => { const sp = g.as_of && spanOf(g.as_of); return sp && sp.from <= BATTLE_DAYS[1] && sp.to >= BATTLE_DAYS[0]; });
+  if (!und.some(u => dat.some(d => d.total !== u.total))) return null;
+  const used = [...und, ...dat], alternatives = used.map((g, i) => ({ id: (g.evidence_ids || [])[0] || `P${i + 1}`, as_of: g.as_of || null, state: g.state, total: g.total, scope: g.scope, tier: g.tier, printed: (g.pieces || []).map(p => p.printed).join(' + '), evidence_ids: g.evidence_ids || [] })).sort((a, z) => a.total - z.total || String(a.id).localeCompare(z.id));
+  return { totals: [...new Set(used.map(g => g.total))].sort((a, z) => a - z), alternatives };
+}
 export const entryShare = (total, k, at) => Math.floor(total / k) + (at < total % k ? 1 : 0);
 const sharedMembers = (b, id) => [...new Set([id, ...(b.guns || []).flatMap(g => g.shared_with || [])])].sort();
 export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = null) {
@@ -99,6 +111,11 @@ export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = nul
     const alt = b && b.status === 'conflict' && rows[u.id] ? alternativesOf(b) : null;
     const isShared = !!b && (b.guns || []).some(g => g.shared_with && g.shared_with.length), members = isShared ? sharedMembers(b, u.id).filter(m => ids.has(m)) : [u.id];
     if (!b || (b.status !== 'verified' && !alt) || b.unverified || !Object.keys(b.range_by_date || {}).length) { if (b && rows[u.id]) skip(u.id, `the verified table gives status ${b.status}${b.unverified ? ' (unverified)' : ''} with no verified count`); continue; }
+    const pd = !alt && rows[u.id] ? presentDisagreement(b) : null;
+    if (pd) {                                           // the undated present figure and a dated battalion figure of the battle days disagree: both stay, selectable, no default; the layer draws no guns until one is selected
+      rep.alternatives.push({ id: u.id, name: u.name, default: null, selectable: true, alternatives: pd.alternatives, common: [], firing_totals: pd.totals, agree_on_count: false, basis: 'an undated figure of the guns present (a count after the campaign) disagrees with a dated battalion figure of the battle days' });
+      skip(u.id, `the figures of the guns present disagree (${pd.alternatives.map(a => `${a.total}: ${a.as_of ? 'dated ' + a.as_of : 'undated'}, ${a.tier}`).join('; ')}): every position is carried, selectable, with no default (the layer draws no guns until one is selected)`); continue;
+    }
     let lo = -Infinity, hi = Infinity, used = 0, floor = 0; const dates = {}, hasP = hasPresentFigure(b);
     for (const [d, st] of Object.entries(b.range_by_date)) {
       if (hasP && st.engaged) floor = Math.max(floor, st.engaged.low);                           // engaged is a part of present: a floor under the count, never a rival figure (see scheduleOf)

@@ -100,13 +100,13 @@ test('real scenario: a documented opening of fire is not lost to the march that 
   assert.equal(ev.length, 1); assert.ok(ev[0].t >= pathEnd - 1e-9, 'the clause time falls at the start of the march: it waits for the march to end'); assert.ok(first / 60 >= pathEnd);
 });
 
-test('real scenario: the pieces that serve are those of the batteries with a window in the record (unset conflicts take the rule of C-028), 127 of 362 (the battalions of Carter and Garnett now draw their present guns, 16 and 11); no battery without a window has a documented opening in the layer', async () => {
+test('real scenario: the pieces that serve are those of the batteries with a window in the record (unset conflicts take the rule of C-028), 127 of 351 (the battalion of Carter draws its present guns, 16; the battalion of Garnett, 11 against 15, is a carried conflict and draws none); no battery without a window has a documented opening in the layer', async () => {
   const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} }); const D = new CrowdAnim({ skeleton, world, layer: L, stage }), nL = L.units.length; const by = {};
   for (let ui = nL; ui < world.units.length; ui++) if (shotsOfSegs(D._segsOf(ui)).length) { const b = L.units[world.units[ui].parent].id; by[b] = (by[b] || 0) + 1; }
   const windowed = new Set([...L.fireWindows({}).filter(w => !w.partial).flatMap(w => w.units), 'cs-1c-mclaws-cabell']);
   for (const b of Object.keys(by)) assert.ok(windowed.has(b), b + ' serves with no window of the record and no placement clause');
   assert.deepEqual(by, { 'us-12c-art-1nym': 4, 'us-12c-art-4usf': 6, 'us-12c-art-5usk': 4, 'cs-1c-mclaws-cabell': 15, 'cs-1c-res-art-alexander-bath': 4, 'cs-1c-res-art-alexander-madisonla': 4, 'cs-2c-johnson-andrews': 16, 'us-1c-art-1nyl': 6, 'us-1c-art-1pab': 4, 'us-3c-art-1njb': 6, 'us-3c-art-4ny': 6, 'us-3c-art-4usk': 6, 'us-5c-art-5usd': 6, 'us-art-reserve-fitzhugh-1nyg': 6, 'us-art-reserve-fitzhugh-mda': 6, 'us-art-reserve-mcgilvery-15ny': 4, 'us-art-reserve-mcgilvery-5ma': 6, 'us-art-reserve-mcgilvery-9ma': 6, 'us-art-reserve-mcgilvery-pac': 3, 'us-art-reserve-mcgilvery-paf': 3, 'us-art-reserve-taft-5ny': 6 });
-  assert.equal(world.units.length - nL, 362);
+  assert.equal(world.units.length - nL, 351);
 });
 
 // ---------------------------------------------------------------------------------------------- (c) per-type stock

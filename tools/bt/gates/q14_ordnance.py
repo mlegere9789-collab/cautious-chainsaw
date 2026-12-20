@@ -390,7 +390,7 @@ def q144_rates(rec, env, D, K, ocr, rows, gap_entries=None):
     seen = {}
     scen = D['plans']
     for sid_ in sorted(scen):
-        bad = []
+        bad, no_ceiling = [], []
         for p in scen[sid_]:
             w = p['weapon']
             if w not in rate_cache:
@@ -405,7 +405,9 @@ def q144_rates(rec, env, D, K, ocr, rows, gap_entries=None):
             if seen[iid] > 1:
                 iid += '#%d' % seen[iid]                    # a piece with a second plan of the same activity (a second fire window): its own item, never the same id
             if sid_ != 'default':
-                if ceil is not None and mx > ceil:
+                if ceil is None:
+                    no_ceiling.append(p['weapon'])                  # nothing to compare this plan with: the scan item cannot say "inside the ceiling" (review of f573c7bc)
+                elif mx > ceil:
                     bad.append({'unit': p['animator'], 'activity': p['activity'], 'max_in_60s': mx, 'ceiling': ceil})
                 continue
             kw = dict(check='Q14.4', scenario=sid_, subjects=[p['unit']], sub_requirements=rows)
@@ -435,6 +437,8 @@ def q144_rates(rec, env, D, K, ocr, rows, gap_entries=None):
             has_undocumented = any(not rate_cache.get(p['weapon'], (None, False, None))[1] for p in scen[sid_])
             if bad:
                 rec.item(iid, 'FAIL', '%d of %d plans exceed the ceiling in scenario %s' % (len(bad), len(scen[sid_]), sid_), ev, **kw)
+            elif no_ceiling:
+                rec.item(iid, 'BLOCKED-INPUT', 'input missing: no rate of fire is documented or printed for the %s weapon class of %d plan(s) of scenario %s: those plans were compared with nothing, so the item is neither a pass nor covered' % (', '.join(sorted(set(no_ceiling))), len(no_ceiling), sid_), dict(ev, without_ceiling=len(no_ceiling)), **kw)
             elif has_undocumented:
                 # the same reading as the per-plan item of the default scenario (spec Q14.4: an item that rests on a typical, inferred or lead-sourced figure is COVERED at best, which keeps Q14 INCOMPLETE; X-46): the plans of this scenario
                 # stay inside the plan's typical ceiling, no maximum is documented (W.1 gap), the gap's L3 register entry covers it. COVERED is never a pass and never lifts the verdict.
@@ -482,6 +486,26 @@ def key_days(key):
     a, z = (datetime.date(*(int(x) for x in t)) for t in (m[0], m[-1]))
     d0 = datetime.date(1863, 6, 1)
     return list(range((a - d0).days, (z - d0).days + 1))
+
+
+BATTLE_DAYS = (30, 32)            # 1 to 3 July 1863 as days since 1863-06-01
+
+
+def present_disagreement(t):
+    """The positions of a verified table row that disagree about the guns PRESENT, or None. A figure the record states WITHOUT a date (Pendleton's "Artillery ... after Gettysburg": what a battalion has after the campaign,
+    its losses subtracted) is no count of the battle days; a dated battalion figure of the battle days (1 to 3 July) that says another count is a source conflict (Law cl. 6: carried, selectable, no default).
+    A section is a part of its battalion and a date outside the battle is another day: neither is a rival count. Mirror of presentDisagreement in app/tools/build-guns.mjs (review of f573c7bc)."""
+    ls = [g for g in (t.get('guns') or []) if g.get('state') == 'present' and isinstance(g.get('total'), int) and g.get('scope') != 'section' and not g.get('alt')]
+    und = [g for g in ls if not g.get('as_of')]
+
+    def in_battle(g):
+        d = key_days(g.get('as_of'))
+        return bool(d) and d[0] <= BATTLE_DAYS[1] and d[-1] >= BATTLE_DAYS[0]
+    dat = [g for g in ls if g.get('as_of') and in_battle(g)]
+    if not any(d['total'] != u['total'] for u in und for d in dat):
+        return None
+    used = und + dat
+    return {'totals': sorted({g['total'] for g in used}), 'positions': [{'as_of': g.get('as_of'), 'total': g['total'], 'tier': g.get('tier'), 'evidence_ids': g.get('evidence_ids') or []} for g in used]}
 
 
 def layer_guns_on(g, key):
@@ -546,6 +570,14 @@ def q145_counts(rec, env, D, K, rows, rowmap):
         t = vbu.get(bid)
         if t is None or t.get('unverified') or not (t.get('range_by_date') or {}):
             rec.item('Q14/Q14.5/%s/default' % bid, 'BLOCKED-INPUT', 'input missing: the verified battery table has %s for this battery' % ('no row' if t is None else 'no verified gun count (status %s)' % t.get('status')), ev, **kw)
+            continue
+        pd = present_disagreement(t)
+        if pd:                                          # the table's own positions disagree (an undated figure against a dated battalion figure of the battle): drawing either is a silent choice, drawing none is a carried conflict whose default view is the owner's; never a PASS
+            alts = g.get('alternatives')
+            how = ('the layer carries the positions as selectable alternatives (%s) and draws %s; the default view is the owner\'s' % (', '.join(str(x) for x in sorted((alts.get('total_by_id') or {}).values())), g.get('count') if g['status'] == 'drawn' else 'no guns')) if alts and alts.get('selectable') and alts.get('default') is None else \
+                  ('the layer draws %s guns and carries no alternatives: a silent choice' % g.get('count') if g['status'] == 'drawn' else 'the layer draws no guns and carries no alternatives')
+            rec.item('Q14/Q14.5/%s/default' % bid, 'FAIL', 'gun count: the table\'s figures of the guns present disagree (%s; %s): %s' % (' against '.join(str(x) for x in pd['totals']), '; '.join('%s %s %s' % (x['total'], 'dated ' + x['as_of'] if x['as_of'] else 'undated', x['tier']) for x in pd['positions']), how),
+                     dict(ev, table_positions=pd), **kw)
             continue
         cmp_, shared_dates = [], []
         has_present = any('present' in st for st in t['range_by_date'].values())        # PRESENT decides the count, ENGAGED is a floor under it (spec: "guns present"; the guns engaged are a part of the guns present, not a rival figure for the same number)

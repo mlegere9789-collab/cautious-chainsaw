@@ -204,14 +204,16 @@ def evaluate_row(row, ctx):
                     continue
                 for c in comp:
                     st = set([c['type_id']] if c.get('type_id') else c.get('type_candidates') or [])
-                    if st and st <= allowed:
+                    if not st:                                  # a piece of no known type could be of the class: ten is not shown, never counted as outside
+                        amb += c['count']
+                    elif st <= allowed:
                         inside += c['count']
                     elif st & allowed:
                         amb += c['count']
                     else:
                         outside += c['count']
             if miss or amb:
-                add('blocked', 'the row prints %s (%s) for %s and the layer cannot split its guns by class: %s' % (g['printed'], g['type_class'], r['printed'], ('no composition of the count drawn for %s' % miss) if miss else '%d guns have a type that is partly inside the class' % amb))
+                add('blocked', 'the row prints %s (%s) for %s and the layer cannot split its guns by class: %s' % (g['printed'], g['type_class'], r['printed'], ('no composition of the count drawn for %s' % miss) if miss else '%d guns have a type that is unknown or partly inside the class' % amb))
             elif lo_p <= inside <= hi_p:
                 add('ok', 'the product draws %d %s guns of the %s it draws for %s (%d of other classes); the row prints %s' % (inside, g['type_class'], shown(lo_s, hi_s), r['printed'], outside, g['printed']))
             else:

@@ -131,3 +131,31 @@ test('the data: Carter\'s battalion draws 16 guns of which 10 are rifled (4 Parr
   const v = bgFile.verified.find(x => x.history === 'cs-2c-rodes-carter'); assert.equal(v.total, 16); assert.ok(v.composition); const rifled = new Set(['10pdr_parrott', '3inch_ordnance_rifle', '3inch_navy_rifle']);
   assert.equal(v.composition.filter(c => (c.type_id ? [c.type_id] : c.type_candidates).every(t => rifled.has(t))).reduce((n, c) => n + c.count, 0), 10);
 });
+
+// Review of the second Q14 triage (f573c7bc): a figure the record states WITHOUT a date (Pendleton's "Artillery ... after Gettysburg": the guns a battalion HAS after the campaign, its losses subtracted) is not a count
+// of the guns on the field on the battle days. Where a dated battalion figure of the battle days says another count (Garnett's own report: nine rifled pieces and "the remaining six guns ... upon the field" = 15; Pendleton: has 11, 2 captured near
+// Falling Waters and 2 turned over after) the two positions are a source conflict: carried, selectable, NO default, no guns drawn (Law cl. 6). Merging the dated 15 with a dated section's 6 into the range 6 to 15 and drawing 11 chose one silently.
+import { presentDisagreement } from '../tools/build-guns.mjs';
+const pline = (as_of, total, scope = 'battalion', tier = 'documented') => ({ ...gline(as_of, 'present', total, tier, scope), total });
+test('presentDisagreement: an undated battalion figure against a dated battalion figure of the battle days that states another count is a conflict; equal counts, a section, a date outside the battle and a lone figure are not', () => {
+  const und = pline(null, 11), dat = pline('1863-07-02/1863-07-03', 15, 'battalion', 'inferred');
+  const d = presentDisagreement({ guns: [und, dat] }); assert.ok(d); assert.deepEqual(d.totals, [11, 15]); assert.deepEqual(d.alternatives.map(a => a.total), [11, 15]); assert.ok(d.alternatives.every(a => a.evidence_ids.length && a.id));
+  assert.equal(presentDisagreement({ guns: [pline(null, 13), pline('1863-07-02/1863-07-03', 13)] }), null, 'the same count on both: not in doubt');
+  assert.equal(presentDisagreement({ guns: [und, pline('1863-07-02/1863-07-03', 6, 'section', 'inferred')] }), null, 'a section is a part of the battalion, not a rival count');
+  assert.equal(presentDisagreement({ guns: [pline(null, 16), pline('1863-06-05', 13)] }), null, 'a figure of 5 June is not a count of the battle days');
+  assert.equal(presentDisagreement({ guns: [und] }), null); assert.equal(presentDisagreement({ guns: [dat] }), null);
+  assert.equal(presentDisagreement({ guns: [{ ...und, state: 'engaged' }, dat] }), null, 'only guns present are compared');
+});
+test('verifiedGuns: a battalion whose undated present figure (11) disagrees with its dated battalion figure (15) draws no guns and carries both as selectable alternatives with no default (Garnett)', () => {
+  const lines = [pline(null, 11), { ...gline('1863-07-02', 'engaged', 9, 'inferred'), total: 9 }, pline('1863-07-02/1863-07-03', 6, 'section', 'inferred'), pline('1863-07-02/1863-07-03', 15, 'battalion', 'inferred')];
+  const vb = { formations: { g: { status: 'verified', unverified: false, guns: lines, range_by_date: { undated: { present: r(11) }, '1863-07-02': { engaged: r(9) }, '1863-07-02/1863-07-03': { present: r(6, 15) } } } }, batteries: {} };
+  const rep = { scheduled: [], alternatives: [], unscheduled: [], single_count: [] };
+  const out = verifiedGuns(vb, [{ ...bunit('g'), level: 'artillery_battalion' }], [], { batteries: { g: {} } }, rep);
+  assert.equal(out.length, 0, 'no count is drawn'); assert.equal(rep.alternatives.length, 1); const a = rep.alternatives[0];
+  assert.equal(a.default, null); assert.equal(a.selectable, true); assert.equal(a.agree_on_count, false); assert.deepEqual(a.firing_totals, [11, 15]); assert.match(rep.unscheduled[0].reason, /disagree|conflict/);
+});
+test('the data: Garnett\'s battalion is carried as a conflict (11 after Gettysburg, 15 on the field by its own report), Carter\'s 16 and Nelson\'s 13 are drawn', () => {
+  assert.ok(!bgFile.verified.find(x => x.history === 'cs-3c-heth-garnett'), 'no silent choice between 11 and 15');
+  const a = bgFile.guns_by_date.alternatives.find(x => x.id === 'cs-3c-heth-garnett'); assert.ok(a); assert.equal(a.default, null); assert.deepEqual(a.firing_totals, [11, 15]);
+  assert.equal(bgFile.verified.find(x => x.history === 'cs-2c-rodes-carter').total, 16); assert.equal(bgFile.verified.find(x => x.history === 'cs-2c-res-art-nelson').total, 13);
+});

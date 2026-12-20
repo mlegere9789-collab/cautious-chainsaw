@@ -1142,102 +1142,6 @@
    "basis": "documented in the verified battery table: one count (17) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
   },
   {
-   "history": "cs-3c-heth-garnett",
-   "history_name": "Garnett's battalion",
-   "total": 11,
-   "range": [
-    11,
-    11
-   ],
-   "guns": [],
-   "type_open": true,
-   "type_candidates": [
-    "12pdr_howitzer",
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 12-pounder howitzers",
-   "tier": "documented",
-   "weak_source": false,
-   "dates": {
-    "undated": [
-     11,
-     11
-    ],
-    "1863-07-02/1863-07-03": [
-     6,
-     15
-    ]
-   },
-   "source_keys": [
-    "OR27-2"
-   ],
-   "evidence_ids": [
-    "cs-art-3c:0057"
-   ],
-   "schedule": {
-    "steps": [
-     {
-      "from_day": 31,
-      "to_day": 32,
-      "count": 11,
-      "keys": [
-       "undated",
-       "1863-07-02/1863-07-03"
-      ],
-      "evidence_ids": [
-       "cs-art-3c:0057",
-       "cs-art-3c:0064",
-       "cs-art-3c:0065"
-      ],
-      "tier": "inferred",
-      "from_min": 44640,
-      "basis": "the documented figures of days 31 to 32 (days since 1863-06-01) allow 11 (the top of their common range); held unchanged until the next documented day (inferred)"
-     }
-    ],
-    "transitions": [],
-    "peak": 11,
-    "least": 11,
-    "documented_days": [
-     31,
-     32
-    ],
-    "tier": "inferred",
-    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
-   },
-   "engaged_floor": 9,
-   "composition": [
-    {
-     "count": 2,
-     "type_id": "10pdr_parrott",
-     "type_candidates": [],
-     "printed": "10-pounder Parrotts"
-    },
-    {
-     "count": 4,
-     "type_id": null,
-     "type_candidates": [
-      "3inch_ordnance_rifle",
-      "3inch_navy_rifle"
-     ],
-     "printed": "3-inch rifles"
-    },
-    {
-     "count": 3,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
-    },
-    {
-     "count": 2,
-     "type_id": "12pdr_howitzer",
-     "type_candidates": [],
-     "printed": "12-pounder howitzers"
-    }
-   ],
-   "basis": "documented in the verified battery table: one count (11) lies inside the documented figures of all 2 date(s) in the states present (the guns engaged, at least 9, are a part of them)"
-  },
-  {
    "history": "cs-3c-pender-poague",
    "history_name": "Poague's battalion",
    "total": 16,
@@ -4207,18 +4111,6 @@
     "per_date": false
    },
    {
-    "id": "cs-3c-heth-garnett",
-    "name": "Garnett's battalion",
-    "steps": [
-     [
-      31,
-      11
-     ]
-    ],
-    "transitions": 0,
-    "per_date": false
-   },
-   {
     "id": "us-11c-art-13ny",
     "name": "13th NY",
     "steps": [
@@ -4420,6 +4312,80 @@
    }
   ],
   "alternatives": [
+   {
+    "id": "cs-3c-heth-garnett",
+    "name": "Garnett's battalion",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [
+     11,
+     15
+    ],
+    "alternatives": [
+     {
+      "id": "cs-art-3c:0057",
+      "as_of": null,
+      "state": "present",
+      "total": 11,
+      "scope": "battalion",
+      "tier": "documented",
+      "printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 12-pounder howitzers",
+      "evidence_ids": [
+       "cs-art-3c:0057"
+      ]
+     },
+     {
+      "id": "cs-art-3c:0065",
+      "as_of": "1863-07-02/1863-07-03",
+      "state": "present",
+      "total": 15,
+      "scope": "battalion",
+      "tier": "inferred",
+      "printed": "rifled pieces + Napoleons and howitzers",
+      "evidence_ids": [
+       "cs-art-3c:0065"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cs-3c-res-art-pegram",
+    "name": "Pegram's battalion",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": false,
+    "firing_totals": [
+     18,
+     19
+    ],
+    "alternatives": [
+     {
+      "id": "cs-art-3c:0056",
+      "as_of": null,
+      "state": "present",
+      "total": 18,
+      "scope": "battalion",
+      "tier": "documented",
+      "printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 12-pounder howitzers",
+      "evidence_ids": [
+       "cs-art-3c:0056"
+      ]
+     },
+     {
+      "id": "cs-art-3c:0066",
+      "as_of": "1863-07-01",
+      "state": "present",
+      "total": 19,
+      "scope": "battalion",
+      "tier": "inferred",
+      "printed": "ten Napoleons + seven rifled guns + two 12-pounder howitzers",
+      "evidence_ids": [
+       "cs-art-3c:0066"
+      ]
+     }
+    ]
+   },
    {
     "id": "us-11c-art-1ohi",
     "name": "1st OH I",
@@ -4673,8 +4639,12 @@
     "reason": "the verified table gives status inferred with no verified count"
    },
    {
+    "id": "cs-3c-heth-garnett",
+    "reason": "the figures of the guns present disagree (11: undated, documented; 15: dated 1863-07-02/1863-07-03, inferred): every position is carried, selectable, with no default (the layer draws no guns until one is selected)"
+   },
+   {
     "id": "cs-3c-res-art-pegram",
-    "reason": "no count lies inside every documented figure of day 30 (1863-06-01 + 30 days): undated 18; 1863-07-01 19"
+    "reason": "the figures of the guns present disagree (18: undated, documented; 19: dated 1863-07-01, inferred): every position is carried, selectable, with no default (the layer draws no guns until one is selected)"
    },
    {
     "id": "CS.ART.1st_Richmond_Howitzers",

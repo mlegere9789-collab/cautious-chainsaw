@@ -279,6 +279,24 @@ class Rates(unittest.TestCase):                        # Q14.4
         r = one(run(D=D, root=self._register_root('EG-TEST-R'), gap_entries=dict(Q.GAP_ENTRIES, rate=['EG-TEST-R'])), 'Q14.4', 'plans-scan/sample-1')
         self.assertEqual(r['result'], 'FAIL')
 
+    # review of f573c7bc: a scan item says "every plan stays inside the ceiling": with no ceiling at all (no manual item read, no printed typical figure) nothing was compared, so it is neither a PASS nor COVERED
+    def test_a_scan_item_with_no_ceiling_for_a_gun_plan_is_blocked_never_a_pass(self):
+        D = F.q14_dump()
+        D['scenarios'] = ['default', 'sample-1']
+        D['plans']['sample-1'] = [dict(D['plans']['default'][0], max_in_60s={'count': 40, 'figure': 0, 't_s': 1.0})]
+        K = F.q14_inputs()
+        for it in ('ART-FA-100', 'ART-GB-21'):
+            K['items'].pop(it, None)
+        r = one(run(D=D, K=K), 'Q14.4', 'plans-scan/sample-1')
+        self.assertEqual(r['result'], 'BLOCKED-INPUT', r['reason'])
+        self.assertFalse(r['pass'])
+
+    def test_a_scan_item_with_no_typical_figure_for_a_musket_plan_is_blocked_not_covered(self):
+        K = F.q14_inputs()
+        K['weapons'].setdefault('ammunition', {})['rates_and_ranges'] = []
+        r = one(run(D=self._musket_scan(), K=K, root=self._register_root('EG-TEST-R'), gap_entries=dict(Q.GAP_ENTRIES, rate=['EG-TEST-R'])), 'Q14.4', 'plans-scan/sample-1')
+        self.assertEqual(r['result'], 'BLOCKED-INPUT', r['reason'])
+
 
 D2, D3 = 31 * 1440, 32 * 1440                    # 1863-07-02 and 1863-07-03 as minutes since 1863-06-01
 
@@ -450,6 +468,37 @@ class Counts(unittest.TestCase):                       # Q14.5
         self.assertEqual(one(run(vb=vb), 'Q14.5', '/us-b1/')['result'], 'PASS')
         self.assertEqual(one(run(D=self._drawn(5), vb=vb), 'Q14.5', '/us-b1/')['result'], 'FAIL')
 
+    # ---- Review of f573c7bc: an UNDATED present figure (Pendleton, "after Gettysburg": what a battalion has after the campaign) is no count of the battle days; a dated battalion figure that says another count is a source conflict
+    def _disagreeing(self, undated=11, dated=15, section=6, as_of='1863-07-02/1863-07-03'):
+        vb = F.q14_vb(count=undated, date='undated')
+        row = vb['batteries']['us-b1']
+        ln = lambda a, n, sc, tier: {'as_of': a, 'state': 'present', 'scope': sc, 'pieces': [{'printed': '%d guns' % n, 'count': n, 'type_candidates': ['napoleon_12pdr_m1857']}], 'total': n, 'tier': tier, 'evidence_ids': ['e%s%d' % (a or 'u', n)]}  # noqa: E731
+        row['guns'] = [ln(None, undated, 'battalion', 'documented'), ln(as_of, dated, 'battalion', 'inferred')] + ([ln(as_of, section, 'section', 'inferred')] if section else [])
+        row['range_by_date'] = {'undated': {'present': {'low': undated, 'high': undated, 'lines': 1}}, as_of: {'present': {'low': min(dated, section or dated), 'high': dated, 'lines': 2 if section else 1}}}
+        return vb
+
+    def test_an_undated_present_figure_that_disagrees_with_a_dated_battalion_figure_of_the_battle_fails_whatever_the_layer_draws(self):
+        for n in (11, 15, 0):       # the lower figure, the higher figure (both inside the merged range 6 to 15), nothing
+            r = one(run(D=self._drawn(n), vb=self._disagreeing()), 'Q14.5', '/us-b1/')
+            self.assertEqual(r['result'], 'FAIL', (n, r['reason']))
+        r = one(run(D=self._drawn(11), vb=self._disagreeing()), 'Q14.5', '/us-b1/')
+        self.assertIn('disagree', r['reason'])
+
+    def test_a_disagreement_that_the_layer_carries_as_selectable_alternatives_with_no_guns_drawn_is_not_a_silent_choice(self):
+        D = self._drawn(0)
+        D['batteries'][0]['guns'].update({'status': 'not_drawn', 'count': None})
+        D['batteries'][0]['world']['guns'] = 0
+        D['batteries'][0]['guns']['alternatives'] = {'default': None, 'selectable': True, 'agree_on_count': False, 'ids': ['a', 'b'], 'total_by_id': {'a': 11, 'b': 15}}
+        r = one(run(D=D, vb=self._disagreeing()), 'Q14.5', '/us-b1/')
+        self.assertEqual(r['result'], 'FAIL')           # the default view is the owner's: the item stays failing, honestly
+        self.assertIn('alternatives', r['reason'])
+
+    def test_equal_counts_a_section_and_a_date_outside_the_battle_are_no_disagreement(self):
+        self.assertEqual(one(run(D=self._drawn(13), vb=self._disagreeing(13, 13)), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        self.assertEqual(one(run(D=self._drawn(11), vb=self._disagreeing(11, 11, section=6)), 'Q14.5', '/us-b1/')['result'], 'PASS')
+        vb = self._disagreeing(16, 13, section=0, as_of='1863-06-05')                 # a figure of 5 June is not a count of the battle days
+        self.assertEqual(Q.present_disagreement(vb['batteries']['us-b1']), None)
+
     def test_an_unverified_row_is_blocked_not_failed(self):
         vb = F.q14_vb()
         vb['batteries']['us-b1'].update({'unverified': True, 'range_by_date': {}})
@@ -516,7 +565,7 @@ def emp_vb(bats, date='1863-07-02', cites=None, drop=()):
     return {'schema': 'kit-verified-batteries-1', 'batteries': rows, 'formations': {}}
 
 
-def run_emp(rows, roster=None, bats=None, kit=None, vb=None, drop=()):
+def run_emp(rows, roster=None, bats=None, kit=None, vb=None, drop=(), type_classes=None):
     r0, b0, k0 = emp_world()
     roster, bats, kit = roster if roster is not None else r0, bats if bats is not None else b0, kit if kit is not None else k0
     if vb is None:
@@ -525,7 +574,7 @@ def run_emp(rows, roster=None, bats=None, kit=None, vb=None, drop=()):
     def mk(K):
         K['structures'] = {'structures': [{'id': r['id'], 'description': 'd', 'time_printed': 't', 'emplacement_class': 'improvised'} for r in rows]}
         K['roster'], K['kitbat'] = {'units': roster}, {'batteries': {k['id']: k for k in kit}}
-        K['emp'] = {'type_classes': {'rifled': ['10pdr_parrott']}, 'emplacements': [r for r in rows if r['id'] not in drop]}
+        K['emp'] = {'type_classes': type_classes or {'rifled': ['10pdr_parrott']}, 'emplacements': [r for r in rows if r['id'] not in drop]}
     D = F.q14_dump()
     D['batteries'] = bats
     return run(D=D, mutate_k=mk, vb=vb)
@@ -601,6 +650,35 @@ class Emplacements(unittest.TestCase):                   # Q14.5 per emplacement
         r = self.one([self._class_row(6)], roster=roster, bats=bats, kit=kit)
         self.assertEqual(r['result'], 'BLOCKED-INPUT')
         self.assertIn('partly inside', r['reason'])
+
+    # review of f573c7bc, G-15 "ten rifled guns" of Carter's battalion (4 Parrotts + 6 three-inch rifles of two candidate types + 6 Napoleons = 16): the layer must draw exactly ten of the class
+    RIFLED = {'rifled': ['10pdr_parrott', '14pdr_james_rifle', '20pdr_parrott', '3inch_navy_rifle', '3inch_ordnance_rifle', '12pdr_whitworth', 'blakely_12pdr', 'ames_rifled_bronze_napoleon']}    # the plan's kit table (kit/emplacement_guns.json)
+
+    def _battalion(self, comp):
+        roster, bats, kit = emp_world()
+        n = sum(x['count'] for x in comp)
+        bats = list(bats)
+        bats[3] = dict(bats[3], guns=dict(bats[3]['guns'], count=n, types=[], composition=comp), world={'guns': n, 'crew_groups': 0, 'crew_total': 0})
+        return roster, bats, kit
+
+    def _ten(self, comp):
+        roster, bats, kit = self._battalion(comp)
+        row = erow('G-90', [ref(regiment=None, commanders=('Latimer',), printed="Latimer's", level='battalion', guns=KE.GUNS('Ten rifled guns', 10, None, 'rifled'))])
+        return self.one([row], roster=roster, bats=bats, kit=kit, type_classes=self.RIFLED)
+
+    def _carter(self, parrotts=4, three_inch=6, napoleons=6):
+        n = [('10pdr_parrott', None, parrotts), (None, ['3inch_ordnance_rifle', '3inch_navy_rifle'], three_inch), ('napoleon_12pdr_m1857', None, napoleons)]
+        return [{'count': c, 'type_id': t, 'type_candidates': cand or [], 'printed': 'p'} for t, cand, c in n if c]
+
+    def test_ten_rifled_guns_pass_at_ten_and_fail_at_nine_and_at_eleven(self):
+        for args, want in (((4, 6, 6), 'PASS'), ((4, 5, 7), 'FAIL'), ((5, 6, 5), 'FAIL'), ((3, 6, 7), 'FAIL'), ((4, 7, 5), 'FAIL'), ((10, 0, 6), 'PASS'), ((0, 10, 6), 'PASS')):
+            r = self._ten(self._carter(*args))
+            self.assertEqual(r['result'], want, (args, r['reason']))
+
+    def test_a_smoothbore_napoleon_is_not_a_rifled_gun_and_a_piece_of_no_known_type_blocks_never_counts_as_outside(self):
+        self.assertEqual(self._ten(self._carter(0, 0, 10))['result'], 'FAIL')                     # ten Napoleons, no rifled gun
+        r = self._ten([{'count': 10, 'type_id': '10pdr_parrott', 'type_candidates': [], 'printed': 'p'}, {'count': 2, 'type_id': None, 'type_candidates': [], 'printed': 'unknown'}])
+        self.assertEqual(r['result'], 'BLOCKED-INPUT', r['reason'])                              # the two guns of no known type could be rifled: ten is not shown
 
     def test_a_printed_type_the_layer_leaves_open_blocks(self):
         r = self.one([erow('G-90', [ref(regiment=None, commanders=('Latimer',), printed="Latimer's", level='battalion', guns=KE.GUNS('sixteen rifles', 16, ['10pdr_parrott']))])])
