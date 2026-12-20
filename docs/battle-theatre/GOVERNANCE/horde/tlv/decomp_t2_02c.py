@@ -30,12 +30,13 @@ def T2_055():
 
 def T2_056():
     r = R('T2-056', tags='EPP; FREE')
+    r.cite_re('syk_8', 1, r"reaching the field of Gettysburg, via Liberty, Union Mills.{0,30}Hanover.{0,20}about 8 a\. m\. on the latter date", expect='R187')
     r.cite_re('sl_8am', 1, r"The Fifth Corps arrived at 5 a\. m\. on July 2, and, by direction of the commanding general, .{0,6}was placed in line on the right of the .{0,3}elfth Corps\. At about 8 a\. m\. this corps \(the Fifth\) and the first division of the Twelfth Corps were moved to the left", expect='R271')
-    r.el('time', 'Jul 2 ~05:00', 'Slocum: the Fifth Corps arrived at 5 a. m. on July 2, was placed in line on the right of the Twelfth Corps, and at about 8 a. m. was moved to the left', DOC, CONF, ['sl_8am'], scenario=['A', 'B'], note='the same report gives 5 a. m. for the arrival and about 8 a. m. for the move to the left: the 08:00 value (Freeman, p. 592) may be the move, not the arrival; both scenarios are kept')
+    r.el('time', 'Jul 2 ~05:00', 'Slocum: the Fifth Corps arrived at 5 a. m. on July 2 and at about 8 a. m. was moved to the left; Sykes: reaching the field of Gettysburg about 8 a. m. on the latter date', DOC, CONF, ['sl_8am', 'syk_8'], scenario=['A', 'B'], note="two reports differ on the arrival: 5 a. m. (Slocum) and about 8 a. m. (Sykes, p. 592, the page Freeman cites); Slocum's own 8 a. m. is a move to the left; both scenarios are kept, no default")
     r.el('place', 'Field', 'The Fifth Corps was placed in line on the right of the Twelfth Corps', DOC, SUP, ['sl_8am'])
     r.el('unit', 'V Corps (Sykes)', 'Slocum reports the Fifth Corps (Sykes is the plan\'s name for its commander)', DOC, PART, ['sl_8am'], note='the passage names the corps, not Sykes')
     r.el('action', 'EPP says it arrives about 05:00.', 'The Fifth Corps arrived at 5 a. m. on July 2', base=1)
-    r.el('plan note', 'Freeman cites OR 27/1 p.592 for about 08:00. Default in B.2.5 is 08:00 for the head of column near Power’s Hill; 05:00 alternative selectable.', 'Slocum: at about 8 a. m. the Fifth Corps and the first division of the Twelfth Corps were moved to the left; Power\'s Hill is not named in the passage', DOC, CONF, ['sl_8am'], scenario=['A', 'B'], note='no default is adopted here; the plan\'s B.2.5 default is not an owner decision')
+    r.el('plan note', 'Freeman cites OR 27/1 p.592 for about 08:00. Default in B.2.5 is 08:00 for the head of column near Power’s Hill; 05:00 alternative selectable.', 'Sykes (p. 592): about 8 a. m. on the 2d; Slocum: at about 8 a. m. the Fifth Corps and the first division of the Twelfth Corps were moved to the left; Power\'s Hill is named in neither passage', DOC, CONF, ['syk_8', 'sl_8am'], scenario=['A', 'B'], note='no default is adopted here; the plan\'s B.2.5 default is not an owner decision')
     return r
 
 
