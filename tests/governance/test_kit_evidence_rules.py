@@ -1038,7 +1038,7 @@ class DayRead(unittest.TestCase):
             ex = {o['id']: o for o in map(json.loads, (l for l in f if l.strip()))}
         o = copy.deepcopy(ex['examples:0002'])
         o['as_of'] = '1863-06-28'
-        o.pop('waive_rules', None)
+        o['waive_rules'] = {'ASOF_DAY_IN_SUPPORT': 'the example line carries a day that its quote does not print; the test is about the other rule and waives this one'}
         o['note'] = 'The day is 28 June 1863, a day the report does not name.'
         p = os.path.join(TMP, 'dayread.jsonl')
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
@@ -1047,7 +1047,7 @@ class DayRead(unittest.TestCase):
         self.assertIn('ASOF_SRC_DAY', {e['code'] for e in R.errors})
         self.assertNotIn('ASOF_SRC_DAY', {w['code'] for w in R.warnings})
         self.assertIn(o['id'], R.rejected)
-        o['waive_rules'] = {'ASOF_SRC_DAY': 'The day 28 June 1863 is the day the heading of the report gives, and no token of it stands in the passage.'}
+        o['waive_rules'] = {'ASOF_SRC_DAY': 'The day 28 June 1863 is the day the heading of the report gives, and no token of it stands in the passage.', 'ASOF_DAY_IN_SUPPORT': 'the example line carries a day that its quote does not print; the test is about the other rule and waives this one'}
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(o, ensure_ascii=False) + '\n')
         R = C.check_group('examples', p, any_unit=True, strict=True)
@@ -1469,7 +1469,7 @@ class ChkAuditConflicts(unittest.TestCase):
         with open(os.path.join(K.EV, 'examples.jsonl'), encoding='utf-8') as f:
             ex = {o['id']: o for o in map(json.loads, (l for l in f if l.strip()))}
         o = copy.deepcopy(ex['examples:0002'])
-        o['waive_rules'] = dict(o.get('waive_rules') or {}, ASOF_CORPS_DAY1='a reason that is long enough to count here, but the rule finds nothing')
+        o['waive_rules'] = dict(o.get('waive_rules') or {}, ASOF_CORPS_DAY1='a reason that is long enough to count here, but the rule finds nothing', ASOF_DAY_IN_SUPPORT='the example line carries a day that its quote does not print; the test is about the other rule and waives this one')
         p = os.path.join(TMP, 'stale-group.jsonl')
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(o, ensure_ascii=False) + '\n')

@@ -171,6 +171,14 @@ ERRORS = collections.OrderedDict([
     ('ASOF_ARRIVAL', 'as_of begins before the day the unit\'s own lines (quote, anchor, note) give for its arrival on the field (waive_rules)'),
     ('ASOF_REPORT_ARRIVAL', 'the report of the quote has a sentence whose subject names the unit of the line, with an arrival word (arrived, reached, came, entered) directly before the field, the battle-field or Gettysburg and exactly one day of 1 to 4 July, and as_of begins earlier; a report with two such days is not judged (waive_rules)'),
     ('TIER_UNIT', 'tier documented for a unit that neither the quote nor a verified anchor names (waive_rules)'),
+    ('ASOF_DAY_IN_SUPPORT', 'a day of as_of (its ends, or its one day) or the date of value.change.date stands in neither the quote, an anchor nor a verified item of as_of_basis; an inferred line may instead name the day in its note (waive_rules)'),
+    ('AS_OF_BASIS', 'an as_of_basis item whose text is not in the source at its offset, lies in another report (a plain text: more than 6,000 characters from the quote), prints no such day, prints a bare day ("the 3d") without a context that prints the month, prints no year, reckons a day wrongly, is no end of as_of, or (documented line) is reckoned or a window'),
+    ('SUPERSEDE_NAME', 'a commander or officer line that supersedes another line of the same man carries a shorter form of that line\'s printed name (surname alone, initials, an abbreviation): carry the fuller printed name (waive_rules)'),
+    ('DAY_STUB', 'a note sentence "as_of is D: D." (the basis of the day was cut out and a restatement left): state the printed basis in as_of_basis or leave the sentence out (waive_rules)'),
+    ('PROCESS_WORDING', 'free text that says how the line was made or points into the evidence file ("never applied", "Not a unit of the plan", "kit window", "the scope no longer names", "the earlier as_of", "of this file", "the next line", "second OCR", a line id such as us-1c:0033): cite the source passage instead (waive_rules)'),
+    ('SENTENCE_REPEATED', 'a stretch of twelve words or a clause of five words that stands twice in one free-text member (waive_rules)'),
+    ('NOTE_COPIED', 'the arms note on a dress line or the dress note on an arms line (waive_rules)'),
+    ('NOTE_COPIED_FAR', 'a specific note word for word on lines of different fields that quote passages that are not the same and not within 3,000 characters of each other (waive_rules)'),
     ('VALUE_NAMES', 'a person or unit named in the value is in neither the quote nor a verified anchor (waive_rules)'),
     ('FIGURE_DISAGREE', 'a casualty or strength figure differs from another accepted line of the same unit and kind over overlapping dates, with no shared conflict key and no true distinct_basis (waive_rules)'),
     ('ENLISTED', 'men enlisted_only without a quote or table columns that say the officers are left out (waive_rules)'),
@@ -218,7 +226,7 @@ WARNINGS = collections.OrderedDict([
 ALLOWED_KEYS = {
     'evidence': {'type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote',
                  'quote_mode', 'image', 'checks', 'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'example',
-                 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules'},
+                 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'as_of_basis'},
     'gap': {'type', 'id', 'unit_id', 'unit_ids', 'field', 'fields', 'kit_field', 'searched', 'result', 'note', 'register_proposal', 'example', 'scope'},
     'source': {'type', 'id', 'title', 'class', 'local_path', 'sha256', 'url', 'page_model', 'part', 'lead', 'note', 'example'},
 }

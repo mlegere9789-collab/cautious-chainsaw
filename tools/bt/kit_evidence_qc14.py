@@ -13,7 +13,7 @@ QC 14 read 300 of the 2,804 change units of the bulk edit b65fdb72 and found 28.
                         (and states the place, not only the template); 'D is the span the statement describes, not a day the report prints near the quotation' needs no D printed within 700 characters
     GAP_NOTE_PROCESS    (gap rule, ERROR) the note of a gap states the sources searched and what they hold; it does not report the state of a search ('remain unread', 'Searched in all held texts', 'on disk')
 """
-import re, difflib
+import os, re, difflib
 
 import kit_evidence_rules as RU
 
@@ -255,9 +255,10 @@ _PLACED_RE = re.compile(r"give no day; ((?:\d{1,2} (?:%s) \d{4})(?: \([^;]*?)?(?
 _PLACED_DAY = re.compile(r"(\d{1,2}) (%s) (\d{4})(?= \()" % '|'.join(MONTHS[1:]))
 REPORT_WINDOW_STEP = 140
 NEAR = 700
+PLAIN_WINDOW = 6000        # QC 15: a plain-text volume is not one report: a day sentence is read against the 6,000 characters either side of the quote
 
 
-def _printed_between(src, lo, hi, month, day, year=None, blank=None):
+def _printed_between(src, lo, hi, month, day, year=None, blank=None, bare=False):
     """positions in raw[lo:hi] of a mention of day `day` of `month` (month named; a year that differs from `year` in more than one digit rules it out); blank=(a, b): the quotation itself is not read"""
     raw = src.raw
     if blank:
@@ -267,7 +268,7 @@ def _printed_between(src, lo, hi, month, day, year=None, blank=None):
     while pos < hi:
         w = ' '.join(raw[pos:min(hi, pos + 260)].split())
         pts = RU.day_mentions(w)[0]
-        if (month, day) in pts:
+        if (month, day) in pts or (bare and (None, day) in pts):
             ok = True
             if year:
                 for ym in re.finditer(r'(?:%s)\.?\s+%d(?:st|nd|rd|th|d)?\s*,?\s*(\d{4})' % (MONTHS[month], day), w):
@@ -290,8 +291,9 @@ def day_sentence_findings(o, src=None, start=None, end=None):
     if not named and not placed and not span and 'named elsewhere in the same report' not in n:
         return []
     rid, st, en = src.record_at(start)
-    st = 0 if st is None else st
-    en = len(src.raw) if en is None else en
+    if st is None or en is None:                              # QC 15: a plain-text volume is not one report: the window is the neighbourhood of the quote
+        st = max(0 if st is None else st, start - PLAIN_WINDOW)
+        en = min(len(src.raw) if en is None else en, end + PLAIN_WINDOW)
     if placed and not named:
         for m in _PLACED_DAY.finditer(placed.group(0)):
             d, mo, y = int(m.group(1)), _MON[m.group(2)], int(m.group(3))
@@ -311,7 +313,7 @@ def day_sentence_findings(o, src=None, start=None, end=None):
     if span:
         for m in _DAY_RE.finditer(span.group(1)):
             d, mo, y = int(m.group(1)), _MON[m.group(2)], int(m.group(3))
-            hits = _printed_between(src, max(st, start - NEAR), min(en, end + NEAR), mo, d, y, (start, end))
+            hits = _printed_between(src, max(st, start - NEAR), min(en, end + NEAR), mo, d, y, (start, end), bare=True)         # QC 15: 'the 3d' without a month is a printed day too
             if hits:
                 out.append(('DAY_SENTENCE_FALSE', 'the note says %s is not printed near the quotation but the report prints it within %d characters (offset %d): say so, and quote or anchor that sentence' % (m.group(0), NEAR, hits[0])))
     return out

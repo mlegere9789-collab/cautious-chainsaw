@@ -18,7 +18,6 @@ import kit_evidence_rowsum as RS
 import kit_evidence_qc13 as Q13
 import kit_evidence_qc14 as Q14
 import kit_evidence_qc15 as Q15
-QC15 = os.environ.get('KIT_QC15') == '1'      # TEMPORARY while the evidence files are repaired: the QC-15 rules run when KIT_QC15=1; the default flips to on when the repair is done
 import kit_gap_precision as GP
 
 EV = K.EV
@@ -301,7 +300,7 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                             ('DISTINCT_BASIS_VS_CONFLICT', Q12.distinct_basis_findings(live)), ('SAME_PASSAGE_TIER', Q12.same_passage_tier_findings(live, paths)), ('DETAIL_UNITS_IN_QUOTE', Q12.detail_units_findings(live)),
                             ('RANK_PRINTED_FORM', {k: v for k, v in Q12.rank_printed_findings(live).items() if v.startswith('RANK_PRINTED_FORM')}), ('RANK_NOT_PRINTED', {k: v for k, v in Q12.rank_printed_findings(live).items() if v.startswith('RANK_NOT_PRINTED')}),
                             ('DIGITS_WAIVER_NOT_SCANNED', Q12.digits_waiver_findings(live)), ('ROW_ARITHMETIC', RS.row_arithmetic_findings(live)),
-                            ('NOTE_COPIED_FAR', Q15.copied_groups(dict(live)) if QC15 else {})):
+                            ('NOTE_COPIED_FAR', Q15.copied_groups(dict(live)))):
             fired.setdefault(code, set()).update(found)
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
@@ -672,8 +671,11 @@ def check_evidence(R, n, o, units, order, kit, cat):
         for c, m in RU.shape_errors(o):
             E(c, m)
         anchor_text, anchor_recs = check_anchors(R, n, o, src, E)
+        bdays, bfind = Q15.basis_verify(o, src, start, end)          # as_of_basis: the structured basis of the days (the days it proves stand beside the quote and the anchors)
+        for c, m in bfind:
+            E(c, m)
         o_n = Q15.rules_view(o, R.lines)         # a name carried from the line this one supersedes is read as the name the line's own quote prints (SUPERSEDE_NAME judges the carry)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + (Q15.line_findings(o, R.lines) if QC15 else []))
+        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, (anchor_text + ' ' + Q15.basis_support_text(o, bdays)).strip(), anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs, bdays) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + Q15.line_findings(o, R.lines))
         for c, m in errs_r:
             (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:
@@ -792,6 +794,7 @@ def contract_markdown():
         'conflict': '`{"key": "<unit>|<field>|<detail>", "alt": "A"}`: the line is one alternative of a source conflict; give every alternative the same key', 'supersedes': 'id of an earlier line of this file that this line replaces',
         'derived_from': 'ids of earlier lines this value is computed from (required for `basis: derived`)', 'note': 'why the quote supports the value (required for `inferred` and `plausible-procedural`)', 'register_proposal': 'file name of the proposed register entry (required for `plausible-procedural`)',
         'waive_numbers': 'the reason, when a number of the value cannot appear in the quote (for example a sum of two printed figures)', 'example': 'true only in examples.jsonl',
+        'as_of_basis': '`[{"day", "offset", "text"}]` (optional `how` printed, reckoned or window, `context`, `from`, `days`): where the printed day of as_of (or of value.change.date) stands, when the quote and the anchors do not carry it: the text is found at the offset in the report of the quote (a plain text: within 6,000 characters), names the day, a bare day (the 3d) needs a `context` printing the month; a reckoned day is a printed day plus a counted number of days ("for a week"); checked by ASOF_DAY_IN_SUPPORT and AS_OF_BASIS',
         'anchor': '`[{"text", "offset"}]`: a heading or caption of the same report, found in the source at that offset, that names the unit, person or "enlisted" that the quote leaves out',
         'hedge': '`{"word", "bound"}`: the bound word of the quote ("less than", "about", "over" ...) and its kind (`upper`, `lower`, `approx`); required when the quote hedges a recorded figure',
         'distinct_basis': 'a sentence saying how this figure differs in kind or period from another accepted line of the unit with a different figure (checked: period, scope or kinds must differ); the alternative is a shared `conflict` key',
@@ -799,7 +802,7 @@ def contract_markdown():
         'waive_rules': '`{"<RULE>": "<reason>"}` (%s): the line is correct as it stands, and why (25+ characters); a waiver with no finding to excuse is an error, and ASOF_HOUR has no waiver. Rules at the level warning (%s) list their hits and keep the line; a waiver turns the hit into a RULE_WAIVED warning' % (', '.join(RU.RULE_CODES), ', '.join(sorted(set(RU.RULE_LEVEL) | set(RU.ADVISORY))))}
     req = K.REQUIRED_KEYS['evidence']
     for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
-              'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'example']:
+              'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'as_of_basis', 'example']:
         L.append('| `%s`%s | %s |' % (k, '*' if k in req else '', rules[k]))
     L += ['', '**A gap line** (`type: gap`) records a failed lookup: `id`*, `unit_id` or `unit_ids`*, `field` or `fields`* (a list is allowed), optional `kit_field` (`*` = every dress field), `searched`* (list of `{"source_id", "terms"}`), `result`* (%s), `note`, `register_proposal`, `scope` (a `not_found` gap says what was run over the full-text index of all held texts: `{"index", "sources", "sig", "unit_terms", "field_terms", "passages", "parent_level"}`, written by `tools/bt/kit_gap_search.py`; rules GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES).' % ', '.join('`%s`' % x for x in RESULTS), '']
     L += ['**A source line** (`type: source`) declares a text that `sources.json` lacks; its `id` (a line id) is the `source_id` that evidence lines cite: `id`*, `title`*, `class`* (%s), `local_path`* (under `tmp/`), `sha256` (checked if given), `url`, `part`, `note`.' % ', '.join('`%s`' % x for x in K.DECLARABLE_CLASSES), '']

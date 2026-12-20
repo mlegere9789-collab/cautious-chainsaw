@@ -744,7 +744,7 @@ def _boundary_named(d, text, note=False):
     return any(re.search(r'(?<![A-Za-z])%s(?![A-Za-z])' % re.escape(n), text, re.I) for n in names)
 
 
-def day_support_findings(o, anchors=None):
+def day_support_findings(o, anchors=None, basis_days=None):
     """ASOF_DAY_IN_SUPPORT: a day of as_of (its ends, or its one day) and the date of value.change.date must stand as a day token (month-aware) in the quote or a declared anchor. A line that cannot show it
     is tier inferred and its note names the day it rests on (the basis). A table row (and an image row) is read only for a single day (the heading that prints the day is anchored); not read: a range as_of of a table (the heading prints the span), and the undated default window 1 to 3 July 1863."""
     if o.get('type') != 'evidence' or not isinstance(o.get('quote'), str) or o.get('tier') not in ('documented', 'inferred') or o.get('basis') == 'derived':
@@ -765,7 +765,7 @@ def day_support_findings(o, anchors=None):
     text = _support_text(o, anchors)
     text = re.sub(r'(?i)\b(%s)\.?\s+[Il](?=\s*,?\s*18\d\d)' % '|'.join(sorted(MONTHS, key=len, reverse=True)), r'\1 1', text)          # 'JULY I, 1863': the OCR reads the figure 1 as a capital I
     pts = RU.day_mentions(text)[0]
-    miss = {d: w for d, w in days.items() if not _has_day(pts, d) and not _boundary_named(d, text)}
+    miss = {d: w for d, w in days.items() if not _has_day(pts, d) and not _boundary_named(d, text) and d not in (basis_days or ())}
     if not miss:
         return []
     if o.get('tier') == 'inferred':
@@ -780,9 +780,9 @@ def day_support_findings(o, anchors=None):
              'or make the line tier inferred and name the basis of the day in note' % (', '.join(sorted(set(miss.values()))), 's' if len(miss) > 1 else '', ', '.join(d.isoformat() for d in sorted(miss)), 's' if len(miss) == 1 else ''))]
 
 
-def line_findings(o, entry, anchors=None):
-    """All QC-13 line rules of one evidence line (hooked in kit_evidence_check.py beside kit_evidence_rules.line_findings)."""
-    return claim_findings(o, entry, anchors) + quote_unit_findings(o, entry, anchors) + quote_unit_contradiction(o, entry, anchors) + day_support_findings(o, anchors)
+def line_findings(o, entry, anchors=None, basis_days=None):
+    """All QC-13 line rules of one evidence line (hooked in kit_evidence_check.py beside kit_evidence_rules.line_findings); basis_days: the days that the as_of_basis of the line proves (kit_evidence_qc15.basis_verify)."""
+    return claim_findings(o, entry, anchors) + quote_unit_findings(o, entry, anchors) + quote_unit_contradiction(o, entry, anchors) + day_support_findings(o, anchors, basis_days)
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
