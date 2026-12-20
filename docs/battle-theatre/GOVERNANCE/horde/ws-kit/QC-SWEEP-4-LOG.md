@@ -3835,3 +3835,50 @@ Three of the candidate lines turned out to be lines the group already had (the 1
 - us-art-corps (603 cards), us-2c-2d3d (592), us-cav (2,638) and army-hq gaps 0047-0068 (the phrase search for support bodies and defaults was run, not read): their gaps keep the first index's claim and stay warnings.
 - Every item-field gap (arms, dress, flags, ammunition, detachments) of every group: the exclusion rule X2_SCOPE fails there. Statements found while reading and not entered because their gap is an item gap or their unit has no gap here: flags of the 17th Maine, 40th New York, 141st Pennsylvania, 99th Pennsylvania, 4th Maine, 106th Pennsylvania, 7th Maine, 62nd New York; the Michigan at Gettysburg inscriptions of the 4th Michigan (present for duty 27 officers, 376 men) and the 16th Michigan (17 officers, 349 men); the Michigan cavalry summaries and the 5th New York Cavalry (us-cav).
 - The rows of Paul's and Biddle's brigades in Vautier's table sum with the other rows to the printed total (9,558: 2,766 left for the two); their individual digits are damaged and no scan was read.
+
+
+## Gap search, US remainder and item fields
+
+Task: finish the union side that the lane of 'Gap search, precision and US remainder' left (us-art-corps, us-2c-2d3d, us-cav, army-hq 0047-0068, every item-field gap), enter the statements found and not entered, refresh stale index claims. What was done, measured and found is below; **most of the work is not done** (list at the end).
+
+### Engine (tools/bt/kit_gap_search2.py)
+
+- **Rule X2_ITEM** for the gaps of arms, dress and flags (X2_SCOPE failed there: 3 statements hid in 140 item mentions). The scope of an item mention is the whole passage around it (the paragraph, up to 250 characters before and 450 after; the lines a heading or a table row governs), not the sentence and the next one. Measured on a seeded reservoir (3,000 set-aside mentions; population 22,443 at the final run): the first 400 items of the reservoir that the final rule still sets aside, each read with 105 to 170 characters of text around the mention, every item judged against the gap's item for the gap's unit: **400 read, 0 misses, upper 95% bound 0.918%** (Clopper-Pearson). A first reading (314 items) found one statement the sentence-cue regime hid (the colors of the 22nd Massachusetts, in a gap of every dress field, where the garment cue was required of the word `colors`): the rule was corrected (the words of the colors and instruments, `flag|colors|banner|standard|guidon|drum|bugle|fife|band|instrument`, need no garment cue in a gap of every dress field), the search was run again, and the old sample was kept only for the items that the final rule still sets aside (29 of the first 429 drawn became candidates and were dropped; the 107 not yet read were read). Borderline passages judged not to state the item and recorded in the rule's note: a verse about the colors of the 17th Maine, the assignment of a corporal to a color guard, the guidons of the 6th New York Cavalry as returned after the war, 'uncapped muskets' (no model or calibre).
+- A plan may carry new lines as `NEW:k` (numbered after the last number of the file at apply time, `{NEW:k}` in notes, passage reasons and patches becomes the number: another lane appends to the same files), may drop units from a gap that has no precision record (`drop_only`: the scope's unit terms and sig are refreshed, a text may be appended with `note_append`), and may patch a line by replacing or appending text (`__replace__`, `__append__`). The note of a gap says how many of the passages read are entered as lines.
+- Tests: tests/governance/test_kit_gap_search2.py, class `ItemFields` (4 tests; 42 pass).
+
+### Reading (every card of the item-field gaps of three groups, in full)
+
+| group | item-field cards read | of them | gaps now carrying a precision record |
+|---|---|---|---|
+| us-5c | 264 | 6 lines (118th Pennsylvania arms 1862, 22nd Massachusetts flag 1862 and knapsacks April 1863, 16th Michigan and 2nd United States colors 2 July, and the 11th Pennsylvania Reserves found outside the cards; the 4th Michigan colors and 20th Maine colors were already lines) | 4 of 4 |
+| us-11c | 263 | colors and band of the 41st New York (1861), colors of the 119th New York at Gettysburg | 14 of 14 |
+| us-2c-1d | 224 | none for July 1863 (Cross's order to fix bayonets, 5th New Hampshire, is of Antietam; 'charge bayonets' of the 63rd and 88th New York of 1862) | 22 of 22 (one gap, 0257, is `source_unavailable`, not a not_found) |
+
+904 distinct cards were read and given a verdict in this lane (866 not a statement, 18 another body, 13 another campaign or year, 7 statements entered as lines). Verdicts are in `gap-search-record.json.gz` (section `precision`, 2,807 passages; 64 gaps carry a record, 36 at the start).
+
+### Lines added (22; ids in the groups)
+
+- us-1c: Paul's brigade 1370 and Biddle's brigade 1396 (Vautier's table, p. 152, read on the page scan: the OCR prints 'J37O' and '139&'; 25 + 1806 + 1636 + 1370 + 1394 + 1396 + 1312 + 619 = 9,558 as printed), the 11th Pennsylvania 23 officers and 269 men present at Gettysburg (inscription; the heading is damaged, so inferred; the return of 30 June has the same figure). us-11c: Coster's 1356 (conflict set with the upper bound of line 0275), Amsberg's 1990 and Krzyzanowski's 1392 (same table and scan; 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645 = 7,773). Patches: the notes of 0739, 0740, 0285, 0286 now name the rows.
+- us-5c: 4th Michigan 27 officers 376 men (inscription, page read on the scan: 403; conflict set with the return of 342), 16th Michigan 17 officers 349 men and a total printed 365 (the scan prints 365: range 365 to 366, the sum of the parts), the 118th Pennsylvania ('defective Enfield (English) rifles', 20 September 1862), the 22nd Massachusetts (flag 'nearly white', Hanover Court House 27 May 1862; knapsacks thrown off 30 April 1863), colors of the 16th Michigan and of the 2nd United States on 2 July, the 11th Pennsylvania Reserves ('armed with smooth-bore muskets', buck and ball; the passage says 'the Eleventh' and the search had no card for it).
+- us-3c-1d: colors of the 17th Maine (Maine volume), color guard and 'ensign' of the 40th New York, color-bearers of the 141st Pennsylvania, 'the regimental colors' of the 99th Pennsylvania, the color sergeant of the 4th Maine. us-6c: the flag of the 7th Maine. us-11c: see above.
+
+Statements read and **not** entered: 106th Pennsylvania (colors destroyed 22 June 1864), 62nd New York (color sergeant lost, 30 balls through its flag: May 1863, a report of Wheaton), the Michigan cavalry summaries and the 5th New York Cavalry (total enrollment of the whole service, not a strength at Gettysburg), the 73rd Pennsylvania (State flags carried during the war) and 75th Pennsylvania (flag presented by Governor Curtin): undated, so no as_of can be tied to the text; the 74th Pennsylvania ('uniforms, armed': no garment); 154th New York Enfield rifles and the Irish Brigade smooth-bores were already lines (us-11c:0214, us-2c-1d:0329 to 0331).
+
+### The 11th Pennsylvania against the strength gap
+
+Its line 0387 is the return of 30 June (present for duty 23 + 269); the inscription prints 'Present at Gettysburg 23 officers and 269 men'. With both held, the 11th Pennsylvania has a figure of strength and leaves gap 0720 (line added; the gap asks for a figure, any basis).
+
+### Found and not repaired: the search does not find a regiment printed without its state
+
+Two passages found by chance name the regiment as 'the Eleventh' within a narrative of the Pennsylvania Reserves, the engine had no card for them. The designation forms need a number and state (or an arm word); a narrative that names a regiment by its number alone, in a text whose subject is the brigade or division, is not surfaced. The statements found by chance are lines; no bound is claimed for this class of text.
+
+### Checks
+
+Both checkers exit 0 (plain and strict) for us-1c, us-11c, us-2c-1d, us-3c-1d, us-5c, us-6c (each edited on a scratch copy; the file hash re-read before the replace). Of the 26 groups, `us-2c-2d3d` (stale WAIVER and ASOF_WIDE errors on lines 0312 to 0324 and 0460 to 0462: lines this lane did not touch) and `cs-hood` (GIVEN_NAME_UNPRINTED on line 0138) fail the strict check at the time of writing, with rule changes of other lanes standing uncommitted in the working tree; the Confederate test file tests/governance/test_kit_gap_search_cs.py (not committed) has 4 failing tests of the Confederate lane. selftest and check_governance: ok (199 checks).
+
+### Not done
+
+- Every other gap of the 13 US files that has no precision record (123 of 187 not_found gaps): us-art-corps (10 gaps, 603 figure cards and 775 item cards, none read), us-2c-2d3d (15; 492 figure and 1,747 item cards), us-cav (13; 2,327 figure and 1,194 item cards), army-hq 0046 to 0068 (23; the phrase search found 4,601 cards, none read), and the item gaps of us-12c (808 cards), us-1c (1,180), us-6c (778), us-3c-1d (625), us-3c-2d (350) and us-art-reserve-horse (436). Of these, 90 gaps still say 'Held texts searched in full (2143 files)': that is the claim of the first index and stays true of that index only; the notes were not re-stated because the passages of the new corpus were not read for them. Reading them is the remaining work; the cards are produced by `kit_gap_search2.py search` (the scan `tmp/mech/gs2/scan-f6a89049df0e.pkl` is the one of corpus 3e8b769d13c2).
+- The corpus has grown since: a fresh scan lists 2,397 texts (11 more, from the library restore); the gaps carry corpus 3e8b769d13c2 (2,386 texts) and say so. The 11 texts were not searched.
+- GAP_SEARCH_ALL_SOURCES is an error per gap once its scope carries a valid precision record (as before): for us-5c, us-11c and us-2c-1d every gap is at the error level; no group-level switch was added (a gap without a record stays a warning).

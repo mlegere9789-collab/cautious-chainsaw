@@ -284,5 +284,37 @@ class Qc13Fixtures(unittest.TestCase):
         self.assertEqual(n, 5)
 
 
+class ItemFields(unittest.TestCase):
+    """Rule X2_ITEM (the whole passage of the mention, not the sentence) and the words of the colors in a gap of every dress field."""
+    def test_the_rule_for_a_gap_depends_on_its_fields(self):
+        fig = {'fields': [('strength', None, re.compile('men'))]}
+        item = {'fields': [('arms', 'weapon', re.compile('rifle'))]}
+        both = {'fields': [('strength', None, re.compile('men')), ('dress', None, re.compile('coat'))]}
+        self.assertEqual(S.x2_rule(fig), 'X2_SCOPE')
+        self.assertEqual(S.x2_rule(item), 'X2_ITEM')
+        self.assertEqual(S.x2_rule(both), 'X2_ITEM')
+        self.assertIn('X2_ITEM', S.RULES)
+
+    def test_an_item_gap_reads_the_sentence_before_the_mention_a_figure_gap_does_not(self):
+        r = 'The colors had been shot from the staff. The Fifty-seventh Pennsylvania held the wall.'
+        s = r.index('Fifty-seventh')
+        rx = re.compile(r'colors?\b', re.I)
+        self.assertTrue(S.scope_hits(r, s, s + 13, 'dress', 'flag_or_instrument', rx, 'inline'))
+        self.assertFalse(S.hits_in_sentence(r, s, s + 13, 'dress', 'flag_or_instrument', rx, 'inline'))
+
+    def test_the_colors_need_no_garment_cue_in_a_gap_of_every_dress_field(self):
+        rx = re.compile(r'uniform|flag|colou?rs?\b', re.I)
+        self.assertTrue(S.item_hits('Lieutenant Kydd ordered the colors back.', 'dress', None, rx))
+        self.assertEqual(S.item_hits('He had a uniform.', 'dress', None, re.compile(r'uniform')), [])     # a garment word still needs its cue
+
+    def test_new_lines_of_a_plan_are_numbered_after_the_last_line_of_the_file(self):
+        lines = [{'id': 'g:0007'}, {'id': 'g:0012'}, {'id': 'h:0099'}]
+        plan = {'new_lines': [{'id': 'NEW:0', 'note': 'x'}, {'id': 'NEW:1'}], 'note_prefix': {'g:1': 'lines {NEW:0} and {NEW:1}'}, 'patch_lines': {'g:0007': {'note': 'see {NEW:1}'}}}
+        nl, npx, pt, sub = S._renumber(plan, 'g', lines)
+        self.assertEqual([o['id'] for o in nl], ['g:0013', 'g:0014'])
+        self.assertEqual(npx['g:1'], 'lines 0013 and 0014')
+        self.assertEqual(pt['g:0007']['note'], 'see 0014')
+
+
 if __name__ == '__main__':
     unittest.main()
