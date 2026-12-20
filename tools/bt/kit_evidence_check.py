@@ -15,6 +15,7 @@ import kit_evidence_lib as K
 import kit_evidence_rules as RU
 import kit_evidence_qc12 as Q12
 import kit_evidence_rowsum as RS
+import kit_evidence_qc13 as Q13
 
 EV = K.EV
 RESULTS = ('not_found', 'ocr_unreadable', 'source_unavailable', 'host_blocked', 'page_missing')
@@ -313,6 +314,10 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
             msg = Q12.gap_terms_findings(o) if isinstance(o, dict) and o.get('type') == 'gap' else None
             if msg:
                 R.err(order[lid], lid, 'GAP_TERMS_COVER_FIELD', msg)
+        for lid, o in R.lines.items():                                                                       # QC 13: a gap says what was run, and the run covered all held sources
+            if isinstance(o, dict) and o.get('type') == 'gap':
+                for code, msg in Q13.gap_scope_findings(o) + Q13.gap_search_findings(o):
+                    (R.warn if RU.level(code) == 'warning' else R.err)(order[lid], lid, code, msg)
         for lid, msg in RU.moment_in_conflict_set([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence']).items():
             R.err(order[lid], lid, 'FIGURE_DISAGREE', msg)
     R.accepted = [lid for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected and lid not in R.superseded]
@@ -662,7 +667,7 @@ def check_evidence(R, n, o, units, order, kit, cat):
         for c, m in RU.shape_errors(o):
             E(c, m)
         anchor_text, anchor_recs = check_anchors(R, n, o, src, E)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)))
+        errs_r, waived = RU.resolve(o, RU.line_findings(o, entry, anchor_text, anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o, entry, anchor_recs))
         for c, m in errs_r:
             (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:
@@ -790,7 +795,7 @@ def contract_markdown():
     for k in ['type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote', 'quote_mode', 'image', 'checks',
               'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules', 'example']:
         L.append('| `%s`%s | %s |' % (k, '*' if k in req else '', rules[k]))
-    L += ['', '**A gap line** (`type: gap`) records a failed lookup: `id`*, `unit_id` or `unit_ids`*, `field` or `fields`* (a list is allowed), optional `kit_field` (`*` = every dress field), `searched`* (list of `{"source_id", "terms"}`), `result`* (%s), `note`, `register_proposal`.' % ', '.join('`%s`' % x for x in RESULTS), '']
+    L += ['', '**A gap line** (`type: gap`) records a failed lookup: `id`*, `unit_id` or `unit_ids`*, `field` or `fields`* (a list is allowed), optional `kit_field` (`*` = every dress field), `searched`* (list of `{"source_id", "terms"}`), `result`* (%s), `note`, `register_proposal`, `scope` (a `not_found` gap says what was run over the full-text index of all held texts: `{"index", "sources", "sig", "unit_terms", "field_terms", "passages", "parent_level"}`, written by `tools/bt/kit_gap_search.py`; rules GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES).' % ', '.join('`%s`' % x for x in RESULTS), '']
     L += ['**A source line** (`type: source`) declares a text that `sources.json` lacks; its `id` (a line id) is the `source_id` that evidence lines cite: `id`*, `title`*, `class`* (%s), `local_path`* (under `tmp/`), `sha256` (checked if given), `url`, `part`, `note`.' % ', '.join('`%s`' % x for x in K.DECLARABLE_CLASSES), '']
     L += ['**Fields, bases and values**', '', '| field | meaning | basis tokens | value |', '|---|---|---|---|']
 

@@ -219,7 +219,7 @@ ALLOWED_KEYS = {
     'evidence': {'type', 'id', 'unit_id', 'unit_name', 'parent_unit_id', 'field', 'kit_field', 'value', 'basis', 'basis_note', 'tier', 'as_of', 'source_id', 'part', 'report_id', 'printed_page', 'printed_page_end', 'offset', 'quote',
                  'quote_mode', 'image', 'checks', 'conflict', 'supersedes', 'derived_from', 'note', 'register_proposal', 'waive_numbers', 'example',
                  'anchor', 'hedge', 'distinct_basis', 'moment', 'waive_rules'},
-    'gap': {'type', 'id', 'unit_id', 'unit_ids', 'field', 'fields', 'kit_field', 'searched', 'result', 'note', 'register_proposal', 'example'},
+    'gap': {'type', 'id', 'unit_id', 'unit_ids', 'field', 'fields', 'kit_field', 'searched', 'result', 'note', 'register_proposal', 'example', 'scope'},
     'source': {'type', 'id', 'title', 'class', 'local_path', 'sha256', 'url', 'page_model', 'part', 'lead', 'note', 'example'},
 }
 REQUIRED_KEYS = {

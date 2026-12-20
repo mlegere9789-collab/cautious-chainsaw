@@ -1,0 +1,411 @@
+{
+ "cs-hood:0161": {
+  "type": "gap",
+  "id": "cs-hood:0161",
+  "unit_ids": [
+   "cs-1c-hood-law-4al",
+   "cs-1c-hood-law-15al",
+   "cs-1c-hood-law-44al",
+   "cs-1c-hood-law-47al",
+   "cs-1c-hood-law-48al",
+   "cs-1c-hood-robertson-3ar",
+   "cs-1c-hood-robertson-1tx",
+   "cs-1c-hood-robertson-4tx",
+   "cs-1c-hood-robertson-5tx",
+   "cs-1c-hood-anderson-7ga",
+   "cs-1c-hood-anderson-8ga",
+   "cs-1c-hood-anderson-9ga",
+   "cs-1c-hood-anderson-11ga",
+   "cs-1c-hood-anderson-59ga",
+   "cs-1c-hood-benning-2ga",
+   "cs-1c-hood-benning-15ga",
+   "cs-1c-hood-benning-17ga",
+   "cs-1c-hood-benning-20ga"
+  ],
+  "field": "dress",
+  "kit_field": "*",
+  "searched": [
+   {
+    "source_id": "OR27-2",
+    "terms": "reports R430 (Longstreet), R441 to R466 (Hood's brigade, regiment and battalion reports) whole text, regex Enfield|Springfield|rifle.?musket|smooth.?bore|Mississippi rifle|Austrian|Belgian|Lorenz|buck and ball|calibre|uniform|jacket|blouse|barefoot|shoes|knapsack|blanket|overcoat|haversack|cartridge: 6 hits, none states a model of arms or a garment of Hood's units (horseshoes; cartridges expended and replaced; cartridge-boxes of the dead used by the First Texas; shoes gave out in Taylor's battery)"
+   },
+   {
+    "source_id": "OR27-2",
+    "terms": "same reports, regex (went|carried|took|taken|marched|moved|entered) into (the )?(action|fight|engagement|battle)|numbered|strength|effective|muskets|\\d+ (men|officers|muskets|rifles): the hits are the lines of this file; the other regiments state none"
+   },
+   {
+    "source_id": "ALEXANDER-1907",
+    "terms": "designations of the units and Law|Robertson|Benning|Anderson within 250 characters of strength, arms and dress words"
+   },
+   {
+    "source_id": "LONGSTREET-1896",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "FREMANTLE-1864",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "BL-3",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-04",
+    "terms": "same regex; the one hit is Early, not Hood"
+   },
+   {
+    "source_id": "SHSP-05",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-06",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-11",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-12",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "cs-hood:0154",
+    "terms": "regex of every designation of the Alabama, Arkansas, Texas and Georgia regiments of the division, Texas Brigade, Law|Robertson|Benning|Anderson within 250 characters of Enfield|Springfield|rifle|musket|Austrian|Belgian|Lorenz|uniform|jacket|barefoot|shoeless|armed with, and of (\\d{3,4}|\\d,\\d{3}) (men|muskets|effectives|bayonets|strong); 3 hits near Gettysburg, none about arms, dress or a regiment strength (Pettigrew seeking shoes; Lee on his horse)"
+   },
+   {
+    "source_id": "cs-hood:0155",
+    "terms": "same designation regex with arms and dress words and strength words: 0 hits"
+   },
+   {
+    "source_id": "cs-hood:0156",
+    "terms": "same designation regex for the Georgia regiments: 0 hits"
+   }
+  ],
+  "result": "not_found",
+  "note": "No statement of the uniform or equipment of these regiments in July 1863 was found.",
+  "register_proposal": "cs-hood-02-arms-dress.md"
+ },
+ "cs-pickett:0121": {
+  "type": "gap",
+  "id": "cs-pickett:0121",
+  "unit_ids": [
+   "cs-1c-pickett-garnett-8va",
+   "cs-1c-pickett-garnett-18va",
+   "cs-1c-pickett-garnett-19va",
+   "cs-1c-pickett-garnett-28va",
+   "cs-1c-pickett-garnett-56va",
+   "cs-1c-pickett-kemper-1va",
+   "cs-1c-pickett-kemper-3va",
+   "cs-1c-pickett-kemper-7va",
+   "cs-1c-pickett-kemper-11va",
+   "cs-1c-pickett-kemper-24va",
+   "cs-1c-pickett-armistead-9va",
+   "cs-1c-pickett-armistead-14va",
+   "cs-1c-pickett-armistead-38va",
+   "cs-1c-pickett-armistead-53va",
+   "cs-1c-pickett-armistead-57va"
+  ],
+  "field": "arms",
+  "kit_field": "bayonet",
+  "searched": [
+   {
+    "source_id": "OR27-2",
+    "terms": "R430 (Longstreet), R441 (Peyton), p. 284 table, R425, R427, R431: regex went into|carried into|numbered|strength|effective|muskets|rifles|\\d{3,4} men|armed|uniform|shoes|barefoot|Enfield|Springfield|arms"
+   },
+   {
+    "source_id": "ALEXANDER-1907",
+    "terms": "regex on every designation of the unit and on Garnett|Kemper|Armistead|Pickett within 250 characters of strength, arms and dress words; reads the hits"
+   },
+   {
+    "source_id": "LONGSTREET-1896",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "FREMANTLE-1864",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "BL-3",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-04",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-05",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-06",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-11",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-12",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "cs-pickett:0001",
+    "terms": "designation of each regiment of Garnett brigade within 250 characters of strength, arms and dress words; the Gettysburg chapter read"
+   },
+   {
+    "source_id": "cs-pickett:0002",
+    "terms": "designation of each unit of the division and Garnett|Kemper|Armistead within 250 characters of strength, arms and dress words"
+   },
+   {
+    "source_id": "cs-pickett:0003",
+    "terms": "designation of each of the 15 regiments within 250 characters of strength, arms and dress words (hits are biographical sketches of 1861 enlistments; none gives strength, arms or dress in July 1863)"
+   },
+   {
+    "source_id": "OR27-2",
+    "terms": "QC-12 re-search, regex bayonet over the whole of the OR27 reports that carry lines of the listed units (R424, R427, R441; 0 hits in all): 0 hits."
+   }
+  ],
+  "result": "not_found",
+  "note": "No statement of the arms of these regiments in July 1863 was found; the local volumes name no model and Hunton and Peyton say nothing of arms.",
+  "register_proposal": "cs-pickett-02-arms-dress.md"
+ },
+ "us-2c-1d:0455": {
+  "type": "gap",
+  "id": "us-2c-1d:0455",
+  "unit_ids": [
+   "us-2c-1d-cross-5nh",
+   "us-2c-1d-cross-61ny",
+   "us-2c-1d-cross-81pa",
+   "us-2c-1d-cross-148pa",
+   "us-2c-1d-kelly-28ma",
+   "us-2c-1d-kelly-63ny",
+   "us-2c-1d-kelly-69ny",
+   "us-2c-1d-kelly-88ny",
+   "us-2c-1d-kelly-116pa",
+   "us-2c-1d-zook-52ny",
+   "us-2c-1d-zook-57ny",
+   "us-2c-1d-zook-66ny",
+   "us-2c-1d-zook-140pa",
+   "us-2c-1d-brooke-27ct",
+   "us-2c-1d-brooke-2de",
+   "us-2c-1d-brooke-64ny",
+   "us-2c-1d-brooke-53pa",
+   "us-2c-1d-brooke-145pa"
+  ],
+  "fields": [
+   "dress"
+  ],
+  "kit_field": "*",
+  "searched": [
+   {
+    "source_id": "OR27-1",
+    "terms": "reports R076 to R097 (the group), the arms, bayonet, sword and revolver words: the only statements are the 63d New York's (line 0238) and the bayonets of the 53d Pennsylvania and 66th New York"
+   },
+   {
+    "source_id": "NY-GB-1900-v2",
+    "terms": "sections NY2-S002, S003, S004, S005, S006 (61st, Irish Brigade addresses, 63d, 64th address, 66th), regex Enfield|Springfield|buck|smooth|armed|uniform|cap|hat|blouse|knapsack|overcoat|sprig|shoes|trefoil: used where found (lines 0239-0243, 0419-0432)"
+   },
+   {
+    "source_id": "NY-GB-1900",
+    "terms": "sections NY1-S001, S008, S011, S012, S013, S043, S045, S083 and NY-GB-1902-v3 NY3-S037 to S047, S109, S116: used where found"
+   },
+   {
+    "source_id": "PA-GB-1914-v2",
+    "terms": "PA-GB-1904 PA1-S017 (53d), PA-GB-1914a PA1B-S024 and PA1-S028 (81st), PA-GB-1914-v2 PA2-S004, S009, S013, S015: used where found"
+   },
+   {
+    "source_id": "FOX-1889",
+    "terms": "sketches of the regiments of the group, regex armed|breech|rifle|musket|Enfield|Springfield: only the 148th Pennsylvania's breech-loaders of September 1864 (line 0247)"
+   },
+   {
+    "source_id": "us-2c-1d:0266",
+    "terms": "Child, History of the Fifth New Hampshire (1893), whole text, arms words: the Enfields of 1861 and the Springfield rifles of November 1863 (lines 0313, 0314)"
+   },
+   {
+    "source_id": "us-2c-1d:0267",
+    "terms": "Dedication of the monument of the 27th Connecticut (1886), whole text, arms and dress words: no statement"
+   },
+   {
+    "source_id": "us-2c-1d:0268",
+    "terms": "Smith, Second Delaware (1909), whole text (55,000 characters), arms and dress words: no statement"
+   },
+   {
+    "source_id": "us-2c-1d:0274",
+    "terms": "Frederick, Fifty-seventh New York (1895), whole text, arms words: no statement; the badge only (line 0327)"
+   },
+   {
+    "source_id": "us-2c-1d:0269",
+    "terms": "Conyngham, The Irish Brigade (1866), whole text and the appendix history of the 28th Massachusetts: strength 224 and loss 107 (lines 0411, 0412); no statement of its arms"
+   },
+   {
+    "source_id": "us-2c-1d:0276",
+    "terms": "Walker, Second Army Corps (1886), badge and Gettysburg pages: the corps and division badge (lines 0390, 0391); no arms"
+   },
+   {
+    "source_id": "OR27-1",
+    "terms": "whole-library scan of 50 local texts (the three Official Records parts, volumes 25 and 29 of the Official Records, series 3, the state volumes of New York, Pennsylvania, Maine, Michigan, Fox, Battles and Leaders, the memoirs and the Bachelder texts): arms words (Enfield, Springfield rifle or musket, smooth-bore, Vincennes, Belgian, Austrian, rifled musket, buck and ball, calibre, Harper's Ferry, new arms, exchanged arms) within 700 characters of a designation of any regiment of the group: 4 hits, all in New York at Gettysburg vols. 1 and 2 and all used (lines 0239-0243, 0419, 0420)"
+   }
+  ],
+  "result": "not_found",
+  "note": "Restates gap line us-2c-1d:0260 for the units that still have no evidence line of the field (a gap line cannot carry \"supersedes\", so the earlier line stays in the file and its unit list is out of date). Dress fields with an evidence line: badge (every regiment: documented for the 5th NH, 57th and 61st New York, 116th and 140th Pennsylvania; inferred for the 53d Pennsylvania (undated) and, from the First Division's red trefoil, for the other twelve), flag_or_instrument (Irish Brigade, line 0407 and others), headgear (the 63d, 69th and 88th New York in December 1862, the 64th New York undated), shoes (64th New York), pack_state and accoutrements (the 116th Pennsylvania June 1863, the 140th December 1862, the 148th April 1863), coat (148th, April 1863). Nothing is stated for the coat, shirt, trousers, shoes, sash or headgear of the other regiments on or near 2 July.",
+  "register_proposal": "us-2c-1d-02.md"
+ },
+ "cs-heth:0171": {
+  "type": "gap",
+  "id": "cs-heth:0171",
+  "unit_ids": [
+   "cs-3c-heth-pettigrew-11nc",
+   "cs-3c-heth-pettigrew-26nc",
+   "cs-3c-heth-pettigrew-47nc",
+   "cs-3c-heth-pettigrew-52nc",
+   "cs-3c-heth-brockenbrough-40va",
+   "cs-3c-heth-brockenbrough-47va",
+   "cs-3c-heth-brockenbrough-55va",
+   "cs-3c-heth-brockenbrough-22vabn",
+   "cs-3c-heth-archer-13al",
+   "cs-3c-heth-archer-5albn",
+   "cs-3c-heth-archer-1tnprov",
+   "cs-3c-heth-archer-7tn",
+   "cs-3c-heth-archer-14tn",
+   "cs-3c-heth-davis-2ms",
+   "cs-3c-heth-davis-11ms",
+   "cs-3c-heth-davis-42ms",
+   "cs-3c-heth-davis-55nc"
+  ],
+  "field": "arms",
+  "kit_field": "bayonet",
+  "searched": [
+   {
+    "source_id": "OR27-2",
+    "terms": "reports R534 (Hill), R549 (Heth, two reports), R550 (Jones), R551 (Young), R552 (Shepard), R553 (Davis, two reports), whole text, regex (went|carried|took|taken|marched|moved|entered|number)\\W+(\\w+\\W+){0,4}(into|in)\\W+(the\\W+)?(action|fight|engagement|battle)|effective|present for duty|muskets|rifles|\\d{3,4} (men|muskets|officers)|numbered|strength|barefoot|shoes|uniform|clothing|Enfield|Springfield|musket|arms: the hits are the lines of this file (Young's figures for the Twenty-sixth North Carolina and the division, Shepard's 1,048, the shoes remark) and passages that name no strength, arm or dress of a regiment"
+   },
+   {
+    "source_id": "OR27-2",
+    "terms": "whole text and OR27-3 whole text, regex Enfield|Springfield|Austrian|Lorenz|buck and ball|smooth-?bore|rifle-?musket|calibre|armed with|new arms|shoes|barefoot|clothing|uniform within 300 characters of the names of the brigades and commanders (Heth, Pettigrew, Brockenbrough, Archer, Davis, Third Corps): no passage about the arms or dress of a unit of the division beyond the lines of this file"
+   },
+   {
+    "source_id": "cs-heth:0096",
+    "terms": "Eleventh North Carolina chapter, regex of arms, dress and strength words, hits read: a remark that the regiment was reported to General Lee as the best armed in the army, in its camp near Wilmington before the Gettysburg campaign, and no arm, dress or strength at Gettysburg"
+   },
+   {
+    "source_id": "cs-heth:0097",
+    "terms": "Twenty-sixth North Carolina chapter, same regex: the 800 muskets (a line of this file) and passages of earlier battles"
+   },
+   {
+    "source_id": "cs-heth:0098",
+    "terms": "Forty-fourth, Forty-seventh, Fifty-second and Fifty-fifth North Carolina chapters, same regex: the lines of this file; strengths of the Fifty-fifth in the Wilderness (340 men and 130 in the charge) belong to 1864"
+   },
+   {
+    "source_id": "cs-heth:0099",
+    "terms": "regex of the designations of the 1st, 7th and 14th Tennessee within 500 characters of strength, arms and dress words: no hit"
+   },
+   {
+    "source_id": "cs-heth:0100",
+    "terms": "regex of the designations of the 13th Alabama and the 5th Alabama Battalion within 500 characters of strength, arms and dress words: no hit"
+   },
+   {
+    "source_id": "cs-heth:0101",
+    "terms": "regex of the designations of the 40th, 47th, 55th Virginia and the 22nd Virginia Battalion within 500 characters of strength, arms and dress words: no hit"
+   },
+   {
+    "source_id": "cs-heth:0102",
+    "terms": "regex of the designations of the 2nd, 11th and 42nd Mississippi within 500 characters of strength, arms and dress words: no hit"
+   },
+   {
+    "source_id": "ALEXANDER-1907",
+    "terms": "same regex over the designations of all units of the group"
+   },
+   {
+    "source_id": "LONGSTREET-1896",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "FREMANTLE-1864",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "BL-3",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-04",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-05",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-06",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-11",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "SHSP-12",
+    "terms": "same regex"
+   },
+   {
+    "source_id": "OR27-2",
+    "terms": "QC-12 re-search, regex bayonet over the whole of the OR27 reports that carry lines of the listed units (R424, R427, R549, R551, R553; 0 hits in all): 0 hits."
+   }
+  ],
+  "result": "not_found",
+  "note": "No statement of the shoulder arms (for the units not carrying a line of this file), bayonets or side arms of these regiments in July 1863 was found in the reports of the division or in the histories on disk; the Official Records print no ordnance return by regiment for the Third Corps.",
+  "register_proposal": "cs-heth-02-arms-dress.md"
+ },
+ "us-11c:0268": {
+  "type": "gap",
+  "id": "us-11c:0268",
+  "unit_ids": [
+   "us-11c-1d-gilsa-41ny",
+   "us-11c-1d-gilsa-54ny",
+   "us-11c-1d-gilsa-68ny",
+   "us-11c-1d-gilsa-153pa",
+   "us-11c-1d-ames-17ct",
+   "us-11c-1d-ames-25oh",
+   "us-11c-1d-ames-75oh",
+   "us-11c-1d-ames-107oh",
+   "us-11c-2d-coster-134ny",
+   "us-11c-2d-coster-154ny",
+   "us-11c-2d-coster-27pa",
+   "us-11c-2d-coster-73pa",
+   "us-11c-2d-smith-33ma",
+   "us-11c-2d-smith-136ny",
+   "us-11c-2d-smith-55oh",
+   "us-11c-2d-smith-73oh",
+   "us-11c-3d-schimmelfennig-82il",
+   "us-11c-3d-schimmelfennig-45ny",
+   "us-11c-3d-schimmelfennig-157ny",
+   "us-11c-3d-schimmelfennig-61oh",
+   "us-11c-3d-schimmelfennig-74pa",
+   "us-11c-3d-krzyzanowski-58ny",
+   "us-11c-3d-krzyzanowski-119ny",
+   "us-11c-3d-krzyzanowski-82oh",
+   "us-11c-3d-krzyzanowski-75pa",
+   "us-11c-3d-krzyzanowski-26wi"
+  ],
+  "field": "dress",
+  "kit_field": "flag_or_instrument",
+  "searched": [
+   {
+    "source_id": "OR27-1",
+    "terms": "reports R243 to R263: regex uniform|jacket|blouse|trousers|shoes|boots|barefoot|cap|hat|overcoat|blanket|knapsack|haversack|badge|clothing: R251 (Smith) and R256 (Dobke) give the lines of this file; nothing else on dress"
+   },
+   {
+    "source_id": "NY-GB-1900",
+    "terms": "the sections of the regiments named in groups.json and each designation in the New York, Pennsylvania, Fox, Battles and Leaders and Ohio volumes: regex zouave|uniform|blouse|jacket|trousers|pantaloons|barefoot|gaiter|overcoat|knapsack|badge|clothing|shoes|caps|hats|sash; hits read (those of the 41st, 43rd, 119th and 157th sections that belong to other regiments are not used)"
+   },
+   {
+    "source_id": "OR27-1",
+    "terms": "QC-12 re-search, regex flag|colou?rs?\\b|banner|standard|guidon|drum|bugle|fife|band\\b|instrument over the whole of the OR27 reports that carry lines of the listed units (R009, R013, R245, R246, R247, R248, R251, R252, R256, R258, R259, R260, R261, R262, R263; 1 hits in all): 1 hit (R013): the surname Flagg in a list of officers; not a flag."
+   }
+  ],
+  "result": "not_found",
+  "note": "The local record does not describe the flag_or_instrument of these regiments in July 1863.",
+  "register_proposal": "us-11c-02-arms-dress.md"
+ }
+}

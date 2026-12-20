@@ -48,6 +48,10 @@
                      or a unit that is not tied to the person, a calendar day without the year of the line in the text around it (a day of 1862 is not a day of 1863), a designation matched
                      by a near word (Andrew for Andrews)
 
+QC 13 rules (tools/bt/kit_evidence_qc13.py, hooked in kit_evidence_check.py): CLAIM_TOKENS_IN_SUPPORT (a name, rank, company letter, designation, number, date or quoted phrase that a free-text member of the value asserts
+                     is in neither the quote nor a declared anchor), QUOTE_NAMES_UNIT (a table row, list, footnote or heading quote that carries no name token of the unit has no row-label anchor),
+                     ASOF_DAY_IN_SUPPORT (a day of as_of or of change.date stands in neither the quote nor an anchor: the line is tier inferred and its note names the basis), GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES (gap lines).
+
 Optional members of an evidence line that these rules read:
     anchor          [{"text": <12-600 characters of the same source and report, as the source prints them>, "offset": <character offset>}]  a heading or caption that names what the quote leaves out
     hedge           {"word": "less than", "bound": "upper" | "lower" | "approx"}  the bound word of the quote and what it does to the figure
@@ -61,7 +65,7 @@ import collections, datetime, difflib, functools, itertools, json, re
 RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAMES', 'FIGURE_DISAGREE', 'ENLISTED', 'HEDGE', 'CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_REPORT_DAY',
               'ASOF_SRC_DAY', 'ASOF_ENDPOINT', 'ASOF_SIGNATURE', 'ASOF_REPORT_ARRIVAL', 'ASOF_REPORT_ARRIVAL_OWN', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH',
               'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED', 'GIVEN_NAME_UNPRINTED',
-              'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'QUALIFIED_FIGURE_BOUND', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'GAP_TERMS_COVER_FIELD')
+              'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'QUALIFIED_FIGURE_BOUND', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'GAP_TERMS_COVER_FIELD', 'CLAIM_TOKENS_IN_SUPPORT', 'QUOTE_NAMES_UNIT', 'ASOF_DAY_IN_SUPPORT', 'GAP_SCOPE_DECLARED', 'GAP_SEARCH_ALL_SOURCES')
 GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
                'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
@@ -70,7 +74,7 @@ GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DA
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
-ADVISORY = ()     # rules whose hits are listed as warnings (none: PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED were advisory until QC 12, when their hits were repaired)
+ADVISORY = ('CLAIM_TOKENS_IN_SUPPORT', 'QUOTE_NAMES_UNIT', 'ASOF_DAY_IN_SUPPORT', 'GAP_SEARCH_ALL_SOURCES')     # QC 13 rules: warnings until the 26 groups hold no hit (then removed from this list); # rules whose hits are listed as warnings (none: PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED were advisory until QC 12, when their hits were repaired)
 
 
 def level(code):
@@ -1618,7 +1622,7 @@ def duplicate_findings(lines):
     return out
 
 
-_TRACE_RE = re.compile(r"\bQC[ -]?\d+\b|\bday re-?read\b|\bre-?read(?:ing)?\b|(?-i:\bthe engineer(?:'s|\s+(?:read|reads|took|takes|chose|sets?|has))\b)|\bthe old note\b|\bthe first reading\b|\bas_of was\b|\bwas (?:the span|the single day)\b|\bday-read(?: QC)?\b|\bon re-?reading\b"
+_TRACE_RE = re.compile(r"\bQC[ -]?\d+\b|\bday re-?read\b|\bre-?read(?:ing)?\b|(?-i:\bthe engineer(?:'s|\s+(?:read|reads|took|takes|chose|sets?|has))\b)|\bthe old note\b|\bthe first reading\b|\bas_of was\b|\bwas (?:the span|the single day)\b|\bday-read(?: QC)?\b|\bon re-?reading\b|\bthe earlier line (?:gave|said|had|was|read|recorded|stated)\b|\bearlier recorded\b|\bearlier (?:reading|value|version)\b|\bwas earlier\b"
                        r"|\((?:was|were|had been)\b[^)]{0,80}?(?:\d{4}-\d\d-\d\d|\d{1,2}(?:st|nd|rd|th|d)? ?(?:to|-|\u2013) ?\d{1,2}|\bJuly\b|\bJune\b|single day|the span)[^)]{0,80}\)", re.I)
 
 
