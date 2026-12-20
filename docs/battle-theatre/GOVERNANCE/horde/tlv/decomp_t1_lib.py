@@ -3,6 +3,7 @@ Names are short keys for files of the held library; every quotation is cut from 
 import os, sys
 from decomp_lib import R, ROOT, scan, BASE
 import tl_cite_text as T
+import merge_timeline_verification as M
 
 L = lambda p: os.path.join(ROOT, 'tmp', 'library', p)
 FILES = {
@@ -100,10 +101,14 @@ def recut(r, rid, key, pieces, new_key=None, pick=None, page=None):
         hs = T.find_all(path, pieces[0] if isinstance(pieces, list) else pieces)
         near = [i for i, h in enumerate(hs) if abs(h[0] - (c.get('text_offset') or 0)) < 400]
         pick = near[0] if len(hs) > 1 and near else None
+    pieces = [p.rstrip('- ') for p in ([pieces] if isinstance(pieces, str) else pieces)]
     n = T.cite_text(path, pieces, 'd_' + (new_key or key), c.get('source_id'), c.get('work'), page or c.get('printed_page'), c.get('page_basis'), pick=pick, author=c.get('author'))
     for k in ('part', 'report_id', 'source_class', 'evidence_class', 'library_index'):
         if c.get(k) is not None:
             n[k] = c[k]
+    ok, why = M.check_quote(n, {}, {'hits': 0, 'misses': 0})
+    if not ok:
+        raise ValueError('%s/%s: the re-cut quotation is not found again at its offsets (%s): %r' % (rid, key, why, n['quote'][:160]))
     n['recut_of'] = '%s/%s (the stored offsets no longer gave the quotation)' % (rid, key)
     r.cites[n['key']] = n
     return n['key']
