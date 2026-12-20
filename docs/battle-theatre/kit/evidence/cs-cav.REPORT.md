@@ -42,3 +42,7 @@ No required pair is open. Not done beyond the pairs: officer lines (Stuart's inc
 Corrections after the independent check of the evidence (checker exit 0 with `--coverage --require-complete`); details in `GOVERNANCE/horde/ws-kit/QC-SWEEP-2026-11-24.md`.
 - Sweep A, dagger and asterisk marks of the Addenda return of casualties (pp. 338-346): 1 lines (0228).
 cs-cav:0228 carries the blank-row caveat of the footnotes of pp. 345-346.
+
+
+## Gap search, December 2026
+The gaps were searched again over all held texts (corpus of 2,386 files; log section 'Gap search, cs-cav' in GOVERNANCE/horde/ws-kit/QC-SWEEP-4-LOG.md): 9 lines added (cs-cav:0291-0299: McGregor's and Griffin's batteries from Stuart's inclosures Nos. 2, 5 and 6, the horses of the 7th Virginia, the strength of the 12th Virginia and of White's battalion, the commanders of the Phillips Legion and of the 36th Battalion from the organization table of 31 July 1863); 18 gaps stand, each with a precision record.

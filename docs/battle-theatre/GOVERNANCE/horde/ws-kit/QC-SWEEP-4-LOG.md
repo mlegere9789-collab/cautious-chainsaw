@@ -4031,3 +4031,32 @@ Statement found and not entered as a conversion. The artillery report of Jones's
 
 ### Checks, Confederate groups
 All 26 groups exit 0 plain (`--coverage --require-complete`) and `--strict` (run on the committed tree after cs-art-2c; cs-pickett run again after its dress gaps were split); `kit_evidence_selftest.py` 199 checks, 0 failed; pytest of the kit evidence tests (rules, qc13, qc13fix, qc14, qc15, digitread) and of the gap-search tests (gap_search2, gap_search_cs, gap_search_items) green; `check_governance.py` exit 0, ok true.
+
+## Gap search, cs-cav
+
+Lane: group cs-cav (21 gaps, 4,077 cards in the Confederate search of corpus 3e8b769d13c2, 3,553 groups of copies, among them the 1,235 passages not read one by one before) and the Hunterstown flag of the previous lane. Every card was read except the mentions set aside by the measured rules; the earlier lane's 'mechanical rules without display' (4,059 old auto dispositions of these gaps) and pattern-filtered passages are replaced by the new record of the gaps (the old entries stand beside it and are not read by the checker for these gaps).
+
+### Hunterstown (cs-art-2c)
+Jones's report (OR vol. 27 part 2, report 478, p. 495, read on the scan at 150 dpi): 'On the 2d, I ordered two guns of Captain Green's battery ... to report to General Hampton at Hunterstown, where he engaged the enemy, with a loss of 1 man killed and 1 sergeant and 14 men wounded.' Entered as cs-art-2c:0138 (inferred: the print does not say in so many words whose loss it is, the 'he' follows General Hampton), alternative C of the conflict set cs.art.louisiana_guard|casualties|hunterstown-2-july with the Addenda row (0108, A) and Green's nominal list (0109, B): 2 killed and 5 wounded for the whole battery, against 15 wounded of the two guns on one day; no default. Green's own report (p. 497) has the section at Hunterstown from the evening of 2 July.
+
+### Result
+| | gaps | outcome |
+|---|---|---|
+| cs-cav before | 21 | all with the first-index note ('2143 files') |
+| cs-cav after | 18 | each with a precision record (the notes say 2386 files and carry the counts); 3 gaps left the file because every unit of them has a line |
+
+Lines added (9, cs-cav:0291-0299), found by reading the passages, not by the rules:
+- Casualties of the horse artillery rows in Stuart's inclosures (OR27-2 R565, read on the scans at 300 dpi; the OCR of those tables lacks most labels): McGregor's battery 5 missing (Inclosure No. 2, p. 714, march from Rector's Cross-Roads to Gettysburg including Hanover), 1 wounded and 5 missing (No. 5, p. 716, Funkstown and Boonsborough), 4 wounded (No. 6, p. 717, from the recrossing of the Potomac); Griffin's battery 3 wounded (No. 5). The earlier gap said these rows are blank; they are not. The headings print no day: the days of the lines are those of Stuart's report (inferred). Gap 0278 left the file.
+- Horses of the 7th Virginia Cavalry: 'Our loss in horses was - Killed, 8; wounded, 15' (Marshall's report of 10 June 1863, p. 758, the action of 9 June; the card of this passage was not among the candidates of the horse gap: found by reading the card of the arms gap beside it).
+- Strength: the 12th Virginia Cavalry 550 (New York Monuments Commission, vol. 1 p. 106, the deduction of the regiment from the return of 31 May; inferred) and White's battalion 200 (SHSP vol. 5 p. 166; General Early, SHSP vol. 6 p. 18, 'did not exceed 200', is named in the note and is not a second line because a bound and a figure of one battalion would be read as a conflict).
+- Commanders: Lieut. Col. W. W. Rich, Phillips Legion, and Maj. J. W. Sweeney, 36th Battalion Virginia Cavalry (organization table of the Army of Northern Virginia of 31 July 1863, OR27-3 pp. 1062-1063; documented as of 31 July). The gaps 0270 and 0271 said that no commander is printed in the table of OR27-2 p. 290: true of that table; the table of part 3 prints both.
+
+Passages that state something but do not belong to a gap: McClellan's 'not less than 1,800' for Jenkins' brigade with White's battalion joins two units; Munford's table (p. 739) leaves the horse columns of the 4th Virginia blank (no figure); the strengths of the 1st, 2d, 3d and 5th Virginia printed by the history of the Sixth New York Cavalry (350, 400, 175 and 300 men) belong to the days about Chancellorsville (spring 1863), the 400 men of the 1st to 3d Virginia to Kelly's Ford (March 1863), and Funsten's 120 men of the 11th Virginia to February 1863: other days.
+
+Gaps that stand: strength of 14 regiments and battalions of Hampton's, Fitz. Lee's, W. H. F. Lee's and Jones' brigades and of the Jenkins, horse artillery and Imboden units (no regimental figure of June or July 1863 in any held text: the returns of 20 and 31 July print the cavalry rows blank); casualties of Jenkins' brigade and its five units (Stuart's tables print the row 'Jenkins' Brigade' with 'No report'; McClellan: 'no report was received'; the Final Report: 'no casualty return was made'), of the 1st Maryland Battalion and of the 18th and 62d Virginia and McNeill's company; arms, horses and dress of the units listed in each gap; the guns of Moorman's battery.
+
+### Measurement of the exclusion rules on this group (gap-search-cs-cav-rules.json)
+X1_ARM_CS 300 read of 810 in the reservoir, 0 misses; X2_SCOPE_CS 334 read of 873, no miss for the figure gaps; for the commander gaps 2 of the 12 mentions read state the commander (the table of OR27-3): the rule is not used for those two gaps, which were searched again by their own words in all held texts; X2_ITEM_CS 300 of 419, 0 misses; X5_CONTEXT_CS 300 of 443, 0 misses; X0_FORM_CS 300 of 5,622, 0 misses (upper bound 1.22% at 95% for a sample of 300 with no miss, which by itself is above the 1% the checker asks: the recorded rules stay those of the Confederate population, read at 420 and 405, with upper bounds under 0.91%; this reading of the group's own mentions is an added check of them, and it found the one class they would have missed, the commander gaps).
+
+### Checks
+cs-cav plain and strict exit 0 (cs-cav joins STRICT_GROUPS); cs-art-2c plain and strict exit 0 with the conflict set.
