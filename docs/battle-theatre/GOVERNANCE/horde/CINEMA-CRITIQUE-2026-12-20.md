@@ -271,3 +271,62 @@ Pictures, data and logs: `cinema-2026-12-20/round5/` (software GL, SwiftShader, 
 5. The key blend is not behind the Settings switch (a continuity fix); the "earlier formula exactly" with the switch off now means the earlier exposure, not the earlier key.
 
 **Checks.** Node: night 24 (17 new or rewritten, red against the Round 4 code), grade 9 (4 new), fx3d 43, unit 14, weather3d 16, director 16, overlay-marks 10: all pass. Mutation check of the new code (`round5/mutate5.py`, `mutation5.log`): 34 mutants, 33 killed; the survivor (dawn floor as a hard maximum instead of the smooth positive part) differs by 0.0003 in the exposure's second difference and is not distinguishable on any frame. Q23 at HEAD against HEAD plus the key blend, shadow lift and Settings text: 108 items, zero item differences (`q23-before-HEAD.json`, `q23-after-with-round5.json`; the live count moves with the Q23 lane's own work: 78/22/2/6 at that time). Q03 FAIL 950/453/1/3/1 of 1,408, identical to Round 4 (`q03.log`).
+
+# Round 6 (2026-12-20, same day): Q03 re-run, a fresh look at the film view on every day, and four fixes
+
+Pictures, data and logs: `cinema-2026-12-20/round6/` (README there). Software GL (SwiftShader, headless system Chrome, 1280 x 720 and 1440 x 900 at deviceScaleFactor 1), every picture LOOKED AT; real-GPU confirmation and the listening review remain owed. Decisions: `decision_log.md` DEC-CIN6 (CIN6-1 to CIN6-5), DELEGATED under DEC-DELEG-K, reversible. Register proposal `register/proposed/cinema6/cinema6-film-view-presentation.md`. No milestone is claimed; nothing was deployed.
+
+## 1. Q03 re-run after the Round 5 dawn exposure floor
+
+`python3 -I tools/bt/gates/q03_anachronism.py --out round6/q03` through `tools/horde/bench.sh` on the tree at 5beb8e50 (which has the dawn floor): **FAIL, 1,408 items: PASS 950, FAIL 453, NOT-RUN 1, BLOCKED-INPUT 3, N/A 1** (`round6/q03.log`). Against the 950 / 453 of Round 5: identical totals, and **0 item differences** against the committed `gate_results/Q03.json` (`round6/q03-items.json` holds id and verdict of every item). So the reasoning of Round 5 ("a render exposure change cannot touch an anachronism item") is now measured, not reasoned. The 453 failures are the old ones (record gaps and owner decisions, Q03-TRIAGE.md); nothing was lowered.
+
+## 2. The fresh critique: what still reads as a prototype, ranked
+
+What was looked at: 23 camera moments across all days (`round6/before/`: 1 Jul dawn, McPherson Ridge, the town, Cemetery Hill dusk; 2 Jul dawn, Devil's Den, the Wheatfield, Little Round Top, the Peach Orchard, Culp's Hill at 20:30 and 23:00; 3 Jul Culp's Hill morning, the cannonade at 13:20 and 13:40, the advance at 15:00, the Angle at 15:25, dusk, night; 4 Jul dawn and afternoon; two hospital sites; the epilogue) and the director's eight shots at two points each (`round6/before-film/`). Places on the loaded ground only: **the Chambersburg Pike and the Hagerstown Road lie outside it, so the retreat of 4 to 5 July cannot be filmed on the road it took** (the script skips them and says so; known gap `cinema3-terrain-extent-first-day`). I did not get a controlled motion sheet of a regiment (my first try put the camera in a wood and picked cavalry; the script was dropped): **crowd animation variety and formation behaviour in motion are not judged here**, only from stills.
+
+1. **The mark on every man hides the crowd at film distance (not changed).** At 100 to 200 m (`after-film/film-1-0.95.jpg`, `film-6-0.95.jpg`) the purple triangle on each man (gate Q23.5, EG-0001) is what the eye reads; the 3D men are visible only in gaps and where the mark thins. The marks are required; whether they may be thinner or fainter in the film view is an owner question (DEC-CIN6-5, register proposal).
+2. **Trees (open, G2).** Faceted blob crowns of a few shapes, flat dark green, huge when the camera is near (`after-film/film-6-0.95.jpg`, the first 130 m try of the Angle put the Copse across the lens). Reads as a game prop at 20 to 60 m.
+3. **The ground (open, G1).** The 2022 aerial at about 3 m a texel is soft close up and carries modern ground; large flat dark patches show in some frames. The 1863 crops are painted over it only where the vegetation layer has units.
+4. **Smoke (open, G3).** One soft grey cloud per battery, no bank and no rolling (`before-film/film-5-0.7.jpg`, `before/3jul-advance-1500.jpg`). Not touched: the model is physical and tied to the guns placed; the rest are open gaps.
+5. **Ground texture seams: FIXED (CIN6-1).** From 2 July the fields showed 8 m squares of trampled ground (`cmp-trample-3jul-1320.jpg`, `cmp-trample-3jul-1930.jpg`).
+6. **Depth of field artefacts: FIXED (CIN6-2).** Dark ring around blurred crowns, hard blurred edges, ghosting of the horizon (`cmp-dof-lrt.jpg`).
+7. **UI chrome and collisions in the film view: FIXED in part (CIN6-3).** Labels printed over the caption and the legend (`cmp-labels-dawn.jpg`, `cmp-film-angle.jpg`); the three-line open-gap tray is one line now. Still there: the legend and the vegetation notice are two stacked boxes at the lower right in every frame, and the tray is 870 px wide at 1440; they are required marks and the owner's design call.
+8. **Camera (improved, CIN6-4).** The film ended 170 to 300 m out, where a man is 5 to 8 pixels; five shots now close to 110 to 190 m (`cmp-film-devils-den.jpg`, `cmp-film-angle.jpg`, `cmp-film-cannonade.jpg`). Still one move for every shot (an eased dolly, a push-in of 8 degrees, a crane lift); no cut-ins, no handheld, no rack focus.
+9. **Terrain extent on 1 July (open, G4, known).** The ground ends in a cliff at McPherson Ridge (`before/1jul-mcpherson-0900.jpg`).
+10. **4 July (open, G5).** Rain and haze wash the picture to near white beyond 150 m (`before/4jul-seminary-1400.jpg`); the weather record gives rain, not this much white.
+11. **November shadows (open, G6).** Hard polygon shadow edges (`before/epilogue-1119.jpg`).
+12. **Night and dawn.** After Round 5 the open-camera frames read as moonlit hills with stars (`before/3jul-night-2300.jpg`, `before/3jul-dusk-1930.jpg`); my in-crown test camera at 20:30 on 2 July is nearly black (`before/2jul-culps-2030.jpg`: the inside of a wood, the gate's informational in-crown fixture shows the same). Dusk and golden hour are the best frames of the product. The 4 July dawn in rain is flat grey.
+13. **Not judged, said plainly:** sound-delay cues in the picture (a stills run cannot show a flash before its sound), flags and colours at their drawn size (a few pixels at film distance), fences and walls as geometry (only their marks are legible at these distances), performance dropouts (software GL draws a frame in 1.0 to 3.1 s; the first frame after a camera cut takes 11 to 265 ms of page time and means nothing about a GPU).
+
+## 3. What was changed (all presentation; the table of first visits, the units, tiers, arrivals and gates are untouched)
+
+| Fix | Files | Test |
+|---|---|---|
+| Trampled ground read smoothly (cubic blend of four cells, lattice bent by 4.5 m at most) | `app/src/ext/vegetation/gl.mjs`, `shell.mjs`, `plan.mjs` | `tests/vegetation-visit-soft.test.mjs` (7); native GLSL compile `vegetation-glsl.py` OK (llvmpipe, 4 programs linked, uniforms active) |
+| Depth-aware depth of field (GLSL and WGSL) | `render/prototype/src/webgl2.mjs`, `shaders.mjs` | `tests/cinema-dof.test.mjs` (5); WGSL compiled by the browser with a negative control `tests/cinema-wgsl-post.mjs` |
+| The film's caption, legend and notice are claimed first by the label placer; one-line gap tray in the film view | `app/src/overlay.mjs`, `theatre.mjs` | `tests/overlay-marks.test.mjs` (12, 2 new) |
+| Closing rigs of five shots | `app/src/director.mjs` | `tests/director.test.mjs` (17, 1 new); path scan `tests/cinema-film.mjs` (0 outside the ground, 0 inside a crown on all five) |
+
+Mutation check (`round6/mutate6.py`, `mutation6.log`): 22 mutants of the new code (ramp, bend, cubic, cell centre, fourth cell, unfiltered read, table edge, claims, tray text and flag, rigs, DOF reach, behind-tap, area weight, probes, in both shader texts), **22 killed** (a first run had one real survivor, the table edge, which got a test; one equivalent mutant is named in the script).
+
+## 4. Checks
+
+- **Q10, 82 minutes re-measured with the scan tool** (the eight lowest-mean minutes of each of the nine nights and the ten gate minutes, same camera, thresholds unchanged; `round6/night-rerun.jsonl`): 76 identical to the Round 5 value to the digit, 6 differ by 0.02 at most; minimum mean **25.05** (10 Jul 03:51, unchanged), 5th percentile at least 13, no near-black pixel, Michelson at least 0.39. **Not** all 4,917 minutes: the changes touch the ground cover's trampled edge (night frames) and nothing else of the night frame; the minutes with the least margin were the ones re-run.
+- **Q10 gate `sky.spec.mjs`:** **PASS, 7 of 7** (`round6/q10-run.log`, `round6/results-sky.json`, run through `tools/horde/bench.sh node --test app/tests/sky.spec.mjs`); every number of the ten gate times equals the Round 5 value to 0.003 (e.g. 31.5 at 3 Jul 22:00, 42.5 at 4 Jul 03:30, 34.4 at 9 Jul 00:30; day 85.0). The mutation script was run while this gate ran; its results equal Round 5's, so no page loaded a mutant.
+- **Q23:** FAIL, 108 items, PASS 81, FAIL 19, NOT-RUN 2, N/A 6 on a clean worktree of HEAD and on HEAD plus these files: **0 item differences and 0 differences in any reason** (`round6/q23-before-HEAD.json`, `q23-after-with-round6.json`). (The live count moved from Round 5's 78 / 22 with the Q23 lane's own work.)
+- **Q03:** section 1, 950 / 453 unchanged.
+- Node: night 24, grade 9, fx3d 43, unit 14, weather3d 16, director 17, overlay-marks 12, label-placer 7, scene-marks 4, vegetation 43, vegetation-shell 7, vegetation-scene 3, vegetation-wind 4, vegetation-visit-soft 7, cinema-dof 5, structures3d 14, ui-marks 16, holding-strip 11: all pass. `timeline-overlay.test.mjs` has one failing test ("the seeded, unverified pill ...") that fails the same way on the tree without these changes (the timeline seed file is in flux in another lane); not touched.
+- Copy audit of a fresh pack: **0 blocking hits** (272 files, 230 allowed). `check_governance.py`: see the commit note.
+
+## 5. Law check (round 6)
+
+No unit, soldier, horse, gun, wagon, flag, earthwork, fence or tree was added, removed, moved or given an earlier arrival; the table of first visits, which ground is trampled when, is exactly the record-driven table (only the edge is drawn ragged); no tier mark was removed, made smaller or hidden (the gap tray says the same first sentence, the legend and the notice stay); no gate threshold or night constant was changed; nothing historical was written to fill a gap (G1 to G6 are listed as render-quality gaps, not filled); no host circumvented; nothing deployed.
+
+## What is left, ranked (after round 6)
+
+1. **Owner:** the per-man mark in the film view (DEC-CIN6-5); real-GPU look at everything in rounds 1 to 6; the listening review.
+2. **Trees** (G2): crown shapes with real branch structure and variation, as a mesh and shader job in the vegetation lane, judged on a GPU.
+3. **Smoke banks** (G3) once the batteries are placed; wind-sheared rolling banks tuned on GPU goldens.
+4. **A controlled motion sheet of a regiment** on open ground (march, halt, fire, advance) to judge animation variety and formation behaviour; the first try failed (camera in a wood).
+5. **More than one camera language:** cut-ins, a low ground-level beat, a held rack focus; each as a registered director choice.
+6. **Ground close-up quality** (G1): finer texture detail or measured 1863 cover; 4 July haze (G5); November shadow resolution (G6); the first-day terrain extent (G4).
