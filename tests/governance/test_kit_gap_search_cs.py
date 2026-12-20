@@ -9,6 +9,14 @@ import kit_gap_search2 as S
 import kit_gap_precision as GP
 
 
+def setUpModule():
+    C.install()
+
+
+def tearDownModule():
+    C.uninstall()
+
+
 class Designations(unittest.TestCase):
     def test_printed_forms_of_the_confederate_states(self):
         for tx, want in [('the Twenty-sixth North Carolina', (26, 'north carolina')), ('26th N. C. Troops', (26, 'north carolina')), ('the 18th Va.', (18, 'virginia')), ('3d S. C. Battalion', (3, 'south carolina')),
@@ -86,12 +94,15 @@ class ErrorLevel(unittest.TestCase):
         plain = {'type': 'gap', 'result': 'not_found', 'scope': {}}
         self.assertFalse(GP.error_level('cs-hood', plain))
         self.assertFalse(GP.error_level('cs-hood', {'type': 'gap', 'result': 'ocr_unreadable', 'scope': {}}))
+        for g in ('cs-art-3c', 'cs-art-2c', 'cs-pickett'):
+            self.assertTrue(GP.error_level(g, plain), g)
+        before = GP.STRICT_GROUPS
         GP.STRICT_GROUPS = ('cs-hood',)
         try:
             self.assertTrue(GP.error_level('cs-hood', plain))
             self.assertFalse(GP.error_level('cs-hood', {'type': 'gap', 'result': 'ocr_unreadable', 'scope': {}}))
         finally:
-            GP.STRICT_GROUPS = ()
+            GP.STRICT_GROUPS = before
 
 
 if __name__ == '__main__':

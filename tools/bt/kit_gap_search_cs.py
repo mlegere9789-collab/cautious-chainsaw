@@ -392,11 +392,33 @@ def cs_scope_hits(region, s_rel, e_rel, f, kf, rx, kind):
     return hits
 
 
+_PATCHED_ATTRS = ('GS2', 'doc_list', 'STATES', 'STATEKEYS', '_ALLSTATE', '_NUM', '_MID', 'MASTER', 'UNIT_LINE', 'scope_hits', 'own_segments', 'all_gap_units', 'us_gaps', 'unit_spec', 'corps_tokens', 'context_regex',
+                  'classify_designation', 'OLD_SENTENCE', 'rule_text_short', '_AFTER_NAME')
+_PATCHED_BOXES = ('EXTRA_PATTERNS', '_EXTRA_RX', 'WHOLE_DOC_OWN', 'POSITIONAL', 'FORMS', 'RULES')
+_snapshot = None
+
+
+def uninstall():
+    """Give the shared engine its own tables back (the tests of the Confederate side run in the same process as those of the Union side)."""
+    global _installed, _snapshot
+    if not _installed or _snapshot is None:
+        return
+    for a, v in _snapshot[0].items():
+        setattr(G2, a, v)
+    for b, v in _snapshot[1].items():
+        box = getattr(G2, b)
+        box.clear()
+        box.update(v)
+    _snapshot = None
+    _installed = False
+
+
 def install():
-    """Patch the tables of kit_gap_search2 for the Confederate groups (idempotent)."""
-    global _installed, _orig_classify
+    """Patch the tables of kit_gap_search2 for the Confederate groups (idempotent; uninstall() undoes it). Not done at import: a module that imports this one for its functions leaves the Union engine as it was."""
+    global _installed, _orig_classify, _snapshot
     if _installed:
         return
+    _snapshot = ({a: getattr(G2, a) for a in _PATCHED_ATTRS if hasattr(G2, a)}, {b: dict(getattr(G2, b)) for b in _PATCHED_BOXES})
     _installed = True
     G2.GS2 = GS2CS
     G2.doc_list = frozen_doc_list
@@ -559,6 +581,8 @@ def cs_apply(plan_path, scratch_dir):
                           'precision': {'engine': G2.ENGINE, 'index': cid, 'sig': G2.gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
             P_gaps[gid]['sig'] = g['scope']['precision']['sig']
             g['note'] = G2.gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: G2._rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, note_prefix.get(gid))
+            if plan.get('late_texts'):
+                g['note'] = g['note'].replace('Held texts searched in full (%d files)' % nfiles, 'Held texts searched in full (%d files; the %d texts held later were read as well)' % (nfiles, plan['late_texts']), 1)
         for gid, units_out in plan.get('drop_only', {}).items():
             g = gaps_by_id[gid]
             if isinstance((g.get('scope') or {}).get('precision'), dict):
@@ -771,6 +795,8 @@ _orig_own = None
 
 
 def cs_own_segments(uid, units, specs):
+    if os.environ.get('CS_NOOWN') == '1':          # the run over the texts held later: their own sections are those of the main run
+        return []
     out = list(_orig_own(uid, units, specs))
     sp = specs.get(uid) or {}
     n = NC_CAV_TROOPS.get(uid)
@@ -782,9 +808,8 @@ def cs_own_segments(uid, units, specs):
 
 
 
-install()
-
 if __name__ == '__main__':
+    install()
     if len(sys.argv) > 1 and sys.argv[1] == 'phrases':
         cmd_phrases_cs(sys.argv[2])
         sys.exit(0)
