@@ -36,20 +36,27 @@ def surname(name):
 
 
 def unit_commanders(u):
-    """surname -> how the roster holds it: the Official Records commanders (tier, evidence ids) and the printed commanders of the plan's B.3 list."""
+    """surname -> the Official Records commanders of the roster unit (`commanders_verified`: tier and evidence ids). The plan's own printed commanders (`commanders_printed`, its B.3 list) are NOT an anchor: a row of the plan
+    matched against another list of the same plan agrees with itself, it is no second record."""
     out = {}
     for c in u.get('commanders_verified') or []:
         out.setdefault(surname(c.get('name')), {'name': c.get('name'), 'tier': c.get('tier'), 'evidence_ids': c.get('evidence_ids') or [], 'via': 'commanders_verified'})
-    for c in u.get('commanders_printed') or []:
-        out.setdefault(surname(c), {'name': c, 'tier': 'printed', 'evidence_ids': [], 'via': 'commanders_printed'})
     return out
+
+
+def designation_wants(des):
+    """The normalised unit names a printed designation stands for: its `names` (a row that prints one designation for several units, "Pa. F&G"), else its regiment and battery."""
+    if not des:
+        return None
+    if des.get('names'):
+        return {norm_name(n) for n in des['names']}
+    return {norm_name('%s %s' % (des['regiment'], des.get('battery') or ''))}
 
 
 def resolve_ref(ref, roster, kit_batteries):
     """The roster units a reference of a row resolves to. Returns {status: resolved|ambiguous|absent|no_anchor, units, candidates, anchors, kit_known}. Never maps on one anchor where the row prints two."""
     lv = LEVELS[ref['level']]
-    des = ref.get('designation')
-    want_des = norm_name('%s %s' % (des['regiment'], des.get('battery') or '')) if des else None
+    want_des = designation_wants(ref.get('designation'))
     cmd = [surname(c) for c in ref.get('commanders') or []]
     if not want_des and not cmd:
         return {'status': 'no_anchor', 'units': [], 'candidates': [], 'anchors': {}, 'kit_known': []}
@@ -59,7 +66,7 @@ def resolve_ref(ref, roster, kit_batteries):
             continue
         a = {}
         if want_des:
-            a['designation'] = norm_name(u.get('name')) == want_des
+            a['designation'] = norm_name(u.get('name')) in want_des
         if cmd:
             have = unit_commanders(u)
             hit = [c for c in cmd if c in have]
@@ -72,7 +79,7 @@ def resolve_ref(ref, roster, kit_batteries):
         for k in kit_batteries or []:
             ok = True
             if want_des:
-                ok = ok and norm_name(k.get('name')) == want_des
+                ok = ok and norm_name(k.get('name')) in want_des
             if cmd:
                 ok = ok and any(c in re.findall(r'[a-z]+', str(k.get('commanders_printed') or '').lower()) for c in cmd)
             if ok:
@@ -82,6 +89,21 @@ def resolve_ref(ref, roster, kit_batteries):
     if 0 < len(cands) < n:
         status = 'ambiguous'                      # fewer than the row expects is not a resolved reference either (one of two batteries would be a guess)
     return {'status': status, 'units': cands if status == 'resolved' else [], 'candidates': cands, 'anchors': anchors, 'kit_known': kit_known}
+
+
+def shared_entries(units, vb):
+    """Printed entries of the verified battery table that the table attributes to two or more of `units` (one cite: same report, page and offset, same date, same printed figure). [{units, as_of, total, report, page, printed}]."""
+    seen = {}
+    for u in units:
+        for e in (vb.get(u) or {}).get('guns') or []:
+            c = e.get('cite') or {}
+            if e.get('state') != 'present' or e.get('scope', 'battery') != 'battery' or c.get('offset') is None or e.get('total') is None:
+                continue
+            k = (c.get('source_id'), c.get('report_id'), c.get('printed_page'), c.get('offset'), e.get('as_of'), e.get('total'))
+            seen.setdefault(k, {'units': [], 'as_of': e.get('as_of'), 'total': e['total'], 'report': c.get('report_id'), 'page': c.get('printed_page'), 'printed': ' + '.join(str(p.get('printed')) for p in e.get('pieces') or [])})
+            if u not in seen[k]['units']:
+                seen[k]['units'].append(u)
+    return [g for g in seen.values() if len(g['units']) > 1]
 
 
 def day_iso(day):
@@ -120,7 +142,7 @@ def evaluate_row(row, ctx):
         x = res[r['ref_id']]
         label = '%s (%s)' % (r['printed'], r['ref_id'])
         ev_refs.append({'ref_id': r['ref_id'], 'printed': r['printed'], 'status': x['status'], 'units': x['units'], 'candidates': x['candidates'], 'kit_known': x['kit_known'],
-                        'anchors': {k: {a: v for a, v in d.items()} for k, d in x['anchors'].items()}, 'mapping_tier': MAPPING_TIER})
+                        'anchors': {k: {a: v for a, v in d.items()} for k, d in x['anchors'].items()}, 'anchors_used': sorted({a for d in x['anchors'].values() for a in d}) if x['status'] == 'resolved' else [], 'mapping_tier': MAPPING_TIER})
         if x['status'] == 'resolved':
             add('ok', 'the reference %s resolves to the roster unit(s) %s by %s' % (label, x['units'], ' and '.join(sorted({a for d in x['anchors'].values() for a in d}))))
         elif x['status'] == 'ambiguous':
@@ -159,14 +181,23 @@ def evaluate_row(row, ctx):
         if len(key_days) != len(top_leaf):
             add('fail', 'the unit(s) %s have no entry minute: the product never puts them on the field' % [u for u in top_leaf if u not in key_days])
             continue
-        cnt = [ctx['guns_on'](bat[u], key_days[u]) for u in top_leaf]
-        lo_s, hi_s = sum(min(c) for c in cnt), sum(max(c) for c in cnt)
+        # every day the row prints is compared (the day of the unit's own entry where the row prints none): a count that holds on the first day and not on a later printed day is a contradiction
+        days_cmp = sorted({day_iso(d['day']) for d in row['days']}) if row.get('days') else None
+        per_day = {}
+        for dk in days_cmp or sorted(set(key_days.values())):
+            us = top_leaf if days_cmp else [u for u in top_leaf if key_days[u] == dk]
+            cnt = [ctx['guns_on'](bat[u], dk) for u in us]
+            per_day[dk] = (sum(min(c) for c in cnt), sum(max(c) for c in cnt))
+        lo_s, hi_s = min(v[0] for v in per_day.values()), max(v[1] for v in per_day.values())
+        shown = lambda lo, hi: lo if lo == hi else [lo, hi]  # noqa: E731
         if g and (g.get('count') is not None or g.get('count_range')):
             lo_p, hi_p = (g['count'], g['count']) if g.get('count') is not None else g['count_range']
-            if lo_s >= lo_p and hi_s <= hi_p:
-                add('ok', 'the product draws %s guns for %s on %s; the row prints %s' % (lo_s if lo_s == hi_s else [lo_s, hi_s], r['printed'], sorted(set(key_days.values())), g['printed']))
+            bad_days = {dk: v for dk, v in per_day.items() if not (v[0] >= lo_p and v[1] <= hi_p)}
+            if not bad_days:
+                add('ok', 'the product draws %s guns for %s on %s; the row prints %s' % (shown(lo_s, hi_s), r['printed'], sorted(per_day), g['printed']))
             else:
-                add('fail', 'the product draws %s guns for %s on %s; the row prints %s (%s)' % (lo_s if lo_s == hi_s else [lo_s, hi_s], r['printed'], sorted(set(key_days.values())), g['printed'], [lo_p, hi_p]))
+                guns_txt = ' / '.join('%s on %s' % (shown(*v), dk) for dk, v in sorted(bad_days.items())) if len(bad_days) > 1 else str(shown(*list(bad_days.values())[0]))
+                add('fail', 'the product draws %s guns for %s on %s; the row prints %s (%s)' % (guns_txt, r['printed'], sorted(bad_days), g['printed'], [lo_p, hi_p]))
         elif r['level'] != 'brigade':
             if hi_s > 0:
                 add('ok', 'the product draws guns (%s) for %s' % (hi_s, r['printed']))
@@ -185,6 +216,17 @@ def evaluate_row(row, ctx):
             br = ctx['bres'].get(uid)
             if br == 'FAIL':
                 add('fail', 'the per-battery comparison of %s with the verified battery table FAILs' % uid)
+            elif br != 'PASS':                                   # no row, no verified count, no table, a run that was not made: the count the row stands on is not compared with the verified battery table (GATE-SPEC GE-2)
+                add('blocked', 'the per-battery comparison of %s with the verified battery table is %s, not PASS: the count the product draws is not equal to a verified count' % (uid, br or 'missing'))
+        # one printed entry of the verified table that the table attributes to several units of the reference (Hunt prints "Ricketts' (F and G, First Pennsylvania, six 3-inch)" once): the figure is the pair's, the product may not draw it for each
+        for grp in shared_entries(top_leaf, ctx.get('vb') or {}):
+            cnt = [ctx['guns_on'](bat[u], grp['as_of']) for u in grp['units']]
+            lo_g, hi_g = sum(min(c) for c in cnt), sum(max(c) for c in cnt)
+            what = '%s p. %s, "%s"' % (grp['report'], grp['page'], grp['printed'])
+            if lo_g == grp['total'] and hi_g == grp['total']:
+                add('ok', 'the verified table prints one entry (%s) for the units %s together: %d guns, and the product draws %d' % (what, grp['units'], grp['total'], lo_g))
+            else:
+                add('fail', 'the verified table prints one printed entry (%s) for the units %s together: %d guns on %s; the product draws %s' % (what, grp['units'], grp['total'], grp['as_of'], shown(lo_g, hi_g)))
     # totals and numbers of batteries
     tot, nb, pool = row.get('total'), row.get('n_batteries'), row.get('pool')
     top = [r for r in refs if not r.get('container')]
@@ -244,5 +286,6 @@ def evaluate_row(row, ctx):
     elif result == 'BLOCKED-INPUT':
         reason = '%s: ' % row['id'] + '; '.join(c['name'] for c in blocks)
     else:
-        reason = 'emplacement %s: every comparison the printed row allows holds (%d); the identity of the named batteries with roster units is %s (%s)' % (row['id'], len([c for c in conds if c['v'] == 'ok']), MAPPING_TIER, 'designation and Official Records commander anchors')
+        anchors = '; '.join('%s: %s%s' % (e['ref_id'], ' and '.join(e['anchors_used']), ' (single anchor)' if len(e['anchors_used']) == 1 else '') for e in ev_refs if e['anchors_used'])
+        reason = 'emplacement %s: every comparison the printed row allows holds (%d); the identity of the named batteries with roster units is %s (anchors used, %s)' % (row['id'], len([c for c in conds if c['v'] == 'ok']), MAPPING_TIER, anchors or 'none: the row names no unit')
     return result, reason, ev

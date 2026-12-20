@@ -23,8 +23,9 @@ const { CREW_POSTS, GUN_INTERVAL_M, GUN_PERIOD_S, CREW_SIZES, CREW_DEFAULT, worl
 const { CrowdAnim, CREW_PER_GUN } = await imp('src/crowd/anim.mjs');
 const { ClipLibrary } = await imp('src/anim3d/library.mjs');
 const { CORE } = await imp('src/crowd/clips.mjs');
-const { drillMachine, PLAN_DRILL_STATES, CYCLE_ORDER } = await imp('src/anim3d/gun-drill-states.mjs');
+const { drillMachine, PLAN_DRILL_STATES, CYCLE_ORDER, MIN_STEP_MOTION } = await imp('src/anim3d/gun-drill-states.mjs');
 const { GUN_STEPS } = await imp('src/anim3d/drill-tables.mjs');
+const { Spec } = await imp('src/anim3d/figure-pose.mjs');
 const YD = 0.9144;
 
 // ---- the crew size as a selectable value: the world builder is run with every registered size and the crew figures per detachment are counted (what the viewer's choice reaches)
@@ -50,12 +51,25 @@ U.forEach((u, i) => {
 // ---- the drill state machine of a gun detachment (plan B.6.14.3): what the product's clip library and the crowd driver hold, read from the real structures
 //   the crowd set = the clips the crowd bank bakes up front (crowd/clips.mjs CORE) plus every clip id that the code of the crowd driver or the unit animator names as a string literal (what they can select)
 const lib = new ClipLibrary(JSON.parse(fs.readFileSync(path.join(APP, 'data', 'figures3d', 'skeleton.json'), 'utf8')));
-const driverText = ['src/crowd/anim.mjs', 'src/crowd/crowd.mjs', 'src/crowd/clips.mjs', 'src/anim3d/unit-anim.mjs'].map(f => fs.readFileSync(path.join(APP, f), 'utf8')).join('\n');
+// code only: a clip id inside a comment is no selection (block comments and whole-line or trailing // comments are removed before the literals are looked for)
+const stripComments = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+const driverText = ['src/crowd/anim.mjs', 'src/crowd/crowd.mjs', 'src/crowd/clips.mjs', 'src/anim3d/unit-anim.mjs'].map(f => stripComments(fs.readFileSync(path.join(APP, f), 'utf8'))).join('\n');
 const named = lib.order.filter(id => new RegExp("['\"`]" + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "['\"`]").test(driverText));
 const crowdClipIds = [...new Set([...CORE, ...named])].filter(id => lib.has(id));
 const crewSegments = Object.fromEntries(lib.order.filter(id => id.startsWith('gun_crew_')).map(id => [id, (lib.def(id).meta.segments || []).map(x => x.id)]));
-const drill = { states: drillMachine({ crowdClipIds, libraryClipIds: lib.order, crewSegments, variants: [] }), plan_states: PLAN_DRILL_STATES.map(x => ({ n: x.n, name: x.name })), cycle_order: CYCLE_ORDER, crew_segments: crewSegments, steps: GUN_STEPS.map(x => ({ id: x.id, w: x.w, tier: x.tier, src: x.src })),
-  crowd_clip_basis: 'crowd/clips.mjs CORE (' + CORE.length + ' clips) plus the library clip ids named as string literals in src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs', crowd_named_beyond_core: named.filter(id => !CORE.includes(id)).sort() };
+// the pose motion of every crew clip in every step: the clip itself is evaluated at nine times inside the step (2% to 98%) and the largest spread of any pose channel is taken (a step that the segment list names and in which no figure moves has 0)
+const crewMotion = {};
+for (const id of Object.keys(crewSegments)) {
+  const d = lib.def(id), sp = new Spec(); crewMotion[id] = {};
+  for (const sg of d.meta.segments || []) {
+    let lo = null, hi = null;
+    for (let i = 0; i <= 8; i++) { sp.reset(); d.eval(sg.t0 + (sg.t1 - sg.t0) * (0.02 + 0.96 * i / 8), sp); if (!lo) { lo = Float64Array.from(sp.v); hi = Float64Array.from(sp.v); } else for (let k = 0; k < sp.v.length; k++) { if (sp.v[k] < lo[k]) lo[k] = sp.v[k]; if (sp.v[k] > hi[k]) hi[k] = sp.v[k]; } }
+    let m = 0; for (let k = 0; k < lo.length; k++) m = Math.max(m, hi[k] - lo[k]);
+    crewMotion[id][sg.id] = Math.round(m * 1000) / 1000;
+  }
+}
+const drill = { states: drillMachine({ crowdClipIds, libraryClipIds: lib.order, crewSegments, crewMotion, variants: [] }), crew_motion: crewMotion, min_step_motion: MIN_STEP_MOTION, plan_states: PLAN_DRILL_STATES.map(x => ({ n: x.n, name: x.name })), cycle_order: CYCLE_ORDER, crew_segments: crewSegments, steps: GUN_STEPS.map(x => ({ id: x.id, w: x.w, tier: x.tier, src: x.src })),
+  crowd_clip_basis: 'crowd/clips.mjs CORE (' + CORE.length + ' clips) plus the library clip ids named as string literals in the code (comments removed) of src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs', crowd_named_beyond_core: named.filter(id => !CORE.includes(id)).sort() };
 
 // ---- ballistics (the product's own table and functions)
 const rows = [], inverse = [], beyond = [];

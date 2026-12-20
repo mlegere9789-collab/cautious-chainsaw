@@ -423,9 +423,24 @@ def emp_world():
     return roster, bats, kit
 
 
+def emp_vb(bats, date='1863-07-02', cites=None, drop=()):
+    """A verified battery table with a row for every drawn battery (its own count on `date`, the types it draws as candidates, a cite of its own unless `cites` maps the id to a shared one): no per-battery item is BLOCKED for want of a row."""
+    rows = {}
+    for b in bats:
+        g = b['guns']
+        if g.get('count') is None or b['id'] in drop:
+            continue
+        cite = (cites or {}).get(b['id']) or {'id': 'ev-' + b['id'], 'source_id': 'OR27-1', 'report_id': 'R-' + b['id'], 'printed_page': 1, 'offset': 1000 + len(rows)}
+        rows[b['id']] = {'name': b['name'], 'status': 'verified', 'unverified': False, 'range_by_date': {date: {'present': {'low': g['count'], 'high': g['count'], 'lines': 1}}},
+                         'guns': [{'as_of': date, 'state': 'present', 'scope': 'battery', 'pieces': [{'printed': 'x', 'count': g['count'], 'type_candidates': [t['type_id'] for t in g['types']]}], 'total': g['count'], 'tier': 'documented', 'cite': cite}]}
+    return {'schema': 'kit-verified-batteries-1', 'batteries': rows, 'formations': {}}
+
+
 def run_emp(rows, roster=None, bats=None, kit=None, vb=None, drop=()):
     r0, b0, k0 = emp_world()
     roster, bats, kit = roster if roster is not None else r0, bats if bats is not None else b0, kit if kit is not None else k0
+    if vb is None:
+        vb = emp_vb(bats)
 
     def mk(K):
         K['structures'] = {'structures': [{'id': r['id'], 'description': 'd', 'time_printed': 't', 'emplacement_class': 'improvised'} for r in rows]}
@@ -564,6 +579,99 @@ class Emplacements(unittest.TestCase):                   # Q14.5 per emplacement
         self.assertEqual(EM.surname('P. Woolfolk, jr.'), 'woolfolk')
         self.assertEqual(EM.surname('John G. Hazard'), 'hazard')
 
+    # ---- review of 9bbbe9bc (independent adversarial review): holes found and closed
+    def test_a_per_battery_item_that_is_blocked_blocks_the_emplacement_it_never_passes_on_a_missing_table_row(self):
+        rows = [erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))])]
+        self.assertEqual(self.one(rows)['result'], 'PASS')
+        bats = emp_world()[1]
+        r = self.one(rows, vb=emp_vb(bats, drop=('us-b1',)))                                    # the verified table has no row for the battery: its per-battery item is BLOCKED-INPUT
+        self.assertEqual(one(run_emp(rows, vb=emp_vb(bats, drop=('us-b1',))), 'Q14.5', '/us-b1/')['result'], 'BLOCKED-INPUT')
+        self.assertEqual(r['result'], 'BLOCKED-INPUT')
+        self.assertIn('verified battery table', r['reason'])
+        self.assertEqual(self.one(rows, vb={'schema': 'kit-verified-batteries-1', 'batteries': {}, 'formations': {}})['result'], 'BLOCKED-INPUT')
+
+    def test_a_printed_entry_of_the_verified_table_that_belongs_to_two_units_is_one_figure_for_them_together(self):
+        # the Official Records print ONE entry for a pair of batteries (Ricketts' F and G, "six 3-inch"); the table attributes it to both units: the product may not draw it twice
+        shared = {'id': 'ev-x', 'source_id': 'OR27-1', 'report_id': 'R-1', 'printed_page': 234, 'offset': 772359}
+        row = erow('G-90', [ref(regiment=None, printed='Smith', commanders=('Smith',), expect_units=2)])
+        bats = [bat('us-b1', '4th NY', 6, ('10pdr_parrott',)), bat('us-b4', '15th NY', 6, ('10pdr_parrott',)), emp_world()[1][1]]
+        vb = emp_vb(bats, cites={'us-b1': shared, 'us-b4': shared})
+        for b in vb['batteries'].values():
+            b['guns'][0]['pieces'][0]['printed'] = 'six 3-inch'
+        r = self.one([row], bats=bats, vb=vb)                                                    # 6 + 6 drawn against one printed entry of six
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('one printed entry', r['reason'])
+        solo = emp_vb(bats)                                                                       # the same two units with entries of their own: 6 + 6 is two entries of six
+        self.assertEqual(self.one([row], bats=bats, vb=solo)['result'], 'PASS')
+
+    def test_every_day_the_row_prints_is_compared_not_only_the_first(self):
+        g = lambda steps: dict(bat('us-b1', '4th NY', 6, ('10pdr_parrott',))['guns'], schedule={'steps': steps})  # noqa: E731
+        rows = [erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))], days=(31, 32))]
+        b1 = bat('us-b1', '4th NY', 6, ('10pdr_parrott',))
+        b1['guns'] = g([{'from_min': 0, 'count': 6}, {'from_min': 32 * 1440, 'count': 4}])
+        bats = [b1, emp_world()[1][1]]
+        r = self.one(rows, bats=bats)
+        self.assertEqual(r['result'], 'FAIL', r['reason'])
+        self.assertIn('1863-07-03', r['reason'])
+        b1['guns'] = g([{'from_min': 0, 'count': 6}])
+        self.assertEqual(self.one(rows, bats=bats)['result'], 'PASS')
+
+    def test_a_commander_that_only_the_plans_own_printed_list_gives_is_not_an_independent_anchor(self):
+        roster = emp_world()[0]
+        for u in roster:
+            if u['id'] == 'us-b1':
+                u['commanders_verified'], u['commanders_printed'] = [], ['Smith']
+        r = self.one([erow('G-90', [ref()])], roster=roster)
+        self.assertNotEqual(r['result'], 'PASS')
+        self.assertEqual(r['evidence']['refs'][0]['units'], [])
+
+    def test_a_designation_the_row_prints_for_several_units_is_matched_unit_by_unit_not_dropped(self):
+        # "Ricketts (Pa. F&G)": two roster units named for the two batteries; a third unit with the same commander is not part of the reference
+        roster = emp_world()[0] + [unit('us-pf', '1st PA F', 'R. Bruce Ricketts'), unit('us-pg', '1st PA G', 'R. Bruce Ricketts'), unit('us-px', '2nd PA X', 'R. Bruce Ricketts')]
+        bats = emp_world()[1] + [bat('us-pf', '1st PA F', 3), bat('us-pg', '1st PA G', 3), bat('us-px', '2nd PA X', 6)]
+        names = KE.B('G-90.1', 'Ricketts (Pa. F&G)', commanders=['Ricketts'], expect_units=2, designation_printed='Pa. F&G')
+        names['designation'] = {'names': ['1st PA F', '1st PA G'], 'printed': 'Pa. F&G'}
+        r = self.one([erow('G-90', [names])], roster=roster, bats=bats)
+        self.assertEqual(r['evidence']['refs'][0]['units'], ['us-pf', 'us-pg'])
+        self.assertEqual(r['evidence']['refs'][0]['status'], 'resolved')
+        nodes = KE.B('G-90.1', 'Ricketts (Pa. F&G)', commanders=['Ricketts'], expect_units=2, designation_printed='Pa. F&G')
+        self.assertEqual(self.one([erow('G-90', [nodes])], roster=roster, bats=bats)['evidence']['refs'][0]['status'], 'ambiguous')   # no designation anchor: three units share the commander
+
+    def test_a_pass_says_which_anchors_it_used_per_reference_and_never_claims_one_it_did_not_use(self):
+        cmd_only = ref(regiment=None, printed='Bigelow', commanders=('Bigelow',))
+        des_only = ref(regiment='9th MA', printed='9th MA', commanders=())
+        r = self.one([erow('G-90', [cmd_only])])
+        self.assertEqual(r['result'], 'PASS', r['reason'])
+        self.assertNotIn('designation', r['reason'])
+        self.assertEqual(r['evidence']['refs'][0]['anchors_used'], ['commander'])
+        r2 = self.one([erow('G-90', [des_only])])
+        self.assertEqual(r2['evidence']['refs'][0]['anchors_used'], ['designation'])
+        both = self.one([erow('G-90', [ref()])])
+        self.assertEqual(both['evidence']['refs'][0]['anchors_used'], ['commander', 'designation'])
+        self.assertIn('single anchor', r['reason'])
+
+    def test_a_unit_that_draws_a_type_the_row_does_not_print_next_to_one_it_does_fails_not_passes_on_the_overlap(self):
+        b1 = bat('us-b1', '4th NY', 6, ('10pdr_parrott', 'napoleon_12pdr_m1857'))
+        r = self.one([erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))])], bats=[b1, emp_world()[1][1]])
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('not among the printed', r['reason'])
+
+    def test_a_printed_range_of_guns_holds_only_when_every_drawn_count_lies_inside_it(self):
+        mk = lambda lo, hi: self.one([erow('G-90', [ref(regiment='15th NY', printed='Smith 15th NY', guns=KE.GUNS('a printed range', None, ['napoleon_12pdr_m1857'], count_range=[lo, hi]))])])  # noqa: E731  (the 15th NY draws 4 guns)
+        self.assertEqual(mk(2, 6)['result'], 'PASS')
+        self.assertEqual(mk(5, 6)['result'], 'FAIL')
+        self.assertEqual(mk(1, 3)['result'], 'FAIL')
+
+    def test_a_count_that_changes_inside_a_printed_day_must_lie_inside_the_printed_range_at_both_ends(self):
+        b4 = bat('us-b4', '15th NY', 4)
+        b4['guns'] = dict(b4['guns'], schedule={'steps': [{'from_min': 0, 'count': 6}, {'from_min': 31 * 1440 + 720, 'count': 4}]})   # 6 guns until noon of Jul 2, then 4
+        bats = [emp_world()[1][0], emp_world()[1][1], b4]
+        vb = emp_vb(bats)
+        vb['batteries']['us-b4']['range_by_date']['1863-07-02']['present'] = {'low': 4, 'high': 6, 'lines': 1}
+        mk = lambda lo, hi: self.one([erow('G-90', [ref(regiment='15th NY', printed='Smith 15th NY', guns=KE.GUNS('a printed range', None, ['napoleon_12pdr_m1857'], count_range=[lo, hi]))])], bats=bats, vb=vb)  # noqa: E731
+        self.assertEqual(mk(4, 6)['result'], 'PASS')
+        self.assertEqual(mk(5, 6)['result'], 'FAIL')                 # 4 guns from noon lie outside 5 to 6
+
     def test_two_runs_give_identical_emplacement_items(self):
         rows = [erow('G-90', [ref(guns=KE.GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))])]
         a, b = run_emp(rows), run_emp(rows)
@@ -612,6 +720,26 @@ class EmplacementRecord(unittest.TestCase):              # kit/emplacement_guns.
                 KE.build()
         finally:
             KE.ROWS[1]['days'] = saved
+
+
+    def test_a_designation_that_names_several_units_must_be_tied_to_a_kit_card_that_prints_the_commander(self):
+        g3 = [r for r in KE.ROWS if r['id'] == 'G-03'][0]['refs'][1]
+        saved = g3['designation']['kit_id']
+        g3['designation']['kit_id'] = 'US.ART.NoSuchCard'
+        try:
+            with self.assertRaises(SystemExit) as c:
+                KE.build()
+            self.assertIn('kit card', str(c.exception))
+        finally:
+            g3['designation']['kit_id'] = saved
+
+    def test_the_references_that_print_a_name_and_a_commander_carry_both_anchors_in_the_record(self):
+        e = {x['id']: x for x in KE.build()['emplacements']}
+        r = e['G-03']['refs'][1]
+        self.assertEqual(r['designation']['names'], ['1st PA F', '1st PA G'])
+        self.assertEqual(e['G-09']['refs'][0]['designation']['regiment'], "Cabell's battalion")
+        for rid in ('G-05', 'G-06', 'G-07', 'G-10'):                 # the row prints a clock time and no day: disclosed, not compared
+            self.assertTrue(any('compared here' in n['why'] for n in e[rid]['not_compared']), rid)
 
 
 class Expenditure(unittest.TestCase):                  # Q14.6
@@ -712,6 +840,24 @@ class DrillStates(unittest.TestCase):                  # Q14.7 the drill state m
             self.assertEqual(one(out, 'Q14.7', 'drill-state/%s' % n)['result'], 'FAIL', n)
         self.assertEqual(one(out, 'Q14.7', 'drill-state/01')['result'], 'PASS')
 
+    def test_the_order_of_the_crew_steps_is_the_plans_state_order_not_the_products_own_list(self):
+        # review of 9bbbe9bc: the order was compared with the product's own cycle_order, which is the same list the clips are built from. It is the plan's numbering of the states that fixes it.
+        def swap(dr):
+            wrong = ['sponge', 'ram', 'load', 'point', 'ready', 'fire', 'run_up']
+            dr['cycle_order'] = wrong
+            dr['crew_segments'] = {k: list(wrong) for k in dr['crew_segments']}
+        out = run(D=self._dump(swap))
+        for n in ('02', '03', '04', '05', '06', '07', '09'):
+            self.assertEqual(one(out, 'Q14.7', 'drill-state/%s' % n)['result'], 'FAIL', n)
+        self.assertIn('plan', one(out, 'Q14.7', 'drill-state/03')['reason'])
+
+    def test_a_cycle_state_whose_step_no_crew_figure_moves_in_is_not_played_and_fails(self):
+        def still(dr):
+            dr['states'][6].update({'status': 'static', 'reason': 'no crew clip changes pose in the step fire (largest change 0.0)'})
+        r = one(run(D=self._dump(still)), 'Q14.7', 'drill-state/07')
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('no crew clip changes pose', r['reason'])
+
     def test_a_step_length_that_is_not_the_printed_motion_count_fails(self):
         def bad(dr):
             dr['steps'][0]['w'] = 3                      # the manual prints 4 motions for the sponge
@@ -804,6 +950,14 @@ class RealData(unittest.TestCase):
         self.assertEqual(by['G-01'], 'FAIL')                  # the plan's kit table lists Calef's battery; the roster has no such unit
         self.assertEqual(by['G-14'], 'FAIL')                  # the Confederate side draws fewer guns than the lowest printed figure of the line
         self.assertEqual(by['G-17'], 'BLOCKED-INPUT')         # the row prints nothing comparable
+        g3 = [i for i in gs if i['id'].endswith('/G-03/default')][0]
+        self.assertEqual(g3['result'], 'FAIL')                # Hunt prints ONE entry (six 3-inch) for Ricketts' F and G; the roster has two units and the product draws 12
+        self.assertIn('one printed entry', g3['reason'])
+        for k in ('G-05', 'G-06', 'G-07', 'G-09', 'G-10', 'G-12'):
+            if by[k] == 'PASS':                                # a PASS names the anchors it used for each named battery, both of them for a row that prints a name and a commander
+                i = [x for x in gs if x['id'].endswith('/%s/default' % k)][0]
+                for r in i['evidence']['refs']:
+                    self.assertEqual(r['anchors_used'], ['commander', 'designation'], (k, r['ref_id']))
         self.assertNotIn('BLOCKED-INPUT', {v for k, v in by.items() if k not in ('G-02', 'G-11', 'G-13', 'G-17', 'G-18')})
 
     def test_the_drill_state_machine_is_compared_state_by_state_with_the_real_product(self):

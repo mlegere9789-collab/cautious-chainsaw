@@ -572,7 +572,7 @@ def q145_counts(rec, env, D, K, rows, rowmap):
     bres = {i['id'].split('/')[2]: i['result'] for i in rec.items if i['id'].startswith('Q14/Q14.5/') and i['id'].endswith('/default') and i['id'].count('/') == 3}
     ctx = None
     if emp and roster is not None and K.get('kitbat') is not None:
-        ctx = {'roster': roster, 'kit_batteries': kit_b, 'batteries': {b['id']: b for b in D['batteries']}, 'bres': bres, 'type_classes': (K.get('emp') or {}).get('type_classes') or {},
+        ctx = {'roster': roster, 'kit_batteries': kit_b, 'batteries': {b['id']: b for b in D['batteries']}, 'bres': bres, 'type_classes': (K.get('emp') or {}).get('type_classes') or {}, 'vb': vbu,
                'guns_on': lambda b, key: layer_guns_on(b['guns'], key)}
     for s in sorted([x for x in S if str(x.get('id', '')).startswith('G-')], key=lambda x: x['id']):
         gid = s['id']
@@ -679,7 +679,8 @@ def q147_drill(rec, env, D, K, ocr, rows):
         rec.owe('Q14.7: the drill state machine of a gun detachment is not compared (no machine list in the layer dump)')
         return
     prod = {s['n']: s for s in dr['states']}
-    order = dr.get('cycle_order') or []
+    # the order of the cycle steps is the order of the plan's own numbering of the states (B.6.14.3: sponge, load, ram, aim, prime, fire, ..., run-up), each state read through the step the product says plays it; never the product's own list
+    order = [prod[k['n']]['element']['id'] for k in sorted(kit_states, key=lambda x: x['n']) if k['n'] in prod and (prod[k['n']].get('element') or {}).get('kind') == 'segment']
     segs = dr.get('crew_segments') or {}
     results = []
     ids_all = {i for s in dr['states'] for i in s.get('src', [])}
@@ -703,7 +704,7 @@ def q147_drill(rec, env, D, K, ocr, rows):
         el = pst['element']
         if el.get('kind') == 'segment':
             roles_ok = bool(segs) and all(v == order for v in segs.values())
-            conds.append(cond('every crew clip runs the cycle steps in the plan\'s order (%s)' % ', '.join(order), roles_ok, 'crew clips %s' % {k: v for k, v in segs.items() if v != order}))
+            conds.append(cond('every crew clip runs the cycle steps in the order of the plan\'s state numbers (%s)' % ', '.join(order), roles_ok, 'crew clips %s' % {k: v for k, v in segs.items() if v != order}))
             st = steps.get(el['id'])
             mc = re.search(r'(\d+)\s+motions', json.dumps([K['items'].get(i, {}).get('verbatim', '') for i in el.get('src', [])]))
             if st and mc and st.get('tier') == 'documented':

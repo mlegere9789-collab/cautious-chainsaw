@@ -1,14 +1,14 @@
 {
- "command": "python3 tools/bt/gates/q14_ordnance.py",
+ "command": "python3 tools/bt/gates/q14_ordnance.py --quiet",
  "counts": {
   "BLOCKED-INPUT": 27,
   "COVERED": 5,
-  "FAIL": 63,
+  "FAIL": 64,
   "N/A": 0,
   "NOT-RUN": 0,
-  "PASS": 136
+  "PASS": 135
  },
- "finished_utc": "2026-12-20T05:25:01Z",
+ "finished_utc": "2026-12-20T05:52:25Z",
  "gate": "Q14",
  "incomplete_reasons": [
   "27 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -31,15 +31,15 @@
   "docs/battle-theatre/drill/ordnance_tables.json": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d",
   "docs/battle-theatre/history/units.json": "8eb95911f0683d5350e93c760e9db19ab7c5d5d861a426d8dc695947a5851db2",
   "docs/battle-theatre/kit/artillery_batteries.json": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988",
-  "docs/battle-theatre/kit/emplacement_guns.json": "8f408a05ac18066588b18defd01dc6b93cdcc7c29069fc816c36a7139b4991d3",
+  "docs/battle-theatre/kit/emplacement_guns.json": "1efe3a5d04b8a96672a8364762fcd81be238cedfaa3416146920ea0cda2e5edb",
   "docs/battle-theatre/kit/verified_batteries.json": "b13358111d061152552037f8c2ea9deba688b28bed320e3255b43b54572bb765",
   "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "docs/battle-theatre/structures/structures.json": "c89a847b0c77749fdc29dcb6e459f25ac635fb98303cd5242bebc02400787778",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
-  "tools/bt/gates/q14_emplacements.py": "04a38a72670aa30aec86cec53b0f14b1b86c592f9b5e6dbc0c260e0a5db4de46",
-  "tools/bt/gates/q14_layer.mjs": "30595b1da0d9fa14a7c04317412c6a9396f055004e0f70a3458c6a171e171782",
-  "tools/bt/gates/q14_ordnance.py": "419bd5ed41512577db5d60da3e6dc0efc7bd7b3d071d5adc679824112ea43b1a"
+  "tools/bt/gates/q14_emplacements.py": "e4c9674eaf38f0c8197f1bafb86d778f738b71eb14a8ae837de1c92a13b73982",
+  "tools/bt/gates/q14_layer.mjs": "8e9e9fab7c69398b36537bde5f1d67b8cffd451e9334f95cb910369b99bc80af",
+  "tools/bt/gates/q14_ordnance.py": "9d5ade451b93e0986a51f6ff9d34dd8df7b17ca9ce80ebdc6078db665e963be3"
  },
  "inputs": [
   {
@@ -133,10 +133,10 @@
    "sha256": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988"
   },
   {
-   "bytes": 27150,
+   "bytes": 28219,
    "path": "docs/battle-theatre/kit/emplacement_guns.json",
    "role": "data",
-   "sha256": "8f408a05ac18066588b18defd01dc6b93cdcc7c29069fc816c36a7139b4991d3"
+   "sha256": "1efe3a5d04b8a96672a8364762fcd81be238cedfaa3416146920ea0cda2e5edb"
   },
   {
    "bytes": 227535,
@@ -169,22 +169,22 @@
    "sha256": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730"
   },
   {
-   "bytes": 17218,
+   "bytes": 21145,
    "path": "tools/bt/gates/q14_emplacements.py",
    "role": "runner",
-   "sha256": "04a38a72670aa30aec86cec53b0f14b1b86c592f9b5e6dbc0c260e0a5db4de46"
+   "sha256": "e4c9674eaf38f0c8197f1bafb86d778f738b71eb14a8ae837de1c92a13b73982"
   },
   {
-   "bytes": 11174,
+   "bytes": 12535,
    "path": "tools/bt/gates/q14_layer.mjs",
    "role": "runner",
-   "sha256": "30595b1da0d9fa14a7c04317412c6a9396f055004e0f70a3458c6a171e171782"
+   "sha256": "8e9e9fab7c69398b36537bde5f1d67b8cffd451e9334f95cb910369b99bc80af"
   },
   {
-   "bytes": 61221,
+   "bytes": 61631,
    "path": "tools/bt/gates/q14_ordnance.py",
    "role": "runner",
-   "sha256": "419bd5ed41512577db5d60da3e6dc0efc7bd7b3d071d5adc679824112ea43b1a"
+   "sha256": "9d5ade451b93e0986a51f6ff9d34dd8df7b17ca9ce80ebdc6078db665e963be3"
   }
  ],
  "items": [
@@ -6960,6 +6960,7 @@
     "refs": [
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "US.ART.2nd_US_A"
@@ -7052,6 +7053,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "us-1c-art"
       ],
@@ -7109,7 +7113,7 @@
      },
      {
       "detail": null,
-      "name": "the reference Ricketts (Pa. F&G) (G-03.2) resolves to the roster unit(s) ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] by commander",
+      "name": "the reference Ricketts (Pa. F&G) (G-03.2) resolves to the roster unit(s) ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] by commander and designation",
       "v": "ok"
      },
      {
@@ -7131,6 +7135,16 @@
       "detail": null,
       "name": "the product draws guns (12) for Ricketts (Pa. F&G)",
       "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the verified table prints one printed entry (OR27-1-R028 p. 234, \"six 3-inch\") for the units ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] together: 6 guns on 1863-07-02; the product draws 12",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the verified table prints one printed entry (OR27-1-R028 p. 238, \"six 3-inch\") for the units ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] together: 6 guns on 1863-07-03; the product draws 12",
+      "v": "fail"
      },
      {
       "detail": null,
@@ -7182,6 +7196,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-11c-art-1nyi"
       ],
@@ -7205,7 +7223,8 @@
          "surname": "ricketts",
          "tier": "documented",
          "via": "commanders_verified"
-        }
+        },
+        "designation": true
        },
        "us-art-reserve-huntington-1pag": {
         "commander": {
@@ -7216,9 +7235,14 @@
          "surname": "ricketts",
          "tier": "documented",
          "via": "commanders_verified"
-        }
+        },
+        "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-art-reserve-huntington-1paf",
        "us-art-reserve-huntington-1pag"
@@ -7248,6 +7272,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-1c-art-4usb"
       ],
@@ -7266,6 +7294,9 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "designation"
+      ],
       "candidates": [
        "us-1c-art-1nyl"
       ],
@@ -7281,10 +7312,10 @@
     ]
    },
    "id": "Q14/Q14.5/G-03/default",
-   "pass": true,
-   "reason": "emplacement G-03: every comparison the printed row allows holds (8); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "pass": false,
+   "reason": "emplacement G-03: the verified table prints one printed entry (OR27-1-R028 p. 234, \"six 3-inch\") for the units ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] together: 6 guns on 1863-07-02; the product draws 12; the verified table prints one printed entry (OR27-1-R028 p. 238, \"six 3-inch\") for the units ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] together: 6 guns on 1863-07-03; the product draws 12",
    "renderer_class": "mixed",
-   "result": "PASS",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7395,6 +7426,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-2c-johnson-andrews"
       ],
@@ -7409,6 +7443,7 @@
      },
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "CS.ART.Chesapeake"
@@ -7421,6 +7456,7 @@
      },
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "CS.ART.Alleghany"
@@ -7433,6 +7469,7 @@
      },
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "CS.ART.1st_Md"
@@ -7445,6 +7482,7 @@
      },
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "CS.ART.Lee"
@@ -7457,6 +7495,7 @@
      },
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "CS.ART.Rockbridge"
@@ -7527,6 +7566,10 @@
     "mapping_tier": "inferred",
     "not_compared": [
      {
+      "printed": "Arrived 09:00",
+      "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+     },
+     {
       "printed": "four guns above Devil's Den at 14:00",
       "why": "a section split of one battery (place and time of a section; no coordinates)"
      },
@@ -7558,6 +7601,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-3c-art-4ny"
       ],
@@ -7574,7 +7621,7 @@
    },
    "id": "Q14/Q14.5/G-05/default",
    "pass": true,
-   "reason": "emplacement G-05: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "reason": "emplacement G-05: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (anchors used, G-05.1: commander and designation)",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -7623,7 +7670,12 @@
     "emplacement_class": "improvised",
     "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
     "mapping_tier": "inferred",
-    "not_compared": [],
+    "not_compared": [
+     {
+      "printed": "first fire 17:45",
+      "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+     }
+    ],
     "printed": {
      "evidence": "See E-15",
      "name": "Hazlett's Battery D, 5th US",
@@ -7647,6 +7699,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-5c-art-5usd"
       ],
@@ -7663,7 +7719,7 @@
    },
    "id": "Q14/Q14.5/G-06/default",
    "pass": true,
-   "reason": "emplacement G-06: every comparison the printed row allows holds (2); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "reason": "emplacement G-06: every comparison the printed row allows holds (2); the identity of the named batteries with roster units is inferred (anchors used, G-06.1: commander and designation)",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -7717,7 +7773,12 @@
     "emplacement_class": "improvised",
     "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
     "mapping_tier": "inferred",
-    "not_compared": [],
+    "not_compared": [
+     {
+      "printed": "Ordered forward 16:00",
+      "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+     }
+    ],
     "printed": {
      "evidence": "Lieutenant Knox pulled a gun off by hand",
      "name": "Hart's 15th NY (four Napoleons)",
@@ -7741,6 +7802,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-art-reserve-mcgilvery-15ny"
       ],
@@ -7757,7 +7822,7 @@
    },
    "id": "Q14/Q14.5/G-07/default",
    "pass": true,
-   "reason": "emplacement G-07: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "reason": "emplacement G-07: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (anchors used, G-07.1: commander and designation)",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -7828,6 +7893,11 @@
      },
      {
       "detail": null,
+      "name": "the per-battery comparison of cs-1c-res-art-alexander-richmond with the verified battery table is BLOCKED-INPUT, not PASS: the count the product draws is not equal to a verified count",
+      "v": "blocked"
+     },
+     {
+      "detail": null,
       "name": "the product draws guns (4) for Taylor",
       "v": "ok"
      },
@@ -7835,6 +7905,11 @@
       "detail": null,
       "name": "the row names Rhett/Gilbert at the emplacement and the product draws no guns for it (the layer states no gun count for the unit)",
       "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the per-battery comparison of cs-1c-res-art-alexander-brookssc with the verified battery table is BLOCKED-INPUT, not PASS: the count the product draws is not equal to a verified count",
+      "v": "blocked"
      },
      {
       "detail": null,
@@ -7880,6 +7955,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-1c-res-art-alexander"
       ],
@@ -7906,6 +7984,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-1c-res-art-alexander-madisonla"
       ],
@@ -7932,6 +8013,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-1c-res-art-alexander-richmond"
       ],
@@ -7958,6 +8042,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-1c-res-art-alexander-bath"
       ],
@@ -7984,6 +8071,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-1c-res-art-alexander-brookssc"
       ],
@@ -8036,7 +8126,7 @@
     "conditions": [
      {
       "detail": null,
-      "name": "the reference Cabell's battalion (G-09.1) resolves to the roster unit(s) ['cs-1c-mclaws-cabell'] by commander",
+      "name": "the reference Cabell's battalion (G-09.1) resolves to the roster unit(s) ['cs-1c-mclaws-cabell'] by commander and designation",
       "v": "ok"
      },
      {
@@ -8080,9 +8170,14 @@
          "surname": "cabell",
          "tier": "documented",
          "via": "commanders_verified"
-        }
+        },
+        "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "cs-1c-mclaws-cabell"
       ],
@@ -8099,7 +8194,7 @@
    },
    "id": "Q14/Q14.5/G-09/default",
    "pass": true,
-   "reason": "emplacement G-09: every comparison the printed row allows holds (2); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "reason": "emplacement G-09: every comparison the printed row allows holds (2); the identity of the named batteries with roster units is inferred (anchors used, G-09.1: commander and designation)",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -8155,6 +8250,10 @@
     "mapping_tier": "inferred",
     "not_compared": [
      {
+      "printed": "16:30-18:00",
+      "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+     },
+     {
       "printed": "two serviceable guns under Milton in Ziegler's Grove on Jul 3",
       "why": "a count after the loss of the battery on a later day: the layer holds the loss as a transition"
      },
@@ -8186,6 +8285,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-art-reserve-mcgilvery-9ma"
       ],
@@ -8202,7 +8305,7 @@
    },
    "id": "Q14/Q14.5/G-10/default",
    "pass": true,
-   "reason": "emplacement G-10: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "reason": "emplacement G-10: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (anchors used, G-10.1: commander and designation)",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -8285,6 +8388,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "us-art-reserve-mcgilvery"
       ],
@@ -8342,7 +8448,7 @@
      },
      {
       "detail": null,
-      "name": "the product draws 6 guns for Cushing's Battery A, 4th US (six 3-inch rifles) on ['1863-07-02']; the row prints six 3-inch rifles",
+      "name": "the product draws 6 guns for Cushing's Battery A, 4th US (six 3-inch rifles) on ['1863-07-02', '1863-07-03']; the row prints six 3-inch rifles",
       "v": "ok"
      },
      {
@@ -8399,6 +8505,10 @@
         "designation": true
        }
       },
+      "anchors_used": [
+       "commander",
+       "designation"
+      ],
       "candidates": [
        "us-2c-art-4usa"
       ],
@@ -8415,7 +8525,7 @@
    },
    "id": "Q14/Q14.5/G-12/default",
    "pass": true,
-   "reason": "emplacement G-12: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
+   "reason": "emplacement G-12: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (anchors used, G-12.1: commander and designation)",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -8632,6 +8742,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-2c-rodes-carter"
       ],
@@ -8731,6 +8844,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "cs-3c-res-art-mcintosh"
       ],
@@ -8745,6 +8861,7 @@
      },
      {
       "anchors": {},
+      "anchors_used": [],
       "candidates": [],
       "kit_known": [
        "CS.ART.HURT"
@@ -8899,6 +9016,9 @@
         }
        }
       },
+      "anchors_used": [
+       "commander"
+      ],
       "candidates": [
        "us-1c-art"
       ],
@@ -17944,7 +18064,7 @@
   {
    "check": "Q14.7",
    "evidence": {
-    "crowd_clip_basis": "crowd/clips.mjs CORE (70 clips) plus the library clip ids named as string literals in src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs",
+    "crowd_clip_basis": "crowd/clips.mjs CORE (70 clips) plus the library clip ids named as string literals in the code (comments removed) of src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs",
     "product_states_not_in_the_plan": [],
     "results": [
      "FAIL",
@@ -18111,7 +18231,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      },
      {
@@ -18218,7 +18338,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      }
     ],
@@ -18320,7 +18440,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      },
      {
@@ -18427,7 +18547,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      }
     ],
@@ -18532,7 +18652,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      }
     ],
@@ -18634,7 +18754,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      }
     ],
@@ -18819,7 +18939,7 @@
      },
      {
       "detail": "crew clips {}",
-      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "name": "every crew clip runs the cycle steps in the order of the plan's state numbers (sponge, load, ram, point, ready, fire, run_up)",
       "ok": true
      }
     ],
@@ -19158,7 +19278,7 @@
   "Q14.7: the timing of the states is inferred (the plan says so; no manual prints seconds per state); only the motion counts of sponge and ram are compared with the manual"
  ],
  "renderer_class": "mixed",
- "run_id": "20261220T052457Z-Q14",
+ "run_id": "20261220T055219Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -19167,7 +19287,7 @@
   "q14_layer.mjs",
   "q14_ordnance.py"
  ],
- "runner_version": "69c11ee3e30c6cfc",
+ "runner_version": "04d3199ba67b7635",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -19176,7 +19296,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-20T05:24:57Z",
+ "started_utc": "2026-12-20T05:52:19Z",
  "thresholds": [
   {
    "decision": "PLAN",
@@ -19227,10 +19347,10 @@
    "Q14.5": {
     "BLOCKED-INPUT": 19,
     "COVERED": 0,
-    "FAIL": 25,
+    "FAIL": 26,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 61
+    "PASS": 60
    },
    "Q14.6": {
     "BLOCKED-INPUT": 0,
@@ -19250,12 +19370,12 @@
    }
   },
   "covered": 5,
-  "fail": 63,
+  "fail": 64,
   "items": 231,
   "n_a": 0,
-  "not_passing": 95,
+  "not_passing": 96,
   "not_run": 0,
-  "pass": 136
+  "pass": 135
  },
  "verdict": "FAIL",
  "verified_battery_table": {

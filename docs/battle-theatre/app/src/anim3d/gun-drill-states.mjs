@@ -7,7 +7,8 @@
 //   * `variant`   a variant of the crew cycle (none exists: nothing in the product chooses a round for the crew, so there is no canister crew);
 //   * `none`      no element.
 // `drillMachine(ctx)` DERIVES the status from the real structures it is given (the crowd's clip set, the library's clip ids, the segments of each crew clip), never from a flag written here:
-//   driven        every element is played by the crowd driver (the clip set the crowd bakes and the segments of every crew role clip);
+//   driven        every element is played by the crowd driver (the clip set the crowd bakes; for a cycle step: the step is in the segments of every crew role clip AND at least one crew clip of the crowd set changes pose in it);
+//   static        the step is a time slot of the crew clips (the segment list is built from the step table for every role) but no crew figure changes pose in it: nothing is acted;
 //   library_only  the clips exist in the clip library but the crowd driver does not play them (nothing starts them at the documented time);
 //   absent        no element in the product.
 // The names of the states are exactly the plan's. The manual items (`src`) are the Instruction for Field Artillery items (drill_artillery.json) that print the action; the plan's own tier of each state is
@@ -33,9 +34,12 @@ export const PLAN_DRILL_STATES = [
 ];
 // the order in which the cycle steps follow one another in the crew loop, and the plan state each step is (the plan: "run the piece back up ... resume at state 2")
 export const CYCLE_ORDER = ['sponge', 'load', 'ram', 'point', 'ready', 'fire', 'run_up'];
+// the least change of one pose channel (degrees of a joint, metres of a body offset) over a step for a figure to count as acting in it: a hold, a rounding or a smoothing residue is under it; the lightest authored act (the gunner's lanyard pull) is over it
+export const MIN_STEP_MOTION = 0.5;
 
 // ctx: { crowdClipIds: Set|Array (the clips the crowd driver bakes and plays), libraryClipIds: Set|Array (every clip of the library),
-//        crewSegments: { clipId: [segment ids in order] } (the segments of each gun_crew_* clip), variants: Array (crew cycle variants the product has: none) }
+//        crewSegments: { clipId: [segment ids in order] } (the segments of each gun_crew_* clip), variants: Array (crew cycle variants the product has: none),
+//        crewMotion: { clipId: { segment id: largest change of any pose channel of the clip's evaluated pose inside the segment } } (measured from the clip itself by the caller) }
 export function drillMachine(ctx) {
   const crowd = new Set(ctx.crowdClipIds || []), lib = new Set(ctx.libraryClipIds || []), crew = ctx.crewSegments || {}, variants = new Set(ctx.variants || []);
   const crewIds = Object.keys(crew).filter(k => crowd.has(k));
@@ -44,8 +48,13 @@ export function drillMachine(ctx) {
     if (e.kind === 'segment') {
       ids = crewIds;
       const have = crewIds.filter(c => (crew[c] || []).includes(e.id));
-      if (crewIds.length && have.length === crewIds.length) status = 'driven';
-      else reason = crewIds.length ? `the step ${e.id} is missing from the crew clip(s) ${crewIds.filter(c => !(crew[c] || []).includes(e.id)).join(', ')}` : 'no gun crew clip is in the crowd clip set';
+      const motion = ctx.crewMotion || null;
+      const acts = motion ? crewIds.filter(c => ((motion[c] || {})[e.id] || 0) >= MIN_STEP_MOTION) : [];
+      if (!crewIds.length) reason = 'no gun crew clip is in the crowd clip set';
+      else if (have.length !== crewIds.length) reason = `the step ${e.id} is missing from the crew clip(s) ${crewIds.filter(c => !(crew[c] || []).includes(e.id)).join(', ')}`;
+      else if (!motion) reason = `no pose motion was measured for the crew clips: the step ${e.id} is only a name in their segment lists`;
+      else if (!acts.length) { status = 'static'; reason = `no crew clip changes pose in the step ${e.id} (largest change ${Math.max(0, ...crewIds.map(c => (motion[c] || {})[e.id] || 0)).toFixed(2)}, least that counts ${MIN_STEP_MOTION})`; }
+      else status = 'driven';
     } else if (e.kind === 'clips') {
       ids = e.ids;
       if (e.ids.every(i => crowd.has(i))) status = 'driven';

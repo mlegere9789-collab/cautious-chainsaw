@@ -1,17 +1,17 @@
 {
- "command": "python3 tools/bt/gates/q14_ordnance.py --quiet",
+ "command": "python3 tools/bt/gates/q14_ordnance.py",
  "counts": {
-  "BLOCKED-INPUT": 40,
+  "BLOCKED-INPUT": 27,
   "COVERED": 5,
-  "FAIL": 51,
+  "FAIL": 63,
   "N/A": 0,
-  "NOT-RUN": 1,
-  "PASS": 122
+  "NOT-RUN": 0,
+  "PASS": 136
  },
- "finished_utc": "2026-12-20T05:01:22Z",
+ "finished_utc": "2026-12-20T05:25:01Z",
  "gate": "Q14",
  "incomplete_reasons": [
-  "41 item(s) NOT-RUN or BLOCKED-INPUT",
+  "27 item(s) NOT-RUN or BLOCKED-INPUT",
   "5 COVERED item(s) in a gate whose text has no register or flag branch (GATE-SPEC K3)",
   "scenario set: sample (default and the six sample scenarios of history.test.mjs: a sample, never S*)"
  ],
@@ -29,13 +29,17 @@
   "docs/battle-theatre/drill/drill_artillery.json": "b0f017b003b187db60935ff9857fbf0b132439e3eed0844fa08161903cc93cfa",
   "docs/battle-theatre/drill/drill_infantry.json": "c5b5d5e689afbddd1ba1dca26836a06ca267f5d4bec51507edf8cb6975820f7b",
   "docs/battle-theatre/drill/ordnance_tables.json": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d",
+  "docs/battle-theatre/history/units.json": "8eb95911f0683d5350e93c760e9db19ab7c5d5d861a426d8dc695947a5851db2",
+  "docs/battle-theatre/kit/artillery_batteries.json": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988",
+  "docs/battle-theatre/kit/emplacement_guns.json": "8f408a05ac18066588b18defd01dc6b93cdcc7c29069fc816c36a7139b4991d3",
   "docs/battle-theatre/kit/verified_batteries.json": "b13358111d061152552037f8c2ea9deba688b28bed320e3255b43b54572bb765",
   "docs/battle-theatre/kit/weapons.json": "31877e71ea5cddfb54a6d968ae4e94ac73beaafb870ab474f0f79020aeb31884",
   "docs/battle-theatre/structures/structures.json": "c89a847b0c77749fdc29dcb6e459f25ac635fb98303cd5242bebc02400787778",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
-  "tools/bt/gates/q14_layer.mjs": "ee0f10d7241ecd441b846d1caf8779df9d3e4a72be90455400d63f9fea76a27a",
-  "tools/bt/gates/q14_ordnance.py": "0d0eb7a46811e0244dd04abc3ba1f1b0a4ed5341e849020938cd8e37b568499c"
+  "tools/bt/gates/q14_emplacements.py": "04a38a72670aa30aec86cec53b0f14b1b86c592f9b5e6dbc0c260e0a5db4de46",
+  "tools/bt/gates/q14_layer.mjs": "30595b1da0d9fa14a7c04317412c6a9396f055004e0f70a3458c6a171e171782",
+  "tools/bt/gates/q14_ordnance.py": "419bd5ed41512577db5d60da3e6dc0efc7bd7b3d071d5adc679824112ea43b1a"
  },
  "inputs": [
   {
@@ -117,6 +121,24 @@
    "sha256": "f7dab4cf42cec57a840fda1d4ad43a60c06db06c13962b8dee1acd362d124e2d"
   },
   {
+   "bytes": 857483,
+   "path": "docs/battle-theatre/history/units.json",
+   "role": "data",
+   "sha256": "8eb95911f0683d5350e93c760e9db19ab7c5d5d861a426d8dc695947a5851db2"
+  },
+  {
+   "bytes": 407500,
+   "path": "docs/battle-theatre/kit/artillery_batteries.json",
+   "role": "data",
+   "sha256": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988"
+  },
+  {
+   "bytes": 27150,
+   "path": "docs/battle-theatre/kit/emplacement_guns.json",
+   "role": "data",
+   "sha256": "8f408a05ac18066588b18defd01dc6b93cdcc7c29069fc816c36a7139b4991d3"
+  },
+  {
    "bytes": 227535,
    "path": "docs/battle-theatre/kit/verified_batteries.json",
    "role": "table",
@@ -147,16 +169,22 @@
    "sha256": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730"
   },
   {
-   "bytes": 9249,
-   "path": "tools/bt/gates/q14_layer.mjs",
+   "bytes": 17218,
+   "path": "tools/bt/gates/q14_emplacements.py",
    "role": "runner",
-   "sha256": "ee0f10d7241ecd441b846d1caf8779df9d3e4a72be90455400d63f9fea76a27a"
+   "sha256": "04a38a72670aa30aec86cec53b0f14b1b86c592f9b5e6dbc0c260e0a5db4de46"
   },
   {
-   "bytes": 53321,
+   "bytes": 11174,
+   "path": "tools/bt/gates/q14_layer.mjs",
+   "role": "runner",
+   "sha256": "30595b1da0d9fa14a7c04317412c6a9396f055004e0f70a3458c6a171e171782"
+  },
+  {
+   "bytes": 61221,
    "path": "tools/bt/gates/q14_ordnance.py",
    "role": "runner",
-   "sha256": "0d0eb7a46811e0244dd04abc3ba1f1b0a4ed5341e849020938cd8e37b568499c"
+   "sha256": "419bd5ed41512577db5d60da3e6dc0efc7bd7b3d071d5adc679824112ea43b1a"
   }
  ],
  "items": [
@@ -6894,15 +6922,61 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised field position",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the plan names Calef, Battery A, 2nd US (G-01.1); the plan's own kit table lists it (US.ART.2nd_US_A) but the product's roster has no such unit",
+      "v": "fail"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-06-30",
+      "day": 29,
+      "printed": "Night of June 30"
+     },
+     {
+      "date": "1863-07-01",
+      "day": 30,
+      "printed": "morning of Jul 1"
+     }
+    ],
     "emplacement_class": "improvised",
-    "time_printed": "Night of June 30 in a hollow; right and center sections about 600 yd forward on morning of Jul 1; fired first Union gun; relieved about 10:00 by Hall's 2nd Maine"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "right and center sections about 600 yd forward on morning of Jul 1",
+      "why": "a place and a section split: the record holds no coordinates for the emplacement (the structures record has dimensions null)"
+     }
+    ],
+    "printed": {
+     "evidence": "Left section pulled back because woods came within 200 yd; the \"first shot\" marker location is unverified",
+     "name": "Calef, Battery A, 2nd US (six 3-inch rifles)",
+     "position": "McPherson Ridge",
+     "tier_printed": "documented",
+     "time": "Night of June 30 in a hollow; right and center sections about 600 yd forward on morning of Jul 1; fired first Union gun; relieved about 10:00 by Hall's 2nd Maine"
+    },
+    "refs": [
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "US.ART.2nd_US_A"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "Calef, Battery A, 2nd US",
+      "ref_id": "G-01.1",
+      "status": "absent",
+      "units": []
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-01/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-01 by time (structures.json holds the printed description only)",
+   "reason": "emplacement G-01: the plan names Calef, Battery A, 2nd US (G-01.1); the plan's own kit table lists it (US.ART.2nd_US_A) but the product's roster has no such unit",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -6933,13 +7007,68 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised (guns behind hasty rail works)",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference I Corps batteries (G-02.1) resolves to the roster unit(s) ['us-1c-art'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the row does not say which of the 6 units of the batteries of ['I Corps batteries'] on 1863-07-01 are at the emplacement: the total 20-22 guns cannot be compared with an unnamed membership (the drawn guns of the whole set are 22)",
+      "v": "blocked"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-01",
+      "day": 30,
+      "printed": "Jul 1 afternoon"
+     }
+    ],
     "emplacement_class": "improvised",
-    "time_printed": "Jul 1 afternoon to about 16:30"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [],
+    "printed": {
+     "evidence": "Artillery withdrew down Chambersburg Street after the line collapsed",
+     "name": "I Corps batteries (Wainwright, 20-22 guns; four batteries)",
+     "position": "Seminary Ridge, behind the E-01 rail barricade",
+     "tier_printed": "documented",
+     "time": "Jul 1 afternoon to about 16:30"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-1c-art": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0004"
+         ],
+         "name": "Charles S. Wainwright",
+         "surname": "wainwright",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "us-1c-art"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "I Corps batteries",
+      "ref_id": "G-02.1",
+      "status": "resolved",
+      "units": [
+       "us-1c-art"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-02/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-02 by time (structures.json holds the printed description only)",
+   "reason": "input missing: G-02: the row does not say which of the 6 units of the batteries of ['I Corps batteries'] on 1863-07-01 are at the emplacement: the total 20-22 guns cannot be compared with an unnamed membership (the drawn guns of the whole set are 22)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -6972,15 +7101,190 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Prepared (earth lunettes)",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Wiedrich (1st NY I) (G-03.1) resolves to the roster unit(s) ['us-11c-art-1nyi'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Ricketts (Pa. F&G) (G-03.2) resolves to the roster unit(s) ['us-art-reserve-huntington-1paf', 'us-art-reserve-huntington-1pag'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Stewart (Battery B, 4th US) (G-03.3) resolves to the roster unit(s) ['us-1c-art-4usb'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Battery L, 1st NY (G-03.4) resolves to the roster unit(s) ['us-1c-art-1nyl'] by designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (6) for Wiedrich (1st NY I)",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (12) for Ricketts (Pa. F&G)",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (6) for Stewart (Battery B, 4th US)",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (6) for Battery L, 1st NY",
+      "v": "ok"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-02",
+      "day": 31,
+      "printed": "Jul 2"
+     }
+    ],
     "emplacement_class": "prepared",
-    "time_printed": "Lunettes by about 16:00 Jul 2; fighting about 19:30-21:00"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "Lunettes by about 16:00 Jul 2",
+      "why": "the lunettes are structures (Q08), not guns"
+     }
+    ],
+    "printed": {
+     "evidence": "Slope limited gun depression, so canister; gunners fought hand to hand when Hays's Louisianans reached the guns",
+     "name": "Wiedrich (1st NY I), Ricketts (Pa. F&G); Stewart (Battery B, 4th US) in a lunette; Battery L, 1st NY",
+     "position": "East Cemetery Hill, lunettes near gatehouse",
+     "tier_printed": "documented (existence); builder unknown",
+     "time": "Lunettes by about 16:00 Jul 2; fighting about 19:30-21:00"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-11c-art-1nyi": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0088"
+         ],
+         "name": "Michael Wiedrich",
+         "surname": "wiedrich",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-11c-art-1nyi"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Wiedrich (1st NY I)",
+      "ref_id": "G-03.1",
+      "status": "resolved",
+      "units": [
+       "us-11c-art-1nyi"
+      ]
+     },
+     {
+      "anchors": {
+       "us-art-reserve-huntington-1paf": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-reserve-horse:0070"
+         ],
+         "name": "R. Bruce Ricketts",
+         "surname": "ricketts",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       },
+       "us-art-reserve-huntington-1pag": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-reserve-horse:0072"
+         ],
+         "name": "R. Bruce Ricketts",
+         "surname": "ricketts",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "us-art-reserve-huntington-1paf",
+       "us-art-reserve-huntington-1pag"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Ricketts (Pa. F&G)",
+      "ref_id": "G-03.2",
+      "status": "resolved",
+      "units": [
+       "us-art-reserve-huntington-1paf",
+       "us-art-reserve-huntington-1pag"
+      ]
+     },
+     {
+      "anchors": {
+       "us-1c-art-4usb": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0030"
+         ],
+         "name": "James Stewart",
+         "surname": "stewart",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-1c-art-4usb"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Stewart (Battery B, 4th US)",
+      "ref_id": "G-03.3",
+      "status": "resolved",
+      "units": [
+       "us-1c-art-4usb"
+      ]
+     },
+     {
+      "anchors": {
+       "us-1c-art-1nyl": {
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-1c-art-1nyl"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Battery L, 1st NY",
+      "ref_id": "G-03.4",
+      "status": "resolved",
+      "units": [
+       "us-1c-art-1nyl"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-03/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-03 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-03: every comparison the printed row allows holds (8); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7011,15 +7315,165 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "No works described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Latimer's battalion (G-04.1) resolves to the roster unit(s) ['cs-2c-johnson-andrews'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the plan names Chesapeake (G-04.2); the plan's own kit table lists it (CS.ART.Chesapeake) but the product's roster has no such unit",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the plan names Alleghany (G-04.3); the plan's own kit table lists it (CS.ART.Alleghany) but the product's roster has no such unit",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the plan names 1st Md (G-04.4); the plan's own kit table lists it (CS.ART.1st_Md) but the product's roster has no such unit",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the plan names Lee (G-04.5); the plan's own kit table lists it (CS.ART.Lee) but the product's roster has no such unit",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the plan names Rockbridge (G-04.6); the plan's own kit table lists it (CS.ART.Rockbridge) but the product's roster has no such unit",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the row prints 5 (\"five batteries\"); 0 of them are units of the product's roster",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the product draws 16 guns for [\"Latimer's battalion\"]; the row prints about 20 guns (20 to 20, approximate)",
+      "v": "fail"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-02",
+      "day": 31,
+      "printed": "About 16:00 Jul 2"
+     }
+    ],
     "emplacement_class": "no_works_described",
-    "time_printed": "About 16:00 Jul 2"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "by dusk only four guns remained",
+      "why": "a dated loss (the evidence column carries it without a time): the layer carries losses as `disabled` or `lost` transitions, not as a gun count at an emplacement"
+     }
+    ],
+    "printed": {
+     "evidence": "Outgunned by 37 Union guns from Culp's Hill to East Cemetery Hill; by dusk only four guns remained",
+     "name": "Latimer's battalion, about 20 guns in five batteries (Chesapeake, Alleghany, 1st Md, Lee, Rockbridge loaned from Dance)",
+     "position": "Benner's Hill",
+     "tier_printed": "documented",
+     "time": "About 16:00 Jul 2"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "cs-2c-johnson-andrews": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-2c:0122"
+         ],
+         "name": "J. W. Latimer",
+         "surname": "latimer",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-2c-johnson-andrews"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Latimer's battalion",
+      "ref_id": "G-04.1",
+      "status": "resolved",
+      "units": [
+       "cs-2c-johnson-andrews"
+      ]
+     },
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "CS.ART.Chesapeake"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "Chesapeake",
+      "ref_id": "G-04.2",
+      "status": "absent",
+      "units": []
+     },
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "CS.ART.Alleghany"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "Alleghany",
+      "ref_id": "G-04.3",
+      "status": "absent",
+      "units": []
+     },
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "CS.ART.1st_Md"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "1st Md",
+      "ref_id": "G-04.4",
+      "status": "absent",
+      "units": []
+     },
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "CS.ART.Lee"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "Lee",
+      "ref_id": "G-04.5",
+      "status": "absent",
+      "units": []
+     },
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "CS.ART.Rockbridge"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "Rockbridge",
+      "ref_id": "G-04.6",
+      "status": "absent",
+      "units": []
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-04/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-04 by time (structures.json holds the printed description only)",
+   "reason": "emplacement G-04: the plan names Chesapeake (G-04.2); the plan's own kit table lists it (CS.ART.Chesapeake) but the product's roster has no such unit; the plan names Alleghany (G-04.3); the plan's own kit table lists it (CS.ART.Alleghany) but the product's roster has no such unit; the plan names 1st Md (G-04.4); the plan's own kit table lists it (CS.ART.1st_Md) but the product's roster has no such unit; the plan names Lee (G-04.5); the plan's own kit table lists it (CS.ART.Lee) but the product's roster has no such unit; the plan names Rockbridge (G-04.6); the plan's own kit table lists it (CS.ART.Rockbridge) but the product's roster has no such unit; the row prints 5 (\"five batteries\"); 0 of them are units of the product's roster; the product draws 16 guns for [\"Latimer's battalion\"]; the row prints about 20 guns (20 to 20, approximate)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7050,15 +7504,79 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised (ordered to fire west into the woods)",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Smith's 4th NY (six 10-pdr Parrotts) (G-05.1) resolves to the roster unit(s) ['us-3c-art-4ny'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws 6 guns for Smith's 4th NY (six 10-pdr Parrotts) on ['1863-07-02']; the row prints six 10-pdr Parrotts",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the type(s) ['10pdr_parrott'] the product draws for Smith's 4th NY (six 10-pdr Parrotts) are among the printed type(s) ['10pdr_parrott']",
+      "v": "ok"
+     }
+    ],
+    "days": [],
     "emplacement_class": "improvised",
-    "time_printed": "Arrived 09:00; four guns above Devil's Den at 14:00; one section shifted right about 18:00"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "four guns above Devil's Den at 14:00",
+      "why": "a section split of one battery (place and time of a section; no coordinates)"
+     },
+     {
+      "printed": "three ridge guns captured by the 1st Texas",
+      "why": "a capture without a day in the row"
+     }
+    ],
+    "printed": {
+     "evidence": "Two guns in the Plum Run valley fired canister at Benning's brigade; three ridge guns captured by the 1st Texas and later given to Henry's battalion",
+     "name": "Smith's 4th NY (six 10-pdr Parrotts)",
+     "position": "Devil's Den / Houck's Ridge",
+     "tier_printed": "documented",
+     "time": "Arrived 09:00; four guns above Devil's Den at 14:00; one section shifted right about 18:00"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-3c-art-4ny": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0052"
+         ],
+         "name": "James E. Smith",
+         "surname": "smith",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-3c-art-4ny"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Smith's 4th NY (six 10-pdr Parrotts)",
+      "ref_id": "G-05.1",
+      "status": "resolved",
+      "units": [
+       "us-3c-art-4ny"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-05/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-05 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-05: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7089,15 +7607,65 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised; hand-hauled",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Hazlett's Battery D, 5th US (G-06.1) resolves to the roster unit(s) ['us-5c-art-5usd'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (6) for Hazlett's Battery D, 5th US",
+      "v": "ok"
+     }
+    ],
+    "days": [],
     "emplacement_class": "improvised",
-    "time_printed": "March 16:30; first fire 17:45; fired until after dark"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [],
+    "printed": {
+     "evidence": "See E-15",
+     "name": "Hazlett's Battery D, 5th US",
+     "position": "Little Round Top summit",
+     "tier_printed": "documented",
+     "time": "March 16:30; first fire 17:45; fired until after dark"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-5c-art-5usd": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0268"
+         ],
+         "name": "Charles E. Hazlett",
+         "surname": "hazlett",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-5c-art-5usd"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Hazlett's Battery D, 5th US",
+      "ref_id": "G-06.1",
+      "status": "resolved",
+      "units": [
+       "us-5c-art-5usd"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-06/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-06 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-06: every comparison the printed row allows holds (2); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7128,15 +7696,70 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised (open field)",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Hart's 15th NY (four Napoleons) (G-07.1) resolves to the roster unit(s) ['us-art-reserve-mcgilvery-15ny'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws 4 guns for Hart's 15th NY (four Napoleons) on ['1863-07-02']; the row prints four Napoleons",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the type(s) ['napoleon_12pdr_m1857'] the product draws for Hart's 15th NY (four Napoleons) are among the printed type(s) ['napoleon_12pdr_m1857']",
+      "v": "ok"
+     }
+    ],
+    "days": [],
     "emplacement_class": "improvised",
-    "time_printed": "Ordered forward 16:00; placed about 16:30; canister at about 17:30"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [],
+    "printed": {
+     "evidence": "Lieutenant Knox pulled a gun off by hand",
+     "name": "Hart's 15th NY (four Napoleons)",
+     "position": "Peach Orchard, on the Wheatfield Road facing south",
+     "tier_printed": "documented",
+     "time": "Ordered forward 16:00; placed about 16:30; canister at about 17:30"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-art-reserve-mcgilvery-15ny": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-reserve-horse:0252"
+         ],
+         "name": "Patrick Hart",
+         "surname": "hart",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-art-reserve-mcgilvery-15ny"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Hart's 15th NY (four Napoleons)",
+      "ref_id": "G-07.1",
+      "status": "resolved",
+      "units": [
+       "us-art-reserve-mcgilvery-15ny"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-07/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-07 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-07: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7167,15 +7790,219 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "No works described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Alexander's battalion (G-08.0) resolves to the roster unit(s) ['cs-1c-res-art-alexander'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Moody (G-08.1) resolves to the roster unit(s) ['cs-1c-res-art-alexander-madisonla'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Parker (G-08.2) resolves to the roster unit(s) ['cs-1c-res-art-alexander-richmond'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Taylor (G-08.3) resolves to the roster unit(s) ['cs-1c-res-art-alexander-bath'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the reference Rhett/Gilbert (G-08.4) resolves to the roster unit(s) ['cs-1c-res-art-alexander-brookssc'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (4) for Moody",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the row names Parker at the emplacement and the product draws no guns for it (the layer states no gun count for the unit)",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (4) for Taylor",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the row names Rhett/Gilbert at the emplacement and the product draws no guns for it (the layer states no gun count for the unit)",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the row prints Huger's four batteries and 4 battery units resolve",
+      "v": "ok"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-02",
+      "day": 31,
+      "printed": "About 16:00 Jul 2"
+     }
+    ],
     "emplacement_class": "no_works_described",
-    "time_printed": "About 16:00 Jul 2"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "36 Confederate guns fired for 30 minutes at the Peach Orchard around 16:00 (Wikipedia)",
+      "why": "a figure the row itself marks as Wikipedia (a lead): never a bound (Law 4)"
+     }
+    ],
+    "printed": {
+     "evidence": "Silenced Union guns in half an hour; 36 Confederate guns fired for 30 minutes at the Peach Orchard around 16:00 (Wikipedia)",
+     "name": "Huger's four batteries (Moody, Parker, Taylor, Rhett/Gilbert) of Alexander's battalion",
+     "position": "Peach Orchard region, about 500 yd from the enemy",
+     "tier_printed": "documented",
+     "time": "About 16:00 Jul 2"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "cs-1c-res-art-alexander": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-1c:0010"
+         ],
+         "name": "E. Porter Alexander",
+         "surname": "alexander",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-1c-res-art-alexander"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Alexander's battalion",
+      "ref_id": "G-08.0",
+      "status": "resolved",
+      "units": [
+       "cs-1c-res-art-alexander"
+      ]
+     },
+     {
+      "anchors": {
+       "cs-1c-res-art-alexander-madisonla": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-1c:0056"
+         ],
+         "name": "George V. Moody",
+         "surname": "moody",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-1c-res-art-alexander-madisonla"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Moody",
+      "ref_id": "G-08.1",
+      "status": "resolved",
+      "units": [
+       "cs-1c-res-art-alexander-madisonla"
+      ]
+     },
+     {
+      "anchors": {
+       "cs-1c-res-art-alexander-richmond": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-1c:0058"
+         ],
+         "name": "W. W. Parker",
+         "surname": "parker",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-1c-res-art-alexander-richmond"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Parker",
+      "ref_id": "G-08.2",
+      "status": "resolved",
+      "units": [
+       "cs-1c-res-art-alexander-richmond"
+      ]
+     },
+     {
+      "anchors": {
+       "cs-1c-res-art-alexander-bath": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-1c:0060"
+         ],
+         "name": "O. B. Taylor",
+         "surname": "taylor",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-1c-res-art-alexander-bath"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Taylor",
+      "ref_id": "G-08.3",
+      "status": "resolved",
+      "units": [
+       "cs-1c-res-art-alexander-bath"
+      ]
+     },
+     {
+      "anchors": {
+       "cs-1c-res-art-alexander-brookssc": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-1c:0054"
+         ],
+         "name": "S. C. Gilbert",
+         "surname": "gilbert",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-1c-res-art-alexander-brookssc"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Rhett/Gilbert",
+      "ref_id": "G-08.4",
+      "status": "resolved",
+      "units": [
+       "cs-1c-res-art-alexander-brookssc"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-08/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-08 by time (structures.json holds the printed description only)",
+   "reason": "emplacement G-08: the row names Parker at the emplacement and the product draws no guns for it (the layer states no gun count for the unit); the row names Rhett/Gilbert at the emplacement and the product draws no guns for it (the layer states no gun count for the unit)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7206,15 +8033,75 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "No works described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Cabell's battalion (G-09.1) resolves to the roster unit(s) ['cs-1c-mclaws-cabell'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws guns (15) for Cabell's battalion",
+      "v": "ok"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-02",
+      "day": 31,
+      "printed": "First to open Jul 2"
+     }
+    ],
     "emplacement_class": "no_works_described",
-    "time_printed": "First to open Jul 2"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "July 3 guns several hundred yd in front of the infantry near a small brick house, firing about 13:00",
+      "why": "a second position on another day, no count"
+     }
+    ],
+    "printed": {
+     "evidence": "July 3 guns several hundred yd in front of the infantry near a small brick house, firing about 13:00 for over two hours",
+     "name": "Cabell's battalion",
+     "position": "Edge of woods by the Emmitsburg Road",
+     "tier_printed": "documented",
+     "time": "First to open Jul 2"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "cs-1c-mclaws-cabell": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-1c:0002"
+         ],
+         "name": "Henry C. Cabell",
+         "surname": "cabell",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-1c-mclaws-cabell"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Cabell's battalion",
+      "ref_id": "G-09.1",
+      "status": "resolved",
+      "units": [
+       "cs-1c-mclaws-cabell"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-09/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-09 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-09: every comparison the printed row allows holds (2); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7245,15 +8132,79 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised; first position open, second behind existing wall (P-06)",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Bigelow's 9th Mass. (six Napoleons) (G-10.1) resolves to the roster unit(s) ['us-art-reserve-mcgilvery-9ma'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws 6 guns for Bigelow's 9th Mass. (six Napoleons) on ['1863-07-02']; the row prints six Napoleons",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the type(s) ['napoleon_12pdr_m1857'] the product draws for Bigelow's 9th Mass. (six Napoleons) are among the printed type(s) ['napoleon_12pdr_m1857']",
+      "v": "ok"
+     }
+    ],
+    "days": [],
     "emplacement_class": "improvised",
-    "time_printed": "16:30-18:00; second position 18:00-18:30; overrun 21st Mississippi, about 18:30"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "two serviceable guns under Milton in Ziegler's Grove on Jul 3",
+      "why": "a count after the loss of the battery on a later day: the layer holds the loss as a transition"
+     },
+     {
+      "printed": "Losses conflict (65 horses lost vs 80 of 88)",
+      "why": "horses (Q20, the casualty layer), not guns"
+     }
+    ],
+    "printed": {
+     "evidence": "Hand-to-hand fighting; two serviceable guns under Milton in Ziegler's Grove on Jul 3. Losses conflict (65 horses lost vs 80 of 88)",
+     "name": "Bigelow's 9th Mass. (six Napoleons)",
+     "position": "Wheatfield Road, then by prolonge about 400 yd to the stone wall near Trostle's house",
+     "tier_printed": "documented",
+     "time": "16:30-18:00; second position 18:00-18:30; overrun 21st Mississippi, about 18:30"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-art-reserve-mcgilvery-9ma": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-reserve-horse:0042"
+         ],
+         "name": "John Bigelow",
+         "surname": "bigelow",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-art-reserve-mcgilvery-9ma"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Bigelow's 9th Mass. (six Napoleons)",
+      "ref_id": "G-10.1",
+      "status": "resolved",
+      "units": [
+       "us-art-reserve-mcgilvery-9ma"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-10/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-10 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-10: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7284,13 +8235,73 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Improvised",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference McGilvery's Plum Run line (G-11.1) resolves to the roster unit(s) ['us-art-reserve-mcgilvery'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the row does not say which of the 61 units of every US unit of the product on 1863-07-02 are at the emplacement (assembled from various commands): the total 6 to 23 guns cannot be compared with an unnamed membership (the drawn guns of the whole set are 258)",
+      "v": "blocked"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-02",
+      "day": 31,
+      "printed": "Jul 2 evening"
+     }
+    ],
     "emplacement_class": "improvised",
-    "time_printed": "Assembled Jul 2 evening from various commands"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "Assembled Jul 2 evening from various commands",
+      "why": "the row says the line was assembled from various commands: its members are not named, so no unit is claimed to belong to it"
+     }
+    ],
+    "printed": {
+     "evidence": "Varied from 6 to 23 guns as batteries arrived and left",
+     "name": "McGilvery's Plum Run line",
+     "position": "South of Cemetery Ridge, along Plum Run",
+     "tier_printed": "documented",
+     "time": "Assembled Jul 2 evening from various commands"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-art-reserve-mcgilvery": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-reserve-horse:0038"
+         ],
+         "name": "Freeman McGilvery",
+         "surname": "mcgilvery",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "us-art-reserve-mcgilvery"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "McGilvery's Plum Run line",
+      "ref_id": "G-11.1",
+      "status": "resolved",
+      "units": [
+       "us-art-reserve-mcgilvery"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-11/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-11 by time (structures.json holds the printed description only)",
+   "reason": "input missing: G-11: the row does not say which of the 61 units of every US unit of the product on 1863-07-02 are at the emplacement (assembled from various commands): the total 6 to 23 guns cannot be compared with an unnamed membership (the drawn guns of the whole set are 258)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -7323,15 +8334,90 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Prepared position in line; guns run forward to the pre-existing wall for canister",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Cushing's Battery A, 4th US (six 3-inch rifles) (G-12.1) resolves to the roster unit(s) ['us-2c-art-4usa'] by commander and designation",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws 6 guns for Cushing's Battery A, 4th US (six 3-inch rifles) on ['1863-07-02']; the row prints six 3-inch rifles",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the type(s) ['3inch_ordnance_rifle'] the product draws for Cushing's Battery A, 4th US (six 3-inch rifles) are among the printed type(s) ['3inch_navy_rifle', '3inch_ordnance_rifle']",
+      "v": "ok"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-02",
+      "day": 31,
+      "printed": "Jul 2 late afternoon"
+     },
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "Jul 3 about 13:00-15:30"
+     }
+    ],
     "emplacement_class": "prepared",
-    "time_printed": "Jul 2 late afternoon (attached to Webb); Jul 3 about 13:00-15:30"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "Four of six knocked out in the bombardment",
+      "why": "disabled guns stay at the emplacement: the layer holds a knocked-out gun as a `disabled` transition, not as fewer guns present"
+     },
+     {
+      "printed": "two guns run to the wall",
+      "why": "a section move (place)"
+     }
+    ],
+    "printed": {
+     "evidence": "Four of six knocked out in the bombardment; three limbers exploded in the morning of Jul 3 per Hazard; double canister at about 100 yd; Cushing killed at the last shot",
+     "name": "Cushing's Battery A, 4th US (six 3-inch rifles)",
+     "position": "Angle, below the crest between the 71st and 72nd PA; two guns run to the wall",
+     "tier_printed": "documented",
+     "time": "Jul 2 late afternoon (attached to Webb); Jul 3 about 13:00-15:30"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-2c-art-4usa": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0261"
+         ],
+         "name": "Alonzo H. Cushing",
+         "surname": "cushing",
+         "tier": "documented",
+         "via": "commanders_verified"
+        },
+        "designation": true
+       }
+      },
+      "candidates": [
+       "us-2c-art-4usa"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Cushing's Battery A, 4th US (six 3-inch rifles)",
+      "ref_id": "G-12.1",
+      "status": "resolved",
+      "units": [
+       "us-2c-art-4usa"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-12/default",
-   "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-12 by time (structures.json holds the printed description only)",
+   "pass": true,
+   "reason": "emplacement G-12: every comparison the printed row allows holds (3); the identity of the named batteries with roster units is inferred (designation and Official Records commander anchors)",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7362,13 +8448,41 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Mixed; prepared batteries on the ridge",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the row does not say which of the 61 units of every US unit of the product on 1863-07-03 are at the emplacement: the total About 80 (Wikipedia) to as many as 120 (ABT) guns cannot be compared with an unnamed membership (the drawn guns of the whole set are 250)",
+      "v": "blocked"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "By 13:00 Jul 3"
+     }
+    ],
     "emplacement_class": "mixed",
-    "time_printed": "By 13:00 Jul 3"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "34 Union cannon disabled in the bombardment",
+      "why": "a loss count: the layer holds losses as transitions"
+     }
+    ],
+    "printed": {
+     "evidence": "About 80 (Wikipedia) to as many as 120 (ABT) guns for counterbattery; 34 Union cannon disabled in the bombardment; Hunt's slowdown and Hancock's countermand carried as a conflict",
+     "name": "Union ridge line Jul 3 (Hunt)",
+     "position": "Cemetery Hill to Little Round Top",
+     "tier_printed": "documented, with count range",
+     "time": "By 13:00 Jul 3"
+    },
+    "refs": []
    },
    "id": "Q14/Q14.5/G-13/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-13 by time (structures.json holds the printed description only)",
+   "reason": "input missing: G-13: the row does not say which of the 61 units of every US unit of the product on 1863-07-03 are at the emplacement: the total About 80 (Wikipedia) to as many as 120 (ABT) guns cannot be compared with an unnamed membership (the drawn guns of the whole set are 250)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -7401,15 +8515,38 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Open positions",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the row prints 138-179 estimates; every CS unit of the product draws at most 97 guns on 1863-07-03, fewer than the lowest figure 138",
+      "v": "fail"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "Placed from dawn Jul 3"
+     }
+    ],
     "emplacement_class": "open_positions",
-    "time_printed": "Placed from dawn Jul 3; fire from about 13:00"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [],
+    "printed": {
+     "evidence": "138-179 estimates (see B.2.5 conflict register); reasoned range 142-155",
+     "name": "Confederate line Jul 3",
+     "position": "More than 2 miles from the Peach Orchard along the Emmitsburg Road",
+     "tier_printed": "documented, with count range",
+     "time": "Placed from dawn Jul 3; fire from about 13:00"
+    },
+    "refs": []
    },
    "id": "Q14/Q14.5/G-14/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-14 by time (structures.json holds the printed description only)",
+   "reason": "emplacement G-14: the row prints 138-179 estimates; every CS unit of the product draws at most 97 guns on 1863-07-03, fewer than the lowest figure 138",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7440,15 +8577,80 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "No works described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Carter's rifles (G-15.1) resolves to the roster unit(s) ['cs-2c-rodes-carter'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the product draws 0 guns for Carter's rifles on ['1863-07-03']; the row prints Ten rifled guns ([10, 10])",
+      "v": "fail"
+     },
+     {
+      "detail": null,
+      "name": "the per-battery comparison of cs-2c-rodes-carter with the verified battery table FAILs",
+      "v": "fail"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "Jul 3"
+     }
+    ],
     "emplacement_class": "no_works_described",
-    "time_printed": "Jul 3"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "smoothbores behind the college",
+      "why": "a second group of the battalion with no count"
+     }
+    ],
+    "printed": {
+     "evidence": "Ten rifled guns on high ground firing at Cemetery Hill; smoothbores behind the college",
+     "name": "Carter's rifles",
+     "position": "Both sides of the railroad cut, Oak Hill region",
+     "tier_printed": "documented",
+     "time": "Jul 3"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "cs-2c-rodes-carter": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-2c:0019"
+         ],
+         "name": "Thomas H. Carter",
+         "surname": "carter",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-2c-rodes-carter"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Carter's rifles",
+      "ref_id": "G-15.1",
+      "status": "resolved",
+      "units": [
+       "cs-2c-rodes-carter"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-15/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-15 by time (structures.json holds the printed description only)",
+   "reason": "emplacement G-15: the product draws 0 guns for Carter's rifles on ['1863-07-03']; the row prints Ten rifled guns ([10, 10]); the per-battery comparison of cs-2c-rodes-carter with the verified battery table FAILs",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7479,15 +8681,87 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "No works described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference McIntosh's battalion (G-16.0) resolves to the roster unit(s) ['cs-3c-res-art-mcintosh'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the plan names Hurt's guns (G-16.1); the plan's own kit table lists it (CS.ART.HURT) but the product's roster has no such unit",
+      "v": "fail"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "Jul 3"
+     }
+    ],
     "emplacement_class": "no_works_described",
-    "time_printed": "Jul 3"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [
+     {
+      "printed": "NPS handbook says two guns near the Peach Orchard (Miller's battery) fired at about 13:00",
+      "why": "the row carries a conflict (two accounts): the count is carried as the range 2 to 4 (the NPS account two, the marker four), no default"
+     }
+    ],
+    "printed": {
+     "evidence": "One account says Whitworths on Oak Ridge fired the signal; NPS handbook says two guns near the Peach Orchard (Miller's battery) fired at about 13:00",
+     "name": "Hurt's guns (McIntosh's battalion)",
+     "position": "Oak Hill/Oak Ridge: two Whitworths plus two 3-inch rifles per the Oak Hill marker",
+     "tier_printed": "documented, with conflict",
+     "time": "Jul 3"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "cs-3c-res-art-mcintosh": {
+        "commander": {
+         "evidence_ids": [
+          "cs-art-3c:0024"
+         ],
+         "name": "D. G. McIntosh",
+         "surname": "mcintosh",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "cs-3c-res-art-mcintosh"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "McIntosh's battalion",
+      "ref_id": "G-16.0",
+      "status": "resolved",
+      "units": [
+       "cs-3c-res-art-mcintosh"
+      ]
+     },
+     {
+      "anchors": {},
+      "candidates": [],
+      "kit_known": [
+       "CS.ART.HURT"
+      ],
+      "mapping_tier": "inferred",
+      "printed": "Hurt's guns",
+      "ref_id": "G-16.1",
+      "status": "absent",
+      "units": []
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-16/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-16 by time (structures.json holds the printed description only)",
+   "reason": "emplacement G-16: the plan names Hurt's guns (G-16.1); the plan's own kit table lists it (CS.ART.HURT) but the product's roster has no such unit",
    "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -7518,13 +8792,36 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Not described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the plan row names no battery, no gun type, no count and no total: nothing in it can be compared with the product",
+      "v": "blocked"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "Morning Jul 3"
+     }
+    ],
     "emplacement_class": "not_described",
-    "time_printed": "Morning Jul 3"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [],
+    "printed": {
+     "evidence": "Fired at Culp's Hill; Meade moved to Powers Hill after the Leister house became untenable",
+     "name": "Powers Hill guns",
+     "position": "Powers Hill",
+     "tier_printed": "documented",
+     "time": "Morning Jul 3"
+    },
+    "refs": []
    },
    "id": "Q14/Q14.5/G-17/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-17 by time (structures.json holds the printed description only)",
+   "reason": "input missing: G-17: the plan row names no battery, no gun type, no count and no total: nothing in it can be compared with the product",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -7557,13 +8854,68 @@
   {
    "check": "Q14.5",
    "evidence": {
-    "description": "Not described",
+    "conditions": [
+     {
+      "detail": null,
+      "name": "the reference Wainwright commanded the guns (G-18.1) resolves to the roster unit(s) ['us-1c-art'] by commander",
+      "v": "ok"
+     },
+     {
+      "detail": null,
+      "name": "the row does not say which of the 6 units of the batteries of ['Wainwright commanded the guns'] on 1863-07-03 are at the emplacement: the total Five batteries on one account cannot be compared with an unnamed membership (the drawn guns of the whole set are 18)",
+      "v": "blocked"
+     }
+    ],
+    "days": [
+     {
+      "date": "1863-07-03",
+      "day": 32,
+      "printed": "About 04:00 Jul 3"
+     }
+    ],
     "emplacement_class": "not_described",
-    "time_printed": "About 04:00 Jul 3"
+    "mapping_basis": "the designation the plan row prints equals the printed name of a roster unit (history/units.json, the plan's B.3 list) and the commander it prints is a commander the Official Records name for that unit (`commanders_verified` with evidence ids); two printed lists of one plan and an Official Records commander agree, no source states the identity in so many words",
+    "mapping_tier": "inferred",
+    "not_compared": [],
+    "printed": {
+     "evidence": "Five batteries on one account; Wainwright commanded the guns on East Cemetery Hill and Stevens Knoll",
+     "name": "Union Culp's Hill batteries",
+     "position": "Stevens' Knoll and around",
+     "tier_printed": "documented",
+     "time": "About 04:00 Jul 3"
+    },
+    "refs": [
+     {
+      "anchors": {
+       "us-1c-art": {
+        "commander": {
+         "evidence_ids": [
+          "us-art-corps:0004"
+         ],
+         "name": "Charles S. Wainwright",
+         "surname": "wainwright",
+         "tier": "documented",
+         "via": "commanders_verified"
+        }
+       }
+      },
+      "candidates": [
+       "us-1c-art"
+      ],
+      "kit_known": [],
+      "mapping_tier": "inferred",
+      "printed": "Wainwright commanded the guns",
+      "ref_id": "G-18.1",
+      "status": "resolved",
+      "units": [
+       "us-1c-art"
+      ]
+     }
+    ]
    },
    "id": "Q14/Q14.5/G-18/default",
    "pass": false,
-   "reason": "input missing: no machine record of the batteries, gun types and counts at emplacement G-18 by time (structures.json holds the printed description only)",
+   "reason": "input missing: G-18: the row does not say which of the 6 units of the batteries of ['Wainwright commanded the guns'] on 1863-07-03 are at the emplacement: the total Five batteries on one account cannot be compared with an unnamed membership (the drawn guns of the whole set are 18)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -16592,13 +17944,29 @@
   {
    "check": "Q14.7",
    "evidence": {
-    "kit_drill_states": 12
+    "crowd_clip_basis": "crowd/clips.mjs CORE (70 clips) plus the library clip ids named as string literals in src/crowd/anim.mjs, src/crowd/crowd.mjs, src/crowd/clips.mjs, src/anim3d/unit-anim.mjs",
+    "product_states_not_in_the_plan": [],
+    "results": [
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "FAIL",
+     "PASS",
+     "FAIL",
+     "FAIL",
+     "FAIL"
+    ],
+    "states": 12
    },
    "id": "Q14/Q14.7/drill-state-machine/default",
    "pass": false,
-   "reason": "not implemented in this runner: the ten states of one gun detachment (B.6.14.3) and their timing need a machine list of the product's detachment states to compare with the kit's drill_states; owed",
+   "reason": "5 of the 12 plan states are not played by the product: [1, 8, 10, 11, 12]",
    "renderer_class": "mixed",
-   "result": "NOT-RUN",
+   "result": "FAIL",
    "scenario": "default",
    "sub_requirements": [
     "R03.0000",
@@ -16625,25 +17993,1181 @@
    "subjects": [
     "drill-state-machine"
    ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Unlimber / run in'",
+      "name": "the product names the state as the plan prints it ('Unlimber / run in')",
+      "ok": true
+     },
+     {
+      "detail": "library_only: the clip(s) unlimber_trail_raise_gunner, unlimber_trail_raise_no5, limber_key_pintle exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": false
+     },
+     {
+      "detail": "{\"ART-FA-70\": \"not_found\", \"ART-FA-71\": \"found\", \"ART-FA-73\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": false
+     }
+    ],
+    "manual_items": {
+     "ART-FA-70": "not_found",
+     "ART-FA-71": "found",
+     "ART-FA-73": "found"
+    },
+    "plan_state": {
+     "action": "Team halts, trail dropped from limber, piece swung, limber driven 10-15 yd back",
+     "n": 1,
+     "state": "Unlimber / run in",
+     "tier": "inferred",
+     "who": "Drivers, all numbers"
+    },
+    "product": {
+     "clip_ids": [
+      "unlimber_trail_raise_gunner",
+      "unlimber_trail_raise_no5",
+      "limber_key_pintle"
+     ],
+     "element": {
+      "ids": [
+       "unlimber_trail_raise_gunner",
+       "unlimber_trail_raise_no5",
+       "limber_key_pintle"
+      ],
+      "kind": "clips",
+      "src": [
+       "ART-FA-70",
+       "ART-FA-71",
+       "ART-FA-73"
+      ]
+     },
+     "n": 1,
+     "name": "Unlimber / run in",
+     "plan_tier": "inferred",
+     "reason": "the clip(s) unlimber_trail_raise_gunner, unlimber_trail_raise_no5, limber_key_pintle exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+     "src": [
+      "ART-FA-70",
+      "ART-FA-71",
+      "ART-FA-73"
+     ],
+     "status": "library_only"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/01/default",
+   "pass": false,
+   "reason": "state 1 (Unlimber / run in): the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips): library_only: the clip(s) unlimber_trail_raise_gunner, unlimber_trail_raise_no5, limber_key_pintle exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time); every manual item the state cites is found again in the OCR text of the manual: {\"ART-FA-70\": \"not_found\", \"ART-FA-71\": \"found\", \"ART-FA-73\": \"found\"}",
+   "renderer_class": "mixed",
+   "result": "FAIL",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-1"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Sponge (and worm)'",
+      "name": "the product names the state as the plan prints it ('Sponge (and worm)')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-15\": \"found\", \"ART-FA-21\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     },
+     {
+      "detail": "product weight 4, manual 4 motions",
+      "name": "the step length of a step the manual gives a motion count for equals that count",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-15": "found",
+     "ART-FA-21": "found"
+    },
+    "plan_state": {
+     "action": "Sponge the bore, thumb over vent",
+     "n": 2,
+     "state": "Sponge (and worm)",
+     "tier": "inferred",
+     "who": "No. 1; No. 3 thumbs the vent; No. 2 with worm staff after firing"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "sponge",
+      "kind": "segment",
+      "src": [
+       "ART-FA-15",
+       "ART-FA-21"
+      ],
+      "tier": "documented"
+     },
+     "n": 2,
+     "name": "Sponge (and worm)",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-15",
+      "ART-FA-21"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/02/default",
+   "pass": true,
+   "reason": "state 2 (Sponge (and worm)) is played by the crowd driver (sponge), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-2"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Load (carry round)'",
+      "name": "the product names the state as the plan prints it ('Load (carry round)')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-31\": \"found\", \"ART-FA-52\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-31": "found",
+     "ART-FA-52": "found"
+    },
+    "plan_state": {
+     "action": "No. 5 carries the round; No. 2 seats it",
+     "n": 3,
+     "state": "Load (carry round)",
+     "tier": "inferred",
+     "who": "No. 5 from the limber; Nos. 6/7 supply; No. 6 cuts the fuze"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "load",
+      "kind": "segment",
+      "src": [
+       "ART-FA-31",
+       "ART-FA-52"
+      ],
+      "tier": "plausible-procedural"
+     },
+     "n": 3,
+     "name": "Load (carry round)",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-31",
+      "ART-FA-52"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/03/default",
+   "pass": true,
+   "reason": "state 3 (Load (carry round)) is played by the crowd driver (load), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-3"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Ram'",
+      "name": "the product names the state as the plan prints it ('Ram')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-15\": \"found\", \"ART-FA-22\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     },
+     {
+      "detail": "product weight 3, manual 3 motions",
+      "name": "the step length of a step the manual gives a motion count for equals that count",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-15": "found",
+     "ART-FA-22": "found"
+    },
+    "plan_state": {
+     "action": "Ram the round home",
+     "n": 4,
+     "state": "Ram",
+     "tier": "inferred",
+     "who": "No. 1"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "ram",
+      "kind": "segment",
+      "src": [
+       "ART-FA-15",
+       "ART-FA-22"
+      ],
+      "tier": "documented"
+     },
+     "n": 4,
+     "name": "Ram",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-15",
+      "ART-FA-22"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/04/default",
+   "pass": true,
+   "reason": "state 4 (Ram) is played by the crowd driver (ram), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-4"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Aim and trail shift'",
+      "name": "the product names the state as the plan prints it ('Aim and trail shift')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-12\": \"found\", \"ART-FA-13\": \"found\", \"ART-FA-41\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-12": "found",
+     "ART-FA-13": "found",
+     "ART-FA-41": "found"
+    },
+    "plan_state": {
+     "action": "Gunner sights; No. 3 shifts the trail with the trailspike; elevation by screw",
+     "n": 5,
+     "state": "Aim and trail shift",
+     "tier": "inferred",
+     "who": "Gunner, No. 3"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "point",
+      "kind": "segment",
+      "src": [
+       "ART-FA-12",
+       "ART-FA-13",
+       "ART-FA-41"
+      ],
+      "tier": "plausible-procedural"
+     },
+     "n": 5,
+     "name": "Aim and trail shift",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-12",
+      "ART-FA-13",
+      "ART-FA-41"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/05/default",
+   "pass": true,
+   "reason": "state 5 (Aim and trail shift) is played by the crowd driver (point), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-5"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Prime'",
+      "name": "the product names the state as the plan prints it ('Prime')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-42\": \"found\", \"ART-FA-43\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-42": "found",
+     "ART-FA-43": "found"
+    },
+    "plan_state": {
+     "action": "No. 3 pricks the cartridge through the vent; No. 4 inserts the friction primer and hooks the lanyard",
+     "n": 6,
+     "state": "Prime",
+     "tier": "inferred",
+     "who": "No. 3, No. 4"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "ready",
+      "kind": "segment",
+      "src": [
+       "ART-FA-42",
+       "ART-FA-43"
+      ],
+      "tier": "plausible-procedural"
+     },
+     "n": 6,
+     "name": "Prime",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-42",
+      "ART-FA-43"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/06/default",
+   "pass": true,
+   "reason": "state 6 (Prime) is played by the crowd driver (ready), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-6"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Fire'",
+      "name": "the product names the state as the plan prints it ('Fire')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-44\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-44": "found"
+    },
+    "plan_state": {
+     "action": "Pull lanyard taut on the command",
+     "n": 7,
+     "state": "Fire",
+     "tier": "inferred",
+     "who": "No. 4"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "fire",
+      "kind": "segment",
+      "src": [
+       "ART-FA-44"
+      ],
+      "tier": "documented"
+     },
+     "n": 7,
+     "name": "Fire",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-44"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/07/default",
+   "pass": true,
+   "reason": "state 7 (Fire) is played by the crowd driver (fire), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-7"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Recoil roll-back'",
+      "name": "the product names the state as the plan prints it ('Recoil roll-back')",
+      "ok": true
+     },
+     {
+      "detail": "library_only: the clip(s) gun_recoil exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": false
+     },
+     {
+      "detail": "{\"ART-FA-14\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-14": "found"
+    },
+    "plan_state": {
+     "action": "The piece rolls back several feet",
+     "n": 8,
+     "state": "Recoil roll-back",
+     "tier": "inferred",
+     "who": "The piece"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_recoil"
+     ],
+     "element": {
+      "ids": [
+       "gun_recoil"
+      ],
+      "kind": "clips",
+      "src": [
+       "ART-FA-14"
+      ]
+     },
+     "n": 8,
+     "name": "Recoil roll-back",
+     "plan_tier": "inferred",
+     "reason": "the clip(s) gun_recoil exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+     "src": [
+      "ART-FA-14"
+     ],
+     "status": "library_only"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/08/default",
+   "pass": false,
+   "reason": "state 8 (Recoil roll-back): the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips): library_only: the clip(s) gun_recoil exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+   "renderer_class": "mixed",
+   "result": "FAIL",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-8"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Run-up'",
+      "name": "the product names the state as the plan prints it ('Run-up')",
+      "ok": true
+     },
+     {
+      "detail": "driven: ",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": true
+     },
+     {
+      "detail": "{\"ART-FA-14\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     },
+     {
+      "detail": "crew clips {}",
+      "name": "every crew clip runs the cycle steps in the plan's order (sponge, load, ram, point, ready, fire, run_up)",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-14": "found"
+    },
+    "plan_state": {
+     "action": "Run the piece back up by hand with handspikes and wheels; resume at state 2",
+     "n": 9,
+     "state": "Run-up",
+     "tier": "inferred",
+     "who": "Nos. 1 and 2 and others on the wheels"
+    },
+    "product": {
+     "clip_ids": [
+      "gun_crew_n1",
+      "gun_crew_n2",
+      "gun_crew_n3",
+      "gun_crew_n4",
+      "gun_crew_gunner",
+      "gun_crew_n5",
+      "gun_crew_n6",
+      "gun_crew_n7",
+      "gun_crew_n8",
+      "gun_crew_chief"
+     ],
+     "element": {
+      "id": "run_up",
+      "kind": "segment",
+      "src": [
+       "ART-FA-14"
+      ],
+      "tier": "plausible-procedural"
+     },
+     "n": 9,
+     "name": "Run-up",
+     "plan_tier": "inferred",
+     "reason": "",
+     "src": [
+      "ART-FA-14"
+     ],
+     "status": "driven"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/09/default",
+   "pass": true,
+   "reason": "state 9 (Run-up) is played by the crowd driver (run_up), its name is the plan's and its manual items were found again in the OCR text",
+   "renderer_class": "mixed",
+   "result": "PASS",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-9"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Canister variant'",
+      "name": "the product names the state as the plan prints it ('Canister variant')",
+      "ok": true
+     },
+     {
+      "detail": "absent: the crew plays one cycle for every round: nothing in the product chooses a round for a detachment (no fire plan carries a round or a range), so the variant (no fuze cutting, faster cycle) has no element",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": false
+     },
+     {
+      "detail": "{\"ART-FA-100\": \"found\", \"ART-FA-101\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-100": "found",
+     "ART-FA-101": "found"
+    },
+    "plan_state": {
+     "action": "Faster cycle",
+     "n": 10,
+     "state": "Canister variant",
+     "tier": "inferred",
+     "who": "Same crew, no fuze cutting"
+    },
+    "product": {
+     "clip_ids": [],
+     "element": {
+      "id": "canister",
+      "kind": "variant",
+      "src": [
+       "ART-FA-100",
+       "ART-FA-101"
+      ]
+     },
+     "n": 10,
+     "name": "Canister variant",
+     "plan_tier": "inferred",
+     "reason": "the crew plays one cycle for every round: nothing in the product chooses a round for a detachment (no fire plan carries a round or a range), so the variant (no fuze cutting, faster cycle) has no element",
+     "src": [
+      "ART-FA-100",
+      "ART-FA-101"
+     ],
+     "status": "absent"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/10/default",
+   "pass": false,
+   "reason": "state 10 (Canister variant): the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips): absent: the crew plays one cycle for every round: nothing in the product chooses a round for a detachment (no fire plan carries a round or a range), so the variant (no fuze cutting, faster cycle) has no element",
+   "renderer_class": "mixed",
+   "result": "FAIL",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-10"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Prolonge retire'",
+      "name": "the product names the state as the plan prints it ('Prolonge retire')",
+      "ok": true
+     },
+     {
+      "detail": "library_only: the clip(s) prolonge_uncoil_no5, prolonge_toggle_gunner exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": false
+     },
+     {
+      "detail": "{\"ART-FA-90\": \"found\", \"ART-FA-93\": \"found\"}",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     }
+    ],
+    "manual_items": {
+     "ART-FA-90": "found",
+     "ART-FA-93": "found"
+    },
+    "plan_state": {
+     "action": "Fall back firing without limbering up",
+     "n": 11,
+     "state": "Prolonge retire",
+     "tier": "inferred",
+     "who": "Crew with prolonge rope"
+    },
+    "product": {
+     "clip_ids": [
+      "prolonge_uncoil_no5",
+      "prolonge_toggle_gunner"
+     ],
+     "element": {
+      "ids": [
+       "prolonge_uncoil_no5",
+       "prolonge_toggle_gunner"
+      ],
+      "kind": "clips",
+      "src": [
+       "ART-FA-90",
+       "ART-FA-93"
+      ]
+     },
+     "n": 11,
+     "name": "Prolonge retire",
+     "plan_tier": "inferred",
+     "reason": "the clip(s) prolonge_uncoil_no5, prolonge_toggle_gunner exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+     "src": [
+      "ART-FA-90",
+      "ART-FA-93"
+     ],
+     "status": "library_only"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/11/default",
+   "pass": false,
+   "reason": "state 11 (Prolonge retire): the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips): library_only: the clip(s) prolonge_uncoil_no5, prolonge_toggle_gunner exist in the clip library; the crowd driver does not play them (it bakes no such clip and nothing starts them at a documented time)",
+   "renderer_class": "mixed",
+   "result": "FAIL",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-11"
+   ]
+  },
+  {
+   "check": "Q14.7",
+   "evidence": {
+    "conditions": [
+     {
+      "detail": "product 'Casualty / melee'",
+      "name": "the product names the state as the plan prints it ('Casualty / melee')",
+      "ok": true
+     },
+     {
+      "detail": "absent: no element of the product plays this state (the casualty clips are the figures' falls, not the detachment's deaths, exploding caissons or the clubbing with sponge staffs)",
+      "name": "the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips)",
+      "ok": false
+     },
+     {
+      "detail": "the state cites no manual item (allowed only where the plan documents the state from other sources: tier documented)",
+      "name": "every manual item the state cites is found again in the OCR text of the manual",
+      "ok": true
+     }
+    ],
+    "manual_items": {},
+    "plan_state": {
+     "action": "Death, horse death, exploding caisson, sponge staffs and handspikes used as clubs",
+     "n": 12,
+     "state": "Casualty / melee",
+     "tier": "documented",
+     "who": "Any"
+    },
+    "product": {
+     "clip_ids": [],
+     "element": {
+      "kind": "none",
+      "src": []
+     },
+     "n": 12,
+     "name": "Casualty / melee",
+     "plan_tier": "documented",
+     "reason": "no element of the product plays this state (the casualty clips are the figures' falls, not the detachment's deaths, exploding caissons or the clubbing with sponge staffs)",
+     "src": [],
+     "status": "absent"
+    },
+    "timing": "inferred (the plan says so; the manuals print motion counts for sponge and ram only, no seconds per state)"
+   },
+   "id": "Q14/Q14.7/drill-state/12/default",
+   "pass": false,
+   "reason": "state 12 (Casualty / melee): the product's crowd driver plays the state (status derived from the real clip library, crowd clip set and crew clips): absent: no element of the product plays this state (the casualty clips are the figures' falls, not the detachment's deaths, exploding caissons or the clubbing with sponge staffs)",
+   "renderer_class": "mixed",
+   "result": "FAIL",
+   "scenario": "default",
+   "sub_requirements": [
+    "R03.0000",
+    "R04.0000",
+    "R13.G-01",
+    "R13.G-02",
+    "R13.G-03",
+    "R13.G-04",
+    "R13.G-05",
+    "R13.G-06",
+    "R13.G-07",
+    "R13.G-08",
+    "R13.G-09",
+    "R13.G-10",
+    "R13.G-11",
+    "R13.G-12",
+    "R13.G-13",
+    "R13.G-14",
+    "R13.G-15",
+    "R13.G-16",
+    "R13.G-17",
+    "R13.G-18"
+   ],
+   "subjects": [
+    "drill-state-12"
+   ]
   }
  ],
  "notes": [],
  "owed": [
   "Q14.2: OCR texts of the manuals that are not under tmp/library/misc are read from tmp/bt-gates/library-misc when it exists; a run without either has NOT-RUN items",
   "Q14.4, Q14.6: the scenario set S* was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*",
+  "Q14.5 per emplacement: the PLACE of an emplacement and of a section (a position, a hollow, a ridge) is not compared: the plan row prints no coordinates and structures.json holds dimensions null; the place of a battery is Q06's. Printed dated losses (disabled, captured, \"four of six knocked out\") are listed in each item under not_compared with the reason. The identity of a named battery with a roster unit is inferred (register proposal q14-emplacement-name-mapping)",
   "Q14.6: the documented per-battery expenditures (Smith 4th NY 240 rounds, Wheeler 13th NY 850, Bigelow about three tons including 92 canister, McCarthy 20) are not mapped to roster batteries here; only the war-establishment stock of the Instruction for Field Artillery is applied",
-  "Q14.7: the drill state machine of a gun detachment (ten states, B.6.14.3) is not compared with the product (needs a machine list of the product's detachment states)"
+  "Q14.7: the timing of the states is inferred (the plan says so; no manual prints seconds per state); only the motion counts of sponge and ram are compared with the manual"
  ],
  "renderer_class": "mixed",
- "run_id": "20261220T050118Z-Q14",
+ "run_id": "20261220T052457Z-Q14",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
   "oobgates_common.py",
+  "q14_emplacements.py",
   "q14_layer.mjs",
   "q14_ordnance.py"
  ],
- "runner_version": "04886ab66ea6de57",
+ "runner_version": "69c11ee3e30c6cfc",
  "scenario_set": {
   "complete": false,
   "count": 7,
@@ -16652,7 +19176,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-20T05:01:18Z",
+ "started_utc": "2026-12-20T05:24:57Z",
  "thresholds": [
   {
    "decision": "PLAN",
@@ -16666,7 +19190,7 @@
   "python": "3.13.18"
  },
  "totals": {
-  "blocked_input": 40,
+  "blocked_input": 27,
   "by_check": {
    "Q14.1": {
     "BLOCKED-INPUT": 0,
@@ -16701,12 +19225,12 @@
     "PASS": 14
    },
    "Q14.5": {
-    "BLOCKED-INPUT": 32,
+    "BLOCKED-INPUT": 19,
     "COVERED": 0,
-    "FAIL": 19,
+    "FAIL": 25,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 54
+    "PASS": 61
    },
    "Q14.6": {
     "BLOCKED-INPUT": 0,
@@ -16719,19 +19243,19 @@
    "Q14.7": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 0,
+    "FAIL": 6,
     "N/A": 0,
-    "NOT-RUN": 1,
-    "PASS": 2
+    "NOT-RUN": 0,
+    "PASS": 9
    }
   },
   "covered": 5,
-  "fail": 51,
-  "items": 219,
+  "fail": 63,
+  "items": 231,
   "n_a": 0,
-  "not_passing": 97,
-  "not_run": 1,
-  "pass": 122
+  "not_passing": 95,
+  "not_run": 0,
+  "pass": 136
  },
  "verdict": "FAIL",
  "verified_battery_table": {

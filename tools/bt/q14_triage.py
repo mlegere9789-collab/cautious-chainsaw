@@ -51,6 +51,8 @@ CAUSE = collections.OrderedDict([
         'roster gap (an owner decision on the roster, not made here: request bt-q14-targets-and-per-date-guns.md; register entry q14-emplacement-guns). Nothing is added to the roster and no unit is invented; the gate FAILs because the plan\'s own table lists a unit the roster lacks')),
     ('emplacement-battery-not-drawn', ('record', 'The emplacement row names a battery that the roster has (mapped by designation and commander, tier inferred) but the product draws no guns for it, or draws a count that the verified battery table refutes (Parker, Rhett/Gilbert, Carter\'s rifles): the per-battery comparison FAILs and the emplacement with it.',
         'follows the per-battery causes (verified-count-gap, count-stated-battery-not-drawn, count-differs-by-date): research for the count (register entries q14-battery-guns-gap and q14-guns-by-date); the gate is not loosened')),
+    ('emplacement-one-entry-two-units', ('record', 'The plan names two batteries under one designation (Ricketts, Pa. F&G), the verified battery table attributes ONE printed entry of the Official Records (Hunt, p. 234, "six 3-inch"; the plan\'s own kit table prints one battery of six) to both roster units, and the product draws the figure for each: twice the printed guns.',
+        'roster and verified-table gap (the roster splits one printed battery in two: the owner\'s decision on the roster and the table builder that credits the entry to each unit; kit/evidence is not edited here): register entry q14-emplacement-guns; the gate FAILs and is not loosened')),
     ('emplacement-side-guns-below-printed', ('record', 'The row prints a count for a whole line (the Confederate line 138-179 guns) and the guns the product draws for every unit of that side on the day are fewer than the lowest printed figure: the batteries without a stated count draw none.',
         'closes only as counts are found for the batteries (register entries q14-battery-guns-gap, q14-army-gun-totals); no default count is applied')),
     ('emplacement-membership-not-named', ('record', 'The row prints a total (I Corps guns, McGilvery\'s assembled line, the Union line, Wainwright\'s five batteries) but names no unit, so the total cannot be compared with an unnamed membership: which of the units of the army were at the emplacement is not in the plan.',
@@ -150,12 +152,16 @@ def classify(it, bat=None, form=None):
                     return 'emplacement-machine-record-missing'
                 if 'unnamed membership' in r:
                     return 'emplacement-membership-not-named'
+                if 'not PASS' in r:
+                    return 'emplacement-battery-not-drawn'
                 if 'names no battery' in r:
                     return 'emplacement-row-nothing-comparable'
                 return 'unclassified'
             if res == 'FAIL':
                 if 'has no such unit' in r:
                     return 'emplacement-battery-not-in-roster'
+                if 'one printed entry' in r:
+                    return 'emplacement-one-entry-two-units'
                 if 'fewer than the lowest figure' in r:
                     return 'emplacement-side-guns-below-printed'
                 if 'draws no guns' in r or 'per-battery comparison' in r or 'guns for' in r:

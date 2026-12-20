@@ -38,9 +38,10 @@ RIFLED = ['10pdr_parrott', '14pdr_james_rifle', '20pdr_parrott', '3inch_navy_rif
 THREE_INCH = ['3inch_ordnance_rifle', '3inch_navy_rifle']          # "3-inch rifles" without a maker: the two 3-inch types of the kit (the verified table lists the same two as type candidates)
 
 
-def B(ref_id, printed, regiment=None, battery=None, commanders=None, guns=None, container=None, expect_units=1, level='battery', designation_printed=None):
-    return {'ref_id': ref_id, 'printed': printed, 'level': level, 'designation': ({'regiment': regiment, 'battery': battery, 'printed': designation_printed or printed} if regiment else None),
-            'commanders': commanders or [], 'container': container, 'expect_units': expect_units, 'guns': guns}
+def B(ref_id, printed, regiment=None, battery=None, commanders=None, guns=None, container=None, expect_units=1, level='battery', designation_printed=None, names=None, kit_id=None):
+    """`names`: a row that prints ONE designation for several units ("Pa. F&G"): the roster names it stands for, tied to the plan's own kit table by `kit_id` (checked by the builder: the card exists and prints the commander)."""
+    des = {'names': names, 'printed': designation_printed or printed, 'kit_id': kit_id} if names else ({'regiment': regiment, 'battery': battery, 'printed': designation_printed or printed} if regiment else None)
+    return {'ref_id': ref_id, 'printed': printed, 'level': level, 'designation': des, 'commanders': commanders or [], 'container': container, 'expect_units': expect_units, 'guns': guns}
 
 
 def GUNS(printed, count=None, types=None, type_class=None, count_range=None):
@@ -57,7 +58,7 @@ ROWS = [
     dict(id='G-02', refs=[B('G-02.1', 'I Corps batteries', commanders=['Wainwright'], level='brigade')], total=dict(printed='20-22 guns', lo=20, hi=22, approx=False),
          n_batteries=dict(printed='four batteries', n=4), pool='children', side='US', days=[('Jul 1 afternoon', 'Jul', 1)], not_compared=[]),
     dict(id='G-03', refs=[B('G-03.1', 'Wiedrich (1st NY I)', '1st NY', 'I', ['Wiedrich']),
-                          B('G-03.2', 'Ricketts (Pa. F&G)', commanders=['Ricketts'], expect_units=2, designation_printed='Pa. F&G'),
+                          B('G-03.2', 'Ricketts (Pa. F&G)', commanders=['Ricketts'], expect_units=2, designation_printed='Pa. F&G', names=['1st PA F', '1st PA G'], kit_id='US.ART.1st_Pennsylvania_F_G'),
                           B('G-03.3', 'Stewart (Battery B, 4th US)', '4th US', 'B', ['Stewart']),
                           B('G-03.4', 'Battery L, 1st NY', '1st NY', 'L')], total=None, n_batteries=None, pool='refs', side='US', days=[('Jul 2', 'Jul', 2)],
          not_compared=[('Lunettes by about 16:00 Jul 2', 'the lunettes are structures (Q08), not guns')]),
@@ -67,18 +68,18 @@ ROWS = [
          total=dict(printed='about 20 guns', lo=20, hi=20, approx=True), n_batteries=dict(printed='five batteries', n=5), pool='refs', side='CS', days=[('About 16:00 Jul 2', 'Jul', 2)],
          not_compared=[('by dusk only four guns remained', 'a dated loss (the evidence column carries it without a time): the layer carries losses as `disabled` or `lost` transitions, not as a gun count at an emplacement')]),
     dict(id='G-05', refs=[B('G-05.1', "Smith's 4th NY (six 10-pdr Parrotts)", '4th NY', None, ['Smith'], GUNS('six 10-pdr Parrotts', 6, ['10pdr_parrott']))], total=None, n_batteries=None, pool='refs', side='US', days=[],
-         not_compared=[('four guns above Devil\'s Den at 14:00', 'a section split of one battery (place and time of a section; no coordinates)'), ('three ridge guns captured by the 1st Texas', 'a capture without a day in the row')]),
-    dict(id='G-06', refs=[B('G-06.1', "Hazlett's Battery D, 5th US", '5th US', 'D', ['Hazlett'])], total=None, n_batteries=None, pool='refs', side='US', days=[], not_compared=[]),
-    dict(id='G-07', refs=[B('G-07.1', "Hart's 15th NY (four Napoleons)", '15th NY', None, ['Hart'], GUNS('four Napoleons', 4, ['napoleon_12pdr_m1857']))], total=None, n_batteries=None, pool='refs', side='US', days=[], not_compared=[]),
+         not_compared=[('Arrived 09:00', "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"), ('four guns above Devil\'s Den at 14:00', 'a section split of one battery (place and time of a section; no coordinates)'), ('three ridge guns captured by the 1st Texas', 'a capture without a day in the row')]),
+    dict(id='G-06', refs=[B('G-06.1', "Hazlett's Battery D, 5th US", '5th US', 'D', ['Hazlett'])], total=None, n_batteries=None, pool='refs', side='US', days=[], not_compared=[('first fire 17:45', "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here")]),
+    dict(id='G-07', refs=[B('G-07.1', "Hart's 15th NY (four Napoleons)", '15th NY', None, ['Hart'], GUNS('four Napoleons', 4, ['napoleon_12pdr_m1857']))], total=None, n_batteries=None, pool='refs', side='US', days=[], not_compared=[('Ordered forward 16:00', "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here")]),
     dict(id='G-08', refs=[B('G-08.0', "Alexander's battalion", commanders=['Alexander'], level='battalion'),
                           B('G-08.1', 'Moody', commanders=['Moody'], container='G-08.0'), B('G-08.2', 'Parker', commanders=['Parker'], container='G-08.0'),
                           B('G-08.3', 'Taylor', commanders=['Taylor'], container='G-08.0'), B('G-08.4', 'Rhett/Gilbert', commanders=['Rhett', 'Gilbert'], container='G-08.0')],
          total=None, n_batteries=dict(printed="Huger's four batteries", n=4), pool='refs', side='CS', days=[('About 16:00 Jul 2', 'Jul', 2)],
          not_compared=[('36 Confederate guns fired for 30 minutes at the Peach Orchard around 16:00 (Wikipedia)', 'a figure the row itself marks as Wikipedia (a lead): never a bound (Law 4)')]),
-    dict(id='G-09', refs=[B('G-09.1', "Cabell's battalion", commanders=['Cabell'], level='battalion', designation_printed="Cabell's battalion")], total=None, n_batteries=None, pool='refs', side='CS', days=[('First to open Jul 2', 'Jul', 2)],
+    dict(id='G-09', refs=[B('G-09.1', "Cabell's battalion", "Cabell's battalion", None, ['Cabell'], level='battalion')], total=None, n_batteries=None, pool='refs', side='CS', days=[('First to open Jul 2', 'Jul', 2)],
          not_compared=[('July 3 guns several hundred yd in front of the infantry near a small brick house, firing about 13:00', 'a second position on another day, no count')]),
     dict(id='G-10', refs=[B('G-10.1', "Bigelow's 9th Mass. (six Napoleons)", '9th Mass', None, ['Bigelow'], GUNS('six Napoleons', 6, ['napoleon_12pdr_m1857']))], total=None, n_batteries=None, pool='refs', side='US', days=[],
-         not_compared=[('two serviceable guns under Milton in Ziegler\'s Grove on Jul 3', 'a count after the loss of the battery on a later day: the layer holds the loss as a transition'), ('Losses conflict (65 horses lost vs 80 of 88)', 'horses (Q20, the casualty layer), not guns')]),
+         not_compared=[('16:30-18:00', "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"), ('two serviceable guns under Milton in Ziegler\'s Grove on Jul 3', 'a count after the loss of the battery on a later day: the layer holds the loss as a transition'), ('Losses conflict (65 horses lost vs 80 of 88)', 'horses (Q20, the casualty layer), not guns')]),
     dict(id='G-11', refs=[B('G-11.1', "McGilvery's Plum Run line", commanders=['McGilvery'], level='brigade', designation_printed="McGilvery's Plum Run line")], total=dict(printed='6 to 23 guns', lo=6, hi=23, approx=False), n_batteries=None, pool='side', side='US',
          days=[('Jul 2 evening', 'Jul', 2)], not_compared=[('Assembled Jul 2 evening from various commands', 'the row says the line was assembled from various commands: its members are not named, so no unit is claimed to belong to it')]),
     dict(id='G-12', refs=[B('G-12.1', "Cushing's Battery A, 4th US (six 3-inch rifles)", '4th US', 'A', ['Cushing'], GUNS('six 3-inch rifles', 6, THREE_INCH))], total=None, n_batteries=None, pool='refs', side='US',
@@ -108,6 +109,8 @@ def build():
         S = {s['id']: s for s in json.load(f)['structures'] if str(s.get('id', '')).startswith('G-')}
     with open(os.path.join(BT, 'BIBLE', 'plan-clean.txt'), encoding='utf-8') as f:
         plan = norm(f.read())
+    with open(os.path.join(BT, 'kit', 'artillery_batteries.json'), encoding='utf-8') as f:
+        KIT = json.load(f)['batteries']
     problems, out = [], []
     ids = [r['id'] for r in ROWS]
     if ids != ['G-%02d' % i for i in range(1, 19)] or sorted(S) != sorted(ids):
@@ -158,6 +161,13 @@ def build():
             w = {'four': 4, 'five': 5}
             if not any(w.get(x.lower()) == r['n_batteries']['n'] for x in re.findall(r'[A-Za-z]+', r['n_batteries']['printed'])):
                 problems.append('%s: battery count %s is not in %r' % (r['id'], r['n_batteries']['n'], r['n_batteries']['printed']))
+        for ref in r['refs']:
+            d_ = ref.get('designation') or {}
+            if d_.get('kit_id'):
+                card = KIT.get(d_['kit_id'])
+                if not card or not all(c.lower() in str(card.get('commanders_printed') or '').lower() for c in ref['commanders']):
+                    problems.append('%s: the kit card %s for the designation %r does not exist or does not print the commander %s' % (r['id'], d_['kit_id'], d_['printed'], ref['commanders']))
+                need(d_['printed'], 'name', 'designation')
         for ref in r['refs']:
             if ref['container'] and ref['container'] not in [x['ref_id'] for x in r['refs']]:
                 problems.append('%s: container %s is not a reference of the row' % (r['id'], ref['container']))
