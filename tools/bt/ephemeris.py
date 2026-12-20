@@ -309,7 +309,7 @@ def method_b(jd_ut, dts=None):
     i = np.arctan2(R_km * np.sin(psi), mdist - R_km * np.cos(psi))
     illum = (1.0 + np.cos(i)) / 2.0
     return dict(sun_alt=s_alt, sun_az=s_az, moon_alt=m_alt, moon_az=m_az, moon_dist_km=mdist, illum=illum,
-                _version="own Meeus (AA 2nd ed. ch.11,12,22,25,40,47,48), numpy %s" % np.__version__)
+                _version="own Meeus (AA 2nd ed. ch.11,12,22,25,40,47,48), vectorised")
 
 
 # --------------------------------------------------------------------------- events

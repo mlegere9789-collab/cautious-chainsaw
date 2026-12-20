@@ -2,7 +2,7 @@
 """Build docs/battle-theatre/environment/weather_timeline.json from the PDF's B.10 tables (transcribed below) and
 compare it with data-src/environment/weather_by_day.json (compare only, never overwrite).
 
-Every value in PDF_* below is transcribed from tmp/pdf/plan-clean.txt, B.10.1 (pp.110-111), B.10.2 (pp.111-112),
+Every value in PDF_* below is transcribed from docs/battle-theatre/BIBLE/plan-clean.txt, B.10.1 (pp.110-111), B.10.2 (pp.111-112),
 B.10.5 (p.114) and B.10.6 (p.115).  Tiers are the PDF's own words (`tier_as_printed`) plus a normalised `tier`.
 Nothing is defaulted: where the PDF carries a conflict, every value is listed and none is marked chosen.
 
@@ -15,7 +15,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "docs", "battle-theatre", "environment", "weather_timeline.json")
 
-DOC = "tmp/pdf/plan-clean.txt"
+DOC = "docs/battle-theatre/BIBLE/plan-clean.txt"
 
 # --- B.10.1 Table 1 (PDF p.110): date, 7 am, 2 pm, 9 pm (deg F), sky/wind/rain as printed, tier as printed, sources as printed
 PDF_TABLE1 = [

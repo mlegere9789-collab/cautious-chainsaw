@@ -68,14 +68,14 @@ test('the adaptation is tier-marked: plausible-procedural, with its basis naming
   assert.equal(NIGHT_ADAPT.tier, 'plausible-procedural'); assert.match(NIGHT_ADAPT.basis, /B\.10\.5/); assert.match(NIGHT_ADAPT.basis, /p\. ?114/); assert.match(NIGHT_ADAPT.basis, /artistic exposure choice/); assert.match(NIGHT_ADAPT.basis, /readab/i); assert.ok(NIGHT_ADAPT.label.length > 10);
 });
 
-// ---- round 5 (2026-12-20): the light is continuous in time. The renderer's key light used to jump between its fixed high key (55 degrees up, from 200 degrees) and the moon at the moon-up flag (a swing of 80 to 93 degrees in
+// ---- round 5 (2026-12-20): the light is continuous in time. The renderer's key light used to jump between its fixed high key (55 degrees up, from 200 degrees) and the moon at the moon-up flag (a swing of 73 to 94 degrees in
 // one minute on every night of 1-10 July; the frame mean fell from 28.5 to 21.9 at 3 Jul 21:16 and stayed under the gate's floor of 24 for 2-3 minutes). The key now blends with the moon's ALTITUDE (not the flag), and the
 // lift's moonless reduction follows the same weight, so nothing in the light steps at a moonrise or a moonset. All of it a pure function of the minute (scrubbing and out-of-order sampling give the same numbers).
 import { moonKeyWeight, blendDir } from '../src/environment.mjs';
 const lightAt = (t, o = {}) => { const s = env.sample(t, {}), w = env.weatherAt(t, {}), out = {}; env.light(s, { nightFloor: 0.34, ...o }, w, out); return { s, l: out }; };
 const ang = (a, b) => Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) * 180 / Math.PI;
 const T0 = minOf(7, 1, 0), T1 = minOf(7, 10, 24);
-test('the key light does not swing at a moonrise or a moonset: in the dark its direction turns by under 3 degrees a minute on every minute of 1-10 July, at the moon-up flag too (it used to turn 80 to 93 degrees in one minute there); the twilight blend with the sun is the earlier one and turns it by up to 8 degrees a minute at a sunrise with the moon opposite (continuous, as before)', () => {
+test('the key light does not swing at a moonrise or a moonset: in the dark its direction turns by under 3 degrees a minute on every minute of 1-10 July, at the moon-up flag too (it used to turn 73 to 94 degrees in one minute there); the twilight blend with the sun is the earlier one and turns it by up to 8 degrees a minute at a sunrise with the moon opposite (continuous, as before)', () => {
   let worstDark = 0, atDark = 0, worstAll = 0, prev = null, flips = 0, worstFlip = 0;
   for (let t = T0; t <= T1; t++) { const { s, l } = lightAt(t); if (prev) { const d = ang(l.sunDir, prev.dir); if (s.sunAlt < -6 && prev.sun < -6 && d > worstDark) { worstDark = d; atDark = t; } worstAll = Math.max(worstAll, d); if (s.moonUp !== prev.up && s.sunAlt < -6) { flips++; worstFlip = Math.max(worstFlip, d); } } prev = { dir: l.sunDir.slice(), up: s.moonUp, sun: s.sunAlt }; }
   assert.ok(flips >= 7, `the window holds the moon-up flag turning ${flips} times in the dark (the test is not vacuous)`); assert.ok(worstFlip < 0.3, `at the moon-up flag, in the dark, the key turns ${worstFlip.toFixed(2)} degrees in a minute`);
@@ -121,4 +121,24 @@ test('inside the ramp the key turns along the arc from the fixed high key to the
   const fixedDir = [Math.sin(200 * Math.PI / 180) * Math.cos(55 * Math.PI / 180), Math.sin(55 * Math.PI / 180), -Math.cos(200 * Math.PI / 180) * Math.cos(55 * Math.PI / 180)]; let n = 0;
   for (let t = minOf(7, 3, 21, 16); t <= minOf(7, 3, 22, 40); t += 2) { const { s, l } = lightAt(t); assert.equal(l.dayW, 0); const A = Math.max(s.moonAlt, 22) * Math.PI / 180, Z = s.moonAz * Math.PI / 180, md = [Math.sin(Z) * Math.cos(A), Math.sin(A), -Math.cos(Z) * Math.cos(A)], w = moonKeyWeight(s.moonAlt); if (w > 0.02 && w < 0.98) { n++; assert.ok(Math.abs(ang(fixedDir, l.sunDir) / ang(fixedDir, md) - w) < 0.005, `${t2s(t)}: share ${ang(fixedDir, l.sunDir) / ang(fixedDir, md)} vs weight ${w}`); } }
   assert.ok(n > 20, `${n} minutes inside the ramp`);
+});
+
+// ---- round 5, every-minute scan: the dawn trough. At each dawn the lift ends where the cloud-free illuminance crosses the knee, and the exposure is then at its trough (the base exposure there, 0.46) while the sky is only starting to brighten: on the
+// open-camera fixture the mean fell to 22.81 at 10 Jul 03:35 (16 minutes under the gate's 24 from 03:31 to 03:46; 24.56 at 9 Jul 03:33). The fix is a bounded exposure floor, only in the morning twilight (sun -17 to -5 degrees, in the east).
+test('the dawn trough: through the morning twilight (sun -14 to -8 degrees, sun in the east) the exposure never falls under 0.5399 on any of the nine dawns, and the floor adds nothing outside the window (-17 to -5) or in the evening (the earlier frames to the digit)', () => {
+  let lowest = 9, atLow = 0, inWin = 0, changedOut = 0, changedEve = 0, changedIn = 0;
+  for (let t = minOf(7, 2, 0); t <= T1; t++) { const s = env.sample(t, {}), w = env.weatherAt(t, {}), a = env.light(s, { nightFloor: 0.34 }, w, {}), b = env.light(s, { nightFloor: 0.34, dawnLift: false }, w, {}), morning = s.sunAz < 180, inW = morning && s.sunAlt > -14 && s.sunAlt < -8;
+    if (inW) { inWin++; if (a.exposure < lowest) { lowest = a.exposure; atLow = t; } } if (!(morning && s.sunAlt > -17 && s.sunAlt < -5) && a.exposure !== b.exposure) changedOut++; if (!morning && a.exposure !== b.exposure) changedEve++; if (a.exposure !== b.exposure) changedIn++; }
+  assert.ok(inWin > 150, `${inWin} dawn minutes in the window`); assert.ok(lowest >= 0.5399, `the exposure falls to ${lowest.toFixed(4)} at ${t2s(atLow)}`); assert.equal(changedOut, 0, 'nothing changes outside the dawn window'); assert.equal(changedEve, 0, 'nothing changes in the evening'); assert.ok(changedIn > 300 && changedIn < 1200, `${changedIn} minutes changed in all`);
+});
+test('the dawn floor is bounded and continuous: it never lowers the exposure, adds at most 0.1, keeps the exposure under the ceiling, and the exposure moves by at most 0.03 a minute; the switch off (nightAdapt false) leaves the earlier formula', () => {
+  let maxAdd = 0, prev = null, worst = 0;
+  for (let t = minOf(7, 2, 0); t <= T1; t++) { const s = env.sample(t, {}), w = env.weatherAt(t, {}), a = env.light(s, { nightFloor: 0.34 }, w, {}), b = env.light(s, { nightFloor: 0.34, dawnLift: false }, w, {}), c = env.light(s, { nightFloor: 0.34, nightAdapt: false }, w, {}); assert.ok(a.exposure >= b.exposure - 1e-12); assert.ok(c.exposure <= a.exposure + 1e-12); maxAdd = Math.max(maxAdd, a.exposure - b.exposure); if (a.dayW === 0) assert.ok(a.exposure <= NIGHT_ADAPT.ceiling + 1e-9); if (prev != null) worst = Math.max(worst, Math.abs(a.exposure - prev)); prev = a.exposure; if (c.exposure !== b.exposure && !(s.sunAlt > -0.833)) assert.ok(a.exposure >= c.exposure); }
+  assert.ok(maxAdd > 0.05 && maxAdd <= 0.1, `largest addition ${maxAdd}`); assert.ok(worst <= 0.03, `exposure step ${worst}`);
+});
+test('the dawn floor has no kink and feeds the shadow lift: the exposure\'s second difference stays under 0.0045 through every dawn window, and the shadow weight is above 0 where the floor is lifting the exposure', () => {
+  let bend = 0, p = null, pp = null, lifting = 0, lit = 0;
+  for (let t = minOf(7, 2, 2); t <= T1; t++) { const s = env.sample(t, {}); if (!(s.sunAz < 180 && s.sunAlt > -18 && s.sunAlt < -4)) { p = pp = null; continue; } const w = env.weatherAt(t, {}), a = env.light(s, { nightFloor: 0.34 }, w, {}), b = env.light(s, { nightFloor: 0.34, dawnLift: false }, w, {});
+    if (p != null && pp != null) bend = Math.max(bend, Math.abs(a.exposure - 2 * p + pp)); pp = p; p = a.exposure; if (a.exposure - b.exposure > 0.02) { lifting++; if (a.tint.shadow > 0) lit++; } }
+  assert.ok(bend <= 0.0045, `second difference ${bend}`); assert.ok(lifting > 200 && lit === lifting, `${lit} of ${lifting} lifted minutes carry a shadow weight`);
 });

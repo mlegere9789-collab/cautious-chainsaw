@@ -529,8 +529,6 @@ class CommandLine(unittest.TestCase):
 # Hits that are still open in the files of OTHER lanes (owner's order of 2026-12-20: the lane that owns a file fixes it at its generator). The list is pinned by count: a new hit in these files, or one
 # fewer, fails this test, so the list can only shrink. Nothing else may be open: the shipped set must otherwise be clean. tools/bt/copy_audit.py --pack still exits 1 while any entry stands.
 OPEN_OTHER_LANES = {
-    ('environment/ephemeris_1863.json', 'tool-name'): (2, 'night/environment lane: method_versions.B and agreement.method_B name numpy 2.4.6 (tools/bt/ephemeris.py)'),
-    ('environment/weather_timeline.json', 'tmp-path'): (1, 'night/environment lane: pdf_source.file is tmp/pdf/plan-clean.txt (tools/bt/build_weather_timeline.py DOC)'),
 }
 
 
