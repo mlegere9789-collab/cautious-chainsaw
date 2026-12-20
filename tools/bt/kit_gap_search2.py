@@ -1512,7 +1512,7 @@ def _renumber(plan, group, lines):
         if isinstance(x, dict):
             return {a: sub(b) for a, b in x.items()}
         return x
-    return [sub(o) for o in news], sub(plan.get('note_prefix', {})), sub(plan.get('patch_lines', {}))
+    return [sub(o) for o in news], sub(plan.get('note_prefix', {})), sub(plan.get('patch_lines', {})), sub
 
 
 def cmd_apply(plan_path, scratch_dir):
@@ -1553,7 +1553,7 @@ def cmd_apply(plan_path, scratch_dir):
         with open(gpath, encoding='utf-8') as f:
             raw_lines = [x.rstrip('\n') for x in f if x.strip()]
         lines = [json.loads(x) for x in raw_lines]
-        new_lines, note_prefix, patched = _renumber(plan, group, lines)
+        new_lines, note_prefix, patched, sub_nums = _renumber(plan, group, lines)
         changed = set()
         gaps_by_id = {o['id']: o for o in lines if o.get('type') == 'gap'}
         units = G1.all_units()
@@ -1588,6 +1588,23 @@ def cmd_apply(plan_path, scratch_dir):
                           'precision': {'engine': ENGINE, 'index': cid, 'sig': gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
             P_gaps[gid]['sig'] = g['scope']['precision']['sig']
             g['note'] = gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: _rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, note_prefix.get(gid))
+        for gid, units_out in plan.get('drop_only', {}).items():
+            g = gaps_by_id[gid]
+            if isinstance((g.get('scope') or {}).get('precision'), dict):
+                raise SystemExit('drop_only is for gaps without a precision record: %s' % gid)
+            keep = [u for u in G1.gap_units(g) if u not in set(units_out)]
+            if not keep:
+                raise SystemExit('drop_only would empty %s' % gid)
+            if g.get('unit_ids') is not None:
+                g['unit_ids'] = keep
+            else:
+                g['unit_id'] = keep[0]
+            units_ = G1.all_units()
+            g['scope']['unit_terms'] = sorted({t for u in keep for t in G1.unit_term_list(units_.get(u) or {}, units_)})
+            g['scope']['sig'] = G1.gap_sig(g)
+            if plan.get('note_append', {}).get(gid):
+                g['note'] = (g.get('note') or '').rstrip() + ' ' + sub_nums(plan['note_append'][gid])
+            changed.add(gid)
         for o in lines:
             if o.get('id') in patched:
                 pt = dict(patched[o['id']])
@@ -1596,6 +1613,8 @@ def cmd_apply(plan_path, scratch_dir):
                         if a not in (o.get(fld) or ''):
                             raise SystemExit('patch of %s: the text to replace is not in %s: %r' % (o['id'], fld, a[:80]))
                         o[fld] = o[fld].replace(a, b, 1)
+                for fld, add in pt.pop('__append__', {}).items():
+                    o[fld] = (o.get(fld) or '').rstrip() + ' ' + add
                 o.update(pt)
         out_lines = [json.dumps(o, ensure_ascii=False, separators=(',', ':')) if ((o.get('id') in changed and o.get('type') == 'gap') or o.get('id') in patched) else raw for o, raw in zip(lines, raw_lines)]
         out_lines += [json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in new_lines]
