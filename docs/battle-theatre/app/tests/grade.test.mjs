@@ -22,3 +22,11 @@ test('vignette is capped everywhere in the window, day and cinema, and keeps at 
 test('lift never darkens: screen of any colour with a non-negative lift is at least the input; the vignette centre is fully transparent', () => {
   for (const t of [minOf(2, 3), minOf(2, 12), minOf(2, 19, 25), minOf(2, 23, 30)]) { const { g } = grade(t); for (const v of g.lift) assert.ok(v >= 0); assert.match(vignetteCSS(g), /rgba\(6,8,16,0\) 58%/); }
 });
+test('night adaptation (the low-light exposure lift) leaves the grade alone: same multiply, lift and vignette with and without it, still blue (hue kept), still a lift not a wash, at the two darkest gate minutes', () => {
+  for (const [d, h, m] of [[3, 22, 0], [9, 0, 30]]) {
+    const t = minOf(d, h, m), s = env.sample(t, {}), w = env.weatherAt(t, {}), on = env.light(s, { nightFloor: 0.34 }, w, {}), off = env.light(s, { nightFloor: 0.34, nightAdapt: false }, w, {});
+    assert.ok(on.exposure > 1.25 * off.exposure, 'the adaptation is active here'); assert.deepEqual(computeGrade(on.tint), computeGrade(off.tint)); const g = computeGrade(on.tint);
+    assert.ok(g.lift[2] > g.lift[0] && g.mul[2] > g.mul[0], 'blue night: blue above red in the lift and in the multiply'); assert.ok(g.lift.every(v => v < 48) && cornerKeep(g) >= 0.88);
+    assert.ok(on.exposure <= 0.9, 'the lift is bounded well below the day exposure');
+  }
+});

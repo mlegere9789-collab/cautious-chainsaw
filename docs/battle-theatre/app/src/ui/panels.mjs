@@ -9,6 +9,7 @@ import { glyphSVG } from '../overlay.mjs';
 import { esc, ic, pill, regLink, fmtN, debounce } from './util.mjs';
 import { catalogOf, tlConflictsOf, tlChoice, eventMarks as eventMarksOf, isUnverified, NO_DEFAULT, EVERY } from '../timeline-overlay.mjs';
 import { strengthDrawn } from '../history/contract.mjs';
+import { NIGHT_ADAPT } from '../environment.mjs';
 import { mountLayersBlock, mountStructScenarios } from './structures-ui.mjs';
 import { soundPanel, mountSoundBlock } from './sound-panel.mjs';
 import { mountExtToggles } from './ext-panel.mjs';
@@ -266,6 +267,8 @@ PANELS.settings = {
       body.innerHTML = `<h3 style="margin-top:0">Light</h3>
         ${rng('st-floor', 'Night floor (never black)', 0.15, 0.6, 0.01, S.nightFloor, v => Math.round(v * 100) + '%')}
         <p class="mini">The darkest the picture is allowed to get. Lower is darker; the sky is always dimmed at night, never blackened.</p>
+        <label class="check"><input type="checkbox" id="st-adapt" ${S.nightAdapt !== false ? 'checked' : ''}> Low-light adaptation ${pill(NIGHT_ADAPT.tier)}</label>
+        <p class="mini" id="st-adapt-note">${esc(NIGHT_ADAPT.label)}. Only the darkest minutes are lifted (a low moon, starlight alone); bright nights, twilight and day are unchanged, and the colour stays blue. ${esc(NIGHT_ADAPT.basis)}</p>
         <h3>Picture</h3>
         ${rng('st-scale', 'Resolution', 0.5, 1, 0.05, S.renderScale, v => Math.round(v * 100) + '%')}
         ${rng('st-near', 'Close-up detail distance', 20, 90, 5, S.nearR, v => v + ' m')}
@@ -278,6 +281,7 @@ PANELS.settings = {
         <p class="mini">Reduced motion follows your system setting until you change it here.</p>`;
       const bind = (id, fn, fmt) => { const el = body.querySelector('#' + id); ps.on(el, 'input', () => { const v = +el.value; body.querySelector('#' + id + '-o').textContent = fmt(v); fn(v); }); };
       bind('st-floor', v => { S.nightFloor = v; th.lastLightKey = ''; }, v => Math.round(v * 100) + '%');
+      ps.on(body.querySelector('#st-adapt'), 'change', e => { S.nightAdapt = e.target.checked; th.lastLightKey = ''; });
       bind('st-scale', v => { S.renderScale = v; th.sizeCanvas(true); }, v => Math.round(v * 100) + '%');
       bind('st-near', v => { S.nearR = v; th.host.setLod(S.nearR, S.midR); }, v => v + ' m');
       bind('st-mid', v => { S.midR = v; th.host.setLod(S.nearR, S.midR); }, v => v + ' m');

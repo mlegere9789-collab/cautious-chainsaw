@@ -46,7 +46,7 @@ export class Theatre {
   constructor(tpl, opts = {}) {
     this.tpl = tpl; this.opts = opts; this.scope = new Scope('theatre'); this.bus = new Bus(); this.dead = false; this.ready = false; this.root = null; this.host = null;
     this.state = { t: minOf(7, 1, 12), chapter: 'battle', playing: false, speed: 1, rate: 0, scenario: DEFAULT_SCENARIO(), overlay: true, cinema: false, film: false, selected: -1, selectedObj: -1, layers: DEFAULT_LAYERS(), structPD: {}, structChoice: {}, hover: -1, event: null, panel: null, follow: false,
-      settings: { lensDof: true, lensBlur: true, nightFloor: DEFAULTS.nightFloor, renderScale: DEFAULTS.renderScale, nearR: DEFAULTS.nearR, midR: DEFAULTS.midR, reduceMotion: null, labels: true, works: true, lightLock: false } };
+      settings: { lensDof: true, lensBlur: true, nightFloor: DEFAULTS.nightFloor, nightAdapt: DEFAULTS.nightAdapt, renderScale: DEFAULTS.renderScale, nearR: DEFAULTS.nearR, midR: DEFAULTS.midR, reduceMotion: null, labels: true, works: true, lightLock: false } };
     this.perf = { frames: [], cpu: [], gpu: [], long: [], longEntry: [], n: 0, maxKeep: 1500, phase: { light: 0, stage: 0, upload: 0, structs: 0, fx: 0, ext: 0, render: 0, overlay: 0, ui: 0 } }; this.anim = { t: 60, rate: 1 }; this.needSeek = true; this.needFx = true; this.light = {}; this.sample = {}; this.wx = null; this.lastLightKey = '';
     this.counters = { frames: 0, uploads: 0, replays: 0 };
   }
@@ -236,6 +236,7 @@ export class Theatre {
     const p0 = performance.now(); if (this.director?.active) this.director.update(dt); this.controls.update(dt);
     // sky and light
     const smp = this.env.sample(st.t, this.sample), wx = (this._wxT === undefined || Math.abs(st.t - this._wxT) > 0.5 || this._wxDirty) ? (this._wxDirty = false, this._wxT = st.t, this.wx = this.env.weatherAt(st.t, st.scenario.choices)) : this.wx;
+    this.env.nightAdapt = S.nightAdapt !== false;      // the Settings switch for the low-light adaptation (environment.mjs NIGHT_ADAPT); on the shared Environment so the effects and sky layers follow it
     const lt = this.env.light(smp, { nightFloor: S.nightFloor }, wx, this.light);
     if (S.lightLock && this._lock) { Object.assign(lt, this._lock); }
     this.host.setLight(lt.sunDir, lt.exposure); this.applyGrade(lt, smp); this.applyLens(dt);

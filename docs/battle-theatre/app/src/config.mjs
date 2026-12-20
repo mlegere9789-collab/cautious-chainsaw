@@ -22,7 +22,7 @@ export const TIER_STYLE = {                       // colour + shape + outline pa
   'open gap':             { color: '#ef7d6b', dash: [10, 3, 2, 3], glyph: 'square', label: 'Open gap' },
 };
 export const SPEEDS = [0.25, 0.5, 1, 2, 4, 8, 15, 30, 60];
-export const DEFAULTS = { nightFloor: 0.34, renderScale: 1, nearR: 40, midR: 300 };
+export const DEFAULTS = { nightFloor: 0.34, nightAdapt: true, renderScale: 1, nearR: 40, midR: 300 };
 export const GROUND_NOTE = 'The ground is the modern landscape (2022 aerial photograph and 3D Elevation Program terrain), not the 1863 landscape.';
 // The renderer API the shell asks for. The weather and the effects are drawn on WebGL2 only (the WebGPU path computes their state but draws nothing, and it has not been seen),
 // so WebGL2 is the default. WebGPU is used only when the address says ?api=webgpu; ?api=auto asks for WebGPU first with a WebGL2 fallback; ?api=webgl2 is the default spelled out.

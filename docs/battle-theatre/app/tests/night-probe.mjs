@@ -1,5 +1,5 @@
 // Night probe: the frames of gate Q10 (sky.spec.mjs: placeholder units in view, 1280 x 720, history stub) saved as pictures with their luminance statistics, for a person to look at.
-//   tools/horde/bench.sh node docs/battle-theatre/app/tests/night-probe.mjs <outdir> [d:h:m,...]      e.g. 3:22:0,3:23:30
+//   tools/horde/bench.sh node docs/battle-theatre/app/tests/night-probe.mjs <outdir> [d:h:m,...]      e.g. 3:22:0,3:23:30      (OPEN=1: camera above the crowns; ADAPT=off: low-light adaptation off)
 import fs from 'node:fs'; import path from 'node:path';
 import { startServer, launch, open, enter } from './lib.mjs';
 const OUT = path.resolve(process.argv[2] || 'tmp/night-probe'), TIMES = (process.argv[3] || '3:13:30,3:20:30,3:22:0,3:23:30,4:1:0,4:2:30').split(',').map(s => s.split(':').map(Number)); fs.mkdirSync(OUT, { recursive: true });
@@ -13,6 +13,7 @@ try {
     const o = await page.evaluate(async () => { const a = window.btApp, th = a.theatre, st = a.stage, m = await import('./src/director.mjs'), tr = th.vegetation && th.vegetation.trees && th.vegetation.trees(); if (!tr) return { error: 'no trees' }; const can = m.canopyIndex(tr, th.T.h.bind(th.T)); const i = st.w.units.findIndex((u, k) => st.present[k] && u.kind === 'line' && u.team === 0 && k > 8); const v = th.viewFor(st.cx[i], st.cz[i], { dist: 55, height: 7 }), top = can(v.x, v.z); if (top > -Infinity) { v.y = Math.max(v.y, top + 4); v.pitch = Math.atan2(th.T.h(st.cx[i], st.cz[i]) + 3 - v.y, Math.hypot(st.cx[i] - v.x, st.cz[i] - v.z)); } th.controls.flyTo(v, 0); return { i, top, y: v.y }; });
     console.log('open view', JSON.stringify(o)); await frames(4);
   }
+  if (process.env.ADAPT === 'off') await page.evaluate(() => { window.btApp.theatre.state.settings.nightAdapt = false; });     // ADAPT=off: the earlier exposure (the low-light adaptation switched off in Settings), for before/after pictures
   for (const [d, h, m] of TIMES) {
     await page.locator('#bt-slider').fill(String(Math.floor(minOf(7, d, h, m)))); await page.evaluate(() => document.activeElement && document.activeElement.blur()); await frames(6);
     const buf = await page.screenshot({ clip: region, path: path.join(OUT, `n-${d}-${h}-${m}.png`) });

@@ -27,15 +27,39 @@ export function moonLux(illumPct, altDeg) {
   return lux0 * ext * sn;                                                                                     // on a horizontal surface
 }
 export function twilightLux(sunAltDeg) {                           // sky light after sunset: log-linear between the usual values (0 deg 400 lux, -6 3.4, -12 0.008, -18 0.0005), 0 above the horizon handled by the day branch
-  const pts = [[0, 2.6], [-6, 0.53], [-12, -2.1], [-18, -3.3]]; if (sunAltDeg >= 0) return 400; if (sunAltDeg <= -18) return 0;
+  const pts = [[0, 2.6], [-6, 0.53], [-12, -2.1], [-18, -3.3]]; if (sunAltDeg >= 0) return 400; if (sunAltDeg <= -20) return 0;
   for (let i = 0; i < 3; i++) if (sunAltDeg >= pts[i + 1][0]) { const t = (sunAltDeg - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return 10 ** (pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t); }
-  return 0;
+  return 10 ** pts[3][1] * (1 - smooth(18, 20, -sunAltDeg));          // below -18 the sky glow (5e-4 lux there) was cut to 0 in one step: the night's whole light fell by a third in one minute (about 21:30 on the clear evenings). It now fades out between -18 and -20 degrees, so nothing downstream steps there.
 }
 export function nightLux(s, cloud = 0.3) {
   const sky = 1 - 0.55 * Math.min(1, Math.max(0, cloud));         // cloud takes up to about half of the moon's and the twilight's light (an overcast night is dimmer, not black)
   return LUX_STAR + (twilightLux(s.sunAlt) + (s.moonUp ? moonLux(s.moonIllum, s.moonAlt) : 0)) * sky;
 }
 export const nightLum = lux => 0.05 + 0.30 * Math.min(1, Math.max(0, (Math.log10(lux) + 3.2) / 3.6));       // -3.2 (starlight) to +0.4 (end of civil twilight): 0.05 to 0.35
+
+// ---- low-light exposure adaptation (tier: plausible-procedural; a presentation choice, never a historical fact).
+// The exposure formula above sets the night's brightness from the sky's illuminance, and the darkest minutes (a low moon, a thin crescent, starlight alone) fall under the gate Q10 luminance floor (frame mean 24 of 255) even though
+// nothing in them is black. The eye, and a camera on automatic exposure, take more light out of a dark scene the darker it is. This models that as a gain on the exposure, a power law of the illuminance below a knee
+// (GAIN = (KNEE / lux) ^ K, i.e. about a third of a stop of exposure gained per stop of light lost, of the order of the exponent usually quoted for brightness in the dark-adapted eye, about 1/3, which is written from memory and not re-checked here; the value is a look choice, and it is nowhere near full compensation: the night still reads as night), joined to 1 at the knee with a short quadratic (so the lift starts without
+// a kink), capped by GAIN_MAX, and with the lifted exposure held under CEILING (under the dimmest day exposure, 0.789 at the floor default and full overcast). Above the knee (bright night, twilight, day) the gain is exactly 1.
+// It is a pure function of the minute's CLOUD-FREE illuminance (sun, moon, starlight: continuous in time through the ephemeris interpolation; the weather record's cloud readings change in steps and adapting to them would turn each reading into a visible jump), so it adds no step and no pumping and it works the same when the timeline is scrubbed. It scales the one exposure
+// number every layer already uses (terrain, figures, effects, sky), so hue, tint, contrast ratios and the day/night strip are untouched.
+// Basis (for the Settings panel and the register): PDF p. 114 B.10.5 criterion 3, readability floor: "an artistic exposure choice, applied on top of a physically motivated light setup, and is stated openly"; the owner's
+// requirement 11 (night looks like night, but every soldier, fire, gun and bit of activity stays visible); gate Q10 (minimum luminance and contrast). Values are tuned to those, not measured in 1863 or taken from a camera standard.
+export const NIGHT_ADAPT = Object.freeze({
+  tier: 'plausible-procedural', label: 'Low-light adaptation: raises the exposure on the darkest nights (a low moon, starlight alone) so units and ground stay readable',
+  basis: 'Presentation choice, not a historical fact. PDF p. 114 B.10.5 criterion 3 (readability floor): "an artistic exposure choice, applied on top of a physically motivated light setup, and is stated openly"; owner requirement 11 and gate Q10 (night is night but every soldier, gun and activity stays readable). Constants tuned to the readability requirement, not measured.',
+  knee: 0.03, exponent: 0.33, soft: 0.7, gainMax: 2.2, bend: 0.62, ceiling: 0.78, fixedKey: 2.8, moonEdge: -0.3, moonRamp: 1.0,
+});
+// the lifted exposure bends smoothly (tanh) onto the ceiling instead of clipping on it, so the floor dial keeps raising the picture all the way up: strictly increasing, C1, equal to its input below `bend`, never above `ceiling`.
+const softCeiling = x => { const { bend, ceiling } = NIGHT_ADAPT; return x <= bend ? x : bend + (ceiling - bend) * Math.tanh((x - bend) / (ceiling - bend)); };
+// keyShift (e-folds, 0 by default) moves the knee: with no moon up the renderer lights the scene from a fixed high key (55 degrees, see light() below), which already makes the ground read brighter than under a low moon (open-camera frame means
+// 28.5 moonless against 19.5 to 23 under a low moon at the same illuminance, 2026-12-20 probes), so a night with no moon is lifted by far less; the shift fades out as a function of the moon's ALTITUDE (not of the moon-up flag, so the lift is continuous in time): none above `moonEdge` + `moonRamp` (0.7 degrees), all of it below `moonEdge` (-0.3 degrees, near where the flag turns on), a smoothstep between (about four minutes at moonrise). The key light itself still jumps at the flag; the lift is in place about two to four minutes later.
+export function nightAdaptGain(lux, keyShift = 0) {
+  const { knee, exponent, soft, gainMax } = NIGHT_ADAPT, x = Math.log(knee / Math.max(lux, 1e-9)) - keyShift;
+  if (!(x > 0)) return 1; const sx = x < soft ? x * x / (2 * soft) : x - soft / 2;
+  return Math.min(gainMax, Math.exp(exponent * sx));
+}
 
 export class Environment {
   constructor(eph, weather) {
@@ -68,6 +92,9 @@ export class Environment {
     // mapped by its logarithm (the eye's response) onto 0.05 to 0.35 (the earlier moon term spanned 0.06 to 0.22; the mapping is a look choice, not a measurement). Day is untouched.
     out.nightLux = nightLux(s, cloud); out.lum = dayW * (1 - 0.32 * cloud) + (1 - dayW) * nightLum(out.nightLux); out.dayW = dayW;
     out.exposure = Math.min(1.05, floor + (1 - floor) * out.lum);
+    // low-light adaptation (NIGHT_ADAPT above): a gain on the exposure that is 1 in daylight and bright night; never below the exposure the floor dial gave. opts.nightAdapt (or env.nightAdapt, the Settings switch) = false gives the earlier formula.
+    out.exposureBase = out.exposure; out.adapt = 1;
+    if ((opts.nightAdapt ?? this.nightAdapt) !== false) { const keyShift = NIGHT_ADAPT.fixedKey * (1 - smooth(NIGHT_ADAPT.moonEdge, NIGHT_ADAPT.moonEdge + NIGHT_ADAPT.moonRamp, s.moonAlt)); out.adapt = 1 + (nightAdaptGain(nightLux(s, 0), keyShift) - 1) * (1 - dayW); out.exposure = Math.max(out.exposure, softCeiling(out.exposure * out.adapt)); }
     const sunAlt = Math.max(s.sunAlt, 9) * R, sunAz = s.sunAz * R, nAlt = Math.max(s.moonUp ? s.moonAlt : 55, 22) * R, nAz = (s.moonUp ? s.moonAz : 200) * R;
     // world axes: x east, z south, y up. direction TO the light.
     const sd = [Math.sin(sunAz) * Math.cos(sunAlt), Math.sin(sunAlt), -Math.cos(sunAz) * Math.cos(sunAlt)];
