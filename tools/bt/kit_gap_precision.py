@@ -139,7 +139,7 @@ def union_group(group):
 
 
 # the Confederate groups in which every not_found gap carries a valid precision record: there GAP_SEARCH_ALL_SOURCES is an error for every not_found gap, with a record or without one
-STRICT_GROUPS = ('cs-art-3c', 'cs-art-2c', 'cs-pickett', 'cs-art-1c', 'cs-johnson', 'cs-rodes', 'cs-cav', 'cs-hood', 'cs-pender')
+STRICT_GROUPS = ('cs-art-3c', 'cs-art-2c', 'cs-pickett', 'cs-art-1c', 'cs-johnson', 'cs-rodes', 'cs-cav', 'cs-hood', 'cs-pender', 'cs-early')
 
 
 def error_level(group, gap):
