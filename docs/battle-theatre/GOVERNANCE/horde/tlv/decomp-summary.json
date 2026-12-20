@@ -1,0 +1,85 @@
+{
+ "batch-01": {
+  "rows": 40,
+  "rows_verified": 0,
+  "rows_seed_fully_covered": 40,
+  "elements": 248,
+  "elements_verified": 62,
+  "elements_gap_conflict_partial": 173,
+  "elements_other": 13,
+  "by_status": {
+   "conflict": 4,
+   "gap": 139,
+   "inferred": 13,
+   "partial": 30,
+   "verified": 62
+  }
+ },
+ "egtl-22": {
+  "rows": 22,
+  "rows_verified": 0,
+  "rows_seed_fully_covered": 22,
+  "elements": 131,
+  "elements_verified": 9,
+  "elements_gap_conflict_partial": 72,
+  "elements_other": 50,
+  "by_status": {
+   "conflict": 11,
+   "gap": 51,
+   "inferred": 48,
+   "partial": 10,
+   "plausible_procedural": 2,
+   "verified": 9
+  }
+ },
+ "batch-02": {
+  "rows": 14,
+  "rows_verified": 0,
+  "rows_seed_fully_covered": 14,
+  "elements": 82,
+  "elements_verified": 31,
+  "elements_gap_conflict_partial": 51,
+  "elements_other": 0,
+  "by_status": {
+   "conflict": 2,
+   "gap": 34,
+   "partial": 15,
+   "verified": 31
+  }
+ },
+ "batch-03": {
+  "rows": 11,
+  "rows_verified": 1,
+  "rows_seed_fully_covered": 11,
+  "elements": 58,
+  "elements_verified": 27,
+  "elements_gap_conflict_partial": 30,
+  "elements_other": 1,
+  "by_status": {
+   "conflict": 12,
+   "gap": 8,
+   "partial": 10,
+   "plausible_procedural": 1,
+   "verified": 27
+  }
+ },
+ "all_691": {
+  "rows": 691,
+  "rows_verified": 26,
+  "elements": 2785,
+  "by_status": {
+   "conflict": 354,
+   "contradicted": 42,
+   "gap": 839,
+   "inferred": 125,
+   "partial": 68,
+   "plausible_procedural": 10,
+   "quote_failed": 17,
+   "secondary_only": 11,
+   "unchecked": 52,
+   "verified": 1267
+  },
+  "rows_decomposed": 87
+ },
+ "note": "rows_verified: rows the merge rule (v4, unchanged) makes verified (26 before and after). Elements are counted as the merge tool computes them (quotations re-read at stored offsets). batch-03 includes T1-025 (verified, cut to show its seed claim is covered)."
+}

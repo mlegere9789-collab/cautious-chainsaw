@@ -11,8 +11,9 @@ export const tidy = s => String(s ?? '').replace(/(\w)�(\w)/g, '$1’$2').repl
 
 // ---- timeline rows: ids, default times and tiers from timeline_windows.jsonl; the printed row text from timeline_seed.jsonl
 export async function loadTimeline() {
-  const [win, seed] = await Promise.all([getLines(URLS.gov + 'timeline_windows.jsonl'), getLines(URLS.gov + 'timeline_seed.jsonl')]);
-  const seedById = new Map(seed.map(s => [s.id, s]));
+  const [win, seed, els] = await Promise.all([getLines(URLS.gov + 'timeline_windows.jsonl'), getLines(URLS.gov + 'timeline_seed.jsonl'),
+    getLines(URLS.gov + 'timeline_elements.jsonl').catch(e => { console.warn('timeline elements not read, the cards show no per-part result:', e.message || e); return []; })]);
+  const seedById = new Map(seed.map(s => [s.id, s])), elsById = new Map(els.map(x => [x.id, x]));
   const reg = new Set((await getJSON(URLS.gov + 'register_index.json')).map(r => r.id));
   const rows = win.map(w => {
     const s = seedById.get(w.id); let cells = (s?.text_raw || '').split(' | ');
@@ -23,7 +24,7 @@ export async function loadTimeline() {
     return {
       id: w.id, tier: w.tier, raw: w.raw, date: w.date ? isoToMin(w.date) : null, t: timed ? w.default : null, earliest: w.earliest, latest: w.latest, approx: !!w.approx,
       phrase: w.phrase, band: w.band, parse: w.parse_status, alternatives: w.alternatives || [], text, notes, label: text.length > 96 ? text.slice(0, text.lastIndexOf(' ', 96)) + '...' : text,
-      page: s?.page ?? null, status: s?.status || 'seeded_unverified', weak: !!s?.weak_source_flag, register: reg.has('EG-TL-' + w.id) ? 'EG-TL-' + w.id : null,
+      page: s?.page ?? null, status: s?.status || 'seeded_unverified', elements: elsById.get(w.id) || null, weak: !!s?.weak_source_flag, register: reg.has('EG-TL-' + w.id) ? 'EG-TL-' + w.id : null,
     };
   });
   rows.sort((a, b) => (a.t ?? (a.date ?? 1e9) + 0.5) - (b.t ?? (b.date ?? 1e9) + 0.5) || a.id.localeCompare(b.id));

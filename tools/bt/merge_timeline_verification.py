@@ -17,15 +17,26 @@ Everything else keeps `seeded_unverified`, gets a `verification` block with stat
 Rows of shards without a close-out (those not in SHARDS) are not touched. Idempotent: status is recomputed from the evidence on every run,
 never from the previous status. Content-hash cached (quote checks are re-done only if the citation record or source file changed).
 
+Element extension (DEC-TLV-ELEMENTS, 2026-12-20; rule v4 itself is unchanged): every row is also read as ATOMIC ELEMENTS (its sub-claims, or the element list of a decomposition record
+in GOVERNANCE/timeline_decomposition/*.jsonl), each with its own tier, support, citations, quote re-read result and a visible status (verified / secondary_only / inferred /
+plausible_procedural / partial / conflict / contradicted / gap / quote_failed / unchecked). The per-element result is written to GOVERNANCE/timeline_elements.jsonl and its counts to
+the row's verification block (element_counts). It is ADDITIONAL information: the row is `verified` only when the rule above holds AND, where a decomposition exists, every element
+is verified and no seed text is left without an element. A decomposition can add blockers, never remove one. Unsupported elements are explicit gaps, linked to a register entry,
+a search record or a scenario.
+
 Run: python3 -I tools/bt/merge_timeline_verification.py [--check] [--no-cache]
   (no flag) merge and write; --check: exit 1 if the file on disk differs from what the evidence yields, or any verified row fails re-check."""
-import hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 G = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE')
 SEED = os.path.join(G, 'timeline_seed.jsonl')
 CORR = os.path.join(G, 'timeline_corrections')
 REPORT = os.path.join(G, 'timeline_merge_report.json')
+DECOMP = os.path.join(G, 'timeline_decomposition')              # optional: decomposition records (one atomic-element list per row), *.jsonl
+ELEMENTS = os.path.join(G, 'timeline_elements.jsonl')           # output: the per-element result of every row
+REGISTER_INDEX = os.path.join(G, 'register_index.json')
+ELEMENT_SCHEMA = 1
 CACHE = os.path.join(G, '.timeline_merge_cache.json')
 OVERLAY = os.path.join(G, 'timeline_conflict_updates.jsonl')   # conflict-resolution windows/defaults per row (tools/bt/conflicts/apply_readers.py)
 SHARDS = ['tl-01', 'tl-02', 'tl-03', 'tl-04', 'tl-05', 'tl-06', 'tl-07', 'tl-08', 'tl-09', 'tl-10', 'tl-11', 'tl-12']
@@ -68,6 +79,17 @@ def _file_sha(path, memo):
     return memo[path]
 
 
+_HELD = {}
+
+
+def _held(path):
+    """(bytes, sha256, decoded text) of a held source file, read once per process."""
+    if path not in _HELD:
+        data = open(path, 'rb').read()
+        _HELD[path] = (data, sha(data), data.decode('utf-8', 'replace'))
+    return _HELD[path]
+
+
 def check_quote(c, cache, stats):
     """Re-read one citation's quote in the stored text. Returns (ok, why). Cached on the content hash of the citation record
     plus the source file's (size, mtime) and, on a miss, its sha256."""
@@ -82,12 +104,11 @@ def check_quote(c, cache, stats):
         stats['hits'] += 1
         return hit['ok'], hit['why']
     stats['misses'] += 1
-    data = open(path, 'rb').read()
+    data, dsha, txt = _held(path)
     ok, why = True, 'ok'
-    if c.get('sha256') and sha(data) != c['sha256']:
+    if c.get('sha256') and dsha != c['sha256']:
         ok, why = False, 'source file sha256 differs from the citation'
     else:
-        txt = data.decode('utf-8', 'replace')
         a, b = c.get('text_offset'), c.get('text_offset_end')
         if not (isinstance(a, int) and isinstance(b, int)) or not (0 <= a < b <= len(txt)):
             ok, why = False, 'offsets missing or out of range'
@@ -106,8 +127,173 @@ def is_secondary(c):
     return (c.get('source_id') or '') in SECONDARY
 
 
-def evaluate(corr, seed, cache, stats, overlay=None):
-    """-> (promote: bool, verification block). overlay: the row's conflict_updates from timeline_conflict_updates.jsonl."""
+
+# ---------------------------------------------------------------------------------------------------------------- elements (DEC-TLV-ELEMENTS)
+ELEMENT_STATUSES = ('verified', 'secondary_only', 'inferred', 'plausible_procedural', 'partial', 'conflict', 'contradicted', 'gap', 'quote_failed', 'unchecked')
+GAP_STATUSES = ('gap', 'conflict', 'contradicted', 'partial')          # an element no held source states (or the sources disagree on): shown as a marked gap
+_STOP = set('a an the of in on at to and or by for with from as is are was were be it its that this which who whom his her their there then than also not no but if so '
+            'about into onto over under per via vs'.split())
+
+
+def _citing(c, memo, cache, stats):
+    """(summary dict, reread) of one citation: reread is ok / fail / not_held (no file, offsets or hash stored, or the file is absent)."""
+    key = c.get('key')
+    if key not in memo:
+        if is_lead(c):
+            rr = 'lead'
+        elif not c.get('source_file') or not isinstance(c.get('text_offset'), int):
+            rr = 'not_held'
+        else:
+            ok, why = check_quote(c, cache, stats)
+            rr = 'ok' if ok else ('not_held' if why.startswith('source file not present') else 'fail')
+        memo[key] = ({'key': key, 'source_id': c.get('source_id'), 'report_id': c.get('report_id'), 'printed_page': c.get('printed_page'), 'reread': rr,
+                      'lead': is_lead(c), 'secondary': is_secondary(c)}, rr)
+    return memo[key]
+
+
+def element_result(s, cmap, memo, cache, stats, searched=()):
+    """One sub-claim / element -> its visible result. status says what can be shown for it; only `verified` counts toward a verified row."""
+    tier, sup = s.get('tier'), s.get('support')
+    cs, missing = [], []
+    for k in s.get('citations') or []:
+        if k in cmap:
+            cs.append(_citing(cmap[k], memo, cache, stats))
+        else:
+            missing.append(k)
+    good = [x for x, _ in cs if not x['lead']]
+    prim = [x for x in good if not x['secondary']]
+    why = ''
+    if missing:
+        status, why = 'gap', 'cites %s, which are not in the record' % ', '.join(map(str, missing))
+    elif sup == 'contradicted':
+        status, why = 'contradicted', 'a held source says otherwise'
+    elif sup == 'conflict':
+        status, why = 'conflict', 'held sources disagree: carried as scenarios, no default'
+    elif sup == 'partial':
+        status, why = 'partial', 'a held source states part of it; the rest is a gap'
+    elif tier == 'plausible-procedural' and sup in ('procedural', 'computed'):
+        status, why = 'plausible_procedural', 'a procedural reconstruction, marked as such (no source states it)'
+    elif sup == 'unsupported' or tier == 'open gap':
+        status, why = 'gap', 'no held source states it'
+    elif cs and not good:
+        status, why = 'gap', 'only lead citations (not a source): %s' % ', '.join(x['source_id'] or '?' for x, _ in cs)
+    elif not good:
+        status, why = 'gap', 'no citation'
+    elif tier == 'documented' and sup == 'supported':
+        rr = {x['reread'] for x in good}
+        if 'fail' in rr:
+            status, why = 'quote_failed', 'a quotation is not found again at its stored offsets'
+        elif 'not_held' in rr:
+            status, why = 'unchecked', 'a citation has no held text to re-read (no file, offsets or file absent)'
+        elif not prim:
+            status, why = 'secondary_only', 'rests only on secondary/compiled source(s); a contemporaneous primary source is required'
+        else:
+            status = 'verified'
+    elif tier in ('inferred', 'documented'):
+        status, why = 'inferred', 'tier %s: %s' % (tier, 'reasoned from a held source, not stated by it' if tier == 'inferred' else 'not fully supported')
+    else:
+        status, why = 'gap', 'tier %s / support %s' % (tier, sup)
+    e = {'n': s.get('n'), 'claim': s.get('claim'), 'tier': tier, 'support': sup, 'status': status, 'why': why, 'cites': [x for x, _ in cs]}
+    for k in ('facet', 'seed_span', 'note', 'register', 'scenario'):
+        if s.get(k):
+            e[k] = s[k]
+    if s.get('search'):
+        e['search'] = [{'what': searched[i].get('what'), 'hits': searched[i].get('hits'), 'result': searched[i].get('result')} for i in s['search'] if isinstance(i, int) and 0 <= i < len(searched)]
+    return e
+
+
+def _squash(text):
+    """The seed text as the plan wraps it (' | ' at every line break) -> normalized, '|' read as a space."""
+    return norm(re.sub(r'\s*\|\s*', ' ', text or ''))
+
+
+def seed_residue(seed_text, spans):
+    """(missing spans, residue words): the words of the seed row that no span covers. Spans match ignoring white space (the plan wraps its lines inside words and numbers)."""
+    S = _squash(seed_text)
+    comp, idx = [], []
+    for i, ch in enumerate(S):
+        if not ch.isspace():
+            comp.append(ch); idx.append(i)
+    comp = ''.join(comp)
+    covered, missing = [False] * len(S), []
+    for sp in spans:
+        for part in [p for p in re.split(r'\s*(?:\.\.\.|…)\s*', sp or '') if _squash(p)]:
+            q = re.sub(r'\s+', '', _squash(part)); j = comp.find(q); first = j
+            while j >= 0 and any(covered[idx[t]] for t in range(j, j + len(q))):    # a span covers the first occurrence not yet covered (a tag may also occur inside a word)
+                j = comp.find(q, j + 1)
+            if j < 0:
+                j = first
+            if j < 0:
+                missing.append(sp); break
+            for t in range(j, j + len(q)):
+                covered[idx[t]] = True
+    words, i = [], 0
+    for m in re.finditer(r'\S+', S):
+        w = m.group(0)
+        if any(not covered[t] for t in range(m.start(), m.end()) if S[t].isalnum()) and re.search(r'\w', w) and w.strip('.,;:()[]\'"-') not in _STOP:
+            words.append(w)
+    return missing, words
+
+
+def _caveat(corr):
+    """What the record itself leaves open on the row, shown beside the parts: a row whose recorded parts are all verified may still be open (a corrected or partial verdict, listed unsupported items, scenarios)."""
+    ru = corr.get('remains_unsupported')
+    items = [x if isinstance(x, str) else json.dumps(x, ensure_ascii=False, sort_keys=True) for x in (ru if isinstance(ru, (list, tuple)) else ([ru] if ru else []))]
+    return {'verdict': corr.get('verdict'), 'remains_unsupported': items, 'scenarios': len(corr.get('scenarios') or [])}
+
+
+def element_results(corr, seed, cache, stats, decomp=None, register_ids=None):
+    """-> dict(source, claim_scope, elements, counts, seed_covered, seed_residue, element_gaps). `decomp` (a decomposition record) supplies the element list when present."""
+    cmap = {c['key']: c for c in corr.get('citations') or [] if 'key' in c}
+    searched = list(corr.get('searched') or [])
+    items = corr.get('sub_claims') or []
+    src = 'record'
+    gaps, covered, residue = [], None, []
+    if decomp:
+        src = 'decomposition'
+        cmap = {**cmap, **{c['key']: c for c in decomp.get('citations') or [] if 'key' in c}}
+        searched = list(decomp.get('searched') or []) or searched
+        items = decomp.get('elements') or []
+        if len({x.get('n') for x in items}) != len(items):
+            gaps.append('decomposition: element numbers are not unique')
+        if not items:
+            gaps.append('decomposition: no elements')
+    memo = {}
+    els = [element_result(x, cmap, memo, cache, stats, searched) for x in items]
+    if decomp:
+        for e, x in zip(els, items):
+            if register_ids is not None and e.get('register'):
+                e['register_ok'] = e['register'] in register_ids
+        if decomp.get('seed_spans'):
+            spans = [x.get('seed_span') for x in items]
+            nc = decomp.get('seed_not_claimed') or []
+            if any(not (n.get('why') or '').strip() for n in nc):
+                gaps.append('decomposition: a seed_not_claimed span has no reason')
+            for e, x in zip(els, items):
+                if not x.get('seed_span'):
+                    gaps.append('decomposition: element %s has no seed_span' % x.get('n'))
+            missing, residue = seed_residue(seed.get('text_raw'), [t for t in spans if t] + [n.get('span') for n in nc])
+            for m in missing:
+                gaps.append('seed_span not found in the seed text: %r' % m)
+            covered = not residue and not missing
+            if residue:
+                gaps.append('seed text not assigned to any element or declared not claimed: %s' % ' '.join(residue))
+        for e in els:
+            if e['status'] != 'verified':
+                gaps.append('element %s (%s) is %s: %s' % (e['n'], e.get('facet') or 'unlabelled', e['status'], e['why']))
+        for e in els:
+            if e.get('register') and e.get('register_ok') is False:
+                gaps.append('element %s: register entry %s is not in the register index' % (e['n'], e['register']))
+    counts = {}
+    for e in els:
+        counts[e['status']] = counts.get(e['status'], 0) + 1
+    return {'source': src, 'claim_scope': 'corrected' if corr.get('verdict') == 'corrected' else 'seed', 'elements': els, 'counts': counts,
+            'seed_covered': covered, 'seed_residue': residue, 'element_gaps': gaps}
+
+
+def evaluate(corr, seed, cache, stats, overlay=None, decomp=None, register_ids=None):
+    """-> (promote: bool, verification block). overlay: the row's conflict_updates from timeline_conflict_updates.jsonl.
+    decomp: the row's decomposition record (optional; it can only add blockers, see element_results). The block carries `elements` (the per-element result)."""
     reasons = []
     v = corr.get('verdict')
     if v != 'confirmed':
@@ -146,6 +332,7 @@ def evaluate(corr, seed, cache, stats, overlay=None):
             ok, why = check_quote(cites[k], cache, stats)
             if not ok:
                 reasons.append('citation %s: %s' % (k, why))
+    er = element_results(corr, seed, {}, {'hits': 0, 'misses': 0}, decomp, register_ids)   # element re-reads are cheap (files are read once) and not persisted in the cache file
     block = {
         'shard': corr.get('shard'),
         'shard_verdict': v,
@@ -154,14 +341,25 @@ def evaluate(corr, seed, cache, stats, overlay=None):
         'non_lead_citations': [{'key': k, 'source_id': cites[k].get('source_id'), 'report_id': cites[k].get('report_id'),
                                 'printed_page': cites[k].get('printed_page'), 'quote_sha256': sha((cites[k].get('quote') or '').encode())[:16]} for k in used],
         'rule_version': RULE_VERSION,
+        'element_schema': ELEMENT_SCHEMA,
+        'elements_source': er['source'],
+        'claim_scope': er['claim_scope'],
+        'element_counts': er['counts'],
+        'seed_covered': er['seed_covered'],
+        'seed_residue': er['seed_residue'],
+        'element_gaps': er['element_gaps'],
+        'elements': er['elements'],
+        'record_caveat': _caveat(corr),
     }
-    if reasons:
-        block['state'] = 'not_promoted'
-        block['gaps'] = reasons
-    else:
-        block['state'] = 'verified'
-        block['gaps'] = []
-    return not reasons, block
+    promote = not reasons and not er['element_gaps']
+    if promote:
+        assert all(e['status'] == 'verified' for e in er['elements']), 'a row passed the rule with an element that is not verified'
+    block['state'] = 'verified' if promote else 'not_promoted'
+    block['gaps'] = reasons
+    return promote, block
+
+
+ELEMENT_ROWS = []   # the per-element lines of the last build()
 
 
 def build(use_cache=True):
@@ -178,6 +376,15 @@ def build(use_cache=True):
     if extra:
         raise SystemExit('corrections for ids not in the seed: %s' % extra[:5])
     overlay = {r['id']: r['conflict_updates'] for r in load_jsonl(OVERLAY)} if os.path.exists(OVERLAY) else {}
+    decomp = {}
+    for p in sorted(glob.glob(os.path.join(DECOMP, '*.jsonl'))):
+        for r in load_jsonl(p):
+            if r['id'] in decomp:
+                raise SystemExit('duplicate decomposition for %s' % r['id'])
+            if r['id'] not in ids:
+                raise SystemExit('decomposition for an id not in the seed: %s' % r['id'])
+            decomp[r['id']] = r
+    register_ids = {e['id'] for e in json.load(open(REGISTER_INDEX, encoding='utf-8'))} if os.path.exists(REGISTER_INDEX) else None
     cache = {}
     if use_cache and os.path.exists(CACHE):
         try:
@@ -188,7 +395,7 @@ def build(use_cache=True):
             cache = {}
     cache['_rule_version'] = RULE_VERSION
     stats = {'hits': 0, 'misses': 0}
-    out, rep = [], {}
+    out, rep, els = [], {}, []
     for r in seed:
         r = dict(r)
         r.pop('verification', None)
@@ -199,11 +406,17 @@ def build(use_cache=True):
         if c is None:
             r['status'] = 'seeded_unverified'
         else:
-            ok, blk = evaluate(c, r, cache, stats, overlay.get(r['id']))
+            ok, blk = evaluate(c, r, cache, stats, overlay.get(r['id']), decomp.get(r['id']), register_ids)
             r['status'] = 'verified' if ok else 'seeded_unverified'
+            blk = dict(blk)
+            el = blk.pop('elements')
             r['verification'] = blk
-            rep[r['id']] = {'state': blk['state'], 'gaps': blk['gaps']}
+            rep[r['id']] = {'state': blk['state'], 'gaps': blk['gaps'], 'element_counts': blk['element_counts'], 'element_gaps': blk['element_gaps']}
+            els.append({'id': r['id'], 'element_schema': ELEMENT_SCHEMA, 'verdict': c.get('verdict'), 'row_status': r['status'], 'source': blk['elements_source'],
+                        'claim_scope': blk['claim_scope'], 'counts': blk['element_counts'], 'seed_covered': blk['seed_covered'], 'seed_residue': blk['seed_residue'],
+                        'element_gaps': blk['element_gaps'], 'record_caveat': blk.pop('record_caveat'), 'elements': el})
         out.append(r)
+    ELEMENT_ROWS[:] = els
     return out, rep, cache, stats
 
 
@@ -213,9 +426,15 @@ def dump(rows):
 
 def summary(rows, rep):
     verified = [r['id'] for r in rows if r['status'] != 'seeded_unverified']
+    el = {}
+    for r in ELEMENT_ROWS:
+        for k, v in r['counts'].items():
+            el[k] = el.get(k, 0) + v
     return {'rows': len(rows), 'verified': len(verified), 'seeded_unverified': len(rows) - len(verified),
             'with_shard_evidence': len(rep), 'not_promoted': len(rep) - len(verified),
-            'rows_without_shard_close_out': len(rows) - len(rep), 'verified_ids': verified}
+            'rows_without_shard_close_out': len(rows) - len(rep), 'verified_ids': verified,
+            'elements': sum(el.values()), 'element_status': dict(sorted(el.items())),
+            'rows_decomposed': sum(1 for r in ELEMENT_ROWS if r['source'] == 'decomposition')}
 
 
 def check(rows=None):
@@ -225,6 +444,8 @@ def check(rows=None):
     cur = open(SEED, encoding='utf-8').read()
     if cur != dump(new):
         fails.append('timeline_seed.jsonl differs from what the shard evidence yields (run tools/bt/merge_timeline_verification.py)')
+    if not os.path.exists(ELEMENTS) or open(ELEMENTS, encoding='utf-8').read() != dump(ELEMENT_ROWS):
+        fails.append('timeline_elements.jsonl differs from what the shard evidence yields (run tools/bt/merge_timeline_verification.py)')
     return fails
 
 
@@ -241,6 +462,10 @@ def main(argv):
     if open(SEED, encoding='utf-8').read() != text:
         with open(SEED, 'w', encoding='utf-8', newline='\r\n' if crlf else '\n') as f:
             f.write(text)
+    etext = dump(ELEMENT_ROWS)
+    if not os.path.exists(ELEMENTS) or open(ELEMENTS, encoding='utf-8').read() != etext:
+        with open(ELEMENTS, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(etext)
     json.dump({'rule_version': RULE_VERSION, 'summary': summ, 'rows': rep}, open(REPORT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     json.dump(cache, open(CACHE, 'w', encoding='utf-8'), indent=0)
     print(json.dumps({k: summ[k] for k in summ if k != 'verified_ids'} | {'cache': stats}))

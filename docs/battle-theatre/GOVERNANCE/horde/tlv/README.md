@@ -46,3 +46,28 @@ record from git history of timeline_corrections/tl-01.jsonl.
   adds to that. Its 3 test failures and `test_kit_evidence_rules` pre-exist this work.
 * Product placement: none. The viewer reads a row's status only for the Events-card pill; windows come from timeline_windows.jsonl, which `tools/bt/timewindows.py`
   regenerates identical (line endings only), and check_arrivals passes. No bench run was needed.
+
+## Part 3: per-element verification (DEC-TLV-ELEMENTS; the same day)
+Question put: can a row be read as atomic sub-claims, each with its own tier and quotations, the ROW being `verified` only when every load-bearing element is documented, with each element's status
+recorded and shown and unsupported elements visible gaps? **Answer: the record format already could; the merge tool and the card could not report it.** All 691 records carry `sub_claims`
+(n, claim, tier, support, citations); what was missing was a result per element, a cut of the PRINTED row, a link from a gap to its register entry / search record / scenario, and a card. The plan's
+text for it is quoted in `decision_log.md` (DEC-TLV-ELEMENTS): D.3.1 and D.4 make the claim, not the row, the unit of provenance and tier; Law clauses 4 and 7 forbid calling a row documented for a
+part of it and forbid a concealed gap, and do not ask for a row to be called verified while a part is unsupported.
+* `tools/bt/merge_timeline_verification.py`: `element_results()` (status per element from its own tier / support / citations and a re-read of every quotation, also for rows that stay open),
+  `seed_residue()` (printed words no element covers), optional decomposition records `GOVERNANCE/timeline_decomposition/*.jsonl`; output `GOVERNANCE/timeline_elements.jsonl` (one line per row) and
+  `element_counts` in each seed row's `verification`. Rule v4 is unchanged; a decomposition can only add blockers. Tests: `tests/governance/test_timeline_elements.py` (29, red first; every
+  row's v4 outcome compared with `rule-v4-baseline.json`), `app/tests/tl-elements.test.mjs` (8).
+* Card: `app/src/ui/tl-elements.mjs`, `data.mjs`, `styles.css`. **The two-line hook in `ui/panels.mjs` is `panels-hook.patch` and is not applied** (panels.mjs was under edit by another lane and off limits
+  for this task): until it is applied the Events card does not show the parts. `git apply -p1 docs/battle-theatre/GOVERNANCE/horde/tlv/panels-hook.patch`.
+* Cut by hand (`decomp_lib.py` + `decomp_batch01a..f.py`, `decomp_batch02a.py`, `decomp_batch03a.py`, run by `build_decomp.py`, counted by `decomp_summary.py` -> `decomp-summary.json`):
+  batch 1 = the 40 rows of Part 2 (248 elements: 62 verified, 173 gap/conflict/partial, 13 inferred); the 22 EG-TL rows (131: 9 verified, 72 gap/conflict/partial, 50 inferred);
+  batch 2 = 14 march/arrival rows (82: 31 verified, 51 gap/conflict/partial); batch 3 = 11 rows whose recorded parts were all verified yet stay open, incl. T1-025 (58: 27 verified, 30 gap/conflict/partial).
+  Every search record is a run of the held text (pattern, number of hits, what was read); a pattern with hits cannot be recorded unread. **0 further rows verified (26 before and after):**
+  each of the 87 rows still has a part no held text states, or a carried conflict.
+* New held-text support found (all quotations cut at raw offsets and re-read): Ward p.494 (Ellis and Cromwell of the 124th NY), Rice p.617 and p.620 (16th Michigan broken; Vincent died July 7 1863),
+  Barnes p.603, Cormer (44th NY) p.630, Harrow p.419, Crawford p.654, Longstreet p.359, Early p.~471, Steuart p.511, Coons p.459, Garrard p.651, Hunt (Winslow's battery), Bane p.411, Birney p.483
+  (Barnes withdrew about 300 yards), the Jerome dispatch headers (11.45 and 11.55 a.m.), Lee p.320 (Semmes died).
+* Not done, named: batches 4 to 8; the 13 rows listed in the DEC (recorded parts all verified, row open); the `panels.mjs` hook; 17 `quote_failed` and 52 `unchecked` elements of old records (listed by
+  `timeline_elements.jsonl`, not repaired); the copy-audit words in the shipped data (see the DEC). A mechanical cut by rule (clauses split at sentence marks and matched by word overlap) was
+  prototyped and rejected: it split on abbreviations ("OR vol. 27") and could not tell place from unit, so it would have printed misleading parts.
+* T1-025: see DEC-TLV-T1025 (neutral description, flagged for reviewer confirmation; its printed row is now cut into five verified parts with the trailing table text declared not claimed).

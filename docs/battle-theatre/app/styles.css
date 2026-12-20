@@ -313,3 +313,11 @@ a:hover { color: #fff; }
   .theatre[data-cinema="on"] .leftcol { display: flex; left: 10px; right: 10px; max-width: none; bottom: calc(var(--bar-h) + 10px); gap: 6px; }
   .theatre[data-cinema="on"] .legend { display: flex; font-size: 11px; padding: 7px 10px; gap: 4px 10px; }       /* the tier legend is hidden on a phone outside the cinema view (room); in it, it is the one thing below the caption */
 }
+
+/* parts of a timeline row (ui/tl-elements.mjs): a part with no held source is a marked gap, in the same dashed style as the open-gap tier */
+.pill[data-elements="verified"] { color: var(--good); border-color: rgba(111, 207, 151, .5); }
+.pill[data-elements="gap"] { color: var(--gap); border-color: rgba(239, 125, 107, .5); border-style: dashed; }
+.pill[data-elements="open"] { color: var(--warn); border-color: rgba(224, 178, 80, .5); border-style: dashed; }
+.pill[data-elements="partial"] { color: var(--warn); border-color: rgba(224, 178, 80, .5); }
+.table tr[data-gap="true"] th { color: var(--gap); }
+.table tr[data-element-status="verified"] th { color: var(--good); }
