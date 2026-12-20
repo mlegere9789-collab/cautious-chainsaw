@@ -74,7 +74,7 @@ GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DA
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
-ADVISORY = ('CLAIM_TOKENS_IN_SUPPORT', 'QUOTE_NAMES_UNIT', 'ASOF_DAY_IN_SUPPORT', 'GAP_SEARCH_ALL_SOURCES')     # QC 13 rules: warnings until the 26 groups hold no hit (then removed from this list); # rules whose hits are listed as warnings (none: PROCESS_TRACE and ENGAGED_NO_UNSUPPORTED were advisory until QC 12, when their hits were repaired)
+ADVISORY = ('ASOF_DAY_IN_SUPPORT', 'GAP_SEARCH_ALL_SOURCES')     # rules whose hits are listed as warnings. CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stays advisory only until the lines whose day sentences are being rewritten (34 lines of us-1c, us-2c-1d, us-2c-2d3d, us-3c-1d, us-5c at the time of this change) carry a day or a named basis; GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
 
 def level(code):

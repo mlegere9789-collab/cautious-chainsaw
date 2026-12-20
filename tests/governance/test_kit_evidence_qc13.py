@@ -412,6 +412,129 @@ class Mutations(unittest.TestCase):
             self.assertNotIn('sig', ' '.join(m for _c, m in Q.gap_scope_findings(g2)).replace('unit_terms', ''))
 
 
+
+class Followup(unittest.TestCase):
+    """Rule repairs made while the 94 + 10 + 7 hits of the first three rules were read against the held text (every case here is a true fact the rule could not see, or a mistake the repair must not allow)."""
+
+    def off(self, **kw):
+        base = dict(field='officer', quote='Lieutenant-Colonel Dudley lost a leg; Captains Holloway, Ives, and Shaf er, and Lieutenants Wilson, Schlagle, Campbell, Patrick, Gisse, and Nash were also wounded.',
+                    value={'name': 'Patrick', 'rank': 'Lieutenant', 'role': 'company', 'event': 'wounded'})
+        base.update(kw)
+        return ev(**base)
+
+    def test_enumeration_headed_by_a_rank_word(self):
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(self.off()))
+        o = self.off(value={'name': 'Ives', 'rank': 'Lieutenant', 'role': 'company', 'event': 'wounded'})                 # Ives is in the list of Captains
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_enumeration_is_broken_by_a_sentence(self):
+        o = self.off(quote='Lieutenants Wilson, Campbell were wounded. The brigade fell back; Patrick brought off the guns.')
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_enumeration_with_company_letters_and_of_company(self):
+        o = self.off(quote='The killed were: Captains Andrew Ackerman, of Company C; Luther Martin, of Company D, and Dorastus Logan, of Company H.',
+                     value={'name': 'Luther Martin', 'rank': 'Captain', 'role': 'company', 'event': 'killed'})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_compound_lieutenant_colonel_is_not_a_colonel(self):
+        o = self.off(quote='Lieutenant-Colonel [D. R. E.] Winn was killed and Lieutenant-Colonel [S. P.] Lumpkin fell.', value={'name': 'S. P. Lumpkin', 'rank': 'Colonel', 'role': 'field', 'event': 'wounded'})
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o['value']['rank'] = 'Lieutenant Colonel'
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_rank_in_apposition(self):
+        o = self.off(quote='John Jones, jr. , adjutant, reported himself wounded.', value={'name': 'John Jones, jr.', 'rank': 'Adjutant', 'role': 'staff', 'event': 'wounded'})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o = self.off(quote='Hancock, Colonel Smith said.', value={'name': 'Hancock', 'rank': 'Colonel', 'role': 'staff', 'event': 'wounded'})                 # the rank belongs to the next name
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_damaged_commanding_after_a_signature(self):
+        o = ev(quote='Respectfully, J. S. HOFFMAN, Colonel, Comtiumding Brigade.', value={'name': 'John S. Hoffman', 'rank': 'Colonel', 'order': 2})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o = ev(quote='Respectfully, J. S. HOFFMAN, Colonel of a company of comrades.', value={'name': 'John S. Hoffman', 'rank': 'Colonel', 'order': 2})
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_damaged_lieut_before_col(self):
+        o = ev(quote='Report of Ideut. Col. Henry S. Huidekoper, One hundred and fiftieth.', value={'name': 'Henry S. Huidekoper', 'rank': 'Lieutenant Colonel', 'order': 2})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o = ev(quote='Report of Col. Henry S. Huidekoper, One hundred and fiftieth.', value={'name': 'Henry S. Huidekoper', 'rank': 'Lieutenant Colonel', 'order': 2})
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_compound_numbers_survive_dehyphenation(self):
+        o = ev(field='detachment', quote='a detail of fifty-three men from the 83d and 94th New York regiments, ninety-one in all',
+               value={'companies_absent': [], 'attached': 'a detail of fifty-three men', 'detail': 'ninety-one men'})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o['value']['attached'] = 'a detail of fifty-four men'
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o = ev(field='strength', quote='numbered about two hundred and seventy-\nfive officers and men', value={'low': 275, 'high': 275, 'men': 'officers_and_men', 'text_figure': 'about two hundred and seventy-five'})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_three_letter_unit_name(self):
+        lee = {'name': 'Lee battery', 'level': 'battery', 'search_terms': ['Lee battery']}
+        o = ev(basis='organization_table', tier='inferred', quote='Lee (Virginia) Battery : Capt. C. I. Raine.', field='commander', value={'name': 'C. I. Raine', 'rank': 'Captain', 'order': 1})
+        self.assertNotIn('QUOTE_NAMES_UNIT', codes(o, lee))
+        o['quote'] = 'Capt. C. I. Raine.'
+        self.assertIn('QUOTE_NAMES_UNIT', codes(o, lee))
+        reg = {'name': '12th NY', 'level': 'regiment', 'search_terms': ['12th New York']}              # a unit with a longer name is not named by any three-letter word
+        o = ev(basis='organization_table', tier='inferred', quote='Col. Joe New, Capt. Ned.', field='commander', value={'name': 'Joe New', 'rank': 'Colonel', 'order': 1})
+        self.assertIn('QUOTE_NAMES_UNIT', codes(o, reg))
+
+    def test_battery_in_the_form_of_the_records(self):
+        pac = {'name': 'PA C', 'name_printed': 'PA C and F', 'level': 'battery', 'search_terms': ["Thompson's"]}
+        o = ev(basis='effective_total', tier='inferred', quote='Effective strength, 5 officers and 100 men', field='strength', value={'low': 105, 'high': 105, 'men': 'officers_and_men'})
+        self.assertIn('QUOTE_NAMES_UNIT', codes(o, pac))
+        self.assertNotIn('QUOTE_NAMES_UNIT', codes(o, pac, anchor('relative to Battery "C," Pennsylvania Light Artillery,')))
+        self.assertIn('QUOTE_NAMES_UNIT', codes(o, pac, anchor('relative to Battery "D," Pennsylvania Light Artillery,')))
+        ma5 = {'name': '5th MA', 'level': 'battery', 'search_terms': ['5th Massachusetts', "Phillips's"]}
+        o = ev(basis='footnote', tier='inferred', quote='10th New York Battery attached.', field='detachment', value={'companies_absent': []})
+        self.assertNotIn('QUOTE_NAMES_UNIT', codes(o, ma5, anchor('Massachusetts Light, 5tti Battery (E),t Capt. Charles A. Phillips.')))
+        self.assertIn('QUOTE_NAMES_UNIT', codes(o, ma5, anchor('Massachusetts Light, 9th Battery: Capt. John Bigelow.')))
+
+    def test_name_in_damaged_letters(self):
+        def line(quote, name, rank='Captain'):
+            return ev(quote=quote, value={'name': name, 'rank': rank, 'role': 'company', 'event': 'wounded'}, field='officer')
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(line('Captain E. D. Eoath assumed the command.', 'E. D. Roath')))
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(line('Colonel Eichard Byrnes assumed command.', 'Richard Byrnes', 'Colonel')))
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(line('Lieut. Col. John Pulf ord, Fifth Michigan, was wounded.', 'John Pulford', 'Lieutenant Colonel')))
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(line('Captain Thomas Byrnes assumed the command.', 'Richard Byrnes')))               # another man
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(line('Captain Edward Smith assumed the command.', 'John Smith')))                 # the surname alone is not the name
+        o = line('Brig. Gen. Samuel W.', 'Samuel W. Crawford', 'Brigadier General')
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o, REG, anchor('William R. Hartshorne. Ceawford. Third Brigade. Col.')))
+        o2 = line('Brig. Gen. Thomas W.', 'Samuel W. Crawford', 'Brigadier General')                                                      # other given names before the damaged surname
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o2, REG, anchor('William R. Hartshorne. Ceawford. Third Brigade. Col.')))
+
+    def test_compound_with_one_damaged_letter(self):
+        o = ev(field='dress', basis='report_text', quote='tearing them from the hands of the colorhearer, and falling', value={'items': [{'printed': 'tearing them from the hands of the color-bearer', 'item_id': None}]})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o['value']['items'][0]['printed'] = 'tearing them from the hands of the color-guard'
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_july_i_is_july_1(self):
+        o = ev(as_of='1863-07-01', quote='WHO FELL HERE JULY I, 1863. 1ST Brigade', basis='report_text')
+        self.assertNotIn('ASOF_DAY_IN_SUPPORT', codes(o))
+        o = ev(as_of='1863-07-02', quote='WHO FELL HERE JULY I, 1863. 1ST Brigade', basis='report_text')
+        self.assertIn('ASOF_DAY_IN_SUPPORT', codes(o))
+
+    def test_aide_joined_by_the_ocr_and_hyphenated_compounds(self):
+        o = ev(field='officer', quote='Lieuts. George W. Hooker and G. G. Benedict, aidesde-camp, were wounded.', value={'name': 'George W. Hooker', 'rank': 'Lieutenant', 'role': 'aide', 'event': 'wounded'})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o = ev(field='detachment', quote='companies A and B were in reserve, making altogether two-fifth of the regiment which took part', value={'companies_absent': [], 'detail': 'making "two-fifth of the regiment" which took part'})
+        self.assertNotIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+        o['value']['detail'] = 'making "three-fifths of the regiment" which took part'
+        self.assertIn('CLAIM_TOKENS_IN_SUPPORT', codes(o))
+
+    def test_whole_month_and_whole_year_spans(self):
+        o = ev(as_of='1863-02-01/1863-02-28', tier='documented', quote='condemned in February, 1863, the sabres', basis='report_text')
+        self.assertNotIn('ASOF_DAY_IN_SUPPORT', codes(o))
+        o = ev(as_of='1863-02-01/1863-02-28', tier='documented', quote='condemned in March, 1863, the sabres', basis='report_text')
+        self.assertIn('ASOF_DAY_IN_SUPPORT', codes(o))
+        o = ev(as_of='1861-06-01/1861-08-31', tier='inferred', quote='the gray uniform was exchanged', basis='report_text', note='The quote names no day; as_of takes June to August 1861.')
+        self.assertNotIn('ASOF_DAY_IN_SUPPORT', codes(o))
+        o = ev(as_of='1862-12-01/1862-12-11', tier='inferred', quote='armed with new rifles', basis='report_text', note='Simons (1888): before the move of 11 December 1862.')           # a note about one day does not carry the first of the month
+        self.assertIn('ASOF_DAY_IN_SUPPORT', codes(o))
+        o = ev(as_of='1863-01-01/1863-12-31', tier='inferred', quote='a Union officer says', basis='report_text', note='No date is given in the source; the year 1863 is an inferred window (the year of the battle).')
+        self.assertNotIn('ASOF_DAY_IN_SUPPORT', codes(o))
+
 FIXGAPS = json.load(open(os.path.join(ROOT, 'tests', 'governance', 'fixtures', 'qc13_defect_gaps.json'), encoding='utf-8'))
 
 

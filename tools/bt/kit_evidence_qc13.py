@@ -9,12 +9,19 @@ The rules here make that class (and its three neighbours) mechanical.
                      numbers and ordinals, state abbreviations).  The line's own note is NOT a support: a note says where the claim comes from, it is not the passage.  A claim whose passage is
                      elsewhere is anchored (same report), moved to a line of its own that quotes that passage, or dropped.
     QUOTE_NAMES_UNIT         (line rule, ERROR) a quote that is a table footnote or a heading that carries none of the name tokens of the line's unit must carry an anchor that names the unit (the row label)
-    ASOF_DAY_IN_SUPPORT      (line rule, ERROR) the day tokens of as_of (and of value.period / change.date) must occur in the quote or an anchor, or the line is tier inferred and its note states the basis
+    ASOF_DAY_IN_SUPPORT      (line rule, ERROR; listed in RU.ADVISORY while the day sentences of the lines in the repair lane's hands are open) the day tokens of as_of (and of value.period / change.date) must occur in the quote or an anchor, or the line is tier inferred and its note states the basis
                      (ASOF_SRC_DAY reads the note's own claims; this reads the as_of itself, and a day taken from a rival table, report or source is such a day)
     GAP_SCOPE_DECLARED       (gap rule, ERROR) a not_found gap states what was run: scope.sources (the source ids searched, 'ALL' only with the index run id), scope.unit_terms (the unit and commander names
                      searched) and scope.field_terms (the words of the field, those of GAP_TERMS_COVER_FIELD)
     GAP_SEARCH_ALL_SOURCES   (gap rule, ERROR) the gap was re-run over the full-text index of ALL held sources (tools/bt/kit_gap_search.py) and no passage that names the gap's unit and holds a word of the
                      gap's field is left without a recorded disposition; a contradicted gap is not a gap
+
+Repairs of the rules made while their hits were read against the held text (each a true fact the rule could not see; each has a test in `Followup` of tests/governance/test_kit_evidence_qc13.py):
+a spelled compound number ('fifty-three', 'seventyfive', 'one hundred and fifty-first') is a number, an enumeration headed by a rank word ('Lieutenants A, B, and C'; 'Capts. A, Company F; B, Company A') or a rank
+in apposition ('John Jones, jr., adjutant') carries the rank, a compound rank is no other rank ('Lieutenant-Colonel' is not 'Colonel'), a damaged 'Commanding' after a signature and a damaged 'Lieut.' before
+'Col.' are read, a name in OCR-damaged letters is the name ('Eichard Byrnes', 'Pulf ord'), a compound with one damaged letter is the compound, a unit whose name has only three-letter words (Lee, Pee Dee) and
+a battery named in the form of the records ('Pennsylvania Light, Batteries C and F', 'Massachusetts Light, 5th Battery') is named, 'aidesde-camp' is an aide, 'JULY I, 1863' is 1 July, a span that takes the
+whole month or year the text names (and names no day of) is carried by the first and the last day of that month or year.
 """
 import hashlib, json, os, re, difflib
 
@@ -98,7 +105,7 @@ EVENT_CLASSES = (
     ('escape', r'escap', r'escap|rejoin|returned to|made his way|got away'),
     ('rejoin', r'rejoin', r'rejoin|returned|came back|resum'),
     ('signature', r'sign(?:s|ed|ing)? (?:the|his|its|a) (?:report|letter)|signed|signs', r'respectfully|obedient|comd?g\.?|commanding|signed'),
-    ('aide', r'\baides?\b|aide.de.camp', r'aides?\b|aide.de.camp|a\.? ?d\.? ?c\.?'),
+    ('aide', r'\baides?\b|aide.de.camp', r'aides?\b|aides?-?de-?camp|a\.? ?d\.? ?c\.?'),
     ('indisposition', r'indispos|sick|\bill\b|illness|exhaust', r'indispos|sick|\bill\b|illness|exhaust|unwell|disabled|incapacitat'),
 )
 _NONE = re.compile(r'(?!)')
@@ -150,6 +157,23 @@ def claim_members(o):
     return out
 
 
+def _dehyphenate(x):
+    """Join a word broken at the end of a line ('Infan- try') but keep a spelled-out compound number ('fifty-three', 'ninety-one'): joined, 'fiftythree' reads as no number at all."""
+    def join(m):
+        if not re.search(r'\s', m.group(0)) and re.search(r'(?<![A-Za-z])(?:%s)$' % '|'.join(sorted(RU._TN, key=len, reverse=True)), m.string[:m.start()], re.I) and \
+                re.match(r'(?:%s)(?![a-z])' % '|'.join(sorted(RU._UN, key=len, reverse=True)), m.string[m.end():], re.I):
+            return '-'
+        return ''
+    return re.sub(r'(?<=[A-Za-z])-\s*(?=[a-z])', join, x)
+
+
+def _split_tens(x):
+    """'seventyfive' (a quote that joins 'seventy-\\nfive' across a line break) read as 'seventy-five'."""
+    tens = '|'.join(sorted(RU._TN, key=len, reverse=True))
+    units = '|'.join(sorted(RU._UN, key=len, reverse=True))
+    return re.sub(r'(?<![A-Za-z])(%s)(%s)(?![a-z])' % (tens, units), r'\1-\2', x, flags=re.I)
+
+
 # ------------------------------------------------------------------------------------------------------------------------------
 # support
 class Support:
@@ -160,14 +184,16 @@ class Support:
         v = o.get('value') if isinstance(o.get('value'), dict) else {}
         if o.get('quote_mode') == 'image_row' and isinstance(v.get('label_read'), str):
             q += ' ' + v['label_read']
-        self.parts = [re.sub(r'(?<=[A-Za-z])-\s*(?=[a-z])', '', x) for x in [q] + [a['text'] for a in (anchors or []) if isinstance(a, dict) and isinstance(a.get('text'), str)]]
+        self.parts = [_dehyphenate(x) for x in [q] + [a['text'] for a in (anchors or []) if isinstance(a, dict) and isinstance(a.get('text'), str)]]
         self.raw = ' '.join(self.parts)
+        self.n_hyph = RU.nt(' '.join([q] + [a['text'] for a in (anchors or []) if isinstance(a, dict) and isinstance(a.get('text'), str)]))      # the text as printed, compounds with their hyphen ('two-fifth')
         self.n = RU.nt(self.raw)
         self.tokens = set(self.n.split(' '))
         self.compact = self.n.replace(' ', '')
         self.low = self.raw.lower().replace('\u2019', "'")
-        self.nums = {int(x) for x in re.findall(r'(?<![A-Za-z])\d+', self.n)} | set(K.numbers_in_text(self.raw))
+        self.nums = {int(x) for x in re.findall(r'(?<![A-Za-z])\d+', self.n)} | set(K.numbers_in_text(self.raw)) | set(K.numbers_in_text(_split_tens(self.raw)))
         self.nums |= {int(x.replace(',', '')) for x in re.findall(r'\d{1,3}(?:,\d{3})+', self.raw)}
+        self.nums |= {int(x) for x in re.findall(r'(?<![A-Za-z])\d+', RU.nt(' '.join([q] + [a['text'] for a in (anchors or []) if isinstance(a, dict) and isinstance(a.get('text'), str)])))}      # spelled ordinals of the text as printed ('One hundred and fifty-first' is 151)
         self.ranks = rank_classes(self.raw)
         self.unit_tokens = set()
         self.unit_bigrams = set()
@@ -191,7 +217,7 @@ class Support:
 
     def has_phrase(self, text):
         t = RU.nt(text)
-        return bool(t) and (t in self.n or t.replace(' ', '') in self.compact)
+        return bool(t) and (t in self.n or t in self.n_hyph or t.replace(' ', '') in self.compact)
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
@@ -318,6 +344,46 @@ def _phrase_parts(t):
     return [p for p in re.split(r'\s*(?:\.\.\.|\u2026|\[[^\]]*\])\s*', t) if p.strip()]
 
 
+def _given_letters_in(g, prefix):
+    """Every given name or initial of the value stands in the first letters of the damaged run (an initial as its letter, a name within OCR distance): a run that lacks 'J. M.' is not 'J. M. Brockenbrough'."""
+    pos = 0
+    for t in g:
+        if len(t) == 1:
+            j = prefix.find(t, pos)
+            if j < 0:
+                return False
+            pos = j + 1
+        else:
+            best = max((difflib.SequenceMatcher(None, prefix[i:i + len(t)], t).ratio() for i in range(0, max(1, len(prefix) - len(t) + 1))), default=0)
+            if best < 0.7:
+                return False
+    return True
+
+
+def _ocr_name_ok(name, sup):
+    """The name stands in the support in OCR-damaged letters ('Eichard Byrnes', 'Pulf ord', 'Ca.ssidy', 'WiUiamJ. Sewell', 'WM. HAREOW'): the given names and the surname, read as one run of letters, are within
+    two or three misprinted letters of the printed run; or the given names stand in the quote right before a surname that an anchor prints in damaged letters ('Samuel W.' ... 'Ceawford')."""
+    s = RU.surname(name)
+    g = RU.given_tokens(name)
+    if not s or not g or len(s) < 4:
+        return False
+    exp = ''.join(g) + s
+    for part in sup.parts:
+        c = re.sub(r'[^a-z]', '', part.lower())
+        for w in (len(exp) - 1, len(exp), len(exp) + 1):
+            for i in range(0, max(0, len(c) - w) + 1):
+                seg = c[i:i + w]
+                if seg and (difflib.SequenceMatcher(None, seg, exp).ratio() >= 0.86 or (len(seg) == len(exp) >= 6 and sum(1 for a, b in zip(seg, exp) if a != b) <= 1)) and _given_letters_in(g, seg[:len(''.join(g)) + 1]):
+                    return True
+    gc = ''.join(g)
+    if len(gc) >= 3 and any(gc in re.sub(r'[^a-z]', '', p.lower()) for p in sup.parts):
+        for part in sup.parts:
+            for t in RU.nt(part).split(' '):
+                if len(t) >= 6 and len(s) >= 6 and difflib.SequenceMatcher(None, t, s).ratio() >= 0.8:
+                    return True
+    return False
+
+
 def name_findings(name, sup):
     """Given names and initials of a value.name that are not printed beside the surname in the quote or an anchor. None when the surname is not in the support at all (VALUE_NAMES reads that)."""
     s = RU.surname(name)
@@ -330,6 +396,8 @@ def name_findings(name, sup):
         k = RU.person_in_anchor(name, part)
         if k in ('full', 'surname'):
             return []
+    if _ocr_name_ok(name, sup):
+        return []
     # a given name printed in a roster row without being the person's own order (a different man of the surname) is read as not printed
     return g
 
@@ -350,6 +418,52 @@ def _fuzzy_rank_before(cls, toks_before):
     return False
 
 
+_LIST_ITEM = re.compile(r"^(?:[\s,;&]|\band\b|[\[\]]|\([^()]{0,100}\)|(?:of\s+)?Company\s+[A-Z]\b|[JjSs]r\.?|[A-Z][A-Za-z.'\u2019-]*)*$")
+_ANY_RANK = re.compile(r'(?<![A-Za-z])(?:lieut(?:enant)?\.?[ -]*(?:col(?:onel)?s?|gen(?:eral)?s?)\.?|brig(?:adier)?\.?[ -]*gen(?:eral)?s?\.?|maj(?:or)?\.?[ -]*gen(?:eral)?s?\.?|lieut(?:enant)?s?\.?|lt\.?|capt(?:ain)?s?\.?|col(?:onel)?s?\.?|maj(?:or)?s?\.?|brig(?:adier)?\.?|gen(?:eral)?s?\.?|serg(?:t|eant)?s?\.?|sgts?\.?|corporals?|surgeons?|adj(?:t|utant)s?\.?|chaplains?)(?![A-Za-z])', re.I)
+
+
+def _list_rank_ok(part, surname, cls):
+    """The surname stands in an enumeration headed by a rank word ('Lieutenants Wilson, Schlagle, Campbell, ... Patrick, Gisse, and Nash'; 'Capts. J. L. Goddard, Company F; H. W. Pierce, Company A'): the
+    text between the last rank word before the name and the name holds only names, initials, company letters, commas, semicolons, 'and' and parentheses, and the rank word is of the claimed class."""
+    for m in re.finditer(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(surname), part, re.I):
+        before = part[max(0, m.start() - 400):m.start()]
+        last = None
+        for rm in _ANY_RANK.finditer(before):
+            last = rm
+        if not last:
+            continue
+        head = before[last.start():last.end() + 8]
+        if not (cls & rank_classes(head)):
+            continue
+        seg = before[last.end():]
+        if _LIST_ITEM.match(seg.strip()) and len(seg) <= 330:
+            return True
+    return False
+
+
+def _apposition_rank_ok(part, surname, cls):
+    """The rank stands in apposition right after the name ('John Jones, jr., adjutant, reported himself wounded'): surname, optional 'jr.'/'sr.', a comma and the rank word in lower case."""
+    for m in re.finditer(r"(?<![A-Za-z])%s(?![A-Za-z])(?:\s*,?\s*(?:jr|sr)\.?)?\s*,\s*([a-z][a-z.]*(?:\s+[a-z][a-z.]*)?)" % re.escape(surname), part, re.I):
+        if cls & rank_classes(m.group(1)) and m.group(1)[:1].islower():
+            return True
+    return False
+
+
+def _fuzzy_commanding(toks):
+    """An OCR-damaged 'Commanding' ('Comtiumding') among the words after a signature's rank."""
+    return any(len(t) >= 6 and t[:2] == 'co' and difflib.SequenceMatcher(None, t, 'commanding').ratio() >= 0.72 for t in toks)
+
+
+def _fix_lieut(text):
+    """An OCR-damaged 'Lieut.' right before 'Col.' ('Ideut. Col.', 'lAeut. Col.') read as the printed word; only that pair, so the rank class stays exact."""
+    def fix(m):
+        w = re.sub(r'[^A-Za-z]', '', m.group(1)).lower()
+        if len(w) >= 4 and w != 'lieut' and difflib.SequenceMatcher(None, w, 'lieut').ratio() >= 0.7:
+            return 'Lieut. ' + m.group(2)
+        return m.group(0)
+    return re.sub(r'(?<![A-Za-z])([A-Za-z]{4,6}\.?)\s+(Col(?:onel)?\b)', fix, text)
+
+
 def rank_findings(rank, name, sup):
     """The rank class of value.rank must be printed in the support (beside the surname when the surname is there)."""
     cls = rank_classes(rank)
@@ -357,7 +471,7 @@ def rank_findings(rank, name, sup):
         return []
     s = RU.surname(name) if name else ''
     ok = False
-    for part in sup.parts:
+    for part in [_fix_lieut(x) for x in sup.parts]:
         pc = rank_classes(part)
         if not s:
             ok = ok or bool(cls & pc) or (cls & _GENERAL and pc & _GENERAL)
@@ -371,10 +485,12 @@ def rank_findings(rank, name, sup):
                 if cls & rank_classes(win) or (not rank_classes(win) and _fuzzy_rank_before(cls, toks[max(0, i - 4):i])):
                     ok = True
                 aft = ' '.join(toks[i + 1:i + 4])                          # a signature prints the rank after the name: 'B. C. McCURRY, Captain, Commanding'
-                if cls & rank_classes(aft) and re.search(r'(?:comd|command)', ' '.join(toks[i + 1:i + 8])):
+                if cls & rank_classes(aft) and (re.search(r'(?:comd|command)', ' '.join(toks[i + 1:i + 8])) or _fuzzy_commanding(toks[i + 1:i + 8])):
                     ok = True
         if not any(t == s for t in toks):
             ok = ok or (bool(cls & pc))
+        elif not ok and s and (_list_rank_ok(part, s, cls) or _apposition_rank_ok(part, s, cls)):
+            ok = True
     return [] if ok else sorted(cls)
 
 
@@ -390,6 +506,18 @@ def _compound_number(text, n, sup):
 
 
 _NUMLIKE = set(RU._UN) | set(RU._TN) | set(RU._ORD_UN) | set(RU._ORD_TN) | {'half', 'halves', 'third', 'thirds', 'fourth', 'fourths', 'quarter', 'quarters', 'hundred', 'thousand', 'hundredth', 'fifths', 'tenths'}
+
+
+def _ocr_compact_in(c, compact):
+    """A compound ('color-bearer') printed with one damaged letter ('colorhearer'): a run of the support's letters of the same length that differs in at most one letter."""
+    cc = re.sub(r'[^a-z]', '', c.lower())
+    if len(cc) < 7:
+        return False
+    for i in range(0, max(0, len(compact) - len(cc)) + 1):
+        seg = compact[i:i + len(cc)]
+        if len(seg) == len(cc) and sum(1 for a, b in zip(seg, cc) if a != b) <= 1:
+            return True
+    return False
 
 
 def claim_details(o, entry, anchors=None):
@@ -412,6 +540,7 @@ def claim_details(o, entry, anchors=None):
                 out.append({'path': 'value.rank', 'text': v['rank'], 'kind': 'rank', 'miss': {'rank': rk}})
         elif kind == 'printed':
             cp = [c for c in re.findall(r"[A-Za-z]{3,}(?:-[A-Za-z]{3,})+", s) if not sup.has_phrase(c) and not all(x.lower() in _NUMLIKE for x in c.split('-')) and any(not sup.has_word(x) for x in c.split('-') if len(x) >= 3)]
+            cp = [c for c in cp if not _ocr_compact_in(c, sup.compact)]
             if cp:
                 miss['printed'] = cp
         elif kind == 'company':
@@ -523,14 +652,46 @@ _GENERIC_TOK = {'the', 'and', 'div', 'brigade', 'division', 'battery', 'battalio
 
 
 def _name_token_in(entry, text):
-    """Any distinctive name token of the unit (a number of its designation, a word of four letters or more that is no arm or rank word, a state) is in the text (OCR distance allowed)."""
+    """Any distinctive name token of the unit (a number of its designation, a word of four letters or more that is no arm or rank word, a state) is in the text (OCR distance allowed).
+    A unit whose name has no such token (Lee's battery, the Pee Dee battery) is named by its three-letter words."""
     n = RU.nt(text)
-    toks = set()
+    toks, short = set(), set()
     for t in list(entry.get('search_terms') or []) + [entry.get('name') or '', entry.get('name_printed') or '']:
         for w in RU.nt(t).split(' '):
             if w and w not in _GENERIC_TOK and (w.isdigit() or len(w) >= 4):
                 toks.add(w)
+            elif w and w not in _GENERIC_TOK and len(w) == 3 and w not in common_words() and w not in STOP_PROPER:
+                short.add(w)
+    toks = toks or short
     return any((re.search(r'(?<![0-9])%s(?![0-9])' % w, n) if w.isdigit() else RU.has_word(n, w)) for w in toks)
+
+
+_STATE_BY_CODE = {'pa': 'pennsylvania', 'ny': 'new york', 'ma': 'massachusetts', 'nj': 'new jersey', 'nh': 'new hampshire', 'me': 'maine', 'vt': 'vermont', 'ct': 'connecticut', 'ri': 'rhode island',
+                  'mi': 'michigan', 'wi': 'wisconsin', 'mn': 'minnesota', 'in': 'indiana', 'oh': 'ohio', 'il': 'illinois', 'md': 'maryland', 'de': 'delaware', 'wv': 'west virginia',
+                  'us': 'united states', 'va': 'virginia'}
+
+
+def _battery_named(entry, text):
+    """A battery of the Official Records' own form: 'Pennsylvania Light Artillery, Battery C' / 'Massachusetts Light, 5th Battery (E)' (state first, then the battery by letter or by number), for a unit
+    whose plan name is 'PA C' or '5th MA' (the search terms of such a unit are its captain's name, which a table row or a letter never prints)."""
+    if entry.get('level') != 'battery':
+        return False
+    n = RU.nt(text)
+    names = [entry.get('name_printed') or '', entry.get('name') or '']
+    for nm in names:
+        m = re.match(r'^([A-Z]{2}) ([A-Z])(?: and ([A-Z]))?$', nm.strip())
+        if m and m.group(1).lower() in _STATE_BY_CODE:
+            st = _STATE_BY_CODE[m.group(1).lower()]
+            for letter in [x for x in m.groups()[1:] if x]:
+                if re.search(r'(?<![a-z])(?:%s)(?![a-z]).{0,60}?batter(?:y|ies)\W{1,4}(?:[a-z]\W{1,5}(?:and\W{1,3})?)?%s(?![a-z])|batter(?:y|ies)\W{1,4}%s(?![a-z]).{0,60}?(?<![a-z])(?:%s)(?![a-z])' %
+                             ('|'.join([st] + list(RU.STATE_ALTS.get(st, ()))), letter.lower(), letter.lower(), '|'.join([st] + list(RU.STATE_ALTS.get(st, ())))), n):
+                    return True
+        m = re.match(r'^(\d+)(?:st|nd|rd|th|d)? ([A-Z]{2})$', nm.strip())
+        if m and m.group(2).lower() in _STATE_BY_CODE:
+            st = _STATE_BY_CODE[m.group(2).lower()]
+            if re.search(r'(?<![a-z])(?:%s)(?![a-z]).{0,25}?(?<![0-9])%s[a-z]{0,3}\W{1,3}batter(?:y|ies)' % ('|'.join([st] + list(RU.STATE_ALTS.get(st, ()))), m.group(1)), n):
+                return True
+    return False
 
 
 def quote_unit_findings(o, entry, anchors=None):
@@ -541,7 +702,7 @@ def quote_unit_findings(o, entry, anchors=None):
     if not RU.unit_patterns(entry):
         return []
     text = _support_text(o, anchors)
-    if RU.names_unit(entry, text):
+    if RU.names_unit(entry, text) or _battery_named(entry, text):
         return []
     if o.get('basis') != 'footnote' and not re.match(r'\s*[*\u2020\u2021\u00a7]', o.get('quote') or '') and _name_token_in(entry, text):
         return []                                                                  # a table row with a damaged or partial print of the name still carries a token of it
@@ -557,6 +718,30 @@ WINDOW = (datetime.date(1863, 7, 1), datetime.date(1863, 7, 3))
 
 def _has_day(pts, d):
     return any((m is None or m == d.month) and dd == d.day for m, dd in pts)
+
+
+def _boundary_named(d, text, note=False):
+    """The first or the last day of a month (1 January and 31 December of a year) is carried by a text that names that month and its year (or that year alone, for the ends of a year) and names no day of
+    that month: a line that takes 'the whole month' or 'June to August 1861' prints no day to match, and the ends of the span are the edges of what is printed. In a note (a line that cannot show it in its
+    quote) the span must be declared as one: 'the whole month', 'the year 1863 is an inferred window', 'June to August 1861'; a note that names a day of the month ('the move of 11 December 1862') is a note
+    about that day."""
+    nxt = d + datetime.timedelta(days=1)
+    first, last = d.day == 1, nxt.day == 1
+    if not (first or last):
+        return False
+    if not re.search(r'(?<![0-9])%d(?![0-9])' % d.year, text):
+        return False
+    pts = RU.day_mentions(text)[0]
+    months = [d.month] if (d.month, d.day) not in ((1, 1), (12, 31)) else [1, 12]
+    if any(m in months for m, _day in pts if m is not None):
+        return False
+    mon = '|'.join(sorted(MONTHS, key=len, reverse=True))
+    if note and not re.search(r'(?i)\b(?:whole|entire|full)\s+(?:month|year)|\b(?:%s)\s+(?:to|through)\s+(?:%s)\b|inferred window|window of|\bthe year\s+%d' % (mon, mon, d.year), text):
+        return False
+    if (d.month, d.day) in ((1, 1), (12, 31)) and re.search(r'(?i)\b(?:year|whole year|in %d)\b' % d.year, text):
+        return True
+    names = [k for k, v in MONTHS.items() if v == d.month and len(k) > 3] + [k for k, v in MONTHS.items() if v == d.month and len(k) == 3]
+    return any(re.search(r'(?<![A-Za-z])%s(?![A-Za-z])' % re.escape(n), text, re.I) for n in names)
 
 
 def day_support_findings(o, anchors=None):
@@ -578,13 +763,15 @@ def day_support_findings(o, anchors=None):
     if not days:
         return []
     text = _support_text(o, anchors)
+    text = re.sub(r'(?i)\b(%s)\.?\s+[Il](?=\s*,?\s*18\d\d)' % '|'.join(sorted(MONTHS, key=len, reverse=True)), r'\1 1', text)          # 'JULY I, 1863': the OCR reads the figure 1 as a capital I
     pts = RU.day_mentions(text)[0]
-    miss = {d: w for d, w in days.items() if not _has_day(pts, d)}
+    miss = {d: w for d, w in days.items() if not _has_day(pts, d) and not _boundary_named(d, text)}
     if not miss:
         return []
     if o.get('tier') == 'inferred':
         npts = RU.day_mentions(' '.join(x for x in (o.get('note'), o.get('basis_note')) if isinstance(x, str)))[0]
-        miss = {d: w for d, w in miss.items() if not _has_day(npts, d)}
+        ntext = ' '.join(x for x in (o.get('note'), o.get('basis_note')) if isinstance(x, str))
+        miss = {d: w for d, w in miss.items() if not _has_day(npts, d) and not _boundary_named(d, ntext, note=True)}
         if not miss:
             return []
         return [('ASOF_DAY_IN_SUPPORT', '%s: the day%s %s stand%s in neither the quote nor an anchor, and the note of this inferred line does not name %s as the basis: say in note where the day comes from, or anchor the sentence that dates it' %
@@ -602,7 +789,7 @@ def line_findings(o, entry, anchors=None):
 # GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES (read the record that tools/bt/kit_gap_search.py writes; the index is never run by the checker)
 RECORD_PATH = os.path.join(K.BT, 'GOVERNANCE', 'horde', 'ws-kit', 'gap-search-record.json.gz')
 GAP_VERDICTS = ('not_this_unit', 'not_this_field', 'not_a_statement', 'no_figure', 'other_period', 'lead_only')
-SCOPE_KEYS = {'index', 'sources', 'sig', 'unit_terms', 'field_terms', 'passages', 'parent_level'}
+SCOPE_KEYS = {'index', 'sources', 'sig', 'unit_terms', 'field_terms', 'passages', 'parent_level', 'precision'}
 _REC = {}
 
 
@@ -657,6 +844,9 @@ def gap_search_findings(gap, record=None, line_ids=()):
     if gap.get('type') != 'gap' or gap.get('result') != 'not_found' or not isinstance(gap.get('scope'), dict):
         return []
     rec = record if record is not None else load_record()
+    if isinstance(gap['scope'].get('precision'), dict):                       # the precision search (tools/bt/kit_gap_search2.py) supersedes the proximity listing of the first index
+        import kit_gap_precision as GP
+        return GP.precision_findings(gap, rec)
     gid = gap.get('id')
     if not rec or gid not in (rec.get('gaps') or {}):
         return [('GAP_SEARCH_ALL_SOURCES', 'gap-search-record.json holds no search of this gap over the full-text index of all held sources (python3 -I tools/bt/kit_gap_search.py search, then record)')]
