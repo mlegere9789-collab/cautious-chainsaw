@@ -17,7 +17,7 @@ numeric value stands in the quote; the tier is one of four; ids are unique; a co
 Run it with `python3 -I`; the program reads only local files. Offsets are character offsets into the file decoded as UTF-8 with newline='' (the convention of
 tools/bt/or27_lib.py).
 """
-import difflib, hashlib, json, os, re, sys, unicodedata
+import difflib, glob, hashlib, json, os, re, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REAL_ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -371,7 +371,7 @@ def parse_ledger(path):
                 continue
             if cols is None or set(cells[0]) <= set('-: ') or len(cells) < len(cols):
                 continue
-            if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._{}-]*', cells[0]):
+            if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._{}@-]*', cells[0]):
                 continue
             row = dict(zip(cols, cells))
             sid = row['id']
@@ -1068,9 +1068,24 @@ def run_all(ctx, allow_missing=False, complete=False):
 
 
 # ------------------------------------------------------------------------------------------------ ledger check
+def not_held(ctx):
+    """{old id: adopted entry} of the sources that are NOT HELD: a live page that answered with other bytes than the ledger row was adopted as a new dated source (DEC-LIB-ADOPT, 2026-12-20;
+    GOVERNANCE/library/adopted_sources_*.json). The old row stays in the ledger unchanged; its file is not in the library, and check_ledger asks for the replacement instead."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ctx.root, 'docs', 'battle-theatre', 'GOVERNANCE', 'library', 'adopted_sources_*.json'))):
+        try:
+            with open(p, encoding='utf-8') as f:
+                for a in json.load(f).get('adopted', []):
+                    out[a['replaces']] = a
+        except (ValueError, KeyError, OSError):
+            pass
+    return out
+
+
 def check_ledger(ctx):
     errors, ok = [], 0
     led = ctx.ledger()
+    held_not = not_held(ctx)
     for d in led.get('__duplicates__', []):
         errors.append('ledger: source id %s appears twice' % d)
     for sid, row in led.items():
@@ -1101,6 +1116,20 @@ def check_ledger(ctx):
                             errors.append('ledger %s: sha256 of %s differs from the recorded hash' % (sid, rel))
             continue
         p = os.path.join(ctx.root, t)
+        if not os.path.exists(p) and sid in held_not:
+            a = held_not[sid]                               # NOT HELD: the replacement must be in the ledger, on disk and have the recorded hash
+            rp = os.path.join(ctx.root, a['text_path'])
+            if a['id'] not in led:
+                errors.append('ledger %s: NOT HELD, but its replacement %s has no ledger row' % (sid, a['id']))
+            elif not os.path.exists(rp):
+                errors.append('ledger %s: NOT HELD, and its replacement %s is missing: %s' % (sid, a['id'], a['text_path']))
+            else:
+                with open(rp, 'rb') as f:
+                    if hashlib.sha256(f.read()).hexdigest() != a['text_sha256']:
+                        errors.append('ledger %s: NOT HELD, and the sha256 of its replacement %s differs from the recorded hash' % (sid, a['id']))
+                        continue
+                ok += 1
+            continue
         if not os.path.exists(p):
             errors.append('ledger %s: file %s missing' % (sid, t))
             continue

@@ -12,6 +12,7 @@ own 'fetched from' URL); the sha256 of the answer decides.
 
     python3 -I tools/bt/restore_members_slow.py run [--only ID,ID] [--limit N]      appends to GOVERNANCE/library/restore_2026-12-20b.attempts.jsonl and writes
                                                                                       GOVERNANCE/library/restore_2026-12-20b.members.jsonl (one line per member, last wins)
+    python3 -I tools/bt/restore_members_slow.py run --retry-failed [--timeout N]     members whose last outcome is failed / refused / 404 again (N seconds replaces the 30 s cap: a deliberate choice of the owner or the lead)
     python3 -I tools/bt/restore_members_slow.py status                               prints the last outcome of every member
 """
 import hashlib, html, importlib.util, json, os, re, shutil, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -68,15 +69,16 @@ def modload(name, rel):
     return m
 
 
-def get(url, member, purpose):
-    """One URL: up to 3 tries of 30 s. Returns {'status', 'body', 'attempts'}; every try is appended to the attempts log."""
+def get(url, member, purpose, tries=None):
+    """One URL: up to 3 tries of 30 s (`tries` replaces the 3). Returns {'status', 'body', 'attempts'}; every try is appended to the attempts log."""
     host = urllib.parse.urlparse(url).netloc
     if HOST_STOPPED.get(host):
         rec = {'member': member, 'url': url, 'at': now(), 'purpose': purpose, 'result': 'not requested: host %s answered HTTP 403 three times in a row earlier in this run' % host}
         log(ATTEMPTS, rec)
         return {'status': None, 'body': None, 'error': rec['result'], 'attempts': 0, 'final': True}
     last = None
-    for k in range(TRIES):
+    tries = tries or TRIES
+    for k in range(tries):
         gap = HOST_GAP - (time.time() - LAST.get(host, 0))
         if gap > 0:
             time.sleep(gap)
@@ -126,7 +128,7 @@ def get(url, member, purpose):
                 last['proxy_refusal'] = True
                 last['final'] = True
                 return last
-        if k < TRIES - 1:
+        if k < tries - 1:
             time.sleep(PAUSES[k])
     return last
 
@@ -299,6 +301,35 @@ def process(m):
     return r
 
 
+GATEWAY = {'id': 'NPS-ART-GATEWAY', 'url': 'https://www.nps.gov/articles/000/restoring-a-gateway-to-gettysburg.htm', 'html_sha256': '55bb9a181f5f4d106f1a5568fad6ca28892da3b8e01cfa97b95f108475d97b88',
+           'text_path': 'tmp/tl-04/acq/NPS-ART-GATEWAY/NPS-ART-GATEWAY.txt', 'text_sha256': '871ebf2f2e9ec5d14778cb644412298018aca9dfdc1f60c9583977caa4965d6b',
+           'basis': 'GOVERNANCE/horde/tl-04/sources_tl04.json item NPS-ART-GATEWAY (acquired 2026-11-13)'}
+
+
+def gateway():
+    """the NPS article Restoring a Gateway to Gettysburg (T1-188, T2-018): ONE request (it answered HTTP 500 five times earlier on 2026-12-20); the answer goes to restore_2026-12-20b.gateway.jsonl.
+    A 200 with the recorded html hash is kept as <dir>/NPS-ART-GATEWAY.html; a 200 with other bytes as <dir>/NPS-ART-GATEWAY@2026-12-20.html (a new dated copy, never placed under the recorded name)."""
+    g = GATEWAY
+    a = get(g['url'], g['id'], 'page (the one retry at the end)', tries=1)
+    r = {'member': g['id'], 'at': now(), 'url': g['url'], 'http': a.get('status'), 'error': a.get('error'), 'headers': a.get('headers'), 'recorded_html_sha256': g['html_sha256'], 'basis': g['basis']}
+    if a.get('status') == 200:
+        h = sha(a['body'])
+        r.update(html_bytes=len(a['body']), html_sha256=h)
+        d = os.path.dirname(os.path.join(ROOT, g['text_path']))
+        if h == g['html_sha256']:
+            write(os.path.join(d, 'NPS-ART-GATEWAY.html'), a['body'])
+            r['outcome'] = 'html_restored_text_derivation_not_tried'
+        else:
+            write(os.path.join(d, 'NPS-ART-GATEWAY@%s.html' % DATE), a['body'])
+            r['outcome'] = 'answers_200_with_other_bytes'
+    else:
+        if a.get('body') is not None:
+            r.update(response_bytes=len(a['body']), response_sha256=sha(a['body']), response_body_start=a['body'][:200].decode('utf-8', 'replace'))
+        r['outcome'] = '404' if a.get('status') == 404 else ('refused' if a.get('status') == 403 else 'failed')
+    log(os.path.join(LIB, 'restore_2026-12-20b.gateway.jsonl'), r)
+    print(r['outcome'], r.get('http'), r.get('error') or '')
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
     if cmd == 'status':
@@ -308,11 +339,20 @@ def main():
         for k, r in last.items():
             print(r['outcome'], k, r.get('http') or '', r.get('error') or '')
         return
+    if cmd == 'gateway':
+        gateway()
+        return
     if cmd != 'run':
         raise SystemExit(__doc__)
+    global TIMEOUT
+    if '--timeout' in sys.argv:
+        TIMEOUT = int(sys.argv[sys.argv.index('--timeout') + 1])
     only = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
     limit = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else None
-    done = {r['member'] for r in load(MEMBERS)}
+    lastout = {}
+    for r in load(MEMBERS):
+        lastout[r['member']] = r['outcome']
+    done = {k for k, v in lastout.items() if not ('--retry-failed' in sys.argv and v in ('failed', 'refused', '404'))}
     n = 0
     for m in members():
         if only and m['id'] not in only:

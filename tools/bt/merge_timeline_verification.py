@@ -171,8 +171,12 @@ def check_quote(c, cache, stats):
     return ok, why
 
 
+ADOPTED_DATED = re.compile(r'@\d{4}-\d\d-\d\d$')     # <ID>@2026-12-20: a live web page adopted as a new dated source (DEC-LIB-ADOPT): a modern secondary source, never a contemporaneous primary one
+
+
 def is_secondary(c):
-    return (c.get('source_id') or '') in SECONDARY
+    sid = c.get('source_id') or ''
+    return sid in SECONDARY or bool(ADOPTED_DATED.search(sid))
 
 
 

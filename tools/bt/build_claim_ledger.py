@@ -10,6 +10,10 @@ Inputs (read-only; nothing is invented, no source is re-read for a new claim, on
   timeline        GOVERNANCE/timeline_corrections/*.jsonl            sub_claims with citations (source, offset, quote)
   conflicts       GOVERNANCE/conflicts/resolutions/C-*.json          position support (source, text_offset, quote)
   positions       history/positions/positions_[A-E].jsonl            report id, printed page, quote (offset re-found inside the report)
+  library         GOVERNANCE/library/adopted_sources_2026-12-20.json and adopted_quotations_2026-12-20.jsonl (DEC-LIB-ADOPT): the ledger members restored by hash after the container
+                  replacement (declared as sources of the finder), the live pages adopted as new dated sources <ID>@2026-12-20 and the quotations that moved to them; a record that cites
+                  the old id is not edited: its quotation is moved only where adopted_quotations says it re-found verbatim (the span then carries moved_from), a source that is NOT HELD
+                  reads as 'NOT HELD' (never as a missing registry entry)
 Not read yet (listed in meta.inputs_not_read, never silently dropped): register entries, rosters, troop maps, day positions, vegetation and memorial claims.
 
 Tables (P.2): claims (one row per atomic claim), claim_support (one row per span of a claim), conflicts (the claims that disagree, from the resolutions).
@@ -34,6 +38,8 @@ ROOT = K.ROOT
 BT = os.path.join(ROOT, 'docs', 'battle-theatre')
 GOV = os.path.join(BT, 'GOVERNANCE')
 OUT = os.path.join(GOV, 'claim_ledger.json')
+ADOPT_SRC = os.path.join(GOV, 'library', 'adopted_sources_2026-12-20.json')
+ADOPT_Q = os.path.join(GOV, 'library', 'adopted_quotations_2026-12-20.jsonl')
 VERSION = 1
 SCHEMA = 'claim-ledger-1'
 INPUTS_NOT_READ = ['register entries (GOVERNANCE/register)', 'rosters', 'troop-map claims', 'day positions', 'vegetation and memorial claims', 'evidence_corrections (fence, terrain, web lookups)']
@@ -53,7 +59,33 @@ def input_files():
     fs += sorted(glob.glob(os.path.join(GOV, 'conflicts', 'resolutions', 'C-*.json')))
     fs += sorted(glob.glob(os.path.join(BT, 'history', 'positions', 'positions_[A-E].jsonl')))
     fs.append(os.path.join(BT, 'kit', 'evidence', 'sources.json'))
+    fs += [f for f in (ADOPT_SRC, ADOPT_Q) if os.path.exists(f)]
     return fs
+
+
+_ADOPT = {}
+
+
+def adoption():
+    """(declared sources, not-held ids, moves) of the library records of 2026-12-20; empty when the records do not exist.
+    declared: id -> {title, class, local_path, sha256} for the restored members and the adopted dated sources; not_held: old id -> the id that replaced it;
+    moves: (file, record id, key) -> the line of adopted_quotations (outcome moved, source_text_changed_quotation_no_longer_found, page_not_held)."""
+    if 'a' in _ADOPT:
+        return _ADOPT['a']
+    declared, not_held, moves = {}, {}, {}
+    if os.path.exists(ADOPT_SRC):
+        with open(ADOPT_SRC, encoding='utf-8') as f:
+            d = json.load(f)
+        for r in d.get('restored', []):
+            declared[r['id']] = {'title': r.get('title'), 'class': r.get('class'), 'local_path': r['text_path'], 'sha256': r['text_sha256']}
+        for a in d.get('adopted', []):
+            declared[a['id']] = {'title': a.get('title'), 'class': a.get('class'), 'local_path': a['text_path'], 'sha256': a['text_sha256']}
+            not_held[a['replaces']] = a['id']
+    if os.path.exists(ADOPT_Q):
+        for n, o in jl(ADOPT_Q):
+            moves.setdefault((o['file'], o.get('record'), o.get('key')), o)
+    _ADOPT['a'] = (declared, not_held, moves)
+    return _ADOPT['a']
 
 
 def input_hash(files=None):
@@ -84,7 +116,7 @@ def root_group(sid):
 
 def split_quote(q):
     """A quote with ellipses is several fragments; each must be re-found (same rule as merge_timeline_verification.check_quote)."""
-    parts = [p.strip() for p in re.split(r'\s*(?:\.\.\.|…)\s*', q or '') if K.norm(p)]
+    parts = [p.strip() for p in re.split(r'\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…)\s*', q or '') if K.norm(p)]      # '[...]' (the ellipsis of the conflict resolutions) too
     return parts
 
 
@@ -96,8 +128,12 @@ class Finder:
     def source(self, sid):
         if sid in self.bad:
             raise self.bad[sid]
+        nh = adoption()[1]
+        if sid in nh and sid not in self.declared:
+            self.bad[sid] = LookupError('source %s is NOT HELD (its page changed upstream; adopted as %s on 2026-12-20, DEC-LIB-ADOPT); the quotation of the old id is not re-read' % (sid, nh[sid]))
+            raise self.bad[sid]
         try:
-            return K.get_source(sid, self.declared)
+            return K.get_source(sid, dict(adoption()[0], **self.declared))
         except KeyError:
             e = LookupError('source id %s is in no registry or declared source' % sid)
         except FileNotFoundError:
@@ -198,8 +234,19 @@ def from_timeline(F, out):
                     if sid == 'OR27' and c.get('part'):
                         sid = 'OR27-%s' % c['part']
                     sids.append(sid)
+                    hint, moved = c.get('text_offset') if isinstance(c.get('text_offset'), int) else None, None
+                    mv = adoption()[2].get((rel(p), o['id'], c.get('key')))
+                    if mv and mv.get('source_id') == sid:
+                        if mv['outcome'] == 'moved':
+                            sid, hint, moved = mv['new_source_id'], mv['new_offset'], {'source_id': c.get('source_id'), 'text_offset': c.get('text_offset'), 'adopted': 'DEC-LIB-ADOPT 2026-12-20'}
+                        elif mv.get('note'):                    # source text changed, quotation no longer found / the page is not held: stays visibly unsupported
+                            whys.append('%s: %s' % (k, mv['note']))
+                            continue
                     if c.get('quote') and sid:
-                        sp, why = F.find(sid, c['quote'], c.get('text_offset') if isinstance(c.get('text_offset'), int) else None)
+                        sp, why = F.find(sid, c['quote'], hint)
+                        for x in sp:
+                            if moved:
+                                x['moved_from'] = moved
                         spans += sp
                         if why:
                             whys.append('%s: %s' % (k, why))
@@ -225,8 +272,21 @@ def from_conflicts(F, out, conflicts):
                 if sid in ('OR27', 'OR') and s.get('part'):
                     sid = 'OR27-%s' % s['part']
                 sup_id = s.get('id') or '%s-s%d' % (pos['id'], si + 1)
-                if s.get('quote') and sid:
-                    spans, why = F.find(sid, s['quote'], s.get('text_offset') if isinstance(s.get('text_offset'), int) else None)
+                hint, moved = s.get('text_offset') if isinstance(s.get('text_offset'), int) else None, None
+                mv = adoption()[2].get((rel(p), s.get('id') or pos['id'], None))
+                skip = None
+                if mv and mv.get('source_id') == sid:
+                    if mv['outcome'] == 'moved':
+                        sid, hint, moved = mv['new_source_id'], mv['new_offset'], {'source_id': s.get('source'), 'text_offset': s.get('text_offset'), 'adopted': 'DEC-LIB-ADOPT 2026-12-20'}
+                    elif mv.get('note'):
+                        skip = mv['note']
+                if skip:
+                    spans, why = [], skip
+                elif s.get('quote') and sid:
+                    spans, why = F.find(sid, s['quote'], hint)
+                    for x in spans:
+                        if moved:
+                            x['moved_from'] = moved
                 else:
                     spans, why = [], 'no quote recorded'
                 cid = 'CL-CF-%s' % sup_id
