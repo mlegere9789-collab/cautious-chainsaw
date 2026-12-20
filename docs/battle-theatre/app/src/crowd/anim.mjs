@@ -31,7 +31,7 @@ export function pieceRoundsCap(g) {
 export class CrowdAnim {
   constructor({ skeleton, world, layer, stage, seed = 1863 }) {
     this.world = world; this.layer = layer; this.stage = stage; this.seed = seed; this.nL = layer.units.length;
-    this.scene = new GunScene(stage, layer.gunRecord || null); stage.gunSince = (ui, tSec) => { const ua = this.ua[ui]; if (!ua) return NaN; const r = ua.pieceRecoil(0, tSec, this._rc || (this._rc = { sinceS: 0, backM: 0 })); return r ? r.sinceS : -1; }; this.anim = new AnimSystem({ skeleton, seed }); this.byId = new Map(); world.units.forEach((_, ui) => this.byId.set(this.unitId(ui), ui)); this.lib = this.anim.lib; this.ua = new Array(world.units.length).fill(null); this.version = -1; this.sel = new ClipSel(); this.built = 0;
+    this.scene = new GunScene(stage, layer.gunRecord || null, layer.fireWindows ? ch => layer.fireWindows(ch) : null); stage.gunSince = (ui, tSec) => { const ua = this.ua[ui]; if (!ua) return NaN; const r = ua.pieceRecoil(0, tSec, this._rc || (this._rc = { sinceS: 0, backM: 0 })); return r ? r.sinceS : -1; }; this.anim = new AnimSystem({ skeleton, seed }); this.byId = new Map(); world.units.forEach((_, ui) => this.byId.set(this.unitId(ui), ui)); this.lib = this.anim.lib; this.ua = new Array(world.units.length).fill(null); this.version = -1; this.sel = new ClipSel(); this.built = 0;
   }
   // the scenario's view of the double canister conflict (CF-GUN-DOUBLE-CANISTER): the range in yards inside which a piece loads a double charge; an unset choice is the plan's value, pending the owner
   get doubleInsideYd() { return doubleCanisterYd(((this.stage && this.stage.choices) || {})[DOUBLE_CANISTER_ID]); }

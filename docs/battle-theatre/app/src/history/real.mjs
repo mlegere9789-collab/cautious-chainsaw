@@ -23,6 +23,7 @@ import { fateModel, describeLoss, lossPools, windowIndex, windowsOf, solvePlan, 
 import { FORMATION_SECONDS } from './contract.mjs';
 import { createFigures, RENDERER_SUPPORT } from './figures.mjs';
 import { SEED } from '../config.mjs';
+import { resolveFireWindows, stretchesOf } from './fire-windows.mjs';
 
 // speeds (m/s). march: the shell's own marching speed (config of the prototype world, 1.25 m/s = 4.5 km/h). double-quick: Hardee 1861 prints 4,000 yards in about 25 minutes
 // (drill/drill_hardee.json, claim check on the Hardee text) = 2.44 m/s. Cavalry has no rate in the repository: it uses the march rate here (a model parameter, not a claim).
@@ -322,7 +323,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const figures = createFigures({ raw, units, enterOf });
 
   // ---- arrivals ---------------------------------------------------------------------------------------------------------------------------
-  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); linked.add('CF-GUN-DOUBLE-CANISTER');
+  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); linked.add('CF-GUN-DOUBLE-CANISTER'); for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id);
   const gateTier = (eff, u) => (eff.tier === 'open gap' ? 'open gap' : eff.inherited && eff.tier === 'documented' ? 'inferred' : eff.tier);
   function arrivalsFor(scenario) {
     const out = [];
@@ -425,7 +426,12 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     }
     return { items, sched, notes, days };
   }
+  // the fire windows of the record under a scenario's choices (history/fire-windows.mjs): the alternatives of a source conflict by the choice, else by the rule of C-028; "daylight" by the civil dawn of the helpers
+  const fwCache = new Map();
+  const fireWindows = choices => { const k = JSON.stringify(choices || {}); if (!fwCache.has(k)) { if (fwCache.size > 8) fwCache.clear(); fwCache.set(k, resolveFireWindows(raw.gunRecord || null, choices || {}, helpers)); } return fwCache.get(k).windows; };
+  const fireNotes = choices => { fireWindows(choices); return fwCache.get(JSON.stringify(choices || {})).notes; };
   function eventsFor(scenario, report) {
+    const fwAll = fireWindows(scenario && scenario.choices), fwNotes = fireNotes(scenario && scenario.choices);
     const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], gaitSplits = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
     for (const [id, plan] of plans) {
       if (plan.status !== 'moving' && plan.status !== 'edge_only') continue;
@@ -505,7 +511,9 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       // activities: only where a clause names one; applied when the unit stands still (a clause that falls inside a march waits for its end), after it is on the field and before it leaves
       const stopIds = new Set([...plan.stops.map(x => x.po), ...(plan.skipped || []).filter(x => x.reason === 'already at this place').map(x => x.entry)]);
       // the battery's own windows of fire from the reports (gun-fire-record.json): they decide when it serves its guns; a placement clause that opens fire without an end does not (the record holds the end)
-      const gw = ((raw.gunRecord || {}).windows || []).filter(w => w.units.includes(id));
+      const gwAll = fwAll.filter(w => w.units.includes(id)), gw = gwAll.filter(w => !w.partial);
+      for (const w of gwAll) if (w.partial) actNotes.push({ unit: id, activity: w.id, skipped: 'partial window, recorded and not played (the layer serves a battery whole): ' + w.partial });
+      for (const n of fwNotes) if (n.units.includes(id)) actNotes.push({ unit: id, activity: n.id, skipped: n.why });
       for (const a of placement.activitiesOf(id)) {
         if (gw.length && a.activity === 'serve_guns') { actNotes.push({ unit: id, activity: a.id, skipped: 'the record of fire windows holds this battery: its windows decide, not a clause with no end' }); continue; }
         if (a.stop && !stopIds.has(a.stop)) { actNotes.push({ unit: id, activity: a.id, skipped: 'the unit does not carry the stop this activity belongs to' }); continue; }
@@ -518,11 +526,17 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: a.id, skipped: 'after the unit has left' }); continue; }
         push({ t: ta, unit: id, type: 'activity', activity: a.activity, heading_deg: headingAt(id, ta, ev, plan), ...ACT_TAG });
       }
-      for (const w of gw) for (const [tm, act] of [[w.from_min, 'serve_guns'], [w.to_min, 'stand']]) {
-        let ta = tm; if (ta < t0) { actNotes.push({ unit: id, activity: w.id, skipped: 'before the unit enters the map' }); continue; }
-        const leg = legs.find(([f, to]) => ta >= f && ta < to); if (leg) ta = leg[1];
-        if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: w.id, skipped: 'after the unit has left' }); continue; }
-        push({ t: ta, unit: id, type: 'activity', activity: act, heading_deg: headingAt(id, ta, ev, plan), tier: w.tier, sources: ['OR27-GUNS'], window: w.id });
+      for (const w of stretchesOf(gw)) {                                    // windows that touch are one stretch of service; each end carries the tier of its own basis
+        const at = [];
+        for (const [tm, act, tier, wid] of [[w.from_min, 'serve_guns', w.start_tier, w.start_window], [w.to_min, 'stand', w.end_tier, w.end_window]]) {
+          let ta = tm; if (ta < t0) { actNotes.push({ unit: id, activity: wid, skipped: 'before the unit enters the map' }); break; }
+          const leg = legs.find(([f, to]) => ta >= f && ta < to); if (leg) ta = leg[1];
+          if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: wid, skipped: 'after the unit has left' }); break; }
+          at.push({ t: ta, act, tier, wid });
+        }
+        if (!at.length) continue;                                           // the stretch begins before the unit is on the map, or after it has left; a stand that falls after the unit has left is closed by its leaving
+        if (at.length > 1 && at[1].t <= at[0].t) { actNotes.push({ unit: id, activity: w.ids[0], skipped: 'the unit is on the march through the whole window (a clause inside a march waits for its end)' }); continue; }
+        for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-GUNS'], window: a.wid });
       }
       // changes of formation (contract 1.3): only where a clause prints one (“deploys”); at the clause time, or when the unit has arrived at the place the clause drives, or when its march ends
       for (const f of placement.formationsOf(id)) {
@@ -568,7 +582,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       note: 'Units, arrival windows and conflict scenarios come from the PDF ledger; positions only where a road of approach and a dated place are printed and resolve in the gazetteer. Everything else is an open gap, marked as such.' },
     units, sources, objects: ob.list, arrivals: s => both(s).arrivals, events: s => both(s).events, both,
     kit: id => kit(id), objectProgress: ob.progress, objectsSkipped: ob.skipped, slotOf, dayPositions: dayPos, dayClaims: dayPos ? dayPos.claims : null,
-    gunRecord: raw.gunRecord || null,
+    gunRecord: raw.gunRecord || null, fireWindows,
     engagements: new Map(((raw.engagements || {}).clauses || []).map(c => [c.id, c])), figureValidation: id => ((raw.figuresValidation || {}).units || {})[id] || null,
     figures, rendererSupport: RENDERER_SUPPORT, figureVari: figures ? (id, k) => figures.vari(id, k) : undefined,
     gunsFor,

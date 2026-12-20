@@ -10,6 +10,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from gun_fire_windows import ALL as NEW_WINDOWS, CONFLICTS as NEW_CONFLICTS, GAPS as NEW_GAPS, GAPS_INSIDE, XII_MUHLENBERG_ALSO
 BT = os.path.normpath(os.path.join(HERE, '..', '..', 'docs', 'battle-theatre'))
 OUT = os.path.join(BT, 'app', 'data', 'gun-fire-record.json')
 D3 = (31 + 2) * 1440 - 1440   # minutes from 1863-06-01 00:00 to 1863-07-03 00:00 (June has 30 days: 32 days)
@@ -40,12 +41,14 @@ def q(key, text, role):
 
 
 WINDOWS = [
-    {'id': 'GW-XII-0330-1', 'units': XII, 'from': (3, 4, 30), 'to': (3, 4, 45), 'kind': 'continuous', 'range_yd': [600, 800], 'tier': 'documented', 'end_basis': 'derived: the printed start plus the printed "fifteen minutes without intermission"',
+    {'id': 'GW-XII-0330-1', 'units': XII, 'from': (3, 4, 30), 'to': (3, 4, 45), 'kind': 'continuous', 'range_yd': [600, 800], 'tier': 'documented', 'start_tier': 'documented', 'end_tier': 'documented', 'start_basis': 'printed: "At 4.30 a. m." (Muhlenberg; Hunt p. 237 and Ruger the same hour)', 'conflict': 'CF-GUN-XII-START', 'alt': 'muhlenberg',
+     'end_basis': 'derived: the printed start plus the printed "fifteen minutes without intermission"',
      'sources': [q('R314', 'At 4.30 a. m. the two', 'start'), q('R314', 'fired for fifteen minutes without intermission at a range of from 600 to 800 yards', 'duration and range'),
                  q('R028', 'fired without intermission for fifteen minutes into the wood, at a range of from 600 to 800 yards', 'start, duration and range (Hunt, chief of artillery; corroborates)'),
                  q('R272', 'at from 600 to 800 yards range, which was continued by arrangement for fifteen minutes', 'range and duration (Williams; corroborates)')],
      'note': 'XII Corps artillery brigade, 3 July: the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened at 4.30 a. m. and fired fifteen minutes without intermission at 600 to 800 yd, then ceased "and allowed infantry to take part" (R314). Other reports print another start (Slocum 4 a. m., Geary 3.30 a. m., Candy 3.45 a. m.): the start is a source conflict that this record does not resolve; the product keeps the clock of the artillery commander himself. The round is not printed for this window: none is stated.'},
-    {'id': 'GW-XII-0330-2', 'units': XII, 'from': (3, 5, 30), 'to': (3, 10, 0), 'kind': 'intervals', 'range_yd': None, 'tier': 'inferred', 'end_basis': 'printed: "until 10 a. m."',
+    {'id': 'GW-XII-0330-2', 'units': XII, 'from': (3, 5, 30), 'to': (3, 10, 0), 'kind': 'intervals', 'range_yd': None, 'tier': 'inferred', 'start_tier': 'inferred', 'end_tier': 'documented', 'start_basis': 'printed: "Commenced at 5.30 a. m." (the subject is elided in R314; Hunt: "at 5.30 a. m. all the batteries opened")', 'conflict': None, 'alt': None,
+     'end_basis': 'printed: "until 10 a. m."',
      'sources': [q('R314', 'Commenced at 5.30 a. m., and continued firing at intervals until 10 a. m.', 'window'), q('R028', 'continued firing at intervals until 10 a. m', 'window (Hunt: "at 5.30 a. m. all the batteries opened"; corroborates)')],
      'note': 'After the pause (R314: "ceased firing, and allowed infantry to take part") the artillery fired "at intervals" from 5.30 a. m. to 10 a. m. Tier inferred: the subject of "Commenced" in R314 is elided (the artillery is the only subject of the sentence before it); Hunt names the batteries as the subject. "At intervals" prints no rate: the cadence inside the window is the product\'s own (plausible-procedural). No range is printed for this window.'},
 ]
@@ -60,7 +63,58 @@ CASUALTIES = [
      'sources': [q('R318', 'one officer killed and the others wounded, and more than half his men', 'aggregate loss of the stand')],
      'note': 'An aggregate of the stand after about a quarter to 6: no man, post or minute is printed. No gunner falls at the piece from this line (a fall needs its own time); state 12 (casualty) stays unplayed (EG-GUN-03).'},
 ]
-GAPS = []
+
+
+
+TIER_ORDER = ['documented', 'inferred', 'plausible-procedural']
+
+
+def weakest(*t):
+    return max(t, key=TIER_ORDER.index)
+
+
+_IDX = None
+
+
+def record_of(rid):
+    """'R466' -> the index record (OR27-1-R466 or OR27-2-R466)."""
+    global _IDX
+    if _IDX is None:
+        from or27_lib import INDEX_PATH
+        _IDX = {r['id']: r for r in json.load(open(INDEX_PATH, encoding='utf-8'))['records']}
+    for part in (1, 2):
+        r = _IDX.get('OR27-%d-%s' % (part, rid))
+        if r:
+            return r
+    raise SystemExit('no report %s in the index' % rid)
+
+
+def source_of(s):
+    """A source of the new data module ({rid, quote, role}) -> the record shape of the old windows (report_id, author, printed_page, quote, role); the page comes from the verified hit."""
+    from or27_find import verify
+    r = record_of(s['rid'])
+    hits = [x for x in verify(s['quote'], parts=(r['part'],)) if (x.get('record') or '') == r['id']]
+    if not hits:
+        raise SystemExit('quote not found in %s: %r' % (r['id'], s['quote']))
+    h = hits[0]
+    return {'report_id': r['id'], 'author': ('%s %s, %s' % (r['rank'], r['author'], r['unit_scope'])).strip(), 'printed_page': str(h['page']), 'quote': s['quote'], 'role': s['role'], 'offset': [h['start'], h['end']], 'part': r['part']}
+
+
+def window_json(w):
+    d, h, m = (w['day'],) + (w['frm'] if w['frm'][0] != 'daylight' else (None, None))
+    daylight = w['frm'][0] == 'daylight'
+    f_min = None if daylight else minutes(w['day'], *w['frm'])
+    if w['to'] is not None:
+        t_min = minutes(w['day'], *w['to'])
+    elif w['dur'] is not None and f_min is not None:
+        t_min = f_min + w['dur']
+    else:
+        t_min = None                      # a convention start: the end is the start plus duration_min at run time
+    iso_f = None if f_min is None else iso(w['day'], *w['frm'])
+    iso_t = None if t_min is None else iso(w['day'], (t_min - minutes(w['day'], 0, 0)) // 60, (t_min - minutes(w['day'], 0, 0)) % 60)
+    return {'id': w['id'], 'units': w['units'], 'day': w['day'], 'from_min': f_min, 'to_min': t_min, 'from_iso': iso_f, 'to_iso': iso_t, 'from_rule': 'civil_dawn' if daylight else None, 'duration_min': w['dur'] if (daylight or (w['to'] is None and w['dur'] is not None)) else None,
+            'kind': w['kind'], 'range_yd': w['rng'], 'rounds_printed': w['rounds'], 'tier': weakest(w['start_tier'], w['end_tier']), 'start_tier': w['start_tier'], 'end_tier': w['end_tier'], 'start_basis': w['start_basis'], 'end_basis': w['end_basis'],
+            'partial': w['partial'], 'conflict': w['conflict'], 'alt': w['alt'], 'ocr_note': w['ocr'], 'sources': [source_of(s) for s in w['sources']], 'note': w['note']}
 
 
 def build():
@@ -74,17 +128,27 @@ def build():
                     raise SystemExit('quote not found in %s: %r (hits %s)' % (s['report_id'], s['quote'], [x.get('record') for x in h]))
                 s['offset'] = [rid[0]['start'], rid[0]['end']]
                 s['part'] = 1
-    out = {'schema': 'gun-fire-record-1', '_doc': 'Fire windows, printed ranges and dated events of gun detachments, from Official Records reports (built by tools/bt/build_gun_record.py; every quote found again in the OCR text). Minutes are since 1863-06-01 00:00. A window with no entry here is NOT documented: the layer\'s own activity clause (placement) decides, and no firing time is invented.',
-           'windows': [], 'events': [], 'aggregates': []}
+    out = {'schema': 'gun-fire-record-1', '_doc': 'Fire windows, printed ranges and dated events of gun detachments, from Official Records reports (built by tools/bt/build_gun_record.py and tools/bt/gun_fire_windows.py; every quote found again in the OCR text). Minutes are since 1863-06-01 00:00. A window with no entry here is NOT documented: the layer\'s own activity clause (placement) decides, and no firing time is invented. A window with a `conflict` is one alternative of a source conflict: src/history/fire-windows.mjs chooses by the scenario\'s choice, and an unset choice takes the rule of the conflict (range_end: the latest printed start, the earliest end of those; C-028, K9). from_rule civil_dawn: the start is the civil dawn of `day` plus nothing (a "daylight" convention), the end that start plus duration_min. A window with `partial` is recorded and not played (the layer serves a battery whole). `gaps` lists the batteries whose reports were read and print no window.',
+           'windows': [], 'events': [], 'aggregates': [], 'conflicts': [], 'gaps': []}
     for w in WINDOWS:
         d, h, m = w['from']
         d2, h2, m2 = w['to']
-        out['windows'].append({'id': w['id'], 'units': w['units'], 'from_min': minutes(d, h, m), 'to_min': minutes(d2, h2, m2), 'from_iso': iso(d, h, m), 'to_iso': iso(d2, h2, m2), 'kind': w['kind'], 'range_yd': w['range_yd'], 'tier': w['tier'], 'end_basis': w['end_basis'], 'sources': w['sources'], 'note': w['note']})
+        srcs = list(w['sources']) + ([source_of(x) for x in XII_MUHLENBERG_ALSO] if w['id'] == 'GW-XII-0330-1' else [])
+        out['windows'].append({'id': w['id'], 'units': w['units'], 'day': d, 'from_min': minutes(d, h, m), 'to_min': minutes(d2, h2, m2), 'from_iso': iso(d, h, m), 'to_iso': iso(d2, h2, m2), 'from_rule': None, 'duration_min': None, 'kind': w['kind'], 'range_yd': w['range_yd'], 'rounds_printed': None,
+                               'tier': w['tier'], 'start_tier': w['start_tier'], 'end_tier': w['end_tier'], 'start_basis': w['start_basis'], 'end_basis': w['end_basis'], 'partial': None, 'conflict': w['conflict'], 'alt': w['alt'], 'ocr_note': 'Ruger R273 prints "4. .30" (OCR)' if w['id'] == 'GW-XII-0330-1' else None,
+                               'sources': srcs, 'note': w['note']})
+    for w in NEW_WINDOWS:
+        out['windows'].append(window_json(w))
     for e in EVENTS:
         d, h, m = e['at']
         out['events'].append({'id': e['id'], 'unit': e['unit'], 'kind': e['kind'], 'at_min': minutes(d, h, m), 'at_iso': iso(d, h, m), 'approx': e['approx'], 'distance_yd': e['distance_yd'], 'tier': e['tier'], 'time_basis': e['time_basis'], 'sources': e['sources'], 'note': e['note']})
     for c in CASUALTIES:
         out['aggregates'].append(c)
+    for c in NEW_CONFLICTS:
+        out['conflicts'].append({'id': c['id'], 'element': c['element'], 'rule': c['rule'], 'pdf_note': c['pdf_note'], 'candidates': [{'key': k, 'label': l} for k, l in c['cands']], 'register': c['register'], 'ref': c['ref']})
+    for g in NEW_GAPS:
+        out['gaps'].append({'unit': g['unit'], 'guns': g['guns'], 'kind': g['kind'], 'why': g['why'], 'reports_read': ['OR27-%s-%s' % (record_of(r)['part'], r) for r in g['reports_read']], 'sources': [source_of(s) for s in g['sources']]})
+    out['gaps_inside_windowed_batteries'] = [{'unit': u, 'why': why} for u, why in GAPS_INSIDE]
     return out
 
 
@@ -97,4 +161,4 @@ if __name__ == '__main__':
             print('gun-fire-record.json differs from the build'); sys.exit(1)
         print('gun-fire-record.json is current'); sys.exit(0)
     open(OUT, 'w', encoding='utf-8', newline='\n').write(text)
-    print('wrote', OUT, len(doc['windows']), 'windows', len(doc['events']), 'events')
+    print('wrote', OUT, len(doc['windows']), 'windows', len(doc['events']), 'events', len(doc['conflicts']), 'conflicts', len(doc['gaps']), 'gaps')

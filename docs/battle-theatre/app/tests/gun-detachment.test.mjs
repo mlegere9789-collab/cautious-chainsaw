@@ -21,6 +21,8 @@ import { measureGunPlay } from '../src/crowd/gun-play.mjs';
 import { GunScene } from '../src/crowd/gun-scene.mjs';
 
 const NAP = 'napoleon_12pdr_m1857', BASE = { min: 30, max: 60 };
+// the pieces that serve in the real scenario once the windows of the reports are read (DEC-DELEG-K K9; tools/bt/gun_fire_windows.py): 21 batteries, 127 of 335 pieces (K8 had 4 batteries, 29 pieces)
+const PIECES_SERVING = 127, BATTERIES_SERVING = ['cs-1c-mclaws-cabell', 'cs-1c-res-art-alexander-bath', 'cs-1c-res-art-alexander-madisonla', 'cs-2c-johnson-andrews', 'us-12c-art-1nym', 'us-12c-art-4usf', 'us-12c-art-5usk', 'us-1c-art-1nyl', 'us-1c-art-1pab', 'us-3c-art-1njb', 'us-3c-art-4ny', 'us-3c-art-4usk', 'us-5c-art-5usd', 'us-art-reserve-fitzhugh-1nyg', 'us-art-reserve-fitzhugh-mda', 'us-art-reserve-mcgilvery-15ny', 'us-art-reserve-mcgilvery-5ma', 'us-art-reserve-mcgilvery-9ma', 'us-art-reserve-mcgilvery-pac', 'us-art-reserve-mcgilvery-paf', 'us-art-reserve-taft-5ny'];
 const skeleton = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/figures3d/skeleton.json'), 'utf8'));
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 const prof = (pts, gx = 0, gz = 0) => pts.map(([t, d]) => ({ t, d, tx: d, tz: 0, gx, gz, unit: 7 }));
@@ -177,8 +179,11 @@ test('real scenario: every serving piece of the batteries drawn with guns has a 
   for (let ui = nL; ui < world.units.length; ui++) {
     const segs = D._segsOf(ui), serving = segs.filter(s => s.activity === 'serve_guns'); if (!serving.length) continue;
     for (const s of serving.slice(0, 1)) {
-      pieces++; const p = s.plan; assert.equal(p.tier, 'inferred'); assert.ok(s.drill && s.drill.unlimber, 'the service begins with the unlimber window'); assert.equal(p.startS, s.t0 + UNLIMBER_S);
-      if (!p.round) continue; withTarget++; const range = Math.hypot(p.target.x - p.origin.x, p.target.z - p.origin.z), want = chooseRound(range / YD, D._pieceId(L.units[world.units[ui].parent])).round; assert.equal(p.round, want);
+      pieces++; const p = s.plan; assert.ok(['inferred', 'plausible-procedural'].includes(p.tier), 'a gun plan is never documented: inferred, or plausible-procedural where the band of its round has no printed limit (' + p.tier + ')'); assert.ok(s.drill && s.drill.unlimber, 'the service begins with the unlimber window'); assert.equal(p.startS, s.t0 + UNLIMBER_S);
+      if (!p.round) continue; withTarget++; const range = Math.hypot(p.target.x - p.origin.x, p.target.z - p.origin.z), pid = D._pieceId(L.units[world.units[ui].parent]);
+      // a documented range names a round only when both of its ends lie in one band (a range that straddles two names none); a computed range is the distance itself
+      const want = p.rangeBasis === 'documented' ? ((a, b) => (a && a === b ? a : null))(chooseRound(p.rangeYd[0], pid).round, chooseRound(p.rangeYd[1], pid).round) : chooseRound(range / YD, pid).round; assert.equal(p.round, want);
+      if (p.rangeBasis === 'documented') { assert.ok(range / YD >= p.rangeYd[0] - 0.5 && range / YD <= p.rangeYd[1] + 0.5, `a documented range wins over the computed one (K8): ${range / YD} yd outside ${p.rangeYd}`); continue; }
       // independent: the enemy unit nearest to the piece at the start of the slice, from the stage's own unit table
       stage.apply(p.startS / 60); const e = world.extra[ui - nL], par = e.parent, c = Math.cos(stage.ch[par]), sn = Math.sin(stage.ch[par]), gx = stage.cx[par] + e.dx * c + e.dz * sn, gz = stage.cz[par] - e.dx * sn + e.dz * c; let best = Infinity;
       for (let j = 0; j < nL; j++) { const u = L.units[j]; if (stage.present[j] !== 1 || stage.team[j] === stage.team[par] || u.children.length || !u.drawn || !(stage.count[j] > 0)) continue; best = Math.min(best, Math.hypot(stage.cx[j] - gx, stage.cz[j] - gz)); }
@@ -187,7 +192,7 @@ test('real scenario: every serving piece of the batteries drawn with guns has a 
   }
   // 29 pieces serve (XII Corps 1st NY M, 4th US F, 5th US K on 3 July from the Muhlenberg window; Cabell's battalion on 2 July). No piece of the real layer has a printed range table (pieceId null: the 10-pdr Parrott has none, the
   // others are type-open), so beyond the canister bands no round is named; a plan names a round only where the range is resolved, and an unresolved range names none (EG-GUN-03, EG-GUN-04).
-  assert.equal(pieces, 29, `${pieces} pieces serve`); assert.ok(withTarget >= 0);
+  assert.equal(pieces, PIECES_SERVING, `${pieces} pieces serve`); assert.ok(withTarget >= 0);
 });
 
 test('a man of a drawn piece\'s detachment who is lost falls at his post: the stage maps the battery\'s last nine-times-guns agents onto the detachments, one to one', async () => {
@@ -244,13 +249,13 @@ test('state 8 reaches the renderer: a piece whose crew is animated recoils when 
 
 // ---- what the REAL scenario plays (crowd/gun-play.mjs): the measurement the gate reads. Review of bc1c97fb: states 11 and 12 passed on constructed data; the real layer has no retreat after a serving piece, no enemy on a piece and no loss of a gunner.
 const realWorld = async () => { const raw = loadRawFromDisk(), TM = terrainMeta(), { T } = await nodeWorld(), geo = makeGeo(T), L = createRealHistory({ raw, T: TM, helpers: { civilDawn: m => m + 4 * 60 + 3 } }), world = worldFromUnits(T, geo, L), stage = new Stage({ layer: L, world, T, geo }); return { L, world, stage }; };
-test('the real scenario: the 29 serving guns (XII Corps 1st NY M, 4th US F, 5th US K; Cabell battalion) play states 1 to 9; no piece has a resolved range inside 350 yd, so state 10 (canister) is NOT played any more (it was played only on an artefact, review of 18d9e829); nothing plays 11 (prolonge retire) or 12 (casualty / melee)', async () => {
+test('the real scenario: the 127 serving guns (21 batteries: the XII Corps three, Cabell, and the batteries whose reports print a window) play states 1 to 9; no piece has a resolved range inside 350 yd, so state 10 (canister) is NOT played; nothing plays 11 (prolonge retire) or 12 (casualty / melee)', async () => {
   const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
   const P = measureGunPlay(new CrowdAnim({ skeleton, world, layer: L, stage }));
-  assert.equal(P.pieces_serving, 29, 'the layer has fire windows for three XII Corps batteries (14 guns) and Cabell\'s battalion (15): the rest are registered, EG-GUN-03'); assert.deepEqual(P.batteries, ['cs-1c-mclaws-cabell', 'us-12c-art-1nym', 'us-12c-art-4usf', 'us-12c-art-5usk']);
-  for (let n = 1; n <= 9; n++) assert.equal(P.states[n] && P.states[n].pieces, 29, 'state ' + n);
-  assert.equal(P.states[10], undefined, 'state 10 needs a resolved range inside 350 yd: the record gives 600 to 800 yd (XII Corps) and the computed ranges lie inside the placement uncertainty (EG-GUN-04); the gate keeps it FAIL');
-  assert.ok(P.states[1].figures >= 29 * 2 && P.states[2].figures >= 29 * 5, 'figures, not only pieces'); assert.equal(P.states[11], undefined); assert.equal(P.states[12], undefined);
+  assert.equal(P.pieces_serving, PIECES_SERVING, 'the layer has fire windows for the batteries whose reports print a start and an end (EG-GUN-03 lists the rest)'); assert.deepEqual(P.batteries, BATTERIES_SERVING);
+  for (let n = 1; n <= 9; n++) assert.equal(P.states[n] && P.states[n].pieces, PIECES_SERVING, 'state ' + n);
+  assert.equal(P.states[10], undefined, 'state 10 needs a resolved range inside 350 yd: the record gives 500 to 2,000 yd and the computed ranges lie inside the placement uncertainty (EG-GUN-04); the gate keeps it FAIL');
+  assert.ok(P.states[1].figures >= PIECES_SERVING * 2 && P.states[2].figures >= PIECES_SERVING * 5, 'figures, not only pieces'); assert.equal(P.states[11], undefined); assert.equal(P.states[12], undefined);
 });
 test('the measurement sees what the real pipeline does: a retreat after the service plays state 11 in the real pieces, an enemy on the piece or a lost gunner plays state 12', async () => {
   const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
@@ -258,7 +263,7 @@ test('the measurement sees what the real pipeline does: a retreat after the serv
   const base = new CrowdAnim({ skeleton, world, layer: L, stage }), fire = seg0(bi).find(s => s.activity === 'fire' || s.activity === 'serve_guns'); assert.ok(fire, 'the battery has a serving segment');
   // (a) a retreat dated 10 minutes into the real fire (the documented window is 15 minutes, Muhlenberg R314): the same pieces, the same plans, the prolonge window before the retreat
   stage.unitSegments = i => { const b = seg0(i); if (i !== bi) return b; const out = []; for (const s of b) { out.push(s); if (s === fire) out.push({ t0: fire.t0 + 600, activity: 'retreat', speed: 1.1, night: false }); } return out; };
-  const R = new CrowdAnim({ skeleton, world, layer: L, stage }), pr = measureGunPlay(R); assert.equal(pr.states[11] && pr.states[11].pieces, 6, 'the six pieces of the battery retire'); assert.equal(pr.states[12], undefined); assert.equal(pr.states[1].pieces, 29);
+  const R = new CrowdAnim({ skeleton, world, layer: L, stage }), pr = measureGunPlay(R); assert.equal(pr.states[11] && pr.states[11].pieces, 6, 'the six pieces of the battery retire'); assert.equal(pr.states[12], undefined); assert.equal(pr.states[1].pieces, PIECES_SERVING);
   stage.unitSegments = seg0;
   // (b) an enemy unit that closes to the piece: the real scene's profile replaced for one battery's pieces
   const M = new CrowdAnim({ skeleton, world, layer: L, stage }), prof0 = M.scene.profile.bind(M.scene), par = ui => world.units[ui].parent;

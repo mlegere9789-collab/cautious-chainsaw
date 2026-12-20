@@ -53,8 +53,8 @@ test('the record: every window and event quotes an Official Records report, rang
   for (const w of [...REC.windows, ...REC.events]) {
     assert.ok(!seen.has(w.id), w.id); seen.add(w.id);
     for (const u of w.units || [w.unit]) assert.ok(ids.has(u), u);
-    assert.ok(w.sources.length >= 1); for (const s of w.sources) { assert.match(s.report_id, /^OR27-1-R\d+$/); assert.ok(s.quote.length > 10 && s.printed_page && s.offset[1] > s.offset[0]); }
-    assert.ok(['documented', 'inferred'].includes(w.tier));
+    assert.ok(w.sources.length >= 1); for (const s of w.sources) { assert.match(s.report_id, /^OR27-[12]-R\d+$/); assert.ok(s.quote.length > 10 && s.printed_page && s.offset[1] > s.offset[0]); }
+    assert.ok(['documented', 'inferred', 'plausible-procedural'].includes(w.tier));
   }
   const w1 = REC.windows[0]; assert.equal(w1.from_iso, '1863-07-03T04:30'); assert.deepEqual(w1.range_yd, [600, 800]); assert.equal(w1.to_min - w1.from_min, 15);
   assert.ok(w1.sources.some(s => /fifteen minutes without intermission/.test(s.quote)) && w1.sources.some(s => s.report_id === 'OR27-1-R028'));
@@ -100,10 +100,13 @@ test('real scenario: a documented opening of fire is not lost to the march that 
   assert.equal(ev.length, 1); assert.ok(ev[0].t >= pathEnd - 1e-9, 'the clause time falls at the start of the march: it waits for the march to end'); assert.ok(first / 60 >= pathEnd);
 });
 
-test('real scenario: the pieces that serve are the XII Corps 14 and Cabell\'s 15 (29 of 335), no other piece has a documented opening in the layer', async () => {
+test('real scenario: the pieces that serve are those of the batteries with a window in the record (unset conflicts take the rule of C-028), 127 of 335; no battery without a window has a documented opening in the layer', async () => {
   const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} }); const D = new CrowdAnim({ skeleton, world, layer: L, stage }), nL = L.units.length; const by = {};
   for (let ui = nL; ui < world.units.length; ui++) if (shotsOfSegs(D._segsOf(ui)).length) { const b = L.units[world.units[ui].parent].id; by[b] = (by[b] || 0) + 1; }
-  assert.deepEqual(by, { 'us-12c-art-1nym': 4, 'us-12c-art-4usf': 6, 'us-12c-art-5usk': 4, 'cs-1c-mclaws-cabell': 15 }); assert.equal(world.units.length - nL, 335);
+  const windowed = new Set([...L.fireWindows({}).filter(w => !w.partial).flatMap(w => w.units), 'cs-1c-mclaws-cabell']);
+  for (const b of Object.keys(by)) assert.ok(windowed.has(b), b + ' serves with no window of the record and no placement clause');
+  assert.deepEqual(by, { 'us-12c-art-1nym': 4, 'us-12c-art-4usf': 6, 'us-12c-art-5usk': 4, 'cs-1c-mclaws-cabell': 15, 'cs-1c-res-art-alexander-bath': 4, 'cs-1c-res-art-alexander-madisonla': 4, 'cs-2c-johnson-andrews': 16, 'us-1c-art-1nyl': 6, 'us-1c-art-1pab': 4, 'us-3c-art-1njb': 6, 'us-3c-art-4ny': 6, 'us-3c-art-4usk': 6, 'us-5c-art-5usd': 6, 'us-art-reserve-fitzhugh-1nyg': 6, 'us-art-reserve-fitzhugh-mda': 6, 'us-art-reserve-mcgilvery-15ny': 4, 'us-art-reserve-mcgilvery-5ma': 6, 'us-art-reserve-mcgilvery-9ma': 6, 'us-art-reserve-mcgilvery-pac': 3, 'us-art-reserve-mcgilvery-paf': 3, 'us-art-reserve-taft-5ny': 6 });
+  assert.equal(world.units.length - nL, 335);
 });
 
 // ---------------------------------------------------------------------------------------------- (c) per-type stock

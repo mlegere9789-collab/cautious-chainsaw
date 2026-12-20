@@ -119,7 +119,7 @@
   "recon": "Use row IDs, not the total, as the coverage unit",
   "tier": "inferred",
   "competing": "691 stated; distinct count TBD",
-  "marking": "n/a",
+  "marking": "No product content: a note on the plan's row count. The Events list is keyed by timeline row id, and no total of 691 is shown anywhere in the product, so nothing in the scene, the lists or the panels is marked by this entry.",
   "impact": "Coverage report",
   "owner_q": "",
   "rec": "",
@@ -26207,7 +26207,7 @@
    "R13"
   ],
   "cat": "timing inferred (no documented seconds per state)",
-  "desc": "The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate compares the twelve states with a machine list derived from the product's own clip set AND with what the pieces of the real scenario play (app/src/anim3d/gun-drill-states.mjs, app/src/crowd/gun-play.mjs): the 29 guns that serve in the real scenario (XII Corps 1st NY M, 4th US F, 5th US K on 3 July from the Muhlenberg report; Cabell's battalion on 2 July) play states 1 to 10 (unlimber, the cycle steps, the recoil, and a canister slice only where a range is documented or exceeds the combined position uncertainty; EG-GUN-04, inferred); the product can also play state 11 (prolonge retire, from a dated record event) and state 12 (casualty, melee) but no piece of the real layer retires on the field in the real scenario (Bigelow's retirement by prolonge, McGilvery R318 p. 882, is recorded as an event of the 9th Massachusetts battery, which the layer places at the Artillery Reserve park on 2 July, not at Trostle's) and none loses a man at a minute (McGilvery's casualties are an undated aggregate), so both stay FAIL (gate Q14.7; EG-GUN-03). The double canister band is a source conflict carried as the selectable CF-GUN-DOUBLE-CANISTER with no default (EG-GUN-01).",
+  "desc": "The plan lists the states of one gun detachment (the kit holds twelve) and calls their timing inferred; the manuals print the sequence of commands and the motion counts for sponging and ramming, not seconds per state. The gate compares the twelve states with a machine list derived from the product's own clip set AND with what the pieces of the real scenario play (app/src/anim3d/gun-drill-states.mjs, app/src/crowd/gun-play.mjs): the 127 guns that serve in the real scenario (21 batteries: XII Corps 1st NY M, 4th US F and 5th US K on 3 July, Cabell's battalion on 2 July, and 17 batteries whose reports print a start and an end, DEC-DELEG-K K9) play states 1 to 9 (unlimber, the cycle steps, the recoil, a round named only where the range is documented or exceeds the combined position uncertainty; EG-GUN-04, inferred); no piece has a resolved range inside 350 yd, so state 10 (canister) is not played in the real scenario; the product can also play state 11 (prolonge retire, from a dated record event) and state 12 (casualty, melee) but no piece of the real layer retires on the field in the real scenario (Bigelow's retirement by prolonge, McGilvery R318 p. 882, is recorded as an event of the 9th Massachusetts battery, which the layer places at the Artillery Reserve park on 2 July, not at Trostle's) and none loses a man at a minute (McGilvery's casualties are an undated aggregate), so both stay FAIL (gate Q14.7; EG-GUN-03). The double canister band is a source conflict carried as the selectable CF-GUN-DOUBLE-CANISTER with no default (EG-GUN-01).",
   "why": "No manual read prints the duration of each state; Gibbon and the Instruction give only a cycle (two shot or three canister a minute).",
   "searched": "No source search has been made for this entry by the proposing tool: the dated search log of GATE-SPEC 1.4 (register/search_logs/<id>.json) is owed. The gate record states what the checker found in the repository, not what a source says.",
   "subst": "The product's clips follow the printed sequence with the cycle from the fire plan (30 to 60 s).",
@@ -26761,24 +26761,24 @@
  {
   "id": "EG-GUN-03",
   "status": "open",
-  "title": "Firing windows are documented for the XII Corps batteries only; other batteries with drawn guns have none in the layer",
+  "title": "Firing windows: read from the reports for 21 batteries; the other batteries with drawn guns have none in the layer",
   "rows": [],
   "rids": [
    "R13",
    "R03"
   ],
   "cat": "evidence missing (when and at what range a battery fired)",
-  "desc": "Of 54 batteries with guns drawn (335 pieces) the layer now holds fire windows for 4 (29 pieces): 1st NY Light M, 4th US F and 5th US K of XII Corps (Muhlenberg, OR27-1 R314 p. 869-870: \"At 4.30 a. m. the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened, and fired for fifteen minutes without intermission at a range of from 600 to 800 yards\"; \"Commenced at 5.30 a. m., and continued firing at intervals until 10 a. m.\"; Hunt R028 p. 238 and Williams R272 p. 775 agree on the 600 to 800 yd and the fifteen minutes) and, by the placement table, Cabell's battalion on 2 July at 16:00 (15 guns). Before this lane only 14 pieces fired because the placement clause for XII Corps was unbounded and Cabell's clause was dropped by two defects in the clause code (a clause at exactly the start of a march leg, and an inherited corps double-quick clause that outranked the battalion's own). The remaining 50 batteries (306 pieces) are NOT given a firing time: 29 batteries (167 pieces) have a clocked engagement or fire claim in the ledgers positions_A..E that is not yet read into a window (e.g. 5th Maine, 1st NY Light L, 5th US C, the McGilvery, Taft, Huntington and FitzHugh groups, Poague) and each needs a per-report reading; 19 batteries (131 pieces) have only unclocked claims; 2 (8 pieces: Alexander's Madison Light and Bath batteries) have none. Other open items: the round fired by the XII Corps batteries is not named in any report (shell and case are the manuals' use at 600 to 800 yd; tier inferred); the start of the 3 July bombardment differs between Slocum 4 a.m., Geary 3.30, Ruger 4.30 and Candy 3.45 (carried, not resolved; the window uses Muhlenberg's 04:30); the pause 04:45 to 05:30 and the \"at intervals\" cadence to 10:00 are plausible-procedural; Rigby's Maryland A is documented as firing from daylight on 3 July (R332 p. 899: 211 shell rounds, \"about three hours\") but its stage position is unverified and daylight has no clock convention, so it is not wired; the 9th Massachusetts battery stands at the Artillery Reserve park (Spangler) on 2 July in the layer, not at Trostle's, so Bigelow's documented retirement by prolonge (McGilvery R318 p. 882: \"Captain Bigelow retired by prolonge, firing canister\", about a quarter to 6 p. m.; Milton R320 p. 886: \"prolonges were fixed ... we retired 300 yards\") is recorded as an event but cannot play on the field; its casualties (McGilvery: \"one officer killed and the others wounded, and more than half his men either killed or wounded\") are an undated aggregate and name no gunner at a minute, so states 11 and 12 of the gate Q14.7 stay FAIL.",
-  "why": "The reports of artillery commanders give clock times for some engagements only; the others say \"afternoon\" or name no hour; no report here gives per-gun times.",
-  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list).",
-  "subst": "Windows for the XII Corps batteries from the Muhlenberg report; the Cabell clause from the placement table; every other battery stays without a window, shown as a gap in the card.",
-  "recon": "Where a clocked engagement is read from a report the window is documented; the round and the cadence stay inferred.",
+  "desc": "Of 54 batteries with guns drawn (335 pieces) the layer holds fire windows that play for 21 (127 pieces) in the real scenario: the XII Corps batteries (Muhlenberg R314 p. 869-870: \"At 4.30 a. m. the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened, and fired for fifteen minutes without intermission at a range of from 600 to 800 yards\"; \"Commenced at 5.30 a. m., and continued firing at intervals until 10 a. m.\"), Cabell's battalion (the placement table, 2 July 16:00) and 17 further batteries whose own reports print a start and an end that one rule places (DEC-DELEG-K K9; tools/bt/gun_fire_windows.py; 37 windows in all in app/data/gun-fire-record.json, every quote re-found in the Official Records text). The tier of a window is the weakest of its start and its end; an end that is a bound or a labelled convention (dusk 19:32, night 20:04) is plausible-procedural and says so. NOT given a time: 31 batteries (194 pieces) whose reports were read and print only a start, only the clock of an arrival, an order or a position, only a brigade's clock, or no clock (each with its reason and the reports read in the `gaps` of the record: e.g. 5th Maine, the 2nd Corps batteries of Brown and Cushing, 5th US C, the Huntington brigade batteries, Poague, Lane, McIntosh); and the fires inside windowed batteries that print no end (Clark at 2 p. m., Seeley at 5.30 p. m., Rigby at 2 p. m., the 3 July fires of the 9th Massachusetts and the Sixth Maine). Partial windows are recorded and not played because the layer serves a battery whole (GW-5NY-3JUL-1330, GW-WASH-3JUL-signal-1pm, GW-WASH-3JUL-signal-2pm). Open items that remain: the round fired by the XII Corps batteries is named by no report (shell and case are the manuals' use at 600 to 800 yd; inferred); the pause 04:45 to 05:30 and the \"at intervals\" cadences are plausible-procedural; the 9th Massachusetts battery stands at the Artillery Reserve park in the layer, not at Trostle's, so Bigelow's documented retirement by prolonge (McGilvery R318 p. 882: \"Captain Bigelow retired by prolonge, firing canister\", about a quarter to 6 p. m.; Milton R320 p. 886) is recorded as an event and not played, and its casualties (McGilvery: \"one officer killed and the others wounded, and more than half his men either killed or wounded\") are an undated aggregate, so states 11 and 12 of the gate Q14.7 stay FAIL; the clocks of the reports differ for seven fires (EG-GUN-05); \"daylight\" is a convention (EG-GUN-06). The OCR reads two clocks wrongly or not at all (Dow R331 \"7.80\" read 7.30; Andrews R505 \"-1 o'clock\" read from Brown R468 \"about 4 o'clock\"; Ruger R273 \"4. .30\"): each is flagged in its window.",
+  "why": "The reports of artillery commanders give clock times for some engagements only; the others say \"afternoon\", give the clock of an order or a position, or name no hour; no report here gives per-gun times.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The battery histories were not read; the reports of the 50 batteries of the ledgers positions_A..E (parts 1 and 2 of the Official Records, vol. 27) were read for firing times (tmp/gunfire2/NOTES.md); part 3 (correspondence) was not.",
+  "subst": "Windows from the batteries' own reports and the reports the claims cite; every other battery stays without a window, shown as a gap in the card with its reason.",
+  "recon": "Where a start and an end are both printed (or the end is the start plus a printed duration) the window is documented; an order or an arrival clock gives an inferred start; a bound or a convention gives a plausible-procedural end; the round and the cadence stay inferred.",
   "tier": "plausible-procedural",
-  "competing": "Start of the 3 July fire: Slocum 4 a.m., Geary 3.30, Ruger 4.30, Candy 3.45 (not resolved).",
-  "marking": "Tier per part: windows and Bigelow's retirement documented, round inferred, cadence and pause plausible-procedural (the entry shows the weakest). Windows carry a source id and a tier; a battery with no window shows the gap, not a firing pose.",
-  "impact": "Fewer guns fire than the history had; the smoke and the sound of the others are missing until their windows are read.",
+  "competing": "Seven fires have alternatives from different reports (EG-GUN-05); the unset view takes the rule range_end of C-028.",
+  "marking": "Tier per part: start and end each have their own (the event of the layer carries it); a battery with no window shows the gap, not a firing pose; a window with `partial` is recorded and not played.",
+  "impact": "Fewer guns fire than the history had (127 of 335 pieces serve); the smoke and the sound of the others are missing until their windows can be read.",
   "owner_q": "None; the reading of the remaining reports is work, not a decision.",
-  "rec": "Read the 29 clocked ledger claims into windows, one report at a time, with verified quotes; then the 19 unclocked.",
+  "rec": "Search the remaining reports of the gap list for clocks (the battery histories, part 3 correspondence), one report at a time, with verified quotes.",
   "id_label": "EG-GUN-03"
  },
  {
@@ -26803,5 +26803,51 @@
   "owner_q": "None.",
   "rec": "Refine the gun placements from the positions ledgers and the Culp's Hill batteries' own reports.",
   "id_label": "EG-GUN-04"
+ },
+ {
+  "id": "EG-GUN-05",
+  "status": "open",
+  "title": "Reports disagree on when a battery fired: seven conflicts carried as selectable alternatives",
+  "rows": [],
+  "rids": [
+   "R13",
+   "R03"
+  ],
+  "cat": "source conflict (clock of a fire)",
+  "desc": "Seven fires have different clocks in different reports of the Official Records (app/data/gun-fire-record.json `conflicts`): the 3 July XII Corps first fire at Culp's Hill (Geary R293 3.30 a. m. for ten minutes; Candy R294 3.45 a. m., one battery; Slocum R271 4 a. m.; Williams R272 at daylight for fifteen minutes; Muhlenberg R314, Hunt R028 and Ruger R273 4.30 a. m. for fifteen minutes; the plan's register row C-028); the First Corps duel on Cemetery Hill on 2 July (Breck R074 about four hours; Cooper R075 two and a half hours of heavy fire and occasional shots to about 7 p. m.; Wainwright R071 an hour and a half); the end of the peach orchard fire (the batteries' own reports against McGilvery R318 \"about a quarter to 6\"); the Sixth Maine on the evening of 2 July (Dow R331 about 6 to 7.30 p. m. against McGilvery R318 \"just before sundown\" to \"about 8 o'clock\"); Rigby on the morning of 3 July (Rigby R332 and Tyler R315 at daylight, about three hours; Hunt R028 with all the batteries from 5.30 a. m. to 10 a. m.); the Washington Artillery signal (Eshleman R466 \"between 1 and 2 p. m.\"); and Andrews' battalion on 2 July (Brown R468 and Andrews R505 about 4 o'clock until near night; Ewell R467 about 5 p. m. for an hour). Each is a selectable value of the scenario panel (CF-GUN-XII-START, CF-GUN-1C-2JUL-DUEL, CF-GUN-PEACH-END, CF-GUN-6ME-2JUL, CF-GUN-RIGBY-3JUL, CF-GUN-WASH-3JUL, CF-GUN-ANDREWS-2JUL). No default is picked: an unset choice takes the rule range_end of the delegated resolution of C-028 (the latest printed start and, of those, the earliest end).",
+  "why": "The reports were written by different officers weeks apart, from memory and from watches that were not synchronised; no report fixes the hour of another.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list).",
+  "subst": "Every alternative is a window with its own quotes; the scenario choice selects it (src/history/fire-windows.mjs); the rule view is the conservative one (no battery fires before any report has it begin or after any report has it stop).",
+  "recon": "Both positions selectable; none preferred.",
+  "tier": "documented",
+  "competing": "Per conflict: see the description.",
+  "marking": "Scenario panel (conflict list), the gun card (window id and alternative).",
+  "impact": "Which batteries fire at which minute; the smoke and the sound follow.",
+  "owner_q": "The default view of each (the rule view or one report) is the owner's (Law cl. 6).",
+  "rec": "Owner decision; no further report is expected to settle them.",
+  "id_label": "EG-GUN-05"
+ },
+ {
+  "id": "EG-GUN-06",
+  "status": "open",
+  "title": "\"At daylight\" has no clock: the convention is the civil dawn of the ephemeris",
+  "rows": [],
+  "rids": [
+   "R13",
+   "R03"
+  ],
+  "cat": "precision (convention for a word with no printed hour)",
+  "desc": "Reports of the 3 July morning place fires \"at daylight\" (Rigby R332 p. 899; Tyler R315; Williams R272 p. 775) without an hour. The record places such a start at the civil dawn of that date from the ephemeris of the app (environment/ephemeris_1863.json: 04:03 on 3 July) through the layer helper civilDawn, which the arrival ledger already reads for \"dawn\" (history/arrivals.mjs); the end is that start plus the duration the same report prints (Rigby \"about three hours\", Williams \"fifteen minutes\"). Sunrise (04:36) is the later bound of the same word and is not used. The window is tier inferred and says in its start_basis that the clock is a convention; with no civil dawn in the helpers the window is not placed.",
+  "why": "The word has no hour; first light is a physical quantity of the date and the place, not a printed time.",
+  "searched": "Searched with tools/bt/or27_find.py (the pinned text of Official Records vol. 27 part 1) for the passages named in the description; every quoted string was verified by or27_find.verify in tools/bt/build_gun_record.py. The Official Records parts 2 and 3, the battery histories and the ledgers positions_A..E were not read line by line for firing times (see the open list).",
+  "subst": "Civil dawn of the date from the ephemeris table of the app.",
+  "recon": "Convention (civil dawn), tier inferred.",
+  "tier": "inferred",
+  "competing": "Civil dawn 04:03 or sunrise 04:36 on 3 July (33 minutes apart).",
+  "marking": "Window start_basis names the convention; the card shows tier inferred.",
+  "impact": "Rigby's battery and the Williams alternative start 27 minutes before the 04:30 window if chosen.",
+  "owner_q": "None; a different reading of \"daylight\" is a one-line change of the helper.",
+  "rec": "None.",
+  "id_label": "EG-GUN-06"
  }
 ]

@@ -11,9 +11,16 @@ const NEVER = { from: Infinity, to: null };
 
 export class GunScene {
   // record: app/data/gun-fire-record.json (or null): the windows in which a report prints the range of a battery's fire (gun-fire-record.json `windows` with a range_yd)
-  constructor(stage, record = null) {
-    this.st = stage; this.nL = stage.nL; this.o2 = [0, 0, 0]; this.fieldCache = new Map(); this.cands = [null, null]; this.record = record;
-    this.docs = ((record && record.windows) || []).filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2);
+  // windowsFn(choices) -> the windows of the record under the scenario's choices (the layer's fireWindows: the alternative of a source conflict that the choice names, else the rule of C-028); without it the record's own windows
+  constructor(stage, record = null, windowsFn = null) {
+    this.st = stage; this.nL = stage.nL; this.o2 = [0, 0, 0]; this.fieldCache = new Map(); this.cands = [null, null]; this.record = record; this.windowsFn = windowsFn; this._docs = null; this._docsKey = null;
+  }
+  // the windows that print a range and are played (a partial window is not): re-read when the scenario's choices change
+  get docs() {
+    const ch = (this.st && this.st.choices) || {}, key = this.windowsFn ? JSON.stringify(ch) : 'static';
+    if (this._docs && this._docsKey === key) return this._docs;
+    const all = this.windowsFn ? this.windowsFn(ch) : ((this.record && this.record.windows) || []);
+    this._docsKey = key; return (this._docs = all.filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2 && !w.partial));
   }
   // the documented range window of battery `bid` at tSec ({ id, lo_yd, hi_yd, tier }) or null: the half-open window [from, to)
   docAt(bid, tSec) { for (const w of this.docs) if (w.units.includes(bid) && tSec >= w.from_min * 60 && tSec < w.to_min * 60) return { id: w.id, lo_yd: w.range_yd[0], hi_yd: w.range_yd[1], tier: w.tier }; return null; }

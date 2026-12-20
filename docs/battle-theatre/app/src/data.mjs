@@ -70,6 +70,15 @@ export async function loadConflicts() {
     c.candidates.forEach((k, i) => options.push({ key: 'opt' + i, label: `${k.source}: ${k.value_yd} yd`, text: `${k.source}: ${k.value_yd} yd` }));
     out.push({ id: c.id, kind: 'gun', topic: c.element, printed: { values: c.candidates.map(k => `${k.source}: ${k.value_yd} yd`).join('; '), recommended: c.pdf_handling, others: (c.agreed || []).join('; ') }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: c.register });
   }
+  // the conflicts between reports about when a battery fired (data/gun-fire-record.json `conflicts`, tools/bt/gun_fire_windows.py): every printed alternative is selectable; an unset choice takes the rule of the conflict
+  // (range_end, the rule of the delegated resolution of C-028: the latest printed start, of those the earliest end), which is no pick among the reports. Nothing is resolved here (Law cl. 6).
+  const grec = await getJSON(URLS.data + 'gun-fire-record.json').catch(e => { console.warn('gun fire record not read:', e.message || e); return null; });
+  for (const c of (grec && grec.conflicts) || []) {
+    const rule = 'Unset: the rule of C-028 (range_end), the latest printed start and, of those, the earliest end: no battery fires before any report has it begin or after any report has it stop; no report is preferred';
+    const options = [{ key: 'recommended', label: 'Rule view (no report preferred), pending owner', text: rule }];
+    c.candidates.forEach(k => options.push({ key: k.key, label: k.label, text: k.label }));
+    out.push({ id: c.id, kind: 'gun', topic: c.element, printed: { values: c.candidates.map(k => k.label).join('; '), recommended: rule, others: c.pdf_note || '' }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: c.register });
+  }
   applyDelegatedDefaults(out, defaults);          // the 47 delegated defaults (data/conflict-defaults.json); every other value stays selectable
   return out;
 }
