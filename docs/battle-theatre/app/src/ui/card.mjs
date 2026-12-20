@@ -3,6 +3,7 @@ import { fmtDate, fmtTime, fmtShort } from '../clock.mjs';
 import { LABEL_PLACEHOLDER } from '../config.mjs';
 import { validateKit, strengthText } from '../history/contract.mjs';
 import { esc, ic, pill, sidePill, regLink, fmtN } from './util.mjs';
+import { isUnplaced } from './holding-strip.mjs';
 import { lossSection, lossLive, gunsRows, sharedEntryRows, formationRows, formationLive, figuresSection, provenanceSection, daySection, horseSection } from './card-sections.mjs';
 
 const ACT = { march: 'Marching', double_quick: 'Double-quick', halt: 'Halted', stand: 'Standing', rest: 'Resting', fire: 'Firing', serve_guns: 'Serving the guns', gallop: 'Galloping', build_works: 'Building works', camp: 'In camp' };
@@ -39,7 +40,7 @@ export function mountCard(th) {
         <h3>Kit manifest</h3>
         <table class="table">${kit.items.map(it => `<tr><th>${esc(it.category)}</th><td>${esc(it.item)}</td></tr>`).join('')}</table>
         <p class="mini" style="margin-top:6px">Validator: ${esc(kit.validator.rule)} · ${kit.validator.passed === null ? 'not run: ' + esc(kit.validator.note || '') : kit.validator.passed ? 'passed' : 'failed'}${kerr.length ? ' · manifest shape error' : ''}</p>
-        <div class="actions">${u.register ? regLink(u.register, 'Open register entry ' + u.register) : ''}${u.approach && u.approach.modelled && u.approach.register ? regLink(u.approach.register, 'Open register entry ' + u.approach.register + ' (modelled approach)') : ''}<button type="button" class="btn-s" id="cd-fly">${ic('focus')}Fly to</button><button type="button" class="btn-s" id="cd-follow" aria-pressed="false">Follow</button></div>
+        <div class="actions">${u.register ? regLink(u.register, 'Open register entry ' + u.register) : ''}${u.approach && u.approach.modelled && u.approach.register ? regLink(u.approach.register, 'Open register entry ' + u.approach.register + ' (modelled approach)') : ''}<button type="button" class="btn-s" id="cd-fly"${isUnplaced(u) ? ' disabled title="No position is documented for this unit: there is no place to fly to"' : ''}>${ic('focus')}Fly to</button><button type="button" class="btn-s" id="cd-follow" aria-pressed="false"${isUnplaced(u) ? ' disabled title="No position is documented for this unit: there is nothing to follow"' : ''}>Follow</button></div>
       </div>`;
     sc.on(q('#bt-card-close'), 'click', () => th.select(-1)); sc.on(q('#cd-fly'), 'click', () => th.flyToUnit(i));
     sc.on(q('#cd-follow'), 'click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); if (on) th.controls.followUnit(() => th.stage.present[i] ? [th.stage.cx[i], th.stage.cz[i]] : null); else th.controls.follow = null; });

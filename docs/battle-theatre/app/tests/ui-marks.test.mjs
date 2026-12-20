@@ -116,10 +116,11 @@ test('REGISTER_NAMES is the list EG-0979 states in its description (no id invent
 });
 test('every weapon the manifests name has its kit row; a gap row is marked, with EG-0979 where it names it and an open mark where nothing does', () => {
   const l1 = kitLine(kit, 'lorenz_m1854', deps); assert.match(l1, /weapons\.json › weapons\.lorenz_m1854/); assert.match(l1, /Gap G17/); assert.match(l1, /Register EG-0979/); assert.doesNotMatch(l1, /data-kit-gap-unregistered/);
-  const l2 = kitLine(kit, 'bowie_knife', deps); assert.match(l2, /data-kit-gap="bowie_knife"/); assert.match(l2, /data-kit-gap-unregistered/); assert.match(l2, /no register entry names this gap yet/); assert.match(l2, /data-g="open gap"/);
+  const l2 = kitLine(kit, 'bowie_knife', deps); assert.match(l2, /data-kit-gap="bowie_knife"/); assert.doesNotMatch(l2, /data-kit-gap-unregistered/, 'the row now carries its register key'); assert.match(l2, /Register EG-UI-0002/); assert.match(l2, /data-g="open gap"/);
+  const l2b = kitLine({ weapons: { x_gap: { ...KW.weapons.bowie_knife, id: 'x_gap', register: undefined } } }, 'x_gap', deps); assert.match(l2b, /data-kit-gap-unregistered/, 'a gap row with no register key and no entry that names it keeps the open mark'); assert.match(l2b, /no register entry names this gap yet/);
   const l3 = kitLine(kit, 'm1861_springfield', deps); assert.match(l3, /inferred/); assert.doesNotMatch(l3, /data-kit-gap/); assert.match(kitLine(kit, 'bayonet_fixed', deps), /kit_specs\.json › items\.bayonet_fixed/);
   const l4 = kitLine(kit, 'no_such_arm', deps); assert.match(l4, /data-kit-entry="none"/); assert.match(l4, /marked gap/); assert.match(kitLine(kit, 'm1861_springfield', { ...deps, fileHref: f => 'https://x/' + f }), /href="https:\/\/x\/kit\/weapons\.json"/);
-  assert.deepEqual(WEAPON_FIELDS, ['weapon', 'bayonet', 'sidearm_sword']); assert.ok(isGapRow(KW.weapons.bowie_knife) && !isGapRow(KW.weapons.m1861_springfield)); assert.equal(registerOf('bowie_knife'), null); assert.equal(registerOf('lorenz_m1854'), 'EG-0979');
+  assert.deepEqual(WEAPON_FIELDS, ['weapon', 'bayonet', 'sidearm_sword']); assert.ok(isGapRow(KW.weapons.bowie_knife) && !isGapRow(KW.weapons.m1861_springfield)); assert.equal(registerOf('bowie_knife', KW.weapons.bowie_knife), 'EG-UI-0002'); assert.equal(registerOf('bowie_knife'), null, 'with no row, only the entries that name the id in their description count'); assert.equal(registerOf('lorenz_m1854'), 'EG-0979');
 });
 test('the card section: every item of the weapon, bayonet and sidearm fields in the drawn units carries a kit line (real layer)', async () => {
   const { loadRawFromDisk, terrainMeta } = await import('../tools/history-report.mjs'), { createRealHistory } = await import('../src/history/real.mjs'), { figuresSection } = await import('../src/ui/card-sections.mjs');
@@ -134,4 +135,21 @@ test('the card section: every item of the weapon, bayonet and sidearm fields in 
     if (any) units++;
   }
   assert.ok(units > 50 && lines > 300, `units ${units}, lines ${lines}`); assert.ok(gaps.size >= 5 && gaps.has('bowie_knife') && gaps.has('m1840_heavy_saber'), 'gap rows reach the cards: ' + [...gaps]);
+});
+test('every gap row of kit/weapons.json carries a register key that names an open entry with a file (the key gate Q23.8 reads), and the card prints that entry', () => {
+  const idx = new Map(JSON.parse(fs.readFileSync(path.join(GOV, 'register_index.json'), 'utf8')).map(e => [e.id, e])), rows = [];
+  for (const [k, r] of Object.entries(KW.weapons)) if (r.tier === 'gap') rows.push(['weapons.' + k, r, k]);
+  for (const [k, r] of Object.entries(KW.assignments)) if (r.tier === 'gap') rows.push(['assignments.' + k, r, k]);
+  for (const [k, r] of Object.entries(KW.artillery.pieces)) if (r.tier === 'gap') rows.push(['artillery.pieces.' + k, r, k]);
+  if (KW.artillery.round_totals.tier === 'open_gap') rows.push(['artillery.round_totals', KW.artillery.round_totals, null]);
+  assert.equal(rows.length, 17, rows.map(r => r[0]).join(', '));
+  for (const [p, r, k] of rows) {
+    assert.ok(Array.isArray(r.register) && r.register.length >= 1, p + ' has no register key');
+    for (const id of r.register) { const e = idx.get(id); assert.ok(e && e.status === 'open', p + ' names ' + id + ', which is not an open entry'); assert.ok(fs.existsSync(path.join(GOV, 'register', id + '.md')), id + ' has no file'); }
+    if (p.startsWith('weapons.')) assert.match(kitLine(kit, k, deps), new RegExp('Register ' + r.register[0]));
+  }
+  const by = id => rows.filter(([, r]) => r.register.includes(id)).map(r => r[0]).sort();
+  assert.equal(by('EG-0979').length, 9); assert.equal(by('EG-UI-0002').length, 8);
+  const d = /\| Description \|[^\n]*Weapons: ([^|\n]*?)\. \|/.exec(fs.readFileSync(path.join(GOV, 'register/EG-0979.md'), 'utf8'))[1].split(', ');
+  for (const [p, r, k] of rows) if (r.register.includes('EG-0979')) assert.ok(d.includes(k), p + ' is in the description of EG-0979');
 });

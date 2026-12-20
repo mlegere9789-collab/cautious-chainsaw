@@ -7,7 +7,7 @@
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
-  --top-h: 56px; --dock-h: 118px; --gut: 16px; --drawer-w: 400px; --ease: cubic-bezier(.2, .7, .2, 1);
+  --top-h: 56px; --dock-h: 118px; --hold-h: 40px; --gut: 16px; --drawer-w: 400px; --ease: cubic-bezier(.2, .7, .2, 1);
   --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
 }
 * { box-sizing: border-box; }
@@ -334,3 +334,18 @@ a:hover { color: #fff; }
 [data-part-tiers] .pill[data-part-tier="plausible-procedural"] { color: var(--proc); border-color: rgba(183, 156, 242, .5); }
 [data-part-tiers] .pill[data-part-tier="open gap"] { color: var(--gap); border-color: rgba(239, 125, 107, .5); border-style: dashed; }
 [data-tier-stronger] { color: var(--gap); }
+
+/* the holding strip (ui/holding-strip.mjs, DEC-Q23-UNPLACED): units with no documented position, in a labelled band at the top of the time dock, outside the picture. It is not the field: no mark has a place, none moves with time. */
+.theatre[data-hold="on"] { --dock-h: calc(118px + var(--hold-h)); }
+.holding { display: flex; align-items: center; gap: 12px; height: calc(var(--hold-h) - 6px); margin: -4px 0 6px; padding: 0 10px; border: 1px dashed rgba(239, 125, 107, .6); border-radius: 8px; background: #12121e; min-width: 0; }
+.holding-head { flex: none; display: flex; align-items: baseline; gap: 8px; margin: 0; max-width: 52%; font: 12px/1.2 var(--sans); color: var(--text-2); white-space: nowrap; }
+.holding-head b { font-weight: 700; color: var(--gap); }
+.holding-note { overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.holding-list { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.holding-item { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.holding-mark { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; border-radius: 6px; border: 1px dashed rgba(239, 125, 107, .7); background: rgba(239, 125, 107, .08); font: 600 12px/1 var(--sans); color: var(--text); white-space: nowrap; }
+.holding-mark:hover, .holding-mark[aria-current="true"] { border-color: var(--gap); background: rgba(239, 125, 107, .2); color: #fff; }
+.holding-item .btn-s { height: 24px; padding: 0 7px; font-size: 11px; white-space: nowrap; }
+.holding-item .btn-s .ic { width: 12px; height: 12px; }
+.holding-noreg { font-size: 11px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 760px) { .theatre[data-hold="on"] { --dock-h: calc(128px + var(--hold-h)); } .holding-note { display: none; } .holding-head { max-width: none; } }

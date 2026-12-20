@@ -7,6 +7,7 @@ import { DELEGATED_KEY, PDF_KEY, DELEGATED_NOTE, withDefault, currentKey, option
 import { STUB_LINKS } from '../history/stub.mjs';
 import { glyphSVG } from '../overlay.mjs';
 import { esc, ic, pill, regLink, fmtN, debounce } from './util.mjs';
+import { isUnplaced } from './holding-strip.mjs';
 import { catalogOf, tlConflictsOf, tlChoice, eventMarks as eventMarksOf, isUnverified, NO_DEFAULT, EVERY } from '../timeline-overlay.mjs';
 import { strengthDrawn } from '../history/contract.mjs';
 import { NIGHT_ADAPT } from '../environment.mjs';
@@ -96,9 +97,9 @@ PANELS.events = {
 
 // Units of the order of battle that have no place the record establishes: not drawn, and listed here with the gap glyph and their register entry (gate Q23.8: no gap is concealed)
 export function gapUnitsHtml(th, ql = '') {
-  const gap = th.layer.units.filter(u => u.tier === 'open gap' && !u.drawn && (!ql || u.name.toLowerCase().includes(ql) || u.id.toLowerCase().includes(ql)));
+  const gap = th.layer.units.filter(u => isUnplaced(u) && (!ql || u.name.toLowerCase().includes(ql) || u.id.toLowerCase().includes(ql)));
   if (!gap.length) return '';
-  const total = th.layer.units.filter(u => u.tier === 'open gap' && !u.drawn).length;
+  const total = th.layer.units.filter(isUnplaced).length;
   return `<li class="day-h" role="presentation" data-gap-units>Position not documented: ${ql ? `${gap.length} of ${total}` : gap.length} units (open gap)</li>`
     + `<li class="empty gap-note" role="presentation">The record gives no place for these units, so none is drawn and no place is guessed. Each is listed here with the open-gap mark and its register entry.</li>`
     + gap.map(u => `<li class="gap-unit" data-gap-unit="${esc(u.id)}" data-tier="open gap"><span class="glyph">${glyphSVG('open gap', 14)}</span><span class="when">${esc(u.short)} · ${u.side === 'union' ? 'Union' : 'Confederate'} · <b>position not documented</b></span><span class="what">${esc(u.name)} · ${u.register ? regLink(u.register, 'Register ' + u.register) : '<span class="mini" data-gap-unregistered>no register entry names this gap</span>'}</span></li>`).join('');

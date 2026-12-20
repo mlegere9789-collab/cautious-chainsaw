@@ -24,7 +24,7 @@ export class Overlay {
   constructor({ canvas, stage, layer, cam, T, scope }) {
     this.cv = canvas; this.c = canvas.getContext('2d'); this.stage = stage; this.layer = layer; this.cam = cam; this.T = T; this.show = false; this.selected = -1; this.hover = -1; this.dpr = 1; this.w = 0; this.h = 0;
     this.tmp = { x: 0, z: 0, c: 1, s: 0, b: null }; this.sx = new Float32Array(8); this.proj = [0, 0, 0]; this.screen = new Float32Array(stage.n * 3); this.objectsOn = true; this.tMin = 0; this.sigma = 0; this.individualsDrawn = 0; this.gapTray = null;
-    this.ids = layer.units; this.font = '12px system-ui, sans-serif'; this.placer = new LabelPlacer(1, 1); this.labelsPlaced = 0; this.labelsSkipped = 0; this.insetTop = 0; this.cinema = false;
+    this.ids = layer.units; this.font = '12px system-ui, sans-serif'; this.placer = new LabelPlacer(1, 1); this.labelsPlaced = 0; this.labelsSkipped = 0; this.insetTop = 0; this.dockExtra = 0; this.cinema = false;
     scope.add(() => { this.cv.width = 0; this.c = null; });
   }
   resize(w, h, dpr) { this.dpr = dpr; this.w = w; this.h = h; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); }
@@ -86,10 +86,10 @@ export class Overlay {
   // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
   drawGapTray(c, g) {
     const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} ${g.units === 1 ? 'unit' : 'units'}`); if (g.works > 0) parts.push(`${g.works} ${g.works === 1 ? 'work' : 'works'}`);
-    const t1 = parts.length === 1 && (g.units + g.works) === 1 ? `Open gap: ${parts[0]} on the record has no place, so it is not drawn.` : `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = 'Views, Units lists each one as “position not documented”, with its register entry.';
-    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = this.cinema ? Math.max(this.insetTop + 14, this.cineBelow || 0) : Math.max(8, H - 190), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the bottom; the text wraps to the width in a narrow window (never cut off)
+    const t1 = parts.length === 1 && (g.units + g.works) === 1 ? `Open gap: ${parts[0]} on the record has no place, so it is not drawn.` : `Open gap: ${parts.join(' and ')} on the record have no place, so they are not drawn.`, t2 = this.dockExtra > 0 ? 'Each is a mark in the strip above the time controls, “Position not documented” (not the field), and is listed in Views, Units, with its register entry.' : 'Views, Units lists each one as “position not documented”, with its register entry.';
+    c.font = '12px system-ui, sans-serif'; const tw = Math.max(c.measureText(t1).width, c.measureText(t2).width), bw = Math.min(W - 2 * x, tw + 40), by = this.cinema ? Math.max(this.insetTop + 14, this.cineBelow || 0) : Math.max(8, H - 190 - this.dockExtra), bx = Math.max(x, W - bw - x);       // at the right, clear of the evidence legend at the bottom; the text wraps to the width in a narrow window (never cut off)
     const wrap = t => { const out = []; let cur = ''; for (const w of t.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (cur && c.measureText(tr).width > bw - 40) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; };
-    const L1 = wrap(t1), L2 = wrap(t2), nl = L1.length + L2.length, bh = Math.max(44, 12 + 16 * nl); let by2 = this.cinema ? by : Math.max(8, Math.min(by, H - 190 - (bh - 44)));
+    const L1 = wrap(t1), L2 = wrap(t2), nl = L1.length + L2.length, bh = Math.max(44, 12 + 16 * nl); let by2 = this.cinema ? by : Math.max(8, Math.min(by, H - 190 - this.dockExtra - (bh - 44)));
     const av = this.avoid; if (!this.cinema && av && bx < av.right + 8 && by2 + bh > av.top - 8) by2 = Math.max(8, av.top - 8 - bh);        // a window too narrow to keep the tray right of the evidence legend (a tablet): the tray stands on top of the legend, never over its text
     c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(bx, by2, bw, bh); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(bx, by2, bw, bh); c.setLineDash([]);
     GLYPH.square(c, bx + 16, by2 + bh / 2, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);

@@ -91,8 +91,9 @@ for g in ("blakely_12pdr", "3inch_navy_rifle"):
     PIECES[g]["tier_note"] = "No specs retrieved: open gap, no tier (PDF B.6.14 intro)"
     PIECES[g]["field_tiers"] = {}
     PIECES[g]["table"] = {}
+    PIECES[g]["register"] = ["EG-0979"]
 PIECES["ames_rifled_bronze_napoleon"] = {"id": "ames_rifled_bronze_napoleon", "label": "Ames rifled bronze Napoleons", "table": {}, "tier": "gap", "weak_source": None, "tier_note": "a single line, six made in 1862 (B.6.14.10); no specs",
-                                          "field_tiers": {}, "conflicts": [], "manual_confirmation": [], "gap_ids": ["G17"], "notes": "B.6.14.10: 'Ames rifled bronze Napoleons (a single line, six made in 1862)'", "extra_detail": None,
+                                          "field_tiers": {}, "conflicts": [], "manual_confirmation": [], "gap_ids": ["G17"], "register": ["EG-0979"], "notes": "B.6.14.10: 'Ames rifled bronze Napoleons (a single line, six made in 1862)'", "extra_detail": None,
                                           "table_source_keys": [], "table_printed_tier": None}
 
 INVENTORY = {
@@ -161,7 +162,7 @@ FUZES = {
 ROUND_TOTALS = {
     "printed": "Round totals (open gap): about 32,000 Union and 22,000 Confederate rounds fired are commonly cited but were not verified. Documented per-battery figures: Smith 4th NY 240 rounds (marker); Wheeler 13th NY 850 rounds with 200 lost with a broken caisson; Bigelow about three tons including 92 canister; McCarthy (Cabell) 20 rounds at an advancing line early July 3.",
     "values": {"commonly_cited_unverified": {"union": 32000, "confederate": 22000}, "per_battery": [{"unit": "Smith 4th NY", "rounds": 240, "source": "marker"}, {"unit": "Wheeler 13th NY", "rounds": 850, "lost_with_broken_caisson": 200}, {"unit": "Bigelow", "weight": "about three tons including 92 canister"}, {"unit": "McCarthy (Cabell)", "rounds": 20, "when": "early July 3, at an advancing line"}]},
-    "tier": "open_gap", "gap_ids": ["B.6.14.10"],
+    "tier": "open_gap", "gap_ids": ["B.6.14.10"], "register": ["EG-UI-0002"],
 }
 AMMO_CHOICE = {"printed": "Union tactical ammunition choices (documented): Bigelow fired solid shot low for ricochet at Trostle's, then canister (Civil War News 2025); Cushing used double canister at about 100 yd on July 3 (Warfare History Network). Inference for the engine: ammunition choice by range band - solid shot/shell/case beyond about 400 yd, canister inside 350-400 yd, double canister inside about 100 yd.",
                "range_bands_yd": {"solid_shot_shell_case_beyond": 400, "canister_inside": [350, 400], "double_canister_inside": 100}, "tier": "inferred", "source_keys": ["CWNews-2025-Devil", "WHN-Cushing"],

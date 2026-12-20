@@ -1,0 +1,528 @@
+{
+ "errors": [],
+ "checks": {
+  "strip exists in the dock, not in the stage": {
+   "ok": true,
+   "value": {
+    "inDock": true,
+    "inStage": false
+   }
+  },
+  "108 marks, one per unit with no documented position, no duplicates": {
+   "ok": true,
+   "value": {
+    "marks": 108,
+    "unplaced": 108,
+    "dups": 0
+   }
+  },
+  "every mark is an open-gap unit that the layer does not draw": {
+   "ok": true,
+   "value": {
+    "nonDrawn": 108,
+    "notOpenGap": 0
+   }
+  },
+  "no mark is present on the stage": {
+   "ok": true,
+   "value": 0
+  },
+  "no mark carries a coordinate or a position style": {
+   "ok": true,
+   "value": 0
+  },
+  "the strip is opaque chrome: the element under its centre is the strip, not the picture": {
+   "ok": true,
+   "value": "strip"
+  },
+  "the label and the statement that it is not the field": {
+   "ok": true,
+   "value": "Position not documented\n· 108 units\nThis strip is not the field: no place is documented for these units, so none is placed."
+  },
+  "the strip lies inside the dock": {
+   "ok": true,
+   "value": {
+    "strip": [
+     16,
+     749,
+     1408,
+     34
+    ],
+    "dock": [
+     0,
+     742,
+     1440,
+     158
+    ]
+   }
+  },
+  "the marks do not move with time (same rectangles at six times)": {
+   "ok": true,
+   "value": [
+    [
+     [
+      732,
+      753,
+      66,
+      26
+     ],
+     [
+      19010,
+      753,
+      108,
+      26
+     ]
+    ],
+    [
+     [
+      732,
+      753,
+      66,
+      26
+     ],
+     [
+      19010,
+      753,
+      108,
+      26
+     ]
+    ],
+    [
+     [
+      732,
+      753,
+      66,
+      26
+     ],
+     [
+      19010,
+      753,
+      108,
+      26
+     ]
+    ],
+    [
+     [
+      732,
+      753,
+      66,
+      26
+     ],
+     [
+      19010,
+      753,
+      108,
+      26
+     ]
+    ],
+    [
+     [
+      732,
+      753,
+      66,
+      26
+     ],
+     [
+      19010,
+      753,
+      108,
+      26
+     ]
+    ],
+    [
+     [
+      732,
+      753,
+      66,
+      26
+     ],
+     [
+      19010,
+      753,
+      108,
+      26
+     ]
+    ]
+   ]
+  },
+  "the number of marks does not change with time": {
+   "ok": true,
+   "value": [
+    108,
+    108,
+    108,
+    108,
+    108,
+    108
+   ]
+  },
+  "the field does change with time (so the strip is not drawing the field)": {
+   "ok": true,
+   "value": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     133,
+     42463
+    ],
+    [
+     413,
+     119553
+    ],
+    [
+     439,
+     128079
+    ],
+    [
+     439,
+     128079
+    ]
+   ]
+  },
+  "the strip hides with the evidence layer and the dock returns to its height": {
+   "ok": true,
+   "value": {
+    "hidden": true,
+    "hold": "off",
+    "dockWith": 158,
+    "dockWithout": 118
+   }
+  },
+  "the totals do not depend on the strip (soldiers, placed units, clock-panel text)": {
+   "ok": true,
+   "value": {
+    "withStrip": [
+     119553,
+     413
+    ],
+    "hidden": [
+     119553,
+     413
+    ],
+    "panelWith": "119,553 figures · 413 units placed on the field\n108 more units have no place in the record (open gap)"
+   }
+  },
+  "the clock panel counts the 108 as having no place, not as on the field": {
+   "ok": true,
+   "value": "119,553 figures · 413 units placed on the field\n108 more units have no place in the record (open gap)"
+  },
+  "a click on a mark selects that unit and opens its card with its name": {
+   "ok": true,
+   "value": {
+    "sel": 465,
+    "title": "18th VA (Garnett)",
+    "name": "18th VA (Garnett)"
+   }
+  },
+  "the card says there is no position and no place to fly to": {
+   "ok": true,
+   "value": {
+    "pos": "—",
+    "fly": true,
+    "follow": true,
+    "present": 0
+   }
+  },
+  "the click moved neither the camera nor the clock": {
+   "ok": true,
+   "value": {
+    "before": [
+     700,
+     1900,
+     1600
+    ],
+    "after": [
+     700,
+     1900,
+     1600
+    ]
+   }
+  },
+  "the selected mark is marked in the strip": {
+   "ok": true,
+   "value": 1
+  },
+  "at 760 px wide the strip stays in the dock with its 108 marks": {
+   "ok": true,
+   "value": {
+    "rect": [
+     12,
+     739,
+     736,
+     34
+    ],
+    "dock": [
+     0,
+     732,
+     760,
+     168
+    ]
+   }
+  },
+  "in the film view the strip is not on screen (the dock is hidden)": {
+   "ok": true,
+   "value": {
+    "shown": false
+   }
+  }
+ },
+ "shots": [
+  "01-strip-day-overview-1440x900.png",
+  "02-strip-card-opened-from-mark-1440x900.png",
+  "03-strip-760x900.png"
+ ],
+ "default": {
+  "present": true,
+  "hidden": false,
+  "display": "flex",
+  "inDock": true,
+  "inStage": false,
+  "hold": "on",
+  "marks": 108,
+  "stripRect": [
+   16,
+   749,
+   1408,
+   34
+  ],
+  "dockRect": [
+   0,
+   742,
+   1440,
+   158
+  ],
+  "firstRect": [
+   732,
+   753,
+   66,
+   26
+  ],
+  "lastRect": [
+   19010,
+   753,
+   108,
+   26
+  ],
+  "presentAny": 0,
+  "nonDrawn": 108,
+  "notOpenGap": 0,
+  "dups": 0,
+  "coordAttrs": 0,
+  "soldiers": 119553,
+  "units": 413,
+  "placed": 439,
+  "unplaced": 108,
+  "tray": {
+   "units": 108,
+   "works": 1
+  },
+  "label": "Position not documented\n· 108 units\nThis strip is not the field: no place is documented for these units, so none is placed.",
+  "topAtCentre": "strip"
+ },
+ "series": [
+  {
+   "t": 39600,
+   "first": [
+    732,
+    753,
+    66,
+    26
+   ],
+   "last": [
+    19010,
+    753,
+    108,
+    26
+   ],
+   "marks": 108,
+   "presentAny": 0,
+   "soldiers": 0,
+   "units": 0,
+   "label": "Position not documented\n· 108 units\nThis"
+  },
+  {
+   "t": 43620,
+   "first": [
+    732,
+    753,
+    66,
+    26
+   ],
+   "last": [
+    19010,
+    753,
+    108,
+    26
+   ],
+   "marks": 108,
+   "presentAny": 0,
+   "soldiers": 0,
+   "units": 0,
+   "label": "Position not documented\n· 108 units\nThis"
+  },
+  {
+   "t": 44220,
+   "first": [
+    732,
+    753,
+    66,
+    26
+   ],
+   "last": [
+    19010,
+    753,
+    108,
+    26
+   ],
+   "marks": 108,
+   "presentAny": 0,
+   "soldiers": 42463,
+   "units": 133,
+   "label": "Position not documented\n· 108 units\nThis"
+  },
+  {
+   "t": 45540,
+   "first": [
+    732,
+    753,
+    66,
+    26
+   ],
+   "last": [
+    19010,
+    753,
+    108,
+    26
+   ],
+   "marks": 108,
+   "presentAny": 0,
+   "soldiers": 119553,
+   "units": 413,
+   "label": "Position not documented\n· 108 units\nThis"
+  },
+  {
+   "t": 46980,
+   "first": [
+    732,
+    753,
+    66,
+    26
+   ],
+   "last": [
+    19010,
+    753,
+    108,
+    26
+   ],
+   "marks": 108,
+   "presentAny": 0,
+   "soldiers": 128079,
+   "units": 439,
+   "label": "Position not documented\n· 108 units\nThis"
+  },
+  {
+   "t": 48060,
+   "first": [
+    732,
+    753,
+    66,
+    26
+   ],
+   "last": [
+    19010,
+    753,
+    108,
+    26
+   ],
+   "marks": 108,
+   "presentAny": 0,
+   "soldiers": 128079,
+   "units": 439,
+   "label": "Position not documented\n· 108 units\nThis"
+  }
+ ],
+ "click": {
+  "name": "18th VA (Garnett)",
+  "before": {
+   "cam": [
+    700,
+    1900,
+    1600
+   ],
+   "sel": -1,
+   "t": 45540
+  },
+  "after": {
+   "cam": [
+    700,
+    1900,
+    1600
+   ],
+   "sel": 465,
+   "t": 45540,
+   "cardOpen": true,
+   "title": "18th VA (Garnett)",
+   "pos": "—",
+   "on": "not yet: its arrival window has not opened",
+   "flyDisabled": true,
+   "followDisabled": true,
+   "current": 1,
+   "present": 0
+  }
+ },
+ "narrow": {
+  "present": true,
+  "hidden": false,
+  "display": "flex",
+  "inDock": true,
+  "inStage": false,
+  "hold": "on",
+  "marks": 108,
+  "stripRect": [
+   12,
+   739,
+   736,
+   34
+  ],
+  "dockRect": [
+   0,
+   732,
+   760,
+   168
+  ],
+  "firstRect": [
+   -8587,
+   743,
+   66,
+   26
+  ],
+  "lastRect": [
+   9691,
+   743,
+   108,
+   26
+  ],
+  "presentAny": 0,
+  "nonDrawn": 108,
+  "notOpenGap": 0,
+  "dups": 0,
+  "coordAttrs": 0,
+  "soldiers": 119553,
+  "units": 413,
+  "placed": 439,
+  "unplaced": 108,
+  "tray": {
+   "units": 108,
+   "works": 1
+  },
+  "label": "Position not documented\n· 108 units",
+  "topAtCentre": "strip"
+ },
+ "console": []
+}

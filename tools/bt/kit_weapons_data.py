@@ -88,7 +88,7 @@ W("p1853_enfield", "Pattern 1853 Enfield rifle-musket", "long_arm", "either",
   notes="the Confederacy got more of these than any other small arm", keys=["Wiki-P1853", "CWTalk-Enfield"])
 W("p1856_58_enfield_short", "P1856/P1858 Enfield short rifle", "long_arm", "either",
   printed="Specs not retrieved; 13 Union regiments (1%) in an 1864 chart with acknowledged errors", specs={"union_regiments_1864_chart": 13, "share_of_regiments_pct": 1},
-  spec_gaps=["specs not retrieved"], gap_ids=["G17"], notes="Gap", keys=["Barry"], printed_tier=None)
+  spec_gaps=["specs not retrieved"], gap_ids=["G17"], notes="Gap", keys=["Barry"], printed_tier=None, register=["EG-0979"])
 W("lorenz_m1854", "Austrian Lorenz M1854", "long_arm", "either",
   printed="Originally .54; Union rebores .55/.57/.577/.59; 37.25 in barrel; 52 in overall; Model I block sight, Model II folding leaf to 750 m; quadrangular socket bayonet; Union imported 226,924, Confederate agent Huse about 100,000. Barry's count of Lorenz in 1864 Union regiments is \"over 80\" (a chart figure of 9 is a typo); weight is a gap",
   specs={"caliber_in": {"original": 0.54, "union_rebores": [0.55, 0.57, 0.577, 0.59]}, "barrel_in": 37.25, "overall_in": 52, "sight": "Model I block sight, Model II folding leaf to 750 m", "bayonet": "quadrangular socket bayonet",
@@ -110,9 +110,9 @@ W("whitworth_rifle", "Whitworth rifle", "long_arm", "confederate",
              "pdf_handling": "The product keeps the plan's .451 as the catalogued value; Gibbon's two measures of the hexagon are recorded as the second position (found by the Q14 triage, ARMS hits)", "status": "carried"}],
   keys=["Wiki-Whitworth", "AR-Guns", "AR-Sharpshooting"], infantry_default_barred=True)
 W("kerr_rifle", "Kerr", "long_arm", "confederate", printed=".442; specs otherwise a gap", specs={"caliber_in": 0.442}, spec_gaps=["specs otherwise a gap"], gap_ids=["G17"], keys=["AR-Sharpshooting"])
-W("enfield_musketoon", "Enfield musketoon", "carbine", "confederate", printed="Named only as a prized sharpshooter arm; specs gap", spec_gaps=["specs gap"], gap_ids=["G17"], keys=["AR-Sharpshooting"], printed_tier=None)
+W("enfield_musketoon", "Enfield musketoon", "carbine", "confederate", printed="Named only as a prized sharpshooter arm; specs gap", spec_gaps=["specs gap"], gap_ids=["G17"], keys=["AR-Sharpshooting"], printed_tier=None, register=["EG-0979"])
 W("imported_arms_not_covered", "Brunswick, Prussian, Belgian, French, Dresden imports; Tower", "long_arm", "either",
-  printed="Not covered. Gap; do not assign to a specific unit without a source", spec_gaps=["Not covered"], gap_ids=["G17"], not_assignable=True, keys=[], printed_tier=None)
+  printed="Not covered. Gap; do not assign to a specific unit without a source", spec_gaps=["Not covered"], gap_ids=["G17"], not_assignable=True, keys=[], printed_tier=None, register=["EG-0979"])
 W("springfield_model_unspecified", "Springfield, model unspecified", "long_arm", "union", placeholder=True,
   printed="PLACEHOLDER used where B.6.10 says only 'Springfield' (Iron Brigade rest, 20th Maine). Not a pattern from the dictionary.",
   notes="Resolves to m1855_springfield or m1861_springfield only when a source names the pattern; the 1st MN and 24th MI rows name M1861 explicitly", gap_ids=["G1"])
@@ -166,19 +166,19 @@ W("henry_rifle", "Henry", "repeater", "union", printed=".44 rimfire, 15-16 shots
   keys=["Wiki-Henry"], barred=True, barred_reason="None documented at Gettysburg; do not place (B.6.9); anachronism list B.6.12 item 2", not_assignable=True)
 W("revolving_and_other_breechloaders_gap", "Colt revolving rifle, Starr, Joslyn, Maynard", "long_arm", "union",
   printed="Berdan men used Colt 1855 revolving rifles first, replaced by Sharps in 1862. At Gettysburg: gap", spec_gaps=["At Gettysburg: gap"], gap_ids=["G17", "G13"], keys=["AR-Guns"], not_assignable=True, printed_tier=None,
-  notes="Colt revolving rifles at Gettysburg: no source; not used (kit_src_union Berdan note)")
+  notes="Colt revolving rifles at Gettysburg: no source; not used (kit_src_union Berdan note)", register=["EG-0979"])
 
 # Handguns
 W("colt_army_1860", "Colt Army 1860", "handgun", "union", printed=".44; 8 in barrel; 2 lb 11 oz; six-shot; 200,000+ made; US bought 129,730+; the cavalry's main mounted weapon",
   specs={"caliber_in": 0.44, "barrel_in": 8, "weight": "2 lb 11 oz", "shots": 6, "made": "200,000+", "us_bought": "129,730+"}, notes="the cavalry's main mounted weapon", keys=["Wiki-Colt1860"])
 W("colt_navy_1851", "Colt Navy 1851", "handgun", "union", printed="Not retrieved: gap (the Buford ordnance report lists \"Colt .36\" in some regiments, which is probably the Navy but is unconfirmed)",
-  spec_gaps=["Not retrieved"], gap_ids=["G17"], keys=["CWTalk-Buford"], printed_tier=None, notes="the '.36' Colt in Buford returns is probably this arm but unconfirmed")
+  spec_gaps=["Not retrieved"], gap_ids=["G17"], keys=["CWTalk-Buford"], printed_tier=None, notes="the '.36' Colt in Buford returns is probably this arm but unconfirmed", register=["EG-0979"])
 W("colt_36_unconfirmed", "Colt .36 (Buford ordnance report)", "handgun", "union", placeholder=True, printed="PLACEHOLDER for the 'Colt .36' named in B.6.10/B.6.15.4 cavalry rows; probably the Navy 1851 but unconfirmed.", gap_ids=["G17"])
 W("remington_1858", "Remington 1858", "handgun", "union", printed=".44 Army / .36 Navy; 8 in Army barrel; about 2 lb 13 oz; six-shot; supplementary Union issue",
   specs={"caliber_in": {"army": 0.44, "navy": 0.36}, "barrel_in_army": 8, "weight": "about 2 lb 13 oz", "shots": 6}, notes="supplementary Union issue", keys=["Wiki-Rem1858"])
 W("lemat", "LeMat", "handgun", "confederate", printed="Nine-shot cylinder plus a shotgun barrel; about 2,900 made; several Confederate generals owned them",
   specs={"cylinder_shots": 9, "extra_barrel": "shotgun", "made_approx": 2900}, notes="several Confederate generals owned them", keys=["Wiki-LeMat"])
-W("other_revolvers_gap", "Starr, Whitney, Adams, Kerr revolvers", "handgun", "either", printed="Not retrieved: gap", spec_gaps=["Not retrieved"], gap_ids=["G17"], keys=[], printed_tier=None, not_assignable=True)
+W("other_revolvers_gap", "Starr, Whitney, Adams, Kerr revolvers", "handgun", "either", printed="Not retrieved: gap", spec_gaps=["Not retrieved"], gap_ids=["G17"], keys=[], printed_tier=None, not_assignable=True, register=["EG-0979"])
 W("revolver_unspecified", "Revolver / personal handgun (model not stated)", "handgun", "either", placeholder=True,
   printed="Artillerymen got few revolvers; some infantry officers fired personal handguns (Capt. Nowlen, 116th PA; Col. Gaillard, 2nd SC) ([AR-Guns]). Model not stated.", gap_ids=["G17"], keys=["AR-Guns"])
 W("colt_pocket_revolver", "Colt pocket revolver (2nd USSS)", "handgun", "union", placeholder=True,
@@ -186,14 +186,14 @@ W("colt_pocket_revolver", "Colt pocket revolver (2nd USSS)", "handgun", "union",
 # Edged weapons and bayonets
 W("m1860_light_cav_saber", "M1860 light cavalry saber", "edged", "union", printed="41 in overall, 35 in blade; 2 lb 4 oz alone / 3 lb 10 oz with scabbard; more than 300,000 made (Ames about 200,000)",
   specs={"overall_in": 41, "blade_in": 35, "weight": {"alone": "2 lb 4 oz", "with_scabbard": "3 lb 10 oz"}, "made": "more than 300,000", "ames_made_approx": 200000}, keys=["Wiki-M1860"])
-W("m1840_heavy_saber", "M1840 heavy saber (\"wristbreaker\")", "edged", "union", printed="Many troopers still had the M1840; specs gap", spec_gaps=["specs gap"], gap_ids=["G17"], keys=[], printed_tier=None, notes="source: cavalry notes (no key)")
-W("m1840_nco_sword", "M1840 NCO sword", "edged", "union", printed="Specs not retrieved: gap", spec_gaps=["Specs not retrieved"], gap_ids=["G17"], keys=[], printed_tier=None, notes="NCO swords often left in wagons (documented weak, [Goodreads])")
-W("m1850_foot_officer_sword", "M1850 foot officer sword", "edged", "either", printed="Specs not retrieved: gap", spec_gaps=["Specs not retrieved"], gap_ids=["G17"], keys=[], printed_tier=None)
+W("m1840_heavy_saber", "M1840 heavy saber (\"wristbreaker\")", "edged", "union", printed="Many troopers still had the M1840; specs gap", spec_gaps=["specs gap"], gap_ids=["G17"], keys=[], printed_tier=None, notes="source: cavalry notes (no key)", register=["EG-UI-0002"])
+W("m1840_nco_sword", "M1840 NCO sword", "edged", "union", printed="Specs not retrieved: gap", spec_gaps=["Specs not retrieved"], gap_ids=["G17"], keys=[], printed_tier=None, notes="NCO swords often left in wagons (documented weak, [Goodreads])", register=["EG-UI-0002"])
+W("m1850_foot_officer_sword", "M1850 foot officer sword", "edged", "either", printed="Specs not retrieved: gap", spec_gaps=["Specs not retrieved"], gap_ids=["G17"], keys=[], printed_tier=None, register=["EG-UI-0002"])
 W("socket_bayonet", "Socket bayonet", "bayonet", "either",
   printed="Triangular for the US rifle-muskets (blog); the Lorenz bayonet quadrangular; M1841 sword bayonet from 1855; the Colt Special takes only the Collins bayonet. Dimensions: gap",
   specs={"us_rifle_musket": "triangular (blog)", "lorenz": "quadrangular", "m1841": "sword bayonet from 1855", "colt_special": "Collins bayonet only"}, spec_gaps=["Dimensions: gap"], gap_ids=["G17"],
   keys=["Goodreads", "Wiki-Lorenz", "Wiki-M1841", "Wiki-M1861"], notes="Bayonet use is rare as a killing weapon in the notes; they are fixed for charges.")
-W("bowie_knife", "Bowie knife", "edged", "union", printed="Listed for the 2nd USSS; otherwise not retrieved", spec_gaps=["otherwise not retrieved"], gap_ids=["G17"], keys=["Wiki-2USS"], printed_tier=None)
+W("bowie_knife", "Bowie knife", "edged", "union", printed="Listed for the 2nd USSS; otherwise not retrieved", spec_gaps=["otherwise not retrieved"], gap_ids=["G17"], keys=["Wiki-2USS"], printed_tier=None, register=["EG-UI-0002"])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -236,9 +236,9 @@ UA("UA-116PA", "116th PA", ".69 muskets (forum, Ryan)", "weak", ["CWTalk-116PA"]
 UA("UA-28MA", "28th Massachusetts", "P1853 Enfield .577 since organization", "documented but contradicted (a forum says it \"carried rifles\")", ["28thmass"], weapons=["p1853_enfield"], unit_ids=["US.28MA"],
    notes="Documented but contradicted: the contradicting claim is a forum statement that the regiment 'carried rifles'; both kept, Enfield is the assignment as printed")
 UA("UA-125NY", "125th NY", "Col. Willard a smoothbore advocate; arm not stated", "gap", ["CWNews-Smooth"], weapons=[], unit_ids=["US.125NY"], status="gap",
-   notes="Arm not stated: draw default Union distribution (plausible-procedural) with the colonel's smoothbore advocacy recorded as a lead, not an assignment", gap_ids=["G1"])
+   notes="Arm not stated: draw default Union distribution (plausible-procedural) with the colonel's smoothbore advocacy recorded as a lead, not an assignment", gap_ids=["G1"], register=["EG-UI-0002"])
 UA("UA-6MN-FLAG", "\"6th Minnesota\" at the railroad cut (buck-and-ball wounds)", "Likely a recording error for another unit; the railroad-cut fight on July 1 involved the 6th Wisconsin and the 2nd Mississippi (inferred). Do not assign", "flagged", ["AR-Guns"],
-   weapons=[], unit_ids=[], status="do_not_assign", notes="Do not assign. No unit '6th Minnesota' exists in the kit data.", gap_ids=["G21"])
+   weapons=[], unit_ids=[], status="do_not_assign", notes="Do not assign. No unit '6th Minnesota' exists in the kit data.", gap_ids=["G21"], register=["EG-UI-0002"])
 UA("UA-20ME", "20th Maine", "Mixed Springfield, Enfield, Lorenz (claim of two or more types; IMFDB with no citation)", "weak: flagged", ["IMFDB"],
    weapons=["springfield_model_unspecified", "p1853_enfield", "lorenz_m1854"], unit_ids=["US.20ME"], flagged=True)
 UA("UA-2WI", "2nd Wisconsin", "Austrian muskets (Lorenz) per a forum poster", "weak: flagged", ["AuthCamp-WhoArmed"], weapons=["lorenz_m1854"], unit_ids=["US.2WI"], flagged=True)
@@ -262,7 +262,7 @@ UA("UA-MICH-SPENCER", "Michigan Brigade: 5th Michigan Cavalry (all) and part of 
    candidates_unconfirmed=["sharps_carbine", "burnside_carbine"],
    notes="Spencer allowed only on these units from 1863-07-03; 6th Michigan Hanover use recorded as disputed. The 6th Michigan had Spencers in two companies / part (PDF): the arms of its other companies are not stated; candidates sharps_carbine / burnside_carbine are inferred only (B.6.10 1st/7th Michigan row), not assigned", gap_ids=["G18"])
 UA("UA-MICH-1-7", "Michigan Brigade: 1st and 7th Michigan Cavalry", "Unknown; likely Sharps, Burnside or other (inferred)", "gap", [], weapons=[], unit_ids=["US.CAV.1MICH", "US.CAV.7MICH"], status="gap",
-   notes="Spencer is NOT allowed on these two regiments. Candidate arms (inferred): sharps_carbine, burnside_carbine", candidates_unconfirmed=["sharps_carbine", "burnside_carbine"], gap_ids=["G18"])
+   notes="Spencer is NOT allowed on these two regiments. Candidate arms (inferred): sharps_carbine, burnside_carbine", candidates_unconfirmed=["sharps_carbine", "burnside_carbine"], gap_ids=["G18"], register=["EG-UI-0002"])
 UA("UA-8IL", "Buford, 8th Illinois Cavalry", "Sharps carbine (Lt Marcellus Jones's first shot); Colt .36 and .44", "weak (documented for the Sharps first shot)", ["CWTalk-Buford", "CWNews-Carbine"],
    weapons=["sharps_carbine", "colt_36_unconfirmed", "colt_army_1860"], unit_ids=["US.CAV.8IL"], notes="the Sharps first shot is documented; the rest weak")
 UA("UA-12IL", "Buford, 12th Illinois (4 companies)", "Burnside, Colt .44 (86 Burnsides in June per the carbine returns)", "weak", ["CWTalk-Buford", "SBIR-Weapons"], weapons=["burnside_carbine", "colt_army_1860"], unit_ids=["US.CAV.12IL"])

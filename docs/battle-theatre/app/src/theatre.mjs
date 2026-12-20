@@ -24,6 +24,7 @@ import { mountChrome } from './ui/chrome.mjs';
 import { mountDock } from './ui/dock.mjs';
 import { mountPanels } from './ui/panels.mjs';
 import { mountCard } from './ui/card.mjs';
+import { mountHoldingStrip, HOLD_H, isUnplaced } from './ui/holding-strip.mjs';
 import { mountObjectCard } from './ui/object-card.mjs';
 import { mountCinema } from './ui/cinema.mjs';
 import { mountSoundBadge } from './ui/sound-panel.mjs';
@@ -118,7 +119,7 @@ export class Theatre {
       step('Building the controls', 0.9); await idle(); if (this.dead) return;
       this.controls = new Controls({ cam, canvas: this.els.canvas, T: this.T, scope: sc, reduceMotion: () => this.reduceMotion, onTap: (x, y, type) => this.tap(x, y, type), onHover: (x, y) => this.hoverAt(x, y), onMove: done => { if (done) this.bus.emit('camera-settled'); } });
       this.overlay = new Overlay({ canvas: this.els.overlay, stage: this.stage, layer: this.layer, cam, T: this.T, scope: sc }); this.sizeCanvas(true);
-      const m0 = performance.now(); mountChrome(this); const m1 = performance.now(); mountDock(this); const m2 = performance.now(); mountPanels(this); mountCard(this); mountCinema(this); mountObjectCard(this); if (this.audio) { try { mountSoundBadge(this); } catch (e) { console.warn('sound badge not mounted:', e); } }
+      const m0 = performance.now(); mountChrome(this); const m1 = performance.now(); mountDock(this); const m2 = performance.now(); mountPanels(this); mountCard(this); mountHoldingStrip(this); mountCinema(this); mountObjectCard(this); if (this.audio) { try { mountSoundBadge(this); } catch (e) { console.warn('sound badge not mounted:', e); } }
       this.setView('overview', true); this.installResize(); this.installKeys(); this.perf.mount = { chrome: m1 - m0, dock: m2 - m1, rest: performance.now() - m2 };
       // the added layers and panels (docs/EXT-CONTRACT.md): src/ext/index.mjs lists module paths; now that the renderer, the effects and the sound exist (and the controls and panels too),
       // each module is imported and its init(ctx) awaited, in the order of the list. A module that fails is logged and skipped. No list: nothing happens. ?ext=off skips all of it.
@@ -255,9 +256,9 @@ export class Theatre {
     const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; this.counters.frames++; const p5 = performance.now();
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
-    const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(u => u.tier === 'open gap' && !u.drawn).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
+    const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(isUnplaced).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
     this.overlay.cinema = !!st.cinema; { const now = performance.now(); if (!this._avT || now - this._avT > 400) { this._avT = now; const lg = this.root && this.root.querySelector('#bt-legend'), r = lg && lg.getClientRects().length ? lg.getBoundingClientRect() : null; this.overlay.avoid = r ? { right: r.right, top: r.top } : null; const cl = this.root && this.root.querySelector('#bt-cine-list'), cr = cl && cl.children.length && cl.getClientRects().length ? cl.getBoundingClientRect() : null; this.overlay.cineBelow = cr ? cr.bottom + 8 : 0; } }
-     this.overlay.insetTop = st.cinema ? Math.max(0, (this.cssH - this.cssW / 2) / 2) : 0; this.overlay.show = st.overlay; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
+     this.overlay.insetTop = st.cinema ? Math.max(0, (this.cssH - this.cssW / 2) / 2) : 0; this.overlay.show = st.overlay; this.overlay.dockExtra = this.root && this.root.dataset.hold === 'on' ? HOLD_H : 0; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
     if (this.structs) drawStructureMarks(this, this.overlay);
     this.drawRain(dt, wx);
     const p6 = performance.now(); this.bus.emit('frame', dt);

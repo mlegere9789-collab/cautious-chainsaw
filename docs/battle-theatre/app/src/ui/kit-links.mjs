@@ -8,7 +8,9 @@ export const WEAPON_FIELDS = ['weapon', 'bayonet', 'sidearm_sword'];
 export const REGISTER_NAMES = {
   'EG-0979': ['3inch_navy_rifle', 'ames_rifled_bronze_napoleon', 'blakely_12pdr', 'colt_36_unconfirmed', 'colt_navy_1851', 'colt_pocket_revolver', 'enfield_musketoon', 'field_finds_any_arm', 'gallager_carbine', 'imported_arms_not_covered', 'kerr_rifle', 'lorenz_m1854', 'merrill_carbine', 'other_revolvers_gap', 'p1856_58_enfield_short', 'revolver_unspecified', 'revolving_and_other_breechloaders_gap', 'richmond_rifle', 'scoped_target_rifle', 'sharps_hankins_carbine', 'sharps_unspecified_pattern', 'smith_carbine', 'smoothbore_69_musket_unspecified', 'springfield_model_unspecified'],
 };
-export const registerOf = id => Object.keys(REGISTER_NAMES).find(k => REGISTER_NAMES[k].includes(id)) || null;
+// the register entry of a gap row: the row's own `register` key in the data (kit/weapons.json; gate Q23.8 reads that key), else the entry that names it in its description (REGISTER_NAMES). One id, the first.
+export const registerOf = (id, row) => registersOf(id, row)[0] || null;
+export const registersOf = (id, row) => { const own = row && Array.isArray(row.register) ? row.register.filter(x => typeof x === 'string' && x) : []; return own.length ? own : Object.keys(REGISTER_NAMES).filter(k => REGISTER_NAMES[k].includes(id)); };
 
 // the kit row of an item id and where it lives; null when the kit data holds none (the card then says so)
 export function kitRow(kit, id) {
@@ -24,9 +26,9 @@ const TIER_OF = t => (t === 'gap' ? 'open gap' : t);
 export function kitLine(kit, id, deps = {}) {
   const glyph = deps.glyph || (() => ''), reg = deps.regLink || ((i, t) => esc(t || i)), href = deps.fileHref || (f => f), k = kitRow(kit, id);
   if (!k) return `<span class="mini" data-kit-entry="none" data-gap="true">${esc(id)}: no row of the kit data holds this item (marked gap)</span>`;
-  const gap = isGapRow(k.row), tier = TIER_OF(k.row.tier || (gap ? 'open gap' : null)), r = gap ? registerOf(id) : null;
+  const gap = isGapRow(k.row), tier = TIER_OF(k.row.tier || (gap ? 'open gap' : null)), rs = gap ? registersOf(id, k.row) : [];
   const link = `<a href="${esc(href(k.file))}" target="_blank" rel="noopener" data-kit-entry="${esc(id)}">${esc(k.file.replace('kit/', ''))} › ${esc(k.path)}</a>`;
   const tierBit = tier ? ` · ${glyph(tier, 11)}${esc(tier)}` : '';
-  const gapBit = gap ? ` · <b data-kit-gap="${esc(id)}">Gap ${esc((k.row.gap_ids || []).join(', ') || (k.row.placeholder ? 'placeholder row' : 'row without specification'))}</b> · ${r ? reg(r, 'Register ' + r) : '<span data-kit-gap-unregistered>no register entry names this gap yet</span>'}` : '';
+  const gapBit = gap ? ` · <b data-kit-gap="${esc(id)}">Gap ${esc((k.row.gap_ids || []).join(', ') || (k.row.placeholder ? 'placeholder row' : 'row without specification'))}</b> · ${rs.length ? rs.map(r => reg(r, 'Register ' + r)).join(' ') : '<span data-kit-gap-unregistered>no register entry names this gap yet</span>'}` : '';
   return `<span class="mini" data-kit-line="${esc(id)}">Kit entry ${link}${tierBit}${gapBit}</span>`;
 }
