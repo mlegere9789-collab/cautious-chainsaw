@@ -67,3 +67,8 @@ READS[('T1-162', 0)] = (1, "1 hit, read: a report of the destruction at a railro
 # ---- batch 6
 READS[('T1-186', 0)] = (1, "1 hit, read: a Confederate report of the action at a town in June 1863: Bozang and his command 'were forced from their position in a narrow street, and compelled to surrender'; not Ewell's reasons of Jul 1")
 READS[('T1-195', 0)] = (1, "1 hit, read: Slocum's report: Geary's division, 'by some unfortunate and unaccountable mistake', took the road to Two Taverns crossing Rock Creek (the pattern matched inside 'mistake'); no fog")
+
+# ---- batch 7
+READS[('T1-200', 0)] = (1, "1 hit, read: Slocum's report of Jul 2: 'after a severe engagement of nearly three hours' duration, General Greene remained in possession of the left of our line of works' (the fight, not the building of the works)")
+READS[('T1-211', 0)] = (3, "3 hits, all read: Calef (Roder's section shelling the enemy's sharpshooters at buildings near his position); a report of Jul 12 (the enemy's sharpshooters on the Boonsborough road); Munford's sharpshooters pressing the enemy to Beverly Ford (Jun 9). None concerns the 5th Alabama Battalion's night of Jul 1")
+READS[('T1-219', 1)] = (1, "1 hit, read: a brigade report: the remaining regiments, 'through some mistake', were placed in the same line on the night of the 1st (the pattern matched inside 'mistake'); no fog or dew")

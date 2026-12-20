@@ -129,8 +129,9 @@ def T1_191():
 
 def T1_192():
     r = R('T1-192', tags='SS; EARTH-CR')
-    r.el('time', 'Jul 1 ≈20:00', 'Birney reached Gettysburg at 5.30 p. m.; about 7 p. m. Slocum and Sickles arrived at the cemetery; Ward: about dark; Moore: a short time before sunset', DOC, CONF, ['b_530', 'how_7', 'w_dark', 'm_sunset'], scenario=['S1', 'S2', 'S3', 'S4'])
-    r.el('place', 'Cemetery Ridge', 'The Third Corps by the Emmitsburg road toward Gettysburg (Moore); the Third Corps head (Hancock)', DOC, PART, ['m_sunset', 'h_head'], note='Cemetery Ridge is not named in the passages')
+    recut(r, 'T1-192', 'h_head', ["Major-General Slocum arrived on the field", "functions had ceased, I transferred the command to him. The head of the Third Corps appeared in sight shortly afterward, on the"], 'hh')
+    r.el('time', 'Jul 1 ≈20:00', 'Birney reached Gettysburg at 5.30 p. m.; Hancock: the head of the Third Corps appeared in sight shortly after Slocum took command; about 7 p. m. Slocum and Sickles arrived at the cemetery; Ward: about dark; Moore: a short time before sunset', DOC, CONF, ['b_530', 'hh', 'how_7', 'w_dark', 'm_sunset'], scenario=['S1', 'S2', 'S3', 'S4'])
+    r.el('place', 'Cemetery Ridge', 'The Third Corps by the Emmitsburg road toward Gettysburg (Moore); the Third Corps head (Hancock)', DOC, PART, ['m_sunset', 'hh'], note='Cemetery Ridge is not named in the passages')
     r.el('unit', 'III Corps (Birney’s division)', base=1)
     r.el('action', 'Arrives at dusk (III Corps ≈20:00)', 'Ward: the brigade arrived at Gettysburg about dark; Moore: a short time before sunset; Birney: 5.30 p. m.', DOC, CONF, ['w_dark', 'm_sunset', 'b_530'], scenario=['S1', 'S2', 'S3', 'S4'])
     r.el('plan note', 'SS “dusk”; Wikipedia Cemetery Ridge ≈20:00', base=7)

@@ -118,18 +118,19 @@ def T1_177():
     recut(r, 'T1-177', 'h_56', ['Between 5 and 6 o\'clock, my dispositions having been completed, Major-General Slocum arrived on the field', 'I transferred the command to him'], 'h56')
     r.el('time', 'Jul 1 ≈18:00', "Slocum arrived between 5 and 6 o'clock (Hancock); Hancock's written order reached Howard at 7, Slocum being present; about 7 p. m. Slocum and Sickles arrived (Howard; Meade)", DOC, CONF, ['h56', 'how_7', 'how_rep7', 'mea_7'], scenario=['S1', 'S2'])
     r.el('place', 'Cemetery Hill', 'Cemetery Hill: the north front under Wainwright', DOC, SUP, ['hunt_north'])
-    r.el('unit', 'Slocum; Hancock', base=1, note=None)
+    r.el('unit', 'Slocum; Hancock', 'Slocum arrived on the field and Hancock, considering that his functions had ceased, transferred the command to him (Hancock)', DOC, SUP, ['h56'])
     r.el('action', 'Slocum takes over command of the field', base=2)
-    r.el('plan note', '≈18:00 (WHN) vs 17:30 approach (SS)', base=1, note=None)
+    r.el('plan note', '≈18:00 (WHN) vs 17:30 approach (SS)', 'Slocum arrived between 5 and 6 o\'clock and Hancock transferred the command (Hancock)', DOC, CONF, ['h56', 'how_7'], scenario=['S1', 'S2'])
     nc_tail(r, 'II Corps arrival at night', NC_TABLE)
     return r
 
 
 def T1_178():
     r = R('T1-178', tags='OR-Williams')
+    recut(r, 'T1-178', 'r_cmd', ['At daylight of July 2, shots were exchanged between our pickets and those of the enemy, with some slight loss on our side', 'Brig. Gen. A. S. Williams. I now received orders from General Williams to take command of the division, General Williams having been placed in command of the corps'], 'rc')
     r.el('time', 'Jul 1 evening', 'About sunset the division took up a position (Ruger)', DOC, SUP, ['r_sunset'])
     r.el('place', 'Two Taverns to the Baltimore Pike', 'At Two Taverns the division received information; it moved up the pike and near Rock Creek was directed by a cross-road toward a hill; a position nearer the Baltimore pike', DOC, SUP, ['w_tt', 'w_hill', 'w2_biv'])
-    r.el('unit', 'Williams’ 1st Division (Ruger takes over; Williams commands the corps)', base=5, note=None)
+    r.el('unit', 'Williams’ 1st Division (Ruger takes over; Williams commands the corps)', 'Slocum turned the temporary command of the corps to Williams; Ruger took the division on orders from Williams (Ruger: at daylight of July 2 he received the orders)', DOC, SUP, ['w_cmd', 'rc'])
     r.el('action', 'Marches to Two Taverns, is told of the retreat,', base=1)
     r.el('action', 'heads for a commanding hill east of town,', base=2)
     r.el('action', 'finds it held,', 'When about to assault the position the division was ordered to withdraw, as the Union troops had retired (Williams)', DOC, PART, ['w_back'], note="'finds it held' is the plan's reading of the withdrawal")
