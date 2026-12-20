@@ -63,3 +63,7 @@ READS[('T1-146', 0)] = (3, "3 hits, all read: Brady (17th Connecticut): Lieutena
 READS[('T1-148', 0)] = (1, "1 hit, read: a regimental report: 'the one hundred and forty-ninth and one hundred and forty-third had been ordered by command of Colonel Stone. It was in the hottest of the fire that I assumed the command'; no capture of Stone")
 READS[('T1-154', 1)] = (7, "7 hits, all read: reports of other days and units (the enemy's sharpshooters on Jul 3 in four Union reports; Austrian rifles taken from the mounted sharpshooters of Fitz. Lee's brigade; arms captured by Hampton's brigade, chiefly Smith's carbines; Gibson's sharpshooters of a cavalry regiment). None names the arms of Blackford's battalion")
 READS[('T1-162', 0)] = (1, "1 hit, read: a report of the destruction at a railroad station (a large wood-shed filled with wood among property burned); not a woodshed where General Schimmelfennig hid")
+
+# ---- batch 6
+READS[('T1-186', 0)] = (1, "1 hit, read: a Confederate report of the action at a town in June 1863: Bozang and his command 'were forced from their position in a narrow street, and compelled to surrender'; not Ewell's reasons of Jul 1")
+READS[('T1-195', 0)] = (1, "1 hit, read: Slocum's report: Geary's division, 'by some unfortunate and unaccountable mistake', took the road to Two Taverns crossing Rock Creek (the pattern matched inside 'mistake'); no fog")
