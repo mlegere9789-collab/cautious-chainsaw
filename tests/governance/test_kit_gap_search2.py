@@ -242,6 +242,33 @@ class PrintedForms(unittest.TestCase):
         self.assertIsNone(rx.search("Second Potomac Home Brigade, Maryland Volunteers"))
 
 
+class InscriptionScope(unittest.TestCase):
+    """A monument inscription is one statement of its unit across its sentences."""
+    GAP = {'fields': [('strength', 'strength', None)]}
+    TEXT = ("Rigby's Battery \"A\" 1st Maryland Light Artillery, Capt. Jas. H. Rigby occupied this position. On the right side. Organized at Baltimore. "
+            "On the left side, Losses in Action, Killed 5. Wounded 18. Missing 3. Total 26. Strength at Gettysburg. Officers 4. Enlisted men 102, All of the monuments")
+
+    def test_the_figure_after_the_losses_is_found(self):
+        hits = S.inscription_hits(self.TEXT, 0, 30, self.GAP)
+        self.assertTrue(hits and 'Strength at Gettysburg' in hits[0][1])
+
+    def test_a_sentence_without_an_inscription_is_not(self):
+        self.assertEqual(S.inscription_hits("The battery was posted. Strength at Gettysburg was great.", 0, 10, self.GAP), [])
+
+    def test_only_for_the_field_of_strength(self):
+        self.assertEqual(S.inscription_hits(self.TEXT, 0, 30, {'fields': [('casualties', 'casualties', None)]}), [])
+
+    def test_the_effective_strength_of_a_damaged_print(self):
+        t = "inscription: 1st Reg't Eastern Shore Maryland Vol. Infantry. Organized at Cambridge. Etiective strength July 3d, 1863. 583. Casualties: Killed 5."
+        self.assertTrue(S.inscription_hits(t, 0, 20, self.GAP))
+
+
+class ApplyHelpers(unittest.TestCase):
+    def test_error_keys_are_the_code_and_the_line_of_each_error(self):
+        txt = "  ERROR WAIVER           line 75    us-3c-1d:0075      stale\n  warn  PAGE line 3 us-3c-1d:0003 x\n  ERROR ANCHOR line 12 us-1c:0003 q"
+        self.assertEqual(S.error_keys(txt), {('WAIVER', 'us-3c-1d:0075'), ('ANCHOR', 'us-1c:0003')})
+
+
 class Qc13Fixtures(unittest.TestCase):
     def test_the_five_qc13_gap_defect_lines_still_fail_as_they_did(self):
         import json

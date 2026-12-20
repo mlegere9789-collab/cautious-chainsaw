@@ -434,11 +434,11 @@ def scan_key(rel):
 # bodies the number-and-state form cannot name (batteries known by state and letter, companies, a legion): the printed forms
 _ST = r"(?:the\s+)?"
 EXTRA_PATTERNS = {
-    'us-12c-art-pae': [r"Batter(?:y|ies)\s+(?:[A-Z]\s*(?:and|&|,)\s*)?E\b[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+E\b", r"Independent\s+Battery\s+E\b"],
-    'us-art-reserve-mcgilvery-pac': [r"Batter(?:y|ies)\s+C(?:\s*(?:and|&|,)\s*F)?[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+C\b", r"Independent\s+Batter(?:y|ies)\s+C\b", r"Independent\s+Batteries\s+C\s*(?:and|&)\s*F\b"],
-    'us-art-reserve-mcgilvery-paf': [r"Batter(?:y|ies)\s+(?:C\s*(?:and|&|,)\s*)?F[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+F\b", r"Independent\s+Batter(?:y|ies)\s+F\b", r"Independent\s+Batteries\s+C\s*(?:and|&)\s*F\b"],
-    'us-art-reserve-huntington-wvc': [r"Battery\s+C,?\s+(?:of\s+the\s+)?(?:1st\s+|First\s+)?West\s+Virginia", r"West\s+Virginia\s+(?:Light\s+)?(?:Artillery\s+)?Battery\s+C\b", r"1st\s+West\s+Virginia\s+(?:Light\s+)?Artillery,?\s+Battery\s+C\b"],
-    'us-art-reserve-fitzhugh-mda': [r"Battery\s+A,?\s+(?:of\s+the\s+)?(?:1st\s+|First\s+)?Maryland", r"Maryland\s+(?:Light\s+)?(?:Artillery\s+)?Battery\s+A\b", r"1st\s+Maryland\s+(?:Light\s+)?Artillery,?\s+Battery\s+A\b"],
+    'us-12c-art-pae': [r"Batter(?:y|ies)\s+(?:[A-Z]\s*(?:and|&|,)\s*)?[\"\u201c\u201d']?E[\"\u201c\u201d']?[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+[\"\u201c\u201d']?E[\"\u201c\u201d']?\b", r"Independent\s+Battery\s+[\"\u201c\u201d']?E[\"\u201c\u201d']?\b"],
+    'us-art-reserve-mcgilvery-pac': [r"Batter(?:y|ies)\s+[\"\u201c\u201d']?C[\"\u201c\u201d']?(?:\s*(?:and|&|,)\s*F)?[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+[\"\u201c\u201d']?C[\"\u201c\u201d']?\b", r"Independent\s+Batter(?:y|ies)\s+[\"\u201c\u201d']?C[\"\u201c\u201d']?\b", r"Independent\s+Batteries\s+C\s*(?:and|&)\s*F\b"],
+    'us-art-reserve-mcgilvery-paf': [r"Batter(?:y|ies)\s+(?:C\s*(?:and|&|,)\s*)?[\"\u201c\u201d']?F[\"\u201c\u201d']?[,.]?\s*(?:of\s+the\s+)?(?:Independent\s+)?(?:Light\s+)?(?:Artillery,?\s+)?(?:Pennsylvania|Penn\.|Pa\.)", r"Pennsylvania\s+(?:Independent\s+|Light\s+)*(?:Artillery\s+)?Batter(?:y|ies)\s+[\"\u201c\u201d']?F[\"\u201c\u201d']?\b", r"Independent\s+Batter(?:y|ies)\s+[\"\u201c\u201d']?F[\"\u201c\u201d']?\b", r"Independent\s+Batteries\s+C\s*(?:and|&)\s*F\b"],
+    'us-art-reserve-huntington-wvc': [r"Battery\s+[\"\u201c\u201d']?C[\"\u201c\u201d']?,?\s+(?:of\s+the\s+)?(?:1st\s+|First\s+)?West\s+Virginia", r"West\s+Virginia\s+(?:Light\s+)?(?:Artillery\s+)?Battery\s+[\"\u201c\u201d']?C[\"\u201c\u201d']?\b", r"1st\s+West\s+Virginia\s+(?:Light\s+)?Artillery,?\s+Battery\s+[\"\u201c\u201d']?C[\"\u201c\u201d']?\b"],
+    'us-art-reserve-fitzhugh-mda': [r"Battery\s+[\"\u201c\u201d']?A[\"\u201c\u201d']?,?\s+(?:of\s+the\s+)?(?:1st\s+|First\s+)?Maryland", r"Maryland\s+(?:Light\s+)?(?:Artillery\s+)?Battery\s+[\"\u201c\u201d']?A[\"\u201c\u201d']?\b", r"(?:1st|First)\s+Maryland\s+(?:Light\s+)?(?:Artillery,?\s+)?Battery\s+[\"\u201c\u201d']?A[\"\u201c\u201d']?\b", r"Rigby'?s\s+(?:Maryland\s+)?Batter(?:y|ies)"],
     'US.ART.9th_Mich': [r"(?:9th|Ninth)\s+(?:Michigan|Mich\.)\s+(?:Light\s+|Independent\s+)*Batter(?:y|ies)", r"9th\s+Michigan\s+Artillery"],
     'us-2c-2d-1comass': [r"(?:1st|First)\s+(?:Co\.|Company)\s+(?:of\s+)?Massachusetts\s+(?:Sharp-?\s?shooters|Volunteers)", r"Andrew\s+Sharp-?\s?shooters", r"Massachusetts\s+Sharp-?\s?shooters"],
     'US.MN_CO_L': [r"Company\s+L,?\s+(?:of\s+the\s+)?(?:1st|First)\s+(?:Regiment\s+)?Minnesota", r"(?:1st|First)\s+Minnesota[^.]{0,40}Company\s+L\b", r"Minnesota\s+(?:Company\s+L|Sharp-?\s?shooters)"],
@@ -700,6 +700,24 @@ def table_header(text, s, back=4000):
 def hits_in_sentence(region, s_rel, e_rel, field, kf, frx, kind):
     lo, hi = sentence_window(region, s_rel, e_rel)
     return [(lo + p, w) for p, w in stmt_hits(region[lo:hi], field, kf, frx, kind)]
+
+
+# a monument inscription is one statement of the unit across its sentences: 'Rigby's Battery A, 1st Maryland Light Artillery ... Losses in Action ... Strength at Gettysburg. Officers 4. Enlisted men 102'
+INSCR_CONTEXT = re.compile(r"inscri|monument|tablet|On\s+the\s+(?:front|right|left|rear|reverse|obverse|east|west|north|south)\b|Tribute|Casualties[:.]|Organized\s|Mustered\s+in|Losses\s+in\s+Action|Killed\s+\d|Total\s+\d", re.I)
+INSCR_CUE = re.compile(r"(?:[Ee][A-Za-z]{1,3}ective\s+(?:strength|force)|Strength\s+at\s+Gettysburg|(?:Went|Carried|Taken)\s+into\s+(?:the\s+)?(?:action|fight|battle)\s+with|Number\s+(?:engaged|present)|Present\s+at\s+Gettysburg|Present\s+for\s+duty|Engaged[,.]?\s+\d{2,4}\b|Strength[,.]?\s+(?:\d{2,4}|officers))[^\n]{0,60}?\d", re.I)
+INSCR_SPAN = 1800
+
+
+def inscription_hits(text, s, e, gap):
+    """For a gap of strength: the figure statements of an inscription that follows the mention within the span, when the mention stands in an inscription block."""
+    if not any(f == 'strength' for f, _kf, _rx in gap['fields']):
+        return []
+    if not INSCR_CONTEXT.search(text[max(0, s - 500):min(len(text), e + INSCR_SPAN)]):
+        return []
+    out = []
+    for m in INSCR_CUE.finditer(text[e:e + INSCR_SPAN]):
+        out.append((e + m.start() - s, m.group()[:24]))
+    return out
 
 
 def field_word_near(t, s, e, gap, width=220):
@@ -1039,6 +1057,8 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                                 hdr = table_header(text, s) if len(TABLE_FIG.findall(region[:300])) >= 2 else ''
                             hits += stmt_hits(region, f, kf, rx, kind, hdr)
                     if not hits:
+                        hits = [(s - lo + p, w) for p, w in inscription_hits(text, s, e, g)]
+                    if not hits:
                         if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
                             counts[g['id']]['X2_SCOPE'] += 1
                             res['X2_SCOPE'].add((g['id'], uid, rel, s, e, kind))
@@ -1067,6 +1087,8 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                             hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
                         else:
                             hits += stmt_hits(region, f, kf, rx, kind)
+                    if not hits:
+                        hits = [(s - lo + p, w) for p, w in inscription_hits(text, s, e, g)]
                     if not hits:
                         if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
                             counts[g['id']]['X2_SCOPE'] += 1
@@ -1103,6 +1125,8 @@ def run_search(scan_path, out_path, groups=None, seed=20261220):
                     hits = []
                     for f, kf, rx in g['fields']:
                         hits += hits_in_sentence(region, s - lo, e - lo, f, kf, rx, kind)
+                    if not hits:
+                        hits = [(s - lo + p, w) for p, w in inscription_hits(text, s, e, g)]
                     if not hits:
                         if field_word_near(text, s, e, g) or any(rx.search(region) for _f, _kf, rx in g['fields']):
                             counts[g['id']]['X2_SCOPE'] += 1
@@ -1432,6 +1456,16 @@ def _write_atomic(path, data, expect_sha):
     return True
 
 
+def error_keys(text):
+    """{(code, line id)} of the ERROR lines of a checker run."""
+    out = set()
+    for ln in text.splitlines():
+        m = re.match(r'^\s+ERROR\s+(\S+)\s+line\s+\d+\s+(\S+)', ln)
+        if m:
+            out.add((m.group(1), m.group(2)))
+    return out
+
+
 def cmd_apply(plan_path, scratch_dir):
     """Apply a plan to a group file and to the record: the gaps of the plan are dispositioned by the precision search (scope and note), the units of the plan that now have a line leave their gaps, the new lines are
     appended, both checkers must exit 0 on a scratch copy, and the files are replaced only if they did not change meanwhile."""
@@ -1527,10 +1561,22 @@ def cmd_apply(plan_path, scratch_dir):
         # the checkers read the record at its place: run them with the scratch record through the environment of the process
         env = dict(os.environ, KIT_GAP_RECORD=rec_scratch)
         ok = True
+        base = None
         for extra in (['--coverage', '--require-complete'], ['--strict']):
-            r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'kit_evidence_check.py'), group, '--file', scratch, '--quiet'] + extra, env=env, capture_output=True, text=True)
+            r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'kit_evidence_check.py'), group, '--file', scratch] + extra, env=env, capture_output=True, text=True)
             print(group, extra, 'exit', r.returncode)
-            if r.returncode != 0:
+            if r.returncode != 0 and extra == ['--strict']:
+                # the strict check also reads the lines other lanes edit: the change must add no error of its own to those already at the file as it stands
+                rb = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'kit_evidence_check.py'), group, '--file', gpath, '--strict'], capture_output=True, text=True)
+                base = error_keys(rb.stdout)
+                mine = error_keys(r.stdout)
+                new_errors = sorted(mine - base)
+                if not new_errors and mine:
+                    print(group, 'strict: %d error(s) stand that are not of this change (%s)' % (len(mine), ', '.join('%s %s' % k for k in sorted(mine))))
+                    continue
+                print('\n'.join('  new error %s %s' % k for k in new_errors) or r.stdout[-3000:], r.stderr[-1500:])
+                ok = False
+            elif r.returncode != 0:
                 print(r.stdout[-3000:], r.stderr[-1500:])
                 ok = False
         if not ok:
