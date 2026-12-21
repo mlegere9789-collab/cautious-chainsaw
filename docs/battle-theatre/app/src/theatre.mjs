@@ -16,6 +16,7 @@ import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
 import { Director } from './director.mjs';
+import { focusDistance, FOCUS_MIN_M } from './lens-focus.mjs';
 const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
 import { computeGrade, vignetteCSS } from './grade.mjs';
 import { Controls } from './controls.mjs';
@@ -285,15 +286,22 @@ export class Theatre {
   }
   // Lens of the cinema view: depth of field focused on what the camera looks at (the director's aim, else the ground at the middle of the picture) and motion blur from the camera's own move. The prototype's post
   // pass runs its eight taps either way, so the options cost no extra pass; both are off outside the cinema view and under reduced motion, and each has a switch in Settings. A look, not a record.
+  // the footprints (the stage's own, in the unit's frame) of the present units within `reach` metres of the camera: what the lens may focus on (lens-focus.mjs)
+  nearFootprints(c, reach) {
+    const st = this.stage, out = this._fps || (this._fps = []); let n = 0; if (!st || !st.present) return out.slice(0, 0);
+    for (let i = 0, nL = this.layer.units.length; i < nL; i++) { if (!st.present[i] || Math.hypot(st.cx[i] - c.x, st.cz[i] - c.z) > reach) continue; const f = out[n] || (out[n] = { x: 0, z: 0, c: 1, s: 0, b: null }); st.footprint(i, f); n++; }
+    out.length = n; return out;
+  }
   applyLens(dt) {
     const R = this.host && this.host.R; if (!R || !R.o || !R.o.flags) return; const S = this.state.settings, on = this.state.cinema && !this.reduceMotion, c = this.cam;
     const dof = on && S.lensDof !== false ? 1 : 0, mb = on && S.lensBlur !== false ? 1 : 0; R.o.flags.dof = dof; R.o.flags.mblur = mb; R.o.dofStrength = LENS.dof; R.o.mblurStrength = LENS.blur;
     if (!dof) return;
     let target = 120; const d = this.director;
-    const rack = d && d.active && d.rackM != null ? d.rackM : null; if (rack != null) { this._focus = rack; R.focus = Math.max(8, rack); return; }       // a rack focus (the director's shot pulls it, round 7): the pull is the shot's own easing, not the lens's smoothing
+    if (this.focusOverrideM != null) { this._focus = this.focusOverrideM; R.focus = Math.max(FOCUS_MIN_M, this.focusOverrideM); return; }       // a scripted camera (a review harness, a later beat) names its own focus distance in metres; null: the lens finds it
+    const rack = d && d.active && d.rackM != null ? d.rackM : null; if (rack != null) { this._focus = rack; R.focus = Math.max(FOCUS_MIN_M, rack); return; }       // a rack focus (the director's shot pulls it, round 7): the pull is the shot's own easing, not the lens's smoothing
     if (d && d.active && d.pos) target = Math.hypot(d.pos.x - c.x, this.T.h(d.pos.x, d.pos.z) + 3 - c.y, d.pos.z - c.z);
-    else { const f = c.fwd; let t = 20; for (; t < 2500; t += 25) if (c.y + f[1] * t < this.T.h(c.x + f[0] * t, c.z + f[2] * t)) break; target = Math.min(t, 2500); }
-    const k = this._focus == null ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) / 0.35); this._focus = (this._focus ?? target) + (target - (this._focus ?? target)) * k; R.focus = Math.max(8, this._focus);
+    else target = focusDistance(c, this.T.h.bind(this.T), this.nearFootprints(c, 400));       // round 8: the first rank of men the centre ray passes through, else the ground (lens-focus.mjs)
+    const k = this._focus == null ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) / 0.35); this._focus = (this._focus ?? target) + (target - (this._focus ?? target)) * k; R.focus = Math.max(FOCUS_MIN_M, this._focus);
   }
   applyGrade(lt, smp) {
     const g = computeGrade(lt.tint, { cinema: !!this.state.cinema }), key = g.mul.join(',') + '|' + g.lift.join(',') + '|' + g.vignette;
