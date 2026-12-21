@@ -492,6 +492,40 @@ def qc20a_tests():
     ok('QC-20 STRAY_ANCHOR_NAME: an OCR-damaged given name of the same man is not a hit', 'STRAY_ANCHOR_NAME' not in codes(dict(base, tier='inferred', value={'name': 'George F. McFarland'}, anchor=[{'text': 'Report of Lieut. Col. Oeorge F. McFarland, One hundred', 'offset': 1}])))
 
 
+def qc21a_tests():
+    import kit_evidence_qc21a as Q
+    base = {'type': 'evidence', 'id': 't:0001', 'field': 'strength', 'tier': 'documented', 'source_id': 'PA-GB-1914-v2', 'quote': 'Present for duty June 30, 28 officers and 392 men.', 'value': {}}
+    codes = lambda o, raw=None, a=None, b=None: [c for c, _m in Q.line_findings(o, raw, a, b)]
+    q = base['quote']
+    raw = 'WASHINGTON, June 21, 1888. Major SAMUEL HARPER, Pittsburgh, Pa.: SIR: I have the honor to furnish the following. Strength at Gettysburg. ' + q + ' Losses at Gettysburg.'
+    s0 = raw.index(q)
+    ok('QC-21 NOTE_LETTER_ADDRESSEE: a letter to Harper called a letter to the Board', 'NOTE_LETTER_ADDRESSEE' in codes(dict(base, note="Letter of the Adjutant General's Office to the Pennsylvania Board of Commissioners."), raw, s0, s0 + 40))
+    raw2 = "WASHINGTON, November 8, 1889. Colonel JOHN P. NICHOLSON, Secretary Penn'a Board of Commissioners: SIR: I have the honor. " + q
+    ok('QC-21 NOTE_LETTER_ADDRESSEE: a letter to the Secretary of the Board is not a hit', 'NOTE_LETTER_ADDRESSEE' not in codes(dict(base, note='Letter to Colonel John P. Nicholson, Secretary of the Pennsylvania Board of Commissioners.'), raw2, raw2.index(q), raw2.index(q) + 40))
+    ok('QC-21 NOTE_LETTER_UNPRINTED: the day before the march', 'NOTE_LETTER_UNPRINTED' in codes(dict(base, note='the figure is the return of 30 June 1863, the day before the march.'), raw, s0, s0 + 40))
+    ok('QC-21 NOTE_LETTER_UNPRINTED: another source is not read', 'NOTE_LETTER_UNPRINTED' not in codes(dict(base, source_id='OR27-1', note='the day before the march.'), raw, s0, s0 + 40))
+    own = {'type': 'evidence', 'id': 'cs-cav:0001', 'field': 'casualties', 'quote_mode': 'image_row', 'tier': 'documented', 'quote': '9th Virginia', 'value': {'label_read': '9th Virginia'},
+           'note': 'The OCR of this page lacks most row labels; the quote is the nearest printed label (the heading of the brigade) and the row was read from the scan.'}
+    ok('QC-21 NOTE_NEAREST_LABEL_OWN: the quote is the row\'s own label', 'NOTE_NEAREST_LABEL_OWN' in codes(own))
+    ok('QC-21 NOTE_NEAREST_LABEL_OWN: a brigade heading is the nearest label', 'NOTE_NEAREST_LABEL_OWN' not in codes(dict(own, quote="Hampton's Brigade.")))
+    tot = {'type': 'evidence', 'id': 'cs-mclaws:0001', 'field': 'casualties', 'quote_mode': 'image_row', 'tier': 'documented', 'quote': 'Total. Semmes^ Brigade.', 'value': {'label_read': 'Total (Kershaw)'}, 'note': 'x'}
+    ok('QC-21 TOTAL_ROW_OTHER_BRIGADE: the Total of Kershaw quoted by the next heading', 'TOTAL_ROW_OTHER_BRIGADE' in codes(tot))
+    ok('QC-21 TOTAL_ROW_OTHER_BRIGADE: an anchor on the heading above the row', 'TOTAL_ROW_OTHER_BRIGADE' not in codes(dict(tot, anchor=[{'text': "Kershaw's Brigade.", 'offset': 1}])))
+    row = {'type': 'evidence', 'id': 'cs-johnson:0001', 'field': 'strength', 'tier': 'inferred', 'quote': 'x', 'value': {'men': 'aggregate', 'row': [21, 165, 187], 'row_columns': ['present_officers', 'present_men', 'aggregate_present']}, 'note': 'Field return.'}
+    ok('QC-21 PRINTED_SUM_NOT_SAID: an aggregate that differs from officers and men', 'PRINTED_SUM_NOT_SAID' in codes(row))
+    ok('QC-21 PRINTED_SUM_NOT_SAID: the note that says it is not a hit', 'PRINTED_SUM_NOT_SAID' not in codes(dict(row, note='The printed aggregate, 187, differs from the sum of the two columns, 21 + 165 = 186.')))
+    ok('QC-21 NOTE_RETURN_COLUMNS: the boilerplate sentence', 'NOTE_RETURN_COLUMNS' in codes(dict(row, note='The field return of 20 July and the monthly return of July (31 July) give present for duty (officers, men), effective total present, aggregate present.')))
+    ok('QC-21 NOTE_SCOPE_ARMY_WIDE: the shoe sentence only', 'NOTE_SCOPE_ARMY_WIDE' in codes({'type': 'evidence', 'id': 'cs-early:0001', 'field': 'dress', 'kit_field': 'shoes', 'quote': 'x', 'note': 'Army-wide statement of Early about the whole army.'}) and 'NOTE_SCOPE_ARMY_WIDE' not in codes({'type': 'evidence', 'id': 'cs-early:0002', 'field': 'arms', 'kit_field': 'weapon', 'quote': 'x', 'note': 'Army-wide statement of Early about the whole army.'}))
+    ok('QC-21 SHOES_ITEM_NOT_FOOTWEAR: ragged under shoes', 'SHOES_ITEM_NOT_FOOTWEAR' in codes({'type': 'evidence', 'id': 't:0002', 'field': 'dress', 'kit_field': 'shoes', 'value': {'items': [{'printed': 'barefooted'}, {'printed': 'ragged'}]}}))
+    ok('QC-21 SHOES_ITEM_NOT_FOOTWEAR: leggings and bare feet are footwear', 'SHOES_ITEM_NOT_FOOTWEAR' not in codes({'type': 'evidence', 'id': 't:0003', 'field': 'dress', 'kit_field': 'shoes', 'value': {'items': [{'printed': 'white leggings'}, {'printed': 'bare feet'}]}}))
+    ok('QC-21 VALUE_NOTE_TRUNCATED: a note cut at 300 characters', 'VALUE_NOTE_TRUNCATED' in codes({'type': 'evidence', 'id': 't:0004', 'field': 'casualties', 'value': {'note': 'x' * 296 + ' the'}}))
+    ok('QC-21 SHARE_BELOW_PRINTED_WORD: predominate with share some', 'SHARE_BELOW_PRINTED_WORD' in codes({'type': 'evidence', 'id': 't:0005', 'field': 'dress', 'quote': 'x', 'value': {'items': [{'printed': 'felt hats', 'share': 'some', 'note': 'felt hats predominate'}]}}))
+    ok('QC-21 STATEMENT_QUANTIFIER: many for a few', 'STATEMENT_QUANTIFIER' in codes({'type': 'evidence', 'id': 't:0006', 'field': 'dress', 'quote': 'retaining them there with a few men', 'value': {'statement': 'many men stayed with the colors', 'items': []}}))
+    r3 = 'On the 2d the lieutenant visited the field. ' + 'x' * 1500 + ' Captain Mass was wounded. The night of July 1 was anxious.'
+    s3 = r3.index('Captain Mass')
+    ok('QC-21 NOTE_FIRST_NAMED_AFTER: a day the passage names before the quote', 'NOTE_FIRST_NAMED_AFTER' in codes({'type': 'evidence', 'id': 't:0007', 'field': 'officer', 'quote': 'Captain Mass was wounded', 'note': 'the 2d is first named after the quote.', 'value': {}}, r3, s3, s3 + 20))
+
+
 def qc18b_tests():
     import kit_evidence_qc18b as Q
     base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
@@ -554,6 +588,7 @@ def main():
     qc19b_tests()
     qc20a_tests()
     qc20b_tests()
+    qc21a_tests()
     qc18_tests()
     plan_tests()
     try:
