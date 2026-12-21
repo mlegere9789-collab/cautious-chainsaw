@@ -8,7 +8,7 @@ import { SHELL, SHELL_VS, SHELL_FS, buildShellChunks, refineChunk, selectShellCh
 import { perspective, lookAt, mul, frustumPlanes, sphereInFrustum } from '../../../../render/prototype/src/math.mjs';
 
 export const STATE_TEX_W = 1024;
-let TEX_STATE = 28, TEX_VISIT = 29;               // texture units: above the renderer's own (0 to 15), the weather's (12 to 15) and the crowd's (16 to 23); lowered to the last two a small driver offers
+let TEX_STATE = 28, TEX_VISIT = 29, TEX_COV = 27;               // texture units: above the renderer's own (0 to 15), the weather's (12 to 15) and the crowd's (16 to 23); lowered to the last two a small driver offers
 export const CROPCODE = { forest_floor: 0, wheat: 1, rye: 2, barley: 3, oats: 4, corn: 5, hay: 6, pasture: 7, open_rock: 8, marsh: 9, rock: 10 };
 export const STAGECODE = { being_cut: 1, cut_shocked: 2, stubble: 3, mown: 4, hay_stubble: 5, plowed: 6, winter_grain_sprouts: 7, corn_stubble: 8, dormant_grass: 9, dormant_marsh: 9, rock: 10, shaded_litter: 11, leaf_litter: 11 };
 const TIERCODE = { documented: 0, inferred: 1, 'plausible-procedural': 2, 'open gap': 3 };
@@ -72,9 +72,11 @@ void main() {
 }`;
 
 const DECAL_FS = /* glsl */`
-uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uOverlay; uniform float uVisitOn; uniform vec3 uTierCol[4];
+uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uOverlay; uniform float uVisitOn; uniform vec3 uTierCol[4]; uniform sampler2D uCov; uniform vec4 uCovG;
 in vec3 vWp; flat in float vU; out vec4 o;
 void main() {
+  // round 10 (DEC-CIN10-7, gap G6): the feather of the cover (coverage.mjs): inside the outline, opacity 0 at the outline to 1 about 10 m in; the tier overlay paints the polygons exactly; presentation only
+  float a = 1.0; if (uCovG.z > 0.0) { float cov = texture(uCov, (vWp.xz - uCovG.xy) * uCovG.zw).r; a = smoothstep(0.50, 0.95, cov); } if (uOverlay > 0.5) a = 1.0; if (a < 0.01) discard;
   int u = int(vU + 0.5);
   vec4 s0 = stx(u, 0), s1 = stx(u, 1), s2 = stx(u, 2), s3 = stx(u, 3), s4 = stx(u, 4);
   int crop = int(s0.w + 0.5);
@@ -121,7 +123,7 @@ void main() {
   float bump = (crop >= 1 && crop <= 7) ? clamp(hgt, 0.0, 1.6) * 0.25 * (1.0 - 0.8 * trampled) : 0.0;
   vec3 Nb = normalize(N + bump * vec3(vn2(xz * 3.1) - 0.5, 0.0, vn2(xz * 3.1 + 17.0) - 0.5));
   float sh = shadowAt(vWp);
-  o = vec4(fogged(lit(col, 0.97, 0.0, Nb, vWp, sh, 1.0), vWp), 1.0);
+  o = vec4(fogged(lit(col, 0.97, 0.0, Nb, vWp, sh, 1.0), vWp), a);
 }`;
 
 // Round 7 (DEC-CIN7-2): the crowns. Where there were a few ellipsoid-like blobs with a faceted hash on the radius, a crown is now a lobed, slightly lopsided body whose outline is made of foliage clusters (3D value noise on the
@@ -131,7 +133,7 @@ void main() {
 /** how the crown of each species the data names is DRAWN: [lobe amplitude (0.1 smooth to 0.35 deeply clustered), lobe scale (cluster size: 1 = about 7 to 11 lobes round the crown, more is finer), openness (0 dense to 0.3 airy)].
  * plausible-procedural look parameters read from the species' growth habit as the data's own labels and shapes describe it (broad, oval, column, cone, round); not measured from any tree. */
 /** round 8: the trunk's rings (a flared foot), the limbs (count, sides x segments of the tube, the eye distance they are drawn within) */
-export const TRUNK_RINGS = [0, 0.04, 0.12, 0.4, 1], LIMB_COUNT = 7, TWIG_COUNT = 14, BRANCH_COUNT = LIMB_COUNT + TWIG_COUNT, BRANCH_MESH = [5, 4], NEAR_BRANCH_M = 60;       // round 9 (DEC-CIN9-5): 14 twigs leave the 7 limbs (mesh part 2 + limb, then the twigs)
+export const TRUNK_RINGS = [0, 0.04, 0.12, 0.4, 1], LIMB_COUNT = 7, TWIG_COUNT = 14, BRANCH_COUNT = LIMB_COUNT + TWIG_COUNT, BRANCH_MESH = [8, 4], NEAR_BRANCH_M = 60;       // round 9 (DEC-CIN9-5): 14 twigs leave the 7 limbs (mesh part 2 + limb, then the twigs)
 export const SPECIES_LOOK = Object.freeze({
   oak: [0.32, 0.9, 0.16], hickory: [0.22, 1.2, 0.18], chestnut: [0.30, 0.95, 0.14], tulip_poplar: [0.14, 0.9, 0.08], black_walnut: [0.26, 1.15, 0.24], black_locust: [0.22, 1.3, 0.28],
   mixed_hardwood: [0.26, 1.05, 0.16], red_cedar: [0.16, 1.0, 0.04], white_pine: [0.18, 0.9, 0.2], apple: [0.24, 1.0, 0.1], peach: [0.2, 1.1, 0.14], cherry: [0.22, 1.1, 0.12], pear: [0.2, 1.0, 0.08], plum: [0.2, 1.1, 0.12],
@@ -234,15 +236,20 @@ void main() {
   vWp = wp; vN = nrm; vInfo = vec4(ib.x, ib.y, leaf * (1.0 - 0.75 * stripT), stripT); vPart = m.z; vV = m.y; vL = lobe; gl_Position = vp * vec4(wp, 1.0);
 }`;
 const TREE_SHADOW_VS = `${TREE_VS_BODY}
-flat out float vCov;
-void main() { vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe); vCov = leaf * (1.0 - 0.75 * stripT); if (ib.y > keep || m.z < 0.5 || m.z > 1.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
+flat out float vCov; out vec3 vWs;
+void main() { vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe); vCov = leaf * (1.0 - 0.75 * stripT); vWs = wp; if (ib.y > keep || m.z < 0.5 || m.z > 1.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
 // A crown that is thin or bare (the November epilogue, a stripped wood) casts the shadow of what is there, not of a solid ball: the shadow pass drops fragments with the same cover curve the colour pass uses to dither the crown,
 // and the shadow filter averages the holes into a lighter, softer shadow. A full canopy (cover 0.9 and up) keeps every fragment, exactly as before.
+const REVEAL_FN = `// the share of a crown the canopy reveal removes at a ground position: the disc's strength inside its inner 55 percent, falling to none at its edge (reveal.mjs)
+float revealShare(vec2 xz, vec4 R) { return R.w * (1.0 - smoothstep(0.55 * R.z, R.z, length(xz - R.xy))); }`;
 const TREE_SHADOW_FS = `#version 300 es
-precision highp float; flat in float vCov; out vec4 o;
-void main() { float c = clamp(vCov, 0.0, 1.0), keepP = 0.10 + 0.90 * smoothstep(0.0, 0.9, c); if (keepP < 0.999) { float h = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); if (h > keepP) discard; } o = vec4(0.0); }`;
+precision highp float; uniform vec4 uReveal; flat in float vCov; in vec3 vWs; out vec4 o;
+${REVEAL_FN}
+float hs2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
+void main() { if (uReveal.w > 0.0) { float rv = revealShare(vWs.xz, uReveal); if (hs2(gl_FragCoord.xy + vec2(31.0, 57.0)) < 0.9 * rv) discard; } float c = clamp(vCov, 0.0, 1.0), keepP = 0.10 + 0.90 * smoothstep(0.0, 0.9, c); if (keepP < 0.999) { float h = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); if (h > keepP) discard; } o = vec4(0.0); }`;
 const TREE_FS = /* glsl */`
 uniform vec3 uSpA[24]; uniform vec3 uSpB[24]; uniform vec3 uSpC[24]; uniform vec4 uReveal;
+${REVEAL_FN}
 in vec3 vWp; in vec3 vN; flat in vec4 vInfo; flat in float vPart; in float vV; in float vL; out vec4 o;
 float h3(vec3 q) { ivec3 k = ivec3(floor(q)); return hsh((uint(k.x + 8192) * 73856093u) ^ (uint(k.y + 8192) * 19349663u) ^ (uint(k.z + 8192) * 83492791u)); }
 float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
@@ -252,24 +259,26 @@ float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (
 // a fragment outside every leaf is dropped (the inside of the crown and the limbs show through), the others carry the tone of their leaf and its midrib. grow takes the leaf towards the whole cell as the eye goes away, so that the
 // cut-out fades into the smooth crown. x: 1 where a leaf is, y: the leaf's tone, z: the midrib's dark line. plausible-procedural look, not a measured leaf.
 float lh(vec2 q, float k) { return hsh((uint(int(q.x) + 8192) * 73856093u) ^ (uint(int(q.y) + 8192) * 19349663u) ^ uint(k * 4093.0)); }
-vec3 leafCards(vec3 P, vec3 Nn, float seed, float grow) {
-  vec3 Tn = normalize(cross(Nn, vec3(0.0, 1.0, 0.0)) + vec3(1e-3, 0.0, 0.0)); vec3 Bn = cross(Nn, Tn); float hit = 0.0, tone = 0.5, rib = 0.0;
+// round 10 (DEC-CIN10-6): the leaf is a pointed ovate (widest a little below the middle, a tip, a slight curve of the midrib) instead of an ellipse; each leaf is tilted a little by its own cell (tilt, so the light finds a different face on each), and the leaf of the lower of the two layers is darker (the one over it shades it): depth, plausible-procedural.
+vec3 leafCards(vec3 P, vec3 Nn, float seed, float grow, out vec2 tilt) {
+  vec3 Tn = normalize(cross(Nn, vec3(0.0, 1.0, 0.0)) + vec3(1e-3, 0.0, 0.0)); vec3 Bn = cross(Nn, Tn); float hit = 0.0, tone = 0.5, rib = 0.0; tilt = vec2(0.0);
   for (int L = 0; L < 2; L++) {
     float fl = float(L); vec2 uv = vec2(dot(P, Tn), dot(P, Bn)) * (2.7 + 0.7 * fl) + fl * vec2(0.37, 0.61) + seed * 7.0; vec2 cell = floor(uv), f = fract(uv) - 0.5;
     float th = lh(cell, 1.0 + fl + seed) * 6.2831853, c = cos(th), sn = sin(th); vec2 off = (vec2(lh(cell, 5.0 + fl), lh(cell, 9.0 + fl)) - 0.5) * 0.3;
-    vec2 q = vec2(c * f.x + sn * f.y, -sn * f.x + c * f.y) - off; float e = (q.x * q.x) / (0.30 * 0.30 * grow * grow) + (q.y * q.y) / (0.47 * 0.47 * grow * grow);
-    if (e < 1.0 && hit < 0.5) { hit = 1.0; tone = lh(cell, 13.0 + fl); rib = 1.0 - smoothstep(0.0, 0.045, abs(q.x)); }
+    vec2 q = vec2(c * f.x + sn * f.y, -sn * f.x + c * f.y) - off; float yn = q.y / (0.47 * grow), qx = q.x - 0.07 * grow * yn * yn, wl = pow(max(0.0, 1.0 - yn), 0.85) * pow(max(0.0, 1.0 + yn), 0.5) / 1.05;      // the outline: width 0 at the tip (yn 1) and at the base (yn -1)
+    if (abs(yn) < 1.0 && abs(qx) < 0.30 * grow * wl && hit < 0.5) { hit = 1.0; tone = lh(cell, 13.0 + fl) * (fl > 0.5 ? 0.78 : 1.0); rib = 1.0 - smoothstep(0.0, 0.045, abs(qx)); tilt = vec2(lh(cell, 21.0 + fl), lh(cell, 25.0 + fl)) - 0.5; }
   }
   return vec3(hit, tone, rib);
 }
 void main() {
+  float rvS = uReveal.w > 0.0 ? revealShare(vWp.xz, uReveal) : 0.0;      // the share of the crowns the canopy reveal removes here (0 outside its disc)
   float seed = vInfo.y; float leaf = vInfo.z; float stripT = vInfo.w; int sp = int(vInfo.x + 0.5);
   vec3 N = normalize(vN);
   vec3 col; float trans = 0.0; bool bark = vPart < 0.5 || vPart > 1.5;
   if (bark) {
     float dB = length(vWp - cam.xyz), nb = 1.0 - smoothstep(18.0, 70.0, dB);                                              // furrows and plates of bark: close to the eye only (they would shimmer far off)
     float f1 = vn3(vec3(vWp.x * 9.0, vWp.y * 1.1, vWp.z * 9.0) + seed * 17.0), f2 = vn3(vec3(vWp.x * 31.0, vWp.y * 3.3, vWp.z * 31.0) + seed * 3.0);
-    vec3 base = mix(s2l(vec3(0.31, 0.24, 0.17)), s2l(vec3(0.38, 0.33, 0.27)), fract(seed * 5.1));       // round 9: lighter, a shaded trunk was near black
+    vec3 base = mix(s2l(vec3(0.38, 0.30, 0.22)), s2l(vec3(0.46, 0.40, 0.33)), fract(seed * 5.1));       // round 9: lighter, a shaded trunk was near black; round 10: lighter again (in a wood by day it was still the darkest thing)
     col = base * (0.8 + 0.4 * hv2(vWp.xz * 3.0)); col *= mix(1.0, (0.5 + 0.9 * f1) * (0.78 + 0.44 * f2), nb);
     if (vPart > 1.5) col *= 0.85;
     N = normalize(N + vec3(f1 - 0.5, 0.0, f2 - 0.5) * 0.9 * nb);
@@ -279,10 +288,10 @@ void main() {
     float cover = clamp(leaf, 0.0, 1.0);
     float keep = hsh(uint(gl_FragCoord.x) * 1973u + uint(gl_FragCoord.y) * 9277u + uint(seed * 65535.0));
     if (keep > 0.12 + 0.88 * smoothstep(0.0, 0.9, cover)) discard;                 // a full canopy (0.92 to 1) has no holes; a thinning one is dithered
-    if (uReveal.w > 0.0) { float dr = length(vWp.xz - uReveal.xy), rv = uReveal.w * (1.0 - smoothstep(0.55 * uReveal.z, uReveal.z, dr)); if (hsh(uint(gl_FragCoord.x) * 2711u + uint(gl_FragCoord.y) * 7723u + 17u) < 0.9 * rv) discard; }     // the canopy reveal (reveal.mjs): the crowns are thinned where the camera looks, trunks and shadows stay
+    if (rvS > 0.0) { float rv = rvS; if (hsh(uint(gl_FragCoord.x) * 2711u + uint(gl_FragCoord.y) * 7723u + 17u) < 0.9 * rv) discard; }     // the canopy reveal (reveal.mjs): the crowns are thinned where the camera looks, trunks and shadows stay
     float nearK = 1.0 - smoothstep(10.0, 34.0, dC); vec3 lc = vec3(1.0, 0.5, 0.0);
     if (nearK > 0.01) {                                                              // between the leaves the sky shows at the edge of the crown (a grazing view) and through the gaps of the clusters; elsewhere it is the dark inside of the crown
-      lc = leafCards(vWp, N, seed, mix(2.7, 1.0, nearK)); float rim0 = 1.0 - abs(dot(N, V)), cg = vn3(vWp * 1.9 + seed * 5.0);
+      vec2 ltilt; lc = leafCards(vWp, N, seed, mix(2.7, 1.0, nearK), ltilt); if (lc.x > 0.5) N = normalize(N + vec3(ltilt.x, 0.5 * ltilt.y, ltilt.x * ltilt.y) * 1.0 * nearK); float rim0 = 1.0 - abs(dot(N, V)), cg = vn3(vWp * 1.9 + seed * 5.0);
       if (lc.x < 0.5 && (rim0 > 0.62 || cg > 0.76)) discard;
     }
     float fd = 1.0 - smoothstep(70.0, 260.0, dC);                                  // fine detail fades with distance (it would only shimmer)
@@ -306,9 +315,9 @@ void main() {
     col = mix(col, col * vec3(0.7, 0.66, 0.6), stripT * 0.6);
     trans = (1.0 - up * 0.5) * (0.25 + 0.75 * rim);
   }
-  float sh = shadowAt(vWp); float ao = bark ? 0.82 : (0.5 + 0.5 * vV);       // round 9: a trunk in shade is lit by the sky and the ground round it (0.5 left it near black)
+  float sh = shadowAt(vWp); float ao = bark ? 0.82 : (0.5 + 0.5 * vV); ao = mix(ao, 1.0, rvS);       // round 9: a trunk in shade is lit by the sky and the ground round it (0.5 left it near black)
   vec3 c = lit(col, 0.95, 0.0, N, vWp, sh, ao);
-  if (bark) c += col * vec3(0.30, 0.28, 0.25) * smoothstep(0.05, 1.2, sun.w) * (1.0 - 0.6 * sh);       // round 9: a trunk under its own crown is lit by the sky and by the sunlit ground round it (the lit() ambient alone gave about 18 of 255): in daylight only, and less where the sun reaches it
+  if (bark) c += col * vec3(0.48, 0.45, 0.40) * smoothstep(0.05, 1.2, sun.w) * (1.0 - 0.6 * sh);       // round 9: a trunk under its own crown is lit by the sky and by the sunlit ground round it (the lit() ambient alone gave about 18 of 255): in daylight only, and less where the sun reaches it
   if (!bark) { vec3 V2 = normalize(cam.xyz - vWp); float tb = pow(max(dot(V2, -sun.xyz), 0.0), 3.0); c += col * vec3(1.0, 0.93, 0.82) * sun.w * tb * trans * 0.32 * sh; float back = max(dot(-N, sun.xyz), 0.0); c += col * vec3(1.0, 0.95, 0.78) * sun.w * back * 0.30 * (0.35 + 0.65 * sh); }      // the sun through a thin leaf edge: only against the light
   o = vec4(fogged(c, vWp), 1.0);
 }`;
@@ -337,8 +346,8 @@ export function branchMesh(na, ns, nb) {
 export class VegGL {
   constructor(host, model, decals, trees, opts = {}) {
     this.host = host; this.R = host.R; this.gl = host.R.gl; this.model = model; this.decals = decals; this.trees = trees; this.dead = false; this.stats = { decalTris: decals.triangles, trees: trees.n, treesDrawn: 0, chunksNear: 0, chunksFar: 0, stateWrites: 0 };
-    const gl = this.gl, R = this.R; this.wind = { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; this.on = { ground: true, trees: true, overlay: false, visit: true, shell: false }; this.ground = opts.ground || null; this.shell = null; this.shellWhy = '';
-    const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 2; TEX_VISIT = units - 1; } else { TEX_STATE = 28; TEX_VISIT = 29; }
+    const gl = this.gl, R = this.R; this.wind = { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; this.on = { ground: true, trees: true, overlay: false, visit: true, shell: false, feather: true }; this.ground = opts.ground || null; this.shell = null; this.shellWhy = '';
+    const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 3; TEX_VISIT = units - 2; TEX_COV = units - 4; } else { TEX_STATE = 28; TEX_VISIT = 29; TEX_COV = 27; }
     const H = COMMON, made = [];
     try {
       const mk = (name, vs, fs) => { const p = R.prog(name, vs, fs); made.push(p); return p; };
@@ -352,8 +361,8 @@ export class VegGL {
     }
     const set = (p, f) => { gl.useProgram(p); f(p); };
     for (const k of ['decal', 'tree', 'shadow']) set(this.P[k], p => { const l = gl.getUniformLocation(p, 'uVegState'); if (l) gl.uniform1i(l, TEX_STATE); });
-    set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); });
-    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
+    set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); const c = gl.getUniformLocation(p, 'uCov'); if (c) gl.uniform1i(c, TEX_COV); });
+    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCovG'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
     const buf = (target, data, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage); return b; };
     this.mem = 0;
     // ground cover
@@ -373,7 +382,7 @@ export class VegGL {
     this.tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, STATE_TEX_W, this.rows);
     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     this.mem += this.stateBuf.byteLength;
-    this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null;
+    this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null; this.cov = opts.coverage || null; this.covTex = null; if (this.cov) this._makeCoverage();
     this.spA = new Float32Array(24 * 3); this.spB = new Float32Array(24 * 3); this.spC = new Float32Array(24 * 3); model.speciesList.forEach((n, i) => this.spC.set(SPECIES_LOOK[n] || DEFAULT_LOOK, i * 3)); const lin = c => c.map(v => Math.pow(Math.max(0, v), 2.2)); model.speciesList.forEach((n, i) => { const c = model.species[n].color; this.spA.set(lin(c[0]), i * 3); this.spB.set(lin(c[1]), i * 3); });
     this.tierCol = new Float32Array([0.30, 0.78, 0.38, 0.95, 0.72, 0.18, 0.62, 0.36, 0.86, 0.60, 0.60, 0.60].map(v => Math.pow(v, 2.2)));
     // the colour of a woodlot seen from above: the mean of its species' mid colours (the data's shares), sRGB; the leaf cover mixes it with bare crowns at each time
@@ -403,6 +412,13 @@ export class VegGL {
   setTrees(trees) {
     const gl = this.gl; gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree); gl.bufferData(gl.ARRAY_BUFFER, trees.data, gl.STATIC_DRAW);
     this.mem += trees.data.byteLength - this.trees.data.byteLength; this.trees = trees; this.stats.trees = trees.n;
+  }
+
+  /** round 10 (coverage.mjs): the raster of the ground cover's outlines, R8, linear, on its own unit; the decal program reads it for the feather */
+  _makeCoverage() {
+    const gl = this.gl, c = this.cov; this.covTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_COV); gl.bindTexture(gl.TEXTURE_2D, this.covTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, c.nx, c.nz);
+    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+    unpackPlain(gl); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, c.nx, c.nz, gl.RED, gl.UNSIGNED_BYTE, c.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.activeTexture(gl.TEXTURE0); this.mem += c.tex.byteLength;
   }
 
   /** the table of first visits (grid from plan.mjs): uploaded whole when the plan is done (or on a refresh while it runs) */
@@ -472,7 +488,8 @@ export class VegGL {
     if (o.ground && this.decals.triangles) {
       const P = this.P.decal, U = this.U.decal; gl.useProgram(P); gl.uniform1f(U.uT, tMin); gl.uniform1f(U.uOverlay, o.overlay ? 1 : 0); gl.uniform1f(U.uVisitOn, o.visit && this.grid ? 1 : 0); gl.uniform3fv(U.uTierCol, this.tierCol);
       const g = this.grid; gl.uniform4f(U.uGrid, g ? g.x0 : 0, g ? g.z0 : 0, g ? 1 / (g.nx * g.cell) : 1, g ? 1 / (g.nz * g.cell) : 1);
-      gl.bindVertexArray(this.V.decal); gl.drawArrays(gl.TRIANGLES, 0, this.decals.triangles * 3);
+      const cv = this.cov && this.covTex && this.on.feather !== false ? this.cov : null; if (cv) { gl.activeTexture(gl.TEXTURE0 + TEX_COV); gl.bindTexture(gl.TEXTURE_2D, this.covTex); gl.uniform4f(U.uCovG, cv.x0, cv.z0, 1 / cv.W, 1 / cv.H); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); } else gl.uniform4f(U.uCovG, 0, 0, 0, 0);
+      gl.bindVertexArray(this.V.decal); gl.drawArrays(gl.TRIANGLES, 0, this.decals.triangles * 3); if (cv) gl.disable(gl.BLEND);
       if (o.shell && this.shell && !o.overlay) this._drawShell(gl, cam, tMin);       // the standing crop near the camera, over the ground cover (not while the tier overlay paints the ground)
     }
     if (o.trees && this.trees.n) {
@@ -500,7 +517,7 @@ export class VegGL {
     if (this.dead || !this.on.trees || !this.trees.n) return;
     const sel = selectChunks(this.trees, cam.x, cam.z, 420, 420, null); if (!sel.near.length) return;      // the chunks within 420 m of the camera cast shadows (all go into the near list)
     gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex);
-    const P = this.P.shadow, U = this.U.shadow; gl.useProgram(P); gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uTrunk, 0); gl.uniform3fv(U.uSpC, this.spC); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share); const M = this.M.far; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
+    const P = this.P.shadow, U = this.U.shadow; gl.useProgram(P); gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uTrunk, 0); gl.uniform3fv(U.uSpC, this.spC); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share); const rv = this.reveal || { x: 0, z: 0, r: 1, w: 0 }; gl.uniform4f(U.uReveal, rv.x, rv.z, rv.r, rv.w); const M = this.M.far; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
     for (const ci of sel.near) { const c = this.trees.chunks[ci], base = c.off * TREE_STRIDE * 4; for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, base + off); gl.drawElementsInstanced(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, c.n); }
     gl.bindVertexArray(null); gl.activeTexture(gl.TEXTURE0);
   }
@@ -510,7 +527,7 @@ export class VegGL {
     try {
       for (const b of Object.values(this.B)) gl.deleteBuffer(b); for (const k of ['near', 'far', 'branch']) { gl.deleteBuffer(this.M[k].vb); gl.deleteBuffer(this.M[k].ib); gl.deleteVertexArray(this.M[k].vao); } gl.deleteVertexArray(this.V.decal);
       if (this.shell) { this.shell.cache.clear(); gl.deleteProgram(this.shell.P); this.shell = null; }
-      for (const p of Object.values(this.P)) gl.deleteProgram(p); gl.deleteTexture(this.tex); if (this.visitTex) gl.deleteTexture(this.visitTex);
+      for (const p of Object.values(this.P)) gl.deleteProgram(p); gl.deleteTexture(this.tex); if (this.visitTex) gl.deleteTexture(this.visitTex); if (this.covTex) gl.deleteTexture(this.covTex);
     } catch (e) { console.warn('vegetation teardown', e); }
   }
 }
