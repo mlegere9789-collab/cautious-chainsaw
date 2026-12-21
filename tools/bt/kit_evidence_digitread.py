@@ -17,6 +17,13 @@ and the rules are these (code IMAGE_READ; none can be waived):
      misread beside the digits it corrects); a word or a name cannot be changed this way (use the plain ocr_corrected mode, whose tokens must match the text layer closely);
   4. printed_reading is the quote;
   5. the scan record holds the same correction for this quote (its hash), the same crop and the same changes.
+
+DEC-OCR-NAME extends the same mechanism to NAME tokens and to spelled numbers, with the same safeguards. A change may carry `"kind"`: absent or "digit" (the rule above), "name", or "numberword":
+  kind "name"        the printed side is made of name tokens (a capitalized word, an initial, a rank word) and each of them is a token the line itself states: a word of value.name, value.rank / rank_printed,
+                     value.company, or a designation word (a state, an arm, 'Regiment', 'Legion', 'Battery' ...), so the scan can restore a damaged name but cannot introduce one the value does not carry;
+  kind "numberword"  the printed side is made of number words ('seventy-five', 'three hundred', 'twenty-first'); the figure that the words spell is read by NUMBERS against the value, as for any spelled quote.
+  Limits for a quote with name or number-word changes: at most 8 changes, and at least 1 token of the quote that stands unchanged in the text layer at the stated offset (the line stays anchored in the text it quotes).
+  A word that is neither a name nor a number word (e.g. 'dvity' for 'duty') still cannot be changed: cut the quote short of it, or keep the text layer's own words.
 NUMBERS and every rule that reads the quote then read the corrected text. `python tools/bt/kit_evidence_digitread.py --verify-images` re-renders each page from the volume at the stated dpi and compares the crop
 pixel by pixel (the volume lives under tmp/ and is not always present: the lines whose volume is missing are listed, not failed)."""
 import difflib, hashlib, json, os, re, subprocess, sys
@@ -32,6 +39,21 @@ MIN_DPI = 300
 _PUNCT = ".,;:()[]'\"!?"
 _PRINTED_TOKEN = re.compile(r'^\d+(?:,\d{3})*(?:\.\d+)?(?:st|nd|rd|th|d)?(?:-(?:inch|pounder|pdr))?$', re.I)
 KEYS = {'pdf_page', 'dpi', 'pdf', 'pdf_sha256', 'crop', 'ocr_reading', 'printed_reading', 'changes'}
+CHANGE_KINDS = ('digit', 'name', 'numberword')
+MAX_NAME_CHANGES = 8
+MIN_UNCHANGED = 1
+_NAME_TOKEN = re.compile(r"^(?:[A-Z]|[A-Z][A-Za-z'\u2019\-]*[a-z][A-Za-z'\u2019\-]*)$")
+STATES = {'alabama', 'arkansas', 'california', 'connecticut', 'delaware', 'florida', 'georgia', 'illinois', 'indiana', 'iowa', 'kansas', 'kentucky', 'louisiana', 'maine', 'maryland', 'massachusetts', 'michigan',
+          'minnesota', 'mississippi', 'missouri', 'nevada', 'hampshire', 'jersey', 'york', 'carolina', 'north', 'south', 'ohio', 'oregon', 'pennsylvania', 'rhode', 'island', 'tennessee', 'texas', 'vermont', 'virginia',
+          'west', 'wisconsin', 'new', 'columbia', 'district', 'united', 'states'}
+DESIGNATION = {'regiment', 'battalion', 'legion', 'brigade', 'division', 'corps', 'infantry', 'cavalry', 'artillery', 'battery', 'volunteers', 'militia', 'sharpshooters', 'reserves', 'reserve', 'rifles', 'zouaves',
+               'light', 'heavy', 'engineers', 'army', 'staff', 'company'}
+RANK_WORDS = {'col', 'colonel', 'lieut', 'lieutenant', 'lt', 'maj', 'major', 'capt', 'captain', 'gen', 'general', 'brig', 'brigadier', 'adjt', 'adjutant', 'surg', 'surgeon', 'asst', 'assistant', 'chaplain', 'serg',
+              'sergt', 'sergeant', 'sgt', 'corp', 'corpl', 'corporal', 'cpl', 'pvt', 'private', 'commanding', 'bvt', 'brevet', 'jr', 'sr'}
+_NUM_WORDS = {'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+              'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred', 'thousand', 'and', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh',
+              'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'thirtieth', 'fortieth', 'fiftieth', 'sixtieth', 'seventieth', 'eightieth',
+              'ninetieth', 'hundredth', 'thousandth'}
 SHA_RE = re.compile(r'^[0-9a-f]{64}$')
 
 
@@ -55,6 +77,46 @@ def change_ok(a, b):
     return len(at) == len(bt) and all(printed_token_ok(y) or punct_only(x, y) for x, y in zip(at, bt))
 
 
+def _words(x):
+    return [w for w in re.split(r"[^A-Za-z'\u2019]+", x.replace('\u2019', "'")) if w]
+
+
+def name_pool(o, entry=None):
+    """The lower-case words a name change may print: the words of the line's own value (name, rank, rank_printed, company, role) plus designation, state and rank words."""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    pool = set(STATES) | DESIGNATION | RANK_WORDS
+    for k in ('name', 'rank', 'rank_printed', 'company', 'role'):
+        if isinstance(v.get(k), str):
+            pool |= {w.lower().strip("'") for w in _words(v[k])}
+    return pool
+
+
+def name_token_ok(tok, pool):
+    t = tok.strip(_PUNCT)
+    return bool(t) and bool(_NAME_TOKEN.match(t)) and t.lower().strip("'") in pool
+
+
+def change_name_ok(a, b, pool):
+    """kind name: every printed token is a name token of the pool or a digit token (the number of a regiment printed beside its name), or (same number of tokens) a punctuation-only difference of a word."""
+    at, bt = a.split(), b.split()
+    if bt and all(name_token_ok(t, pool) or printed_token_ok(t) for t in bt):
+        return True
+    return len(at) == len(bt) and all(name_token_ok(y, pool) or printed_token_ok(y) or punct_only(x, y) for x, y in zip(at, bt))
+
+
+def numberword_token_ok(tok):
+    t = tok.strip(_PUNCT)
+    parts = [p for p in re.split(r'[-\s]+', t.lower()) if p]
+    return bool(parts) and all(p in _NUM_WORDS for p in parts)
+
+
+def change_numberword_ok(a, b):
+    at, bt = a.split(), b.split()
+    if bt and all(numberword_token_ok(t) for t in bt):
+        return True
+    return len(at) == len(bt) and all(numberword_token_ok(y) or punct_only(x, y) for x, y in zip(at, bt))
+
+
 def token_diff(ocr_text, printed_text):
     """[(ocr tokens joined, printed tokens joined, kind)] for every place where the two texts differ; kind 'replace', 'insert' or 'delete'."""
     a, b = K.norm(ocr_text).split(), K.norm(printed_text).split()
@@ -69,7 +131,7 @@ def crop_path(rel):
     return os.path.join(ROOT, rel)
 
 
-def verify(o, src, lid, off):
+def verify(o, src, lid, off, entry=None):
     """-> (start, end, errors) for an ocr_corrected line that carries image_read. start, end = the text layer's span of the OCR reading (None when it was not found); errors = [message]."""
     err = []
     ir = o.get('image_read')
@@ -97,8 +159,9 @@ def verify(o, src, lid, off):
             elif K.sha256_file(p) != cr['sha256']:
                 err.append('the crop %s has not the stated sha256' % cr['file'])
     ocr, printed, changes = ir['ocr_reading'], ir['printed_reading'], ir['changes']
-    if not (isinstance(ocr, str) and isinstance(printed, str) and isinstance(changes, list) and changes and all(isinstance(c, dict) and set(c) == {'ocr', 'printed'} and isinstance(c['ocr'], str) and isinstance(c['printed'], str) and c['ocr'] and c['printed'] for c in changes)):
-        err.append('image_read.ocr_reading and printed_reading are strings and changes is a non-empty list of {"ocr", "printed"}')
+    if not (isinstance(ocr, str) and isinstance(printed, str) and isinstance(changes, list) and changes and all(isinstance(c, dict) and set(c) in ({'ocr', 'printed'}, {'ocr', 'printed', 'kind'}) and isinstance(c['ocr'], str)
+                                                                                                             and isinstance(c['printed'], str) and c['ocr'] and c['printed'] and c.get('kind', 'digit') in CHANGE_KINDS for c in changes)):
+        err.append('image_read.ocr_reading and printed_reading are strings and changes is a non-empty list of {"ocr", "printed"} (with an optional "kind": %s)' % ', '.join(CHANGE_KINDS))
         return None, None, err
     if not isinstance(q, str) or K.norm(printed) != K.norm(q):
         err.append('image_read.printed_reading is not the quote (the quote is what the page prints)')
@@ -111,17 +174,31 @@ def verify(o, src, lid, off):
         start, end = good[0]['start'], good[0]['end']
     diff = token_diff(ocr, q if isinstance(q, str) else printed)
     declared = [(K.norm(c['ocr']), K.norm(c['printed'])) for c in changes]
+    kinds = [c.get('kind', 'digit') for c in changes]
     found = [(a, b) for a, b, _t in diff]
     if any(t != 'replace' for _a, _b, t in diff):
         err.append('the quote and the OCR reading differ by an inserted or a deleted word (%s): only a replaced digit or ordinal can be corrected this way' % '; '.join('%r -> %r' % (a, b) for a, b, t in diff if t != 'replace'))
     elif found != declared:
         err.append('the difference between the OCR reading and the quote is %s; image_read.changes declares %s: the quote may differ from the text layer by the declared digits and ordinals and by nothing else' % (found, declared))
     else:
-        for a, b in found:
-            if not change_ok(a, b):
-                err.append('the change %r -> %r is not a digit or an ordinal (a figure, a figure with commas, 2d, 3rd, 86th, 3-inch) or a punctuation mark of a word: a word or a name is corrected in the plain ocr_corrected mode' % (a, b))
+        pool = name_pool(o, entry)
+        for (a, b), kd in zip(found, kinds):
+            if kd == 'name':
+                if not change_name_ok(a, b, pool):
+                    err.append('the change %r -> %r (kind name) is not made of name tokens (a capitalized word or an initial) that the line itself states: a word of value.name, the rank, the company, a state or a designation word' % (a, b))
+            elif kd == 'numberword':
+                if not change_numberword_ok(a, b):
+                    err.append('the change %r -> %r (kind numberword) is not made of number words (seventy-five, three hundred, twenty-first)' % (a, b))
+            elif not change_ok(a, b):
+                err.append('the change %r -> %r is not a digit or an ordinal (a figure, a figure with commas, 2d, 3rd, 86th, 3-inch) or a punctuation mark of a word: declare kind "name" for a name, kind "numberword" for a spelled number; any other word is corrected in the plain ocr_corrected mode' % (a, b))
             if K.norm(a) == K.norm(b):
                 err.append('a change %r -> %r changes nothing' % (a, b))
+        if any(k != 'digit' for k in kinds):
+            if len(found) > MAX_NAME_CHANGES:
+                err.append('a quote with name or number-word changes has at most %d changes (it has %d)' % (MAX_NAME_CHANGES, len(found)))
+            unchanged = sum(1 for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, K.norm(ocr).split(), K.norm(q if isinstance(q, str) else printed).split(), autojunk=False).get_opcodes() if tag == 'equal' for _ in range(i2 - i1))
+            if unchanged < MIN_UNCHANGED:
+                err.append('a quote with name or number-word changes keeps at least %d tokens of the text layer unchanged (it keeps %d): the quote must stay anchored in the words the text layer prints' % (MIN_UNCHANGED, unchanged))
     # the scan record
     ent = Q12.load_scan_record().get(lid)
     if not isinstance(ent, dict):

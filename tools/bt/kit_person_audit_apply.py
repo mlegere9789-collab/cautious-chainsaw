@@ -1,7 +1,7 @@
 """Apply a plan of the person-field audit to one group file and to the record of the gap search (tools/bt/kit_person_audit.py finds and classifies the mentions; this module writes what was read).
 
 Both checkers must exit 0 on a scratch copy (the group file and the record are edited there first, the record through KIT_GAP_RECORD); the files are replaced only if their hashes are still those that were read
-(other lanes edit the same files). A plan is JSON: group; corpus {id, files, bytes}; new_lines (ids 'NEW:k', numbered after the file's last id); remove_gaps; gap_edits {gap id: drop_fields, drop_units,
+(other lanes edit the same files). A plan is JSON: group; line_edits {line id: {key: new value, or null to drop the key}} (an evidence line rewritten in place, e.g. a quote corrected from the scan); corpus {id, files, bytes}; new_lines (ids 'NEW:k', numbered after the file's last id); remove_gaps; gap_edits {gap id: drop_fields, drop_units,
 searched_add, note_append, replace}; gap_rewrites {gap id: cards [{ck, rel, s, uid, verdict, reason}], set_aside {rule: n}, note, searched_add, units_with_a_line}; rules {rule id: entry}; record_remove_gaps.
 
     python3 -I tools/bt/kit_person_audit_apply.py PLAN.json [--dry]
@@ -91,6 +91,16 @@ def main(plan_path, dry=False):
                 continue
             ge = plan.get('gap_edits', {}).get(gid)
             gw = plan.get('gap_rewrites', {}).get(gid)
+            le = plan.get('line_edits', {}).get(gid)
+            if le:
+                o = copy.deepcopy(o)
+                for k, v in sub(le).items():
+                    if v is None:
+                        o.pop(k, None)
+                    else:
+                        o[k] = v
+                out.append(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+                continue
             if not ge and not gw:
                 out.append(r)
                 continue

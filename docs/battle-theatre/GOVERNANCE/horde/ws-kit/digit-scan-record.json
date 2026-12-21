@@ -3299,15 +3299,24 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item tworeunionsof00warr, PDF page 31): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-1c:0500": {
-   "sha": "01c76aeac23d5a0b",
-   "page": null,
+   "sha": "67c0fa2af9d641f7",
+   "page": 23,
    "source_id": "us-1c:0488",
-   "archive_id": "tworeunionsof00warr",
-   "numbers": [],
-   "leaf": 31,
+   "pdf_page": 31,
+   "dpi": 300,
    "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item tworeunionsof00warr, PDF page 31) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "sev'enty-fiv.e",
+     "printed": "seventy-five",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "4f35ffde394af1c174bd8e43e58842f83f7b53d9e81c7f5c6a4bac89bcfe5991",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0500.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 31 of tworeunionsof00warr.pdf, printed page 23; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'seventy-five' (the final e carries a printing blemish) where the text layer prints \"sev'enty-fiv.e\"; DEC-OCR-NAME (spelled number)"
   },
   "us-1c:0501": {
    "sha": "9b215001a8b8c1c8",
@@ -4621,18 +4630,27 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item pennsylvaniaatge02lcpenn, PDF page 479) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-2c-2d3d:0167": {
-   "sha": "054f2ba9c1e237e2",
-   "page": "415-416",
+   "sha": "a0ebab1cc9a74c5e",
+   "page": 415,
    "source_id": "PA-GB-1904",
-   "archive_id": "pennsylvaniaatge02lcpenn",
+   "pdf_page": 493,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "1",
-    "1863"
+    "1863,"
    ],
-   "leaf": 493,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item pennsylvaniaatge02lcpenn, PDF page 493) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "twenty-throe",
+     "printed": "twenty-three",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "ee190c8bd7da9bc900448cea014048776b4b9ba42f3e20e3201308b6f33db4d8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0167.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 493 of pennsylvaniaatge02lcpenn.pdf, printed page 415; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'twenty-three' where the text layer prints 'twenty-throe'; DEC-OCR-NAME (spelled number)"
   },
   "us-2c-2d3d:0168": {
    "sha": "8cb84fe8df9d0db9",
@@ -6612,15 +6630,24 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item berdansunitedsta00stev, PDF page 310): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-3c-1d:0382": {
-   "sha": "27fbc1234ae7cf79",
+   "sha": "44c403ee344d00a0",
    "page": null,
    "source_id": "us-3c-1d:0374",
-   "archive_id": "historyofonehund00weyg",
-   "numbers": [],
-   "leaf": 355,
+   "pdf_page": 355,
+   "dpi": 300,
    "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item historyofonehund00weyg, PDF page 355) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "sixtv-four",
+     "printed": "sixty-four",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "dfa8ae807297a243de94d12a1f02e433c7b8f1c73366ed3898f4235aacebe21f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0382.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 355 of historyofonehund00weyg.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'sixty-four' where the text layer prints 'sixtv-four'; DEC-OCR-NAME (spelled number)"
   },
   "us-3c-1d:0394": {
    "sha": "e54be42070478725",
@@ -9453,6 +9480,133 @@
    "verdict": "agree",
    "numbers": [],
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 624-625): the page prints \"The Ninth Massachusetts, however, was absent, being upon the special duty for which it had been detailed in the morning\" and, on the page before, \"reached Gettysburg at about 7 o'clock in the morning of July 2\""
+  },
+  "cs-mclaws:0172": {
+   "sha": "b023e5ab558c976b",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "13"
+   ],
+   "corrections": [
+    {
+     "ocr": "MlShi.s^illl.^, Col, .T.",
+     "printed": "Mississippi, Col. J.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Carter,",
+     "printed": "Carter."
+    }
+   ],
+   "crop_sha256": "d71b217ab35ec317a8dc3e8b8ba0fa861ca5e80daa73e9143d8bc4f43d8bf90b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0172.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which reads Carter, Mississippi, Col.): the page prints '13th Mississippi, Col. J. W. Carter.' where the text layer prints '13th MlShi.s^illl.^, Col, .T. W. Carter,'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0173": {
+   "sha": "748d8fa633774271",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "21"
+   ],
+   "corrections": [
+    {
+     "ocr": "31-^ ::■ -Issippi,",
+     "printed": "21st Mississippi,",
+     "kind": "name"
+    },
+    {
+     "ocr": "(i. Hnmphrevs.",
+     "printed": "G. Humphreys.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bd58f715dad933f57be79c09e0a837ce6905e261194881bdfa1481998f0de0f8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0173.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which reads '21st', 'sissippi', 'Col. B. G.' and 'Humphrers'): the page prints '21st Mississippi, Col. B. G. Humphreys.' (the first letters of 'Mississippi' are smudged on the page itself) where the text layer prints '31-^ ::■ -Issippi, Col. B. (i. Hnmphrevs.'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0174": {
+   "sha": "109d3e1fbc4832b7",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "16"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ifith Georgi.i,",
+     "printed": "16th Georgia,",
+     "kind": "name"
+    },
+    {
+     "ocr": "(roode Brvan.",
+     "printed": "Goode Bryan.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "1425eb818c260c30972318ecc2782c7ad9242900023cce9989949e859aaa470e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0174.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which reads '16th Georgia, Col. Goode Bryan.'): the page prints '16th Georgia, Col. Goode Bryan.' where the text layer prints 'Ifith Georgi.i, Col. (roode Brvan.'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0175": {
+   "sha": "48c62d845e472fa1",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "I.ieat.",
+     "printed": "Lieut.",
+     "kind": "name"
+    },
+    {
+     "ocr": "\\V.",
+     "printed": "W.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "acc91a8f73e12fd643ce4654ac144ba281bf74abd75571a2ef75896e2bc57a3a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0175.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which reads 'Luse'): the page prints 'Lieut. Col. W. H. Luse.' where the text layer prints 'I.ieat. Col. \\V. H. Luse.'; DEC-OCR-NAME"
+  },
+  "us-3c-1d:0040": {
+   "sha": "3fe7f7a8f672a80a",
+   "page": 159,
+   "source_id": "OR27-1",
+   "pdf_page": 183,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "86"
+   ],
+   "corrections": [
+    {
+     "ocr": "NewYbrk.Lieut.",
+     "printed": "New York, Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0ad4b846f33f07a43c2ab931796ff087c1402dbae7a47efaaee793bbc689c53c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0040.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf, printed page 159; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '86th New York, Lieut. Col. Benjamin L. Higgins.' (the name runs on to a second line, 'Higgins.') where the text layer runs 'NewYbrk.Lieut.' together; DEC-OCR-NAME"
   }
  }
 }

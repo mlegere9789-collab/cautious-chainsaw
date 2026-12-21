@@ -33,6 +33,8 @@ def run(o, strict=True, record=None):
     with tempfile.TemporaryDirectory() as td:
         p = os.path.join(td, group + '.jsonl')
         with open(p, 'w', encoding='utf-8') as f:
+            if o.get('source_id', '').startswith(group + ':'):                              # a source declared by a line of the group travels with the line
+                f.write(json.dumps(line(o['source_id']), ensure_ascii=False) + '\n')
             f.write(json.dumps(o, ensure_ascii=False) + '\n')
         saved = dict(Q12._rec_cache)
         try:
@@ -219,6 +221,181 @@ class Crops(unittest.TestCase):
         o['image_read']['crop']['box'] = [o['image_read']['crop']['box'][0] + 3] + o['image_read']['crop']['box'][1:]
         st, _msg = DR.verify_image(o)
         self.assertEqual(st, 'FAIL')
+
+
+CARTER = line('cs-mclaws:0172')
+HUMPH = line('cs-mclaws:0173')
+BRYAN = line('cs-mclaws:0174')
+LUSE = line('cs-mclaws:0175')
+HIGGINS = line('us-3c-1d:0040')
+NUMW = [line('us-1c:0500'), line('us-2c-2d3d:0167'), line('us-3c-1d:0382')]
+
+
+def setq(o, quote):
+    """the quote and the printed reading of image_read together (the two must agree)"""
+    o['quote'] = quote
+    o['image_read']['printed_reading'] = quote
+    return o
+
+
+@unittest.skipUnless(HAVE_SRC, 'the Official Records text is not held here')
+class Names(unittest.TestCase):
+    """DEC-OCR-NAME: a name token or a spelled number of the text layer corrected to the printed reading, with the same safeguards as a digit."""
+
+    def test_the_lines_pass_plain_and_strict(self):
+        for o in [CARTER, HUMPH, BRYAN, LUSE, HIGGINS] + NUMW:
+            for strict in (False, True):
+                self.assertEqual(run(o, strict), [], (o['id'], strict))
+
+    def test_every_change_is_declared_with_its_kind(self):
+        for o in (CARTER, HUMPH, BRYAN, LUSE, HIGGINS):
+            self.assertTrue(any(c.get('kind') == 'name' for c in o['image_read']['changes']), o['id'])
+        for o in NUMW:
+            self.assertEqual([c.get('kind') for c in o['image_read']['changes']], ['numberword'], o['id'])
+            self.assertNotIn('waive_numbers', o)                                          # the waiver is gone: NUMBERS reads the corrected quote
+
+    def test_a_wrong_name_fails(self):
+        o = copy.deepcopy(CARTER)
+        o['quote'] = o['quote'].replace('Carter.', 'Carver.')                                # the quote says Carver, image_read says Carter
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(HUMPH)
+        setq(o, o['quote'].replace('Humphreys.', 'Humphries.'))                              # quote and reading agree, the declared change does not
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(HUMPH)
+        setq(o, o['quote'].replace('Humphreys.', 'Humphries.'))
+        o['image_read']['changes'] = [dict(c, printed=c['printed'].replace('Humphreys.', 'Humphries.')) for c in o['image_read']['changes']]
+        errs = run(o)                                                                        # all three agree on a name the value does not state
+        self.assertIn('IMAGE_READ', codes(errs))
+        self.assertTrue(any('that the line itself states' in m for _c, m in errs), errs)
+
+    def test_a_name_the_value_does_not_state_cannot_be_introduced(self):
+        o = copy.deepcopy(LUSE)
+        setq(o, o['quote'].replace('Luse.', 'Lusk.'))
+        self.assertIn('IMAGE_READ', codes(run(o)))                                           # the quote no longer matches the declared changes
+        o = copy.deepcopy(LUSE)
+        o['value']['name'] = 'W. H. Lusk'
+        errs = run(o)                                                                        # a value that follows another name than the page's
+        self.assertTrue({'IMAGE_READ', 'VALUE_NAMES'} & set(codes(errs)), errs)
+
+    def test_a_missing_or_foreign_scan_record_fails(self):
+        r = record()
+        r.pop('cs-mclaws:0172')
+        self.assertIn('IMAGE_READ', codes(run(CARTER, record=r)))
+        for k, v in (('sha', '0' * 16), ('verdict', 'agree'), ('crop_sha256', '1' * 64), ('corrections', [{'ocr': 'x', 'printed': 'y'}]), ('pdf_page', 1)):
+            r = record()
+            r['cs-mclaws:0174'] = dict(r['cs-mclaws:0174'], **{k: v})
+            self.assertIn('IMAGE_READ', codes(run(BRYAN, record=r)), k)
+        r = record()
+        r['cs-mclaws:0174'] = dict(r['cs-mclaws:0174'], corrections=[{k: v for k, v in c.items() if k != 'kind'} for c in r['cs-mclaws:0174']['corrections']])
+        self.assertIn('IMAGE_READ', codes(run(BRYAN, record=r)))                              # the record names the changes without their kind
+
+    def test_an_extra_changed_token_fails(self):
+        o = copy.deepcopy(BRYAN)
+        setq(o, o['quote'].replace('Georgia,', 'Alabama,'))                                  # a state changed beside the names and not declared
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(CARTER)
+        setq(o, o['quote'].replace('Col.', 'Capt.'))                                         # a rank changed and not declared
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(CARTER)
+        setq(o, o['quote'] + ' and one more')
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(LUSE)
+        setq(o, o['quote'].replace('Lieut. Col.', 'Lieut.'))                                 # a deleted word
+        self.assertIn('IMAGE_READ', codes(run(o)))
+
+    def test_a_declared_name_change_must_be_made_of_name_tokens(self):
+        o = copy.deepcopy(BRYAN)
+        setq(o, o['quote'].replace('Goode Bryan.', 'goode bryan.'))                           # lower case is not a name token
+        o['image_read']['changes'] = [dict(c, printed=c['printed'].replace('Goode Bryan.', 'goode bryan.')) for c in o['image_read']['changes']]
+        errs = run(o)
+        self.assertTrue(any('name tokens' in m for _c, m in errs), errs)
+        o = copy.deepcopy(BRYAN)
+        o['image_read']['changes'] = [{k: v for k, v in c.items() if k != 'kind'} for c in o['image_read']['changes']]        # a name declared as a digit change
+        errs = run(o)
+        self.assertTrue(any('kind "name"' in m for _c, m in errs), errs)
+        o = copy.deepcopy(BRYAN)
+        o['image_read']['changes'] = [dict(c, kind='numberword') for c in o['image_read']['changes']]
+        self.assertTrue(any('number words' in m for _c, m in run(o)))
+        o = copy.deepcopy(BRYAN)
+        o['image_read']['changes'][0]['kind'] = 'word'
+        self.assertIn('IMAGE_READ', codes(run(o)))
+
+    def test_a_spelled_number_must_be_made_of_number_words(self):
+        o = copy.deepcopy(NUMW[2])
+        setq(o, o['quote'].replace('sixty-four', 'sixty-fore'))
+        o['image_read']['changes'] = [dict(o['image_read']['changes'][0], printed='sixty-fore')]
+        errs = run(o)
+        self.assertTrue(any('number words' in m for _c, m in errs), errs)
+        o = copy.deepcopy(NUMW[2])
+        o['image_read']['changes'] = [{'ocr': 'sixtv-four', 'printed': 'sixty-four'}]        # declared without its kind: a figure is expected
+        self.assertIn('IMAGE_READ', codes(run(o)))
+
+    def test_numbers_read_the_corrected_spelled_number(self):
+        o = copy.deepcopy(NUMW[0])
+        o['tier'] = 'documented'
+        o['value']['enlisted'] = 76
+        o['value']['low'] = o['value']['high'] = 79
+        self.assertIn('NUMBERS', codes(run(o)))                                              # the page prints seventy-five
+        o = copy.deepcopy(NUMW[0])
+        setq(o, o['quote'].replace('seventy-five', 'seventy-six'))
+        o['image_read']['changes'] = [dict(o['image_read']['changes'][0], printed='seventy-six')]
+        o['tier'] = 'documented'
+        self.assertTrue(codes(run(o)))                                                       # the value (75) follows no longer the quote
+
+    def test_the_limits_of_a_quote_with_name_changes(self):
+        saved = (DR.MAX_NAME_CHANGES, DR.MIN_UNCHANGED)
+        try:
+            DR.MAX_NAME_CHANGES = 0
+            self.assertTrue(any('at most' in m for _c, m in run(BRYAN)))
+            DR.MAX_NAME_CHANGES = saved[0]
+            DR.MIN_UNCHANGED = 99
+            self.assertTrue(any('unchanged' in m for _c, m in run(BRYAN)))
+        finally:
+            DR.MAX_NAME_CHANGES, DR.MIN_UNCHANGED = saved
+        self.assertEqual(run(BRYAN), [])
+
+    def test_a_non_name_word_still_cannot_be_changed(self):
+        o = copy.deepcopy(CARTER)
+        setq(o, o['quote'].replace('Mississippi,', 'Mississippi, regiment of'))
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(HIGGINS)
+        o['image_read']['changes'] = [{'ocr': 'NewYbrk.Lieut.', 'printed': 'New York, Lieut.'}]   # a token merge declared without a kind
+        self.assertIn('IMAGE_READ', codes(run(o)))
+
+
+class NameUnits(unittest.TestCase):
+    def pool(self, **v):
+        return DR.name_pool({'value': v})
+
+    def test_name_tokens(self):
+        pool = self.pool(name='J. W. Carter', rank_printed='Col.')
+        for t in ('J.', 'W.', 'Carter.', 'Col.', 'Mississippi,', 'Georgia', 'Lieut.'):
+            self.assertTrue(DR.name_token_ok(t, pool) or t in ('Mississippi,', 'Georgia', 'Lieut.') and DR.name_token_ok(t, pool), t)
+        for t in ('carter', 'Carver.', 'Humphreys.', '16th', 'the', 'X.', '12', ''):
+            self.assertFalse(DR.name_token_ok(t, pool), t)
+
+    def test_name_changes(self):
+        pool = self.pool(name='B. G. Humphreys', rank_printed='Col.')
+        self.assertTrue(DR.change_name_ok('31-^ ::\u25a0 -Issippi,', '21st Mississippi,', pool))
+        self.assertTrue(DR.change_name_ok('(i. Hnmphrevs.', 'G. Humphreys.', pool))
+        self.assertTrue(DR.change_name_ok('Col,', 'Col.', pool))
+        self.assertFalse(DR.change_name_ok('(i. Hnmphrevs.', 'G. Humphries.', pool))
+        self.assertFalse(DR.change_name_ok('xx', 'killed', pool))
+
+    def test_number_words(self):
+        for t in ('seventy-five', 'twenty-three', 'sixty-four', 'three hundred', 'twenty-first', 'seven,', 'Seventy-five'):
+            self.assertTrue(DR.numberword_token_ok(t), t)
+        for t in ('sixty-fore', 'twenty-throe', 'seveu', 'officers', '75', ''):
+            self.assertFalse(DR.numberword_token_ok(t), t)
+        self.assertTrue(DR.change_numberword_ok("sev'enty-fiv.e", 'seventy-five'))
+        self.assertFalse(DR.change_numberword_ok('sixtv-four', 'sixty-fore'))
+
+
+@unittest.skipUnless(HAVE_SRC and os.path.isfile(os.path.join(ROOT, 'tmp', 'kit-plan', 'or27-pdf', 'cu31924077728255.pdf')), 'the volume is not held here')
+class NameCrops(unittest.TestCase):
+    def test_the_crops_are_the_stated_boxes_of_the_page(self):
+        for o in (CARTER, HUMPH, BRYAN, LUSE):
+            self.assertEqual(DR.verify_image(o), ('ok', ''), o['id'])
 
 
 if __name__ == '__main__':
