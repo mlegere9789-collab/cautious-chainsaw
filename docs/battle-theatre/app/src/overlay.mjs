@@ -4,8 +4,9 @@ import { speedOfSound } from './audio3d/physics.mjs';
 import { TIER_STYLE } from './config.mjs';
 import { LabelPlacer, ellipsize } from './label-placer.mjs';
 import { infantryWindowAt } from './history/fire-windows.mjs';
-import { planCues, clusterText } from './cue-plan.mjs';
+import { planCues, clusterText, CUE_PLAN } from './cue-plan.mjs';
 
+export const CLUSTER_MAX_W = 420, CLUSTER_SPOTS = Object.freeze([[12, 14], [12, -8], [-120, 14], [12, 32], [12, -26]]);      // round 10: the words of a cluster of cues are longer than a name, and are tried at four more places before they are given up
 export const LABEL_MAX_W = 260;      // css px: a longer label is cut with an ellipsis (the whole name is on the card)
 
 const GLYPH = {
@@ -104,8 +105,8 @@ export class Overlay {
   }
   // one text label: cut to LABEL_MAX_W, claimed against the labels already placed this frame (priority = call order), drawn with a dark outline so it reads over grass, fields and the night picture.
   // (x, y) is the text baseline start, as for fillText. Returns whether it was drawn. The tier mark it belongs to is drawn by the caller and is never affected.
-  label(c, text, x, y, color, px, alpha) {
-    c.font = px + 'px system-ui, sans-serif'; const mw = t => c.measureText(t).width, t = ellipsize(text, LABEL_MAX_W, mw);
+  label(c, text, x, y, color, px, alpha, maxW = LABEL_MAX_W) {
+    c.font = px + 'px system-ui, sans-serif'; const mw = t => c.measureText(t).width, t = ellipsize(text, maxW, mw);
     const ok = t && this.placer.claim(x - 2, y - px, mw(t) + 4, px + 4); if (!ok) { this.labelsSkipped++; c.font = this.font; return false; }
     this.labelsPlaced++; c.globalAlpha = alpha; c.lineJoin = 'round'; c.lineWidth = 3.2; c.strokeStyle = 'rgba(8,10,18,.72)'; c.strokeText(t, x, y); c.fillStyle = color; c.fillText(t, x, y); c.globalAlpha = 1; c.lineWidth = 1.4; c.font = this.font; return true;
   }
@@ -148,7 +149,8 @@ export class Overlay {
     const plan = planCues(this.cueQueue), byI = new Map(this.cueQueue.map(q => [q.i, q])), lab = t => ((TIER_STYLE[t] || TIER_STYLE['open gap']).label || t).toLowerCase();
     for (const e of plan.full) { const q = byI.get(e.i), S = TIER_STYLE[q.tier] || TIER_STYLE['open gap'], f = q.f; let dy = 16; this.label(c, 'firing · ' + q.tier, q.x + 18, q.y + dy, S.color, 11.5, e.alpha); dy += 17; if (f) { this.label(c, f.text, q.x + 18, q.y + dy, S.color, 10.5, 0.9 * e.alpha); dy += 19; } if (f && f.arrivesInS != null && f.arrivesInS >= 0.05) this.label(c, 'the report reaches the eye in ' + f.arrivesInS.toFixed(1) + ' s', q.x + 18, q.y + dy, S.color, 10.5, 0.85 * e.alpha); }
     for (const e of plan.short) { const q = byI.get(e.i), S = TIER_STYLE[q.tier] || TIER_STYLE['open gap']; this.label(c, 'firing · ' + q.tier, q.x + 18, q.y + 16, S.color, 11, e.alpha); }
-    for (const g of plan.clusters) { const first = g.members[0], S = TIER_STYLE[g.n === 1 ? first.tier : Object.keys(g.tiers)[0]] || TIER_STYLE['open gap']; if (this.label(c, clusterText(g, lab), g.x + 12, g.y + 14, S.color, 11, g.alpha)) this.cueClusters++; }
+    if (plan.total >= CUE_PLAN.summaryFrom) { const parts = Object.keys(plan.tiers).sort().map(t => `${plan.tiers[t]} ${lab(t)}`); this.label(c, `${plan.total} regiments firing in view · ${parts.join(', ')}`, Math.max(16, this.w / 2 - 230), (this.insetTop || 0) + 26, '#ecebe6', 12, 0.95, 560); }       // the totals first: whatever else is skipped, how many fire and in which tier is said
+    for (const g of plan.clusters) { const first = g.members[0], S = TIER_STYLE[g.n === 1 ? first.tier : Object.keys(g.tiers)[0]] || TIER_STYLE['open gap']; for (const [ox, oy] of CLUSTER_SPOTS) if (this.label(c, clusterText(g, lab), g.x + ox, g.y + oy, S.color, 11, g.alpha, CLUSTER_MAX_W)) { this.cueClusters++; break; } }
     this.cuePlan = { full: plan.full.length, short: plan.short.length, clusters: plan.clusters.length, total: plan.total, tiers: plan.tiers };
   }
   // the ring of a report on the ground round the unit, radius r metres, 32 points projected (a polyline: the ground is not flat on the screen)

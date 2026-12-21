@@ -1,6 +1,6 @@
 // The words of the fire cue when many regiments fire in view (round 10, DEC-CIN10-5). A pure plan, no canvas: which firing regiments get their three lines (nearest first), which get one short line, and which are gathered by place on the screen into a
 // count with the tiers of the windows they hold. Nothing is dropped: every firing regiment is in exactly one of the three, and the rays and ring of its window (tier colour and pattern) are drawn by the overlay for every one of them whatever the plan says.
-export const CUE_PLAN = Object.freeze({ maxFull: 5, maxShort: 12, fullDist: 900, shortDist: 1500, cell: 130 });
+export const CUE_PLAN = Object.freeze({ maxFull: 5, maxShort: 12, fullDist: 900, shortDist: 1500, cell: 130, summaryFrom: 8 });
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const TIER_ORDER = ['documented', 'inferred', 'plausible-procedural', 'gap', 'open gap'];
 /** cues: [{ i, x, y, dist, tier }] (screen x, y in px; dist in metres from the eye; tier of the regiment's fire window). Returns { full, short, clusters, total, tiers }. */

@@ -28,10 +28,17 @@ test('the words fade with distance and never above 1 or below 0; the tier counts
   const near = planCues([{ i: 0, x: 0, y: 0, dist: 50, tier: 'documented' }]).full[0].alpha, edge = planCues([{ i: 0, x: 0, y: 0, dist: CUE_PLAN.fullDist - 1, tier: 'documented' }]).full[0].alpha; assert.ok(near > edge); assert.equal(near, 1);
   assert.equal(p.total, 130); assert.equal(Object.values(p.tiers).reduce((a, b) => a + b, 0), 130);
 });
+test('the plan carries when to say the totals: CUE_PLAN.summaryFrom is 8', () => { assert.equal(CUE_PLAN.summaryFrom, 8); });
 test('deterministic: the same cues in any order give the same plan', () => {
   const a = mk(130), b = [...a].reverse(); assert.deepEqual(JSON.parse(JSON.stringify(planCues(a))), JSON.parse(JSON.stringify(planCues(b))));
 });
+test('the overlay never drops a count silently: a cluster label that does not fit where it is asked is tried at four other places before it is given up, its words are not cut at the width of a name (a longer limit), and with eight or more firing regiments in view one line of totals is the first thing placed', () => {
+  const o = fs.readFileSync(new URL('../src/overlay.mjs', import.meta.url), 'utf8');
+  assert.ok(/export const CLUSTER_MAX_W = \d+, CLUSTER_SPOTS = /.test(o)); assert.ok(/label\(c, text, x, y, color, px, alpha, maxW = LABEL_MAX_W\)/.test(o) && /ellipsize\(text, maxW, mw\)/.test(o), 'label takes its own limit');
+  assert.ok(/for \(const \[ox, oy\] of CLUSTER_SPOTS\)/.test(o) , 'places to try');
+  assert.ok(/plan\.total >= CUE_PLAN\.summaryFrom/.test(o) && /in view/.test(o), 'the totals line');
+});
 test('the overlay draws the rays and the ring of every firing regiment in the loop, and the words from the plan (after the loop, nearest first); the old per-regiment text is gone', () => {
-  const o = fs.readFileSync(new URL('../src/overlay.mjs', import.meta.url), 'utf8'); assert.ok(/import \{ planCues, clusterText \} from '\.\/cue-plan\.mjs'/.test(o)); assert.ok(/this\.cueQueue/.test(o)); assert.ok(/if \(this\.show && this\.cueQueue\.length\) this\.flushCues\(c, tMin\);/.test(o), 'the plan is flushed after the loop');
+  const o = fs.readFileSync(new URL('../src/overlay.mjs', import.meta.url), 'utf8'); assert.ok(/import \{ planCues, clusterText, CUE_PLAN \} from '\.\/cue-plan\.mjs'/.test(o)); assert.ok(/this\.cueQueue/.test(o)); assert.ok(/if \(this\.show && this\.cueQueue\.length\) this\.flushCues\(c, tMin\);/.test(o), 'the plan is flushed after the loop');
   assert.ok(!/if \(p\[2\] < 900\) \{ this\.label\(c, 'firing · ' \+ w\.tier/.test(o), 'the text is no longer written in the loop');
 });
