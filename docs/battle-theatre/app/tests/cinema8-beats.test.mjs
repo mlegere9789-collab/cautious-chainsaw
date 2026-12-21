@@ -41,6 +41,11 @@ test('round 9: the Little Round Top beat is back as a gap shot: solo on the 20th
   if (stage.present[a]) assert.ok(Math.hypot(stage.cx[a] - stage.cx[m], stage.cz[a] - stage.cz[m]) > 1000, 'the Alabama regiments are where the layer put them, over a kilometre off');
 });
 
+// Round 10 (DEC-CIN10-3): the chapter itself (not only its beat) is aimed at the one unit on the hill; with the two Alabama regiments named the centroid lay 1.5 km from every unit, over an empty slope.
+test('round 10: the Little Round Top chapter is solo on the 20th Maine: the aim point is where he stands, and the nearest placed unit to it is that unit', () => {
+  const s = SHOTS.find(x => x.id === 'round-top'); assert.ok(s && !s.beat && s.solo); assert.deepEqual(s.units, ['us-5c-1d-vincent-20me']); const f = focusOf(s); assert.equal(f.basis, 'clause'); assert.equal(f.n, 1); assert.ok(f.nearest <= 1, 'the aim point is on the 20th Maine: ' + f.nearest);
+  assert.ok(/Alabama/.test(s.title) && /not on this ground/.test(s.title), 'the title still says where the Alabama regiments are');
+});
 test('round 9: the director itself aims a solo shot at its named units alone (the test above keeps its own copy of the rule, so the source is read here)', () => {
   const d = fs.readFileSync(new URL('../src/director.mjs', import.meta.url), 'utf8');
   assert.ok(d.includes('this.ids = s.solo ? new Set(s.units) : this.clauseIds(s.row, s.units);'), 'solo: the named units are the whole focus'); assert.ok(d.includes('minN: this.shot && this.shot.solo ? 1 : MIN_PLACED'), 'one unit is enough for a solo shot');
