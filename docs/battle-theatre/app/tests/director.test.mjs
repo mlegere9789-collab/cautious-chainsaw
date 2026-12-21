@@ -137,8 +137,8 @@ test('round 6: the shots whose subject is the men come in to 110 to 190 m (a man
 });
 
 test('round 7: the beats (cut-ins, a low ground beat, a rack focus) are anchored to the same row and place as the chapter before them, stay in its window, and add no event', () => {
-  const beats = SHOTS.filter(s => s.beat); assert.ok(beats.length >= 4, 'cut-ins, a low beat and a rack focus');
-  assert.ok(beats.some(s => s.clear && s.clear < CLEAR_M), 'a low ground beat'); assert.ok(beats.some(s => s.rack), 'a rack focus'); assert.ok(beats.filter(s => !s.rack && !(s.clear < CLEAR_M)).length >= 2, 'cut-ins');
+  const beats = SHOTS.filter(s => s.beat); assert.ok(beats.length >= 3, 'a cut-in, a low beat and a rack focus (round 8: the Little Round Top cut-in was cut, tests/cinema8-beats.test.mjs)');
+  assert.ok(beats.some(s => s.clear && s.clear < CLEAR_M), 'a low ground beat'); assert.ok(beats.some(s => s.rack), 'a rack focus'); assert.ok(beats.filter(s => !s.rack && !(s.clear < CLEAR_M)).length >= 1, 'a cut-in');
   SHOTS.forEach((s, i) => { if (!s.beat) return; const c = SHOTS[chapterOf(i)]; assert.ok(i > 0 && !c.beat); assert.equal(s.row, c.row, `${s.id} is the row of ${c.id}`); assert.equal(s.place, c.place, `${s.id} is at the place of ${c.id}`); assert.ok(s.t >= c.t, 'never earlier than the chapter'); assert.ok(s.secs <= 9, 'a beat is short'); assert.ok(s.kw > 0 && s.kw < 1, 'a cut-in keeps most of its closeness'); assert.ok(!s.clear || (s.clear >= 1.5 && s.clear < CLEAR_M), `${s.id}: an eye over the ground is at least 1.5 m: a man's eye, never into the terrain`); assert.ok(s.to.dist <= 120, `${s.id} is close`); });
   assert.ok(filmSeconds() < 180);
 });

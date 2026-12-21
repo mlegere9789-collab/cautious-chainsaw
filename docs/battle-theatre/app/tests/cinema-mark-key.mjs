@@ -11,11 +11,11 @@ try {
   await page.keyboard.press('m'); await frames(2); s = await st(); assert.equal(s.markFull, true); assert.equal(s.filmMark, false, 'M: full strength'); say('M: full strength', JSON.stringify(s));
   await page.keyboard.press('m'); await frames(2); s = await st(); assert.equal(s.markFull, false); assert.equal(s.filmMark, true); say('M again: light', JSON.stringify(s));
   const chips = await page.evaluate(() => ({ chips: document.querySelectorAll('#bt-cine-list [data-shot]').length, beatsAsChips: [...document.querySelectorAll('#bt-cine-list [data-shot]')].map(b => b.textContent.trim()) })); say('chips', JSON.stringify(chips)); assert.equal(chips.chips, 8);
-  // the film through a beat: shot 3 is a beat; the chapter chip before it is the current one
-  await page.evaluate(() => window.btApp.theatre.playFilm(3)); for (let k = 0; k < 30; k++) { await frames(2); if (await page.evaluate(() => { const d = window.btApp.theatre.director; return d && d.framing; })) break; }
+  // the film through a beat: shot 4 (the low beat at East Cemetery Hill; round 8 cut the Little Round Top cut-in) is a beat; the chapter chip before it is the current one
+  await page.evaluate(() => window.btApp.theatre.playFilm(4)); for (let k = 0; k < 30; k++) { await frames(2); if (await page.evaluate(() => { const d = window.btApp.theatre.director; return d && d.framing; })) break; }
   const cur = await page.evaluate(() => ({ shot: window.btApp.theatre.director.shot.id, current: document.querySelector('#bt-cine-list [aria-current]') && document.querySelector('#bt-cine-list [aria-current]').textContent.trim(), caption: document.querySelector('#bt-cine-what') && document.querySelector('#bt-cine-what').textContent, note: document.querySelector('#bt-cine-tier') && document.querySelector('#bt-cine-tier').textContent.slice(0, 160) }));
-  say('during the beat', JSON.stringify(cur)); assert.equal(cur.shot, 'round-top-cutin'); assert.match(cur.current, /Little Round Top/); assert.match(cur.note, /short beat/);
-  await page.keyboard.press(']'); await frames(3); const nx = await page.evaluate(() => window.btApp.theatre.director.shot.id); say(']: next chapter', nx); assert.equal(nx, 'dusk-ech');
+  say('during the beat', JSON.stringify(cur)); assert.equal(cur.shot, 'dusk-ech-low'); assert.match(cur.current, /East Cemetery Hill/); assert.match(cur.note, /short beat/);
+  await page.keyboard.press(']'); await frames(3); const nx = await page.evaluate(() => window.btApp.theatre.director.shot.id); say(']: next chapter', nx); assert.equal(nx, 'night-lrt');
   await page.keyboard.press('['); await frames(3); const pv = await page.evaluate(() => window.btApp.theatre.director.shot.id); say('[: previous chapter', pv); assert.equal(pv, 'round-top');
   const errs = (log.errors || []).filter(e => !/404|favicon/.test(e)); say('console errors', JSON.stringify(errs)); assert.equal(errs.length, 0);
 } catch (e) { ok = false; console.error(e); }
