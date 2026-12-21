@@ -1,7 +1,7 @@
 """Tests of the QC-18 mechanical rule of the kit evidence checker (tools/bt/kit_evidence_qc18.py, hooked in kit_evidence_check.py): QUOTE_NAMES_UNIT_DESIG.
 The fixtures are lines as the kit held them before the repair (tests/governance/fixtures/qc18_defect_lines.json: the lines of us-1c that carry the sentence 'The quoted passage does not name the unit ...'
 read one by one against their sources, and one line of cs-anderson), so the tests do not depend on the data that the repair changed. Units are read from groups.json.
-The population test reads the committed evidence files: us-1c holds no unwaived hit; once the rule stands at error (kit_evidence_rules.ADVISORY no longer lists it) every one of the 26 groups must hold none.
+The population test reads the committed evidence files: every one of the 26 groups holds no unwaived hit, and the rule stands at error (kit_evidence_rules.ADVISORY does not list it).
 Run: python3 -I tests/governance/test_kit_evidence_qc18.py"""
 import copy, glob, json, os, sys, unittest
 
@@ -122,9 +122,8 @@ class Population(unittest.TestCase):
     def test_us_1c_holds_no_unwaived_hit(self):
         self.assertEqual(self.hits(['us-1c']), [])
 
-    def test_the_26_groups_once_the_rule_stands_at_error(self):
-        if RU.level('QUOTE_NAMES_UNIT_DESIG') != 'error':
-            self.skipTest('the rule lists its hits as warnings until the 26 groups hold none')
+    def test_the_26_groups_hold_no_unwaived_hit_and_the_rule_stands_at_error(self):
+        self.assertEqual(RU.level('QUOTE_NAMES_UNIT_DESIG'), 'error')
         self.assertEqual(self.hits(), [])
 
 
