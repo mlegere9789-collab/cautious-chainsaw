@@ -1,0 +1,147 @@
+{
+ "batch": "b00",
+ "lines": 68,
+ "snapshot": "8bb1bf5113fb86254beb05f1de97efc74afcea64",
+ "totals": {
+  "ok": 47,
+  "defect": 8,
+  "borderline": 13
+ },
+ "by_sample": {
+  "s1": {
+   "ok": 6,
+   "borderline": 8
+  },
+  "s3": {
+   "ok": 7,
+   "defect": 4,
+   "borderline": 1
+  },
+  "main": {
+   "ok": 29,
+   "defect": 3,
+   "borderline": 4
+  },
+  "s2": {
+   "ok": 5,
+   "defect": 1
+  }
+ },
+ "defect": [
+  {
+   "id": "army-hq:0147",
+   "sample": "main",
+   "class": "wrong battle / passage not Gettysburg"
+  },
+  {
+   "id": "cs-pickett:0056",
+   "sample": "s3",
+   "class": "false note: \"does not name the unit\""
+  },
+  {
+   "id": "us-1c:0037",
+   "sample": "s3",
+   "class": "note states what the quote does not (day justification)"
+  },
+  {
+   "id": "cs-art-2c:0126",
+   "sample": "s2",
+   "class": "waiver text states what the source does not (wrong report)"
+  },
+  {
+   "id": "us-3c-1d:0028",
+   "sample": "s3",
+   "class": "false note \"does not name the unit\"; tier too low"
+  },
+  {
+   "id": "cs-anderson:0047",
+   "sample": "main",
+   "class": "anchor names a different unit / unit label not read from scan"
+  },
+  {
+   "id": "cs-art-2c:0082",
+   "sample": "main",
+   "class": "false note \"does not name the unit\"; tier too low"
+  },
+  {
+   "id": "us-1c:0565",
+   "sample": "s3",
+   "class": "note/value.note attribute the passage to the wrong report author"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "cs-art-1c:0107",
+   "sample": "s3",
+   "class": "value.note fact outside quote; state engaged unsupported by quote"
+  },
+  {
+   "id": "us-1c:0281",
+   "sample": "s1",
+   "class": "as_of/period end not printed (documented)"
+  },
+  {
+   "id": "us-1c:0879",
+   "sample": "s1",
+   "class": "rank First dropped from value.rank"
+  },
+  {
+   "id": "us-1c:0861",
+   "sample": "s1",
+   "class": "rank Second dropped from value.rank"
+  },
+  {
+   "id": "us-1c:0872",
+   "sample": "s1",
+   "class": "rank Second dropped from value.rank"
+  },
+  {
+   "id": "cs-mclaws:0163",
+   "sample": "main",
+   "class": "name not as printed in the quote"
+  },
+  {
+   "id": "us-2c-2d3d:0167",
+   "sample": "s1",
+   "class": "basis token claims a kind of figure the quote does not state"
+  },
+  {
+   "id": "us-1c:0695",
+   "sample": "main",
+   "class": "as_of too wide for a took-into-action figure"
+  },
+  {
+   "id": "us-6c:0212",
+   "sample": "s1",
+   "class": "note states what the source does not"
+  },
+  {
+   "id": "cs-anderson:0168",
+   "sample": "main",
+   "class": "value.change.detail has facts outside the quote, slightly misstated"
+  },
+  {
+   "id": "cs-art-2c:0139",
+   "sample": "main",
+   "class": "value.detail facts outside the quote (neighbouring sentence)"
+  },
+  {
+   "id": "cs-cav:0198",
+   "sample": "s1",
+   "class": "basis token does not fit the figure"
+  },
+  {
+   "id": "army-hq:0193",
+   "sample": "s1",
+   "class": "printed_page not where the quote stands"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every scan page needed was held (tmp/kit-plan/or27-pdf, tmp/digits2/pdf, digit-reads and roll-reads crops) and was read; held source texts used for all text checks",
+ "method": "each line judged against the held text layer at its offset (context read in full, report heading, neighbouring days) and, for image_read, ocr_corrected, image_row and roll-read lines, against a 300-400 dpi render of the scan page read by eye. s3 sentence 'does not name the unit' checked on all 12 s3 lines (false on cs-pickett:0056, us-3c-1d:0028; also false on main line cs-art-2c:0082). Not checked: the Addenda comparison figures quoted in the notes of cs-rodes:0197 (30th NC 6/34/5=45) were not re-read; cs-art-1c:0088 etc. read against the scan.",
+ "notes_for_second_reader": [
+  "us-2c-2d3d:0521 (not in batch) quotes 'Brigade staff 2 2 10 ...' with row 63 as an alternative for the 1st Delaware: looks like a mis-attributed row, outside this batch",
+  "OCR of OR27-1 p.155/159 reads 3d Wisconsin / 3d US Sharpshooters where the scan prints 2d: ordinal misreads in the table pages are common (check sibling lines of those regiments)",
+  "cs-anderson:0047 neighbours: OCR '3d Georgia Battalion' in Wright's brigade is 2d Georgia Battalion on the scan p.288"
+ ]
+}
