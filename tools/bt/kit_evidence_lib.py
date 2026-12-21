@@ -236,6 +236,11 @@ ERRORS = collections.OrderedDict([
     ('ANCHOR', 'an anchor is malformed, not in the source at its offset, or not in the report of the line; or it does not support what it is used for: the surname without the initial or given name of the value, a person not tied to the unit, a calendar day without the year of the line around it'),
     ('AUDIT', 'a free-text member (note, basis_note, detail, terms, ...) has wording that the packer\'s copy audit rejects, because it says how the data was made: say what the source states, not who read it'),
 ])
+ERRORS.update([
+    ('DERIVED_BADGE_NO_ASOF', 'a derived badge line (field dress, kit_field badge, basis derived) without as_of: the badge lines of every group carry 1863-07-02, the day the unit came into the fight, as a declared choice (DEC-QC20-BADGE; waive_rules)'),
+    ('RETURN_ROW_FIRST_DAY', 'a row of the Union return of casualties (as_of the printed span 1-4 July) of a unit that was not on the field on 1 July, whose note does not say when the unit reached the field and that no loss of it is dated 1 July (DEC-QC19-HEADING, DEC-QC20-ROWDAY; waive_rules)'),
+    ('FOOTNOTE_DAY_DOCUMENTED', 'a documented line whose note says that its date follows a footnote that neither the quote nor an anchor carries: a day read from another passage is inferred (DEC-QC20-FOOTNOTE; waive_rules)'),
+])
 WARNINGS = collections.OrderedDict([
     ('OCR_CORRECTED', 'quote_mode ocr_corrected: the quote differs from the OCR text; a reviewer re-reads the page image'), ('OCR_DIGIT_CORRECTED', 'information: the quote corrects a digit, an ordinal, a name token or a spelled number of the text layer to the printed reading (image_read, scan record)'), ('HYPHEN', 'the quote matched only with line-end hyphenation ignored'),
     ('PAGE_END', 'the quote runs over a page break; give printed_page_end'), ('PAGE_RANGE', 'the page model of a state volume knows only a range of pages; the page given is the engineer\'s reading of the running heads'), ('PAGE_UNCHECKED', 'the page model of this source gives no page at this offset; the page is not checked'), ('REPORT_EDGE', 'the quote lies within 2,000 characters of the edge of the indexed report'),

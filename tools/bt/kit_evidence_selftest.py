@@ -494,6 +494,25 @@ def qc19b_tests():
     ok('QC-19 LIST_DAY_WIDER: a list line on the report line\'s day is not a hit', not Q.list_day_wider([('g:0005', dict(lst, as_of='1863-07-02')), ('g:0006', rep)]))
 
 
+def qc20b_tests():
+    import kit_evidence_qc20b as Q
+    import kit_evidence_qc19b as Q19
+    b = {'type': 'evidence', 'id': 'us-5c:0001', 'field': 'dress', 'kit_field': 'badge', 'basis': 'derived', 'tier': 'inferred', 'note': 'The First Division wore the red trefoil.'}
+    ok('QC-20 DERIVED_BADGE_NO_ASOF: a derived badge line without as_of', any(c == 'DERIVED_BADGE_NO_ASOF' for c, _m in Q.line_findings(b)))
+    ok('QC-20 DERIVED_BADGE_NO_ASOF: a derived badge line with as_of is not a hit', not Q.line_findings(dict(b, as_of='1863-07-02')))
+    r = {'type': 'evidence', 'id': 'us-5c:0002', 'field': 'casualties', 'basis': 'casualty_return', 'as_of': '1863-07-01/1863-07-04', 'note': 'Return of Casualties in the Union forces at Gettysburg.'}
+    ok('QC-20 RETURN_ROW_FIRST_DAY: a row of a late corps whose note is silent on 1 July', any(c == 'RETURN_ROW_FIRST_DAY' for c, _m in Q.line_findings(r)))
+    ok('QC-20 RETURN_ROW_FIRST_DAY: a row that says the unit was not engaged on 1 July is not a hit', not Q.line_findings(dict(r, note=r['note'] + ' The unit was not engaged on 1 July.')))
+    ok('QC-20 RETURN_ROW_FIRST_DAY: a group on the field on 1 July is not read', not Q.line_findings(dict(r, id='us-1c:0002')))
+    f = {'type': 'evidence', 'id': 'cs-mclaws:0001', 'field': 'commander', 'basis': 'organization_table', 'tier': 'documented', 'note': 'The date of this line follows the footnote (the table\'s own span is 1-3 July).'}
+    ok('QC-20 FOOTNOTE_DAY_DOCUMENTED: a documented line dated by a footnote', any(c == 'FOOTNOTE_DAY_DOCUMENTED' for c, _m in Q.line_findings(f)))
+    ok('QC-20 FOOTNOTE_DAY_DOCUMENTED: the same line at tier inferred is not a hit', not Q.line_findings(dict(f, tier='inferred')))
+    lst = {'type': 'evidence', 'id': 'g:0005', 'unit_id': 'u', 'field': 'officer', 'basis': 'casualty_list', 'as_of': '1863-07-02/1863-07-03', 'value': {'name': 'John Doe', 'event': 'killed'}}
+    cmd = {'type': 'evidence', 'id': 'g:0006', 'unit_id': 'u', 'field': 'commander', 'basis': 'report_text', 'as_of': '1863-07-03', 'value': {'name': 'J. Doe', 'change': {'event': 'killed'}}}
+    ok('QC-20 LIST_DAY_WIDER: a commander line of the same man dates the list line', 'g:0005' in Q19.list_day_wider([('g:0005', lst), ('g:0006', cmd)]))
+    ok('QC-20 LIST_DAY_WIDER: a commander line of another event is not a hit', not Q19.list_day_wider([('g:0005', lst), ('g:0006', dict(cmd, value={'name': 'J. Doe', 'change': {'event': 'wounded'}}))]))
+
+
 def main():
     tests()
     qc16_tests()
@@ -501,6 +520,7 @@ def main():
     qc18b_tests()
     qc19a_tests()
     qc19b_tests()
+    qc20b_tests()
     qc18_tests()
     plan_tests()
     try:

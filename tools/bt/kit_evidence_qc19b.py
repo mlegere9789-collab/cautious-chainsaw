@@ -96,14 +96,26 @@ def _surname(n):
     return w[-1].lower() if w else ''
 
 
+def _person_event(o):
+    """(event, name) of an officer line (value.event) or of a commander line (value.change.event)"""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    if o.get('field') == 'officer' and v.get('event'):
+        return v.get('event'), v.get('name')
+    if o.get('field') == 'commander' and isinstance(v.get('change'), dict) and v['change'].get('event'):
+        return v['change']['event'], v.get('name')
+    return None, None
+
+
 def list_day_wider(lines):
     """{id: message}: an officer line from a list of casualties (a list that prints no day) whose as_of is wider than one day while another line of the same unit, surname and event, from a report, a roll or a
-    history, dates the event to one day inside it: the record gives the day (DEC-QC19-LISTDAY). The list line carries that day, the other line's passage named in its note"""
+    history, dates the event to one day inside it: the record gives the day (DEC-QC19-LISTDAY). The list line carries that day, the other line's passage named in its note.
+    QC 20 (DEC-QC20-LISTDAY): the other line may be an officer line or a commander line of the same man (value.change.event), not only a line of the same field: the commander line of Lieutenant-Colonel Steele's fall
+    in his regiment's report dated the event to 3 July while the list line carried 2-3 July."""
     key = {}
     for lid, o in lines:
-        v = o.get('value') if isinstance(o.get('value'), dict) else {}
-        if o.get('type') == 'evidence' and o.get('field') == 'officer' and v.get('event'):
-            key.setdefault((o.get('unit_id'), _surname(v.get('name')), v.get('event')), []).append((lid, o))
+        ev, name = _person_event(o)
+        if o.get('type') == 'evidence' and ev:
+            key.setdefault((o.get('unit_id'), _surname(name), ev), []).append((lid, o))
     out = {}
     for ms in key.values():
         for lid, o in ms:
