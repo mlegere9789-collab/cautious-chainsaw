@@ -1,6 +1,6 @@
 """Population probe for lines whose as_of spans two or more days where a held text of the same unit gives the man's event one day (QC-20; method precedent QC-19, DEC-QC19-LISTDAY; extended in QC-21, DEC-QC21-PROBE).
 
-    python -I tools/bt/kit_day_probe.py [--out PATH] [--group G ...] [--window 600] [--lines FILE] [--fixture FILE]
+    python -I tools/bt/kit_day_probe.py [--out PATH] [--group G ...] [--window 600] [--lines FILE] [--fixture FILE] [--units]
 
 Population: every evidence line of a man (field officer or commander) or a casualty-list line (basis casualty_list, a name in the value) whose basis is not a table of organization, whose as_of spans two or more days,
 and whose event is a person event (killed, wounded, mortally_wounded, captured, missing, died, assumed_command, relieved: the value's event or its change event). For each line the man's surname is searched in every
@@ -17,10 +17,12 @@ span out, the window holds a word of the line's event (killed, wounded, command,
     O  the same heading read over the line's OWN passage (a report headed 'engagement on July 1' and an officer or casualty line that quotes that report)                                              [QC-21]
     U  the day that the UNIT'S OWN lines give: the other lines of the same unit (its brigade, division or regiment reports, its strength and casualty statements) that carry one day inside the span and no other day, and no
        line of the unit that carries a day outside the one (a unit that fought on one day only) -- read as a weak hint, never applied                                                                    [QC-21]
-    R  the day of the unit's OWN REPORT (QC-22): the held report of the regiment (an OR27 record whose title names the unit's number, cited by the unit's own report lines) is read paragraph by paragraph: a paragraph that
+    R  the day of the unit's OWN REPORT (QC-22; QC-23: the unit is matched on the clean title of the OR27 index, toc_text, with the body title, which the OCR damages ('Sioety-eighth'), as the fallback): the held report of the regiment (an OR27 record whose title names the unit's number, cited by the unit's own report lines) is read paragraph by paragraph: a paragraph that
        names a day of July is that day's, and the undated paragraphs after it are the same day's until the next dated one (a closing paragraph of casualties, names or praise is no day's); a candidate where exactly one
        day of the span has five or more words of fight (engaged, fire, charge, attack, skirmish, killed, wounded, loss ...) and another day of the span has a dated paragraph of two or fewer: the report's
        only action is that day, and the list line that names no day takes it (Libby, Tippin, Trepp, Nelson, Craig, Taylor: DEC-QC22-ONEDAYREPORT)                                                     [QC-22]
+A text that other lines of the same unit cite (the unit's own history) names the regiment by its number without the state word (QC-23: Ford's history of the 15th Massachusetts prints 'the Fifteenth' and no state).
+--units lists the lines of the regiments whose own report dates the only fight to one day (exactly one day with five or more words of fight, no other day with three or more; the relative days 'the next morning' are followed) and whose as_of spans that day and another: the ONEDAYREPORT test over strength, loss, officer and commander lines (QC-23, DEC-QC23-ONEDAYREGT).
 The candidates are written to horde/ws-kit/qc21/day-probe.json and READ by a person against the text: the probe proposes, it never edits. Counts: lines scanned, lines with a surname, lines with any hit,
 candidate lines, candidates, by tier.
 
@@ -224,6 +226,8 @@ def unit_hint(window, nums, st=None):
             pats.append(r'\b' + re.escape(w).replace('\\-', '[\\- ]') + r'\b')
         for pt in pats:
             for m in re.finditer(pt, window, re.I if pt.startswith(r'\b') else 0):
+                if n < 100 and re.search(r'(?i)hundred(?:\s+and)?\s+$', window[max(0, m.start() - 16): m.start()]):
+                    continue                                             # 'One hundred and eleventh' is the 111th, not the 11th
                 if srx is None or srx.search(window[max(0, m.start() - 150): m.end() + 150]):
                     return True
     return False
@@ -285,7 +289,7 @@ def _inside(a, days):
     return inside, [d for d in days if d not in inside]
 
 
-def analyse(o, a, v, ev, text, hit, window):
+def analyse(o, a, v, ev, text, hit, window, own=False):
     """one hit of the surname -> dict, or None when no tier reads a day inside the span that leaves a day of it out with a word of the event beside the name"""
     lo, hi = max(0, hit - window), hit + window
     w = text[lo:hi]
@@ -298,6 +302,8 @@ def analyse(o, a, v, ev, text, hit, window):
     inside, outside = _inside(a, abs_days)
     near = sorted((abs(((s + e) // 2) - (hit - lo)), d, k) for d, s, e, k in days)
     nums, st = unit_numbers(o)
+    if own:
+        st = None                  # a text that other lines of the same unit cite is the unit's own history: it names the number without the state (QC-23)
     hint = unit_hint(text[max(0, hit - 1500): hit + 1500], nums, st) if nums else None
     gh = given_before(v.get('name'), text[max(0, hit - 40): hit]) or bool(re.search(TITLE + r'\s+(?:[A-Z]\.?\s*)*$', text[max(0, hit - 40): hit]))
     span_days = (a[1] - a[0]).days + 1
@@ -382,7 +388,7 @@ def or27_records():
     if not _OR27:
         idx = json.load(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'library', 'or27_index.json'), encoding='utf-8'))
         for r in idx['records']:
-            _OR27.setdefault(r['part'], []).append((r['start_offset'], r['end_offset'], r['id'], r.get('body_title') or ''))
+            _OR27.setdefault(r['part'], []).append((r['start_offset'], r['end_offset'], r['id'], r.get('body_title') or '', r.get('toc_text') or '', r.get('kind') or ''))
         for k in _OR27:
             _OR27[k].sort()
     return _OR27
@@ -412,18 +418,55 @@ def day_sections(text):
     return dict(out)
 
 
-def report_candidate(o, a, lines, text_of, sources):
-    """R: see the module doc"""
-    nums, st = unit_numbers(o)
+def day_sections_seq(text):
+    """day_sections that also follows the relative day words: a paragraph without a day of its own that opens with 'the next morning', 'the following day', 'the day after' is the day after the one before it (QC-23: the
+    report of the 40th New York has its second day only as 'Early upon the following morning')"""
+    cur, out, seen = None, collections.defaultdict(int), set()
+    for p in re.split(r'\n\s*\n', text):
+        dw = [d for d, s_, e_, k in day_words(p) if k == 'abs' and 1 <= d <= 4]
+        rel = [1 for d, s_, e_, k in day_words(p) if k == 'rel' and s_ < 160]
+        if dw:
+            cur = dw[0]
+            seen.add(cur)
+        elif rel and cur is not None and cur < 4:
+            cur += 1
+            seen.add(cur)
+        if cur is None or (not dw and SUMMARY.search(p)):
+            continue
+        out[cur] += len(FIGHT.findall(p))
+    for d in seen:
+        out.setdefault(d, 0)
+    return dict(out)
+
+
+def report_unit_match(body_title, toc_text, kind, nums, st):
+    """True when the OR27 record is the report of the regiment whose number is in `nums`. The index's clean toc_text ('Col. Andrew H. Tippin, Sixty-eighth Pennsylvania Infantry.') names the unit; the body title, which the OCR
+    damages ('Sioety-eighth'), is the fallback where the index holds no toc_text (QC-22 matched the body title only and missed nine lines of the 68th Pennsylvania: DEC-QC23-ONEDAYREGT). A report of a brigade,
+    a division or a corps is no regiment's report"""
+    if kind and kind != 'report':
+        return False
+    t = (toc_text or '').strip()
+    if not t:
+        t = (body_title or '').strip()
+        if not re.match(r'(?i)\s*reports?\s+of\b', t):
+            return False
+    if not t or re.search(r'(?i)commanding\s+(?:\w+\s+){0,3}(?:brigade|division|corps)', t):
+        return False
+    return unit_hint(t.split(',', 1)[1] if ',' in t else t, nums, st)
+
+
+def report_candidate(o, a, lines, text_of, sources, unit_only=False):
+    """R: see the module doc. unit_only: the regiment is the one the line's unit_id names (a number and a state at its end), never a number that the quote prints (the rule ONEDAY_REPORT_WIDE reads it so)"""
+    nums, st = unit_id_numbers(o.get('unit_id')) if unit_only else unit_numbers(o)
     if not nums or a[0] == a[1]:
         return None
     recs = set()
     for part, L in or27_records().items():
         if part not in (1, 2):
             continue
-        for s_, e_, rid, title in L:
-            if title and re.match(r'(?i)\s*reports?\s+of\b', title) and unit_hint(title.split(',', 1)[1] if ',' in title else title, nums, st) and not re.search(r'(?i)commanding\s+(?:\w+\s+){0,3}(?:brigade|division|corps)', title):
-                recs.add((part, s_, e_, rid, title))
+        for s_, e_, rid, title, toc, kind in L:
+            if report_unit_match(title, toc, kind, nums, st):
+                recs.add((part, s_, e_, rid, toc or title))
     best = None
     for part, s_, e_, rid, title in sorted(recs):
         p = sources.get('OR27-%d' % part)
@@ -438,6 +481,75 @@ def report_candidate(o, a, lines, text_of, sources):
                     'snippet': 'the unit\'s own report %s (%s): words of fight by day %s' % (rid, re.sub(r'\s+', ' ', title)[:80], dict(sorted(sec.items())))}
             break
     return best
+
+
+UNIT_FIELDS = ('strength', 'casualties', 'officer', 'commander', 'ammunition', 'detachment', 'engaged')
+TABLE_LIKE = {'effective_total', 'muster_or_roll', 'organization_table', 'casualty_return', 'present_for_duty', 'aggregate_present', 'footnote', 'corrected_return', 'abstract_return', 'ordnance_return', 'derived',
+              'aggregate_present_and_absent', 'return'}
+
+
+def unit_id_numbers(unit_id):
+    """(regiment numbers, state code) of a unit id that ends in a regiment number and a state ('us-3c-1d-graham-68pa'), else (set(), None)"""
+    m = re.search(r'-(\d{1,3})([a-z]{2,4})$', unit_id or '')
+    if not m or m.group(2) not in STATES:
+        return set(), None
+    return {int(m.group(1))}, m.group(2)
+
+
+def one_day_report(nums, st, sources, text_of):
+    """(day, record id, title, sections) when the held report of the regiment (an OR27 record whose clean title names its number) dates its only fight to one day of 1 to 4 July: exactly one day with five or more words of
+    fight and no other day with three or more (DEC-QC23-ONEDAYREGT); None otherwise, and None when the regiment has two reports that disagree or no report"""
+    found = []
+    for part, L in or27_records().items():
+        if part not in (1, 2):
+            continue
+        for s_, e_, rid, title, toc, kind in L:
+            if report_unit_match(title, toc, kind, nums, st):
+                p = sources.get('OR27-%d' % part)
+                if p and os.path.exists(os.path.join(ROOT, p)):
+                    sec = day_sections_seq(text_of(p)[s_:e_])
+                    strong = [d for d in (1, 2, 3, 4) if sec.get(d, 0) >= 5]
+                    weak = [d for d in (1, 2, 3, 4) if sec.get(d, 0) >= 3 and d not in strong]
+                    found.append((strong, weak, rid, toc or title, sec))
+    if not found:
+        return None
+    days = {tuple(f[0]) for f in found}
+    if len(days) != 1 or len(found[0][0]) != 1 or any(f[1] for f in found):
+        return None
+    strong, _w, rid, title, sec = found[0]
+    return strong[0], rid, title, dict(sorted(sec.items()))
+
+
+def one_day_unit_lines(groups=None):
+    """[(line, day, record id, title, sections)]: the lines of regiments whose own report dates its only fight to one day, whose as_of spans that day and another (the ONEDAYREPORT test over strength, casualty, officer and
+    commander lines of every group; a table row keeps the span of its heading, DEC-QC19-HEADING)"""
+    sources = load_sources()
+    cache, out, units = {}, [], {}
+
+    def text_of(path):
+        if path not in cache:
+            with open(os.path.join(ROOT, path), encoding='utf-8', newline='') as f:
+                cache[path] = f.read()
+        return cache[path]
+    gl = groups or sorted(os.path.basename(f)[:-6] for f in glob.glob(os.path.join(EVD, '*.jsonl')) if not os.path.basename(f).startswith('examples'))
+    for g in gl:
+        for o in group_lines(g):
+            if o.get('type') != 'evidence' or o.get('basis') in TABLE_LIKE or o.get('field') not in UNIT_FIELDS:
+                continue
+            a = parse_asof(o.get('as_of'))
+            if not a or a[0] == a[1] or not (datetime.date(1863, 7, 1) <= a[0] and a[1] <= datetime.date(1863, 7, 4)):
+                continue
+            uid = o.get('unit_id')
+            nums, st = unit_id_numbers(uid)
+            if not nums:
+                continue
+            if uid not in units:
+                units[uid] = one_day_report(nums, st, sources, text_of)
+            r = units[uid]
+            if r and a[0] <= datetime.date(1863, 7, r[0]) <= a[1]:
+                out.append((o, r[0], r[1], r[2], r[3]))
+        cache.clear()
+    return out
 
 
 def run(groups=None, window=600, only=None, quiet=False, override=None):
@@ -462,6 +574,10 @@ def run(groups=None, window=600, only=None, quiet=False, override=None):
         ud = unit_days(lines)
         paths = dict(sources)
         paths.update({d['id']: d['local_path'] for d in lines if d.get('type') == 'source' and d.get('local_path')})
+        own_src = collections.defaultdict(set)
+        for d in lines:
+            if d.get('type') == 'evidence' and d.get('unit_id') and d.get('source_id') and d.get('source_id') not in ('OR27-1', 'OR27-2', 'OR27-3'):
+                own_src[d['unit_id']].add(d['source_id'])
         names = collections.defaultdict(list)
         for x in pop:
             names[surname(x[2].get('name'))].append(x)
@@ -484,7 +600,7 @@ def run(groups=None, window=600, only=None, quiet=False, override=None):
                     if sid == o.get('source_id') and abs(off - (o.get('offset') or -10 ** 9)) < 4000:
                         continue
                     nh += 1
-                    r = analyse(o, a, v, ev, text_of(p), off, window)
+                    r = analyse(o, a, v, ev, text_of(p), off, window, own=sid in own_src.get(o.get('unit_id'), ()))
                     if r and r['candidate']:
                         r['source'] = sid
                         got.append(r)
@@ -549,7 +665,7 @@ def summarize(rows):
         n = [r for r in rows.values() if sel(r)]
         return len(n), sum(1 for r in n if r['right_day']), sum(1 for r in n if r['found'])
     out = {'all': pct(lambda r: True), 'named_by_readers': pct(lambda r: r['named_by_readers'])}
-    for rd in ('QC-19', 'QC-20', 'QC-21', 'QC-22'):
+    for rd in ('QC-19', 'QC-20', 'QC-21', 'QC-22', 'QC-23'):
         out[rd] = pct(lambda r, rd=rd: r['round'] == rd)
         out[rd + ' named'] = pct(lambda r, rd=rd: r['round'] == rd and r['named_by_readers'])
     return out      # (lines, lines with a candidate of the right day, lines with any candidate)
@@ -562,7 +678,16 @@ def main(argv):
     ap.add_argument('--window', type=int, default=600)
     ap.add_argument('--lines', help='file with line ids (whitespace separated): probe only these lines')
     ap.add_argument('--fixture', nargs='?', const=FIXTURE, help='run over the regression fixture and print the recall')
+    ap.add_argument('--units', action='store_true', help='list the lines of regiments whose own report dates the only fight to one day and whose as_of spans that day and another (DEC-QC23-ONEDAYREGT)')
     a = ap.parse_args(argv)
+    if a.units:
+        rows = one_day_unit_lines(a.group)
+        doc = [{'id': o['id'], 'unit_id': o.get('unit_id'), 'field': o['field'], 'basis': o['basis'], 'tier': o.get('tier'), 'as_of': o['as_of'], 'day': d, 'record': rid, 'title': title, 'sections': sec,
+                'quote': (o.get('quote') or '')[:120]} for o, d, rid, title, sec in rows]
+        with open(a.out, 'w', encoding='utf-8') as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+        print(json.dumps({'lines': len(doc), 'units': len({r['unit_id'] for r in doc})}))
+        return 0
     if a.fixture:
         rows, counts, _result = recall(a.fixture, quiet=True)
         s = summarize(rows)

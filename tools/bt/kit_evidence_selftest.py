@@ -678,6 +678,32 @@ def qc22b_tests():
     ok('QC-22 probe tier R: a report whose only action is one day', DP.day_sections('Early on the 2d we advanced, engaged the enemy and fired; the charge was repulsed, many killed and wounded.\n\nLate on the 3d the regiment lay in reserve.')[3] <= 2)
 
 
+def qc23b_tests():
+    import kit_evidence_qc23b as Q
+    b = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'field': 'dress', 'kit_field': 'badge', 'tier': 'inferred', 'as_of': '1863-01-25/1863-04-27',
+         'value': {'items': [{'printed': 'a clover-leaf (trefoil) of white cloth sewed on the cap', 'item_id': 'badge_II_white', 'share': 'all'}]}}
+    ok('QC-23 BADGE_BEFORE_CIRCULAR: a corps badge whose span begins before the circular of 21 March 1863', any(c == 'BADGE_BEFORE_CIRCULAR' for c, _m in Q.line_findings(b)))
+    ok('QC-23 BADGE_BEFORE_CIRCULAR: a span that begins on 21 March 1863 is not a hit', not Q.line_findings(dict(b, as_of='1863-03-21/1863-04-27')))
+    ok('QC-23 BADGE_BEFORE_CIRCULAR: a dress line that is no corps badge is not read', not Q.line_findings(dict(b, kit_field='coat', value={'items': [{'printed': 'a green band', 'item_id': None}]})))
+    m = {'type': 'evidence', 'id': 'us-3c-2d:0900', 'field': 'strength', 'basis': 'taken_into_action', 'tier': 'documented', 'as_of': '1863-07-02/1863-07-03',
+         'quote': 'The strength of the brigade at the commencement of the action was 1,837 officers and men'}
+    ok('QC-23 MOMENT_SPAN_WIDE: a figure at the commencement of the action carried on two days', any(c == 'MOMENT_SPAN_WIDE' for c, _m in Q.line_findings(m)))
+    ok('QC-23 MOMENT_SPAN_WIDE: the same figure on one day is not a hit', not Q.line_findings(dict(m, as_of='1863-07-02')))
+    ok('QC-23 MOMENT_SPAN_WIDE: a figure that names no moment is not a hit', not Q.line_findings(dict(m, quote='The brigade numbered 1,837 officers and men in the battle')))
+    e = {'unit_id': 'us-2c-art-1rib', 'name': '1st RI B', 'level': 'battery', 'search_terms': ['1st Rhode Island', 'First Rhode Island', 'Battery A', 'Battery B', "Perrin's"], 'current': {'commander': 'T. F. Brown wounded; Perrin'}}
+    q = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-2c-art-1rib', 'field': 'casualties', 'basis': 'state_volume', 'tier': 'documented', 'quote': 'Our casualties of July 2d were one officer wounded, three men killed',
+         'anchor': [{'text': '1863.] FIRST RHODE ISLAND LIGHT ARTILLERY. 203', 'offset': 5}]}
+    ok('QC-23 DOC_BATTERY_UNNAMED: a quote and an anchor that name the regiment and not the battery', any(c == 'DOC_BATTERY_UNNAMED' for c, _m in Q.line_findings(q, e)))
+    ok('QC-23 DOC_BATTERY_UNNAMED: an anchor that prints the head of the battery is not a hit', not Q.line_findings(dict(q, anchor=q['anchor'] + [{'text': '204 HISTORY OF BATTERY B,', 'offset': 9}]), e))
+    ok('QC-23 DOC_BATTERY_UNNAMED: the commander of the battery in the quote is not a hit', not Q.line_findings(dict(q, quote="Brown's battery lost three men killed"), e))
+    ok('QC-23 DOC_BATTERY_UNNAMED: a list of letters before the regiment is read', not Q.line_findings(dict(q, anchor=[{'text': 'F and B, First Rhode Island Artillery', 'offset': 5}]), e))
+    ok('QC-23 DOC_BATTERY_UNNAMED: tier inferred is not read', not Q.line_findings(dict(q, tier='inferred'), e))
+    import kit_day_probe as DP
+    ok('QC-23 probe tier R: the clean title of the index names the regiment the OCR title garbles', DP.report_unit_match('Report of Col. Andrew H. Tippin, Sioety-eighth Pennsylvania In- fantry.', 'Col. Andrew H. Tippin, Sixty-eighth Pennsylvania Infantry.', 'report', {68}, 'pa'))
+    ok('QC-23 probe tier R: a report of a brigade is no regiment\'s report', not DP.report_unit_match('', 'Brig. Gen. C. K. Graham, commanding Third Brigade.', 'report', {68}, 'pa'))
+    ok('QC-23 probe: a relative day word opens the next day', DP.day_sections_seq('On July 2 we engaged the enemy, fired and charged; many were killed and wounded.\n\nEarly upon the following morning we moved to the rear.')[3] <= 2)
+
+
 def main():
     tests()
     qc16_tests()
@@ -691,6 +717,7 @@ def main():
     qc22a_tests()
     qc23a_tests()
     qc22b_tests()
+    qc23b_tests()
     qc18_tests()
     plan_tests()
     try:
