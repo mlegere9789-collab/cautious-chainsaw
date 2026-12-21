@@ -20,7 +20,7 @@ test('the 5th Ohio and the 111th Pennsylvania, two positions of 3 July at Culpâ€
   assert.ok(!stripsOverlap(strip(a), strip(b), 0), 'the plates of the two regiments do not overlap');
 });
 test('a unit moved by the rule says so on its day position: how far, inside 90 percent of the positionâ€™s stated uncertainty; the 111th Pennsylvania is one; most units are not moved', () => {
-  const rows = []; for (const u of L.units) for (const d of ((u.day_positions && u.day_positions.days) || [])) for (const it of (d.items || [])) if (it.separation) rows.push([u.id, it.separation]);
+  const rows = []; for (const u of L.units) for (const d of ((u.day_positions && u.day_positions.days) || [])) for (const it of (d.items || [])) if (it.separation && it.separation.moved) rows.push([u.id, it.separation]);
   assert.ok(rows.length >= 3 && rows.length < 120, 'units moved by the rule: ' + rows.length); assert.ok(rows.some(([id]) => /kane-111pa/.test(id)));
   for (const [id, sp] of rows) { assert.equal(sp.moved, true); assert.ok(Math.hypot(sp.dx, sp.dy) <= 0.9 * 500 + 1e-6, id + ' moved ' + Math.hypot(sp.dx, sp.dy)); assert.ok(Math.hypot(sp.dx, sp.dy) > 0); }
 });

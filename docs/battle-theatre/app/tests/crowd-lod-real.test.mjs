@@ -60,6 +60,6 @@ test('the budget on the real layer: standing inside the unit (a few metres from 
   assert.ok(worst <= LOD0_BUDGET);
 });
 test('the list is never empty where figures are, and no figure the cross-fade lists is beyond the last band: the list is a fraction of the layer', () => {
-  const L2 = new FigureList(256); run(L2, front(30, 40)); assert.ok(L2.n > 100 && L2.n < world.count / 4, `listed ${L2.n} of ${world.count}`);
+  const L2 = new FigureList(256); run(L2, front(30, 40)); assert.ok(L2.n > 50 && L2.n < world.count / 4, `listed ${L2.n} of ${world.count}`); /* round 9: the unit stands with the heading of its group (DEC-CIN9-1): the fixture's camera sees 89 men of it, not 100 and more */
   const hard = new FigureList(256); run(hard, front(30, 40), lodOptions(HARD)); assert.ok(L2.n >= hard.n * 0.9 && L2.n <= hard.n * 1.5, `cross-fade ${L2.n} against hard ${hard.n}: the fades add the figures of the outer bands only`);
 });

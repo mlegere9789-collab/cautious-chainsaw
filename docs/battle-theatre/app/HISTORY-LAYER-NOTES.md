@@ -300,7 +300,7 @@ Day stops applied in the default scenario, by the line state of their label (the
 | label | state | should be there by | late by (min) | units |
 |---|---|---|---|---|
 | `TMJ1-048` | first | 1 Jul 10:15 (the complete clock printed beside the line) | 65 to 85 | 5 |
-| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 72 to 73 | 5 |
+| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 73 to 74 | 5 |
 
 **Browser specs to run once the Release 1 acceptance run has finished** (not run here: node tests only): `real.spec.mjs`, `arrival.spec.mjs`, `scrub.spec.mjs`, `leak.spec.mjs`, `casualties.spec.mjs` (real layer), `ui.spec.mjs` (the card and the panels, including the troop-map section), `perf.spec.mjs`; `structures3d.spec.mjs` is unaffected but belongs to the full suite.
 
@@ -344,7 +344,7 @@ Units placed by each source (a unit can have several):
 | Bachelder sheet 3 (day position) | 199 |
 | LOC 99447494 (hour stop) | 0 |
 
-Day stops: 473 day entries over the drawn leaf units (one per unit and day), **441** applied in the default scenario (0 of them reached through a ledger place inside the position), tiers of the claims behind them: 422 documented, 19 inferred. Not applied: 33 (the position lies outside the loaded ground, or too close to its edge for the column). 73 ledger places of 72 units take their slot inside a position that overlaps them. The hour sheet: 10 brigade-level units may use it, 0 stops applied (0 units). Marches to a day position: median 1,142 m, longest 8,997 m. Defects (lateness of a timed place) in the default scenario: 0; offsets of the ledger time against the edge (unchanged): 302.
+Day stops: 473 day entries over the drawn leaf units (one per unit and day), **441** applied in the default scenario (0 of them reached through a ledger place inside the position), tiers of the claims behind them: 422 documented, 19 inferred. Not applied: 33 (the position lies outside the loaded ground, or too close to its edge for the column). 73 ledger places of 72 units take their slot inside a position that overlaps them. The hour sheet: 10 brigade-level units may use it, 0 stops applied (0 units). Marches to a day position: median 1,171 m, longest 8,997 m. Defects (lateness of a timed place) in the default scenario: 0; offsets of the ledger time against the edge (unchanged): 302.
 
 Arrival time of the day stops, by hour of the day (modelled: the unit leaves as soon as the record allows, so a stop of a new day is reached just after local midnight when the previous position is near; this is a property of the rule, not a historical claim, and the card gives the whole window):
 
@@ -701,7 +701,7 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 
 **Time.** 31 engagement clauses (`data/engagements.json`, built from `tools/engagement-clauses.mjs`) read the printed windows of the PDF master timeline for 58 units and formations; the OR27 audit verdicts of those rows: 25 supported by or, 4 ambiguous in or, 1 contradicted by or, 1 not found in or. 213 leaf units on the field take a window from themselves or a formation above them; the other 330 procedural shares have no printed window and stay a total (an open gap, not spread over the day).
 
-**On screen.** 170 of the 439 drawn units have a window: 17,601 men are placed in time by the sim's loss solver; 14,566 fall where their unit stands on the map (killed 2,350, wounded 8,903, missing 3,313; the killed and wounded lie down, the missing are counted but not animated) and 3,035 fall while the unit is marching in, away or not yet arrived and are NOT drawn (they stay in the unit's total). Per drawn unit:
+**On screen.** 170 of the 439 drawn units have a window: 17,601 men are placed in time by the sim's loss solver; 14,545 fall where their unit stands on the map (killed 2,343, wounded 8,891, missing 3,311; the killed and wounded lie down, the missing are counted but not animated) and 3,056 fall while the unit is marching in, away or not yet arrived and are NOT drawn (they stay in the unit's total). Per drawn unit:
 
 | unit | total | placed in time | shown | not shown |
 |---|---|---|---|---|
@@ -769,7 +769,7 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `us-1c-1d-cutler-84ny` | 167 | 167 | 70 | 97 |
 | `us-1c-1d-cutler-95ny` | 167 | 167 | 73 | 94 |
 | `us-1c-1d-cutler-147ny` | 166 | 166 | 0 | 166 |
-| `us-1c-2d-paul-16me` | 206 | 206 | 85 | 121 |
+| `us-1c-2d-paul-16me` | 206 | 206 | 88 | 118 |
 | `us-1c-2d-baxter-12ma` | 131 | 131 | 131 | 0 |
 | `us-1c-2d-baxter-83ny` | 131 | 131 | 131 | 0 |
 | `us-1c-2d-baxter-97ny` | 131 | 131 | 131 | 0 |
@@ -794,15 +794,15 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `us-11c-1d-ames-25oh` | 124 | 124 | 0 | 124 |
 | `us-11c-1d-ames-75oh` | 124 | 124 | 124 | 0 |
 | `us-11c-1d-ames-107oh` | 125 | 125 | 125 | 0 |
-| `us-3c-1d-ward-20in` | 100 | 100 | 82 | 18 |
-| `us-3c-1d-ward-4me` | 101 | 101 | 82 | 19 |
+| `us-3c-1d-ward-20in` | 100 | 100 | 79 | 21 |
+| `us-3c-1d-ward-4me` | 101 | 101 | 78 | 23 |
 | `us-3c-1d-ward-124ny` | 100 | 100 | 100 | 0 |
-| `us-3c-1d-trobriand-17me` | 101 | 101 | 75 | 26 |
-| `us-3c-1d-trobriand-3mi` | 100 | 100 | 71 | 29 |
-| `us-3c-1d-trobriand-5mi` | 100 | 100 | 79 | 21 |
-| `us-3c-1d-trobriand-110pa` | 101 | 101 | 75 | 26 |
-| `us-3c-1d-ward-99pa` | 101 | 101 | 78 | 23 |
-| `us-3c-1d-trobriand-40ny` | 101 | 101 | 76 | 25 |
+| `us-3c-1d-trobriand-17me` | 101 | 101 | 73 | 28 |
+| `us-3c-1d-trobriand-3mi` | 100 | 100 | 69 | 31 |
+| `us-3c-1d-trobriand-5mi` | 100 | 100 | 76 | 24 |
+| `us-3c-1d-trobriand-110pa` | 101 | 101 | 71 | 30 |
+| `us-3c-1d-ward-99pa` | 101 | 101 | 74 | 27 |
+| `us-3c-1d-trobriand-40ny` | 101 | 101 | 73 | 28 |
 | `us-cav-1d-merritt-6pa` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-1us` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-2us` | 20 | 20 | 0 | 20 |
@@ -822,7 +822,7 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `us-cav-2d-mcintosh-1md` | 20 | 20 | 20 | 0 |
 | `us-cav-2d-mcintosh-1ma` | 20 | 20 | 17 | 3 |
 | `us-cav-2d-mcintosh-1nj` | 20 | 20 | 17 | 3 |
-| `us-cav-2d-mcintosh-1pa` | 19 | 19 | 18 | 1 |
+| `us-cav-2d-mcintosh-1pa` | 19 | 19 | 19 | 0 |
 | `us-cav-2d-mcintosh-3pa` | 20 | 20 | 15 | 5 |
 | `us-5c-3d-mccandless-1pareserves` | 56 | 56 | 0 | 56 |
 | `us-5c-3d-mccandless-2pareserves` | 57 | 57 | 0 | 57 |
@@ -1368,16 +1368,16 @@ Places that resolve but lie outside the loaded ground (6.2 x 6.1 km): Barlow's K
 | ledger_vs_edge PO-41 Cemetery Ridge | 14 | 32 to 39 | 4,662 to 5,700 |
 | ledger_vs_edge PO-60 Seminary Ridge | 22 | 21 to 58 | 3,005 to 8,491 |
 | ledger_vs_edge PO-46 Herr Ridge | 5 | 44 to 47 | 6,508 to 6,836 |
-| ledger_vs_edge PO-47 Seminary Ridge | 10 | 55 to 57 | 8,027 to 8,309 |
+| ledger_vs_edge PO-47 Seminary Ridge | 10 | 55 to 57 | 8,015 to 8,297 |
 | ledger_vs_edge PO-01 McPherson Ridge | 11 | 52 to 72 | 7,564 to 10,545 |
-| ledger_vs_edge PO-06 McPherson Ridge | 13 | 44 to 52 | 9,349 to 10,548 |
+| ledger_vs_edge PO-06 McPherson Ridge | 13 | 44 to 52 | 9,339 to 10,535 |
 | ledger_vs_edge PO-13 Cemetery Ridge | 3 | 46 to 47 | 6,669 to 6,839 |
 | ledger_vs_edge PO-70 Gettysburg (the borough) | 1 | 31 to 31 | 8,967 to 8,967 |
 | ledger_vs_edge PO-69 Gettysburg (the borough) | 1 | 31 to 31 | 8,967 to 8,967 |
 | ledger_vs_edge PO-71 Gettysburg (the borough) | 1 | 31 to 31 | 8,967 to 8,967 |
-| ledger_vs_edge PO-04 Cemetery Ridge | 19 | 50 to 50 | 7,338 to 7,387 |
+| ledger_vs_edge PO-04 Cemetery Ridge | 19 | 49 to 49 | 7,126 to 7,216 |
 | ledger_vs_edge PO-28 Devil’s Den | 1 | 38 to 38 | 5,517 to 5,517 |
-| ledger_vs_edge PO-33 Little Round Top | 9 | 3 to 4 | 9,800 to 9,922 |
+| ledger_vs_edge PO-33 Little Round Top | 9 | 3 to 4 | 9,820 to 9,941 |
 | ledger_vs_edge PO-51 Barlow’s Knoll | 18 | 7 to 18 | 999 to 2,621 |
 | ledger_vs_edge PO-57 Oak Hill | 23 | 11 to 26 | 1,541 to 3,795 |
 

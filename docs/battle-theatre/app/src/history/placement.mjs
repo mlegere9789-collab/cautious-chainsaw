@@ -21,6 +21,8 @@ export const CELLS = ['key_positions', 'night_positions', 'first_on_field', 'lef
 export const CLAIM_FIDELITY_OK = ['passed_full_read', 'corrected'], CLAIM_TIERS_OK = ['documented', 'inferred'];
 export const KINDS = ['stop', 'approach', 'departure', 'activity', 'formation', 'record'];
 
+// round 9 (DEC-CIN9-1): a group whose approach is shorter than 30 m has no bearing from where it comes; it faces the way its road runs there (never "north" for want of a bearing, which left each unit to stand with the heading of its own last leg)
+export const tangentDeg = (line, p) => { if (!line || line.length < 2) return 0; const n = nearestOnLine(line, p), i = Math.max(0, Math.min(n.index ?? 0, line.length - 2)); return distM(line[i], line[i + 1]) > 0.5 ? bearingDegLL(line[i], line[i + 1]) : 0; };
 const pointAt = (line, s) => { const p = sliceLine(line, s, s); return p.length ? p[0] : { ...line[0] }; };
 const MON = { Jun: 0, Jul: 30 };
 // is month/day printed in the cell text?  Handles "Jul 1", "Jul 1-2", "Jun 30-Jul 1", "Jul 4-5" (a range covers every day in it)
@@ -299,7 +301,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
       Object.assign(g, { center: ctr, sigma: c.sigma_m, window: dayWindow(c.date), feasible: false, why_not: null, heading: 0, pack: null });
       if (!DayPositions.fits(c, box, 60 + depthMax / 2)) { g.why_not = 'the position lies outside the loaded ground, or too close to its edge for the column'; continue; }
       const p0 = plans.get(ls[0].id), from = lastDaySlot.get(ls[0].id) || pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, ctr).s));
-      g.heading = distM(from, ctr) > 30 ? bearingDegLL(from, ctr) : 0; g.pack = packGroup({ target: ctr, sigma: c.sigma_m, hd: g.heading, ls });
+      g.heading = distM(from, ctr) > 30 ? bearingDegLL(from, ctr) : tangentDeg(p0.line, ctr); g.pack = packGroup({ target: ctr, sigma: c.sigma_m, hd: g.heading, ls });
       if (ls.some(l => !insideBox(g.pack.get(l.id).slot, box, l.depth / 2 + 10))) { g.why_not = 'part of the laid-out column would stand outside the loaded ground'; g.pack = null; continue; }
       g.feasible = true; for (const l of ls) lastDaySlot.set(l.id, g.pack.get(l.id).slot);
       if (g.kind !== 'day') continue;
@@ -315,21 +317,9 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
       }
     }
   }
-  // Round 8 (DEC-CIN8-8): the lines of different positions of the same day that cross are moved apart inside each position's own uncertainty (separate.mjs). Only day groups, in the order of the claim's date and id (so that the result does not depend on the state items a build reads); the earlier group stands.
-  if (dayPos) {
-    const feas = [...dgroups.values()].filter(g => g.kind === 'day' && g.feasible && g.pack).sort((a, b) => (a.claim.date < b.claim.date ? -1 : a.claim.date > b.claim.date ? 1 : a.claim.id < b.claim.id ? -1 : a.claim.id > b.claim.id ? 1 : 0)), ref = toXY(feas.length ? feas[0].center : { lng: 0, lat: 0 });
-    const meters = p => { const q = toXY(p); return [q[0] - ref[0], q[1] - ref[1]]; }, strips = g => g.leaves.map(l => { const v = g.pack.get(l.id), a = g.heading * Math.PI / 180, c = meters(v.slot); return { cx: c[0], cy: c[1], ux: Math.cos(a), uy: -Math.sin(a), half: widthOf(l.kind, l.count) / 2, thick: l.depth / 2 + 1.5 }; });
-    const res = separateGroups(feas.map(g => ({ id: g.id, key: g.claim.date, sigma: g.sigma, strips: strips(g) })));
-    for (const g of feas) {
-      const r = res.get(g.id); g.separation = { dx: 0, dy: 0, moved: false, unresolved: r.unresolved }; if (!r.moved) continue;
-      const depthOf = new Map(g.leaves.map(l => [l.id, l.depth])), moved = shiftedPack(g.pack, g.leaves.map(l => l.id), r.dx, r.dy, (slot, dx, dy) => offsetLL(slot, dx, dy), (id, slot) => insideBox(slot, box, depthOf.get(id) / 2 + 10));
-      if (!moved) { g.separation.unresolved = true; g.separation.why = 'the move that would clear the lines puts part of the group outside the loaded ground: it stays where it was laid out'; continue; }
-      g.pack = moved; g.separation = { dx: Math.round(r.dx * 10) / 10, dy: Math.round(r.dy * 10) / 10, moved: true, unresolved: r.unresolved };
-      for (const l of g.leaves) plans.get(l.id).day_notes.push({ kind: 'separation', claim: g.claim.id, dx_m: g.separation.dx, dy_m: g.separation.dy, why: `the lines of this position crossed those of an earlier position of the same day: the whole group is moved ${Math.round(Math.hypot(r.dx, r.dy))} m (at most 90 percent of its stated uncertainty of ${Math.round(g.sigma)} m)${r.unresolved ? '; the lines still touch' : ''} (plausible-procedural)` });
-    }
-  }
   for (const L of leaves) { const plan = plans.get(L.id); if (!plan || plan.status === 'unresolved') continue; for (const e of stopsOf.get(L.id)) { if (!carried.has(e.id)) carried.set(e.id, []); carried.get(e.id).push(L); } }
   const slotOf = new Map();                                                      // `${po}|${unit}` -> { slot, headingDeg, center, sigma }
+  const ledgerGroups = [];                                                       // round 9 (DEC-CIN9-1): the packs of the ledger places, to be cleared of the lines of other places and positions that stand at the same time
   for (const [poId, ls] of carried) {
     const e = placement.po.find(p => p.id === poId), place = gaz.resolve(e.place);
     // heading: the way the group approaches the place (from the end of its road / from where it stood), else the bearing from the road's crossing
@@ -338,8 +328,39 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     if (prev > 0) from = slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.slot || from; else if (p0.line) from = pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, place.center).s));
     let target = place.center;
     if (place.line) { target = nearestOnLine(place.line, from).point; }
-    const hd = distM(from, target) > 30 ? bearingDegLL(from, target) : 0, pack = packGroup({ target, sigma: place.sigma_m, hd, ls });
+    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), pack = packGroup({ target, sigma: place.sigma_m, hd, ls });
     for (const l of ls) { const v = pack.get(l.id); slotOf.set(`${poId}|${l.id}`, { slot: v.slot, headingDeg: hd, center: place.center, sigma: place.sigma_m, row: v.row, col: v.col }); }
+    // the window in which the group can stand here: from the ledger time to the next printed stop of any of its units (open at the end)
+    let w0 = Infinity, w1 = -Infinity;
+    for (const l of ls) { const lst = stopsOf.get(l.id), k = lst.findIndex(x => x.id === poId), t0 = isoToMin(e.t), t1 = k + 1 < lst.length ? isoToMin(lst[k + 1].t) : Infinity; w0 = Math.min(w0, t0); w1 = Math.max(w1, t1); }
+    const own = ls.filter(l => !retarget.has(`${poId}|${l.id}`));             // a unit whose stop lies inside a troop-map position stands in that position's pack (a day group), not here
+    if (own.length && Number.isFinite(w0)) ledgerGroups.push({ poId, place, hd, ls: own, all: ls, pack, sigma: place.sigma_m, from: w0, to: w1 });
+  }
+  // Round 8 (DEC-CIN8-8), generalised in round 9 (DEC-CIN9-1): the lines of different positions that stand at the same time and cross are moved apart inside each position's own uncertainty (separate.mjs). One pass over every group that stands somewhere:
+  // the day positions of the troop maps first (in the order of the claim's date and id, so the result does not depend on the state items a build reads), then the positions of the hour sheet, then the ledger places (in the order of their printed time).
+  // The earlier group stands, the later one moves, as a whole, by the smallest translation that clears the lines, by at most 90 percent of its own sigma_m, never off the loaded ground; left where it is and marked `unresolved` if nothing clears them.
+  // Two groups can touch when their windows overlap: a position stands from the start of its day until its units go to their next place (a unit with no later place stands to the end of the record), a ledger place from its printed time to the next printed stop.
+  if (dayPos || ledgerGroups.length) {
+    const dayFeas = [...dgroups.values()].filter(g => g.feasible && g.pack), cmpId = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+    const first = dayFeas.length ? dayFeas[0].center : ledgerGroups.length ? ledgerGroups[0].place.center : { lng: 0, lat: 0 }, ref = toXY(first);
+    const meters = p => { const q = toXY(p); return [q[0] - ref[0], q[1] - ref[1]]; }, stripsOf = (ls, pack, hd) => ls.map(l => { const v = pack.get(l.id), a = hd * Math.PI / 180, c = meters(v.slot); return { cx: c[0], cy: c[1], ux: Math.cos(a), uy: -Math.sin(a), half: widthOf(l.kind, l.count) / 2, thick: l.depth / 2 + 1.5 }; });
+    // when the units of a position stop standing in it: the end of the day of the next entry of the unit (a later position, a later printed place); open if there is none
+    const entriesOf = id => [...dayFeas.filter(g => g.leaves.some(l => l.id === id)).map(g => ({ from: g.kind === 'day' ? g.window.from : isoToMin(g.claim.t_start_iso), to: g.kind === 'day' ? g.window.to : isoToMin(g.claim.t_end_iso), key: g.id })), ...(stopsOf.get(id) || []).filter(e => !retarget.has(`${e.id}|${id}`)).map(e => ({ from: isoToMin(e.t), to: isoToMin(e.t), key: e.id }))];   // a ledger stop that lies inside a position is that position's own
+    const endOf = (id, from, ownKey) => { let best = null; for (const x of entriesOf(id)) if (x.key !== ownKey && x.from > from + 1e-9 && (!best || x.from < best.from)) best = x; return best ? Math.max(best.from, best.to) : Infinity; };
+    const dayOrdered = dayFeas.filter(g => g.kind === 'day').sort((a, b) => cmpId(a.claim.date, b.claim.date) || cmpId(a.claim.id, b.claim.id)), hourOrdered = dayFeas.filter(g => g.kind !== 'day').sort((a, b) => cmpId(a.claim.id, b.claim.id));
+    ledgerGroups.sort((a, b) => a.from - b.from || cmpId(a.poId, b.poId));
+    const insideOf = (ls, pack) => { const dep = new Map(ls.map(l => [l.id, l.depth])); return (dx, dy) => ls.every(l => insideBox(offsetLL(pack.get(l.id).slot, dx, dy), box, dep.get(l.id) / 2 + 10)); };
+    const list = [
+      ...[...dayOrdered, ...hourOrdered].map(g => { const w = g.kind === 'day' ? g.window : { from: isoToMin(g.claim.t_start_iso), to: isoToMin(g.claim.t_end_iso) }; return { id: g.id, sigma: g.sigma, from: w.from, to: Math.max(w.to, ...g.leaves.map(l => endOf(l.id, w.from, g.id))), allow: insideOf(g.leaves, g.pack), strips: stripsOf(g.leaves, g.pack, g.heading), ref: g }; }),
+      ...ledgerGroups.map(g => ({ id: g.poId, sigma: g.sigma, from: g.from, to: Math.max(g.from, ...g.ls.map(l => endOf(l.id, g.from, g.poId))), allow: insideOf(g.ls, g.pack), strips: stripsOf(g.ls, g.pack, g.hd), ref: g }))];
+    const res = separateGroups(list);
+    for (const it of list) {
+      const g = it.ref, r = res.get(it.id), isLedger = g.poId != null, leaves = isLedger ? g.ls : g.leaves, sep = { dx: 0, dy: 0, moved: false, unresolved: r.unresolved };
+      let mv = null; if (r.moved) { mv = shiftedPack(g.pack, leaves.map(l => l.id), r.dx, r.dy, (slot, dx, dy) => offsetLL(slot, dx, dy), () => true); Object.assign(sep, { dx: Math.round(r.dx * 10) / 10, dy: Math.round(r.dy * 10) / 10, moved: true }); }
+      if (isLedger) { for (const l of g.ls) { const k = `${g.poId}|${l.id}`, cur = slotOf.get(k); slotOf.set(k, { ...cur, ...(mv ? { slot: mv.get(l.id).slot } : {}), separation: sep.moved || sep.unresolved ? sep : null }); } continue; }
+      g.separation = sep; if (mv) g.pack = new Map([...g.pack, ...mv]);
+      if (sep.moved) for (const l of g.leaves) plans.get(l.id).day_notes.push({ kind: 'separation', claim: g.claim.id, dx_m: sep.dx, dy_m: sep.dy, why: `the lines of this position crossed those of another position that stands at the same time: the whole group is moved ${Math.round(Math.hypot(r.dx, r.dy))} m (at most 90 percent of its stated uncertainty of ${Math.round(g.sigma)} m)${r.unresolved ? '; the lines still touch' : ''} (plausible-procedural)` });
+    }
   }
   const dayPlace = g => ({ id: g.id, name: g.claim.printed, center: g.center, sigma_m: g.sigma, line: null, day: true });
   for (const L of leaves) {
@@ -349,7 +370,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     list.forEach((e, k) => {
       const rt = retarget.get(`${e.id}|${L.id}`), sl = rt ? (() => { const v = rt.group.pack.get(L.id); return { slot: v.slot, headingDeg: rt.group.heading, row: v.row, col: v.col }; })() : slotOf.get(`${e.id}|${L.id}`), place = rt ? dayPlace(rt.group) : gaz.resolve(e.place);
       const route = legRoute(plan, k === 0 ? null : last, { slot: sl.slot, place, via: e.via }, gaz); last = sl.slot;
-      plan.stops.push({ po: e.id, place: e.place, placeObj: place, via: e.via || [], placeSigma: place.sigma_m, mode: e.mode, t_doc: isoToMin(e.t), depart_doc: e.depart ? isoToMin(e.depart) : null, conflict: e.conflict || null, route, slot: sl.slot, headingDeg: sl.headingDeg, row: sl.row, col: sl.col,
+      plan.stops.push({ po: e.id, separation: rt ? null : (sl.separation || null), place: e.place, placeObj: place, via: e.via || [], placeSigma: place.sigma_m, mode: e.mode, t_doc: isoToMin(e.t), depart_doc: e.depart ? isoToMin(e.depart) : null, conflict: e.conflict || null, route, slot: sl.slot, headingDeg: sl.headingDeg, row: sl.row, col: sl.col,
         ...(rt ? { refined_by: rt.group.claim.id, refined: { distance_m: rt.distance_m, sigma_sum_m: rt.sigma_sum } } : {}) });
     });
     // the day entries of this unit (geometry only; the times are made per scenario by real.mjs): one per claim and state item (contract 1.7)
