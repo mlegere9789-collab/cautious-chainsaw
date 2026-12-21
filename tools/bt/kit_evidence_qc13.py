@@ -12,9 +12,10 @@ The rules here make that class (and its three neighbours) mechanical.
     ASOF_DAY_IN_SUPPORT      (line rule, ERROR; listed in RU.ADVISORY while the day sentences of the lines in the repair lane's hands are open) the day tokens of as_of (and of value.period / change.date) must occur in the quote or an anchor, or the line is tier inferred and its note states the basis
                      (ASOF_SRC_DAY reads the note's own claims; this reads the as_of itself, and a day taken from a rival table, report or source is such a day)
     GAP_SCOPE_DECLARED       (gap rule, ERROR) a not_found gap states what was run: scope.sources (the source ids searched, 'ALL' only with the index run id), scope.unit_terms (the unit and commander names
-                     searched) and scope.field_terms (the words of the field, those of GAP_TERMS_COVER_FIELD)
+                     searched) and scope.field_terms (the words of the field, those of GAP_TERMS_COVER_FIELD); and the recall of the search for the field of the gap (scope.recall and the sentence 'Recall of the search'
+                     of the note, as GOVERNANCE/horde/ws-kit/gap-search-recall.json declares it: a gap means 'not found by a search of that recall', not 'absent from the held texts')
     GAP_SEARCH_ALL_SOURCES   (gap rule, ERROR) the gap was re-run over the full-text index of ALL held sources (tools/bt/kit_gap_search.py) and no passage that names the gap's unit and holds a word of the
-                     gap's field is left without a recorded disposition; a contradicted gap is not a gap
+                     gap's field is left without a recorded disposition; a contradicted gap is not a gap; the recall figure of the field in the scope and the note must be the declared one
 
 Repairs of the rules made while their hits were read against the held text (each a true fact the rule could not see; each has a test in `Followup` of tests/governance/test_kit_evidence_qc13.py):
 a spelled compound number ('fifty-three', 'seventyfive', 'one hundred and fifty-first') is a number, an enumeration headed by a rank word ('Lieutenants A, B, and C'; 'Capts. A, Company F; B, Company A') or a rank
@@ -789,7 +790,7 @@ def line_findings(o, entry, anchors=None, basis_days=None):
 # GAP_SCOPE_DECLARED and GAP_SEARCH_ALL_SOURCES (read the record that tools/bt/kit_gap_search.py writes; the index is never run by the checker)
 RECORD_PATH = os.environ.get('KIT_GAP_RECORD') or os.path.join(K.BT, 'GOVERNANCE', 'horde', 'ws-kit', 'gap-search-record.json.gz')      # the environment names a scratch copy of the record when an edit is checked before it replaces the file
 GAP_VERDICTS = ('not_this_unit', 'not_this_field', 'not_a_statement', 'no_figure', 'other_period', 'lead_only')
-SCOPE_KEYS = {'index', 'sources', 'sig', 'unit_terms', 'field_terms', 'passages', 'parent_level', 'precision'}
+SCOPE_KEYS = {'index', 'sources', 'sig', 'unit_terms', 'field_terms', 'passages', 'parent_level', 'precision', 'recall'}
 _REC = {}
 
 
@@ -836,6 +837,13 @@ def gap_scope_findings(gap):
     if sc.get('sig') != G.gap_sig(gap):
         out.append('scope.sig is not that of the gap as it stands (the units or fields changed since the search was run)')
     return [('GAP_SCOPE_DECLARED', '; '.join(out))] if out else []
+
+
+def gap_recall_findings(gap):
+    """The recall of the search for the field of the gap, as the declared test gives it (tools/bt/kit_gap_recall_check.py): scope.recall and the sentence of the note; a gap means 'not found by a search of this
+    recall', not 'absent from the held texts'."""
+    import kit_gap_recall_check as RC
+    return RC.recall_findings(gap)
 
 
 def gap_search_findings(gap, record=None, line_ids=()):
