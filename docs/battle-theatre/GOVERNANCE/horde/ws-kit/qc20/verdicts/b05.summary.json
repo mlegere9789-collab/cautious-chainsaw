@@ -1,0 +1,123 @@
+{
+ "batch": "b05",
+ "snapshot": "1c2f6295102baf8568f7ed35cf0c7e8a21f3430e",
+ "lines": 68,
+ "counts_by_sample": {
+  "s1": {
+   "ok": 17,
+   "defect": 3,
+   "borderline": 4
+  },
+  "main": {
+   "ok": 26,
+   "defect": 4,
+   "borderline": 4
+  },
+  "s2": {
+   "borderline": 2,
+   "ok": 8
+  }
+ },
+ "counts_all": {
+  "ok": 51,
+  "defect": 7,
+  "borderline": 10
+ },
+ "defects": [
+  {
+   "id": "cs-art-1c:0068",
+   "sample": "s1",
+   "class": "TIER_UNIT_NOT_PRINTED"
+  },
+  {
+   "id": "cs-art-1c:0069",
+   "sample": "s1",
+   "class": "TIER_UNIT_NOT_PRINTED"
+  },
+  {
+   "id": "us-art-corps:0026",
+   "sample": "main",
+   "class": "TIER_UNIT_NOT_PRINTED"
+  },
+  {
+   "id": "cs-cav:0250",
+   "sample": "main",
+   "class": "VALUE_NOT_UNITS_ARMS"
+  },
+  {
+   "id": "us-3c-1d:0177",
+   "sample": "main",
+   "class": "LISTDAY_NOT_NARROWED"
+  },
+  {
+   "id": "cs-heth:0142",
+   "sample": "s1",
+   "class": "CHANGE_DATE_NOT_ASSUMPTION"
+  },
+  {
+   "id": "us-2c-2d3d:0254",
+   "sample": "main",
+   "class": "LISTDAY_NOT_NARROWED"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-3c-1d:0137",
+   "sample": "s1",
+   "class": "NOTE_GLOSS_UNPRINTED"
+  },
+  {
+   "id": "us-1c:0502",
+   "sample": "s1",
+   "class": "MOMENT_UNPRINTED"
+  },
+  {
+   "id": "us-2c-2d3d:0209",
+   "sample": "s1",
+   "class": "NOTE_STALE_SENTENCE"
+  },
+  {
+   "id": "us-3c-1d:0417",
+   "sample": "s1",
+   "class": "ASOF_TOO_NARROW"
+  },
+  {
+   "id": "us-1c:0286",
+   "sample": "s2",
+   "class": "NOTE_PRINTS_UNPRINTED"
+  },
+  {
+   "id": "us-art-corps:0144",
+   "sample": "main",
+   "class": "DAY_FROM_NEIGHBOURING_SENTENCE"
+  },
+  {
+   "id": "cs-johnson:0191",
+   "sample": "main",
+   "class": "SCOPE_OVERSTATED"
+  },
+  {
+   "id": "us-1c:0114",
+   "sample": "main",
+   "class": "NOTE_STATEMENT_NOT_TRUE"
+  },
+  {
+   "id": "cs-mclaws:0174",
+   "sample": "s2",
+   "class": "NOTE_FACT_OUTSIDE_QUOTE"
+  },
+  {
+   "id": "cs-rodes:0214",
+   "sample": "main",
+   "class": "SUPERSEDE_NAME_NOT_TRACEABLE"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page of the batch (OR27-1 and OR27-2 volumes in tmp/kit-plan/or27-pdf) was held and rendered; digit-read crops of us-1c:0286, 0470, 0285, us-5c:0225 read by eye from GOVERNANCE/horde/ws-kit/digit-reads.",
+ "method": "Quote found at its offset in the held text; scan rows read by eye from 130-300 dpi renders of the held PDFs (all rows of the 17 image_row lines and the 8 ocr_corrected table lines; roll-reads not needed in this batch); notes checked against the report text around the quote; conventions DEC-QC18-LABEL/DAY1/RANK/ROLE/SUPERSEDE, DEC-QC19-HEADING/SUPERSEDE/TIER/LISTDAY/A-BADGE/A-ADDENDA/A-PRINTEDTOTAL not flagged.",
+ "family_observations": [
+  "Artillery lines: the checker has no name patterns for batteries (names_unit returns True when it has nothing to match), so documented battery/battalion lines whose quote names neither the unit nor an anchor pass TIER_UNIT (us-art-corps:0026, cs-art-1c:0068, 0069); sibling unnamed battalion totals are inferred (cs-art-3c:0078, 0082, 0083, cs-art-2c:0102, 0105).",
+  "Casualty-return rows of us-5c and us-6c units that reached the field on 2 July carry the 1-4 July heading span without the sentence that the unit arrived on 2 July (DEC-QC19-HEADING asks the note to say so); not flagged per line (us-6c:0126, us-5c:0118).",
+  "Two dress/arms lines (us-3c-1d:0417, us-6c:0247) carry only the adoption window as as_of; only the first is flagged because its quoted passage itself says the uniform was kept through the term of service."
+ ]
+}
