@@ -38,7 +38,7 @@ M = [  # (label, file, old, new, test)
  ('flag LOD: the store marks every vertex of a merged mesh', MS, "(cr !== null && m.uv && inRanges(cr, i))", "(cr !== null && m.uv)", LT),
  ('flag size: the national colour is 1.65 by 1.90 again', FL, "us_national: [1.83, 1.83]", "us_national: [1.65, 1.90]", LT),
  ('flag size: the regimental colour is 1.65 by 1.90 again', FL, "us_regimental_gap: [1.83, 1.83]", "us_regimental_gap: [1.65, 1.90]", LT),
- ('flag LOD: the impostor class names the kind (the atlas multiplies)', TI, "const impSpec = s => (s.flag.length > 1 && s.flag[0] === 'F' ? { ...s, flag: 'F' } : s);", "const impSpec = s => s;", T('figures3d.test.mjs')),
+ ('flag LOD: the impostor class names the kind (the atlas multiplies)', TI, "const impSpec = s => (s.flag.length > 1 && s.flag[0] === 'F' ? { ...s, flag: 'F' } : s);", "const impSpec = s => s;", LT),
  ('cue: no regiment gets full words', CP, "if (full.length < o.maxFull && c.dist < o.fullDist) full.push", "if (false) full.push", CT),
  ('cue: the plan drops the rest', CP, "const cells = new Map(); for (const c of rest)", "const cells = new Map(); for (const c of rest.slice(0, 0))", CT),
  ('cue: not nearest first', CP, "const list = [...cues].sort((a, b) => a.dist - b.dist || a.i - b.i)", "const list = [...cues].sort((a, b) => b.dist - a.dist || a.i - b.i)", CT),
