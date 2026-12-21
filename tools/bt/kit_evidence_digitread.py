@@ -88,6 +88,10 @@ def name_pool(o, entry=None):
     for k in ('name', 'rank', 'rank_printed', 'company', 'role'):
         if isinstance(v.get(k), str):
             pool |= {w.lower().strip("'") for w in _words(v[k])}
+    if o.get('field') == 'roster':                                    # a roster line states the unit by its designation and its unit_name (QC-19: Company A (Ross), Sumter Battalion)
+        for x in (v.get('designation'), o.get('unit_name')):
+            if isinstance(x, str):
+                pool |= {w.lower().strip("'") for w in _words(x)}
     return pool
 
 

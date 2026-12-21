@@ -9971,7 +9971,7 @@
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 812 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '2)' where the text layer prints '3)'; DEC-OCR-DIGIT; the second engine (tesseract 5.3.4) read '0', '1' for the figure and was not followed: the eye reading of the crop decides"
   },
   "cs-art-3c:0074": {
-   "sha": "59d1aef2b04fa686",
+   "sha": "6a5e93a0c86e77a1",
    "page": 675,
    "source_id": "OR27-2",
    "pdf_page": 681,
@@ -9989,7 +9989,7 @@
    ],
    "crop_sha256": "34a0473c1c873740d61198b3fb3f5d03bf7378a74a1f0e7c7477da4a4b8d59b8",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0074.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 681 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '3-inch' where the text layer prints '3-in(di'; DEC-OCR-DIGIT; the second engine (tesseract 5.3.4) read '38' for the figure and was not followed: the eye reading of the crop decides"
+   "method": "the page rendered at 300 dpi and the crop of the sentence read by eye: the scan prints 'Two guns were disabled in the first day's action - one 3-inch rifle (Lieutenant Wallace's)'"
   },
   "cs-mclaws:0156": {
    "sha": "748d8fa633774271",
@@ -10648,27 +10648,6 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0036.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
-  "cs-anderson:0037": {
-   "sha": "49c97b3adacffeb8",
-   "page": 288,
-   "source_id": "OR27-2",
-   "pdf_page": 294,
-   "dpi": 300,
-   "reading": "visual+tesseract",
-   "verdict": "corrected",
-   "numbers": [
-    "3"
-   ],
-   "corrections": [
-    {
-     "ocr": "M",
-     "printed": "3d"
-    }
-   ],
-   "crop_sha256": "8fe452b5cbd06e0de20c40f75602654e894f4edbc49e2b0b8a0519b0be250f87",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0037.png",
-   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
-  },
   "cs-anderson:0039": {
    "sha": "fa447bb58b4b683f",
    "page": 288,
@@ -10880,6 +10859,69 @@
    "crop_sha256": "9e1c02b149cef9f0864f6fbc14eaa3271e64a6aa7d66d434e032421bca51ae3c",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0065.png",
    "method": "the page rendered at 300 dpi and the crop of the entry read by eye against the text layer (Wright's and Posey's brigades, OR27-2 p. 288)"
+  },
+  "us-11c:0065": {
+   "sha": "795dbd9be6d63b18",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "45"
+   ],
+   "corrections": [
+    {
+     "ocr": "4oth",
+     "printed": "45th"
+    }
+   ],
+   "crop_sha256": "b51f5c410f8defebec12f424f58f6adbcb26babf90b260d0e0484faa2c1494a9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0065.png",
+   "method": "the page rendered at 300 dpi and the crop of the entry read by eye: the First Brigade, Third Division, entry prints '45th New York :' and, on the next line, 'Col. George von Amsberg.'; the text layer prints '4oth'; DEC-OCR-DIGIT"
+  },
+  "us-11c:0066": {
+   "sha": "795dbd9be6d63b18",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "45"
+   ],
+   "corrections": [
+    {
+     "ocr": "4oth",
+     "printed": "45th"
+    }
+   ],
+   "crop_sha256": "b51f5c410f8defebec12f424f58f6adbcb26babf90b260d0e0484faa2c1494a9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0066.png",
+   "method": "the page rendered at 300 dpi and the crop of the entry read by eye: the First Brigade, Third Division, entry prints '45th New York :' and, on the next line, 'Col. George von Amsberg.'; the text layer prints '4oth'; DEC-OCR-DIGIT"
+  },
+  "cs-anderson:0037": {
+   "sha": "49c97b3adacffeb8",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "3"
+   ],
+   "corrections": [
+    {
+     "ocr": "M",
+     "printed": "3d"
+    }
+   ],
+   "crop_sha256": "8fe452b5cbd06e0de20c40f75602654e894f4edbc49e2b0b8a0519b0be250f87",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0037.png",
+   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
   "cs-heth:0024": {
    "sha": "f49c605b47586fe4",
@@ -11317,6 +11359,90 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0041.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
+  "cs-johnson:0037": {
+   "sha": "36760f3d1d871e9e",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "10"
+   ],
+   "corrections": [
+    {
+     "ocr": "lUtli",
+     "printed": "10th"
+    }
+   ],
+   "crop_sha256": "1ecc4e7ff3792aba17bb31e51193d3d6b689df330fc380efbfe5fb79e6fca6dc",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0037.png",
+   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
+  },
+  "cs-johnson:0038": {
+   "sha": "36760f3d1d871e9e",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "10"
+   ],
+   "corrections": [
+    {
+     "ocr": "lUtli",
+     "printed": "10th"
+    }
+   ],
+   "crop_sha256": "1ecc4e7ff3792aba17bb31e51193d3d6b689df330fc380efbfe5fb79e6fca6dc",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0038.png",
+   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
+  },
+  "cs-johnson:0041": {
+   "sha": "8dbfe384ac335aee",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "15"
+   ],
+   "corrections": [
+    {
+     "ocr": "l.)th",
+     "printed": "15th"
+    }
+   ],
+   "crop_sha256": "1127617d52e2021d3a90d90a393a12be0b3b58d0f1286136fb58888739e28e1b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0041.png",
+   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
+  },
+  "cs-johnson:0042": {
+   "sha": "8dbfe384ac335aee",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "15"
+   ],
+   "corrections": [
+    {
+     "ocr": "l.)th",
+     "printed": "15th"
+    }
+   ],
+   "crop_sha256": "1127617d52e2021d3a90d90a393a12be0b3b58d0f1286136fb58888739e28e1b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0042.png",
+   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
+  },
   "cs-pickett:0013": {
    "sha": "ec54371e3e52a31d",
    "page": 284,
@@ -11422,90 +11548,6 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-early-0023.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
-  "cs-johnson:0037": {
-   "sha": "36760f3d1d871e9e",
-   "page": 286,
-   "source_id": "OR27-2",
-   "pdf_page": 292,
-   "dpi": 300,
-   "reading": "visual+tesseract",
-   "verdict": "corrected",
-   "numbers": [
-    "10"
-   ],
-   "corrections": [
-    {
-     "ocr": "lUtli",
-     "printed": "10th"
-    }
-   ],
-   "crop_sha256": "1ecc4e7ff3792aba17bb31e51193d3d6b689df330fc380efbfe5fb79e6fca6dc",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0037.png",
-   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
-  },
-  "cs-johnson:0038": {
-   "sha": "36760f3d1d871e9e",
-   "page": 286,
-   "source_id": "OR27-2",
-   "pdf_page": 292,
-   "dpi": 300,
-   "reading": "visual+tesseract",
-   "verdict": "corrected",
-   "numbers": [
-    "10"
-   ],
-   "corrections": [
-    {
-     "ocr": "lUtli",
-     "printed": "10th"
-    }
-   ],
-   "crop_sha256": "1ecc4e7ff3792aba17bb31e51193d3d6b689df330fc380efbfe5fb79e6fca6dc",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0038.png",
-   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
-  },
-  "cs-johnson:0041": {
-   "sha": "8dbfe384ac335aee",
-   "page": 286,
-   "source_id": "OR27-2",
-   "pdf_page": 292,
-   "dpi": 300,
-   "reading": "visual+tesseract",
-   "verdict": "corrected",
-   "numbers": [
-    "15"
-   ],
-   "corrections": [
-    {
-     "ocr": "l.)th",
-     "printed": "15th"
-    }
-   ],
-   "crop_sha256": "1127617d52e2021d3a90d90a393a12be0b3b58d0f1286136fb58888739e28e1b",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0041.png",
-   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
-  },
-  "cs-johnson:0042": {
-   "sha": "8dbfe384ac335aee",
-   "page": 286,
-   "source_id": "OR27-2",
-   "pdf_page": 292,
-   "dpi": 300,
-   "reading": "visual+tesseract",
-   "verdict": "corrected",
-   "numbers": [
-    "15"
-   ],
-   "corrections": [
-    {
-     "ocr": "l.)th",
-     "printed": "15th"
-    }
-   ],
-   "crop_sha256": "1127617d52e2021d3a90d90a393a12be0b3b58d0f1286136fb58888739e28e1b",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0042.png",
-   "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
-  },
   "cs-cav:0034": {
    "sha": "3b22ac66c94559bc",
    "page": 290,
@@ -11527,47 +11569,28 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0034.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
-  "us-11c:0065": {
-   "sha": "795dbd9be6d63b18",
-   "page": 164,
+  "us-3c-2d:0080": {
+   "sha": "64cb33a155d9926f",
+   "page": 564,
    "source_id": "OR27-1",
-   "pdf_page": 188,
+   "pdf_page": 588,
    "dpi": 300,
    "reading": "visual",
    "verdict": "corrected",
-   "numbers": [
-    "45"
-   ],
+   "numbers": [],
    "corrections": [
     {
-     "ocr": "4oth",
-     "printed": "45th"
-    }
-   ],
-   "crop_sha256": "b51f5c410f8defebec12f424f58f6adbcb26babf90b260d0e0484faa2c1494a9",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0065.png",
-   "method": "the page rendered at 300 dpi and the crop of the entry read by eye: the First Brigade, Third Division, entry prints '45th New York :' and, on the next line, 'Col. George von Amsberg.'; the text layer prints '4oth'; DEC-OCR-DIGIT"
-  },
-  "us-11c:0066": {
-   "sha": "795dbd9be6d63b18",
-   "page": 164,
-   "source_id": "OR27-1",
-   "pdf_page": 188,
-   "dpi": 300,
-   "reading": "visual",
-   "verdict": "corrected",
-   "numbers": [
-    "45"
-   ],
-   "corrections": [
+     "ocr": "37,",
+     "printed": "27,"
+    },
     {
-     "ocr": "4oth",
-     "printed": "45th"
+     "ocr": "command.",
+     "printed": "command,"
     }
    ],
-   "crop_sha256": "b51f5c410f8defebec12f424f58f6adbcb26babf90b260d0e0484faa2c1494a9",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0066.png",
-   "method": "the page rendered at 300 dpi and the crop of the entry read by eye: the First Brigade, Third Division, entry prints '45th New York :' and, on the next line, 'Col. George von Amsberg.'; the text layer prints '4oth'; DEC-OCR-DIGIT"
+   "crop_sha256": "cef222ffb48208290e3209d01d1c3085b690c8ee7652dc06817f147aa4dbc11a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0080.png",
+   "method": "the page rendered at 300 dpi and the crop of Hugo's closing paragraph read by eye: the scan prints 'until July 27' (the text layer prints 37) and 'when I assumed command, Captain Gruett commanded the regiment'"
   },
   "cs-mclaws:0015": {
    "sha": "34b5eb9a1999afa9",
@@ -11595,28 +11618,125 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0015.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
-  "us-3c-2d:0080": {
-   "sha": "64cb33a155d9926f",
-   "page": 564,
-   "source_id": "OR27-1",
-   "pdf_page": 588,
+  "cs-art-3c:0013": {
+   "sha": "905cc511014d19c0",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
    "dpi": 300,
    "reading": "visual",
    "verdict": "corrected",
    "numbers": [],
    "corrections": [
     {
-     "ocr": "37,",
-     "printed": "27,"
-    },
-    {
-     "ocr": "command.",
-     "printed": "command,"
+     "ocr": "{fliimfer Battnlioii).",
+     "printed": "(Sumter Battalion).",
+     "kind": "name"
     }
    ],
-   "crop_sha256": "cef222ffb48208290e3209d01d1c3085b690c8ee7652dc06817f147aa4dbc11a",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0080.png",
-   "method": "the page rendered at 300 dpi and the crop of Hugo's closing paragraph read by eye: the scan prints 'until July 27' (the text layer prints 37) and 'when I assumed command, Captain Gruett commanded the regiment'"
+   "crop_sha256": "8788f13023691b1deee8a535bcc0ececfcbf0f5b8e1a106233ddb7e963b4f8d3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0013.png",
+   "method": "the page rendered at 300 dpi and the crop of the heading and the commander's line read by eye: the table prints 'Artillery (Sumter Battalion).' and 'Maj. John Lane.' under Posey's Brigade"
+  },
+  "cs-art-3c:0093": {
+   "sha": "2bf5acf639827741",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Companv A. Ca))t.",
+     "printed": "Company A, Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Puss.",
+     "printed": "Ross.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "dc70723c512a04eff853d14655f14a6d882421a12ba61aaeb26334296516b8f3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0093.png",
+   "method": "the page rendered at 300 dpi and the crop of the line of Company A read by eye: the table prints 'Company A, Capt. Hugh M. Ross.'"
+  },
+  "cs-art-3c:0094": {
+   "sha": "2bf5acf639827741",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Companv A. Ca))t.",
+     "printed": "Company A, Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Puss.",
+     "printed": "Ross.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "dc70723c512a04eff853d14655f14a6d882421a12ba61aaeb26334296516b8f3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0094.png",
+   "method": "the page rendered at 300 dpi and the crop of the line of Company A read by eye: the table prints 'Company A, Capt. Hugh M. Ross.'"
+  },
+  "cs-art-3c:0097": {
+   "sha": "9403342c1e261c78",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "r'.'qrt.",
+     "printed": "Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Wingfleld.",
+     "printed": "Wingfield.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "263c9108ab5edfb703c15790b80dc3740cd5b6d888a1174901ca82e0fbc31f57",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0097.png",
+   "method": "the page rendered at 300 dpi and the crop of the line of Company C read by eye: the table prints 'Company C, Capt. John T. Wingfield.'"
+  },
+  "cs-art-3c:0098": {
+   "sha": "9403342c1e261c78",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "r'.'qrt.",
+     "printed": "Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Wingfleld.",
+     "printed": "Wingfield.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "263c9108ab5edfb703c15790b80dc3740cd5b6d888a1174901ca82e0fbc31f57",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0098.png",
+   "method": "the page rendered at 300 dpi and the crop of the line of Company C read by eye: the table prints 'Company C, Capt. John T. Wingfield.'"
   },
   "cs-mclaws:0167": {
    "sha": "2a9f0756b6f46a9c",

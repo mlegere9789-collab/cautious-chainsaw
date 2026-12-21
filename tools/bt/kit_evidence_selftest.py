@@ -441,6 +441,29 @@ def qc18_tests():
     ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a commander line does not count the commander as the command', not Q18.line_findings(dict(base, unit_id='x-stone', field='commander', quote='Col. Roy Stone was wounded'), brig))
 
 
+def qc19a_tests():
+    import kit_evidence_qc19a as Q
+    base = {'type': 'evidence', 'id': 't:0001', 'field': 'dress', 'tier': 'inferred', 'quote': 'First Company, Capt. C. W. Squires.'}
+    codes = lambda o: [c for c, _m in Q.line_findings(o)]
+    ok('QC-19 PAGE_LINEID_FUSED: a page fused with a line number', 'PAGE_LINEID_FUSED' in codes(dict(base, value={'items': [{'printed': 'x', 'note': 'the statement on OR27-1 p. 157-0063 and the colour'}]})))
+    ok('QC-19 PAGE_LINEID_FUSED: a page range is not a hit', 'PAGE_LINEID_FUSED' not in codes(dict(base, note='the list of OR27-1 pp. 188-190 and p. 157')))
+    ok('QC-19 NOTE_STATEMENT_POINTER: the doubled article', 'NOTE_STATEMENT_POINTER' in codes(dict(base, note='That figure is the the statement on OR27-2 p. 339; the two are carried.')))
+    ok('QC-19 NOTE_STATEMENT_POINTER: a pointer with no verb', 'NOTE_STATEMENT_POINTER' in codes(dict(base, note='this line is the battery, the statement on OR27-1 p. 231 the battery in the evening')))
+    ok('QC-19 NOTE_STATEMENT_POINTER: a plain citation of a page is not a hit', 'NOTE_STATEMENT_POINTER' not in codes(dict(base, note='This line and the statement on OR27-2 p. 333 count different things.')))
+    ok('QC-19 NOTE_EDITOR_AS_AUTHOR: a chapter given to Clark', 'NOTE_EDITOR_AS_AUTHOR' in codes(dict(base, note="Clark's Fifty-second North Carolina chapter (1901).")))
+    ok('QC-19 NOTE_EDITOR_AS_AUTHOR: the chapter with its author is not a hit', 'NOTE_EDITOR_AS_AUTHOR' not in codes(dict(base, note="Clark's North Carolina Troops, the Fifty-second North Carolina chapter by Adjutant John H. Robinson (1901).")))
+    ok('QC-19 ADDENDA_PREFACE_UNCONDITIONAL: the sum does not tally as a fact', 'ADDENDA_PREFACE_UNCONDITIONAL' in codes(dict(base, note='Its preface says the sum of the regimental losses does not tally with the brigade totals.')))
+    ok('QC-19 ADDENDA_PREFACE_UNCONDITIONAL: the conditional preface is not a hit', 'ADDENDA_PREFACE_UNCONDITIONAL' not in codes(dict(base, note='Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to Guild.')))
+    ok('QC-19 NOTE_TABLE_NO_DATE: the table that carries no date', 'NOTE_TABLE_NO_DATE' in codes(dict(base, note='The organization table prints the units; it carries no date and its footnotes mark Robertson.')))
+    ok('QC-19 BADGE_ORDER_MONTH: the order of April 1863', 'BADGE_ORDER_MONTH' in codes(dict(base, note='Inferred: the order of April 1863 gives the Sixth Corps the Greek cross.')))
+    ok('QC-19 SHARE_ALL_HEDGED: mostly with share all', 'SHARE_ALL_HEDGED' in codes(dict(base, value={'weapons': [{'printed': 'excellent rifles, mostly Enfields', 'share': 'all'}]})))
+    ok('QC-19 SHARE_ALL_HEDGED: mostly with share most is not a hit', 'SHARE_ALL_HEDGED' not in codes(dict(base, value={'weapons': [{'printed': 'excellent rifles, mostly Enfields', 'share': 'most'}]})))
+    ok('QC-19 VALUE_FACT_OUTSIDE_QUOTE: the sentence that follows', 'VALUE_FACT_OUTSIDE_QUOTE' in codes(dict(base, value={'weapons': [{'printed': 'x', 'note': 'sixty rounds a man were issued (the sentence that follows)'}]})))
+    ok('QC-19 NOTE_NOT_PRINTED_PRINTED: the name is in the quote', 'NOTE_NOT_PRINTED_PRINTED' in codes(dict(base, note='The quote does not print C. W. Squires; it is read from the report heading.')))
+    ok('QC-19 NOTE_NOT_PRINTED_PRINTED: a name that is not in the quote is not a hit', 'NOTE_NOT_PRINTED_PRINTED' not in codes(dict(base, note='The quote does not print Charles W. Squires; it is read from the report heading.')))
+    ok('QC-19 TOTAL_NOT_CARRIED: the printed total is not entered', 'TOTAL_NOT_CARRIED' in codes(dict(base, note='The print says total, 153, but the three kinds add to 152, so the total is not entered.')))
+
+
 def qc18b_tests():
     import kit_evidence_qc18b as Q
     base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
@@ -476,6 +499,7 @@ def main():
     qc16_tests()
     qc17_tests()
     qc18b_tests()
+    qc19a_tests()
     qc19b_tests()
     qc18_tests()
     plan_tests()
