@@ -300,7 +300,7 @@ Day stops applied in the default scenario, by the line state of their label (the
 | label | state | should be there by | late by (min) | units |
 |---|---|---|---|---|
 | `TMJ1-048` | first | 1 Jul 10:15 (the complete clock printed beside the line) | 65 to 85 | 5 |
-| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 71 to 73 | 5 |
+| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 72 to 73 | 5 |
 
 **Browser specs to run once the Release 1 acceptance run has finished** (not run here: node tests only): `real.spec.mjs`, `arrival.spec.mjs`, `scrub.spec.mjs`, `leak.spec.mjs`, `casualties.spec.mjs` (real layer), `ui.spec.mjs` (the card and the panels, including the troop-map section), `perf.spec.mjs`; `structures3d.spec.mjs` is unaffected but belongs to the full suite.
 
