@@ -191,6 +191,8 @@ def monotonic(anchors):
     tails, tails_idx, prev = [], [], [-1] * len(pages)
     for i, p in enumerate(pages):
         j = _b.bisect_left(tails, p)
+        if j < len(tails) and tails[j] == p:
+            continue                      # the same running head twice (a page head repeated in the OCR): keep the first, where the page begins
         if j == len(tails):
             tails.append(p); tails_idx.append(i)
         else:

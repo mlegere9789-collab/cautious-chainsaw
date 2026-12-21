@@ -1014,6 +1014,31 @@ Authority: the standing delegation of DEC-DELEG-K and the task of 2026-12-21 (th
 - Position taken under the delegation: accepted. A row whose printed label and commander heading name the brigade is documented; the gloss carries only what the scan prints. Reversible: yes.
 - Basis: Law cl. 4, 7.
 
+### DEC-QC18-DAY1. A casualty, strength or officer line of a unit that reached the field after 1 July starts on 2 July when its own note proves no action or loss on 1 July
+- Context: 122 lines of the Second, Third and Sixth Corps (us-3c-1d 57, us-2c-2d3d 37, us-3c-2d 25, us-6c 3) carried the printed span of the return (1 to 3 or 1 to 4 July) beside a note that said the unit was not engaged on 1 July. The rule ASOF_CORPS_DAY1 accepts a table row dated by its heading, so the checker passed them; the second readers confirmed the contradiction.
+- Position taken under the delegation: where the unit's own report or the line's note fixes the arrival or first action, as_of (and value.period) begin on 2 July and the note says so, the printed span of the return staying in the note; the table rows that only state a unit and its commander (organization table, dated by its heading, no loss) keep the heading span. Where one regiment's report puts a casualty on one day (us-3c-1d:0160, 0164, 0165; us-3c-2d:0131) the line carries that day and, if a sibling of the same sentence has another share, a reasoned ASOF_SIBLING waiver. Rule NOTE_DAY1_ARRIVAL keeps it so. Reversible: yes (the printed span can be put back line by line).
+- Basis: Law cl. 4, 7.
+
+### DEC-QC18-RANK. value.rank is the rank in full where the quote prints First or Second beside Lieut.; where only the remarks of a roll say so it stays Lieutenant
+- Context: 55 officer and commander lines carried value.rank 'Lieutenant' beside a rank_printed with First/1st or Second/2d. PLAN.md (commanders): 'Rank as printed (rank_printed) and in full (rank)'; the rule RANK_NOT_PRINTED refuses First or Second Lieutenant where neither rank_printed, the quote nor an anchor prints it.
+- Position taken under the delegation: 35 lines whose quote prints the form (the Wisconsin roster headings, report sentences) now carry First Lieutenant or Second Lieutenant; 20 Bates roll rows whose quote prints only 'Lieut.' (the First or Second is read from the remarks) keep 'Lieutenant' with rank_printed carrying the reading, because the checker's rule would refuse the full rank. us-2c-2d3d:0217 reads 'the first lieutenant of Company G': First Lieutenant. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-QC18-ROLE. 'commanding the regiment' on the first name of an organization-table entry is the table's convention
+- Context: 23 documented organization-table lines of us-11c carry value.role 'commanding the regiment' for the name printed first under the regiment's heading. The table prints no such phrase; it lists a regiment's commanders in order of succession (PLAN.md), and the contract example examples:0001 carries role 'commanding' on the first name.
+- Position taken under the delegation: the gloss stays on order 1, each of the 23 lines now says in its note that it is the table's own convention and not a printed phrase. A rule on the later names was tried and not made: the same convention gives each successor the gloss in his turn (us-1c 15 lines, us-6c 1, us-art-corps 13: 29 documented lines at order 2 or 3), so no token check separates a true gloss from a false one. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-QC18-SUPERSEDE. An inferred report line that supersedes a documented table line names it in derived_from when the report does not print the name in full
+- Context: 185 pairs of commander and officer lines have a documented organization-table line superseded by an inferred report line of the same man (the event of his wound, death or succession). In 78 the quote and anchors of the report line print only the surname or a part of the name that the table prints in full.
+- Position taken under the delegation: the 78 report lines carry derived_from the table line, so that the printed name stays traceable and no active line holds a name that no support prints (rule SUPERSEDE_UNDERIVED). The tier of the report line stays inferred: the report does not print the name in full, and the day is read from the report. cs-hood:0136 (Bulger, the footnote of the report's page and the table), cs-pender:0124 and us-2c-1d:0090 were read against the source. Reversible: yes.
+- Basis: Law cl. 4, 7.
+
+### DEC-QC18-PAGE. The doubled running head of Battles and Leaders vol. 3 p. 440
+- Context: the text holds the head of p. 440 twice (offsets 1888435 and 1897408); the monotonic page chain kept the second, so a quote between them read p. 439 (us-1c:0439).
+- Position taken under the delegation: the chain keeps the first of two equal heads (tools/bt/statevol_index.py), the anchor of the first head is in library/statevol_index.json (BL3), us-1c:0439 carries printed_page 440. The 24 lines that cite BL-3 were checked: the other 23 keep their pages. Reversible: yes.
+- Basis: Law cl. 4.
+
 ## DEC-CIN9 (2026-12-21) cinema round 9: the placement rule for every standing regiment, flags at close range, November (G6), the canopy reveal as a default, trees, the fire cue and the recoil, the memory of the gates, the Little Round Top gap (eight DELEGATED DECISIONS under DEC-DELEG-K, reversible by the owner; NOT owner decisions). Evidence: horde/CINEMA-CRITIQUE-2026-12-20.md "Round 9" and horde/cinema-2026-12-20/round9/
 Authority: the standing delegation of DEC-DELEG-K and the task of 2026-12-21 (the open items of round 8). No gate threshold was changed (Q03 and Q23 measured on a clean worktree of the round-8 HEAD and on this tree, Q10 floor 24 and its thresholds as they were), no requirement narrowed, no tier mark removed, made smaller or hidden, no gap hidden, no unit, soldier, horse, gun, wagon, flag, earthwork, fence or tree added, removed or given an earlier arrival (the tree census is the data's), nothing deployed. Register proposal `cinema9-film-view-presentation`. The word that closes a question for good is not used.
 

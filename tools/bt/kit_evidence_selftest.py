@@ -441,10 +441,24 @@ def qc18_tests():
     ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a commander line does not count the commander as the command', not Q18.line_findings(dict(base, unit_id='x-stone', field='commander', quote='Col. Roy Stone was wounded'), brig))
 
 
+def qc18b_tests():
+    import kit_evidence_qc18b as Q
+    base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
+    ok('QC-18 NOTE_TRUNCATED: a note that names a page and stops', any(c == 'NOTE_TRUNCATED' for c, _m in Q.line_findings(dict(base, note='The list of the return (OR27-1-R013 p. The quote prints the regiment.'))))
+    ok('QC-18 NOTE_TRUNCATED: a finished note is not a hit', not Q.line_findings(dict(base, note='The list of the return (OR27-1-R013 p. 188, by state and regiment). The quote prints the regiment.')))
+    ok('QC-18 NOTE_DAY1_ARRIVAL: not engaged on 1 July beside an as_of from 1 July', any(c == 'NOTE_DAY1_ARRIVAL' for c, _m in Q.line_findings(dict(base, as_of='1863-07-01/1863-07-03', note='The unit was not engaged on 1 July: its reports begin on 2 July.'))))
+    ok('QC-18 NOTE_DAY1_ARRIVAL: an as_of from 2 July is not a hit', not Q.line_findings(dict(base, as_of='1863-07-02/1863-07-03', note='The unit was not engaged on 1 July: its reports begin on 2 July.')))
+    t = dict(base, id='g:0001', field='commander', tier='documented', value={'name': 'A. B. Smith'}, quote='Col. A. B. Smith.')
+    s = dict(base, id='g:0002', field='commander', supersedes='g:0001', value={'name': 'Albert B. Smith'}, quote='Colonel Smith was wounded')
+    ok('QC-18 SUPERSEDE_UNDERIVED: a fuller name than the quote prints, without derived_from', 'g:0002' in Q.supersede_underived([('g:0001', t), ('g:0002', s)]))
+    ok('QC-18 SUPERSEDE_UNDERIVED: derived_from names the table line', not Q.supersede_underived([('g:0001', t), ('g:0002', dict(s, derived_from=['g:0001']))]))
+
+
 def main():
     tests()
     qc16_tests()
     qc17_tests()
+    qc18b_tests()
     qc18_tests()
     plan_tests()
     try:

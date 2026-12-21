@@ -4790,3 +4790,15 @@ cs-johnson:0019, 0020 (heading 'Stnijciran Brigade' for the Stonewall Brigade: t
 
 ### Checks
 26 groups plain (`--coverage --require-complete`) and `--strict`: exit 0 each. `kit_evidence_selftest.py` 216 checks, 0 failed. `tests/governance/test_kit_evidence_*.py`, `test_kit_digit_recheck.py`, `test_kit_rollread.py`: 573 passed, 1 skipped. `check_governance.py` exit 0. `kit_evidence_digitread.py --verify-images`: 122 image_read lines (43 of them this lane's) and 3 roll readings re-rendered pixel by pixel, 0 failed, 0 volumes missing.
+
+## QC-18 fixes, part 2 (December 2026)
+
+Lane: the 118 lines confirmed by two readers in QC-18 (59 confirmed_defect, 59 confirmed_borderline; main sample 8.0% (5.4-11.6), 'does not name the unit' class 24%), each re-read on the source, then eight families over the 26 groups. Record: `qc18/APPLIED.md` (dispositions of the lines, found / fixed / left of every family), `qc18/CHANGED-IDS.json` (409 lines, one added: us-3c-1d:0472, Egan's recapitulation of OR27-1 p. 528). Decisions: DEC-QC18-DAY1, DEC-QC18-RANK, DEC-QC18-ROLE, DEC-QC18-SUPERSEDE, DEC-QC18-PAGE in `decision_log.md`.
+
+Found on the source (the readers' premise did not stand): us-art-corps:0236, the 'Wheeler 13 against Osborn 12 horses killed' conflict: the scan of OR27-1 p. 753 prints 12 in Wheeler's report too; 13 is the text layer's misreading. us-3c-1d:0307, Egan's total: 154 on the scan (29, 120, 5), 164 and 39 in the text layer. us-3c-2d:0080 ('until July 37' for July 27) and 0131 ('the 3d instant' for the 2d) are scan readings of the same kind; the 12th and 48th Mississippi and the 2d Georgia Battalion of OR27-2 p. 288 were read as images by the boilerplate lane.
+
+Method as in 'QC-17 fixes'. Two collisions with the concurrent lanes were repaired: three crop files (cs-anderson-0046, 0047, 0065) and their entries of digit-scan-record.json were overwritten by a first draft of these edits and restored from the lines' own boxes and hashes (`--verify-images` ok); the png encoding of the crops is `convert('L')` saved with optimize=True.
+
+Rules (tools/bt/kit_evidence_qc18b.py, 8 tests, 6 selftest checks, wired in kit_evidence_check.py beside Q18; codes in RULE_CODES, GROUP_CODES and the contract table): NOTE_TRUNCATED (snapshot 10 hits, 10 true), NOTE_DAY1_ARRIVAL (122, 122 true), SUPERSEDE_UNDERIVED (78; 40 read, all true), NOTE_FIGURE_OCR (0 on the snapshot, unit-tested); 0 unwaived hits in the 26 groups after the fixes. A fifth rule, on the gloss 'commanding the ...' for later names of the organization table, was tried and dropped: the table's succession convention makes it true of 29 documented lines.
+
+Not done: the 100 persistence lines with 'the book names no later exchange of arms' (declared convention with waiver); cs-cav conflict membership of the 9 June-1 August return (needs an owner decision on how a wider period of one quantity is carried); rank of 20 Bates roll rows (checker refuses the full rank); an independent second reader of what this lane changed.

@@ -71,9 +71,9 @@ RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAME
               'ASOF_NOTE_DAY_UNPROVEN', 'ASOF_NOTE_DAY_ONLY',
               'PROCESS_PRODUCT', 'DAY_SUPPORT_FOREIGN', 'DAY_ANCHOR_FAR', 'PRINTED_NAMES', 'TIER_UNIT_NAME',
               'QUOTE_NAMES_UNIT_NUM', 'BASIS_ADDENDA_PAGE', 'NOTE_RETURN_FIGURE', 'ROLL_ROW_AS_PRINTED',
-              'QUOTE_NAMES_UNIT_DESIG')
+              'QUOTE_NAMES_UNIT_DESIG', 'NOTE_TRUNCATED', 'NOTE_DAY1_ARRIVAL', 'SUPERSEDE_UNDERIVED', 'NOTE_FIGURE_OCR')
 GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
-               'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'NOTE_COPIED_FAR')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
+               'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'NOTE_COPIED_FAR', 'SUPERSEDE_UNDERIVED', 'NOTE_FIGURE_OCR')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
 # Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
@@ -1682,7 +1682,7 @@ def engaged_misread_findings(lines):
 
 
 STALE_CHECKED = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
-                 'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC')
+                 'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'SUPERSEDE_UNDERIVED', 'NOTE_FIGURE_OCR')
 
 
 def stale_group_waivers(lines, fired):

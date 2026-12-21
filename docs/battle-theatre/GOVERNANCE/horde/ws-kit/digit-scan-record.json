@@ -8126,18 +8126,17 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item pennsgettysburg02reynrich, PDF page 637) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
   },
   "us-art-reserve-horse:0201": {
-   "sha": "894432944e0aa81c",
-   "page": "1155-1159",
+   "sha": "9f8c2d3340313daf",
+   "page": "1159",
    "source_id": "PA-GB-1914-v2",
    "archive_id": "pennsgettysburg02reynrich",
    "numbers": [
-    "5",
     "100"
    ],
-   "leaf": 637,
-   "reading": "visual+tesseract",
+   "leaf": 639,
+   "reading": "visual",
    "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item pennsgettysburg02reynrich, PDF page 637) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "method": "read by eye on a 110 dpi render of the scanned page (archive.org item pennsgettysburg02reynrich, PDF page 639, printed p. 1159): the letter relative to Battery F prints 'Effective strength at Gettysburg (consolidated Battery C and F). Five officers and 100 men-105.'; every number of the quote agrees with the print"
   },
   "us-art-reserve-horse:0202": {
    "sha": "16284442880817fc",
@@ -11588,6 +11587,29 @@
    "crop_sha256": "1a9d88d2b0e58cc3d98e8781097623f7b4cf0a189c0c118829bab0260f2d6055",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0015.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
+  },
+  "us-3c-2d:0080": {
+   "sha": "64cb33a155d9926f",
+   "page": 564,
+   "source_id": "OR27-1",
+   "pdf_page": 588,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "37,",
+     "printed": "27,"
+    },
+    {
+     "ocr": "command.",
+     "printed": "command,"
+    }
+   ],
+   "crop_sha256": "cef222ffb48208290e3209d01d1c3085b690c8ee7652dc06817f147aa4dbc11a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0080.png",
+   "method": "the page rendered at 300 dpi and the crop of Hugo's closing paragraph read by eye: the scan prints 'until July 27' (the text layer prints 37) and 'when I assumed command, Captain Gruett commanded the regiment'"
   }
  }
 }
