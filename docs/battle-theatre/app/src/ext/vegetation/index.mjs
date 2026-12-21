@@ -9,7 +9,7 @@ import { VegGL } from './gl.mjs';
 import { makeGrid, rasterMask, VisitPlanner, stageProvider } from './plan.mjs';
 import { SHELL } from './shell.mjs';
 import { swayUniforms } from './wind.mjs';
-import { revealState } from './reveal.mjs';
+import { revealState, menWithin } from './reveal.mjs';
 
 export const ID = 'vegetation';
 export const TITLE = 'Vegetation of July 1863';
@@ -35,6 +35,9 @@ export async function init(ctx) {
   buildIndex(s);
   s.toggle = ctx.registerLayerToggle(ID, TITLE, () => !!(S && S.on), v => setOn(!!v));
   s.tierToggle = ctx.registerLayerToggle(ID + '-tiers', 'Vegetation: show the tier on the ground', () => !!(S && S.gl && S.gl.on.overlay), v => setOverlay(!!v));
+  // round 9 (DEC-CIN9-3, gap G6): the two things the layer draws can be switched off one at a time (the ground cover of the fields and woodlot floors; the trees), so that what is drawn in a picture can be told apart
+  s.groundToggle = ctx.registerLayerToggle(ID + '-ground', 'Vegetation: the ground cover (fields, woodlot floors)', () => !!(S && S.gl && S.gl.on.ground), v => setPart('ground', !!v));
+  s.treesToggle = ctx.registerLayerToggle(ID + '-trees', 'Vegetation: the trees', () => !!(S && S.gl && S.gl.on.trees), v => setPart('trees', !!v));
   s.shellToggle = ctx.host.api === 'webgl2' ? ctx.registerLayerToggle(ID + '-crop', 'Vegetation: standing crops near the camera', () => !!(S && S.gl && S.gl.on.shell), v => setShell(!!v)) : null;
   s.panel = ctx.registerPanel(ID, TITLE, renderPanel);
   if (ctx.host.api === 'webgl2') {
@@ -48,7 +51,7 @@ export async function init(ctx) {
   }
   s.offs.push(th.bus.on('scenario', () => { if (S) { startPlanner(S); S.tq = null; retree(S); } }));
   mountChip(s);
-  th.vegetation = { model, trees: () => (S && S.on && S.trees ? { data: S.trees.data, n: S.trees.n, stride: 9 } : null), check: opts => checkVegetation(model, opts), stateAt: (id, t, choices) => stateAt(model, id, t, choices || effChoices(S)), status: () => statusOf(), setOn: v => (S ? S.toggle.set(!!v) : false), setOverlay: v => (S ? S.tierToggle.set(!!v) : false), setReveal: v => { if (S) { S.reveal = v == null ? null : !!v; } return S ? S.reveal : null; }, revealNow: () => (S && S.revealNow) || null, setShell: v => (S && S.shellToggle ? S.shellToggle.set(!!v) : false), pick: (x, z) => pickUnit(S, x, z),
+  th.vegetation = { model, trees: () => (S && S.on && S.trees ? { data: S.trees.data, n: S.trees.n, stride: 9 } : null), check: opts => checkVegetation(model, opts), stateAt: (id, t, choices) => stateAt(model, id, t, choices || effChoices(S)), status: () => statusOf(), setOn: v => (S ? S.toggle.set(!!v) : false), setOverlay: v => (S ? S.tierToggle.set(!!v) : false), setPart: (part, v) => setPart(part, v), parts: () => (S && S.gl ? { ground: !!S.gl.on.ground, trees: !!S.gl.on.trees } : null), setReveal: v => { if (S) { S.reveal = v == null ? null : !!v; } return S ? S.reveal : null; }, revealNow: () => (S && S.revealNow) || null, setShell: v => (S && S.shellToggle ? S.shellToggle.set(!!v) : false), pick: (x, z) => pickUnit(S, x, z),
     whenReady: () => whenReady(), choose: (id, key) => choose(id, key), planner: () => S && S.planner, effChoices: () => effChoices(S),
     card: (id, t) => { const s = S; if (!s) return null; const u = s.model.unit(id); return u ? unitCard(s, u, t == null ? s.t : t) : null; } };
 }
@@ -67,6 +70,7 @@ function setShell(v) {
   const s = S; if (!s || !s.gl) return; const ok = s.gl.enableShell(v);
   s.th.announce(v ? (ok ? 'Standing crops are drawn near the camera.' : 'Standing crops could not be drawn on this graphics driver.') : 'Standing crops are no longer drawn near the camera.'); if (s.panel && s.panel.isOpen()) s.panel.refresh();
 }
+function setPart(part, v) { const s = S; if (!s || !s.gl || !(part in s.gl.on) || (part !== 'ground' && part !== 'trees')) return false; s.gl.on[part] = !!v; s.th.announce(`${part === 'trees' ? 'The trees of 1863' : 'The ground cover of 1863'} ${v ? 'shown' : 'hidden'}.`); return true; }
 function setOverlay(v) { const s = S; if (!s || !s.gl) return; s.gl.on.overlay = v; s.th.announce(v ? 'The tier of every field and wood is shown on the ground.' : 'The tier is no longer shown on the ground.'); }
 
 // The reading of the understory (CF-VEG-UNDER) changes how many shrubs stand in the woods no account describes: the trees are placed again for the reading (about a second of work, done just after
@@ -142,7 +146,7 @@ export function update(frame) {
   const s = S; if (!s) return; s.t = frame.tMin; s.cam = frame.cam;
   if (s.gl) { s.sway = swayUniforms(s.th, frame.tMin % 60, frame.paused ? 1 : frame.speed, s.reduced); s.gl.setWind(s.sway); }      // the minute within the hour: the phase stays small and exact in a float, and is still a pure function of the clock
   if (s.gl) {                                  // round 8: the canopy reveal (reveal.mjs): thin the crowns where the camera looks down at a wood; the film view has it on, the normal view only when the viewer turns it on
-    const r = s.on && frame.cam ? revealState(frame.cam, s.T.h.bind(s.T), { cinema: !!(s.th.state && s.th.state.cinema), enabled: s.reveal == null ? null : s.reveal }) : { x: 0, z: 0, r: 1, w: 0 }; s.revealNow = r; s.gl.setReveal(r);
+    const r = s.on && frame.cam ? revealState(frame.cam, s.T.h.bind(s.T), { cinema: !!(s.th.state && s.th.state.cinema), enabled: s.reveal == null ? null : s.reveal, men: (x, z, rr) => menWithin(s.th.stage, x, z, rr) }) : { x: 0, z: 0, r: 1, w: 0 }; s.revealNow = r; s.gl.setReveal(r);
     if (s.chip) { const n = s.chip.querySelector('.veg-reveal'); if (n) n.hidden = !(r.w > 0.05); }
   }
   if (s.gl && s.on) {
@@ -210,9 +214,11 @@ function renderPanel(box, th, sc) {
   const sce = Object.entries(m.scenarios).map(([id, sc2]) => { const cur = scenarioOption(m, effChoices(s), id); return `<fieldset style="border:0;margin:10px 0;padding:0"><legend style="font-weight:600">${esc(sc2.title)}</legend><p class="mini">${esc(sc2.why)}</p>${Object.entries(sc2.options).map(([k, o]) => `<label class="check" style="display:block;margin:3px 0"><input type="radio" name="veg-${id}" value="${esc(k)}" data-sce="${esc(id)}" ${k === cur ? 'checked' : ''}> ${esc(o.label)} ${tm(o.tier)}${k === sc2.default ? ' <span class="pill">default under delegated authority</span>' : ''}</label>`).join('')}</fieldset>`; }).join('');
   box.innerHTML = `<p class="mini">${esc(m.data.meta.title)}: what grew where, and how it looked, as far as the record allows. Everything drawn is a reconstruction and carries its tier; nothing is shown as documented that no passage names.</p>
     <label class="check"><input type="checkbox" id="veg-on" ${s.on ? 'checked' : ''}> Show the vegetation of 1863</label>
+    <label class="check"><input type="checkbox" id="veg-ground" ${s.gl && s.gl.on.ground ? 'checked' : ''}> Show the ground cover (fields and woodlot floors)</label>
+    <label class="check"><input type="checkbox" id="veg-trees" ${s.gl && s.gl.on.trees ? 'checked' : ''}> Show the trees</label>
     <label class="check"><input type="checkbox" id="veg-tiers" ${s.gl && s.gl.on.overlay ? 'checked' : ''}> Show the tier on the ground (hatching and tint)</label>
     ${s.shellToggle ? `<label class="check"><input type="checkbox" id="veg-crop" ${s.gl && s.gl.on.shell ? 'checked' : ''}> Show standing crops near the camera (stacked layers, within ${SHELL.range} m: a stand-in for single plants; their height, stage, colour, cut, trampling and flattening are the state of the data)</label>${s.gl && s.gl.shellWhy ? `<p class="mini">The standing crop is not drawn on this graphics driver: ${esc(s.gl.shellWhy)}</p>` : ''}` : ''}
-    <label class="check"><input type="checkbox" id="veg-reveal" ${(s.reveal == null ? !!(s.th.state && s.th.state.cinema) : s.reveal) ? 'checked' : ''}> Thin the crowns where the camera looks down at a wood, so that the men under them show (a presentation aid, on by default in the film view: the trees are not moved, removed or counted out, trunks and shadows stay)</label>
+    <label class="check"><input type="checkbox" id="veg-reveal" ${(s.reveal == null ? true : s.reveal) ? 'checked' : ''}> Thin the crowns where the camera looks down at a wood, so that the men under them show (a presentation aid, on by default in every view and acting only where men stand under the thinned crowns: the trees are not moved, removed or counted out, trunks and shadows stay)</label>
     <label class="check"><input type="checkbox" id="veg-visit" ${s.gl && s.gl.on.visit ? 'checked' : ''}> Trample the fields where the troops the theatre draws walked (the events of the record trample them in any case)</label>
     <p class="mini" id="veg-status">${esc(s.status)}${s.planner ? (s.planner.done ? `; the plan of the troops' walk is whole (${s.planner.steps} steps, ${s.planner.marked} cells first walked on)` : `; the plan of the troops' walk is being made (${s.planner.steps} steps)`) : ''}</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span class="pill">${meta.counts.units} units</span><span class="pill">${c.field + c.wheatfield} field cells</span><span class="pill">${c.woods + c.scatter} woodlots and tree clusters</span><span class="pill">${c.orchard} orchards</span><span class="pill">${s.trees ? s.trees.n.toLocaleString('en-US') : 0} trees</span><span class="pill">${meta.counts.claims} cited passages</span></div>
@@ -226,6 +232,8 @@ function renderPanel(box, th, sc) {
   sc.on(box, 'change', ev => {
     const t = ev.target; if (!t || !S) return;
     if (t.id === 'veg-on') Promise.resolve(S.toggle.set(t.checked)).then(() => { if (S) t.checked = S.on; });
+    else if (t.id === 'veg-ground') setPart('ground', t.checked);
+    else if (t.id === 'veg-trees') setPart('trees', t.checked);
     else if (t.id === 'veg-tiers') Promise.resolve(S.tierToggle.set(t.checked)).then(() => { if (S) t.checked = !!(S.gl && S.gl.on.overlay); });
     else if (t.id === 'veg-crop') Promise.resolve(S.shellToggle && S.shellToggle.set(t.checked)).then(() => { if (S && S.gl) t.checked = !!S.gl.on.shell; });
     else if (t.id === 'veg-reveal') { S.reveal = !!t.checked; S.th.announce(t.checked ? 'The crowns are thinned where the camera looks down at a wood.' : 'The crowns are drawn whole.'); }

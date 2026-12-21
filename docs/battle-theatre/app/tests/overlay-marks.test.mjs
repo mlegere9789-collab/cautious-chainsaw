@@ -118,3 +118,16 @@ test('film view (DEC-CIN7-1): the per-man mark is on every man exactly as in the
   assert.deepEqual(full.log, norm.log, 'M puts back exactly the normal mark');
   assert.ok(FILM_MARK.alpha >= 0.8 && FILM_MARK.r >= 2.6 && FILM_MARK.lineW >= 0.8 && FILM_MARK.haloW >= 1.8 && FILM_MARK.haloA >= 0.5, 'the floor of the measured contrast (round7/mark): the night frames keep 3:1 for the faintest tenth of the marks only down to this weight');
 });
+
+// Round 9 (DEC-CIN9-4): where the canopy is thinned so that the men under it show, the men carry the full mark; every man is still marked once
+test('round 9: in the film view, the men inside the reveal disc carry the full-strength mark and the rest the light one; the count of marks is the number of men either way', () => {
+  const run = disc => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = true; a.ov.revealDisc = disc; a.ov.draw(0, { objects: false }); return a; };
+  const none = run(null), all = run({ x: 400, z: 400, r: 1e6, w: 1 }), off = run({ x: 1e6, z: 1e6, r: 10, w: 1 }), weak = run({ x: 400, z: 400, r: 1e6, w: 0.1 });
+  const alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
+  for (const [k, a] of [['no disc', none], ['all inside', all], ['all outside', off], ['a weak disc', weak]]) assert.equal(a.ov.individualsDrawn, 360, k + ': every man is marked');
+  assert.equal(none.ov.individualsFull, 0); assert.equal(off.ov.individualsFull, 0); assert.equal(weak.ov.individualsFull, 0, 'a disc at no strength gives no full marks'); assert.equal(all.ov.individualsFull, 360);
+  assert.ok(alphas(none).includes(FILM_MARK.alpha)); assert.ok(!alphas(all).includes(FILM_MARK.alpha), 'every man inside: no light mark is drawn'); assert.deepEqual(off.log, none.log, 'a disc elsewhere changes nothing');
+  const half = (() => { const a = mk({ n: 1, men: 120 }); a.ov.cinema = true; a.ov.revealDisc = { x: 100, z: 100, r: 62, w: 1 }; a.ov.draw(0, { objects: false }); return a; })();
+  assert.equal(half.ov.individualsDrawn, 120); assert.ok(half.ov.individualsFull > 0 && half.ov.individualsFull < 120, 'some inside, some not: ' + half.ov.individualsFull); assert.ok(alphas(half).includes(FILM_MARK.alpha), 'and the light mark for the others');
+  const normal = (() => { const a = mk({ n: 1, men: 120 }); a.ov.cinema = false; a.ov.revealDisc = { x: 100, z: 100, r: 62, w: 1 }; a.ov.draw(0, { objects: false }); return a; })(); assert.equal(normal.ov.individualsFull, 0, 'the normal view draws the full mark everywhere already: nothing is counted as the disc’s');
+});

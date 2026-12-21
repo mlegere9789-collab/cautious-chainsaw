@@ -18,6 +18,7 @@ export const INDIVIDUAL_MARK_DIST = 160;
 // The film view's reading of the per-man mark (round 7, DEC-CIN7-1; reversible, plausible-procedural presentation): the mark is on every man exactly as in the normal view (the glyph, the colour and the outline pattern of
 // its tier, one per man, none thinned); only its weight changes: the whole mark is drawn at `alpha`, the underlay is narrower and fainter, the fill fainter. The key M in the film view puts the full-strength mark back.
 // The values are the faintest of tests/cinema-mark-measure.mjs's candidates that keep the measured contrast floor on the day, dusk and night frames (the measurement is kept with the round 7 record of the governance folder).
+export const REVEAL_MARK_W = 0.25;       // the disc of the canopy reveal gives its men the full mark where its strength is above this
 export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1.8, haloA: 0.55, lineW: 1.0 });
 // Round 8 (DEC-CIN8-2): the translucent plate of a unit (its footprint, in the colour and outline pattern of its tier) is a presentation aid. Seen from a low camera standing at the line it fills much of the picture and veils
 // the men it stands under; its fill then gives way (to PLATE_FILL.floor of the old 20 percent) as it takes more of the picture. The outline (colour, pattern), the glyph and the per-man marks are never touched.
@@ -66,7 +67,7 @@ export class Overlay {
   }
   draw(tMin, opts) {
     const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h); if (this.cinema && this.claims) for (const b of this.claims) this.placer.boxes.push(b);       // the film's own words (caption, legend, notice) are claimed first: a label never prints over them
-    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
+    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.individualsFull = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
       for (let i = 0, nU = units.length; i < nU; i++) {                      // the layer's units (a drawn gun's detachment is appended after them and has no card)
@@ -102,13 +103,18 @@ export class Overlay {
   drawIndividuals(c, i) {
     const st = this.stage, w = st.w && st.w.units && st.w.units[i]; if (!w) return; const q = this.ip || (this.ip = [0, 0, 0]), p = this.proj, W = this.w, H = this.h; let n = 0;
     const F = this.cinema && this.filmMark !== false ? (this.filmMarkStyle || FILM_MARK) : null, r = F ? F.r : 3, dbg = this.markDebug;
+    // round 9 (DEC-CIN9-4): where the crowns are thinned so that the men under them show (the reveal disc of the vegetation layer), the men carry the mark at full strength: the film view's light mark is for the crowd, and the men the viewer is looking for stand in the disc
+    const D = F && this.revealDisc && this.revealDisc.w > REVEAL_MARK_W ? this.revealDisc : null, r2 = D ? D.r * D.r : 0, inP = [];
     c.beginPath();
     for (let a = 0; a < w.count; a++) {
       st.individualPlace(w.first + a, q); if (!this.project(q[0], this.T.h(q[0], q[1]) + 2.1, q[1], p)) continue; if (p[0] < -8 || p[0] > W + 8 || p[1] < -8 || p[1] > H + 8) continue;
-      const x = p[0], y = p[1]; c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath(); n++; if (dbg) dbg.push(x, y);
+      const x = p[0], y = p[1]; n++; if (dbg) dbg.push(x, y);
+      if (D && (q[0] - D.x) * (q[0] - D.x) + (q[1] - D.z) * (q[1] - D.z) <= r2) { inP.push(x, y); continue; }
+      c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath();
     }
     this.individualsDrawn += n; if (!n) return;
-    paintMark(c, F, (cc, wd) => this.halo(cc, wd));
+    if (n > inP.length / 2) paintMark(c, F, (cc, wd) => this.halo(cc, wd));
+    if (inP.length) { c.beginPath(); for (let k = 0; k < inP.length; k += 2) { const x = inP[k], y = inP[k + 1], rr = 3; c.moveTo(x, y - rr); c.lineTo(x + rr * .95, y + rr * .8); c.lineTo(x - rr * .95, y + rr * .8); c.closePath(); } this.individualsFull += inP.length / 2; paintMark(c, null, (cc, wd) => this.halo(cc, wd)); }
   }
   // the fire cue (round 8): rays round a ring in the outline pattern and colour of the tier of the unit's fire window, with the words; only for a unit whose activity is `fire` inside a window of the record (outside one there is no tier to show)
   drawFireCue(c, i, p, u, tMin) {
