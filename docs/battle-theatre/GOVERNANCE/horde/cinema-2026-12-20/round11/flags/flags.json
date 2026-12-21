@@ -1,8 +1,42 @@
 {
  "errors": [
-  "page.waitForFunction: Target crashed \n    at ready (/home/user/cautious-chainsaw/docs/battle-theatre/app/tests/lib.mjs:164:14)\n    at enter (/home/user/cautious-chainsaw/docs/battle-theatre/app/tests/lib.mjs:169:121)\n    at async file:///home/user/cautious-chainsaw/docs/battle-theatre/app/tests/cinema10-flags-shots.mjs:10:3"
+  "TypeError: Cannot read properties of undefined (reading 'ui')\n    at shoot (file:///home/user/cautious-chainsaw/docs/battle-theatre/app/tests/cinema10-flags-shots.mjs:20:540)\n    at file:///home/user/cautious-chainsaw/docs/battle-theatre/app/tests/cinema10-flags-shots.mjs:23:217"
  ],
  "frames": {},
- "T": 47010,
+ "T": 47130,
+ "bearers": {
+  "1": {
+   "ui": 88,
+   "id": "us-2c-2d-hall-19ma",
+   "k": 55,
+   "f": 17588,
+   "kind": 1,
+   "d": 70
+  },
+  "2": {
+   "ui": 88,
+   "id": "us-2c-2d-hall-19ma",
+   "k": 56,
+   "f": 17589,
+   "kind": 2,
+   "d": 71
+  },
+  "3": {
+   "ui": 64,
+   "id": "us-2c-1d-kelly-116pa",
+   "k": 55,
+   "f": 13463,
+   "kind": 3,
+   "d": 479
+  },
+  "4": {
+   "ui": 645,
+   "id": "cs-3c-heth-archer-14tn",
+   "k": 78,
+   "f": 114935,
+   "kind": 4,
+   "d": 410
+  }
+ },
  "console": []
 }

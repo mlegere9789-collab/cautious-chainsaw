@@ -9,10 +9,11 @@ const S = await startServer(10797), B = await launch(), { ctx, page, log } = awa
 try {
   await enter(page); const frames = n => page.evaluate(n => window.btApp.frames(n), n);
   await page.evaluate(t => { const th = window.btApp.theatre; th.setCinema(true); th.setTime(t, { chapter: 'battle' }); th.setPlaying(false); }, T); await frames(4);
+  if (process.env.ANYWHERE) await page.evaluate(() => { window.__anywhere = true; });      // round 11: a bearer anywhere on the stage (a Union cavalry regiment's guidon stands outside the loaded ground at the sampled minutes; the apron has ground under it now)
   const bearers = await page.evaluate(() => {
     const th = window.btApp.theatre, D = th.host.crowd.D, st = th.stage, L = th.layer, out = {}; if (!D || !D.inst) return { err: 'no crowd data' }; const q = [0, 0, 0];
     for (let i = 0; i < L.units.length; i++) { if (!st.present[i] || L.units[i].children.length) continue; const w = st.w.units[i]; if (!w || !w.count) continue;
-      for (let k = 0; k < w.count; k++) { const f = w.first + k, v = D.inst[f * 4] & 65535, kind = D.varInfo[v * 4 + 3] >> 8; if (kind <= 0) continue; st.individualPlace(w.first + k, q); if (!th.geo.inside(q[0], q[1], 400)) continue; const d = Math.hypot(q[0], q[1]); if (!out[kind] || d < out[kind].d) out[kind] = { ui: i, id: L.units[i].id, k, f, kind, d: Math.round(d) }; } }
+      for (let k = 0; k < w.count; k++) { const f = w.first + k, v = D.inst[f * 4] & 65535, kind = D.varInfo[v * 4 + 3] >> 8; if (kind <= 0) continue; st.individualPlace(w.first + k, q); if (!window.__anywhere && !th.geo.inside(q[0], q[1], 400)) continue; const d = Math.hypot(q[0], q[1]); if (!out[kind] || d < out[kind].d) out[kind] = { ui: i, id: L.units[i].id, k, f, kind, d: Math.round(d) }; } }
     return out;
   }); res.bearers = bearers; console.log('bearers', JSON.stringify(bearers));
   const force = async (speed, wx, wz) => page.evaluate(([s, x, z]) => { const th = window.btApp.theatre, h = th.host; if (!h.__setFlagWind) h.__setFlagWind = h.setFlagWind.bind(h); h.setFlagWind = o => h.__setFlagWind({ ...o, speed: s, x, z }); }, [speed, wx, wz]);

@@ -645,3 +645,84 @@ No unit, soldier, horse, gun, wagon, flag, earthwork, fence or tree was added, r
 10. **The next critique:** a walk through the whole film on the real GPU at 1440 x 900 with the colours carried up; the dense Q04 over S* (110 minutes) on the final tree, which this round did not run.
 11. **Guidons:** a cavalry guidon rides (`rider_*` clips); his staff bone was not checked in a frame, and the colour clips are not given to cavalry.
 
+
+
+# Round 11 (2026-12-21, fourth pass of the day): the colour guard, the cloth at every distance, the ground beyond the box, the smoke's look, the crowns, the night scan every minute
+
+Pictures, data and logs: `cinema-2026-12-20/round11/` (README there). Software GL (SwiftShader, headless system Chrome, 1440 x 900 at deviceScaleFactor 1), every picture LOOKED AT; native checks of the shader text on Mesa llvmpipe (GLSL) and wgpu-native/naga (WGSL); real-GPU confirmation and the listening review remain owed. Decisions: `decision_log.md` DEC-CIN11 (CIN11-1 to 9), DELEGATED under DEC-DELEG-K, reversible. Register proposal `register/proposed/cinema11/cinema11-film-view-presentation.md`. No milestone is claimed; nothing was deployed. The machine was shared with other lanes (load 8 to 16 on 4 vCPUs, other lanes' evidence checkers at 2 GB each): three renderer crashes at page entry were the memory of the box, not the code, and the review frames were taken again.
+
+## 1. What the frames showed first (the round-10 tree, read before anything was changed, then again after)
+
+- **The world ends at a cliff.** `round11/shots/g4-1jul-1400-herr.jpg`, `g8-pike-1jul-film.jpg`, `g8-wheatfield-film.jpg`, `dusk-ech-film.jpg`: the terrain is a slab 6.16 by 6.12 km with a cliff face and a grey void beyond it; at 1 July 14:00 Heth's whole division (11th, 26th, 47th, 52nd NC, Brockenbrough, Archer, Davis) stands IN the void west of it; the Wheatfield's marching columns do the same on 2 July; the dusk shot of East Cemetery Hill looks at nothing. It is not "the first day's extent" only: it is the box.
+- **A sea of flags was gone only in the counting.** The close frame (`day-close-front.jpg`, 5th Michigan) carries no flag now; at 100 and 150 m (`flags/far100.jpg`, `far150.jpg`) a regiment has a national and a regimental colour.
+- **The men are lilac, and a regiment at film distance is a thin line.** With the 2D overlay hidden (`after/g8-pettigrew-film-nooverlay.jpg`, `g8-pike-1jul-film-nooverlay.jpg`, `g8-wheatfield-film-nooverlay.jpg`) the men are still violet: the per-man tier mark is a tint in the figure pass, so a regiment in its two ranks reads as a violet line (`g8-pettigrew-close-nooverlay.jpg`: at 90 m the men read, ranks and all; at 260 m a 646-man regiment is a 180 m line two men deep). The army's own colours (Union blue, Confederate grey) never read at distance.
+- **Smoke** (`after/g3-smoke-wide-film.jpg`): still a grey column from the cannonade at the Angle, softer in its edge and lit, not a bank.
+- **A crown seen from under** (`after/g2-crown-below.jpg`) is stippled at its edge and where it is thin: the stipple is the per-pixel dither of a thin crown (cover under 0.9: by design, `keep` in the crown shader) and the grazing-rim rule, not the canopy reveal (the chip does not say "thinned" in that frame).
+- **The darkest minute got darker.** The colour guard took the bright cloths (28 percent of the men carried 1.8 m squares of red and white) out of the night frame: the dawn trough of 10 July measured 28.37 at 03:40 (round 10: 29.38 at the same minute, round 10's darkest 29.58): a margin of 4.37 over the gate's 24, under the margin of 5 the task asks for.
+
+## 2. What was done, item by item
+
+| Item of the task | What was done | Test (red first where a fault could be made) | Frames |
+|---|---|---|---|
+| 1. Flags | the colour guard: the manifest rule in the Python reference and its JS port (`colour_rule`), `src/history/colours.mjs`, the validator (two codes, 5 self-tests), 7,176 golden digests, figures-validation re-run, the Irish Brigade carries the green flag and the national colour (marked case), the bearer keeps the plan's shots, the far cloth (a strip with the real pattern, wind and staff) in both backends (DEC-CIN11-1, -2) | `cinema11-colours` (5), `cinema11-far-cloth` (5), `manifest.test` (golden 7,176), `crowd-lod-glsl` (6 programs), `crowd-lod-naga`, `cinema10-flag-lod` (follow-up) | `flags/far*.jpg`, `shots/day-close-front.jpg` |
+| 2. Night | the every-minute scan, chunked and resumable, the table committed as it grows; the darkest minute, the evening twilight and the 5 to 9 July nights in frames; the dawn floor 0.54 to 0.58 (DEC-CIN11-4) | `night.test` (dawn floor bound), `cinema10-night`, the table | `after/night-*.jpg` |
+| 3. Smoke | billowed edge, two-tone body with a silver rim, the flash's warm light on young smoke at night; physics untouched (DEC-CIN11-3) | `cinema11-smoke` (3); GLSL on llvmpipe, WGSL on naga | `after/g3-smoke-wide-film.jpg` |
+| 4. First-day terrain (G4) | the apron: 6 km of ground round the box, the renderer's clamped height, a marked procedural colour (DEC-CIN11-5) | `cinema11-apron` (4), `vegetation.test`, `vegetation-glsl.py` (5 programs) | `after/g4-*`, `g8-pike-*`, `dusk-ech-film.jpg` |
+| 5. Crowd density (G8) | read in frames, no change: see section 4 item 4 and DEC-CIN11-8 | | `after/g8-*` |
+| 6. Trees (G2) | the far crown 12 x 6 (144 triangles, 2.25 times the earlier 64), the inner face of a crown a roof (DEC-CIN11-6) | `cinema11-trees` (2) | `after/g2-*` |
+| 7. G6 | the standing crop's edge feathered by a dither on the same raster; the seams between two grounds not done (route in DEC-CIN11-7) | `vegetation-glsl.py` (shell reads `uCov`) | |
+| 8. Gates | Q23, Q03, Q06 (0 verdict differences), Q05 and the dense Q04: @@GATES@@ | | |
+| 9. The critique | section 4 | | |
+
+## 3. What was changed (presentation and the manifest rule; the units, tiers, arrivals and the tree census are untouched)
+
+| Change | Files | Test |
+|---|---|---|
+| Colour guard | `tools/bt/check_kit.py`, `check_figures.py`, `gen_golden_manifests.py`, `gates/q03_anachronism.py`, `src/history/manifest.mjs`, `figures.mjs`, `colours.mjs` (new), `src/crowd/data.mjs`, `src/figures3d/tiers.mjs`, `tools/export-figures.mjs`, `tests/golden-manifests.json`, `data/figures-validation.json`, `data/figures3d/*` (the exporter run again) | `manifest.test`, `cinema11-colours`, `figures3d.test` |
+| Far cloth | `src/crowd/far-cloth.mjs` (new), `shaders-gl.mjs`, `shaders-wgsl.mjs`, `gl.mjs`, `gpu.mjs`, `crowd.mjs` | `cinema11-far-cloth`, `crowd-lod-glsl.py`, `crowd-lod-naga.py` |
+| Apron, crown, crop edge | `src/ext/vegetation/apron.mjs` (new), `gl.mjs`, `index.mjs`, `shell.mjs` | `cinema11-apron`, `cinema11-trees`, `vegetation*.test`, `vegetation-glsl.py` |
+| Smoke | `src/fx3d/shaders.mjs` | `cinema11-smoke`, `fx3d.test` |
+| Night | `src/environment.mjs` (the dawn floor), `tests/night-scan.mjs` (`PART`) | `night.test`, `cinema10-night.test` |
+| Review scripts | `tests/cinema11-shots.mjs` | (reports) |
+
+## 4. The ten worst things, as a director would list them after this round
+
+Read from `shots/` (the tree before the apron, the far crowns and the dawn floor), `after/`, `flags/`.
+
+1. **The world ends at a cliff over a void; units march and stand in it** (`shots/g4-1jul-1400-herr.jpg`, `g8-pike-1jul-film.jpg`, `g8-wheatfield-film.jpg`, `dusk-ech-film.jpg`). FIXED as a look: the apron (`after/g4-1jul-1400-oak.jpg`, `g8-pike-1jul-film-nooverlay.jpg`, `dusk-ech-film.jpg`: ground to the horizon, the men on it); it is a continuation of the edge height with a procedural colour, marked, no tree or road on it. Still wrong: it is a plain (soft green, no field pattern a viewer would believe at 300 m, a thin streaked band at the seam where the aerial's edge texel is stretched), the first day's western ground has no trees, roads or farms. The real height field and aerial (a wider extract on the same origin) are the data lane's.
+2. **A sea of flags** (28 percent of the infantry). FIXED: 535 colours of 100,064 figures (0.535 percent) at 2 July 17:05, exactly two a Union regiment, one a Confederate.
+3. **Far flags were mauve boards** (round 10's list, item 5). FIXED: a cloth with its stripes, canton or saltire, a wind sway and a staff to 400 m (`flags/far250.jpg`, `far400.jpg`); the cloth of the regimental colour stays the hatched gap colour.
+4. **At film distance a regiment is a thin violet line and the armies' colours do not read** (`after/g8-pettigrew-film-nooverlay.jpg`). OPEN, by the owner's marking decision (round 7): the tint of the mark is in the figure pass; the plate and the cue are the 2D overlay. Registered with the choice: fade the tint with distance in the film view only (the plate carries the tier there).
+5. **Smoke is a grey column** (`after/g3-smoke-wide-film.jpg`). Closer as a look; OPEN as a shape and a volume (DEC-CIN11-3).
+6. **Crowns are lobed shapes** (`after/g2-crowns-far.jpg`: smoother, but a ball with a scalloped rim at 220 m); **a thin crown from under is a stipple** (`after/g2-crown-below.jpg`: unchanged; the diagnosis is above). OPEN (G2): a leaf-card impostor would be a second model of the tree.
+7. **The picture is crowded with its own evidence** (the open-gap tray at the top of every frame, the lilac marks, the plates, the labels). By the Law (cl. 7): not changed.
+8. **The seams between two grounds of different colour stay hard** (`after/g4-1jul-1400-oak.jpg`: the yellow and green fields meet at straight lines). OPEN (G6): the route is in DEC-CIN11-7.
+9. **Pickett's division is not drawn at all** (the 108 units with no place; `cs-1c-pickett-*` have strength 0 and no place): the charge of 3 July cannot be filmed. OPEN (a placement gap, not a render one).
+10. **The darkest minute was under the margin of 5** (28.37 against 24, dawn of 10 July): FIXED by the dawn floor (DEC-CIN11-4): @@DAWN@@.
+
+## 5. Checks
+
+- **Colours** (`cinema11-colours.test.mjs`, 5; `manifest.test.mjs`, 6 of 6; `check_figures.py`: **128,359 figures in 439 drawn units, FAIL 0**, every digest equal to the shell's, 439 of 439 day-before-arrival manifests refused; `check_kit.py --selftest`: 50 of 50 self-tests, 952 fault injections caught, population test 23,112 manifests, FAIL none). Golden digests 7,176 (2,616 of round 10, 318 of them changed, 4,560 new). At 2 July 17:05: 332 infantry units, 100,064 figures, **535 colours (0.535 percent, round 10: 28 percent)**: 203 Union regiments with 2, 129 Confederate with 1; 10 cavalry units with 9 guidons (3,726 figures). @@GUIDON@@
+- **Native shader checks.** GLSL on Mesa llvmpipe: the figure pass's six programs (the far cloth `c-cloth`, 29 active uniforms) compile and link, every uniform the layer sets is active with its setter's type, the dither of the cross-fade equals the JavaScript reference (543 of 1,327,104 pixel decisions differ, 0 of them farther than 0.002 from a boundary), the partition has no gap or overlap (`crowd-lod-glsl.py`: RESULT ok); the vegetation layer's five programs (the apron `veg-apron`, 20 active uniforms; the standing crop reads `uCov`) (`vegetation-glsl.py`: RESULT ok, three negative controls); the fx smoke program (compiled, linked). WGSL on wgpu-native/naga: the figure pass (`crowd-lod-naga.py`: ok, controls refused) and the fx layer's render module (created; a negative control refused).
+- **Gates, run with `--out` under `tools/horde/bench.sh` and `memcap.py` (cap 9,500 MB), compared with round 10's run of each** (`round11/gates/item-diff.txt`): **Q23 FAIL 108 items (81 PASS, 19 FAIL, 2 NOT-RUN, 6 N/A), 0 verdict differences; Q03 FAIL 1,408 items (950 PASS, 453 FAIL, 1 NOT-RUN, 3 BLOCKED-INPUT, 1 N/A), 0 verdict differences** (the first run gave 569 PASS: the gate made the colour guard as riflemen and validated each colour entry as a rifleman's; it now makes each figure with the role the export names and validates a colour entry as a bearer's, which is the rule, not a lowering: the validator's own tests of the opposite case are in `check_kit.py`); **Q06 FAIL 5,934 items (5,790 PASS, 130 FAIL, 14 N/A), 0 verdict differences**; Q05 and Q04: @@Q05@@ No threshold touched.
+- **The node suite** (`tests/*.test.mjs`, 2,107 tests, `gates/node-suite.log.gz`): 2,102 pass, 3 skipped, 2 fail: `timeline-overlay` "seeded, unverified pill" (the timeline lane's, failing on the clean round-8, 9 and 10 HEADs too) and `cinema10-flag-lod` "the far impostor classes stay one class per cut", which drew its bearers by the old rule (flags on privates) and was corrected to draw them as bearers (20 of 20 pass). New tests of the round: 19 (`cinema11-colours` 5, `-far-cloth` 5, `-apron` 4, `-smoke` 3, `-trees` 2), `night.test` (dawn bound), `vegetation.test` (four programs, five with the crop), `cinema-trees` (the far mesh).
+- **Night (DEC-CIN11-4).** @@NIGHT@@
+- **Cost.** Far crown 144 triangles each against 64 (a factor of 2.25 on the far crowns' triangles; the count of far crowns in a wide frame @@CROWNS@@); the apron is about 20,000 triangles, one draw; the far cloth is one draw of 42 vertices an instance per bearer (about 530 bearers at 2 July 17:05); the smoke's fragment shader gained 2 noise lookups. No real-GPU timing: owed.
+- **Copy audit** of a fresh pack: **0 blocking hits** (284 files, 233 allowed; `gates/copy-audit.log`). `check_governance.py`: @@GOV@@
+- **Mutation check:** not run this round (the new code's tests are listed above; the shader numbers are pinned by text in both languages).
+
+## 6. Law check (round 11)
+
+No unit, soldier, horse, gun, wagon, flag, earthwork, fence or tree was added, removed or given an earlier arrival (the colour guard are figures the manifests already make, one-to-one, and the strength is unchanged; the apron carries no tree; the tree census is the data's); no unit was moved; no flag device, motto, name or regimental pattern was drawn (the regimental colours and the Irish green keep the marked gap colour with hatching; the national colour's stripes and the statutory star count of the date are documented as before); the numbers of colours are the owner's figures, marked plausible-procedural (F-BEARER-RULE); no gate threshold or night constant of a gate was changed (the dawn floor is the presentation's exposure, not Q10's floor); the apron is marked in the panel and in the register proposal; no host circumvented; nothing deployed; no file of the kit evidence, `tools/bt/kit_evidence*`, `tests/governance` or the ws-kit records was touched.
+
+## What is left, ranked (after round 11)
+
+1. **Owner:** (a) the apron as the default (drawn, marked) or off until the real height field exists; (b) the colour guard's numbers (two, one, a guidon; none for the Confederate cavalry) and the fire plan's choice (a bearer keeps the plan's shots); (c) the per-man mark's tint at distance in the film view (item 4 of the ten); (d) the real-GPU look at everything in rounds 1 to 11 (the cost of the far cloth, the apron, the finer far crown, the smoke's lookups) and the listening review.
+2. **Data lane:** a wider USGS 3DEP height extract and NAIP aerial on the same origin for the ground beyond the box (the first day's west, the roads of approach); a placement for Pickett's division and the other 108 units with no place.
+3. **Smoke:** the shape (a bank) and a volume; the flash light from other guns.
+4. **Trees (G2):** crowns past 100 m are lobed shapes; a thin crown from under is a per-pixel stipple (the dither of cover under 0.9 and the grazing-rim rule); no tree is measured.
+5. **G6:** the seams between two grounds of different colour (a per-unit mask with the neighbour's colour).
+6. **Crowd at film distance (G8):** the armies' colours do not read (the tint of the mark); the 2-rank line is thin at 260 m (the formation is the plausible-procedural default).
+7. **Guidons:** @@GUIDON2@@
+8. **Night:** the every-minute scan: @@NIGHT2@@
+9. **The cue, placement (five groups marked "Lines overlap"), the gap shot, the WebGPU path in a frame:** as after round 10.

@@ -79,7 +79,7 @@ void main() {
   vec3 pasture = vec3(0.36, 0.45, 0.20), field = vec3(0.58, 0.52, 0.27), wood = vec3(0.12, 0.20, 0.09);
   vec3 pat = mix(pasture, field, smoothstep(0.50, 0.62, cls)); pat = mix(pat, wood, smoothstep(0.58, 0.70, big * 0.7 + mid * 0.3)); pat *= 0.85 + 0.3 * mid + 0.12 * (fine - 0.5);
   vec3 alb = mix(edge * (0.9 + 0.2 * mid), pat, smoothstep(0.0, 90.0, dOut));      // the edge texel of the aerial is stretched outward by the clamp (streaks): it holds for the first metres only
-  vec3 N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N;
+  vec3 N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N; N = normalize(mix(vec3(0.0, 1.0, 0.0), N, 0.35));      // the edge height carried outward makes ridges that point away from the box: their lit and shaded faces are only hinted at (a plain, not rays)
   vec3 col = lit(alb * vec3(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, shadowAt(wp), 1.0); o = vec4(fogged(col, wp), 1.0);
 }`;
 
