@@ -34,7 +34,7 @@ test('the four Louisiana regiments of Nicholls’ brigade (one troop-map positio
 // every standing regiment: over three days at every hour, the pairs of regiments that stand (10 minutes after arriving, no longer turning) in a place of the layer and whose plates overlap (the stage's own footprints, separating-axis test).
 // Before the rule (the tree of round 8, same sampling): 298 distinct pairs (53 inside one group, 227 between ledger places, the rest between a place and a position); the rule leaves the few that the record's own uncertainty cannot hold apart.
 const MOVING = /march|double|quick|run|trot|gallop|walk/i;
-test('standing regiments do not cross: at most 25 distinct overlapping pairs in 3 days (298 before the rule), and every one of the units that still overlap sits in a place or position the rule marked unresolved or at an edge of the ground', () => {
+test('standing regiments do not cross: at most 14 distinct overlapping pairs in 3 days (298 before the rule, 12 after it), and every one of the units that still overlap sits in a place or position the rule marked unresolved or at an edge of the ground', () => {
   const rep = L.report(SC), stopsBy = new Map(), add = (id, e) => { if (!stopsBy.has(id)) stopsBy.set(id, []); stopsBy.get(id).push(e); };
   for (const d of rep.day_stops) if (d.applied && d.arrive != null) add(d.unit, { kind: 'day', id: d.id, from: d.arrive });
   for (const g of rep.ledger_arrivals) add(g.unit, { kind: 'ledger', id: g.stop, from: g.arrive });
@@ -45,7 +45,7 @@ test('standing regiments do not cross: at most 25 distinct overlapping pairs in 
     for (let i = 0; i < nL; i++) { if (!stage.present[i] || L.units[i].children.length) continue; const act = stage.act[i]; if (act && MOVING.test(act)) continue; const pl = at(L.units[i].id, t); if (!pl || t - pl.from < 10) continue; const s = strip(i); s.i = i; s.pl = pl; S.push(s); }
     for (let a = 0; a < S.length; a++) for (let b = a + 1; b < S.length; b++) { const A = S[a], B = S[b]; if (Math.hypot(A.cx - B.cx, A.cy - B.cy) > A.half + B.half + 60 || !stripsOverlap(A, B, 0)) continue; pairs.set([L.units[A.i].id, L.units[B.i].id].sort().join(' x '), [A, B]); }
   }
-  assert.ok(pairs.size <= 25, 'distinct overlapping pairs: ' + pairs.size);
+  assert.ok(pairs.size <= 14, 'distinct overlapping pairs: ' + pairs.size);
   let marked = 0; for (const [, [A, B]] of pairs) { const un = [A, B].some(x => { const p = L.plans.get(L.units[x.i].id), r = x.pl.kind === 'day' ? (p.days || []).find(d => d.id === x.pl.id) : (p.stops || []).find(s => s.po === x.pl.id); return r && r.separation && r.separation.unresolved; }); if (un) marked++; }
   assert.ok(marked >= pairs.size * 0.7, `of ${pairs.size} overlapping pairs, ${marked} have a member in a group the rule marked unresolved`);
 });

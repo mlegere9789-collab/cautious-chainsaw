@@ -2,7 +2,7 @@
 // layer places 1.5 km apart at 17:30 (the march of Law's brigade to that slope is a registered gap), so its centroid was nowhere in particular and the frames looked into trunks. A beat with no placed unit near its aim point
 // does not belong in the film; nothing is moved to make it pass.
 //   node --test docs/battle-theatre/app/tests/cinema8-beats.test.mjs
-import test from 'node:test'; import assert from 'node:assert/strict';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { nodeWorld } from './node-world.mjs';
 import { makeGeo } from '../src/geo.mjs';
 import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
@@ -37,4 +37,9 @@ test('round 9: the Little Round Top beat is back as a gap shot: solo on the 20th
   const f = focusOf(s); assert.equal(f.basis, 'clause', 'the aim is the named unit'); assert.equal(f.n, 1); assert.ok(f.nearest <= 1, 'the aim point is where the 20th Maine stands: ' + f.nearest);
   stage.apply(s.t); const ix = id => L.units.findIndex(u => u.id === id), m = ix('us-5c-1d-vincent-20me'), a = ix('cs-1c-hood-law-15al'); assert.ok(stage.present[m]);
   if (stage.present[a]) assert.ok(Math.hypot(stage.cx[a] - stage.cx[m], stage.cz[a] - stage.cz[m]) > 1000, 'the Alabama regiments are where the layer put them, over a kilometre off');
+});
+
+test('round 9: the director itself aims a solo shot at its named units alone (the test above keeps its own copy of the rule, so the source is read here)', () => {
+  const d = fs.readFileSync(new URL('../src/director.mjs', import.meta.url), 'utf8');
+  assert.ok(d.includes('this.ids = s.solo ? new Set(s.units) : this.clauseIds(s.row, s.units);'), 'solo: the named units are the whole focus'); assert.ok(d.includes('minN: this.shot && this.shot.solo ? 1 : MIN_PLACED'), 'one unit is enough for a solo shot');
 });
