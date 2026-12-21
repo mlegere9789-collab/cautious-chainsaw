@@ -43,15 +43,15 @@ test('the module reads no position, no stage, no terrain and no geography (its c
   assert.doesNotMatch(src, /\bgetBoundingClientRect|requestAnimationFrame|setInterval|setTimeout|'frame'|'tick'|'time'/, 'nothing moves it, and nothing time-driven runs in it');
 });
 
-// ---- the real layer: the 108 units
+// ---- the real layer: the 93 units
 const { loadRawFromDisk, terrainMeta } = await import('../tools/history-report.mjs'), { createRealHistory } = await import('../src/history/real.mjs'), { worldFromUnits } = await import('../src/world-from-units.mjs');
 const L = createRealHistory({ raw: loadRawFromDisk(), T: terrainMeta(), helpers: { civilDawn: m => m + 4 * 60 + 3 } });
 const strip = holdingUnits(L), placed = L.units.map((u, i) => [u, i]).filter(([u]) => u.drawn);
-test('real layer: 108 units are in the strip, every one an open-gap unit that is not drawn; none is a placed unit; the strip, the Units list and the tray agree', () => {
-  assert.equal(strip.length, 108); assert.equal(new Set(strip.map(u => u.id)).size, 108);
+test('real layer: 93 units are in the strip, every one an open-gap unit that is not drawn; none is a placed unit; the strip, the Units list and the tray agree', () => {
+  assert.equal(strip.length, 93); assert.equal(new Set(strip.map(u => u.id)).size, 93);
   for (const s of strip) { const u = L.units[s.index]; assert.equal(u.id, s.id); assert.equal(u.tier, 'open gap'); assert.ok(!u.drawn); }
-  const list = gapUnitsHtml({ layer: L }); assert.equal((list.match(/class="gap-unit"/g) || []).length, 108); for (const s of strip) assert.ok(list.includes(`data-gap-unit="${s.id}"`), s.id + ' is also in the Units list');
-  assert.equal(L.units.filter(isUnplaced).length, 108, 'the count the tray and the clock panel print');
+  const list = gapUnitsHtml({ layer: L }); assert.equal((list.match(/class="gap-unit"/g) || []).length, 93); for (const s of strip) assert.ok(list.includes(`data-gap-unit="${s.id}"`), s.id + ' is also in the Units list');
+  assert.equal(L.units.filter(isUnplaced).length, 93, 'the count the tray and the clock panel print');
 });
 test('real layer, negative: no unit of the strip has a place in the layer (no slot, no position claim used), at any hour', () => {
   for (const s of strip) {

@@ -328,7 +328,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const figures = createFigures({ raw, units, enterOf });
 
   // ---- arrivals ---------------------------------------------------------------------------------------------------------------------------
-  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); linked.add('CF-GUN-DOUBLE-CANISTER'); for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id); for (const c of (raw.infantryRecord || {}).conflicts || []) linked.add(c.id);
+  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); if (reconOn) for (const e of raw.reconstructions.positions) if (e.conflict) linked.add(e.conflict); linked.add('CF-GUN-DOUBLE-CANISTER');      // round 12: the conflict that bounds a reconstructed step-off (C-030) is a scenario dimension like C-043's for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id); for (const c of (raw.infantryRecord || {}).conflicts || []) linked.add(c.id);
   const gateTier = (eff, u) => (eff.tier === 'open gap' ? 'open gap' : eff.inherited && eff.tier === 'documented' ? 'inferred' : eff.tier);
   function arrivalsFor(scenario) {
     const out = [];

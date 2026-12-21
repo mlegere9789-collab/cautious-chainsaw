@@ -27,12 +27,12 @@ try {
   await at(minOf(7, 2, 15)); await page.evaluate(() => window.btApp.theatre.setView('overview', true)); await frames(3);
   const p0 = await probe(); stats.default = p0;
   check('strip exists in the dock, not in the stage', p0.present && p0.inDock && !p0.inStage, { inDock: p0.inDock, inStage: p0.inStage });
-  check('108 marks, one per unit with no documented position, no duplicates', p0.marks === 108 && p0.unplaced === 108 && p0.dups === 0, { marks: p0.marks, unplaced: p0.unplaced, dups: p0.dups });
+  check('93 marks, one per unit with no documented position, no duplicates', p0.marks === 93 && p0.unplaced === 93 && p0.dups === 0, { marks: p0.marks, unplaced: p0.unplaced, dups: p0.dups });
   check('every mark is an open-gap unit that the layer does not draw', p0.nonDrawn === p0.marks && p0.notOpenGap === 0, { nonDrawn: p0.nonDrawn, notOpenGap: p0.notOpenGap });
   check('no mark is present on the stage', p0.presentAny === 0, p0.presentAny);
   check('no mark carries a coordinate or a position style', p0.coordAttrs === 0, p0.coordAttrs);
   check('the strip is opaque chrome: the element under its centre is the strip, not the picture', p0.topAtCentre === 'strip', p0.topAtCentre);
-  check('the label and the statement that it is not the field', /Position not documented/.test(p0.label) && /not the field/.test(p0.label) && /108 units/.test(p0.label), p0.label);
+  check('the label and the statement that it is not the field', /Position not documented/.test(p0.label) && /not the field/.test(p0.label) && /93 units/.test(p0.label), p0.label);
   check('the strip lies inside the dock', p0.stripRect[1] >= p0.dockRect[1] && p0.stripRect[1] + p0.stripRect[3] <= p0.dockRect[1] + p0.dockRect[3], { strip: p0.stripRect, dock: p0.dockRect });
   await shot('01-strip-day-overview-1440x900');
   // never moves with time: the strip's own marks keep their rectangles at six times across the battle; the field's totals change, the strip's do not
@@ -40,14 +40,14 @@ try {
   for (const t of times) { await at(t); const p = await probe(); series.push({ t, first: p.firstRect, last: p.lastRect, marks: p.marks, presentAny: p.presentAny, soldiers: p.soldiers, units: p.units, label: p.label.slice(0, 40) }); }
   stats.series = series;
   check('the marks do not move with time (same rectangles at six times)', series.every(s => JSON.stringify(s.first) === JSON.stringify(series[0].first) && JSON.stringify(s.last) === JSON.stringify(series[0].last)), series.map(s => [s.first, s.last]));
-  check('the number of marks does not change with time', series.every(s => s.marks === 108) && series.every(s => s.presentAny === 0), series.map(s => s.marks));
+  check('the number of marks does not change with time', series.every(s => s.marks === 93) && series.every(s => s.presentAny === 0), series.map(s => s.marks));
   check('the field does change with time (so the strip is not drawing the field)', new Set(series.map(s => s.units)).size > 1, series.map(s => [s.units, s.soldiers]));
   // totals do not include the strip: shown and hidden give the same placed units, soldiers and clock-panel count
   await at(minOf(7, 2, 15)); const withStrip = await probe(); const panelWith = await page.locator('#bt-count').innerText();
   await page.evaluate(() => window.btApp.theatre.setOverlay(false, true)); await frames(3); const hidden = await probe(); const panelHidden = await page.locator('#bt-count').innerText();
   check('the strip hides with the evidence layer and the dock returns to its height', hidden.hidden === true && hidden.hold === 'off' && hidden.dockRect[3] < withStrip.dockRect[3], { hidden: hidden.hidden, hold: hidden.hold, dockWith: withStrip.dockRect[3], dockWithout: hidden.dockRect[3] });
   check('the totals do not depend on the strip (soldiers, placed units, clock-panel text)', withStrip.soldiers === hidden.soldiers && withStrip.units === hidden.units && panelWith === panelHidden, { withStrip: [withStrip.soldiers, withStrip.units], hidden: [hidden.soldiers, hidden.units], panelWith });
-  check('the clock panel counts the 108 as having no place, not as on the field', /108 more units have no place in the record \(open gap\)/.test(panelWith), panelWith);
+  check('the clock panel counts the 93 as having no place, not as on the field', /93 more units have no place in the record \(open gap\)/.test(panelWith), panelWith);
   await page.evaluate(() => window.btApp.theatre.setOverlay(true, true)); await frames(3);
   // a click on a mark opens that unit's card and moves nothing: the camera, the stage and the strip stay as they were
   const before = await page.evaluate(() => { const th = window.btApp.theatre, c = th.cam; return { cam: [c.x, c.y, c.z], sel: th.state.selected, t: th.state.t }; });

@@ -101,7 +101,7 @@ test('the step-off is the register\'s: 15:00 by default and the reading chosen f
 test('the card says what is documented and what is reconstructed, names the register entry and the decision, and lists the reports', () => {
   const u = L.units.find(x => x.id === 'cs-1c-pickett-armistead-14va'), prov = u.provenance; assert.ok(prov, 'provenance');
   const stops = prov.entries.filter(e => e.reconstructed); assert.equal(stops.length, 2); for (const s of stops) { assert.equal(s.register, 'EG-0071'); assert.equal(s.decision, 'DEC-CIN12-1'); assert.equal(s.tier, 'plausible-procedural'); assert.equal(s.applied, true); assert.ok(s.basis.length >= 2); assert.ok(s.note.length > 80); }
-  assert.ok(stops.some(s => s.conflict === 'C-030')); assert.ok(u.sources.includes('EG-0071') || L.sources['EG-0071'], 'the register source exists'); assert.ok(L.sources['EG-0071'] && /DEC-CIN12-1/.test(L.sources['EG-0071'].citation));
+  assert.ok(stops.some(s => s.conflict === 'C-030')); assert.ok(L.meta.linkedConflicts.includes('C-030'), 'the panel marks the step-off conflict as used in this preview, and the gates vary it (S*)'); assert.ok(u.sources.includes('EG-0071') || L.sources['EG-0071'], 'the register source exists'); assert.ok(L.sources['EG-0071'] && /DEC-CIN12-1/.test(L.sources['EG-0071'].citation));
 });
 
 test('the other open gaps are unchanged: 93 leaf units still have no place, each with its reason; the 15 left the list', () => {

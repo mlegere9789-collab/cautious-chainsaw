@@ -3,6 +3,7 @@
 //   tools/horde/bench.sh node docs/battle-theatre/app/tests/cinema12-shots.mjs <outdir> [name,name,...]        env: SHOT_FMT=png|jpeg (default jpeg), ANALYSE=1 writes the share of violet pixels of each frame
 import fs from 'node:fs'; import path from 'node:path';
 import { startServer, launch, open, enter, wait } from './lib.mjs';
+import { SHOTS as R10 } from './cinema10-shots.mjs';
 const OUT = path.resolve(process.argv[2] || 'tmp/cinema12-shots'), ONLY = process.argv[3] ? process.argv[3].split(',') : null; fs.mkdirSync(OUT, { recursive: true });
 const FMT = process.env.SHOT_FMT || 'jpeg', EXT = FMT === 'png' ? 'png' : 'jpg';
 const minOf = (m, d, h = 0, mm = 0) => ({ 6: 0, 7: 30, 8: 61 }[m] + d - 1) * 1440 + h * 60 + mm;
@@ -20,9 +21,9 @@ export const SHOTS = [
   { name: 'pk-1507-analysis', t: minOf(7, 3, 15, 7), unit: 'cs-1c-pickett-garnett-18va', dist: 240, height: 55, rel: 0, film: false },
   // ---- the colours of the armies at 90, 260 and 600 m, with the 2D overlay hidden and shown (a Confederate and a Union regiment)
   ...[90, 260, 600].flatMap(d => [
-    { name: `col-cs-${d}`, noOverlay: true, t: minOf(7, 3, 15, 5), unit: 'cs-1c-pickett-kemper-7va', dist: d, height: d * .18, rel: PI * .85, film: true },
+    { name: `col-cs-${d}`, noOverlay: true, t: minOf(7, 3, 15, 5), unit: 'cs-3c-heth-pettigrew-11nc', dist: d, height: d * .18, rel: PI * .85, film: true },
     { name: `col-us-${d}`, noOverlay: true, t: minOf(7, 3, 14, 30), unit: 'us-2c-2d-hall-19ma', dist: d, height: d * .18, rel: PI * .85, film: true }]),
-  { name: 'col-cs-260-analysis', noOverlay: true, t: minOf(7, 3, 15, 5), unit: 'cs-1c-pickett-kemper-7va', dist: 260, height: 47, rel: PI * .85, film: false },
+  { name: 'col-cs-260-analysis', noOverlay: true, t: minOf(7, 3, 15, 5), unit: 'cs-3c-heth-pettigrew-11nc', dist: 260, height: 47, rel: PI * .85, film: false },
   // ---- mass framing (the film view): a division from a raised oblique view
   { name: 'mass-charge', t: minOf(7, 3, 15, 8), unit: 'cs-1c-pickett-kemper-7va', dist: 700, height: 260, rel: PI * .55, film: true, fov: 34 },
   { name: 'mass-wheatfield', t: minOf(7, 2, 17, 40), unit: 'cs-1c-mclaws-kershaw-2sc', dist: 700, height: 240, rel: PI * .8, film: true, fov: 34 },
@@ -37,6 +38,9 @@ export const SHOTS = [
   // ---- night
   { name: 'night-5jul', t: minOf(7, 5, 1, 0), unit: 'us-12c-2d-kane-111pa', dist: 150, height: 30, rel: PI * .8, film: true },
   { name: 'night-9jul', t: minOf(7, 9, 22, 0), unit: 'us-12c-2d-kane-111pa', dist: 150, height: 30, rel: PI * .8, film: true },
+  { name: 'night-darkest-10jul', t: 56391, unit: 'us-12c-2d-kane-111pa', dist: 150, height: 30, rel: PI * .8, film: true },
+  // ---- the round-10 list that the changes touch (day, dusk, night, rain, close, wide, smoke, the film view)
+  ...R10.filter(s => ['day-close-front', 'dusk-ech-film', 'night-lrt-film', 'rain-4jul-film', 'wide-angle-film', 'smoke-cannonade-film', 'culps-0430-film'].includes(s.name)),
 ];
 const S = await startServer(+(process.env.PORT || 10797)), B = await launch(), { ctx, page, log } = await open(B, S.base, { scale: 1 }); const stats = { shots: {}, errors: [] };
 try {

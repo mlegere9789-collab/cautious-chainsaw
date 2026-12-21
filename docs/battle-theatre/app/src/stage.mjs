@@ -48,6 +48,8 @@ export class Stage {
     this.gunSteps = world.units.map(u => u.gunSteps || null);      // per battery: [[from_min, guns on the field]] (history layer guns.schedule), or null
     this.gun0 = Float32Array.from(world.gunF);                        // the guns as built (period, phase, position)
     this.bbox = world.units.map(u => this._bbox(u));
+    // round 12: a unit with a second layout (a printed or reconstructed change of formation) has its footprint follow the blend: the plate and the marks of the overlay read the same men the figures draw (before, a column's footprint stayed round a line of men)
+    this.bboxAlt = world.units.map(u => (u.alt ? this._bboxOf(u.alt, u.count) : null)); this.fbNow = new Float32Array(world.units.length); this._bb = [0, 0, 0, 0];
     this.turnR = this._turnRadii();                                         // the radius of the figure farthest from each unit's origin (what a rigid turn swings): soldiers in either layout, and for a battery its gun pieces and their crews
     this.sold0 = Float32Array.from(world.sold);                        // the slots as built (the first layout): the rewrite restores from here
     this.turnBox = this._turnBoxes();                                      // [widest lateral reach, rearmost, foremost] of the same figures: the corners that a rigid turn swings (turnTimeFor)
@@ -92,6 +94,7 @@ export class Stage {
     }
     return peak;
   }
+  _bboxOf(sl, n) { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; if (!n) return [-1, 1, -1, 1]; for (let k = 0; k < n; k++) { const x = sl[k * 2], z = sl[k * 2 + 1]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; } return [a - 1, b + 1, c - 1, d + 1]; }
   _bbox(u) { // local extents of the formation around the unit origin: [minLateral, maxLateral, minDepth, maxDepth] in metres
     const s = this.w.sold; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; if (!u.count) return [-1, 1, -1, 1];
     for (let k = 0; k < u.count; k++) { const i = (u.first + k) * 4, x = s[i], z = s[i + 1]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; }
@@ -281,7 +284,7 @@ export class Stage {
         }
         down += L.cum[k];
       }
-      const o = i * UNIT_STRIDE, x = f[o], z = f[o + 1], h = f[o + 2], b = alt ? this._blend(rec, tSec) : 0, sig = d.sig;
+      const o = i * UNIT_STRIDE, x = f[o], z = f[o + 1], h = f[o + 2], b = alt ? this._blend(rec, tSec) : 0, sig = d.sig; this.fbNow[i] = b;
       if (!seek && sig && sig[0] === k && sig[1] === b && sig[2] === x && sig[3] === z && sig[4] === h) { continue; }
       d.k = k; d.sig = [k, b, x, z, h]; d.touched = true;
       // 2. the slots: the blend of the two layouts for the men standing, the place where he fell for each man lying
@@ -346,5 +349,5 @@ export class Stage {
   // unit centre at the current frame, with its formation extents, for the overlay
   // world x, z of figure g (index in the world's soldier table) at the renderer's animation clock: the renderer's own placement, so a mark sits on the man it marks
   individualPlace(g, out) { return soldierPlace(this.w, g, this.animT == null ? 40 : this.animT, out); }
-  footprint(i, out) { const c = Math.cos(this.ch[i]), s = Math.sin(this.ch[i]); out.x = this.cx[i]; out.z = this.cz[i]; out.c = c; out.s = s; out.b = this.bbox[i]; return out; }
+  footprint(i, out) { const c = Math.cos(this.ch[i]), s = Math.sin(this.ch[i]); out.x = this.cx[i]; out.z = this.cz[i]; out.c = c; out.s = s; const A = this.bboxAlt[i], t = this.fbNow[i]; if (A && t > 0) { const B = this.bbox[i], q = this._bb; for (let k = 0; k < 4; k++) q[k] = B[k] + (A[k] - B[k]) * t; out.b = q; } else out.b = this.bbox[i]; return out; }
 }

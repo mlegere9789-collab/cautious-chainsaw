@@ -27,9 +27,9 @@ export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1
 // (footprint fill, outline, halo) does the same to a line two men deep. In the film view the marks are the same marks (one per man, none thinned, the tier's glyph and outline pattern) but lighter and smaller with the distance of the unit: FILM_MARK_FAR is the style at
 // FILM_MARK_FADE.far metres and beyond (the near style holds to FILM_MARK_FADE.near), and the plate of a unit in the film view is lighter (FILM_PLATE: fill share, outline and underlay widths). The tier stays marked at unit level (the plate's outline in the tier's pattern, its glyph, the label) and at
 // the level of every man; the analysis view (the film view off, or key M: the full-strength mark) and the men inside the canopy reveal disc keep the full mark. Presentation only, reversible by these constants.
-export const FILM_MARK_FADE = Object.freeze({ near: 30, far: 110 });
-export const FILM_MARK_FAR = Object.freeze({ alpha: 0.55, r: 1.7, fill: 0, haloW: 0.1, haloA: 0, lineW: 0.8 });
-export const FILM_PLATE = Object.freeze({ fill: 0.4, haloW: 2.2, lineW: 1.0 });
+export const FILM_MARK_FADE = Object.freeze({ near: 25, far: 80 });
+export const FILM_MARK_FAR = Object.freeze({ alpha: 0.5, r: 1.4, fill: 0, haloW: 0.1, haloA: 0, lineW: 0.8 });
+export const FILM_PLATE = Object.freeze({ fill: 0.3, haloW: 2.0, lineW: 1.0 });
 const mixN = (a, b, t) => a + (b - a) * t;
 export function filmMarkAt(dist) {
   const t0 = Math.min(1, Math.max(0, (dist - FILM_MARK_FADE.near) / (FILM_MARK_FADE.far - FILM_MARK_FADE.near))), t = t0 * t0 * (3 - 2 * t0), N = FILM_MARK, Fa = FILM_MARK_FAR;

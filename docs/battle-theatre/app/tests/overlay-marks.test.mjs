@@ -134,7 +134,7 @@ test('round 9: in the film view, the men inside the reveal disc carry the full-s
 
 // Round 12 (DEC-CIN12-2): the armies' colours at film distance. The mark of the film view is the same mark (one per man, the tier's colour, glyph and outline pattern, none thinned) but lighter and smaller with the distance of the unit; the near style holds to
 // FILM_MARK_FADE.near, the far style from FILM_MARK_FADE.far; the plate of a unit is lighter in the film view; the normal view and the M key are untouched.
-test('round 12: the film mark fades with distance (near style to 30 m, far style from 110 m, monotone between), one per man either way; the plate of the film view is lighter; the analysis view is unchanged', () => {
+test('round 12: the film mark fades with distance (near style to 25 m, far style from 80 m, monotone between), one per man either way; the plate of the film view is lighter; the analysis view is unchanged', () => {
   assert.deepEqual(filmMarkAt(FILM_MARK_FADE.near - 1), { ...FILM_MARK, fill: FILM_MARK.fill }); const far = filmMarkAt(FILM_MARK_FADE.far + 50); for (const k of Object.keys(FILM_MARK_FAR)) assert.ok(Math.abs(far[k] - FILM_MARK_FAR[k]) < 1e-9 || (k === 'fill' && far.fill === FILM_MARK_FAR.fill), k);
   let prev = filmMarkAt(0); for (let d = 5; d <= 200; d += 5) { const m = filmMarkAt(d); assert.ok(m.alpha <= prev.alpha + 1e-9 && m.r <= prev.r + 1e-9 && m.lineW <= prev.lineW + 1e-9, `monotone at ${d} m`); prev = m; }
   assert.ok(FILM_MARK_FAR.r >= 1.4 && FILM_MARK_FAR.alpha >= 0.5, 'a mark stays on every man at distance: lighter, never gone');
