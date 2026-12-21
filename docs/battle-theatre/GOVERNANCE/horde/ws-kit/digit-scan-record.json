@@ -11874,6 +11874,96 @@
    "crop_sha256": "3c08b2906a37617d3b6711951a710db25779c87d0e2cc0c09b395ac27b5e3c36",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0171.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '51st Georgia, Col. E. Ball.' where the text layer prints '.\"list (;eoi-gia. Col. E. Ball,'; DEC-OCR-NAME"
+  },
+  "cs-cav:0027": {
+   "sha": "907edb314545f79d",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "(_'ohl)'s",
+     "printed": "Cobb's",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "6f5c383c6b8c6383174b902921e96a43b61a4dbe3b15947c6a82f972047a0ef8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0027.png",
+   "method": "The page was rendered at 300 dpi and the line read by eye; the first letter of Cobb's is faint in print, in the same way as the C of 'Carolina' on the line above, and the word reads Cobb's; the text layer's (_'ohl)'s is that word damaged. tesseract 5.3.4 could not read the faint C of this line and read the other two lines of this batch."
+  },
+  "cs-cav:0054": {
+   "sha": "bc1cff9b9f6ddeaa",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "14",
+    "16",
+    "17"
+   ],
+   "corrections": [
+    {
+     "ocr": "IGth",
+     "printed": "16th"
+    }
+   ],
+   "crop_sha256": "c5848a74f08dd6bbe33df88bfd284ff75f38304333dbffd8c5eeef195ddfdbf6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0054.png",
+   "method": "The page was rendered at 300 dpi; the three lines under Jenkins' Brigade read 14th, 16th and 17th Virginia by eye and by tesseract 5.3.4 (the text layer's IGth is the printed 16th)."
+  },
+  "cs-cav:0070": {
+   "sha": "07cbc4ff9922b86b",
+   "page": 291,
+   "source_id": "OR27-2",
+   "pdf_page": 297,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "9"
+   ],
+   "corrections": [
+    {
+     "ocr": "!)th",
+     "printed": "9th"
+    }
+   ],
+   "crop_sha256": "d9269d4603ad6243893d18accd8867fd8d1b9045927fed11e42bba646c738ff3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0070.png",
+   "method": "The page was rendered at 300 dpi; the line under W. H. F. Lee's Brigade reads 9th Virginia, Col. R. L. T. Beale. by eye and by tesseract 5.3.4 (the text layer's !)th is the printed 9th)."
+  },
+  "army-hq:0217": {
+   "sha": "a10d3ff1ce45db33",
+   "page": 87,
+   "source_id": "army-hq:0181",
+   "pdf_page": 193,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "6",
+    "1863"
+   ],
+   "corrections": [
+    {
+     "ocr": "Gth",
+     "printed": "6th"
+    },
+    {
+     "ocr": "1SG3-",
+     "printed": "1863."
+    }
+   ],
+   "crop_sha256": "71f47b270f30325c7a0927d4aa1c2b3db29e4c724c9470c9829a23a4d47051c0",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/army-hq-0217.png",
+   "method": "The page (printed p. 87) was rendered at 300 dpi from the scan of the volume and the line read by eye: 'erick City, Md., on the 6th of July, 1863.' (the first part of Fred-erick is at the end of the line above); the text layer prints the day as Gth and the year as 1SG3-."
   }
  }
 }

@@ -9,8 +9,9 @@ groups as they stood before the QC-20 fixes (the snapshot 21bd7538) and on the g
     DERIVED_BADGE_NO_ASOF   a derived badge line (field dress, kit_field badge, basis derived) with no as_of: the 69 other derived badge lines of the groups carry 2 July 1863, the day the unit came into the
                             fight, as a declared choice; the 11 of the First Division of the Second Corps had none (DEC-QC20-BADGE)
     RETURN_ROW_FIRST_DAY    a row of the Union return of casualties (basis casualty_return, as_of the printed span 1-4 July) of a unit of a corps or division that was not on the field on 1 July
-                            (the Second Corps divisions, the Third Corps, the Fifth and the Sixth Corps), whose note does not say that the unit was not on the field or not engaged on 1 July: the row
-                            carries the printed span and the first day of the unit goes in the note (DEC-QC19-HEADING, DEC-QC20-ROWDAY)
+                            (the Second Corps divisions, the Third Corps, the Fifth and the Sixth Corps, the Twelfth Corps, the Artillery Reserve and the horse artillery) and of the Confederate return
+                            (casualty_return and corrected_return rows, span 1-3 July) of Longstreet's three divisions, whose note does not say that the
+                            unit was not on the field or not engaged on 1 July: the row carries the printed span and the first day of the unit goes in the note (DEC-QC19-HEADING, DEC-QC20-ROWDAY)
     FOOTNOTE_DAY_DOCUMENTED a documented line whose note says that its date follows a footnote of the page that neither the quote nor an anchor carries: a day read from another passage is inferred
                             (DEC-QC19-TIER, DEC-QC20-FOOTNOTE)
 """
@@ -32,20 +33,37 @@ def badge_findings(o):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # RETURN_ROW_FIRST_DAY
-LATE_GROUPS = ('us-2c-1d', 'us-2c-2d3d', 'us-3c-1d', 'us-3c-2d', 'us-5c', 'us-6c')      # groups whose units were not on the field on 1 July (the corps of the reserve and the Second Corps' divisions)
+LATE_GROUPS = ('us-2c-1d', 'us-2c-2d3d', 'us-3c-1d', 'us-3c-2d', 'us-5c', 'us-6c',      # groups whose units were not on the field on 1 July (the corps of the reserve and the Second Corps' divisions)
+               'us-12c', 'us-art-reserve-horse')                                           # the Twelfth Corps (reached the field on the evening of 1 July, not engaged), the Artillery Reserve and the horse artillery that reached it on 2 or 3 July
 UNION_SPAN = '1863-07-01/1863-07-04'
+CS_LATE_GROUPS = ('cs-mclaws', 'cs-hood', 'cs-pickett')                                    # Longstreet's three divisions: none was on the field on 1 July
+CS_SPAN = '1863-07-01/1863-07-03'
+# rows of units that were on the field on 1 July inside a group the rule reads: Calef's Battery A, Second U. S. Artillery (fired the first gun of 1 July) and the total of the brigade that holds it
+ON_FIELD_1_JULY_UNITS = ('US.ART.2nd_US_A',)
+ON_FIELD_1_JULY_LABELS = ('Total Second Brigade',)
 _FIRST_DAY = re.compile(r'not (?:on the field|engaged) on 1 July|reached (?:Gettysburg|the field|the ground)|arrived (?:on the field|at Gettysburg)|no loss of (?:it|this unit) is dated 1 July|first day on the field', re.I)
 
 
+def _return_row(o):
+    """the span and the groups that the rule reads for this row, or None"""
+    gid = str(o.get('id') or '').split(':')[0]
+    if gid in LATE_GROUPS and o.get('basis') == 'casualty_return' and o.get('as_of') == UNION_SPAN:
+        return gid
+    if gid in CS_LATE_GROUPS and o.get('as_of') == CS_SPAN and o.get('basis') in ('casualty_return', 'corrected_return'):
+        return gid
+    return None
+
+
 def return_row_findings(o):
-    if o.get('type') != 'evidence' or o.get('field') != 'casualties' or o.get('basis') != 'casualty_return' or o.get('as_of') != UNION_SPAN:
+    if o.get('type') != 'evidence' or o.get('field') != 'casualties' or not _return_row(o):
         return []
-    if str(o.get('id') or '').split(':')[0] not in LATE_GROUPS:
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    if o.get('unit_id') in ON_FIELD_1_JULY_UNITS or (str(o.get('id')).startswith('us-art-reserve-horse:') and v.get('label_read') in ON_FIELD_1_JULY_LABELS):
         return []
     n = o.get('note')
     if isinstance(n, str) and _FIRST_DAY.search(n):
         return []
-    return [('RETURN_ROW_FIRST_DAY', 'a row of the Union return carries the printed span 1-4 July, and the unit was not on the field on 1 July: the note says when the unit reached the field and that no loss of it is dated 1 July (DEC-QC19-HEADING)')]
+    return [('RETURN_ROW_FIRST_DAY', 'a row of the Union or Confederate return carries the printed span, and the unit was not on the field on 1 July: the note says when the unit reached the field and that no loss of it is dated 1 July (DEC-QC19-HEADING, DEC-QC20-ROWDAY)')]
 
 
 # ------------------------------------------------------------------------------------------------------------------------------

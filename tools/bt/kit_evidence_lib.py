@@ -247,7 +247,7 @@ ERRORS = collections.OrderedDict([
 ])
 ERRORS.update([
     ('DERIVED_BADGE_NO_ASOF', 'a derived badge line (field dress, kit_field badge, basis derived) without as_of: the badge lines of every group carry 1863-07-02, the day the unit came into the fight, as a declared choice (DEC-QC20-BADGE; waive_rules)'),
-    ('RETURN_ROW_FIRST_DAY', 'a row of the Union return of casualties (as_of the printed span 1-4 July) of a unit that was not on the field on 1 July, whose note does not say when the unit reached the field and that no loss of it is dated 1 July (DEC-QC19-HEADING, DEC-QC20-ROWDAY; waive_rules)'),
+    ('RETURN_ROW_FIRST_DAY', 'a row of the Union return of casualties (as_of the printed span 1-4 July) or of the Confederate return (1-3 July) of a unit that was not on the field on 1 July, whose note does not say when the unit reached the field and that no loss of it is dated 1 July (DEC-QC19-HEADING, DEC-QC20-ROWDAY; waive_rules)'),
     ('FOOTNOTE_DAY_DOCUMENTED', 'a documented line whose note says that its date follows a footnote that neither the quote nor an anchor carries: a day read from another passage is inferred (DEC-QC20-FOOTNOTE; waive_rules)'),
 ])
 WARNINGS = collections.OrderedDict([

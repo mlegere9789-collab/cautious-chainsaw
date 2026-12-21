@@ -532,6 +532,10 @@ def qc20b_tests():
     ok('QC-20 RETURN_ROW_FIRST_DAY: a row of a late corps whose note is silent on 1 July', any(c == 'RETURN_ROW_FIRST_DAY' for c, _m in Q.line_findings(r)))
     ok('QC-20 RETURN_ROW_FIRST_DAY: a row that says the unit was not engaged on 1 July is not a hit', not Q.line_findings(dict(r, note=r['note'] + ' The unit was not engaged on 1 July.')))
     ok('QC-20 RETURN_ROW_FIRST_DAY: a group on the field on 1 July is not read', not Q.line_findings(dict(r, id='us-1c:0002')))
+    c = {'type': 'evidence', 'id': 'cs-hood:0002', 'field': 'casualties', 'basis': 'corrected_return', 'as_of': '1863-07-01/1863-07-03', 'note': 'The Addenda compilation.'}
+    ok('QC-20 RETURN_ROW_FIRST_DAY: a row of a Confederate division that reached the field on 2 July', any(c_ == 'RETURN_ROW_FIRST_DAY' for c_, _m in Q.line_findings(c)))
+    ok('QC-20 RETURN_ROW_FIRST_DAY: the same row with the first-day sentence is not a hit', not Q.line_findings(dict(c, note=c['note'] + ' The unit was not engaged on 1 July.')))
+    ok('QC-20 RETURN_ROW_FIRST_DAY: a footnote line of the Addenda return is not a row', not Q.line_findings(dict(c, basis='report_statement')))
     f = {'type': 'evidence', 'id': 'cs-mclaws:0001', 'field': 'commander', 'basis': 'organization_table', 'tier': 'documented', 'note': 'The date of this line follows the footnote (the table\'s own span is 1-3 July).'}
     ok('QC-20 FOOTNOTE_DAY_DOCUMENTED: a documented line dated by a footnote', any(c == 'FOOTNOTE_DAY_DOCUMENTED' for c, _m in Q.line_findings(f)))
     ok('QC-20 FOOTNOTE_DAY_DOCUMENTED: the same line at tier inferred is not a hit', not Q.line_findings(dict(f, tier='inferred')))

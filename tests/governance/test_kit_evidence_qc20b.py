@@ -68,6 +68,37 @@ class ReturnRow(unittest.TestCase):
         self.assertEqual(codes(dict(L['us-5c:0118'], basis='derived')), [])
 
 
+class ReturnRowLateDivisions(unittest.TestCase):
+    """DEC-QC20-ROWDAY: the Confederate divisions of the First Corps, the Twelfth Corps, the Artillery Reserve and the horse artillery"""
+    CS = {'type': 'evidence', 'id': 'cs-mclaws:0061', 'unit_id': 'cs-1c-mclaws-kershaw-2sc', 'field': 'casualties', 'basis': 'casualty_return', 'as_of': '1863-07-01/1863-07-03', 'note': 'Surgeon Guild\'s return.'}
+    UN = {'type': 'evidence', 'id': 'us-12c:0098', 'unit_id': 'us-12c-1d-mcdougall-5ct', 'field': 'casualties', 'basis': 'casualty_return', 'as_of': '1863-07-01/1863-07-04', 'note': 'Return of Casualties.'}
+
+    def test_confederate_rows_of_the_three_divisions(self):
+        for gid, basis in (('cs-mclaws', 'casualty_return'), ('cs-hood', 'corrected_return'), ('cs-pickett', 'casualty_return')):
+            o = dict(self.CS, id=gid + ':0001', basis=basis)
+            self.assertEqual(codes(o), ['RETURN_ROW_FIRST_DAY'], gid)
+            self.assertEqual(codes(dict(o, note=o['note'] + ' The unit was not engaged on 1 July: so no loss of it is dated 1 July.')), [])
+
+    def test_confederate_groups_on_the_field_and_other_lines_are_not_read(self):
+        self.assertEqual(codes(dict(self.CS, id='cs-early:0001')), [])
+        self.assertEqual(codes(dict(self.CS, basis='report_statement')), [])           # the footnote lines of the Addenda return are not rows
+        self.assertEqual(codes(dict(self.CS, as_of='1863-07-02/1863-07-03')), [])
+
+    def test_twelfth_corps_and_reserve_rows(self):
+        self.assertEqual(codes(self.UN), ['RETURN_ROW_FIRST_DAY'])
+        o = dict(self.UN, id='us-art-reserve-horse:0102', unit_id='us-art-reserve-ransom')
+        self.assertEqual(codes(o), ['RETURN_ROW_FIRST_DAY'])
+        self.assertEqual(codes(dict(o, note='The unit was not engaged on 1 July: the brigade reached the field.')), [])
+
+    def test_horse_artillery_on_the_field_on_1_july(self):
+        a = dict(self.UN, id='us-art-reserve-horse:0095', unit_id='US.ART.2nd_US_A')
+        self.assertEqual(codes(a), [])                                                  # Calef's battery fired the first gun of 1 July
+        t = dict(self.UN, id='us-art-reserve-horse:0096', unit_id=None, value={'label_read': 'Total Second Brigade'})
+        self.assertEqual(codes(t), [])
+        k = dict(self.UN, id='us-art-reserve-horse:0094', unit_id='US.ART.1st_US_K')
+        self.assertEqual(codes(k), ['RETURN_ROW_FIRST_DAY'])
+
+
 class FootnoteDay(unittest.TestCase):
     def test_snapshot_line(self):
         self.assertEqual(codes(L['cs-mclaws:0171']), ['FOOTNOTE_DAY_DOCUMENTED'])
