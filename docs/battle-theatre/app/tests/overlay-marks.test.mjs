@@ -137,7 +137,7 @@ test('round 9: in the film view, the men inside the reveal disc carry the full-s
 test('round 12: the film mark fades with distance (near style to 25 m, far style from 80 m, monotone between), one per man either way; the plate of the film view is lighter; the analysis view is unchanged', () => {
   assert.deepEqual(filmMarkAt(FILM_MARK_FADE.near - 1), { ...FILM_MARK, fill: FILM_MARK.fill }); const far = filmMarkAt(FILM_MARK_FADE.far + 50); for (const k of Object.keys(FILM_MARK_FAR)) assert.ok(Math.abs(far[k] - FILM_MARK_FAR[k]) < 1e-9 || (k === 'fill' && far.fill === FILM_MARK_FAR.fill), k);
   let prev = filmMarkAt(0); for (let d = 5; d <= 200; d += 5) { const m = filmMarkAt(d); assert.ok(m.alpha <= prev.alpha + 1e-9 && m.r <= prev.r + 1e-9 && m.lineW <= prev.lineW + 1e-9, `monotone at ${d} m`); prev = m; }
-  assert.ok(FILM_MARK_FAR.r >= 1.4 && FILM_MARK_FAR.alpha >= 0.5, 'a mark stays on every man at distance: lighter, never gone');
+  assert.equal(FILM_MARK.lift, 2.1, 'the near mark is at the head, as before'); assert.ok(FILM_MARK_FAR.lift > FILM_MARK.lift + 1, 'the far mark floats over the head: the body reads in the army\'s colour'); assert.ok(FILM_MARK_FAR.r >= 1.4 && FILM_MARK_FAR.alpha >= 0.5, 'a mark stays on every man at distance: lighter, never gone');
   const run = cinema => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; a.ov.draw(0, { objects: false }); return a; };
   const film = run(true), norm = run(false), alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
   assert.equal(film.ov.individualsDrawn, 360); assert.equal(norm.ov.individualsDrawn, 360); assert.ok(FILM_PLATE.fill < 1 && FILM_PLATE.haloW < 3.6 && FILM_PLATE.lineW <= 1.4, 'the plate is lighter in the film view');

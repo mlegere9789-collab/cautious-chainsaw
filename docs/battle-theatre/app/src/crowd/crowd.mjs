@@ -67,7 +67,7 @@ export class Crowd {
       if (performance.now() - s0 > 25) { progress(0.86 + 0.08 * i / cl.impostors.length, 'Baking the far views'); await tick(); s0 = performance.now(); if (this.dead) return; }
     }
     imp.data = atl; progress(0.95, 'Starting the figure pass'); await tick();
-    const S = this.S = { count: this.D.count, nVariants: this.D.nVariants, nslot: NSLOT, inst: this.D.inst, varInfo: this.D.varInfo, varPal: this.D.varPal, pal: buildPal(flagMean), palW: PAL_W, palH: PAL_H, nearCap: this.nearCap, banks: { human: this.bank.human, horse: this.bank.horse }, imp, bear: bearerList(this.D.inst, this.D.varInfo, this.D.count) };
+    const S = this.S = { count: this.D.count, nVariants: this.D.nVariants, nslot: NSLOT, inst: this.D.inst, varInfo: this.D.varInfo, varPal: this.D.varPal, varPalFilm: this.D.varPalFilm, pal: buildPal(flagMean), palW: PAL_W, palH: PAL_H, nearCap: this.nearCap, banks: { human: this.bank.human, horse: this.bank.horse }, imp, bear: bearerList(this.D.inst, this.D.varInfo, this.D.count) };
     const R = this.host.R; R.o.flags.near = 0; R.o.flags.mid = 0; R.o.flags.far = 0; R.cfg.nearR = 0.01; R.cfg.midR = 0.01;            // the prototype soldiers off: its selection pass sees no unit in range
     if (this.Backend) this.be = new this.Backend(this.host, this); else if (this.api === 'webgpu') { const { CrowdGPU } = await import('./gpu.mjs'); this.be = new CrowdGPU(this.host, this); } else { const { CrowdGL } = await import('./gl.mjs'); this.be = new CrowdGL(this.host, this); }
     this.be.init(S); this.host.setCrowd(this);
@@ -92,6 +92,8 @@ export class Crowd {
     const F = this.frameData; F.impostors = true; F.nWorld = w.count; F.r2 = rad.r2; F.band = this.lod.band; F.hyst = this.lod.hyst; F.dabPx = this.lod.dabPx; F.flag = this.flagWind || (this.flagWind = { x: 0, z: 0, speed: 0, t: 0, stars: 34, anvStars: 13 }); this.be.upload(F);
   }
   // round 9 (flag-shader.mjs): the wind of the weather timeline in the theatre's frame (a unit vector and a speed), the clock in seconds, and the star counts the cloth of the flags is drawn with
+  // round 12 (DEC-CIN12-2): the film view draws the slots of the palette table that hold the gap colour in the army's generic colour (data.mjs filmPalette); the analysis view and the key M keep the gap colour
+  setFilmColours(on) { on = !!on; if (this.filmColours === on || !this.S || !this.be || !this.be.setPalette) { if (this.filmColours === undefined && !on) this.filmColours = false; return; } this.filmColours = on; this.be.setPalette(on ? this.S.varPalFilm : this.S.varPal); }
   setFlagWind(o) { const f = this.flagWind || (this.flagWind = { x: 0, z: 0, speed: 0, t: 0, stars: 34, anvStars: 13 }); f.x = o.x || 0; f.z = o.z || 0; f.speed = o.speed || 0; f.t = o.t || 0; if (o.stars) f.stars = o.stars; if (o.anvStars) f.anvStars = o.anvStars; }
   // the structures' draw lists (Structures.drawLists + the works mesh): a function of the time in minutes; null when the structures layer is off
   setExtrasSource(fn) { this.extraSrc = fn; this._exT = null; }

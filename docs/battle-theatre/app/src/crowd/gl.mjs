@@ -29,6 +29,7 @@ export class CrowdGL {
     this.tex.inst = T(U.inst, 4096, rowsI, gl.RGBA32UI, gl.RGBA_INTEGER, gl.UNSIGNED_INT, pad(S.inst, 4096, rowsI, Uint32Array), gl.NEAREST, 4096 * rowsI * 16);
     this.tex.varInfo = T(U.varInfo, 4096, rowsV, gl.RGBA16UI, gl.RGBA_INTEGER, gl.UNSIGNED_SHORT, pad(S.varInfo, 4096, rowsV, Uint16Array), gl.NEAREST, 4096 * rowsV * 8);
     this.tex.varPal = T(U.varPal, 4096, rowsP, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, pad(S.varPal, 4096, rowsP, Uint8Array), gl.NEAREST, 4096 * rowsP * 4);
+    this.setPalette = a => { const gl2 = this.gl, nv = this.S.nVariants, rows = Math.ceil(nv * this.S.nslot / 4096), d = new Uint8Array(4096 * rows * 4); d.set(a); gl2.activeTexture(gl2.TEXTURE0 + U.varPal); gl2.bindTexture(gl2.TEXTURE_2D, this.tex.varPal); gl2.texSubImage2D(gl2.TEXTURE_2D, 0, 0, 0, 4096, rows, gl2.RGBA, gl2.UNSIGNED_BYTE, d); };      // round 12: the film view's palette table
     this.tex.pal = T(U.pal, S.palW, S.palH, gl.RGBA32F, gl.RGBA, gl.FLOAT, S.pal, gl.NEAREST, S.palW * S.palH * 16);
     this.tex.pose = T(U.pose, 61 * 3, S.nearCap, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST, 61 * 3 * S.nearCap * 16);
     // bone banks (RGBA16F), written by rows as clips are baked

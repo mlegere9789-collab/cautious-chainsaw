@@ -12,7 +12,7 @@ export function mountCinema(th) {
   const paint = () => {
     const t = th.state.t, w = th.wx, s = th.sample, cond = [s ? (s.band === 0 ? 'Day' : s.band === 1 ? 'Twilight' : 'Night') : '', w && w.record ? skyWord(w.cloud) : 'No weather record'].filter(Boolean).join(' · ');
     const k = Math.floor(t * 60) + '|' + cond + '|' + shotTitle + '|' + shotGap; if (k === last) return; last = k;
-    when.textContent = `${fmtDate(t, true)} · ${fmtTime(t, true)} local mean time`; what.textContent = shotTitle || cond; tier.textContent = shotNote || (shotTitle ? '' : cond ? 'Tier marks stay on: Evidence shows what the record supports.' : '');
+    when.textContent = `${fmtDate(t, true)} · ${fmtTime(t, true)} local mean time`; what.textContent = shotTitle || cond; tier.textContent = shotNote || (shotTitle ? '' : cond ? 'Tier marks stay on: Evidence shows what the record supports. A dress colour the record does not give is drawn in the army\u2019s generic colour here and in the gap colour in the analysis view.' : '');
     if (gapEl) { gapEl.textContent = shotGap; gapEl.hidden = !shotGap; }       // round 9 (DEC-CIN9-8): a shot of a registered gap says so on the picture, for as long as it runs
   };
   // the chapters of the film: one chip per shot (the shots of src/director.mjs, each anchored to a timeline row), a pause chip, and the keys [ and ] for the previous and next shot, P to pause.

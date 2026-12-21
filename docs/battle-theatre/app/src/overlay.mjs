@@ -22,18 +22,18 @@ export const INDIVIDUAL_MARK_DIST = 160;
 // its tier, one per man, none thinned); only its weight changes: the whole mark is drawn at `alpha`, the underlay is narrower and fainter, the fill fainter. The key M in the film view puts the full-strength mark back.
 // The values are the faintest of tests/cinema-mark-measure.mjs's candidates that keep the measured contrast floor on the day, dusk and night frames (the measurement is kept with the round 7 record of the governance folder).
 export const REVEAL_MARK_W = 0.25;       // the disc of the canopy reveal gives its men the full mark where its strength is above this
-export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1.8, haloA: 0.55, lineW: 1.0 });
+export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1.8, haloA: 0.55, lineW: 1.0, lift: 2.1 });
 // Round 12 (DEC-CIN12-2): THE ARMIES' COLOURS AT FILM DISTANCE. At 90 m a man is 15 pixels tall and his mark 6: a line of men reads as a violet lattice and the army's own colour (the Union blue, the Confederate grey and butternut) does not show; beyond 160 m the unit's plate
 // (footprint fill, outline, halo) does the same to a line two men deep. In the film view the marks are the same marks (one per man, none thinned, the tier's glyph and outline pattern) but lighter and smaller with the distance of the unit: FILM_MARK_FAR is the style at
 // FILM_MARK_FADE.far metres and beyond (the near style holds to FILM_MARK_FADE.near), and the plate of a unit in the film view is lighter (FILM_PLATE: fill share, outline and underlay widths). The tier stays marked at unit level (the plate's outline in the tier's pattern, its glyph, the label) and at
 // the level of every man; the analysis view (the film view off, or key M: the full-strength mark) and the men inside the canopy reveal disc keep the full mark. Presentation only, reversible by these constants.
 export const FILM_MARK_FADE = Object.freeze({ near: 25, far: 80 });
-export const FILM_MARK_FAR = Object.freeze({ alpha: 0.5, r: 1.4, fill: 0, haloW: 0.1, haloA: 0, lineW: 0.8 });
+export const FILM_MARK_FAR = Object.freeze({ alpha: 0.5, r: 1.4, fill: 0, haloW: 0.1, haloA: 0, lineW: 0.8, lift: 3.4 });      // lift: the height over the ground (m) the mark floats at: a man's head at 2.1, the far mark above it so that his body reads in his army's colour under it
 export const FILM_PLATE = Object.freeze({ fill: 0.3, haloW: 2.0, lineW: 1.0 });
 const mixN = (a, b, t) => a + (b - a) * t;
 export function filmMarkAt(dist) {
   const t0 = Math.min(1, Math.max(0, (dist - FILM_MARK_FADE.near) / (FILM_MARK_FADE.far - FILM_MARK_FADE.near))), t = t0 * t0 * (3 - 2 * t0), N = FILM_MARK, Fa = FILM_MARK_FAR;
-  return { alpha: mixN(N.alpha, Fa.alpha, t), r: mixN(N.r, Fa.r, t), fill: Math.round(mixN(N.fill, Fa.fill, t)), haloW: mixN(N.haloW, Fa.haloW, t), haloA: mixN(N.haloA, Fa.haloA, t), lineW: mixN(N.lineW, Fa.lineW, t) };
+  return { alpha: mixN(N.alpha, Fa.alpha, t), r: mixN(N.r, Fa.r, t), fill: Math.round(mixN(N.fill, Fa.fill, t)), haloW: mixN(N.haloW, Fa.haloW, t), haloA: mixN(N.haloA, Fa.haloA, t), lineW: mixN(N.lineW, Fa.lineW, t), lift: mixN(N.lift, Fa.lift, t) };
 }
 // Round 8 (DEC-CIN8-2): the translucent plate of a unit (its footprint, in the colour and outline pattern of its tier) is a presentation aid. Seen from a low camera standing at the line it fills much of the picture and veils
 // the men it stands under; its fill then gives way (to PLATE_FILL.floor of the old 20 percent) as it takes more of the picture. The outline (colour, pattern), the glyph and the per-man marks are never touched.
@@ -132,7 +132,7 @@ export class Overlay {
     const D = F && this.revealDisc && this.revealDisc.w > REVEAL_MARK_W ? this.revealDisc : null, r2 = D ? D.r * D.r : 0, inP = [];
     c.beginPath();
     for (let a = 0; a < w.count; a++) {
-      st.individualPlace(w.first + a, q); if (!this.project(q[0], this.T.h(q[0], q[1]) + 2.1, q[1], p)) continue; if (p[0] < -8 || p[0] > W + 8 || p[1] < -8 || p[1] > H + 8) continue;
+      st.individualPlace(w.first + a, q); if (!this.project(q[0], this.T.h(q[0], q[1]) + (F && F.lift ? F.lift : 2.1), q[1], p)) continue; if (p[0] < -8 || p[0] > W + 8 || p[1] < -8 || p[1] > H + 8) continue;
       const x = p[0], y = p[1]; n++; if (dbg) dbg.push(x, y);
       if (D && (q[0] - D.x) * (q[0] - D.x) + (q[1] - D.z) * (q[1] - D.z) <= r2) { inP.push(x, y); continue; }
       c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath();

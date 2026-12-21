@@ -8,9 +8,25 @@
 // generic infantry dress (the kit's DEFAULT record, tier plausible-procedural) with the gap flag (instance flag 128) set, and the unit is listed in `disputed` for the card and the verification list.
 import { createFigureSystem } from '../figures3d/index.mjs';
 import { ROW_SLOT_ORDER, VARIANT_ROW_BYTES } from '../figures3d/catalog.mjs';
+import { MAT, COLOUR } from '../figures3d/palette.mjs';
 import { manifestFor, defaultUnitId } from '../history/manifest.mjs';
 import { FIGURE_SEED } from '../history/figures.mjs';
 
+// Round 12 (DEC-CIN12-2): THE ARMIES' COLOURS IN THE FILM VIEW. A garment whose colour no record gives is drawn in the marked gap colour (violet, #8a6fa8: the kit's own open gap, Law cl. 7), and a regiment whose coat, shirt or hat are gaps reads as a violet
+// line at any distance (the Pettigrew frames of round 11: the men were violet in 3D with the overlay hidden). In the film view the palette table has those slots in the army's GENERIC colour (the Union's dark blue coat and sky-blue trousers, the Confederate's grey jacket and
+// trousers: the kit's default records, plausible-procedural) and the gap is marked at the level of the unit (its plate and label, its flag's hatching, the notice of the film view); the analysis view keeps the gap colour on every man. Only a slot that holds the gap colour is replaced.
+const GAPRGB = hexRgb('#8a6fa8'), ARMY_SLOT = {
+  union: { [MAT.COAT]: 'union_dark_blue', [MAT.COAT_TRIM]: 'union_dark_blue', [MAT.SHIRT]: 'shirt_gray_wool', [MAT.TROUSERS]: 'sky_blue', [MAT.TROUSER_TRIM]: 'union_dark_blue', [MAT.HEADGEAR]: 'union_dark_blue', [MAT.HEAD_TRIM]: 'brass', [MAT.BOOT]: 'black_leather', [MAT.SASH]: 'crimson', [MAT.GAITER]: 'white_gaiter', [MAT.BADGE]: 'flag_red', [MAT.BLANKET]: 'blanket_gray' },
+  confederate: { [MAT.COAT]: 'cs_gray', [MAT.COAT_TRIM]: 'cs_gray', [MAT.SHIRT]: 'shirt_gray_wool', [MAT.TROUSERS]: 'cs_gray_trousers', [MAT.TROUSER_TRIM]: 'cs_gray', [MAT.HEADGEAR]: 'cs_slouch_gray', [MAT.HEAD_TRIM]: 'brass', [MAT.BOOT]: 'black_leather', [MAT.SASH]: 'cs_red_sash', [MAT.GAITER]: 'white_gaiter', [MAT.BADGE]: 'flag_red', [MAT.BLANKET]: 'blanket_gray' },
+};
+function hexRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+export function filmPalette(varPal, varInfo) {
+  const out = new Uint8Array(varPal), nV = varInfo.length / 4, ns = ROW_SLOT_ORDER.length; let changed = 0;
+  for (let v = 0; v < nV; v++) { const army = (varInfo[v * 4 + 3] & 255) === 1 ? 'confederate' : 'union';
+    for (let s = 0; s < ns; s++) { const q = (v * ns + s) * 4; if (Math.abs(out[q] - GAPRGB[0]) > 3 || Math.abs(out[q + 1] - GAPRGB[1]) > 3 || Math.abs(out[q + 2] - GAPRGB[2]) > 3) continue;
+      const name = ARMY_SLOT[army][ROW_SLOT_ORDER[s]]; if (!name) continue; const c = COLOUR[name]; out[q] = c[0]; out[q + 1] = c[1]; out[q + 2] = c[2]; changed++; } }
+  out.changed = changed; return out;
+}
 export const warm = { key: null, data: null };            // survives a visit: typed arrays and the figure system (CPU only)
 const tick = () => new Promise(r => setTimeout(r, 0));
 const fnv = (h, s) => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -57,7 +73,8 @@ export async function buildCrowdData({ layer, world, progress = () => {}, sliceM
     const o = v * VARIANT_ROW_BYTES; varInfo[v * 4] = dv.getUint16(o, true); varInfo[v * 4 + 1] = dv.getUint16(o + 2, true); varInfo[v * 4 + 2] = dv.getUint16(o + 4, true); varInfo[v * 4 + 3] = rows[o + 28] | (rows[o + 26] << 8);      // army (1 = Confederate) | 1-based flag kind << 8
     for (let s = 0; s < ROW_SLOT_ORDER.length; s++) { const q = (v * ROW_SLOT_ORDER.length + s) * 4; varPal[q] = rows[o + palOff + s * 3]; varPal[q + 1] = rows[o + palOff + s * 3 + 1]; varPal[q + 2] = rows[o + palOff + s * 3 + 2]; varPal[q + 3] = 255; }
   }
-  const data = { key, sys, inst, varInfo, varPal, nVariants: nV, figureOf, count: N, sources: src, disputed: [...disputed].map(([unit, figures]) => ({ unit, figures })), slots: ROW_SLOT_ORDER.slice(), classes: sys.classes() };
+  const varPalFilm = filmPalette(varPal, varInfo);
+  const data = { key, sys, inst, varInfo, varPal, varPalFilm, nVariants: nV, figureOf, count: N, sources: src, disputed: [...disputed].map(([unit, figures]) => ({ unit, figures })), slots: ROW_SLOT_ORDER.slice(), classes: sys.classes() };
   warm.key = key; warm.data = data; progress(1); return data;
 }
 export function dropWarm() { warm.key = null; warm.data = null; }
