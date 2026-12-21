@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/user/cautious-chainsaw/tmp/r8base/tools/bt/gates/lib/pq_common.py", line 327, in guarded_main
+    code = fn()
+  File "/home/user/cautious-chainsaw/tmp/r8base/tools/bt/gates/q05_speed.py", line 307, in main
+    rec, out = run(env, dump=dump, write=not a.no_write, mutate=a.mutate, argv=['python3', 'tools/bt/gates/q05_speed.py'] + list(argv if argv is not None else sys.argv[1:]), extra=extra)
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/tmp/r8base/tools/bt/gates/q05_speed.py", line 281, in run
+    D = dump if dump is not None else layer_dump(env, 'q05_speed.mjs', list(extra), mutate=mutate, timeout=6 * 3600)
+                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/tmp/r8base/tools/bt/gates/oobgates_common.py", line 42, in layer_dump
+    return _layer_dump(env, script, extra_args, mutate, timeout)
+  File "/home/user/cautious-chainsaw/tmp/r8base/tools/bt/gates/oobgates_common.py", line 57, in _layer_dump
+    raise ChildFailed('%s exited %d: %s' % (script, rc, (err or out)[-1200:]))
+oobgates_common.ChildFailed: q05_speed.mjs exited -9: 
