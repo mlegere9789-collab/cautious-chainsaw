@@ -160,7 +160,7 @@ test('guns: a gun is drawn only where the kit states a count for a battery that 
 });
 
 test('formation change: a printed “deploys” clause moves every drawn unit under it from column to line over a smoothstep, no snap; unsupported formations are listed, not dropped', () => {
-  const fev0 = ev.filter(e => e.type === 'formation'); assert.ok(fev0.length > 0 && fev0.every(e => ['CL-231', 'CL-306'].includes(e.clause)), 'only the two printed clauses (McLaws deploys, Rodes line) have drawn units under them (since v5: Kershaw’s brigade and Rodes’ division are drawn)');
+  const fev0 = ev.filter(e => e.type === 'formation'); assert.ok(fev0.length > 0 && fev0.every(e => ['CL-231', 'CL-306'].includes(e.clause) || /^RC-(GARNETT|KEMPER|ARMISTEAD)-1-F$/.test(e.clause)), 'only the two printed clauses (McLaws deploys, Rodes line) and the reconstructed first lines of Pickett’s brigades (round 12, DEC-CIN12-1: the three deploy into line) have drawn units under them (since v5: Kershaw’s brigade and Rodes’ division are drawn)'); assert.ok(fev0.filter(e => /^RC-/.test(e.clause)).length === 15, 'the fifteen regiments of Pickett’s brigades each deploy once');
   const clause = r => r.placement.clauses.find(c => c.id === 'CL-231'), r4 = structuredClone(raw); clause(r4).units = ['us-1c-1d-meredith'];
   const Y = mk(r4), fe = Y.L.both({}).events.filter(e => e.type === 'formation' && e.clause === 'CL-231'); assert.equal(fe.length, 5); assert.deepEqual(validateEvents(Y.L.both({}).events, ids), []);
   for (const e of fe) { assert.equal(e.formation, 'line'); assert.equal(e.duration_s, FORMATION_SECONDS); assert.equal(e.t, T0(2, 15, 0)); assert.equal(e.clause, 'CL-231'); }
