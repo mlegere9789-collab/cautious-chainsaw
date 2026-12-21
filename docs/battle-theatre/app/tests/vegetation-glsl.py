@@ -83,16 +83,16 @@ for nme in PROGS:
 # ---- 3. the uniforms gl.mjs looks up and sets, with the type of its setter (gl.uniform1i for a sampler unit, 1f, 4f, 3fv)
 EXPECT = {
   'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3'},
-  'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float'},
-  'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float'},
+  'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uReveal': 'vec4', 'uNearBranch': 'float'},
+  'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uNearBranch': 'float'},
   'veg-shell': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uVisitOn': 'float', 'uRange': 'float', 'uLayers': 'float', 'uWind': 'vec4', 'uSway': 'float'}}
-# a uniform the layer sets that a program does not read: the shadow pass sets uTrunk = 0, but its text throws the trunk away itself (m.z < 0.5 gives HID), so the compiler drops it and the set goes to a null location, which WebGL
+# a uniform the layer sets that a program does not read: the shadow pass sets uTrunk = 0, but its text throws the trunk away itself (m.z < 0.5 || m.z > 1.5 gives HID: the trunk and the limbs are not shadow casters), so the compiler drops it and the set goes to a null location, which WebGL
 # ignores. It must stay so: if the text started to read it the expectation would have to be written again.
 DROPPED_OK = {'veg-tree-shadow': {'uTrunk': 'the text discards the trunk part itself'}}
 for pn, want in EXPECT.items():
     if set(want) | set(DROPPED_OK.get(pn, {})) != set(SET[pn]): fail(f'{pn}: the dump names {sorted(SET[pn])}, this test expects {sorted(set(want) | set(DROPPED_OK.get(pn, {})))}')
     for u, why in DROPPED_OK.get(pn, {}).items():
-        v = rd(pn + '.vert'); ok = u not in res['programs'][pn]['active'] and 'm.z < 0.5) { gl_Position = HID; return; }' in v; res['uniforms'].setdefault(pn, {})[u] = {'expected': 'inactive by design', 'why': why, 'ok': ok}
+        v = rd(pn + '.vert'); ok = u not in res['programs'][pn]['active'] and 'm.z < 0.5 || m.z > 1.5) { gl_Position = HID; return; }' in v; res['uniforms'].setdefault(pn, {})[u] = {'expected': 'inactive by design', 'why': why, 'ok': ok}
         if not ok: fail(f'{pn}: {u} should be dropped by the compiler because {why}, and it is not (or the text changed)')
     act = res['programs'][pn]['active']; res['uniforms'].setdefault(pn, {})
     for u, ty in want.items():

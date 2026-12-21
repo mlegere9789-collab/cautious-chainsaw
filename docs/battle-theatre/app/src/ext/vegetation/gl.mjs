@@ -130,6 +130,8 @@ void main() {
 // the crown of that species is drawn (plausible-procedural, the layer's own marking). The look parameters of a species are in SPECIES_LOOK; a species the table does not know gets DEFAULT_LOOK.
 /** how the crown of each species the data names is DRAWN: [lobe amplitude (0.1 smooth to 0.35 deeply clustered), lobe scale (cluster size: 1 = about 7 to 11 lobes round the crown, more is finer), openness (0 dense to 0.3 airy)].
  * plausible-procedural look parameters read from the species' growth habit as the data's own labels and shapes describe it (broad, oval, column, cone, round); not measured from any tree. */
+/** round 8: the trunk's rings (a flared foot), the limbs (count, sides x segments of the tube, the eye distance they are drawn within) */
+export const TRUNK_RINGS = [0, 0.04, 0.12, 0.4, 1], BRANCH_COUNT = 7, BRANCH_MESH = [5, 4], NEAR_BRANCH_M = 60;
 export const SPECIES_LOOK = Object.freeze({
   oak: [0.32, 0.9, 0.16], hickory: [0.22, 1.2, 0.18], chestnut: [0.30, 0.95, 0.14], tulip_poplar: [0.14, 0.9, 0.08], black_walnut: [0.26, 1.15, 0.24], black_locust: [0.22, 1.3, 0.28],
   mixed_hardwood: [0.26, 1.05, 0.16], red_cedar: [0.16, 1.0, 0.04], white_pine: [0.18, 0.9, 0.2], apple: [0.24, 1.0, 0.1], peach: [0.2, 1.1, 0.14], cherry: [0.22, 1.1, 0.12], pear: [0.2, 1.0, 0.08], plum: [0.2, 1.1, 0.12],
@@ -141,7 +143,8 @@ layout(location=0) in vec3 m;            // angle 0..1, v along the part 0..1, p
 layout(location=1) in vec4 ia;           // x, z, height, crown radius
 layout(location=2) in vec4 ib;           // species, seed, strip draw, shape
 layout(location=3) in float iu;          // unit
-uniform float uFar; uniform float uTrunk; uniform vec4 uWind; uniform float uSway; uniform vec3 uSpC[24];
+uniform float uFar; uniform float uTrunk; uniform vec4 uWind; uniform float uSway; uniform vec3 uSpC[24]; uniform float uNearBranch;
+const float NB = ${BRANCH_COUNT}.0;
 float hash1(float x) { return fract(sin(x * 127.1 + 311.7) * 43758.5453); }
 float h3(vec3 q) { ivec3 k = ivec3(floor(q)); return hsh((uint(k.x + 8192) * 73856093u) ^ (uint(k.y + 8192) * 19349663u) ^ (uint(k.z + 8192) * 83492791u)); }
 float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
@@ -166,16 +169,30 @@ vec3 crownP(float a01, float v, int shape, float h, float r, float seed, vec3 lo
   float cy = y0 + v * (1.0 - y0) + (n1 - 0.5) * 0.05 * amp * 4.0 * ell;
   return vec3(ca * rad * r * ax + off.x, cy * h, sa * rad * r * az + off.y);
 }
+// the trunk's radius at fraction t of its height: the old taper with a flared foot (round 8)
+float trunkR(float h, float t) { return (0.5 - 0.28 * t) * min(0.55, 0.011 * h + 0.14) * (1.0 + 0.9 * exp(-t * 16.0)); }
+// round 8: limb b (0..NB-1) of a tree, in the tree's own frame before its yaw: a curved tube from the trunk's upper part up and out into the crown, ending inside the crown's surface (so it shows through the gaps of the
+// leaves and not as a stick outside them); a01 round the tube, s along it. The path, the angle and the length are seeded by the tree and the limb: plausible-procedural, no measured tree.
+vec3 branchP(float b, float a01, float s, int shape, float h, float r, float seed, vec3 look, out vec3 nrm) {
+  float hb = hash1(seed * 17.3 + b * 3.71), hc = hash1(seed * 9.1 + b * 7.13), hd = hash1(seed * 5.3 + b * 1.77);
+  float phi = (b + hb * 0.8) / NB, trh = 0.42 * h, ts = 0.55 + 0.45 * hc, ve = shape == 3 ? 0.12 + 0.55 * hd : 0.26 + 0.46 * hd, lobe;
+  vec3 ce = crownP(phi, ve, shape, h, r, seed, look, 0.0, lobe), e = vec3(ce.x * 0.8, ce.y, ce.z * 0.8), st = vec3(0.0, trh * ts, 0.0), ax = e - st; float len = max(length(ax), 0.5);
+  vec3 c = st + ax * s; c.y += sin(3.14159 * s) * 0.12 * len;
+  float r0 = trunkR(h, ts) * 0.85, rad = r0 * mix(1.0, 0.16, pow(s, 0.8));
+  vec3 T = ax / len, U = normalize(cross(T, vec3(0.0, 1.0, 0.0)) + vec3(1e-4, 0.0, 0.0)), V = cross(T, U); float an = a01 * 6.2831853;
+  nrm = U * cos(an) + V * sin(an); return c + nrm * rad;
+}
 void treeGeom(out vec3 wp, out vec3 nrm, out float leaf, out float stripT, out float keepOut, out float lobeOut) {
   int u = int(iu + 0.5); vec4 s2 = stx(u, 2); leaf = s2.y; float stripU = s2.z; float seed = ib.y; lobeOut = 0.5;
   stripT = step(ib.z, stripU);
   float dist = length(vec2(ia.x, ia.y) - cam.xz);
-  float keep = uFar > 0.5 ? clamp(2.3 - dist * 0.00105, 0.32, 1.0) : 1.0; keepOut = min(keep, stx(u, 4).x);          // trees are thinned with distance (and enlarged to keep the cover) and by the share the reading of the unit keeps
+  float keep = uFar > 0.5 ? clamp(2.3 - dist * 0.00105, 0.32, 1.0) : 1.0; keepOut = min(keep, stx(u, 4).x); if (m.z > 1.5 && dist > uNearBranch) keepOut = 0.0;          // trees are thinned with distance (and enlarged to keep the cover) and by the share the reading of the unit keeps
   float h = ia.z, r = ia.w * (uFar > 0.5 ? inversesqrt(keep) : 1.0);
   r *= 1.0 - 0.25 * stripT; h *= 1.0 - 0.04 * stripT;
   float g = hAt(ia.x, ia.y); float ang = m.x * 6.2831853; float ca = cos(ang), sa = sin(ang); vec3 p;
   int shape = int(ib.w + 0.5); int spi = int(ib.x + 0.5); vec3 look = uSpC[spi];
-  if (m.z < 0.5) { float trh = 0.42 * h; float tr = (0.5 - 0.28 * m.y) * min(0.55, 0.011 * h + 0.14); p = vec3(ca * tr, m.y * trh, sa * tr); nrm = vec3(ca, 0.0, sa); }
+  if (m.z < 0.5) { float trh = 0.42 * h; float tr = trunkR(h, m.y); p = vec3(ca * tr, m.y * trh, sa * tr); nrm = vec3(ca, 0.0, sa); }
+  else if (m.z > 1.5) { p = branchP(floor(m.z - 1.5), m.x, m.y, shape, h, r, seed, look, nrm); }
   else {
     float v = m.y; float farK = uFar > 0.5 ? 1.0 : 0.0; float lobe, l1, l2;
     p = crownP(m.x, v, shape, h, r, seed, look, farK, lobe); lobeOut = lobe;
@@ -195,7 +212,7 @@ void treeGeom(out vec3 wp, out vec3 nrm, out float leaf, out float stripT, out f
   float hf = clamp(p.y / max(h, 1.0), 0.0, 1.3);
   float gust = 0.65 + 0.35 * sin(uWind.w * 0.8 + seed * 40.0 + ia.x * 0.02) + 0.15 * sin(uWind.w * 2.3 + seed * 17.0);
   float lean = 0.004 * uWind.z * h * hf * hf * gust;
-  float flutter = m.z > 0.5 ? 0.025 * uWind.z * sin(uWind.w * 3.1 + seed * 31.0 + m.x * 12.566 + m.y * 9.0) : 0.0;
+  float flutter = (m.z > 0.5 && m.z < 1.5) ? 0.025 * uWind.z * sin(uWind.w * 3.1 + seed * 31.0 + m.x * 12.566 + m.y * 9.0) : 0.0;
   wp.xz += uWind.xy * (lean + flutter) * uSway;
 }`;
 
@@ -203,34 +220,61 @@ const TREE_VS = `${TREE_VS_BODY}
 out vec3 vWp; out vec3 vN; flat out vec4 vInfo; flat out float vPart; out float vV; out float vL;
 void main() {
   vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe);
-  if (ib.y > keep || (m.z < 0.5 && uTrunk < 0.5)) { gl_Position = HID; vWp = vec3(0.0); vN = vec3(0.0, 1.0, 0.0); vInfo = vec4(0.0); vPart = 0.0; vV = 0.0; vL = 0.5; return; }
+  if (ib.y > keep || ((m.z < 0.5 || m.z > 1.5) && uTrunk < 0.5)) { gl_Position = HID; vWp = vec3(0.0); vN = vec3(0.0, 1.0, 0.0); vInfo = vec4(0.0); vPart = 0.0; vV = 0.0; vL = 0.5; return; }
   vWp = wp; vN = nrm; vInfo = vec4(ib.x, ib.y, leaf * (1.0 - 0.75 * stripT), stripT); vPart = m.z; vV = m.y; vL = lobe; gl_Position = vp * vec4(wp, 1.0);
 }`;
 const TREE_SHADOW_VS = `${TREE_VS_BODY}
 flat out float vCov;
-void main() { vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe); vCov = leaf * (1.0 - 0.75 * stripT); if (ib.y > keep || m.z < 0.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
+void main() { vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe); vCov = leaf * (1.0 - 0.75 * stripT); if (ib.y > keep || m.z < 0.5 || m.z > 1.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
 // A crown that is thin or bare (the November epilogue, a stripped wood) casts the shadow of what is there, not of a solid ball: the shadow pass drops fragments with the same cover curve the colour pass uses to dither the crown,
 // and the shadow filter averages the holes into a lighter, softer shadow. A full canopy (cover 0.9 and up) keeps every fragment, exactly as before.
 const TREE_SHADOW_FS = `#version 300 es
 precision highp float; flat in float vCov; out vec4 o;
 void main() { float c = clamp(vCov, 0.0, 1.0), keepP = 0.10 + 0.90 * smoothstep(0.0, 0.9, c); if (keepP < 0.999) { float h = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); if (h > keepP) discard; } o = vec4(0.0); }`;
 const TREE_FS = /* glsl */`
-uniform vec3 uSpA[24]; uniform vec3 uSpB[24]; uniform vec3 uSpC[24];
+uniform vec3 uSpA[24]; uniform vec3 uSpB[24]; uniform vec3 uSpC[24]; uniform vec4 uReveal;
 in vec3 vWp; in vec3 vN; flat in vec4 vInfo; flat in float vPart; in float vV; in float vL; out vec4 o;
 float h3(vec3 q) { ivec3 k = ivec3(floor(q)); return hsh((uint(k.x + 8192) * 73856093u) ^ (uint(k.y + 8192) * 19349663u) ^ (uint(k.z + 8192) * 83492791u)); }
 float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
   return mix(mix(mix(h3(i), h3(i + vec3(1.0, 0.0, 0.0)), u.x), mix(h3(i + vec3(0.0, 1.0, 0.0)), h3(i + vec3(1.0, 1.0, 0.0)), u.x), u.y),
              mix(mix(h3(i + vec3(0.0, 0.0, 1.0)), h3(i + vec3(1.0, 0.0, 1.0)), u.x), mix(h3(i + vec3(0.0, 1.0, 1.0)), h3(i + vec3(1.0, 1.0, 1.0)), u.x), u.y), u.z); }
+// round 8: leaf cards. On the surface of the crown, in its tangent plane, two offset layers of cells (about 0.2 m), each with one leaf (an ellipse with a random turn and offset) of the size of a leaf of these trees;
+// a fragment outside every leaf is dropped (the inside of the crown and the limbs show through), the others carry the tone of their leaf and its midrib. grow takes the leaf towards the whole cell as the eye goes away, so that the
+// cut-out fades into the smooth crown. x: 1 where a leaf is, y: the leaf's tone, z: the midrib's dark line. plausible-procedural look, not a measured leaf.
+float lh(vec2 q, float k) { return hsh((uint(int(q.x) + 8192) * 73856093u) ^ (uint(int(q.y) + 8192) * 19349663u) ^ uint(k * 4093.0)); }
+vec3 leafCards(vec3 P, vec3 Nn, float seed, float grow) {
+  vec3 Tn = normalize(cross(Nn, vec3(0.0, 1.0, 0.0)) + vec3(1e-3, 0.0, 0.0)); vec3 Bn = cross(Nn, Tn); float hit = 0.0, tone = 0.5, rib = 0.0;
+  for (int L = 0; L < 2; L++) {
+    float fl = float(L); vec2 uv = vec2(dot(P, Tn), dot(P, Bn)) * (2.7 + 0.7 * fl) + fl * vec2(0.37, 0.61) + seed * 7.0; vec2 cell = floor(uv), f = fract(uv) - 0.5;
+    float th = lh(cell, 1.0 + fl + seed) * 6.2831853, c = cos(th), sn = sin(th); vec2 off = (vec2(lh(cell, 5.0 + fl), lh(cell, 9.0 + fl)) - 0.5) * 0.3;
+    vec2 q = vec2(c * f.x + sn * f.y, -sn * f.x + c * f.y) - off; float e = (q.x * q.x) / (0.30 * 0.30 * grow * grow) + (q.y * q.y) / (0.47 * 0.47 * grow * grow);
+    if (e < 1.0 && hit < 0.5) { hit = 1.0; tone = lh(cell, 13.0 + fl); rib = 1.0 - smoothstep(0.0, 0.045, abs(q.x)); }
+  }
+  return vec3(hit, tone, rib);
+}
 void main() {
   float seed = vInfo.y; float leaf = vInfo.z; float stripT = vInfo.w; int sp = int(vInfo.x + 0.5);
   vec3 N = normalize(vN);
-  vec3 col; float trans = 0.0;
-  if (vPart < 0.5) { col = s2l(vec3(0.24, 0.18, 0.12)) * (0.8 + 0.4 * hv2(vWp.xz * 3.0)); }
+  vec3 col; float trans = 0.0; bool bark = vPart < 0.5 || vPart > 1.5;
+  if (bark) {
+    float dB = length(vWp - cam.xyz), nb = 1.0 - smoothstep(18.0, 70.0, dB);                                              // furrows and plates of bark: close to the eye only (they would shimmer far off)
+    float f1 = vn3(vec3(vWp.x * 9.0, vWp.y * 1.1, vWp.z * 9.0) + seed * 17.0), f2 = vn3(vec3(vWp.x * 31.0, vWp.y * 3.3, vWp.z * 31.0) + seed * 3.0);
+    vec3 base = mix(s2l(vec3(0.24, 0.18, 0.12)), s2l(vec3(0.30, 0.26, 0.21)), fract(seed * 5.1));
+    col = base * (0.8 + 0.4 * hv2(vWp.xz * 3.0)); col *= mix(1.0, (0.5 + 0.9 * f1) * (0.78 + 0.44 * f2), nb);
+    if (vPart > 1.5) col *= 0.85;
+    N = normalize(N + vec3(f1 - 0.5, 0.0, f2 - 0.5) * 0.9 * nb);
+  }
   else {
     vec3 look = uSpC[sp]; vec3 V = normalize(cam.xyz - vWp); float dC = length(vWp - cam.xyz);
     float cover = clamp(leaf, 0.0, 1.0);
     float keep = hsh(uint(gl_FragCoord.x) * 1973u + uint(gl_FragCoord.y) * 9277u + uint(seed * 65535.0));
     if (keep > 0.12 + 0.88 * smoothstep(0.0, 0.9, cover)) discard;                 // a full canopy (0.92 to 1) has no holes; a thinning one is dithered
+    if (uReveal.w > 0.0) { float dr = length(vWp.xz - uReveal.xy), rv = uReveal.w * (1.0 - smoothstep(0.55 * uReveal.z, uReveal.z, dr)); if (hsh(uint(gl_FragCoord.x) * 2711u + uint(gl_FragCoord.y) * 7723u + 17u) < 0.9 * rv) discard; }     // the canopy reveal (reveal.mjs): the crowns are thinned where the camera looks, trunks and shadows stay
+    float nearK = 1.0 - smoothstep(10.0, 34.0, dC); vec3 lc = vec3(1.0, 0.5, 0.0);
+    if (nearK > 0.01) {                                                              // between the leaves the sky shows at the edge of the crown (a grazing view) and through the gaps of the clusters; elsewhere it is the dark inside of the crown
+      lc = leafCards(vWp, N, seed, mix(2.7, 1.0, nearK)); float rim0 = 1.0 - abs(dot(N, V)), cg = vn3(vWp * 1.9 + seed * 5.0);
+      if (lc.x < 0.5 && (rim0 > 0.62 || cg > 0.76)) discard;
+    }
     float fd = 1.0 - smoothstep(70.0, 260.0, dC);                                  // fine detail fades with distance (it would only shimmer)
     float rim = 1.0 - abs(dot(N, V));
     // an open crown: the silhouette and, less, the face are broken by gaps; the gaps are fixed to the tree (world position), so they do not crawl when the camera moves
@@ -245,14 +289,14 @@ void main() {
     col = mix(bare, green, smoothstep(0.35, 0.8, cover));
     float up = smoothstep(0.05, 0.95, vV);
     float shade = mix(0.78, 1.18, up) * (0.86 + 0.28 * mix(0.5, cl, 0.9)) * (0.93 + 0.14 * mix(0.5, lf, fd)) * (0.86 + 0.28 * vL);
-    col *= shade * 1.04;
+    col *= shade * 1.04; if (nearK > 0.01) col *= mix(1.0, lc.x > 0.5 ? (0.72 + 0.5 * lc.y) * (1.0 - 0.22 * lc.z) : 0.4, nearK);
     col *= mix(vec3(1.0), vec3(1.07, 1.05, 0.80), up * 0.45);                       // the lit top turns yellow-green, the inside of the crown blue-green
     col = mix(col, col * vec3(0.7, 0.66, 0.6), stripT * 0.6);
     trans = (1.0 - up * 0.5) * (0.25 + 0.75 * rim);
   }
-  float sh = shadowAt(vWp); float ao = vPart < 0.5 ? 0.5 : (0.5 + 0.5 * vV);
+  float sh = shadowAt(vWp); float ao = bark ? 0.5 : (0.5 + 0.5 * vV);
   vec3 c = lit(col, 0.95, 0.0, N, vWp, sh, ao);
-  if (vPart > 0.5) { vec3 V2 = normalize(cam.xyz - vWp); float tb = pow(max(dot(V2, -sun.xyz), 0.0), 3.0); c += col * vec3(1.0, 0.93, 0.82) * sun.w * tb * trans * 0.32 * sh; }      // the sun through a thin leaf edge: only against the light
+  if (!bark) { vec3 V2 = normalize(cam.xyz - vWp); float tb = pow(max(dot(V2, -sun.xyz), 0.0), 3.0); c += col * vec3(1.0, 0.93, 0.82) * sun.w * tb * trans * 0.32 * sh; float back = max(dot(-N, sun.xyz), 0.0); c += col * vec3(1.0, 0.95, 0.78) * sun.w * back * 0.30 * (0.35 + 0.65 * sh); }      // the sun through a thin leaf edge: only against the light
   o = vec4(fogged(c, vWp), 1.0);
 }`;
 
@@ -264,10 +308,16 @@ export function treeMesh(nAng, nCrown, withTrunk) {
   const v = [], idx = [];
   const ring = (vv, part) => { const base = v.length / 3; for (let i = 0; i < nAng; i++) v.push(i / nAng, vv, part); return base; };
   const link = (r0, r1) => { for (let i = 0; i < nAng; i++) { const j = (i + 1) % nAng; idx.push(r0 + i, r0 + j, r1 + i, r0 + j, r1 + j, r1 + i); } };
-  if (withTrunk) { const a = ring(0, 0), b = ring(1, 0); link(a, b); }
+  if (withTrunk) { let pr = -1; for (const t of TRUNK_RINGS) { const r = ring(t, 0); if (pr >= 0) link(pr, r); pr = r; } }
   let prev = -1;
   for (let k = 0; k <= nCrown; k++) { const r = ring(k / nCrown, 1); if (prev >= 0) link(prev, r); prev = r; }
   // close the crown top and underside with the first and last rings collapsing to the axis through the profile (rad -> 0 at v=0,1 for ellipsoids)
+  return { verts: new Float32Array(v), idx: new Uint16Array(idx) };
+}
+
+/** the limbs as one mesh: `nb` tubes of `ns` segments round `na` sides; attributes (side 0..1, along 0..1, part 2 + limb); the vertex program bends each one from its seeded path (branchP) */
+export function branchMesh(na, ns, nb) {
+  const v = [], idx = []; for (let b = 0; b < nb; b++) { const base = v.length / 3; for (let k = 0; k <= ns; k++) for (let i = 0; i < na; i++) v.push(i / na, k / ns, 2 + b); for (let k = 0; k < ns; k++) for (let i = 0; i < na; i++) { const j = (i + 1) % na, r0 = base + k * na, r1 = base + (k + 1) * na; idx.push(r0 + i, r0 + j, r1 + i, r0 + j, r1 + j, r1 + i); } }
   return { verts: new Float32Array(v), idx: new Uint16Array(idx) };
 }
 
@@ -290,15 +340,15 @@ export class VegGL {
     const set = (p, f) => { gl.useProgram(p); f(p); };
     for (const k of ['decal', 'tree', 'shadow']) set(this.P[k], p => { const l = gl.getUniformLocation(p, 'uVegState'); if (l) gl.uniform1i(l, TEX_STATE); });
     set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); });
-    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
+    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
     const buf = (target, data, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage); return b; };
     this.mem = 0;
     // ground cover
     this.B = { decal: buf(gl.ARRAY_BUFFER, decals.verts), tree: buf(gl.ARRAY_BUFFER, trees.data) }; this.mem += decals.verts.byteLength + trees.data.byteLength;
     this.V = {}; this.V.decal = gl.createVertexArray(); gl.bindVertexArray(this.V.decal); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.decal); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0);
     // trees: two levels
-    this.mesh = { near: treeMesh(NEAR_MESH[0], NEAR_MESH[1], true), far: treeMesh(FAR_MESH[0], FAR_MESH[1], false) }; this.M = {};
-    for (const k of ['near', 'far']) {
+    this.mesh = { near: treeMesh(NEAR_MESH[0], NEAR_MESH[1], true), far: treeMesh(FAR_MESH[0], FAR_MESH[1], false), branch: branchMesh(BRANCH_MESH[0], BRANCH_MESH[1], BRANCH_COUNT) }; this.M = {};
+    for (const k of ['near', 'far', 'branch']) {
       const me = this.mesh[k], vao = gl.createVertexArray(); gl.bindVertexArray(vao);
       const vb = buf(gl.ARRAY_BUFFER, me.verts), ib = buf(gl.ELEMENT_ARRAY_BUFFER, me.idx); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree); for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribDivisor(loc, 1); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, off); }
@@ -320,6 +370,9 @@ export class VegGL {
     gl.activeTexture(gl.TEXTURE0);
     if (opts.shell) this.enableShell(true);
   }
+
+  /** round 8: the canopy reveal of this frame (reveal.mjs revealState): { x, z, r, w }; w 0 draws none */
+  setReveal(r) { this.reveal = r || { x: 0, z: 0, r: 1, w: 0 }; }
 
   /** the wind of this frame (wind.mjs swayUniforms): the trees and the standing crop sway in it; zeros draw none */
   setWind(u) { this.wind = u || { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; }
@@ -410,11 +463,20 @@ export class VegGL {
       if (o.shell && this.shell && !o.overlay) this._drawShell(gl, cam, tMin);       // the standing crop near the camera, over the ground cover (not while the tier overlay paints the ground)
     }
     if (o.trees && this.trees.n) {
-      const sel = selectChunks(this.trees, cam.x, cam.z, 190, 2300, (cx, cz, r) => sphereInFrustum(planes, cx, 40, cz, r * 1.2 + 60));
+      const rv = this.reveal || { x: 0, z: 0, r: 1, w: 0 }, sel = selectChunks(this.trees, cam.x, cam.z, 190, 2300, (cx, cz, r) => sphereInFrustum(planes, cx, 40, cz, r * 1.2 + 60));
       const P = this.P.tree, U = this.U.tree; gl.useProgram(P); gl.uniform3fv(U.uSpA, this.spA); gl.uniform3fv(U.uSpB, this.spB); gl.uniform3fv(U.uSpC, this.spC); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share);
+      gl.uniform4f(U.uReveal, rv.x, rv.z, rv.r, rv.w); gl.uniform1f(U.uNearBranch, NEAR_BRANCH_M); st.branchTris = 0; const rc = CHUNK_M * 0.75;
       for (const [lvl, list] of [['near', sel.near], ['far', sel.far]]) {
-        if (!list.length) continue; gl.uniform1f(U.uFar, lvl === 'far' ? 1 : 0); gl.uniform1f(U.uTrunk, lvl === 'near' ? 1 : 0); const M = this.M[lvl]; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
-        for (const ci of list) { const c = this.trees.chunks[ci], base = c.off * TREE_STRIDE * 4; for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, base + off); gl.drawElementsInstanced(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, c.n); st.treesDrawn += c.n; if (lvl === 'near') st.treesNear += c.n; else st.treesFar += c.n; st.treeTris += c.n * (M.n / 3); }
+        if (!list.length) continue; gl.uniform1f(U.uFar, lvl === 'far' ? 1 : 0); gl.uniform1f(U.uTrunk, lvl === 'near' ? 1 : 0); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
+        for (const ci of list) {
+          const c = this.trees.chunks[ci], base = c.off * TREE_STRIDE * 4;
+          // the limbs (round 8) are drawn for a chunk only if some tree of it can be within NEAR_BRANCH_M of the eye
+          for (const mk of lvl === 'near' ? (Math.hypot(c.cx - cam.x, c.cz - cam.z) - rc < NEAR_BRANCH_M ? ['near', 'branch'] : ['near']) : ['far']) {
+            const M = this.M[mk]; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree); for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, base + off);
+            gl.drawElementsInstanced(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, c.n); st.treeTris += c.n * (M.n / 3); if (mk === 'branch') st.branchTris += c.n * (M.n / 3);
+          }
+          st.treesDrawn += c.n; if (lvl === 'near') st.treesNear += c.n; else st.treesFar += c.n;
+        }
         if (lvl === 'near') st.chunksNear = list.length; else st.chunksFar = list.length;
       }
     }
@@ -433,7 +495,7 @@ export class VegGL {
   destroy() {
     if (this.dead) return; this.dead = true; const gl = this.gl;
     try {
-      for (const b of Object.values(this.B)) gl.deleteBuffer(b); for (const k of ['near', 'far']) { gl.deleteBuffer(this.M[k].vb); gl.deleteBuffer(this.M[k].ib); gl.deleteVertexArray(this.M[k].vao); } gl.deleteVertexArray(this.V.decal);
+      for (const b of Object.values(this.B)) gl.deleteBuffer(b); for (const k of ['near', 'far', 'branch']) { gl.deleteBuffer(this.M[k].vb); gl.deleteBuffer(this.M[k].ib); gl.deleteVertexArray(this.M[k].vao); } gl.deleteVertexArray(this.V.decal);
       if (this.shell) { this.shell.cache.clear(); gl.deleteProgram(this.shell.P); this.shell = null; }
       for (const p of Object.values(this.P)) gl.deleteProgram(p); gl.deleteTexture(this.tex); if (this.visitTex) gl.deleteTexture(this.visitTex);
     } catch (e) { console.warn('vegetation teardown', e); }

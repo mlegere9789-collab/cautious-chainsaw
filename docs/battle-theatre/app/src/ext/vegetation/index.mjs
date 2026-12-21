@@ -9,6 +9,7 @@ import { VegGL } from './gl.mjs';
 import { makeGrid, rasterMask, VisitPlanner, stageProvider } from './plan.mjs';
 import { SHELL } from './shell.mjs';
 import { swayUniforms } from './wind.mjs';
+import { revealState } from './reveal.mjs';
 
 export const ID = 'vegetation';
 export const TITLE = 'Vegetation of July 1863';
@@ -47,7 +48,7 @@ export async function init(ctx) {
   }
   s.offs.push(th.bus.on('scenario', () => { if (S) { startPlanner(S); S.tq = null; retree(S); } }));
   mountChip(s);
-  th.vegetation = { model, trees: () => (S && S.on && S.trees ? { data: S.trees.data, n: S.trees.n, stride: 9 } : null), check: opts => checkVegetation(model, opts), stateAt: (id, t, choices) => stateAt(model, id, t, choices || effChoices(S)), status: () => statusOf(), setOn: v => (S ? S.toggle.set(!!v) : false), setOverlay: v => (S ? S.tierToggle.set(!!v) : false), setShell: v => (S && S.shellToggle ? S.shellToggle.set(!!v) : false), pick: (x, z) => pickUnit(S, x, z),
+  th.vegetation = { model, trees: () => (S && S.on && S.trees ? { data: S.trees.data, n: S.trees.n, stride: 9 } : null), check: opts => checkVegetation(model, opts), stateAt: (id, t, choices) => stateAt(model, id, t, choices || effChoices(S)), status: () => statusOf(), setOn: v => (S ? S.toggle.set(!!v) : false), setOverlay: v => (S ? S.tierToggle.set(!!v) : false), setReveal: v => { if (S) { S.reveal = v == null ? null : !!v; } return S ? S.reveal : null; }, revealNow: () => (S && S.revealNow) || null, setShell: v => (S && S.shellToggle ? S.shellToggle.set(!!v) : false), pick: (x, z) => pickUnit(S, x, z),
     whenReady: () => whenReady(), choose: (id, key) => choose(id, key), planner: () => S && S.planner, effChoices: () => effChoices(S),
     card: (id, t) => { const s = S; if (!s) return null; const u = s.model.unit(id); return u ? unitCard(s, u, t == null ? s.t : t) : null; } };
 }
@@ -140,6 +141,10 @@ function target(s, cam) {          // the ground point under the centre of the p
 export function update(frame) {
   const s = S; if (!s) return; s.t = frame.tMin; s.cam = frame.cam;
   if (s.gl) { s.sway = swayUniforms(s.th, frame.tMin % 60, frame.paused ? 1 : frame.speed, s.reduced); s.gl.setWind(s.sway); }      // the minute within the hour: the phase stays small and exact in a float, and is still a pure function of the clock
+  if (s.gl) {                                  // round 8: the canopy reveal (reveal.mjs): thin the crowns where the camera looks down at a wood; the film view has it on, the normal view only when the viewer turns it on
+    const r = s.on && frame.cam ? revealState(frame.cam, s.T.h.bind(s.T), { cinema: !!(s.th.state && s.th.state.cinema), enabled: s.reveal == null ? null : s.reveal }) : { x: 0, z: 0, r: 1, w: 0 }; s.revealNow = r; s.gl.setReveal(r);
+    if (s.chip) { const n = s.chip.querySelector('.veg-reveal'); if (n) n.hidden = !(r.w > 0.05); }
+  }
   if (s.gl && s.on) {
     const tq = sceneMinute(s.t), ch = effChoices(s), key = JSON.stringify([ch['CF-VEG-LRT'], ch['CF-VEG-RAIN'], ch['CF-VEG-HARVEST'], ch['CF-VEG-MCPHERSON'], ch['CF-VEG-HOUCK']]), now = performance.now(); if ((ch['CF-VEG-UNDER'] || null) !== (s.lastUnder || null)) { s.lastUnder = ch['CF-VEG-UNDER']; retree(s); }
     // the state of every unit is written when the quantised minute or a choice changes; while the clock runs fast it is written at most every 90 ms (a settled or paused clock is always written at once, so the same minute always gives the same picture)
@@ -164,7 +169,7 @@ function mountChip(s) {
   // The notice reads in full on first view (about 8 s), then folds to one line (the tier mark and the title stay; "Details" opens it again). Nothing is withheld: the mark, the tier and the open question are on the line,
   // the full text, the panel, the tier overlay and the hide switch one click away. In the cinema view it stays folded.
   const full = `<span class="veg-detail">A reconstruction: ${tiers.documented || 0} documented field, ${tiers.inferred || 0} placed by a rule and ${tiers['plausible-procedural'] || 0} drawn from the district's crop mix; every tree is placed by a seeded scatter.</span><span class="veg-detail"><button type="button" class="btn-s" data-veg="about" style="min-height:28px">About it</button> <button type="button" class="btn-s" data-veg="tiers" style="min-height:28px">Show tiers</button> <button type="button" class="btn-s" data-veg="hide" style="min-height:28px">Hide</button></span>`;
-  el.innerHTML = `<span>${s.ctx.tierMark('plausible-procedural')}</span><span><b style="color:var(--text)">Vegetation of 1863 shown</b></span><span class="veg-more"><button type="button" class="btn-s" data-veg="more" aria-expanded="true" style="min-height:26px">Details</button></span>${full}`;
+  el.innerHTML = `<span>${s.ctx.tierMark('plausible-procedural')}</span><span><b style="color:var(--text)">Vegetation of 1863 shown</b><span class="veg-reveal" hidden> · crowns thinned where you look, so the men under them show (no tree is moved or removed)</span></span><span class="veg-more"><button type="button" class="btn-s" data-veg="more" aria-expanded="true" style="min-height:26px">Details</button></span>${full}`;
   const fold = on => { el.classList.toggle('veg-compact', on); const b = el.querySelector('[data-veg=more]'); if (b) { b.setAttribute('aria-expanded', String(!on)); b.textContent = on ? 'Details' : 'Fold'; } };
   el.addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-veg]') : null; if (!b || !S) return; if (b.dataset.veg === 'hide') S.toggle.set(false); else if (b.dataset.veg === 'about') S.panel.open(); else if (b.dataset.veg === 'more') { clearTimeout(s.foldT); fold(!el.classList.contains('veg-compact')); } else if (b.dataset.veg === 'tiers') S.tierToggle.set(!(S.gl && S.gl.on.overlay)); }, { signal: s.ac.signal });
   s.foldT = setTimeout(() => fold(true), 8000);
@@ -207,6 +212,7 @@ function renderPanel(box, th, sc) {
     <label class="check"><input type="checkbox" id="veg-on" ${s.on ? 'checked' : ''}> Show the vegetation of 1863</label>
     <label class="check"><input type="checkbox" id="veg-tiers" ${s.gl && s.gl.on.overlay ? 'checked' : ''}> Show the tier on the ground (hatching and tint)</label>
     ${s.shellToggle ? `<label class="check"><input type="checkbox" id="veg-crop" ${s.gl && s.gl.on.shell ? 'checked' : ''}> Show standing crops near the camera (stacked layers, within ${SHELL.range} m: a stand-in for single plants; their height, stage, colour, cut, trampling and flattening are the state of the data)</label>${s.gl && s.gl.shellWhy ? `<p class="mini">The standing crop is not drawn on this graphics driver: ${esc(s.gl.shellWhy)}</p>` : ''}` : ''}
+    <label class="check"><input type="checkbox" id="veg-reveal" ${(s.reveal == null ? !!(s.th.state && s.th.state.cinema) : s.reveal) ? 'checked' : ''}> Thin the crowns where the camera looks down at a wood, so that the men under them show (a presentation aid, on by default in the film view: the trees are not moved, removed or counted out, trunks and shadows stay)</label>
     <label class="check"><input type="checkbox" id="veg-visit" ${s.gl && s.gl.on.visit ? 'checked' : ''}> Trample the fields where the troops the theatre draws walked (the events of the record trample them in any case)</label>
     <p class="mini" id="veg-status">${esc(s.status)}${s.planner ? (s.planner.done ? `; the plan of the troops' walk is whole (${s.planner.steps} steps, ${s.planner.marked} cells first walked on)` : `; the plan of the troops' walk is being made (${s.planner.steps} steps)`) : ''}</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span class="pill">${meta.counts.units} units</span><span class="pill">${c.field + c.wheatfield} field cells</span><span class="pill">${c.woods + c.scatter} woodlots and tree clusters</span><span class="pill">${c.orchard} orchards</span><span class="pill">${s.trees ? s.trees.n.toLocaleString('en-US') : 0} trees</span><span class="pill">${meta.counts.claims} cited passages</span></div>
@@ -222,6 +228,7 @@ function renderPanel(box, th, sc) {
     if (t.id === 'veg-on') Promise.resolve(S.toggle.set(t.checked)).then(() => { if (S) t.checked = S.on; });
     else if (t.id === 'veg-tiers') Promise.resolve(S.tierToggle.set(t.checked)).then(() => { if (S) t.checked = !!(S.gl && S.gl.on.overlay); });
     else if (t.id === 'veg-crop') Promise.resolve(S.shellToggle && S.shellToggle.set(t.checked)).then(() => { if (S && S.gl) t.checked = !!S.gl.on.shell; });
+    else if (t.id === 'veg-reveal') { S.reveal = !!t.checked; S.th.announce(t.checked ? 'The crowns are thinned where the camera looks down at a wood.' : 'The crowns are drawn whole.'); }
     else if (t.id === 'veg-visit') { if (S.gl) S.gl.on.visit = t.checked; S.th.announce(t.checked ? 'The ground is trampled where the troops walked.' : 'The ground is trampled only by the events of the record.'); }
     else if (t.dataset && t.dataset.sce) choose(t.dataset.sce, t.value);
   });
