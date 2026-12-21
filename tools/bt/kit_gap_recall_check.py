@@ -68,8 +68,12 @@ def recall_sentence(gap, rec):
             if lid not in lims:
                 lims.append(lid)
     txt = '%s (test %s): %s. The gap says: not found by a search of this recall, not absent from the held texts.' % (MARK, rec['test']['id'], '; '.join(parts))
+    unnamed = set(rec.get('unnamed_units') or ())
+    units = set(_g1().gap_units(gap))
+    if units & unnamed:
+        txt += ' The bodies of this gap named by their function (support troops, army defaults) or of corps or army level are searched by their phrases and corps: %s' % rec['limits']['L6']['short']
     if lims:
-        txt += ' Declared limits of the search for the field: %s.' % ' '.join('%s' % rec['limits'][l]['short'] for l in lims)
+        txt += ' Declared limits of the search for the field: %s' % ' '.join('(%d) %s' % (i + 1, rec['limits'][l]['short']) for i, l in enumerate(lims))
     return txt
 
 

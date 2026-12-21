@@ -581,6 +581,8 @@ def cs_apply(plan_path, scratch_dir):
                           'precision': {'engine': G2.ENGINE, 'index': cid, 'sig': G2.gap_sig2(g, cid), 'candidates': len(cks) + sum(sa.values()), 'read': len(cks), 'set_aside': sa}}
             P_gaps[gid]['sig'] = g['scope']['precision']['sig']
             g['note'] = G2.gap_note(g.get('note'), g, P_gaps[gid], P_pas, {r: G2._rule_entry(r, measured[r], rule_totals.get(r, 0)) for r in set(sa) if r in measured}, corpus, note_prefix.get(gid))
+            import kit_gap_recall_check as RC          # the recall of the search for the field of the gap: scope.recall and the sentence of the note
+            RC.stamp(g)
             if plan.get('late_texts'):
                 g['note'] = g['note'].replace('Held texts searched in full (%d files)' % nfiles, 'Held texts searched in full (%d files; the %d texts held later were read as well)' % (nfiles, plan['late_texts']), 1)
         for gid, units_out in plan.get('drop_only', {}).items():
