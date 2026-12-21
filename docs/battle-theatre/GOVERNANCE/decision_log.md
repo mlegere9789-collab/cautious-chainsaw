@@ -1008,3 +1008,8 @@ Authority: the standing delegation of DEC-DELEG-K and the task of 2026-12-21 (th
 - **G6 November dark polygons.** Diagnosed, not fixed: with the vegetation layer off the dark polygons vanish (`round8/g6/shadows-on-veg-off.jpg`); with the renderer's shadow flag off they stay (the flag leaves the last shadow maps bound, so this does not clear the shadows); scaling the far canopy mix by the leaf cover changed nothing (`g6-after`). The cause is in the layer's woodlot floor or its tree shadows; the next probe needs a switch for the trees alone, which the layer has not.
 - **G8 crowd density at film distance.** At 100 to 200 m the men of a line are 1 to 2 px apart: the figures are drawn one to one, none thinned; the mark's weight (DEC-CIN7-1) is the owner's question.
 - **Muzzle flash and smoke at distance.** No muzzle flash and no brighter smoke were added: the flash of every shot is in the fx layer (10 to 40 ms), and the smoke is physical (mass of the charge, diffusion); the cue of CIN8-3 is the documented-safe addition.
+
+### DEC-QC18-LABEL. Brigade total rows named by label_read
+- Context: brigade total rows whose text-layer commander name is misprinted (for example "Gbaham") are named by a `label_read` gloss such as "Total First Brigade (Graham)", read on the scan. The same convention is used by cs-anderson's "Total (Wilcox)" and about 30 other documented Union brigade rows (us-11c:0117, us-2c-1d:0098). The unit-boilerplate lane for us-3c-1d, us-3c-2d and us-6c applied it to 15 further rows and raised them to documented.
+- Position taken under the delegation: accepted. A row whose printed label and commander heading name the brigade is documented; the gloss carries only what the scan prints. Reversible: yes.
+- Basis: Law cl. 4, 7.
