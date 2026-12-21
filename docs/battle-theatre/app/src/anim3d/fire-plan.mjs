@@ -111,8 +111,8 @@ export class FirePlan {
     }
     return count;
   }
-  // round 9 (DEC-CIN9-6): the shots the plan makes in [t0, t1) over all its figures, and the time of the latest shot before t (-Infinity if none): what the fire cue of the overlay reads, from the same plan that makes every shot of the animation
-  shotsBetween(t0, t1) { let n = 0; for (let i = 0; i < this.n; i++) { const kmax = this.lastCycle(i); for (let k = this.firstShotIndexAfter(i, t0); k <= kmax && this.shotTime(i, k) < t1; k++) n++; } return n; }
+  // round 9 (DEC-CIN9-6): the number of the shots the plan makes in [t0, t1) over all its figures (shotsBetween above is the enumerator the animator calls, with its callback: this one only counts), and the time of the latest shot before t (-Infinity if none): what the fire cue of the overlay reads, from the same plan that makes every shot of the animation
+  shotsInWindow(t0, t1) { let n = 0; for (let i = 0; i < this.n; i++) { const kmax = this.lastCycle(i); for (let k = this.firstShotIndexAfter(i, t0); k <= kmax && this.shotTime(i, k) < t1; k++) n++; } return n; }
   lastShotBefore(t) { let best = -Infinity; for (let i = 0; i < this.n; i++) { const k = Math.min(this.firstShotIndexAfter(i, t) - 1, this.lastCycle(i)); if (k >= 0) best = Math.max(best, this.shotTime(i, k)); } return best; }
   firstShotIndexAfter(i, t) { let k = Math.max(0, Math.floor((t - this.startS - this.figOff[i] - this.fa[i]) / this.cycleBase[i]) - 1); while (this.shotTime(i, k) < t) k++; return k; }
   describe() { return { mode: this.mode, n: this.n, cycleS: [this.cycleMin, this.cycleMax], floor: this.floor, tier: this.tier, basis: this.basis, endS: this.endS }; }

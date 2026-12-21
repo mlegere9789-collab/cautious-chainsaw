@@ -8,10 +8,11 @@ import { speedOfSound } from '../src/audio3d/physics.mjs';
 import { TIER_STYLE } from '../src/config.mjs';
 const FX = JSON.parse(fs.readFileSync(new URL('../data/fx3d/weapons.json', import.meta.url))).weapons.m1861_springfield, AUDIO = fs.readFileSync(new URL('../src/audio3d/catalog.mjs', import.meta.url), 'utf8');
 const plan = (o = {}) => FirePlan.create({ unitId: 'u0', n: 120, startS: 1000, endS: 1400, mode: 'at_will', cycleS: { min: 20, max: 30 }, ...o });
-test('the plan counts its own shots: shotsBetween equals the enumeration, windows add up, and the latest shot before t is the latest of them', () => {
+test('the plan counts its own shots: shotsInWindow equals the enumeration (and the enumerator of the animator, shotsBetween(t0, t1, cb), which it must not replace, still calls back once per shot and agrees), windows add up, and the latest shot before t is the latest of them', () => {
   const p = plan(), all = []; for (let i = 0; i < p.n; i++) for (let k = 0; k <= p.lastCycle(i); k++) all.push(p.shotTime(i, k)); all.sort((a, b) => a - b);
-  assert.ok(all.length > 300, 'shots: ' + all.length); for (const [a, b] of [[1000, 1100], [1100, 1250], [900, 1500], [1390, 1400]]) assert.equal(p.shotsBetween(a, b), all.filter(t => t >= a && t < b).length, `[${a}, ${b})`);
-  assert.equal(p.shotsBetween(1000, 1100) + p.shotsBetween(1100, 1250), p.shotsBetween(1000, 1250), 'windows add up'); assert.equal(p.shotsBetween(0, 999), 0, 'none before the window opens'); assert.equal(p.shotsBetween(1400, 2000), 0, 'none after it ends');
+  assert.ok(all.length > 300, 'shots: ' + all.length); for (const [a, b] of [[1000, 1100], [1100, 1250], [900, 1500], [1390, 1400]]) assert.equal(p.shotsInWindow(a, b), all.filter(t => t >= a && t < b).length, `[${a}, ${b})`);
+  { let called = 0; const n = p.shotsBetween(1000, 1100, () => called++); assert.ok(n > 50 && n === called && n === p.shotsInWindow(1000, 1100), 'the enumerator the animator calls: ' + n + ' / ' + called); }       // round 9 first named the counting method shotsBetween and silenced every shot of the animation (tests/anim3d-onetoone.test.mjs found it)
+  assert.equal(p.shotsInWindow(1000, 1100) + p.shotsInWindow(1100, 1250), p.shotsInWindow(1000, 1250), 'windows add up'); assert.equal(p.shotsInWindow(0, 999), 0, 'none before the window opens'); assert.equal(p.shotsInWindow(1400, 2000), 0, 'none after it ends');
   for (const t of [1005, 1100, 1233.3, 1399, 1500]) assert.equal(p.lastShotBefore(t), all.filter(x => x < t).pop() ?? -Infinity, 'latest before ' + t); assert.equal(p.lastShotBefore(900), -Infinity);
 });
 test('the powder of a round is the documented 60 grains of the weapon table, and the speed of sound is the one the audio planner delays every report by', () => {
