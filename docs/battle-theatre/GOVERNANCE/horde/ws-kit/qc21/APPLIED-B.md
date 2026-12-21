@@ -40,4 +40,4 @@ Measured on the 26 groups at the snapshot d688adf8 (before the fixes), every hit
 Considered and not made: a rule for 'the siblings of a narrowed line in one report stay wide' (the four lines of the First Minnesota): the probe finds them (tier A to H against the same report), a token rule would have to read the report.
 
 ## Checks
-See the Checks line of the log section (26 groups plain and strict, selftest, pytest, check_governance).
+26 groups plain (`--coverage --require-complete`) and `--strict`: exit 0 each (52 runs); `kit_evidence_selftest.py` 295 checks, 0 failed; `tests/governance/test_kit_evidence_*.py` 640 passed; `check_governance.py` exit 0.
