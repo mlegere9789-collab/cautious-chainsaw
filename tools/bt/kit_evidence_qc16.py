@@ -152,6 +152,17 @@ def _near(w, toks):
     return False
 
 
+_ORD_WORDS = {'first': 'one', 'second': 'two', 'third': 'three', 'fourth': 'four', 'fifth': 'five', 'sixth': 'six', 'seventh': 'seven', 'eighth': 'eight', 'ninth': 'nine', 'tenth': 'ten',
+              'eleventh': 'eleven', 'twelfth': 'twelve', 'thirteenth': 'thirteen', 'fourteenth': 'fourteen', 'fifteenth': 'fifteen', 'sixteenth': 'sixteen', 'seventeenth': 'seventeen',
+              'eighteenth': 'eighteen', 'nineteenth': 'nineteen', 'twentieth': 'twenty', 'thirtieth': 'thirty', 'fortieth': 'forty', 'fiftieth': 'fifty', 'sixtieth': 'sixty',
+              'seventieth': 'seventy', 'eightieth': 'eighty', 'ninetieth': 'ninety', 'hundredth': 'hundred'}
+
+
+def _ordinals_as_cardinals(t):
+    """'One hundred and thirty-fourth New York' -> 'One hundred and thirty-four New York': a spelled ordinal prints its number (the regiments of the New York volumes are named so)"""
+    return re.sub(r'(?i)\b(%s)\b' % '|'.join(sorted(_ORD_WORDS, key=len, reverse=True)), lambda m: _ORD_WORDS[m.group(1).lower()], t)
+
+
 def printed_names_findings(o, anchors=None):
     if o.get('type') != 'evidence' or o.get('tier') not in ('documented', 'inferred') or o.get('basis') == 'derived' or not isinstance(o.get('quote'), str):
         return []
@@ -166,7 +177,7 @@ def printed_names_findings(o, anchors=None):
     texts = [o['quote']] + [x.get('text', '') for x in (anchors if anchors is not None else (o.get('anchor') or [])) if isinstance(x, dict)]
     sup = ' '.join(texts)
     toks = {t.lower() for t in re.findall(r"[A-Za-z^*][A-Za-z'\^*-]{1,}", sup)} | {re.sub(r"'s?$", '', t.lower().strip("'")) for t in re.findall(r"[A-Za-z][A-Za-z']+", sup)}
-    nums = set(re.findall(r'\d+', sup)) | {str(n) for n in Q13.number_tokens(sup)}
+    nums = set(re.findall(r'\d+', sup)) | {str(n) for n in Q13.number_tokens(sup)} | {str(n) for n in Q13.number_tokens(_ordinals_as_cardinals(sup))}
     miss = []
     for path, s in members:
         for w in Q13.proper_tokens(Q13._strip_claim(s)):

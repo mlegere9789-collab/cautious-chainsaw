@@ -78,7 +78,7 @@ GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DA
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
-ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY', 'PRINTED_NAMES')     # rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
+ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
 
 def level(code):

@@ -1,7 +1,7 @@
 """Tests of the QC-16 mechanical rules of the kit evidence checker (tools/bt/kit_evidence_qc16.py, hooked in kit_evidence_check.py):
 PROCESS_PRODUCT, DAY_SUPPORT_FOREIGN, DAY_ANCHOR_FAR, PRINTED_NAMES, TIER_UNIT_NAME.
 The defect fixtures are the lines as the kit held them at the QC-16 snapshot (tests/governance/fixtures/qc16_defect_lines.json), so the tests do not depend on the data that the repair changed.
-The population tests read the committed evidence files: the four error rules have no unwaived hit in the 26 groups.
+The population tests read the committed evidence files: the five error rules have no unwaived hit in the 26 groups.
 Run: python3 -I tests/governance/test_kit_evidence_qc16.py"""
 import copy, glob, json, os, sys, unittest
 
@@ -31,6 +31,26 @@ class ProcessProduct(unittest.TestCase):
             self.assertIn('PROCESS_PRODUCT', codes(o), t)
         o = {'type': 'evidence', 'id': 'x:0001', 'note': 'the theatre of war in Virginia', 'value': {}}
         self.assertNotIn('PROCESS_PRODUCT', codes(o))
+
+
+class PrintedNamesOrdinals(unittest.TestCase):
+    def line(self, quote, printed, anchors=()):
+        return {'type': 'evidence', 'id': 'x:0001', 'tier': 'inferred', 'basis': 'regimental_history', 'quote': quote, 'anchor': [{'text': a, 'offset': 1} for a in anchors],
+                'value': {'items': [{'printed': printed, 'item_id': None}]}}
+
+    def test_spelled_ordinal_prints_its_number(self):
+        o = self.line('came upon the colors of the One hundred and thirty-fourth New York lying on the ground', 'the colors of the 134th New York')
+        self.assertNotIn('PRINTED_NAMES', codes(o))
+        o = self.line('came upon the colors of the One hundred and thirty-fourth New York lying on the ground', 'the colors of the 154th New York')
+        self.assertIn('PRINTED_NAMES', codes(o))
+
+    def test_anchor_carries_the_name_and_the_rule_is_an_error(self):
+        o = self.line('the flag was only saved by an officer', 'the flag saved by Captain Norris')
+        self.assertIn('PRINTED_NAMES', codes(o))
+        o['anchor'] = [{'text': 'Captain Norris of the Seventh Tennessee', 'offset': 1}]
+        self.assertNotIn('PRINTED_NAMES', codes(o))
+        import kit_evidence_rules as RU
+        self.assertEqual(RU.level('PRINTED_NAMES'), 'error')
 
 
 class DayRules(unittest.TestCase):
@@ -90,7 +110,7 @@ class Population(unittest.TestCase):
                 o = json.loads(ln)
                 w = o.get('waive_rules') or {}
                 for c, _m in Q.line_findings(o):
-                    if c != 'PRINTED_NAMES' and c not in w:
+                    if c not in w:
                         bad.append((o.get('id'), c))
         self.assertEqual(bad, [])
 
