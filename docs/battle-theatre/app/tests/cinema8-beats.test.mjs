@@ -17,10 +17,10 @@ stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
 const by = new Map(L.units.map(u => [u.id, u])), anc = L.units.map(u => { const a = []; let p = u.parent && by.get(u.parent), g = 0; while (p && g++ < 8) { a.push(p.id); p = p.parent && by.get(p.parent); } return a; });
 const gz = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/gazetteer.json', import.meta.url))).places;
 const placeXZ = n => { const c = gz.find(p => p.name === n).center; return geo.xz(c.lng, c.lat); };
-const clauseIds = (row, named) => { const ids = new Set(named || []), E = L.engagements; if (E && E.values) for (const c of E.values()) if (c.row === row) for (const u of c.units || []) ids.add(u); return ids.size ? ids : null; };
+const clauseIds = (row, named, solo) => { const ids = new Set(named || []); if (solo) return ids.size ? ids : null; const E = L.engagements; if (E && E.values) for (const c of E.values()) if (c.row === row) for (const u of c.units || []) ids.add(u); return ids.size ? ids : null; };
 function focusOf(s) {
   stage.apply(s.t); const [cx, cz] = placeXZ(s.place), units = []; for (let k = 0; k < L.units.length; k++) { const u = L.units[k]; if (!stage.present[k] || u.drawn === false) continue; units.push({ x: stage.cx[k], z: stage.cz[k], id: u.id, anc: anc[k] }); }
-  const f = placedFocus(units, cx, cz, { ids: clauseIds(s.row, s.units) }); f.nearest = Math.min(...units.map(u => Math.hypot(u.x - f.x, u.z - f.z))); return f;
+  const f = placedFocus(units, cx, cz, { ids: clauseIds(s.row, s.units, s.solo), minN: s.solo ? 1 : undefined }); f.nearest = Math.min(...units.map(u => Math.hypot(u.x - f.x, u.z - f.z))); return f;
 }
 test('round 8: every beat is aimed at a point where placed units stand (some placed unit within BEAT_AIM_NEAR_M of the centroid of its focus), not at the middle of units that stand far apart', () => {
   const beats = SHOTS.filter(s => s.beat); assert.ok(beats.length >= 1);
@@ -28,4 +28,13 @@ test('round 8: every beat is aimed at a point where placed units stand (some pla
 });
 test('round 8: the Little Round Top cut-in is gone, the chapter before it is kept', () => {
   assert.ok(!SHOTS.some(s => s.id === 'round-top-cutin')); assert.ok(SHOTS.some(s => s.id === 'round-top' && !s.beat));
+});
+
+// Round 9 (DEC-CIN9-8): the gap of Little Round Top comes back as a beat that is honest about it: aimed at the one unit the layer places on the hill (the 20th Maine), saying on the picture that the march of the Alabama regiments is a registered gap.
+test('round 9: the Little Round Top beat is back as a gap shot: solo on the 20th Maine, a sentence on the picture, no Alabama regiment named, and the layer still places the Alabama regiments far away (nothing was moved to make it pass)', () => {
+  const s = SHOTS.find(x => x.id === 'round-top-gap'); assert.ok(s && s.beat && s.solo, 'the beat exists'); assert.deepEqual(s.units, ['us-5c-1d-vincent-20me']);
+  assert.match(s.gap, /Registered gap/); assert.match(s.gap, /Alabama/); assert.match(s.gap, /no march/);
+  const f = focusOf(s); assert.equal(f.basis, 'clause', 'the aim is the named unit'); assert.equal(f.n, 1); assert.ok(f.nearest <= 1, 'the aim point is where the 20th Maine stands: ' + f.nearest);
+  stage.apply(s.t); const ix = id => L.units.findIndex(u => u.id === id), m = ix('us-5c-1d-vincent-20me'), a = ix('cs-1c-hood-law-15al'); assert.ok(stage.present[m]);
+  if (stage.present[a]) assert.ok(Math.hypot(stage.cx[a] - stage.cx[m], stage.cz[a] - stage.cz[m]) > 1000, 'the Alabama regiments are where the layer put them, over a kilometre off');
 });

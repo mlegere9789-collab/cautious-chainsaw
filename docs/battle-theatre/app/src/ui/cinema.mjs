@@ -6,13 +6,14 @@ import { FRAMING_NOTE, SHOTS, chapterOf, stepChapter } from '../director.mjs';
 import { skyWord } from './chrome.mjs';
 
 export function mountCinema(th) {
-  const sc = th.scope, root = th.root, $ = s => root.querySelector(s), btn = $('#bt-cinema'), exit = $('#bt-cine-exit'), when = $('#bt-cine-when'), what = $('#bt-cine-what'), tier = $('#bt-cine-tier'), list = $('#bt-cine-list');
-  let hideT = 0, last = '', shotTitle = '', shotNote = '', framingNote = '', cur = -1, paused = false;
+  const sc = th.scope, root = th.root, $ = s => root.querySelector(s), btn = $('#bt-cinema'), exit = $('#bt-cine-exit'), when = $('#bt-cine-when'), what = $('#bt-cine-what'), tier = $('#bt-cine-tier'), gapEl = $('#bt-cine-gap'), list = $('#bt-cine-list');
+  let hideT = 0, last = '', shotTitle = '', shotGap = '', shotNote = '', framingNote = '', cur = -1, paused = false;
   const rowOf = id => (th.timeline || []).find(r => r.id === id) || null;
   const paint = () => {
     const t = th.state.t, w = th.wx, s = th.sample, cond = [s ? (s.band === 0 ? 'Day' : s.band === 1 ? 'Twilight' : 'Night') : '', w && w.record ? skyWord(w.cloud) : 'No weather record'].filter(Boolean).join(' · ');
-    const k = Math.floor(t * 60) + '|' + cond + '|' + shotTitle; if (k === last) return; last = k;
+    const k = Math.floor(t * 60) + '|' + cond + '|' + shotTitle + '|' + shotGap; if (k === last) return; last = k;
     when.textContent = `${fmtDate(t, true)} · ${fmtTime(t, true)} local mean time`; what.textContent = shotTitle || cond; tier.textContent = shotNote || (shotTitle ? '' : cond ? 'Tier marks stay on: Evidence shows what the record supports.' : '');
+    if (gapEl) { gapEl.textContent = shotGap; gapEl.hidden = !shotGap; }       // round 9 (DEC-CIN9-8): a shot of a registered gap says so on the picture, for as long as it runs
   };
   // the chapters of the film: one chip per shot (the shots of src/director.mjs, each anchored to a timeline row), a pause chip, and the keys [ and ] for the previous and next shot, P to pause.
   // Chosen from the list the film plays from that shot on. The chips are buttons in the page's tab order; the list shows with the exit button and while it holds the focus.
@@ -34,11 +35,11 @@ export function mountCinema(th) {
     else if (th.state.cinema && (e.key === ']' || e.key === '[')) { e.preventDefault(); const n = SHOTS.length, to = th.director && th.director.active ? stepChapter(th.director.i, e.key === ']' ? 1 : -1) : (e.key === ']' ? 0 : chapterOf(n - 1)); th.playFilm(Math.max(0, Math.min(n - 1, to))); showList(); }
     else if (th.state.cinema && (e.key === 'p' || e.key === 'P') && th.director && th.director.active) { e.preventDefault(); th.director.pause(); showList(); }
   });
-  th.bus.on('film-shot', ({ i, shot }) => { const row = rowOf(shot.row) || (th.epilogueRows || []).find(r => r.id === shot.row) || null; cur = i; framingNote = ''; mark(); shotTitle = shot.title; shotNote = `Anchored to timeline row ${shot.row}${row ? ` (${row.tier}, ${row.status || 'status not read'})` : ''}. ${shot.beat ? 'A short beat at the same moment as the shot before it: another way of looking at it, no new event. ' : ''}${FRAMING_NOTE}`; last = ''; paint(); }, sc);
+  th.bus.on('film-shot', ({ i, shot }) => { const row = rowOf(shot.row) || (th.epilogueRows || []).find(r => r.id === shot.row) || null; cur = i; framingNote = ''; mark(); shotTitle = shot.title; shotGap = shot.gap || ''; shotNote = `Anchored to timeline row ${shot.row}${row ? ` (${row.tier}, ${row.status || 'status not read'})` : ''}. ${shot.beat ? 'A short beat at the same moment as the shot before it: another way of looking at it, no new event. ' : ''}${FRAMING_NOTE}`; last = ''; paint(); }, sc);
   th.bus.on('film-framing', ({ basis, n, edge }) => { framingNote = (edge ? ' This place lies at or beyond the edge of the loaded ground (no terrain there): the view is held on the edge, looking out toward it.' : '') + (basis === 'clause-near' ? ` Aimed at the ${n} units the row names that the layer places at this spot at this minute (the others it names stand further out).` : basis === 'clause' ? ` Aimed at the ${n} placed units the row names.` : ` Aimed at the ${n} units the layer places near this spot at this minute (their positions carry their own tiers).`); shotNote += framingNote; last = ''; paint(); }, sc);
   th.bus.on('film-pause', ({ on }) => { paused = on; mark(); }, sc);
-  th.bus.on('film', ({ on }) => { if (!on) { shotTitle = shotNote = framingNote = ''; cur = -1; paused = false; mark(); last = ''; paint(); if (!th.state.cinema) btn.setAttribute('aria-pressed', 'false'); } }, sc);
+  th.bus.on('film', ({ on }) => { if (!on) { shotTitle = shotNote = framingNote = shotGap = ''; cur = -1; paused = false; mark(); last = ''; paint(); if (!th.state.cinema) btn.setAttribute('aria-pressed', 'false'); } }, sc);
   th.bus.on('frame', () => { if (th.state.cinema) paint(); }, sc);
-  th.bus.on('cinema', on => { btn.setAttribute('aria-pressed', String(on)); if (!on) { exit.hidden = true; list.classList.remove('on'); shotTitle = shotNote = ''; } }, sc);
+  th.bus.on('cinema', on => { btn.setAttribute('aria-pressed', String(on)); if (!on) { exit.hidden = true; list.classList.remove('on'); shotTitle = shotNote = shotGap = ''; } }, sc);
   sc.add(() => clearTimeout(hideT));
 }
