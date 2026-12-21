@@ -1,0 +1,297 @@
+[
+{
+"id": "us-art-reserve-horse:0195",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0195",
+"unit_id": "us-art-reserve-mcgilvery-15ny",
+"field": "strength",
+"value": {
+"low": 70,
+"high": 70,
+"men": "officers_and_men",
+"officers": 2,
+"enlisted": 68,
+"scope": "battery",
+"text_figure": "2 officers and 68 men"
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R319",
+"printed_page": 884,
+"offset": 3120104,
+"quote": "Fifteenth New York, 2 officers and 68 men",
+"note": "Taken into action in the battle of 2 and 3 July (the footnote names no day; the report it belongs to narrates both days). The text layer prints 3 officers for the Fifteenth New York; the page prints 2 (the four batteries then add to the printed total of 15 officers). Footnote to the report of McGilvery (OR27-1-R318, p. 884; it stands at the foot of the page where Phillips's report begins): the number taken into action by the First Volunteer Brigade, battery by battery; the page prints 15 officers and 368 men in all, which is the sum of the four batteries (the text layer also prints i for the 5 officers of C and F).",
+"anchor": [
+{
+"text": "If AJOR: I have the honor to forward a report of the battery during the action of July 3 and 3.",
+"offset": 3119797
+},
+{
+"text": "On tiie morning of the 2d, I marched from Taneytown toward Gettysburg, and came into park near the battle-field.",
+"offset": 3120335
+}
+],
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 908,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 908,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0195.png",
+"sha256": "5d161d491ab91d41af2094eecd3a8c6e4584adc7a7f54a6cacabde80470aeb1a",
+"box": [
+150,
+2340,
+1560,
+2490
+]
+},
+"ocr_reading": "Fifteenth New York, 3 officers and 68 men",
+"printed_reading": "Fifteenth New York, 2 officers and 68 men",
+"changes": [
+{
+"ocr": "3",
+"printed": "2"
+}
+]
+}
+},
+"first_readings": [
+{
+"sample": "s2",
+"verdict": "borderline",
+"class": "tier / day source",
+"what_is_wrong": "Figures are right (scan crop prints 'Fifteenth New York, 2 officers and 68 men'; 4+4+2+5=15 officers, 100+100+68+100=368 men). But the footnote belongs to McGilvery's report (R318: the asterisk stands after his signature) and the line's own note says 'the footnote names no day; the report it belongs to narrates both days'; the two anchors that carry 2-3 July are from Phillips's report (R319: 'the action of July 3 and 3 [2 and 3]', 'On the morning of the 2d') - another report. A day carried by another report's passage is inferred under DEC-QC19-TIER, so documented is arguable; the note should name the McGilvery report passage, not an anchor of Phillips.",
+"proposed_correction": "tier inferred (or anchor a sentence of McGilvery's own report that dates the brigade's action to 2 and 3 July); note to say which report the footnote belongs to and which report prints the days.",
+"source_passage_evidence": "OR27-1 p.884 offset 3117000-3120300: McGilvery signature then '*' footnote 'The number taken into action by this brigade was as follows: E, Massachusetts Artillery, 4 officers and 100 men; Ninth Massachusetts, 4 officers and 100 men; Fifteenth New York, 2 officers and 68 men; and C and F ... 5 officers and 100 men; making a total of 15 officers and 368 men' (scan); Phillips report heading follows."
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0240",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0240",
+"unit_id": "us-art-reserve",
+"field": "ammunition",
+"value": {
+"rounds_expended": 11653,
+"rounds_on_hand": null,
+"by_type": {}
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R315",
+"printed_page": 876,
+"offset": 3088720,
+"quote": "Rounds of anununition expended, about 11, 653",
+"note": "Tyler's statement of 4 July (the OCR prints anununition and 11, 653). The statement is marked: but see revised statement.",
+"waive_numbers": "the OCR prints 11, 653 with a comma and a space for 11,653",
+"anchor": [
+{
+"text": "From the ammunition train, as already stated, seventy wagon-loads were issued on the night of the 2d to the batteries of the army, and, as shown by the report of my ordnance officer, 10,090 rounds were issued to batteries outside of the reserve during the battle.",
+"offset": 3083852
+},
+{
+"text": "My thanks are also due Captain Robertson, who did excellent service in withdrawing the reserve batteries during the confusion attending the heavy cannonading of the 3d, and upon whom devolved the command of the batteries during a temporary indisposition that succeeded the fall from my horse.",
+"offset": 3087821
+},
+{
+"text": "servant, R. O. TYLER, Brigadier- General of",
+"offset": 3088222
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "hedge_missing_and_note_marker",
+"what_is_wrong": "(1) The quote reads 'Rounds of ammunition expended, about 11,653' (scan: 'expended, about ........ 11,653') but the line has no hedge field ({word: about, bound: approx}) and rounds_expended 11653 stands as an exact figure; the HEDGE rule missed it because the text layer prints '11, 653' with a space (hedge_in_text reads 653, not 11653). (2) The note says 'The statement is marked: but see revised statement'; on the scan the asterisks stand only on the two loss lines (Officers wounded *, Privates killed, wounded, and missing *) and the footnote '* But see revised statement, p. 187' is about the losses (the Return, p. 187), not the ammunition lines, so the sentence reads as if the ammunition figure were superseded.",
+"proposed_correction": "Add hedge {word: about, bound: approx}; note: the asterisks and the footnote 'But see revised statement, p. 187' belong to the two casualty lines above, not to the rounds.",
+"source_passage_evidence": "OR27-1 p.876 Tyler, Near Gettysburg July 4 1863, 2 p. m.: 'Officers wounded * 14 / Privates killed, wounded, and missing * 216 / Rounds of ammunition expended, about 11,653 / Rounds of ammunition on hand 3,900'; footnote p.876 '* But see revised statement, p. 187.'"
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0243",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0243",
+"unit_id": "us-art-reserve-mcgilvery",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "guns of the batteries of the brigade named in the passages below",
+"count": 20,
+"type_id": null,
+"type_candidates": []
+}
+],
+"total": 20,
+"state": "present",
+"scope": "brigade"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-art-reserve-horse:0153",
+"us-art-reserve-horse:0155",
+"us-art-reserve-horse:0157",
+"us-art-reserve-horse:0159"
+],
+"note": "Sum of the guns that Hunt (and the state volumes) state for the batteries of the brigade on one day: Phillips' six, Bigelow's four, Hart's four and Thompson's six guns (C and F), on 2 July. Not a figure printed for the brigade."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "conflict_not_carried",
+"what_is_wrong": "Derived brigade total 20 takes Bigelow's four guns (alternative A of the conflict set us-art-reserve-mcgilvery-9ma|guns|1863-07-02-present) and does not say so; under alternative B (six guns, us-art-reserve-horse:0278) the same sum is 22. The note states no other figure and carries no conflict/alt. Sum itself (6+4+4+6=20) is right.",
+"proposed_correction": "Note should say the sum rests on Hunt's four guns for the Ninth Massachusetts (22 if the six of alternative B are taken), or carry the scenario; or give the derived line the same conflict membership.",
+"source_passage_evidence": "Lines 0153 (6), 0155 (4, conflict alt A), 0157 (4), 0159 (6); 0278 alt B six guns; Hunt OR27-1 p.235"
+}
+]
+},
+{
+"id": "us-cav:0185",
+"line": {
+"type": "evidence",
+"id": "us-cav:0185",
+"unit_id": "us-cav-3d",
+"field": "strength",
+"value": {
+"low": 3500,
+"high": 3500,
+"men": "not_stated",
+"scope": "Third Division when Kilpatrick took command",
+"text_figure": "The actual strength of the division was 3,500"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-29",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R359",
+"printed_page": 991,
+"offset": 3488877,
+"quote": "The actual strength of the division was 3,500, although it numbered on paper upward of 4,000 men for duty.",
+"note": "Kilpatrick's report on assuming command of the former Stahel division on the morning of 29 June; he says \"actual strength\" and does not say whether officers are counted.",
+"anchor": [
+{
+"text": "Captain: I have the honor to submit the following report of the part taken by the Third Division in the Maryland and Pennsylvania campaign : On June 29, in compliance with orders from headquarters Cavalry Corps, I assumed command of the Third Division, till then known as Stahel's division.",
+"offset": 3488536
+},
+{
+"text": "command of the Third Division, till then known",
+"offset": 3488796
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note_unprinted_detail",
+"what_is_wrong": "The note says Kilpatrick assumed command \"on the morning of 29 June\"; the report prints \"On June 29 ... I assumed command\" (no morning); \"On the morning of June 29\" is printed only for the First Brigade leaving Frederick, in the next paragraph. Value (3,500), unit, page and day are right.",
+"proposed_correction": "Note: \"on 29 June\" (drop \"the morning of\").",
+"source_passage_evidence": "OR27-1 p.991 Kilpatrick, Aug 10 1863: \"On June 29, in compliance with orders ... I assumed command of the Third Division ... The actual strength of the division was 3,500, although it numbered on paper upward of 4,000 men for duty. On the morning of June 29, the First Brigade ... left Frederick City\""
+}
+]
+},
+{
+"id": "us-cav:0270",
+"line": {
+"type": "evidence",
+"id": "us-cav:0270",
+"unit_id": "us-cav-2d-gregg-4pa",
+"field": "horses",
+"value": {
+"present": 250,
+"note": "horses the regiment had when it left Gettysburg; sixty could keep up when it reached Marion"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-06",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S024",
+"printed_page": 840,
+"offset": 903446,
+"quote": "two hundred and fifty horses which we had when we left Gettys burg, only sixty were able to keep up when we reached Marion",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the account of the Fourth Pennsylvania Cavalry in its section, of the pursuit after the battle: the movement was so rapid that of the two hundred and fifty horses the regiment had when it left Gettysburg only sixty could keep up when it reached Marion. The day, 6 July 1863, is that of the sentence anchored (at Fayetteville on the 6th, the day the regiment moved toward Marion): the figure is of the march of the pursuit; inferred. The figure is of horses that left Gettysburg, not of the horses present on the field.",
+"anchor": [
+{
+"text": "On the 6th, at Fayetteville, we were ordered to advance toward Greencastle",
+"offset": 902998
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "asof_day_of_count",
+"what_is_wrong": "Value is 250 horses 'when we left Gettysburg' (the pursuit began on 5 July: 'On the morning of the 5th we were ordered to advance to Gettysburg ... Now began the pursuit'); as_of 1863-07-06 is the day of the anchored sentence and of the count of 60 at Marion, which the note admits ('The day, 6 July 1863, is that of the sentence anchored'). So the 250 is dated a day after it was true. Sibling us-cav:0282 (Doster's report) carries the same 6 July.",
+"proposed_correction": "as_of 1863-07-05/1863-07-06 (250 on leaving Gettysburg on 5 July, 60 at Marion on 6 July), note saying so; or keep 6 July only if the owner accepts the convention that the day is the report's sentence.",
+"source_passage_evidence": "PA-GB-1914-v2 p.839-840 (offset ~903000): 'On the morning of the 5th we were ordered to [p.840] advance to Gettysburg ... Now began the pursuit ... On the 6th, at Fayetteville ... two hundred and fifty horses which we had when we left Gettysburg, only sixty were able to keep up when we reached Marion'; footnote 'Continued the pursuit on the 6th to Marion'."
+}
+]
+},
+{
+"id": "us-cav:0293",
+"line": {
+"type": "evidence",
+"id": "us-cav:0293",
+"unit_id": "us-cav-3d-farnsworth-1vt",
+"field": "strength",
+"value": {
+"low": 840,
+"high": 840,
+"men": "not_stated",
+"scope": "regiment, men reported present for duty after the consolidation of the Third Division",
+"text_figure": "840 men reported present for duty"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-28",
+"source_id": "us-cav:0288",
+"part": null,
+"report_id": null,
+"printed_page": null,
+"offset": 1476580,
+"quote": "The regiment was now in good condition, having 840 men reported present for duty",
+"note": "Benedict, Vermont in the Civil War, vol. 2, the chapter of the First Cavalry Regiment, p. 592 (checked against the page): after the division was consolidated at Frederick City on 28 June 1863 into the Third Division under Kilpatrick, with the First Vermont in Farnsworth's brigade, 'The regiment was now in good condition, having 840 men reported present for duty and about 600 actually in the ranks.' This is the figure of the reports (present for duty); the count of men in the ranks is the second figure of the same sentence. The sentence says 'now', after the reorganization of the 28th, and no later day is printed beside it: the day is the 28th.",
+"anchor": [
+{
+"text": "In this re-arrangement the First Vermont, Fifth New York, Eighteenth Pennsylvania and the First West Virginia cavalry constituted the First brigade",
+"offset": 1475756
+}
+],
+"distinct_basis": "this figure is the number reported present for duty, a count of the reports; the other figure of the sentence, about 600, is the number actually in the ranks, a different kind of count"
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "day_point_from_loose_now",
+"what_is_wrong": "as_of is the single day 1863-06-28. Benedict prints 'Here on the 28th General Stahel was relieved ... the division was consolidated ... The regiment was now in good condition, having 840 men reported present for duty and about 600 actually in the ranks', followed by undated officer changes (Major Wells returned, Major Collins resigned, ...). 'now' is a loose time after the reorganization; the sentence gives no day for the figure, so a one-day as_of states more than the passage prints (the note presents the 28th as the day: 'the day is the 28th'). Value 840, scope and tier (inferred) are right; page 592 cannot be checked in the held text (no page model).",
+"proposed_correction": "State as_of as the period of the reorganization (e.g. 1863-06-28 onward, to the unit's next dated report) or say in the note that the figure is placed on 28 June as the day of the reorganization the sentence follows, not a day the book gives for the figure.",
+"source_passage_evidence": "Benedict vol.2 (us-cav:0288) at offset 1476580: preceding sentence 'Here on the 28th General Stahel was relieved of the command, and the division was consolidated into two brigades ... The regiment was now in good condition, having 840 men reported present for duty and about 600 actually in the ranks. Major Wells had returned ...'"
+}
+]
+}
+]
