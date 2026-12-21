@@ -695,6 +695,26 @@ def qc23c_tests():
         ok('QC-23 NOLOSS_DAY_IN_SPAN: the same line on 2 July is not a hit', not Q.line_findings(dict(l, as_of='1863-07-02')))
 
 
+def qc24c_tests():
+    import kit_evidence_qc24c as Q
+    m = {'type': 'evidence', 'id': 'us-3c-2d:0900', 'unit_id': 'us-3c-2d-carr-11nj', 'field': 'strength', 'basis': 'taken_into_action', 'tier': 'documented', 'as_of': '1863-07-02', 'quote': 'Number engaged, 275 ;',
+         'value': {'low': 275, 'high': 275, 'men': 'officers_and_men', 'scope': 'regiment'}}
+    ok('QC-24 MEN_SPLIT_UNPRINTED: a figure of men engaged with no split printed', [c for c, _m in Q.line_findings(m)] == ['MEN_SPLIT_UNPRINTED'])
+    ok('QC-24 MEN_SPLIT_UNPRINTED: not_stated is no hit', not Q.line_findings(dict(m, value=dict(m['value'], men='not_stated'))))
+    ok('QC-24 MEN_SPLIT_UNPRINTED: a printed split (and its OCR form) is no hit', not Q.line_findings(dict(m, quote='about 160 ofiicers and men')) and not Q.line_findings(dict(m, quote='386, all told')))
+    d = {'type': 'evidence', 'id': 'cs-art-3c:0900', 'unit_id': None, 'unit_name': 'Company A (Ross), Sumter Battalion', 'field': 'roster', 'basis': 'organization_table', 'tier': 'documented', 'as_of': '1863-07-01/1863-07-03',
+         'quote': 'Company A, Capt. Hugh M. Ross.', 'value': {'designation': 'Company A, Sumter Battalion', 'kind': 'battery', 'place': 'Sumter Battalion (Lane)'}}
+    ok('QC-24 DOC_TABLE_DESIGNATION_UNANCHORED: a battalion that only the heading prints', [c for c, _m in Q.line_findings(d)] == ['DOC_TABLE_DESIGNATION_UNANCHORED'])
+    ok('QC-24 DOC_TABLE_DESIGNATION_UNANCHORED: the heading as an anchor, the name in value.detail, or an inferred line is no hit', not Q.line_findings(dict(d, anchor=[{'text': 'Artillery (Sumter Battalion). Maj. John Lane.', 'offset': 1}]))
+       and not Q.line_findings(dict(d, value=dict(d['value'], detail='the Sumter Battalion is the heading above the row'))) and not Q.line_findings(dict(d, tier='inferred')))
+    g = {'type': 'evidence', 'id': 'us-1c:0900', 'unit_id': 'us-1c-2d-baxter-90pa', 'field': 'arms', 'basis': 'state_volume', 'tier': 'inferred', 'as_of': '1863-07-01/1863-07-03', 'quote': 'altered smooth-bore muskets, which were not exchanged',
+         'value': {'weapons': [{'printed': 'altered smooth-bore muskets', 'note': 'the catalog has no item for an altered, flintlock-converted smooth-bore musket'}]}}
+    ok('QC-24 VALUE_NOTE_GLOSS: a catalog remark with a word the passage does not print', [c for c, _m in Q.line_findings(g)] == ['VALUE_NOTE_GLOSS'])
+    ok('QC-24 VALUE_NOTE_GLOSS: the remark without the gloss is no hit', not Q.line_findings(dict(g, value={'weapons': [{'printed': 'altered smooth-bore muskets', 'note': 'the catalog has no item for altered smooth-bore muskets'}]})))
+    k = {'type': 'evidence', 'id': 'us-1c:0901', 'unit_id': 'us-1c-3d-stone-150pa', 'field': 'dress', 'basis': 'regimental_history', 'tier': 'inferred', 'as_of': '1863-07-01', 'quote': 'shelter-tent', 'value': {'items': [{'printed': 'shelter-tent', 'note': 'the kit marks the shelter half as unlikely in July 1863'}]}}
+    ok('QC-24 VALUE_NOTE_GLOSS: a statement about what the kit marks', [c for c, _m in Q.line_findings(k)] == ['VALUE_NOTE_GLOSS'])
+
+
 def qc23b_tests():
     import kit_evidence_qc23b as Q
     b = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'field': 'dress', 'kit_field': 'badge', 'tier': 'inferred', 'as_of': '1863-01-25/1863-04-27',
@@ -736,6 +756,7 @@ def main():
     qc22b_tests()
     qc23b_tests()
     qc23c_tests()
+    qc24c_tests()
     qc18_tests()
     plan_tests()
     try:
