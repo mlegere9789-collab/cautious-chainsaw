@@ -10,7 +10,7 @@ export const SHADOW_LIFT = 12, SKY_AMBIENT = [0.16, 0.22, 0.34];      // levels 
 /** Round 10 (DEC-CIN10-1): where the canopy reveal shows the ground under a thinned wood at night, the eye is looking into shadow: the shadow lift (below) is in play in proportion to the reveal's strength w (0..1) and to how
  *  much night there is (tint.night), at most REVEAL_SHADOW of its full weight, never less than the low-light adaptation already gives. Zero by day, at dusk (tint.night 0), with no reveal, and with the adaptation switched off.
  *  Plausible-procedural, the same basis as the shadow lift; the floor of Q10 is not touched. A pure function of the tint and the reveal strength. */
-export const REVEAL_SHADOW = 0.8;
+export const REVEAL_SHADOW = 1.0;
 export function withRevealShadow(tint, w, adaptOn = true) {
   if (!adaptOn || !(w > 0) || !(tint && tint.night > 0)) return tint; const k = REVEAL_SHADOW * clamp01(tint.night) * clamp01(w), sh = Math.max(tint.shadow || 0, k);
   return sh === (tint.shadow || 0) ? tint : { ...tint, shadow: sh };
