@@ -1,0 +1,83 @@
+{
+ "batch": "b02",
+ "reader": "first reader (independent)",
+ "lines": 68,
+ "snapshot": "422ca880f69b5c6624a38822d62d7794c515db5f",
+ "counts_by_sample": {
+  "main": {
+   "ok": 38,
+   "defect": 2,
+   "borderline": 4,
+   "unreadable": 0,
+   "n": 44
+  },
+  "s1": {
+   "ok": 19,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0,
+   "n": 20
+  },
+  "s2": {
+   "ok": 4,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0,
+   "n": 4
+  }
+ },
+ "counts_total": {
+  "ok": 61,
+  "defect": 2,
+  "borderline": 5,
+  "unreadable": 0,
+  "n": 68
+ },
+ "defects": [
+  {
+   "id": "us-3c-2d:0075",
+   "sample": "main",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-3c-1d:0187",
+   "sample": "main",
+   "class": "day_too_wide"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-3c-1d:0305",
+   "sample": "main",
+   "class": "value_semantics"
+  },
+  {
+   "id": "cs-hood:0137",
+   "sample": "main",
+   "class": "note_basis"
+  },
+  {
+   "id": "cs-pickett:0077",
+   "sample": "s1",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-2c-2d3d:0329",
+   "sample": "main",
+   "class": "value_unsupported"
+  },
+  {
+   "id": "us-11c:0169",
+   "sample": "main",
+   "class": "note_unprinted"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "None: every OR27 image_row / ocr_corrected / image_read line was read on a rendered scan page or the held 300-dpi crop; state-volume and SHSP/memoir lines (cs-cav:0190 SHSP-05, cs-pickett:0077 LONGSTREET-1896, us-1c:0508, us-1c:0799, us-2c-2d3d:0329/0470/0556, us-3c-1d:0305, us-3c-2d:0210, us-5c:0205, us-11c:0294) have no held scan (DEC-GAP23-SCANLESS) and were judged on the held text layer; no digit that decides a claim was left unreadable.",
+ "notes": [
+  "Duplicate id us-2c-2d3d:0045 appears in both main and s1 (identical line); one reading, two verdict rows.",
+  "Evidence lines were taken from the frozen batch b02.json; held source texts and scan PDFs are under tmp/ of the working tree (not versioned); sibling lines and sources.json were read from the working tree for context only.",
+  "Scan pages were rendered with pdftoppm into a private scratch directory (deleted at the end).",
+  "Notes that quote other reports (Humphreys R158, Carr R160, Burling R174, Longstreet R430, Johnson R481, Hazard R132, Merritt R340, Meade, Hooker's circular OR-25-1 p.152, Brewster R169, Daniels R369, Robertson R368, Moseley R498, Rodes R506, Cogswell R288, Grimes R289) were spot-checked against the held text and agree."
+ ]
+}
