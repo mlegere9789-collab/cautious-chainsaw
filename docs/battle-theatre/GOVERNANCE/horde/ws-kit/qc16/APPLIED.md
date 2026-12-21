@@ -1,0 +1,3 @@
+# QC-16 fixes: applied
+
+Disposition by disposition (all 14 confirmed, none refused) and the sweep results are in QC-SWEEP-4-LOG.md, section 'QC-16 fixes'. Lines edited: the 14 of dispositions.json (army-hq:0043, 0222; us-art-corps:0045; us-2c-1d:0471; cs-art-1c:0100; us-art-reserve-horse:0175; us-1c:0471, 0472; us-3c-1d:0286; cs-cav:0253, 0254; us-2c-2d3d: 20 lines 0467-0486) and, from the sweeps: army-hq:0044, 0140; cs-cav:0192, 0209, 0222; us-1c:0133, 0439, 0465; us-3c-2d:0188, 0189; us-2c-2d3d:0379; us-3c-1d:0306; us-5c:0213; and 15 null-unit lines (us-1c:0377-0379, 0600-0601; army-hq:0022, 0024, 0026; cs-art-3c:0059; us-2c-1d:0118, 0120, 0121; us-3c-1d:0149, 0334, 0335).

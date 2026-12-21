@@ -68,7 +68,8 @@ RULE_CODES = ('ASOF_NARROW', 'ASOF_WIDE', 'ASOF_POINT', 'TIER_UNIT', 'VALUE_NAME
               'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'QUALIFIED_FIGURE_BOUND', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'GAP_TERMS_COVER_FIELD', 'CLAIM_TOKENS_IN_SUPPORT', 'QUOTE_NAMES_UNIT', 'ASOF_DAY_IN_SUPPORT', 'GAP_SCOPE_DECLARED', 'GAP_SEARCH_ALL_SOURCES',
               'NAME_SHAPE', 'NAME_GIVEN_PRINTED', 'ROLE_AIDE_PRINTED', 'TEXT_FRAGMENT', 'DAY_SENTENCE_FALSE', 'GAP_NOTE_PROCESS',
               'SUPERSEDE_NAME', 'DAY_STUB', 'PROCESS_WORDING', 'SENTENCE_REPEATED', 'NOTE_COPIED', 'NOTE_COPIED_FAR',
-              'ASOF_NOTE_DAY_UNPROVEN', 'ASOF_NOTE_DAY_ONLY')
+              'ASOF_NOTE_DAY_UNPROVEN', 'ASOF_NOTE_DAY_ONLY',
+              'PROCESS_PRODUCT', 'DAY_SUPPORT_FOREIGN', 'DAY_ANCHOR_FAR', 'PRINTED_NAMES', 'TIER_UNIT_NAME')
 GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DAY1', 'COMPONENT_CLASH', 'SAME_PASSAGE_ASOF', 'NOTE_ASOF_STALE', 'COMPUTED_BOUND', 'ENGAGED_YES_UNSUPPORTED',
                'BREAKDOWN_SUM', 'DUPLICATE_LINE', 'PROCESS_TRACE', 'ENGAGED_NO_UNSUPPORTED', 'ENGAGED_MISREAD', 'DISTINCT_BASIS_VS_CONFLICT', 'SAME_PASSAGE_TIER', 'DETAIL_UNITS_IN_QUOTE', 'RANK_PRINTED_FORM', 'RANK_NOT_PRINTED', 'DIGITS_WAIVER_NOT_SCANNED', 'ROW_ARITHMETIC', 'NOTE_COPIED_FAR')        # judged over the lines of a group, not of one line; a waiver of these cannot be stale-checked line by line
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
@@ -77,7 +78,7 @@ GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DA
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
-ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
+ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY', 'PRINTED_NAMES')     # rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
 
 def level(code):

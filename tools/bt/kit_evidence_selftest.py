@@ -397,8 +397,24 @@ def plan_tests():
     ok('ordinal words: 76 -> Seventy-sixth, 150 -> One hundred and fiftieth, 3 -> Third', [P.int_to_ordinal_word(x) for x in (76, 150, 3)] == ['Seventy-sixth', 'One hundred and fiftieth', 'Third'], [P.int_to_ordinal_word(x) for x in (76, 150, 3)])
 
 
+def qc16_tests():
+    import kit_evidence_qc16 as Q16
+    base = {'type': 'evidence', 'id': 't:0001', 'tier': 'documented', 'basis': 'report_text', 'as_of': '1863-07-04', 'quote': 'x', 'anchor': [], 'value': {}}
+    o = dict(base, note='as_of is the window the Battle Theatre models')
+    ok('QC-16 PROCESS_PRODUCT flags the product wording', any(c == 'PROCESS_PRODUCT' for c, _m in Q16.line_findings(o)))
+    o = dict(base, quote='On the 4th of November, four men charged', source_id='t:plain')
+    ok('QC-16 DAY_SUPPORT_FOREIGN: the 4th of November is no 4 July', any(c == 'DAY_SUPPORT_FOREIGN' for c, _m in Q16.line_findings(o)))
+    o = dict(base, quote='On the 4th of July, four men charged')
+    ok('QC-16 DAY_SUPPORT_FOREIGN: the 4th of July is', not any(c == 'DAY_SUPPORT_FOREIGN' for c, _m in Q16.line_findings(o)))
+    o = dict(base, tier='inferred', quote='a carbine made in Richmond', value={'weapons': [{'printed': 'a carbine like a short Springfield rifle'}]})
+    ok('QC-16 PRINTED_NAMES: Springfield is not in the quote', any(c == 'PRINTED_NAMES' for c, _m in Q16.line_findings(o)))
+    o = dict(base, unit_id=None, unit_name='12th Vermont', quote='the Twelfth Regiment, under command of Colonel Blunt')
+    ok('QC-16 TIER_UNIT_NAME: the state is not named', any(c == 'TIER_UNIT_NAME' for c, _m in Q16.line_findings(o)))
+
+
 def main():
     tests()
+    qc16_tests()
     plan_tests()
     try:
         import kit_overrides_selftest as OT
