@@ -4848,3 +4848,18 @@ PAGE_LINEID_FUSED (13 hits, 13 true), NOTE_STATEMENT_POINTER (46, 46), NOTE_EDIT
 
 ### Checks
 26 groups plain (`--coverage --require-complete`) and `--strict`: exit 0 each, 0 errors. `kit_evidence_selftest.py` 246 checks, 0 failed. `tests/governance/test_kit_evidence_*.py`: 545 passed. `check_governance.py` exit 0. `kit_evidence_digitread.py --verify-images`: 132 image_read lines, 0 failed.
+
+## QC-20 fixes, part A: notes, template sentences, attribution, place strings and values beyond the quote (December 2026)
+
+Lane: the confirmed lines of QC-20 (main sample 7.7% (5.2-11.2), changed lines 10.5%, image-read 3.3%; target 2%) whose class is note, template sentence, attribution, place string or a value that rests beyond the quote, each re-read on the source, and then the families of them probed over the whole population of the 26 groups: the sample rates of QC 17 to QC 20 (10.0, 8.0, 5.7, 7.7) do not converge when only sampled lines are fixed. Record: `qc20/APPLIED-PART-A.md` (line by line and per family, found / fixed / left), `qc20/CHANGED-IDS-PART-A.json` (284 lines). Decisions: DEC-QC20-NAME, DEC-QC20-MUSPLACE, DEC-QC20-MOMENT.
+
+### What the probes found (families over the 26 groups)
+- The template 'so no anchor can tie him to it' stood on 46 lines; nine contradicted an anchor that printed the surname or the heading and the signature (us-3c-1d:0218, 0225, 0284, 0285, 0321, us-art-corps:0253, 0256, 0263, 0270, 0271). One of them (us-3c-1d:0285) rested on the anchor of another man of the surname, a Confederate Colonel W. H. Taylor.
+- Moments: Hunt's report prints no 'evening' on p. 231 and no hour on p. 238; 10 lines carried a moment the passage does not print, four notes quoted 'the evening' as Hunt's words.
+- The 36 musicians lines carry the one place of the roster identity; the scope of each passage is now in its note (DEC-QC20-MUSPLACE).
+- Stale sentences: 'as_of stays empty' beside a set as_of (3), 'the date is not set (as_of is the span the text supports)' beside a one-day as_of (7).
+- An unsourced gloss of 'aggregate present' on 32 return rows; four facts of other reports in the value of documented lines (army-hq:0140, us-1c:0486, 0623, 0628); a wrong cross-day total (us-art-reserve-horse:0131); captured arms read as the arms of a regiment (cs-cav:0249, 0250, 0257); Imboden's command placed in Stuart's Division (cs-cav:0089, 0218); 36 documented report lines whose given name neither the quote nor an anchor prints (DEC-QC20-NAME: inferred).
+- Left to part B (days, tiers, conflict keys): the lists in `APPLIED-PART-A.md`; the 16 organization-table rows whose given name expands printed initials stay documented by DEC-QC20-NAME.
+
+### Rules (tools/bt/kit_evidence_qc20a.py; tests/governance/test_kit_evidence_qc20a.py 19 tests; 19 checks in kit_evidence_selftest.py)
+NOTE_NO_ANCHOR_TIE (46 lines, 46 true), NOTE_ASOF_UNSET_STALE (10, 10), NOTE_COLUMN_GLOSS (32, 32), MOMENT_NOT_PRINTED (10, 10), NAME_GIVEN_OUTSIDE_DOC (36, 36), STRAY_ANCHOR_NAME (5: 3 true, 2 the text layer's reading of the quoted man, waived with reasons), VALUE_NOTE_OTHER_PASSAGE (2, 2), MUSICIAN_SCOPE_UNSTATED (36, 36), NOTE_PARTS_SUM (0 on the snapshot: the one true case is a cross-day sum, checked by hand): measured on the snapshot 21bd7538 and read; all at error, 0 unwaived hits in the 26 groups after the fixes. Registered in RULE_CODES and in the contract table of kit_evidence_lib.py (PLAN.md is regenerated downstream).

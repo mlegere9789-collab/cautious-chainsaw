@@ -25,6 +25,7 @@ import kit_evidence_qc18b as Q18B
 import kit_evidence_qc19a as Q19A
 import kit_evidence_qc19b as Q19B
 import kit_evidence_qc20b as Q20B
+import kit_evidence_qc20a as Q20A
 import kit_evidence_digitread as DR
 import kit_evidence_asofnote as AN
 import kit_gap_precision as GP
@@ -706,7 +707,7 @@ def check_evidence(R, n, o, units, order, kit, cat):
         for c, m in bfind:
             E(c, m)
         o_n = Q15.rules_view(o, R.lines)         # a name carried from the line this one supersedes is read as the name the line's own quote prints (SUPERSEDE_NAME judges the carry)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, (anchor_text + ' ' + Q15.basis_support_text(o, bdays)).strip(), anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs, bdays) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + Q15.line_findings(o, R.lines) + Q16.line_findings(o, anchor_recs) + Q17.line_findings(o) + Q18B.line_findings(o) + Q19A.line_findings(o) + Q19B.line_findings(o) + Q20B.line_findings(o) + Q18.line_findings(o, entry, anchor_recs) + AN.line_findings(o, src, start, end, anchor_recs, bdays))
+        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, (anchor_text + ' ' + Q15.basis_support_text(o, bdays)).strip(), anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs, bdays) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + Q15.line_findings(o, R.lines) + Q16.line_findings(o, anchor_recs) + Q17.line_findings(o) + Q18B.line_findings(o) + Q19A.line_findings(o) + Q19B.line_findings(o) + Q20B.line_findings(o) + Q20A.line_findings(o, getattr(src, 'raw', None), start, end) + Q18.line_findings(o, entry, anchor_recs) + AN.line_findings(o, src, start, end, anchor_recs, bdays))
         for c, m in errs_r:
             (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:

@@ -464,6 +464,34 @@ def qc19a_tests():
     ok('QC-19 TOTAL_NOT_CARRIED: the printed total is not entered', 'TOTAL_NOT_CARRIED' in codes(dict(base, note='The print says total, 153, but the three kinds add to 152, so the total is not entered.')))
 
 
+def qc20a_tests():
+    import kit_evidence_qc20a as Q
+    base = {'type': 'evidence', 'id': 't:0001', 'field': 'commander', 'tier': 'documented', 'basis': 'report_text', 'quote': 'Col. Wm. Smith, commanding', 'value': {'name': 'William Smith'}}
+    codes = lambda o, raw=None, a=None, b=None: [c for c, _m in Q.line_findings(o, raw, a, b)]
+    ok('QC-20 NOTE_NO_ANCHOR_TIE: the template that says no anchor can tie the man', 'NOTE_NO_ANCHOR_TIE' in codes(dict(base, note='the unit is named only by the heading, so no anchor can tie him to it and the line is inferred')))
+    ok('QC-20 NOTE_NO_ANCHOR_TIE: a note that says what the anchors print is not a hit', 'NOTE_NO_ANCHOR_TIE' not in codes(dict(base, note='the anchors print the unit in one passage and the name in another, so the line is inferred')))
+    ok('QC-20 NOTE_ASOF_UNSET_STALE: as_of stays empty beside a set as_of', 'NOTE_ASOF_UNSET_STALE' in codes(dict(base, as_of='1863-06-22', note='the year is not printed, so as_of stays empty.')))
+    ok('QC-20 NOTE_ASOF_UNSET_STALE: as_of stays empty beside no as_of is not a hit', 'NOTE_ASOF_UNSET_STALE' not in codes(dict(base, note='the year is not printed, so as_of stays empty.')))
+    ok('QC-20 NOTE_ASOF_UNSET_STALE: the date is not set beside a one-day as_of', 'NOTE_ASOF_UNSET_STALE' in codes(dict(base, as_of='1863-07-16', note='The text does not state the day; the date is not set (as_of is the span the text supports).')))
+    ok('QC-20 NOTE_COLUMN_GLOSS: the unsourced gloss of aggregate present', 'NOTE_COLUMN_GLOSS' in codes(dict(base, note='The aggregate present counts the men present who are not for duty (sick, in arrest) as well.')))
+    raw = 'The batteries passed immediately through the town and were placed on Cemetery Hill. Stevens battery was posted to the right.'
+    s0 = raw.index('Stevens')
+    ok('QC-20 MOMENT_NOT_PRINTED: an evening the passage does not print', 'MOMENT_NOT_PRINTED' in codes(dict(base, moment='evening'), raw, s0, s0 + 15))
+    ok('QC-20 MOMENT_NOT_PRINTED: later in the day carries no claim', 'MOMENT_NOT_PRINTED' not in codes(dict(base, moment='later in the day'), raw, s0, s0 + 15))
+    ok('QC-20 MOMENT_NOT_PRINTED: a quoted time word the passage does not print', 'MOMENT_NOT_PRINTED' in codes(dict(base, note='Hunt gives only "the evening" of the first day.'), raw, s0, s0 + 15))
+    ok('QC-20 NAME_GIVEN_OUTSIDE_DOC: a documented line whose given name is in neither quote nor anchor', 'NAME_GIVEN_OUTSIDE_DOC' in codes(dict(base, quote='Col. W. Smith, commanding')))
+    ok('QC-20 NAME_GIVEN_OUTSIDE_DOC: a given name in the quote is not a hit', 'NAME_GIVEN_OUTSIDE_DOC' not in codes(dict(base, quote='Colonel William Smith, commanding')))
+    ok('QC-20 NAME_GIVEN_OUTSIDE_DOC: an inferred line is not read', 'NAME_GIVEN_OUTSIDE_DOC' not in codes(dict(base, tier='inferred', quote='Col. W. Smith, commanding')))
+    ok('QC-20 NOTE_PARTS_SUM: parts that do not add to the count', 'NOTE_PARTS_SUM' in codes(dict(base, note='4 killed and 14 wounded (2 officers, 13 men) in the report')))
+    ok('QC-20 NOTE_PARTS_SUM: parts that add to the count are not a hit', 'NOTE_PARTS_SUM' not in codes(dict(base, note='4 killed and 11 wounded (2 officers, 9 men) in the report')))
+    ok('QC-20 VALUE_NOTE_OTHER_PASSAGE: a documented value note from another report', 'VALUE_NOTE_OTHER_PASSAGE' in codes(dict(base, value={'name': 'William Smith', 'note': 'assistant inspector-general (acting aide, in the report of the 2nd Wisconsin)'})))
+    mus = dict(base, unit_id='US.SUP.MUSICIAN', field='roster', tier='inferred', value={'designation': 'musicians', 'place': 'the Army of the Potomac'})
+    ok('QC-20 MUSICIAN_SCOPE_UNSTATED: a musicians roster line with no scope sentence', 'MUSICIAN_SCOPE_UNSTATED' in codes(dict(mus, note='Toombs on the Brigade Band.')))
+    ok('QC-20 MUSICIAN_SCOPE_UNSTATED: a line with its scope sentence is not a hit', 'MUSICIAN_SCOPE_UNSTATED' not in codes(dict(mus, note='Toombs. Scope of the passage: one brigade, the brigade of the Thirteenth New Jersey.')))
+    ok('QC-20 STRAY_ANCHOR_NAME: an anchor with another man of the surname', 'STRAY_ANCHOR_NAME' in codes(dict(base, tier='inferred', value={'name': 'William C. L. Taylor'}, anchor=[{'text': 'Twelfth Mississippi, Col. W. H. Taylor.', 'offset': 1}])))
+    ok('QC-20 STRAY_ANCHOR_NAME: an OCR-damaged given name of the same man is not a hit', 'STRAY_ANCHOR_NAME' not in codes(dict(base, tier='inferred', value={'name': 'George F. McFarland'}, anchor=[{'text': 'Report of Lieut. Col. Oeorge F. McFarland, One hundred', 'offset': 1}])))
+
+
 def qc18b_tests():
     import kit_evidence_qc18b as Q
     base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
@@ -520,6 +548,7 @@ def main():
     qc18b_tests()
     qc19a_tests()
     qc19b_tests()
+    qc20a_tests()
     qc20b_tests()
     qc18_tests()
     plan_tests()
