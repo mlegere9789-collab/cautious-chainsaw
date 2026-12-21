@@ -4,6 +4,7 @@ import { speedOfSound } from './audio3d/physics.mjs';
 import { TIER_STYLE } from './config.mjs';
 import { LabelPlacer, ellipsize } from './label-placer.mjs';
 import { infantryWindowAt } from './history/fire-windows.mjs';
+import { planCues, clusterText } from './cue-plan.mjs';
 
 export const LABEL_MAX_W = 260;      // css px: a longer label is cut with an ellipsis (the whole name is on the card)
 
@@ -77,7 +78,7 @@ export class Overlay {
   }
   draw(tMin, opts) {
     const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h); if (this.cinema && this.claims) for (const b of this.claims) this.placer.boxes.push(b);       // the film's own words (caption, legend, notice) are claimed first: a label never prints over them
-    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.individualsFull = 0; this.cueFacts = 0; this.reportFronts = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
+    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.individualsFull = 0; this.cueFacts = 0; this.reportFronts = 0; this.cueQueue = []; this.cueClusters = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
       for (let i = 0, nU = units.length; i < nU; i++) {                      // the layer's units (a drawn gun's detachment is appended after them and has no card)
@@ -95,6 +96,7 @@ export class Overlay {
         if (p[2] < 420 && labels < 14) { if (this.label(c, units[i].short, p[0] + 8, p[1] - 6, '#ecebe6', 12, .9)) labels++; }
       }
     }
+    if (this.show && this.cueQueue.length) this.flushCues(c, tMin);          // round 10 (DEC-CIN10-5): the words of the cues, planned, nearest first
     if (opts.objects) this.drawObjects(c, opts);
     if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);
     if (this.hover >= 0 && this.hover !== this.selected && st.present[this.hover]) this.ring(c, this.hover, '#ffffff', 1.4, false);
@@ -138,7 +140,16 @@ export class Overlay {
     // round 9: the same fire events, in the scene: the rounds the plan has made in the last 10 s and the powder they burned (documented 60 grains each), and the front of the latest report as a ring on the ground, going out at the speed of sound
     const info = this.shotInfo ? this.shotInfo(i, tMin * 60) : null, f = cueFacts(info, tMin * 60, p[2], soundMs(this.tempC)); if (f) this.cueFacts++;
     if (f && f.frontM != null && f.frontM > 2 && f.frontM < Math.max(60, p[2] + 40)) this.drawReportFront(c, i, f.frontM, S);
-    if (p[2] < 900) { this.label(c, 'firing · ' + w.tier, x + 18, y + 16, S.color, 11.5, 1); let dy = 33; if (f) { this.label(c, f.text, x + 18, y + dy, S.color, 10.5, 0.9); dy += 19; } if (f && f.arrivesInS != null && f.arrivesInS >= 0.05) this.label(c, 'the report reaches the eye in ' + f.arrivesInS.toFixed(1) + ' s', x + 18, y + dy, S.color, 10.5, 0.85); }
+    this.cueQueue.push({ i, x, y, dist: p[2], tier: w.tier, f });      // the words wait for the plan (flushCues): with a hundred regiments firing in view the lines of text collided and some were skipped; the rays and the ring above are drawn for every one
+  }
+  // round 10 (DEC-CIN10-5): the words of the fire cues, from the plan (cue-plan.mjs): the nearest few in three lines, the next ones in one, the rest as counts by place on the screen with the tiers of their windows; the words fade with distance.
+  // Every regiment is in exactly one of the three; the label placer still keeps the words off each other and off the film's own words, and says (labelsSkipped) when it cannot.
+  flushCues(c, tMin) {
+    const plan = planCues(this.cueQueue), byI = new Map(this.cueQueue.map(q => [q.i, q])), lab = t => ((TIER_STYLE[t] || TIER_STYLE['open gap']).label || t).toLowerCase();
+    for (const e of plan.full) { const q = byI.get(e.i), S = TIER_STYLE[q.tier] || TIER_STYLE['open gap'], f = q.f; let dy = 16; this.label(c, 'firing · ' + q.tier, q.x + 18, q.y + dy, S.color, 11.5, e.alpha); dy += 17; if (f) { this.label(c, f.text, q.x + 18, q.y + dy, S.color, 10.5, 0.9 * e.alpha); dy += 19; } if (f && f.arrivesInS != null && f.arrivesInS >= 0.05) this.label(c, 'the report reaches the eye in ' + f.arrivesInS.toFixed(1) + ' s', q.x + 18, q.y + dy, S.color, 10.5, 0.85 * e.alpha); }
+    for (const e of plan.short) { const q = byI.get(e.i), S = TIER_STYLE[q.tier] || TIER_STYLE['open gap']; this.label(c, 'firing · ' + q.tier, q.x + 18, q.y + 16, S.color, 11, e.alpha); }
+    for (const g of plan.clusters) { const first = g.members[0], S = TIER_STYLE[g.n === 1 ? first.tier : Object.keys(g.tiers)[0]] || TIER_STYLE['open gap']; if (this.label(c, clusterText(g, lab), g.x + 12, g.y + 14, S.color, 11, g.alpha)) this.cueClusters++; }
+    this.cuePlan = { full: plan.full.length, short: plan.short.length, clusters: plan.clusters.length, total: plan.total, tiers: plan.tiers };
   }
   // the ring of a report on the ground round the unit, radius r metres, 32 points projected (a polyline: the ground is not flat on the screen)
   drawReportFront(c, i, r, S) {
