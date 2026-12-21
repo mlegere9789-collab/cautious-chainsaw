@@ -1,0 +1,126 @@
+{
+ "note": "the two lines that filed the inscription of the 57th New York under the 54th (as they stood before DEC-QC21-WRONGUNIT and DEC-GAP23-WRONGUNIT) and the 57th New York line of the same inscription",
+ "lines": [
+  [
+   "us-11c",
+   {
+    "type": "evidence",
+    "id": "us-11c:0175",
+    "unit_id": "us-11c-1d-gilsa-54ny",
+    "field": "strength",
+    "value": {
+     "low": 175,
+     "high": 175,
+     "men": "not_stated",
+     "scope": "regiment on 2 and 3 July on Cemetery Ridge (the inscription says it engaged the enemy there on those days)",
+     "text_figure": "TOTAL NUMBER ENGAGED, 175"
+    },
+    "basis": "taken_into_action",
+    "tier": "inferred",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "NY-GB-1900",
+    "report_id": "NY1-S082",
+    "printed_page": 406,
+    "offset": 1197744,
+    "quote": "TOTAL NUMBER ENGAGED, 175.",
+    "note": "Inscription of the 54th New York monument, as printed in New York at Gettysburg, vol. 1. The inscription is dated to the two days on Cemetery Ridge; the OCR garbles the dates (\"UL YA2 1803: JuLty 3\"). It gives no figure for the first day. The quoted passage and its anchors give no day; 3 July 1863 are the span the statement describes, not a day the report prints near the quotation.",
+    "anchor": [
+     {
+      "text": "casualties of the Fifty-fourth Regiment New York Volunteers during the",
+      "offset": 1196257
+     },
+     {
+      "text": "5'to NEW YORK INFANTRY, 8p BRIGADE, ist DIVISION, : 2D: GOR ES: (Reverse.) ENGAGED THE ENEMY HERE UL YA2 1803: JuLty 3, oN CEMETERY RIDGE, RESISTING PICKETT'S ATTACK, TOTAL NUMBER",
+      "offset": 1197567
+     }
+    ],
+    "as_of_basis": [
+     {
+      "day": "1863-07-02",
+      "offset": 1193264,
+      "text": "Towards the evening of July 2d",
+      "context": {
+       "offset": 1192279,
+       "text": "July 1, 1863"
+      }
+     }
+    ],
+    "waive_rules": {
+     "ASOF_WIDE": "The figure is the total engaged on the two days that the inscription describes (the monument is dated to both): the quote names no single day, the days are the ends of the span printed in the report."
+    }
+   }
+  ],
+  [
+   "us-11c",
+   {
+    "type": "evidence",
+    "id": "us-11c:0203",
+    "unit_id": "us-11c-1d-gilsa-54ny",
+    "field": "casualties",
+    "value": {
+     "period": "1863-07-02/1863-07-03",
+     "killed": {
+      "total": 4
+     },
+     "wounded": {
+      "total": 28
+     },
+     "missing": {
+      "total": 2
+     },
+     "total": null,
+     "scope": "regiment on 2 and 3 July (monument inscription)"
+    },
+    "basis": "state_volume",
+    "tier": "inferred",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "NY-GB-1900",
+    "report_id": "NY1-S082",
+    "printed_page": 406,
+    "offset": 1197744,
+    "quote": "TOTAL NUMBER ENGAGED, 175. KILLED 4 WOUNDED 28 MIsSING 2",
+    "note": "Inscription of the 54th New York monument (New York at Gettysburg, vol. 1): the loss of the two days on Cemetery Ridge; the return gives 7 killed, 47 wounded and 48 missing for 1 to 4 July (the first day is the larger part).",
+    "anchor": [
+     {
+      "text": "casualties of the Fifty-fourth Regiment New York Volunteers during the",
+      "offset": 1196257
+     }
+    ]
+   }
+  ],
+  [
+   "us-2c-1d",
+   {
+    "type": "evidence",
+    "id": "us-2c-1d:0470",
+    "unit_id": "us-2c-1d-zook-57ny",
+    "field": "strength",
+    "value": {
+     "low": 175,
+     "high": 175,
+     "men": "not_stated",
+     "scope": "regiment, as the monument prints it",
+     "text_figure": "Total number engaged, 175"
+    },
+    "basis": "taken_into_action",
+    "tier": "inferred",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "NY-GB-1900",
+    "printed_page": 406,
+    "offset": 1197744,
+    "quote": "TOTAL NUMBER ENGAGED, 175. KILLED 4 WOUNDED 28 MIsSING 2",
+    "note": "Inscription on the reverse of the monument of the 57th New York Infantry, Third Brigade, First Division, Second Corps, as New York at Gettysburg prints it (p. 406). The OCR text of this volume damages the heading ('5\u2019to NEW YORK') and the dates ('UL YA2 1803'); read against the page scan: '57TH NEW YORK INFANTRY, 3D BRIGADE, 1ST DIVISION, 2D CORPS. Engaged the enemy here July 2, 1863. July 3, on Cemetery Ridge, resisting Pickett's attack. Total number engaged, 175. Killed 4 Wounded 28 Missing 2'. Two other OCR texts of the inscription (one prints the heading '67th' for 57th) read 175 as well. The unit and the days are not in the clean words of the quoted line, so the line is inferred.",
+    "anchor": [
+     {
+      "text": "(Front.) 5\u2019to NEW YORK INFANTRY, 8p BRIGADE, ist DIVISION,",
+      "offset": 1197557
+     }
+    ],
+    "report_id": "NY1-S082",
+    "waive_rules": {
+     "ASOF_REPORT_DAY": "the quoted line closes an inscription that names two days: 'Engaged the enemy here July 2, 1863. July 3, on Cemetery Ridge, resisting Pickett's attack. Total number engaged, 175': the figure is for the regiment's part in both days"
+    }
+   }
+  ]
+ ]
+}

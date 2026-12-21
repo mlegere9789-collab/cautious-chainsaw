@@ -1,0 +1,1356 @@
+{
+ "about": "Lines of the kit evidence (26 groups) that rest on the text layer of a volume of which no scan is held, or on a reading of a scan that the record states but that cannot be repeated here because the volume is not held. Scan PDFs are held for the Official Records only (OR27-1, OR27-2, OR27-3: tmp/kit-plan/or27-pdf); every other source is a text layer (djvu text from the Internet Archive) and, for the declared sources of a group (ids like us-3c-1d:0375), a local text. Method: tools of the Gap lane 2026-12-21 (a mechanical sweep of the notes and waivers of every line of a non-Official-Records source for a statement that the scan is not held (class 1), for a damaged text layer with a scan reading stated (class 2), for suspect letter-digit tokens in the quote (class 2b) and for any other mention of a scan or page image (class 3), each class listed by line); the classes say what the line rests on, not that it is wrong.",
+ "classes": {
+  "1_text_layer_only_declared": "the line says itself that the scan is not held, or that a damaged character of the text layer was restored without a scan",
+  "2_damaged_text_layer_scan_reading_not_reproducible": "the text layer is damaged, the quote keeps the layer's words and the line states what a scan prints; the scan is not held, so the statement cannot be repeated here",
+  "2b_suspect_tokens_in_quote": "the quote holds letter-digit tokens that look like damaged figures or words (read by a person: the figures of the value are the ones the quote and the note say)",
+  "3_scan_reading_recorded_volume_not_held": "the line states a reading of a scan (a table row, a figure, a mark) of a volume of which no scan is held now; the reading is recorded, not repeatable here",
+  "4_scan_held_but_not_a_volume_the_page_tools_render": "the volume's PDF is held (an NPS study or a regimental history under tmp), so the line can be read against its page; the page-image tools (kit_evidence_lib image, image_read) render the Official Records only, so that reading has not been repeated here"
+ },
+ "fetch": {
+  "date": "2026-12-21",
+  "attempted": "https://archive.org/download/newyorkatgettysb0001unse/newyorkatgettysb0001unse.pdf (one request, the identifier of New York at Gettysburg vol. 1)",
+  "result": "archive.org answered 302 to https://dn721903.ca.archive.org/0/items/newyorkatgettysb0001unse/newyorkatgettysb0001unse.pdf; the agent proxy refused that host (HTTP 403, no rule allows the host). Recorded as FAILED. Not retried, no other route tried, no host probed; the archive identifiers below are the same kind of request and are expected to end in the same refusal. What would settle them: the owner supplies the page scans (the tools read page images for the Official Records only; another volume needs its PDF path in sources.json), or allows the archive.org data-node hosts for the session.",
+  "circumvention": "none"
+ },
+ "counts": {
+  "4_scan_held_but_not_a_volume_the_page_tools_render": 8,
+  "2b_suspect_tokens_in_quote": 14,
+  "1_text_layer_only_declared": 11,
+  "3_scan_reading_recorded_volume_not_held": 72,
+  "2_damaged_text_layer_scan_reading_not_reproducible": 2
+ },
+ "volumes": {
+  "army-hq:0181": {
+   "title": "Reminiscences of the War: the Thirteenth Regiment New Jersey Volunteers (Toombs, 1876)",
+   "held_text": "tmp/kit-us-12c/lib/reminiscencesofw00toom.txt",
+   "archive_identifier": "reminiscencesofw00toom",
+   "scan_pdf_held": true,
+   "lines": 1,
+   "scan_pdf": "tmp/kit-us-12c/lib/reminiscencesofw00toom.pdf"
+  },
+  "SHSP-04": {
+   "title": "Southern Historical Society papers (1876)",
+   "held_text": "tmp/library/ws9/SHSP-04__southernhistoricv4sout_djvu.txt",
+   "archive_identifier": "southernhistoricv4sout",
+   "scan_pdf_held": false,
+   "lines": 4
+  },
+  "cs-heth:0193": {
+   "title": "Georg, Edward McPherson Farm: Historical Study (Gettysburg National Military Park, 11 October 1977)",
+   "held_text": "tmp/library/web/nps/NPS-HS-MCPHERSON/NPS-HS-MCPHERSON.txt",
+   "archive_identifier": null,
+   "scan_pdf_held": true,
+   "lines": 1,
+   "scan_pdf": "tmp/library/web/nps/NPS-HS-MCPHERSON/NPS-HS-MCPHERSON.pdf"
+  },
+  "cs-hood:0200": {
+   "title": "Georg, \"Our Principal Loss Was in This Place\": Action at the Slaughter Pen and at the South End of Houck's Ridge, 2 July 1863, Gettysburg National Military Park, 1984",
+   "held_text": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.txt",
+   "archive_identifier": null,
+   "scan_pdf_held": true,
+   "lines": 6,
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "BL-3": {
+   "title": "Battles and Leaders vol. 3",
+   "held_text": "tmp/library/ws9/prior/BL-3__battlesleadersof03cent_djvu.txt",
+   "archive_identifier": "battlesleadersof03cent",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "SHSP-05": {
+   "title": "Southern Historical Society papers (1876)",
+   "held_text": "tmp/library/ws9/SHSP-05__southernhistoricv5sout_djvu.txt",
+   "archive_identifier": "southernhistoricv5sout",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "cs-mclaws:0003": {
+   "title": "Confederate Military History, vol. 7 part 1: Mississippi (1899)",
+   "held_text": "tmp/kit-cs-mclaws/lib/confederatemilit71evan_djvu.txt",
+   "archive_identifier": "confederatemilit71evan",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "cs-rodes:0287": {
+   "title": "History of the Doles-Cook Brigade, Army of Northern Virginia, C. S. A. (Henry W. Thomas, 1903)",
+   "held_text": "tmp/library/rosters/C-VASCGA/files/historyofdolesco00thom_djvu.txt",
+   "archive_identifier": "historyofdolesco00thom",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "PA-GB-1914-v2": {
+   "title": "Pennsylvania at Gettysburg (1914) vol. 2",
+   "held_text": "tmp/library/ws9/prior/PA-GB-1914-v2__pennsgettysburg02reynrich_djvu.txt",
+   "archive_identifier": "pennsgettysburg02reynrich",
+   "scan_pdf_held": false,
+   "lines": 6
+  },
+  "NY-GB-1902-v3": {
+   "title": "New York at Gettysburg (1902) vol. 3",
+   "held_text": "tmp/library/ws9/prior/NY-GB-1902-v3__cu31924052145475_djvu.txt",
+   "archive_identifier": "cu31924052145475",
+   "scan_pdf_held": false,
+   "lines": 3
+  },
+  "us-11c:0284": {
+   "title": "History of the Eighty-eighth Pennsylvania Volunteers in the War for the Union (Vautier, 1894)",
+   "held_text": "tmp/kit-us-1c/lib/hist88thpennvol00vautrich/hist88thpennvol00vautrich_djvu.txt",
+   "archive_identifier": "hist88thpennvol00vautrich",
+   "scan_pdf_held": false,
+   "lines": 5
+  },
+  "OH-DED-1887": {
+   "title": "Dedication of the Ohio memorials on the battlefield at Gettysburg, Pa., Wednesday, Sept. 14, '87 : under the auspices of the Gettysburg Memorial Commission of Ohio (1887)",
+   "held_text": "tmp/library/ws9/OH-DED-1887__dedicationofohio00ohio_djvu.txt",
+   "archive_identifier": "dedicationofohio00ohio",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "NY-GB-1900": {
+   "title": "New York at Gettysburg (1900) vol. 1",
+   "held_text": "tmp/library/ws9/prior/NY-GB-1900__newyorkatgettysb0001unse_djvu.txt",
+   "archive_identifier": "newyorkatgettysb0001unse",
+   "scan_pdf_held": false,
+   "lines": 6
+  },
+  "us-12c:0267": {
+   "title": "Report of the State of Maryland Gettysburg Monument Commission to the Governor (1891)",
+   "held_text": "tmp/units-us-hq-artres/dl2/reportofstateofm00mary/reportofstateofm00mary_djvu.txt",
+   "archive_identifier": "reportofstateofm00mary",
+   "scan_pdf_held": false,
+   "lines": 2
+  },
+  "NY-GB-1900-v2": {
+   "title": "New York at Gettysburg (1900) vol. 2",
+   "held_text": "tmp/library/ws9/prior/NY-GB-1900-v2__finalreportonba00chatgoog_djvu.txt",
+   "archive_identifier": "finalreportonba00chatgoog",
+   "scan_pdf_held": false,
+   "lines": 3
+  },
+  "us-1c:0473": {
+   "title": "History of the One Hundred and Fiftieth Regiment Pennsylvania Volunteers, Second Regiment, Bucktail Brigade (Chamberlin, 1905)",
+   "held_text": "tmp/kit-us-1c/lib/histhundreddiff00chamrich/histhundreddiff00chamrich_djvu.txt",
+   "archive_identifier": "histhundreddiff00chamrich",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-1c:0488": {
+   "title": "Two Reunions of the 142d Regiment, Pa. Vols., including a history of the regiment (Warren, 1890)",
+   "held_text": "tmp/kit-us-1c/lib/tworeunionsof00warr/tworeunionsof00warr_djvu.txt",
+   "archive_identifier": "tworeunionsof00warr",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-1c:0491": {
+   "title": "History of the Ninth Regiment N. Y. S. M. (Eighty-third N. Y. Volunteers), 1845-1888 (Hussey and Todd, 1889)",
+   "held_text": "tmp/kit-us-1c/lib/hist9thregiment00hussrich/hist9thregiment00hussrich_djvu.txt",
+   "archive_identifier": "hist9thregiment00hussrich",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-1c:0688": {
+   "title": "History of Pennsylvania Volunteers, 1861-5 (Bates, 1869-71), volume 3",
+   "held_text": "tmp/kit-us-1c/lib/bates/bates_v3.txt",
+   "archive_identifier": "historyofpennsyl03bate",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-1c:0689": {
+   "title": "History of Pennsylvania Volunteers, 1861-5 (Bates, 1869-71), volume 4",
+   "held_text": "tmp/kit-us-1c/lib/bates/bates_v4.txt",
+   "archive_identifier": "historyofpennsyl04bate",
+   "scan_pdf_held": false,
+   "lines": 2
+  },
+  "us-1c:0738": {
+   "title": "History of the Eighty-eighth Pennsylvania Volunteers in the War for the Union (Vautier, 1894)",
+   "held_text": "tmp/kit-us-1c/lib/hist88thpennvol00vautrich/hist88thpennvol00vautrich_djvu.txt",
+   "archive_identifier": "hist88thpennvol00vautrich",
+   "scan_pdf_held": false,
+   "lines": 4
+  },
+  "us-2c-1d:0272": {
+   "title": "History of the One Hundred and Fortieth Regiment Pennsylvania Volunteers (Robert Laird Stewart, 1912)",
+   "held_text": "tmp/kit-us-2c-1d/lib/cu31924030914984/cu31924030914984_djvu.txt",
+   "archive_identifier": "cu31924030914984",
+   "scan_pdf_held": false,
+   "lines": 29
+  },
+  "PA-GB-1904": {
+   "title": "Pennsylvania at Gettysburg (1904) vol. 1",
+   "held_text": "tmp/library/ws9/prior/PA-GB-1904__pennsylvaniaatge02lcpenn_djvu.txt",
+   "archive_identifier": "pennsylvaniaatge02lcpenn",
+   "scan_pdf_held": false,
+   "lines": 2
+  },
+  "ME-GB-1898": {
+   "title": "Maine at Gettysburg (1898)",
+   "held_text": "tmp/library/ws9/prior/ME-GB-1898__maineatgettysbu01commgoog_djvu.txt",
+   "archive_identifier": "maineatgettysbu01commgoog",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-2c-2d3d:0011": {
+   "title": "Smith, The History of the Nineteenth Regiment of Maine Volunteer Infantry, 1862-1865 (1909)",
+   "held_text": "tmp/kit-us-2c-2d3d/lib/me19_smith.txt",
+   "archive_identifier": "historyofninetee00smith",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "PA-GB-1914a": {
+   "title": "Pennsylvania at Gettysburg (1914) vol. 1",
+   "held_text": "tmp/library/misc/pennsylvaniaatge04penn_djvu.txt",
+   "archive_identifier": "pennsylvaniaatge04penn",
+   "scan_pdf_held": false,
+   "lines": 11
+  },
+  "us-2c-2d3d:0002": {
+   "title": "Seville, History of the First Regiment, Delaware Volunteers (1884)",
+   "held_text": "tmp/kit-us-2c-2d3d/lib/de1.txt",
+   "archive_identifier": "historyoffirstre00sevi",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-3c-1d:0374": {
+   "title": "History of the 124th Regiment, N. Y. S. V. (Weygant, 1877)",
+   "held_text": "tmp/kit-us-3c-1d/lib/historyofonehund00weyg/historyofonehund00weyg_djvu.txt",
+   "archive_identifier": "historyofonehund00weyg",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-3c-1d:0375": {
+   "title": "History of the One Hundred Forty-first Regiment, Pennsylvania Volunteers, 1862-1865 (Craft, 1885)",
+   "held_text": "tmp/kit-us-3c-1d/lib/historyofonehund00craf/historyofonehund00craf_djvu.txt",
+   "archive_identifier": "historyofonehund00craf",
+   "scan_pdf_held": false,
+   "lines": 3
+  },
+  "us-3c-1d:0378": {
+   "title": "Under the Red Patch: Story of the Sixty-third Regiment, Pennsylvania Volunteers, 1861-1864 (1908)",
+   "held_text": "tmp/kit-us-3c-1d/lib/underredpatchsto01hays/underredpatchsto01hays_djvu.txt",
+   "archive_identifier": "underredpatchsto01hays",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-3c-2d:0003": {
+   "title": "History of the Twelfth Regiment, New Hampshire Volunteers in the War of the Rebellion (Bartlett, 1897)",
+   "held_text": "tmp/kit-us-3c-2d/lib/cu31924030907939/cu31924030907939_djvu.txt",
+   "archive_identifier": "cu31924030907939",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "us-5c:0214": {
+   "title": "History of the Eighty-third Regiment Pennsylvania Volunteers (Judson, 1865)",
+   "held_text": "tmp/kit-us-5c/lib/historyofeightyt00judso/historyofeightyt00judso_djvu.txt",
+   "archive_identifier": "historyofeightyt00judso",
+   "scan_pdf_held": false,
+   "lines": 1
+  },
+  "MI-GB-1889": {
+   "title": "Michigan at Gettysburg (1889)",
+   "held_text": "tmp/library/ws9/prior/MI-GB-1889__cu31924030924736_djvu.txt",
+   "archive_identifier": "cu31924030924736",
+   "scan_pdf_held": false,
+   "lines": 2
+  },
+  "us-cav:0289": {
+   "title": "Michigan in the War, revised edition (Robertson, 1882)",
+   "held_text": "tmp/library/rosters/MW/michiganinwar00mich_djvu.txt",
+   "archive_identifier": "michiganinwar00mich",
+   "scan_pdf_held": false,
+   "lines": 1
+  }
+ },
+ "lines": {
+  "army-hq:0217": {
+   "group": "army-hq",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "source_id": "army-hq:0181",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "Toombs, Reminiscences of the War (13th New Jersey, 1876), on the march back to Frederick City: the paragraph dates the march of thirty-two miles from Littlestown to Frederick City 'on the 6th of July, 1863' (the quote: the text layer prints the day as Gth and the year as 1SG3-, and the scan of p.",
+   "scan_pdf": "tmp/kit-us-12c/lib/reminiscencesofw00toom.pdf"
+  },
+  "cs-early:0117": {
+   "group": "cs-early",
+   "unit_id": "cs-2c-early-hays",
+   "field": "strength",
+   "source_id": "SHSP-04",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: Hays7"
+  },
+  "cs-early:0118": {
+   "group": "cs-early",
+   "unit_id": "cs-2c-early-hoke",
+   "field": "strength",
+   "source_id": "SHSP-04",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: Hays7"
+  },
+  "cs-early:0119": {
+   "group": "cs-early",
+   "unit_id": "cs-2c-early-gordon",
+   "field": "strength",
+   "source_id": "SHSP-04",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: Hays7"
+  },
+  "cs-early:0120": {
+   "group": "cs-early",
+   "unit_id": "cs-2c-early-smith",
+   "field": "strength",
+   "source_id": "SHSP-04",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: Hays7"
+  },
+  "cs-heth:0200": {
+   "group": "cs-heth",
+   "unit_id": "cs-3c-heth-brockenbrough",
+   "field": "strength",
+   "source_id": "cs-heth:0193",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row.",
+   "scan_pdf": "tmp/library/web/nps/NPS-HS-MCPHERSON/NPS-HS-MCPHERSON.pdf"
+  },
+  "cs-hood:0203": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-robertson-1tx",
+   "field": "strength",
+   "source_id": "cs-hood:0200",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row (the text layer prints the casualty cells out of order).",
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "cs-hood:0204": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-robertson-3ar",
+   "field": "strength",
+   "source_id": "cs-hood:0200",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row (the text layer prints the casualty cells out of order).",
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "cs-hood:0205": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-law-44al",
+   "field": "strength",
+   "source_id": "cs-hood:0200",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row (the text layer prints the casualty cells out of order).",
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "cs-hood:0206": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-benning-2ga",
+   "field": "strength",
+   "source_id": "cs-hood:0200",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row (the text layer prints the casualty cells out of order).",
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "cs-hood:0207": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-benning-17ga",
+   "field": "strength",
+   "source_id": "cs-hood:0200",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row (the text layer prints the casualty cells out of order).",
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "cs-hood:0208": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-benning-20ga",
+   "field": "strength",
+   "source_id": "cs-hood:0200",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "4_scan_held_but_not_a_volume_the_page_tools_render",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan was read for the row (the text layer prints the casualty cells out of order).",
+   "scan_pdf": "tmp/library/web/nps/NPS-SLAUGHTER-PEN/NPS-SLAUGHTER-PEN.pdf"
+  },
+  "cs-hood:0214": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-law-4al",
+   "field": "dress",
+   "source_id": "BL-3",
+   "printed_page": "316-332",
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 30site"
+  },
+  "cs-hood:0229": {
+   "group": "cs-hood",
+   "unit_id": "cs-1c-hood-benning",
+   "field": "strength",
+   "source_id": "SHSP-05",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of the page is not held, so the digits are those of the text layer and the disagreement is carried in this note, not resolved."
+  },
+  "cs-mclaws:0056": {
+   "group": "cs-mclaws",
+   "unit_id": "cs-1c-mclaws-barksdale",
+   "field": "commander",
+   "source_id": "cs-mclaws:0003",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The table (scan) prints Col."
+  },
+  "cs-rodes:0288": {
+   "group": "cs-rodes",
+   "unit_id": "cs-2c-rodes-doles-4ga",
+   "field": "dress",
+   "source_id": "cs-rodes:0287",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The company muster rolls in the same book name men 'detailed as musician in Fourth Georgia Band' from the spring of 1861, one wounded at Malvern Hill, one captured on 7 April 1865 and one 'detailed in Fourth Georgia Band' in a year the text layer prints as 1803 (read for 1863, not checked on the scan)."
+  },
+  "us-11c:0279": {
+   "group": "us-11c",
+   "unit_id": "us-11c-2d-coster-27pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914-v2",
+   "printed_page": 1000,
+   "tier": "documented",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 27TH"
+  },
+  "us-11c:0280": {
+   "group": "us-11c",
+   "unit_id": "us-11c-3d-krzyzanowski-75pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914-v2",
+   "printed_page": 1020,
+   "tier": "documented",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 75TH"
+  },
+  "us-11c:0283": {
+   "group": "us-11c",
+   "unit_id": "us-11c-3d-schimmelfennig-157ny",
+   "field": "strength",
+   "source_id": "NY-GB-1902-v3",
+   "printed_page": 1057,
+   "tier": "documented",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 157TH, 1ST"
+  },
+  "us-11c:0285": {
+   "group": "us-11c",
+   "unit_id": "us-11c-1d-gilsa",
+   "field": "strength",
+   "source_id": "us-11c:0284",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "its rows for Coster's brigade, Amsberg's brigade and Kryzanowski's brigade are read on the scan of the page where the OCR is damaged."
+  },
+  "us-11c:0286": {
+   "group": "us-11c",
+   "unit_id": "us-11c-1d-ames",
+   "field": "strength",
+   "source_id": "us-11c:0284",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "its rows for Coster's brigade, Amsberg's brigade and Kryzanowski's brigade are read on the scan of the page where the OCR is damaged."
+  },
+  "us-11c:0287": {
+   "group": "us-11c",
+   "unit_id": "us-11c-2d-coster",
+   "field": "strength",
+   "source_id": "us-11c:0284",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "152) prints it, and the figures of the table add up on the scan to the printed total (7773: 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645)."
+  },
+  "us-11c:0288": {
+   "group": "us-11c",
+   "unit_id": "us-11c-3d-schimmelfennig",
+   "field": "strength",
+   "source_id": "us-11c:0284",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "152) prints it, and the figures of the table add up on the scan to the printed total (7773: 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645)."
+  },
+  "us-11c:0289": {
+   "group": "us-11c",
+   "unit_id": "us-11c-3d-krzyzanowski",
+   "field": "strength",
+   "source_id": "us-11c:0284",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "152) prints it, and the figures of the table add up on the scan to the printed total (7773: 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645)."
+  },
+  "us-11c:0294": {
+   "group": "us-11c",
+   "unit_id": "us-11c-1d-ames-75oh",
+   "field": "officer",
+   "source_id": "OH-DED-1887",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "Morgan's of the 75th Infantry by the sequence of the marks of the list, not by the character the text layer prints: the marks of the whole list run once each from 1 to 10 and the text layer prints them as 'i', 2, 3, 4, 5, 'e', 7, 'a', 9, 10, so the three letters are the missing 1, 6 and 8 in order and the mark after Morgan is the 8 (the volume has no page model and no scan of it is held)."
+  },
+  "us-12c:0247": {
+   "group": "us-12c",
+   "unit_id": "us-12c-1d-lockwood-150ny",
+   "field": "dress",
+   "source_id": "NY-GB-1902-v3",
+   "printed_page": "1029-1031",
+   "tier": "inferred",
+   "class": "2_damaged_text_layer_scan_reading_not_reproducible",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of p."
+  },
+  "us-12c:0266": {
+   "group": "us-12c",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "dress",
+   "source_id": "NY-GB-1900",
+   "printed_page": "62-63",
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of the volume is not held, so the value's 81 is the text layer's word read with that one letter restored and no figure is added to it."
+  },
+  "us-12c:0279": {
+   "group": "us-12c",
+   "unit_id": "us-12c-1d-lockwood-1mdphb",
+   "field": "arms",
+   "source_id": "us-12c:0267",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: ba3"
+  },
+  "us-12c:0280": {
+   "group": "us-12c",
+   "unit_id": "us-12c-1d-lockwood-1mdeasternshore",
+   "field": "arms",
+   "source_id": "us-12c:0267",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: ba3"
+  },
+  "us-12c:0292": {
+   "group": "us-12c",
+   "unit_id": "us-12c-1d-mcdougall-123ny",
+   "field": "dress",
+   "source_id": "NY-GB-1900-v2",
+   "printed_page": "853-855",
+   "tier": "inferred",
+   "class": "2_damaged_text_layer_scan_reading_not_reproducible",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan (p."
+  },
+  "us-1c:0407": {
+   "group": "us-1c",
+   "unit_id": "us-1c-2d-paul-94ny",
+   "field": "arms",
+   "source_id": "NY-GB-1900-v2",
+   "printed_page": "722-729",
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "no scan of this volume is held to correct it) and \"April 5, 1862\" stands 47 characters after it (\"It left New York April 5, 1862\"), so as_of is 1 to 5 April 1862."
+  },
+  "us-1c:0475": {
+   "group": "us-1c",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "arms",
+   "source_id": "us-1c:0473",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 5oth"
+  },
+  "us-1c:0500": {
+   "group": "us-1c",
+   "unit_id": "us-1c-3d-biddle-142pa",
+   "field": "strength",
+   "source_id": "us-1c:0488",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan prints seventy-five (the quote is corrected from the scan, DEC-OCR-NAME)."
+  },
+  "us-1c:0513": {
+   "group": "us-1c",
+   "unit_id": "us-1c-2d-baxter-83ny",
+   "field": "arms",
+   "source_id": "us-1c:0491",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 3Oth"
+  },
+  "us-1c:0693": {
+   "group": "us-1c",
+   "unit_id": "us-1c-2d-baxter-90pa",
+   "field": "arms",
+   "source_id": "us-1c:0688",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 18G4"
+  },
+  "us-1c:0696": {
+   "group": "us-1c",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "strength",
+   "source_id": "us-1c:0689",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan (pdf page 56 of the volume, read at 300 dpi) prints seven, were, night and officers, and the quote is corrected from it (a word with several damaged tokens: the plain ocr_corrected mode)."
+  },
+  "us-1c:0699": {
+   "group": "us-1c",
+   "unit_id": "us-1c-3d-biddle-151pa",
+   "field": "strength",
+   "source_id": "us-1c:0689",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the digits of Bates were not compared with a scan."
+  },
+  "us-1c:0739": {
+   "group": "us-1c",
+   "unit_id": "us-1c-1d-meredith",
+   "field": "strength",
+   "source_id": "us-1c:0738",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the rows of Paul's and Biddle's brigades are read on the scan of the page where the OCR is damaged."
+  },
+  "us-1c:0740": {
+   "group": "us-1c",
+   "unit_id": "us-1c-1d-cutler",
+   "field": "strength",
+   "source_id": "us-1c:0738",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the rows of Paul's and Biddle's brigades are read on the scan of the page where the OCR is damaged."
+  },
+  "us-1c:0742": {
+   "group": "us-1c",
+   "unit_id": "us-1c-2d-paul",
+   "field": "strength",
+   "source_id": "us-1c:0738",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "152) prints it, and the figures of the table add up on the scan to the printed total (9558: 25 + 1806 + 1636 + 1370 + 1394 + 1396 + 1312 + 619)."
+  },
+  "us-1c:0743": {
+   "group": "us-1c",
+   "unit_id": "us-1c-3d-biddle",
+   "field": "strength",
+   "source_id": "us-1c:0738",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "152) prints it, and the figures of the table add up on the scan to the printed total (9558: 25 + 1806 + 1636 + 1370 + 1394 + 1396 + 1312 + 619)."
+  },
+  "us-2c-1d:0342": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "strength",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 117,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of p."
+  },
+  "us-2c-1d:0344": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "casualties",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 117,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan of Stewart p."
+  },
+  "us-2c-1d:0350": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0351": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0352": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0353": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0354": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0355": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0356": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0357": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0358": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 134,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0359": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 134,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0360": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 135,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0361": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 136,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0362": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 137,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0363": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 138,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0364": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 138,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0365": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 138,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0366": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 139,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0367": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 139,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0368": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 140,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0369": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 140,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0370": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 140,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0371": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 141,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0372": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0373": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0374": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0375": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 143,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0376": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 143,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |)."
+  },
+  "us-2c-1d:0470": {
+   "group": "us-2c-1d",
+   "unit_id": "us-2c-1d-zook-57ny",
+   "field": "strength",
+   "source_id": "NY-GB-1900",
+   "printed_page": 406,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "read against the page scan: '57TH NEW YORK INFANTRY, 3D BRIGADE, 1ST DIVISION, 2D CORPS."
+  },
+  "us-2c-2d3d:0167": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "strength",
+   "source_id": "PA-GB-1904",
+   "printed_page": "415-416",
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan reads \"twenty-three\" (the quote is corrected from the scan, DEC-OCR-NAME)."
+  },
+  "us-2c-2d3d:0311": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "casualties",
+   "source_id": "ME-GB-1898",
+   "printed_page": 297,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scanned page prints 159 (read on two scans of the book)."
+  },
+  "us-2c-2d3d:0432": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "arms",
+   "source_id": "us-2c-2d3d:0011",
+   "printed_page": null,
+   "tier": "documented",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "no scan of this volume is held)."
+  },
+  "us-2c-2d3d:0439": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-69pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the figures were read from the scan (the OCR text prints the 69th Pennsylvania's present as 328;"
+  },
+  "us-2c-2d3d:0440": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-71pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the figures were read from the scan (the OCR text prints the 69th Pennsylvania's present as 328;"
+  },
+  "us-2c-2d3d:0441": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the figures were read from the scan (the OCR text prints the 69th Pennsylvania's present as 328;"
+  },
+  "us-2c-2d3d:0442": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-106pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the figures were read from the scan (the OCR text prints the 69th Pennsylvania's present as 328;"
+  },
+  "us-2c-2d3d:0532": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-69pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914-v2",
+   "printed_page": "1083-1086",
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, read from the scan;"
+  },
+  "us-2c-2d3d:0533": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-71pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914-v2",
+   "printed_page": "1083-1086",
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, read from the scan;"
+  },
+  "us-2c-2d3d:0534": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914-v2",
+   "printed_page": 1087,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, read from the scan;"
+  },
+  "us-2c-2d3d:0535": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-webb-106pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914-v2",
+   "printed_page": "1099-1111",
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, read from the scan;"
+  },
+  "us-2c-2d3d:0544": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d-hall-7mi",
+   "field": "strength",
+   "source_id": "NY-GB-1900",
+   "printed_page": 103,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the page image (pdf page 153 of the scan of the volume) reads \"7th Michigan ..."
+  },
+  "us-2c-2d3d:0545": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-3d-willard-111ny",
+   "field": "strength",
+   "source_id": "NY-GB-1900",
+   "printed_page": 104,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the page image (pdf page 154 of the scan of the volume) reads \"111th New York ..."
+  },
+  "us-2c-2d3d:0546": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-2d",
+   "field": "strength",
+   "source_id": "NY-GB-1900",
+   "printed_page": 104,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the page image (pdf page 154 of the scan of the volume) reads \"Gibbon's Division ..."
+  },
+  "us-2c-2d3d:0565": {
+   "group": "us-2c-2d3d",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "dress",
+   "source_id": "us-2c-2d3d:0002",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of this 1884 history is not held, so the figure is the text layer's with the one damaged character restored."
+  },
+  "us-3c-1d:0240": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-graham-63pa",
+   "field": "commander",
+   "source_id": "PA-GB-1904",
+   "printed_page": "382-387",
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "159, scan read) and his report of 1863 is signed as Major"
+  },
+  "us-3c-1d:0307": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "casualties",
+   "source_id": "NY-GB-1900",
+   "printed_page": 46,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "528: 29 killed, 120 wounded, 5 missing, read on the scan;"
+  },
+  "us-3c-1d:0382": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "strength",
+   "source_id": "us-3c-1d:0374",
+   "printed_page": null,
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan prints sixty-four (the quote is corrected from the scan, DEC-OCR-NAME)."
+  },
+  "us-3c-1d:0390": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "strength",
+   "source_id": "us-3c-1d:0375",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the OCR scrambles the table, so the figures were read from the scan (pdf page 130) and checked: 270 + 3 = 273."
+  },
+  "us-3c-1d:0392": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "strength",
+   "source_id": "us-3c-1d:0375",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the OCR scrambles the table, so the figures were read from the scan (pdf page 130) and checked: 270 + 3 = 273."
+  },
+  "us-3c-1d:0393": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "strength",
+   "source_id": "us-3c-1d:0375",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The figure 216 was read from the scan when the line was entered and is not confirmed here (the scan page is not held and the archive host is refused);"
+  },
+  "us-3c-1d:0394": {
+   "group": "us-3c-1d",
+   "unit_id": "us-3c-1d-graham-63pa",
+   "field": "strength",
+   "source_id": "us-3c-1d:0378",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The scan (pdf page 224 of the volume, read at 300 dpi) prints seventy-five and duty, and the quote is corrected from it (two damaged words: the plain ocr_corrected mode)."
+  },
+  "us-3c-2d:0140": {
+   "group": "us-3c-2d",
+   "unit_id": "us-3c-2d-brewster-70ny",
+   "field": "casualties",
+   "source_id": "NY-GB-1900-v2",
+   "printed_page": 572,
+   "tier": "documented",
+   "class": "2b_suspect_tokens_in_quote",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "suspect tokens in the quote: 3SI"
+  },
+  "us-3c-2d:0191": {
+   "group": "us-3c-2d",
+   "unit_id": "us-3c-2d-carr-12nh",
+   "field": "dress",
+   "source_id": "us-3c-2d:0003",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of this 1897 history is not held, so the figure is the text layer's with the one damaged character restored."
+  },
+  "us-5c:0231": {
+   "group": "us-5c",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "arms",
+   "source_id": "us-5c:0214",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "1_text_layer_only_declared",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "the scan of the volume is not held, so Harper's Ferry is the text layer's word with the damaged letters restored."
+  },
+  "us-5c:0281": {
+   "group": "us-5c",
+   "unit_id": "us-5c-2d-weed-140ny",
+   "field": "strength",
+   "source_id": "NY-GB-1902-v3",
+   "printed_page": 951,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "Read against the page scan: 'NUMBER ENGAGED, 526 / CASUALTIES / 26 KILLED, 89 WOUNDED / 18 MISSING'."
+  },
+  "us-5c:0283": {
+   "group": "us-5c",
+   "unit_id": "us-5c-1d-sweitzer-4mi",
+   "field": "strength",
+   "source_id": "MI-GB-1889",
+   "printed_page": "76-80",
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "81 on the scan): this monument marks the position held by the regiment on 2 July 1863, present for duty 27 officers and 376 men, total 403;"
+  },
+  "us-5c:0284": {
+   "group": "us-5c",
+   "unit_id": "us-5c-1d-vincent-16mi",
+   "field": "strength",
+   "source_id": "MI-GB-1889",
+   "printed_page": "105-106",
+   "tier": "documented",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The printed total is one less than the sum of the printed parts (17 + 349 = 366), as the scan of the page reads it too;"
+  },
+  "us-art-corps:0318": {
+   "group": "us-art-corps",
+   "unit_id": "us-1c-art-1pab",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the B, First (Artillery) (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0259": {
+   "group": "us-cav",
+   "unit_id": "us-cav-2d-mcintosh-3pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the Third (Cavalry) (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0260": {
+   "group": "us-cav",
+   "unit_id": "us-cav-2d-gregg-4pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the Fourth (Cavalry) (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0261": {
+   "group": "us-cav",
+   "unit_id": "us-cav-1d-merritt-6pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the Sixth (Cavalry), printed S'-xth (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0262": {
+   "group": "us-cav",
+   "unit_id": "us-cav-2d-gregg-16pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the Sixteenth (Cavalry) (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0263": {
+   "group": "us-cav",
+   "unit_id": "us-cav-1d-devin-17pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the Seventeenth (Cavalry) (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0264": {
+   "group": "us-cav",
+   "unit_id": "us-cav-3d-farnsworth-18pa",
+   "field": "strength",
+   "source_id": "PA-GB-1914a",
+   "printed_page": 173,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\", row of the Eighteenth (Cavalry) (cavalry or artillery rows are listed after the infantry): the figures were read from the scan (the OCR text prints the labels and the figures in separate blocks)."
+  },
+  "us-cav:0296": {
+   "group": "us-cav",
+   "unit_id": "us-cav-3d-custer-1mi",
+   "field": "strength",
+   "source_id": "us-cav:0289",
+   "printed_page": null,
+   "tier": "inferred",
+   "class": "3_scan_reading_recorded_volume_not_held",
+   "what_rests_on_the_text_layer_or_a_recorded_reading": "The text layers of two scans of the book print the same figures."
+  }
+ },
+ "named_by_the_task": {
+  "us-3c-1d:0393": "Craft, History of the One Hundred and Forty-first Regiment Pennsylvania Volunteers, p. 127 (the figure 216 was read from a scan when the line was entered; the text layer prints 'two hundred and o men with cjms lor duty')",
+  "us-12c:0247": "New York at Gettysburg vol. 3 p. 1031 (the day: the text layer prints '2Sth day of June', the line says the scan prints '25th')",
+  "us-12c:0292": "New York at Gettysburg vol. 2 p. 854 (the list of the value is said to be the scan's; the quote keeps the damaged words of the layer)"
+ },
+ "volumes_scan_held": [
+  "army-hq:0181",
+  "cs-heth:0193",
+  "cs-hood:0200"
+ ]
+}
