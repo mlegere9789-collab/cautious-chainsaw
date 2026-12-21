@@ -83,8 +83,8 @@ for nme in PROGS:
 # ---- 3. the uniforms gl.mjs looks up and sets, with the type of its setter (gl.uniform1i for a sampler unit, 1f, 4f, 3fv)
 EXPECT = {
   'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3'},
-  'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uWind': 'vec4', 'uSway': 'float'},
-  'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float'},
+  'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float'},
+  'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float'},
   'veg-shell': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uVisitOn': 'float', 'uRange': 'float', 'uLayers': 'float', 'uWind': 'vec4', 'uSway': 'float'}}
 # a uniform the layer sets that a program does not read: the shadow pass sets uTrunk = 0, but its text throws the trunk away itself (m.z < 0.5 gives HID), so the compiler drops it and the set goes to a null location, which WebGL
 # ignores. It must stay so: if the text started to read it the expectation would have to be written again.

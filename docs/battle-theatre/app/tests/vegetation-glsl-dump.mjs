@@ -32,7 +32,7 @@ progs.push({ name: 'veg-shell', vs: COMMON + SHELL_VS, fs: COMMON + SHELL_FS });
 for (const p of progs) { const a = assemble(p.vs, p.fs); fs.writeFileSync(path.join(out, p.name + '.vert'), a.vs); fs.writeFileSync(path.join(out, p.name + '.frag'), a.fs); }
 
 // the uniforms the layer looks up for each program, read from its source
-const SET = { 'veg-decal': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'], 'veg-tree': ['uVegState', 'uFar', 'uTrunk', 'uSpA', 'uSpB', 'uWind', 'uSway'], 'veg-tree-shadow': ['uVegState', 'uFar', 'uTrunk'], 'veg-shell': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway'] };
+const SET = { 'veg-decal': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'], 'veg-tree': ['uVegState', 'uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway'], 'veg-tree-shadow': ['uVegState', 'uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway'], 'veg-shell': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway'] };
 const shellSrc = fs.readFileSync(path.join(APP, 'src/ext/vegetation/gl.mjs'), 'utf8');
 for (const [prog, key, list] of [['decal', 'decal', SET['veg-decal'].slice(2)], ['tree', 'tree', SET['veg-tree'].slice(1)], ['shadow', 'shadow', SET['veg-tree-shadow'].slice(1)]]) {
   const re = new RegExp(key + ': Object\\.fromEntries\\(\\[([^\\]]*)\\]'), mm = re.exec(shellSrc); if (!mm) throw new Error('gl.mjs: no list of uniforms for ' + prog);

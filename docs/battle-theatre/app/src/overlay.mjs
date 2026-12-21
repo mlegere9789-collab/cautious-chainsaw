@@ -14,10 +14,25 @@ const GLYPH = {
 // Individual soldiers (register EG-0001: "Tier overlay glyph 2 on every individual"): every man of a unit that is in close view carries the plausible-procedural mark. The record gives no enlisted man's
 // face or action, so the individual level is procedural wherever the unit level is documented. Men outside the picture are culled, none is thinned: no cap on the number of marks.
 export const INDIVIDUAL_MARK_DIST = 160;
+// The film view's reading of the per-man mark (round 7, DEC-CIN7-1; reversible, plausible-procedural presentation): the mark is on every man exactly as in the normal view (the glyph, the colour and the outline pattern of
+// its tier, one per man, none thinned); only its weight changes: the whole mark is drawn at `alpha`, the underlay is narrower and fainter, the fill fainter. The key M in the film view puts the full-strength mark back.
+// The values are the faintest of tests/cinema-mark-measure.mjs's candidates that keep the measured contrast floor on the day, dusk and night frames (the measurement is kept with the round 7 record of the governance folder).
+export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1.8, haloA: 0.55, lineW: 1.0 });
 export function glyphSVG(tier, size = 14) {
   const s = TIER_STYLE[tier] || TIER_STYLE['open gap'], c = size / 2, r = size * .36;
   const shape = { circle: `<circle cx="${c}" cy="${c}" r="${r}"`, diamond: `<path d="M${c} ${c - r}L${c + r} ${c}L${c} ${c + r}L${c - r} ${c}Z"`, triangle: `<path d="M${c} ${c - r}L${c + r * .95} ${c + r * .8}L${c - r * .95} ${c + r * .8}Z"`, square: `<rect x="${c - r * .8}" y="${c - r * .8}" width="${r * 1.6}" height="${r * 1.6}"` }[s.glyph];
   return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">${shape} fill="${s.color}" fill-opacity=".28" stroke="${s.color}" stroke-width="1.5"${s.dash.length ? ` stroke-dasharray="${s.dash.map(d => d * .5).join(' ')}"` : ''}/></svg>`;
+}
+
+// the paint of the path of triangles (one per man) that drawIndividuals has just built: the normal mark, or the film view's lighter one (F). Exported so that tests/cinema-mark-measure.mjs paints exactly this.
+export function paintMark(c, F, halo) {
+  const S = TIER_STYLE['plausible-procedural'];
+  if (F) {                                // film view: the same mark, lighter (one path, three strokes: the fill, the underlay, the tier's own outline pattern)
+    c.globalAlpha = F.alpha; c.fillStyle = S.color + (F.fill < 16 ? '0' : '') + F.fill.toString(16); c.fill();
+    c.setLineDash([]); c.strokeStyle = `rgba(8,10,18,${F.haloA})`; c.lineWidth = F.haloW; c.stroke();
+    c.strokeStyle = S.color; c.lineWidth = F.lineW; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; c.globalAlpha = 1; return;
+  }
+  c.fillStyle = S.color + '66'; c.fill(); halo(c, 2.4); c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
 }
 
 export class Overlay {
@@ -74,14 +89,15 @@ export class Overlay {
   halo(c, w) { c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.6)'; c.lineWidth = w; c.stroke(); c.lineWidth = 1.4; }
   // one triangle (the glyph of plausible-procedural) per man of unit i, in one path; the placement is the renderer's own (stage.individualPlace)
   drawIndividuals(c, i) {
-    const st = this.stage, w = st.w && st.w.units && st.w.units[i]; if (!w) return; const S = TIER_STYLE['plausible-procedural'], q = this.ip || (this.ip = [0, 0, 0]), p = this.proj, W = this.w, H = this.h; let n = 0;
+    const st = this.stage, w = st.w && st.w.units && st.w.units[i]; if (!w) return; const q = this.ip || (this.ip = [0, 0, 0]), p = this.proj, W = this.w, H = this.h; let n = 0;
+    const F = this.cinema && this.filmMark !== false ? (this.filmMarkStyle || FILM_MARK) : null, r = F ? F.r : 3, dbg = this.markDebug;
     c.beginPath();
     for (let a = 0; a < w.count; a++) {
       st.individualPlace(w.first + a, q); if (!this.project(q[0], this.T.h(q[0], q[1]) + 2.1, q[1], p)) continue; if (p[0] < -8 || p[0] > W + 8 || p[1] < -8 || p[1] > H + 8) continue;
-      const x = p[0], y = p[1], r = 3; c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath(); n++;
+      const x = p[0], y = p[1]; c.moveTo(x, y - r); c.lineTo(x + r * .95, y + r * .8); c.lineTo(x - r * .95, y + r * .8); c.closePath(); n++; if (dbg) dbg.push(x, y);
     }
     this.individualsDrawn += n; if (!n) return;
-    c.fillStyle = S.color + '66'; c.fill(); this.halo(c, 2.4); c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
+    paintMark(c, F, (cc, wd) => this.halo(cc, wd));
   }
   // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
   drawGapTray(c, g) {

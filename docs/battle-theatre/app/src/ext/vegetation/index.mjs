@@ -55,7 +55,7 @@ export async function init(ctx) {
 function whenReady() { return new Promise(res => { const tick = () => { if (!S || S.planDone || !S.planner) return res(statusOf()); setTimeout(tick, 40); }; tick(); }); }
 function statusOf() {
   const s = S; if (!s) return null;
-  return { on: s.on, api: s.ctx.host.api, status: s.status, units: s.model.units.length, claims: s.model.data.claims.length, trees: s.trees ? s.trees.n : 0, decalTriangles: s.gl ? s.gl.stats.decalTris : 0, treesDrawn: s.gl ? s.gl.stats.treesDrawn : 0, chunksNear: s.gl ? s.gl.stats.chunksNear : 0, chunksFar: s.gl ? s.gl.stats.chunksFar : 0,
+  return { on: s.on, api: s.ctx.host.api, status: s.status, units: s.model.units.length, claims: s.model.data.claims.length, trees: s.trees ? s.trees.n : 0, decalTriangles: s.gl ? s.gl.stats.decalTris : 0, treesDrawn: s.gl ? s.gl.stats.treesDrawn : 0, chunksNear: s.gl ? s.gl.stats.chunksNear : 0, chunksFar: s.gl ? s.gl.stats.chunksFar : 0, treesNear: s.gl ? s.gl.stats.treesNear || 0 : 0, treesFar: s.gl ? s.gl.stats.treesFar || 0 : 0, treeTris: s.gl ? s.gl.stats.treeTris || 0 : 0,
     stateWrites: s.gl ? s.gl.stats.stateWrites : 0, sway: s.sway ? { src: s.sway.src, speed: s.sway.speed, share: s.sway.share } : null, shell: s.gl ? { on: s.gl.on.shell, ready: !!s.gl.shell, why: s.gl.shellWhy, chunks: s.gl.stats.shellChunks || 0, tris: s.gl.stats.shellTris || 0, cached: s.gl.shell ? s.gl.shell.cache.map.size : 0, layers: SHELL.layers, range: SHELL.range } : null, plan: s.planner ? { done: s.planner.done, steps: s.planner.steps, marked: s.planner.marked, from: minToIso(s.planner.from), to: minToIso(s.planner.to) } : null, overlay: s.gl ? s.gl.on.overlay : false, local: { ...s.local }, build: s.build, gpuBytes: s.gl ? s.gl.mem : 0 };
 }
 

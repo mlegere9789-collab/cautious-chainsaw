@@ -12,14 +12,22 @@ const day = (m, d, h = 0, mm = 0) => minOf(m, d, h, mm);
 // yaw: 0 looks south, pi/2 east, pi north, -pi/2 west (the controls' convention). dist/height in metres from the place's gazetteer centre (an inferred point with a sigma: the place is where the name sits on the map).
 // Round 6: the closing rig of the shots whose men are the subject (McPherson, Devil's Den, Little Round Top, the cannonade, the Angle) comes in to 110 to 190 m (it was 170 to 300 m, where a man is 5 to 8 pixels and only the tier marks read; the Angle ends at 190 m and 30 m up: a first try at 130 m and 14 m put the Copse's crowns across the lens);
 // the framing scale k, the canopy lift and the edge clamp are unchanged, so no path leaves the ground or enters a crown (tests/cinema-film.mjs scans them).
+// Round 7 (DEC-CIN7-3): more than one camera language. A BEAT is a short shot at the SAME row, place and clock time (or a minute inside that row's printed window) as the chapter it follows: no event is added, only another way of
+// looking at the moment the row prints. `beat: true` keeps it out of the chips (one chip per chapter) and out of [ and ]; `kw` is how much of the units' framing scale it takes (a cut-in keeps its closeness); `clear` is the
+// eye's lowest height over the ground in metres and `eye` the height it keeps over the ground under it (a low ground beat: a man's eye, never below the terrain); `rack` pulls the focus from a foreground point (a fraction of the distance to the aim) to the aim over the
+// given part of the shot (u0 to u1). Every beat is plausible-procedural, like every camera, and says so in the caption; the path scans of tests/cinema-film.mjs (outside the ground, inside a crown, under the ground) apply to all.
 export const SHOTS = Object.freeze([
   { id: 'mcpherson', chip: 'McPherson Ridge', row: 'T1-097', t: day(7, 1, 10, 0), place: 'McPherson Ridge', units: ['us-1c-1d-cutler', 'us-1c-1d-meredith'], title: 'McPherson Ridge: Cutler’s brigade north and south of the pike', secs: 16, speed: 2, from: { dist: 520, height: 70, yaw: -Math.PI * .5 }, to: { dist: 190, height: 26, yaw: -Math.PI * .62 } },
   { id: 'devils-den', chip: 'Devil’s Den', row: 'T2-140', t: day(7, 2, 16, 30), place: "Devil's Den", units: ['cs-1c-hood-robertson-1tx', 'cs-1c-hood-robertson-3ar', 'us-3c-1d-ward', 'us-3c-art-4ny'], title: 'Devil’s Den and Houck’s Ridge', secs: 16, speed: 2, from: { dist: 420, height: 60, yaw: Math.PI * .72 }, to: { dist: 120, height: 12, yaw: Math.PI * .86 } },
   { id: 'round-top', chip: 'Little Round Top', row: 'T2-165', t: day(7, 2, 17, 30), place: 'Little Round Top', units: ['us-5c-1d-vincent-20me', 'cs-1c-hood-law-15al', 'cs-1c-hood-law-47al'], title: 'Little Round Top: the 20th Maine and the 15th and 47th Alabama', secs: 16, speed: 2, from: { dist: 380, height: 80, yaw: Math.PI * .5 }, to: { dist: 110, height: 12, yaw: Math.PI * .38 } },
+  { id: 'round-top-cutin', beat: true, kw: 0.4, chip: 'Little Round Top, close', row: 'T2-165', t: day(7, 2, 17, 30), place: 'Little Round Top', units: ['us-5c-1d-vincent-20me', 'cs-1c-hood-law-15al', 'cs-1c-hood-law-47al'], title: 'Little Round Top: a close cut-in on the line', secs: 6, speed: 1, from: { dist: 95, height: 9, yaw: Math.PI * .45 }, to: { dist: 68, height: 7, yaw: Math.PI * .36 } },
   { id: 'dusk-ech', chip: 'East Cemetery Hill', row: 'T2-198', t: day(7, 2, 19, 30), place: 'East Cemetery Hill', units: ['cs-2c-early-hays', 'cs-2c-early-hoke', 'us-11c-1d-gilsa', 'us-11c-1d-ames'], title: 'East Cemetery Hill at sunset', secs: 16, speed: 1, from: { dist: 520, height: 48, yaw: Math.PI * .72 }, to: { dist: 300, height: 30, yaw: Math.PI * .6 } },
+  { id: 'dusk-ech-low', beat: true, kw: 0.4, clear: 1.8, eye: 2.2, chip: 'East Cemetery Hill, low', row: 'T2-198', t: day(7, 2, 19, 30), place: 'East Cemetery Hill', units: ['cs-2c-early-hays', 'cs-2c-early-hoke', 'us-11c-1d-gilsa', 'us-11c-1d-ames'], title: 'East Cemetery Hill at sunset: a low beat at the height of a man', secs: 7, speed: 1, from: { dist: 150, height: 2.4, yaw: Math.PI * .66 }, to: { dist: 105, height: 2.2, yaw: Math.PI * .6 } },
   { id: 'night-lrt', chip: 'Night', row: 'T2-222', t: day(7, 2, 22, 0), place: 'Little Round Top', units: ['us-5c-art-5usd'], title: 'Night on Little Round Top', secs: 16, speed: 1, from: { dist: 360, height: 44, yaw: -Math.PI * .1 }, to: { dist: 200, height: 26, yaw: -Math.PI * .3 } },
   { id: 'cannonade', chip: 'Cannonade', row: 'T3-084', t: day(7, 3, 13, 0), place: 'Cemetery Ridge', title: 'The Union batteries on Cemetery Ridge at the start of the cannonade', secs: 20, speed: 1, from: { dist: 560, height: 120, yaw: -Math.PI * .5 }, to: { dist: 170, height: 20, yaw: -Math.PI * .42 } },
+  { id: 'cannonade-cutin', beat: true, kw: 0.3, chip: 'Cannonade, close', row: 'T3-084', t: day(7, 3, 13, 2), place: 'Cemetery Ridge', title: 'The Union batteries on Cemetery Ridge: a close cut-in', secs: 6, speed: 1, from: { dist: 74, height: 6, yaw: -Math.PI * .42 }, to: { dist: 50, height: 4, yaw: -Math.PI * .33 } },
   { id: 'angle', chip: 'The Angle', row: 'T3-112', t: day(7, 3, 15, 45), place: 'The Angle', title: 'The Angle and the Copse', secs: 20, speed: 1, from: { dist: 520, height: 90, yaw: -Math.PI * .5 }, to: { dist: 190, height: 30, yaw: -Math.PI * .5 } },
+  { id: 'angle-rack', beat: true, kw: 0.4, clear: 2.0, eye: 2.6, rack: { from: 0.36, to: 1, u0: 0.18, u1: 0.62 }, chip: 'The Angle, rack focus', row: 'T3-112', t: day(7, 3, 15, 50), place: 'The Angle', title: 'The Angle: a low beat that pulls focus from the foreground to the wall', secs: 8, speed: 1, from: { dist: 120, height: 3.2, yaw: Math.PI * .5 }, to: { dist: 90, height: 3, yaw: Math.PI * .44 } },
   { id: 'cemetery', chip: 'Cemetery, Nov.', row: 'E-005', t: day(11, 19, 11, 0), chapter: 'epilogue', place: 'Evergreen Cemetery gatehouse', title: 'Evergreen Cemetery, 19 November 1863', secs: 16, speed: 1, from: { dist: 420, height: 70, yaw: Math.PI * .75 }, to: { dist: 240, height: 34, yaw: Math.PI * .65 } },
 ]);
 export const FRAMING_NOTE = 'Camera, cut and pacing: the director’s choice (plausible-procedural). The record gives no viewpoint for this moment.';
@@ -62,20 +70,25 @@ export function broadsideDelta(focus, yawA, yawB, maxTurn = Math.PI / 3, minElon
 // The eye is kept at least CLEAR_M above the ground and CROWN_CLEAR_M above any crown it is over.
 export const CLEAR_M = 3, CROWN_CLEAR_M = 4, EDGE_M = 160, AIM_EDGE_M = 60;       // AIM_EDGE_M: an aim point beyond the loaded ground is held this far inside its edge       // EDGE_M: the eye stays this far inside the edge of the loaded ground (the skirt of the terrain is never in the picture)
 export function shotCamera(shot, u, cx, cz, h, out = {}, fr = null) {
-  const e = smootherstep(u), a = shot.from, b = shot.to, k = fr && fr.k ? fr.k : 1, dist = (a.dist + (b.dist - a.dist) * e) * k, yaw = a.yaw + wrap(b.yaw - a.yaw) * e + (fr && fr.dyaw ? fr.dyaw : 0), g = h(cx, cz);
+  const e = smootherstep(u), a = shot.from, b = shot.to, k0 = fr && fr.k ? fr.k : 1, k = 1 + (k0 - 1) * (shot.kw ?? 1), clear = shot.clear ?? CLEAR_M, dist = (a.dist + (b.dist - a.dist) * e) * k, yaw = a.yaw + wrap(b.yaw - a.yaw) * e + (fr && fr.dyaw ? fr.dyaw : 0), g = h(cx, cz);
   const height = (a.height + (b.height - a.height) * e) * (0.6 + 0.4 * k) + Math.sin(Math.PI * e) * Math.min(14, 0.04 * dist);
   let x = cx - Math.sin(yaw) * dist, z = cz - Math.cos(yaw) * dist;
   if (fr && fr.inside && !fr.inside(x, z)) { let lo = 0, hi = 1; for (let q = 0; q < 24; q++) { const m = (lo + hi) / 2; if (fr.inside(cx + (x - cx) * m, cz + (z - cz) * m)) lo = m; else hi = m; } x = cx + (x - cx) * lo; z = cz + (z - cz) * lo; }      // the eye never leaves the loaded ground: pulled in along the line to the aim point
-  let y = Math.max(h(x, z) + CLEAR_M, g + height);
+  let y = shot.eye != null ? h(x, z) + Math.max(clear, shot.eye) : Math.max(h(x, z) + clear, g + height);           // a low ground beat (shot.eye) keeps its eye that high over the ground UNDER IT, not over the aim point's ground
   if (fr && fr.canopy) { const top = fr.canopy(x, z); if (top > -Infinity) y = Math.max(y, top + CROWN_CLEAR_M); }
   const dx = cx - x, dy = g + 3 - y, dz = cz - z;
   out.x = x; out.y = y; out.z = z; out.yaw = Math.atan2(dx, dz); out.pitch = Math.atan2(dy, Math.hypot(dx, dz)); out.fov = 62 - 8 * e; return out;     // a slow push-in on the lens (62 to 54 degrees)
 }
+// the chapter a shot belongs to (the nearest shot at or before it that is not a beat), and the previous or next chapter from a shot: what the chips and the keys [ and ] step through
+export const chapterOf = (i, shots = SHOTS) => { let j = Math.max(0, Math.min(shots.length - 1, i)); while (j > 0 && shots[j].beat) j--; return j; };
+export const stepChapter = (i, d, shots = SHOTS) => { let j = chapterOf(i, shots) + d; if (d > 0) { while (j < shots.length && shots[j].beat) j++; } else { j = chapterOf(Math.max(0, j), shots); } return Math.max(0, Math.min(shots.length - 1, j)); };
+// the rack focus of a shot at parameter u, as a distance in metres from the eye (aimDist: the eye's distance to the aim point), or null when the shot pulls no focus. Held at `from` until u0, eased to `to` by u1, held after.
+export const rackFocus = (shot, u, aimDist) => { const r = shot && shot.rack; if (!r) return null; const e = smootherstep((u - r.u0) / Math.max(1e-6, r.u1 - r.u0)); return aimDist * (r.from + (r.to - r.from) * e); };
 // total running time and the schedule of cuts (for the tests and the caption)
 export const filmSeconds = (shots = SHOTS) => shots.reduce((s, x) => s + x.secs, 0);
 
 export class Director {
-  constructor(th, shots = SHOTS) { this.th = th; this.shots = shots; this.active = false; this.i = -1; this.u = 0; this.phase = 'run'; this.pt = 0; this.veil = 0; this.pos = {}; this.cam = {}; this.aim = null; this.fr = { k: 1, dyaw: 0, canopy: null, inside: (x, z) => th.geo.inside(x, z, EDGE_M) }; this.framing = null; this.waited = 0; this.paused = false; this.ids = null; this.trees = null; this.treesFor = null; }
+  constructor(th, shots = SHOTS) { this.th = th; this.shots = shots; this.active = false; this.i = -1; this.u = 0; this.phase = 'run'; this.pt = 0; this.veil = 0; this.pos = {}; this.cam = {}; this.aim = null; this.fr = { k: 1, dyaw: 0, canopy: null, inside: (x, z) => th.geo.inside(x, z, EDGE_M) }; this.framing = null; this.waited = 0; this.paused = false; this.rackM = null; this.ids = null; this.trees = null; this.treesFor = null; }
   get shot() { return this.shots[this.i] || null; }
   async start(from = 0) {
     const th = this.th; if (this.active) return; await th.ensureGazetteer(); if (th.dead) return; this.active = true; th.state.film = true; th.controls.cancelAuto(); th.controls.onCancelAuto = () => this.stop('viewer');
@@ -121,6 +134,7 @@ export class Director {
     if (this.phase !== 'out' && !this.paused) { this.u += dt / s.secs; if (this.u >= 1) { this.u = 1; this.phase = 'out'; this.pt = 0; } }
     this.aimUpdate(s, dt); this.fr.canopy = this.canopyFn();
     shotCamera(s, th.reduceMotion ? 0.5 : this.u, this.pos.x, this.pos.z, th.T.h.bind(th.T), this.cam, this.fr); th.cam.set(this.cam.x, this.cam.y, this.cam.z, this.cam.yaw, this.cam.pitch, this.cam.fov);        // degrees, as Camera.set takes them
+    { const c = this.cam; this.rackM = s.rack ? rackFocus(s, th.reduceMotion ? 0.5 : this.u, Math.hypot(this.pos.x - c.x, th.T.h(this.pos.x, this.pos.z) + 3 - c.y, this.pos.z - c.z)) : null; }       // the lens reads this (theatre.applyLens)
   }
   // an aim point beyond the loaded ground (McPherson Ridge and the pike lie outside it) is held AIM_EDGE_M inside the edge: the camera then looks out over the edge of the ground at the units meeting it (no terrain data beyond: the gap is said in the caption). Returns true if moved.
   clampAim(p) {

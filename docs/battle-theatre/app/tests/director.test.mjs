@@ -1,7 +1,7 @@
 // The director's film (src/director.mjs): every shot is anchored to a printed timeline row whose own clock time it uses (nothing invented), every place is in the gazetteer, the camera
 // paths are smooth, eased and above the ground, the veil never goes darker than VEIL_MAX, and the viewer can stop the film at any moment.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { SHOTS, shotCamera, smootherstep, Director, VEIL_MAX, FRAMING_NOTE, filmSeconds, placedFocus, broadsideDelta, canopyIndex, MIN_PLACED, REF_SPREAD_M, CLEAR_M, CROWN_CLEAR_M, AIM_EDGE_M } from '../src/director.mjs';
+import { SHOTS, chapterOf, stepChapter, rackFocus, shotCamera, smootherstep, Director, VEIL_MAX, FRAMING_NOTE, filmSeconds, placedFocus, broadsideDelta, canopyIndex, MIN_PLACED, REF_SPREAD_M, CLEAR_M, CROWN_CLEAR_M, AIM_EDGE_M } from '../src/director.mjs';
 import { minOf } from '../src/clock.mjs';
 const gov = new URL('../../GOVERNANCE/', import.meta.url), app = new URL('../', import.meta.url);
 const windows = new Map(fs.readFileSync(new URL('timeline_windows.jsonl', gov), 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(w => [w.id, w]));
@@ -19,7 +19,7 @@ test('every shot is anchored to a printed row and uses that row\'s own clock tim
   assert.match(FRAMING_NOTE, /plausible-procedural/);
 });
 test('shots are in time order inside each chapter and the film is under three minutes', () => {
-  const b = SHOTS.filter(s => !s.chapter); for (let i = 1; i < b.length; i++) assert.ok(b[i].t > b[i - 1].t); assert.ok(filmSeconds() > 60 && filmSeconds() < 180);
+  const b = SHOTS.filter(s => !s.chapter); for (let i = 1; i < b.length; i++) assert.ok(b[i].beat ? b[i].t >= b[i - 1].t : b[i].t > b[i - 1].t, `${b[i].id} follows ${b[i - 1].id} in time`); assert.ok(filmSeconds() > 60 && filmSeconds() < 180);
 });
 const h = (x, z) => 40 + 15 * Math.sin(x / 90) * Math.cos(z / 70);       // a hilly stand-in for the terrain
 test('camera path: endpoints are the two rigs, motion is smooth (no jumps), the eye is above the ground and looks at the place', () => {
@@ -29,7 +29,7 @@ test('camera path: endpoints are the two rigs, motion is smooth (no jumps), the 
     assert.ok(Math.abs(Math.hypot(a.x - cx, a.z - cz) - s.from.dist) < 1e-6); assert.ok(Math.abs(Math.hypot(z.x - cx, z.z - cz) - s.to.dist) < 1e-6);
     let prev = a, maxStep = 0, maxV = 0, prevV = 0;
     for (let i = 1; i <= 400; i++) {
-      const c = shotCamera(s, i / 400, cx, cz, h); assert.ok(c.y >= h(c.x, c.z) + 3 - 1e-9, 'above ground'); const step = Math.hypot(c.x - prev.x, c.y - prev.y, c.z - prev.z); maxStep = Math.max(maxStep, step);
+      const c = shotCamera(s, i / 400, cx, cz, h); assert.ok(c.y >= h(c.x, c.z) + (s.clear ?? 3) - 1e-9, 'above ground'); const step = Math.hypot(c.x - prev.x, c.y - prev.y, c.z - prev.z); maxStep = Math.max(maxStep, step);
       const dy = Math.abs(((c.yaw - prev.yaw + 3 * Math.PI) % (2 * Math.PI)) - Math.PI); assert.ok(dy < 0.03, `yaw step ${dy}`); const v = step; maxV = Math.max(maxV, Math.abs(v - prevV)); prevV = v; prev = c;
       const f = [Math.sin(c.yaw) * Math.cos(c.pitch), Math.sin(c.pitch), Math.cos(c.yaw) * Math.cos(c.pitch)], d = [cx - c.x, h(cx, cz) + 3 - c.y, cz - c.z], dl = Math.hypot(...d); assert.ok(f[0] * d[0] / dl + f[1] * d[1] / dl + f[2] * d[2] / dl > 0.999, 'looks at the place');
     }
@@ -133,5 +133,32 @@ test('named units: those standing at the place are framed when others the row na
 test('round 6: the shots whose subject is the men come in to 110 to 190 m (a man is then 10 pixels or more), every shot is still a push-in, and no shot ends lower than the crane clearance', () => {
   const close = ['mcpherson', 'devils-den', 'round-top', 'cannonade', 'angle'];
   for (const id of close) { const s = SHOTS.find(x => x.id === id); assert.ok(s, id); assert.ok(s.to.dist >= 110 && s.to.dist <= 190, `${id} closes to ${s.to.dist} m`); assert.ok(s.to.height >= 12, `${id} ends ${s.to.height} m up`); }
-  for (const s of SHOTS) { assert.ok(s.to.dist < s.from.dist, `${s.id} pushes in`); assert.ok(s.to.height >= CLEAR_M + 8, `${s.id} ends clear of the ground`); }
+  for (const s of SHOTS) { assert.ok(s.to.dist < s.from.dist, `${s.id} pushes in`); assert.ok(s.beat ? s.to.height >= (s.clear ?? CLEAR_M) : s.to.height >= CLEAR_M + 8, `${s.id} ends clear of the ground`); }
+});
+
+test('round 7: the beats (cut-ins, a low ground beat, a rack focus) are anchored to the same row and place as the chapter before them, stay in its window, and add no event', () => {
+  const beats = SHOTS.filter(s => s.beat); assert.ok(beats.length >= 4, 'cut-ins, a low beat and a rack focus');
+  assert.ok(beats.some(s => s.clear && s.clear < CLEAR_M), 'a low ground beat'); assert.ok(beats.some(s => s.rack), 'a rack focus'); assert.ok(beats.filter(s => !s.rack && !(s.clear < CLEAR_M)).length >= 2, 'cut-ins');
+  SHOTS.forEach((s, i) => { if (!s.beat) return; const c = SHOTS[chapterOf(i)]; assert.ok(i > 0 && !c.beat); assert.equal(s.row, c.row, `${s.id} is the row of ${c.id}`); assert.equal(s.place, c.place, `${s.id} is at the place of ${c.id}`); assert.ok(s.t >= c.t, 'never earlier than the chapter'); assert.ok(s.secs <= 9, 'a beat is short'); assert.ok(s.kw > 0 && s.kw < 1, 'a cut-in keeps most of its closeness'); assert.ok(!s.clear || (s.clear >= 1.5 && s.clear < CLEAR_M), `${s.id}: an eye over the ground is at least 1.5 m: a man's eye, never into the terrain`); assert.ok(s.to.dist <= 120, `${s.id} is close`); });
+  assert.ok(filmSeconds() < 180);
+});
+test('round 7: the chips and the keys [ and ] step through the chapters, a beat belongs to the chapter before it', () => {
+  const caps = SHOTS.map((s, i) => i).filter(i => !SHOTS[i].beat); assert.equal(caps.length, SHOTS.filter(s => !s.beat).length);
+  SHOTS.forEach((s, i) => assert.equal(chapterOf(i), s.beat ? chapterOf(i - 1) : i));
+  for (let k = 0; k < caps.length - 1; k++) { assert.equal(stepChapter(caps[k], 1), caps[k + 1]); assert.equal(stepChapter(caps[k + 1], -1), caps[k]); }
+  const b = SHOTS.findIndex(s => s.beat); assert.equal(stepChapter(b, 1), caps[caps.indexOf(chapterOf(b)) + 1]); assert.equal(stepChapter(b, -1), caps[caps.indexOf(chapterOf(b)) - 1]); assert.equal(stepChapter(0, -1), 0); assert.equal(stepChapter(SHOTS.length - 1, 1), caps[caps.length - 1]);
+});
+test('round 7: the rack focus is held, then eased from the foreground to the aim, then held; a shot with no rack pulls none', () => {
+  const s = SHOTS.find(x => x.rack), r = s.rack, D = 100; assert.ok(r.from > 0.1 && r.from < 0.8 && r.to === 1 && r.u0 >= 0 && r.u1 <= 1 && r.u0 < r.u1);
+  assert.equal(rackFocus(s, 0, D), D * r.from); assert.equal(rackFocus(s, r.u0, D), D * r.from); assert.equal(rackFocus(s, r.u1, D), D); assert.equal(rackFocus(s, 1, D), D);
+  let prev = -1; for (let q = 0; q <= 100; q++) { const f = rackFocus(s, q / 100, D); assert.ok(f >= prev - 1e-9, 'monotone'); prev = f; } assert.ok(Math.abs(rackFocus(s, (r.u0 + r.u1) / 2, D) - D * (r.from + 1) / 2) < 1e-6);
+  assert.equal(rackFocus(SHOTS[0], .5, D), null);
+});
+test('round 7: a low ground beat keeps its eye over the ground UNDER the camera at every point of the path, with the terrain, a hilly stand-in or flat', () => {
+  const lows = SHOTS.filter(s => s.eye != null); assert.ok(lows.length >= 2);
+  for (const s of lows) for (const hh of [h, () => 40]) for (let i = 0; i <= 200; i++) { const c = shotCamera(s, i / 200, 120, -300, hh); assert.ok(Math.abs(c.y - hh(c.x, c.z) - Math.max(s.clear ?? CLEAR_M, s.eye)) < 1e-6, `${s.id} eye over the ground at ${i}`); assert.ok(s.eye >= 1.5 && s.eye < 4, 'a man\'s eye, not a crane'); }
+});
+test('round 7: a cut-in keeps most of its closeness when the units are spread wide (it takes only its share kw of the framing scale), a chapter takes all of it', () => {
+  const fr = { k: 1.8, dyaw: 0 }, cx = 0, cz = 0;
+  for (const s of SHOTS) { const c = shotCamera(s, 0, cx, cz, () => 40, {}, fr), d = Math.hypot(c.x - cx, c.z - cz), kw = s.kw ?? 1; assert.ok(Math.abs(d - s.from.dist * (1 + 0.8 * kw)) < 1e-6, `${s.id}: ${d} m at the scale 1.8 (kw ${kw})`); }
 });

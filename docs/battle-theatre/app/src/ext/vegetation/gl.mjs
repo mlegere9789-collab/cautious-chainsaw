@@ -124,31 +124,70 @@ void main() {
   o = vec4(fogged(lit(col, 0.97, 0.0, Nb, vWp, sh, 1.0), vWp), 1.0);
 }`;
 
+// Round 7 (DEC-CIN7-2): the crowns. Where there were a few ellipsoid-like blobs with a faceted hash on the radius, a crown is now a lobed, slightly lopsided body whose outline is made of foliage clusters (3D value noise on the
+// crown's own coordinates, seeded by the tree), a conifer has tiers, the lit side is shaded by cluster and by height, the silhouette is open in proportion to how open the species' crown is, and the sun shows through the thin edge.
+// NOTHING here decides where a tree stands, which species it is or how big it is (those are the data's and the seeded scatter's, unchanged: the same instances, the same x, z, height, radius, species, seed): it is only how
+// the crown of that species is drawn (plausible-procedural, the layer's own marking). The look parameters of a species are in SPECIES_LOOK; a species the table does not know gets DEFAULT_LOOK.
+/** how the crown of each species the data names is DRAWN: [lobe amplitude (0.1 smooth to 0.35 deeply clustered), lobe scale (cluster size: 1 = about 7 to 11 lobes round the crown, more is finer), openness (0 dense to 0.3 airy)].
+ * plausible-procedural look parameters read from the species' growth habit as the data's own labels and shapes describe it (broad, oval, column, cone, round); not measured from any tree. */
+export const SPECIES_LOOK = Object.freeze({
+  oak: [0.32, 0.9, 0.16], hickory: [0.22, 1.2, 0.18], chestnut: [0.30, 0.95, 0.14], tulip_poplar: [0.14, 0.9, 0.08], black_walnut: [0.26, 1.15, 0.24], black_locust: [0.22, 1.3, 0.28],
+  mixed_hardwood: [0.26, 1.05, 0.16], red_cedar: [0.16, 1.0, 0.04], white_pine: [0.18, 0.9, 0.2], apple: [0.24, 1.0, 0.1], peach: [0.2, 1.1, 0.14], cherry: [0.22, 1.1, 0.12], pear: [0.2, 1.0, 0.08], plum: [0.2, 1.1, 0.12],
+  black_cherry: [0.24, 1.1, 0.14], butternut: [0.28, 1.1, 0.22], shrub: [0.3, 1.4, 0.1],
+});
+export const DEFAULT_LOOK = Object.freeze([0.24, 1.0, 0.14]);
 const TREE_VS_BODY = /* glsl */`
 layout(location=0) in vec3 m;            // angle 0..1, v along the part 0..1, part (0 trunk, 1 crown)
 layout(location=1) in vec4 ia;           // x, z, height, crown radius
 layout(location=2) in vec4 ib;           // species, seed, strip draw, shape
 layout(location=3) in float iu;          // unit
-uniform float uFar; uniform float uTrunk; uniform vec4 uWind; uniform float uSway;
+uniform float uFar; uniform float uTrunk; uniform vec4 uWind; uniform float uSway; uniform vec3 uSpC[24];
 float hash1(float x) { return fract(sin(x * 127.1 + 311.7) * 43758.5453); }
-void treeGeom(out vec3 wp, out vec3 nrm, out float leaf, out float stripT, out float keepOut) {
-  int u = int(iu + 0.5); vec4 s2 = stx(u, 2); leaf = s2.y; float stripU = s2.z; float seed = ib.y;
+float h3(vec3 q) { ivec3 k = ivec3(floor(q)); return hsh((uint(k.x + 8192) * 73856093u) ^ (uint(k.y + 8192) * 19349663u) ^ (uint(k.z + 8192) * 83492791u)); }
+float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(mix(h3(i), h3(i + vec3(1.0, 0.0, 0.0)), u.x), mix(h3(i + vec3(0.0, 1.0, 0.0)), h3(i + vec3(1.0, 1.0, 0.0)), u.x), u.y),
+             mix(mix(h3(i + vec3(0.0, 0.0, 1.0)), h3(i + vec3(1.0, 0.0, 1.0)), u.x), mix(h3(i + vec3(0.0, 1.0, 1.0)), h3(i + vec3(1.0, 1.0, 1.0)), u.x), u.y), u.z); }
+// the crown's surface point for (angle fraction a01, v along the crown) of a tree of height h, crown radius r: object space, before the tree's own yaw. lobe returns the cluster value there (0..1)
+vec3 crownP(float a01, float v, int shape, float h, float r, float seed, vec3 look, float farK, out float lobe) {
+  float ang = a01 * 6.2831853; float ca = cos(ang), sa = sin(ang);
+  float q2 = 2.0 * v - 1.0; float ell = sqrt(max(0.0, 1.0 - q2 * q2)); float rad; float y0 = 0.34; float lobeAmp = look.x;
+  if (shape == 0) { rad = pow(ell, 0.74); y0 = 0.30; }
+  else if (shape == 1) { rad = ell * 0.8; y0 = 0.32; }
+  else if (shape == 2) { rad = pow(ell, 0.85) * 0.62 * (1.12 - 0.35 * v); y0 = 0.28; }
+  else if (shape == 3) { float nW = 3.0 + 0.2 * h; float w = fract(v * nW + 0.37 * seed); rad = (1.0 - v) * 0.92 * (0.64 + 0.36 * pow(w, 0.7)); y0 = 0.08; lobeAmp *= 0.5; }
+  else { rad = ell * 0.96; y0 = 0.36; }
+  float kA = (0.9 + 0.1 * r) * look.y;
+  vec3 sp = vec3(ca * kA, sa * kA, v * 2.2 * look.y) + seed * 41.0;
+  float n1 = vn3(sp), n2 = vn3(sp * 2.1 + 7.0); float bulge = smoothstep(0.28, 0.72, n1); lobe = bulge;
+  float amp = lobeAmp * mix(1.0, 0.5, farK);
+  rad *= 1.0 + amp * (0.75 * (bulge - 0.5) * 2.0   /* clusters: a bulge where the noise is high, a recess between */ + (n2 - 0.5) * 0.8 * (1.0 - farK));
+  float ax = 1.0 + 0.16 * (hash1(seed * 3.3) - 0.5), az = 1.0 + 0.16 * (hash1(seed * 5.9) - 0.5);          // a crown is not a body of revolution
+  vec2 off = (vec2(hash1(seed * 13.1), hash1(seed * 7.7)) - 0.5) * 0.3 * r * smoothstep(0.0, 1.0, v);       // and leans to one side with height
+  float cy = y0 + v * (1.0 - y0) + (n1 - 0.5) * 0.05 * amp * 4.0 * ell;
+  return vec3(ca * rad * r * ax + off.x, cy * h, sa * rad * r * az + off.y);
+}
+void treeGeom(out vec3 wp, out vec3 nrm, out float leaf, out float stripT, out float keepOut, out float lobeOut) {
+  int u = int(iu + 0.5); vec4 s2 = stx(u, 2); leaf = s2.y; float stripU = s2.z; float seed = ib.y; lobeOut = 0.5;
   stripT = step(ib.z, stripU);
   float dist = length(vec2(ia.x, ia.y) - cam.xz);
   float keep = uFar > 0.5 ? clamp(2.3 - dist * 0.00105, 0.32, 1.0) : 1.0; keepOut = min(keep, stx(u, 4).x);          // trees are thinned with distance (and enlarged to keep the cover) and by the share the reading of the unit keeps
   float h = ia.z, r = ia.w * (uFar > 0.5 ? inversesqrt(keep) : 1.0);
   r *= 1.0 - 0.25 * stripT; h *= 1.0 - 0.04 * stripT;
   float g = hAt(ia.x, ia.y); float ang = m.x * 6.2831853; float ca = cos(ang), sa = sin(ang); vec3 p;
-  int shape = int(ib.w + 0.5);
+  int shape = int(ib.w + 0.5); int spi = int(ib.x + 0.5); vec3 look = uSpC[spi];
   if (m.z < 0.5) { float trh = 0.42 * h; float tr = (0.5 - 0.28 * m.y) * min(0.55, 0.011 * h + 0.14); p = vec3(ca * tr, m.y * trh, sa * tr); nrm = vec3(ca, 0.0, sa); }
   else {
-    float v = m.y; float q2 = 2.0 * v - 1.0; float ell = sqrt(max(0.0, 1.0 - q2 * q2)); float cone = 1.0 - v; float rad;
-    float y0 = 0.34;
-    if (shape == 0) rad = pow(ell, 0.8); else if (shape == 1) rad = ell * 0.8; else if (shape == 2) { rad = ell * 0.62; y0 = 0.3; } else if (shape == 3) { rad = cone * 0.92; y0 = 0.08; } else { rad = ell * 0.96; y0 = 0.36; }
-    rad *= 0.86 + 0.28 * hash1(floor(m.x * 12.0 + 0.5) * 7.0 + v * 13.0 + seed * 31.0);
-    float cy = y0 + v * (1.0 - y0);
-    p = vec3(ca * rad * r, cy * h, sa * rad * r);
-    nrm = normalize(vec3(ca * max(rad, 0.15), (v - 0.5) * (shape == 3 ? 0.9 : 1.2) + 0.15, sa * max(rad, 0.15)));
+    float v = m.y; float farK = uFar > 0.5 ? 1.0 : 0.0; float lobe, l1, l2;
+    p = crownP(m.x, v, shape, h, r, seed, look, farK, lobe); lobeOut = lobe;
+    float da = 0.02, dv = v > 0.5 ? -0.05 : 0.05;
+    vec3 pa = crownP(m.x + da, v, shape, h, r, seed, look, farK, l1) - p, pv = crownP(m.x, v + dv, shape, h, r, seed, look, farK, l2) - p;
+    vec3 nn = cross(pa, pv);
+    float y0c = shape == 3 ? 0.08 : (shape == 0 ? 0.30 : (shape == 1 ? 0.32 : (shape == 2 ? 0.28 : 0.36)));
+    vec3 outward = p - vec3(0.0, h * (0.5 + 0.5 * y0c), 0.0);
+    float q2 = 2.0 * v - 1.0, ell = sqrt(max(0.0, 1.0 - q2 * q2));
+    vec3 an = normalize(vec3(ca * max(ell, 0.15), (v - 0.5) * (shape == 3 ? 0.9 : 1.2) + 0.15, sa * max(ell, 0.15)));        // the analytic normal: where the grid collapses (the crown's poles)
+    float nl = length(nn);
+    if (nl > 1e-6 * r * r) { nn /= nl; if (dot(nn, outward) < 0.0) nn = -nn; nrm = normalize(mix(an, nn, smoothstep(0.02, 0.14, min(v, 1.0 - v)))); } else nrm = an;
   }
   float yaw = seed * 6.2831853; float cy2 = cos(yaw), sy2 = sin(yaw); p = vec3(p.x * cy2 - p.z * sy2, p.y, p.x * sy2 + p.z * cy2); nrm = vec3(nrm.x * cy2 - nrm.z * sy2, nrm.y, nrm.x * sy2 + nrm.z * cy2);
   wp = vec3(ia.x + p.x, g + p.y, ia.y + p.z);
@@ -161,44 +200,65 @@ void treeGeom(out vec3 wp, out vec3 nrm, out float leaf, out float stripT, out f
 }`;
 
 const TREE_VS = `${TREE_VS_BODY}
-out vec3 vWp; out vec3 vN; flat out vec4 vInfo; flat out float vPart; out float vV;
+out vec3 vWp; out vec3 vN; flat out vec4 vInfo; flat out float vPart; out float vV; out float vL;
 void main() {
-  vec3 wp, nrm; float leaf, stripT, keep; treeGeom(wp, nrm, leaf, stripT, keep);
-  if (ib.y > keep || (m.z < 0.5 && uTrunk < 0.5)) { gl_Position = HID; vWp = vec3(0.0); vN = vec3(0.0, 1.0, 0.0); vInfo = vec4(0.0); vPart = 0.0; vV = 0.0; return; }
-  vWp = wp; vN = nrm; vInfo = vec4(ib.x, ib.y, leaf * (1.0 - 0.75 * stripT), stripT); vPart = m.z; vV = m.y; gl_Position = vp * vec4(wp, 1.0);
+  vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe);
+  if (ib.y > keep || (m.z < 0.5 && uTrunk < 0.5)) { gl_Position = HID; vWp = vec3(0.0); vN = vec3(0.0, 1.0, 0.0); vInfo = vec4(0.0); vPart = 0.0; vV = 0.0; vL = 0.5; return; }
+  vWp = wp; vN = nrm; vInfo = vec4(ib.x, ib.y, leaf * (1.0 - 0.75 * stripT), stripT); vPart = m.z; vV = m.y; vL = lobe; gl_Position = vp * vec4(wp, 1.0);
 }`;
 const TREE_SHADOW_VS = `${TREE_VS_BODY}
 flat out float vCov;
-void main() { vec3 wp, nrm; float leaf, stripT, keep; treeGeom(wp, nrm, leaf, stripT, keep); vCov = leaf * (1.0 - 0.75 * stripT); if (ib.y > keep || m.z < 0.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
+void main() { vec3 wp, nrm; float leaf, stripT, keep, lobe; treeGeom(wp, nrm, leaf, stripT, keep, lobe); vCov = leaf * (1.0 - 0.75 * stripT); if (ib.y > keep || m.z < 0.5) { gl_Position = HID; return; } gl_Position = vp * vec4(wp, 1.0); }`;
 // A crown that is thin or bare (the November epilogue, a stripped wood) casts the shadow of what is there, not of a solid ball: the shadow pass drops fragments with the same cover curve the colour pass uses to dither the crown,
 // and the shadow filter averages the holes into a lighter, softer shadow. A full canopy (cover 0.9 and up) keeps every fragment, exactly as before.
 const TREE_SHADOW_FS = `#version 300 es
 precision highp float; flat in float vCov; out vec4 o;
 void main() { float c = clamp(vCov, 0.0, 1.0), keepP = 0.10 + 0.90 * smoothstep(0.0, 0.9, c); if (keepP < 0.999) { float h = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); if (h > keepP) discard; } o = vec4(0.0); }`;
 const TREE_FS = /* glsl */`
-uniform vec3 uSpA[24]; uniform vec3 uSpB[24];
-in vec3 vWp; in vec3 vN; flat in vec4 vInfo; flat in float vPart; in float vV; out vec4 o;
+uniform vec3 uSpA[24]; uniform vec3 uSpB[24]; uniform vec3 uSpC[24];
+in vec3 vWp; in vec3 vN; flat in vec4 vInfo; flat in float vPart; in float vV; in float vL; out vec4 o;
+float h3(vec3 q) { ivec3 k = ivec3(floor(q)); return hsh((uint(k.x + 8192) * 73856093u) ^ (uint(k.y + 8192) * 19349663u) ^ (uint(k.z + 8192) * 83492791u)); }
+float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(mix(h3(i), h3(i + vec3(1.0, 0.0, 0.0)), u.x), mix(h3(i + vec3(0.0, 1.0, 0.0)), h3(i + vec3(1.0, 1.0, 0.0)), u.x), u.y),
+             mix(mix(h3(i + vec3(0.0, 0.0, 1.0)), h3(i + vec3(1.0, 0.0, 1.0)), u.x), mix(h3(i + vec3(0.0, 1.0, 1.0)), h3(i + vec3(1.0, 1.0, 1.0)), u.x), u.y), u.z); }
 void main() {
   float seed = vInfo.y; float leaf = vInfo.z; float stripT = vInfo.w; int sp = int(vInfo.x + 0.5);
   vec3 N = normalize(vN);
-  vec3 col;
+  vec3 col; float trans = 0.0;
   if (vPart < 0.5) { col = s2l(vec3(0.24, 0.18, 0.12)) * (0.8 + 0.4 * hv2(vWp.xz * 3.0)); }
   else {
+    vec3 look = uSpC[sp]; vec3 V = normalize(cam.xyz - vWp); float dC = length(vWp - cam.xyz);
     float cover = clamp(leaf, 0.0, 1.0);
     float keep = hsh(uint(gl_FragCoord.x) * 1973u + uint(gl_FragCoord.y) * 9277u + uint(seed * 65535.0));
     if (keep > 0.12 + 0.88 * smoothstep(0.0, 0.9, cover)) discard;                 // a full canopy (0.92 to 1) has no holes; a thinning one is dithered
+    float fd = 1.0 - smoothstep(70.0, 260.0, dC);                                  // fine detail fades with distance (it would only shimmer)
+    float rim = 1.0 - abs(dot(N, V));
+    // an open crown: the silhouette and, less, the face are broken by gaps; the gaps are fixed to the tree (world position), so they do not crawl when the camera moves
+    float hole = vn3(vWp * 1.35 + seed * 29.0), open = look.z * 1.5 * rim * rim * rim * (1.0 - smoothstep(120.0, 300.0, dC));
+    if (hole > 1.0 - open) discard;
+    float cl = vn3(vWp * (0.52 / max(look.y, 0.5)) + seed * 13.0);                  // clusters of leaves, 2 m across
+    float lf = vn3(vWp * 2.3 + seed * 5.0);                                          // leaves and twigs
+    vec3 gn = vec3(vn3(vWp * 1.7 + 5.0), vn3(vWp * 1.7 + 19.0), vn3(vWp * 1.7 + 31.0)) - 0.5;
+    N = normalize(N + gn * 0.7 * fd);
     vec3 green = mix(uSpA[sp], uSpB[sp], fract(seed * 7.31));
     vec3 bare = s2l(vec3(0.27, 0.22, 0.17)) * (0.8 + 0.4 * fract(seed * 3.7));
     col = mix(bare, green, smoothstep(0.35, 0.8, cover));
-    col *= 0.82 + 0.3 * vV * 0.5 + 0.1 * hv2(vWp.xz * 1.7 + vWp.y);
+    float up = smoothstep(0.05, 0.95, vV);
+    float shade = mix(0.78, 1.18, up) * (0.86 + 0.28 * mix(0.5, cl, 0.9)) * (0.93 + 0.14 * mix(0.5, lf, fd)) * (0.86 + 0.28 * vL);
+    col *= shade * 1.04;
+    col *= mix(vec3(1.0), vec3(1.07, 1.05, 0.80), up * 0.45);                       // the lit top turns yellow-green, the inside of the crown blue-green
     col = mix(col, col * vec3(0.7, 0.66, 0.6), stripT * 0.6);
+    trans = (1.0 - up * 0.5) * (0.25 + 0.75 * rim);
   }
   float sh = shadowAt(vWp); float ao = vPart < 0.5 ? 0.5 : (0.5 + 0.5 * vV);
   vec3 c = lit(col, 0.95, 0.0, N, vWp, sh, ao);
+  if (vPart > 0.5) { vec3 V2 = normalize(cam.xyz - vWp); float tb = pow(max(dot(V2, -sun.xyz), 0.0), 3.0); c += col * vec3(1.0, 0.93, 0.82) * sun.w * tb * trans * 0.32 * sh; }      // the sun through a thin leaf edge: only against the light
   o = vec4(fogged(c, vWp), 1.0);
 }`;
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------- meshes
+/** the two levels of crown mesh: (angular segments, rings): the near level is within 190 m of the camera (round 7: it was 11 x 6) */
+export const NEAR_MESH = [16, 11], FAR_MESH = [8, 4];
 /** crown and trunk as a parametrised grid: attributes (angle, v, part); a trunk of two rings only at the high level */
 export function treeMesh(nAng, nCrown, withTrunk) {
   const v = [], idx = [];
@@ -230,14 +290,14 @@ export class VegGL {
     const set = (p, f) => { gl.useProgram(p); f(p); };
     for (const k of ['decal', 'tree', 'shadow']) set(this.P[k], p => { const l = gl.getUniformLocation(p, 'uVegState'); if (l) gl.uniform1i(l, TEX_STATE); });
     set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); });
-    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uWind', 'uSway'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
+    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
     const buf = (target, data, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage); return b; };
     this.mem = 0;
     // ground cover
     this.B = { decal: buf(gl.ARRAY_BUFFER, decals.verts), tree: buf(gl.ARRAY_BUFFER, trees.data) }; this.mem += decals.verts.byteLength + trees.data.byteLength;
     this.V = {}; this.V.decal = gl.createVertexArray(); gl.bindVertexArray(this.V.decal); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.decal); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0);
     // trees: two levels
-    this.mesh = { near: treeMesh(11, 6, true), far: treeMesh(6, 3, false) }; this.M = {};
+    this.mesh = { near: treeMesh(NEAR_MESH[0], NEAR_MESH[1], true), far: treeMesh(FAR_MESH[0], FAR_MESH[1], false) }; this.M = {};
     for (const k of ['near', 'far']) {
       const me = this.mesh[k], vao = gl.createVertexArray(); gl.bindVertexArray(vao);
       const vb = buf(gl.ARRAY_BUFFER, me.verts), ib = buf(gl.ELEMENT_ARRAY_BUFFER, me.idx); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
@@ -251,7 +311,7 @@ export class VegGL {
     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     this.mem += this.stateBuf.byteLength;
     this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null;
-    this.spA = new Float32Array(24 * 3); this.spB = new Float32Array(24 * 3); const lin = c => c.map(v => Math.pow(Math.max(0, v), 2.2)); model.speciesList.forEach((n, i) => { const c = model.species[n].color; this.spA.set(lin(c[0]), i * 3); this.spB.set(lin(c[1]), i * 3); });
+    this.spA = new Float32Array(24 * 3); this.spB = new Float32Array(24 * 3); this.spC = new Float32Array(24 * 3); model.speciesList.forEach((n, i) => this.spC.set(SPECIES_LOOK[n] || DEFAULT_LOOK, i * 3)); const lin = c => c.map(v => Math.pow(Math.max(0, v), 2.2)); model.speciesList.forEach((n, i) => { const c = model.species[n].color; this.spA.set(lin(c[0]), i * 3); this.spB.set(lin(c[1]), i * 3); });
     this.tierCol = new Float32Array([0.30, 0.78, 0.38, 0.95, 0.72, 0.18, 0.62, 0.36, 0.86, 0.60, 0.60, 0.60].map(v => Math.pow(v, 2.2)));
     // the colour of a woodlot seen from above: the mean of its species' mid colours (the data's shares), sRGB; the leaf cover mixes it with bare crowns at each time
     this.canopy = new Float32Array((model.units.length + 1) * 3);
@@ -339,7 +399,7 @@ export class VegGL {
   }
 
   scene(gl, R, cam, tMin) {
-    if (this.dead) return; const o = this.on, st = this.stats; st.treesDrawn = 0; st.chunksNear = st.chunksFar = 0;
+    if (this.dead) return; const o = this.on, st = this.stats; st.treesDrawn = 0; st.chunksNear = st.chunksFar = 0; st.treesNear = st.treesFar = 0; st.treeTris = 0;
     gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex); if (this.visitTex) { gl.activeTexture(gl.TEXTURE0 + TEX_VISIT); gl.bindTexture(gl.TEXTURE_2D, this.visitTex); }
     const aspect = R.W > 0 && R.H > 0 ? R.W / R.H : 1.6; this._view(cam, aspect); const planes = this.planes;
@@ -351,10 +411,10 @@ export class VegGL {
     }
     if (o.trees && this.trees.n) {
       const sel = selectChunks(this.trees, cam.x, cam.z, 190, 2300, (cx, cz, r) => sphereInFrustum(planes, cx, 40, cz, r * 1.2 + 60));
-      const P = this.P.tree, U = this.U.tree; gl.useProgram(P); gl.uniform3fv(U.uSpA, this.spA); gl.uniform3fv(U.uSpB, this.spB); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share);
+      const P = this.P.tree, U = this.U.tree; gl.useProgram(P); gl.uniform3fv(U.uSpA, this.spA); gl.uniform3fv(U.uSpB, this.spB); gl.uniform3fv(U.uSpC, this.spC); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share);
       for (const [lvl, list] of [['near', sel.near], ['far', sel.far]]) {
         if (!list.length) continue; gl.uniform1f(U.uFar, lvl === 'far' ? 1 : 0); gl.uniform1f(U.uTrunk, lvl === 'near' ? 1 : 0); const M = this.M[lvl]; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
-        for (const ci of list) { const c = this.trees.chunks[ci], base = c.off * TREE_STRIDE * 4; for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, base + off); gl.drawElementsInstanced(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, c.n); st.treesDrawn += c.n; }
+        for (const ci of list) { const c = this.trees.chunks[ci], base = c.off * TREE_STRIDE * 4; for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, base + off); gl.drawElementsInstanced(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, c.n); st.treesDrawn += c.n; if (lvl === 'near') st.treesNear += c.n; else st.treesFar += c.n; st.treeTris += c.n * (M.n / 3); }
         if (lvl === 'near') st.chunksNear = list.length; else st.chunksFar = list.length;
       }
     }
@@ -365,7 +425,7 @@ export class VegGL {
     if (this.dead || !this.on.trees || !this.trees.n) return;
     const sel = selectChunks(this.trees, cam.x, cam.z, 420, 420, null); if (!sel.near.length) return;      // the chunks within 420 m of the camera cast shadows (all go into the near list)
     gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex);
-    const P = this.P.shadow, U = this.U.shadow; gl.useProgram(P); gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uTrunk, 0); const M = this.M.far; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
+    const P = this.P.shadow, U = this.U.shadow; gl.useProgram(P); gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uTrunk, 0); gl.uniform3fv(U.uSpC, this.spC); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share); const M = this.M.far; gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.tree);
     for (const ci of sel.near) { const c = this.trees.chunks[ci], base = c.off * TREE_STRIDE * 4; for (const [loc, n, off] of [[1, 4, 0], [2, 4, 16], [3, 1, 32]]) gl.vertexAttribPointer(loc, n, gl.FLOAT, false, TREE_STRIDE * 4, base + off); gl.drawElementsInstanced(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, c.n); }
     gl.bindVertexArray(null); gl.activeTexture(gl.TEXTURE0);
   }

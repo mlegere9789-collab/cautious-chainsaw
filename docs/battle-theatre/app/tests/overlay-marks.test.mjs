@@ -2,7 +2,7 @@
 // and works whose tier shows in the outline pattern and glyph, never in colour alone.
 //   node --test docs/battle-theatre/app/tests/overlay-marks.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { Overlay, INDIVIDUAL_MARK_DIST } from '../src/overlay.mjs';
+import { Overlay, INDIVIDUAL_MARK_DIST, FILM_MARK } from '../src/overlay.mjs';
 import { TIER_STYLE } from '../src/config.mjs';
 
 function recorder() {
@@ -105,4 +105,16 @@ test('film view: the gap tray says the same first sentence in one short box, kee
   assert.ok(texts(film.log).length < texts(norm.log).length || texts(film.log).length === texts(norm.log).length, 'never more lines than the full tray');
   assert.match(texts(norm.log).join(' '), /Views, Units lists each one as “position not documented”/); assert.ok(!norm.ov.gapTrayCompact);
   const one = run(true, { units: 1, works: 0 }); assert.match(texts(one.log).join(' ').replace(/\s+/g, ' '), /Open gap: 1 unit on the record has no place, so it is not drawn\./);
+});
+test('film view (DEC-CIN7-1): the per-man mark is on every man exactly as in the normal view (one triangle per man, the tier colour, the tier outline pattern, none thinned) and only its weight is lighter; the normal view and the M key give the full mark', () => {
+  const P = TIER_STYLE['plausible-procedural'], run = (cinema, filmMark) => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; if (filmMark !== undefined) a.ov.filmMark = filmMark; a.ov.draw(0, { objects: false }); return a; };
+  const norm = run(false), film = run(true), full = run(true, false);
+  for (const [k, a] of [['normal', norm], ['film', film], ['film, M', full]]) {
+    assert.equal(a.ov.individualsDrawn, 360, k + ': every man is marked'); assert.ok(a.log.some(e => e[0] === 'set:strokeStyle' && e[1] === P.color), k + ': the colour of the tier'); assert.ok(a.log.some(e => e[0] === 'dash' && JSON.stringify(e[1]) === JSON.stringify(P.dash)), k + ': the outline pattern of the tier');
+  }
+  const widths = a => a.log.filter(e => e[0] === 'set:lineWidth').map(e => e[1]), alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
+  assert.ok(alphas(film).includes(FILM_MARK.alpha) && FILM_MARK.alpha < 1, 'the film mark is drawn at a reduced opacity'); assert.ok(!alphas(norm).includes(FILM_MARK.alpha) && !alphas(full).includes(FILM_MARK.alpha), 'the normal and the full-strength marks are not');
+  assert.ok(widths(film).includes(FILM_MARK.lineW) && widths(film).includes(FILM_MARK.haloW) && FILM_MARK.haloW < 2.4 && FILM_MARK.fill < 0x66 && FILM_MARK.alpha < 1, 'a narrower underlay, a fainter fill and a lighter whole: the weight of the mark is less than the normal view\'s');
+  assert.deepEqual(full.log, norm.log, 'M puts back exactly the normal mark');
+  assert.ok(FILM_MARK.alpha >= 0.8 && FILM_MARK.r >= 2.6 && FILM_MARK.lineW >= 0.8 && FILM_MARK.haloW >= 1.8 && FILM_MARK.haloA >= 0.5, 'the floor of the measured contrast (round7/mark): the night frames keep 3:1 for the faintest tenth of the marks only down to this weight');
 });
