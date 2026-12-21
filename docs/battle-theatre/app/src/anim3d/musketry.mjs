@@ -2,6 +2,7 @@
 // Every motion is encoded as keys over the pose channels (figure-pose.mjs), from the printed motions (Hardee 1861 H.S.S. paras 128-186, Casey 1862 paras 135-186; drill_hardee.json / drill_infantry.json).
 // Coordinates are an authored reading of the printed relations (tier inferred); durations: regulated motions 1/90 minute, exempt motions fitted to the cycle (drill-tables.mjs).
 // Rifle-frame conventions: loading keys are written in the CHEST frame (rfr = 1, hfr = 1) so the same keys serve standing, kneeling and lying bodies; the ramrod (prop B = prop_pole) is in the RIFLE frame (bfr = 2).
+import { RECOIL } from './recoil.mjs';
 import { Spec, PROPS } from './figure-pose.mjs';
 import { Keyed, key } from './clipdef.mjs';
 import * as POSE from './poses.mjs';
@@ -61,8 +62,10 @@ export function fireCycleKeys({ posture = 'stand', cycleS = NOMINAL_CYCLE_S, pau
   add(D.aim, { ...bodyOf('half'), rp: [0.046, 0.18, 0.187], ra: [88 + po, 41, 0], rref: R.wrist, rhga: R.wrist, lhga: 0.72, rep: [-1, 0.2, -0.2], lep: [0.15, -1, -0.4], hdE: [5, -34, 8], nkE: [4, -10, 3], spE: [3, -22 + (HALF.spE[1] + 18), 0] });
   add(D.pause, {});                                                   // the pause between Aim and Fire
   // FIRE: the piece kicks back and the muzzle rises; the shot is at 0.12 s into this segment (see FIRE_AT)
-  add(0.12, {}); add(0.10, { rp: [0.036, 0.18, 0.137], ra: [92 + po, 41, 0], hdE: [3, -34, 8], spE: [1, -23, 0] }, 'fast');
-  add(D.fire - 0.22, { rp: [0.046, 0.18, 0.18], ra: [89 + po, 41, 0], hdE: [5, -34, 8] }, 'smooth');
+  // Round 9 (DEC-CIN9-6, recoil.mjs): and the body takes the impulse of the shot: the torso goes back RECOIL.backM and rocks back RECOIL.leanDeg (from the weapon's momentum; plausible-procedural look numbers), reached 0.10 s after the shot, then eased home
+  const pel0 = body && body.half && body.half.pel ? body.half.pel : [0, 0, 0], pelK = [pel0[0], pel0[1], pel0[2] - RECOIL.backM], lean = RECOIL.leanDeg;
+  add(0.12, {}); add(0.10, { rp: [0.036, 0.18, 0.137], ra: [92 + po, 41, 0], hdE: [3, -34, 8], spE: [1 - lean, -23, 0], pel: pelK }, 'fast');
+  add(D.fire - 0.22, { rp: [0.046, 0.18, 0.18], ra: [89 + po, 41, 0], hdE: [5, -34, 8], pel: pel0 }, 'smooth');
   // LOAD (time 1): the man faces the front, the piece comes to the middle of the body, butt between the feet, the right hand goes to the cartridge box
   add(D.load, { ...bodyOf('front'), ...LOADPOS, rp: [LOADPOS.rp[0], LOADPOS.rp[1] + drop, LOADPOS.rp[2]], rhwa: 0, rhp: cx(-0.19, 0.96, 0.115), lhwa: 1, lhga: 1.16, ...stowed(), hdE: [0, 0, 0], nkE: [0, 0, 0], spE: [0, 0, 0], rep: [0, -0.3, -1], lep: [0.2, -0.4, -1] });
   // HANDLE CARTRIDGE (2): the cartridge to the teeth
@@ -118,7 +121,7 @@ export function fireCycleDef({ id, posture = 'stand', cycleS = NOMINAL_CYCLE_S }
   const kd = new Keyed(base, keys);
   return { id, loop: true, dur: total, fps: 60, propB: 'prop_pole', family: 'musketry', eval: (t, spec) => kd.eval(t, spec),
     meta: { posture, kind: 'fire_cycle', cycleS: total, segments: segmentTable(D), fireAt, tier: 'inferred', src: ['HAR-S12', 'HAR-S13', 'HAR-S14', 'HAR-S29', 'INF-L9-01..09', 'INF-RATE-01'], gap: 'G-ANIM-01',
-      note: 'Aim, pause, Fire, Load (times 1-8 of the nine), Ready; the cycle is baked at ' + total.toFixed(1) + ' s (' + (60 / total).toFixed(2) + ' rounds a minute) and time-warped per segment to the fire plan seconds per round' } };
+      recoil: RECOIL, note: 'Aim, pause, Fire, Load (times 1-8 of the nine), Ready; the cycle is baked at ' + total.toFixed(1) + ' s (' + (60 / total).toFixed(2) + ' rounds a minute) and time-warped per segment to the fire plan seconds per round' } };
 }
 export function segmentTable(D) {
   const order = CYCLE_STEPS; let t = 0; const out = [];
