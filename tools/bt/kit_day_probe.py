@@ -17,6 +17,10 @@ span out, the window holds a word of the line's event (killed, wounded, command,
     O  the same heading read over the line's OWN passage (a report headed 'engagement on July 1' and an officer or casualty line that quotes that report)                                              [QC-21]
     U  the day that the UNIT'S OWN lines give: the other lines of the same unit (its brigade, division or regiment reports, its strength and casualty statements) that carry one day inside the span and no other day, and no
        line of the unit that carries a day outside the one (a unit that fought on one day only) -- read as a weak hint, never applied                                                                    [QC-21]
+    R  the day of the unit's OWN REPORT (QC-22): the held report of the regiment (an OR27 record whose title names the unit's number, cited by the unit's own report lines) is read paragraph by paragraph: a paragraph that
+       names a day of July is that day's, and the undated paragraphs after it are the same day's until the next dated one (a closing paragraph of casualties, names or praise is no day's); a candidate where exactly one
+       day of the span has five or more words of fight (engaged, fire, charge, attack, skirmish, killed, wounded, loss ...) and another day of the span has a dated paragraph of two or fewer: the report's
+       only action is that day, and the list line that names no day takes it (Libby, Tippin, Trepp, Nelson, Craig, Taylor: DEC-QC22-ONEDAYREPORT)                                                     [QC-22]
 The candidates are written to horde/ws-kit/qc21/day-probe.json and READ by a person against the text: the probe proposes, it never edits. Counts: lines scanned, lines with a surname, lines with any hit,
 candidate lines, candidates, by tier.
 
@@ -368,6 +372,74 @@ def unit_candidate(o, a, ud):
             'snippet': 'the unit\'s own single-day lines (%d) all carry 1863-07-%02d' % (n, d)}
 
 
+FIGHT = re.compile(r"(?i)engag|fir(?:e|ed|ing)\b|charg|attack|skirmish|musketry|advanc|enemy|repuls|killed|wounded|casualt|\bloss|\blost")
+SUMMARY = re.compile(r"(?i)casualties|regret|loss of|list of|names|commend|distinguish|gallantry|behavior|conduct|mention")
+OWN_BASES = ('report_text', 'report_statement', 'taken_into_action', 'estimate_in_report')
+_OR27 = {}
+
+
+def or27_records():
+    if not _OR27:
+        idx = json.load(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'library', 'or27_index.json'), encoding='utf-8'))
+        for r in idx['records']:
+            _OR27.setdefault(r['part'], []).append((r['start_offset'], r['end_offset'], r['id'], r.get('body_title') or ''))
+        for k in _OR27:
+            _OR27[k].sort()
+    return _OR27
+
+
+def record_at(part, off):
+    import bisect
+    L = or27_records().get(part) or []
+    i = bisect.bisect_right([x[0] for x in L], off) - 1
+    return L[i] if i >= 0 and L[i][0] <= off < L[i][1] else None
+
+
+def day_sections(text):
+    """{day of July: number of words of fight} over the dated paragraphs of a report and the undated paragraphs that follow them (a summary paragraph that has no day of its own is no day's)"""
+    cur, out = None, collections.defaultdict(int)
+    seen = set()
+    for p in re.split(r'\n\s*\n', text):
+        dw = [d for d, s_, e_, k in day_words(p) if k == 'abs' and 1 <= d <= 4]
+        if dw:
+            cur = dw[0]
+            seen.add(cur)
+        if cur is None or (not dw and SUMMARY.search(p)):
+            continue
+        out[cur] += len(FIGHT.findall(p))
+    for d in seen:
+        out.setdefault(d, 0)
+    return dict(out)
+
+
+def report_candidate(o, a, lines, text_of, sources):
+    """R: see the module doc"""
+    nums, st = unit_numbers(o)
+    if not nums or a[0] == a[1]:
+        return None
+    recs = set()
+    for part, L in or27_records().items():
+        if part not in (1, 2):
+            continue
+        for s_, e_, rid, title in L:
+            if title and re.match(r'(?i)\s*reports?\s+of\b', title) and unit_hint(title.split(',', 1)[1] if ',' in title else title, nums, st) and not re.search(r'(?i)commanding\s+(?:\w+\s+){0,3}(?:brigade|division|corps)', title):
+                recs.add((part, s_, e_, rid, title))
+    best = None
+    for part, s_, e_, rid, title in sorted(recs):
+        p = sources.get('OR27-%d' % part)
+        if not p or not os.path.exists(os.path.join(ROOT, p)):
+            continue
+        sec = day_sections(text_of(p)[s_:e_])
+        span = [d for d in (1, 2, 3, 4) if a[0] <= datetime.date(1863, 7, d) <= a[1]]
+        strong = [d for d in span if sec.get(d, 0) >= 5]
+        quiet = [d for d in span if d in sec and sec[d] <= 2]
+        if len(strong) == 1 and quiet:
+            best = {'tier': 'R', 'offset': s_, 'days': strong, 'rel': False, 'nearest_day': strong[0], 'unit_hint': True, 'given_before': None, 'candidate': True, 'source': 'OR27-%d' % part,
+                    'snippet': 'the unit\'s own report %s (%s): words of fight by day %s' % (rid, re.sub(r'\s+', ' ', title)[:80], dict(sorted(sec.items())))}
+            break
+    return best
+
+
 def run(groups=None, window=600, only=None, quiet=False, override=None):
     sources = load_sources()
     result, counts = [], collections.Counter()
@@ -428,6 +500,9 @@ def run(groups=None, window=600, only=None, quiet=False, override=None):
                 ru = unit_candidate(o, a, ud)
                 if ru:
                     got.append(ru)
+                rr = report_candidate(o, a, lines, text_of, sources)
+                if rr:
+                    got.append(rr)
                 if got:
                     counts['candidate_lines'] += 1
                     counts['candidates'] += len(got)
@@ -441,7 +516,7 @@ def run(groups=None, window=600, only=None, quiet=False, override=None):
     return result, counts
 
 
-STRONG = ('A', 'B', 'S', 'H', 'O')
+STRONG = ('A', 'B', 'S', 'H', 'O', 'R')
 
 
 def score(c):
@@ -474,7 +549,7 @@ def summarize(rows):
         n = [r for r in rows.values() if sel(r)]
         return len(n), sum(1 for r in n if r['right_day']), sum(1 for r in n if r['found'])
     out = {'all': pct(lambda r: True), 'named_by_readers': pct(lambda r: r['named_by_readers'])}
-    for rd in ('QC-19', 'QC-20', 'QC-21'):
+    for rd in ('QC-19', 'QC-20', 'QC-21', 'QC-22'):
         out[rd] = pct(lambda r, rd=rd: r['round'] == rd)
         out[rd + ' named'] = pct(lambda r, rd=rd: r['round'] == rd and r['named_by_readers'])
     return out      # (lines, lines with a candidate of the right day, lines with any candidate)

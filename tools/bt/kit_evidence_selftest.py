@@ -634,6 +634,30 @@ def qc21b_tests():
     ok('QC-21 probe: a report headed by one day', DP.heading_days('Report of Col. A. B. of the engagement of July 1 :' + ' x' * 60 + ' Colonel Z', 90)[0] == {1})
 
 
+def qc22b_tests():
+    import kit_evidence_qc22b as Q
+    raw = ('July 1.   The regiment marched.\n\nWe began the battle with about two hundred men.\n\nJuly 2.   The regiment was in various parts of the line.\n\nLee fought the battle of July 1 with four divisions.')
+    st = raw.index('We began')
+    d = {'type': 'evidence', 'id': 'us-1c:0900', 'field': 'strength', 'basis': 'estimate_in_report', 'tier': 'documented', 'as_of': '1863-07-01', 'quote': 'We began the battle with about two hundred men.',
+         'anchor': [{'text': 'Lee fought the battle of July 1 with four divisions.', 'offset': raw.index('Lee fought')}]}
+    ok('QC-22 DOC_DAY_SEPARATED: a day printed only behind the side-heading of another day', any(c == 'DOC_DAY_SEPARATED' for c, _m in Q.line_findings(d, raw, st, st + len(d['quote']))))
+    ok('QC-22 DOC_DAY_SEPARATED: an anchor of the same section is not a hit', not Q.line_findings(dict(d, anchor=[{'text': 'July 1. The regiment marched.', 'offset': 0}]), raw, st, st + len(d['quote'])))
+    ok('QC-22 DOC_DAY_SEPARATED: tier inferred is not read', not Q.line_findings(dict(d, tier='inferred'), raw, st, st + len(d['quote'])))
+    g = {'type': 'evidence', 'id': 'us-6c:0001', 'basis': 'derived', 'field': 'guns', 'derived_from': ['us-6c:0002'], 'note': 'Sum of the batteries.'}
+    c = {'type': 'evidence', 'id': 'us-6c:0002', 'field': 'guns', 'conflict': {'key': 'x|guns|y', 'alt': 'A'}}
+    ok('QC-22 DERIVED_ON_ALTERNATIVE: a derived sum that cites an alternative and does not say so', 'us-6c:0001' in Q.derived_alternative_findings([('us-6c:0001', g), ('us-6c:0002', c)]))
+    ok('QC-22 DERIVED_ON_ALTERNATIVE: the note that names the alternative is not a hit', not Q.derived_alternative_findings([('us-6c:0001', dict(g, note='Sum; Bigelow four is alternative A of its set.')), ('us-6c:0002', c)]))
+    m = {'type': 'evidence', 'id': 'us-12c:0001', 'field': 'dress', 'tier': 'inferred', 'basis': 'state_volume', 'as_of': '1861-07-13', 'note': 'The regiment was mustered between 29 June and 13 July 1861.',
+         'as_of_basis': [{'day': '1861-07-13', 'offset': 5, 'text': 'the first company not being mustered in until June 29th, and the last company on July 13th, 1861.'}]}
+    ok('QC-22 DAY_FROM_MUSTER: the muster day as the one day of a state, undeclared', any(c_ == 'DAY_FROM_MUSTER' for c_, _m in Q.line_findings(m)))
+    ok('QC-22 DAY_FROM_MUSTER: a declared choice is not a hit', not Q.line_findings(dict(m, note=m['note'] + ' 13 July is a declared choice of the day from which the state is stated.')))
+    p = {'type': 'evidence', 'id': 'cs-mclaws:0001', 'field': 'roster', 'tier': 'documented', 'basis': 'report_text', 'quote': 'Fifty-first Georgia Regiment 13', 'value': {'designation': '51st Georgia', 'place': "Semmes' brigade"}}
+    ok('QC-22 DOC_PLACE_UNANCHORED: a brigade that only the heading prints', any(c_ == 'DOC_PLACE_UNANCHORED' for c_, _m in Q.line_findings(p)))
+    ok('QC-22 DOC_PLACE_UNANCHORED: the heading as an anchor is not a hit', not Q.line_findings(dict(p, anchor=[{'text': "SEMMES' BRIGADE.", 'offset': 1}])))
+    import kit_day_probe as DP
+    ok('QC-22 probe tier R: a report whose only action is one day', DP.day_sections('Early on the 2d we advanced, engaged the enemy and fired; the charge was repulsed, many killed and wounded.\n\nLate on the 3d the regiment lay in reserve.')[3] <= 2)
+
+
 def main():
     tests()
     qc16_tests()
@@ -645,6 +669,7 @@ def main():
     qc20b_tests()
     qc21a_tests()
     qc22a_tests()
+    qc22b_tests()
     qc18_tests()
     plan_tests()
     try:
