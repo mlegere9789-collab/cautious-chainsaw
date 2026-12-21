@@ -247,7 +247,7 @@ test('WebGPU shaders: the same decode, the same discards, the same hashes, band 
   assert.match(W, /floor\(\(1\.0 - sF\) \* 65534\.0 \+ 0\.5\)/); assert.match(W, /cfg\.r2 \* \(1\.0 - b\) \* \(1\.0 - hy\)/); assert.match(W, /1\.0 - bandS\(hpx \* fsc, cfg\.dab, b\)/); assert.match(W, /if \(hpx < 3\.0\)/);
   assert.match(W, /view = floor\(yn \+ 0\.5\) % 8\.0; var fv = 0\.0; if \(b > 0\.0\) \{ view = floor\(yn\) % 8\.0; fv = fract\(yn\); \}/); assert.match(W, /fract\(ign\(vec2f\(fc\.y, fc\.x\)\) \+ fract\(i\.v\.w \* 7\.0 \+ 0\.37\)\) < i\.f\.z\) \{ view = \(view \+ 1\.0\) % 8\.0; \}/);
   assert.ok(W.includes(`mix(1.0, ${LOD_DAB.w.toFixed(3)}, i.f.w)`) && W.includes(`${LOD_DAB.top.toFixed(3)} * i.f.w`) && W.includes(`${LOD_DAB.bottom.toFixed(3)} * i.f.w`)); assert.ok(W.includes(`smoothstep(${LOD_DAB.lowPx.toFixed(1)}, cfg.dab, hpx * fsc)`));
-  assert.match(W, /let fc = fragXY\(i\.pos\); let n = fract\(ign\(fc\) \+ i\.v\.w\); if \(n < i\.f\.x\) \{ discard; \}/); assert.match(W, /\(n - i\.f\.x\) \/ \(1\.0 - i\.f\.x\)/); assert.match(W, /uu < i\.f\.y/); assert.match(strip(W), /struct Cfg \{ tpf: u32, pad0: u32, r2: f32, band: f32, hyst: f32, dab: f32, pad2: f32, pad3: f32 \}/);
+  assert.match(W, /let fc = fragXY\(i\.pos\); let n = fract\(ign\(fc\) \+ i\.v\.w\); if \(n < i\.f\.x\) \{ discard; \}/); assert.match(W, /\(n - i\.f\.x\) \/ \(1\.0 - i\.f\.x\)/); assert.match(W, /uu < i\.f\.y/); assert.match(strip(W), /struct Cfg \{ tpf: u32, pad0: u32, r2: f32, band: f32, hyst: f32, dab: f32, pad2: f32, pad3: f32, flagA: vec4f, flagB: vec4f \}/);
   // the two ports use one set of constants
   for (const [a, b] of [[/65534\.0/g, 65534.0]]) { void a; void b; } assert.equal((W.match(/65534\.0/g) || []).length >= 4, true);
 });
