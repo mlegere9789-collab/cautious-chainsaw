@@ -942,3 +942,8 @@ Authority: the standing delegation of DEC-DELEG-K (2026-12-04) and the task of 2
 
 ### DEC-INFFIRE-6. What stays open
 - The real-GPU confirmation of the frames (software GL only), listening to the smoke and the report on a real device, and the sources not read (EG-INFFIRE-08). The frames and what looks wrong in them are in GOVERNANCE/horde/INFANTRY-FIRE-2026-12-21.md.
+
+### DEC-RECALL-1. What a not_found gap of the kit evidence means
+- Context: the context-search recall was measured on a fresh declared seed (616161, 300 known statements): 78.3% (95% interval 73.2 to 82.9); by field strength 52.9%, casualties 88.2%, horses 85.3%, guns 69.7%, arms 90.9%, dress 84.8%, flags 78.8%, commander 75.8%, officer 78.8%, roster 10.0%. The 90% aim was not reached. 2,012,733 card-gap pairs (median 2,700 per gap) are unread.
+- Position taken under the delegation: a gap is stated as "not found by a search of the declared recall", never as absence from the library; every gap carries `scope.recall` and its field's declared limits (L1 to L7). Law cl. 7 is met by the visible marked gap; no gap is closed on the strength of the search. The unread cards are not read in bulk (volume is not manageable); weak fields (strength, guns, roster) are worked by targeted lanes, and each improvement is re-measured on a new seed before the declared figure changes.
+- Basis: Law cl. 3, 4, 7, 8. Reversible: yes. Not a lowering of any gate: the gap-scope checker rule (GAP_SCOPE_DECLARED) is stricter than before.
