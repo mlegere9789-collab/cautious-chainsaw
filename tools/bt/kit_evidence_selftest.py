@@ -425,10 +425,27 @@ def qc17_tests():
     ok('QC-17 NOTE_RETURN_FIGURE: a conflict key declares it', not any(c == 'NOTE_RETURN_FIGURE' for c, _m in Q17.line_findings(o)))
 
 
+def qc18_tests():
+    import kit_evidence_qc18 as Q18
+    ent = {'unit_id': 'x-143pa', 'level': 'regiment', 'search_terms': ['143rd Pennsylvania', 'One hundred and forty-third Pennsylvania']}
+    sent = 'The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.'
+    base = {'type': 'evidence', 'id': 't:0001', 'unit_id': 'x-143pa', 'field': 'strength', 'tier': 'inferred', 'basis': 'report_text', 'quote': 'x', 'value': {'low': 1, 'high': 1}, 'note': sent}
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a damaged state beside the number names the unit', bool(Q18.line_findings(dict(base, quote='The 143d Pemisylvania was in line'), ent)))
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a spelled number as a regiment names the unit', bool(Q18.line_findings(dict(base, quote='the One hundred and forty-third Regiment went in'), ent)))
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: an anchor names the unit', bool(Q18.line_findings(dict(base, quote='went in with 300 men', anchor=[{'text': 'Report of Col. Dana, One hundred and forty-third Pennsylvania Infantry', 'offset': 1}]), ent)))
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a number without the state of its list is not a hit', not Q18.line_findings(dict(base, quote='Capt. John Smith, 143d Infantry.'), ent))
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: the same number of another state is not the unit', not Q18.line_findings(dict(base, quote='the 143rd New York went in'), ent))
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a note without the sentence is not judged', not Q18.line_findings(dict(base, quote='the 143rd Pennsylvania', note='The day is read from the report.'), ent))
+    brig = {'unit_id': 'x-stone', 'level': 'brigade', 'search_terms': ["Stone's"]}
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: the commander in the form that names the command', bool(Q18.line_findings(dict(base, unit_id='x-stone', field='officer', quote='aide', anchor=[{'text': 'Report of Col. Roy Stone, commanding Second Brigade', 'offset': 1}]), brig)))
+    ok('QC-18 QUOTE_NAMES_UNIT_DESIG: a commander line does not count the commander as the command', not Q18.line_findings(dict(base, unit_id='x-stone', field='commander', quote='Col. Roy Stone was wounded'), brig))
+
+
 def main():
     tests()
     qc16_tests()
     qc17_tests()
+    qc18_tests()
     plan_tests()
     try:
         import kit_overrides_selftest as OT
