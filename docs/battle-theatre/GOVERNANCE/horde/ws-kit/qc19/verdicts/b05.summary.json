@@ -1,0 +1,117 @@
+{
+ "batch": "b05",
+ "snapshot": "40468274c59c1244bb8347e1c37dc5ccee9cd2cb",
+ "lines": 68,
+ "counts_total": {
+  "defect": 6,
+  "ok": 51,
+  "borderline": 11
+ },
+ "counts_per_sample": {
+  "main": {
+   "defect": 2,
+   "borderline": 5,
+   "ok": 23
+  },
+  "s1": {
+   "ok": 23,
+   "borderline": 5,
+   "defect": 4
+  },
+  "s2": {
+   "ok": 5,
+   "borderline": 1
+  }
+ },
+ "defects": [
+  {
+   "id": "cs-heth:0138",
+   "sample": "main",
+   "class": "note_wrong_author_and_fact_beyond_quote"
+  },
+  {
+   "id": "us-3c-1d:0163",
+   "sample": "s1",
+   "class": "asof_too_wide_own_report"
+  },
+  {
+   "id": "us-2c-2d3d:0272",
+   "sample": "s1",
+   "class": "asof_too_wide_own_report_and_dropped_company"
+  },
+  {
+   "id": "cs-heth:0149",
+   "sample": "main",
+   "class": "quote_lacks_event"
+  },
+  {
+   "id": "cs-rodes:0203",
+   "sample": "s1",
+   "class": "asof_report_date_not_event_day"
+  },
+  {
+   "id": "us-3c-1d:0437",
+   "sample": "s1",
+   "class": "value_overgeneralises_corps_badge"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-12c:0232",
+   "sample": "s1",
+   "class": "unit_attribution_by_division"
+  },
+  {
+   "id": "us-art-corps:0271",
+   "sample": "main",
+   "class": "rank_printed_not_from_passage"
+  },
+  {
+   "id": "us-11c:0177",
+   "sample": "main",
+   "class": "note_wording_previous_day"
+  },
+  {
+   "id": "us-art-corps:0232",
+   "sample": "main",
+   "class": "quote_lacks_horses_killed"
+  },
+  {
+   "id": "us-1c:0705",
+   "sample": "s1",
+   "class": "asof_computed_bounds_dress"
+  },
+  {
+   "id": "us-12c:0226",
+   "sample": "s1",
+   "class": "unit_attribution_by_division"
+  },
+  {
+   "id": "cs-art-3c:0074",
+   "sample": "s2",
+   "class": "asof_day_ambiguous_first_days_action"
+  },
+  {
+   "id": "cs-art-2c:0092",
+   "sample": "main",
+   "class": "scope_and_tier_unit_not_named"
+  },
+  {
+   "id": "us-art-corps:0255",
+   "sample": "s1",
+   "class": "role_contradicts_quote_and_rank_printed"
+  },
+  {
+   "id": "us-art-corps:0185",
+   "sample": "main",
+   "class": "asof_wide_corps_not_on_field_day1"
+  },
+  {
+   "id": "us-2c-2d3d:0228",
+   "sample": "s1",
+   "class": "asof_wide_and_company_dropped"
+  }
+ ],
+ "unreadable": [],
+ "notes": "All 68 batch lines were confirmed identical to the snapshot lines. Scans read by eye from the held OR27 PDFs (leaf = printed page + 6 for part 2 up to p. 346, +24 for part 1 near p. 751) and the held NY-GB-1900-v2 page render (digits2 L0436). Lines whose support is a state-volume or roster text layer without a held scan (cs-heth:0138, us-11c:0177, us-2c-2d3d:0162, us-3c-1d:0294, us-12c:0232/0226, us-1c:0705/0869/0878, us-3c-1d:0437, NJ/ME/PA volumes) were checked against the text layer only; for us-11c:0177 and us-2c-2d3d:0162 digit-scan-record.json holds a tesseract-based agree record, not read independently. Lines 54 (us-cav:0065), 60 and 66 had lighter checks (text layer; roll structure). OCR misreads met: McCandless p. 657 '3d' is '2d' on the scan (no effect on us-5c:0163)."
+}
