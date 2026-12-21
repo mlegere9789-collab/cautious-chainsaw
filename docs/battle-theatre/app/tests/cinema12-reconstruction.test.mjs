@@ -8,7 +8,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
 import { createRealHistory, SPEED } from '../src/history/real.mjs';
 import { build } from '../tools/build-reconstructions.mjs';
-import { distM } from '../src/history/gazetteer.mjs';
+import { distM, bearingDegLL, Gazetteer } from '../src/history/gazetteer.mjs';
 import { isoToMin } from '../src/clock.mjs';
 
 const BT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), helpers = { civilDawn: m => m + 4 * 60 + 3 };
@@ -107,4 +107,12 @@ test('the card says what is documented and what is reconstructed, names the regi
 test('the other open gaps are unchanged: 93 leaf units still have no place, each with its reason; the 15 left the list', () => {
   const nd = L.units.filter(u => u.render.status === 'not_drawn'); assert.equal(nd.length, 93);
   for (const u of nd) assert.match(u.render.reason, /Open gap/, u.id); assert.ok(!nd.some(u => PICKETT.includes(u.id)));
+});
+
+test('a reconstructed place can never shadow a gazetteer place; the first line faces the line the brigade advances to', () => {
+  const gaz = new Gazetteer(raw.gazetteer); assert.throws(() => gaz.addPlace({ name: 'Seminary Ridge', center: { lng: 0, lat: 0 }, sigma_m: 1 }), /already in the gazetteer/);
+  refused(r => { r.places[0].name = 'Seminary Ridge'; r.positions[0].place = 'Seminary Ridge'; }, /already in the gazetteer/);
+  for (const [id, a, b] of [['cs-1c-pickett-garnett-18va', 'TM3-127', 'TM3-084'], ['cs-1c-pickett-kemper-7va', 'TM3-117', 'TM3-087'], ['cs-1c-pickett-armistead-14va', 'TM3-125', 'TM3-086']]) {
+    const h = L.plans.get(id).stops[0].headingDeg, want = bearingDegLL(claims[a], claims[b]); assert.ok(Math.abs(((h - want + 540) % 360) - 180) < 1, `${id} faces ${Math.round(h)} degrees, the line it advances to lies at ${Math.round(want)}`);
+  }
 });

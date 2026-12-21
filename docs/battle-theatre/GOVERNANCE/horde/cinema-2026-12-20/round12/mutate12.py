@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Mutation check of the Round 11 and Round 12 code: each mutant changes one thing in a source file, the named test must then FAIL; the file is restored afterwards (also on error).
-   Run it only while no browser or gate job reads the app (it edits the sources in place).
+   Run it on a throw-away copy of the app folder (MUT_APP=<copy>/app/) or while no browser or gate job reads the app (it edits the sources in place).
    python3 -I docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round12/mutate12.py [label-substring]"""
 import subprocess, sys
-ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip(); APP = ROOT + '/docs/battle-theatre/app/'
+import os
+ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip(); APP = os.environ.get('MUT_APP') or ROOT + '/docs/battle-theatre/app/'      # MUT_APP: a throw-away copy of the app folder (the sources are edited in place: never the live tree while a browser or a gate reads it)
 S = lambda p: APP + 'src/' + p
 T = lambda n, pat=None: ('node', '--test') + (('--test-name-pattern=' + pat,) if pat else ()) + (APP + 'tests/' + n,)
 PLC, REL, GAZ, DIR, OV, CC, UA, AP, GL = S('history/placement.mjs'), S('history/real.mjs'), S('history/gazetteer.mjs'), S('director.mjs'), S('overlay.mjs'), S('anim3d/clips-cavalry.mjs'), S('anim3d/unit-anim.mjs'), S('ext/vegetation/apron.mjs'), S('ext/vegetation/gl.mjs')

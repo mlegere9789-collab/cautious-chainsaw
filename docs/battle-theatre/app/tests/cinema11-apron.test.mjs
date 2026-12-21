@@ -17,7 +17,7 @@ test('the height is the clamped height of the ground up to 1.5 km out (the figur
   assert.equal(apronHeight(h, W / 2 + 700, 100, W, H), h(W / 2 + 700, 100)); assert.equal(apronHeight(h, -W / 2 - 1000, -H / 2 - 900, W, H), h(-W / 2 - 1000, -H / 2 - 900));
   let mx = 0, mn = 1e9; for (let i = 0; i < 400; i++) { const x = W / 2 + 4000 + i * 4.5, z = -H / 2 - 4400 + i * 7, d = apronHeight(h, x, z, W, H) - h(x, z); mx = Math.max(mx, d); mn = Math.min(mn, d); } assert.ok(mx <= APRON.reliefAmp * 1.5 + 1e-9 && mn >= -APRON.reliefAmp * 1.5 - 1e-9 && mx - mn > 3, `relief ${mn}..${mx}`);
   const A = buildApron(W, H, h); let edge = 0; for (let v = 0; v < A.verts.length; v += 3) if (Math.abs(Math.abs(A.verts[v]) - W / 2) < 1e-6 && Math.abs(A.verts[v + 2]) <= H / 2) { edge++; assert.ok(Math.abs(A.verts[v + 1] - h(A.verts[v], A.verts[v + 2])) < 1e-4); } assert.ok(edge > 50);
-  assert.equal(outside(0, 0, W, H), 0); assert.ok(Math.abs(outside(W / 2 + 300, H / 2 + 400, W, H) - 500) < 1e-9);
+  assert.ok(APRON.reliefAmp <= 30 && APRON.reliefAmp >= 10, 'a gentle relief: 10 to 30 m at most (the data decides the real one)'); assert.equal(outside(0, 0, W, H), 0); assert.ok(Math.abs(outside(W / 2 + 300, H / 2 + 400, W, H) - 500) < 1e-9);
 });
 test('the layer draws it before the ground cover, behind its switch, marked in the panel, and carries nothing else on it', () => {
   const gl = fs.readFileSync(new URL('../src/ext/vegetation/gl.mjs', import.meta.url), 'utf8'), ix = fs.readFileSync(new URL('../src/ext/vegetation/index.mjs', import.meta.url), 'utf8');
