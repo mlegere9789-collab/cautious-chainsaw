@@ -412,9 +412,23 @@ def qc16_tests():
     ok('QC-16 TIER_UNIT_NAME: the state is not named', any(c == 'TIER_UNIT_NAME' for c, _m in Q16.line_findings(o)))
 
 
+def qc17_tests():
+    import kit_evidence_qc17 as Q17
+    base = {'type': 'evidence', 'id': 't:0001', 'field': 'casualties', 'tier': 'inferred', 'basis': 'report_statement', 'quote': 'x', 'value': {'total': 100}}
+    o = dict(base, unit_id='cs-3c-heth-davis-42ms', quote='Lieutenant-Colonel Moseley, of the Forty-se^cond Mississippi', note='The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.')
+    ok('QC-17 QUOTE_NAMES_UNIT_NUM: a damaged spelled ordinal and the state name the unit', any(c == 'QUOTE_NAMES_UNIT_NUM' for c, _m in Q17.line_findings(o)))
+    o = dict(base, basis='casualty_return', report_id='OR27-2-R427', printed_page=341)
+    ok('QC-17 BASIS_ADDENDA_PAGE: the Addenda page carries corrected_return', any(c == 'BASIS_ADDENDA_PAGE' for c, _m in Q17.line_findings(o)))
+    o = dict(base, note='the return gives 120.')
+    ok('QC-17 NOTE_RETURN_FIGURE: another total without a conflict key', any(c == 'NOTE_RETURN_FIGURE' for c, _m in Q17.line_findings(o)))
+    o = dict(base, note='the return gives 120.', conflict={'key': 'u|casualties|d', 'alt': 'B'})
+    ok('QC-17 NOTE_RETURN_FIGURE: a conflict key declares it', not any(c == 'NOTE_RETURN_FIGURE' for c, _m in Q17.line_findings(o)))
+
+
 def main():
     tests()
     qc16_tests()
+    qc17_tests()
     plan_tests()
     try:
         import kit_overrides_selftest as OT
