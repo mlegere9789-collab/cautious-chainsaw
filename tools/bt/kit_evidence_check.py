@@ -27,6 +27,7 @@ import kit_evidence_qc19b as Q19B
 import kit_evidence_qc20b as Q20B
 import kit_evidence_qc20a as Q20A
 import kit_evidence_qc21a as Q21A
+import kit_evidence_qc21b as Q21B
 import kit_evidence_digitread as DR
 import kit_evidence_asofnote as AN
 import kit_gap_precision as GP
@@ -315,7 +316,7 @@ def check_group(group, path, any_unit=False, want_diff=False, strict=False):
                             ('NOTE_COPIED_FAR', Q15.copied_groups(dict(live))),
                             ('SUPERSEDE_UNDERIVED', Q18B.supersede_underived(live)), ('NOTE_FIGURE_OCR', Q18B.figure_ocr_findings(live)),
                             ('SUPERSEDE_DAY', Q19B.supersede_day([(lid, o) for lid, o in R.lines.items() if o['type'] == 'evidence' and lid not in R.rejected])),
-                            ('LIST_DAY_WIDER', Q19B.list_day_wider(live))):
+                            ('LIST_DAY_WIDER', Q19B.list_day_wider(live)), ('CONFLICT_PERIOD_KEY', Q21B.conflict_period_findings(live))):
             fired.setdefault(code, set()).update(found)
             for lid, msg in found.items():
                 good, _bad = RU.waivers(R.lines[lid])
@@ -708,7 +709,7 @@ def check_evidence(R, n, o, units, order, kit, cat):
         for c, m in bfind:
             E(c, m)
         o_n = Q15.rules_view(o, R.lines)         # a name carried from the line this one supersedes is read as the name the line's own quote prints (SUPERSEDE_NAME judges the carry)
-        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, (anchor_text + ' ' + Q15.basis_support_text(o, bdays)).strip(), anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs, bdays) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + Q15.line_findings(o, R.lines) + Q16.line_findings(o, anchor_recs) + Q17.line_findings(o) + Q18B.line_findings(o) + Q19A.line_findings(o) + Q19B.line_findings(o) + Q20B.line_findings(o) + Q20A.line_findings(o, getattr(src, 'raw', None), start, end) + Q21A.line_findings(o, getattr(src, 'raw', None), start, end) + Q18.line_findings(o, entry, anchor_recs) + AN.line_findings(o, src, start, end, anchor_recs, bdays))
+        errs_r, waived = RU.resolve(o, RU.line_findings(o_n, entry, (anchor_text + ' ' + Q15.basis_support_text(o, bdays)).strip(), anchors=anchor_recs, ctx=quote_context(src, start, end)) + Q13.line_findings(o_n, entry, anchor_recs, bdays) + Q14.line_findings(o_n, entry, anchor_recs, src, start, end) + Q15.line_findings(o, R.lines) + Q16.line_findings(o, anchor_recs) + Q17.line_findings(o) + Q18B.line_findings(o) + Q19A.line_findings(o) + Q19B.line_findings(o) + Q20B.line_findings(o) + Q20A.line_findings(o, getattr(src, 'raw', None), start, end) + Q21A.line_findings(o, getattr(src, 'raw', None), start, end) + Q21B.line_findings(o) + Q18.line_findings(o, entry, anchor_recs) + AN.line_findings(o, src, start, end, anchor_recs, bdays))
         for c, m in errs_r:
             (W if RU.level(c) == 'warning' else E)(c, m)
         for c in waived:

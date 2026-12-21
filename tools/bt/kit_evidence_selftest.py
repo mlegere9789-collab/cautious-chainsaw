@@ -579,6 +579,33 @@ def qc20b_tests():
     ok('QC-20 LIST_DAY_WIDER: a commander line of another event is not a hit', not Q19.list_day_wider([('g:0005', lst), ('g:0006', dict(cmd, value={'name': 'J. Doe', 'change': {'event': 'wounded'}}))]))
 
 
+def qc21b_tests():
+    import kit_evidence_qc21b as Q
+    b = {'type': 'evidence', 'id': 'us-1c:0001', 'field': 'dress', 'kit_field': 'badge', 'basis': 'derived', 'tier': 'inferred', 'as_of': '1863-07-01',
+         'note': 'Inferred: the circular gives the First Corps the sphere. as_of is 1 July 1863, the day the First Corps fought: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge.'}
+    ok('QC-21 BADGE_DAY_CHOICE: a declared choice on the first day of the First Corps is not a hit', not Q.line_findings(b))
+    ok('QC-21 BADGE_DAY_CHOICE: a badge line without the declared-choice sentence', any(c == 'BADGE_DAY_CHOICE' for c, _m in Q.line_findings(dict(b, note='Inferred: the circular gives the First Corps the sphere.'))))
+    ok('QC-21 BADGE_DAY_CHOICE: the First Corps on 2 July is a hit', any(c == 'BADGE_DAY_CHOICE' for c, _m in Q.line_findings(dict(b, as_of='1863-07-02'))))
+    ok('QC-21 BADGE_DAY_CHOICE: another group on 1 July is a hit', any(c == 'BADGE_DAY_CHOICE' for c, _m in Q.line_findings(dict(b, id='us-3c-1d:0001'))))
+    g = {'type': 'evidence', 'id': 'cs-cav:0001', 'field': 'casualties', 'as_of': '1863-06-09/1863-08-01', 'conflict': {'key': 'cs.cav.7va|casualties|loss-1863-07-01_to_1863-07-03', 'alt': 'B'}}
+    ok('QC-21 CONFLICT_PERIOD_KEY: a count of a period that begins before the battle in a set of the battle', 'cs-cav:0001' in Q.conflict_period_findings([('cs-cav:0001', g)]))
+    ok('QC-21 CONFLICT_PERIOD_KEY: the same line of the battle is not a hit', not Q.conflict_period_findings([('cs-cav:0001', dict(g, as_of='1863-07-01/1863-07-03'))]))
+    ok('QC-21 CONFLICT_PERIOD_KEY: a campaign key is not read', not Q.conflict_period_findings([('cs-cav:0001', dict(g, conflict={'key': 'cs-3c|casualties|loss-in-the-campaign', 'alt': 'C'}))]))
+    y = {'type': 'evidence', 'id': 'us-3c-1d:0001', 'field': 'arms', 'tier': 'documented', 'as_of': '1861-12-01', 'quote': 'Companies A and K had the Belgian rifle.', 'anchor': [{'text': 'About the 1st of December, the regiment received its arms.', 'offset': 1}]}
+    ok('QC-21 DOC_YEAR_UNPRINTED: a documented line whose year is printed nowhere in its support', any(c == 'DOC_YEAR_UNPRINTED' for c, _m in Q.line_findings(y)))
+    ok('QC-21 DOC_YEAR_UNPRINTED: the same line at tier inferred is not a hit', not Q.line_findings(dict(y, tier='inferred')))
+    ok('QC-21 DOC_YEAR_UNPRINTED: an anchor that prints the year is not a hit', not Q.line_findings(dict(y, anchor=y['anchor'] + [{'text': 'during the autumn months of 1861.', 'offset': 0}])))
+    r = {'type': 'evidence', 'id': 'us-12c:0001', 'field': 'commander', 'tier': 'documented', 'value': {'name': 'C. F. Morse', 'rank': 'Major'}, 'quote': 'I now took command of the regiment.', 'anchor': [{'text': 'Report of Lieut. Col. Charles F. Morse', 'offset': 1}]}
+    ok('QC-21 DOC_RANK_OUTSIDE: a rank that neither the quote nor an anchor prints', any(c == 'DOC_RANK_OUTSIDE' for c, _m in Q.line_findings(r)))
+    ok('QC-21 DOC_RANK_OUTSIDE: the same line at tier inferred is not a hit', not Q.line_findings(dict(r, tier='inferred')))
+    ok('QC-21 DOC_RANK_OUTSIDE: an OCR spelling of the rank is read', not Q.line_findings(dict(r, value={'name': 'C. F. Morse', 'rank': 'Lieutenant Colonel'}, anchor=[{'text': 'Report of Ideut. Col. Charles F. Morse', 'offset': 1}])))
+    import kit_day_probe as DP
+    ok('QC-21 probe: an OCR-damaged month is read as July', [d for d, _s, _e, k in DP.day_words('on Jidy 3 the regiment') if k == 'abs'] == [3])
+    ok('QC-21 probe: June is not July', not [d for d, _s, _e, k in DP.day_words('Brandy Station, June 2, 1863') if k == 'abs'])
+    ok('QC-21 probe: the sequence of day words resolves the next day', DP.sequence_day('On July 2 the regiment charged. The next day Colonel X was killed.', 60) == 3)
+    ok('QC-21 probe: a report headed by one day', DP.heading_days('Report of Col. A. B. of the engagement of July 1 :' + ' x' * 60 + ' Colonel Z', 90)[0] == {1})
+
+
 def main():
     tests()
     qc16_tests()
