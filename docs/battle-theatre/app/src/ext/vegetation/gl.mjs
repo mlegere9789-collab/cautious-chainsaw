@@ -78,7 +78,7 @@ void main() {
   float big = an(wp.xz * 0.0011 + 3.0), mid = an(wp.xz * 0.0045 + 17.0), fine = an(wp.xz * 0.05), cls = an(wp.xz * 0.0023 + 41.0);
   vec3 pasture = vec3(0.36, 0.45, 0.20), field = vec3(0.58, 0.52, 0.27), wood = vec3(0.12, 0.20, 0.09);
   vec3 pat = mix(pasture, field, smoothstep(0.50, 0.62, cls)); pat = mix(pat, wood, smoothstep(0.58, 0.70, big * 0.7 + mid * 0.3)); pat *= 0.85 + 0.3 * mid + 0.12 * (fine - 0.5);
-  vec3 alb = mix(edge * (0.9 + 0.2 * mid), pat, smoothstep(0.0, 600.0, dOut));
+  vec3 alb = mix(edge * (0.9 + 0.2 * mid), pat, smoothstep(0.0, 90.0, dOut));      // the edge texel of the aerial is stretched outward by the clamp (streaks): it holds for the first metres only
   vec3 N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N;
   vec3 col = lit(alb * vec3(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, shadowAt(wp), 1.0); o = vec4(fogged(col, wp), 1.0);
 }`;
@@ -310,10 +310,10 @@ void main() {
     float keep = hsh(uint(gl_FragCoord.x) * 1973u + uint(gl_FragCoord.y) * 9277u + uint(seed * 65535.0));
     if (keep > 0.12 + 0.88 * smoothstep(0.0, 0.9, cover)) discard;                 // a full canopy (0.92 to 1) has no holes; a thinning one is dithered
     if (rvS > 0.0) { float rv = rvS; if (hsh(uint(gl_FragCoord.x) * 2711u + uint(gl_FragCoord.y) * 7723u + 17u) < 0.9 * rv) discard; }     // the canopy reveal (reveal.mjs): the crowns are thinned where the camera looks, trunks and shadows stay
-    float nearK = 1.0 - smoothstep(10.0, 34.0, dC); vec3 lc = vec3(1.0, 0.5, 0.0);
+    float nearK = 1.0 - smoothstep(10.0, 34.0, dC); vec3 lc = vec3(1.0, 0.5, 0.0); bool inside = dot(N, V) < 0.0;
     if (nearK > 0.01) {                                                              // between the leaves the sky shows at the edge of the crown (a grazing view) and through the gaps of the clusters; elsewhere it is the dark inside of the crown
       vec2 ltilt; lc = leafCards(vWp, N, seed, mix(2.7, 1.0, nearK), ltilt); if (lc.x > 0.5) N = normalize(N + vec3(ltilt.x, 0.5 * ltilt.y, ltilt.x * ltilt.y) * 1.0 * nearK); float rim0 = 1.0 - abs(dot(N, V)), cg = vn3(vWp * 1.9 + seed * 5.0);
-      if (lc.x < 0.5 && (rim0 > 0.62 || cg > 0.76)) discard;
+      if (lc.x < 0.5 && (inside ? cg > 0.93 : (rim0 > 0.62 || cg > 0.76))) discard;      // round 11 (DEC-CIN11-6): seen from under or inside a crown (the inner face of its shell) the gaps are few and the face is in shade: a roof of leaves with a few dapples, not a stipple of sky
     }
     float fd = 1.0 - smoothstep(70.0, 260.0, dC);                                  // fine detail fades with distance (it would only shimmer)
     float rim = 1.0 - abs(dot(N, V));
@@ -331,7 +331,7 @@ void main() {
     col = mix(bare, green, smoothstep(0.35, 0.8, cover));
     float up = smoothstep(0.05, 0.95, vV);
     float shade = mix(0.78, 1.18, up) * (0.86 + 0.28 * mix(0.5, cl, 0.9)) * (0.93 + 0.14 * mix(0.5, lf, fd)) * (0.86 + 0.28 * vL);
-    col *= shade * 1.04; if (nearK > 0.01) col *= mix(1.0, lc.x > 0.5 ? (0.72 + 0.5 * lc.y) * (1.0 - 0.22 * lc.z) : 0.4, nearK);
+    col *= shade * 1.04; if (inside) col *= 0.66; if (nearK > 0.01) col *= mix(1.0, lc.x > 0.5 ? (0.72 + 0.5 * lc.y) * (1.0 - 0.22 * lc.z) : 0.4, nearK);
     col *= mix(vec3(1.0), vec3(1.07, 1.05, 0.80), up * 0.45);                       // the lit top turns yellow-green, the inside of the crown blue-green
     col = mix(col, col * vec3(0.7, 0.66, 0.6), stripT * 0.6);
     trans = (1.0 - up * 0.5) * (0.25 + 0.75 * rim);

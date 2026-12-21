@@ -411,7 +411,7 @@ def drawn_figures(env, V, rec, kit, R, fp, exp):
             for k in range(n):
                 sid = '%s:%04d' % (hid, k)
                 try:
-                    m = CK.manifest_for(sid, ku, seed, date=date, rank=exp['rank'], role=exp['role'], variant=var, kit=kit)
+                    m = CK.manifest_for(sid, ku, seed, date=date, rank=exp['rank'], role=u.get('bearers', {}).get(str(k), exp['role']), variant=var, kit=kit)      # round 11: the colour guard is made with its own role (the export lists it)
                 except Exception as e:  # noqa: BLE001
                     st.raised.append('%s: %s: %s' % (sid, type(e).__name__, str(e)[:100]))
                     break
@@ -605,6 +605,8 @@ def entry_scan(V, kit, uid, u, var, date, cache):
                         if e['flagged_exception'] == 'private_purchase':
                             flags.append('private_purchase_exception')
                     m = CK.mk(kit, uid, date=date, rank=rank, variant=var, flags=flags, **{field: [iid]})
+                    if field == 'flag_or_instrument' and CK.is_colour(kit, iid):
+                        m['role'] = 'colour_bearer:0'      # round 11: a colour is carried by the colour guard; the entry is validated as his
                     cache[key] = sorted({'%s' % f['code'] for f in CK.validate_manifest(m, kit=kit) if f['severity'] == 'FAIL'})
                 n += 1
                 if cache[key]:
