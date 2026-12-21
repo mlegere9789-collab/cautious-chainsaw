@@ -17,7 +17,7 @@ M = [  # (label, file, old, new, test)
  ('placement: the stops of the ledgers are packed with the heading 0', PLC, "hd = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target))", "hd = distM(from, target) > 30 ? bearingDegLL(from, target) : 0", PT),
  ('separate: the ring search is gone', SEP, "if (!g.fixed && near.length && cap > 0 && hits()) {", "if (false) {", ST),
  ('separate: windows are not read', SEP, "(a.from != null && b.from != null && a.from < b.to && b.from < a.to)", "false", ST),
- ('separate: a fixed group moves', SEP, "const cap = g.fixed ? 0 : capOfSigma", "const cap = capOfSigma", ST),
+ ('separate: a fixed group moves', SEP, "if (!g.fixed && near.length) for (let it = 0;", "if (near.length) for (let it = 0;", ST),
  ('separate: the ground is not asked', SEP, "if (!allow(dx, dy)) break;", "", ST),
  ('separate: the ring search ignores the ground', SEP, "if (!allow(cx, cy)) continue;", "", ST),
  ('separate: far groups are not looked at', SEP, "Math.hypot(o.c.x - cg.x, o.c.y - cg.y) <= o.c.r + cg.r + cap + clearM + 2 * SEPARATE.eps", "false", ST),

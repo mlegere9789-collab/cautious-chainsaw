@@ -54,3 +54,11 @@ test('a moved ledger place says so (how far, inside its uncertainty) and a place
   for (const [, p] of L.plans) for (const s of p.stops || []) { const sp = s.separation; if (!sp) continue; if (sp.moved) { moved++; assert.ok(Math.hypot(sp.dx, sp.dy) <= 0.9 * s.placeSigma + 0.2, `${p.unit} ${s.po} moved ${Math.hypot(sp.dx, sp.dy)} of sigma ${s.placeSigma}`); } if (sp.unresolved) unresolved++; }
   assert.ok(moved >= 20, 'ledger places moved: ' + moved); assert.ok(unresolved >= 1 && unresolved < 400, 'unresolved: ' + unresolved);
 });
+// the ground: a group that the rule moved never ends where part of its column would stand outside the loaded ground (the room a column needs: half its depth and 10 m), at a ledger place or at a position
+test('no slot that the placement rule moved stands outside the loaded ground, with the room its column needs', async () => {
+  const { insideBox } = await import('../src/history/gazetteer.mjs'), { depthOf, slotKind } = await import('../src/layout.mjs'), box = L.placement.box, by = new Map(L.units.map(u => [u.id, u]));
+  assert.ok(box && Number.isFinite(box.lng0), 'the layer knows its box'); let checked = 0; const room = id => { const u = by.get(id); return depthOf(slotKind(u), u.strength.drawn) / 2 + 10; };
+  for (const [id, p] of L.plans) { for (const s of p.stops || []) if (s.separation && s.separation.moved) { checked++; assert.ok(insideBox(s.slot, box, room(id)), `${id} ${s.po}: the moved slot has room for its column`); }
+    for (const d of p.days || []) if (d.separation && d.separation.moved && d.slot) { checked++; assert.ok(insideBox(d.slot, box, room(id)), `${id} ${d.id}`); } }
+  assert.ok(checked > 300, 'moved slots checked: ' + checked);
+});
