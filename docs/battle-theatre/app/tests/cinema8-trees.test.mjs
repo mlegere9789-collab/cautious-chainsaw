@@ -13,7 +13,7 @@ test('the limbs are a valid tube mesh: BRANCH_COUNT limbs of BRANCH_MESH[1] segm
   const [na, ns] = BRANCH_MESH, m = branchMesh(na, ns, BRANCH_COUNT), nv = m.verts.length / 3; assert.equal(nv, BRANCH_COUNT * (ns + 1) * na); assert.equal(m.idx.length / 3, BRANCH_COUNT * ns * na * 2);
   let mx = 0; for (const i of m.idx) mx = Math.max(mx, i); assert.ok(mx < nv && nv < 65536); const parts = new Set();
   for (let k = 0; k < nv; k++) { assert.ok(m.verts[3 * k] >= 0 && m.verts[3 * k] < 1); assert.ok(m.verts[3 * k + 1] >= 0 && m.verts[3 * k + 1] <= 1); parts.add(m.verts[3 * k + 2]); }
-  assert.deepEqual([...parts].sort((a, b) => a - b), Array.from({ length: BRANCH_COUNT }, (_, b) => 2 + b)); assert.ok(BRANCH_COUNT >= 5 && BRANCH_COUNT <= 12); assert.ok(NEAR_BRANCH_M >= 40 && NEAR_BRANCH_M <= 90, 'limbs are drawn only near the eye');
+  assert.deepEqual([...parts].sort((a, b) => a - b), Array.from({ length: BRANCH_COUNT }, (_, b) => 2 + b)); assert.ok(BRANCH_COUNT >= 5 && BRANCH_COUNT <= 24); assert.ok(NEAR_BRANCH_M >= 40 && NEAR_BRANCH_M <= 90, 'limbs are drawn only near the eye');
 });
 test('the shader: limbs (part above 1.5) are built in the vertex program, hidden beyond NEAR_BRANCH_M, kept out of the shadow pass and of the crown\u2019s sway flutter, drawn as bark; the crown has leaf cards near the eye; the reveal uniform is read in the crown', () => {
   assert.ok(/m\.z > 1\.5/.test(src), 'a limb branch in the vertex program'); assert.ok(/float trunkR\(/.test(src), 'trunk radius with a flared foot'); assert.ok(src.includes('branchP('), 'the limb path'); assert.ok(src.includes(`${'uNearBranch'}`), 'the limb distance is a uniform');

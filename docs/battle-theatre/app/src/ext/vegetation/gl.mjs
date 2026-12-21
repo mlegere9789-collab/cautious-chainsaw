@@ -131,7 +131,7 @@ void main() {
 /** how the crown of each species the data names is DRAWN: [lobe amplitude (0.1 smooth to 0.35 deeply clustered), lobe scale (cluster size: 1 = about 7 to 11 lobes round the crown, more is finer), openness (0 dense to 0.3 airy)].
  * plausible-procedural look parameters read from the species' growth habit as the data's own labels and shapes describe it (broad, oval, column, cone, round); not measured from any tree. */
 /** round 8: the trunk's rings (a flared foot), the limbs (count, sides x segments of the tube, the eye distance they are drawn within) */
-export const TRUNK_RINGS = [0, 0.04, 0.12, 0.4, 1], BRANCH_COUNT = 7, BRANCH_MESH = [5, 4], NEAR_BRANCH_M = 60;
+export const TRUNK_RINGS = [0, 0.04, 0.12, 0.4, 1], LIMB_COUNT = 7, TWIG_COUNT = 14, BRANCH_COUNT = LIMB_COUNT + TWIG_COUNT, BRANCH_MESH = [5, 4], NEAR_BRANCH_M = 60;       // round 9 (DEC-CIN9-5): 14 twigs leave the 7 limbs (mesh part 2 + limb, then the twigs)
 export const SPECIES_LOOK = Object.freeze({
   oak: [0.32, 0.9, 0.16], hickory: [0.22, 1.2, 0.18], chestnut: [0.30, 0.95, 0.14], tulip_poplar: [0.14, 0.9, 0.08], black_walnut: [0.26, 1.15, 0.24], black_locust: [0.22, 1.3, 0.28],
   mixed_hardwood: [0.26, 1.05, 0.16], red_cedar: [0.16, 1.0, 0.04], white_pine: [0.18, 0.9, 0.2], apple: [0.24, 1.0, 0.1], peach: [0.2, 1.1, 0.14], cherry: [0.22, 1.1, 0.12], pear: [0.2, 1.0, 0.08], plum: [0.2, 1.1, 0.12],
@@ -144,7 +144,7 @@ layout(location=1) in vec4 ia;           // x, z, height, crown radius
 layout(location=2) in vec4 ib;           // species, seed, strip draw, shape
 layout(location=3) in float iu;          // unit
 uniform float uFar; uniform float uTrunk; uniform vec4 uWind; uniform float uSway; uniform vec3 uSpC[24]; uniform float uNearBranch;
-const float NB = ${BRANCH_COUNT}.0;
+const float NB = ${LIMB_COUNT}.0;
 float hash1(float x) { return fract(sin(x * 127.1 + 311.7) * 43758.5453); }
 float h3(vec3 q) { ivec3 k = ivec3(floor(q)); return hsh((uint(k.x + 8192) * 73856093u) ^ (uint(k.y + 8192) * 19349663u) ^ (uint(k.z + 8192) * 83492791u)); }
 float vn3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
@@ -173,13 +173,23 @@ vec3 crownP(float a01, float v, int shape, float h, float r, float seed, vec3 lo
 float trunkR(float h, float t) { return (0.5 - 0.28 * t) * min(0.55, 0.011 * h + 0.14) * (1.0 + 0.9 * exp(-t * 16.0)); }
 // round 8: limb b (0..NB-1) of a tree, in the tree's own frame before its yaw: a curved tube from the trunk's upper part up and out into the crown, ending inside the crown's surface (so it shows through the gaps of the
 // leaves and not as a stick outside them); a01 round the tube, s along it. The path, the angle and the length are seeded by the tree and the limb: plausible-procedural, no measured tree.
-vec3 branchP(float b, float a01, float s, int shape, float h, float r, float seed, vec3 look, out vec3 nrm) {
+vec3 limbAxis(float b, float s, int shape, float h, float r, float seed, vec3 look, out vec3 T, out float rad) {
   float hb = hash1(seed * 17.3 + b * 3.71), hc = hash1(seed * 9.1 + b * 7.13), hd = hash1(seed * 5.3 + b * 1.77);
   float phi = (b + hb * 0.8) / NB, trh = 0.42 * h, ts = 0.55 + 0.45 * hc, ve = shape == 3 ? 0.12 + 0.55 * hd : 0.26 + 0.46 * hd, lobe;
   vec3 ce = crownP(phi, ve, shape, h, r, seed, look, 0.0, lobe), e = vec3(ce.x * 0.8, ce.y, ce.z * 0.8), st = vec3(0.0, trh * ts, 0.0), ax = e - st; float len = max(length(ax), 0.5);
-  vec3 c = st + ax * s; c.y += sin(3.14159 * s) * 0.12 * len;
-  float r0 = trunkR(h, ts) * 0.85, rad = r0 * mix(1.0, 0.16, pow(s, 0.8));
-  vec3 T = ax / len, U = normalize(cross(T, vec3(0.0, 1.0, 0.0)) + vec3(1e-4, 0.0, 0.0)), V = cross(T, U); float an = a01 * 6.2831853;
+  vec3 c = st + ax * s; c.y += sin(3.14159 * s) * 0.12 * len; T = ax / len; rad = trunkR(h, ts) * 0.85 * mix(1.0, 0.16, pow(s, 0.8)); return c;
+}
+// round 9: twig j (part 2 + NB + j) leaves limb (j mod NB) at 36 to 78 percent of its length, in a seeded direction that follows the limb and rises, a fifth to a third of a crown radius long, a third of the limb's thickness there: plausible-procedural
+vec3 branchP(float b, float a01, float s, int shape, float h, float r, float seed, vec3 look, out vec3 nrm) {
+  vec3 T, c; float rad;
+  if (b < NB) c = limbAxis(b, s, shape, h, r, seed, look, T, rad);
+  else {
+    float j = b - NB, pb = mod(j, NB), hs = hash1(seed * 3.3 + j * 5.19), hl = hash1(seed * 8.1 + j * 2.77), ha = hash1(seed * 1.9 + j * 9.41), hv = hash1(seed * 6.7 + j * 4.03);
+    float s0 = 0.36 + 0.42 * hs, r0; vec3 T0, c0 = limbAxis(pb, s0, shape, h, r, seed, look, T0, r0); float an0 = ha * 6.2831853;
+    vec3 d = normalize(T0 * 0.5 + vec3(cos(an0), 0.25 + 0.5 * hv, sin(an0))); float L = r * (0.2 + 0.14 * hl);
+    c = c0 + d * (L * s); c.y += sin(3.14159 * s) * 0.1 * L; T = d; rad = r0 * 0.33 * mix(1.0, 0.12, pow(s, 0.8));
+  }
+  vec3 U = normalize(cross(T, vec3(0.0, 1.0, 0.0)) + vec3(1e-4, 0.0, 0.0)), V = cross(T, U); float an = a01 * 6.2831853;
   nrm = U * cos(an) + V * sin(an); return c + nrm * rad;
 }
 void treeGeom(out vec3 wp, out vec3 nrm, out float leaf, out float stripT, out float keepOut, out float lobeOut) {
@@ -259,7 +269,7 @@ void main() {
   if (bark) {
     float dB = length(vWp - cam.xyz), nb = 1.0 - smoothstep(18.0, 70.0, dB);                                              // furrows and plates of bark: close to the eye only (they would shimmer far off)
     float f1 = vn3(vec3(vWp.x * 9.0, vWp.y * 1.1, vWp.z * 9.0) + seed * 17.0), f2 = vn3(vec3(vWp.x * 31.0, vWp.y * 3.3, vWp.z * 31.0) + seed * 3.0);
-    vec3 base = mix(s2l(vec3(0.24, 0.18, 0.12)), s2l(vec3(0.30, 0.26, 0.21)), fract(seed * 5.1));
+    vec3 base = mix(s2l(vec3(0.31, 0.24, 0.17)), s2l(vec3(0.38, 0.33, 0.27)), fract(seed * 5.1));       // round 9: lighter, a shaded trunk was near black
     col = base * (0.8 + 0.4 * hv2(vWp.xz * 3.0)); col *= mix(1.0, (0.5 + 0.9 * f1) * (0.78 + 0.44 * f2), nb);
     if (vPart > 1.5) col *= 0.85;
     N = normalize(N + vec3(f1 - 0.5, 0.0, f2 - 0.5) * 0.9 * nb);
@@ -280,6 +290,8 @@ void main() {
     // an open crown: the silhouette and, less, the face are broken by gaps; the gaps are fixed to the tree (world position), so they do not crawl when the camera moves
     float hole = vn3(vWp * 1.35 + seed * 29.0), open = look.z * 1.5 * rim * rim * rim * (1.0 - smoothstep(120.0, 300.0, dC));
     if (hole > 1.0 - open) discard;
+    // round 9: past the leaf cards, the rim of a crown is scalloped by clusters of leaves (about a metre across) instead of the smooth edge of a lobed ball; the clusters are fixed to the tree (world position), and fade out far off
+    { float sc = 0.6 * vn3(vWp * 0.95 + seed * 3.0) + 0.4 * vn3(vWp * 2.7 + seed * 11.0); if (rim > 0.45 && sc < (rim - 0.45) * 1.25 * (1.0 - smoothstep(160.0, 420.0, dC))) discard; }
     float cl = vn3(vWp * (0.52 / max(look.y, 0.5)) + seed * 13.0);                  // clusters of leaves, 2 m across
     float lf = vn3(vWp * 2.3 + seed * 5.0);                                          // leaves and twigs
     vec3 gn = vec3(vn3(vWp * 1.7 + 5.0), vn3(vWp * 1.7 + 19.0), vn3(vWp * 1.7 + 31.0)) - 0.5;
@@ -294,7 +306,7 @@ void main() {
     col = mix(col, col * vec3(0.7, 0.66, 0.6), stripT * 0.6);
     trans = (1.0 - up * 0.5) * (0.25 + 0.75 * rim);
   }
-  float sh = shadowAt(vWp); float ao = bark ? 0.5 : (0.5 + 0.5 * vV);
+  float sh = shadowAt(vWp); float ao = bark ? 0.82 : (0.5 + 0.5 * vV);       // round 9: a trunk in shade is lit by the sky and the ground round it (0.5 left it near black)
   vec3 c = lit(col, 0.95, 0.0, N, vWp, sh, ao);
   if (!bark) { vec3 V2 = normalize(cam.xyz - vWp); float tb = pow(max(dot(V2, -sun.xyz), 0.0), 3.0); c += col * vec3(1.0, 0.93, 0.82) * sun.w * tb * trans * 0.32 * sh; float back = max(dot(-N, sun.xyz), 0.0); c += col * vec3(1.0, 0.95, 0.78) * sun.w * back * 0.30 * (0.35 + 0.65 * sh); }      // the sun through a thin leaf edge: only against the light
   o = vec4(fogged(c, vWp), 1.0);
