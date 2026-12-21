@@ -1,0 +1,100 @@
+{
+ "batch": "b07",
+ "snapshot": "40468274c59c1244bb8347e1c37dc5ccee9cd2cb",
+ "lines": 68,
+ "per_sample": {
+  "main": {
+   "borderline": 6,
+   "total": 45,
+   "ok": 36,
+   "defect": 3
+  },
+  "s1": {
+   "ok": 16,
+   "total": 19,
+   "borderline": 3
+  },
+  "s2": {
+   "ok": 3,
+   "total": 4,
+   "borderline": 1
+  }
+ },
+ "totals": {
+  "borderline": 10,
+  "ok": 55,
+  "defect": 3
+ },
+ "defects": [
+  {
+   "id": "us-2c-2d3d:0321",
+   "sample": "main",
+   "class": "note_says_no_day_but_day_printed"
+  },
+  {
+   "id": "us-2c-1d:0322",
+   "sample": "main",
+   "class": "note_says_unit_not_named_but_sentence_names_it"
+  },
+  {
+   "id": "us-2c-2d3d:0429",
+   "sample": "main",
+   "class": "share_overstated"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "cs-hood:0130",
+   "sample": "main",
+   "class": "note_text_layer_misdescribed"
+  },
+  {
+   "id": "us-3c-1d:0169",
+   "sample": "s1",
+   "class": "as_of_day_wider_than_record"
+  },
+  {
+   "id": "us-2c-2d3d:0391",
+   "sample": "s1",
+   "class": "share_overstated"
+  },
+  {
+   "id": "us-2c-2d3d:0167",
+   "sample": "s2",
+   "class": "basis_kind_known_to_be_different"
+  },
+  {
+   "id": "cs-early:0038",
+   "sample": "main",
+   "class": "name_not_as_printed"
+  },
+  {
+   "id": "us-2c-1d:0451",
+   "sample": "s1",
+   "class": "as_of_report_date"
+  },
+  {
+   "id": "army-hq:0104",
+   "sample": "main",
+   "class": "share_overstated"
+  },
+  {
+   "id": "us-art-corps:0100",
+   "sample": "main",
+   "class": "value_fact_not_in_quote"
+  },
+  {
+   "id": "us-6c:0230",
+   "sample": "main",
+   "class": "note_date_of_order_not_printed"
+  },
+  {
+   "id": "us-3c-1d:0467",
+   "sample": "main",
+   "class": "printed_not_verbatim"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none unreadable: every cited text layer and every scan needed was held. Scans/crops read by eye: all image_row casualty lines, all ocr_corrected and image_read lines, the roll-read crop, the NPS typescript page, and the organization-table pages of cs-hood:0130, cs-rodes:0063, cs-anderson:0036/0008, cs-early:0022/0038, us-1c:0022/0115, us-11c:0001/0017/0109, us-5c:0030, us-art-reserve-horse:0023, cs-art-2c:0054, cs-art-3c:0042. Organization-table lines us-3c-1d:0005, us-5c:0089, us-6c:0089, us-2c-2d3d:0072, us-art-corps:0075/0100 were checked on the text layer (names and ordinals not in doubt there; us-art-corps:0100 and us-5c:0089 pages agree with neighbouring scanned pages).",
+ "method": "quotes located in the held text layers with offset context; casualty rows re-added against the printed totals; sibling lines of the frozen snapshot read where a note refers to them; notes compared with the sentence around the quote."
+}
