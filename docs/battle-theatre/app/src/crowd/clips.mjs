@@ -14,7 +14,7 @@ export const CORE = [
   'lie_dead_back', 'lie_dead_front', 'lie_dead_side_left', 'lie_dead_side_right', 'lie_wounded_back', 'lie_wounded_front', 'lie_wounded_side_left', 'lie_wounded_side_right',
   'gun_crew_gunner', 'gun_crew_n1', 'gun_crew_n2', 'gun_crew_n3', 'gun_crew_n4', 'gun_crew_n5', 'gun_crew_n6', 'gun_crew_n7', 'gun_crew_n8', 'gun_crew_chief',
   'sleep_side', 'sit_fire', 'cook_stir', 'eat_hardtack', 'stand_picket', 'dig_shovel', 'chop_axe', 'lay_stone', 'march_carry_rail', 'carry_litter_front', 'carry_litter_rear',
-  'rider_walk', 'rider_trot', 'rider_canter', 'rider_gallop', 'rider_sabre_carry', 'rider_carbine_fire', 'horse_walk', 'horse_trot', 'horse_canter', 'horse_gallop', 'horse_idle', 'horse_fall',
+  'rider_walk', 'rider_trot', 'rider_canter', 'rider_gallop', 'rider_color_walk', 'rider_color_trot', 'rider_color_canter', 'rider_color_gallop', 'rider_color_stand', 'rider_sabre_carry', 'rider_carbine_fire', 'horse_walk', 'horse_trot', 'horse_canter', 'horse_gallop', 'horse_idle', 'horse_fall',
 ];
 
 class Bank {

@@ -1,7 +1,7 @@
 // The director's film (src/director.mjs): every shot is anchored to a printed timeline row whose own clock time it uses (nothing invented), every place is in the gazetteer, the camera
 // paths are smooth, eased and above the ground, the veil never goes darker than VEIL_MAX, and the viewer can stop the film at any moment.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { SHOTS, chapterOf, stepChapter, rackFocus, shotCamera, smootherstep, Director, VEIL_MAX, FRAMING_NOTE, filmSeconds, placedFocus, broadsideDelta, canopyIndex, MIN_PLACED, REF_SPREAD_M, CLEAR_M, CROWN_CLEAR_M, AIM_EDGE_M } from '../src/director.mjs';
+import { framingK, lensGain, MASS_REF_M, MASS_KMAX, LINE_ELONG, LINE_WINDOW_M, SHOTS, chapterOf, stepChapter, rackFocus, shotCamera, smootherstep, Director, VEIL_MAX, FRAMING_NOTE, filmSeconds, placedFocus, broadsideDelta, canopyIndex, MIN_PLACED, REF_SPREAD_M, CLEAR_M, CROWN_CLEAR_M, AIM_EDGE_M } from '../src/director.mjs';
 import { minOf } from '../src/clock.mjs';
 const gov = new URL('../../GOVERNANCE/', import.meta.url), app = new URL('../', import.meta.url);
 const windows = new Map(fs.readFileSync(new URL('timeline_windows.jsonl', gov), 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(w => [w.id, w]));
@@ -161,4 +161,16 @@ test('round 7: a low ground beat keeps its eye over the ground UNDER the camera 
 test('round 7: a cut-in keeps most of its closeness when the units are spread wide (it takes only its share kw of the framing scale), a chapter takes all of it', () => {
   const fr = { k: 1.8, dyaw: 0 }, cx = 0, cz = 0;
   for (const s of SHOTS) { const c = shotCamera(s, 0, cx, cz, () => 40, {}, fr), d = Math.hypot(c.x - cx, c.z - cz), kw = s.kw ?? 1; assert.ok(Math.abs(d - s.from.dist * (1 + 0.8 * kw)) < 1e-6, `${s.id}: ${d} m at the scale 1.8 (kw ${kw})`); }
+});
+
+// Round 12 (DEC-CIN12-3): the mass shots. A division or a brigade is framed whole, from a raised oblique view, through a longer lens, with the blur of the depth growing with the focal length.
+test('round 12: a mass shot frames the whole formation (not a window of its line), through a longer lens and from a raised view; the others are unchanged', () => {
+  const mass = SHOTS.filter(s => s.mass); assert.ok(mass.length >= 2, 'the charge and the cannonade are mass shots'); assert.ok(mass.some(s => s.id === 'charge') && mass.some(s => s.id === 'cannonade'));
+  for (const s of mass) { assert.ok(s.lens && s.lens.from <= 44 && s.lens.to < s.lens.from && s.lens.to >= 28, `${s.id}: a longer lens (the other shots 62 to 54 degrees)`); assert.ok(s.from.height / s.from.dist >= 0.32, `${s.id}: the eye starts at least 0.32 of its distance up (a raised oblique view, 18 degrees or more down)`); }
+  const ch = SHOTS.find(s => s.id === 'charge'); assert.equal(ch.row, 'T3-103'); assert.ok(ch.units.every(u => /^cs-1c-pickett-(garnett|kemper|armistead)$/.test(u))); assert.ok(ch.t < SHOTS.find(s => s.id === 'angle').t);
+  const a = shotCamera(ch, 0, 0, 0, () => 0), z = shotCamera(ch, 1, 0, 0, () => 0); assert.equal(a.fov, ch.lens.from); assert.equal(z.fov, ch.lens.to); assert.ok(z.fov < a.fov, 'a slow push-in on the long lens');
+  const plain = SHOTS.find(s => s.id === 'mcpherson'); assert.equal(shotCamera(plain, 0, 0, 0, () => 0).fov, 62); assert.ok(!plain.mass);
+  // the scale: a window of 170 m of a long line for an ordinary shot, the whole spread for a mass shot, capped
+  assert.equal(framingK(plain, 900, LINE_ELONG + 1), 170 / 140 > 1.8 ? 1.8 : 170 / 140); assert.equal(framingK(ch, 420, 3), 1); assert.equal(framingK(ch, 900, 3), 900 / MASS_REF_M); assert.equal(framingK(ch, 5000, 3), MASS_KMAX); assert.equal(framingK(ch, 10, 3), 0.55);
+  assert.equal(lensGain(62), 1); assert.equal(lensGain(70), 1); assert.ok(Math.abs(lensGain(44) - 1.49) < 0.02); assert.equal(lensGain(36), 1.8); assert.equal(lensGain(4), 1.8); assert.ok(lensGain(50) < lensGain(44) && lensGain(44) < lensGain(38));
 });

@@ -15,7 +15,7 @@ import { createRealHistory } from './history/real.mjs';
 import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
-import { Director } from './director.mjs';
+import { Director, lensGain } from './director.mjs';
 import { flagWindOf } from './flag-wind.mjs';
 import { focusDistance, FOCUS_MIN_M } from './lens-focus.mjs';
 const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
@@ -298,7 +298,7 @@ export class Theatre {
   }
   applyLens(dt) {
     const R = this.host && this.host.R; if (!R || !R.o || !R.o.flags) return; const S = this.state.settings, on = this.state.cinema && !this.reduceMotion, c = this.cam;
-    const dof = on && S.lensDof !== false ? 1 : 0, mb = on && S.lensBlur !== false ? 1 : 0; R.o.flags.dof = dof; R.o.flags.mblur = mb; R.o.dofStrength = LENS.dof; R.o.mblurStrength = LENS.blur;
+    const dof = on && S.lensDof !== false ? 1 : 0, mb = on && S.lensBlur !== false ? 1 : 0; R.o.flags.dof = dof; R.o.flags.mblur = mb; R.o.dofStrength = LENS.dof * lensGain(c.fov ? c.fov * 180 / Math.PI : 62); R.o.mblurStrength = LENS.blur;      // round 12 (DEC-CIN12-3): a long lens (a mass shot) blurs the depth more for the same framing
     if (!dof) return;
     let target = 120; const d = this.director;
     if (this.focusOverrideM != null) { this._focus = this.focusOverrideM; R.focus = Math.max(FOCUS_MIN_M, this.focusOverrideM); return; }       // a scripted camera (a review harness, a later beat) names its own focus distance in metres; null: the lens finds it

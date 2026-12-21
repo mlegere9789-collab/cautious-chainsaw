@@ -53,7 +53,7 @@ function snapshot(L) {
     offsets: rep.offsets.length, defects: rep.defects.length, day_stops_applied: rep.day_stops.filter(d => d.applied).length, day_stops: rep.day_stops.length };
 }
 
-export function approachAudit({ raw: rawIn = loadRawFromDisk(), T = terrainMeta() } = {}) {
+export function approachAudit({ raw: rawIn = loadRawFromDisk({ reconstructions: false }), T = terrainMeta() } = {}) {
   const raw = { ...rawIn, siblingApproach: null };                                                                // this audit is of the v5 state (roads printed in the record); the v6 sibling records are audited by siblingAudit()
   const L = createRealHistory({ raw, T }), cd = raw.placementClaims || { approach: [], claims: {} };
   const baseRaw = { ...raw, placementClaims: { ...cd, approach: cd.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8'), documented_absent: [] } };            // the v4 state of the layer: everything but the v5 records (and the v8 records of ledger E)

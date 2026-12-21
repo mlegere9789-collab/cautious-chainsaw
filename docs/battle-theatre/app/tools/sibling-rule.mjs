@@ -9,7 +9,7 @@
 //        b. no report for the unit or any formation above it names a road that the repository cannot place (the road from Scotland, the route by Horner's Mill, a railroad), another road of
 //           approach, or a road that does not cross the loaded ground (Black Horse Tavern Road); and the reports of the chain do not disagree (approach_block). Every claim of the audit
 //           (APPROACH-AUDIT.md) that names a road on the chain carries a class in data/sibling-review.json (read by hand; a claim without a class stops the build);
-//        c. the unit has a gate and a single-label day position (a Bachelder sheet); a unit without one is not drawn (it would only stand in a column at the edge).
+//        c. the unit has a gate and a single-label day position (a Bachelder sheet), or (round 12, DEC-CIN12-1) a reconstructed stop (data/reconstructions.json); a unit without one is not drawn (it would only stand in a column at the edge).
 //   2. Stuart's cavalry (cs-cav-*): the sibling rule is not applied to it at all. It is drawn only by a road documented for its own brigade or division; none of the 16 units has a day position.
 //   3. The record is attached at the highest formation below the corps all of whose leaf units are either drawn by it or already have a nearer road; the tier is plausible-procedural, the record is
 //      marked modelled, and it names every sibling it rests on (report, page, printed words).
@@ -28,12 +28,14 @@ export const SIBLING_CODES = [
 export function chainOf(by, id) { const o = []; for (let u = by.get(id); u; u = u.parent ? by.get(u.parent) : null) o.push(u.id); return o; }
 
 // L5: the layer built without the sibling records; rows: the claim rows of the audit of that layer; review: data/sibling-review.json; leafReason: the audit's reason for each open leaf of L5
-export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = null }) {   // firstId: the number of the first record; null = the one after the highest approach record of the layer (v8: ledger E added AP-42 and AP-43)
+export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = null, recon = null }) {   // firstId: the number of the first record; null = the one after the highest approach record of the layer (v8: ledger E added AP-42 and AP-43)
   const by = new Map(L5.units.map(u => [u.id, u])), gaz = L5.gazetteer, PL = L5.placement, errors = [];
   const box = PL.box, crosses = road => boxCrossings(gaz.resolve(road).line, box).some(c => c.inward) || boxCrossings(gaz.resolve(road).line.slice().reverse(), box).some(c => c.inward);
   const roadId = road => gaz.resolve(road).id;
   const open = L5.units.filter(u => !u.children.length && u.render.status === 'not_drawn');
-  const hasDay = u => !!(u.day_positions && u.day_positions.days.some(d => d.status === 'single'));
+  const reconUnits = new Set(); for (const e of (recon && recon.positions) || []) for (const x of e.units) reconUnits.add(x);
+  const hasRecon = u => chainOf(by, u.id).some(x => reconUnits.has(x));      // round 12 (DEC-CIN12-1): a unit with a reconstructed stop stands somewhere, not in a column at the edge
+  const hasDay = u => !!(u.day_positions && u.day_positions.days.some(d => d.status === 'single')) || hasRecon(u);
   const classOf = r => (review.claims[r.claim] && review.claims[r.claim].class) || review.by_code[r.code] || null;
   const rowsOf = id => { const ch = new Set(chainOf(by, id)); return rows.filter(r => ch.has(r.unit) && r.code !== 'used' && r.code !== 'record_text_only'); };
   const ownAps = PL.ap.filter(a => a.kind !== 'sibling');

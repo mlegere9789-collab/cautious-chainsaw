@@ -1,3 +1,4 @@
+// (round 12: this file tests the stage of the layer before the reconstructed stops: its data is read with { reconstructions: false })
 // Node tests (no browser) for the MODELLED roads of approach of history layer v6 (DEC-015): the sibling-road rule (tools/sibling-rule.mjs), the data it writes (data/sibling-approach.json),
 // the hand-read classes (data/sibling-review.json), the loader's refusals, Q04, speeds, purity, the card, the contract, the register entry and the generated audit.
 //   node --test docs/battle-theatre/app/tests/sibling.test.mjs
@@ -15,7 +16,7 @@ import { provenanceSection } from '../src/ui/card-sections.mjs';
 import { isoToMin } from '../src/clock.mjs';
 
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8')), clone = o => JSON.parse(JSON.stringify(o));
-const raw = loadRawFromDisk(), TM = terrainMeta(), helpers = { civilDawn: m => m + 4 * 60 + 3 }, doc = raw.siblingApproach, review = J('app/data/sibling-review.json');
+const raw = loadRawFromDisk({ reconstructions: false }), TM = terrainMeta(), helpers = { civilDawn: m => m + 4 * 60 + 3 }, doc = raw.siblingApproach, review = J('app/data/sibling-review.json');
 const raw5 = { ...raw, siblingApproach: null }, build = r => createRealHistory({ raw: r, T: TM, helpers }), L = build(raw), L5 = build(raw5);
 const by = new Map(L.units.map(u => [u.id, u])), by5 = new Map(L5.units.map(u => [u.id, u]));
 const newly = L.units.filter(u => u.drawn && !by5.get(u.id).drawn), newlyIds = new Set(newly.map(u => u.id));

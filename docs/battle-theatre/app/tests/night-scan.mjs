@@ -1,7 +1,7 @@
 // Every-minute night scan (DD-G10 style, open camera above the crowns): the frames of gate Q10 (sky.spec.mjs: placeholder units in view, 1280 x 720, history stub) at EVERY minute of a range, with the same luminance statistics,
 // written one JSON line per minute so a run can stop and resume (existing minutes in the output file are skipped). Reports only; asserts nothing; no threshold is touched (the gate's mean 24, p5 6, <2 percent under 8, Michelson 0.2, night < 0.75 day).
 //   tools/horde/bench.sh node docs/battle-theatre/app/tests/night-scan.mjs <out.jsonl> <from> <to> [step=1] [frames=3]       <from>/<to>: d:h:m of July 1863 (e.g. 3:21:0), or absolute minutes
-//   env: PART=<part:off,...> (a vegetation part off for this run: ground, trees, feather, apron), FLOOR=<0.15..0.6> (the night floor dial for this run), LIST=d:h:m,d:h:m,... (scan exactly these minutes; <from>/<to> are then ignored but still required), ADAPT=off (earlier exposure), REVEAL=off (the canopy reveal off), SHOTS=<dir> (also save every Nth frame as jpg: SHOT_EVERY, default 10), PORT, FIXED_FRAMES
+//   env: SCALE=<0.25..1> (round 12: the device scale factor of the page, 0.5 draws the frames at a quarter of the pixels: the fast scan, calibrated against full-resolution minutes; default 1), PART=<part:off,...> (a vegetation part off for this run: ground, trees, feather, apron), FLOOR=<0.15..0.6> (the night floor dial for this run), LIST=d:h:m,d:h:m,... (scan exactly these minutes; <from>/<to> are then ignored but still required), ADAPT=off (earlier exposure), REVEAL=off (the canopy reveal off), SHOTS=<dir> (also save every Nth frame as jpg: SHOT_EVERY, default 10), PORT, FIXED_FRAMES
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import { startServer, launch, open, enter } from './lib.mjs';
 const [OUT, A, B_, STEP = '1', NF = '3'] = process.argv.slice(2); if (!OUT || !A || !B_) { console.error('usage: night-scan.mjs <out.jsonl> <from> <to> [step] [frames]'); process.exit(2); }
@@ -20,7 +20,7 @@ function pngStats(buf) {
   const pc = p => { let a = 0; for (let k = 0; k < 256; k++) { a += h[k]; if (a >= p * n) return k; } return 255; }, p5 = pc(.05), p95 = pc(.95);
   return { mean: +(sum / n).toFixed(2), p5, p50: pc(.5), p95, dark: +(dark / n).toFixed(4), michelson: +((p95 - p5) / (p95 + p5 + 1e-6)).toFixed(3) };
 }
-const S = await startServer(+(process.env.PORT || 10799)), Br = await launch(), { ctx, page } = await open(Br, S.base, { history: 'stub', w: 1280, h: 720 });
+const S = await startServer(+(process.env.PORT || 10799)), Br = await launch(), { ctx, page } = await open(Br, S.base, { history: 'stub', w: 1280, h: 720, scale: +(process.env.SCALE || 1) });
 try {
   await enter(page); const frames = n => page.evaluate(n => window.btApp.frames(n), n);
   await page.evaluate(() => window.btApp.setTime(46890)); await frames(3);

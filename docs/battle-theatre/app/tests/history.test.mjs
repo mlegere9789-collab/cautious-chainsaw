@@ -340,7 +340,7 @@ test('activities and departures exist only where a clause prints them: every bui
 });
 
 test('what is drawn: only units with a printed road of approach; every drawn unit has an entry, every other leaf says why not; counts add up', () => {
-  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn > 100);
+  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn > 90);
   const { arrivals } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a]));
   for (const u of L.units) {
     if (u.drawn) { assert.ok(A.get(u.id).entry, `${u.id}: drawn without an entry`); assert.ok(u.strength.drawn > 0); assert.equal(u.tier, 'plausible-procedural'); }

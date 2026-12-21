@@ -9,7 +9,7 @@ import { infantryDefs } from './clips-infantry.mjs';
 import { fallDefs } from './clips-fall.mjs';
 import { artilleryDefs } from './clips-artillery.mjs';
 import { miscDefs } from './clips-misc.mjs';
-import { horseDef, horseIdleDef, horseFallDef, riderGaitDef, riderActionDefs } from './clips-cavalry.mjs';
+import { horseDef, horseIdleDef, horseFallDef, riderGaitDef, riderActionDefs, riderColorGaitDef, riderColorStandDef } from './clips-cavalry.mjs';
 import { g9Defs } from './clips-g9.mjs';
 import * as POSE from './poses.mjs';
 import { VARIANTS, variantKind, variantDef } from './variants.mjs';
@@ -38,6 +38,7 @@ export class ClipLibrary {
     for (const p of ['stand', 'kneel', 'lie']) this.register(fireCycleDef({ id: 'fire_cycle_' + p, posture: p }));
     for (const d of [...infantryDefs(), ...fallDefs(), ...artilleryDefs(), ...miscDefs(), ...riderActionDefs(), ...g9Defs()]) this.register(d);
     for (const g of ['walk', 'trot', 'canter', 'gallop']) this.register(riderGaitDef(g));
+    for (const g of ['walk', 'trot', 'canter', 'gallop']) this.register(riderColorGaitDef(g)); this.register(riderColorStandDef());      // round 12 (DEC-CIN12-6): the guidon bearer's seat
     if (this.horseRig) { for (const g of ['walk', 'trot', 'canter', 'gallop']) this.register(horseDef(this.horseRig, g)); this.register(horseIdleDef(this.horseRig)); this.register(horseFallDef(this.horseRig)); }
     this.register(this._gunRecoilDef());
     this._registerVariants();

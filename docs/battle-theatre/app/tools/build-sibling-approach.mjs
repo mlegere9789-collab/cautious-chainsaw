@@ -12,10 +12,10 @@ const here = path.dirname(fileURLToPath(import.meta.url)), BT = path.resolve(her
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 export const OUT = 'app/data/sibling-approach.json', REVIEW = 'app/data/sibling-review.json', helpers = { civilDawn: m => m + 4 * 60 + 3 };
 
-export function buildSibling({ raw = loadRawFromDisk(), T = terrainMeta(), review = J(REVIEW) } = {}) {
+export function buildSibling({ raw = loadRawFromDisk({ reconstructions: false }), T = terrainMeta(), review = J(REVIEW) } = {}) {      // the file of the v6 stage is built without the reconstructed stops of round 12; their approach records are built by build-reconstructions.mjs with this same rule
   const raw5 = { ...raw, siblingApproach: null }, A5 = approachAudit({ raw: raw5, T }), L5 = createRealHistory({ raw: raw5, T, helpers });
   const gateOf = id => { const e = L5.model.effective(id, {}, helpers); return e ? e.earliest : -Infinity; };
-  const res = siblingRule({ L5, rows: A5.rows, review, leafReason: A5.leafReason, gateOf });
+  const res = siblingRule({ L5, rows: A5.rows, review, leafReason: A5.leafReason, gateOf, recon: raw.reconstructions || null });
   const leaves = {}, by = new Map(L5.units.map(u => [u.id, u]));
   for (const [id, v] of [...res.verdict].sort((a, b) => L5.units.findIndex(u => u.id === a[0]) - L5.units.findIndex(u => u.id === b[0]))) {
     const ap = res.approach.find(a => a.leaves.includes(id));

@@ -75,6 +75,20 @@ export function riderGaitDef(gait) {
         .set('lhp', 0.15, 0.10 + 0.6 * up, 0.42 + 0.02 * Math.sin(w)).set('rp', -0.25, 0.1 + sw, 0.1); },
     meta: { label: 'Rider seat at the ' + gait, pairedWith: 'horse_' + gait, cycleS: G.T, tier: 'plausible-procedural', gap: 'G-ANIM-07', src: [], rootSpeed: 0 } };
 }
+// ---- round 12 (DEC-CIN12-6): the GUIDON BEARER. The staff of a colour (prop_pole) is stowed under the rifle frame by every clip that does not use it (the ramrod's stowage, figure-pose.mjs): for a rider that is a pole pointing down at the saddle,
+// inside the horse, and the cloth of a cavalry guidon was never seen (the frames of round 11 at 25 and 6 m). These clips hold the staff in the right hand, upright, its butt at the stirrup (the staff is 2.74 m: the hand grips it 0.75 m from the butt, the head stands about 2.1 m over the saddle).
+// A mounted colour pose is not in the record: the library had none; this one is plausible-procedural like every rider clip (G-ANIM-07), carried to every gait of the seat.
+const GUIDON = { R: [-0.18, 0.15, 0.20], rg: 0.75, dir: [0.02, 0.98, 0.20] };
+const holdGuidon = spec => { const ch = holdCh({ which: 'B', frame: 0, R: GUIDON.R, rg: GUIDON.rg, dir: GUIDON.dir }); for (const [k, v] of Object.entries(ch)) spec.set(k, ...v); spec.set('rep', -0.8, -0.5, -0.3); return spec; };
+export function riderColorGaitDef(gait) {
+  const b = riderGaitDef(gait); return { ...b, id: 'rider_color_' + gait, propB: 'prop_pole', eval(t, spec) { b.eval(t, spec); holdGuidon(spec); },
+    meta: { ...b.meta, label: 'Guidon bearer at the ' + gait + ' (the staff held upright in the right hand, the butt at the stirrup)', pairedWith: 'horse_' + gait } };
+}
+export function riderColorStandDef() {
+  return { id: 'rider_color_stand', loop: true, dur: 3.2, fps: 60, family: 'rider', propB: 'prop_pole', rig: 'human',
+    eval(t, spec) { riderBase(spec); const w = 2 * Math.PI * t / 3.2; spec.set('pel', 0, SEAT.pel[1] + 0.004 * Math.sin(w), 0).set('spE', 3 + 0.8 * Math.sin(w), 0, 0); holdGuidon(spec); },
+    meta: { label: 'Guidon bearer sitting his horse at the halt (the staff held upright in the right hand)', tier: 'plausible-procedural', gap: 'G-ANIM-07', src: [], rootSpeed: 0 } };
+}
 const SW = (s) => s; // marker for readability
 export function riderActionDefs() {
   const D = [], base = riderBase(new Spec()), tr = (id, label, steps, meta = {}) => { let t = 0; const keys = [keyFromSpec(0, steps[0][1])]; for (let i = 1; i < steps.length; i++) { t += steps[i][0]; keys.push(keyFromSpec(t, steps[i][1], steps[i][2] || 'smooth')); } return keyedDef({ id, dur: t, loop: !!meta.loop, base: steps[0][1], keys, propB: 'prop_sword', family: 'rider', meta: { label, tier: 'plausible-procedural', gap: 'G-ANIM-08', src: [], ...meta } }); };

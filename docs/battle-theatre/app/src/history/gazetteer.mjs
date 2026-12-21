@@ -68,6 +68,12 @@ export class Gazetteer {
   // -> place or null (null for unknown and for ambiguous names)
   resolve(name) { return this.byName.get(norm(name)) || null; }
   isAmbiguous(name) { return this.ambiguous.has(norm(name)); }
+  // round 12 (DEC-CIN12-1): a reconstructed place (a Bachelder day label read as a place a unit is drawn at): { id, name, center, sigma_m, line: null, reconstructed: true }. It is registered under its own name only; a name that the
+  // gazetteer already holds is refused, so a reconstructed place can never shadow a gazetteer place.
+  addPlace(p) {
+    const k = norm(p.name); if (!k) throw new Error('a reconstructed place needs a name'); if (this.byName.has(k) || this.ambiguous.has(k)) throw new Error(`the place name "${p.name}" is already in the gazetteer`);
+    this.byName.set(k, p); return p;
+  }
   // representative point of an entry: its centre, or for a line the vertex at the middle arc length
   centre(place) { return place.center; }
 }

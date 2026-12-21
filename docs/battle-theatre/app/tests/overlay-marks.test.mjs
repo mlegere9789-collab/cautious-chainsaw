@@ -2,7 +2,7 @@
 // and works whose tier shows in the outline pattern and glyph, never in colour alone.
 //   node --test docs/battle-theatre/app/tests/overlay-marks.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { Overlay, INDIVIDUAL_MARK_DIST, FILM_MARK } from '../src/overlay.mjs';
+import { Overlay, INDIVIDUAL_MARK_DIST, FILM_MARK, FILM_MARK_FAR, FILM_MARK_FADE, FILM_PLATE, filmMarkAt } from '../src/overlay.mjs';
 import { TIER_STYLE } from '../src/config.mjs';
 
 function recorder() {
@@ -107,7 +107,7 @@ test('film view: the gap tray says the same first sentence in one short box, kee
   const one = run(true, { units: 1, works: 0 }); assert.match(texts(one.log).join(' ').replace(/\s+/g, ' '), /Open gap: 1 unit on the record has no place, so it is not drawn\./);
 });
 test('film view (DEC-CIN7-1): the per-man mark is on every man exactly as in the normal view (one triangle per man, the tier colour, the tier outline pattern, none thinned) and only its weight is lighter; the normal view and the M key give the full mark', () => {
-  const P = TIER_STYLE['plausible-procedural'], run = (cinema, filmMark) => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; if (filmMark !== undefined) a.ov.filmMark = filmMark; a.ov.draw(0, { objects: false }); return a; };
+  const P = TIER_STYLE['plausible-procedural'], run = (cinema, filmMark) => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; a.ov.filmMarkStyle = FILM_MARK; if (filmMark !== undefined) a.ov.filmMark = filmMark; a.ov.draw(0, { objects: false }); return a; };
   const norm = run(false), film = run(true), full = run(true, false);
   for (const [k, a] of [['normal', norm], ['film', film], ['film, M', full]]) {
     assert.equal(a.ov.individualsDrawn, 360, k + ': every man is marked'); assert.ok(a.log.some(e => e[0] === 'set:strokeStyle' && e[1] === P.color), k + ': the colour of the tier'); assert.ok(a.log.some(e => e[0] === 'dash' && JSON.stringify(e[1]) === JSON.stringify(P.dash)), k + ': the outline pattern of the tier');
@@ -121,13 +121,25 @@ test('film view (DEC-CIN7-1): the per-man mark is on every man exactly as in the
 
 // Round 9 (DEC-CIN9-4): where the canopy is thinned so that the men under it show, the men carry the full mark; every man is still marked once
 test('round 9: in the film view, the men inside the reveal disc carry the full-strength mark and the rest the light one; the count of marks is the number of men either way', () => {
-  const run = disc => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = true; a.ov.revealDisc = disc; a.ov.draw(0, { objects: false }); return a; };
+  const run = disc => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = true; a.ov.filmMarkStyle = FILM_MARK; a.ov.revealDisc = disc; a.ov.draw(0, { objects: false }); return a; };
   const none = run(null), all = run({ x: 400, z: 400, r: 1e6, w: 1 }), off = run({ x: 1e6, z: 1e6, r: 10, w: 1 }), weak = run({ x: 400, z: 400, r: 1e6, w: 0.1 });
   const alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
   for (const [k, a] of [['no disc', none], ['all inside', all], ['all outside', off], ['a weak disc', weak]]) assert.equal(a.ov.individualsDrawn, 360, k + ': every man is marked');
   assert.equal(none.ov.individualsFull, 0); assert.equal(off.ov.individualsFull, 0); assert.equal(weak.ov.individualsFull, 0, 'a disc at no strength gives no full marks'); assert.equal(all.ov.individualsFull, 360);
   assert.ok(alphas(none).includes(FILM_MARK.alpha)); assert.ok(!alphas(all).includes(FILM_MARK.alpha), 'every man inside: no light mark is drawn'); assert.deepEqual(off.log, none.log, 'a disc elsewhere changes nothing');
-  const half = (() => { const a = mk({ n: 1, men: 120 }); a.ov.cinema = true; a.ov.revealDisc = { x: 100, z: 100, r: 62, w: 1 }; a.ov.draw(0, { objects: false }); return a; })();
+  const half = (() => { const a = mk({ n: 1, men: 120 }); a.ov.cinema = true; a.ov.filmMarkStyle = FILM_MARK; a.ov.revealDisc = { x: 100, z: 100, r: 62, w: 1 }; a.ov.draw(0, { objects: false }); return a; })();
   assert.equal(half.ov.individualsDrawn, 120); assert.ok(half.ov.individualsFull > 0 && half.ov.individualsFull < 120, 'some inside, some not: ' + half.ov.individualsFull); assert.ok(alphas(half).includes(FILM_MARK.alpha), 'and the light mark for the others');
   const normal = (() => { const a = mk({ n: 1, men: 120 }); a.ov.cinema = false; a.ov.revealDisc = { x: 100, z: 100, r: 62, w: 1 }; a.ov.draw(0, { objects: false }); return a; })(); assert.equal(normal.ov.individualsFull, 0, 'the normal view draws the full mark everywhere already: nothing is counted as the disc’s');
+});
+
+// Round 12 (DEC-CIN12-2): the armies' colours at film distance. The mark of the film view is the same mark (one per man, the tier's colour, glyph and outline pattern, none thinned) but lighter and smaller with the distance of the unit; the near style holds to
+// FILM_MARK_FADE.near, the far style from FILM_MARK_FADE.far; the plate of a unit is lighter in the film view; the normal view and the M key are untouched.
+test('round 12: the film mark fades with distance (near style to 30 m, far style from 110 m, monotone between), one per man either way; the plate of the film view is lighter; the analysis view is unchanged', () => {
+  assert.deepEqual(filmMarkAt(FILM_MARK_FADE.near - 1), { ...FILM_MARK, fill: FILM_MARK.fill }); const far = filmMarkAt(FILM_MARK_FADE.far + 50); for (const k of Object.keys(FILM_MARK_FAR)) assert.ok(Math.abs(far[k] - FILM_MARK_FAR[k]) < 1e-9 || (k === 'fill' && far.fill === FILM_MARK_FAR.fill), k);
+  let prev = filmMarkAt(0); for (let d = 5; d <= 200; d += 5) { const m = filmMarkAt(d); assert.ok(m.alpha <= prev.alpha + 1e-9 && m.r <= prev.r + 1e-9 && m.lineW <= prev.lineW + 1e-9, `monotone at ${d} m`); prev = m; }
+  assert.ok(FILM_MARK_FAR.r >= 1.4 && FILM_MARK_FAR.alpha >= 0.5, 'a mark stays on every man at distance: lighter, never gone');
+  const run = cinema => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; a.ov.draw(0, { objects: false }); return a; };
+  const film = run(true), norm = run(false), alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
+  assert.equal(film.ov.individualsDrawn, 360); assert.equal(norm.ov.individualsDrawn, 360); assert.ok(FILM_PLATE.fill < 1 && FILM_PLATE.haloW < 3.6 && FILM_PLATE.lineW <= 1.4, 'the plate is lighter in the film view');
+  assert.ok(!alphas(norm).includes(FILM_MARK.alpha) && !alphas(norm).includes(FILM_MARK_FAR.alpha), 'the normal view draws the full mark, never a film weight'); assert.ok(alphas(film).some(a => a < 1 && a >= FILM_MARK_FAR.alpha), 'the film view draws a lighter one');
 });

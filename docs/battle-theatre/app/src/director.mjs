@@ -29,9 +29,11 @@ export const SHOTS = Object.freeze([
   { id: 'dusk-ech', chip: 'East Cemetery Hill', row: 'T2-198', t: day(7, 2, 19, 30), place: 'East Cemetery Hill', units: ['cs-2c-early-hays', 'cs-2c-early-hoke', 'us-11c-1d-gilsa', 'us-11c-1d-ames'], title: 'East Cemetery Hill at sunset', secs: 16, speed: 1, from: { dist: 520, height: 48, yaw: Math.PI * .72 }, to: { dist: 300, height: 30, yaw: Math.PI * .6 } },
   { id: 'dusk-ech-low', beat: true, kw: 0.4, clear: 1.8, eye: 2.2, chip: 'East Cemetery Hill, low', row: 'T2-198', t: day(7, 2, 19, 30), place: 'East Cemetery Hill', units: ['cs-2c-early-hays', 'cs-2c-early-hoke', 'us-11c-1d-gilsa', 'us-11c-1d-ames'], title: 'East Cemetery Hill at sunset: a low beat at the height of a man', secs: 7, speed: 1, from: { dist: 150, height: 2.4, yaw: Math.PI * .66 }, to: { dist: 105, height: 2.2, yaw: Math.PI * .6 } },
   { id: 'night-lrt', chip: 'Night', row: 'T2-222', t: day(7, 2, 22, 0), place: 'Little Round Top', units: ['us-5c-art-5usd'], title: 'Night on Little Round Top', secs: 16, speed: 1, from: { dist: 360, height: 44, yaw: -Math.PI * .1 }, to: { dist: 200, height: 26, yaw: -Math.PI * .3 } },
-  { id: 'cannonade', chip: 'Cannonade', row: 'T3-084', t: day(7, 3, 13, 0), place: 'Cemetery Ridge', title: 'The Union batteries on Cemetery Ridge at the start of the cannonade', secs: 20, speed: 1, from: { dist: 560, height: 120, yaw: -Math.PI * .5 }, to: { dist: 170, height: 20, yaw: -Math.PI * .42 } },
+  { id: 'cannonade', mass: true, chip: 'Cannonade', row: 'T3-084', t: day(7, 3, 13, 0), place: 'Cemetery Ridge', title: 'The Union batteries on Cemetery Ridge at the start of the cannonade', secs: 18, speed: 1, lens: { from: 44, to: 36 }, from: { dist: 700, height: 230, yaw: -Math.PI * .5 }, to: { dist: 170, height: 20, yaw: -Math.PI * .42 } },
   { id: 'cannonade-cutin', beat: true, kw: 0.3, chip: 'Cannonade, close', row: 'T3-084', t: day(7, 3, 13, 2), place: 'Cemetery Ridge', title: 'The Union batteries on Cemetery Ridge: a close cut-in', secs: 6, speed: 1, from: { dist: 74, height: 6, yaw: -Math.PI * .42 }, to: { dist: 50, height: 4, yaw: -Math.PI * .33 } },
-  { id: 'angle', chip: 'The Angle', row: 'T3-112', t: day(7, 3, 15, 45), place: 'The Angle', title: 'The Angle and the Copse', secs: 20, speed: 1, from: { dist: 520, height: 90, yaw: -Math.PI * .5 }, to: { dist: 190, height: 30, yaw: -Math.PI * .5 } },
+  // Round 12 (DEC-CIN12-3): the charge as a mass. Pickett's three brigades (reconstructed places and hours, DEC-CIN12-1) from a raised oblique view through a long lens; the clock runs from the step-off (15:00, conflict C-030) over the advance.
+  { id: 'charge', mass: true, chip: 'The charge', row: 'T3-103', t: day(7, 3, 15, 0), place: 'Seminary Ridge', units: ['cs-1c-pickett-garnett', 'cs-1c-pickett-kemper', 'cs-1c-pickett-armistead'], solo: true, title: 'The advance across the fields: Pickett’s division from the step-off (places and hours reconstructed, marked)', secs: 14, speed: 1, lens: { from: 36, to: 31 }, from: { dist: 640, height: 250, yaw: -Math.PI * .72 }, to: { dist: 520, height: 190, yaw: -Math.PI * .62 } },
+  { id: 'angle', chip: 'The Angle', row: 'T3-112', t: day(7, 3, 15, 45), place: 'The Angle', title: 'The Angle and the Copse', secs: 18, speed: 1, from: { dist: 520, height: 90, yaw: -Math.PI * .5 }, to: { dist: 190, height: 30, yaw: -Math.PI * .5 } },
   { id: 'angle-rack', beat: true, kw: 0.4, clear: 2.0, eye: 2.6, rack: { from: 0.36, to: 1, u0: 0.18, u1: 0.62 }, chip: 'The Angle, rack focus', row: 'T3-112', t: day(7, 3, 15, 50), place: 'The Angle', title: 'The Angle: a low beat that pulls focus from the foreground to the wall', secs: 8, speed: 1, from: { dist: 120, height: 3.2, yaw: Math.PI * .5 }, to: { dist: 90, height: 3, yaw: Math.PI * .44 } },
   { id: 'cemetery', chip: 'Cemetery, Nov.', row: 'E-005', t: day(11, 19, 11, 0), chapter: 'epilogue', place: 'Evergreen Cemetery gatehouse', title: 'Evergreen Cemetery, 19 November 1863', secs: 16, speed: 1, from: { dist: 420, height: 70, yaw: Math.PI * .75 }, to: { dist: 240, height: 34, yaw: Math.PI * .65 } },
 ]);
@@ -45,6 +47,13 @@ const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a
 //   basis 'near'    : else every drawn unit the layer has placed within `reach` metres of the place
 //   basis 'place'   : else (fewer than MIN_PLACED placed) the gazetteer place, as before; the shot is skipped if the gazetteer cannot give it
 export const FRAME_REACH_M = 650, MIN_PLACED = 3, REF_SPREAD_M = 140, LINE_ELONG = 1.8, LINE_WINDOW_M = 170;
+// Round 12 (DEC-CIN12-3): a MASS shot frames the whole formation (a brigade, a division) and not a window of its line: at film distance a regiment is a thin two-rank line (the formation is the record's), so a division reads only as a mass of lines
+// seen together, from a raised oblique view (the eye 0.35 to 0.45 of its distance up, 20 to 25 degrees down) through a longer lens (30 to 36 degrees against the 62 of the other shots: the depth of the field is compressed and the lines stand over one another).
+// The scale is the formation's own spread over MASS_REF_M (the spread of a division of three brigades in column of lines, about 420 m), up to MASS_KMAX; nothing is moved, added or hidden.
+export const MASS_REF_M = 420, MASS_KMAX = 2.6;
+// the distance scale of a shot from the spread of the units it frames: a window of a long line (LINE_WINDOW_M) for an ordinary shot, the whole formation (spread over MASS_REF_M, up to MASS_KMAX) for a mass shot
+export function framingK(shot, spread, elong) { if (shot && shot.mass) return Math.min(MASS_KMAX, Math.max(0.55, spread / MASS_REF_M)); return Math.min(1.8, Math.max(0.55, (elong >= LINE_ELONG ? Math.min(spread, LINE_WINDOW_M) : spread) / REF_SPREAD_M)); }
+export const lensGain = fov => Math.min(1.8, Math.max(1, Math.tan(31 * Math.PI / 180) / Math.tan(fov * Math.PI / 360)));      // the blur of the depth of field grows with the focal length for a subject framed the same size: the 62 degree lens of the ordinary shots gives 1, a 44 degree lens 1.5, a lens of 36 degrees and under the cap 1.8
 export function placedFocus(units, cx, cz, { reach = FRAME_REACH_M, ids = null, minN = MIN_PLACED, minNamed = 1 } = {}) {
   // units: [{x, z, id, anc}] (anc: the ids of the formations above it). Pure: a function of the list and the place.
   let pick = null, basis = 'near';
@@ -82,7 +91,7 @@ export function shotCamera(shot, u, cx, cz, h, out = {}, fr = null) {
   let y = shot.eye != null ? h(x, z) + Math.max(clear, shot.eye) : Math.max(h(x, z) + clear, g + height);           // a low ground beat (shot.eye) keeps its eye that high over the ground UNDER IT, not over the aim point's ground
   if (fr && fr.canopy) { const top = fr.canopy(x, z); if (top > -Infinity) y = Math.max(y, top + CROWN_CLEAR_M); }
   const dx = cx - x, dy = g + 3 - y, dz = cz - z;
-  out.x = x; out.y = y; out.z = z; out.yaw = Math.atan2(dx, dz); out.pitch = Math.atan2(dy, Math.hypot(dx, dz)); out.fov = 62 - 8 * e; return out;     // a slow push-in on the lens (62 to 54 degrees)
+  out.x = x; out.y = y; out.z = z; out.yaw = Math.atan2(dx, dz); out.pitch = Math.atan2(dy, Math.hypot(dx, dz)); out.fov = shot.lens ? shot.lens.from + (shot.lens.to - shot.lens.from) * e : 62 - 8 * e; return out;     // a slow push-in on the lens (62 to 54 degrees; a mass shot's own longer lens: round 12, DEC-CIN12-3)
 }
 // the chapter a shot belongs to (the nearest shot at or before it that is not a beat), and the previous or next chapter from a shot: what the chips and the keys [ and ] step through
 export const chapterOf = (i, shots = SHOTS) => { let j = Math.max(0, Math.min(shots.length - 1, i)); while (j > 0 && shots[j].beat) j--; return j; };
@@ -148,7 +157,7 @@ export class Director {
   }
   // the broadside turn if the whole path then stays on the loaded ground (sampled), else no turn, else the other broadside side
   chooseTurn(s, f) {
-    const b = broadsideDelta(f, s.from.yaw, s.to.yaw), k = Math.min(1.8, Math.max(0.55, (f.elong >= LINE_ELONG ? Math.min(f.spread, LINE_WINDOW_M) : f.spread) / REF_SPREAD_M)), ok = d => { for (let q = 0; q <= 16; q++) { const u = q / 16, e = smootherstep(u), yaw = s.from.yaw + wrap(s.to.yaw - s.from.yaw) * e + d, dist = (s.from.dist + (s.to.dist - s.from.dist) * e) * k; if (!this.fr.inside(f.x - Math.sin(yaw) * dist, f.z - Math.cos(yaw) * dist)) return false; } return true; };
+    const b = broadsideDelta(f, s.from.yaw, s.to.yaw), k = framingK(s, f.spread, f.elong), ok = d => { for (let q = 0; q <= 16; q++) { const u = q / 16, e = smootherstep(u), yaw = s.from.yaw + wrap(s.to.yaw - s.from.yaw) * e + d, dist = (s.from.dist + (s.to.dist - s.from.dist) * e) * k; if (!this.fr.inside(f.x - Math.sin(yaw) * dist, f.z - Math.cos(yaw) * dist)) return false; } return true; };
     const cand = [b, 0, b ? -b : 0]; for (const m of [0.5, 1, 1.5, 2, 2.5, 3.1]) cand.push(m, -m); for (const d of cand) if (ok(d)) return d; return 0;       // the broadside turn, none, the other broadside, then any turn that keeps the eye on the loaded ground
   }
   // the aim point follows the placed units (they march and fight during the shot): it is fixed from the first valid minute and then eased (about 1.5 s) toward the units' centroid, never jumping
@@ -159,7 +168,7 @@ export class Director {
     const first = !this.aim; if (first) { this.aim = { x: f.x, z: f.z, spread: f.spread, dyaw: this.chooseTurn(s, f), axis: f.axis, elong: f.elong }; this.th.bus.emit('film-framing', { i: this.i, basis: f.basis, n: f.n, spread: Math.round(f.spread), tracking: f.elong >= LINE_ELONG, edge }); }
     const a = 1 - Math.exp(-dt / 1.5), A = this.aim; if (!first) { A.x += (f.x - A.x) * a; A.z += (f.z - A.z) * a; A.spread += (f.spread - A.spread) * a; A.axis = f.axis; A.elong = f.elong; }
     // a long line is not framed whole (its men would shrink to specks): the lens takes a window of it (LINE_WINDOW_M) and the aim travels along the line during the shot, left to right as the camera sees it
-    const line = A.elong >= LINE_ELONG, span = line ? Math.min(A.spread, LINE_WINDOW_M) : A.spread; this.fr.k = Math.min(1.8, Math.max(0.55, span / REF_SPREAD_M)); this.fr.dyaw = A.dyaw;
+    const line = !s.mass && A.elong >= LINE_ELONG, span = line ? Math.min(A.spread, LINE_WINDOW_M) : A.spread; this.fr.k = framingK(s, A.spread, A.elong); this.fr.dyaw = A.dyaw;
     let ox = 0, oz = 0;
     if (line && A.axis != null) {
       const dx = Math.cos(A.axis), dz = Math.sin(A.axis), yaw = s.from.yaw + wrap(s.to.yaw - s.from.yaw) * 0.5 + A.dyaw, rx = -Math.cos(yaw), rz = Math.sin(yaw), sg = dx * rx + dz * rz >= 0 ? 1 : -1, travel = Math.min(1.5 * A.spread, 520), e = smootherstep(this.u) - 0.5;

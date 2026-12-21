@@ -13,7 +13,7 @@ import { distM, insideBox, nearestOnLine, polylineLength } from '../src/history/
 import { isoToMin, minOf } from '../src/clock.mjs';
 import { rand } from '../../sim/rng.mjs';
 
-const raw = { ...loadRawFromDisk(), siblingApproach: null }, TM = terrainMeta(),   // the troop-map stage is tested in the state of the layer before the sibling records of v6 (their day positions are tested in tests/sibling.test.mjs)
+const raw = { ...loadRawFromDisk({ reconstructions: false }), siblingApproach: null }, TM = terrainMeta(),   // the troop-map stage is tested in the state of the layer before the sibling records of v6 (their day positions are tested in tests/sibling.test.mjs)
   BOX = TM.meta, doc = raw.dayPositions, helpers = { civilDawn: m => m + 4 * 60 + 3 };
 const build = (r = raw) => createRealHistory({ raw: r, T: TM, helpers });
 const L = build(), L0 = build({ ...raw, dayPositions: null }), ids = new Set(L.units.map(u => u.id));

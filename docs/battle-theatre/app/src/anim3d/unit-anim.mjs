@@ -72,14 +72,14 @@ export class UnitAnimator {
     this.nomD = cycleDurations(NOMINAL_CYCLE_S, 0.6);
     this.nomStart = {}; { let t = 0; for (const s of CYCLE_STEPS) { this.nomStart[s] = t; t += this.nomD[s]; } }
     this.actD = {}; this.actStart = {}; this.iFall = FALL_STYLES.map(st => this.idx('fall_' + st)); this.iLie = { dead: {}, wounded: {} }; for (const e of ['back', 'front', 'side_left', 'side_right']) { this.iLie.dead[e] = this.idx('lie_dead_' + e); this.iLie.wounded[e] = this.idx('lie_wounded_' + e); }
-    this.iGun = ROLE_ORDER.map(r => this.idx('gun_crew_' + r)); this.iRider = {}; this.iHorse = {}; for (const g of ['walk', 'trot', 'canter', 'gallop']) { this.iRider[g] = this.idx('rider_' + g); this.iHorse[g] = this.idx('horse_' + g); }
+    this.iGun = ROLE_ORDER.map(r => this.idx('gun_crew_' + r)); this.iRider = {}; this.iRiderColor = {}; this.iHorse = {}; for (const g of ['walk', 'trot', 'canter', 'gallop']) { this.iRider[g] = this.idx('rider_' + g); this.iRiderColor[g] = this.idx('rider_color_' + g); this.iHorse[g] = this.idx('horse_' + g); } this.iRiderColorStand = this.idx('rider_color_stand');
     this.iGunDrill = { key: this.idx('limber_key_pintle'), raiseGunner: this.idx('unlimber_trail_raise_gunner'), raiseNo5: this.idx('unlimber_trail_raise_no5'), prolongeNo5: this.idx('prolonge_uncoil_no5'), prolongeGunner: this.idx('prolonge_toggle_gunner'), club: this.idx('clubbed_musket') };
     this.gunSteps = gunSegments(GUN_CYCLE_NOMINAL_S); this.gunFireT = this.gunSteps.find(x => x.id === 'fire').t0; this.recoil = lib.gunRecoilCurve('gun_recoil');                       // state 8: the carriage travel of the library clip gun_recoil
     this.iHolder = this.idx('horse_holder'); this.iHorseFall = this.idx('horse_fall'); this.iRiderCarry = this.idx('rider_sabre_carry'); this.iRiderCarbine = this.idx('rider_carbine_fire'); this.iHorseIdle = this.idx('horse_idle'); this.iLitterF = this.idx('carry_litter_front'); this.iLitterR = this.idx('carry_litter_rear');
     this.iStandShoulder = this.idx('stand_shoulder'); this.iStandOrder = this.idx('stand_order'); this.iStandRss = this.idx('stand_rss'); this.iStandRest = this.idx('stand_rest'); this.iReady = this.idx('ready_from_shoulder'); this.iShoulderReady = this.idx('shoulder_from_ready');
     this.iFire = { fire_cycle_stand: this.idx('fire_cycle_stand'), fire_cycle_kneel: this.idx('fire_cycle_kneel'), fire_cycle_lie: this.idx('fire_cycle_lie') }; this.iWork = ['dig_shovel', 'dig_shovel', 'chop_axe', 'lay_stone', 'march_carry_rail'].map(id => this.idx(id));
     // round 10 (DEC-CIN10-4): the colour-bearers of an infantry unit (o.isBearer(k): the instance flag of the man) carry the colours: the library's colour-bearer clips, never an ordinary clip that leaves the staff bone (prop_pole: the ramrod in the firing clips) wherever it falls
-    this.bearer = null; if (typeof o.isBearer === 'function' && !this.cav) { const b = new Uint8Array(this.n); let any = 0; for (let k = 0; k < this.n; k++) if (o.isBearer(k)) { b[k] = 1; any = 1; } if (any) { this.bearer = b; this.iColor = this.idx('color_stand'); this.iColorMarch = this.idx('march_color_quick'); } }
+    this.bearer = null; if (typeof o.isBearer === 'function') { const b = new Uint8Array(this.n); let any = 0; for (let k = 0; k < this.n; k++) if (o.isBearer(k)) { b[k] = 1; any = 1; } if (any) { this.bearer = b; this.iColor = this.idx('color_stand'); this.iColorMarch = this.idx('march_color_quick'); } }
     this.dArr = new Float64Array(14); this.nomDA = Float64Array.from(CYCLE_STEPS.map(id => this.nomD[id])); this.nomStartA = Float64Array.from(CYCLE_STEPS.map(id => this.nomStart[id]));
   }
   idx(id) { const i = this._idx.get(id); if (i === undefined) throw new Error('animator: no clip ' + id); return i; }
@@ -181,7 +181,12 @@ export class UnitAnimator {
   }
   _eval(seg, k, t, A, out) {
     const Ad = A.d;
-    if (this.bearer !== null && this.bearer[k] === 1) {
+    if (this.bearer !== null && this.bearer[k] === 1 && this.cav) {                                                     // round 12 (DEC-CIN12-6): a guidon bearer sits his horse with the staff in his hand (the other clips stow it inside the horse)
+      const kd = seg.kind, gait = kd === 'mounted' ? GAIT_NAMES[seg.gi] : null;
+      if (kd === 'mounted') { const T = MOUNT_T[gait], f = (((t - seg.t0) / T) * seg.mr * (0.97 + 0.06 * this.vphase[k]) + this.vphase[k]) % 1; A.c = this.iRiderColor[gait]; A.d[0] = f * T; if (out) { out.h = this.iHorse[gait]; out.d[SEL_TH] = f * T; out.d[SEL_RATE] = 1; } return; }
+      if (kd === 'mounted_stand' || kd === 'mounted_fire') { A.c = this.iRiderColorStand; A.d[0] = t + this.vphase[k] * 3; if (out) { out.h = this.iHorseIdle; out.d[SEL_TH] = t + this.vphase[k] * 6; } return; }
+    }
+    if (this.bearer !== null && this.bearer[k] === 1 && !this.cav) {
       const kd = seg.kind;
       if (kd === 'march') { this._march(seg, k, t, A, out); const f = Ad[0] / seg.g.A.dur; A.c = this.iColorMarch; Ad[0] = f * this.cDur[A.c]; if (out) { out.b = -1; out.d[SEL_W] = 0; } return; }       // the same cycle phase as the others of his gait: the colours keep step
       if (kd === 'fire' || kd === 'stand' || kd === 'rest') { A.c = this.iColor; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 4; return; }       // a colour-bearer holds the colours (the fire plan still counts him as one of the unit's figures, with his own shots)

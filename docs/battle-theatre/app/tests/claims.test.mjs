@@ -14,7 +14,7 @@ import { validateUnits, validateProvenance } from '../src/history/contract.mjs';
 import { provenanceSection } from '../src/ui/card-sections.mjs';
 import { isoToMin } from '../src/clock.mjs';
 
-const ROOT = path.resolve(BT, '../..'), rawFull = loadRawFromDisk(), docAll = rawFull.placementClaims, dispAll = rawFull.claimDispositions,
+const ROOT = path.resolve(BT, '../..'), rawFull = loadRawFromDisk({ reconstructions: false }), docAll = rawFull.placementClaims, dispAll = rawFull.claimDispositions,
   raw = { ...rawFull, siblingApproach: null, placementClaims: withoutV8(docAll) }, TM = terrainMeta(),   // this file tests the claims pipeline in its state before the sibling records of v6 (tests/sibling.test.mjs tests those) and before ledger E (v8: tests/ledgerE.test.mjs tests that)
   doc = raw.placementClaims, disp = { ...dispAll, rows: dispAll.rows.filter(r => r[1] !== 'E' && r[4] !== 'used_absence') };
 const helpers = { civilDawn: m => m + 4 * 60 + 3 };

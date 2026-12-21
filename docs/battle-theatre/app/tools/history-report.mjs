@@ -9,9 +9,9 @@ import { daposReport } from './daypos-report.mjs';
 import { ledgerEReport } from './ledgerE-report.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), BT = path.resolve(here, '../..');
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
-export function loadRawFromDisk() {
+export function loadRawFromDisk({ reconstructions = true } = {}) {
   const opt = f => { try { return J(f); } catch { return null; } };
-  return { units: J('history/units.json'), arrivals: J('history/arrivals.json'), notOnField: J('history/not_on_field.json'), conflicts: J('GOVERNANCE/conflicts_structured.json'), gazetteer: J('app/data/gazetteer.json'), gunRecord: opt('app/data/gun-fire-record.json'), infantryRecord: opt('app/data/infantry-fire-record.json'), placementClaims: opt('app/data/placement-claims.json'), siblingApproach: opt('app/data/sibling-approach.json'), dayPositions: opt('app/data/daypositions.json'), claimDispositions: opt('app/data/claim-dispositions.json'), placement: J('app/data/placement.json'),
+  return { units: J('history/units.json'), arrivals: J('history/arrivals.json'), notOnField: J('history/not_on_field.json'), conflicts: J('GOVERNANCE/conflicts_structured.json'), gazetteer: J('app/data/gazetteer.json'), gunRecord: opt('app/data/gun-fire-record.json'), infantryRecord: opt('app/data/infantry-fire-record.json'), placementClaims: opt('app/data/placement-claims.json'), siblingApproach: opt('app/data/sibling-approach.json'), reconstructions: reconstructions ? opt('app/data/reconstructions.json') : null, dayPositions: opt('app/data/daypositions.json'), claimDispositions: opt('app/data/claim-dispositions.json'), placement: J('app/data/placement.json'),
     structures: opt('structures/structures.json'), works: opt('structures/works_stages.json'), kit: opt('kit/kit_specs.json'),
     engagements: opt('app/data/engagements.json'), casualtySources: opt('app/data/casualty-sources.json'), batteryGuns: opt('app/data/battery-guns.json'),
     kitWeapons: opt('kit/weapons.json'), kitArtillery: opt('kit/artillery_batteries.json'), kitCavalry: opt('kit/cavalry_units.json'), kitCrosswalk: opt('app/data/kit-crosswalk.json'), figuresValidation: opt('app/data/figures-validation.json') };

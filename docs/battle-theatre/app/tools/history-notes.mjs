@@ -10,7 +10,8 @@ import { ledgerENotes } from './ledgerE-report.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CELLNAME = { key_positions: 'key positions', night_positions: 'night positions', first_on_field: 'first on field', left_or_moved: 'left or moved' };
 const esc = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
-export function notesText(raw = loadRawFromDisk()) {
+export function notesText(rawIn = loadRawFromDisk()) {
+  const raw = { ...rawIn, reconstructions: null };      // the sections of the stages v1 to v8 describe those stages; the reconstructed places of round 12 (v9) are the last section, computed from the layer with them
   const r = report(raw), c = r.counts, G = raw.gazetteer, nf = n => Number(n).toLocaleString('en-US'), CL = r.clauses;
   const byFormation = {}; for (const id of r.units_without_position) { const k = id.split('-').slice(0, 2).join('-'); byFormation[k] = (byFormation[k] || 0) + 1; }
   const lateBy = {}; for (const d of r.late_arrivals) { const k = `${d.kind} ${d.stop} ${d.place}`; (lateBy[k] ||= []).push(d); }
@@ -213,6 +214,15 @@ export function notesText(raw = loadRawFromDisk()) {
   P('- **Gazetteer lines for ridges** (Seminary Ridge, Herr Ridge are proxies); a mapped ridge crest would replace them.');
   P('- Strengths: Busey and Martin and the Official Records are not available; every share is a placeholder for a sourced figure.');
   P('');
+  if (rawIn.reconstructions && rawIn.dayPositions) {
+    const r9 = report(rawIn), c9 = r9.counts, R = rawIn.reconstructions, un = new Set(R.positions.flatMap(e => e.units));
+    P('## History layer v9: reconstructed places and hours (round 12, DEC-CIN12-1, evidence gap EG-0071)'); P('');
+    P(`The layer without them (the stages above) draws ${nf(c.drawn)} of ${nf(c.total)} units and leaves ${nf(c.not_drawn)} leaf units as open gaps. With the ${nf(R.positions.length)} reconstructed stops of \`data/reconstructions.json\` (${nf(R.places.length)} places, each a label of Bachelder's third sheet: coordinates and sigma are the claim's own) it draws ${nf(c9.drawn)} and leaves ${nf(c9.not_drawn)}: **${nf(c9.drawn - c.drawn)} regiments** of the brigades ${[...un].map(u => u.replace('cs-1c-pickett-', '')).join(', ')} of Pickett's division. Tier plausible-procedural; the card of each regiment lists the stops with their basis, window and conflict.`); P('');
+    P('| Stop | Unit | Place (sheet label, sigma) | Time (window) | Leaves at | Bound by |'); P('|---|---|---|---|---|---|');
+    for (const e of R.positions) { const pl = R.places.find(q => q.name === e.place); P(`| ${e.id} | ${e.units.join(', ')} | ${esc(e.place)} (${pl.claim}, ±${pl.sigma_m} m) | ${e.t.replace('T', ' ')} (${e.window.from.slice(11)} to ${e.window.to.slice(11)}) | ${e.step_off ? e.depart.slice(11) + ' (the step-off clock of the scenario)' : '-'} | ${e.conflict ? 'conflict ' + e.conflict : 'the report(s) of the basis'} |`); }
+    P('');
+    P('The rule: a unit is reconstructed only where its own line of command holds documented, verified sheet labels for the day that the day-position rule cannot put in order; an arrow label is a waypoint, never a place; a time lies inside a window that reports bound, and where the reports disagree the stop names the register conflict and the chosen clock sets it. The loader refuses a stop that breaks any of these (`placement.mjs` `validateRecon`); `tests/cinema12-reconstruction.test.mjs` finds every quoted phrase again in the position ledgers.'); P('');
+  }
   return L.join('\n') + '\n';
 }
 if (import.meta.url === new URL(process.argv[1], 'file://').href || (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))) {

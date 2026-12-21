@@ -38,7 +38,7 @@ const clockPrinted = (hhmm, text) => text.includes(hhmm) || (hhmm === '12:00' &&
 export class Placement {
   // `claimsDoc` (data/placement-claims.json, optional): entries read from the OR27 position ledgers. They are merged after the entries of the PDF ledger rows and carry `claim` (the ledger claim)
   // where the others carry `row`/`cell`; the loader checks each against the digest of its claim (validateClaimEntry), as it checks the others against the printed cell.
-  constructor({ doc, claimsDoc, siblingDoc, gaz, units, rows, box, gateOf }) {
+  constructor({ doc, claimsDoc, siblingDoc, reconDoc, dayClaims, gaz, units, rows, box, gateOf }) {
     this.doc = doc; this.cdoc = claimsDoc || null; this.gaz = gaz; this.units = units; this.by = new Map(units.map(u => [u.id, u])); this.rows = new Map(rows.map(r => [r.id, r])); this.box = box;
     const c = this.cdoc || {}; this.claims = c.claims || {};
     this.absent = c.documented_absent || [];                                              // leaf units the record places away from the field for the whole battle (history layer v8, DEC-023E): not drawn, not counted
@@ -46,6 +46,13 @@ export class Placement {
     this.sib = siblingDoc || null;                                                          // data/sibling-approach.json (v6, DEC-015): MODELLED roads of approach taken from the sibling formations of a corps
     this.ap = [...doc.approach, ...(c.approach || []), ...(siblingDoc ? siblingDoc.approach : [])]; this.po = [...doc.positions, ...(c.positions || [])]; this.dep = [...(doc.departures || []), ...(c.departures || [])]; this.act = [...(doc.activities || []), ...(c.activities || [])]; this.cl = doc.clauses || [];
     this.gateOf = gateOf || (() => -Infinity);
+    // round 12 (DEC-CIN12-1): RECONSTRUCTED stops (data/reconstructions.json): a unit whose record places it nowhere single is drawn at places read from the sheets and reports that the record does hold, at times that the
+    // reports bound; plausible-procedural, marked on the card, registered (EG-0071). The stops join the ledger stops (`po`) as entries with `recon: true`; their places are Bachelder day labels registered as places of the gazetteer.
+    this.recon = reconDoc || null; this.dayClaims = dayClaims || {}; this.reconPlaces = new Map();
+    if (this.recon) {
+      for (const p of this.recon.places || []) { const c = this.dayClaims[p.claim]; if (!c) throw new Error(`reconstructions.json: place ${p.id}: claim ${p.claim} is not in daypositions.json`); const pl = { id: p.id, name: p.name, center: { lng: c.lng, lat: c.lat }, sigma_m: c.sigma_m, line: null, kind: p.kind || 'reconstructed position', reconstructed: true, claim: p.claim, unit: c.unit }; this.reconPlaces.set(p.id, pl); gaz.addPlace(pl); }
+      this.po = [...this.po, ...(this.recon.positions || []).map(e => ({ ...e, recon: true }))]; this.ap = [...this.ap, ...(this.recon.approach || [])];      // the modelled roads of the reconstructed units (kind sibling, the rule of DEC-015, built by tools/build-reconstructions.mjs)
+    }
   }
   // ---- an entry read from a ledger claim: every field is re-checked against the claim's own digest (id, unit, verified, fidelity, tier, quote, printed words, printed clock)
   validateClaimEntry(e, what) {
@@ -99,6 +106,45 @@ export class Placement {
     if (e.decision !== 'DEC-015' || !e.register) bad.push(`${me}: the decision and the register entry are named`);
     return bad;
   }
+  // ---- the reconstructed stops of round 12 (DEC-CIN12-1). Everything that can be checked from the page's own data is checked here (the ledger quotes are re-found in the ledgers by tests/cinema12-reconstruction.test.mjs, which
+  // reads the position ledgers from disk): the places are Bachelder labels of the unit's own line of command whose coordinates and sigma are the claim's own; every stop is plausible-procedural or inferred, carries its basis
+  // (at least one report or sheet claim, each with a phrase of at most 15 words), a time window that its time lies in, and names the conflict of the register that bounds its time when the reports disagree.
+  validateRecon() {
+    const bad = [], R = this.recon; if (!R) return bad;
+    if (R.decision !== 'DEC-CIN12-1' || !R.register) bad.push('reconstructions.json: the decision and the register entry are named');
+    for (const p of R.places || []) {
+      const c = this.dayClaims[p.claim], me = `place ${p.id}`; if (!c) { bad.push(`${me}: claim ${p.claim} is not in daypositions.json`); continue; }
+      if (c.tier !== 'documented' || c.verified !== true || c.ocr_uncertain) bad.push(`${me}: claim ${p.claim} may not be used (tier ${c.tier}, verified ${c.verified})`);
+      if (p.lng !== c.lng || p.lat !== c.lat || p.sigma_m !== c.sigma_m) bad.push(`${me}: the coordinates and the sigma are the claim's own (${c.lng}, ${c.lat}, ${c.sigma_m})`);
+      if (!this.by.has(p.unit) || c.unit !== p.unit) bad.push(`${me}: unit ${p.unit} is not the unit of claim ${p.claim} (${c.unit})`);
+      if (p.role && !['start', 'end', 'arrow'].includes(p.role)) bad.push(`${me}: role ${p.role}`);
+    }
+    for (const a of R.approach || []) { if (a.kind !== 'sibling' || a.modelled !== true) bad.push(`${a.id}: a road of a reconstructed unit is a modelled sibling road`); const us = new Set((R.positions || []).flatMap(e => e.units)); if (!us.has(a.unit)) bad.push(`${a.id}: ${a.unit} has no reconstructed stop`); }
+    const ids = new Set(), placeIds = new Set((R.places || []).map(p => p.name));
+    for (const e of R.positions || []) {
+      const me = e.id; if (ids.has(me)) bad.push(`${me}: duplicate`); ids.add(me);
+      if (!['inferred', 'plausible-procedural'].includes(e.tier)) bad.push(`${me}: tier ${e.tier}`);
+      for (const u of e.units || []) if (!this.by.has(u)) bad.push(`${me}: unknown unit ${u}`);
+      if (!(e.units || []).length) bad.push(`${me}: no unit`);
+      const pl = this.gaz.resolve(e.place); if (!pl) bad.push(`${me}: place "${e.place}" does not resolve`); else if (!pl.reconstructed) bad.push(`${me}: place "${e.place}" is not a reconstructed place`); else for (const u of e.units || []) if (!this.chain(pl.unit).includes(u) && !this.chain(u).includes(pl.unit)) bad.push(`${me}: the place ${pl.id} belongs to ${pl.unit}, not to ${u}`);
+      for (const v of e.via || []) { const vp = this.gaz.resolve(v); if (!vp) bad.push(`${me}: via "${v}" does not resolve`); }
+      if (e.formation && !['line', 'column_fours'].includes(e.formation)) bad.push(`${me}: formation ${e.formation}`);
+      if (e.face_to) { const f = this.gaz.resolve(e.face_to); if (!f || !f.reconstructed) bad.push(`${me}: face_to "${e.face_to}" is not a reconstructed place`); }
+      const tm = isoToMin(e.t); if (tm == null) bad.push(`${me}: bad time ${e.t}`);
+      if (e.t_basis !== 'reconstructed') bad.push(`${me}: t_basis ${e.t_basis}`);
+      if (!e.window || isoToMin(e.window.from) == null || isoToMin(e.window.to) == null || !(isoToMin(e.window.from) <= tm && tm <= isoToMin(e.window.to))) bad.push(`${me}: the time ${e.t} is not inside its window ${JSON.stringify(e.window)}`);
+      if (e.depart && !(isoToMin(e.depart) < tm)) bad.push(`${me}: departure ${e.depart} is not before ${e.t}`);
+      if (e.step_off && (!e.depart || !e.conflict)) bad.push(`${me}: a step-off stop names its clock (depart) and the conflict that bounds it`);
+      if (!Array.isArray(e.basis) || !e.basis.length) bad.push(`${me}: a basis is required`);
+      for (const b of e.basis || []) {
+        if (!['ledger_claim', 'bachelder', 'conflict'].includes(b.kind)) bad.push(`${me}: basis kind ${b.kind}`);
+        if (b.kind === 'ledger_claim' && (!b.claim || !b.phrase || b.phrase.trim().split(/\s+/).length > 15 || !b.report || !b.page)) bad.push(`${me}: a ledger basis names the claim, the report, the page and a phrase of at most 15 words`);
+        if (b.kind === 'bachelder' && !this.dayClaims[b.claim]) bad.push(`${me}: basis claim ${b.claim} is not in daypositions.json`);
+      }
+      if (!e.note || e.note.length < 40) bad.push(`${me}: a note is required`);
+    }
+    return bad;
+  }
   // ---- validation against the printed cells and the gazetteer. Returns a list of problems (empty when every entry holds).
   validate() {
     const bad = [], cellOf = (e, cell = e.cell) => { const r = this.rows.get(e.row); return r ? String((r.raw || {})[cell] ?? '') : null; };
@@ -129,7 +175,9 @@ export class Placement {
       phrase(e);
       const g = this.gaz.resolve(e.road); if (!g || !g.line) bad.push(`${e.id}: road "${e.road}" is not a gazetteer line`);
     }
+    bad.push(...this.validateRecon());
     for (const e of this.po) {
+      if (e.recon) { for (const v of e.via || []) if (!this.gaz.resolve(v)) bad.push(e.id + ': via does not resolve'); continue; }
       if (e.claim) { bad.push(...this.validateClaimEntry(e, 'position')); for (const v of e.via || []) if (!this.gaz.resolve(v)) bad.push(e.id + ': via does not resolve'); continue; }
       for (const u of e.units) if (!this.by.has(u)) bad.push(`${e.id}: unknown unit ${u}`);
       phrase(e); placeOk(e); for (const v of e.via || []) if (!this.gaz.resolve(v)) bad.push(`${e.id}: via "${v}" does not resolve`); times(e);
@@ -203,6 +251,7 @@ export class Placement {
   formationsOf(id) {
     const ch = this.chain(id), g = this.gateOf(id), out = [];
     ch.forEach((x, depth) => { for (const c of this.cl) if (c.status === 'transcribed' && c.formation && (c.units || []).includes(x)) { const tm = isoToMin(c.t); if (tm == null || tm + 1e-6 < g) continue; out.push({ c, depth, tm }); } });
+    ch.forEach((x, depth) => { for (const e of this.po) if (e.recon && e.formation && e.units.includes(x)) { const tm = isoToMin(e.t); if (tm == null || tm + 1e-6 < g) continue; out.push({ c: { id: e.id + '-F', formation: e.formation, t: e.t, phrase: (e.basis.find(b => b.phrase && /lines/.test(b.phrase)) || e.basis.find(b => b.phrase) || {}).phrase || '', drives: [e.id], tier: 'plausible-procedural', sources: ['EG-0071'], note: e.note }, depth, tm }); } });      // round 12: a reconstructed stop that deploys the unit
     out.sort((a, b) => a.tm - b.tm || a.depth - b.depth);
     return out.map(o => ({ id: o.c.id, formation: o.c.formation, t: o.c.t, tm: o.tm, phrase: o.c.phrase, stop: (o.c.drives || [])[0] || null, tier: o.c.tier, sources: o.c.sources || [], note: o.c.note || '' }));
   }
@@ -330,7 +379,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     if (prev > 0) from = slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.slot || from; else if (p0.line) from = pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, place.center).s));
     let target = place.center;
     if (place.line) { target = nearestOnLine(place.line, from).point; }
-    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), pack = packGroup({ target, sigma: place.sigma_m, hd, ls });
+    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd0 = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), fto = e.face_to ? gaz.resolve(e.face_to) : null, hd = fto ? bearingDegLL(place.center, fto.center) : hd0, pack = packGroup({ target, sigma: place.sigma_m, hd, ls, abreast: !!e.abreast });      // round 12: a reconstructed first line faces the line it will advance to, its regiments abreast
     for (const l of ls) { const v = pack.get(l.id); slotOf.set(`${poId}|${l.id}`, { slot: v.slot, headingDeg: hd, center: place.center, sigma: place.sigma_m, row: v.row, col: v.col }); }
     // the window in which the group can stand here: from the ledger time to the next printed stop of any of its units (open at the end)
     let w0 = Infinity, w1 = -Infinity;
@@ -372,7 +421,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     list.forEach((e, k) => {
       const rt = retarget.get(`${e.id}|${L.id}`), sl = rt ? (() => { const v = rt.group.pack.get(L.id); return { slot: v.slot, headingDeg: rt.group.heading, row: v.row, col: v.col }; })() : slotOf.get(`${e.id}|${L.id}`), place = rt ? dayPlace(rt.group) : gaz.resolve(e.place);
       const route = legRoute(plan, k === 0 ? null : last, { slot: sl.slot, place, via: e.via }, gaz); last = sl.slot;
-      plan.stops.push({ po: e.id, separation: rt ? null : (sl.separation || null), place: e.place, placeObj: place, via: e.via || [], placeSigma: place.sigma_m, mode: e.mode, t_doc: isoToMin(e.t), depart_doc: e.depart ? isoToMin(e.depart) : null, conflict: e.conflict || null, route, slot: sl.slot, headingDeg: sl.headingDeg, row: sl.row, col: sl.col,
+      plan.stops.push({ po: e.id, separation: rt ? null : (sl.separation || null), place: e.place, placeObj: place, via: e.via || [], placeSigma: place.sigma_m, mode: e.mode, t_doc: isoToMin(e.t), depart_doc: e.depart ? isoToMin(e.depart) : null, conflict: e.conflict || null, ...(e.step_off ? { step_off: true } : {}), ...(e.recon ? { recon: true } : {}), route, slot: sl.slot, headingDeg: sl.headingDeg, row: sl.row, col: sl.col,
         ...(rt ? { refined_by: rt.group.claim.id, refined: { distance_m: rt.distance_m, sigma_sum_m: rt.sigma_sum } } : {}) });
     });
     // the day entries of this unit (geometry only; the times are made per scenario by real.mjs): one per claim and state item (contract 1.7)
@@ -422,10 +471,10 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
 }
 // Slots of a group of leaves inside one place or position: rows across the place (2 sigma wide, or the width of the first column if that is more), roster order, each row centred; facing `hd`.
 // -> Map(leafId -> { slot, row, col })   (the packing of a ledger place and of a troop-map position is the same plausible-procedural rule)
-export function packGroup({ target, sigma, hd, ls }) {
+export function packGroup({ target, sigma, hd, ls, abreast = false }) {
   const a = hd * Math.PI / 180, fwd = [Math.sin(a), Math.cos(a)], right = [Math.cos(a), -Math.sin(a)], n = ls.length;
   const width = ls.map(l => widthOf(l.kind, l.count) + DIM.laneM), depthMax = Math.max(...ls.map(l => l.depth));
-  const span = Math.max(2 * sigma, width[0]), perRow = Math.max(1, Math.min(n, Math.floor(span / Math.max(...width)))), rows = Math.ceil(n / perRow), rowPitch = depthMax + PLAN.rowGapM, out = new Map();
+  const span = Math.max(2 * sigma, width[0]), perRow = abreast ? n : Math.max(1, Math.min(n, Math.floor(span / Math.max(...width)))), rows = Math.ceil(n / perRow), rowPitch = depthMax + PLAN.rowGapM, out = new Map();
   ls.forEach((l, i) => {
     const r = Math.floor(i / perRow), c = i % perRow, inRow = Math.min(perRow, n - r * perRow), lat = (c - (inRow - 1) / 2) * Math.max(...width), back = (r - (rows - 1) / 2) * rowPitch;
     out.set(l.id, { slot: offsetLL(target, right[0] * lat - fwd[0] * back, right[1] * lat - fwd[1] * back), row: r, col: c });

@@ -23,6 +23,18 @@ export const INDIVIDUAL_MARK_DIST = 160;
 // The values are the faintest of tests/cinema-mark-measure.mjs's candidates that keep the measured contrast floor on the day, dusk and night frames (the measurement is kept with the round 7 record of the governance folder).
 export const REVEAL_MARK_W = 0.25;       // the disc of the canopy reveal gives its men the full mark where its strength is above this
 export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1.8, haloA: 0.55, lineW: 1.0 });
+// Round 12 (DEC-CIN12-2): THE ARMIES' COLOURS AT FILM DISTANCE. At 90 m a man is 15 pixels tall and his mark 6: a line of men reads as a violet lattice and the army's own colour (the Union blue, the Confederate grey and butternut) does not show; beyond 160 m the unit's plate
+// (footprint fill, outline, halo) does the same to a line two men deep. In the film view the marks are the same marks (one per man, none thinned, the tier's glyph and outline pattern) but lighter and smaller with the distance of the unit: FILM_MARK_FAR is the style at
+// FILM_MARK_FADE.far metres and beyond (the near style holds to FILM_MARK_FADE.near), and the plate of a unit in the film view is lighter (FILM_PLATE: fill share, outline and underlay widths). The tier stays marked at unit level (the plate's outline in the tier's pattern, its glyph, the label) and at
+// the level of every man; the analysis view (the film view off, or key M: the full-strength mark) and the men inside the canopy reveal disc keep the full mark. Presentation only, reversible by these constants.
+export const FILM_MARK_FADE = Object.freeze({ near: 30, far: 110 });
+export const FILM_MARK_FAR = Object.freeze({ alpha: 0.55, r: 1.7, fill: 0, haloW: 0.1, haloA: 0, lineW: 0.8 });
+export const FILM_PLATE = Object.freeze({ fill: 0.4, haloW: 2.2, lineW: 1.0 });
+const mixN = (a, b, t) => a + (b - a) * t;
+export function filmMarkAt(dist) {
+  const t0 = Math.min(1, Math.max(0, (dist - FILM_MARK_FADE.near) / (FILM_MARK_FADE.far - FILM_MARK_FADE.near))), t = t0 * t0 * (3 - 2 * t0), N = FILM_MARK, Fa = FILM_MARK_FAR;
+  return { alpha: mixN(N.alpha, Fa.alpha, t), r: mixN(N.r, Fa.r, t), fill: Math.round(mixN(N.fill, Fa.fill, t)), haloW: mixN(N.haloW, Fa.haloW, t), haloA: mixN(N.haloA, Fa.haloA, t), lineW: mixN(N.lineW, Fa.lineW, t) };
+}
 // Round 8 (DEC-CIN8-2): the translucent plate of a unit (its footprint, in the colour and outline pattern of its tier) is a presentation aid. Seen from a low camera standing at the line it fills much of the picture and veils
 // the men it stands under; its fill then gives way (to PLATE_FILL.floor of the old 20 percent) as it takes more of the picture. The outline (colour, pattern), the glyph and the per-man marks are never touched.
 export const PLATE_FILL = Object.freeze({ clearShare: 0.10, fadedShare: 0.35, floor: 0.12 });
@@ -89,11 +101,11 @@ export class Overlay {
         const tier = units[i].tier, S = TIER_STYLE[tier], big = p[2] < 2200; let drawn = false;
         if (big && this.corners(i, 1.5) === 4) {
           const s = this.sx, area = Math.abs((s[0] * s[3] - s[1] * s[2]) + (s[2] * s[5] - s[3] * s[4]) + (s[4] * s[7] - s[5] * s[6]) + (s[6] * s[1] - s[7] * s[0])) / 2;
-          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); c.fillStyle = S.color + Math.round(0x33 * plateFillScale(Math.min(1, area / (w * h)))).toString(16).padStart(2, '0'); c.fill(); this.halo(c, 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); drawn = true; }
+          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); const FP = this.cinema && this.filmMark !== false ? FILM_PLATE : null; c.fillStyle = S.color + Math.round(0x33 * plateFillScale(Math.min(1, area / (w * h))) * (FP ? FP.fill : 1)).toString(16).padStart(2, '0'); c.fill(); this.halo(c, FP ? FP.haloW : 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); if (FP) c.lineWidth = FP.lineW; c.stroke(); c.lineWidth = 1.4; c.setLineDash([]); drawn = true; }
         }
         if (!drawn) { const r = 5; GLYPH[S.glyph](c, p[0], p[1], r); c.fillStyle = S.color + '55'; c.fill(); this.halo(c, 3.2); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
         if (st.act && st.act[i] === 'fire') this.drawFireCue(c, i, p, units[i], tMin);                                                       // round 8: the cue of a regiment that is firing, in the tier of its window
-        if (big && p[2] < INDIVIDUAL_MARK_DIST && st.individualPlace) this.drawIndividuals(c, i);                 // the plausible-procedural mark on every individual soldier (EG-0001)
+        if (big && p[2] < INDIVIDUAL_MARK_DIST && st.individualPlace) this.drawIndividuals(c, i, p[2]);                 // the plausible-procedural mark on every individual soldier (EG-0001)
         if (p[2] < 420 && labels < 14) { if (this.label(c, units[i].short, p[0] + 8, p[1] - 6, '#ecebe6', 12, .9)) labels++; }
       }
     }
@@ -113,9 +125,9 @@ export class Overlay {
   // a dark underlay beneath a mark, so that a mark in any tier colour stays legible over grass, fields and the night picture (the mark's glyph and outline pattern still carry the tier)
   halo(c, w) { c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.6)'; c.lineWidth = w; c.stroke(); c.lineWidth = 1.4; }
   // one triangle (the glyph of plausible-procedural) per man of unit i, in one path; the placement is the renderer's own (stage.individualPlace)
-  drawIndividuals(c, i) {
+  drawIndividuals(c, i, dist = 0) {
     const st = this.stage, w = st.w && st.w.units && st.w.units[i]; if (!w) return; const q = this.ip || (this.ip = [0, 0, 0]), p = this.proj, W = this.w, H = this.h; let n = 0;
-    const F = this.cinema && this.filmMark !== false ? (this.filmMarkStyle || FILM_MARK) : null, r = F ? F.r : 3, dbg = this.markDebug;
+    const F = this.cinema && this.filmMark !== false ? (this.filmMarkStyle || filmMarkAt(dist)) : null, r = F ? F.r : 3, dbg = this.markDebug;
     // round 9 (DEC-CIN9-4): where the crowns are thinned so that the men under them show (the reveal disc of the vegetation layer), the men carry the mark at full strength: the film view's light mark is for the crowd, and the men the viewer is looking for stand in the disc
     const D = F && this.revealDisc && this.revealDisc.w > REVEAL_MARK_W ? this.revealDisc : null, r2 = D ? D.r * D.r : 0, inP = [];
     c.beginPath();

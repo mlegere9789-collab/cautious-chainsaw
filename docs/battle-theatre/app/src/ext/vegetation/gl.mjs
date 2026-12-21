@@ -73,11 +73,21 @@ const APRON_FS = /* glsl */`
 in vec3 vWp; out vec4 o;
 float an(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hsh(uint(abs(i.x * 73.0 + i.y * 311.0)) + 11u), hsh(uint(abs((i.x + 1.0) * 73.0 + i.y * 311.0)) + 11u), f.x), mix(hsh(uint(abs(i.x * 73.0 + (i.y + 1.0) * 311.0)) + 11u), hsh(uint(abs((i.x + 1.0) * 73.0 + (i.y + 1.0) * 311.0)) + 11u), f.x), f.y); }
 void main() {
-  vec3 wp = vWp; vec2 q = abs(wp.xz) - terr.xy * 0.5; float dOut = length(max(q, vec2(0.0)));
+  vec3 wp = vWp; vec2 q = abs(wp.xz) - terr.xy * 0.5; float dOut = length(max(q, vec2(0.0))), dOutP = dOut;
   vec2 uv = clamp(vec2(wp.x / terr.x + 0.5, wp.z / terr.y + 0.5), vec2(0.0006), vec2(0.9994)); vec3 edge = texture(uAerial, uv).rgb;
   float big = an(wp.xz * 0.0011 + 3.0), mid = an(wp.xz * 0.0045 + 17.0), fine = an(wp.xz * 0.05), cls = an(wp.xz * 0.0023 + 41.0);
-  vec3 pasture = vec3(0.36, 0.45, 0.20), field = vec3(0.58, 0.52, 0.27), wood = vec3(0.12, 0.20, 0.09);
+  vec3 pasture = vec3(0.36, 0.45, 0.20), field = vec3(0.58, 0.52, 0.27), wood = vec3(0.12, 0.20, 0.09), stubble = vec3(0.66, 0.60, 0.36), crop = vec3(0.30, 0.46, 0.17), plough = vec3(0.45, 0.36, 0.24);
   vec3 pat = mix(pasture, field, smoothstep(0.50, 0.62, cls)); pat = mix(pat, wood, smoothstep(0.58, 0.70, big * 0.7 + mid * 0.3)); pat *= 0.85 + 0.3 * mid + 0.12 * (fine - 0.5);
+  // round 12 (DEC-CIN12-8): FIELD PARCELS, HEDGEROWS AND WOODLOTS, procedural and marked as such (no record: no road, building or tree is drawn). The ground is cut into parcels of about 230 by 230 m on a frame turned 20 degrees, each with its
+  // own use (pasture, hay, stubble, a green crop, ploughed ground, a woodlot) and tone; the border of a parcel is a darker thread (a hedgerow's line, 8 m wide); woodlots have a ragged edge from the fine noise. The pattern of the aerial's own colours holds for the first 90 m, as before.
+  vec2 pq = mat2(0.94, -0.34, 0.34, 0.94) * wp.xz / 230.0, pi = floor(pq), pf = fract(pq);
+  float ph = hsh(uint(abs(pi.x * 131.0 + pi.y * 517.0)) + 5u), ph2 = hsh(uint(abs(pi.x * 71.0 + pi.y * 239.0)) + 29u), ph3 = hsh(uint(abs(pi.x * 29.0 + pi.y * 97.0)) + 61u);
+  vec3 pc = ph < 0.26 ? pasture : ph < 0.46 ? field : ph < 0.62 ? stubble : ph < 0.78 ? crop : ph < 0.88 ? plough : wood;
+  pc *= 0.88 + 0.24 * ph2; pc = mix(pc, pc * (0.92 + 0.16 * mid), 0.6);
+  float wl = smoothstep(0.70, 0.76, an(wp.xz * 0.0019 + 9.0) + 0.10 * (fine - 0.5));      // a woodlot of its own, across the parcels
+  pc = mix(pc, wood * (0.9 + 0.2 * ph3), wl);
+  float bd = min(min(pf.x, 1.0 - pf.x), min(pf.y, 1.0 - pf.y)), hedge = 1.0 - 0.30 * (1.0 - smoothstep(0.0, 0.035, bd)) * (1.0 - wl);
+  pat = mix(pat, pc * hedge, smoothstep(40.0, 400.0, dOutP));
   vec3 alb = mix(edge * (0.9 + 0.2 * mid), pat, smoothstep(0.0, 90.0, dOut));      // the edge texel of the aerial is stretched outward by the clamp (streaks): it holds for the first metres only
   vec3 N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N; N = normalize(mix(vec3(0.0, 1.0, 0.0), N, 0.35));      // the edge height carried outward makes ridges that point away from the box: their lit and shaded faces are only hinted at (a plain, not rays)
   vec3 col = lit(alb * vec3(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, shadowAt(wp), 1.0); o = vec4(fogged(col, wp), 1.0);

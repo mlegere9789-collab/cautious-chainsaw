@@ -15,7 +15,7 @@ import { rand } from '../../sim/rng.mjs';
 import { isoToMin } from '../src/clock.mjs';
 
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8')), clone = o => JSON.parse(JSON.stringify(o));
-const raw = loadRawFromDisk(), TM = terrainMeta(), helpers = { civilDawn: m => m + 4 * 60 + 3 }, doc = raw.placementClaims, disp = raw.claimDispositions;
+const raw = loadRawFromDisk({ reconstructions: false }), TM = terrainMeta(), helpers = { civilDawn: m => m + 4 * 60 + 3 }, doc = raw.placementClaims, disp = raw.claimDispositions;
 const build = r => createRealHistory({ raw: r, T: TM, helpers });
 const L = build(raw), L7 = build({ ...raw, placementClaims: withoutV8(doc) });                  // L7: the layer without ledger E (the sibling records are the same)
 const led = loadLedgers(), E = led.claims.filter(c => c.ledger === 'E'), byClaim = new Map(led.claims.map(c => [c.claim_id, c])), by = new Map(L.units.map(u => [u.id, u])), by7 = new Map(L7.units.map(u => [u.id, u]));

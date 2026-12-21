@@ -1,0 +1,629 @@
+{
+ "version": 1,
+ "built_by": "tools/build-reconstructions.mjs",
+ "decision": "DEC-CIN12-1",
+ "register": "EG-0071",
+ "tier": "plausible-procedural",
+ "note": "RECONSTRUCTED stops (round 12): the three brigades of Pickett’s division on 3 July (15 regiments), which the layer left undrawn because their sheet has two position labels each and an arrow (the order of the labels is not given by their line states). Each stop stands on a label of Bachelder’s third sheet whose coordinates and sigma are the claim’s own, at an hour that a report bounds; the order (first line, arrow, line at the Union position) is that of the arrow and of the reports. Plausible-procedural: the slot of each regiment inside its place, the march between the places and the hours inside the windows. Marked on every card (EG-0071). The loader (src/history/placement.mjs, validateRecon) checks every place against the claim and every stop against its window; tests/cinema12-reconstruction.test.mjs finds each phrase again in the position ledgers.",
+ "rule": [
+  "1. A unit is reconstructed only where its own line of command holds sheet labels (position claims, tier documented, verified) for the day and the day-position rule leaves them unordered; no label of another unit is borrowed.",
+  "2. A place is a label’s own coordinates and sigma; an arrow label is a waypoint, never a place to stand.",
+  "3. A time is inside a window that reports bound; where the reports disagree the stop names the conflict of the register and the chosen clock sets it (a step-off stop leaves at that clock and marches at common time).",
+  "4. Tier plausible-procedural, marked on the card; the evidence-gap entry is EG-0071; the decision DEC-CIN12-1 (reversible: delete the file, the layer is as it was)."
+ ],
+ "places": [
+  {
+   "id": "RP-GARNETT-START",
+   "name": "Garnett: first line on Seminary Ridge (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-garnett",
+   "claim": "TM3-127",
+   "role": "start",
+   "kind": "reconstructed position",
+   "lng": -77.246566,
+   "lat": 39.809896,
+   "sigma_m": 129.9,
+   "printed": "GARNETT",
+   "line_state": "first",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-GARNETT-ARROW",
+   "name": "Garnett: the arrow toward the Union line (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-garnett",
+   "claim": "TM3-088",
+   "role": "arrow",
+   "kind": "reconstructed waypoint",
+   "lng": -77.241103,
+   "lat": 39.810419,
+   "sigma_m": 62.4,
+   "printed": "Garnett",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-GARNETT-END",
+   "name": "Garnett: the line at the Union position (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-garnett",
+   "claim": "TM3-084",
+   "role": "end",
+   "kind": "reconstructed position",
+   "lng": -77.236884,
+   "lat": 39.813183,
+   "sigma_m": 73.5,
+   "printed": "GARNETT",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-KEMPER-START",
+   "name": "Kemper: first line on Seminary Ridge (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-kemper",
+   "claim": "TM3-117",
+   "role": "start",
+   "kind": "reconstructed position",
+   "lng": -77.249322,
+   "lat": 39.805752,
+   "sigma_m": 118.3,
+   "printed": "KEMPER 11' VA.",
+   "line_state": "mixed",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-KEMPER-ARROW",
+   "name": "Kemper: the arrow toward the Union line (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-kemper",
+   "claim": "TM3-090",
+   "role": "arrow",
+   "kind": "reconstructed waypoint",
+   "lng": -77.24043,
+   "lat": 39.809832,
+   "sigma_m": 62.4,
+   "printed": "Kemper",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-KEMPER-END",
+   "name": "Kemper: the line at the Union position (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-kemper",
+   "claim": "TM3-087",
+   "role": "end",
+   "kind": "reconstructed position",
+   "lng": -77.236915,
+   "lat": 39.812257,
+   "sigma_m": 62.4,
+   "printed": "KEMPER",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-ARMISTEAD-START",
+   "name": "Armistead: first line on Seminary Ridge (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-armistead",
+   "claim": "TM3-125",
+   "role": "start",
+   "kind": "reconstructed position",
+   "lng": -77.249691,
+   "lat": 39.810076,
+   "sigma_m": 118.4,
+   "printed": "ARMISTEAD VA.",
+   "line_state": "first",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-ARMISTEAD-ARROW",
+   "name": "Armistead: the arrow toward the Union line (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-armistead",
+   "claim": "TM3-089",
+   "role": "arrow",
+   "kind": "reconstructed waypoint",
+   "lng": -77.240944,
+   "lat": 39.812396,
+   "sigma_m": 62.5,
+   "printed": "Armistead",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-ARMISTEAD-END",
+   "name": "Armistead: the line at the Union position (Bachelder 1876, sheet 3)",
+   "unit": "cs-1c-pickett-armistead",
+   "claim": "TM3-086",
+   "role": "end",
+   "kind": "reconstructed position",
+   "lng": -77.236899,
+   "lat": 39.81272,
+   "sigma_m": 73.5,
+   "printed": "ARMISTEAD",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  }
+ ],
+ "positions": [
+  {
+   "id": "RC-GARNETT-1",
+   "units": [
+    "cs-1c-pickett-garnett"
+   ],
+   "place": "Garnett: first line on Seminary Ridge (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T12:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T09:00",
+    "to": "1863-07-03T14:30"
+   },
+   "mode": "arrive",
+   "abreast": true,
+   "formation": "line",
+   "face_to": "Garnett: the line at the Union position (Bachelder 1876, sheet 3)",
+   "tier": "plausible-procedural",
+   "basis": [
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-garnett-02",
+     "report": "OR27-2-R441",
+     "page": "385",
+     "phrase": "12 m. we were ordered to take position behind the crest of the hill",
+     "field": "quote",
+     "says": "Maj. Peyton (Garnett’s brigade): ordered at noon to take position behind the crest of the hill on which the artillery stood (documented, own report)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-06",
+     "report": "OR27-2-R430",
+     "page": "360",
+     "phrase": "advance was made in very handsome style, all the troops keeping their lines accurately",
+     "field": "quote",
+     "says": "Lt. Gen. Longstreet: the advance was made in very handsome style, all the troops keeping their lines accurately (documented: the division advanced in lines; the row T3-101 gives the order of the lines: Kemper right, Garnett left, Armistead behind)."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-127",
+     "says": "Bachelder 1876, sheet 3: the first line of the brigade on Seminary Ridge (label read by eye in the ink layer; the place is documented for the day, the hour is not printed)."
+    }
+   ],
+   "note": "Documented: at 12 m. the brigade was ordered to take position behind the crest of the hill (its own report). The brigade stands at its first line on Seminary Ridge from this hour, its five regiments abreast and deployed into line (two ranks), facing the line it will advance to (the row T3-101: Kemper right, Garnett left, Armistead behind; the label’s own place, ±129.9 m; the slot of each regiment inside it, and the hour inside the window, are the builder’s). Before it the brigade marches from the road of its approach (a modelled road, EG-0070) and waits there: no report prints its place before this one."
+  },
+  {
+   "id": "RC-GARNETT-2",
+   "units": [
+    "cs-1c-pickett-garnett"
+   ],
+   "place": "Garnett: the line at the Union position (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T15:15",
+   "depart": "1863-07-03T15:00",
+   "step_off": true,
+   "conflict": "C-030",
+   "via": [
+    "Garnett: the arrow toward the Union line (Bachelder 1876, sheet 3)"
+   ],
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T14:00",
+    "to": "1863-07-03T17:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "basis": [
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-garnett-05",
+     "report": "OR27-1-R109",
+     "page": "440",
+     "phrase": "Generals Garnett and Armistead were picked up near this point",
+     "field": "quote",
+     "says": "Col. Hall (Union): Garnett and Armistead were picked up near the position of Hall’s right (documented: the brigades’ end at the Union line)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-garnett-04",
+     "report": "OR27-2-R441",
+     "page": "386",
+     "phrase": "At 2.30 p. m. , the artillery fire having to some extent abated",
+     "field": "quote",
+     "says": "Maj. Peyton: at 2.30 p. m., the artillery fire having to some extent abated, the order to advance was given at the crest from which the brigade started (800 to 1,000 yards from the enemy’s line)."
+    },
+    {
+     "kind": "conflict",
+     "id": "C-030",
+     "says": "Infantry step-off: reports of 1863 give 13:50 (Alexander), about 14:30 (Peyton) and 15:00 exactly (Hall, Webb, Davis, Harrow); the register carries all of them as selectable scenarios (resolution of 2026-11-24: drawn at 15:00, the hour of most witnesses of the best class); a chosen clock sets the step-off here and the march of about a mile follows it at common time."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-084",
+     "says": "Bachelder 1876, sheet 3: the brigade’s line at the Union position (a row of short solid blocks under the brigade’s name; its line state is not one of the four of the legend, so no state is claimed)."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-088",
+     "says": "Bachelder 1876, sheet 3: the dashed arrow of the brigade, labelled with its name, runs from the first line toward the Union line (an arrow, not a position: used as a waypoint of the march)."
+    }
+   ],
+   "note": "The step-off. The brigade leaves its first line at the step-off clock of the scenario (15:00 by default; the register's other readings stay selectable) and marches at common time, by the waypoint of the sheet's arrow, to the line the sheet prints at the Union position. The march ends where it ends (about a quarter of an hour at common time); no halt, fence, loss or check is drawn that no report times. The place at the end is documented for the day (the label), the order of the three labels is the order of the arrow and of the reports, and the hour is the reconstruction's."
+  },
+  {
+   "id": "RC-KEMPER-1",
+   "units": [
+    "cs-1c-pickett-kemper"
+   ],
+   "place": "Kemper: first line on Seminary Ridge (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T13:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T09:00",
+    "to": "1863-07-03T14:30"
+   },
+   "mode": "arrive",
+   "abreast": true,
+   "formation": "line",
+   "face_to": "Kemper: the line at the Union position (Bachelder 1876, sheet 3)",
+   "tier": "plausible-procedural",
+   "basis": [
+    {
+     "kind": "ledger_claim",
+     "claim": "POS-E-CS-1C-PICKETT-003",
+     "report": "BL3-S034",
+     "page": "342~343",
+     "phrase": "When I took Pickett to the crest of Seminary Ridge and explained where his",
+     "field": "quote",
+     "says": "Longstreet, 1896: took Pickett to the crest of Seminary Ridge; the column of about 4,900 men stood there about 1 o’clock (inferred; the page is interpolated)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-kemper-01",
+     "report": "OR27-2-R441",
+     "page": "386",
+     "phrase": "General Kemper being some 50 or GO yards behind and to the right, and",
+     "field": "quote",
+     "says": "Maj. Peyton: Kemper some 50 or 60 yards behind and to the right of Garnett (the record’s OCR reads \"GO\" for 60; carried as printed)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-06",
+     "report": "OR27-2-R430",
+     "page": "360",
+     "phrase": "advance was made in very handsome style, all the troops keeping their lines accurately",
+     "field": "quote",
+     "says": "Lt. Gen. Longstreet: the advance was made in very handsome style, all the troops keeping their lines accurately (documented: the division advanced in lines; the row T3-101 gives the order of the lines: Kemper right, Garnett left, Armistead behind)."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-117",
+     "says": "Bachelder 1876, sheet 3: the first line of the brigade on Seminary Ridge (label read by eye in the ink layer; the place is documented for the day, the hour is not printed)."
+    }
+   ],
+   "note": "Inferred: the division stood at the crest of Seminary Ridge about 1 o’clock (Longstreet); Kemper stood behind and to the right of Garnett. The brigade stands at its first line on Seminary Ridge from this hour, its five regiments abreast and deployed into line (two ranks), facing the line it will advance to (the row T3-101: Kemper right, Garnett left, Armistead behind; the label’s own place, ±118.3 m; the slot of each regiment inside it, and the hour inside the window, are the builder’s). Before it the brigade marches from the road of its approach (a modelled road, EG-0070) and waits there: no report prints its place before this one."
+  },
+  {
+   "id": "RC-KEMPER-2",
+   "units": [
+    "cs-1c-pickett-kemper"
+   ],
+   "place": "Kemper: the line at the Union position (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T15:15",
+   "depart": "1863-07-03T15:00",
+   "step_off": true,
+   "conflict": "C-030",
+   "via": [
+    "Kemper: the arrow toward the Union line (Bachelder 1876, sheet 3)"
+   ],
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T14:00",
+    "to": "1863-07-03T17:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "basis": [
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-kemper-01",
+     "report": "OR27-2-R441",
+     "page": "386",
+     "phrase": "General Kemper being some 50 or GO yards behind and to the right, and",
+     "field": "quote",
+     "says": "Maj. Peyton: Kemper some 50 or 60 yards behind and to the right of Garnett (the record’s OCR reads \"GO\" for 60; carried as printed)."
+    },
+    {
+     "kind": "conflict",
+     "id": "C-030",
+     "says": "Infantry step-off: reports of 1863 give 13:50 (Alexander), about 14:30 (Peyton) and 15:00 exactly (Hall, Webb, Davis, Harrow); the register carries all of them as selectable scenarios (resolution of 2026-11-24: drawn at 15:00, the hour of most witnesses of the best class); a chosen clock sets the step-off here and the march of about a mile follows it at common time."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-087",
+     "says": "Bachelder 1876, sheet 3: the brigade’s line at the Union position (a row of short solid blocks under the brigade’s name; its line state is not one of the four of the legend, so no state is claimed)."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-090",
+     "says": "Bachelder 1876, sheet 3: the dashed arrow of the brigade, labelled with its name, runs from the first line toward the Union line (an arrow, not a position: used as a waypoint of the march)."
+    }
+   ],
+   "note": "The step-off. The brigade leaves its first line at the step-off clock of the scenario (15:00 by default; the register's other readings stay selectable) and marches at common time, by the waypoint of the sheet's arrow, to the line the sheet prints at the Union position. The march ends where it ends (about a quarter of an hour at common time); no halt, fence, loss or check is drawn that no report times. The place at the end is documented for the day (the label), the order of the three labels is the order of the arrow and of the reports, and the hour is the reconstruction's."
+  },
+  {
+   "id": "RC-ARMISTEAD-1",
+   "units": [
+    "cs-1c-pickett-armistead"
+   ],
+   "place": "Armistead: first line on Seminary Ridge (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T13:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T09:00",
+    "to": "1863-07-03T14:30"
+   },
+   "mode": "arrive",
+   "abreast": true,
+   "formation": "line",
+   "face_to": "Armistead: the line at the Union position (Bachelder 1876, sheet 3)",
+   "tier": "plausible-procedural",
+   "basis": [
+    {
+     "kind": "ledger_claim",
+     "claim": "POS-E-CS-1C-PICKETT-003",
+     "report": "BL3-S034",
+     "page": "342~343",
+     "phrase": "When I took Pickett to the crest of Seminary Ridge and explained where his",
+     "field": "quote",
+     "says": "Longstreet, 1896: took Pickett to the crest of Seminary Ridge; the column of about 4,900 men stood there about 1 o’clock (inferred; the page is interpolated)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-armistead-01",
+     "report": "OR27-2-R441",
+     "page": "386",
+     "phrase": "this moment. General Kemper came up on the I'ight and General Armistead in rear",
+     "field": "quote",
+     "says": "Maj. Peyton: Kemper came up on the right and Armistead in rear (the record’s OCR reads \"I'ight\" for \"right\")."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-06",
+     "report": "OR27-2-R430",
+     "page": "360",
+     "phrase": "advance was made in very handsome style, all the troops keeping their lines accurately",
+     "field": "quote",
+     "says": "Lt. Gen. Longstreet: the advance was made in very handsome style, all the troops keeping their lines accurately (documented: the division advanced in lines; the row T3-101 gives the order of the lines: Kemper right, Garnett left, Armistead behind)."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-125",
+     "says": "Bachelder 1876, sheet 3: the first line of the brigade on Seminary Ridge (label read by eye in the ink layer; the place is documented for the day, the hour is not printed)."
+    }
+   ],
+   "note": "Inferred: the division stood at the crest of Seminary Ridge about 1 o’clock (Longstreet); Armistead stood in rear of Garnett. The brigade stands at its first line on Seminary Ridge from this hour, its five regiments abreast and deployed into line (two ranks), facing the line it will advance to (the row T3-101: Kemper right, Garnett left, Armistead behind; the label’s own place, ±118.4 m; the slot of each regiment inside it, and the hour inside the window, are the builder’s). Before it the brigade marches from the road of its approach (a modelled road, EG-0070) and waits there: no report prints its place before this one."
+  },
+  {
+   "id": "RC-ARMISTEAD-2",
+   "units": [
+    "cs-1c-pickett-armistead"
+   ],
+   "place": "Armistead: the line at the Union position (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T15:15",
+   "depart": "1863-07-03T15:00",
+   "step_off": true,
+   "conflict": "C-030",
+   "via": [
+    "Armistead: the arrow toward the Union line (Bachelder 1876, sheet 3)"
+   ],
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T14:00",
+    "to": "1863-07-03T17:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "basis": [
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-armistead-02",
+     "report": "OR27-1-R104",
+     "page": "428",
+     "phrase": "over the fence with probably over 100 of his command and with several battle-flags",
+     "field": "quote",
+     "says": "Brig. Gen. Webb (Union): Armistead came over the fence in front of Webb’s brigade with over 100 men and several battle-flags (documented: the brigade reached the Union line)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-pickett-armistead-01",
+     "report": "OR27-2-R441",
+     "page": "386",
+     "phrase": "this moment. General Kemper came up on the I'ight and General Armistead in rear",
+     "field": "quote",
+     "says": "Maj. Peyton: Kemper came up on the right and Armistead in rear (the record’s OCR reads \"I'ight\" for \"right\")."
+    },
+    {
+     "kind": "conflict",
+     "id": "C-030",
+     "says": "Infantry step-off: reports of 1863 give 13:50 (Alexander), about 14:30 (Peyton) and 15:00 exactly (Hall, Webb, Davis, Harrow); the register carries all of them as selectable scenarios (resolution of 2026-11-24: drawn at 15:00, the hour of most witnesses of the best class); a chosen clock sets the step-off here and the march of about a mile follows it at common time."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-086",
+     "says": "Bachelder 1876, sheet 3: the brigade’s line at the Union position (a row of short solid blocks under the brigade’s name; its line state is not one of the four of the legend, so no state is claimed)."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM3-089",
+     "says": "Bachelder 1876, sheet 3: the dashed arrow of the brigade, labelled with its name, runs from the first line toward the Union line (an arrow, not a position: used as a waypoint of the march)."
+    }
+   ],
+   "note": "The step-off. The brigade leaves its first line at the step-off clock of the scenario (15:00 by default; the register's other readings stay selectable) and marches at common time, by the waypoint of the sheet's arrow, to the line the sheet prints at the Union position. The march ends where it ends (about a quarter of an hour at common time); no halt, fence, loss or check is drawn that no report times. The place at the end is documented for the day (the label), the order of the three labels is the order of the arrow and of the reports, and the hour is the reconstruction's."
+  }
+ ],
+ "approach": [
+  {
+   "id": "AP-52",
+   "kind": "sibling",
+   "unit": "cs-1c-pickett-garnett",
+   "formation": "cs-1c",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "round 12",
+   "siblings": [
+    {
+     "ap": "AP-41",
+     "unit": "cs-1c-mclaws-kershaw",
+     "unit_name": "Kershaw",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-1c-mclaws-kershaw-02",
+     "claims": [
+      "PD-1c-mclaws-kershaw-02"
+     ],
+     "report": "OR27-2-R432",
+     "page": "366",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "a point on the Gettysburg road, some 2 miles from that place",
+     "phrase_in": "quote",
+     "concordance": "RC-03",
+     "printed_name": "Gettysburg road",
+     "identification": "printed as the Gettysburg road, from Fayetteville: RC-03, the Chambersburg Pike, for this passage only (tier inferred); not a name of a road elsewhere"
+    }
+   ],
+   "claims": [
+    "PD-1c-mclaws-kershaw-02"
+   ],
+   "leaves": [
+    "cs-1c-pickett-garnett-8va",
+    "cs-1c-pickett-garnett-18va",
+    "cs-1c-pickett-garnett-19va",
+    "cs-1c-pickett-garnett-28va",
+    "cs-1c-pickett-garnett-56va"
+   ],
+   "reviewed": [
+    "PD-1c-02",
+    "PD-1c-03",
+    "PD-1c-04",
+    "PD-1c-07",
+    "PD-1c-pickett-07",
+    "PD-1c-pickett-armistead-03",
+    "PD-1c-pickett-dearing-01",
+    "PD-1c-pickett-kemper-03",
+    "POS-E-CS-1C-PICKETT-002"
+   ],
+   "note": "cs-1c-pickett-garnett has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-0071)."
+  },
+  {
+   "id": "AP-53",
+   "kind": "sibling",
+   "unit": "cs-1c-pickett-kemper",
+   "formation": "cs-1c",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "round 12",
+   "siblings": [
+    {
+     "ap": "AP-41",
+     "unit": "cs-1c-mclaws-kershaw",
+     "unit_name": "Kershaw",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-1c-mclaws-kershaw-02",
+     "claims": [
+      "PD-1c-mclaws-kershaw-02"
+     ],
+     "report": "OR27-2-R432",
+     "page": "366",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "a point on the Gettysburg road, some 2 miles from that place",
+     "phrase_in": "quote",
+     "concordance": "RC-03",
+     "printed_name": "Gettysburg road",
+     "identification": "printed as the Gettysburg road, from Fayetteville: RC-03, the Chambersburg Pike, for this passage only (tier inferred); not a name of a road elsewhere"
+    }
+   ],
+   "claims": [
+    "PD-1c-mclaws-kershaw-02"
+   ],
+   "leaves": [
+    "cs-1c-pickett-kemper-1va",
+    "cs-1c-pickett-kemper-3va",
+    "cs-1c-pickett-kemper-7va",
+    "cs-1c-pickett-kemper-11va",
+    "cs-1c-pickett-kemper-24va"
+   ],
+   "reviewed": [
+    "PD-1c-02",
+    "PD-1c-03",
+    "PD-1c-04",
+    "PD-1c-07",
+    "PD-1c-pickett-07",
+    "PD-1c-pickett-armistead-03",
+    "PD-1c-pickett-dearing-01",
+    "PD-1c-pickett-kemper-03",
+    "POS-E-CS-1C-PICKETT-002"
+   ],
+   "note": "cs-1c-pickett-kemper has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-0071)."
+  },
+  {
+   "id": "AP-54",
+   "kind": "sibling",
+   "unit": "cs-1c-pickett-armistead",
+   "formation": "cs-1c",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "round 12",
+   "siblings": [
+    {
+     "ap": "AP-41",
+     "unit": "cs-1c-mclaws-kershaw",
+     "unit_name": "Kershaw",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-1c-mclaws-kershaw-02",
+     "claims": [
+      "PD-1c-mclaws-kershaw-02"
+     ],
+     "report": "OR27-2-R432",
+     "page": "366",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "a point on the Gettysburg road, some 2 miles from that place",
+     "phrase_in": "quote",
+     "concordance": "RC-03",
+     "printed_name": "Gettysburg road",
+     "identification": "printed as the Gettysburg road, from Fayetteville: RC-03, the Chambersburg Pike, for this passage only (tier inferred); not a name of a road elsewhere"
+    }
+   ],
+   "claims": [
+    "PD-1c-mclaws-kershaw-02"
+   ],
+   "leaves": [
+    "cs-1c-pickett-armistead-9va",
+    "cs-1c-pickett-armistead-14va",
+    "cs-1c-pickett-armistead-38va",
+    "cs-1c-pickett-armistead-53va",
+    "cs-1c-pickett-armistead-57va"
+   ],
+   "reviewed": [
+    "PD-1c-02",
+    "PD-1c-03",
+    "PD-1c-04",
+    "PD-1c-07",
+    "PD-1c-pickett-07",
+    "PD-1c-pickett-armistead-03",
+    "PD-1c-pickett-dearing-01",
+    "PD-1c-pickett-kemper-03",
+    "POS-E-CS-1C-PICKETT-002"
+   ],
+   "note": "cs-1c-pickett-armistead has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-0071)."
+  }
+ ]
+}

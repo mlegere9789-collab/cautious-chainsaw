@@ -1422,3 +1422,18 @@ The ledger says the head of I Corps is on the Emmitsburg Road at 10:00 and the v
 - **Gazetteer lines for ridges** (Seminary Ridge, Herr Ridge are proxies); a mapped ridge crest would replace them.
 - Strengths: Busey and Martin and the Official Records are not available; every share is a placeholder for a sourced figure.
 
+## History layer v9: reconstructed places and hours (round 12, DEC-CIN12-1, evidence gap EG-0071)
+
+The layer without them (the stages above) draws 439 of 726 units and leaves 108 leaf units as open gaps. With the 6 reconstructed stops of `data/reconstructions.json` (9 places, each a label of Bachelder's third sheet: coordinates and sigma are the claim's own) it draws 454 and leaves 93: **15 regiments** of the brigades garnett, kemper, armistead of Pickett's division. Tier plausible-procedural; the card of each regiment lists the stops with their basis, window and conflict.
+
+| Stop | Unit | Place (sheet label, sigma) | Time (window) | Leaves at | Bound by |
+|---|---|---|---|---|---|
+| RC-GARNETT-1 | cs-1c-pickett-garnett | Garnett: first line on Seminary Ridge (Bachelder 1876, sheet 3) (TM3-127, ±129.9 m) | 1863-07-03 12:00 (09:00 to 14:30) | - | the report(s) of the basis |
+| RC-GARNETT-2 | cs-1c-pickett-garnett | Garnett: the line at the Union position (Bachelder 1876, sheet 3) (TM3-084, ±73.5 m) | 1863-07-03 15:15 (14:00 to 17:00) | 15:00 (the step-off clock of the scenario) | conflict C-030 |
+| RC-KEMPER-1 | cs-1c-pickett-kemper | Kemper: first line on Seminary Ridge (Bachelder 1876, sheet 3) (TM3-117, ±118.3 m) | 1863-07-03 13:00 (09:00 to 14:30) | - | the report(s) of the basis |
+| RC-KEMPER-2 | cs-1c-pickett-kemper | Kemper: the line at the Union position (Bachelder 1876, sheet 3) (TM3-087, ±62.4 m) | 1863-07-03 15:15 (14:00 to 17:00) | 15:00 (the step-off clock of the scenario) | conflict C-030 |
+| RC-ARMISTEAD-1 | cs-1c-pickett-armistead | Armistead: first line on Seminary Ridge (Bachelder 1876, sheet 3) (TM3-125, ±118.4 m) | 1863-07-03 13:00 (09:00 to 14:30) | - | the report(s) of the basis |
+| RC-ARMISTEAD-2 | cs-1c-pickett-armistead | Armistead: the line at the Union position (Bachelder 1876, sheet 3) (TM3-086, ±73.5 m) | 1863-07-03 15:15 (14:00 to 17:00) | 15:00 (the step-off clock of the scenario) | conflict C-030 |
+
+The rule: a unit is reconstructed only where its own line of command holds documented, verified sheet labels for the day that the day-position rule cannot put in order; an arrow label is a waypoint, never a place; a time lies inside a window that reports bound, and where the reports disagree the stop names the register conflict and the chosen clock sets it. The loader refuses a stop that breaks any of these (`placement.mjs` `validateRecon`); `tests/cinema12-reconstruction.test.mjs` finds every quoted phrase again in the position ledgers.
+
