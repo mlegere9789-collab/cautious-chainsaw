@@ -305,7 +305,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         return { entry: it.eid, claim: c.id, state: it.state, states: it.states, index: it.index, of: it.of, prev: it.prev, next: it.next, state_basis: c.line_state_basis ?? null, state_crop: c.line_state_crop ?? null, state_read: c.line_state_read ?? null,
           clock_text: c.printed_clock_near_line ?? null, line_clock: lc, state_clock_used: !!(lc && lc.usable && it.state), rule: it.state ? STATE_RULE[it.state] : hour ? null : STATE_RULE.unreadable,
           state_tier: it.state ? 'documented' : null, state_time_tier: it.state ? (lc && lc.usable ? 'documented' : 'modelled') : null, arr_rule: d ? d.arr_rule : null,
-          ...da, refined_stops: d ? d.refined_stops : [], ledger_compare: ledgerCompare(u.id, c) };
+          ...da, refined_stops: d ? d.refined_stops : [], ledger_compare: ledgerCompare(u.id, c), separation: d && d.separation && d.separation.moved ? d.separation : null };
       });
       const c = res.status === 'single' || hour ? res.used : null, first = items[0] || null, placed = items.some(x => x.drawn_as === 'placed');
       const drawn_as = items.length ? (placed ? 'placed' : first.drawn_as) : null, why_not = items.length ? (placed ? (items.filter(x => x.drawn_as !== 'placed').map(x => `${x.claim}: ${x.why_not}`).join('; ') || null) : first.why_not) : null;

@@ -6,7 +6,8 @@
 //  * a unit leaves only through a departure clause that names the road it leaves by.
 // data/placement.json v2 carries, besides `approach` and `positions` (the entries that drive geometry), `departures`, `activities` and `clauses` (EVERY key-position, night-position,
 // first-on-field and left-or-moved clause of the 44 ledger rows, each either transcribed or unresolved with its reason). The loader refuses any phrase that is not in the ledger cell.
-import { norm, nearestOnLine, sliceLine, boxCrossings, lineLength, distM, bearingDegLL, offsetLL, simplify, polylineLength, insideBox } from './gazetteer.mjs';
+import { norm, nearestOnLine, sliceLine, boxCrossings, lineLength, distM, bearingDegLL, offsetLL, simplify, polylineLength, insideBox, toXY } from './gazetteer.mjs';
+import { separateGroups } from './separate.mjs';
 import { isoToMin } from '../clock.mjs';
 import { clockAgrees, printedPeriod } from './claim-clock.mjs';
 import { DIM, depthOf, widthOf, slotKind } from '../layout.mjs';
@@ -314,6 +315,19 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
       }
     }
   }
+  // Round 8 (DEC-CIN8-8): the lines of different positions of the same day that cross are moved apart inside each position's own uncertainty (separate.mjs). Only day groups, in the order of the claim's date and id (so that the result does not depend on the state items a build reads); the earlier group stands.
+  if (dayPos) {
+    const feas = [...dgroups.values()].filter(g => g.kind === 'day' && g.feasible && g.pack).sort((a, b) => (a.claim.date < b.claim.date ? -1 : a.claim.date > b.claim.date ? 1 : a.claim.id < b.claim.id ? -1 : a.claim.id > b.claim.id ? 1 : 0)), ref = toXY(feas.length ? feas[0].center : { lng: 0, lat: 0 });
+    const meters = p => { const q = toXY(p); return [q[0] - ref[0], q[1] - ref[1]]; }, strips = g => g.leaves.map(l => { const v = g.pack.get(l.id), a = g.heading * Math.PI / 180, c = meters(v.slot); return { cx: c[0], cy: c[1], ux: Math.cos(a), uy: -Math.sin(a), half: widthOf(l.kind, l.count) / 2, thick: l.depth / 2 + 1.5 }; });
+    const res = separateGroups(feas.map(g => ({ id: g.id, key: g.claim.date, sigma: g.sigma, strips: strips(g) })));
+    for (const g of feas) {
+      const r = res.get(g.id); g.separation = { dx: 0, dy: 0, moved: false, unresolved: r.unresolved }; if (!r.moved) continue;
+      const moved = new Map(g.leaves.map(l => [l.id, { ...g.pack.get(l.id), slot: offsetLL(g.pack.get(l.id).slot, r.dx, r.dy) }]));
+      if (g.leaves.some(l => !insideBox(moved.get(l.id).slot, box, l.depth / 2 + 10))) { g.separation.unresolved = true; g.separation.why = 'the move that would clear the lines puts part of the group outside the loaded ground: it stays where it was laid out'; continue; }
+      g.pack = moved; g.separation = { dx: Math.round(r.dx * 10) / 10, dy: Math.round(r.dy * 10) / 10, moved: true, unresolved: r.unresolved };
+      for (const l of g.leaves) plans.get(l.id).day_notes.push({ kind: 'separation', claim: g.claim.id, dx_m: g.separation.dx, dy_m: g.separation.dy, why: `the lines of this position crossed those of an earlier position of the same day: the whole group is moved ${Math.round(Math.hypot(r.dx, r.dy))} m (at most 90 percent of its stated uncertainty of ${Math.round(g.sigma)} m)${r.unresolved ? '; the lines still touch' : ''} (plausible-procedural)` });
+    }
+  }
   for (const L of leaves) { const plan = plans.get(L.id); if (!plan || plan.status === 'unresolved') continue; for (const e of stopsOf.get(L.id)) { if (!carried.has(e.id)) carried.set(e.id, []); carried.get(e.id).push(L); } }
   const slotOf = new Map();                                                      // `${po}|${unit}` -> { slot, headingDeg, center, sigma }
   for (const [poId, ls] of carried) {
@@ -350,7 +364,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
         const arr_by = hour ? null : clock ?? sameRun ?? (st === 'first' || st === 'intermediate' || st === 'evening' ? EV : null);
         const d = {
           id: it.eid, kind: g.kind, claim: c.id, sheet: g.sheet, date: c.date, owner: g.owner, via: g.via, feasible: g.feasible, why_not: g.why_not, place: dayPlace(g), placeSigma: g.sigma, tier: c.tier, group_size: g.leaves.length,
-          slot: v ? v.slot : null, headingDeg: g.heading, row: v ? v.row : null, col: v ? v.col : null, window: g.window,
+          slot: v ? v.slot : null, headingDeg: g.heading, row: v ? v.row : null, col: v ? v.col : null, window: g.window, separation: g.separation || null,
           dep_not_before: hour ? -Infinity : g.window.from, arr_not_before: hour ? isoToMin(c.t_start_iso) : -Infinity, arr_not_after: hour ? isoToMin(c.t_end_iso) : g.window.to,
           required_by: sameRun,
           // contract 1.7: the line state and its window rule
