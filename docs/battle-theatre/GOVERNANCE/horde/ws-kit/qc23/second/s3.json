@@ -1,0 +1,329 @@
+[
+{
+"id": "us-art-corps:0297",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0297",
+"unit_id": "us-2c-art-1rib",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 3
+},
+"wounded": {
+"officers": 1,
+"enlisted": 17
+},
+"missing": {
+"enlisted": 1
+},
+"total": null,
+"period": "1863-07-02",
+"scope": "battery",
+"note": "one officer wounded, three men killed, seventeen wounded and one taken prisoner"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "us-art-corps:0002",
+"report_id": null,
+"offset": 591274,
+"quote": "Our casualties of July 2d were one ofllicer wounded, three men killed, seventeen wounded and one taken prisoner",
+"note": "Battery B's history (1894), the casualties of 2 July. Hazard's report says 1 killed, 7 wounded and 2 missing for the same day (a separate line, basis report_statement); the return for 1 to 4 July gives 28.",
+"anchor": [
+{
+"text": "in number. 1863.] FIRST RHODE ISLAND LIGHT ARTILLERY. 203",
+"offset": 588582
+}
+],
+"distinct_basis": "This line and the statement on OR27-1 p. 177 count different things (period 1863-07-02 against 1863-07-01/1863-07-04), so their figures are not rival values of one quantity.",
+"conflict": {
+"key": "us-2c-art-1rib|casualties|loss-1863-07-02",
+"alt": "A"
+}
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "tier_too_high (unit named by neither quote nor anchor)",
+"what_is_wrong": "Documented line quotes 'Our casualties of July 2d ...' (no unit named) and its only anchor is the running head 'FIRST RHODE ISLAND LIGHT ARTILLERY. 203', which names the regiment, not Battery B; the other Battery B lines of this source (0288-0291) anchor the head 'HISTORY OF BATTERY B', and DEC-QC19-TIER made the Battery E lines with an anchor naming the regiment but not the battery inferred. Figures (1 officer wounded, 3 killed, 17 wounded, 1 prisoner), day 2 July and conflict set against Hazard (1/7/2) and the return (28) are right.",
+"proposed_correction": "Make the line inferred (note: the book is the history of Battery B, named by the title/head of p.204 and not by quote or anchor) or add the anchor '204 HISTORY OF BATTERY B' printed ~400 chars after the quote.",
+"source_passage_evidence": "Rhodes 1894 offset 591274: 'Our casualties of July 2d were one officer wounded, three men killed, seventeen wounded and one taken prisoner'; anchor at 588582 is the p.203 head FIRST RHODE ISLAND LIGHT ARTILLERY"
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0106",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0106",
+"unit_id": "us-art-reserve-mcgilvery-pac",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"officers": 5,
+"enlisted": 18
+},
+"missing": {
+"enlisted": 3
+},
+"total": 28,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+2,
+5,
+18,
+null,
+3,
+28
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Pennsylvania Light, Batteries C and F"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 606721,
+"quote": "Lieut. Ctol. Frbemak McGilvery.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 28"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. One row for Batteries C and F together. The OCR lacks the row label; the quote is the commander line that heads the block. The row is named by its printed label, 'Pennsylvania Light, Batteries C and F' (read on the scan, p. 187), under the heading 'First Volunteer Brigade. Lieut. Col. Freeman McGilvery.'. The unit was not engaged on 1 July: Tyler's report has the remaining batteries of the Reserve leaving Taneytown 'at early dawn' of 2 July under McGilvery and reporting to him with the ammunition train 'about 10.30 a. m.' (Tyler, OR27-1-R315 p. 872), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"waive_rules": {
+"TIER_UNIT": "The row is named by its printed label, 'Pennsylvania Light, Batteries C and F' (label_read, read on the scan); the rule's terms for a battery (its commander's surname) are not printed in the row, and the quote is the commander line of the block."
+}
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note_pronoun_ambiguous",
+"what_is_wrong": "Note says Tyler's report has the batteries \"leaving Taneytown ... under McGilvery and reporting to him with the ammunition train\"; in Tyler's report they reported to Tyler (the writer), not McGilvery. The pronoun reads as McGilvery. Figures verified on scan (Pa C&F -,2,5,18,-,3,28; label and brigade heading as read).",
+"proposed_correction": "Say \"reporting to Tyler\" (or \"to him, the general commanding the Reserve\") in the shared DEC-QC20-ROWDAY sentence.",
+"source_passage_evidence": "OR27-1 p.872 Tyler: \"The remainder of the reserve batteries, having been ordered to join me, left Taneytown at early dawn, under command of Major McGilvery, and reported to me with the ammunition train about 10.30 a. m.\"; scan p.187 row \"Pennsylvania Light, Batteries C and F\" -,2,5,18,-,3,28."
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0193",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0193",
+"unit_id": "us-art-reserve-mcgilvery-5ma",
+"field": "strength",
+"value": {
+"low": 104,
+"high": 104,
+"men": "officers_and_men",
+"officers": 4,
+"enlisted": 100,
+"scope": "battery",
+"text_figure": "4 officers and 100 men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R318",
+"printed_page": 884,
+"offset": 3119992,
+"quote": "E, Massachusetts Artillery, 4 officers and 100 men",
+"note": "Taken into action in the battle of 2 and 3 July. The footnote names no day (the asterisk stands after McGilvery's signature, on the report that the footnote belongs to). as_of is 2 to 3 July 1863 from the opening of McGilvery's own report, which says that it reports 'the part taken by the First Volunteer Brigade, Artillery Reserve, and other batteries under my command, in the battle near Gettysburg, Pa., July 2 and 3' (p. 881; the first anchor is that sentence up to the place, the opening printing the days after it) and names the Ninth and Fifth Massachusetts Batteries among the brigade's batteries (second anchor). The line is inferred: the days and the unit are read from that opening, some 13,000 characters before the footnote, and neither the quote nor the footnote carries them. Footnote to the report of McGilvery (OR27-1-R318, p. 884; it stands at the foot of the page where Phillips's report begins): the number taken into action by the First Volunteer Brigade, battery by battery. The OCR misprints two of the figures (3 for 2 officers of the Fifteenth New York, i for 5 officers of C and F); the scan reads 15 officers and 368 men in all, which is the sum of the four batteries.",
+"waive_numbers": "104 is 4 officers plus 100 men",
+"anchor": [
+{
+"text": "the First Volunteer Brigade, Artillery Reserve, and other batteries under my command, in the battle near Gettysburg, Pa.,",
+"offset": 3104104
+},
+{
+"text": "Ninth and Fifth Massachusetts Batteries, Captains Bigelow and Phillips",
+"offset": 3104360
+}
+],
+"waive_rules": {
+"ASOF_WIDE": "the only day near the quote is the head of Phillips's report, which the text layer prints 'July 3 and 3' (the scan: 2 and 3); the footnote belongs to McGilvery's report of 2 and 3 July, whose opening (p. 881) prints 'July 2 and 3'"
+}
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "borderline",
+"class": "note: asterisk position / distance",
+"what_is_wrong": "The note says 'the asterisk stands after McGilvery's signature, on the report that the footnote belongs to' and that the unit and days are read 'some 13,000 characters before the footnote'. On the scan (printed p.884) the asterisk stands after the last sentence of McGilvery's report ('Captains Phillips' and Bigelow's conduct was gallant in the extreme.*'), BEFORE the signature 'F. McGILVERY'; the opening anchors (p.881, offsets 3104104/3104360) are about 15,900 characters before the quote, not 13,000. Figures (E Mass. 4 officers and 100 men; sum 4+4+2+5=15 officers, 100+100+68+100=368) and the 2-3 July span (Phillips fought on the 2d and the 3d) are right.",
+"proposed_correction": "Say 'the asterisk stands at the end of McGilvery's report, after \"gallant in the extreme.\" and before his signature' and 'some 15,900 characters before the footnote' (or drop the distance).",
+"source_passage_evidence": "Scan pdf p.908 (printed 884): '...gallant in the extreme.* / F. McGILVERY, Lieutenant-Colonel, Commanding Brigade.' footnote '* The number taken into action by this brigade was as follows: E, Massachusetts Artillery, 4 officers and 100 men; Ninth Massachusetts, 4 officers and 100 men; Fifteenth New York, 2 officers and 68 men; and C and F, Pennsylvania Artillery, 5 officers and 100 men; making a total of 15 officers and 368 men.' Phillips R319 describes the battery in action on 2 July (4 p.m.) and 3 July."
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0194",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0194",
+"unit_id": "us-art-reserve-mcgilvery-9ma",
+"field": "strength",
+"value": {
+"low": 104,
+"high": 104,
+"men": "officers_and_men",
+"officers": 4,
+"enlisted": 100,
+"scope": "battery",
+"text_figure": "4 officers and 100 men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R318",
+"printed_page": 884,
+"offset": 3120052,
+"quote": "Ninth Massachusetts, 4 officers and 100 men",
+"note": "Taken into action in the battle of 2 and 3 July. The footnote names no day (the asterisk stands after McGilvery's signature, on the report that the footnote belongs to). as_of is 2 to 3 July 1863 from the opening of McGilvery's own report, which says that it reports 'the part taken by the First Volunteer Brigade, Artillery Reserve, and other batteries under my command, in the battle near Gettysburg, Pa., July 2 and 3' (p. 881; the first anchor is that sentence up to the place, the opening printing the days after it) and names the Ninth and Fifth Massachusetts Batteries among the brigade's batteries (second anchor). The line is inferred: the days and the unit are read from that opening, some 13,000 characters before the footnote, and neither the quote nor the footnote carries them. Footnote to the report of McGilvery (OR27-1-R318, p. 884; it stands at the foot of the page where Phillips's report begins): the number taken into action by the First Volunteer Brigade, battery by battery. The OCR misprints two of the figures (3 for 2 officers of the Fifteenth New York, i for 5 officers of C and F); the scan reads 15 officers and 368 men in all, which is the sum of the four batteries.",
+"waive_numbers": "104 is 4 officers plus 100 men",
+"anchor": [
+{
+"text": "the First Volunteer Brigade, Artillery Reserve, and other batteries under my command, in the battle near Gettysburg, Pa.,",
+"offset": 3104104
+},
+{
+"text": "Ninth and Fifth Massachusetts Batteries, Captains Bigelow and Phillips",
+"offset": 3104360
+}
+]
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "defect",
+"class": "note-print",
+"what_is_wrong": "Value (4 officers, 100 men = 104 for the Ninth Massachusetts), quote, tier and as_of read correctly on the scan. But the note says \"the asterisk stands after McGilvery's signature\"; in the print (p. 884, pdf 908) the asterisk stands at the end of the text, on \"extreme.*\", before the signature \"F. McGILVERY, Lieutenant-Colonel, Commanding Brigade\" (the signature is the next line, right-aligned). Minor wording defect.",
+"proposed_correction": "Say the asterisk stands at the end of the report text (\"gallant in the extreme.*\"), above McGilvery's signature.",
+"source_passage_evidence": "OR27-1 p. 884: \"...conduct was gallant in the extreme.* F. McGILVERY, Lieutenant-Colonel, Commanding Brigade.\" and footnote \"* The number taken into action by this brigade was as follows: E, Massachusetts Artillery, 4 officers and 100 men; Ninth Massachusetts, 4 officers and 100 men; ...\""
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0222",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0222",
+"unit_id": "us-art-reserve-fitzhugh-1nyg",
+"field": "horses",
+"value": {
+"present": null,
+"serviceable": null,
+"unserviceable": null,
+"lost": null,
+"killed": 14
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R334",
+"printed_page": 901,
+"offset": 3180991,
+"quote": "8 men wounded, 14 horses killed, and a very light loss",
+"note": "Ames's report for the two days: 'My loss in the two days' fighting' (2 and 3 July 1863; the battery came up with the Artillery Reserve on 2 July).",
+"anchor": [
+{
+"text": "Sir: I have the honor to submit the following report of the operations of Company G, First New York Light Artillery, in the battle of Gettysburg, Pa., on July 2 and 3 : At 11 o'clock on the morning of the 2d, I received orders from headquarters Artillery Reserve to report with my battery to Major- General Sickles, commanding Third Army Corps.",
+"offset": 3175675
+},
+{
+"text": "of Company G, First New York Light Artillery, in",
+"offset": 3175761
+},
+{
+"text": "At daylight on the morning of the 3d, I refilled with ammunition and reported to reserve headquarters, and received orders to move forward near the Frederick and Gettysburg pike, and there await further orders.",
+"offset": 3179661
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note: arrival not printed in the quoted report",
+"what_is_wrong": "The note adds '(the battery came up with the Artillery Reserve on 2 July)'. Ames's own report (R334) prints no arrival: its anchor only says 'At 11 o'clock on the morning of the 2d, I received orders from headquarters Artillery Reserve to report ... to Major-General Sickles'. Held reports of the same brigade differ: Fitzhugh (R330 p.895, Fourth Volunteer Brigade, to which Battery G belongs) prints 'Arriving on the field from Taneytown about 8 a. m. July 2'; Tyler (R315 p.872) prints that on the evening of 1 July he went to Gettysburg with the brigades of Ransom and Fitzhugh and encamped that night on the Taneytown road near Two Taverns (DEC-QC20-ROWDAY records this conflict). The values (14 horses killed, 8 men wounded, two days) and as_of 2-3 July are right.",
+"proposed_correction": "Drop the parenthetical, or say 'Fitzhugh (R330 p.895) has the brigade arrive on the field about 8 a. m. on 2 July; Tyler (R315) has it go to Gettysburg on the evening of 1 July'.",
+"source_passage_evidence": "Ames R334 p.901: 'My loss in the two days' fighting consisted of 8 men wounded, 14 horses killed, and a very light loss and breakage of materiel' (11 horses on the 2d + 3 on the 3d); anchor 'At 11 o'clock on the morning of the 2d, I received orders from headquarters Artillery Reserve'. Fitzhugh R330 p.895; Tyler R315 pp.872-873."
+}
+]
+},
+{
+"id": "us-cav:0188",
+"line": {
+"type": "evidence",
+"id": "us-cav:0188",
+"unit_id": "us-cav-1d-gamble",
+"field": "strength",
+"value": {
+"low": 900,
+"high": 900,
+"men": "not_stated",
+"text_figure": "about 900 strong"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-06-21",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R338",
+"printed_page": 933,
+"offset": 3280113,
+"quote": "Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong",
+"note": "Gamble's report of the action at Upperville; three of the four regiments of the brigade, combined, about 900. Tier inferred: Gamble's report is headed June 22 and describes the fight 'of yesterday': 21 June is computed from the heading.",
+"anchor": [
+{
+"text": "of -Col. WiUiam Gamble, Eighth Illinois Cavalry,",
+"offset": 3278209
+}
+],
+"hedge": {
+"word": "about",
+"bound": "approx"
+},
+"waive_rules": {
+"ASOF_SRC_DAY": "Gamble's report is headed June 22 and describes the cavalry fight 'of yesterday', so the day is computed as 21 June (the ASOF_POINT waiver says so); the tokens the rule found belong to the table of the other report."
+}
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "unit_scope",
+"what_is_wrong": "value carries 900 for the unit First Brigade, First Division (us-cav-1d-gamble) with no scope, but the quote gives 900 only for \"Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry ... leading the column\" (the Third Indiana three squadrons, the Twelfth Illinois two squadrons). The same report, in its second sentence, prints the brigade: \"composed of the Eighth New York, Eighth Illinois, three squadrons Third Indiana, and two squadrons Twelfth Illinois Cavalry, with one section of the First U. S. Artillery ... in all about 1,600 strong\" - the brigade figure is not in any line of us-cav and the 900 reads as the brigade's.",
+"proposed_correction": "Add value.scope naming the three regiments leading the column (not the brigade) and, as its own line (inferred, as_of 21 June, hedge about), the brigade's \"about 1,600 strong\" from the same report p.932; the note's \"three of the four regiments\" should say three squadrons / two squadrons for the Third Indiana and Twelfth Illinois.",
+"source_passage_evidence": "OR27-1-R338 Gamble p.932: \"in all about 1,600 strong\"; p.933 \"Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column\""
+}
+]
+}
+]
