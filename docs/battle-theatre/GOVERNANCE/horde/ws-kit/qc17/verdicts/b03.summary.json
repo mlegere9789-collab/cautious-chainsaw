@@ -1,0 +1,118 @@
+{
+ "batch": "b03",
+ "lines_in_batch": 68,
+ "lines_read": 68,
+ "counts_by_sample": {
+  "s1": {
+   "defect": 4,
+   "borderline": 5,
+   "ok": 12
+  },
+  "main": {
+   "ok": 32,
+   "borderline": 3,
+   "defect": 4
+  },
+  "s2": {
+   "ok": 8
+  }
+ },
+ "counts_total": {
+  "defect": 8,
+  "ok": 52,
+  "borderline": 8
+ },
+ "defects": [
+  {
+   "id": "cs-early:0183",
+   "sample": "s1",
+   "class": "note_unsupported_figure"
+  },
+  {
+   "id": "us-art-reserve-horse:0264",
+   "sample": "main",
+   "class": "note_wrong_attribution"
+  },
+  {
+   "id": "army-hq:0034",
+   "sample": "main",
+   "class": "note_false_statements"
+  },
+  {
+   "id": "cs-cav:0099",
+   "sample": "main",
+   "class": "name_not_as_printed"
+  },
+  {
+   "id": "us-1c:0735",
+   "sample": "s1",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "cs-early:0141",
+   "sample": "s1",
+   "class": "note_unsupported_figure"
+  },
+  {
+   "id": "cs-early:0147",
+   "sample": "s1",
+   "class": "note_unsupported_figure"
+  },
+  {
+   "id": "us-2c-1d:0192",
+   "sample": "main",
+   "class": "as_of_too_wide"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-3c-1d:0342",
+   "sample": "main",
+   "class": "basis_label"
+  },
+  {
+   "id": "us-2c-2d3d:0379",
+   "sample": "s1",
+   "class": "value_beyond_quote"
+  },
+  {
+   "id": "us-1c:0378",
+   "sample": "s1",
+   "class": "dropped_fact_day"
+  },
+  {
+   "id": "army-hq:0044",
+   "sample": "s1",
+   "class": "dropped_fact"
+  },
+  {
+   "id": "cs-cav:0253",
+   "sample": "s1",
+   "class": "tier_relevance_captured_arms"
+  },
+  {
+   "id": "us-2c-1d:0280",
+   "sample": "main",
+   "class": "name_not_as_printed"
+  },
+  {
+   "id": "us-1c:0859",
+   "sample": "s1",
+   "class": "note_misreads_row"
+  },
+  {
+   "id": "cs-anderson:0204",
+   "sample": "main",
+   "class": "value_beyond_field"
+  }
+ ],
+ "unreadable": [],
+ "notes": [
+  "All 68 lines read against the text layer at the stored offset (quote found at offset on every line) and, for every line with image_read, image_row or ocr_corrected, against a fresh render of the scan page from the held PDFs (OR27-1, OR27-2, NY at Gettysburg v3 PDF); 300 dpi where the line says 300, 200-250 dpi elsewhere, which sufficed for every figure read.",
+  "Lines that cite roll-reads/*.txt (Wisconsin roster, Bates) were checked against that held roll-read text; no scan of those rolls was re-rendered (not required: no image_read/ocr_corrected mode on them).",
+  "Duplicate in batch: us-2c-2d3d:0482 appears twice (main and s1); both verdicts written (identical).",
+  "Systematic observation: the tool places Pleasonton's unnumbered Brandy Station report (p.1044-46) in report R378 (Lowell's report No. 378); the same lumping affects any quote from that report (us-art-reserve-horse:0264 and its sibling :0267 'in Lowell's words' - :0267 not in this batch).",
+  "Siblings sharing a defect with a b03 line (not in this batch, listed for the integrator): cs-early dress lines for every regiment of Early's division carry the same note with 'some 5,000 men' (b03 holds 0183, 0141, 0147); us-art-reserve-horse:0267 'in Lowell's words'; us-1c:0377/0378-type lines for the 12th/15th Vermont."
+ ],
+ "reader": "independent reader QC-17 b03; snapshot 60adb4806760906e2a20b2ad29678c20b754ccf5"
+}
