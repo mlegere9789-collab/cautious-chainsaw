@@ -20,6 +20,9 @@ test('the shadow program is given the reveal each frame (the same disc as the co
   assert.ok(/shadow: Object\.fromEntries\(\[[^\]]*'uReveal'/.test(src), 'the shadow uniform list has uReveal');
   const f = between('  shadow(gl, cascade, R, cam) {', '  destroy() {'); assert.ok(/gl\.uniform4f\(U\.uReveal, rv\.x, rv\.z, rv\.r, rv\.w\)/.test(f), 'set in the shadow pass'); assert.ok(/this\.reveal \|\|/.test(f), 'from the same disc');
 });
+test('the colour pass drops its share through the same function, by the share it computed once at the top of main (rvS), so that what is drawn and what is shadowed are one rule', () => {
+  const col = between('const TREE_FS = ', '// ---------'); assert.ok(/float rvS = uReveal\.w > 0\.0 \? revealShare\(vWp\.xz, uReveal\) : 0\.0;/.test(col)); assert.ok(/if \(rvS > 0\.0\) \{ float rv = rvS; if \(hsh\(/.test(col), 'the discard reads rvS'); assert.ok(/ao = mix\(ao, 1\.0, rvS\)/.test(col), 'and the sky light of what the reveal shows');
+});
 test('a full canopy keeps its whole shadow: with no reveal (w 0) nothing is dropped', () => {
   const sh = between('const TREE_SHADOW_FS = ', 'const TREE_FS = '); assert.ok(/uReveal\.w > 0\.0/.test(sh), 'guarded by the strength');
 });
@@ -32,6 +35,9 @@ test('withRevealShadow: zero by day, at dusk, with no reveal and with the adapta
   assert.equal(withRevealShadow(tintN, 0), tintN, 'no reveal: the very same tint'); assert.equal(withRevealShadow(tintN, 1, false), tintN, 'adaptation off: the same tint'); assert.equal(withRevealShadow(tintN, NaN), tintN);
   assert.ok(withRevealShadow({ ...tintN, shadow: 0.9 }, 1).shadow === 0.9, 'a stronger adaptation weight is kept'); const full = withRevealShadow({ ...tintN, night: 1 }, 1).shadow; assert.ok(Math.abs(full - REVEAL_SHADOW) < 1e-12, 'full night, full reveal: REVEAL_SHADOW'); assert.ok(REVEAL_SHADOW <= 1);
   let p = 0; for (let w = 0; w <= 1.0001; w += 0.1) { const v = withRevealShadow(tintN, w).shadow || 0; assert.ok(v >= p - 1e-12, 'monotone in the reveal strength'); p = v; } assert.equal(withRevealShadow(tintN, 7).shadow, withRevealShadow(tintN, 1).shadow, 'w clamped at 1');
+});
+test('the lift is proportional to the strength of the reveal and to how much night there is (not a switch): half the reveal is half the lift, a night of 0.4 gives half the lift of a night of 0.8', () => {
+  const at = (n, w) => withRevealShadow({ night: n, warm: 0, grey: 0, shadow: 0 }, w).shadow || 0; assert.ok(Math.abs(at(0.8, 0.5) - 0.5 * at(0.8, 1)) < 1e-12, 'half the reveal'); assert.ok(Math.abs(at(0.4, 1) - 0.5 * at(0.8, 1)) < 1e-12, 'half the night'); assert.ok(at(0.8, 0.25) < at(0.8, 0.5) && at(0.8, 0.5) < at(0.8, 1));
 });
 test('the lift it makes stays a lift, not a wash: every channel is at most the grade\'s own bound and the total stays under 48', () => {
   const base = computeGrade(tintN), g = computeGrade(withRevealShadow(tintN, 1)); g.lift.forEach((v, i) => { assert.ok(v >= base.lift[i] && v - base.lift[i] <= SHADOW_LIFT * REVEAL_SHADOW + 0.11); assert.ok(v < 48); }); assert.deepEqual(g.mul, base.mul, 'the hue of the night is untouched'); assert.equal(g.vignette, base.vignette);

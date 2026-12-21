@@ -32,6 +32,6 @@ test('deterministic: the same cues in any order give the same plan', () => {
   const a = mk(130), b = [...a].reverse(); assert.deepEqual(JSON.parse(JSON.stringify(planCues(a))), JSON.parse(JSON.stringify(planCues(b))));
 });
 test('the overlay draws the rays and the ring of every firing regiment in the loop, and the words from the plan (after the loop, nearest first); the old per-regiment text is gone', () => {
-  const o = fs.readFileSync(new URL('../src/overlay.mjs', import.meta.url), 'utf8'); assert.ok(/import \{ planCues, clusterText \} from '\.\/cue-plan\.mjs'/.test(o)); assert.ok(/this\.cueQueue/.test(o)); assert.ok(/flushCues\(c, tMin\)/.test(o));
+  const o = fs.readFileSync(new URL('../src/overlay.mjs', import.meta.url), 'utf8'); assert.ok(/import \{ planCues, clusterText \} from '\.\/cue-plan\.mjs'/.test(o)); assert.ok(/this\.cueQueue/.test(o)); assert.ok(/if \(this\.show && this\.cueQueue\.length\) this\.flushCues\(c, tMin\);/.test(o), 'the plan is flushed after the loop');
   assert.ok(!/if \(p\[2\] < 900\) \{ this\.label\(c, 'firing · ' \+ w\.tier/.test(o), 'the text is no longer written in the loop');
 });

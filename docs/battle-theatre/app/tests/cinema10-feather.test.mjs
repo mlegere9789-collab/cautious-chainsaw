@@ -20,6 +20,9 @@ test('featherAlpha: 0 at and under the outline value, 1 above the inside value, 
 test('two units that share an edge are one cover: no dip at the seam (the feather is only at the outer edge of the union, never between two grounds)', () => {
   const cov = buildCoverage(model([rect(-100, -100, 0, 100), rect(0, -100, 100, 100)]), ident, { W: 400, H: 400 }); for (const x of [-4, -1, 0, 1, 4]) assert.ok(featherAlpha(at(cov, x, 0)) > 0.97, 'seam at ' + x);
 });
+test('two units that overlap are one cover too: no hole where both are (the raster is a union, not a count)', () => {
+  const cov = buildCoverage(model([rect(-100, -100, 20, 100), rect(-20, -100, 100, 100)]), ident, { W: 400, H: 400 }); for (const x of [-30, -10, 0, 10, 30]) assert.ok(featherAlpha(at(cov, x, 0)) > 0.97, 'overlap at ' + x);
+});
 test('a hole is not covered (even-odd): the ring inside another is outside the cover', () => {
   const cov = buildCoverage(model([[rect(-100, -100, 100, 100), rect(-30, -30, 30, 30)]]), ident, { W: 400, H: 400 }); assert.ok(at(cov, 0, 0) < 0.01, 'inside the hole'); assert.ok(at(cov, 60, 0) > 0.99, 'in the ring');
 });
@@ -29,5 +32,5 @@ test('a unit that is not ground cover (a building, a road class not in the class
 test('the product wires it: the coverage is built with the decals, uploaded as an R8 texture on its own unit, read by the decal program (feather off while the tier overlay paints the polygons), drawn blended, and the vegetation notice says so', () => {
   const g = fs.readFileSync(new URL('../src/ext/vegetation/gl.mjs', import.meta.url), 'utf8'), ix = fs.readFileSync(new URL('../src/ext/vegetation/index.mjs', import.meta.url), 'utf8');
   assert.ok(/uniform sampler2D uCov; uniform vec4 uCovG;/.test(g)); assert.ok(/if \(uOverlay > 0\.5\) a = 1\.0;/.test(g), 'the tier overlay is exact'); assert.ok(/if \(a < 0\.01\) discard;/.test(g)); assert.ok(/gl\.enable\(gl\.BLEND\); gl\.blendFunc\(gl\.SRC_ALPHA, gl\.ONE_MINUS_SRC_ALPHA\)/.test(g), 'blended'); assert.ok(/R8/.test(g));
-  assert.ok(/buildCoverage/.test(ix)); assert.ok(/feather/i.test(ix), 'said in the layer\'s own words');
+  assert.ok(/coverage = buildCoverage\(model, project, ground\);/.test(ix), 'built with the decals'); assert.ok(/\{ ground, shell: wantShell\(\), coverage \}/.test(ix), 'and given to the layer'); assert.ok(/feather/i.test(ix), 'said in the layer\'s own words');
 });
