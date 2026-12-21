@@ -52,6 +52,8 @@ def day1_findings(o):
     n = o.get('note')
     if not a or str(a[0]) != '1863-07-01' or not isinstance(n, str):
         return []
+    if o.get('basis') in RU.TABLE_BASES:                      # QC 19 (DEC-QC19-HEADING): a row of a table or return is dated by its heading, as ASOF_CORPS_DAY1 reads it; the note says why the unit's own first day is not entered
+        return []
     m = _NOT_ENGAGED.search(n)
     if m:
         return [('NOTE_DAY1_ARRIVAL', 'as_of begins on 1 July but the note says %r: start the line on 2 July, the first day the unit\'s reports give, or say why 1 July stands' % m.group(0))]

@@ -4816,3 +4816,14 @@ Lane: the 27 lines that the rule QUOTE_NAMES_UNIT_DESIG still listed (us-2c-1d 1
 
 ### Checks
 26 groups plain (`--coverage --require-complete`) and `--strict`: exit 0 each, 0 errors. `kit_evidence_selftest.py` 222 checks, 0 failed. `tests/governance/test_kit_evidence_*.py`: 525 passed, 0 skipped. `check_governance.py` exit 0.
+
+## QC-19 fixes, part B: days, tiers, supersessions and conventions (December 2026)
+
+Lane: the QC-19 confirmed lines of the classes day, tier and supersession, and three conventions the second readers raised (main sample 5.7% (3.6-8.9), changed lines 7.5%, target 2%). Record: `qc19/APPLIED-B.md` (line by line, found / fixed / left), `qc19/CHANGED-IDS-B.json` (162 lines, one added: us-1c:0885, Musser's report of the first day). Decisions: DEC-QC19-HEADING, DEC-QC19-SUPERSEDE, DEC-QC19-TIER, DEC-QC19-LISTDAY in `decision_log.md`.
+
+- Convention (a): a row of a table or return carries the span the table prints, for every unit (89 rows of us-2c-2d3d, us-3c-1d and us-3c-2d back from 2-4 July to 1-4 July); the unit's first day on the field is in the note. Lines that are not table rows keep the QC-18 start on the unit's first day at tier inferred.
+- Convention (b): 19 commander lines no longer supersede the documented table line whose days they do not share; the checker reads two commander lines of one order with no common day as two moments.
+- Convention (c): documented means what the quote or anchors print; 4 lines of Battery E became inferred, 9 lines of McLaws's division became documented on the scan reading (6 crops, `--verify-images` ok).
+- Days read on the source: 17 list lines narrowed to the one day a report, roll or inscription of the unit gives (Willard 2 July, Sherrill 3 July, Revere, Thoman and Pohlman 2 July, Keene, Ellis and Cromwell 2 July, Betzenberger 1 July and others); us-5c:0193 to 2 July, us-1c:0531 to 1-2 July, us-2c-1d:0079 to 2-3 July, cs-art-3c:0074 to 1-2 July, us-1c:0705 to 14-29 April.
+- Rules (tools/bt/kit_evidence_qc19b.py, 10 tests, 7 selftest checks): SUPERSEDE_DAY (19 hits, 19 true), RETURN_SPAN_NARROWED (89, 89), LIST_DAY_WIDER (7, 7), at error; 0 unwaived hits in the 26 groups. NOTE_DAY1_ARRIVAL no longer reads table or return rows.
+- Checks: 26 groups plain and strict exit 0; selftest 229 checks, 0 failed; 535 tests of tests/governance/test_kit_evidence_*.py passed; check_governance.py exit 0.

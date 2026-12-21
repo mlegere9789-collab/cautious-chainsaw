@@ -9576,18 +9576,25 @@
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which reads '16th Georgia, Col. Goode Bryan.'): the page prints '16th Georgia, Col. Goode Bryan.' where the text layer prints 'Ifith Georgi.i, Col. (roode Brvan.'; DEC-OCR-NAME"
   },
   "cs-mclaws:0175": {
-   "sha": "48c62d845e472fa1",
+   "sha": "e82df5faf8bb1d37",
    "page": 283,
    "source_id": "OR27-2",
    "pdf_page": 289,
    "dpi": 300,
    "reading": "visual+tesseract",
    "verdict": "corrected",
-   "numbers": [],
+   "numbers": [
+    "18"
+   ],
    "corrections": [
     {
-     "ocr": "I.ieat.",
-     "printed": "Lieut.",
+     "ocr": "-ISth Mississiii]ii:",
+     "printed": "18th Mississippi:",
+     "kind": "name"
+    },
+    {
+     "ocr": "Grii'lin. I.ieat.",
+     "printed": "Griffin. Lieut.",
      "kind": "name"
     },
     {
@@ -9596,9 +9603,9 @@
      "kind": "name"
     }
    ],
-   "crop_sha256": "acc91a8f73e12fd643ce4654ac144ba281bf74abd75571a2ef75896e2bc57a3a",
+   "crop_sha256": "34957c1e6a30eb6088afb0e7338a24fe95bb259910206ef7f0df96c49b09aefb",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0175.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which reads 'Luse'): the page prints 'Lieut. Col. W. H. Luse.' where the text layer prints 'I.ieat. Col. \\V. H. Luse.'; DEC-OCR-NAME"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '18th Mississippi: Col. T. M. Griffin. Lieut. Col. W. H. Luse.' where the text layer prints '-ISth Mississiii]ii: Col. T. M. Grii'lin. I.ieat. Col. \\V. H. Luse.'; DEC-OCR-NAME"
   },
   "us-3c-1d:0040": {
    "sha": "3fe7f7a8f672a80a",
@@ -11610,6 +11617,143 @@
    "crop_sha256": "cef222ffb48208290e3209d01d1c3085b690c8ee7652dc06817f147aa4dbc11a",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0080.png",
    "method": "the page rendered at 300 dpi and the crop of Hugo's closing paragraph read by eye: the scan prints 'until July 27' (the text layer prints 37) and 'when I assumed command, Captain Gruett commanded the regiment'"
+  },
+  "cs-mclaws:0167": {
+   "sha": "2a9f0756b6f46a9c",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "17"
+   ],
+   "corrections": [
+    {
+     "ocr": "'ITtii",
+     "printed": "17th"
+    },
+    {
+     "ocr": "Holdr.",
+     "printed": "Holder.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0a99738bed6d76f33a92cd292ca092f2ccb531a0e61d68e73c9713b874f39160",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0167.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '17th Mississippi : Col. W. D. Holder.' where the text layer prints ''ITtii Mississippi : Col. W. D. Holdr.'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0168": {
+   "sha": "eb8e68071a7beb93",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "17"
+   ],
+   "corrections": [
+    {
+     "ocr": "'ITtii",
+     "printed": "17th"
+    },
+    {
+     "ocr": "Holdr.",
+     "printed": "Holder.",
+     "kind": "name"
+    },
+    {
+     "ocr": "C, p'iser.",
+     "printed": "C. Fiser.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0360a981cef4a97e657e19db024a4c12ba7225129ac074bb4fc8083eb949c076",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0168.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '17th Mississippi : Col. W. D. Holder. Lieut. Col. John C. Fiser.' where the text layer prints ''ITtii Mississippi : Col. W. D. Holdr. Lieut. Col. John C, p'iser.'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0169": {
+   "sha": "11764132a1206d47",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "18"
+   ],
+   "corrections": [
+    {
+     "ocr": "-ISth Mississiii]ii:",
+     "printed": "18th Mississippi:",
+     "kind": "name"
+    },
+    {
+     "ocr": "Grii'lin.",
+     "printed": "Griffin.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "39dd8e8208d228d3f9daf1a3ace565c8e3d0b5940a1fbdf7300cc2614a137fad",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0169.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '18th Mississippi: Col. T. M. Griffin.' where the text layer prints '-ISth Mississiii]ii: Col. T. M. Grii'lin.'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0170": {
+   "sha": "006ebe15883fe90f",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "18"
+   ],
+   "corrections": [
+    {
+     "ocr": "ISlh (Vor;;ia,",
+     "printed": "18th Georgia,",
+     "kind": "name"
+    },
+    {
+     "ocr": "Kutf.",
+     "printed": "Ruff.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "04602df40b37eaa738886792a44cd35fcb9721edb749d0e3a5cb738fde11b358",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0170.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '18th Georgia, Lieut. Col. S. Z. Ruff.' where the text layer prints 'ISlh (Vor;;ia, Lieut. Col. S. Z. Kutf.'; DEC-OCR-NAME"
+  },
+  "cs-mclaws:0171": {
+   "sha": "2a2eacdf4e2dbd16",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "51"
+   ],
+   "corrections": [
+    {
+     "ocr": ".\"list (;eoi-gia.",
+     "printed": "51st Georgia,",
+     "kind": "name"
+    },
+    {
+     "ocr": "Ball,",
+     "printed": "Ball."
+    }
+   ],
+   "crop_sha256": "3c08b2906a37617d3b6711951a710db25779c87d0e2cc0c09b395ac27b5e3c36",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0171.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf, printed page 283; crop kept in digit-reads): the page prints '51st Georgia, Col. E. Ball.' where the text layer prints '.\"list (;eoi-gia. Col. E. Ball,'; DEC-OCR-NAME"
   }
  }
 }

@@ -33,8 +33,13 @@ class NoteTruncated(unittest.TestCase):
 
 class Day1Arrival(unittest.TestCase):
     def test_snapshot_lines(self):
-        self.assertIn('NOTE_DAY1_ARRIVAL', codes(L['us-3c-1d:0089']))
-        self.assertIn('NOTE_DAY1_ARRIVAL', codes(L['us-2c-2d3d:0109']))
+        # QC 19 (DEC-QC19-HEADING): the two snapshot lines are rows of the return, dated by its heading; the rule reads the lines that are not rows of a table or return
+        self.assertNotIn('NOTE_DAY1_ARRIVAL', codes(L['us-3c-1d:0089']))
+        self.assertNotIn('NOTE_DAY1_ARRIVAL', codes(L['us-2c-2d3d:0109']))
+        for k in ('us-3c-1d:0089', 'us-2c-2d3d:0109'):
+            o = copy.deepcopy(L[k])
+            o['basis'] = 'casualty_list'
+            self.assertIn('NOTE_DAY1_ARRIVAL', codes(o))
 
     def test_narrowed_line_is_not_flagged(self):
         o = copy.deepcopy(L['us-2c-2d3d:0109'])

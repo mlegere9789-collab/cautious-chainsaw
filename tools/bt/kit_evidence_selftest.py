@@ -454,11 +454,29 @@ def qc18b_tests():
     ok('QC-18 SUPERSEDE_UNDERIVED: derived_from names the table line', not Q.supersede_underived([('g:0001', t), ('g:0002', dict(s, derived_from=['g:0001']))]))
 
 
+def qc19b_tests():
+    import kit_evidence_qc19b as Q
+    t = {'type': 'evidence', 'id': 'g:0001', 'field': 'commander', 'tier': 'documented', 'as_of': '1863-07-01/1863-07-03', 'value': {'name': 'A. B. Smith', 'order': 2}}
+    s = {'type': 'evidence', 'id': 'g:0002', 'field': 'commander', 'tier': 'inferred', 'as_of': '1863-08-06', 'supersedes': 'g:0001', 'value': {'name': 'A. B. Smith', 'order': 2}}
+    ok('QC-19 SUPERSEDE_DAY: a report line of 6 August supersedes the table line of 1-3 July', 'g:0002' in Q.supersede_day([('g:0001', t), ('g:0002', s)]))
+    ok('QC-19 SUPERSEDE_DAY: a line inside the days of the table line is not a hit', not Q.supersede_day([('g:0001', t), ('g:0002', dict(s, as_of='1863-07-02'))]))
+    ok('QC-19 commander lines whose windows share no day are two moments', len(Q.disjoint_parts('commander', [('g:0001', t), ('g:0003', dict(s, id='g:0003', supersedes=None))])) == 2)
+    row = {'type': 'evidence', 'id': 'g:0004', 'field': 'casualties', 'basis': 'casualty_return', 'as_of': '1863-07-01/1863-07-04',
+           'note': "as_of and period run from 2 July, the first day of the unit's action (below), to the end of the printed span of the return."}
+    ok('QC-19 RETURN_SPAN_NARROWED: a row whose note says as_of runs from the unit\'s first day', any(c == 'RETURN_SPAN_NARROWED' for c, _m in Q.line_findings(row)))
+    ok('QC-19 RETURN_SPAN_NARROWED: a row that carries the printed span is not a hit', not Q.line_findings(dict(row, note='as_of and period are the span the return prints.')))
+    lst = {'type': 'evidence', 'id': 'g:0005', 'unit_id': 'u', 'field': 'officer', 'basis': 'casualty_list', 'as_of': '1863-07-02/1863-07-03', 'value': {'name': 'John Doe', 'event': 'killed'}}
+    rep = {'type': 'evidence', 'id': 'g:0006', 'unit_id': 'u', 'field': 'officer', 'basis': 'report_text', 'as_of': '1863-07-02', 'value': {'name': 'J. Doe', 'event': 'killed'}}
+    ok('QC-19 LIST_DAY_WIDER: a list line wider than the report line of the same man and event', 'g:0005' in Q.list_day_wider([('g:0005', lst), ('g:0006', rep)]))
+    ok('QC-19 LIST_DAY_WIDER: a list line on the report line\'s day is not a hit', not Q.list_day_wider([('g:0005', dict(lst, as_of='1863-07-02')), ('g:0006', rep)]))
+
+
 def main():
     tests()
     qc16_tests()
     qc17_tests()
     qc18b_tests()
+    qc19b_tests()
     qc18_tests()
     plan_tests()
     try:
