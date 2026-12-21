@@ -23,6 +23,9 @@ test('a unit that does not lie on the ray (to the side) is not focused on, a rot
   const side = fp(40, 25, 1, 0, [-10, 10, -4, 4]); assert.ok(focusDistance(cam(0, 1.5, 0, 0, -0.02), flat, [side]) > 60, 'the ground far off');
   const th = 0.8, rot = fp(0, 30, Math.cos(th), Math.sin(th), [-40, 40, -3, 3]); const d = focusDistance(cam(0, 1.5, 0, 0, -0.02), flat, [rot]); assert.ok(d > 25 && d < 35, 'the rotated strip is crossed near 30 m: ' + d);
 });
+test('a footprint that is not symmetric about its centre is read in its own frame, not in its mirror (the first rank of a rotated strip whose lateral range is -1 to 70 m is met at 25.7 m, not at 28.6 m)', () => {
+  const th = 0.8, f = fp(0, 30, Math.cos(th), Math.sin(th), [-1, 70, -3, 3]); const d = focusDistance(cam(0, 1.5, 0, 0, -0.02), flat, [f]); assert.ok(d > 25.2 && d < 26.3, 'the ray enters the strip at 25.7 m: ' + d);
+});
 test('over a rising ground the height is the terrain’s: the ray is measured over the ground under each point', () => {
   const slope = (x, z) => 0.1 * z; const u = fp(0, 30, 1, 0, [-30, 30, -4, 4]); const c = cam(0, 1.5, 0, 0, Math.atan(0.1)); const d = focusDistance(c, slope, [u]); assert.ok(d > 24 && d < 28, 'the ray runs 1.5 m over the slope and meets the first rank at 26 m: ' + d);
 });

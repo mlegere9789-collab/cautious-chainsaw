@@ -20,6 +20,6 @@ test('the strength rises with the pitch and with the distance, the radius grows 
 });
 test('it is off outside the film view unless the viewer turns it on, and off when the viewer turns it off; the ground height is the terrain’s', () => {
   assert.equal(revealState(cam(240, -16), flat, { cinema: false, enabled: false }).w, 0); assert.ok(revealState(cam(240, -16), flat, { cinema: false, enabled: true }).w > 0.9, 'an explicit switch works in the normal view'); assert.equal(revealState(cam(240, -16), flat, { cinema: true, enabled: false }).w, 0);
-  const hill = (x, z) => 25; const r = revealState({ ...cam(240, -16), y: cam(240, -16).y + 25 }, hill, on); assert.ok(r.w > 0.9 && Math.abs(r.x) < 8, 'a ridge under the point looked at moves the camera and the target together');
+  const hill = (x, z) => 25; const r = revealState({ ...cam(240, -16), y: cam(240, -16).y + 25 }, hill, on); assert.ok(r.w > 0.9 && Math.abs(r.x) < 8 && Math.abs(r.z) < 8, 'a ridge under the point looked at moves the camera and the target together: ' + r.z);
 });
 test('no ground under the view ray (looking at the sky) gives no disc', () => { const r = revealState({ x: 0, y: 100, z: 0, yaw: 0, pitch: 0.2 }, flat, on); assert.equal(r.w, 0); });

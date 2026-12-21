@@ -7,7 +7,7 @@
 // data/placement.json v2 carries, besides `approach` and `positions` (the entries that drive geometry), `departures`, `activities` and `clauses` (EVERY key-position, night-position,
 // first-on-field and left-or-moved clause of the 44 ledger rows, each either transcribed or unresolved with its reason). The loader refuses any phrase that is not in the ledger cell.
 import { norm, nearestOnLine, sliceLine, boxCrossings, lineLength, distM, bearingDegLL, offsetLL, simplify, polylineLength, insideBox, toXY } from './gazetteer.mjs';
-import { separateGroups } from './separate.mjs';
+import { separateGroups, shiftedPack } from './separate.mjs';
 import { isoToMin } from '../clock.mjs';
 import { clockAgrees, printedPeriod } from './claim-clock.mjs';
 import { DIM, depthOf, widthOf, slotKind } from '../layout.mjs';
@@ -322,8 +322,8 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     const res = separateGroups(feas.map(g => ({ id: g.id, key: g.claim.date, sigma: g.sigma, strips: strips(g) })));
     for (const g of feas) {
       const r = res.get(g.id); g.separation = { dx: 0, dy: 0, moved: false, unresolved: r.unresolved }; if (!r.moved) continue;
-      const moved = new Map(g.leaves.map(l => [l.id, { ...g.pack.get(l.id), slot: offsetLL(g.pack.get(l.id).slot, r.dx, r.dy) }]));
-      if (g.leaves.some(l => !insideBox(moved.get(l.id).slot, box, l.depth / 2 + 10))) { g.separation.unresolved = true; g.separation.why = 'the move that would clear the lines puts part of the group outside the loaded ground: it stays where it was laid out'; continue; }
+      const depthOf = new Map(g.leaves.map(l => [l.id, l.depth])), moved = shiftedPack(g.pack, g.leaves.map(l => l.id), r.dx, r.dy, (slot, dx, dy) => offsetLL(slot, dx, dy), (id, slot) => insideBox(slot, box, depthOf.get(id) / 2 + 10));
+      if (!moved) { g.separation.unresolved = true; g.separation.why = 'the move that would clear the lines puts part of the group outside the loaded ground: it stays where it was laid out'; continue; }
       g.pack = moved; g.separation = { dx: Math.round(r.dx * 10) / 10, dy: Math.round(r.dy * 10) / 10, moved: true, unresolved: r.unresolved };
       for (const l of g.leaves) plans.get(l.id).day_notes.push({ kind: 'separation', claim: g.claim.id, dx_m: g.separation.dx, dy_m: g.separation.dy, why: `the lines of this position crossed those of an earlier position of the same day: the whole group is moved ${Math.round(Math.hypot(r.dx, r.dy))} m (at most 90 percent of its stated uncertainty of ${Math.round(g.sigma)} m)${r.unresolved ? '; the lines still touch' : ''} (plausible-procedural)` });
     }

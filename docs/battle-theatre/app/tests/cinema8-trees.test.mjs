@@ -17,7 +17,7 @@ test('the limbs are a valid tube mesh: BRANCH_COUNT limbs of BRANCH_MESH[1] segm
 });
 test('the shader: limbs (part above 1.5) are built in the vertex program, hidden beyond NEAR_BRANCH_M, kept out of the shadow pass and of the crown\u2019s sway flutter, drawn as bark; the crown has leaf cards near the eye; the reveal uniform is read in the crown', () => {
   assert.ok(/m\.z > 1\.5/.test(src), 'a limb branch in the vertex program'); assert.ok(/float trunkR\(/.test(src), 'trunk radius with a flared foot'); assert.ok(src.includes('branchP('), 'the limb path'); assert.ok(src.includes(`${'uNearBranch'}`), 'the limb distance is a uniform');
-  assert.ok(/TREE_SHADOW_VS[\s\S]{0,400}m\.z > 1\.5/.test(src) || /m\.z < 0\.5 \|\| m\.z > 1\.5/.test(src), 'no limb in the shadow pass');
+  assert.ok(src.includes('if (ib.y > keep || m.z < 0.5 || m.z > 1.5) { gl_Position = HID; return; }'), 'no limb (and no trunk) in the shadow pass');
   assert.ok(src.includes('leafCards(') && /float nearK = 1\.0 - smoothstep\(/.test(src), 'leaf cards fade in near the eye'); assert.ok(src.includes('uniform vec4 uReveal;'), 'the reveal uniform'); assert.ok(/uReveal\.w > 0\.0/.test(src), 'and it is read');
   assert.ok(/\['near', 'branch'\]/.test(src) && src.includes('branch: branchMesh('), 'the limb mesh is drawn in the near pass');
 });

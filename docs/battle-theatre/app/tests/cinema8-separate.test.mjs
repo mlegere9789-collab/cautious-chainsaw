@@ -4,7 +4,7 @@
 // Nothing is rotated, no unit is moved between groups, no group moves outside the claim's circle. Pure geometry in metres: this file checks it with constructed groups. Red first: no such module existed.
 //   node --test docs/battle-theatre/app/tests/cinema8-separate.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { separateGroups, stripsOverlap, SEPARATE } from '../src/history/separate.mjs';
+import { separateGroups, stripsOverlap, shiftedPack, SEPARATE } from '../src/history/separate.mjs';
 // a strip: centre (cx, cy), unit long axis (ux, uy), half length, half thickness
 const strip = (cx, cy, deg, half = 37, thick = 2) => ({ cx, cy, ux: Math.cos(deg * Math.PI / 180), uy: Math.sin(deg * Math.PI / 180), half, thick });
 const grp = (id, sigma, strips, key = 'D3') => ({ id, sigma, key, strips });
@@ -34,4 +34,9 @@ test('the later of two groups moves, and which is later is the order the caller 
 test('three groups in a chain: each later group clears every earlier one (the second is not pushed back onto the first)', () => {
   const A = grp('A', 90, [strip(0, 0, 0)]), B = grp('B', 90, [strip(0, 4, 90)]), C = grp('C', 90, [strip(8, 8, 45)]); const r = separateGroups([A, B, C]);
   const pa = apply(A), pb = apply(B, r.get('B')), pc = apply(C, r.get('C')); assert.ok(clear(pa, pb), 'A, B'); assert.ok(clear(pa, pc) && clear(pb, pc), 'C clears A and B');
+});
+test('a shifted pack keeps every slot\u2019s own fields and moves it; if any shifted slot is off the loaded ground the group is not moved at all (null)', () => {
+  const pack = new Map([['a', { slot: { lng: 0, lat: 0 }, row: 0, col: 0 }], ['b', { slot: { lng: 10, lat: 0 }, row: 0, col: 1 }]]), shift = (s, dx, dy) => ({ lng: s.lng + dx, lat: s.lat + dy });
+  const ok = shiftedPack(pack, ['a', 'b'], 3, 4, shift, () => true); assert.deepEqual(ok.get('b'), { slot: { lng: 13, lat: 4 }, row: 0, col: 1 }); assert.deepEqual(ok.get('a').slot, { lng: 3, lat: 4 });
+  assert.equal(shiftedPack(pack, ['a', 'b'], 3, 4, shift, (id, s) => !(id === 'b' && s.lng > 12)), null, 'one slot off the ground: nothing moves'); assert.equal(pack.get('a').slot.lng, 0, 'the input is not changed');
 });

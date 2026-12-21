@@ -32,3 +32,7 @@ export function separateGroups(groups, { clearM = SEPARATE.clearM, capOfSigma = 
   }
   return out;
 }
+/** the pack of a group shifted by (dx, dy) metres: `shift(slot, dx, dy)` gives a slot, `inside(id, slot)` says whether it is on the loaded ground; null (the group stays where it was laid out) if any shifted slot is not */
+export function shiftedPack(pack, ids, dx, dy, shift, inside) {
+  const out = new Map(); for (const id of ids) { const v = pack.get(id), slot = shift(v.slot, dx, dy); if (!inside(id, slot)) return null; out.set(id, { ...v, slot }); } return out;
+}
