@@ -80,6 +80,8 @@ GROUP_CODES = ('CONFLICT_MEMBER', 'ASOF_ARRIVAL', 'ASOF_SIBLING', 'ASOF_CORPS_DA
 RULE_CODES = RULE_CODES + ('DERIVED_BADGE_NO_ASOF', 'RETURN_ROW_FIRST_DAY', 'FOOTNOTE_DAY_DOCUMENTED')          # QC 20, part B (kit_evidence_qc20b.py)
 RULE_CODES = RULE_CODES + ('NOTE_LETTER_ADDRESSEE', 'NOTE_LETTER_UNPRINTED', 'NOTE_UNIT_ONLY_HEADING', 'NOTE_NEAREST_LABEL_OWN', 'NOTE_RETURN_COLUMNS', 'NOTE_SCOPE_ARMY_WIDE', 'PRINTED_SUM_NOT_SAID',
                            'TOTAL_ROW_OTHER_BRIGADE', 'SHOES_ITEM_NOT_FOOTWEAR', 'VALUE_NOTE_TRUNCATED', 'SHARE_BELOW_PRINTED_WORD', 'STATEMENT_QUANTIFIER', 'NOTE_FIRST_NAMED_AFTER')          # QC 21, part A (kit_evidence_qc21a.py)
+RULE_CODES = RULE_CODES + ('NOTE_HUMPHREYS_MIDNIGHT', 'NOTE_ORGTABLE_PAGE', 'RETURN_ROW_FIRST_DAY_LATE', 'BRIGADE_NAME_NOT_PRINTED')          # QC 22, part A (kit_evidence_qc22a.py)
+GROUP_CODES = GROUP_CODES + ('NOTE_ORGTABLE_PAGE',)          # judged over the lines of a group (its waivers cannot be stale-checked line by line)
 RULE_CODES = RULE_CODES + ('BADGE_DAY_CHOICE', 'CONFLICT_PERIOD_KEY', 'DOC_YEAR_UNPRINTED', 'DOC_RANK_OUTSIDE')          # QC 21, part B (kit_evidence_qc21b.py)
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
@@ -916,7 +918,8 @@ def _next_number(s):
     if not run:
         return None
     import kit_evidence_lib as K
-    nums = K.numbers_in_text(' '.join(run))
+    joined = re.sub(r'(\d),\s+(\d{3})(?!\d)', r'\1,\2', ' '.join(run))          # QC 22: the text layer prints '11, 653' for 11,653: one number, not 11 and 653
+    nums = K.numbers_in_text(joined)
     return max(nums) if nums else None
 
 

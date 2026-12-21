@@ -79,7 +79,8 @@ def _given_missing(o):
     if len(toks) < 2:
         return []
     here = re.findall(r"[A-Za-z]+", (o.get('quote') or '') + ' ' + ' '.join(a.get('text', '') for a in (o.get('anchor') or []) if isinstance(a, dict)))
-    return [t for t in toks[:-1] if len(t) >= 2 and not any(_fz(w, t) >= 0.75 for w in here)]
+    # QC 22: a single-letter initial counts as printed only where the quote or an anchor prints that capital letter alone ('Gen. P. J. Semmes', '[William H.] French'); a given name is matched by its letters
+    return [t for t in toks[:-1] if not (any(w == t.upper() for w in here) if len(t) < 2 else any(_fz(w, t) >= 0.75 for w in here))]
 
 
 def _initials(tokens):

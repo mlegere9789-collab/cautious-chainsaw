@@ -526,6 +526,34 @@ def qc21a_tests():
     ok('QC-21 NOTE_FIRST_NAMED_AFTER: a day the passage names before the quote', 'NOTE_FIRST_NAMED_AFTER' in codes({'type': 'evidence', 'id': 't:0007', 'field': 'officer', 'quote': 'Captain Mass was wounded', 'note': 'the 2d is first named after the quote.', 'value': {}}, r3, s3, s3 + 20))
 
 
+def qc22a_tests():
+    import kit_evidence_qc22a as Q
+    import kit_evidence_qc20a as Q20
+    import kit_evidence_rules as RU
+    base = {'type': 'evidence', 'id': 'us-3c-2d:0001', 'unit_id': 'us-3c-2d-carr', 'field': 'casualties', 'tier': 'documented', 'quote': 'x', 'value': {}}
+    codes = lambda o, raw=None, a=None: [c for c, _m in Q.line_findings(o, raw, a, None)]
+    ok('QC-22 NOTE_HUMPHREYS_MIDNIGHT: midnight given to Humphreys alone', 'NOTE_HUMPHREYS_MIDNIGHT' in codes(dict(base, note='the division reached the field about midnight of 1 July (Humphreys, OR27-1-R158: bivouacked at 1 a.m. on July 2).')))
+    ok('QC-22 NOTE_HUMPHREYS_MIDNIGHT: Brewster beside the midnight is not a hit', 'NOTE_HUMPHREYS_MIDNIGHT' not in codes(dict(base, note="Humphreys (R158): bivouacking at 1 a. m. on July 2; Brewster, R169: 'reaching there about midnight'.")))
+    tbl = [('us-3c-1d:0054', {'type': 'evidence', 'id': 'us-3c-1d:0054', 'unit_id': 'u1', 'basis': 'organization_table', 'report_id': 'OR27-1-R009', 'printed_page': 160, 'note': 'x'}),
+           ('us-3c-1d:0443', {'type': 'evidence', 'id': 'us-3c-1d:0443', 'unit_id': 'u1', 'basis': 'derived', 'note': 'the regiment belonged to that division (organization table, OR27-1-R009 p. 159).'})]
+    ok('QC-22 NOTE_ORGTABLE_PAGE: a page that is not the unit\'s own', 'us-3c-1d:0443' in Q.orgtable_page_findings(tbl))
+    tbl[1][1]['note'] = 'the regiment belonged to that division (organization table, OR27-1-R009: the division heading p. 159, the row p. 160).'
+    ok('QC-22 NOTE_ORGTABLE_PAGE: the page of the unit\'s row beside the heading is not a hit', 'us-3c-1d:0443' not in Q.orgtable_page_findings(tbl))
+    row = dict(base, id='us-art-corps:0171', unit_id='us-2c-art-1usi', basis='casualty_return', as_of='1863-07-01/1863-07-04', note='Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863.')
+    ok('QC-22 RETURN_ROW_FIRST_DAY_LATE: an artillery brigade of the Second Corps without the first day', 'RETURN_ROW_FIRST_DAY_LATE' in codes(row))
+    ok('QC-22 RETURN_ROW_FIRST_DAY_LATE: the sentence clears it', 'RETURN_ROW_FIRST_DAY_LATE' not in codes(dict(row, note=row['note'] + ' The unit was not engaged on 1 July: the brigade went into position at 11 p. m. on 1 July, so no loss of it is dated 1 July.')))
+    ok('QC-22 RETURN_ROW_FIRST_DAY_LATE: the First Corps artillery was on the field', 'RETURN_ROW_FIRST_DAY_LATE' not in codes(dict(row, unit_id='us-1c-art-2me')))
+    ros = {'type': 'evidence', 'id': 'cs-pender:0017', 'unit_id': 'u', 'field': 'roster', 'basis': 'organization_table', 'tier': 'documented', 'quote': '1st South Carolina Rifles, Capt. William M. Hadden.',
+           'value': {'designation': '1st South Carolina Rifles', 'kind': 'regiment', 'place': "McGowan's brigade (First Brigade, under Col. Perrin)"}}
+    raw = 'First Brigade. Col. Abner Perrin. 1st South Carolina (Provisional Army), Maj. C. W. McCreary. 1st South Carolina Rifles, Capt. William M. Hadden.'
+    ok('QC-22 BRIGADE_NAME_NOT_PRINTED: McGowan is not printed on the page', 'BRIGADE_NAME_NOT_PRINTED' in codes(ros, raw, raw.index('1st South Carolina Rifles')))
+    ok('QC-22 BRIGADE_NAME_NOT_PRINTED: an inferred line is not read', 'BRIGADE_NAME_NOT_PRINTED' not in codes(dict(ros, tier='inferred'), raw, raw.index('1st South Carolina Rifles')))
+    ok('QC-22 HEDGE: a spaced number is one number', RU._next_number('11, 653 rounds') == 11653 and RU.hedge_in_text('expended, about 11, 653', {11653}) == [('about', 11653)])
+    nm = {'type': 'evidence', 'id': 'cs-mclaws:0057', 'field': 'commander', 'tier': 'documented', 'basis': 'report_text', 'quote': 'General Semmes severely wounded', 'value': {'name': 'P. J. Semmes'}}
+    ok('QC-22 NAME_GIVEN_OUTSIDE_DOC: initials that neither quote nor anchor print', 'NAME_GIVEN_OUTSIDE_DOC' in [c for c, _m in Q20.line_findings(nm)])
+    ok('QC-22 NAME_GIVEN_OUTSIDE_DOC: printed initials are not a hit', 'NAME_GIVEN_OUTSIDE_DOC' not in [c for c, _m in Q20.line_findings(dict(nm, quote='Gen. P. J. Semmes severely wounded'))])
+
+
 def qc18b_tests():
     import kit_evidence_qc18b as Q
     base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
@@ -616,6 +644,7 @@ def main():
     qc20a_tests()
     qc20b_tests()
     qc21a_tests()
+    qc22a_tests()
     qc18_tests()
     plan_tests()
     try:
