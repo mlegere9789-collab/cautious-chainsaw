@@ -91,7 +91,7 @@ test('the luminance floor is a parameter: raising it brightens the night monoton
   for (const f of [0.15, 0.25, 0.34, 0.5, 0.6]) { await page.locator('#st-floor').fill(String(f)); await frames(6); const s = await lumaStats(await page.screenshot({ clip: region })); got.push([f, s.mean, s.dark]); }
   console.log('# night floor -> mean luma: ' + got.map(([f, m, d]) => `${f} -> ${m.toFixed(1)} (${(d * 100).toFixed(1)}% near black)`).join(', '));
   for (let i = 1; i < got.length; i++) assert.ok(got[i][1] > got[i - 1][1], 'monotonic'); assert.ok(got[0][1] >= 12, `lowest floor still shows the night (${got[0][1].toFixed(1)})`); assert.ok(got[0][2] < 0.08);
-  await page.locator('#st-floor').fill('0.34'); await page.keyboard.press('Escape');
+  await page.locator('#st-floor').fill('0.38'); await page.keyboard.press('Escape');
 });
 
 test('the light follows the table: at night the light comes from the moon where the sky table puts it; by day from the sun', async () => {

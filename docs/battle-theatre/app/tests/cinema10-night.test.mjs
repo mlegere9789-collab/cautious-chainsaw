@@ -45,3 +45,15 @@ test('the lift it makes stays a lift, not a wash: every channel is at most the g
 test('the theatre gives the grade the reveal strength of the last frame and the Settings switch of the adaptation', () => {
   const t = fs.readFileSync(new URL('../src/theatre.mjs', import.meta.url), 'utf8'); assert.ok(/computeGrade\(withRevealShadow\(lt\.tint, rw, this\.state\.settings\.nightAdapt !== false\)/.test(t)); assert.ok(/this\.vegetation\.revealNow\(\) \|\| \{\}\)\.w/.test(t));
 });
+
+// ---- the night floor dial's default (DEC-CIN10-1, third part): the moonless evening twilight of 5 to 9 July (sun 14 to 19 degrees down, no moon: the exposure's trough) was 28.5 to 29.0 of 255 on the Q10 fixture in rounds 5 to 10, 4.5 to 5.0 over the gate's
+// floor of 24: no reveal acts there (the men in the fixture's disc are too few), so nothing of the reveal's can lift it. The dial that is the product's own "night floor (never black)" (Settings; exposure = floor + (1 - floor) x scene luminance) is raised from 0.34 to 0.38.
+import { DEFAULTS } from '../src/config.mjs'; import { Environment } from '../src/environment.mjs';
+test('the night floor dial\'s default is 0.38 in the configuration and in the environment\'s own fallback (it was 0.34); the gate\'s floor of 24 is a different number and is in no constant here', () => {
+  assert.equal(DEFAULTS.nightFloor, 0.38); const env = fs.readFileSync(new URL('../src/environment.mjs', import.meta.url), 'utf8'); assert.ok(env.includes('const floor = opts.nightFloor ?? 0.38,'), 'the fallback is the same number');
+});
+test('a higher floor is a higher exposure at every night minute and never lowers the day: exposure(0.38) is never under exposure(0.34) on 4,000 minutes of 1 to 10 July and is over it at nearly all of them', async () => {
+  const root = new URL('../../', import.meta.url), env = new Environment(JSON.parse(fs.readFileSync(new URL('environment/ephemeris_1863.json', root))), JSON.parse(fs.readFileSync(new URL('environment/weather_timeline.json', root)))); let more = 0, n = 0;
+  for (let t = 43000; t < 56400; t += 3) { const s = env.sample(t, {}), w = env.weatherAt(t, {}), a = env.light(s, { nightFloor: 0.34 }, w, {}).exposure, b = env.light(s, { nightFloor: 0.38 }, w, {}).exposure; assert.ok(b >= a - 1e-9, 'minute ' + t); n++; if (b > a + 1e-6) more++; }
+  assert.ok(n > 4000 && more / n > 0.95, `brighter at ${more} of ${n} minutes`);
+});

@@ -106,7 +106,7 @@ export class Environment {
   }
   // light parameters for the renderer. lum (0..1) is the scene luminance before the floor; exposure = floor + (1 - floor) * lum.
   light(s, opts = {}, wx = null, out = {}) {
-    const floor = opts.nightFloor ?? 0.34, cloud = wx && wx.cloud != null ? wx.cloud : 0.3;
+    const floor = opts.nightFloor ?? 0.38, cloud = wx && wx.cloud != null ? wx.cloud : 0.3;
     const dayW = smooth(-4, 10, s.sunAlt), moonLum = s.moonUp ? (s.moonIllum / 100) * smooth(0, 25, s.moonAlt) : 0;
     // night: the relative scene luminance from the horizontal illuminance of the real sky of that minute (moon phase and altitude from the ephemeris table or the formula, twilight, starlight, cloud),
     // mapped by its logarithm (the eye's response) onto 0.05 to 0.35 (the earlier moon term spanned 0.06 to 0.22; the mapping is a look choice, not a measurement). Day is untouched.

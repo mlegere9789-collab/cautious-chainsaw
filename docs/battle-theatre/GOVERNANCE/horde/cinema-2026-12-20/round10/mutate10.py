@@ -6,6 +6,7 @@ import subprocess, sys
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip(); APP = ROOT + '/docs/battle-theatre/app/'
 S = lambda p: APP + 'src/' + p; T = lambda n: ('node', '--test', APP + 'tests/' + n)
 GL, GR, TH, SK, RB, DIR = S('ext/vegetation/gl.mjs'), S('grade.mjs'), S('theatre.mjs'), APP + 'tests/sky.spec.mjs', APP + 'tests/robust.mjs', S('director.mjs')
+CFG, ENV = S('config.mjs'), S('environment.mjs')
 UA, CA, CR, LB, MS, FL, CP, OV, CV, VI, TI = S('anim3d/unit-anim.mjs'), S('crowd/anim.mjs'), S('crowd/crowd.mjs'), S('figures3d/library.mjs'), S('crowd/meshes.mjs'), S('figures3d/flags.mjs'), S('cue-plan.mjs'), S('overlay.mjs'), S('ext/vegetation/coverage.mjs'), S('ext/vegetation/index.mjs'), S('figures3d/index.mjs')
 NT, RT, BTT, BT, LT, CT, TT, FT, DT, OT = T('cinema10-night.test.mjs'), T('cinema10-robust.test.mjs'), T('cinema8-beats.test.mjs'), T('cinema10-bearer.test.mjs'), T('cinema10-flag-lod.test.mjs'), T('cinema10-cue-plan.test.mjs'), T('cinema10-trees.test.mjs'), T('cinema10-feather.test.mjs'), T('director.test.mjs'), T('cinema10-night.test.mjs')
 M = [  # (label, file, old, new, test)
@@ -18,6 +19,9 @@ M = [  # (label, file, old, new, test)
  ('night: the lift acts with the adaptation switched off', GR, "if (!adaptOn || !(w > 0)", "if (!(w > 0)", NT),
  ('night: the lift is not bounded by the reveal strength', GR, "clamp01(w), sh = Math.max", "1, sh = Math.max", NT),
  ('night: the theatre never gives the reveal to the grade', TH, "withRevealShadow(lt.tint, rw,", "withRevealShadow(lt.tint, 0,", NT),
+ ('night: the floor dial\'s default is 0.34 again (configuration)', CFG, "nightFloor: 0.38,", "nightFloor: 0.34,", NT),
+ ('night: the floor dial\'s default is 0.34 again (the environment\'s fallback)', ENV, "opts.nightFloor ?? 0.38,", "opts.nightFloor ?? 0.34,", NT),
+ ('night: the floor dial no longer brightens the night', ENV, "out.exposure = Math.min(1.05, floor + (1 - floor) * out.lum);", "out.exposure = Math.min(1.05, 0.34 + (1 - 0.34) * out.lum);", NT),
  ('harness: a failure of the test itself is retried', RB, "if (!crashed(e) || k === tries - 1) break;", "if (k === tries - 1) break;", RT),
  ('harness: a lost page is not recognised', RB, "Target (page, context or browser has been )?(crashed|closed)", "Target (page, context or browser has been )?(crashedX|closedX)", RT),
  ('harness: the verdict is printed after the assertion', SK, "console.log(`# Q10 VERDICT", "console.log(`# Q10 (not first) VERDICT", RT),
