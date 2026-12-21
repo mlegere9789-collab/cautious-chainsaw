@@ -85,6 +85,7 @@ GROUP_CODES = GROUP_CODES + ('NOTE_ORGTABLE_PAGE',)          # judged over the l
 RULE_CODES = RULE_CODES + ('BADGE_DAY_CHOICE', 'CONFLICT_PERIOD_KEY', 'DOC_YEAR_UNPRINTED', 'DOC_RANK_OUTSIDE')          # QC 21, part B (kit_evidence_qc21b.py)
 RULE_CODES = RULE_CODES + ('DOC_DAY_SEPARATED', 'DERIVED_ON_ALTERNATIVE', 'DAY_FROM_MUSTER', 'DOC_PLACE_UNANCHORED')          # QC 22, part B (kit_evidence_qc22b.py)
 RULE_CODES = RULE_CODES + ('BADGE_BEFORE_CIRCULAR', 'DOC_BATTERY_UNNAMED', 'MOMENT_SPAN_WIDE', 'ONEDAY_REPORT_WIDE')          # QC 23, part B (kit_evidence_qc23b.py)
+RULE_CODES = RULE_CODES + ('NOLOSS_DAY_IN_SPAN',)          # QC 23, part C (kit_evidence_qc23c.py)
 RULE_CODES = RULE_CODES + ('NOTE_BRIGADE_ARRIVAL', 'NOTE_TEMPLATE_DAY', 'REVISED_STATEMENT_NO_KEY', 'NOTE_PAGE_OF_PASSAGE', 'NOTE_SOURCE_NOT_HELD', 'NOTE_EDIT_HISTORY')          # QC 23, part A (kit_evidence_qc23a.py)
 GROUP_CODES = GROUP_CODES + ('DERIVED_ON_ALTERNATIVE',)          # judged over the lines of a group (QC 22, part B)
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.

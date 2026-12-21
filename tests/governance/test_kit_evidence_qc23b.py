@@ -176,8 +176,9 @@ class DayProbe(unittest.TestCase):
         self.assertGreaterEqual(right23 / n23, 0.8)
 
     def test_one_day_units_of_the_population(self):
-        rows = P.one_day_unit_lines(['us-3c-1d'])
-        self.assertIn('us-3c-1d-graham-141pa', {o['unit_id'] for o, _d, _r, _t, _s in rows})     # Madill's report (141st Pennsylvania) dates its fight to 2 July; the lines of the 68th are narrowed
+        rows = P.one_day_unit_lines(['us-3c-2d'])
+        self.assertIn('us-3c-2d-carr-11ma', {o['unit_id'] for o, _d, _r, _t, _s in rows})     # Tripp's report (11th Massachusetts) dates its fight to 2 July (its loss table is of the 2d and 3d: kept, QC-23 part C); the lines of the 141st and 68th Pennsylvania are narrowed
+        self.assertNotIn('us-3c-1d-graham-141pa', {o['unit_id'] for o, _d, _r, _t, _s in P.one_day_unit_lines(['us-3c-1d'])})        # every line of the 141st is 2 July since QC-23 part C (Craft's two lines)
 
 
 if __name__ == '__main__':

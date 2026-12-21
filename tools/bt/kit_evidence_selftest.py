@@ -678,6 +678,23 @@ def qc22b_tests():
     ok('QC-22 probe tier R: a report whose only action is one day', DP.day_sections('Early on the 2d we advanced, engaged the enemy and fired; the charge was repulsed, many killed and wounded.\n\nLate on the 3d the regiment lay in reserve.')[3] <= 2)
 
 
+def qc23c_tests():
+    import kit_evidence_qc23c as Q
+    import kit_day_probe as DP
+    ok('QC-23 NOLOSS_DAY_IN_SPAN: the phrases of a day without loss', all(Q.NOLOSS.search(t) for t in ('but met with no loss', 'the regiment sustained no further casualties', 'During the artillery fire of July 2 and 3, the regiment suffered no loss',
+                                                                                                              'The movements of the regiment on the 3d were unimportant', 'but without any loss to our number')))
+    ok('QC-23 NOLOSS_DAY_IN_SPAN: a heavy loss and a lost hour are no phrase of a day without loss', not any(Q.NOLOSS.search(t) for t in ('were not so much engaged or losses so heavy', 'we lost no time', 'the regiment lost heavily')))
+    ok('QC-23 NOLOSS_DAY_IN_SPAN: the report of the Twenty-sixth is not the report of the sixth', not Q._strict_match(DP, '', 'Col. William H. Jacobs, Twenty-sixth Wisconsin Infantry.', 'report', {6}, 'wi'))
+    ok('QC-23 NOLOSS_DAY_IN_SPAN: the report of the Twenty-sixth is the report of the twenty-sixth', Q._strict_match(DP, '', 'Col. William H. Jacobs, Twenty-sixth Wisconsin Infantry.', 'report', {26}, 'wi'))
+    ok('QC-23 NOLOSS_DAY_IN_SPAN: a table row is not read', not Q.line_findings({'type': 'evidence', 'id': 'us-3c-1d:0900', 'unit_id': 'us-3c-1d-graham-141pa', 'field': 'casualties', 'basis': 'casualty_return', 'tier': 'documented', 'as_of': '1863-07-02/1863-07-03'}))
+    import os
+    p = DP.load_sources().get('OR27-1')
+    if p and os.path.exists(os.path.join(DP.ROOT, p)):
+        l = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'unit_id': 'us-3c-1d-graham-141pa', 'field': 'casualties', 'basis': 'state_volume', 'tier': 'inferred', 'as_of': '1863-07-02/1863-07-03', 'value': {'total': 151}}
+        ok('QC-23 NOLOSS_DAY_IN_SPAN: the 141st Pennsylvania on 2 and 3 July (Madill: the movements of the 3d were unimportant)', any(c == 'NOLOSS_DAY_IN_SPAN' for c, _m in Q.line_findings(l)))
+        ok('QC-23 NOLOSS_DAY_IN_SPAN: the same line on 2 July is not a hit', not Q.line_findings(dict(l, as_of='1863-07-02')))
+
+
 def qc23b_tests():
     import kit_evidence_qc23b as Q
     b = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'field': 'dress', 'kit_field': 'badge', 'tier': 'inferred', 'as_of': '1863-01-25/1863-04-27',
@@ -718,6 +735,7 @@ def main():
     qc23a_tests()
     qc22b_tests()
     qc23b_tests()
+    qc23c_tests()
     qc18_tests()
     plan_tests()
     try:
