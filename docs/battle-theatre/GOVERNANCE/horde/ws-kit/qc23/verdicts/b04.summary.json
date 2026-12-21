@@ -1,0 +1,69 @@
+{
+ "batch": "b04",
+ "reader": "first reader",
+ "snapshot": "7717f7824fb3dace9d167bc4485bd682f22b6a86",
+ "lines_read": 68,
+ "counts_total": {
+  "ok": 61,
+  "borderline": 4,
+  "defect": 3
+ },
+ "counts_by_sample": {
+  "main": {
+   "lines": 51,
+   "ok": 44,
+   "borderline": 4,
+   "defect": 3
+  },
+  "s1": {
+   "lines": 10,
+   "ok": 10
+  },
+  "s2": {
+   "lines": 7,
+   "ok": 7
+  }
+ },
+ "defects": [
+  {
+   "id": "us-3c-1d:0199",
+   "sample": "main",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-cav:0188",
+   "sample": "main",
+   "class": "unit_scope"
+  },
+  {
+   "id": "us-2c-1d:0377",
+   "sample": "main",
+   "class": "note_truncated_day_basis"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-1d:0344",
+   "sample": "main",
+   "class": "note_wording"
+  },
+  {
+   "id": "us-1c:0497",
+   "sample": "main",
+   "class": "note_unsupported_characterization"
+  },
+  {
+   "id": "us-2c-2d3d:0046",
+   "sample": "main",
+   "class": "note_wrong_division"
+  },
+  {
+   "id": "us-3c-1d:0072",
+   "sample": "main",
+   "class": "day_too_wide_superseded"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page needed was held (OR27 parts 1 and 2 PDFs under tmp/kit-plan/or27-pdf); every image_row, ocr_corrected and image_read line was re-rendered at 300 dpi and read by eye; no roll-read lines in this batch; all quotes were found in the held texts at their offsets.",
+ "method": "quote, anchors, 600-char context and report heading read in the held text; scan crop read for every image_row / ocr_corrected / image_read line; siblings of the unit read for conflicts and days; unit's own report read where the day or figure was in question; declared conventions DEC-QC18..22 not re-flagged."
+}
