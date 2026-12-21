@@ -84,15 +84,10 @@ class NolossDayInSpan(unittest.TestCase):
         self.assertFalse(Q._strict_match(P, '', 'Col. William H. Jacobs, Twenty-sixth Wisconsin Infantry.', 'report', {6}, 'wi'))
         self.assertTrue(Q._strict_match(P, '', 'Col. William H. Jacobs, Twenty-sixth Wisconsin Infantry.', 'report', {26}, 'wi'))
 
-    def test_the_pending_line_is_decided_and_not_applied(self):
-        o = L['us-11c:0199']
-        self.assertEqual(codes(o), [])                                          # listed in KNOWN_PENDING
-        saved = dict(Q.KNOWN_PENDING)
-        try:
-            Q.KNOWN_PENDING.clear()
-            self.assertIn('NOLOSS_DAY_IN_SPAN', codes(o))                       # and a hit without the entry
-        finally:
-            Q.KNOWN_PENDING.update(saved)
+    def test_the_pending_line_is_applied(self):
+        # us-11c:0199 was decided in part C and applied after the gap lane released us-11c.jsonl: nothing is pending and the pre-fix text still hits
+        self.assertEqual(Q.KNOWN_PENDING, {})
+        self.assertIn('NOLOSS_DAY_IN_SPAN', codes(L['us-11c:0199']))
 
     def test_phrases(self):
         for t in ("but met with no loss", "the regiment sustained no further casualties", "the regiment suffered no loss", "without any loss to our number", "The movements of the regiment on the 3d were unimportant",

@@ -32,9 +32,7 @@ TABLE_LIKE = set(RU.TABLE_BASES) | {'derived', 'organization_table'}
 PERSON_EVENTS = {'killed', 'wounded', 'mortally_wounded', 'captured', 'missing', 'died'}
 
 # lines decided in QC-23 part C and not applied because their file belonged to another lane while part C ran (qc23/PROPOSED-US11C-C.json): id -> why
-KNOWN_PENDING = {
-    'us-11c:0199': "decided 1 July (Jacobs, OR27-1-R263 pp. 746-747: 'During the artillery fire of July 2 and 3, the regiment suffered no loss'), not applied: us-11c.jsonl was held by another lane (QC-23 part C, qc23/PROPOSED-US11C-C.json)",
-}
+KNOWN_PENDING = {}
 
 NOLOSS = re.compile(r"(?i)(?:suffer(?:ed)?|sustain(?:ed)?|met\s+with|incur(?:red)?|had|received)\s+(?:little\s+or\s+)?no\s+(?:further\s+|serious\s+)?(?:loss|casualt\w+|injur\w+)|\bno\s+further\s+casualt\w+|\bno\s+loss\b"
                     r"|\bwithout\s+(?:any\s+)?loss\b|(?:movements?|operations?)\s+[^.]{0,60}\bunimportant\b|\bnot\s+actively\s+engaged\b|\bno\s+casualties\b")
