@@ -4559,3 +4559,69 @@ All 26 groups exit 0 under `kit_evidence_check.py <group> --coverage --require-c
 - The company officers of the Sixteenth Vermont, Eleventh and Ninetieth Pennsylvania, Seventh Wisconsin, Seventh Indiana (beyond the 8 entered) and the four New York regiments: see section 4; they need the scan of the roll read row by row (Bates volumes 1, 3, 4 are held; the Vermont roster, the Indiana and Wisconsin reports and the New York rolls are not, or are unreadable). The gaps stay with the sources read named.
 - Colonel Taylor's 'On the 33d' (OR27-1 p. 969, us-cav horses) and the two refusals whose volume is not held (cs-early 0187, Isham p. 28).
 - The recall of the roll as a witness is a rough sample (section 4), not a measure of a search.
+
+## Gap search recall
+
+Task: raise the recall of the gap search to 90% or better on a clean fresh seed, for both sides, per field. Result: **90% is not reached.** Declared test (seed 616161, drawn after the last change of the engine): **235 of 300 known statements found, 78.3% (95% interval 73.2% to 82.9%)**; the engine alone 86 of 300 (28.7%, 23.6% to 34.1%). The previous lane's 66.3% was measured on Union lines of six fields; this test draws 300 lines over nine fields and both sides, so the two figures are not the same population (the Union side of this test: 119 of 153, 77.8%, 70.4% to 84.1%; the Confederate side 116 of 147, 78.9%, 71.4% to 85.2%).
+
+### The test (tools/bt/kit_gap_recall.py)
+- Population: every evidence line of the us-, cs- and army-hq groups whose quote is a quote of the text layer of a held text (tier documented or inferred, not a row read from an image) and whose unit the engine can name (a regiment, a battery or a body named by its commander). Frozen when drawn (the evidence files change under other lanes): gap-recall-population.json.gz, sha256 in the record. Corps, army and the bodies named by their function (support troops, defaults) are searched by the phrase engine and are not in the sample; the gaps of such bodies say so in their note (limit L6).
+- Sample: 300 lines, stratified over nine fields (strength, casualties, horses, guns, arms, dress, flags = colors and instruments, commander, officer = rank and name), each field split between the Union and the Confederate side; the roster field on a sample of 30 of its own. Found = a card of the unit (or of a body above it that stands for it) with a hit within 1,500 characters of the quote, or the region of a heading or row card holds the quote, or an item of X3_ENTRY or X7_OWN lies there (the definition of the previous lane).
+- Seeds: development seeds 1001 (239 of 300 at the last run) and 2002 (234 of 300) on the frozen population of 2026-12-20, whose misses were read and on which every mechanism was tuned (2002 was run after each change to see that the gain was not tuned to 1001). Two earlier draws of the final kind were spent and are reported, not used: 424242 (226 of 300, 75.3%; its population still held 17 lines of units the engine cannot name, 8 of them found; the population was corrected and the draw repeated) and 515151 (236 of 300, 78.7%; its misses were read and led to the last two changes, the item words of a collective subject and one shared card for a statement about the army). The declared test, seed 616161, was drawn once after the last change; nothing was tuned on it. The miss list of seed 271828 of the previous lane cannot be redrawn (the population changed); the classes below were read on the misses of 1001, 2002, 424242, 515151 and 616161.
+
+### Recall per field and side (seed 616161; found of n)
+| field | all | 95% interval | Union | Confederate | engine alone |
+|---|---|---|---|---|---|
+| strength | 18/34 52.9% | 35.1% to 70.2% | 8/17 | 10/17 | 8 |
+| casualties | 30/34 88.2% | 72.6% to 96.7% | 15/17 | 15/17 | 20 |
+| horses | 29/34 85.3% | 68.9% to 95.1% | 15/17 | 14/17 | 13 |
+| guns | 23/33 69.7% | 51.3% to 84.4% | 14/17 | 9/16 | 13 |
+| arms | 30/33 90.9% | 75.7% to 98.1% | 16/17 | 14/16 | 7 |
+| dress | 28/33 84.8% | 68.1% to 94.9% | 15/17 | 13/16 | 2 |
+| flags | 26/33 78.8% | 61.1% to 91.0% | 12/17 | 14/16 | 17 |
+| commander | 25/33 75.8% | 57.7% to 88.9% | 12/17 | 13/16 | 5 |
+| officer (rank and name) | 26/33 78.8% | 61.1% to 91.0% | 12/17 | 14/16 | 1 |
+| roster (own sample) | 3/30 10.0% | 2.1% to 26.5% | 0/15 | 3/15 | 2 |
+Only arms (90.9%) reaches 90% as a point estimate, and its interval (75.7% to 98.1%) does not support the claim; strength (52.9%) and guns (69.7%) are far below. Found by mechanism (a line can be found by several): sec 109, army 68, own 62, rec 60, list 33, cont 30, child 25, ord 12, corps 5, batt 3, oob 2.
+
+### Mechanisms added (tools/bt/kit_gap_ctx2.py, kit_gap_alias.py; cards of kind ctx:<name>)
+- rec: the subject of a passage is the body named last before it (full designation, commander's surname with brigade, division or battery, bare surname when no other body and no English word bears it, an officer named by the evidence for the unit, a battery by its letters and state, OCR-mended designations such as '14l8t'), within 6,000 characters and without a heading, report or chapter between; statements of an item about a brigade or division stand for the units under it.
+- list and oob: a rank and a name beside a designation, in a heading list, in a row or in a sentence without a verb of command; the organization table ('Third Division', 'First Brigade' under a corps heading, checked by the commander's surname that follows); lists of officers under a state heading ('NEW YORK.' then 'Lieut. X, 80th Infantry').
+- sec and child: the report of the author whose command the unit is in (the author's surname with an OCR slip of one letter, the 'commanding Garnett's brigade' of the heading, and the acting commanders the evidence names for the unit), books by or about a body (title, title page, commander as author), and, inside such a report, the bodies under the commander named by a bare ordinal or a rank and surname; the statements of the report stand for the units under its author.
+- army: an item statement about the army or the troops as a whole (one card for the passage, listing the units that have such a gap).
+- Item vocabulary (measured): the words of a condition (taken from the enemy, without, deficiency ...) as cues of arms and dress sentences, and a blank read as a run of blanks ('small  arms'): +7 lines of 300 on seed 1001 (232 against 225 with the same code but the vocabulary off); the words of a collective subject (men, division, half ...) added 4 more (239 on 1001, 234 on 2002).
+- Nickname table (unit-nicknames.json, 9 entries, each with 3 passages of held texts and its tie count): Louisiana, Florida, Iron, Bucktail, Gibraltar, Naval and White Star brigades or divisions, the Daniel-Grimes and Pender-Scales commands; 4 phrases that the tie test took in and the passages show to name something else are listed as rejected. The Irish, Excelsior, Stonewall, Philadelphia and Vermont brigades are not in the table: the held texts do not tie them to one unit by the required passages.
+- Not built, with the reason: table row labels from the page geometry of the OCR (the geometry exists only for the few texts under digits2/hocr, and the tables of the misses are not among them).
+
+### Declared limits (every gap note states them for its field)
+- L1 table rows and lists whose labels the text layer prints apart from the figures, or without them (17 of 65 misses); L2 a designation, rank, name or figure damaged by more than one letter, or a word broken at a line end (10); L3 a body named only by a bare ordinal or surname in a list, a title or a nickname the table lacks (16); L4 an officer or acting commander no evidence line ties to the unit (3); L5 a passage that names neither the unit nor a body above it and stands in no report or book the search can declare the unit's (19); L7 the roster field (27 of 27 misses of its sample); L6 bodies named by their function, corps and army (not measured).
+- Every not_found gap now carries scope.recall and the sentence 'Recall of the search (test recall-616161): <field> <r>% (95% interval ...)' with the limits of its field, and the sentence 'not found by a search of this recall, not absent from the held texts'. 379 gap lines of 26 groups were stamped by `python3 -I tools/bt/kit_gap_recall.py stamp --apply` (atomic, each group checked plain and strict on a scratch copy first); no disposition, passage or rule was touched. GAP_SCOPE_DECLARED reports a gap without scope.recall; GAP_SEARCH_ALL_SOURCES reports a figure or sentence that is not the declared one (kit_gap_recall_check.py, kit_evidence_qc13.gap_recall_findings; PLAN.md contract). The appliers (cmd_apply, cs_apply) stamp the gaps they write.
+
+### Cards per gap, before and after
+The engine and its context sections over the held texts (Union: scan 51c6cb244b73, 2,397 texts; Confederate: the 2,386 texts of the frozen corpus) gave 229,331 card-gap pairs for the 379 not_found gaps (Union 11,196 engine cards + 44,789 context cards; Confederate 10,635 + 151,326); the mechanisms of kit_gap_ctx2.py add **498,278 cards (Union 318,490, Confederate 179,788) = 2,012,733 card-gap pairs** (a card that stands for several gaps counts for each: army 1,747,813, rec 148,839, sec 110,551, list 4,975, child 329, oob 226). Median per gap: 85 before, 2,700 added (largest 42,176). **This volume is not manageable by reading**: the previous lane left 18,718 cards unread for two groups. The new cards of the kinds list, oob and child (3,400, the rank-and-name rows and tables, where the yield is highest) are kept, unread, in ctx2-unread-list-oob-child.json.gz; rec, sec and army are counted, not kept, and can be regenerated (`python3 -I tools/bt/kit_gap_ctx2.py run --side us|cs`, 67 and 50 minutes). Volume and recall trade against each other, measured on the declared sample: without the army cards the search finds 212 of 300 (70.7%, 65.2% to 75.8%), without army and rec 202 (67.3%), without army, rec and sec 171 (57.0%). The per-gap table is gap-recall-card-counts.json (before, added, after per gap and the added cards by kind); per group:
+
+| group | gaps | before | added | group | gaps | before | added |
+|---|---|---|---|---|---|---|---|
+| army-hq | 32 | 0 (phrase search) | 313,418 | us-11c | 14 | 1,207 | 58,310 |
+| cs-anderson | 10 | 1,416 | 34,183 | us-12c | 14 | 4,976 | 68,563 |
+| cs-art-1c | 19 | 2,994 | 76,126 | us-1c | 28 | 6,795 | 119,203 |
+| cs-art-2c | 6 | 36,387 | 27,642 | us-2c-1d | 22 | 2,810 | 61,337 |
+| cs-art-3c | 5 | 2,193 | 26,772 | us-2c-2d3d | 15 | 6,655 | 69,594 |
+| cs-cav | 18 | 12,693 | 182,509 | us-3c-1d | 18 | 4,473 | 65,223 |
+| cs-early | 9 | 1,403 | 25,273 | us-3c-2d | 5 | 3,525 | 65,929 |
+| cs-heth | 20 | 3,249 | 85,553 | us-5c | 4 | 3,839 | 42,947 |
+| cs-hood | 32 | 4,961 | 139,017 | us-6c | 15 | 3,769 | 66,584 |
+| cs-johnson | 12 | 43,969 | 54,357 | us-art-corps | 16 | 10,093 | 73,894 |
+| cs-mclaws | 7 | 2,824 | 39,796 | us-art-reserve-horse | 6 | 4,427 | 37,215 |
+| cs-pender | 14 | 4,544 | 70,476 | us-cav | 12 | 11,851 | 85,932 |
+| cs-pickett | 14 | 3,267 | 68,311 | | | | |
+| cs-rodes | 12 | 45,011 | 54,569 | | | | |
+The gap notes therefore say what the numbers say: the cards of the new mechanisms are unread, the recall is that of the whole search, and the dispositions read only the cards of the engine and its context sections. (The 11 Confederate texts held later were not run through kit_gap_ctx2 for the volume count; the recall test used the corpus of its scan.)
+
+### Checks
+kit_evidence_selftest 199 checks, 0 failed; pytest of tests/governance for the kit evidence and every test_kit_gap_search* in one session (579 tests, 28 new in test_kit_gap_recall.py) pass; kit_evidence_check.py of the 26 groups exits 0 plain (--coverage --require-complete) and strict; check_governance.py exits 0.
+
+### Not done
+- 90% (see above): the classes L1 to L5 are reached partly or not at all by the search; no unnamed statement of the army-level kind is reached without the volume of the rec cards.
+- The new cards are unread (rec, sec and army are counted, not kept; list, oob and child are kept in ctx2-unread-list-oob-child.json.gz). The dispositions of the existing gaps still rest on the cards of the engine and its context sections.
+- The existing recall of the gaps' unnamed bodies (support troops, defaults) by the phrase engine is not measured.

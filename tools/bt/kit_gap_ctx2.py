@@ -443,7 +443,7 @@ class _SpaceTolerant:
         S.CUE.update(self.save)
 
 
-def run(scan_path, out_path, groups=None, window=REC_WINDOW, mech=('rec', 'list', 'sec', 'oob', 'army'), only_docs=None, engine_cards=None, verbose=True, exclude_pairs=()):
+def run(scan_path, out_path, groups=None, window=REC_WINDOW, mech=('rec', 'list', 'sec', 'oob', 'army'), only_docs=None, engine_cards=None, verbose=True, exclude_pairs=(), keep=None):
     t0 = time.time()
     with open(scan_path, 'rb') as f:
         scan = pickle.load(f)
@@ -502,7 +502,13 @@ def run(scan_path, out_path, groups=None, window=REC_WINDOW, mech=('rec', 'list'
         if verbose and k % 200 == 0:
             print('ctx2 %d/%d docs %.0fs cards %d' % (k, len(docs), time.time() - t0, len(cards)), flush=True)
     _st.__exit__()
-    out = {'engine': S.ENGINE + '-ctx2', 'scan': os.path.basename(scan_path), 'mech': list(mech), 'counts': {g: dict(c) for g, c in counts.items()}, 'cards': list(cards.values())}
+    per_gap = collections.defaultdict(collections.Counter)          # gap id -> kind -> number of cards (a card that stands for several gaps counts for each)
+    for c in cards.values():
+        for gid in set(c['gaps']) | set(c.get('gap_ids', ())):
+            per_gap[gid][c['kind']] += 1
+    kept = [c for c in cards.values() if keep is None or c['kind'][4:] in keep]
+    out = {'engine': S.ENGINE + '-ctx2', 'scan': os.path.basename(scan_path), 'mech': list(mech), 'counts': {g: dict(c) for g, c in counts.items()}, 'per_gap': {g: dict(c) for g, c in per_gap.items()},
+           'cards_total': len(cards), 'cards_kept': len(kept), 'keep': sorted(keep) if keep else None, 'cards': kept}
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(out, f)
     if verbose:
@@ -1058,6 +1064,7 @@ def main(argv):
     ap.add_argument('--scan')
     ap.add_argument('--out')
     ap.add_argument('--mech', default='rec,list,sec,oob,army')
+    ap.add_argument('--keep')
     ap.add_argument('rest', nargs='*')
     a = ap.parse_args(argv)
     if a.cmd == 'run':
@@ -1065,7 +1072,7 @@ def main(argv):
             import kit_gap_search_cs as C
             C.install()
         out = a.out or os.path.join(S.GS2 if a.side == 'us' else __import__('kit_gap_search_cs').GS2CS, 'ctx2-%s.json' % a.side)
-        run(a.scan or latest_scan(a.side), out, a.group, mech=tuple(a.mech.split(',')))
+        run(a.scan or latest_scan(a.side), out, a.group, mech=tuple(a.mech.split(',')), keep=set(a.keep.split(',')) if a.keep else None)
     else:
         d = json.load(open(a.rest[0]))
         n = collections.Counter()
