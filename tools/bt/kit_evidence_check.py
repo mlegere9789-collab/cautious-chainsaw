@@ -380,6 +380,14 @@ def declare(R, n, o):
     if o.get('sha256') and o['sha256'] != sha:
         R.err(n, lid, 'DECLARE', 'sha256 differs from the file (%s)' % sha)
         return
+    rp = os.path.relpath(p, K.ROOT).replace('\\', '/')
+    if rp.startswith('docs/battle-theatre/GOVERNANCE/horde/ws-kit/roll-reads/') and rp.endswith('.txt'):
+        # a roll reading (kit_rollread.py): the text, the spec and the record agree, every crop of a row has its hash
+        import kit_rollread as RR
+        for m in RR.verify_static(os.path.basename(rp)[:-4]):
+            R.err(n, lid, 'DECLARE', 'roll reading: %s' % m)
+        if R.errors and R.errors[-1]['id'] == lid:
+            return
     with open(p, encoding='utf-8', newline='') as f:
         chars = len(f.read())
     R.declared[o['id']] = {'title': o['title'], 'class': cls, 'class_note': 'declared in the evidence file of group %s' % R.group, 'lead': cls in K.LEAD_CLASSES, 'local_path': lp, 'sha256': sha, 'chars': chars,
@@ -853,6 +861,37 @@ def contract_markdown():
     return '\n'.join(L)
 
 
+def verify_images(R, path):
+    """Re-render the pages behind the group file: the image_read lines (DEC-OCR-DIGIT, DEC-OCR-NAME) and the roll readings its declared sources are (kit_rollread.py). -> 1 when a crop is not the page, else 0."""
+    import kit_evidence_digitread as DR
+    import kit_rollread as RR
+    ok = miss = bad = 0
+    with open(path, encoding='utf-8') as f:
+        for ln in f:
+            if not ln.strip() or 'image_read' not in ln:
+                continue
+            o = json.loads(ln)
+            if o.get('type') == 'evidence' and o.get('image_read') is not None:
+                st, msg = DR.verify_image(o)
+                ok += st == 'ok'
+                miss += st == 'pdf_missing'
+                if st == 'FAIL':
+                    bad += 1
+                    print('  verify-images FAIL %s: %s' % (o['id'], msg))
+    rok = rmiss = rbad = 0
+    for sid, rec in sorted(R.declared.items()):
+        lp = (rec.get('local_path') or '').replace('\\', '/')
+        if lp.startswith('docs/battle-theatre/GOVERNANCE/horde/ws-kit/roll-reads/') and lp.endswith('.txt'):
+            st, errs = RR.verify_pages(os.path.basename(lp)[:-4])
+            rok += st == 'ok'
+            rmiss += st == 'pdf_missing'
+            if st == 'FAIL':
+                rbad += 1
+                print('  verify-images FAIL %s: %s' % (sid, '; '.join(errs)[:400]))
+    print('verify-images: image_read lines %d verified, %d volume not held, %d failed; roll readings %d verified, %d volume not held, %d failed' % (ok, miss, bad, rok, rmiss, rbad))
+    return 1 if (bad or rbad) else 0
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('group', nargs='?')
@@ -865,6 +904,7 @@ def main(argv):
     ap.add_argument('--any-unit', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--contract', action='store_true')
+    ap.add_argument('--verify-images', action='store_true', help='also re-render the scan pages of the group\'s image_read lines and of its roll readings from the volumes held under tmp/ and compare every crop pixel by pixel (a volume that is not held is listed, not failed)')
     ap.add_argument('--strict', action='store_true', help='also apply the content rules of kit_evidence_rules.py (ASOF_NARROW, ASOF_HOUR, ASOF_WIDE, ASOF_REPORT_DAY, ASOF_POINT, ASOF_REPORT_ARRIVAL, TIER_UNIT, VALUE_NAMES, FIGURE_DISAGREE, ENLISTED, HEDGE; warnings: ASOF_SRC_DAY, ASOF_ENDPOINT, ASOF_SIGNATURE, ASOF_SIBLING, ASOF_CORPS_DAY1, COMPONENT_CLASH, WAIVER_TRUTH)')
     a = ap.parse_args(argv)
     if a.contract:
@@ -889,6 +929,8 @@ def main(argv):
         out[g] = {'errors': R.errors, 'warnings': R.warnings, 'accepted': R.accepted, 'rejected': sorted(R.rejected), 'superseded': sorted(R.superseded), 'coverage': R.coverage, 'counts': dict(R.counts), 'declared_sources': R.declared}
         if R.errors or (a.require_complete and R.coverage['units_with_open_pairs']):
             bad += 1
+        if a.verify_images:
+            bad += verify_images(R, p)
     if a.json:
         with open(a.json, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)

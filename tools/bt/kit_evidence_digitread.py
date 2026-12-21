@@ -271,6 +271,18 @@ def main(argv):
             miss += st == 'pdf_missing'
             bad += st == 'FAIL'
     print('image_read lines: %d verified, %d volume not held, %d FAILED' % (ok, miss, bad))
+    if not ids:                                         # the roll readings (kit_rollread.py): every row of every record is re-rendered from its volume and compared
+        import kit_rollread as RR
+        rb = rm = rk = 0
+        for f in sorted(glob.glob(os.path.join(ROOT, RR.ROLL_DIR, '*.record.json'))):
+            roll = os.path.basename(f)[:-len('.record.json')]
+            st, errs = RR.verify_pages(roll)
+            print('roll reading %-28s %s %s' % (roll, st, '; '.join(errs)[:300]))
+            rk += st == 'ok'
+            rm += st == 'pdf_missing'
+            rb += st == 'FAIL'
+        print('roll readings: %d verified, %d volume not held, %d FAILED' % (rk, rm, rb))
+        bad += rb
     return 1 if bad else 0
 
 
