@@ -52,3 +52,6 @@ export function stretchesOf(windows) {
   }
   return out;
 }
+
+// Round 8 (DEC-CIN8-3): the window of the infantry record that holds a unit at a minute (minutes of the app clock, as from_min and to_min are), or null. Pure; the overlay reads the tier of the fire from it.
+export const infantryWindowAt = (windows, unitId, tMin) => (windows || []).find(w => w.units && w.units.includes(unitId) && tMin >= w.from_min - 1e-9 && tMin < w.to_min - 1e-9) || null;

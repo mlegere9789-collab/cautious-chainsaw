@@ -4,6 +4,8 @@ import { LABEL_PLACEHOLDER } from '../config.mjs';
 import { validateKit, strengthText } from '../history/contract.mjs';
 import { esc, ic, pill, sidePill, regLink, fmtN } from './util.mjs';
 import { isUnplaced } from './holding-strip.mjs';
+import { fireCueText } from '../overlay.mjs';
+import { infantryWindowAt } from '../history/fire-windows.mjs';
 import { lossSection, lossLive, gunsRows, sharedEntryRows, formationRows, formationLive, figuresSection, provenanceSection, daySection, horseSection } from './card-sections.mjs';
 
 const ACT = { march: 'Marching', double_quick: 'Double-quick', halt: 'Halted', stand: 'Standing', rest: 'Resting', fire: 'Firing', serve_guns: 'Serving the guns', gallop: 'Galloping', build_works: 'Building works', camp: 'In camp' };
@@ -50,7 +52,8 @@ export function mountCard(th) {
     const set = (id, h) => { const n = q(id); if (n && n.innerHTML !== h) n.innerHTML = h; };
     set('#cd-t', `${fmtDate(t)} ${fmtTime(t)}`);
     set('#cd-on', on ? 'yes' : (th.stage.presence[u.id] && t < th.stage.presence[u.id].from / 60 ? 'not yet: its arrival window has not opened' : 'no longer'));
-    set('#cd-act', on ? esc(ACT[st.act[cur]] || st.act[cur]) : '—');
+    const fw = on && st.act[cur] === 'fire' && th.layer.infantryFireWindows ? infantryWindowAt(th.layer.infantryFireWindows(st.choices || {}), u.id, t) : null;         // round 8: the tier of the fire window is on the card, as it is on the cue
+    set('#cd-act', on ? esc(ACT[st.act[cur]] || st.act[cur]) + (fw ? `<div class="mini">${esc(fireCueText(fw))}</div>` : '') : '—');
     if (!u.stub) {
       set('#cd-loss', lossLive(th, cur, t)); if (q('#cd-form')) set('#cd-form', formationLive(th, cur, t));
       const dkey = th.layer.figureSummary ? `${cur}|${Math.floor(t / 1440)}|${th.stage.presence[u.id] && t >= th.stage.presence[u.id].from / 60 ? 1 : 0}` : ''; if (dkey !== figKey) { figKey = dkey; const f = q('#cd-figs'); if (f) f.innerHTML = figuresSection(th, u, t); }

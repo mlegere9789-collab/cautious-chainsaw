@@ -2,6 +2,7 @@
 // position uncertainty, labels, placeholder objects (works), and hit testing for clicks. Reads the stage's per-frame unit table; draws nothing else.
 import { TIER_STYLE } from './config.mjs';
 import { LabelPlacer, ellipsize } from './label-placer.mjs';
+import { infantryWindowAt } from './history/fire-windows.mjs';
 
 export const LABEL_MAX_W = 260;      // css px: a longer label is cut with an ellipsis (the whole name is on the card)
 
@@ -18,6 +19,15 @@ export const INDIVIDUAL_MARK_DIST = 160;
 // its tier, one per man, none thinned); only its weight changes: the whole mark is drawn at `alpha`, the underlay is narrower and fainter, the fill fainter. The key M in the film view puts the full-strength mark back.
 // The values are the faintest of tests/cinema-mark-measure.mjs's candidates that keep the measured contrast floor on the day, dusk and night frames (the measurement is kept with the round 7 record of the governance folder).
 export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1.8, haloA: 0.55, lineW: 1.0 });
+// Round 8 (DEC-CIN8-2): the translucent plate of a unit (its footprint, in the colour and outline pattern of its tier) is a presentation aid. Seen from a low camera standing at the line it fills much of the picture and veils
+// the men it stands under; its fill then gives way (to PLATE_FILL.floor of the old 20 percent) as it takes more of the picture. The outline (colour, pattern), the glyph and the per-man marks are never touched.
+export const PLATE_FILL = Object.freeze({ clearShare: 0.10, fadedShare: 0.35, floor: 0.12 });
+export function plateFillScale(share) { const t = Math.min(1, Math.max(0, (share - PLATE_FILL.clearShare) / (PLATE_FILL.fadedShare - PLATE_FILL.clearShare))); return 1 - (1 - PLATE_FILL.floor) * t * t * (3 - 2 * t); }
+// Round 8 (DEC-CIN8-3): what the fire cue says. The window (start, end) has the tier the infantry record gives it; every man's own shot time is the plan's pace inside the manuals' rate, plausible-procedural, so the per-man mark stays that tier.
+export function fireCueText(w) {
+  const t = k => (TIER_STYLE[k] || TIER_STYLE['open gap']).label.toLowerCase();
+  return `Firing: the window is ${t(w.tier)} (start ${t(w.start_tier)}, end ${t(w.end_tier)}); each man’s shot time is the plan’s pace, plausible-procedural, as his mark says.`;
+}
 export function glyphSVG(tier, size = 14) {
   const s = TIER_STYLE[tier] || TIER_STYLE['open gap'], c = size / 2, r = size * .36;
   const shape = { circle: `<circle cx="${c}" cy="${c}" r="${r}"`, diamond: `<path d="M${c} ${c - r}L${c + r} ${c}L${c} ${c + r}L${c - r} ${c}Z"`, triangle: `<path d="M${c} ${c - r}L${c + r * .95} ${c + r * .8}L${c - r * .95} ${c + r * .8}Z"`, square: `<rect x="${c - r * .8}" y="${c - r * .8}" width="${r * 1.6}" height="${r * 1.6}"` }[s.glyph];
@@ -38,7 +48,7 @@ export function paintMark(c, F, halo) {
 export class Overlay {
   constructor({ canvas, stage, layer, cam, T, scope }) {
     this.cv = canvas; this.c = canvas.getContext('2d'); this.stage = stage; this.layer = layer; this.cam = cam; this.T = T; this.show = false; this.selected = -1; this.hover = -1; this.dpr = 1; this.w = 0; this.h = 0;
-    this.tmp = { x: 0, z: 0, c: 1, s: 0, b: null }; this.sx = new Float32Array(8); this.proj = [0, 0, 0]; this.screen = new Float32Array(stage.n * 3); this.objectsOn = true; this.tMin = 0; this.sigma = 0; this.individualsDrawn = 0; this.gapTray = null;
+    this.tmp = { x: 0, z: 0, c: 1, s: 0, b: null }; this.sx = new Float32Array(8); this.proj = [0, 0, 0]; this.screen = new Float32Array(stage.n * 3); this.objectsOn = true; this.tMin = 0; this.sigma = 0; this.individualsDrawn = 0; this.fireCues = 0; this.gapTray = null;
     this.ids = layer.units; this.font = '12px system-ui, sans-serif'; this.placer = new LabelPlacer(1, 1); this.labelsPlaced = 0; this.labelsSkipped = 0; this.insetTop = 0; this.dockExtra = 0; this.cinema = false;
     scope.add(() => { this.cv.width = 0; this.c = null; });
   }
@@ -66,9 +76,10 @@ export class Overlay {
         const tier = units[i].tier, S = TIER_STYLE[tier], big = p[2] < 2200; let drawn = false;
         if (big && this.corners(i, 1.5) === 4) {
           const s = this.sx, area = Math.abs((s[0] * s[3] - s[1] * s[2]) + (s[2] * s[5] - s[3] * s[4]) + (s[4] * s[7] - s[5] * s[6]) + (s[6] * s[1] - s[7] * s[0])) / 2;
-          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); c.fillStyle = S.color + '33'; c.fill(); this.halo(c, 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); drawn = true; }
+          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); c.fillStyle = S.color + Math.round(0x33 * plateFillScale(Math.min(1, area / (w * h)))).toString(16).padStart(2, '0'); c.fill(); this.halo(c, 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); drawn = true; }
         }
         if (!drawn) { const r = 5; GLYPH[S.glyph](c, p[0], p[1], r); c.fillStyle = S.color + '55'; c.fill(); this.halo(c, 3.2); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
+        if (st.act && st.act[i] === 'fire') this.drawFireCue(c, i, p, units[i], tMin);                                                       // round 8: the cue of a regiment that is firing, in the tier of its window
         if (big && p[2] < INDIVIDUAL_MARK_DIST && st.individualPlace) this.drawIndividuals(c, i);                 // the plausible-procedural mark on every individual soldier (EG-0001)
         if (p[2] < 420 && labels < 14) { if (this.label(c, units[i].short, p[0] + 8, p[1] - 6, '#ecebe6', 12, .9)) labels++; }
       }
@@ -98,6 +109,17 @@ export class Overlay {
     }
     this.individualsDrawn += n; if (!n) return;
     paintMark(c, F, (cc, wd) => this.halo(cc, wd));
+  }
+  // the fire cue (round 8): rays round a ring in the outline pattern and colour of the tier of the unit's fire window, with the words; only for a unit whose activity is `fire` inside a window of the record (outside one there is no tier to show)
+  drawFireCue(c, i, p, u, tMin) {
+    const L = this.layer, ws = L && L.infantryFireWindows ? L.infantryFireWindows((this.stage && this.stage.choices) || {}) : null, w = infantryWindowAt(ws, u.id, tMin); if (!w) return;
+    const S = TIER_STYLE[w.tier] || TIER_STYLE['open gap'], x = p[0], y = p[1], r0 = 8, r1 = 15; this.fireCues++;
+    c.save(); c.lineCap = 'round';
+    c.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.39; c.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); c.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); }
+    c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.7)'; c.lineWidth = 4.4; c.stroke(); c.strokeStyle = S.color; c.lineWidth = 2; c.stroke();
+    c.beginPath(); c.arc(x, y, r0 - 1, 0, 6.2832); c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.7)'; c.lineWidth = 3.6; c.stroke(); c.setLineDash(S.dash); c.strokeStyle = S.color; c.lineWidth = 1.4; c.stroke(); c.setLineDash([]);
+    c.restore(); c.lineWidth = 1.4;
+    if (p[2] < 900) this.label(c, 'firing · ' + w.tier, x + 18, y + 16, S.color, 11.5, 1);
   }
   // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
   drawGapTray(c, g) {
