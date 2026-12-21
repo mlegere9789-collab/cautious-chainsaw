@@ -1,7 +1,7 @@
 // Every-minute night scan (DD-G10 style, open camera above the crowns): the frames of gate Q10 (sky.spec.mjs: placeholder units in view, 1280 x 720, history stub) at EVERY minute of a range, with the same luminance statistics,
 // written one JSON line per minute so a run can stop and resume (existing minutes in the output file are skipped). Reports only; asserts nothing; no threshold is touched (the gate's mean 24, p5 6, <2 percent under 8, Michelson 0.2, night < 0.75 day).
 //   tools/horde/bench.sh node docs/battle-theatre/app/tests/night-scan.mjs <out.jsonl> <from> <to> [step=1] [frames=3]       <from>/<to>: d:h:m of July 1863 (e.g. 3:21:0), or absolute minutes
-//   env: LIST=d:h:m,d:h:m,... (scan exactly these minutes; <from>/<to> are then ignored but still required), ADAPT=off (earlier exposure), REVEAL=off (the canopy reveal off), SHOTS=<dir> (also save every Nth frame as jpg: SHOT_EVERY, default 10), PORT, FIXED_FRAMES
+//   env: FLOOR=<0.15..0.6> (the night floor dial for this run), LIST=d:h:m,d:h:m,... (scan exactly these minutes; <from>/<to> are then ignored but still required), ADAPT=off (earlier exposure), REVEAL=off (the canopy reveal off), SHOTS=<dir> (also save every Nth frame as jpg: SHOT_EVERY, default 10), PORT, FIXED_FRAMES
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import { startServer, launch, open, enter } from './lib.mjs';
 const [OUT, A, B_, STEP = '1', NF = '3'] = process.argv.slice(2); if (!OUT || !A || !B_) { console.error('usage: night-scan.mjs <out.jsonl> <from> <to> [step] [frames]'); process.exit(2); }
@@ -26,6 +26,7 @@ try {
   await page.evaluate(() => window.btApp.setTime(46890)); await frames(3);
   await page.evaluate(async () => { const a = window.btApp, th = a.theatre, st = a.stage, m = await import('./src/director.mjs'), tr = th.vegetation.trees(), can = m.canopyIndex(tr, th.T.h.bind(th.T)), i = st.w.units.findIndex((u, k) => st.present[k] && u.kind === 'line' && u.team === 0 && k > 8), v = th.viewFor(st.cx[i], st.cz[i], { dist: 55, height: 7 }), top = can(v.x, v.z); if (top > -Infinity) { v.y = Math.max(v.y, top + 4); v.pitch = Math.atan2(th.T.h(st.cx[i], st.cz[i]) + 3 - v.y, Math.hypot(st.cx[i] - v.x, st.cz[i] - v.z)); } th.controls.flyTo(v, 0); }); await frames(3);
   if (process.env.REVEAL === 'off') await page.evaluate(() => { window.btApp.theatre.vegetation.setReveal(false); });      // round 9: the canopy reveal is on in every view; this measures a night without it
+  if (process.env.FLOOR) await page.evaluate(f => { window.btApp.theatre.state.settings.nightFloor = f; }, +process.env.FLOOR);      // round 10: measure another default of the night floor dial
   if (process.env.ADAPT === 'off') await page.evaluate(() => { window.btApp.theatre.state.settings.nightAdapt = false; });
   const hold = async on => page.evaluate(async on => { if (on) { window.__hold = true; for (let k = 0; k < 2; k++) await new Promise(r => window.__raf(() => r())); } else { window.__hold = false; const L = window.__held.splice(0); for (const cb of L) window.__raf(cb); } }, on);
   await page.evaluate(() => { const o = window.requestAnimationFrame.bind(window); window.__raf = o; window.__held = []; window.__hold = false; window.requestAnimationFrame = cb => { if (window.__hold) { window.__held.push(cb); return 0; } return o(cb); }; });

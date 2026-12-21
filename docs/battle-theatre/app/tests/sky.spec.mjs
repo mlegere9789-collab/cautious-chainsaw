@@ -3,13 +3,23 @@
 // Fixture camera (changed 2026-12-20, thresholds NOT changed): the sky and night assertions run from an eye above the tree crowns (a test checks it); the original in-crown view stays as a reported, informational check.
 //   node --test docs/battle-theatre/app/tests/sky.spec.mjs
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { startServer, launch, open, enter, outFile } from './lib.mjs';
+import { startServer, launch, open, enter, outFile } from './lib.mjs'; import { makeRobust } from './robust.mjs';
 
 let S, B, page, ctx, log; const rows = [];
-test.before(async () => { S = await startServer(10786); B = await launch(); ({ ctx, page, log } = await open(B, S.base, { history: 'stub', w: 1280, h: 720 })); await enter(page); });
-test.after(async () => { fs.writeFileSync(outFile('results-sky.json'), JSON.stringify(rows, null, 1)); await ctx.close(); await B.close(); await S.close(); });
+// Round 10 (DEC-CIN10-2): the harness no longer dies without a verdict. A software renderer holding the whole crowd and the vegetation layer can lose its page ("Target crashed", a memory limit shared with other jobs) after the last frame of a long test; the process then
+// ended with no TAP line for the night test and the verdict had to be read off the printed numbers. Now: (1) every measured frame is written to results-sky.json as soon as it exists (not only in test.after); (2) a frame whose page crashed or closed is measured again
+// on a fresh browser and page (at most 2 restarts per frame; a restart is printed, and a frame that cannot be measured is a FAILURE with its reason, never a skipped one); (3) a test ends by printing its verdict line before it asserts; (4) a crash of the page in test.after cannot hide the file.
+// Nothing about a threshold, a camera or a time changed.
+const flush = () => { try { fs.writeFileSync(outFile('results-sky.json'), JSON.stringify(rows, null, 1)); } catch (e) { console.log('# could not write results-sky.json: ' + e.message); } };
+async function startSession() { if (!S) S = await startServer(10786); B = await launch(); ({ ctx, page, log } = await open(B, S.base, { history: 'stub', w: 1280, h: 720 })); await enter(page); }
+async function endSession() { try { await ctx.close(); } catch { /* gone */ } try { await B.close(); } catch { /* gone */ } }
+let lastMode = 'open';
+const RESTARTS = { n: 0 };
+const robust = makeRobust({ restart: async () => { RESTARTS.n++; await endSession(); await startSession(); await lookAtUnits(lastMode); }, say: m => console.log(m) });
+test.before(async () => { await startSession(); });
+test.after(async () => { flush(); await endSession(); try { await S.close(); } catch { /* gone */ } });
 const minOf = (m, d, h = 0, mm = 0) => ({ 6: 0, 7: 30, 8: 61 }[m] + d - 1) * 1440 + h * 60 + mm;
-const frames = n => page.evaluate(n => window.btApp.frames(n), n);
+const frames = n => page.evaluate(n => window.btApp.frames(n), n);       // (the page is a module variable: a restart replaces it)
 const region = { x: 440, y: 70, width: 820, height: 560 };
 async function lumaStats(buf) {
   return page.evaluate(async b64 => { const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob()); const c = new OffscreenCanvas(bm.width, bm.height), g = c.getContext('2d'); g.drawImage(bm, 0, 0); const d = g.getImageData(0, 0, bm.width, bm.height).data, n = d.length / 4, h = new Uint32Array(256); let sum = 0, dark = 0;
@@ -22,6 +32,7 @@ async function at(t) { await page.locator('#bt-slider').fill(String(Math.floor(t
 // tree list of the vegetation layer) and the pitch re-aimed at the same unit. The assertions of Q10 (below) run on 'open'; 'crown' frames are kept as a reported, informational check.
 const CROWN_CLEAR_M = 4;
 async function lookAtUnits(mode = 'open') {
+  lastMode = mode;
   await page.evaluate(() => { const a = window.btApp; a.setTime(46890); }); await frames(3);
   const info = await page.evaluate(async ([mode, clear]) => { const a = window.btApp, th = a.theatre, st = a.stage, m = await import('./src/director.mjs'), tr = th.vegetation && th.vegetation.trees && th.vegetation.trees();
     const i = st.w.units.findIndex((u, k) => st.present[k] && u.kind === 'line' && u.team === 0 && k > 8), v = th.viewFor(st.cx[i], st.cz[i], { dist: 55, height: 7 }), can = tr && tr.n ? m.canopyIndex(tr, th.T.h.bind(th.T)) : null, top0 = can ? can(v.x, v.z) : null;
@@ -52,23 +63,26 @@ const rowOf = (fixture, f) => ({ fixture, t: f.t, sunAlt: +f.env.sunAlt.toFixed(
 const line = (tag, f) => `# ${tag} ${f.t}  sun ${f.env.sunAlt.toFixed(0)}° moon ${f.env.moonUp ? f.env.moonAlt.toFixed(0) + '° ' + f.env.moonIllum.toFixed(0) + '%' : 'down'}  exposure ${f.env.exposure.toFixed(2)}  mean luma ${f.s.mean.toFixed(1)}  p5 ${f.s.p5}  p95 ${f.s.p95}  contrast ${f.s.michelson.toFixed(2)}  near-black pixels ${(f.s.dark * 100).toFixed(1)}%`;
 
 test('night frames keep luminance and contrast with units in view (Q10), and are dimmer than the day', async () => {
-  await lookAtUnits('open'); const day = await lumaStats(await at(minOf(7, 3, 13, 30))); rows.push({ fixture: 'open', t: '3 Jul 13:30 (day)', ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, +v.toFixed(3)])) });
+  const day = await robust('day frame', async () => { await lookAtUnits('open'); return lumaStats(await at(minOf(7, 3, 13, 30))); }); rows.push({ fixture: 'open', t: '3 Jul 13:30 (day)', ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, +v.toFixed(3)])) });
   console.log(`# day 3 Jul 13:30 (open camera): mean luma ${day.mean.toFixed(1)}/255, p5 ${day.p5}, p95 ${day.p95}, contrast ${day.michelson.toFixed(2)}`);
   const bad = [];      // every frame is measured and reported before the test fails: one failing time does not hide the others
   for (const [m, d, h, mm] of NIGHT_TIMES) {
-    const f = await nightFrame(m, d, h, mm), s = f.s; rows.push(rowOf('open', f)); console.log(line('night (open camera)', f));
+    let f; try { f = await robust(`night ${d} Jul ${h}:${mm}`, () => nightFrame(m, d, h, mm)); } catch (e) { bad.push(`${d} Jul ${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}: could not be measured (${String(e.message).split('\n')[0].slice(0, 120)})`); continue; }
+    const s = f.s; rows.push(rowOf('open', f)); flush(); console.log(line('night (open camera)', f));
     assert.ok(f.env.sunAlt < -6, `${d} Jul ${h}:${mm} is night`);
     const why = []; if (!(s.mean >= 24)) why.push(`mean luminance ${s.mean.toFixed(1)} below the floor of 24/255`); if (!(s.p5 >= 6)) why.push(`5th percentile ${s.p5}`); if (!(s.dark < 0.02)) why.push(`${(s.dark * 100).toFixed(1)}% of pixels are near black`); if (!(s.michelson >= 0.2)) why.push(`contrast ${s.michelson.toFixed(2)}`);
     if (!(s.mean < day.mean * 0.75)) why.push(`night frame not dimmer than the day (${s.mean.toFixed(1)} vs ${day.mean.toFixed(1)})`);
     if (why.length) bad.push(`${f.t}: ${why.join('; ')}`);
   }
+  const ms = rows.filter(r => r.fixture === 'open' && /Jul \d\d:\d\d$/.test(r.t) && !/day/.test(r.t)).map(r => r.mean);
+  console.log(`# Q10 VERDICT (open camera): ${bad.length ? 'FAIL' : 'PASS'}: ${ms.length} of ${NIGHT_TIMES.length} night frames measured, lowest mean luminance ${ms.length ? Math.min(...ms).toFixed(2) : 'n/a'} (floor 24), ${RESTARTS.n} browser restart(s)${bad.length ? '; ' + bad.join(' | ') : ''}`);
   assert.deepEqual(bad, [], `Q10 frame failures (open camera, thresholds unchanged):\n  ${bad.join('\n  ')}`);
 });
 
 test('INFORMATIONAL (reported, not asserted): the same night frames from the gate\'s original in-crown camera, where the picture is leaves', async () => {
-  const c = await lookAtUnits('crown'); const day = await lumaStats(await at(minOf(7, 3, 13, 30))); rows.push({ fixture: 'in-crown', informational: true, t: '3 Jul 13:30 (day)', eye: +c.eye.toFixed(1), crownTop: +c.crownTop.toFixed(1), ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, +v.toFixed(3)])) });
+  let c, day; try { ({ c, day } = await robust('in-crown day frame', async () => { const c = await lookAtUnits('crown'); return { c, day: await lumaStats(await at(minOf(7, 3, 13, 30))) }; })); } catch (e) { console.log(`# INFO in-crown camera not measured (${String(e.message).split('\n')[0].slice(0, 100)}); informational, not asserted`); return; } rows.push({ fixture: 'in-crown', informational: true, t: '3 Jul 13:30 (day)', eye: +c.eye.toFixed(1), crownTop: +c.crownTop.toFixed(1), ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, +v.toFixed(3)])) });
   console.log(`# INFO day 3 Jul 13:30 (in-crown camera, eye ${c.eye.toFixed(1)} m inside crown top ${c.crownTop.toFixed(1)} m): mean luma ${day.mean.toFixed(1)}, p5 ${day.p5}, p95 ${day.p95}, contrast ${day.michelson.toFixed(2)}`);
-  for (const [m, d, h, mm] of NIGHT_TIMES) { const f = await nightFrame(m, d, h, mm); rows.push({ ...rowOf('in-crown', f), informational: true }); console.log(line('INFO night (in-crown camera)', f)); assert.ok(f.env.sunAlt < -6 && Number.isFinite(f.s.mean)); }
+  for (const [m, d, h, mm] of NIGHT_TIMES) { let f; try { f = await robust(`info night ${d} Jul ${h}:${mm}`, () => nightFrame(m, d, h, mm)); } catch (e) { console.log(`# INFO night ${d} Jul ${h}:${mm}: not measured (${String(e.message).split('\n')[0].slice(0, 100)}); informational, not asserted`); continue; } rows.push({ ...rowOf('in-crown', f), informational: true }); flush(); console.log(line('INFO night (in-crown camera)', f)); assert.ok(f.env.sunAlt < -6 && Number.isFinite(f.s.mean)); }
 });
 
 test('the luminance floor is a parameter: raising it brightens the night monotonically, and its lowest setting still leaves the night visible', async () => {

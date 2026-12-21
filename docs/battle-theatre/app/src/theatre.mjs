@@ -19,7 +19,7 @@ import { Director } from './director.mjs';
 import { flagWindOf } from './flag-wind.mjs';
 import { focusDistance, FOCUS_MIN_M } from './lens-focus.mjs';
 const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
-import { computeGrade, vignetteCSS } from './grade.mjs';
+import { computeGrade, vignetteCSS, withRevealShadow } from './grade.mjs';
 import { Controls } from './controls.mjs';
 import { Overlay } from './overlay.mjs';
 import { mountChrome } from './ui/chrome.mjs';
@@ -308,7 +308,7 @@ export class Theatre {
     const k = this._focus == null ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) / 0.35); this._focus = (this._focus ?? target) + (target - (this._focus ?? target)) * k; R.focus = Math.max(FOCUS_MIN_M, this._focus);
   }
   applyGrade(lt, smp) {
-    const g = computeGrade(lt.tint, { cinema: !!this.state.cinema }), key = g.mul.join(',') + '|' + g.lift.join(',') + '|' + g.vignette;
+    const rw = this.vegetation && this.vegetation.revealNow ? (this.vegetation.revealNow() || {}).w : 0, g = computeGrade(withRevealShadow(lt.tint, rw, this.state.settings.nightAdapt !== false), { cinema: !!this.state.cinema }), key = g.mul.join(',') + '|' + g.lift.join(',') + '|' + g.vignette;
     if (key !== this.lastLightKey) { this.lastLightKey = key; const E = this.els; E.grade.style.background = `rgb(${g.mul.join(',')})`; if (E.gradeLift) E.gradeLift.style.background = `rgb(${g.lift.join(',')})`; if (E.vignette) E.vignette.style.background = vignetteCSS(g); this.gradeNow = g; }
   }
   drawRain(dt, wx) {

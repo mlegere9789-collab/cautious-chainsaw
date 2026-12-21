@@ -7,6 +7,14 @@
 export const VIGNETTE_MAX = 0.12, CINEMA_VIGNETTE_MAX = 0.16, VIGNETTE_INNER = 0.58, NIGHT_KEEP = 0.6;
 const clamp01 = v => Math.min(1, Math.max(0, v));
 export const SHADOW_LIFT = 12, SKY_AMBIENT = [0.16, 0.22, 0.34];      // levels (of 255) of blue at full adaptation; the renderer's sky ambient colour (render/prototype/src/shaders.mjs, amb: the upward end)
+/** Round 10 (DEC-CIN10-1): where the canopy reveal shows the ground under a thinned wood at night, the eye is looking into shadow: the shadow lift (below) is in play in proportion to the reveal's strength w (0..1) and to how
+ *  much night there is (tint.night), at most REVEAL_SHADOW of its full weight, never less than the low-light adaptation already gives. Zero by day, at dusk (tint.night 0), with no reveal, and with the adaptation switched off.
+ *  Plausible-procedural, the same basis as the shadow lift; the floor of Q10 is not touched. A pure function of the tint and the reveal strength. */
+export const REVEAL_SHADOW = 0.8;
+export function withRevealShadow(tint, w, adaptOn = true) {
+  if (!adaptOn || !(w > 0) || !(tint && tint.night > 0)) return tint; const k = REVEAL_SHADOW * clamp01(tint.night) * clamp01(w), sh = Math.max(tint.shadow || 0, k);
+  return sh === (tint.shadow || 0) ? tint : { ...tint, shadow: sh };
+}
 export function computeGrade(tint, { cinema = false } = {}) {
   const m = [1, 1, 1], mix = (c, k) => { for (let i = 0; i < 3; i++) m[i] *= 1 - k * (1 - c[i] / 255); };
   mix([64, 86, 150], tint.night); mix([255, 205, 150], tint.warm); mix([188, 196, 208], tint.grey);
