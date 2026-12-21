@@ -17,7 +17,7 @@ M = [  # (label, file, old, new, test)
  ('placement: the stops of the ledgers are packed with the heading 0', PLC, "hd = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target))", "hd = distM(from, target) > 30 ? bearingDegLL(from, target) : 0", PT),
  ('separate: the ring search is gone', SEP, "if (!g.fixed && near.length && cap > 0 && hits()) {", "if (false) {", ST),
  ('separate: windows are not read', SEP, "(a.from != null && b.from != null && a.from < b.to && b.from < a.to)", "false", ST),
- ('separate: a fixed group moves', SEP, "if (!g.fixed && near.length) for (let it = 0;", "if (near.length) for (let it = 0;", ST),
+ ('separate: a fixed group moves', SEP, [("if (!g.fixed && near.length) for (let it = 0;", "if (near.length) for (let it = 0;"), ("const cap = g.fixed ? 0 : capOfSigma", "const cap = capOfSigma")], None, ST),       # both guards: the cap alone or the loop alone changes nothing
  ('separate: the ground is not asked', SEP, "if (!allow(dx, dy)) break;", "", ST),
  ('separate: the ring search ignores the ground', SEP, "if (!allow(cx, cy)) continue;", "", ST),
  ('separate: far groups are not looked at', SEP, "Math.hypot(o.c.x - cg.x, o.c.y - cg.y) <= o.c.r + cg.r + cap + clearM + 2 * SEPARATE.eps", "false", ST),
@@ -63,9 +63,11 @@ M = [  # (label, file, old, new, test)
 only = sys.argv[1:]; M = [m for m in M if not only or any(o in m[0] for o in only)]       # an argument keeps the mutants whose label contains it
 killed = 0; survived = []
 for label, f, old, new, test in M:
-    src = open(f, encoding='utf8', newline='').read()
-    if old not in src: print('NO MATCH', label); survived.append(label + ' (no match)'); continue
-    open(f, 'w', encoding='utf8', newline='').write(src.replace(old, new, 1))
+    src = open(f, encoding='utf8', newline='').read(); pairs = old if isinstance(old, list) else [(old, new)]
+    if any(o not in src for o, _ in pairs): print('NO MATCH', label); survived.append(label + ' (no match)'); continue
+    mut = src
+    for o, n in pairs: mut = mut.replace(o, n, 1)
+    open(f, 'w', encoding='utf8', newline='').write(mut)
     try:
         r = subprocess.run(list(test), capture_output=True, text=True, timeout=900)
     finally:
