@@ -1,0 +1,128 @@
+{
+ "batch": "b07",
+ "snapshot": "8bb1bf5113fb86254beb05f1de97efc74afcea64",
+ "reader": "first reader b07",
+ "total": {
+  "lines": 68,
+  "ok": 53,
+  "defect": 5,
+  "borderline": 10,
+  "unreadable": 0
+ },
+ "per_sample": {
+  "main": {
+   "lines": 28,
+   "ok": 21,
+   "defect": 2,
+   "borderline": 5,
+   "unreadable": 0
+  },
+  "s1": {
+   "lines": 26,
+   "ok": 20,
+   "defect": 2,
+   "borderline": 4,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 3,
+   "ok": 3,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  },
+  "s3": {
+   "lines": 11,
+   "ok": 9,
+   "defect": 1,
+   "borderline": 1,
+   "unreadable": 0
+  }
+ },
+ "defects": [
+  {
+   "id": "us-5c:0230",
+   "sample": "main",
+   "class": "as_of_wrong"
+  },
+  {
+   "id": "cs-cav:0203",
+   "sample": "s1",
+   "class": "note_states_what_source_does_not"
+  },
+  {
+   "id": "us-3c-2d:0131",
+   "sample": "main",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "us-2c-1d:0203",
+   "sample": "s3",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "us-11c:0211",
+   "sample": "s1",
+   "class": "fact_not_in_quote"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-2d3d:0297",
+   "sample": "s1",
+   "class": "note_overstates"
+  },
+  {
+   "id": "us-1c:0658",
+   "sample": "main",
+   "class": "rank_not_in_full"
+  },
+  {
+   "id": "us-1c:0244",
+   "sample": "main",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "us-3c-1d:0094",
+   "sample": "main",
+   "class": "as_of_start_day"
+  },
+  {
+   "id": "us-1c:0244",
+   "sample": "s1",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "army-hq:0084",
+   "sample": "main",
+   "class": "as_of_missing"
+  },
+  {
+   "id": "us-2c-1d:0332",
+   "sample": "main",
+   "class": "note_states_what_source_does_not"
+  },
+  {
+   "id": "us-1c:0882",
+   "sample": "s1",
+   "class": "rank_not_in_full"
+  },
+  {
+   "id": "us-art-reserve-horse:0201",
+   "sample": "s3",
+   "class": "as_of_unsupported_and_note_sentence"
+  },
+  {
+   "id": "army-hq:0154",
+   "sample": "s1",
+   "class": "value_not_in_quote"
+  }
+ ],
+ "unreadable": [],
+ "notes": [
+  "No line was unreadable. Scans read: OR27-1/OR27-2 pdf pages (casualty returns, org tables, digit crops in digit-reads/). Scans of state volumes (NY vol.2/3 pp.854/1031) are not held and archive.org is not reachable (host refused), so day/list readings that rest on those scans were checked against the text layer and other held sources only: us-12c:0247 (day 25 June, corroborated by OR27-3 Special Orders No.170 of 25 June) and us-12c:0292 (list decoded from damaged OCR).",
+  "us-1c:0244 appears twice in the batch (samples main and s1); both rows carry the same verdict.",
+  "Sample s3: the sentence \"does not name the unit\" was checked on cs-mclaws:0054, cs-anderson:0142, us-12c:0193, us-1c:0593, us-2c-1d:0230, us-1c:0584, us-2c-1d:0203, us-1c:0165, us-art-reserve-horse:0201, us-3c-1d:0398 and us-6c:0144: true on all except us-art-reserve-horse:0201, whose quote prints \"consolidated Battery C and F\" (borderline).",
+  "Verdict classes: rank_not_in_full (us-1c:0658, us-1c:0882) = value.rank \"Lieutenant\" where the roll/quote prints First or Second Lieutenant."
+ ]
+}
