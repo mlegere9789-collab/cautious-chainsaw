@@ -1,0 +1,81 @@
+{
+ "batch": "b00",
+ "snapshot": "a617ba9d9336b6b796abe1a0e0531bf19e919892",
+ "lines": 68,
+ "counts": {
+  "ok": 60,
+  "defect": 3,
+  "borderline": 5,
+  "unreadable": 0
+ },
+ "per_sample": {
+  "main": {
+   "ok": 30,
+   "defect": 2,
+   "borderline": 3,
+   "unreadable": 0,
+   "total": 35
+  },
+  "s1": {
+   "ok": 22,
+   "defect": 1,
+   "borderline": 2,
+   "unreadable": 0,
+   "total": 25
+  },
+  "s2": {
+   "ok": 8,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0,
+   "total": 8
+  }
+ },
+ "defects": [
+  {
+   "id": "army-hq:0222",
+   "sample": "s1",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-1c:0210",
+   "sample": "main",
+   "class": "truncated_note"
+  },
+  {
+   "id": "us-cav:0246",
+   "sample": "main",
+   "class": "note_wrong_addressee"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-2c-1d:0292",
+   "sample": "s1",
+   "class": "value_note_not_in_support"
+  },
+  {
+   "id": "us-art-corps:0155",
+   "sample": "s1",
+   "class": "fact_dropped_in_note"
+  },
+  {
+   "id": "cs-cav:0113",
+   "sample": "main",
+   "class": "note_misdescribes_quote"
+  },
+  {
+   "id": "us-2c-1d:0389",
+   "sample": "main",
+   "class": "value_note_not_in_support;as_of_letter_date"
+  },
+  {
+   "id": "us-3c-1d:0069",
+   "sample": "main",
+   "class": "change_event_undescribed"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every held source text and every scan page needed was available and read (OR27 PDFs, Bates vol.3, Wisconsin roster, Benedict vol.2 scans rendered at 300 dpi)",
+ "method": "Each line compared with its frozen snapshot copy (identical for all 68), the quote and anchors found in the held text, image_read/image_row/ocr_corrected/roll-read lines checked on own renders of the scan page, sums re-added, reports and footnotes cited by the notes re-read. Renders deleted after use."
+}
