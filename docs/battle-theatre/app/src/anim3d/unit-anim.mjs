@@ -78,6 +78,8 @@ export class UnitAnimator {
     this.iHolder = this.idx('horse_holder'); this.iHorseFall = this.idx('horse_fall'); this.iRiderCarry = this.idx('rider_sabre_carry'); this.iRiderCarbine = this.idx('rider_carbine_fire'); this.iHorseIdle = this.idx('horse_idle'); this.iLitterF = this.idx('carry_litter_front'); this.iLitterR = this.idx('carry_litter_rear');
     this.iStandShoulder = this.idx('stand_shoulder'); this.iStandOrder = this.idx('stand_order'); this.iStandRss = this.idx('stand_rss'); this.iStandRest = this.idx('stand_rest'); this.iReady = this.idx('ready_from_shoulder'); this.iShoulderReady = this.idx('shoulder_from_ready');
     this.iFire = { fire_cycle_stand: this.idx('fire_cycle_stand'), fire_cycle_kneel: this.idx('fire_cycle_kneel'), fire_cycle_lie: this.idx('fire_cycle_lie') }; this.iWork = ['dig_shovel', 'dig_shovel', 'chop_axe', 'lay_stone', 'march_carry_rail'].map(id => this.idx(id));
+    // round 10 (DEC-CIN10-4): the colour-bearers of an infantry unit (o.isBearer(k): the instance flag of the man) carry the colours: the library's colour-bearer clips, never an ordinary clip that leaves the staff bone (prop_pole: the ramrod in the firing clips) wherever it falls
+    this.bearer = null; if (typeof o.isBearer === 'function' && !this.cav) { const b = new Uint8Array(this.n); let any = 0; for (let k = 0; k < this.n; k++) if (o.isBearer(k)) { b[k] = 1; any = 1; } if (any) { this.bearer = b; this.iColor = this.idx('color_stand'); this.iColorMarch = this.idx('march_color_quick'); } }
     this.dArr = new Float64Array(14); this.nomDA = Float64Array.from(CYCLE_STEPS.map(id => this.nomD[id])); this.nomStartA = Float64Array.from(CYCLE_STEPS.map(id => this.nomStart[id]));
   }
   idx(id) { const i = this._idx.get(id); if (i === undefined) throw new Error('animator: no clip ' + id); return i; }
@@ -179,6 +181,11 @@ export class UnitAnimator {
   }
   _eval(seg, k, t, A, out) {
     const Ad = A.d;
+    if (this.bearer !== null && this.bearer[k] === 1) {
+      const kd = seg.kind;
+      if (kd === 'march') { this._march(seg, k, t, A, out); const f = Ad[0] / seg.g.A.dur; A.c = this.iColorMarch; Ad[0] = f * this.cDur[A.c]; if (out) { out.b = -1; out.d[SEL_W] = 0; } return; }       // the same cycle phase as the others of his gait: the colours keep step
+      if (kd === 'fire' || kd === 'stand' || kd === 'rest') { A.c = this.iColor; Ad[0] = (t - seg.t0) * this.vrate[k] + this.vphase[k] * 4; return; }       // a colour-bearer holds the colours (the fire plan still counts him as one of the unit's figures, with his own shots)
+    }
     switch (seg.kind) {
       case 'march': return this._march(seg, k, t, A, out);
       case 'fire': return this._fire(seg, k, t, A);

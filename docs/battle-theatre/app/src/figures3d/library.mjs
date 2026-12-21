@@ -132,10 +132,11 @@ export const MID_MAP = humanRig.lod?.mid ? null : null;
 export function midBoneMap(skel) { const m = skel.human.lod.mid.map; return b => m[b]; }
 export function composeMerged(lib, list, lod, boneMap, palette = null) {
   const out = new Mesh('merged'); let tris = 0; const dl = [];
-  for (const p of partsAtLod(list, lod)) { const part = lib.mesh(p.id, lod); if (!part.nv) continue; const sp = lib.part(p.id, lod); dl.push({ nv: part.nv, deltas: sp.deltas }); out.append(part, null, boneMap); tris += part.nt; }
+  const clothRanges = [];      // round 10 (DEC-CIN10-4): which vertices of the merged mesh are the cloth of a flag (the near parts say it in their own meta; a merged mesh has none)
+  for (const p of partsAtLod(list, lod)) { const part = lib.mesh(p.id, lod); if (!part.nv) continue; const sp = lib.part(p.id, lod); dl.push({ nv: part.nv, deltas: sp.deltas }); const v0 = out.nv; out.append(part, null, boneMap); if (part.meta && part.meta.cloth) clothRanges.push([v0, out.nv]); tris += part.nt; }
   // the merged mesh carries the four body shape keys of its parts (zeros for unshaped parts): int16-able deltas [key][vertex][xyz], the same layout as a single part
   const nv = out.nv, K = SHAPE_KEYS.length, deltas = new Float32Array(K * nv * 3); let o = 0; for (const { nv: n, deltas: d } of dl) { if (d) for (let k = 0; k < K; k++) deltas.set(d.subarray(k * n * 3, (k + 1) * n * 3), k * nv * 3 + o * 3); o += n; }
-  out.meta = { lod, tris, deltas }; return out;
+  out.meta = { lod, tris, deltas, clothRanges }; return out;
 }
 // ---- the silhouette-class representative (mid mesh): picks one canonical cut/hat per silhouette bucket so a merged mesh is shared by every variant of that bucket
 export const HAT_SIL = { kepi: 'kepi', forage: 'kepi', sprig: 'kepi', deertail_kepi: 'kepi', cap: 'kepi', hardee: 'brim', garibaldi: 'brim', slouch: 'soft', straw: 'soft', fez: 'fez', turban: 'fez' };
@@ -145,7 +146,7 @@ export function silhouetteOf(V, mask) {
   const bit = c => (mask >> ACC_CLASSES.indexOf(c)) & 1, load = bit('knapsack') ? 2 : bit('blanket') || bit('overcoat') ? 1 : 0, w = V.weapon ? WEAPON_VISUALS[V.weapon] : null;
   const wclass = !w ? 'none' : w.type === 'long' ? (w.spec.overall_in > 50 ? 'long' : 'short') : 'none';
   const sh = V.parts.shoes ? V.parts.shoes.kind : 'brogan';
-  return { army: V.army[0], coat: V.parts.coat ? COAT_SIL(V.parts.coat.cut) : '-', hat: V.parts.hat ? HAT_SIL[V.parts.hat.kind] : '-', trou: V.parts.trousers && V.parts.trousers.cut === 'baggy' ? 'B' : V.parts.trousers && V.parts.trousers.cut === 'chasseur' ? 'C' : 's', shoe: ['gaiter', 'legging'].includes(sh) ? 'g' : sh === 'barefoot' ? 'bf' : 'sh', wclass, load, flag: V.flag ? 'F' : V.instrument ?? '-' };
+  return { army: V.army[0], coat: V.parts.coat ? COAT_SIL(V.parts.coat.cut) : '-', hat: V.parts.hat ? HAT_SIL[V.parts.hat.kind] : '-', trou: V.parts.trousers && V.parts.trousers.cut === 'baggy' ? 'B' : V.parts.trousers && V.parts.trousers.cut === 'chasseur' ? 'C' : 's', shoe: ['gaiter', 'legging'].includes(sh) ? 'g' : sh === 'barefoot' ? 'bf' : 'sh', wclass, load, flag: V.flag ? (V.flag === 'us_national' ? 'F' : 'F:' + V.flag) : V.instrument ?? '-' };      // round 10: the class of a bearer names his kind of flag (the national colour keeps the key of earlier rounds)
 }
 export const silhouetteKey = s => `${s.army}|${s.coat}|${s.hat}|${s.trou}|${s.shoe}|${s.wclass}|${s.load}|${s.flag}`;
 export function partsForSilhouette(s) {
@@ -156,7 +157,7 @@ export function partsForSilhouette(s) {
   if (s.load === 2) P.push({ id: 'acc:knapsack:std', minLod: 1, maxLod: 2 }); else if (s.load === 1) P.push({ id: 'acc:blanket_roll', minLod: 1, maxLod: 2 });
   P.push({ id: 'hair:1', minLod: 1, maxLod: 2 });
   if (s.wclass === 'long') P.push({ id: 'arm:m1861_springfield:b0', minLod: 1, maxLod: 2 }); else if (s.wclass === 'short') P.push({ id: 'arm:sharps_carbine:b0', minLod: 1, maxLod: 2 });
-  if (s.flag === 'F') { P.push({ id: 'staff', minLod: 1, maxLod: 2 }); P.push({ id: 'flag:us_national:intact', minLod: 1, maxLod: 2 }); } else if (['drum', 'fife', 'bugle', 'wigwag', 'stretcher'].includes(s.flag)) P.push({ id: `instr:${s.flag}`, minLod: 1, maxLod: 2 });
+  if (s.flag[0] === 'F') { P.push({ id: 'staff', minLod: 1, maxLod: 2 }); P.push({ id: `flag:${s.flag.length > 1 ? s.flag.slice(2) : 'us_national'}:intact`, minLod: 1, maxLod: 2 }); } else if (['drum', 'fife', 'bugle', 'wigwag', 'stretcher'].includes(s.flag)) P.push({ id: `instr:${s.flag}`, minLod: 1, maxLod: 2 });
   return P;
 }
 export const PART_KINDS = { COAT_CUTS: Object.keys(COAT_CUTS), TROUSER_CUTS: Object.keys(TROUSER_CUTS), FLAG_KINDS, N_HEADS, HAIR_STYLES, FACIAL_HAIR, PIECES: Object.keys(PIECES) };

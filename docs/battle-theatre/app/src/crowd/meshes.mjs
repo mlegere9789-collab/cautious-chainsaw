@@ -3,6 +3,7 @@
 //   vertex, 28 bytes:  pos f32x3 (12) | normal snorm8x4 (4) | material u8, flag u8, 0, 0 (4) | joints u8x4 (4) | weights unorm8x4 (4)
 // The GPU side asks `takeDirty()` for the byte ranges written since the last upload and re-creates its buffer when `version` grows (capacity doubling).
 export const VERTEX_STRIDE = 28;
+const inRanges = (rs, i) => { for (let k = 0; k < rs.length; k++) if (i >= rs[k][0] && i < rs[k][1]) return true; return false; };
 export class MeshStore {
   constructor(vcap = 1 << 20, icap = 1 << 21) { this.vcap = vcap; this.icap = icap; this.vb = new Uint8Array(vcap * VERTEX_STRIDE); this.ib = new Uint32Array(icap); this.nv = 0; this.ni = 0; this.version = 0; this.dirtyV = null; this.dirtyI = null; this.entries = new Map(); this.tris = 0; }
   _grow(needV, needI) {
@@ -13,11 +14,11 @@ export class MeshStore {
   // a finalized mesh ({nv, nt, pos, nrm, mat, joints, weights, flags, idx}); returns { firstIndex, indexCount, firstVertex, nv }
   add(key, m) {
     const hit = this.entries.get(key); if (hit) return hit; this._grow(m.nv, m.idx.length);
-    const dv = new DataView(this.vb.buffer), v0 = this.nv;
+    const dv = new DataView(this.vb.buffer), v0 = this.nv, cr = m.meta && m.meta.clothRanges && m.meta.clothRanges.length ? m.meta.clothRanges : null;      // round 10: a merged mesh lists its cloth vertices
     for (let i = 0; i < m.nv; i++) {
       const o = (v0 + i) * VERTEX_STRIDE; dv.setFloat32(o, m.pos[i * 3], true); dv.setFloat32(o + 4, m.pos[i * 3 + 1], true); dv.setFloat32(o + 8, m.pos[i * 3 + 2], true);
       for (let k = 0; k < 3; k++) dv.setInt8(o + 12 + k, Math.max(-127, Math.min(127, Math.round(m.nrm[i * 3 + k] * 127)))); dv.setInt8(o + 15, 0);
-      this.vb[o + 16] = m.mat[i]; this.vb[o + 17] = m.flags ? m.flags[i] : 0; const cloth = !!(m.meta && m.meta.cloth && m.uv); this.vb[o + 18] = cloth ? Math.max(0, Math.min(255, Math.round(m.uv[i * 2 + 1] * 255))) : 0; this.vb[o + 19] = cloth ? 255 : 0;      // round 9: the cloth of a flag carries v (down the hoist) and a marker byte (flag-shader.mjs)
+      this.vb[o + 16] = m.mat[i]; this.vb[o + 17] = m.flags ? m.flags[i] : 0; const cloth = !!(m.meta && m.meta.cloth && m.uv) || (cr !== null && m.uv && inRanges(cr, i)); this.vb[o + 18] = cloth ? Math.max(0, Math.min(255, Math.round(m.uv[i * 2 + 1] * 255))) : 0; this.vb[o + 19] = cloth ? 255 : 0;      // round 9: the cloth of a flag carries v (down the hoist) and a marker byte (flag-shader.mjs)
       let ws = 0; for (let k = 0; k < 4; k++) ws += m.weights[i * 4 + k]; ws = ws || 1; let acc = 0, big = 0;
       for (let k = 0; k < 4; k++) { this.vb[o + 20 + k] = m.joints[i * 4 + k]; const q = Math.round(m.weights[i * 4 + k] / ws * 255); this.vb[o + 24 + k] = q; acc += q; if (m.weights[i * 4 + k] > m.weights[i * 4 + big]) big = k; }
       this.vb[o + 24 + big] += 255 - acc;                                    // the weights sum to exactly 255

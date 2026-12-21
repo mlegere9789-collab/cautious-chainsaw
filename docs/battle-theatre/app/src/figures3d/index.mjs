@@ -30,10 +30,12 @@ export function createFigureSystem(opts = {}) {   // opts.acw: data for the ACW 
   function classesOf(V) {
     const s = silhouetteOf(V, V.mask), sk = silhouetteKey(s); if (!silo.has(sk)) silo.set(sk, { index: silo.size, key: sk, spec: s });
     const ak = accessoryKey(V, V.mask) + '|' + V.army[0]; if (!accs.has(ak)) accs.set(ak, { index: accs.size, key: ak });
-    const ik = impKey(s); if (!imps.has(ik)) imps.set(ik, { index: imps.size, key: ik, spec: s });
+    const si = impSpec(s), ik = impKey(si); if (!imps.has(ik)) imps.set(ik, { index: imps.size, key: ik, spec: si });
     return { mid: silo.get(sk).index, acc: accs.get(ak).index, imp: imps.get(ik).index };
   }
   // the impostor key: silhouette without the shoe/trouser detail that cannot be seen at 7 px
+  // round 10: the near and mid classes of a bearer name his kind of flag (F:kind); the far impostor stays one class with the national cloth in the mean colour of the kind (the renderer substitutes it per variant), as in earlier rounds
+  const impSpec = s => (s.flag.length > 1 && s.flag[0] === 'F' ? { ...s, flag: 'F' } : s);
   const impKey = s => `${s.coat}|${s.hat}|${s.load}|${s.wclass}|${s.flag}|${s.trou}`;
   function rowFor(V, idx) {
     const c = classesOf(V), buf = new Uint8Array(VARIANT_ROW_BYTES), dv = new DataView(buf.buffer), w = V.weapon ? WEAPON_VISUALS[V.weapon] : null; let o = 0;
@@ -65,7 +67,7 @@ export function createFigureSystem(opts = {}) {   // opts.acw: data for the ACW 
     lowMesh(key) { const s = silo.get(key); if (!s) throw new Error('unknown silhouette ' + key); return composeMerged(lib, partsForSilhouette(s.spec), 2, bmap); },
     accessoryMesh(key, army, lod = 1) { return composeMerged(lib, partsForAccessories(key, army), lod, bmap); },
     impostor(key) { const e = imps.get(key); if (!e) throw new Error('unknown impostor class ' + key); if (!e.atlas) { const plist = partsForSilhouette(e.spec); if (e.spec.wclass !== 'none' && !e.spec.flag.startsWith('F')) for (const id of ['acc:cartbox:union', 'acc:canteen:tin', 'acc:haversack:painted']) plist.push({ id, minLod: 2, maxLod: 2 });   // the typical infantry set rides in every impostor of an armed class
-      const m = composeMerged(lib, plist, 2, null).finalize(), tall = e.spec.flag === 'F' || e.spec.flag === 'wigwag'; e.atlas = bakeImpostor([m], { heightM: tall ? 3.0 : 1.95 }); } return e.atlas; },
+      const m = composeMerged(lib, plist, 2, null).finalize(), tall = e.spec.flag[0] === 'F' || e.spec.flag === 'wigwag'; e.atlas = bakeImpostor([m], { heightM: tall ? 3.0 : 1.95 }); } return e.atlas; },
     horse: (lod, kind = 'riding') => lib.mesh(`horse:${kind}`, lod), gunTube: (piece, lod) => lib.mesh(`tube:${piece}`, lod), carriage: lod => lib.mesh('carriage', lod), limber: lod => lib.mesh('limber', lod), caisson: lod => lib.mesh('caisson', lod),
   };
 }

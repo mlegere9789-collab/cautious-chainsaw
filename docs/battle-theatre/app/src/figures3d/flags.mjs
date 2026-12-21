@@ -24,8 +24,9 @@ export const US_STARS = 34;                                                     
 export function starsOn(dateISO) { if (!/^\d{4}-\d{2}-\d{2}/.test(String(dateISO))) throw new Error('starsOn: not an ISO date: ' + dateISO); return unionStarsOn(String(dateISO).slice(0, 10)); }
 // star arrangement by count: PLAUSIBLE-PROCEDURAL (no standard arrangement existed in the 1860s, FIG-EV-STAR-PATTERN-VARIED); only the count is the statute's
 export const STAR_ROWS = { 34: [6, 5, 6, 5, 6, 6], 35: [7, 7, 7, 7, 7] };
-// cloth size in metres (hoist, fly): PLAUSIBLE-PROCEDURAL (F-FLAG-SIZE); real sizes by arm and issue are not in the repository
-export const FLAG_SIZE = { us_national: [1.65, 1.90], us_regimental_gap: [1.65, 1.90], irish_green_gap: [1.65, 1.90], anv_battle: [1.0, 1.0], cav_guidon: [0.70, 1.05], ambulance_gap: [0.9, 1.2] };
+// cloth size in metres (hoist, fly): PLAUSIBLE-PROCEDURAL (F-FLAG-SIZE); real sizes by arm and issue are not in the repository (searched in round 10: no record in the repo gives a dimension of any colour).
+// Round 10 (DEC-CIN10-4): the infantry colours (national, regimental, the Irish Brigade's green) are drawn 6 ft by 6 ft = 1.83 m by 1.83 m (the owner's figure for an infantry colour; it was 1.65 x 1.90 m), still marked plausible-procedural.
+export const FLAG_SIZE = { us_national: [1.83, 1.83], us_regimental_gap: [1.83, 1.83], irish_green_gap: [1.83, 1.83], anv_battle: [1.0, 1.0], cav_guidon: [0.70, 1.05], ambulance_gap: [0.9, 1.2] };
 const NS = { us_national: [4, 3], us_regimental_gap: [4, 3], irish_green_gap: [4, 3], anv_battle: [4, 3], cav_guidon: [4, 3], ambulance_gap: [4, 3] };
 
 // ---- cloth geometry. In the prop_pole frame: the hoist edge runs down the staff top, the fly extends toward +x. nx x ny quads; wave weight in the vertex flag byte (0 at the hoist .. 255 at the fly edge).

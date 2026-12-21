@@ -45,7 +45,7 @@ export class Crowd {
     if (this.dead) return; const sys = this.sys = this.D.sys;
     progress(0.56, 'Preparing the animation'); await tick();
     const skeleton = await (await fetch(URLS.app + 'data/figures3d/skeleton.json')).json(), flagMean = ((await (await fetch(URLS.app + 'data/figures3d/flag-mean-colours.json')).json()) || {}).mean || {};
-    this.driver = new CrowdAnim({ skeleton, world, layer, stage: this.stage }); this.bank = new ClipBank(this.driver.lib); await tick();
+    this.driver = new CrowdAnim({ skeleton, world, layer, stage: this.stage, inst: this.D.inst }); this.bank = new ClipBank(this.driver.lib); await tick();
     let n = 0, s0 = performance.now(); const nClips = this.bank.prebakeIds(CORE).length;
     for (const clip of this.bank.prebake(CORE)) { n++; void clip; if (performance.now() - s0 > 25) { progress(0.58 + 0.12 * n / nClips, 'Baking the animation clips'); await tick(); s0 = performance.now(); if (this.dead) return; } }
     // meshes: the class meshes of every outfit class that occurs (merged LOD1, low LOD2, accessory sets), the horse, the impostor atlas
