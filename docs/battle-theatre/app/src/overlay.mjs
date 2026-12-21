@@ -1,5 +1,6 @@
 // 2D layer over the battlefield: evidence marks (tier colour + outline pattern + glyph, so tier never depends on colour alone), the selected unit with its
 // position uncertainty, labels, placeholder objects (works), and hit testing for clicks. Reads the stage's per-frame unit table; draws nothing else.
+import { speedOfSound } from './audio3d/physics.mjs';
 import { TIER_STYLE } from './config.mjs';
 import { LabelPlacer, ellipsize } from './label-placer.mjs';
 import { infantryWindowAt } from './history/fire-windows.mjs';
@@ -28,6 +29,15 @@ export function plateFillScale(share) { const t = Math.min(1, Math.max(0, (share
 export function fireCueText(w) {
   const t = k => (TIER_STYLE[k] || TIER_STYLE['open gap']).label.toLowerCase();
   return `Firing: the window is ${t(w.tier)} (start ${t(w.start_tier)}, end ${t(w.end_tier)}); each man’s shot time is the plan’s pace, plausible-procedural, as his mark says.`;
+}
+// Round 9 (DEC-CIN9-6): the cue is drawn from the shots the plan makes. soundMs is the speed of sound the audio planner delays every report by (audio3d/physics.mjs speedOfSound at the minute's temperature, 20 degrees C without a reading); a shot's report is a front that leaves the line at the shot and reaches
+// the eye distance / SOUND_MS later; the powder a round burns is the documented 60 grains (kit weapons: 3.888 g). Both are shown as what they are; no smoke or flash is added.
+export const SOUND_DEFAULT_C = 20, CHARGE_G = 3.8879346, CUE_WINDOW_S = 10;       // the audio planner's own default temperature (atmosphere.mjs) when the weather record has none
+export const soundMs = tC => speedOfSound(Number.isFinite(tC) ? tC : SOUND_DEFAULT_C);
+export function cueFacts(info, tSec, distM, c = soundMs()) {
+  if (!info) return null; const rounds = info.rounds | 0, powderG = rounds * CHARGE_G, last = Number.isFinite(info.last) ? info.last : null;
+  const since = last == null ? null : tSec - last, front = since == null || since < 0 ? null : c * since, arrivesIn = since == null || front >= distM ? null : (distM - front) / c;     // the front of the latest report: how far it has gone, and when it reaches the eye
+  return { rounds, powderG, since, frontM: front, arrivesInS: arrivesIn, text: `${rounds} round${rounds === 1 ? '' : 's'} in ${CUE_WINDOW_S} s, ${powderG < 100 ? powderG.toFixed(0) : (powderG / 1000).toFixed(2) + ' kg'}${powderG < 100 ? ' g' : ''} of powder` };
 }
 export function glyphSVG(tier, size = 14) {
   const s = TIER_STYLE[tier] || TIER_STYLE['open gap'], c = size / 2, r = size * .36;
@@ -67,7 +77,7 @@ export class Overlay {
   }
   draw(tMin, opts) {
     const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h); if (this.cinema && this.claims) for (const b of this.claims) this.placer.boxes.push(b);       // the film's own words (caption, legend, notice) are claimed first: a label never prints over them
-    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.individualsFull = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
+    const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.individualsFull = 0; this.cueFacts = 0; this.reportFronts = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
       for (let i = 0, nU = units.length; i < nU; i++) {                      // the layer's units (a drawn gun's detachment is appended after them and has no card)
@@ -125,7 +135,16 @@ export class Overlay {
     c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.7)'; c.lineWidth = 4.4; c.stroke(); c.strokeStyle = S.color; c.lineWidth = 2; c.stroke();
     c.beginPath(); c.arc(x, y, r0 - 1, 0, 6.2832); c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.7)'; c.lineWidth = 3.6; c.stroke(); c.setLineDash(S.dash); c.strokeStyle = S.color; c.lineWidth = 1.4; c.stroke(); c.setLineDash([]);
     c.restore(); c.lineWidth = 1.4;
-    if (p[2] < 900) this.label(c, 'firing · ' + w.tier, x + 18, y + 16, S.color, 11.5, 1);
+    // round 9: the same fire events, in the scene: the rounds the plan has made in the last 10 s and the powder they burned (documented 60 grains each), and the front of the latest report as a ring on the ground, going out at the speed of sound
+    const info = this.shotInfo ? this.shotInfo(i, tMin * 60) : null, f = cueFacts(info, tMin * 60, p[2], soundMs(this.tempC)); if (f) this.cueFacts++;
+    if (f && f.frontM != null && f.frontM > 2 && f.frontM < Math.max(60, p[2] + 40)) this.drawReportFront(c, i, f.frontM, S);
+    if (p[2] < 900) { this.label(c, 'firing · ' + w.tier, x + 18, y + 16, S.color, 11.5, 1); let dy = 33; if (f) { this.label(c, f.text, x + 18, y + dy, S.color, 10.5, 0.9); dy += 19; } if (f && f.arrivesInS != null) this.label(c, 'the report reaches the eye in ' + f.arrivesInS.toFixed(1) + ' s', x + 18, y + dy, S.color, 10.5, 0.85); }
+  }
+  // the ring of a report on the ground round the unit, radius r metres, 32 points projected (a polyline: the ground is not flat on the screen)
+  drawReportFront(c, i, r, S) {
+    const st = this.stage, cx = st.cx[i], cz = st.cz[i], pp = this.tmpP || (this.tmpP = [0, 0, 0]); let first = true, n = 0; c.save(); c.beginPath();
+    for (let k = 0; k <= 32; k++) { const a = k * Math.PI / 16, X = cx + Math.cos(a) * r, Z = cz + Math.sin(a) * r; if (!this.project(X, this.T.h(X, Z) + 0.3, Z, pp)) { first = true; continue; } if (first) { c.moveTo(pp[0], pp[1]); first = false; } else c.lineTo(pp[0], pp[1]); n++; }
+    c.setLineDash([2, 5]); c.strokeStyle = 'rgba(8,10,18,.6)'; c.lineWidth = 3; c.stroke(); c.strokeStyle = S.color; c.lineWidth = 1.2; c.globalAlpha = 0.8; c.stroke(); c.restore(); c.lineWidth = 1.4; this.reportFronts++; return n;
   }
   // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
   drawGapTray(c, g) {

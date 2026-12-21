@@ -16,6 +16,7 @@ import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
 import { Director } from './director.mjs';
+import { flagWindOf } from './flag-wind.mjs';
 import { focusDistance, FOCUS_MIN_M } from './lens-focus.mjs';
 const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
 import { computeGrade, vignetteCSS } from './grade.mjs';
@@ -254,10 +255,13 @@ export class Theatre {
     if (this.fxOn) { try { this.fxInfo = fxHost.update({ tMin: st.t, cam: this.cam, choices: st.scenario.choices }); } catch (e) { console.warn('effects stopped:', e); this.fxOn = null; } }
     if (this.audio) AudioHost.update({ t: st.t, playing: st.playing, speed: st.speed, rate: st.rate, dt, seeked: this._seekedForAudio === true, scrubbing: !!this.scrubbing, cam: this.cam, weather: this.wx, sun: this.sample }); this._seekedForAudio = false;
     let xMs = 0; if (this.ext) { const x0 = performance.now(); this.ext.update(st.t, dt * 1000, this.cam, !st.playing, st.speed); xMs = performance.now() - x0; }      // the added layers: update({tMin, dtMs, cam, paused, speed}) before the renderer's frame
+    this.host.setFlagWind(flagWindOf(this, st.t, st.playing ? st.speed : 1, this.reduceMotion));       // round 9 (flag-shader.mjs): the wind of the weather timeline, the clock, the statutory star count of the date
     const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; this.counters.frames++; const p5 = performance.now();
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
     const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(isUnplaced).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
+    this.overlay.shotInfo = this.overlay.shotInfo || ((ui, tSec) => { const ua = this.host.crowd && this.host.crowd.driver && this.host.crowd.driver.ua && this.host.crowd.driver.ua[ui]; if (!ua) return null; const seg = ua.segs[ua.segIndexAt(tSec)]; const p = seg && seg.plan; if (!p || seg.activity !== 'fire' || !p.shotsBetween) return null; return { rounds: p.shotsBetween(tSec - 10, tSec), last: p.lastShotBefore(tSec), men: p.n }; });
+    this.overlay.tempC = wx && wx.tempF != null ? (wx.tempF - 32) * 5 / 9 : undefined;       // the temperature the audio planner uses for the speed of sound
     this.overlay.cinema = !!st.cinema; this.overlay.filmMark = !st.markFull; this.overlay.revealDisc = this.vegetation && this.vegetation.revealNow ? this.vegetation.revealNow() : null; { const now = performance.now(); if (!this._avT || now - this._avT > 400) { this._avT = now; const lg = this.root && this.root.querySelector('#bt-legend'), r = lg && lg.getClientRects().length ? lg.getBoundingClientRect() : null; this.overlay.avoid = r ? { right: r.right, top: r.top } : null; const cl = this.root && this.root.querySelector('#bt-cine-list'), cr = cl && cl.children.length && cl.getClientRects().length ? cl.getBoundingClientRect() : null; this.overlay.cineBelow = cr ? cr.bottom + 8 : 0;
       if (st.cinema && this.els.stage) { const sr = this.els.stage.getBoundingClientRect(), L = []; for (const q of ['#bt-cine-cap', '#bt-legend', '#veg-chip']) { const e = this.root && this.root.querySelector(q), b = e && e.getClientRects().length ? e.getBoundingClientRect() : null; if (b && b.width > 0) L.push([b.left - sr.left - 4, b.top - sr.top - 4, b.width + 8, b.height + 8]); } this.overlay.claims = L; } else this.overlay.claims = null; } }
      this.overlay.insetTop = st.cinema ? Math.max(0, (this.cssH - this.cssW / 2) / 2) : 0; this.overlay.show = st.overlay; this.overlay.dockExtra = this.root && this.root.dataset.hold === 'on' ? HOLD_H : 0; this.overlay.draw(st.t, { objects: S.works ? gp.objs : [], progress: (o, t) => this.layer.objectProgress(o, t), geo: this.geo, gaps: gp });
