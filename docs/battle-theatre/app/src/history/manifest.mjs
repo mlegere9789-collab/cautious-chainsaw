@@ -97,6 +97,22 @@ function fieldPlan(kit, unitId, u, field, date, variant, rank, sv, army) {
   kit._fp.set(key, res); return res;
 }
 const NA_BAYONET = (owner) => ({ items: ['bayonet_none_not_applicable'], tier: 'inferred', source_keys: [], weak_source: null, owner, assignment_id: null, captured: [], pile_ids: [] });
+// ---- colour bearers (round 11, DEC-CIN11-1): the port of colour_rule in the reference. A regiment's colours were carried by its colour guard, not by every private: an infantry or cavalry soldier of role 'rifleman' draws no colour from
+// the flag_or_instrument field (the entries tagged flag / battle_flag / guidon are removed from his draw; the instruments and 'none' stay as the kit's weights give them); a soldier of role 'colour_bearer:<n>' carries the n-th colour
+// of his regiment: the colour entries of his unit's own field in the kit's order, then the colours of his army's default that the unit does not name (an Irish Brigade regiment, whose own field names only the green flag, carries the
+// green flag and the national colour); n is taken modulo the number of colours. Who is a bearer and how many a regiment has is the history layer's (src/history/colours.mjs).
+const COLOUR_TAGS = ['flag', 'battle_flag', 'guidon'], COLOUR_BRANCHES = ['infantry', 'sharpshooter', 'cavalry'], COLOUR_NOT = ['ambulance_corps_flag'];
+export const BEARER_PREFIX = 'colour_bearer:';
+const isColour = (kit, iid) => { const c = kit.cat(iid); return !!c && c.kind === 'flag_or_instrument' && !COLOUR_NOT.includes(iid) && c.tags.some(t => COLOUR_TAGS.includes(t)); };
+function colourRule(kit, u, role, spec, ok, owner, date) {
+  if (!COLOUR_BRANCHES.includes(u.branch)) return [spec, ok, owner, false];
+  if (!role.startsWith(BEARER_PREFIX)) return [spec, ok.filter(e => !isColour(kit, e.item)), owner, false];
+  const n = parseInt(role.slice(BEARER_PREFIX.length), 10), cols = ok.filter(e => isColour(kit, e.item)).map(e => [e, spec, owner]), named = new Set(cols.map(c => c[0].item));
+  const dn = `default.${u.army}.${u.branch === 'cavalry' ? 'cavalry' : 'infantry'}`, d = has(kit.defaults, dn) ? kit.defaults[dn] : null;
+  if (d && has(d.fields, 'flag_or_instrument')) { const ds = d.fields.flag_or_instrument; for (const e of ds.allowed) if (!named.has(e.item) && isColour(kit, e.item) && validEntry(e, date, kit)) { cols.push([e, ds, dn]); named.add(e.item); } }
+  if (!cols.length) return [spec, [], owner, true];
+  const [e, sp, ow] = cols[((n % cols.length) + cols.length) % cols.length]; return [sp, [e], ow, true];
+}
 // -> the manifest of one soldier. Throws (as the reference raises ValueError) for a disputed unit with no variant chosen and for a unit that was not at Gettysburg.
 export function manifestFor(kit, { soldierId, unitId, seed, date = '1863-07-02', rank = 'private', role = 'rifleman', variant = null }) {
   const u = kit.units[unitId]; if (!u) throw new Error('unknown kit unit ' + unitId);
@@ -119,13 +135,15 @@ export function manifestFor(kit, { soldierId, unitId, seed, date = '1863-07-02',
     if (field === 'bayonet' && u.branch === 'cavalry') { out.fields.bayonet = NA_BAYONET('rule:cavalry carbine'); out.tier_map.bayonet = 'inferred'; return; }
     const fp = fieldPlan(kit, unitId, u, field, date, variant, rank, sv, army);       // the part of the draw that is the same for every soldier of the unit (memoised)
     if (fp === null) return;
-    const { spec, owner, ok, packFlag } = fp; if (packFlag) out.flags.push('pack_dropped_without_pile_id_skipped');
+    let { spec, owner, ok } = fp; const { packFlag } = fp; if (packFlag) out.flags.push('pack_dropped_without_pile_id_skipped');
+    let forced = false; if (field === 'flag_or_instrument') [spec, ok, owner, forced] = colourRule(kit, u, role, spec, ok, owner, date);
     if (!ok.length) return;
     let chosen = [];
-    if (field === 'accoutrements') {
+    if (forced) chosen = [ok[0]];
+    else if (field === 'accoutrements') {
       ok.forEach((e, ci) => { const w = e.weight.value, p = e.share === 'all' ? 1.0 : Math.min(1.0, w / COMPONENT_PROB_DIVISOR); if (p >= 1.0 || rand(sd, fi, 0, 10 + ci) < p) chosen.push(e); });
     } else {
-      const tot = fp.total;
+      const tot = field === 'flag_or_instrument' ? ok.reduce((a, e) => a + e.weight.value, 0) : fp.total;      // the colour rule changes the entries of this field
       const r = rand(sd, fi, 0, 1) * tot; let acc = 0, pick = ok[ok.length - 1];
       for (const e of ok) { acc += e.weight.value; if (r < acc) { pick = e; break; } }
       chosen = [pick];

@@ -2,6 +2,7 @@
 import { common } from '../../../render/prototype/src/shaders.mjs';
 import { wgsl } from './shaders-wgsl.mjs';
 import { VERTEX_STRIDE } from './meshes.mjs';
+import { farClothVertices } from './far-cloth.mjs';
 
 export class CrowdGPU {
   constructor(host, crowd) { this.host = host; this.R = host.R; this.d = host.R.dev; this.crowd = crowd; this.dead = false; this.mem = 0; this.meshVer = -1; this.stats = { draws: 0, tris: 0, instances: 0 }; this.instCap = 0; this.bufs = []; this.texs = []; }
@@ -13,6 +14,7 @@ export class CrowdGPU {
     this.tex = {
       inst: tex('inst', 4096, rowsI, 1, 'rgba32uint', pad(S.inst, rowsI, Uint32Array, 4), 16), varInfo: tex('varInfo', 4096, rowsV, 1, 'rgba16uint', pad(S.varInfo, rowsV, Uint16Array, 4), 8),
       varPal: tex('varPal', 4096, rowsP, 1, 'rgba8unorm-srgb', pad(S.varPal, rowsP, Uint8Array, 4), 4), pal: tex('pal', S.palW, S.palH, 1, 'rgba32float', S.pal, 16),
+      bear: tex('bear', 4096, Math.max(1, Math.ceil((S.bear ? S.bear.length : 0) / 4096)), 1, 'r32uint', (() => { const rows = Math.max(1, Math.ceil((S.bear ? S.bear.length : 0) / 4096)), a = new Uint32Array(4096 * rows); if (S.bear) a.set(S.bear); return a; })(), 4),
       imp: tex('impostors', S.imp.w, Math.max(1, S.imp.h), Math.max(1, S.imp.layers), 'rgba8unorm', S.imp.layers ? S.imp.data : null, 4), impMeta: tex('impMeta', Math.max(1, S.imp.layers), 1, 1, 'rgba32float', S.imp.layers ? S.imp.meta : null, 16),
       b_human: tex('bones.human', S.banks.human.width, S.banks.human.rows, 1, 'rgba16float', null, 8), b_horse: tex('bones.horse', S.banks.horse.width, S.banks.horse.rows, 1, 'rgba16float', null, 8),
     };
@@ -22,9 +24,9 @@ export class CrowdGPU {
     d.queue.writeBuffer(this.cfg.human, 0, new Uint32Array([S.banks.human.tpf, 0, 0, 0])); d.queue.writeBuffer(this.cfg.horse, 0, new Uint32Array([S.banks.horse.tpf, 0, 0, 0]));
     const vis = G.VERTEX | G.FRAGMENT, e = (b, v, o) => ({ binding: b, visibility: v, ...o });
     this.bgl = d.createBindGroupLayout({ entries: [e(0, G.VERTEX, { texture: { sampleType: 'unfilterable-float' } }), e(1, vis, { texture: { sampleType: 'uint' } }), e(2, vis, { texture: { sampleType: 'uint' } }), e(3, vis, { texture: { sampleType: 'unfilterable-float' } }),
-      e(4, vis, { texture: { sampleType: 'unfilterable-float' } }), e(5, G.VERTEX, { buffer: { type: 'read-only-storage' } }), e(6, G.FRAGMENT, { texture: { sampleType: 'unfilterable-float', viewDimension: '2d-array' } }), e(7, G.VERTEX, { texture: { sampleType: 'unfilterable-float' } }), e(8, vis, { buffer: { type: 'uniform' } })] });
+      e(4, vis, { texture: { sampleType: 'unfilterable-float' } }), e(5, G.VERTEX, { buffer: { type: 'read-only-storage' } }), e(6, G.FRAGMENT, { texture: { sampleType: 'unfilterable-float', viewDimension: '2d-array' } }), e(7, G.VERTEX, { texture: { sampleType: 'unfilterable-float' } }), e(8, vis, { buffer: { type: 'uniform' } }), e(9, G.VERTEX, { texture: { sampleType: 'uint' } })] });
     const mkBG = (bones, cfg) => d.createBindGroup({ layout: this.bgl, entries: [{ binding: 0, resource: bones.createView() }, { binding: 1, resource: this.tex.inst.createView() }, { binding: 2, resource: this.tex.varInfo.createView() }, { binding: 3, resource: this.tex.varPal.createView() }, { binding: 4, resource: this.tex.pal.createView() },
-      { binding: 5, resource: { buffer: this.poseB } }, { binding: 6, resource: this.tex.imp.createView({ dimension: '2d-array' }) }, { binding: 7, resource: this.tex.impMeta.createView() }, { binding: 8, resource: { buffer: cfg } }] });
+      { binding: 5, resource: { buffer: this.poseB } }, { binding: 6, resource: this.tex.imp.createView({ dimension: '2d-array' }) }, { binding: 7, resource: this.tex.impMeta.createView() }, { binding: 8, resource: { buffer: cfg } }, { binding: 9, resource: this.tex.bear.createView() }] });
     this.bg = { human: mkBG(this.tex.b_human, this.cfg.human), horse: mkBG(this.tex.b_horse, this.cfg.horse) };
     const impCfg = cfgBuf(); this.impCfg = impCfg; this.bg.imp = mkBG(this.tex.b_human, impCfg);
     const mod = d.createShaderModule({ code: wgsl(common(R.K)), label: 'crowd' }); mod.getCompilationInfo().then(i => { for (const x of i.messages) console.warn('crowd', x.type, x.lineNum + ':' + x.linePos, x.message); });
@@ -33,7 +35,8 @@ export class CrowdGPU {
       { arrayStride: 48, stepMode: 'instance', attributes: [{ shaderLocation: 5, offset: 0, format: 'float32x4' }, { shaderLocation: 6, offset: 16, format: 'float32x4' }, { shaderLocation: 7, offset: 32, format: 'uint32x4' }] }];
     const prim = { topology: 'triangle-list', cullMode: 'none' }, mk = (vs, shadow) => d.createRenderPipeline({ layout, vertex: { module: mod, entryPoint: vs, buffers: vbs }, fragment: shadow ? undefined : { module: mod, entryPoint: 'fs_fig', targets: [{ format: HDR }] }, primitive: prim, depthStencil: shadow ? dsS : ds });
     this.P = { mid: mk('vs_mid', false), midS: mk('vs_mid', true), near: mk('vs_near', false), nearS: mk('vs_near', true),
-      imp: d.createRenderPipeline({ layout, vertex: { module: mod, entryPoint: 'vs_imp' }, fragment: { module: mod, entryPoint: 'fs_imp', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-strip' }, depthStencil: ds }) };
+      imp: d.createRenderPipeline({ layout, vertex: { module: mod, entryPoint: 'vs_imp' }, fragment: { module: mod, entryPoint: 'fs_imp', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-strip' }, depthStencil: ds }),
+      cloth: d.createRenderPipeline({ layout, vertex: { module: mod, entryPoint: 'vs_cloth' }, fragment: { module: mod, entryPoint: 'fs_cloth', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-list', cullMode: 'none' }, depthStencil: ds }) };      // round 11: the far cloth
     this.syncMeshes(); this.syncBanks(); return this;
   }
   syncMeshes() {
@@ -68,7 +71,7 @@ export class CrowdGPU {
     }
     if (!shadow) { this.stats.draws = draws; this.stats.tris = tris; this.stats.instances = inst; }
   }
-  scene(p) { const F = this.F; if (!F) return; this._run(p, false); if (F.impostors && this.S.imp.layers) { p.setPipeline(this.P.imp); p.setBindGroup(1, this.bg.imp); p.draw(4, F.nWorld); this.stats.farInstances = F.nWorld; } }
+  scene(p) { const F = this.F; if (!F) return; this._run(p, false); if (F.impostors && this.S.imp.layers) { p.setPipeline(this.P.imp); p.setBindGroup(1, this.bg.imp); p.draw(4, F.nWorld); this.stats.farInstances = F.nWorld; if (this.S.bear && this.S.bear.length) { p.setPipeline(this.P.cloth); p.setBindGroup(1, this.bg.imp); p.draw(farClothVertices(), this.S.bear.length); this.stats.farCloth = this.S.bear.length; } } }
   shadow(p) { this._run(p, true); }
   destroy() {
     if (this.dead) return; this.dead = true;

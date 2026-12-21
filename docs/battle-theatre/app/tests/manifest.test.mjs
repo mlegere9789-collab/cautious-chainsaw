@@ -21,9 +21,9 @@ const kit = new Kit({ specs: raw.kit, weapons: raw.kitWeapons, artillery: raw.ki
 const dig = m => crypto.createHash('sha256').update(canon(m)).digest('hex').slice(0, 24);
 const python = (args, env = {}) => { for (const exe of ['python', 'python3']) { const r = spawnSync(exe, args, { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8', ...env }, timeout: 120000 }); if (!r.error) return r; } return null; };
 
-test('golden: the JS port makes exactly the manifests tools/bt/check_kit.py makes (2,616 reference digests over every kit unit that was at Gettysburg, both variants of a disputed unit)', () => {
+test('golden: the JS port makes exactly the manifests tools/bt/check_kit.py makes (7,176 reference digests, 2,616 of round 10 of which 318 changed with DEC-CIN11-1 and 4,560 for the colour guard over every kit unit that was at Gettysburg, both variants of a disputed unit)', () => {
   assert.ok(G.cases.length > 2500 && G.units_with_cases > 300); let bad = 0;
-  for (const c of G.cases) { const m = manifestFor(kit, { soldierId: c.soldier_id, unitId: c.unit, seed: G.project_seed, date: c.date, rank: c.rank, variant: c.variant }); if (dig(m) !== c.digest) bad++; }
+  for (const c of G.cases) { const m = manifestFor(kit, { soldierId: c.soldier_id, unitId: c.unit, seed: G.project_seed, date: c.date, rank: c.rank, role: c.role || 'rifleman', variant: c.variant }); if (dig(m) !== c.digest) bad++; }
   assert.equal(bad, 0, `${bad} manifests differ from the Python reference`);
   for (const f of G.full) assert.deepEqual(JSON.parse(canon(manifestFor(kit, { soldierId: f.soldier_id, unitId: f.unit, seed: G.project_seed, date: f.date, rank: f.rank, variant: f.variant }))), JSON.parse(canon(f.manifest)));
   for (const [x, want] of G.rng_golden.fmix32) assert.equal(fmix32(x), want); for (const [a, want] of G.rng_golden.hash4) assert.equal(hash4(...a), want); for (const [s, want] of G.rng_golden.strId) assert.equal(strId(s), want); for (const [a, want] of G.rng_golden.rand) assert.equal(rand(...a), want);

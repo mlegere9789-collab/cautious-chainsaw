@@ -18,7 +18,7 @@ r = subprocess.run(['node', os.path.join(HERE, 'vegetation-glsl-dump.mjs'), out]
 if r.returncode: print(r.stdout, r.stderr); sys.exit(2)
 print(r.stdout.strip())
 rd = lambda n: open(os.path.join(out, n), encoding='utf8').read()
-PROGS = ['veg-decal', 'veg-tree', 'veg-tree-shadow', 'veg-shell']; SET = json.loads(rd('uniforms.json'))
+PROGS = ['veg-decal', 'veg-tree', 'veg-tree-shadow', 'veg-shell', 'veg-apron']; SET = json.loads(rd('uniforms.json'))
 
 # ---- 1. a display and a GLES 3.x context (as crowd-lod-glsl.py)
 xv = None
@@ -85,7 +85,7 @@ EXPECT = {
   'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3', 'uCov': 'sampler2D', 'uCovG': 'vec4'},
   'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uReveal': 'vec4', 'uNearBranch': 'float'},
   'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uNearBranch': 'float', 'uReveal': 'vec4'},
-  'veg-shell': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uVisitOn': 'float', 'uRange': 'float', 'uLayers': 'float', 'uWind': 'vec4', 'uSway': 'float'}}
+  'veg-shell': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uVisitOn': 'float', 'uRange': 'float', 'uLayers': 'float', 'uWind': 'vec4', 'uSway': 'float', 'uCov': 'sampler2D', 'uCovG': 'vec4'}, 'veg-apron': {}}
 # a uniform the layer sets that a program does not read: the shadow pass sets uTrunk = 0, but its text throws the trunk away itself (m.z < 0.5 || m.z > 1.5 gives HID: the trunk and the limbs are not shadow casters), so the compiler drops it and the set goes to a null location, which WebGL
 # ignores. It must stay so: if the text started to read it the expectation would have to be written again.
 DROPPED_OK = {'veg-tree-shadow': {'uTrunk': 'the text discards the trunk part itself'}}

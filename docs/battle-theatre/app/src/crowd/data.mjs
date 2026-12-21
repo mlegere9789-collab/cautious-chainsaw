@@ -42,7 +42,7 @@ export async function buildCrowdData({ layer, world, progress = () => {}, sliceM
       const i = s.first + j, k = s.k0 + j; let r;
       if (dsp) {
         const side = u.side, arm = u.arm === 'cavalry' ? 'cavalry' : u.arm === 'artillery' ? 'artillery' : 'infantry', date = figs.dateFor(u.id, null, undefined);
-        const m = manifestFor(figs.kit, { soldierId: figs.idOf(u.id, k), unitId: defaultUnitId(side, arm), seed: FIGURE_SEED, date, rank: 'private', role: 'rifleman' });
+        const m = manifestFor(figs.kit, { soldierId: figs.idOf(u.id, k), unitId: defaultUnitId(side, arm), seed: FIGURE_SEED, date, rank: 'private', role: figs.roleOf(u.id, k) });
         r = sys.instance(m); r.words[3] = (r.words[3] | 128) >>> 0; disputed.set(u.id, (disputed.get(u.id) || 0) + 1);
       } else r = sys.instanceFromHistory(figs, u.id, k, null, undefined, null);
       if (!r) throw new Error(`no figure record for ${u.id}:${k} (a drawn figure must have a manifest)`);

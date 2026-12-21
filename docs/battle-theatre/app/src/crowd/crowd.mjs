@@ -14,6 +14,7 @@ import { CrowdAnim } from './anim.mjs';
 import { ClipBank, CORE } from './clips.mjs';
 import { MeshStore } from './meshes.mjs';
 import { buildPal, PAL_W, PAL_H, NSLOT } from './tables.mjs';
+import { bearerList } from './far-cloth.mjs';
 import { partsForFigure, partsAtLod, unpackInstance } from '../figures3d/index.mjs';
 import { LED, BATTERY_HORSE_LOSSES, batteryHorseFalls } from '../history/cavalry.mjs';
 import { SEL_TH, SEL_HX, SEL_HZ, SEL_MZ } from '../anim3d/unit-anim.mjs';
@@ -66,7 +67,7 @@ export class Crowd {
       if (performance.now() - s0 > 25) { progress(0.86 + 0.08 * i / cl.impostors.length, 'Baking the far views'); await tick(); s0 = performance.now(); if (this.dead) return; }
     }
     imp.data = atl; progress(0.95, 'Starting the figure pass'); await tick();
-    const S = this.S = { count: this.D.count, nVariants: this.D.nVariants, nslot: NSLOT, inst: this.D.inst, varInfo: this.D.varInfo, varPal: this.D.varPal, pal: buildPal(flagMean), palW: PAL_W, palH: PAL_H, nearCap: this.nearCap, banks: { human: this.bank.human, horse: this.bank.horse }, imp };
+    const S = this.S = { count: this.D.count, nVariants: this.D.nVariants, nslot: NSLOT, inst: this.D.inst, varInfo: this.D.varInfo, varPal: this.D.varPal, pal: buildPal(flagMean), palW: PAL_W, palH: PAL_H, nearCap: this.nearCap, banks: { human: this.bank.human, horse: this.bank.horse }, imp, bear: bearerList(this.D.inst, this.D.varInfo, this.D.count) };
     const R = this.host.R; R.o.flags.near = 0; R.o.flags.mid = 0; R.o.flags.far = 0; R.cfg.nearR = 0.01; R.cfg.midR = 0.01;            // the prototype soldiers off: its selection pass sees no unit in range
     if (this.Backend) this.be = new this.Backend(this.host, this); else if (this.api === 'webgpu') { const { CrowdGPU } = await import('./gpu.mjs'); this.be = new CrowdGPU(this.host, this); } else { const { CrowdGL } = await import('./gl.mjs'); this.be = new CrowdGL(this.host, this); }
     this.be.init(S); this.host.setCrowd(this);

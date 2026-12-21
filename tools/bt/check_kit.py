@@ -269,6 +269,43 @@ def rank_allows_item(kit, iid, rank, unit):
     return True
 
 
+# ---- colour bearers (round 11, DEC-CIN11-1). A regiment's colours were carried by its colour guard, not by every private: an infantry or cavalry soldier of role 'rifleman' draws no colour from the
+# flag_or_instrument field (the entries tagged flag / battle_flag / guidon are removed from his draw; the instruments and 'none' stay as the kit's weights give them); a soldier of role 'colour_bearer:<n>' carries the n-th
+# colour of his regiment: the colour entries of his unit's own field in the order of the kit, then the colours of his army's default that the unit does not name (so an Irish Brigade regiment, whose own field names only
+# the green flag, carries the green flag and the national colour). n is taken modulo the number of colours. Who is a bearer, and how many bearers a regiment has, is the history layer's (src/history/colours.mjs).
+COLOUR_TAGS = ("flag", "battle_flag", "guidon")
+COLOUR_BRANCHES = ("infantry", "sharpshooter", "cavalry")
+COLOUR_NOT = ("ambulance_corps_flag",)
+
+
+def is_colour(kit, iid):
+    c = kit.cat(iid)
+    return bool(c) and c["kind"] == "flag_or_instrument" and iid not in COLOUR_NOT and any(t in COLOUR_TAGS for t in c["tags"])
+
+
+def colour_rule(kit, u, role, spec, ok, owner, date):
+    """-> (spec, ok, owner, forced): the entries a soldier of this role may draw from the flag_or_instrument field."""
+    if u["branch"] not in COLOUR_BRANCHES:
+        return spec, ok, owner, False
+    if not role.startswith("colour_bearer:"):
+        return spec, [e for e in ok if not is_colour(kit, e["item"])], owner, False
+    n = int(role.split(":")[1])
+    cols = [(e, spec, owner) for e in ok if is_colour(kit, e["item"])]
+    named = set(c[0]["item"] for c in cols)
+    dn = "default.%s.%s" % (u["army"], "cavalry" if u["branch"] == "cavalry" else "infantry")
+    d = kit.defaults.get(dn)
+    if d and "flag_or_instrument" in d["fields"]:
+        ds = d["fields"]["flag_or_instrument"]
+        for e in ds["allowed"]:
+            if e["item"] not in named and is_colour(kit, e["item"]) and valid_entry(e, date, kit):
+                cols.append((e, ds, dn))
+                named.add(e["item"])
+    if not cols:
+        return spec, [], owner, True
+    e, sp, ow = cols[n % len(cols)]
+    return sp, [e], ow, True
+
+
 def manifest_for(soldier_id, unit_id, seed, date="1863-07-02", rank="private", role="rifleman", variant=None, kit=None, flags_in=()):
     """Deterministic kit manifest.  Same (soldier_id, unit_id, seed, date, rank, role, variant) -> identical manifest."""
     kit = kit or get_kit()
@@ -321,10 +358,16 @@ def manifest_for(soldier_id, unit_id, seed, date="1863-07-02", rank="private", r
             if has_tag(kit, e["item"], "kepi") and army == "confederate" and rank in ENLISTED and e.get("flagged_exception") != "private_purchase":
                 continue
             ok.append(e)
+        if field == "flag_or_instrument":
+            spec, ok, owner, forced = colour_rule(kit, u, role, spec, ok, owner, date)
+        else:
+            forced = False
         if not ok:
             continue
         chosen = []
-        if field == "accoutrements":
+        if forced:
+            chosen = [ok[0]]
+        elif field == "accoutrements":
             for ci, e in enumerate(ok):
                 w = e["weight"]["value"]
                 p = 1.0 if e.get("share") == "all" else min(1.0, w / COMPONENT_PROB_DIVISOR)
@@ -546,6 +589,19 @@ def validate_manifest(m, presence_fn=None, kit=None):
     for fld, fv in fields.items():
         spec, ents, owner = resolve_field(kit, uid, fld, date, variant, rank)
         allowed = set(e["item"] for e in ents)
+        if fld == "flag_or_instrument" and u["branch"] in COLOUR_BRANCHES:
+            # round 11 (DEC-CIN11-1): the colour rule. A rifleman carries no colour; a colour bearer carries one, and may carry a colour of his army's default that his unit's own field does not name (the Irish Brigade's national colour)
+            role = m.get("role", "rifleman")
+            bearer = str(role).startswith("colour_bearer:")
+            for iid in fv.get("items", []):
+                if is_colour(kit, iid) and not bearer:
+                    _fail(out, "COLOUR_NOT_BEARER", "item %s is a colour but the soldier's role is %s (only the colour guard carries one)" % (iid, role), fld, iid)
+            if bearer:
+                if not any(is_colour(kit, iid) for iid in fv.get("items", [])) and ents and any(is_colour(kit, e["item"]) for e in ents):
+                    _fail(out, "COLOUR_BEARER_NO_COLOUR", "role %s but no colour in the manifest" % role, fld)
+                d = kit.defaults.get("default.%s.%s" % (army, "cavalry" if u["branch"] == "cavalry" else "infantry"))
+                if d and fld in d["fields"]:
+                    allowed |= set(e["item"] for e in d["fields"][fld]["allowed"] if is_colour(kit, e["item"]) and valid_entry(e, date, kit))
         if spec is None:
             if fv.get("items"):
                 _fail(out, "WRONG_UNIT_NO_SPEC", "unit %s has no spec for field %s but the manifest has %s" % (uid, fld, fv["items"]), fld)
@@ -879,6 +935,16 @@ def self_tests(kit, verbose=True):
     T("green hatband on medical men (not Ambulance Corps) FAILS", "ANACH_GREEN_HATBAND" in codes(f, "FAIL") or "ANACH_GREEN_HATBAND_FORBIDDEN_UNIT" in codes(f, "FAIL"), str(codes(f)))
     f = validate_manifest(mk(kit, "US.SUP.AMBULANCE", headgear="kepi_ambulance_green_band", coat="sack_coat_ambulance_green_chevron"), kit=kit)
     T("green band on the Ambulance Corps passes", not codes(f, "FAIL"), str(codes(f)))
+    f = validate_manifest(mk(kit, "US.19IN", flag_or_instrument="national_color_us"), kit=kit)
+    T("a rifleman who carries a colour FAILS (round 11: the colour guard only)", "COLOUR_NOT_BEARER" in codes(f, "FAIL"), str(codes(f)))
+    mb = mk(kit, "US.19IN", flag_or_instrument="regimental_color_union"); mb["role"] = "colour_bearer:1"
+    T("a colour bearer who carries the regimental colour passes", not codes(f_ := validate_manifest(mb, kit=kit), "FAIL"), str(codes(f_)))
+    mi = mk(kit, "US.63NY", flag_or_instrument="national_color_us"); mi["role"] = "colour_bearer:1"
+    T("an Irish Brigade colour bearer may carry the national colour (the marked case)", not codes(f_ := validate_manifest(mi, kit=kit), "FAIL"), str(codes(f_)))
+    mi["role"] = "rifleman"
+    T("an Irish Brigade rifleman may not", "COLOUR_NOT_BEARER" in codes(validate_manifest(mi, kit=kit), "FAIL"))
+    mc = mk(kit, "CS.5ALBN", flag_or_instrument="national_color_us"); mc["role"] = "colour_bearer:0"
+    T("a Confederate bearer with a Union colour FAILS", "WRONG_UNIT_ITEM" in codes(validate_manifest(mc, kit=kit), "FAIL") or "WRONG_ARMY_CS_HAS_UNION_ITEM" in codes(validate_manifest(mc, kit=kit), "FAIL"), str(codes(validate_manifest(mc, kit=kit))))
     f = validate_manifest(mk(kit, "CS.5ALBN", weapon="whitworth_rifle"), kit=kit)
     T("Whitworth rifle in infantry hands by default FAILS", "ANACH_WHITWORTH_INFANTRY" in codes(f, "FAIL"), str(codes(f)))
     f = validate_manifest(mk(kit, "US.20ME", accoutrements=["cs_cartridge_box"]), kit=kit)

@@ -22,7 +22,7 @@ const th = { dead: false, T, state: { t: 45000, chapter: 'battle' }, bus: new Bu
 const ctx = { theatre: th, host: { api: 'webgl2', R, addSceneHook: () => () => {} }, urls: { data: pathToFileURL(path.join(APP, 'data') + path.sep).href }, choices: () => ({}), tierMark,
   registerPanel: (i) => ({ id: i, open() {}, close() {}, isOpen: () => false, refresh() {} }), registerLayerToggle: (i, t, g, s) => ({ id: i, get: g, set: v => { s(v); return Promise.resolve(); } }) };
 await VEG.init(ctx);
-const names = progs.map(p => p.name).join(); if (names !== 'veg-decal,veg-tree,veg-tree-shadow') throw new Error('the layer made the programs ' + names);
+const names = progs.map(p => p.name).join(); if (names !== 'veg-decal,veg-tree,veg-tree-shadow,veg-apron') throw new Error('the layer made the programs ' + names);
 
 const glSrc = fs.readFileSync(path.join(APP, 'src/ext/vegetation/gl.mjs'), 'utf8'), m = /const COMMON = \/\* glsl \*\/`([\s\S]*?)`;\n/.exec(glSrc);
 if (!m) throw new Error('gl.mjs: the COMMON header is not where tests/vegetation-glsl-dump.mjs expects it');
@@ -32,13 +32,13 @@ progs.push({ name: 'veg-shell', vs: COMMON + SHELL_VS, fs: COMMON + SHELL_FS });
 for (const p of progs) { const a = assemble(p.vs, p.fs); fs.writeFileSync(path.join(out, p.name + '.vert'), a.vs); fs.writeFileSync(path.join(out, p.name + '.frag'), a.fs); }
 
 // the uniforms the layer looks up for each program, read from its source
-const SET = { 'veg-decal': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCov', 'uCovG'], 'veg-tree': ['uVegState', 'uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'], 'veg-tree-shadow': ['uVegState', 'uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'], 'veg-shell': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway'] };
+const SET = { 'veg-decal': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCov', 'uCovG'], 'veg-tree': ['uVegState', 'uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'], 'veg-tree-shadow': ['uVegState', 'uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'], 'veg-shell': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway', 'uCov', 'uCovG'], 'veg-apron': [] };
 const shellSrc = fs.readFileSync(path.join(APP, 'src/ext/vegetation/gl.mjs'), 'utf8');
 for (const [prog, key, list] of [['decal', 'decal', SET['veg-decal'].slice(2).filter(n => n !== 'uCov')], ['tree', 'tree', SET['veg-tree'].slice(1)], ['shadow', 'shadow', SET['veg-tree-shadow'].slice(1)]]) {
   const re = new RegExp(key + ': Object\\.fromEntries\\(\\[([^\\]]*)\\]'), mm = re.exec(shellSrc); if (!mm) throw new Error('gl.mjs: no list of uniforms for ' + prog);
   const found = [...mm[1].matchAll(/'(\w+)'/g)].map(x => x[1]); if (found.join() !== list.join()) throw new Error(`gl.mjs looks up ${found.join()} for ${prog}, this test expects ${list.join()}`);
 }
-const sh = /_makeShell\(\)[\s\S]*?\['(uT)', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway'\]/.exec(shellSrc); if (!sh) throw new Error('gl.mjs: the uniforms of the standing crop are not where the test expects them');
+const sh = /_makeShell\(\)[\s\S]*?\['(uT)', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway', 'uCovG'\]/.exec(shellSrc); if (!sh) throw new Error('gl.mjs: the uniforms of the standing crop are not where the test expects them');
 fs.writeFileSync(path.join(out, 'uniforms.json'), JSON.stringify(SET, null, 1));
 console.log(`written ${progs.length} programs (${progs.map(p => p.name + ' ' + (p.vs.length + p.fs.length)).join(', ')}); STATE_K ${STATE_K}`);
 VEG.dispose(); process.exit(0);

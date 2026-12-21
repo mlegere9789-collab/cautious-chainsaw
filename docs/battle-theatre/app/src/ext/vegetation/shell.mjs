@@ -99,7 +99,7 @@ void main() {
 }`;
 
 export const SHELL_FS = /* glsl */`
-uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uVisitOn; uniform float uRange;
+uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uVisitOn; uniform float uRange; uniform sampler2D uCov; uniform vec4 uCovG;
 in vec3 vWp; in float vF; in float vG; flat in float vU; out vec4 o;
 void main() {
   int u = int(vU + 0.5);
@@ -112,6 +112,7 @@ void main() {
   // the hand-over to the flat ground cover: a dithered thinning from over half the range to its end
   float dith = hsh(uint(gl_FragCoord.x) * 1973u + uint(gl_FragCoord.y) * 9277u + 7u);
   if (dith > 1.0 - smoothstep(uRange * 0.55, uRange, dist)) discard;
+  if (uCovG.z > 0.0) { float cov = texture(uCov, (vWp.xz - uCovG.xy) * uCovG.zw).r; if (hsh(uint(gl_FragCoord.x) * 2711u + uint(gl_FragCoord.y) * 7723u + 31u) > smoothstep(0.50, 0.95, cov)) discard; }      // round 11 (DEC-CIN11-7, gap G6): the standing crop's edge at the outline of the cover is feathered like the ground cover's (the same raster, dithered: the layers are opaque)
   float th = s2.w * 0.0174533;
   float across = dot(xz, vec2(cos(th), sin(th))), along = dot(xz, vec2(sin(th), -cos(th)));
   float hAbs = f * hs;

@@ -3,6 +3,8 @@
 import { MATC, NSLOT } from './tables.mjs';
 import { LOD_DAB } from './lod.mjs';
 import { FLAG_WGSL, FLAG_CONST } from './flag-shader.mjs';
+import { MAT } from '../figures3d/palette.mjs';
+import { FAR_CLOTH } from './far-cloth.mjs';
 
 export const wgsl = (common) => common + /* wgsl */`
 struct Cfg { tpf: u32, pad0: u32, r2: f32, band: f32, hyst: f32, dab: f32, pad2: f32, pad3: f32, flagA: vec4f, flagB: vec4f }       // r2, band, hyst, dab: the cross-fade of the impostor (lod.mjs); the human and horse groups carry the same block
@@ -15,6 +17,7 @@ struct Cfg { tpf: u32, pad0: u32, r2: f32, band: f32, hyst: f32, dab: f32, pad2:
 @group(1) @binding(6) var impT: texture_2d_array<f32>;
 @group(1) @binding(7) var impMetaT: texture_2d<f32>;
 @group(1) @binding(8) var<uniform> cfg: Cfg;
+@group(1) @binding(9) var bearT: texture_2d<u32>;      // round 11: the figure numbers of the bearers (the far cloth)
 
 fn instOf(i: u32) -> vec4<u32> { return textureLoad(instT, vec2<i32>(i32(i & 4095u), i32(i >> 12u)), 0); }
 fn varInfoOf(v: u32) -> vec4<u32> { return textureLoad(varInfoT, vec2<i32>(i32(v & 4095u), i32(v >> 12u)), 0); }
@@ -111,6 +114,27 @@ struct IOut { @builtin(position) pos: vec4f, @location(0) wp: vec3f, @location(1
     return vec4f(fogged(lit(m.alb, m.rough, m.metal, normalize(hc * 0.7 + vec3f(0.0, 0.7, 0.0)), i.wp, 1.0, 0.8), i.wp), 1.0); }
   var view = i.v.x; if (i.f.z > 0.0 && fract(ign(vec2f(fc.y, fc.x)) + fract(i.v.w * 7.0 + 0.37)) < i.f.z) { view = (view + 1.0) % 8.0; }
   let px = i32(view) * 48 + clamp(i32(i.q.x * 48.0), 0, 47); let py = clamp(i32((1.0 - i.q.y) * 64.0), 0, 63); let t = textureLoad(impT, vec2<i32>(px, py), i32(i.v.y), 0); let mat = i32(t.r * 255.0 + 0.5); if (mat == 0) { discard; }
+  if (((i.w.w >> 16u) & 255u) > 0u && (mat == ${MAT.FLAG_WHITE} || mat == ${MAT.FLAG_RED} || mat == ${MAT.GAP})) { discard; }      // round 11 (DEC-CIN11-2): the cloth of a bearer beyond the figure levels is the far cloth pass's
   let nx = t.g * 2.0 - 1.0; let ny = t.b * 2.0 - 1.0; let nz = sqrt(max(0.0, 1.0 - nx * nx - ny * ny)); let N = normalize(i.rt * nx + vec3f(0.0, 1.0, 0.0) * ny + hc * nz);
   let m = resolveMat(mat, i.w); return vec4f(fogged(lit(m.alb, m.rough, m.metal, N, i.wp, 1.0, 0.55 + 0.45 * t.a), i.wp), 1.0);
+}
+// ---- round 11 (DEC-CIN11-2): the far cloth (shaders-gl.mjs CLOTH_VS / CLOTH_FS: the same arithmetic). One instance per bearer; cols * 6 + 6 vertices (the cloth strip, then the staff), triangle-list.
+struct COut { @builtin(position) pos: vec4f, @location(0) wp: vec3f, @location(1) n: vec3f, @location(2) uv: vec2f, @location(3) @interpolate(flat) k: vec4f, @location(4) @interpolate(flat) w: vec4<u32> }
+@vertex fn vs_cloth(@builtin(vertex_index) vid: u32, @builtin(instance_index) ii: u32) -> COut {
+  var o: COut; o.pos = vec4f(2.0, 2.0, 2.0, 1.0); o.wp = vec3f(0.0); o.n = vec3f(0.0, 1.0, 0.0); o.uv = vec2f(-1.0); o.k = vec4f(0.0); o.w = vec4<u32>(0u);
+  let fig = textureLoad(bearT, vec2<i32>(i32(ii & 4095u), i32(ii >> 12u)), 0).r; let w = wordsOf(fig); let fk = i32((w.w >> 16u) & 255u); if (fk < 1) { return o; }
+  let p = place(fig, F.cam.w); let d3 = p.pos + vec3f(0.0, 0.9, 0.0) - F.cam.xyz; let dist = length(d3); let b = cfg.band; let hy = cfg.hyst; var rLo = cfg.r2 * 0.995; if (b > 0.0) { rLo = cfg.r2 * (1.0 - b) * (1.0 - hy); } if (dist < rLo || dist > F.lod.z) { return o; }
+  let fsc = 1.0 + hy * (2.0 * hsh(fig * 13u + 5u) - 1.0); var sF = select(0.0, 1.0, dist >= cfg.r2 * 0.995); if (b > 0.0) { sF = bandS(dist / fsc, cfg.r2, b); } let lo = floor((1.0 - sF) * 65534.0 + 0.5); if (lo >= 65534.0) { return o; }
+  let sc = statureOf(w); let hoist = FL_HOIST[fk]; let fly = FL_FLY[fk]; let top = ${FAR_CLOTH.top.toFixed(2)}; var sp = vec3f(0.0); var sn = vec3f(0.0, 0.0, 1.0); var u = 0.0; var v = 0.0; let ncl = ${FAR_CLOTH.cols * 6}u; let cloth = vid < ncl;
+  if (cloth) { let q = vid / 6u; let c = vid % 6u; var ci = 0.0; if (c == 1u || c == 4u || c == 5u) { ci = 1.0; } var ri = 0.0; if (c == 2u || c == 3u || c == 5u) { ri = 1.0; } u = (f32(q) + ci) / ${FAR_CLOTH.cols.toFixed(1)}; v = ri;
+    let ax = vec3f(${FLAG_CONST.axis[0]}, top - v * hoist, ${FLAG_CONST.axis[2]}); let c2 = flagCloth(vec3f(ax.x + u * fly, ax.y, ax.z), ax, vec3f(1.0, 0.0, 0.0), u, p.head, cfg.flagA); sp = c2[0]; sn = c2[1]; }
+  else { let c = vid - ncl; var sx = -1.0; if (c == 1u || c == 4u || c == 5u) { sx = 1.0; } var sy = 0.0; if (c == 2u || c == 3u || c == 5u) { sy = 1.0; } let toC = normalize(vec3f(-d3.x, 0.0, -d3.z)); let rt = rotY(-p.head, vec3f(toC.z, 0.0, -toC.x));
+    let wd = max(${FAR_CLOTH.staffW.toFixed(3)}, 0.9 * dist / (F.scr.y * 0.5 / F.misc.x)); sp = vec3f(${FLAG_CONST.axis[0]}, sy * (top + 0.05), ${FLAG_CONST.axis[2]}) + rt * (sx * wd * 0.5); u = -1.0; }
+  let wp = p.pos + rotY(p.head, sp * sc); o.wp = wp; o.n = rotY(p.head, normalize(sn + vec3f(1e-6))); o.uv = vec2f(-1.0); if (cloth) { o.uv = vec2f(u, v); } o.k = vec4f(lo / 65534.0, hsh(fig * 7u + 3u), select(0.0, 1.0, cloth), f32(fk)); o.w = w; o.pos = F.vp * vec4f(wp, 1.0); return o;
+}
+@fragment fn fs_cloth(i: COut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
+  let fc = fragXY(i.pos); let n = fract(ign(fc) + i.k.y); if (n < i.k.x) { discard; }
+  var N = normalize(i.n); if (!ff) { N = -N; }
+  if (i.uv.x < 0.0) { let m = resolveMat(${MAT.WOOD}, i.w); return vec4f(fogged(lit(m.alb, m.rough, m.metal, N, i.wp, 1.0, 0.8), i.wp), 1.0); }
+  let alb = flagAlb(i32(i.k.w), i.uv, cfg.flagB); return vec4f(fogged(lit(alb, 0.9, 0.0, N, i.wp, 1.0, 0.8), i.wp), 1.0);
 }`;

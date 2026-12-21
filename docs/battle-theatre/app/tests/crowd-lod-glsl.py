@@ -22,7 +22,7 @@ r = subprocess.run(['node', os.path.join(HERE, 'crowd-lod-glsl-dump.mjs'), out],
 if r.returncode: print(r.stdout, r.stderr); sys.exit(2)
 print(r.stdout.strip())
 rd = lambda n: open(os.path.join(out, n), encoding='utf8').read()
-PROGS = ['c-mid', 'c-midS', 'c-near', 'c-nearS', 'c-imp']; pre, head = rd('pre.glsl'), rd('head.glsl'); ref = D.load_ref(out)
+PROGS = ['c-mid', 'c-midS', 'c-near', 'c-nearS', 'c-imp', 'c-cloth']; pre, head = rd('pre.glsl'), rd('head.glsl'); ref = D.load_ref(out)
 
 # ---- 1. a display and a GLES 3.x context
 xv = None
@@ -91,12 +91,12 @@ for nme in PROGS:
 # ---- 3. the uniforms gl.mjs looks up and sets
 src_gl = open(os.path.join(BT, 'app/src/crowd/gl.mjs'), encoding='utf8').read()
 set_names = set(re.findall(r"set\('(\w+)'", src_gl)); loc_names = set(re.findall(r"getUniformLocation\([^,)]+,\s*'(\w+)'\)", src_gl))
-SAMPLERS = ['uBones', 'uPoseL0', 'uInst', 'uVarInfo', 'uVarPal', 'uPal', 'uImp', 'uImpMeta']
+SAMPLERS = ['uBones', 'uPoseL0', 'uInst', 'uVarInfo', 'uVarPal', 'uPal', 'uImp', 'uImpMeta', 'uBear']
 if set_names != set(SAMPLERS): fail(f'gl.mjs sets {sorted(set_names)}, this test expects {SAMPLERS}')
 if not {'uTpf', 'uR', 'uAo', 'uFlagA', 'uFlagB'} <= loc_names: fail(f'gl.mjs looks up {sorted(loc_names)}, this test expects uTpf, uR, uAo, uFlagA and uFlagB among them')
 EXPECT = {                                          # the program, the uniform, the GLSL type gl.mjs's setter needs: every one of them must be ACTIVE (the browser skips a null location without a word)
   'c-mid': {'uTpf': 'int', 'uAo': 'float', 'uBones': 'sampler2D', 'uFlagA': 'vec4', 'uFlagB': 'vec4'}, 'c-midS': {'uTpf': 'int', 'uBones': 'sampler2D', 'uFlagA': 'vec4'}, 'c-near': {'uAo': 'float', 'uPoseL0': 'sampler2D', 'uFlagA': 'vec4', 'uFlagB': 'vec4'}, 'c-nearS': {'uPoseL0': 'sampler2D', 'uFlagA': 'vec4'},       # round 9: the wind, the clock and the star counts of the cloth of flags (flag-shader.mjs)
-  'c-imp': {'uR': 'vec4', 'uImp': 'sampler2DArray', 'uImpMeta': 'sampler2D'}}
+  'c-imp': {'uR': 'vec4', 'uImp': 'sampler2DArray', 'uImpMeta': 'sampler2D'}, 'c-cloth': {'uR': 'vec4', 'uBear': 'usampler2D', 'uFlagA': 'vec4', 'uFlagB': 'vec4'}}
 for pn, want in EXPECT.items():
     act = res['programs'][pn]['active']
     for u, t in want.items():

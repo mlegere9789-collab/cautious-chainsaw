@@ -7,12 +7,12 @@
 // It reads webgl2.mjs of the prototype as text (PRE is not exported there) and stops with an error when the template is not where it expects it.
 import fs from 'node:fs'; import path from 'node:path';
 import { pre, TW, assemble } from './crowd-lod-glsl-sources.mjs';
-import { HEAD, MID_VS, NEAR_VS, FIG_FS, NOFS, IMP_VS, IMP_FS } from '../src/crowd/shaders-gl.mjs';
+import { HEAD, MID_VS, NEAR_VS, FIG_FS, NOFS, IMP_VS, IMP_FS, CLOTH_VS, CLOTH_FS } from '../src/crowd/shaders-gl.mjs';
 import { LOD_Q, packRange, decodeRange, edgeRange, ditherNumber } from '../src/crowd/lod.mjs';
 
 const out = path.resolve(process.argv[2] || '.'); fs.mkdirSync(out, { recursive: true });
 const H = HEAD;
-const progs = { 'c-mid': [H + MID_VS, H + FIG_FS], 'c-midS': [H + MID_VS, NOFS], 'c-near': [H + NEAR_VS, H + FIG_FS], 'c-nearS': [H + NEAR_VS, NOFS], 'c-imp': [H + IMP_VS, H + IMP_FS] };
+const progs = { 'c-mid': [H + MID_VS, H + FIG_FS], 'c-midS': [H + MID_VS, NOFS], 'c-near': [H + NEAR_VS, H + FIG_FS], 'c-nearS': [H + NEAR_VS, NOFS], 'c-imp': [H + IMP_VS, H + IMP_FS], 'c-cloth': [H + CLOTH_VS, H + CLOTH_FS] };
 for (const [name, [vs, fs_]] of Object.entries(progs)) { const p = assemble(vs, fs_); fs.writeFileSync(`${out}/${name}.vert`, p.vs); fs.writeFileSync(`${out}/${name}.frag`, p.fs); }
 fs.writeFileSync(`${out}/pre.glsl`, pre); fs.writeFileSync(`${out}/head.glsl`, H);
 

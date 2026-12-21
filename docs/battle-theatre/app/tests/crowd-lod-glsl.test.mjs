@@ -17,7 +17,7 @@ test('the crowd GLSL compiles and links on a real GLES 3.2 context and its dithe
   const rep = JSON.parse(fs.readFileSync(out, 'utf8')); fs.rmSync(out, { force: true });
   assert.equal(rep.ok, true, log.slice(-3000)); assert.deepEqual(rep.errors, []);
   assert.match(rep.context.version, /OpenGL ES 3\./);
-  for (const n of ['c-mid', 'c-midS', 'c-near', 'c-nearS', 'c-imp']) { assert.equal(rep.programs[n].ok, true, n); assert.equal(rep.programs[n].link_log, '', n + ' link log'); }
+  for (const n of ['c-mid', 'c-midS', 'c-near', 'c-nearS', 'c-imp', 'c-cloth']) { assert.equal(rep.programs[n].ok, true, n); assert.equal(rep.programs[n].link_log, '', n + ' link log'); }
   for (const [k, v] of Object.entries(rep.uniforms)) assert.notEqual(v, 'INACTIVE', k);
   for (const [k, v] of Object.entries(rep.controls)) assert.doesNotMatch(v, /^(NOT CAUGHT|ACTIVE)/, k);
   const d = rep.dither; assert.ok(d.pixels_compared > 1e6); assert.equal(d.differing_outside_tolerance, 0); assert.ok(d.differing_fraction < 0.002); assert.equal(d.gaps, 0); assert.equal(d.overlaps, 0); assert.equal(d.reverse_order_identical, true);

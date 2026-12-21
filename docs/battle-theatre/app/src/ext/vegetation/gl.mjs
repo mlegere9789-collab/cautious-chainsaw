@@ -2,6 +2,7 @@
 // ground, woodlot floor) as a mesh laid on the terrain, and the trees (woodlots, orchards, tree clusters, witness trees) as instanced, shape-parametrised crowns. Everything drawn is a
 // function of the clock, the camera, the choices and the switches: the per-unit state is written to a small float texture from model.stateAt at a quantised minute, the trample table
 // is a texture of first-visit minutes, and the shaders read both. WebGL2 only: on WebGPU nothing here draws (the module says so in its panel).
+import { buildApron } from './apron.mjs';
 import { LAYER, CHUNK_M, TREE_STRIDE, selectChunks } from './mesh.mjs';
 import { stateAt, sceneMinute } from './model.mjs';
 import { SHELL, SHELL_VS, SHELL_FS, buildShellChunks, refineChunk, selectShellChunks, ChunkCache } from './shell.mjs';
@@ -61,6 +62,26 @@ float visitSoft(sampler2D tex, vec4 grid, float t, vec2 xz) {
 float hln(float x, float period, float w) { float d = abs(fract(x / period) - 0.5) * 2.0; return smoothstep(1.0 - w, 1.0, d); }      // a thin line at every whole period
 vec3 s2l(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }                 // the data's colours are sRGB (0 to 1); the renderer lights linear albedo (the same 2.2 the structures use)
 `;
+
+// round 11 (DEC-CIN11-5, gap G4): the apron (apron.mjs): the ring of ground round the loaded ground. Flat-shaded from the screen derivatives (the CPU heights are its own), the colour of the aerial's edge texel near the edge and a procedural field / pasture / wood
+// pattern farther out; no ground cover, no trees.
+const APRON_VS = /* glsl */`
+layout(location=0) in vec3 a;
+out vec3 vWp;
+void main() { vWp = a; gl_Position = vp * vec4(a, 1.0); }`;
+const APRON_FS = /* glsl */`
+in vec3 vWp; out vec4 o;
+float an(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hsh(uint(abs(i.x * 73.0 + i.y * 311.0)) + 11u), hsh(uint(abs((i.x + 1.0) * 73.0 + i.y * 311.0)) + 11u), f.x), mix(hsh(uint(abs(i.x * 73.0 + (i.y + 1.0) * 311.0)) + 11u), hsh(uint(abs((i.x + 1.0) * 73.0 + (i.y + 1.0) * 311.0)) + 11u), f.x), f.y); }
+void main() {
+  vec3 wp = vWp; vec2 q = abs(wp.xz) - terr.xy * 0.5; float dOut = length(max(q, vec2(0.0)));
+  vec2 uv = clamp(vec2(wp.x / terr.x + 0.5, wp.z / terr.y + 0.5), vec2(0.0006), vec2(0.9994)); vec3 edge = texture(uAerial, uv).rgb;
+  float big = an(wp.xz * 0.0011 + 3.0), mid = an(wp.xz * 0.0045 + 17.0), fine = an(wp.xz * 0.05), cls = an(wp.xz * 0.0023 + 41.0);
+  vec3 pasture = vec3(0.36, 0.45, 0.20), field = vec3(0.58, 0.52, 0.27), wood = vec3(0.12, 0.20, 0.09);
+  vec3 pat = mix(pasture, field, smoothstep(0.50, 0.62, cls)); pat = mix(pat, wood, smoothstep(0.58, 0.70, big * 0.7 + mid * 0.3)); pat *= 0.85 + 0.3 * mid + 0.12 * (fine - 0.5);
+  vec3 alb = mix(edge * (0.9 + 0.2 * mid), pat, smoothstep(0.0, 600.0, dOut));
+  vec3 N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N;
+  vec3 col = lit(alb * vec3(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, shadowAt(wp), 1.0); o = vec4(fogged(col, wp), 1.0);
+}`;
 
 const DECAL_VS = /* glsl */`
 layout(location=0) in vec4 a;            // x, z, unit, layer
@@ -324,7 +345,7 @@ void main() {
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------- meshes
 /** the two levels of crown mesh: (angular segments, rings): the near level is within 190 m of the camera (round 7: it was 11 x 6) */
-export const NEAR_MESH = [16, 11], FAR_MESH = [8, 4];
+export const NEAR_MESH = [16, 11], FAR_MESH = [12, 6];      // round 11 (DEC-CIN11-6): the far crown was 8 x 4 (an octagon for a silhouette, 64 triangles); 12 x 6 gives 144 triangles and a rim of 12 lobes
 /** crown and trunk as a parametrised grid: attributes (angle, v, part); a trunk of two rings only at the high level */
 export function treeMesh(nAng, nCrown, withTrunk) {
   const v = [], idx = [];
@@ -346,12 +367,12 @@ export function branchMesh(na, ns, nb) {
 export class VegGL {
   constructor(host, model, decals, trees, opts = {}) {
     this.host = host; this.R = host.R; this.gl = host.R.gl; this.model = model; this.decals = decals; this.trees = trees; this.dead = false; this.stats = { decalTris: decals.triangles, trees: trees.n, treesDrawn: 0, chunksNear: 0, chunksFar: 0, stateWrites: 0 };
-    const gl = this.gl, R = this.R; this.wind = { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; this.on = { ground: true, trees: true, overlay: false, visit: true, shell: false, feather: true }; this.ground = opts.ground || null; this.shell = null; this.shellWhy = '';
+    const gl = this.gl, R = this.R; this.wind = { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; this.on = { ground: true, trees: true, overlay: false, visit: true, shell: false, feather: true, apron: true }; this.ground = opts.ground || null; this.shell = null; this.shellWhy = '';
     const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 3; TEX_VISIT = units - 2; TEX_COV = units - 4; } else { TEX_STATE = 28; TEX_VISIT = 29; TEX_COV = 27; }
     const H = COMMON, made = [];
     try {
       const mk = (name, vs, fs) => { const p = R.prog(name, vs, fs); made.push(p); return p; };
-      this.P = { decal: mk('veg-decal', H + DECAL_VS, H + DECAL_FS), tree: mk('veg-tree', H + TREE_VS, H + TREE_FS), shadow: mk('veg-tree-shadow', H + TREE_SHADOW_VS, TREE_SHADOW_FS) };
+      this.P = { decal: mk('veg-decal', H + DECAL_VS, H + DECAL_FS), tree: mk('veg-tree', H + TREE_VS, H + TREE_FS), shadow: mk('veg-tree-shadow', H + TREE_SHADOW_VS, TREE_SHADOW_FS), apron: mk('veg-apron', H + APRON_VS, H + APRON_FS) };
       R.finishProgs();
     } catch (e) {
       // a program that failed to compile or link stays in the renderer's list, and the renderer's own check of the list would then fail for every layer that starts after this one: take ours out
@@ -367,7 +388,9 @@ export class VegGL {
     this.mem = 0;
     // ground cover
     this.B = { decal: buf(gl.ARRAY_BUFFER, decals.verts), tree: buf(gl.ARRAY_BUFFER, trees.data) }; this.mem += decals.verts.byteLength + trees.data.byteLength;
+    try { const w = R.w, T = w && w.T; if (T && T.W) { const ap = buildApron(T.W, T.H, (x, z) => T.h(x, z)); this.apron = { tris: ap.tris, W: T.W, H: T.H }; this.B.apron = buf(gl.ARRAY_BUFFER, ap.verts); this.B.apronI = buf(gl.ELEMENT_ARRAY_BUFFER, ap.idx); this.mem += ap.verts.byteLength + ap.idx.byteLength; } } catch (e) { console.warn('vegetation: no apron', e); this.apron = null; }      // round 11 (DEC-CIN11-5)
     this.V = {}; this.V.decal = gl.createVertexArray(); gl.bindVertexArray(this.V.decal); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.decal); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0);
+    if (this.apron) { this.V.apron = gl.createVertexArray(); gl.bindVertexArray(this.V.apron); gl.bindBuffer(gl.ARRAY_BUFFER, this.B.apron); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.B.apronI); gl.bindVertexArray(null); }
     // trees: two levels
     this.mesh = { near: treeMesh(NEAR_MESH[0], NEAR_MESH[1], true), far: treeMesh(FAR_MESH[0], FAR_MESH[1], false), branch: branchMesh(BRANCH_MESH[0], BRANCH_MESH[1], BRANCH_COUNT) }; this.M = {};
     for (const k of ['near', 'far', 'branch']) {
@@ -448,11 +471,11 @@ export class VegGL {
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { const log = [gl.getProgramInfoLog && gl.getProgramInfoLog(p), p.v && gl.getShaderInfoLog && gl.getShaderInfoLog(p.v), p.f && gl.getShaderInfoLog && gl.getShaderInfoLog(p.f)].filter(Boolean).join(' | '); return refuse('the graphics driver did not accept the program' + (log ? ': ' + String(log).replace(/\s+/g, ' ').slice(0, 300) : '')); }
       R.finishProgs();
     } catch (e) { return refuse('the program could not be made: ' + (e && e.message)); }
-    gl.useProgram(p); const loc = n => gl.getUniformLocation(p, n), l0 = loc('uVegState'), l1 = loc('uVisit'); if (l0) gl.uniform1i(l0, TEX_STATE); if (l1) gl.uniform1i(l1, TEX_VISIT);
+    gl.useProgram(p); const loc = n => gl.getUniformLocation(p, n), l0 = loc('uVegState'), l1 = loc('uVisit'), l2 = loc('uCov'); if (l0) gl.uniform1i(l0, TEX_STATE); if (l1) gl.uniform1i(l1, TEX_VISIT); if (l2) gl.uniform1i(l2, TEX_COV);
     const data = buildShellChunks(this.decals, this.model.units, this.ground);
     const cache = new ChunkCache(SHELL.cache, ci => this._makeChunk(data, ci), e => this._dropChunk(e));
     this.shellWhy = '';
-    return { P: p, U: Object.fromEntries(['uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway'].map(n => [n, loc(n)])), data, cache };
+    return { P: p, U: Object.fromEntries(['uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway', 'uCovG'].map(n => [n, loc(n)])), data, cache };
   }
   _makeChunk(data, ci) {
     const gl = this.gl, verts = refineChunk(this.decals, data, ci, SHELL.maxEdge), vao = gl.createVertexArray(), buf = gl.createBuffer();
@@ -466,6 +489,7 @@ export class VegGL {
     if (list.length) {
       const U = sh.U, g = this.grid; gl.useProgram(sh.P); gl.uniform1f(U.uT, tMin); gl.uniform1f(U.uVisitOn, this.on.visit && g ? 1 : 0); gl.uniform1f(U.uRange, SHELL.range); gl.uniform1f(U.uLayers, SHELL.layers); const wd = this.wind; gl.uniform4f(U.uWind, wd.dirX, wd.dirZ, wd.speed, wd.t); gl.uniform1f(U.uSway, wd.share);
       gl.uniform4f(U.uGrid, g ? g.x0 : 0, g ? g.z0 : 0, g ? 1 / (g.nx * g.cell) : 1, g ? 1 / (g.nz * g.cell) : 1);
+      const cv = this.cov && this.covTex && this.on.feather !== false ? this.cov : null; if (cv) { gl.activeTexture(gl.TEXTURE0 + TEX_COV); gl.bindTexture(gl.TEXTURE_2D, this.covTex); gl.uniform4f(U.uCovG, cv.x0, cv.z0, 1 / cv.W, 1 / cv.H); } else gl.uniform4f(U.uCovG, 0, 0, 0, 0);
       let allow = SHELL.buildsPerFrame;
       for (const ci of list) {
         const had = sh.cache.map.has(ci), e = sh.cache.get(ci, allow); if (!e) continue; if (!had) allow--;
@@ -485,6 +509,7 @@ export class VegGL {
     gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex); if (this.visitTex) { gl.activeTexture(gl.TEXTURE0 + TEX_VISIT); gl.bindTexture(gl.TEXTURE_2D, this.visitTex); }
     const aspect = R.W > 0 && R.H > 0 ? R.W / R.H : 1.6; this._view(cam, aspect); const planes = this.planes;
+    if (o.apron !== false && this.apron && !o.overlay) { const P = this.P.apron; gl.useProgram(P); gl.bindVertexArray(this.V.apron); gl.drawElements(gl.TRIANGLES, this.apron.tris * 3, gl.UNSIGNED_INT, 0); gl.bindVertexArray(null); st.apronTris = this.apron.tris; }      // round 11 (DEC-CIN11-5): the ground beyond the loaded ground, before the ground cover
     if (o.ground && this.decals.triangles) {
       const P = this.P.decal, U = this.U.decal; gl.useProgram(P); gl.uniform1f(U.uT, tMin); gl.uniform1f(U.uOverlay, o.overlay ? 1 : 0); gl.uniform1f(U.uVisitOn, o.visit && this.grid ? 1 : 0); gl.uniform3fv(U.uTierCol, this.tierCol);
       const g = this.grid; gl.uniform4f(U.uGrid, g ? g.x0 : 0, g ? g.z0 : 0, g ? 1 / (g.nx * g.cell) : 1, g ? 1 / (g.nz * g.cell) : 1);

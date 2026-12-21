@@ -6,6 +6,8 @@ import { MATC, NSLOT } from './tables.mjs';
 import { FLAG_CONST } from './flag-shader.mjs';
 import { LOD_DAB } from './lod.mjs';
 import { FLAG_GLSL } from './flag-shader.mjs';
+import { MAT } from '../figures3d/palette.mjs';
+import { FAR_CLOTH } from './far-cloth.mjs';
 
 export const HEAD = `
 precision highp usampler2D; precision highp sampler2DArray;
@@ -111,6 +113,34 @@ void main() {
     int mm = vQ.y > 0.45 ? ${MATC.COAT} : ${MATC.TROUSERS}; MatR m = resolveMat(mm, vW); o = vec4(fogged(lit(m.alb, m.rough, m.metal, normalize(hc * 0.7 + vec3(0.0, 0.7, 0.0)), vWp, 1.0, 0.8), vWp), 1.0); return; }
   float view = vV.x; if (vF.z > 0.0 && fract(ign(gl_FragCoord.yx) + fract(vV.w * 7.0 + 0.37)) < vF.z) view = mod(view + 1.0, 8.0);
   int px = int(view) * 48 + clamp(int(vQ.x * 48.0), 0, 47), py = clamp(int((1.0 - vQ.y) * 64.0), 0, 63); vec4 t = texelFetch(uImp, ivec3(px, py, int(vV.y)), 0); int mat = int(t.r * 255.0 + 0.5); if (mat == 0) discard;
+  if (((vW.w >> 16u) & 255u) > 0u && (mat == ${MAT.FLAG_WHITE} || mat == ${MAT.FLAG_RED} || mat == ${MAT.GAP})) discard;      // round 11 (DEC-CIN11-2): the cloth of a bearer beyond the figure levels is the far cloth pass's (a small cloth with the real pattern and the wind), not the baked slab
   float nx = t.g * 2.0 - 1.0, ny = t.b * 2.0 - 1.0, nz = sqrt(max(0.0, 1.0 - nx * nx - ny * ny)); vec3 N = normalize(vRt * nx + vec3(0.0, 1.0, 0.0) * ny + hc * nz);
   MatR m = resolveMat(mat, vW); o = vec4(fogged(lit(m.alb, m.rough, m.metal, N, vWp, 1.0, 0.55 + 0.45 * t.a), vWp), 1.0);
+}`;
+
+// ---- round 11 (DEC-CIN11-2): the far cloth. One instance per bearer (uBear: the figure numbers of the figures that carry a colour); beyond the radius of the 3D levels the cloth is a strip of FAR_CLOTH.cols quads, displaced about its staff by the
+// same flagCloth() as the near cloth (the same wind, the same clock), coloured by the same flagAlb() (the real pattern: stripes and canton, the battle flag's cross, the marked gap colour with hatching), and the staff is a thin quad
+// from the ground to the top of the cloth, so that nothing floats. The hand-over with the 3D levels is the impostor's own dither (the same figure phase, the same band), so a bearer is one thing at every distance.
+export const CLOTH_VS = `uniform highp usampler2D uBear; uniform vec4 uR;
+out vec3 vWp; out vec3 vN; out vec2 vUV; flat out vec4 vK; flat out uvec4 vW;
+float bandC(float nu, float r, float b) { if (r <= 0.0) return 1.0; if (b <= 0.0) return nu >= r ? 1.0 : 0.0; float t = clamp((nu - r * (1.0 - b)) / (2.0 * r * b), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+void main() {
+  gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vWp = vec3(0.0); vN = vec3(0.0, 1.0, 0.0); vUV = vec2(-1.0); vK = vec4(0.0); vW = uvec4(0u);
+  int ii = gl_InstanceID; uint fig = texelFetch(uBear, ivec2(ii & 4095, ii >> 12), 0).r; uvec4 w = wordsOf(fig); int fk = int((w.w >> 16u) & 255u); if (fk < 1) return;
+  Pl p = place(int(fig), cam.w); vec3 d3 = p.pos + vec3(0.0, 0.9, 0.0) - cam.xyz; float dist = length(d3), b = uR.y, hy = uR.z; float rLo = b > 0.0 ? uR.x * (1.0 - b) * (1.0 - hy) : uR.x * 0.995; if (dist < rLo || dist > lod.z) return;
+  float fsc = 1.0 + hy * (2.0 * hsh(fig * 13u + 5u) - 1.0), sF = b > 0.0 ? bandC(dist / fsc, uR.x, b) : (dist >= uR.x * 0.995 ? 1.0 : 0.0), lo = floor((1.0 - sF) * 65534.0 + 0.5); if (lo >= 65534.0) return;
+  float sc = statureOf(w), hoist = FL_HOIST[fk], fly = FL_FLY[fk], top = ${FAR_CLOTH.top.toFixed(2)}; vec3 sp, sn = vec3(0.0, 0.0, 1.0); float u = 0.0, v = 0.0; bool cloth = gl_VertexID < ${FAR_CLOTH.cols * 6};
+  if (cloth) { int q = gl_VertexID / 6, c = gl_VertexID % 6; int ci = (c == 1 || c == 4 || c == 5) ? 1 : 0, ri = (c == 2 || c == 3 || c == 5) ? 1 : 0; u = float(q + ci) / ${FAR_CLOTH.cols.toFixed(1)}; v = float(ri); vec3 ax = vec3(${FLAG_CONST.axis[0]}, top - v * hoist, ${FLAG_CONST.axis[2]});
+    sp = vec3(ax.x + u * fly, ax.y, ax.z); flagCloth(sp, sn, ax, vec3(1.0, 0.0, 0.0), u, p.head); }
+  else { int c = gl_VertexID - ${FAR_CLOTH.cols * 6}; float sx = (c == 1 || c == 4 || c == 5) ? 1.0 : -1.0, sy = (c == 2 || c == 3 || c == 5) ? 1.0 : 0.0; vec3 toC = normalize(vec3(-d3.x, 0.0, -d3.z)); vec3 rt = rotY(-p.head, vec3(toC.z, 0.0, -toC.x));      // the staff: a quad facing the camera, as wide as a finger at 5 m
+    float wd = max(${FAR_CLOTH.staffW.toFixed(3)}, 0.9 * dist / (scr.y * 0.5 / misc.x)); sp = vec3(${FLAG_CONST.axis[0]}, sy * (top + 0.05), ${FLAG_CONST.axis[2]}) + rt * (sx * wd * 0.5); sn = vec3(0.0, 0.0, 1.0); u = -1.0; }
+  vec3 wp = p.pos + rotY(p.head, sp * sc); vWp = wp; vN = rotY(p.head, normalize(sn + vec3(1e-6))); vUV = cloth ? vec2(u, v) : vec2(-1.0); vK = vec4(lo / 65534.0, hsh(fig * 7u + 3u), cloth ? 1.0 : 0.0, float(fk)); vW = w;
+  gl_Position = vp * vec4(wp, 1.0);
+}`;
+export const CLOTH_FS = `flat in vec4 vK; flat in uvec4 vW; in vec3 vWp; in vec3 vN; in vec2 vUV; out vec4 o;
+void main() {
+  if (vK.z < 0.0) discard; float n = fract(ign(gl_FragCoord.xy) + vK.y); if (n < vK.x) discard;       // [0, lo) is kept by the 3D levels (the impostor's own dither)
+  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+  if (vUV.x < 0.0) { MatR m = resolveMat(${MAT.WOOD}, vW); o = vec4(fogged(lit(m.alb, m.rough, m.metal, N, vWp, 1.0, 0.8), vWp), 1.0); return; }
+  vec3 alb = flagAlb(int(vK.w), vUV); o = vec4(fogged(lit(alb, 0.9, 0.0, N, vWp, 1.0, 0.8), vWp), 1.0);
 }`;

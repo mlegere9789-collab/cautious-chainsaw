@@ -76,7 +76,9 @@ void main(){
     vec3 lit = vec3(uLight.z * (uLight.x + uLight.y * hgPhase(cosT, uLight.w) * shadow));
     lit = max(lit, vec3(uLight.z * uExtra.x));                                                     // luminance floor: never black (gate Q10)
     vec3 tint = vKind > 0.5 ? vec3(0.78, 0.70, 0.58) : (ty == 13 ? vec3(0.42, 0.40, 0.40) : vec3(1.0));
-    vCol = vec4(lit * tint, 1.0); vFloor = vec3(uLight.z * uExtra.x) * tint;
+    float amb = uLight.x / max(uLight.x + uLight.y, 1e-4), nightK = smoothstep(0.55, 0.95, amb), young = exp(-age / 0.6), near = 1.0 / (1.0 + dot(c - a0.xyz, c - a0.xyz) / (4.0 * sh * sh + 1.0));
+    vec3 glow = (vKind > 0.5 || ty == 13) ? vec3(0.0) : vec3(1.0, 0.56, 0.24) * (0.16 * uLight.z * nightK * young * near);      // round 11 (DEC-CIN11-3, look only): at night the young smoke of a volley is lit warm from the flash at its own muzzle
+    vCol = vec4(lit * tint + glow, 1.0); vFloor = vec3(uLight.z * uExtra.x) * tint;
     vSunV = vec3(dot(uSun, uRight), dot(uSun, uUp), -dot(uSun, cross(uUp, uRight)));           // the light in the sprite's own frame (x right, y up, z toward the viewer): the puff is shaded as a lit ball
   } else if (ty == 3){                                                                              // muzzle blast ring: sprites on a circle normal to the barrel
     vec3 ax = normalize(a2.xyz + vec3(1e-6)); vec3 t1 = normalize(cross(ax, vec3(0.0, 1.0, 0.0)) + vec3(1e-5)); vec3 t2 = cross(ax, t1);
@@ -129,14 +131,19 @@ void main(){
   float r2 = dot(vUV, vUV);
   if (vKind < 1.5){                                                                                  // smoke and dust: premultiplied alpha, optical depth profile (1 - r^2)^2
     if (r2 > 1.0) discard;
-    float n1 = vnoise(vUV * 3.0 + vSeed), n2 = vnoise(vUV * 7.3 + vSeed * 1.7), n3 = vnoise(vUV * 15.0 + vSeed * 2.3);
-    float er = 0.7 + 0.6 * (0.6 * n1 + 0.28 * n2 + 0.12 * n3);                                       // three octaves of erosion (mean 1, as before: the optical depth is the same): billowed edges, not a disc
+    // round 11 (DEC-CIN11-3, look only): the puff is billowed, not eroded: the coordinates are warped once (so that the lobes are not on a grid), the first octave is folded into ridges (the creases between billows) and the next two ride on
+    // the crease; the mean of the factor is still 1 (the optical depth of the sprite is the physics's, vOD, unchanged)
+    vec2 wv = vUV + 0.34 * vec2(vnoise(vUV * 2.1 + vSeed * 0.7) - 0.5, vnoise(vUV * 2.1 + vSeed * 1.3 + 7.0) - 0.5);
+    float n1 = vnoise(wv * 2.6 + vSeed), n2 = vnoise(wv * 6.1 + vSeed * 1.7), n3 = vnoise(wv * 13.0 + vSeed * 2.3), crease = 1.0 - abs(2.0 * n1 - 1.0);
+    float er = 0.55 + 0.9 * (0.5 * n1 + 0.3 * n2 * (0.6 + 0.8 * crease) + 0.2 * n3);
     float a = 1.0 - exp(-vOD * er * (1.0 - r2) * (1.0 - r2));
     float scene = texelFetch(uDepth, ivec2(gl_FragCoord.xy), 0).r; float soft = clamp((scene - vViewZ) / (vRs * uExtra.y + 1e-3), 0.0, 1.0);
     // look only: the puff is shaded as a ball lit from the light's side (its normal bent by the noise), denser middles a little greyer; the colour never falls below the night floor of the vertex stage
     vec3 nrm = normalize(vec3(vUV, sqrt(max(1.0 - r2, 0.0))) + vec3(0.45 * (n2 - 0.5), 0.45 * (n3 - 0.5), 0.0));
     float shade = (0.80 + 0.42 * smoothstep(-0.55, 0.9, dot(nrm, normalize(vSunV)))) * mix(1.0, 0.84, clamp(0.22 * vOD * (1.0 - r2), 0.0, 1.0));
-    a *= soft; outColor = vec4(max(vCol.rgb * shade, vFloor) * a, a);
+    float lightSide = smoothstep(-0.4, 0.8, dot(nrm, normalize(vSunV))), sil = smoothstep(0.45, 1.0, sqrt(r2)) * clamp(-vSunV.z, 0.0, 1.0) * 0.55;      // round 11: the shadow side of a puff is cool, the lit side warm, and its rim is silver when the light is behind it
+    vec3 body = mix(vec3(0.84, 0.88, 0.97), vec3(1.05, 1.0, 0.93), lightSide);
+    a *= soft; outColor = vec4(max(vCol.rgb * body * shade * (1.0 + sil), vFloor) * a, a);
   } else if (vKind < 2.5){                                                                           // flash jet: additive, hot core to orange tip
     float cx = abs(vUV.y); float prof = exp(-4.0 * cx * cx) * (1.0 - 0.5 * max(vUV.x, 0.0)); outColor = vec4(vCol.rgb * prof, 0.0);
   } else if (vKind < 3.5){                                                                           // flame tongue
@@ -206,7 +213,9 @@ fn F(e: u32, k: u32) -> f32 { return ev[e * GSTRIDE + k]; }
     var lit = u.light.z * (u.light.x + u.light.y * hgPhase(cosT, u.light.w) * shadow);
     lit = max(lit, u.light.z * u.extra.x);
     var tint = vec3<f32>(1.0); if (dusty) { tint = vec3<f32>(0.78, 0.70, 0.58); } else if (ty == 13) { tint = vec3<f32>(0.42, 0.40, 0.40); }
-    o.col = vec4<f32>(vec3<f32>(lit) * tint, 1.0); o.flr = vec3<f32>(u.light.z * u.extra.x) * tint;
+    let amb = u.light.x / max(u.light.x + u.light.y, 1e-4); let nightK = smoothstep(0.55, 0.95, amb); let young = exp(-age / 0.6); let dm = c - vec3<f32>(F(e, 0u), F(e, 1u), F(e, 2u)); let nearK = 1.0 / (1.0 + dot(dm, dm) / (4.0 * sh * sh + 1.0));
+    var glow = vec3<f32>(0.0); if (!(dusty || ty == 13)) { glow = vec3<f32>(1.0, 0.56, 0.24) * (0.16 * u.light.z * nightK * young * nearK); }      // round 11 (DEC-CIN11-3, look only): the young smoke of a volley is lit warm at night from the flash at its own muzzle
+    o.col = vec4<f32>(vec3<f32>(lit) * tint + glow, 1.0); o.flr = vec3<f32>(u.light.z * u.extra.x) * tint;
     o.sunv = vec3<f32>(dot(sun, right), dot(sun, up), -dot(sun, cross(up, right)));
   } else if (ty == 3) {
     let ax = normalize(v0 + vec3<f32>(1e-6)); let t1 = normalize(cross(ax, vec3<f32>(0.0, 1.0, 0.0)) + vec3<f32>(1e-5)); let t2 = cross(ax, t1);
@@ -248,13 +257,16 @@ fn vnoise(p: vec2<f32>, seed: f32) -> f32 { let i = floor(p); var f = fract(p); 
   let r2 = dot(fin.uv, fin.uv);
   if (fin.kind < 1.5) {
     if (r2 > 1.0) { discard; }
-    let n1 = vnoise(fin.uv * 3.0 + vec2<f32>(fin.seed), fin.seed); let n2 = vnoise(fin.uv * 7.3 + vec2<f32>(fin.seed * 1.7), fin.seed); let n3 = vnoise(fin.uv * 15.0 + vec2<f32>(fin.seed * 2.3), fin.seed);
-    let er = 0.7 + 0.6 * (0.6 * n1 + 0.28 * n2 + 0.12 * n3);
+    let wv = fin.uv + 0.34 * vec2<f32>(vnoise(fin.uv * 2.1 + vec2<f32>(fin.seed * 0.7), fin.seed) - 0.5, vnoise(fin.uv * 2.1 + vec2<f32>(fin.seed * 1.3 + 7.0), fin.seed) - 0.5);      // round 11 (DEC-CIN11-3): see GLSL_FRAG
+    let n1 = vnoise(wv * 2.6 + vec2<f32>(fin.seed), fin.seed); let n2 = vnoise(wv * 6.1 + vec2<f32>(fin.seed * 1.7), fin.seed); let n3 = vnoise(wv * 13.0 + vec2<f32>(fin.seed * 2.3), fin.seed); let crease = 1.0 - abs(2.0 * n1 - 1.0);
+    let er = 0.55 + 0.9 * (0.5 * n1 + 0.3 * n2 * (0.6 + 0.8 * crease) + 0.2 * n3);
     var a = 1.0 - exp(-fin.od * er * (1.0 - r2) * (1.0 - r2));
     let scene = textureLoad(sceneDepth, vec2<i32>(fin.pos.xy), 0).r; let soft = clamp((scene - fin.viewz) / (fin.rs * u.extra.y + 1e-3), 0.0, 1.0);
     let nrm = normalize(vec3<f32>(fin.uv, sqrt(max(1.0 - r2, 0.0))) + vec3<f32>(0.45 * (n2 - 0.5), 0.45 * (n3 - 0.5), 0.0));
     let shade = (0.80 + 0.42 * smoothstep(-0.55, 0.9, dot(nrm, normalize(fin.sunv)))) * mix(1.0, 0.84, clamp(0.22 * fin.od * (1.0 - r2), 0.0, 1.0));
-    a = a * soft; return vec4<f32>(max(fin.col.rgb * shade, fin.flr) * a, a);
+    let lightSide = smoothstep(-0.4, 0.8, dot(nrm, normalize(fin.sunv))); let sil = smoothstep(0.45, 1.0, sqrt(r2)) * clamp(-fin.sunv.z, 0.0, 1.0) * 0.55;
+    let body = mix(vec3<f32>(0.84, 0.88, 0.97), vec3<f32>(1.05, 1.0, 0.93), lightSide);
+    a = a * soft; return vec4<f32>(max(fin.col.rgb * body * shade * (1.0 + sil), fin.flr) * a, a);
   } else if (fin.kind < 2.5) {
     let cx = abs(fin.uv.y); let prof = exp(-4.0 * cx * cx) * (1.0 - 0.5 * max(fin.uv.x, 0.0)); return vec4<f32>(fin.col.rgb * prof, 0.0);
   } else if (fin.kind < 3.5) {

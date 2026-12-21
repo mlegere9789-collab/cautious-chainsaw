@@ -1,11 +1,12 @@
 // Per-figure kit manifests for the drawn units (contract 1.3, PDF B.6.12). Every drawn figure has a manifest made by manifest.mjs (the bit-identical port of check_kit.manifest_for) from
 //  * the kit record of its unit when data/kit-crosswalk.json names one (its own record, or its brigade's), else
 //  * the DEFAULT of its army and arm (a synthetic unit that inherits default.<army>.<arm>; the tier of every field is the default's, plausible-procedural where the default says so);
-// rank private and role rifleman for every figure (the record has no rank structure: PDF B.5 “10,000+ company officers, not sourced”), seed = the project seed 1863, soldier id = `<history unit id>:<index>`.
+// rank private for every figure (the record has no rank structure: PDF B.5 “10,000+ company officers, not sourced”) and role rifleman, except the colour guard (src/history/colours.mjs: two figures of a Union regiment, one of a Confederate, a guidon of a Union cavalry regiment: role colour_bearer:<n>), seed = the project seed 1863, soldier id = `<history unit id>:<index>`.
 // A manifest exists only from the unit's arrival (gate Q04): figureManifest returns null before it. A disputed unit (the 140th NY dress) yields both variants, flagged, none chosen.
 // What the renderer can show of a manifest (render/prototype is imported unchanged): see RENDERER_SUPPORT. Everything else is listed on the card as not drawn.
 import { Kit, manifestFor, defaultUnitId, soldierSeed, wearLevel } from './manifest.mjs';
 import { hash4 } from '../../../sim/rng.mjs';
+import { roleOfFigure } from './colours.mjs';
 import { parts } from '../clock.mjs';
 
 export const FIGURE_SEED = 1863;
@@ -30,10 +31,11 @@ export function createFigures({ raw, units, enterOf }) {
   const idOf = (unitId, k) => `${unitId}:${String(k).padStart(4, '0')}`;
   const dateFor = (unitId, tMin, scenario) => iso(tMin != null ? tMin : enterOf(unitId, scenario));
   // one figure's manifest at a time (null: the unit has not arrived, is not drawn, or the kit refuses it). A disputed unit returns { disputed, variants: { name: manifest } }.
-  function manifest(unitId, k, tMin, scenario, rank = 'private', role = 'rifleman') {
+  function manifest(unitId, k, tMin, scenario, rank = 'private', role = null) {
     const u = by.get(unitId); if (!u || !u.drawn) return null;
+    if (role === null) role = roleOfFigure(u.side, u.arm, u.strength.drawn, k);       // round 11: the colour guard carries the colours; every other man is a rifleman (src/history/colours.mjs)
     const e = enterOf(unitId, scenario); if (e == null || (tMin != null && tMin < e)) return null;       // no manifest before the unit enters the field (Q04); the unit enters at its default arrival in the scenario
-    const ku = kitUnitOf(unitId), ent = kit.units[ku.kit_unit], date = dateFor(unitId, tMin ?? e, scenario), key = `${unitId}|${k}|${date}|${rank}`;
+    const ku = kitUnitOf(unitId), ent = kit.units[ku.kit_unit], date = dateFor(unitId, tMin ?? e, scenario), key = `${unitId}|${k}|${date}|${rank}|${role}`;
     if (memo.has(key)) return memo.get(key);
     let m;
     if (ent.presence.status !== 'present_at_gettysburg') m = null;
@@ -64,5 +66,5 @@ export function createFigures({ raw, units, enterOf }) {
     }
     return { ...base, present: true, disputed: false, by_field: Object.fromEntries(Object.entries(by_field).map(([f, mp]) => [f, [...mp.values()].sort((a, b) => b.count - a.count)])), tiers, flags, weakest_tier: weakest };
   }
-  return { kit, kitUnitOf, manifest, vari, summary, idOf, dateFor, crosswalk: cw, soldierSeed };
+  return { kit, kitUnitOf, manifest, roleOf: (unitId, k) => { const u = by.get(unitId); return u ? roleOfFigure(u.side, u.arm, u.strength.drawn, k) : 'rifleman'; }, vari, summary, idOf, dateFor, crosswalk: cw, soldierSeed };
 }

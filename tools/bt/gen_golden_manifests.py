@@ -78,6 +78,10 @@ def main():
                     m = CK.manifest_for(sid, uid, SEED, date=date, rank=rank, role='rifleman', variant=var, kit=kit)
                     c = {'soldier_id': sid, 'unit': uid, 'date': date, 'rank': rank, 'variant': var, 'digest': digest(m)}
                     cases.append(c)
+                    if u['branch'] in CK.COLOUR_BRANCHES:      # round 11: the colour guard (role colour_bearer:<n>, n = 0, 1, 2 so that the wrap of the modulo is covered)
+                        for bn in range(3):
+                            mb = CK.manifest_for(sid, uid, SEED, date=date, rank=rank, role='colour_bearer:%d' % bn, variant=var, kit=kit)
+                            cases.append({**c, 'role': 'colour_bearer:%d' % bn, 'digest': digest(mb)})
                     if len(full) < 30 and si == 0 and di == 0 and (uid.startswith('US.19IN') or uid.startswith('DEFAULT') or uid in ('US.114PA', 'CS.CAV.COBB', 'US.CAV.6PA', 'US.140NY', 'CS.KERSHAW')):
                         full.append({**c, 'manifest': m})
     doc = {'_doc': 'Reference manifests from tools/bt/check_kit.py manifest_for; see tools/bt/gen_golden_manifests.py. digest = first 24 hex of sha256 of the canonical JSON (sorted keys, no spaces) of the manifest.',

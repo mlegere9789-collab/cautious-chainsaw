@@ -3,6 +3,7 @@
 // the claims that bear on it. The data is data/vegetation.json; the state is the pure function of model.mjs; the drawing is gl.mjs (WebGL2 only: on WebGPU the
 // panel says so and nothing is drawn). The panel (More, then Vegetation of July 1863) holds the switches, the source conflicts as choices (six), a card for the ground under the
 // cross-hair, a list of places to look at, the tiers and the gaps. ?veg=off keeps the whole module out of a visit.
+import { APRON_NOTICE } from './apron.mjs';
 import { VegModel, stateAt, checkVegetation, scenarioOption, isoMin, minToIso, TIERS, weakest, SEASON_SPLIT, sceneMinute } from './model.mjs';
 import { buildDecals, buildTrees, LAYER } from './mesh.mjs';
 import { buildCoverage } from './coverage.mjs';
@@ -72,7 +73,7 @@ function setShell(v) {
   const s = S; if (!s || !s.gl) return; const ok = s.gl.enableShell(v);
   s.th.announce(v ? (ok ? 'Standing crops are drawn near the camera.' : 'Standing crops could not be drawn on this graphics driver.') : 'Standing crops are no longer drawn near the camera.'); if (s.panel && s.panel.isOpen()) s.panel.refresh();
 }
-function setPart(part, v) { const s = S; if (!s || !s.gl || !(part in s.gl.on) || (part !== 'ground' && part !== 'trees' && part !== 'feather')) return false; s.gl.on[part] = !!v; s.th.announce(part === 'feather' ? (v ? 'The edges of the ground cover are feathered.' : 'The edges of the ground cover are drawn hard.') : `${part === 'trees' ? 'The trees of 1863' : 'The ground cover of 1863'} ${v ? 'shown' : 'hidden'}.`); return true; }
+function setPart(part, v) { const s = S; if (!s || !s.gl || !(part in s.gl.on) || (part !== 'ground' && part !== 'trees' && part !== 'feather' && part !== 'apron')) return false; s.gl.on[part] = !!v; s.th.announce(part === 'apron' ? (v ? 'The ground beyond the loaded terrain is drawn (a continuation of the edge: plausible-procedural, no record).' : 'The ground beyond the loaded terrain is not drawn.') : part === 'feather' ? (v ? 'The edges of the ground cover are feathered.' : 'The edges of the ground cover are drawn hard.') : `${part === 'trees' ? 'The trees of 1863' : 'The ground cover of 1863'} ${v ? 'shown' : 'hidden'}.`); return true; }
 function setOverlay(v) { const s = S; if (!s || !s.gl) return; s.gl.on.overlay = v; s.th.announce(v ? 'The tier of every field and wood is shown on the ground.' : 'The tier is no longer shown on the ground.'); }
 
 // The reading of the understory (CF-VEG-UNDER) changes how many shrubs stand in the woods no account describes: the trees are placed again for the reading (about a second of work, done just after
@@ -221,6 +222,7 @@ function renderPanel(box, th, sc) {
     <label class="check"><input type="checkbox" id="veg-tiers" ${s.gl && s.gl.on.overlay ? 'checked' : ''}> Show the tier on the ground (hatching and tint)</label>
     ${s.shellToggle ? `<label class="check"><input type="checkbox" id="veg-crop" ${s.gl && s.gl.on.shell ? 'checked' : ''}> Show standing crops near the camera (stacked layers, within ${SHELL.range} m: a stand-in for single plants; their height, stage, colour, cut, trampling and flattening are the state of the data)</label>${s.gl && s.gl.shellWhy ? `<p class="mini">The standing crop is not drawn on this graphics driver: ${esc(s.gl.shellWhy)}</p>` : ''}` : ''}
     <label class="check"><input type="checkbox" id="veg-feather" ${!s.gl || s.gl.on.feather !== false ? 'checked' : ''}> Feather the edge of the ground cover about 10 m inside each outline (a presentation aid, plausible-procedural: the outlines, colours and states of the fields and woodlot floors are the data's and no area is added; the tier overlay draws them exactly)</label>
+    <label class="check"><input type="checkbox" id="veg-apron" ${!s.gl || s.gl.on.apron !== false ? 'checked' : ''}> ${esc(APRON_NOTICE)}</label>
     <label class="check"><input type="checkbox" id="veg-reveal" ${(s.reveal == null ? true : s.reveal) ? 'checked' : ''}> Thin the crowns where the camera looks down at a wood, so that the men under them show (a presentation aid, on by default in every view and acting only where men stand under the thinned crowns: the trees are not moved, removed or counted out, trunks and shadows stay)</label>
     <label class="check"><input type="checkbox" id="veg-visit" ${s.gl && s.gl.on.visit ? 'checked' : ''}> Trample the fields where the troops the theatre draws walked (the events of the record trample them in any case)</label>
     <p class="mini" id="veg-status">${esc(s.status)}${s.planner ? (s.planner.done ? `; the plan of the troops' walk is whole (${s.planner.steps} steps, ${s.planner.marked} cells first walked on)` : `; the plan of the troops' walk is being made (${s.planner.steps} steps)`) : ''}</p>
@@ -238,6 +240,7 @@ function renderPanel(box, th, sc) {
     else if (t.id === 'veg-ground') setPart('ground', t.checked);
     else if (t.id === 'veg-trees') setPart('trees', t.checked);
     else if (t.id === 'veg-feather') setPart('feather', t.checked);
+    else if (t.id === 'veg-apron') setPart('apron', t.checked);
     else if (t.id === 'veg-tiers') Promise.resolve(S.tierToggle.set(t.checked)).then(() => { if (S) t.checked = !!(S.gl && S.gl.on.overlay); });
     else if (t.id === 'veg-crop') Promise.resolve(S.shellToggle && S.shellToggle.set(t.checked)).then(() => { if (S && S.gl) t.checked = !!S.gl.on.shell; });
     else if (t.id === 'veg-reveal') { S.reveal = !!t.checked; S.th.announce(t.checked ? 'The crowns are thinned where the camera looks down at a wood.' : 'The crowns are drawn whole.'); }

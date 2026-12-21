@@ -1,22 +1,23 @@
 // WebGL2 backend of the figure pass. It draws through the prototype renderer's two hook points (R.ext.shadow / R.ext.scene, called with the frame block and the common textures already bound) and keeps its own
 // textures on units 16..23 (the prototype uses 0..14). The frame's draw list is built by the Crowd on the CPU (crowd.mjs): every command is (program, bone texture, first index, index count, instance byte offset, instances).
-import { HEAD, MID_VS, NEAR_VS, FIG_FS, NOFS, IMP_VS, IMP_FS } from './shaders-gl.mjs';
+import { HEAD, MID_VS, NEAR_VS, FIG_FS, NOFS, IMP_VS, IMP_FS, CLOTH_VS, CLOTH_FS } from './shaders-gl.mjs';
+import { farClothVertices } from './far-cloth.mjs';
 import { VERTEX_STRIDE } from './meshes.mjs';
 
-const U = { bones: 16, pose: 17, inst: 18, varInfo: 19, varPal: 20, pal: 21, imp: 22, impMeta: 23 };
+const U = { bones: 16, pose: 17, inst: 18, varInfo: 19, varPal: 20, pal: 21, imp: 22, impMeta: 23, bear: 24 };
 export class CrowdGL {
   constructor(host, crowd) { this.host = host; this.R = host.R; this.gl = host.R.gl; this.crowd = crowd; this.dead = false; this.mem = 0; this.meshVer = -1; this.tex = {}; this.stats = { draws: 0, tris: 0, instances: 0 }; }
   track(name, bytes) { this.mem += bytes; this.R.track('buffers', 'crowd.' + name, bytes); }
   init(S) {
     const gl = this.gl, R = this.R, H = HEAD; this.S = S;
     const P = this.P = {
-      mid: R.prog('c-mid', H + MID_VS, H + FIG_FS), midS: R.prog('c-midS', H + MID_VS, NOFS), near: R.prog('c-near', H + NEAR_VS, H + FIG_FS), nearS: R.prog('c-nearS', H + NEAR_VS, NOFS), imp: R.prog('c-imp', H + IMP_VS, H + IMP_FS),
+      mid: R.prog('c-mid', H + MID_VS, H + FIG_FS), midS: R.prog('c-midS', H + MID_VS, NOFS), near: R.prog('c-near', H + NEAR_VS, H + FIG_FS), nearS: R.prog('c-nearS', H + NEAR_VS, NOFS), imp: R.prog('c-imp', H + IMP_VS, H + IMP_FS), cloth: R.prog('c-cloth', H + CLOTH_VS, H + CLOTH_FS),
     };
     R.finishProgs();
     for (const p of Object.values(P)) { gl.useProgram(p); const set = (n, u) => { const l = gl.getUniformLocation(p, n); if (l) gl.uniform1i(l, u); };
-      set('uBones', U.bones); set('uPoseL0', U.pose); set('uInst', U.inst); set('uVarInfo', U.varInfo); set('uVarPal', U.varPal); set('uPal', U.pal); set('uImp', U.imp); set('uImpMeta', U.impMeta); }
+      set('uBones', U.bones); set('uPoseL0', U.pose); set('uInst', U.inst); set('uVarInfo', U.varInfo); set('uVarPal', U.varPal); set('uPal', U.pal); set('uImp', U.imp); set('uImpMeta', U.impMeta); set('uBear', U.bear); }
     this.flagLoc = new Map(Object.values(P).map(p => [p, [gl.getUniformLocation(p, 'uFlagA'), gl.getUniformLocation(p, 'uFlagB')]]));      // round 9: the wind and the clock of the cloth of flags, and the star counts
-    this.loc = { uTpf: gl.getUniformLocation(P.mid, 'uTpf'), uR: gl.getUniformLocation(P.imp, 'uR'), aoMid: gl.getUniformLocation(P.mid, 'uAo'), aoNear: gl.getUniformLocation(P.near, 'uAo') };
+    this.loc = { uTpf: gl.getUniformLocation(P.mid, 'uTpf'), uR: gl.getUniformLocation(P.imp, 'uR'), uRc: gl.getUniformLocation(P.cloth, 'uR'), aoMid: gl.getUniformLocation(P.mid, 'uAo'), aoNear: gl.getUniformLocation(P.near, 'uAo') };
     const T = (unit, w, h, ifmt, fmt, type, data, filter = gl.NEAREST, bytes = 0) => {
       const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, ifmt, w, h);
       if (data) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, fmt, type, data);
@@ -38,6 +39,9 @@ export class CrowdGL {
       gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       this.tex.imp = t; R.track('textures', 'crowd.impostors', I.w * I.h * 4 * I.layers); this.mem += I.w * I.h * 4 * I.layers; }
     this.tex.impMeta = T(U.impMeta, Math.max(1, S.imp.layers), 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, S.imp.meta, gl.NEAREST, S.imp.layers * 16);
+    // round 11: the figures that carry a colour (one instance of the far cloth each): R32UI, 4096 wide
+    { const nb = S.bear ? S.bear.length : 0, rows = Math.max(1, Math.ceil(nb / 4096)), pb = new Uint32Array(4096 * rows); if (nb) pb.set(S.bear); this.nBear = nb;
+      this.tex.bear = T(U.bear, 4096, rows, gl.R32UI, gl.RED_INTEGER, gl.UNSIGNED_INT, pb, gl.NEAREST, 4096 * rows * 4); }
     // buffers: the shared mesh store (re-created when it grows) and one dynamic instance buffer
     this.vb = gl.createBuffer(); this.ib = gl.createBuffer(); this.instB = gl.createBuffer(); this.instCap = 0; this.vao = gl.createVertexArray(); this.empty = gl.createVertexArray();
     this.syncMeshes(); this.syncBanks(); gl.activeTexture(gl.TEXTURE0); return this;
@@ -72,7 +76,7 @@ export class CrowdGL {
   }
   bindAll() {
     const gl = this.gl, t = this.tex, b = (u, x, tgt = gl.TEXTURE_2D) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(tgt, x); };
-    b(U.pose, t.pose); b(U.inst, t.inst); b(U.varInfo, t.varInfo); b(U.varPal, t.varPal); b(U.pal, t.pal); b(U.imp, t.imp, gl.TEXTURE_2D_ARRAY); b(U.impMeta, t.impMeta);
+    b(U.pose, t.pose); b(U.inst, t.inst); b(U.varInfo, t.varInfo); b(U.varPal, t.varPal); b(U.pal, t.pal); b(U.imp, t.imp, gl.TEXTURE_2D_ARRAY); b(U.impMeta, t.impMeta); b(U.bear, t.bear);
   }
   _run(shadow) {
     const gl = this.gl, F = this.F, P = this.P; if (!F || !F.draws.length) return; this.bindAll(); gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.instB); let cur = null, curBank = null, draws = 0, tris = 0, inst = 0;
@@ -88,7 +92,9 @@ export class CrowdGL {
   scene(gl) {
     const F = this.F; if (!F) return; gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.disable(gl.BLEND);
     this._run(false);
-    if (F.impostors && this.S.imp.layers) { this.bindAll(); gl.useProgram(this.P.imp); gl.uniform4f(this.loc.uR, F.r2, F.band, F.hyst, F.dabPx); gl.bindVertexArray(this.empty); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, F.nWorld); gl.bindVertexArray(null); this.stats.farInstances = F.nWorld; }
+    if (F.impostors && this.S.imp.layers) { this.bindAll(); gl.useProgram(this.P.imp); gl.uniform4f(this.loc.uR, F.r2, F.band, F.hyst, F.dabPx); gl.bindVertexArray(this.empty); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, F.nWorld); gl.bindVertexArray(null); this.stats.farInstances = F.nWorld;
+      if (this.nBear) { const P = this.P, fl = this.flagLoc.get(P.cloth), fw = F.flag; gl.useProgram(P.cloth); gl.uniform4f(this.loc.uRc, F.r2, F.band, F.hyst, F.dabPx); if (fl && fw) { if (fl[0]) gl.uniform4f(fl[0], fw.x, fw.z, fw.speed, fw.t); if (fl[1]) gl.uniform4f(fl[1], fw.stars, fw.anvStars, 0, 0); }
+        gl.bindVertexArray(this.empty); gl.drawArraysInstanced(gl.TRIANGLES, 0, farClothVertices(), this.nBear); gl.bindVertexArray(null); this.stats.farCloth = this.nBear; } }
     gl.activeTexture(gl.TEXTURE0);
   }
   shadow(gl) { gl.disable(gl.CULL_FACE); this._run(true); gl.activeTexture(gl.TEXTURE0); }

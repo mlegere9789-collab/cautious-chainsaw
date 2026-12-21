@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validates, with the B.6.12 validator in tools/bt/check_kit.py, every per-figure kit manifest the Battle Theatre shell draws, and checks that Python and the shell's JS port make the same manifests.
   1. runs docs/battle-theatre/app/tools/export-figures.mjs (node) -> the drawn units, their figure counts, the kit unit each takes its manifests from, their first day and gate, and a digest of every manifest;
-  2. for every figure: manifest_for here (soldier id '<history id>:<4-digit index>', seed 1863, rank private, role rifleman, the unit's first day), compare the digest with the shell's, run
+  2. for every figure: manifest_for here (soldier id '<history id>:<4-digit index>', seed 1863, rank private, role rifleman except the colour guard named in the export's bearers, the unit's first day), compare the digest with the shell's, run
      validate_manifest with a presence function bound to the figure's own history unit (check_arrivals.presence_ok: the arrival gate Q04) - FAIL findings fail the run, FLAG findings are counted;
   3. negative control: the same figure on the day BEFORE the unit's first day must be refused by the presence check (PRESENCE_TIME), proving that no manifest passes before arrival;
   4. kit_presence.make_presence_fn agrees with check_arrivals.presence_ok at gate-1 min and at the gate for every unit whose kit id it resolves;
@@ -66,7 +66,7 @@ def main(argv):
             ds = []
             for k in range(n):
                 sid = '%s:%04d' % (hid, k)
-                m = CK.manifest_for(sid, ku, seed, date=date, rank=exp['rank'], role=exp['role'], variant=var, kit=kit)
+                m = CK.manifest_for(sid, ku, seed, date=date, rank=exp['rank'], role=u.get('bearers', {}).get(str(k), exp['role']), variant=var, kit=kit)
                 ds.append(sha(GG.canon(m)))
                 for f in CK.validate_manifest(m, presence_fn=pres, kit=kit):
                     if f['severity'] == 'FAIL':

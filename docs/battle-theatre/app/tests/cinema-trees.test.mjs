@@ -21,7 +21,7 @@ test('the tree meshes are valid grids and the triangle budget is the one reporte
     assert.equal(m.idx.length / 3, 2 * na * nc + (trunk ? 2 * na * (TRUNK_RINGS.length - 1) : 0), nm + ' triangles');
     for (let k = 0; k < nv; k++) { assert.ok(m.verts[3 * k] >= 0 && m.verts[3 * k] < 1); assert.ok(m.verts[3 * k + 1] >= 0 && m.verts[3 * k + 1] <= 1); }
   }
-  assert.deepEqual(NEAR_MESH, [16, 11]); assert.deepEqual(FAR_MESH, [8, 4]);
+  assert.deepEqual(NEAR_MESH, [16, 11]); assert.deepEqual(FAR_MESH, [12, 6]);
 });
 test('the shader keeps the layer\'s contract: same attributes and species colour arrays, the lobes are in the colour and the shadow programs, the shadow reads the look table', () => {
   for (const a of ['layout(location=0) in vec3 m;', 'layout(location=1) in vec4 ia;', 'layout(location=2) in vec4 ib;', 'layout(location=3) in float iu;']) assert.ok(src.includes(a), a);
