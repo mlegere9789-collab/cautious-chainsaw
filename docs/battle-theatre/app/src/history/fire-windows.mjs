@@ -7,7 +7,7 @@
 //    "not earlier than any source": the alternative with the LATEST start, and of those the EARLIEST end. No battery is shown firing before any report has it begin, or after any report has it stop. Every other
 //    alternative stays one choice away (the scenario panel lists them, data.mjs loadConflicts).
 //  * "daylight" (from_rule civil_dawn) has no printed clock: it is the CIVIL DAWN of the window's day from the ephemeris of the app (helpers.civilDawn, the same helper the arrival ledger reads for "dawn"), the end that
-//    start plus duration_min; tier inferred. With no civil dawn in the helpers the alternative cannot be placed: it is left out of the rule and a note says so; no clock is invented.
+//    start plus duration_min (or a printed end clock `to_min`, the infantry record); tier inferred. With no civil dawn in the helpers the alternative cannot be placed: it is left out of the rule and a note says so; no clock is invented.
 //  * A window with `partial` (the report fires a part of the battery) is returned flagged; the layer records it and does not play it (it serves a battery whole).
 export const RULE_RANGE_END = 'range_end';
 const ORDER = ['documented', 'inferred', 'plausible-procedural'];
@@ -20,7 +20,7 @@ function place(w, helpers, notes) {
   if (w.from_rule !== 'civil_dawn') return { ...w };
   const d = helpers && typeof helpers.civilDawn === 'function' ? helpers.civilDawn(dayBase(w.day)) : null;
   if (d == null || !Number.isFinite(d)) { notes.push({ id: w.id, units: w.units, why: `the start is "daylight" = the civil dawn of ${dayIso(w.day)}, and the layer has no civil dawn to read: the window is not placed (no clock is invented)` }); return null; }
-  return { ...w, from_min: d, to_min: d + w.duration_min, from_basis: `civil dawn of ${dayIso(w.day)} from the ephemeris` };
+  return { ...w, from_min: d, to_min: w.to_min != null ? w.to_min : d + w.duration_min, from_basis: `civil dawn of ${dayIso(w.day)} from the ephemeris` };       // the end is a printed clock (infantry record) or the start plus the printed duration
 }
 
 export function resolveFireWindows(record, choices = {}, helpers = {}) {

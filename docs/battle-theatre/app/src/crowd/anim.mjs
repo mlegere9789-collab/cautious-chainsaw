@@ -66,7 +66,8 @@ export class CrowdAnim {
       for (let s = 0; s < segs.length; s++) { const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity; if (g.activity === 'serve_guns' && ev.t > g.t0 + UNLIMBER_S + PROLONGE_S && ev.t < end) { segs.splice(s + 1, 0, { t0: ev.t, activity: 'retreat', speed: 0, night: g.night, event: ev.id }); break; } }
     }
     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
-    const out = [], fired = { fired: 0 };                              // the rounds a piece fires over all its slices stay inside its stock (gate Q14.6)
+    const out = [], fired = { fired: 0 }, infFired = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
+    // the rounds a piece fires over all its slices stay inside its stock (gate Q14.6)
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
       if (g.activity === 'serve_guns' && crew) {                         // a piece: its serving stretch is cut by the round (state 10) and by an enemy on top of it (state 12), see gun-slices.mjs
@@ -74,11 +75,29 @@ export class CrowdAnim {
         const cap = pieceRoundsCap(lu.guns), caps = typeCaps({ pieceId, total: cap, guns: lu.guns.count, byType: lu.guns.rounds_documented && lu.guns.rounds_documented.by_type });
         out.push(...gunParts(g, end, { profile: this.scene.profile(ui, g.t0, end), pieceId, cap, typeCaps: caps, doubleInsideYd: this.doubleInsideYd, first, nextAct: segs[s + 1] ? segs[s + 1].activity : null, base: GUN_CYCLE, seed: this.seed, unitId: this.unitId(ui), state: fired })); continue;
       }
-      if (g.activity === 'fire') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: w.count, seed: this.seed, mode: 'at_will', startS: g.t0 + (g.dm ? LED.led_s : 0), endS: end, cycleS: FIRE_CYCLE, files: Math.max(1, Math.ceil(w.count / 2)), ranks: 2, weapon: 'long_arm', tier: 'plausible-procedural' });
+      if (g.activity === 'fire') {
+        const iw = !g.dm && !crew && lu.arm === 'infantry' ? this._infantryWindow(lu.id, g.t0) : null, st = iw ? this._infantryStock(lu, iw) : null, play = iw && this.layer.infantryRecord && this.layer.infantryRecord.play, vol = !!(iw && iw.fire_mode === 'volley');
+        const cyc = iw && play && play.cycle_s ? { min: play.cycle_s.min, max: play.cycle_s.max, basis: play.cycle_s.basis + (vol ? ' A volley is printed for this window (fire_mode volley): the men fire together on the command, the cycle between volleys is the same.' : '') } : FIRE_CYCLE;
+        const left = st ? st.rounds - (infFired.get(iw.id) || 0) : Infinity;
+        if (st && left <= 0) { g.activity = 'stand'; delete g.mode; out.push(g); continue; }          // the stock of the window is spent: the men stand (no shot above the stock)
+        g.plan = FirePlan.create({ unitId: this.unitId(ui), n: w.count, seed: this.seed, mode: vol ? 'volley' : 'at_will', startS: g.t0 + (g.dm ? LED.led_s : 0), endS: end, cycleS: cyc, files: Math.max(1, Math.ceil(w.count / 2)), ranks: 2, weapon: 'long_arm', tier: 'plausible-procedural',
+          ...(st ? { maxShots: left, stockBasis: st.basis + (left < st.rounds ? ` ${left} of ${st.rounds} rounds are left after the earlier stretch of this window.` : '') } : {}) });
+        if (st && Number.isFinite(end)) { let m = 0; for (let i = 0; i < g.plan.n; i++) m = Math.max(m, g.plan.lastCycle(i) + 1); infFired.set(iw.id, (infFired.get(iw.id) || 0) + m); }
+      }
       else if (g.activity === 'serve_guns') g.plan = FirePlan.create({ unitId: this.unitId(ui), n: crew ? 1 : Math.max(1, Math.floor(w.count / CREW_PER_GUN)), seed: this.seed, mode: 'by_piece', startS: g.t0, endS: end, cycleS: GUN_CYCLE, weapon: 'cannon', fireAtFrac: 0.72, tier: 'inferred', maxShots: crew ? pieceRoundsCap(lu.guns) : Infinity });
       out.push(g);
     }
     return out;
+  }
+  // the infantry window (app/data/infantry-fire-record.json, resolved under the scenario's choices) that holds the unit at second t, or null
+  _infantryWindow(id, t) { const ws = this.layer.infantryFireWindows ? this.layer.infantryFireWindows((this.stage && this.stage.choices) || {}) : []; return ws.find(w => w.units.includes(id) && t >= w.from_min * 60 - 1e-6 && t < w.to_min * 60 + 1e-6) || null; }
+  // rounds one man may fire in a window: what the unit's own report prints as fired per man (documented), else the cartridge box (the Union 40; the Confederate lower figure of 30 to 40: no man above any figure); no resupply is modelled (EG-INFFIRE-04)
+  _infantryStock(lu, iw) {
+    const rec = this.layer.infantryRecord, play = rec && rec.play; if (!play || !play.stock) return null;
+    const doc = ((rec.ammunition) || []).find(a => a.unit === lu.id && a.kind === 'expended_per_man' && (a.day == null || a.day === iw.day));
+    if (doc) return { rounds: doc.rounds_per_man, basis: `documented: "${doc.quote}" (${doc.report_id}, p. ${doc.printed_page}): the report prints the rounds a man fired in the day; the plan stops at it. ${play.stock.basis}` };
+    const box = lu.side === 'union' ? play.stock.union_box_rounds : Math.min(...play.stock.confederate_box_rounds);
+    return { rounds: box, basis: play.stock.basis };
   }
   // the piece's table key (anim3d/ballistics.mjs RANGE_TABLE_YD) when the layer names ONE type for the battery and the product holds a printed table for it; null otherwise (no table: no round beyond the canister bands, no impact)
   _pieceId(lu) { const t = lu.guns && lu.guns.types; return t && t.length === 1 && RANGE_TABLE_YD[t[0].type_id] ? t[0].type_id : null; }

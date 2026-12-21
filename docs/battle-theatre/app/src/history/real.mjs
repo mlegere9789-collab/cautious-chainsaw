@@ -157,6 +157,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     'OR27-CAS': { key: 'OR27-CAS', label: 'OR vol. 27 casualty figures (Return of Casualties, Letterman), confirmed by the claim check', kind: 'primary', weak: false, citation: 'library/or27_claim_checks.json items n and s: Union total 23,049 (one OCR-read cell) and Letterman’s wounded 14,193; Guild’s Confederate columns are partly garbled and are not used for fractions. A second witness has not been compared.' },
     'PDF-TL': { key: 'PDF-TL', label: 'Plan v2 Part B.2 master timeline rows (seeded_unverified)', kind: 'secondary', weak: false, citation: 'GOVERNANCE/timeline_seed.jsonl and timeline_windows.jsonl: rows stay unverified until checked against a primary source; library/timeline_audit_T*.jsonl holds the OR27 verdict of each row. docs/battle-theatre/app/data/engagements.json.' },
     'KIT-VERIFIED-GUNS': { key: 'KIT-VERIFIED-GUNS', label: 'Verified battery table: guns documented in the Official Records and state volumes', kind: 'primary', weak: false, citation: 'docs/battle-theatre/kit/verified_batteries.json (kit-verified-batteries-1, every line re-matched in its stored source text); docs/battle-theatre/app/data/battery-guns.json `verified`. A battery takes a count only where one count lies inside the documented figures of every date; a count that differs by date or a conflict set is not adopted.' },
+    'OR27-INF': { key: 'OR27-INF', label: 'OR vol. 27: fire events printed by the regiments\' and brigades\' own reports', kind: 'primary', weak: false, citation: 'docs/battle-theatre/app/data/infantry-fire-record.json: every event and window names its report, printed page and verbatim quote, found again in the OCR text of the Official Records at its raw offsets. A regiment with no window has none documented: it does not fire and shows the gap with the reports read; no firing time is invented. The pace of the fire, the volley behaviour and the stock are the product\'s own (plausible-procedural, inferred) and are marked as such.' },
     'OR27-GUNS': { key: 'OR27-GUNS', label: 'OR vol. 27: fire windows, ranges and dated events printed by the artillery reports', kind: 'primary', weak: false, citation: 'docs/battle-theatre/app/data/gun-fire-record.json: every window and range names its report, printed page and quote, found again in the OCR text of the Official Records. A battery with no entry has no documented window: its fire follows the placement clauses and no firing time is invented.' },
     'KIT-GUNS': { key: 'KIT-GUNS', label: 'Kit data: gun counts stated for batteries (PDF B.6.14)', kind: 'secondary', weak: false, citation: 'docs/battle-theatre/kit/artillery_batteries.json; docs/battle-theatre/app/data/battery-guns.json. Gun types are stated for 29 of 125 batteries; the rest are a PDF gap and are drawn without guns.' },
 
@@ -323,7 +324,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const figures = createFigures({ raw, units, enterOf });
 
   // ---- arrivals ---------------------------------------------------------------------------------------------------------------------------
-  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); linked.add('CF-GUN-DOUBLE-CANISTER'); for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id);
+  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); linked.add('CF-GUN-DOUBLE-CANISTER'); for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id); for (const c of (raw.infantryRecord || {}).conflicts || []) linked.add(c.id);
   const gateTier = (eff, u) => (eff.tier === 'open gap' ? 'open gap' : eff.inherited && eff.tier === 'documented' ? 'inferred' : eff.tier);
   function arrivalsFor(scenario) {
     const out = [];
@@ -430,8 +431,13 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const fwCache = new Map();
   const fireWindows = choices => { const k = JSON.stringify(choices || {}); if (!fwCache.has(k)) { if (fwCache.size > 8) fwCache.clear(); fwCache.set(k, resolveFireWindows(raw.gunRecord || null, choices || {}, helpers)); } return fwCache.get(k).windows; };
   const fireNotes = choices => { fireWindows(choices); return fwCache.get(JSON.stringify(choices || {})).notes; };
+  // the same for the infantry record (app/data/infantry-fire-record.json): the windows of regiments, by the same rule; a regiment fires only inside one
+  const ifCache = new Map(), infRec = raw.infantryRecord || null;
+  const infantryFireWindows = choices => { const k = JSON.stringify(choices || {}); if (!ifCache.has(k)) { if (ifCache.size > 8) ifCache.clear(); ifCache.set(k, resolveFireWindows(infRec, choices || {}, helpers)); } return ifCache.get(k).windows; };
+  const infantryFireNotes = choices => { infantryFireWindows(choices); return ifCache.get(JSON.stringify(choices || {})).notes; };
+  const infGaps = new Map(((infRec && infRec.gaps) || []).map(g => [g.unit, g])), infantryGapOf = id => infGaps.get(id) || null;
   function eventsFor(scenario, report) {
-    const fwAll = fireWindows(scenario && scenario.choices), fwNotes = fireNotes(scenario && scenario.choices);
+    const fwAll = fireWindows(scenario && scenario.choices), fwNotes = fireNotes(scenario && scenario.choices), ifAll = infantryFireWindows(scenario && scenario.choices), ifNotes = infantryFireNotes(scenario && scenario.choices);
     const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], gaitSplits = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
     for (const [id, plan] of plans) {
       if (plan.status !== 'moving' && plan.status !== 'edge_only') continue;
@@ -514,7 +520,10 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       const gwAll = fwAll.filter(w => w.units.includes(id)), gw = gwAll.filter(w => !w.partial);
       for (const w of gwAll) if (w.partial) actNotes.push({ unit: id, activity: w.id, skipped: 'partial window, recorded and not played (the layer serves a battery whole): ' + w.partial });
       for (const n of fwNotes) if (n.units.includes(id)) actNotes.push({ unit: id, activity: n.id, skipped: n.why });
+      const iwAll = ifAll.filter(w => w.units.includes(id)), iw = iwAll.filter(w => !w.partial);
+      for (const n of ifNotes) if (n.units.includes(id)) actNotes.push({ unit: id, activity: n.id, skipped: n.why });
       for (const a of placement.activitiesOf(id)) {
+        if (iw.some(w => isoToMin(a.t) >= w.from_min && isoToMin(a.t) < w.to_min)) { actNotes.push({ unit: id, activity: a.id, skipped: 'inside a documented fire window of the infantry record: the window decides' }); continue; }
         if (gw.length && a.activity === 'serve_guns') { actNotes.push({ unit: id, activity: a.id, skipped: 'the record of fire windows holds this battery: its windows decide, not a clause with no end' }); continue; }
         if (a.stop && !stopIds.has(a.stop)) { actNotes.push({ unit: id, activity: a.id, skipped: 'the unit does not carry the stop this activity belongs to' }); continue; }
         let ta = isoToMin(a.t); const atStop = a.stop && arrived.has(a.stop) ? arrived.get(a.stop) : null; if (atStop != null) ta = Math.max(ta, atStop);
@@ -537,6 +546,20 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         if (!at.length) continue;                                           // the stretch begins before the unit is on the map, or after it has left; a stand that falls after the unit has left is closed by its leaving
         if (at.length > 1 && at[1].t <= at[0].t) { actNotes.push({ unit: id, activity: w.ids[0], skipped: 'the unit is on the march through the whole window (a clause inside a march waits for its end)' }); continue; }
         for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-GUNS'], window: a.wid });
+      }
+      for (const w of stretchesOf(iw)) {                                    // an infantry window is a stretch of fire: `fire` at its start, `stand` at its end; each end carries the tier of its own basis
+        const at = [];
+        for (const [tm, act, tier, wid] of [[w.from_min, 'fire', w.start_tier, w.start_window], [w.to_min, 'stand', w.end_tier, w.end_window]]) {
+          let ta = tm; if (ta < t0) { actNotes.push({ unit: id, activity: wid, skipped: 'before the unit enters the map' }); break; }
+          const leg = legs.find(([f, to]) => ta >= f && ta < to); if (leg) ta = leg[1];
+          if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: wid, skipped: 'after the unit has left' }); break; }
+          at.push({ t: ta, act, tier, wid });
+        }
+        if (!at.length) continue;
+        if (at.length > 1 && at[1].t <= at[0].t) { actNotes.push({ unit: id, activity: w.ids[0], skipped: 'the unit is on the march through the whole window (a clause inside a march waits for its end)' }); continue; }
+        for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-INF'], window: a.wid });
+        // a march of the layer inside the window (the unit's own position claims move it) interrupts the fire; when it stands again inside the window the fire goes on to the window's end (the report prints the fire, not the place)
+        for (const [lf, lt] of legs) if (lf > at[0].t && lt < at[1].t) push({ t: lt, unit: id, type: 'activity', activity: 'fire', heading_deg: headingAt(id, lt, ev, plan), tier: at[0].tier, sources: ['OR27-INF'], window: at[0].wid, resumed: true });
       }
       // changes of formation (contract 1.3): only where a clause prints one (“deploys”); at the clause time, or when the unit has arrived at the place the clause drives, or when its march ends
       for (const f of placement.formationsOf(id)) {
@@ -582,7 +605,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       note: 'Units, arrival windows and conflict scenarios come from the PDF ledger; positions only where a road of approach and a dated place are printed and resolve in the gazetteer. Everything else is an open gap, marked as such.' },
     units, sources, objects: ob.list, arrivals: s => both(s).arrivals, events: s => both(s).events, both,
     kit: id => kit(id), objectProgress: ob.progress, objectsSkipped: ob.skipped, slotOf, dayPositions: dayPos, dayClaims: dayPos ? dayPos.claims : null,
-    gunRecord: raw.gunRecord || null, fireWindows,
+    gunRecord: raw.gunRecord || null, fireWindows, infantryRecord: infRec, infantryFireWindows, infantryGapOf,
     engagements: new Map(((raw.engagements || {}).clauses || []).map(c => [c.id, c])), figureValidation: id => ((raw.figuresValidation || {}).units || {})[id] || null,
     figures, rendererSupport: RENDERER_SUPPORT, figureVari: figures ? (id, k) => figures.vari(id, k) : undefined,
     gunsFor,

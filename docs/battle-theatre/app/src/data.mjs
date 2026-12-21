@@ -81,6 +81,14 @@ export async function loadConflicts() {
     c.candidates.forEach(k => options.push({ key: k.key, label: k.label, text: k.label }));
     out.push({ id: c.id, kind: 'gun', topic: c.element, printed: { values: c.candidates.map(k => k.label).join('; '), recommended: rule, others: c.pdf_note || '' }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: c.register });
   }
+  // the conflicts between reports about when a regiment fired (data/infantry-fire-record.json `conflicts`): the same rule, the same status; none is picked
+  const irec = await getJSON(URLS.data + 'infantry-fire-record.json').catch(e => { console.warn('infantry fire record not read:', e.message || e); return null; });
+  for (const c of (irec && irec.conflicts) || []) {
+    const rule = 'Unset: the rule of C-028 (range_end), the latest printed start and, of those, the earliest end: no regiment fires before any report has it begin or after any report has it stop; no report is preferred';
+    const options = [{ key: 'recommended', label: 'Rule view (no report preferred), pending owner', text: rule }];
+    c.candidates.forEach(k => options.push({ key: k.key, label: k.label, text: k.label }));
+    out.push({ id: c.id, kind: 'infantry', topic: c.element, printed: { values: c.candidates.map(k => k.label).join('; '), recommended: rule, others: c.pdf_note || '' }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: c.register });
+  }
   applyDelegatedDefaults(out, defaults);          // the 47 delegated defaults (data/conflict-defaults.json); every other value stays selectable
   return out;
 }
@@ -97,9 +105,9 @@ export const timelineWindowsHref = URLS.gov + 'timeline_windows.jsonl';
 // ---- the real history layer's inputs (read-only). The kit file is optional: a layer without it says 'kit not available' on its cards.
 export async function loadHistoryData() {
   const opt = async (url) => { try { return await getJSON(url); } catch { return null; } };
-  const [placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation, gunRecord] = await Promise.all([
+  const [placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation, gunRecord, infantryRecord] = await Promise.all([
     opt(URLS.data + 'placement-claims.json'), opt(URLS.data + 'sibling-approach.json'), opt(URLS.data + 'daypositions.json'), getJSON(URLS.hist + 'units.json'), getJSON(URLS.hist + 'arrivals.json'), getJSON(URLS.hist + 'not_on_field.json'), getJSON(URLS.gov + 'conflicts_structured.json'),
     getJSON(URLS.data + 'gazetteer.json'), getJSON(URLS.data + 'placement.json'), opt(URLS.structures + 'structures.json'), opt(URLS.structures + 'works_stages.json'), opt(URLS.kit + 'kit_specs.json'),
-    opt(URLS.data + 'engagements.json'), opt(URLS.data + 'casualty-sources.json'), opt(URLS.data + 'battery-guns.json'), opt(URLS.kit + 'weapons.json'), opt(URLS.kit + 'artillery_batteries.json'), opt(URLS.kit + 'cavalry_units.json'), opt(URLS.data + 'kit-crosswalk.json'), opt(URLS.data + 'figures-validation.json'), opt(URLS.data + 'gun-fire-record.json')]);
-  return { placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation, gunRecord };
+    opt(URLS.data + 'engagements.json'), opt(URLS.data + 'casualty-sources.json'), opt(URLS.data + 'battery-guns.json'), opt(URLS.kit + 'weapons.json'), opt(URLS.kit + 'artillery_batteries.json'), opt(URLS.kit + 'cavalry_units.json'), opt(URLS.data + 'kit-crosswalk.json'), opt(URLS.data + 'figures-validation.json'), opt(URLS.data + 'gun-fire-record.json'), opt(URLS.data + 'infantry-fire-record.json')]);
+  return { placementClaims, siblingApproach, dayPositions, units, arrivals, notOnField, conflicts, gazetteer, placement, structures, works, kit, engagements, casualtySources, batteryGuns, kitWeapons, kitArtillery, kitCavalry, kitCrosswalk, figuresValidation, gunRecord, infantryRecord };
 }
