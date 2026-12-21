@@ -13,6 +13,7 @@ const T = s => (s == null ? null : isoToMin(s));
 export const NAMED_PERIODS = { dusk: '1863-07-02T19:32', evening: '1863-07-02T19:32', night: '1863-07-02T20:04', sunrise_jul3: '1863-07-03T04:36' };   // checker conventions (arrivals.json meta), NOT historical claims
 const FLOOR_KINDS = new Set(['date_floor', 'event_floor', 'named_period_convention']);
 
+export const MEMO_SCENARIOS = 8;       // scenarios whose gates are kept (see effective())
 export class ArrivalModel {
   constructor({ units, arrivals, notOnField }) {
     this.units = units; this.by = new Map(units.map(u => [u.id, u])); this.arr = arrivals; this.gates = arrivals.gates; this.nof = notOnField;
@@ -45,8 +46,11 @@ export class ArrivalModel {
   // effective gate of a unit under a scenario -> { earliest, default, latest, owner, kind, tier, inherited, notes[], conflicts[], values }
   // scenario: { choices: { 'C-004': 'v0' }, optionText: { 'C-004': '22:30 Jul 1' } }
   effective(id, scenario = {}, helpers = {}) {
-    const key = id + '|' + JSON.stringify(scenario.choices || {}) + '|' + JSON.stringify(scenario.optionText || {});
-    if (this.memo.has(key)) return this.memo.get(key);
+    // round 9 (DEC-CIN9-7): the memo is per scenario and holds at most MEMO_SCENARIOS of them (the oldest goes first). It was one map for every (unit, scenario) ever asked, about 30 MB for each scenario of the 1,655 of S*, so that the
+    // scan of the gates grew by 1 GB a minute to the container's limit; the result of effective() is a pure function of (id, scenario), so a forgotten entry is only made again.
+    const sk = JSON.stringify(scenario.choices || {}) + '|' + JSON.stringify(scenario.optionText || {}); let memo = this.memo.get(sk);
+    if (!memo) { if (this.memo.size >= MEMO_SCENARIOS) this.memo.delete(this.memo.keys().next().value); this.memo.set(sk, memo = new Map()); }
+    if (memo.has(id)) return memo.get(id);
     const u = this.by.get(id), parent = u && u.parent ? this.effective(u.parent, scenario, helpers) : null, own = this.ownGate(id); let out;
     if (!own) out = parent ? { ...parent, inherited: true, notes: [...parent.notes] } : null;
     else {
@@ -76,7 +80,7 @@ export class ArrivalModel {
       g.latest = Math.max(g.latest ?? g.default, g.default); g.default = Math.max(g.default, g.earliest);
       out = g;
     }
-    this.memo.set(key, out); return out;
+    memo.set(id, out); return out;
   }
   // the conflicts (cell-level links) a unit's ledger row links to other cells, for display
   otherConflicts(id) { for (const x of this.chain(id)) if (this.otherLinks.has(x) && this.otherLinks.get(x).length) return this.otherLinks.get(x); return []; }
