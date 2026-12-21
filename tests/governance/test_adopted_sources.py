@@ -30,7 +30,8 @@ class Records(unittest.TestCase):
             self.assertNotEqual(a['text_sha256'], a['replaced']['text_sha256'], a['id'])
             self.assertEqual(a['replaced']['status'], 'not held')
             self.assertIn('never "documented" for a fact of 1863 by itself', a['tier_note'])
-            self.assertTrue(a['retrieved'].startswith('2026-12-20'))
+            # the id suffix is the batch label; a page that only answered on the retry carries its true later date
+            self.assertTrue(a['retrieved'][:10] in ('2026-12-20', '2026-12-21'), a['id'])
             self.assertFalse(os.path.exists(os.path.join(ROOT, a['replaced']['text_path'])), 'the old id is NOT HELD: its file must not stand in the library: ' + a['replaces'])
 
     def test_every_restored_member_has_the_recorded_hash(self):
