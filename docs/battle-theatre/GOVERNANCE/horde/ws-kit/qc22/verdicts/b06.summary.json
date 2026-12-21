@@ -1,0 +1,56 @@
+{
+ "batch": "b06",
+ "reader": "first reader (b06)",
+ "snapshot": "9339a29c2921e386a0fed0cd440cf6cbc2b64fea",
+ "lines": 68,
+ "counts": {
+  "all": {
+   "ok": 61,
+   "borderline": 5,
+   "defect": 2
+  },
+  "main": {
+   "lines": 38,
+   "ok": 32,
+   "defect": 2,
+   "borderline": 4,
+   "unreadable": 0
+  },
+  "s1": {
+   "lines": 25,
+   "ok": 24,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 5,
+   "ok": 5,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  }
+ },
+ "unreadable": [],
+ "unreadable_note": "none: every scan page (OR27-1, OR27-2, OR27-3 PDFs and the Judson 83rd PA PDF) was held and rendered at 300 dpi; no line was left unread, none guessed.",
+ "defects": [
+  "us-3c-1d:0289",
+  "us-2c-2d3d:0241"
+ ],
+ "borderlines": [
+  "us-3c-2d:0118",
+  "us-cav:0270",
+  "us-3c-1d:0173",
+  "us-11c:0184",
+  "army-hq:0223"
+ ],
+ "classes": {
+  "us-3c-2d:0118": "note_hour_not_printed",
+  "us-cav:0270": "asof_day_of_count",
+  "us-3c-1d:0173": "day_too_wide",
+  "us-3c-1d:0289": "asof_day_not_printed_tier",
+  "us-11c:0184": "note_fact_unattributed",
+  "us-2c-2d3d:0241": "day_too_wide",
+  "army-hq:0223": "note_crossref"
+ }
+}
