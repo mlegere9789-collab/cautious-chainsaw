@@ -1,0 +1,82 @@
+{
+ "batch": "b06",
+ "reader": "first reader (independent)",
+ "snapshot": "422ca880f69b5c6624a38822d62d7794c515db5f",
+ "lines": 68,
+ "counts_total": {
+  "ok": 59,
+  "defect": 3,
+  "borderline": 5,
+  "unreadable": 1
+ },
+ "counts_by_sample": {
+  "main": {
+   "ok": 37,
+   "defect": 3,
+   "borderline": 5
+  },
+  "s2": {
+   "ok": 11
+  },
+  "s1": {
+   "ok": 11,
+   "unreadable": 1
+  }
+ },
+ "defects": [
+  {
+   "id": "cs-cav:0292",
+   "sample": "main",
+   "class": "day too wide + note states what report does not say"
+  },
+  {
+   "id": "cs-hood:0190",
+   "sample": "main",
+   "class": "note states what the source does not say (stray sentence)"
+  },
+  {
+   "id": "us-2c-1d:0151",
+   "sample": "main",
+   "class": "note states what the source does not say (text-layer misreading carried as printed)"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-6c:0094",
+   "sample": "main",
+   "class": "value.role states a fact not in quote or anchor"
+  },
+  {
+   "id": "us-5c:0254",
+   "sample": "main",
+   "class": "fact in value.detail not in the quote or an anchor"
+  },
+  {
+   "id": "us-2c-2d3d:0179",
+   "sample": "main",
+   "class": "scope/note read the figure as the regiment's, not the four companies'"
+  },
+  {
+   "id": "us-1c:0693",
+   "sample": "main",
+   "class": "fact in value.note not in the quote"
+  },
+  {
+   "id": "cs-pender:0014",
+   "sample": "main",
+   "class": "tier too high (unit not named by quote or anchor; brigade name not printed)"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-3c-1d:0393",
+   "sample": "s1",
+   "reason": "scan page not held: Craft, History of the 141st Pennsylvania (printed p.127, pdf p.145); only the djvu text is held (tmp/kit-us-3c-1d/lib/historyofonehund00craf); the digit group after \"two hundred and\" cannot be read; open gap declared by DEC-QC23-SCANGAP"
+  }
+ ],
+ "method_notes": [
+  "Evidence files and tools of the working tree were compared with the snapshot (git diff 422ca880..HEAD touches only qc24 files and tools/bt/qc24_draw.py); source texts read from the held tmp/library and tmp/kit-* copies",
+  "Scans rendered from the held PDFs at 300 dpi (400/600 where a digit was blotted); digit-reads crops viewed for ocr_corrected lines; renders deleted from the private scratch directory",
+  "Related findings outside the batch: us-2c-1d:0310 carries the same false 'July 3' quotation of Cross (R079 p.383) as us-2c-1d:0151; cs-cav:0293 (Griffin's battery) carries the same day span and '9th to the 12th' sentence as cs-cav:0292"
+ ]
+}
