@@ -4625,3 +4625,32 @@ kit_evidence_selftest 199 checks, 0 failed; pytest of tests/governance for the k
 - 90% (see above): the classes L1 to L5 are reached partly or not at all by the search; no unnamed statement of the army-level kind is reached without the volume of the rec cards.
 - The new cards are unread (rec, sec and army are counted, not kept; list, oob and child are kept in ctx2-unread-list-oob-child.json.gz). The dispositions of the existing gaps still rest on the cards of the engine and its context sections.
 - The existing recall of the gaps' unnamed bodies (support troops, defaults) by the phrase engine is not measured.
+
+## QC-16 (December 2026)
+
+Lane: an independent read of the kit evidence (26 groups). Snapshot df74851865fc1bbe6fa7f87ac11ca3d30c2eebc0 (HEAD of main-2hmypf at the start; lines read with `git show`, never from the working tree). Working record: `horde/ws-kit/qc16/` (seed.json, sample.json, verdicts.jsonl, verdicts2.jsonl, stats.json, dispositions.json, watch-list.json, population-checks.json, SUMMARY.md). Nothing in the evidence files, rules or code was changed.
+
+Seed 20261221 (written before the draw, one draw per sample). Population: the 6,919 evidence lines of the 26 groups. Main sample 300, uniform; strata: (a) the 589 lines added or changed (in a field other than as_of_basis and waive_rules) since the QC-15 snapshot 6127ccbf by the gap, context-card, commander-and-name and person-field commits, sample 150 (the literal range 8b16acb4~..HEAD holds only 23 such lines, all read as their own sample); (b) all 47 lines with image_read; (c) inferred lines resting on the free text of the note (ASOF_NOTE_DAY_ONLY, 1,439), sample 100, and inferred lines with as_of_basis (525), sample 50; (d) documented lines whose as_of days are all printed in quote, anchor or verified basis (865, read as the 'confirmed' bucket; no bucket of that name exists in the repository), sample 100. 711 distinct lines read in all.
+
+Readers: one (the agent of the lane); the Agent tool was not available, so the readers were not independent and not parallel. A second, adversarial read of every flagged line by the same agent confirmed all 14 defects (4 borderline lines carried apart). Each line was read against the text layer, anchors and as_of_basis; for 103 of the 181 lines whose figures rest on a scan the page was rendered and the row read (the 47 image_read crops all read). Rules the checkers already enforce were not re-flagged.
+
+Result (defects confirmed by both reads; Wilson 95%):
+
+| sample | n | defects | rate | interval | borderline |
+|---|---|---|---|---|---|
+| main | 300 | 5 | 1.7% | 0.7-3.8% | 3 (2.7% with them) |
+| (a) | 150 | 2 | 1.3% | 0.4-4.7% | 1 |
+| (a) literal 8b16acb4~..HEAD | 23 | 0 | 0% | 0-14.3% | 0 |
+| (b) image_read | 47 | 4 | 8.5% | 3.4-19.9% | 0 |
+| (c) note-only day | 100 | 3 | 3.0% | 1.0-8.5% | 0 |
+| (c) as_of_basis | 50 | 1 | 2.0% | 0.4-10.5% | 0 |
+| (d) confirmed day, documented | 100 | 2 | 2.0% | 0.6-7.0% | 0 |
+
+The main sample is at 1.7% for the first time (QC-12 4.67%, QC-13 8.67%, QC-15 6.3%), upper end of the interval 3.8%; the strata are not clean ((b) 4 of 47, (c) 3 of 100, (d) 2 of 100), so the target (main at 2% or lower with clean strata) is met on the point estimate of the main sample only. Classes of the 14 defects: fact in value not in quote or anchor 4 (army-hq:0043, us-art-corps:0045, us-2c-1d:0471, cs-art-1c:0100); tier too high 4 (us-art-reserve-horse:0175, us-1c:0471 and 0472, us-3c-1d:0286); wrong as_of, the report's date for the day of the event 3 (cs-cav:0253, 0254, army-hq:0222); process word in a note 3 (us-2c-2d3d:0469, 0482, 0485: 'the campaign window the Battle Theatre models', 20 lines carry it). Corrupted names, cut notes, stale notes, repeated sentences and the QC-15 process words: 0 of 711 (the rules of QC 12 to 15 hold). The four lines whose quote is another row's label in a scrambled table (QC-15 watch class a) stay borderline: cs-pickett:0086, cs-hood:0072, cs-rodes:0116, cs-art-2c:0108 (values right on the scan).
+
+Dispositions (not applied) in `qc16/dispositions.json`. Population findings from the same patterns: 20 lines with the 'Battle Theatre models' phrase (us-2c-2d3d:0467 to 0486); 97 documented lines with unit_id null, a unit class that TIER_UNIT does not read (two are defects, the others not read); three other quotes with 'yesterday' not read for the as_of class (us-1c:0133, us-2c-2d3d:0158, 0164).
+
+### Not done
+- No independent second reader of the 697 lines passed as ok; the rate is one reader's.
+- Three PA1B table rows (us-cav:0261, 0262, 0264) were not checked on the scan (the volume's PDF is not held); 37 image_row lines were not rendered for their own row (OCR agreement and the row's arithmetic identity).
+- The 97 documented lines with unit_id null and the 20 'Battle Theatre models' lines were counted, not each read.
