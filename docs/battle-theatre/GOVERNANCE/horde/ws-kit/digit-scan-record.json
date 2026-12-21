@@ -10525,6 +10525,54 @@
    "crop_sha256": "8788f13023691b1deee8a535bcc0ececfcbf0f5b8e1a106233ddb7e963b4f8d3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0014.png",
    "method": "the page rendered at 300 dpi and the crop of the heading and the commander's line read by eye: the table prints 'Artillery (Sumter Battalion).' and 'Maj. John Lane.' under Posey's Brigade"
+  },
+  "us-3c-1d:0033": {
+   "sha": "027505985402a228",
+   "page": 159,
+   "source_id": "OR27-1",
+   "pdf_page": 183,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "20"
+   ],
+   "corrections": [
+    {
+     "ocr": "30th",
+     "printed": "20th"
+    },
+    {
+     "ocr": "WilUamC.",
+     "printed": "William C.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "b49efbdf039a10cf7922bf84b7406fa0584a38d66f1efde4331108fcab904e99",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0033.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf, printed page 159; crop kept in digit-reads): the page prints '20th Indiana:' with 'Col. John Wheeler.' and 'Lieut. Col. William C. L. Taylor.' on the lines below, where the text layer reads '30th Indiana' and 'WilUamC.'; the ordinal was checked with a second engine (tesseract 5.3.4); DEC-OCR-DIGIT, DEC-OCR-NAME"
+  },
+  "us-3c-1d:0039": {
+   "sha": "3fe7f7a8f672a80a",
+   "page": 159,
+   "source_id": "OR27-1",
+   "pdf_page": 183,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "86"
+   ],
+   "corrections": [
+    {
+     "ocr": "NewYbrk.Lieut.",
+     "printed": "New York, Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0ad4b846f33f07a43c2ab931796ff087c1402dbae7a47efaaee793bbc689c53c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0039.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf, printed page 159; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '86th New York, Lieut. Col. Benjamin L. Higgins.' (the name runs on to a second line, 'Higgins.') where the text layer runs 'NewYbrk.Lieut.' together; DEC-OCR-NAME"
   }
  }
 }
