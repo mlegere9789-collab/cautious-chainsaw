@@ -1,0 +1,40 @@
+{
+ "batch": "b02",
+ "lines": 68,
+ "counts": {
+  "main": {
+   "ok": 36,
+   "borderline": 2,
+   "defect": 1
+  },
+  "s1": {
+   "ok": 16,
+   "borderline": 4
+  },
+  "s2": {
+   "ok": 9
+  }
+ },
+ "totals": {
+  "ok": 61,
+  "borderline": 6,
+  "defect": 1
+ },
+ "defects": [
+  "us-art-corps:0297"
+ ],
+ "borderline": [
+  "us-1c:0254",
+  "us-3c-2d:0099",
+  "us-3c-2d:0105",
+  "cs-anderson:0100",
+  "us-12c:0279",
+  "us-3c-2d:0112"
+ ],
+ "unreadable": [],
+ "notes": [
+  "No line unreadable: every OR27 scan page and the PA-GB-1914-v2, Bates v3/v4 scans (tmp/digits2/pdf) were held and read; scans of the declared texts Smith (76th NY), Rhodes (Battery B), Child (5th NH), Kidd, Early, Md. Monument report, NJ-FINAL, BL-3, NY-GB-1900 were not rendered: their quotes were read in the text layer (exact mode, words not digits except the spelled figures) and judged on that.",
+  "cs-anderson:0081 occurs twice in the batch (main and s1) with the identical line; both verdicts are recorded.",
+  "Scan read by eye for all image_row/ocr_corrected/image_read lines at 300 dpi or more."
+ ]
+}
