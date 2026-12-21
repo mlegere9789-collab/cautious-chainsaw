@@ -16,6 +16,8 @@ export const SHOTS = [
   { name: 'culps-0430', t: minOf(7, 3, 4, 30), unit: 'us-12c-2d-kane-111pa', dist: 75, height: 20, rel: Math.PI * .8 },
   { name: 'culps-1005', t: minOf(7, 3, 10, 5), unit: 'us-12c-2d-candy-29oh', dist: 75, height: 20, rel: Math.PI * .8 },
   { name: 'culps-line', t: minOf(7, 3, 6, 0), unit: 'us-12c-2d-greene-149ny', dist: 240, height: 70, rel: Math.PI * .8 },
+  { name: 'five-mi-ground', t: minOf(7, 2, 17, 5), unit: 'us-3c-1d-trobriand-5mi', dist: 22, height: 2.5, rel: Math.PI * .9 },
+  { name: 'five-mi-ground-front', t: minOf(7, 2, 17, 5), unit: 'us-3c-1d-trobriand-5mi', dist: 40, height: 3, rel: 0 },
 ];
 if (import.meta.url === `file://${process.argv[1]}`) {
   const S = await startServer(10797), B = await launch(), { ctx, page, log } = await open(B, S.base, { scale: 1 }); const stats = { shots: {}, errors: [] };

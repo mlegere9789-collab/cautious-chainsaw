@@ -66,7 +66,8 @@ export class CrowdAnim {
       for (let s = 0; s < segs.length; s++) { const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity; if (g.activity === 'serve_guns' && ev.t > g.t0 + UNLIMBER_S + PROLONGE_S && ev.t < end) { segs.splice(s + 1, 0, { t0: ev.t, activity: 'retreat', speed: 0, night: g.night, event: ev.id }); break; } }
     }
     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
-    const out = [], fired = { fired: 0 }, infFired = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
+    const out = [], fired = { fired: 0 }, infFired = new Map(), infPlay = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
+    if (!crew && lu.arm === 'infantry') for (let s = 0; s < segs.length; s++) { const g = segs[s]; if (g.activity !== 'fire' || g.dm) continue; const iw = this._infantryWindow(lu.id, g.t0); if (iw) infPlay.set(iw.id, (infPlay.get(iw.id) || 0) + Math.min(s + 1 < segs.length ? segs[s + 1].t0 : iw.to_min * 60, iw.to_min * 60) - g.t0); }     // the playable seconds of each window (a march of the layer cuts it into stretches)
     // the rounds a piece fires over all its slices stay inside its stock (gate Q14.6)
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
@@ -77,7 +78,9 @@ export class CrowdAnim {
       }
       if (g.activity === 'fire') {
         const iw = !g.dm && !crew && lu.arm === 'infantry' ? this._infantryWindow(lu.id, g.t0) : null, st = iw ? this._infantryStock(lu, iw) : null, play = iw && this.layer.infantryRecord && this.layer.infantryRecord.play, vol = !!(iw && iw.fire_mode === 'volley');
-        const cyc = iw && play && play.cycle_s ? { min: play.cycle_s.min, max: play.cycle_s.max, basis: play.cycle_s.basis + (vol ? ' A volley is printed for this window (fire_mode volley): the men fire together on the command, the cycle between volleys is the same.' : '') } : FIRE_CYCLE;
+        // the pace spread: where the stock would be spent before the window ends, every cycle is multiplied by f so that the stock lasts the playable window (never below 1: never faster than the manuals' three a minute)
+        const spread = iw && st && play && play.spread ? Math.max(1, (infPlay.get(iw.id) || 0) / (st.rounds * play.spread.min_cycle_s)) : 1;
+        const cyc = iw && play && play.cycle_s ? { min: play.cycle_s.min * spread, max: play.cycle_s.max * spread, basis: play.cycle_s.basis + (spread > 1 ? ` Spread: the stock of ${st.rounds} rounds lasts the window, so each cycle is ${spread.toFixed(2)} times the manuals' pace (${play.spread.basis})` : '') + (vol ? ' A volley is printed for this window (fire_mode volley): the men fire together on the command, the cycle between volleys is the same.' : '') } : FIRE_CYCLE;
         const left = st ? st.rounds - (infFired.get(iw.id) || 0) : Infinity;
         if (st && left <= 0) { g.activity = 'stand'; delete g.mode; out.push(g); continue; }          // the stock of the window is spent: the men stand (no shot above the stock)
         g.plan = FirePlan.create({ unitId: this.unitId(ui), n: w.count, seed: this.seed, mode: vol ? 'volley' : 'at_will', startS: g.t0 + (g.dm ? LED.led_s : 0), endS: end, cycleS: cyc, files: Math.max(1, Math.ceil(w.count / 2)), ranks: 2, weapon: 'long_arm', tier: 'plausible-procedural',

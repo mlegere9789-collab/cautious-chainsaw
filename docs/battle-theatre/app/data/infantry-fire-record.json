@@ -7,6 +7,11 @@
    "max": 30,
    "basis": "plausible-procedural: a man loads and fires once in 20 to 30 s (2 to 3 rounds a minute), inside the training standard of three a minute printed by the manuals held (Casey 1862, drill_infantry.json INF-RATE-01; Hardee 1855, drill_hardee.json: the nine times of loading, load in four times and at will). The product never fires faster than three a minute (gate Q14.4); the tempo of any unit at any minute is not documented (G-ANIM-01)."
   },
+  "spread": {
+   "rule": "stock_over_window",
+   "min_cycle_s": 20,
+   "basis": "plausible-procedural: where the stock would be spent before the documented window ends (the 5th Michigan: 40 rounds at 3 a minute last 13 to 20 minutes, the report has the fire go on for two hours), the pace is slowed so that the stock lasts the window: every cycle is multiplied by f = (playable seconds of the window) / (stock x 20 s), never below 1. The pace is never faster than the manuals' three a minute; the report prints the fire as continuing, not at what rate; the fire is not shown as stopping while the report has it go on."
+  },
   "mode": {
    "default": "at_will",
    "basis": "plausible-procedural: \"fire at will\" (Hardee: load in four times and at will) unless a window prints a volley (fire_mode volley)"

@@ -30,6 +30,18 @@ test('a regiment with a window fires (activity fire) from its start to its end, 
   assert.ok(base.L.sources['OR27-INF'] && !base.L.sources['OR27-INF'].weak, 'the source is registered: a report of the Official Records');
 });
 
+test('a window that starts at "daylight" starts at the civil dawn of the app and ends at its printed clock: the Third Wisconsin on 3 July, dawn to 11 a. m., the start inferred', () => {
+  const W = REC.windows.find(w => w.units.includes('us-12c-1d-colgrove-3wi')), ev = base.L.events({}).filter(e => e.unit === W.units[0] && e.type === 'activity');
+  assert.equal(W.from_rule, 'civil_dawn'); const f = ev.find(e => e.activity === 'fire'), s = ev.find(e => e.activity === 'stand' && e.window === W.id);
+  assert.ok(f && s, 'fire and stand'); assert.equal(f.t, D(3) + 4 * 60 + 3, 'the civil dawn of 3 July from the helper'); assert.equal(s.t, D(3) + 11 * 60); assert.equal(f.tier, 'inferred'); assert.notEqual(f.tier, 'documented');
+  const { L } = base; const noDawn = createRealHistory({ raw: loadRawFromDisk(), T: TM, helpers: {} }); assert.ok(!noDawn.events({}).some(e => e.unit === W.units[0] && e.activity === 'fire'), 'with no civil dawn the window is not placed and no clock is invented'); void L;
+});
+
+test('a march of the layer inside a window interrupts the fire and the unit fires again where it stands to the end of the window (the 5th Michigan marches 17:15 to 17:30)', () => {
+  const ev = base.L.events({}).filter(e => e.unit === FIRE5 && e.type === 'activity' && e.window === W5.id), fires = ev.filter(e => e.activity === 'fire');
+  assert.ok(fires.length >= 2 && fires.some(e => e.resumed), 'fire is resumed after the march'); assert.ok(fires.every(e => e.t >= W5.from_min && e.t < W5.to_min)); assert.ok(fires.filter(e => e.resumed).every(e => e.tier === W5.start_tier));
+});
+
 test('NEGATIVES: no fire without a window; none outside it; none before the unit has entered; none after it has left; a unit with no window shows the gap', () => {
   const ws = base.L.infantryFireWindows({}), ev = base.L.events({}), enter = new Map(), leave = new Map(); let n = 0;
   for (const e of ev) { if (e.type === 'enter') enter.set(e.unit, e.t); if (e.type === 'leave') leave.set(e.unit, e.t); }
@@ -59,11 +71,11 @@ test('conflicts: two reports, two windows; a choice selects one, an unset choice
 test('the crowd: the plan of the 5th Michigan is at will, 20 to 30 s a round (inside the manuals\' three a minute), capped by the 40 rounds of the box over the whole window, plausible-procedural, one man one figure, shots only inside the window', async () => {
   const D0 = new CrowdAnim({ skeleton, world: base.world, layer: base.L, stage: base.stage }), ui = base.L.units.findIndex(u => u.id === FIRE5), plans = D0._segsOf(ui).filter(s => s.activity === 'fire' && s.plan).map(s => s.plan);
   assert.ok(plans.length >= 1, 'a fire segment with a plan'); const p = plans[0]; assert.equal(p.startS, W5.from_min * 60); assert.ok(plans.every(q => q.startS >= W5.from_min * 60 && q.endS <= W5.to_min * 60 + 1e-6), 'every stretch inside the window');
-  for (const q of plans) { assert.equal(q.mode, 'at_will'); assert.equal(q.cycleMin, 20); assert.equal(q.cycleMax, 30); assert.equal(q.tier, 'plausible-procedural'); assert.equal(q.weapon, 'long_arm'); assert.equal(q.n, base.world.units[ui].count); assert.match(q.basis, /Casey|Hardee|manual/i); assert.match(q.stockBasis, /cartridge box|40/); }
+  for (const q of plans) { assert.equal(q.mode, 'at_will'); assert.ok(q.cycleMin >= 20 && Math.abs(q.cycleMax / q.cycleMin - 1.5) < 1e-9, 'the manuals\' 20 to 30 s, slowed by the spread, never quickened'); assert.equal(q.tier, 'plausible-procedural'); assert.equal(q.weapon, 'long_arm'); assert.equal(q.n, base.world.units[ui].count); assert.match(q.basis, /Casey|Hardee|manual/i); assert.match(q.stockBasis, /cartridge box|40/); }
   assert.equal(p.maxShots, 40); assert.equal(p.n, base.L.units[ui].strength.drawn, 'one soldier, one figure');
   const per = new Array(p.n).fill(0), last = new Array(p.n).fill(-1e9); let minGap = 1e9, out = 0;
   for (const q of plans) q.shotsBetween(0, 1e9, (i, t) => { per[i]++; minGap = Math.min(minGap, t - last[i]); last[i] = t; if (t < W5.from_min * 60 || t > W5.to_min * 60) out++; });
-  assert.equal(out, 0, 'no shot outside the window'); assert.ok(Math.max(...per) <= 40, 'no man fires more than the box holds, across the stretches: ' + Math.max(...per)); assert.ok(Math.max(...per) > 20, 'a two hour window spends the stock'); assert.ok(minGap >= 20 - 1e-6, 'no man faster than three a minute: ' + minGap);
+  assert.equal(out, 0, 'no shot outside the window'); assert.ok(Math.max(...per) <= 40, 'no man fires more than the box holds, across the stretches: ' + Math.max(...per)); assert.ok(Math.max(...per) > 20 && Math.max(...per) <= 40, 'a two hour window spends most of the stock'); assert.ok(plans[0].cycleMin > 100, 'the 40 rounds are spread over the two hours: ' + plans[0].cycleMin); const lastShot = Math.max(...last); assert.ok(lastShot > W5.to_min * 60 - 1500, 'the men are still firing in the last 25 minutes of the window: they do not stand idle while the report has the fire go on'); assert.ok(minGap >= 20 - 1e-6, 'no man faster than three a minute: ' + minGap);
   for (const q of plans) for (let s = q.startS; s < q.endS; s += 60) { const c = new Array(p.n).fill(0); q.shotsBetween(s, s + 60, (i) => { c[i]++; }); assert.ok(Math.max(...c) <= 3, 'three a minute at most in any minute'); }
 });
 
@@ -72,7 +84,7 @@ test('the crowd: a documented expenditure per man (the 111th Pennsylvania, 160 t
   const mkw = (id, u, mode) => ({ id, units: [u], scope: 'regiment', day: 2, from_min: D(2) + 17 * 60, to_min: D(2) + 17 * 60 + 5, from_rule: null, duration_min: null, conflict: null, alt: null, tier: 'documented', start_tier: 'documented', end_tier: 'documented', partial: null, fire_mode: mode, sources: [] });
   const cs = base.L.units.find(u => u.side === 'confederate' && u.arm === 'infantry' && u.render.status === 'moving' && /2nd SC/.test(u.name)), rec = { schema: 'infantry-fire-record-1', play: REC.play, conflicts: [], windows: [mkw('IW-CS', cs.id, null), mkw('IW-VOL', FIRE5, 'volley')], gaps: [], events: [], ammunition: [] };
   const w2 = await mk({ infantryRecord: rec }), D2 = new CrowdAnim({ skeleton, world: w2.world, layer: w2.L, stage: w2.stage }), a = D2._segsOf(w2.L.units.findIndex(u => u.id === cs.id)).find(s => s.activity === 'fire'), b = D2._segsOf(w2.L.units.findIndex(u => u.id === FIRE5)).find(s => s.activity === 'fire');
-  assert.ok(a && b, 'both play'); assert.equal(a.plan.maxShots, 30); assert.equal(b.plan.mode, 'volley'); assert.match(b.plan.basis + b.plan.stockBasis, /volley/);
+  assert.ok(a && b, 'both play'); assert.ok(a.plan.cycleMin >= 20 && b.plan.cycleMin >= 20, 'a short window never quickens the pace above the manuals\' three a minute'); assert.equal(a.plan.maxShots, 30); assert.equal(b.plan.mode, 'volley'); assert.match(b.plan.basis + b.plan.stockBasis, /volley/);
 });
 
 test('smoke and sound: the shots of the plan are fire events of the animation bus, the effects host draws smoke for them, and the report is delayed by distance / speed of sound', async () => {
@@ -91,4 +103,26 @@ test('the card: every playable window of a drawn regiment is marked with its tie
   const ws = base.L.infantryFireWindows({}), ev = base.L.events({}).filter(e => e.type === 'activity' && e.activity === 'fire' && e.sources && e.sources.includes('OR27-INF'));
   assert.ok(ev.length >= 8); for (const e of ev) { assert.ok(['documented', 'inferred', 'plausible-procedural'].includes(e.tier), e.unit); const w = ws.find(x => x.id === e.window); assert.ok(w && w.units.includes(e.unit)); assert.equal(e.tier, w.start_tier); }
   assert.ok(ev.some(e => e.tier !== 'documented'), 'at least one window is not documented and says so');
+});
+
+// ---- constructed windows: the presence rules and the clause rule (the real record has no window that meets them)
+const synth = (id, unit, day, a, b) => ({ id, units: [unit], scope: 'regiment', day, from_min: D(day) + a, to_min: D(day) + b, from_rule: null, duration_min: null, conflict: null, alt: null, tier: 'documented', start_tier: 'documented', end_tier: 'documented', partial: null, fire_mode: null, sources: [] });
+const synthRec = ws => ({ schema: 'infantry-fire-record-1', play: REC.play, conflicts: [], windows: ws, gaps: [], events: [], ammunition: [] });
+
+test('NEGATIVE: a window that begins after the unit has left plays nothing and says so', async () => {
+  const leave = base.L.events({}).find(e => e.type === 'leave' && e.unit === 'us-5c-2d-day-14us'); assert.ok(leave, 'the 14th US leaves the map');
+  const a = Math.ceil(leave.t - D(5)) + 10, w = synth('IW-LEFT', 'us-5c-2d-day-14us', 5, a, a + 50), { L } = await mk({ infantryRecord: synthRec([w]) });
+  assert.ok(!L.events({}).some(e => e.unit === w.units[0] && e.activity === 'fire'), 'no fire after the unit has left'); assert.ok(L.report({}).activity_notes.some(n => n.unit === w.units[0] && n.activity === 'IW-LEFT' && /after the unit has left/.test(n.skipped)));
+});
+
+test('a window that begins while the unit marches waits for the march to end (the 5th Michigan marches 15:56 to 16:30)', async () => {
+  const { L } = await mk({ infantryRecord: synthRec([synth('IW-MARCH', FIRE5, 2, 16 * 60 + 10, 17 * 60)]) }), f = L.events({}).find(e => e.unit === FIRE5 && e.type === 'activity' && e.activity === 'fire');
+  assert.ok(f); assert.equal(f.t, D(2) + 16 * 60 + 30, 'at the end of the march, not at the printed start inside it');
+});
+
+test('a placement clause inside a documented window does not play over the fire (the 6th Wisconsin builds works at 19:32 on 1 July by a clause)', async () => {
+  const ID = 'us-1c-1d-meredith-6wi', clause = base.L.placement.activitiesOf(ID).find(a => a.activity === 'build_works'); assert.ok(clause, 'the unit has a build_works clause');
+  const plain = base.L.events({}).filter(e => e.unit === ID && e.type === 'activity' && e.activity === 'build_works'); assert.ok(plain.length >= 1, 'the clause plays when no window holds it');
+  const { L } = await mk({ infantryRecord: synthRec([synth('IW-CL', ID, 1, 19 * 60, 20 * 60 + 30)]) });
+  assert.ok(!L.events({}).some(e => e.unit === ID && e.type === 'activity' && e.activity === 'build_works'), 'the window decides'); assert.ok(L.report({}).activity_notes.some(n => n.unit === ID && n.activity === clause.id && /inside a documented fire window/.test(n.skipped)));
 });

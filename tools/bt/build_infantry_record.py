@@ -235,11 +235,8 @@ def per_report(evs):
     for e in evs:
         if e['role'] == 'start':
             if op is None: op = {'start': e, 'also': [], 'dur': None}
-            else:
-                s = op['start']
-                if (s['clock_min'], s['clock_rule']) == (e['clock_min'], e['clock_rule']): op['also'].append(e)
-                elif s['class'] == 'engaged' and e['class'] in DOC_START: op['also'].append(s); op['start'] = e
-                else: op['also'].append(e)
+            elif op['start']['class'] == 'engaged' and e['class'] in DOC_START: op['also'].append(op['start']); op['start'] = e      # a printed opening of fire outranks an "engaged"
+            else: op['also'].append(e)                                                                                           # a later start inside the open stretch (or the same clock): the first stays
         elif e['role'] == 'dur':
             if op is not None and op['dur'] is None and e['clock_min'] == op['start']['clock_min']: op['dur'] = e
         elif e['role'] == 'end' and op is not None and e['clock_min'] is not None:
@@ -306,7 +303,6 @@ def make_windows(ev_out):
         for rid, o in mine:
             s = o['start']; smin = s['clock_min'] if s['clock_min'] is not None else 4 * 60 + 3
             for r2, es in sorted(reps.items()):
-                if r2 == rid: continue
                 ends = sorted([e for e in es if e['role'] == 'end' and e['clock_min'] is not None and e['clock_min'] > smin], key=lambda e: (e['clock_min'], e['id']))
                 if ends: lo.append({'start': s, 'end': ends[0], 'also': o['also'], 'dur': None, 'report': rid, 'cross': True})
         merged = {}
@@ -359,6 +355,11 @@ def added_event(a, recs_by_id):
             'offset': v['offset'], 'quote': a['quote'], 'review': 'added: ' + a['why']}
 
 
+def brigade_kids(kids, by_id, own_days, day):
+    """the regiments of a brigade that a statement about the brigade is read for: on the field, and with no window of their own on that day"""
+    return sorted(c for c in kids if day not in own_days.get(c, set()) and by_id[c]['status'] in ('on_field', 'partly_on_field'))
+
+
 def build():
     recs, roster, by_id, idx, children, reg_ids, events, rejects, rep_info, rep_stats, rej_by = run()
     recs_by_id = {r['id']: r for r in recs}
@@ -385,7 +386,7 @@ def build():
     for (unit, scope, day), ws in sorted(groups.items()):
         kids = []
         if scope == 'brigade':
-            kids = sorted(c for c in children.get(unit, []) if day not in own_days.get(c, set()) and by_id[c]['status'] in ('on_field', 'partly_on_field'))
+            kids = brigade_kids(children.get(unit, []), by_id, own_days, day)
             if not kids: continue
         ws = sorted(ws, key=lambda w: (rng(w), w['start']['id']))
         clusters = []
@@ -444,6 +445,7 @@ def gaps_of(by_id, reg_ids, ev_out, docs, rep_info, rep_stats, rej_by):
 
 PLAY = {
     'cycle_s': {'min': 20, 'max': 30, 'basis': 'plausible-procedural: a man loads and fires once in 20 to 30 s (2 to 3 rounds a minute), inside the training standard of three a minute printed by the manuals held (Casey 1862, drill_infantry.json INF-RATE-01; Hardee 1855, drill_hardee.json: the nine times of loading, load in four times and at will). The product never fires faster than three a minute (gate Q14.4); the tempo of any unit at any minute is not documented (G-ANIM-01).'},
+    'spread': {'rule': 'stock_over_window', 'min_cycle_s': 20, 'basis': 'plausible-procedural: where the stock would be spent before the documented window ends (the 5th Michigan: 40 rounds at 3 a minute last 13 to 20 minutes, the report has the fire go on for two hours), the pace is slowed so that the stock lasts the window: every cycle is multiplied by f = (playable seconds of the window) / (stock x 20 s), never below 1. The pace is never faster than the manuals\' three a minute; the report prints the fire as continuing, not at what rate; the fire is not shown as stopping while the report has it go on.'},
     'mode': {'default': 'at_will', 'basis': 'plausible-procedural: "fire at will" (Hardee: load in four times and at will) unless a window prints a volley (fire_mode volley)'},
     'stock': {'union_box_rounds': 40, 'confederate_box_rounds': [30, 40], 'basis': 'inferred: the cartridge box holds 40 rounds (kit/kit_specs.json: cartridge box, right hip, 40 rounds, tin-lined; Ordnance Manual 1861 ORD-OM-ROUNDS-SMALL in drill/ordnance_tables.json: 100 rounds a man, 40 in the box, 60 in the parks of reserve; the "40" is an OCR reading of "10", confidence medium); the Confederate box is a copy of the US pattern with 30 to 40 rounds (kit/kit_specs.json). The plan caps a man at the lower figure of a range (never above any figure). No resupply is modelled (EG-INFFIRE-04).'},
     'smoke_sound': 'every round of the plan is a "fire" event of the animation bus: the effects host draws its smoke and the audio host delays its report by distance / speed of sound (audio3d/planner.mjs), as for every other shot.',
