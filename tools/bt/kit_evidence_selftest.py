@@ -554,6 +554,26 @@ def qc22a_tests():
     ok('QC-22 NAME_GIVEN_OUTSIDE_DOC: printed initials are not a hit', 'NAME_GIVEN_OUTSIDE_DOC' not in [c for c, _m in Q20.line_findings(dict(nm, quote='Gen. P. J. Semmes severely wounded'))])
 
 
+def qc23a_tests():
+    import kit_evidence_qc23a as Q
+    base = {'type': 'evidence', 'id': 'us-3c-2d:0001', 'unit_id': 'us-3c-2d-carr', 'field': 'casualties', 'tier': 'documented', 'quote': 'x', 'value': {}}
+    codes = lambda o, raw=None, a=None: [c for c, _m in Q.line_findings(o, raw, a, None)]
+    ok('QC-23 NOTE_BRIGADE_ARRIVAL: the division given the night arrival of its head', 'NOTE_BRIGADE_ARRIVAL' in codes(dict(base, note="the division reached the field in the night of 1 to 2 July (Humphreys, R158 p. 531).")))
+    ok('QC-23 NOTE_BRIGADE_ARRIVAL: the head of the division is not a hit', 'NOTE_BRIGADE_ARRIVAL' not in codes(dict(base, note="the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, R158 p. 531).")))
+    ok('QC-23 NOTE_BRIGADE_ARRIVAL: the Third Brigade given the night arrival', 'NOTE_BRIGADE_ARRIVAL' in codes(dict(base, unit_id='us-3c-2d-burling-5nj', note="bivouacking at 1 a. m. on July 2 (Humphreys, R158 p. 531).")))
+    ok('QC-23 NOTE_BRIGADE_ARRIVAL: the Third Brigade with its own 9 a. m. is not a hit', 'NOTE_BRIGADE_ARRIVAL' not in codes(dict(base, unit_id='us-3c-2d-burling-5nj', note="the brigade joined the division at 9 a. m. on 2 July; the head bivouacked at 1 a. m.")))
+    ok('QC-23 NOTE_TEMPLATE_DAY: the day is said to be stated here', 'NOTE_TEMPLATE_DAY' in codes(dict(base, note="its loss falls on 2 July or later; the day the unit's own reports begin its action is stated here and is not entered as as_of.")))
+    cas = dict(base, note='The figure of the report, with the footnote "But see revised statement, p. 174".')
+    ok('QC-23 REVISED_STATEMENT_NO_KEY: a report figure with the pointer and no key', 'REVISED_STATEMENT_NO_KEY' in codes(cas))
+    ok('QC-23 REVISED_STATEMENT_NO_KEY: a conflict key clears it', 'REVISED_STATEMENT_NO_KEY' not in codes(dict(cas, conflict={'key': 'u|casualties|loss', 'alt': 'B'})))
+    ok('QC-23 REVISED_STATEMENT_NO_KEY: a strength line is not read', 'REVISED_STATEMENT_NO_KEY' not in codes(dict(cas, field='strength')))
+    ok('QC-23 NOTE_PAGE_OF_PASSAGE: a claim cited at the next page of the report', bool(Q.claim_page_findings(dict(base, note="the regiment arrived on the ground on the morning of the 2d (the anchor of the statement on OR27-1 p. 398, the report of the 66th New York)."))))
+    ok('QC-23 NOTE_PAGE_OF_PASSAGE: the page of the passage is not a hit', not Q.claim_page_findings(dict(base, note="the regiment arrived on the ground on the morning of the 2d (the anchor of the statement on OR27-1 p. 397, the report of the 66th New York).")))
+    ok('QC-23 NOTE_SOURCE_NOT_HELD: a volume the source does not print', 'NOTE_SOURCE_NOT_HELD' in codes(dict(base, note='(the report itself is in the Official Records, series I, vol. 19, part 2)'), 'x' * 400, 100))
+    ok('QC-23 NOTE_SOURCE_NOT_HELD: a held volume is not a hit', 'NOTE_SOURCE_NOT_HELD' not in codes(dict(base, note='(Official Records, series I, vol. 27, part 1)'), 'x' * 400, 100))
+    ok('QC-23 NOTE_EDIT_HISTORY: the earlier bounds came from no sentence', 'NOTE_EDIT_HISTORY' in codes(dict(base, note='so as_of is 12 June to 22 July 1863; the earlier bounds 4 June and 19 July came from no sentence of this report.')))
+
+
 def qc18b_tests():
     import kit_evidence_qc18b as Q
     base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
@@ -669,6 +689,7 @@ def main():
     qc20b_tests()
     qc21a_tests()
     qc22a_tests()
+    qc23a_tests()
     qc22b_tests()
     qc18_tests()
     plan_tests()
