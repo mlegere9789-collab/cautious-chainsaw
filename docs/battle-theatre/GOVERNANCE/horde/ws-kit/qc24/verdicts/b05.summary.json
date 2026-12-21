@@ -1,0 +1,85 @@
+{
+ "batch": "b05",
+ "snapshot": "422ca880f69b5c6624a38822d62d7794c515db5f",
+ "lines": 68,
+ "totals": {
+  "ok": 60,
+  "defect": 3,
+  "borderline": 5,
+  "unreadable": 0
+ },
+ "per_sample": {
+  "main": {
+   "lines": 36,
+   "ok": 29,
+   "defect": 3,
+   "borderline": 4,
+   "unreadable": 0
+  },
+  "s1": {
+   "lines": 21,
+   "ok": 20,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 11,
+   "ok": 11,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  }
+ },
+ "defects": [
+  {
+   "id": "army-hq:0144",
+   "sample": "main",
+   "class": "note_states_unprinted"
+  },
+  {
+   "id": "us-1c:0240",
+   "sample": "main",
+   "class": "value_fact_not_in_quote"
+  },
+  {
+   "id": "us-2c-2d3d:0151",
+   "sample": "main",
+   "class": "note_wrong_page"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-art-corps:0214",
+   "sample": "main",
+   "class": "note_incomplete_conflict"
+  },
+  {
+   "id": "us-3c-2d:0207",
+   "sample": "s1",
+   "class": "value_contradicted_by_held_source"
+  },
+  {
+   "id": "us-3c-2d:0207",
+   "sample": "main",
+   "class": "value_contradicted_by_held_source"
+  },
+  {
+   "id": "cs-cav:0043",
+   "sample": "main",
+   "class": "quote_garbled_documented_tier"
+  },
+  {
+   "id": "us-3c-2d:0209",
+   "sample": "main",
+   "class": "value_contradicted_by_held_source"
+  }
+ ],
+ "unreadable": [],
+ "notes": [
+  "us-3c-2d:0207 occurs in both main and s1 (same line, same verdict).",
+  "All scans read were held (OR27 PDFs); state-volume and history lines read on the held text layers (no scan held for them; DEC-GAP23-SCANLESS).",
+  "Process observations, not flagged: us-2c-2d3d:0058, us-2c-2d3d:0050 and us-3c-2d:0058 are ocr_corrected with an image block but no image_read; the scan (300 dpi) agrees with every corrected reading.",
+  "Read-only: no evidence, rule or tool file touched."
+ ]
+}
