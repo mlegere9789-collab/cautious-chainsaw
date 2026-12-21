@@ -1,0 +1,63 @@
+{
+ "batch": "b07",
+ "lines_in_batch": 28,
+ "lines_read": 28,
+ "counts_per_sample": {
+  "s2": {
+   "ok": 1,
+   "borderline": 1
+  },
+  "main": {
+   "ok": 13,
+   "defect": 1,
+   "borderline": 2
+  },
+  "s1": {
+   "ok": 6,
+   "borderline": 4
+  }
+ },
+ "totals": {
+  "ok": 20,
+  "borderline": 7,
+  "defect": 1
+ },
+ "defects": [
+  [
+   "us-1c:0134",
+   "note_wrong_location"
+  ]
+ ],
+ "borderline": [
+  [
+   "cs-early:0150",
+   "note_unsourced_figure"
+  ],
+  [
+   "us-2c-2d3d:0480",
+   "quote_not_supporting_value"
+  ],
+  [
+   "us-2c-2d3d:0473",
+   "quote_not_supporting_value"
+  ],
+  [
+   "cs-early:0162",
+   "note_unsourced_figure"
+  ],
+  [
+   "us-art-reserve-horse:0133",
+   "value_fact_not_in_quote"
+  ],
+  [
+   "us-3c-1d:0143",
+   "as_of_wider_than_event"
+  ],
+  [
+   "us-2c-2d3d:0283",
+   "as_of_wider_than_own_note"
+  ]
+ ],
+ "unreadable": [],
+ "notes": "Batch file holds 28 lines (not ~68). All sources and scans were held locally (OR27 PDFs, NPS typescript PDF, roll-read crops, PA volume text); no line unreadable. Lines read against the working-tree evidence text/scans, which match the snapshot lines as given in the batch."
+}
