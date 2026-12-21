@@ -19,6 +19,7 @@ test('twigs are drawn as bark, hidden beyond the same eye distance as the limbs 
 });
 test('a trunk in shade is lit: the ambient share of bark is 0.82 (it was 0.5) and the bark is lighter; the leaves keep their own ambient term', () => {
   assert.ok(src.includes('float ao = bark ? 0.82 : (0.5 + 0.5 * vV);')); assert.ok(src.includes('s2l(vec3(0.31, 0.24, 0.17)), s2l(vec3(0.38, 0.33, 0.27))'), 'a lighter bark'); assert.ok(!src.includes('float ao = bark ? 0.5'), 'the old term is gone');
+  assert.ok(src.includes('if (bark) c += col * vec3(0.30, 0.28, 0.25) * smoothstep(0.05, 1.2, sun.w) * (1.0 - 0.6 * sh);'), 'the skylight and ground bounce on a trunk: in daylight, less where the sun reaches it (night is untouched: sun.w is small)');
 });
 test('the rim of a crown past the leaf cards is scalloped by leaf clusters (fixed to the tree, fading out far off); it acts at the rim only, never on the face turned to the eye', () => {
   assert.ok(src.includes('if (rim > 0.45 && sc < (rim - 0.45) * 1.25 * (1.0 - smoothstep(160.0, 420.0, dC))) discard;'), 'rim above 0.45, a threshold that rises with the rim, fading from 160 to 420 m');

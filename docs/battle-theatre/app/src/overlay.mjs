@@ -138,7 +138,7 @@ export class Overlay {
     // round 9: the same fire events, in the scene: the rounds the plan has made in the last 10 s and the powder they burned (documented 60 grains each), and the front of the latest report as a ring on the ground, going out at the speed of sound
     const info = this.shotInfo ? this.shotInfo(i, tMin * 60) : null, f = cueFacts(info, tMin * 60, p[2], soundMs(this.tempC)); if (f) this.cueFacts++;
     if (f && f.frontM != null && f.frontM > 2 && f.frontM < Math.max(60, p[2] + 40)) this.drawReportFront(c, i, f.frontM, S);
-    if (p[2] < 900) { this.label(c, 'firing · ' + w.tier, x + 18, y + 16, S.color, 11.5, 1); let dy = 33; if (f) { this.label(c, f.text, x + 18, y + dy, S.color, 10.5, 0.9); dy += 19; } if (f && f.arrivesInS != null) this.label(c, 'the report reaches the eye in ' + f.arrivesInS.toFixed(1) + ' s', x + 18, y + dy, S.color, 10.5, 0.85); }
+    if (p[2] < 900) { this.label(c, 'firing · ' + w.tier, x + 18, y + 16, S.color, 11.5, 1); let dy = 33; if (f) { this.label(c, f.text, x + 18, y + dy, S.color, 10.5, 0.9); dy += 19; } if (f && f.arrivesInS != null && f.arrivesInS >= 0.05) this.label(c, 'the report reaches the eye in ' + f.arrivesInS.toFixed(1) + ' s', x + 18, y + dy, S.color, 10.5, 0.85); }
   }
   // the ring of a report on the ground round the unit, radius r metres, 32 points projected (a polyline: the ground is not flat on the screen)
   drawReportFront(c, i, r, S) {

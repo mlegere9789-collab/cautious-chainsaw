@@ -51,6 +51,7 @@ M = [  # (label, file, old, new, test)
  ('reveal marks: no full mark in the disc', OV, "if (D && (q[0] - D.x)", "if (false && (q[0] - D.x)", OT),
  ('reveal marks: the disc applies in the normal view', OV, "const D = F && this.revealDisc", "const D = this.revealDisc", OT),
  ('trees: a trunk in shade is dark again', GL, "float ao = bark ? 0.82 :", "float ao = bark ? 0.5 :", TT),
+ ('trees: no skylight on a trunk', GL, 'if (bark) c += col * vec3(0.30, 0.28, 0.25)', 'if (false) c += col * vec3(0.30, 0.28, 0.25)', TT),
  ('trees: a twig is as thick as its limb', GL, "rad = r0 * 0.33 *", "rad = r0 * 0.95 *", TT),
  ('trees: no twigs', GL, "TWIG_COUNT = 14,", "TWIG_COUNT = 0,", TT),
  ('trees: the crown edge is not scalloped', GL, "if (rim > 0.45 && sc <", "if (false && sc <", TT),

@@ -308,6 +308,7 @@ void main() {
   }
   float sh = shadowAt(vWp); float ao = bark ? 0.82 : (0.5 + 0.5 * vV);       // round 9: a trunk in shade is lit by the sky and the ground round it (0.5 left it near black)
   vec3 c = lit(col, 0.95, 0.0, N, vWp, sh, ao);
+  if (bark) c += col * vec3(0.30, 0.28, 0.25) * smoothstep(0.05, 1.2, sun.w) * (1.0 - 0.6 * sh);       // round 9: a trunk under its own crown is lit by the sky and by the sunlit ground round it (the lit() ambient alone gave about 18 of 255): in daylight only, and less where the sun reaches it
   if (!bark) { vec3 V2 = normalize(cam.xyz - vWp); float tb = pow(max(dot(V2, -sun.xyz), 0.0), 3.0); c += col * vec3(1.0, 0.93, 0.82) * sun.w * tb * trans * 0.32 * sh; float back = max(dot(-N, sun.xyz), 0.0); c += col * vec3(1.0, 0.95, 0.78) * sun.w * back * 0.30 * (0.35 + 0.65 * sh); }      // the sun through a thin leaf edge: only against the light
   o = vec4(fogged(c, vWp), 1.0);
 }`;
