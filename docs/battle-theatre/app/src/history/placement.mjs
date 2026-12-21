@@ -22,6 +22,8 @@ export const CLAIM_FIDELITY_OK = ['passed_full_read', 'corrected'], CLAIM_TIERS_
 export const KINDS = ['stop', 'approach', 'departure', 'activity', 'formation', 'record'];
 
 // round 9 (DEC-CIN9-1): a group whose approach is shorter than 30 m has no bearing from where it comes; it faces the way its road runs there (never "north" for want of a bearing, which left each unit to stand with the heading of its own last leg)
+/** round 9: a move (dx, dy metres) of a whole group is allowed only if every unit's slot, moved, still stands on the loaded ground with room for its column (half its depth and 10 m) */
+export const groupAllow = (ls, pack, box) => { const dep = new Map(ls.map(l => [l.id, l.depth])); return (dx, dy) => ls.every(l => insideBox(offsetLL(pack.get(l.id).slot, dx, dy), box, dep.get(l.id) / 2 + 10)); };
 export const tangentDeg = (line, p) => { if (!line || line.length < 2) return 0; const n = nearestOnLine(line, p), i = Math.max(0, Math.min(n.index ?? 0, line.length - 2)); return distM(line[i], line[i + 1]) > 0.5 ? bearingDegLL(line[i], line[i + 1]) : 0; };
 const pointAt = (line, s) => { const p = sliceLine(line, s, s); return p.length ? p[0] : { ...line[0] }; };
 const MON = { Jun: 0, Jul: 30 };
@@ -349,7 +351,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     const endOf = (id, from, ownKey) => { let best = null; for (const x of entriesOf(id)) if (x.key !== ownKey && x.from > from + 1e-9 && (!best || x.from < best.from)) best = x; return best ? Math.max(best.from, best.to) : Infinity; };
     const dayOrdered = dayFeas.filter(g => g.kind === 'day').sort((a, b) => cmpId(a.claim.date, b.claim.date) || cmpId(a.claim.id, b.claim.id)), hourOrdered = dayFeas.filter(g => g.kind !== 'day').sort((a, b) => cmpId(a.claim.id, b.claim.id));
     ledgerGroups.sort((a, b) => a.from - b.from || cmpId(a.poId, b.poId));
-    const insideOf = (ls, pack) => { const dep = new Map(ls.map(l => [l.id, l.depth])); return (dx, dy) => ls.every(l => insideBox(offsetLL(pack.get(l.id).slot, dx, dy), box, dep.get(l.id) / 2 + 10)); };
+    const insideOf = (ls, pack) => groupAllow(ls, pack, box);
     const list = [
       ...[...dayOrdered, ...hourOrdered].map(g => { const w = g.kind === 'day' ? g.window : { from: isoToMin(g.claim.t_start_iso), to: isoToMin(g.claim.t_end_iso) }; return { id: g.id, sigma: g.sigma, from: w.from, to: Math.max(w.to, ...g.leaves.map(l => endOf(l.id, w.from, g.id))), allow: insideOf(g.leaves, g.pack), strips: stripsOf(g.leaves, g.pack, g.heading), ref: g }; }),
       ...ledgerGroups.map(g => ({ id: g.poId, sigma: g.sigma, from: g.from, to: Math.max(g.from, ...g.ls.map(l => endOf(l.id, g.from, g.poId))), allow: insideOf(g.ls, g.pack), strips: stripsOf(g.ls, g.pack, g.hd), ref: g }))];

@@ -65,7 +65,8 @@ for anv in (12, 13):
 for kind, name in ((2, 'Union regimental'), (3, 'Irish green'), (6, 'ambulance')):
     img = flip(alb(kind)); cols = {p for row in img for p in row}; ok(f'{name} colour: the marked gap, flat colour and hatching only (at most 2 colours)', len(cols) <= 2, len(cols))
     ok(f'{name} colour: no star, stripe or device (no white, red or blue of the product flags)', not any(near(p, c, 20) for p in cols for c in (RED, WHITE, BLUE, ANVR, ANVB)), cols)
-g2 = sorted({p for row in flip(alb(2)) for p in row}); ok('the Union regimental colour is the marked gap colour, hatched', near(max(g2, key=sum), hexrgb(K['gap'])), g2)
+g2 = sorted({p for row in flip(alb(2)) for p in row}); ok('the Union regimental colour is the marked gap colour, hatched: exactly two colours, the gap colour and 0.6 of it', len(g2) == 2 and near(max(g2, key=sum), hexrgb(K['gap'])) and near(min(g2, key=sum), tuple(round(255 * (0.6 * float(v) ** 1.0) ** (1 / 2.2)) for v in K['gap'])), g2)
+for kind, name in ((3, 'Irish green'), (6, 'ambulance')): ok(f'the {name} cloth is hatched too (two colours, not one flat sheet)', len({p for row in flip(alb(kind)) for p in row}) == 2)
 # 3. the cloth
 def cloth(u, yaw, wind, speed, t, out=0, fd=(1, 0, 0), sp_y=-0.5):
     glUseProgram(PC); ax = (0.0, 1.9, 0.0); glUniform4f(cA, wind[0], wind[1], speed, t); glUniform4f(glGetUniformLocation(PC, b'uIn'), u, yaw, 0, 0); glUniform3f(glGetUniformLocation(PC, b'uAx'), *ax)

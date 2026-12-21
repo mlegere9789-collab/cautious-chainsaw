@@ -60,6 +60,7 @@ M = [  # (label, file, old, new, test)
  ('gap shot: no sentence on the picture', DIR, "gap: 'Registered gap: the march", "gap_: 'Registered gap: the march", BT),
  ('theatre: the host is never given the wind', TH, "this.host.setFlagWind(flagWindOf(", "void (flagWindOf(", FT),
 ]
+only = sys.argv[1:]; M = [m for m in M if not only or any(o in m[0] for o in only)]       # an argument keeps the mutants whose label contains it
 killed = 0; survived = []
 for label, f, old, new, test in M:
     src = open(f, encoding='utf8', newline='').read()

@@ -46,7 +46,7 @@ test('the two shader languages carry the same constants, and they are the produc
 test('the figure shaders (GLSL and WGSL) displace only the vertices the mesh store marks as cloth, give every other vertex uv -1, read the wind from uFlagA / cfg.flagA, and the host writes 64 bytes of config with the wind at byte 32', () => {
   for (const vs of [MID_VS, NEAR_VS]) { assert.ok(vs.includes('aMF.w == 255u') && vs.includes('flagCloth(sp, sn, axp, fdr') && vs.includes('vUV = cl ?') && vs.includes('vec2(-1.0)')); }
   assert.ok(FIG_FS.includes('vUV.x >= 0.0') && FIG_FS.includes('flagAlb(fk, vUV)') && FIG_FS.includes('gl_FrontFacing')); assert.ok(HEAD.includes('uniform vec4 uFlagA'));
-  const w = wgsl(''); assert.ok(w.includes('flagA: vec4f, flagB: vec4f') && w.includes('flagCloth(sp0, ax, fd') && w.includes('v.mf.w == 255u') && w.includes('flagAlb(fk, i.uv, cfg.flagB)') && w.includes('front_facing'));
+  const w = wgsl(''); assert.ok(w.includes('flagA: vec4f, flagB: vec4f') && w.includes('if (cl) { let c2 = flagCloth(sp0, ax, fd,') && w.includes('v.mf.w == 255u') && w.includes('flagAlb(fk, i.uv, cfg.flagB)') && w.includes('front_facing'));
   const gpu = read('crowd/gpu.mjs'); assert.ok(gpu.includes('size: 64,') && gpu.includes('writeBuffer(this.impCfg, 32, ff)') && gpu.includes('F.flag.stars'));
   const gl = read('crowd/gl.mjs'); assert.ok(gl.includes("vertexAttribIPointer(2, 4, gl.UNSIGNED_BYTE") && gl.includes("'uFlagA'") && gl.includes('fw.speed'));
 });
