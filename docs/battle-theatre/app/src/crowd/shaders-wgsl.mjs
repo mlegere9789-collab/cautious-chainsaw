@@ -2,9 +2,10 @@
 // hAt, place, shadowAt, lit, fogged ...). Bind group 1 holds this pass's data; see gpu.mjs.
 import { MATC, NSLOT } from './tables.mjs';
 import { LOD_DAB } from './lod.mjs';
+import { FLAG_WGSL, FLAG_CONST } from './flag-shader.mjs';
 
 export const wgsl = (common) => common + /* wgsl */`
-struct Cfg { tpf: u32, pad0: u32, r2: f32, band: f32, hyst: f32, dab: f32, pad2: f32, pad3: f32 }       // r2, band, hyst, dab: the cross-fade of the impostor (lod.mjs); the human and horse groups carry the same block
+struct Cfg { tpf: u32, pad0: u32, r2: f32, band: f32, hyst: f32, dab: f32, pad2: f32, pad3: f32, flagA: vec4f, flagB: vec4f }       // r2, band, hyst, dab: the cross-fade of the impostor (lod.mjs); the human and horse groups carry the same block
 @group(1) @binding(0) var bones: texture_2d<f32>;
 @group(1) @binding(1) var instT: texture_2d<u32>;
 @group(1) @binding(2) var varInfoT: texture_2d<u32>;
@@ -19,6 +20,7 @@ fn instOf(i: u32) -> vec4<u32> { return textureLoad(instT, vec2<i32>(i32(i & 409
 fn varInfoOf(v: u32) -> vec4<u32> { return textureLoad(varInfoT, vec2<i32>(i32(v & 4095u), i32(v >> 12u)), 0); }
 fn statureOf(w: vec4<u32>) -> f32 { return 0.93 + 0.115 * f32((w.z >> 8u) & 255u) / 255.0; }
 fn wordsOf(fig: u32) -> vec4<u32> { var w = instOf(fig); let vi = varInfoOf(w.x & 65535u); w.w = (w.w & 65535u) | ((vi.w >> 8u) << 16u) | ((vi.w & 255u) << 24u); return w; }
+${FLAG_WGSL}
 struct MatR { alb: vec3f, rough: f32, metal: f32 }
 fn applyWear(c0: vec3f, wear: f32, tv: f32, tw: f32) -> vec3f {
   var c = c0; let fade = 0.18 * wear; let L = dot(c, vec3f(0.3, 0.59, 0.11)); c += (vec3f(L * 1.02, L, L * 0.96) - c) * fade;
@@ -44,37 +46,43 @@ fn fadeKeep(f: vec3f, frag: vec2f) -> bool { if (f.y > 1.5 && f.x <= 0.0) { retu
 // the pixel as GLSL's gl_FragCoord.xy: WebGPU's position has its origin at the top of the picture, WebGL2's at the bottom; flipped here the dither of a figure is the same pattern on both APIs
 fn fragXY(p: vec4f) -> vec2f { return vec2f(p.x, F.scr.y - p.y); }
 fn bandS(nu: f32, r: f32, b: f32) -> f32 { if (r <= 0.0) { return 1.0; } if (b <= 0.0) { return select(0.0, 1.0, nu >= r); } let t = clamp((nu - r * (1.0 - b)) / (2.0 * r * b), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
-struct FOut { @builtin(position) pos: vec4f, @location(0) wp: vec3f, @location(1) n: vec3f, @location(2) @interpolate(flat) mat: u32, @location(3) @interpolate(flat) fl: u32, @location(4) @interpolate(flat) w: vec4<u32>, @location(5) @interpolate(flat) fade: vec3f }
+struct FOut { @builtin(position) pos: vec4f, @location(0) wp: vec3f, @location(1) n: vec3f, @location(2) @interpolate(flat) mat: u32, @location(3) @interpolate(flat) fl: u32, @location(4) @interpolate(flat) w: vec4<u32>, @location(5) @interpolate(flat) fade: vec3f, @location(6) uv: vec2f }
 struct VIn { @location(0) pos: vec3f, @location(1) nrm: vec4f, @location(2) mf: vec4<u32>, @location(3) j: vec4<u32>, @location(4) wt: vec4f, @location(5) iP: vec4f, @location(6) iA: vec4f, @location(7) iI: vec4<u32> }
-fn finish(v: VIn, sp: vec3f, sn: vec3f) -> FOut {
+// round 9 (flag-shader.mjs): the cloth of a flag (the marker byte mf.w = 255, u and v of the cloth in mf.y and mf.z) is displaced about its staff; every other vertex has uv = -1
+fn finish(v: VIn, sp0: vec3f, sn0: vec3f, ax: vec3f, fd: vec3f) -> FOut {
+  var sp = sp0; var sn = sn0; let cl = v.mf.w == 255u;
+  if (cl) { let c2 = flagCloth(sp0, ax, fd, f32(v.mf.y) / 255.0, v.iP.z, cfg.flagA); sp = c2[0]; sn = c2[1]; }
   let w = wordsOf(v.iI.x); var sc = statureOf(w); if (v.iP.w > 1.5) { sc = 1.0; }
   let wp = vec3f(v.iP.x, hAt(v.iP.x, v.iP.y), v.iP.y) + rotY(v.iP.z, sp * sc);
-  var o: FOut; o.wp = wp; o.n = rotY(v.iP.z, normalize(sn + vec3f(1e-6))); o.mat = v.mf.x; o.fl = v.mf.y; o.w = w; o.fade = fadeOf(v.iI.w, v.iI.x); o.pos = F.vp * vec4f(wp, 1.0); return o;
+  var o: FOut; o.wp = wp; o.n = rotY(v.iP.z, normalize(sn + vec3f(1e-6))); o.mat = v.mf.x; o.fl = v.mf.y; o.uv = vec2f(-1.0); if (cl) { o.uv = vec2f(f32(v.mf.y) / 255.0, f32(v.mf.z) / 255.0); } o.w = w; o.fade = fadeOf(v.iI.w, v.iI.x); o.pos = F.vp * vec4f(wp, 1.0); return o;
 }
 fn fetchM(g: u32, b: u32, m: u32) -> vec4f { let x = i32((g & 1u) * cfg.tpf + b * 3u + m); let y = i32(g >> 1u); return textureLoad(bones, vec2<i32>(x, y), 0); }
 @vertex fn vs_mid(v: VIn) -> FOut {
   let rA0 = v.iI.y & 65535u; let rA1 = v.iI.y >> 16u; let rB0 = v.iI.z & 65535u; let rB1 = v.iI.z >> 16u; let fA = v.iA.x; let fB = v.iA.y; let wB = v.iA.z;
-  var sp = vec3f(0.0); var sn = vec3f(0.0); let n = v.nrm.xyz;
+  var sp = vec3f(0.0); var sn = vec3f(0.0); let n = v.nrm.xyz; var ax = vec3f(0.0); var fd = vec3f(0.0); let cl = v.mf.w == 255u; let axr = vec3f(${FLAG_CONST.axis[0]}, v.pos.y, ${FLAG_CONST.axis[2]});
   for (var k = 0; k < 4; k++) {
     let wk = v.wt[k]; if (wk <= 0.0) { continue; } let b = v.j[k];
     var a0 = mix(fetchM(rA0, b, 0u), fetchM(rA1, b, 0u), fA); var a1 = mix(fetchM(rA0, b, 1u), fetchM(rA1, b, 1u), fA); var a2 = mix(fetchM(rA0, b, 2u), fetchM(rA1, b, 2u), fA);
     if (wB > 0.0) { let b0 = mix(fetchM(rB0, b, 0u), fetchM(rB1, b, 0u), fB); let b1 = mix(fetchM(rB0, b, 1u), fetchM(rB1, b, 1u), fB); let b2 = mix(fetchM(rB0, b, 2u), fetchM(rB1, b, 2u), fB); a0 = mix(a0, b0, wB); a1 = mix(a1, b1, wB); a2 = mix(a2, b2, wB); }
     sp += wk * vec3f(dot(a0.xyz, v.pos) + a0.w, dot(a1.xyz, v.pos) + a1.w, dot(a2.xyz, v.pos) + a2.w); sn += wk * vec3f(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n));
+    if (cl) { ax += wk * vec3f(dot(a0.xyz, axr) + a0.w, dot(a1.xyz, axr) + a1.w, dot(a2.xyz, axr) + a2.w); fd += wk * vec3f(a0.x, a1.x, a2.x); }
   }
-  return finish(v, sp, sn);
+  return finish(v, sp, sn, ax, fd);
 }
 @vertex fn vs_near(v: VIn) -> FOut {
-  let slot = v.iI.y; var sp = vec3f(0.0); var sn = vec3f(0.0); let n = v.nrm.xyz;
+  let slot = v.iI.y; var sp = vec3f(0.0); var sn = vec3f(0.0); let n = v.nrm.xyz; var ax = vec3f(0.0); var fd = vec3f(0.0); let cl = v.mf.w == 255u; let axr = vec3f(${FLAG_CONST.axis[0]}, v.pos.y, ${FLAG_CONST.axis[2]});
   for (var k = 0; k < 4; k++) {
     let wk = v.wt[k]; if (wk <= 0.0) { continue; } let o = slot * 183u + v.j[k] * 3u; let a0 = poseB[o]; let a1 = poseB[o + 1u]; let a2 = poseB[o + 2u];
     sp += wk * vec3f(dot(a0.xyz, v.pos) + a0.w, dot(a1.xyz, v.pos) + a1.w, dot(a2.xyz, v.pos) + a2.w); sn += wk * vec3f(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n));
+    if (cl) { ax += wk * vec3f(dot(a0.xyz, axr) + a0.w, dot(a1.xyz, axr) + a1.w, dot(a2.xyz, axr) + a2.w); fd += wk * vec3f(a0.x, a1.x, a2.x); }
   }
-  return finish(v, sp, sn);
+  return finish(v, sp, sn, ax, fd);
 }
-@fragment fn fs_fig(i: FOut) -> @location(0) vec4f {
+@fragment fn fs_fig(i: FOut, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
   if (!fadeKeep(i.fade, fragXY(i.pos))) { discard; }
   if ((i32(i.mat) == ${MATC.HAIR_CARD} || i32(i.mat) == ${MATC.BEARD_CARD}) && i.fl > 0u && f32(i.fl & 31u) / 31.0 < ign(fragXY(i.pos))) { discard; }
-  let m = resolveMat(i32(i.mat), i.w); let N = normalize(i.n); let sh = shadowAt(i.wp); let ao = 0.8;
+  var m = resolveMat(i32(i.mat), i.w); var N = normalize(i.n); let sh = shadowAt(i.wp); let ao = 0.8;
+  if (i.uv.x >= 0.0) { let fk = i32((i.w.w >> 16u) & 255u); if (fk > 0) { m.alb = flagAlb(fk, i.uv, cfg.flagB); } if (!ff) { N = -N; } }
   return vec4f(fogged(lit(m.alb, m.rough, m.metal, N, i.wp, sh, ao), i.wp), 1.0);
 }
 // ---- far impostors: one instance per world figure. cfg = (r2, band, hysteresis, dab height in pixels): the impostor cross-fades in over r2 (1 +- band) in the figure's own scale (the same hash as figureScale: hsh(fig * 13 + 5)),

@@ -74,6 +74,7 @@ export class RenderHost {
     for (let t = t0; t < to; t += step) { applyAt(t); fx.update(t, cam); }
     applyAt(to); fx.update(to, cam);
   }
+  setFlagWind(o) { if (this.crowd) this.crowd.setFlagWind(o); }       // round 9: the wind and the clock of the cloth of flags
   frame(t, cam) {
     if (this.crowd) this.crowd.prepare(cam, t);
     return this.R.frame(t, cam);

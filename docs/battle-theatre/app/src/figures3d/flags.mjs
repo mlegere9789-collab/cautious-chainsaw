@@ -23,7 +23,7 @@ export const US_STARS = 34;                                                     
 /** The statutory star count of the national colour on a date (ISO yyyy-mm-dd): 34 to 3 July 1863, 35 from 4 July 1863 (West Virginia; evidence FIG-EV-STAR-COUNT-1863, unionStarsOn of evidence.mjs). Q03.2. */
 export function starsOn(dateISO) { if (!/^\d{4}-\d{2}-\d{2}/.test(String(dateISO))) throw new Error('starsOn: not an ISO date: ' + dateISO); return unionStarsOn(String(dateISO).slice(0, 10)); }
 // star arrangement by count: PLAUSIBLE-PROCEDURAL (no standard arrangement existed in the 1860s, FIG-EV-STAR-PATTERN-VARIED); only the count is the statute's
-const STAR_ROWS = { 34: [6, 5, 6, 5, 6, 6], 35: [7, 7, 7, 7, 7] };
+export const STAR_ROWS = { 34: [6, 5, 6, 5, 6, 6], 35: [7, 7, 7, 7, 7] };
 // cloth size in metres (hoist, fly): PLAUSIBLE-PROCEDURAL (F-FLAG-SIZE); real sizes by arm and issue are not in the repository
 export const FLAG_SIZE = { us_national: [1.65, 1.90], us_regimental_gap: [1.65, 1.90], irish_green_gap: [1.65, 1.90], anv_battle: [1.0, 1.0], cav_guidon: [0.70, 1.05], ambulance_gap: [0.9, 1.2] };
 const NS = { us_national: [4, 3], us_regimental_gap: [4, 3], irish_green_gap: [4, 3], anv_battle: [4, 3], cav_guidon: [4, 3], ambulance_gap: [4, 3] };

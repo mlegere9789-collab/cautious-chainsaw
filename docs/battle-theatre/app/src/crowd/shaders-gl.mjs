@@ -3,7 +3,9 @@
 //   NEAR   LOD0 parts: skinned from a per-figure 61 bone palette texture written by the CPU (anim3d sampleFigure + foot planting).
 //   IMP    far impostors: one instance per world figure (all of them), placed by the prototype's own place() from the unit / soldier tables; the baked views carry material ids, colours come from the outfit variant.
 import { MATC, NSLOT } from './tables.mjs';
+import { FLAG_CONST } from './flag-shader.mjs';
 import { LOD_DAB } from './lod.mjs';
+import { FLAG_GLSL } from './flag-shader.mjs';
 
 export const HEAD = `
 precision highp usampler2D; precision highp sampler2DArray;
@@ -34,41 +36,47 @@ float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00
 // every fragment of every level draws the same number n = fract(ign(pixel) + phase(figure)), so each pixel is drawn by exactly one of them. x = lo, y = hi (2.0 = no upper bound), z = the figure's phase.
 vec3 fadeOf(uint P, uint fig) { if (P == 0u) return vec3(0.0, 2.0, 0.0); uint hi = P >> 16u; return vec3(float(P & 65535u) / 65534.0, hi >= 65534u ? 2.0 : float(hi) / 65534.0, hsh(fig * 7u + 3u)); }
 bool fadeKeep(vec3 f, vec2 frag) { if (f.y > 1.5 && f.x <= 0.0) return true; float n = fract(ign(frag) + f.z); return n >= f.x && n < f.y; }
+${FLAG_GLSL}
 `;
 
-const OUT = `out vec3 vWp; out vec3 vN; flat out uint vMat; flat out uint vFl; flat out uvec4 vW; flat out vec3 vFade;`;
-const ATTR = `layout(location=0) in vec3 aPos; layout(location=1) in vec4 aNrm; layout(location=2) in uvec2 aMF; layout(location=3) in uvec4 aJ; layout(location=4) in vec4 aW;
+const OUT = `out vec3 vWp; out vec3 vN; flat out uint vMat; flat out uint vFl; flat out uvec4 vW; flat out vec3 vFade; out vec2 vUV;`;
+const ATTR = `layout(location=0) in vec3 aPos; layout(location=1) in vec4 aNrm; layout(location=2) in uvec4 aMF; layout(location=3) in uvec4 aJ; layout(location=4) in vec4 aW;
 layout(location=5) in vec4 iP; layout(location=6) in vec4 iA; layout(location=7) in uvec4 iI;`;
+// round 9 (flag-shader.mjs): the cloth of a flag (the marker byte aMF.w = 255, the u and v of the cloth in aMF.y and aMF.z) is displaced about its staff; every other vertex has vUV = -1
+const CLOTH_VARS = `bool cl = aMF.w == 255u; vec3 axp = vec3(0.0), fdr = vec3(0.0); vec3 axr = vec3(${FLAG_CONST.axis[0]}, aPos.y, ${FLAG_CONST.axis[2]});`;
+const CLOTH_ACC = `if (cl) { axp += wk * vec3(dot(a0.xyz, axr) + a0.w, dot(a1.xyz, axr) + a1.w, dot(a2.xyz, axr) + a2.w); fdr += wk * vec3(a0.x, a1.x, a2.x); }`;
 const FINISH = `
+  if (cl) flagCloth(sp, sn, axp, fdr, float(aMF.y) / 255.0, iP.z);
   uvec4 w = wordsOf(iI.x); float sc = iP.w > 1.5 ? 1.0 : statureOf(w); vec3 wp = vec3(iP.x, hAt(iP.x, iP.y), iP.y) + rotY(iP.z, sp * sc);
-  vWp = wp; vN = rotY(iP.z, normalize(sn + vec3(1e-6))); vMat = aMF.x; vFl = aMF.y; vW = w; vFade = fadeOf(iI.w, iI.x); gl_Position = vp * vec4(wp, 1.0);`;
+  vWp = wp; vN = rotY(iP.z, normalize(sn + vec3(1e-6))); vMat = aMF.x; vFl = aMF.y; vUV = cl ? vec2(float(aMF.y) / 255.0, float(aMF.z) / 255.0) : vec2(-1.0); vW = w; vFade = fadeOf(iI.w, iI.x); gl_Position = vp * vec4(wp, 1.0);`;
 
 // LOD1, LOD2 and horses: bone-matrix texture, two clips x two frames (A, B blended by iA.z); iI.y = rowsA (frame0 | frame1 << 16), iI.z = rowsB, iA.x / iA.y = the fraction between the frames
 export const MID_VS = `${ATTR}
 uniform highp sampler2D uBones; uniform int uTpf; ${OUT}
 void fetchM(uint g, int b, out vec4 r0, out vec4 r1, out vec4 r2) { int x = int(g & 1u) * uTpf + b * 3, y = int(g >> 1u); r0 = texelFetch(uBones, ivec2(x, y), 0); r1 = texelFetch(uBones, ivec2(x + 1, y), 0); r2 = texelFetch(uBones, ivec2(x + 2, y), 0); }
 void main() {
-  uint rA0 = iI.y & 65535u, rA1 = iI.y >> 16u, rB0 = iI.z & 65535u, rB1 = iI.z >> 16u; float fA = iA.x, fB = iA.y, wB = iA.z; vec3 sp = vec3(0.0), sn = vec3(0.0); vec3 n = aNrm.xyz;
+  uint rA0 = iI.y & 65535u, rA1 = iI.y >> 16u, rB0 = iI.z & 65535u, rB1 = iI.z >> 16u; float fA = iA.x, fB = iA.y, wB = iA.z; vec3 sp = vec3(0.0), sn = vec3(0.0); vec3 n = aNrm.xyz; ${CLOTH_VARS}
   for (int k = 0; k < 4; k++) { float wk = aW[k]; if (wk <= 0.0) continue; int b = int(aJ[k]); vec4 a0, a1, a2, c0, c1, c2;
     fetchM(rA0, b, a0, a1, a2); fetchM(rA1, b, c0, c1, c2); a0 = mix(a0, c0, fA); a1 = mix(a1, c1, fA); a2 = mix(a2, c2, fA);
     if (wB > 0.0) { vec4 b0, b1, b2; fetchM(rB0, b, b0, b1, b2); fetchM(rB1, b, c0, c1, c2); b0 = mix(b0, c0, fB); b1 = mix(b1, c1, fB); b2 = mix(b2, c2, fB); a0 = mix(a0, b0, wB); a1 = mix(a1, b1, wB); a2 = mix(a2, b2, wB); }
-    sp += wk * vec3(dot(a0.xyz, aPos) + a0.w, dot(a1.xyz, aPos) + a1.w, dot(a2.xyz, aPos) + a2.w); sn += wk * vec3(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n)); }
+    sp += wk * vec3(dot(a0.xyz, aPos) + a0.w, dot(a1.xyz, aPos) + a1.w, dot(a2.xyz, aPos) + a2.w); sn += wk * vec3(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n)); ${CLOTH_ACC} }
   ${FINISH}
 }`;
 // LOD0: the palette of figure iI.y (slot) is 61 bones x 3 texels of the pose texture
 export const NEAR_VS = `${ATTR}
 uniform highp sampler2D uPoseL0; ${OUT}
 void main() {
-  int slot = int(iI.y); vec3 sp = vec3(0.0), sn = vec3(0.0); vec3 n = aNrm.xyz;
+  int slot = int(iI.y); vec3 sp = vec3(0.0), sn = vec3(0.0); vec3 n = aNrm.xyz; ${CLOTH_VARS}
   for (int k = 0; k < 4; k++) { float wk = aW[k]; if (wk <= 0.0) continue; int b = int(aJ[k]) * 3; vec4 a0 = texelFetch(uPoseL0, ivec2(b, slot), 0), a1 = texelFetch(uPoseL0, ivec2(b + 1, slot), 0), a2 = texelFetch(uPoseL0, ivec2(b + 2, slot), 0);
-    sp += wk * vec3(dot(a0.xyz, aPos) + a0.w, dot(a1.xyz, aPos) + a1.w, dot(a2.xyz, aPos) + a2.w); sn += wk * vec3(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n)); }
+    sp += wk * vec3(dot(a0.xyz, aPos) + a0.w, dot(a1.xyz, aPos) + a1.w, dot(a2.xyz, aPos) + a2.w); sn += wk * vec3(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n)); ${CLOTH_ACC} }
   ${FINISH}
 }`;
-export const FIG_FS = `in vec3 vWp; in vec3 vN; flat in uint vMat; flat in uint vFl; flat in uvec4 vW; flat in vec3 vFade; out vec4 o; uniform float uAo;
+export const FIG_FS = `in vec3 vWp; in vec3 vN; flat in uint vMat; flat in uint vFl; flat in uvec4 vW; flat in vec3 vFade; in vec2 vUV; out vec4 o; uniform float uAo;
 void main() {
   if (!fadeKeep(vFade, gl_FragCoord.xy)) discard;
   if ((int(vMat) == ${MATC.HAIR_CARD} || int(vMat) == ${MATC.BEARD_CARD}) && vFl > 0u && float(vFl & 31u) / 31.0 < ign(gl_FragCoord.xy)) discard;
-  MatR m = resolveMat(int(vMat), vW); vec3 N = normalize(vN); float sh = shadowAt(vWp); float ao = uAo > 0.5 ? clamp(0.55 + 0.45 * smoothstep(0.0, 1.2, vWp.y - hAt(vWp.x, vWp.z)), 0.0, 1.0) : 0.8;
+  MatR m = resolveMat(int(vMat), vW); vec3 N = normalize(vN);
+  if (vUV.x >= 0.0) { int fk = int((vW.w >> 16u) & 255u); if (fk > 0) m.alb = flagAlb(fk, vUV); if (!gl_FrontFacing) N = -N; } float sh = shadowAt(vWp); float ao = uAo > 0.5 ? clamp(0.55 + 0.45 * smoothstep(0.0, 1.2, vWp.y - hAt(vWp.x, vWp.z)), 0.0, 1.0) : 0.8;
   o = vec4(fogged(lit(m.alb, m.rough, m.metal, N, vWp, sh, ao), vWp), 1.0);
 }`;
 export const NOFS = '#version 300 es\nprecision highp float; out vec4 o; void main() { o = vec4(0.0); }';

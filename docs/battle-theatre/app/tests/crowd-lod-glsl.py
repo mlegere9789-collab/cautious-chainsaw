@@ -93,9 +93,9 @@ src_gl = open(os.path.join(BT, 'app/src/crowd/gl.mjs'), encoding='utf8').read()
 set_names = set(re.findall(r"set\('(\w+)'", src_gl)); loc_names = set(re.findall(r"getUniformLocation\([^,)]+,\s*'(\w+)'\)", src_gl))
 SAMPLERS = ['uBones', 'uPoseL0', 'uInst', 'uVarInfo', 'uVarPal', 'uPal', 'uImp', 'uImpMeta']
 if set_names != set(SAMPLERS): fail(f'gl.mjs sets {sorted(set_names)}, this test expects {SAMPLERS}')
-if not {'uTpf', 'uR', 'uAo'} <= loc_names: fail(f'gl.mjs looks up {sorted(loc_names)}, this test expects uTpf, uR and uAo among them')
+if not {'uTpf', 'uR', 'uAo', 'uFlagA', 'uFlagB'} <= loc_names: fail(f'gl.mjs looks up {sorted(loc_names)}, this test expects uTpf, uR, uAo, uFlagA and uFlagB among them')
 EXPECT = {                                          # the program, the uniform, the GLSL type gl.mjs's setter needs: every one of them must be ACTIVE (the browser skips a null location without a word)
-  'c-mid': {'uTpf': 'int', 'uAo': 'float', 'uBones': 'sampler2D'}, 'c-midS': {'uTpf': 'int', 'uBones': 'sampler2D'}, 'c-near': {'uAo': 'float', 'uPoseL0': 'sampler2D'}, 'c-nearS': {'uPoseL0': 'sampler2D'},
+  'c-mid': {'uTpf': 'int', 'uAo': 'float', 'uBones': 'sampler2D', 'uFlagA': 'vec4', 'uFlagB': 'vec4'}, 'c-midS': {'uTpf': 'int', 'uBones': 'sampler2D', 'uFlagA': 'vec4'}, 'c-near': {'uAo': 'float', 'uPoseL0': 'sampler2D', 'uFlagA': 'vec4', 'uFlagB': 'vec4'}, 'c-nearS': {'uPoseL0': 'sampler2D', 'uFlagA': 'vec4'},       # round 9: the wind, the clock and the star counts of the cloth of flags (flag-shader.mjs)
   'c-imp': {'uR': 'vec4', 'uImp': 'sampler2DArray', 'uImpMeta': 'sampler2D'}}
 for pn, want in EXPECT.items():
     act = res['programs'][pn]['active']

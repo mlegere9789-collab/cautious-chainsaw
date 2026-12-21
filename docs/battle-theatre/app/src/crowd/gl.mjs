@@ -15,6 +15,7 @@ export class CrowdGL {
     R.finishProgs();
     for (const p of Object.values(P)) { gl.useProgram(p); const set = (n, u) => { const l = gl.getUniformLocation(p, n); if (l) gl.uniform1i(l, u); };
       set('uBones', U.bones); set('uPoseL0', U.pose); set('uInst', U.inst); set('uVarInfo', U.varInfo); set('uVarPal', U.varPal); set('uPal', U.pal); set('uImp', U.imp); set('uImpMeta', U.impMeta); }
+    this.flagLoc = new Map(Object.values(P).map(p => [p, [gl.getUniformLocation(p, 'uFlagA'), gl.getUniformLocation(p, 'uFlagB')]]));      // round 9: the wind and the clock of the cloth of flags, and the star counts
     this.loc = { uTpf: gl.getUniformLocation(P.mid, 'uTpf'), uR: gl.getUniformLocation(P.imp, 'uR'), aoMid: gl.getUniformLocation(P.mid, 'uAo'), aoNear: gl.getUniformLocation(P.near, 'uAo') };
     const T = (unit, w, h, ifmt, fmt, type, data, filter = gl.NEAREST, bytes = 0) => {
       const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, ifmt, w, h);
@@ -47,7 +48,7 @@ export class CrowdGL {
       gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.bufferData(gl.ARRAY_BUFFER, ms.vb.byteLength, gl.DYNAMIC_DRAW); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ms.vb, 0, ms.nv * VERTEX_STRIDE);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ms.ib.byteLength, gl.DYNAMIC_DRAW); gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, ms.ib, 0, ms.ni);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, VERTEX_STRIDE, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, VERTEX_STRIDE, 12);
-      gl.enableVertexAttribArray(2); gl.vertexAttribIPointer(2, 2, gl.UNSIGNED_BYTE, VERTEX_STRIDE, 16); gl.enableVertexAttribArray(3); gl.vertexAttribIPointer(3, 4, gl.UNSIGNED_BYTE, VERTEX_STRIDE, 20); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.UNSIGNED_BYTE, true, VERTEX_STRIDE, 24);
+      gl.enableVertexAttribArray(2); gl.vertexAttribIPointer(2, 4, gl.UNSIGNED_BYTE, VERTEX_STRIDE, 16); gl.enableVertexAttribArray(3); gl.vertexAttribIPointer(3, 4, gl.UNSIGNED_BYTE, VERTEX_STRIDE, 20); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.UNSIGNED_BYTE, true, VERTEX_STRIDE, 24);
       for (const l of [5, 6, 7]) { gl.enableVertexAttribArray(l); gl.vertexAttribDivisor(l, 1); }
       this.meshVer = ms.version; this.meshBytes = ms.vb.byteLength + ms.ib.byteLength; this.R.mem.buffers += this.meshBytes - (this.trackedMesh || 0); this.trackedMesh = this.meshBytes;
     } else {
@@ -77,7 +78,7 @@ export class CrowdGL {
     const gl = this.gl, F = this.F, P = this.P; if (!F || !F.draws.length) return; this.bindAll(); gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.instB); let cur = null, curBank = null, draws = 0, tris = 0, inst = 0;
     for (const d of F.draws) {
       const prog = d.near ? (shadow ? P.nearS : P.near) : (shadow ? P.midS : P.mid);
-      if (prog !== cur) { gl.useProgram(prog); cur = prog; curBank = null; const ao = d.near ? this.loc.aoNear : this.loc.aoMid; if (!shadow && ao) gl.uniform1f(ao, d.near ? 1 : 0); }
+      if (prog !== cur) { gl.useProgram(prog); cur = prog; curBank = null; const fl = this.flagLoc.get(prog), fw = F.flag; if (fl && fw) { if (fl[0]) gl.uniform4f(fl[0], fw.x, fw.z, fw.speed, fw.t); if (fl[1]) gl.uniform4f(fl[1], fw.stars, fw.anvStars, 0, 0); } const ao = d.near ? this.loc.aoNear : this.loc.aoMid; if (!shadow && ao) gl.uniform1f(ao, d.near ? 1 : 0); }
       if (!d.near && d.bank !== curBank) { curBank = d.bank; gl.activeTexture(gl.TEXTURE0 + U.bones); gl.bindTexture(gl.TEXTURE_2D, this.tex['b_' + d.bank]); const loc = gl.getUniformLocation(prog, 'uTpf'); gl.uniform1i(loc, this.S.banks[d.bank].tpf); }
       const o = d.off; gl.vertexAttribPointer(5, 4, gl.FLOAT, false, 48, o); gl.vertexAttribPointer(6, 4, gl.FLOAT, false, 48, o + 16); gl.vertexAttribIPointer(7, 4, gl.UNSIGNED_INT, 48, o + 32);
       gl.drawElementsInstanced(gl.TRIANGLES, d.count, gl.UNSIGNED_INT, d.first * 4, d.n); draws++; tris += d.count / 3 * d.n; inst += d.n;

@@ -88,8 +88,10 @@ export class Crowd {
     this.host.animT = animT; if (this.driver.anim.bus.stats && (this.host.fxWants !== false)) this._ensureAnimators(6);
     const t1 = performance.now(); this._build(n, tSec); const t2 = performance.now();
     this.stats.selectMs = t1 - t0; this.stats.animMs = t2 - t1; this.stats.bakeMs = this.bank.bakeMs; this.stats.far = w.count - n; this.stats.listed = n; this.stats.r0e = ls.r0e; this.stats.budgetCut = ls.budgetCut; this.stats.bands = ls.bands.slice();
-    const F = this.frameData; F.impostors = true; F.nWorld = w.count; F.r2 = rad.r2; F.band = this.lod.band; F.hyst = this.lod.hyst; F.dabPx = this.lod.dabPx; this.be.upload(F);
+    const F = this.frameData; F.impostors = true; F.nWorld = w.count; F.r2 = rad.r2; F.band = this.lod.band; F.hyst = this.lod.hyst; F.dabPx = this.lod.dabPx; F.flag = this.flagWind || (this.flagWind = { x: 0, z: 0, speed: 0, t: 0, stars: 34, anvStars: 13 }); this.be.upload(F);
   }
+  // round 9 (flag-shader.mjs): the wind of the weather timeline in the theatre's frame (a unit vector and a speed), the clock in seconds, and the star counts the cloth of the flags is drawn with
+  setFlagWind(o) { const f = this.flagWind || (this.flagWind = { x: 0, z: 0, speed: 0, t: 0, stars: 34, anvStars: 13 }); f.x = o.x || 0; f.z = o.z || 0; f.speed = o.speed || 0; f.t = o.t || 0; if (o.stars) f.stars = o.stars; if (o.anvStars) f.anvStars = o.anvStars; }
   // the structures' draw lists (Structures.drawLists + the works mesh): a function of the time in minutes; null when the structures layer is off
   setExtrasSource(fn) { this.extraSrc = fn; this._exT = null; }
   // anim3d placement hook (events carry world positions): k = -1 the unit's centre; the current frame's tables (events of the window just before now)
