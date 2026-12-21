@@ -1,0 +1,99 @@
+{
+ "batch": "b07",
+ "reader": "first reader (independent)",
+ "snapshot": "1c2f6295102baf8568f7ed35cf0c7e8a21f3430e",
+ "lines": 68,
+ "counts": {
+  "main": {
+   "ok": 32,
+   "defect": 5,
+   "borderline": 2
+  },
+  "all": {
+   "ok": 56,
+   "defect": 6,
+   "borderline": 6
+  },
+  "s2": {
+   "ok": 5
+  },
+  "s1": {
+   "ok": 19,
+   "defect": 1,
+   "borderline": 4
+  }
+ },
+ "defect_ids": [
+  {
+   "id": "us-2c-2d3d:0236",
+   "sample": "main",
+   "class": "DAY_WIDE"
+  },
+  {
+   "id": "cs-heth:0137",
+   "sample": "s1",
+   "class": "DAY_WIDE;VALUE_NOTE_FACT_OUTSIDE_QUOTE"
+  },
+  {
+   "id": "us-1c:0486",
+   "sample": "main",
+   "class": "VALUE_FACT_OUTSIDE_QUOTE"
+  },
+  {
+   "id": "cs-anderson:0173",
+   "sample": "main",
+   "class": "DAY_WIDE"
+  },
+  {
+   "id": "us-1c:0328",
+   "sample": "main",
+   "class": "DAY_WIDE"
+  },
+  {
+   "id": "us-1c:0322",
+   "sample": "main",
+   "class": "DAY_WIDE"
+  }
+ ],
+ "borderline_ids": [
+  {
+   "id": "us-6c:0157",
+   "sample": "main",
+   "class": "NOTE_OMITS_SAME_REPORT_DAY"
+  },
+  {
+   "id": "us-3c-1d:0115",
+   "sample": "s1",
+   "class": "NOTE_FACT_OUTSIDE_QUOTE"
+  },
+  {
+   "id": "us-3c-1d:0435",
+   "sample": "s1",
+   "class": "VALUE_FACT_OUTSIDE_QUOTE"
+  },
+  {
+   "id": "army-hq:0201",
+   "sample": "s1",
+   "class": "VALUE_SCOPE_DROPPED"
+  },
+  {
+   "id": "cs-cav:0089",
+   "sample": "s1",
+   "class": "PLACE_NOT_AS_PRINTED"
+  },
+  {
+   "id": "us-6c:0255",
+   "sample": "main",
+   "class": "VALUE_PRINTED_NOT_AS_PRINTED"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every held source text was found at its offset and every scan page (OR27-1, OR27-2 and Benedict, Vermont in the Civil War vol.2 p.426) was rendered at 300 dpi and read by eye for the image_row, ocr_corrected, image_read and digit-bearing lines",
+ "method": "Each line was read in full against the held text at its offset (raw file, UTF-8, newline kept), against its anchors and as_of_basis, its supersession and conflict siblings in the same group file, and, for table, return, image_read and ocr_corrected lines and the lines whose ordinal or figure decides the claim, against the scan page rendered from tmp/kit-plan/or27-pdf (OR27) or tmp/digits2/pdf (Benedict) at 300 dpi. Declared conventions (DEC-QC18-LABEL, DEC-QC18-SUPERSEDE, DEC-QC19-HEADING, DEC-QC19-SUPERSEDE, DEC-QC19-TIER, DEC-QC19-LISTDAY, DEC-OCR-DIGIT/NAME) were not flagged.",
+ "pattern_noted": "Five of the six defects are list/report lines whose day stays at the unit's whole span although a held source of the same unit dates the event to one day (DEC-QC19-LISTDAY was applied to 17 lines but not to these): us-2c-2d3d:0236 (Steele, 3 July, Curtis R112), cs-heth:0137 (Parks, 3 July, Clark), cs-anderson:0173 (Gardner, 2 July, CMH Florida), us-1c:0328 (Clark, 1 July, NY-GB-1900 offset 46248), us-1c:0322 (Keeler, 1 July, NY-GB-1900 offset 28320). A sweep of the officer/commander lines of the 26 groups for a same-unit state-volume or history passage that dates the event would likely find more.",
+ "digit_notes": [
+  "us-cav:0170 prints the 7th Michigan killed-enlisted figure in a glyph that reads like 18 at 300 dpi; 13 is the only reading that fits the row (100) and the brigade column (31); the same glyph shape prints the brigade totals 31 and 134 as 81 and 184. Accepted, disclosed in the note.",
+  "us-cav:0182: the text layer reads 4,847 for the Second Division enlisted figure; the column sum (12,441) proves 4,347.",
+  "cs-heth:0089: the quote keeps the text layer \"10\"; the value 16 is the scan reading (16+144+517 = 677); note says so."
+ ]
+}
