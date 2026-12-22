@@ -903,6 +903,29 @@ def qc23b_tests():
     ok('QC-23 probe: a relative day word opens the next day', DP.day_sections_seq('On July 2 we engaged the enemy, fired and charged; many were killed and wounded.\n\nEarly upon the following morning we moved to the rear.')[3] <= 2)
 
 
+def qc26b_tests():
+    import kit_evidence_qc26b as Q
+    n = {'type': 'evidence', 'id': 'army-hq:0900', 'unit_id': 'default.union.infantry', 'field': 'dress', 'tier': 'inferred', 'basis': 'report_text',
+         'note': 'Report of the chief quartermaster of the Third Corps, 24 May 1863, on the Chancellorsville marches: the men were limited to one great-coat. Inferred.'}
+    ok('QC-26 NULL_ASOF_DATED_NOTE: no as_of and a note that dates the report', [c for c, _m in Q.line_findings(n)] == ['NULL_ASOF_DATED_NOTE'])
+    ok('QC-26 NULL_ASOF_DATED_NOTE: an as_of, or a note that says the line carries no day, is no hit', not Q.line_findings(dict(n, as_of='1863-04-29/1863-05-24'))
+       and not Q.line_findings(dict(n, note=n['note'] + ' The report prints no day for the state, so the line carries no as_of.')))
+    ok('QC-26 NULL_ASOF_DATED_NOTE: a date beyond the first 160 characters (another paper) is not read', not Q.line_findings(dict(n, note='Haskell on the hospitals: ' + 'x' * 160 + ' the circular of 24 March 1862.')))
+    c = {'type': 'evidence', 'id': 'cs-heth:0900', 'unit_id': 'cs-3c-heth-pettigrew-26nc', 'field': 'commander', 'basis': 'organization_table', 'tier': 'inferred', 'as_of': '1863-07-01/1863-07-03',
+         'quote': 'Col. Henry K. Burgwyn, jr.', 'value': {'name': 'Henry K. Burgwyn, jr.', 'rank': 'Colonel', 'order': 1},
+         'anchor': [{'text': 'Cul. Collett Leventhorpe. 26th North Carolina: Col. Henry K. Burgwyn, jr. Capt. H. C. Albright. 47th North Carolina,', 'offset': 5}],
+         'note': "The unit's designation (26th North Carolina) is printed in the row just before the quote; the quote begins at the person, so the line is inferred from the table position."}
+    e = {'unit_id': 'cs-3c-heth-pettigrew-26nc', 'name': '26th NC', 'level': 'regiment', 'search_terms': ['26th North Carolina']}
+    ok('QC-26 TIER_COMMANDER_ANCHORED: an anchor that holds the man beside the unit of an inferred table commander', [x for x, _m in Q.line_findings(c, e)] == ['TIER_COMMANDER_ANCHORED'])
+    ok('QC-26 TIER_COMMANDER_ANCHORED: documented, another note or an anchor without the unit is no hit', not Q.line_findings(dict(c, tier='documented'), e) and not Q.line_findings(dict(c, note='The quote does not hold the commander.'), e)
+       and not Q.line_findings(dict(c, anchor=[{'text': 'Col. Henry K. Burgwyn, jr. Capt. H. C. Albright.', 'offset': 5}]), e))
+    a = {'type': 'evidence', 'id': 'cs-hood:0900', 'unit_id': 'cs-1c-hood-law-4al', 'field': 'casualties', 'basis': 'report_statement', 'tier': 'documented', 'as_of': '1863-07-01/1863-07-03',
+         'note': "Footnote of the Addenda return (p. 339): 'According to regimental reports, the total loss was' (killed, wounded and missing together; no division by kind). The list names the Fourth Alabama with 87."}
+    ok('QC-26 ADDENDA_FOOTNOTE_OWN_REPORT: a documented footnote line of the Addenda return that names no report', [x for x, _m in Q.line_findings(a)] == ['ADDENDA_FOOTNOTE_OWN_REPORT'])
+    ok('QC-26 ADDENDA_FOOTNOTE_OWN_REPORT: inferred, the footnote that prints no day and the regiment\'s own report named is no hit', not Q.line_findings(dict(a, tier='inferred', as_of='1863-07-02/1863-07-03',
+       note=a['note'] + " The footnote prints no day; the span is read from the regiment's own report (Lieut. Col. Scruggs, OR27-2-R443 pp. 391-392).")))
+
+
 def main():
     tests()
     qc16_tests()
@@ -925,6 +948,7 @@ def main():
     qc26a_tests()
     qc24c_tests()
     qc25c_tests()
+    qc26b_tests()
     qc18_tests()
     plan_tests()
     try:
