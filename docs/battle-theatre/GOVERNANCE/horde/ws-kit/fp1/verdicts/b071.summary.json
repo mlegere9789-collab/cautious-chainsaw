@@ -1,0 +1,35 @@
+{
+ "batch": "b071",
+ "lines": 68,
+ "counts": {
+  "ok": 52,
+  "defect": 6,
+  "borderline": 10,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-hood:0123",
+  "cs-art-1c:0129",
+  "cs-art-1c:0106",
+  "cs-early:0129",
+  "cs-art-2c:0090",
+  "cs-art-2c:0138"
+ ],
+ "borderline_ids": [
+  "cs-hood:0128",
+  "cs-art-2c:0076",
+  "cs-art-2c:0077",
+  "cs-art-2c:0078",
+  "cs-art-2c:0079",
+  "cs-early:0124",
+  "cs-early:0128",
+  "cs-johnson:0121",
+  "cs-johnson:0122",
+  "cs-johnson:0123"
+ ],
+ "unreadable": [],
+ "method": "every line: quote located at its offset with page and report id from the leaf map (all 68 agree; no ENDPAGE); text of the report read around the quote; every digit, ordinal, day, initial and name that decides a claim read on a 300 dpi render of the held scan (OR27-2 pdf pages for printed pp.401-403, 408-410, 413-415, 424, 427-428, 432-434, 436-437, 443, 448-449, 458, 464, 471, 486, 488, 490, 493, 495, 497, 506) and the stored crops digit-reads/cs-hood-0153.png and cs-art-2c-0126.png viewed; p.458 gun table checked column by column against all 16 lines and the printed totals. Nothing unreadable. Private renders deleted.",
+ "notes": [
+  "cs-art-1c:0094 corrects 13-pounder to 12-pounder in plain ocr_corrected form with a 200 dpi page image and no image_read crop; the scan reading is right and the form is the older accepted one, so ok."
+ ]
+}
