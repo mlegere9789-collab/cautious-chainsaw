@@ -1,0 +1,90 @@
+{
+ "batch": "b04",
+ "reader": "first reader (independent)",
+ "snapshot": "75feef2d3ad50326ac3538eccc1730d3c244a23b",
+ "lines": 68,
+ "counts_by_sample": {
+  "main": {
+   "ok": 33,
+   "defect": 3,
+   "borderline": 5,
+   "unreadable": 1
+  },
+  "s1": {
+   "ok": 22,
+   "borderline": 1
+  },
+  "s2": {
+   "ok": 3
+  }
+ },
+ "counts_all": {
+  "ok": 58,
+  "defect": 3,
+  "borderline": 6,
+  "unreadable": 1
+ },
+ "defects": [
+  {
+   "id": "us-11c:0106",
+   "sample": "main",
+   "class": "note_wrong_date"
+  },
+  {
+   "id": "us-1c:0517",
+   "sample": "main",
+   "class": "note_misstates_source"
+  },
+  {
+   "id": "us-cav:0195",
+   "sample": "main",
+   "class": "conflict_key_missing"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-3c-1d:0247",
+   "sample": "main",
+   "class": "note_page"
+  },
+  {
+   "id": "us-2c-1d:0320",
+   "sample": "main",
+   "class": "value_note_unprinted"
+  },
+  {
+   "id": "us-3c-1d:0144",
+   "sample": "main",
+   "class": "note_unprinted"
+  },
+  {
+   "id": "us-art-reserve-horse:0265",
+   "sample": "s1",
+   "class": "note_not_held"
+  },
+  {
+   "id": "us-5c:0244",
+   "sample": "main",
+   "class": "unit_attribution"
+  },
+  {
+   "id": "us-3c-1d:0416",
+   "sample": "main",
+   "class": "value_incomplete"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-6c:0203",
+   "sample": "main",
+   "reason": "scan_not_held",
+   "detail": "decisive digits 28 officers / 328 men (356) rest on the text layer of Pennsylvania at Gettysburg vol. 2 (state volume, no scan held; listed in qc25/SCANLESS-FIGURES.json), no second held text prints the 96th PA's 30 June strength. Everything else was read: letter of the Adjutant-General's Office, Washington, November 25, 1889, to Col. John P. Nicholson; 'Strength at Gettysburg. Present for duty, June 30, 28 officers and 328 men.' on p.1103; 28+328=356; anchor names the Ninety-sixth Pennsylvania; as_of 30 June matches."
+  }
+ ],
+ "method": "Each line was read against the frozen snapshot text (tmp/library, tmp/kit-*) with the context of the quote, the report heading and the sibling lines; every line whose quote, value or note carried a digit, ordinal or day was rendered from the held scan (OR27 PDFs at 300 dpi; Ohio dedication, PA at Gettysburg vol.1 and Floyd from tmp/digits2/pdf) and read by eye; qc24/DAYTOKENS.json and qc25/FIGURETOKENS.json consulted for the known misreads.",
+ "notes": [
+  "Digits read on a held scan: every OR27 line (PDFs under tmp/kit-plan/or27-pdf, 300 dpi), Ohio dedication p.31 (us-11c:0189, 0190), Pennsylvania at Gettysburg vol.1 p.173 (us-cav:0260), Floyd p.197 (us-3c-1d:0416).",
+  "Digits or days read on the text layer of a held volume only, corroborated by a second held text where one exists: Fox (us-3c-2d:0178 against Bailey OR27-1 p.573; us-2c-2d3d:0154 against Joslin; us-2c-2d3d:0157 text layer only, figure and sense unchallenged), Pennsylvania at Gettysburg 1904/1914 (us-3c-1d:0247, 0239, 0234, us-6c:0246), Early (cs-early:0179, cs-johnson:0188), Bates (army-hq:0095), Judson (us-5c:0244), Stevens (us-3c-1d:0366), Strouss/Magnin addresses.",
+  "The one line whose decisive digits could not be checked on a scan or a second held text is unreadable (us-6c:0203, PA-GB-1914-v2 p.1103, no scan held)."
+ ]
+}
