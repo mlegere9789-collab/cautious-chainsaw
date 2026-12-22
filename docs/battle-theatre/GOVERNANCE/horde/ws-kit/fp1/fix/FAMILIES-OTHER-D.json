@@ -1,0 +1,27 @@
+{
+ "_doc": "FP1 fix lane D: hits of the families probed by lane D over all 26 groups, in groups that lane D does not own (not edited by lane D). Probes: the text of every evidence line of the 26 groups at the snapshot 4359b932 (origin/main-2hmypf).",
+ "NOTE_LINE_POINTER": {
+  "rule": "tools/bt/kit_evidence_fp1d.py, a warning in lane D (advisory) because of these 7 lines; promote to error when they are fixed: a note, value note or waiver that points at another evidence line with '(next line)', '(previous line)', '(line above)', '(line below)' or 'see its note'",
+  "us-11c": ["us-11c:0227"],
+  "us-1c": ["us-1c:0391", "us-1c:0408", "us-1c:0511"],
+  "us-2c-2d3d": ["us-2c-2d3d:0146", "us-2c-2d3d:0459", "us-2c-2d3d:0540"]
+ },
+ "NOTE_REANCHORED": {"rule": "kit_evidence_fp1d.py", "other_groups": []},
+ "NOTE_TITLE_CUT": {"rule": "kit_evidence_fp1d.py", "other_groups": []},
+ "artillery_men_column_of_the_returns_of_10_20_30_june_and_31_july": {
+  "finding": "the 20 June column of OR27-1 p. 151 (equipped artillery men) does not add (cells 598, 538, 651, 1,008, 630, 377, 2,787 = 6,589 against the printed 6,584); every line that holds row[8] of that table in the 26 groups is in lane D's groups (us-2c-1d:0437, 0439, 0440; us-3c-1d:0132, 0134); the 10 June, 30 June and 31 July rows of other groups were not read against their column sums",
+  "other_groups": []
+ },
+ "note_says_the_unit_was_not_on_the_field_on_1_July_for_a_headquarters_row": {
+  "finding": "the sentence 'The unit was not on the field on 1 July: the First Division of the Second Corps was at Taneytown ...' stands in 28 lines, all of us-2c-1d; the two headquarters rows (us-2c-1d:0118, 0119) were corrected; the corps row (us-2c-1d:0117) and the division row (us-2c-1d:0116) carry the same sentence and were not ruled on (Hancock reached the field at 3 p. m. on 1 July with part of his staff, OR27-1-R076 p. 368)",
+  "other_groups": []
+ },
+ "designation_nickname_in_a_roster_row_that_the_table_does_not_print": {
+  "finding": "a nickname in value.designation that no quote, anchor or note sources (DEC-QC24C-TABLEHEADING (2)); fixed in us-3c-2d:0012",
+  "candidates_outside_lane_D": ["cs-johnson:0019 (not read)"]
+ },
+ "span_the_statement_describes_template": {
+  "finding": "the note sentence 'are the span the statement describes, not a day the report prints near the quotation' attributes a span to a statement that describes none where the days come from the unit's own report; fixed where a second reader named it (us-3c-2d:0147, 0176, 0122, 0132); the sentence stands in other lines and groups that were not read for it",
+  "counts_by_group": {"us-5c": 2, "us-6c": 3, "cs-johnson": 5, "cs-cav": 2, "us-2c-2d3d": 32, "us-2c-1d": 4, "us-3c-2d": 10, "us-1c": 8, "us-11c": 3, "cs-hood": 1, "us-12c": 3, "us-3c-1d": 12, "cs-heth": 1}
+ }
+}

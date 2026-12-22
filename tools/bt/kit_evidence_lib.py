@@ -305,6 +305,11 @@ ERRORS.update([
     ('TIME_OF_DAY_NOTE_VS_BASIS', 'a note that says evening where the as_of_basis text of the line prints afternoon and no quote, anchor or basis prints evening (advisory)'),
 ])
 ERRORS.update([
+    ('NOTE_LINE_POINTER', 'a free-text member (note, value.note, an item note, waive_numbers, a waiver reason) that points at another evidence line with "(next line)", "(previous line)", "(line above)", "(line below)" or "see its note": the shipped text is read without the file order (kit_evidence_fp1d.py)'),
+    ('NOTE_REANCHORED', 'a note that says the line was re-anchored to the re-fetched text of the source (see the source line): an edit history that also points at a line of the file (DEC-QC23-EDITHISTORY; kit_evidence_fp1d.py)'),
+    ('NOTE_TITLE_CUT', 'a note that cites a work by a title cut in the middle of a word or of the title ("a History of the 148th Pennsylvan p. 760"): the citation cannot be followed (kit_evidence_fp1d.py)'),
+])
+ERRORS.update([
     ('NOTE_MEADE_MISQUOTE', 'a note that quotes General Meade\'s report (OR27-1-R006, p. 116) in the text layer\'s misreading, "At 3 p. m. the Sixth Corps arrived, after a march of 33 miles": the scan prints 2 p. m. and 32 miles (kit_evidence_qc27a.MISQUOTES lists the scan-contradicted sentences a note may not quote)'),
     ('NOTE_PAGE_BEYOND_REPORT', 'a note that cites a report of the Official Records as "R### pp. A-B" where B is a page that holds only the running head and the title of the next report: the index ends a record there; qc27/REPORT-LAST-PAGES.json gives the last page that has text of the report (the citation of a page beyond the end of the report)'),
     ('NOTE_DPI_RECORD', 'a note or value note that names the resolution of a scan reading ("read at 400 dpi", "(300 dpi)") where no record of the line carries a reading at that dpi: image.dpi, image_read.dpi, the entry of digit-scan-record.json (lines: the dpi of its method; note_readings: dpi or dpis for the line); read the scan again at the stated dpi and record it, or say the dpi of the recorded reading'),
@@ -982,3 +987,11 @@ if __name__ == '__main__':
         except Exception:
             pass
     sys.exit(main(sys.argv[1:]))
+ERRORS.update([
+    ('WAIVER_SCAN_HELD', 'a note, value note or waiver that says the scan of the source is not held, where the volume of the line\'s source is held as a PDF under tmp/: the scan is read and the sentence is false (DEC-FP1F-RULES; waive_rules)'),
+    ('QUOTE_MODE_NO_CORRECTION', 'quote_mode ocr_corrected (without image_read) on a line whose quote equals the text layer at the offset once spacing is collapsed: no token is corrected, so the mode and the image block label a correction that does not exist (DEC-FP1F-RULES; waive_rules)'),
+    ('NOTE_BADGE_TEMPLATE_OFF_FIELD', 'the badge-line sentence "not a day any source gives for the badge" on a line whose kit_field is not badge (DEC-FP1F-RULES; waive_rules)'),
+    ('DETAIL_COMPANIES_PRESENT', 'a roster line whose value.detail is "N companies present.": the organization table prints the company count in parentheses and never says present (DEC-QC26B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('KIND_TOTAL_WITH_RANK', 'a casualties line whose quote prints "N enlisted men <kind>" while value.<kind> holds only a total: the printed rank is dropped (DEC-QC27B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('AS_OF_CONTEXT_CIRCULAR', 'an as_of_basis item whose context is the date of a circular that the report answers ("of date August 1, 1863"), not the dateline of the report (DEC-QC27A-CONTEXT, DEC-FP1F-RULES; waive_rules)'),
+])
