@@ -1,0 +1,279 @@
+{
+ "_doc": "Lines of cs-heth, cs-hood, cs-johnson, cs-mclaws and cs-pender as origin/main-2hmypf (4359b932) held them before FP1 fix lane H, one per rule of tools/bt/kit_evidence_fp1h.py",
+ "lines": {
+  "FP1H_ORDINAL_LABEL_ND": {
+   "type": "evidence",
+   "id": "cs-heth:0070",
+   "unit_id": "cs-3c-heth-davis-42ms",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 60
+    },
+    "wounded": {
+     "total": 205
+    },
+    "missing": {},
+    "total": 265,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     60,
+     205,
+     265
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "42nd Mississippi"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1257113,
+   "quote": "42d Mississippi",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346."
+  },
+  "FP1H_ROW_LABEL_CALLED_HEADING": {
+   "type": "evidence",
+   "id": "cs-pender:0115",
+   "unit_id": "cs-3c-pender",
+   "field": "strength",
+   "value": {
+    "low": 2974,
+    "high": 2974,
+    "men": "enlisted_only",
+    "scope": "division",
+    "row": [
+     366,
+     2974,
+     3975,
+     12855,
+     3616
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Pender's division",
+    "enlisted": 2974
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 292,
+   "offset": 1110029,
+   "quote": "Pender's division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 298,
+    "dpi": 250
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. This row is of the field return for 20 July (p. 292), which prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report; it has no effective-total column, which only the monthly return for July prints. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan."
+  },
+  "FP1H_PLACE_NOT_PRINTED": {
+   "type": "evidence",
+   "id": "cs-heth:0174",
+   "unit_id": "cs-3c-heth-pettigrew-11nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the bayonet",
+      "weapon_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R550",
+   "printed_page": 643,
+   "offset": 2391305,
+   "quote": "driving the enemy at the point of the bayonet back upon their second line",
+   "note": "Jones's report of Pettigrew's brigade, the advance across Willoughby Run on the morning of 1 July: 'On went the command across the branch and up the opposite slope, driving the enemy at the point of the bayonet back upon their second line.' 'The command' is the brigade (the Fifty-second, Forty-seventh, Eleventh and Twenty-sixth North Carolina); the sentence is a statement of the brigade applied to each regiment, and it names no regiment, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 2389165,
+     "text": "Early on the morning of July 1, we moved down the pike tcward G.-ttysinirg.",
+     "context": {
+      "offset": 2388749,
+      "text": "Pettigren-'s brigade. AuGrST 0, 1863. Sir : I have"
+     }
+    }
+   ]
+  },
+  "FP1H_EARLY_WAIVER_ONLY_DAY": {
+   "type": "evidence",
+   "id": "cs-johnson:0165",
+   "unit_id": "cs-2c-johnson-steuart-1mdbn",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement describes the equipment of the army at the start of the campaign, in the account of the march of 4 June and the stay at Culpeper, and gives no day of its own; the only day near it is 11 June, when the march resumed in the next paragraph, which ends the passage and is not the day of the shortage, so the range 4 to 11 June is kept"
+   }
+  },
+  "FP1H_NOTE_QUOTATION_INSIDE_REPORT": {
+   "type": "evidence",
+   "id": "cs-heth:0196",
+   "unit_id": "cs-3c-heth-archer-14tn",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "4 color-bearers shot down, the last at the enemy's works",
+      "item_id": null
+     }
+    ],
+    "statement": "the regiment's color-bearers were shot down at the works in the charge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R552",
+   "printed_page": 647,
+   "offset": 2408547,
+   "quote": "The Fourteenth Tennessee had 4 shot down, the last of whom was at the enemy's works.",
+   "note": "Archer's brigade, charge of 3 July beside Pickett's division, in the account within the report of Lieut. Col. Shepard (R552, OR27-2 p. 647-648) that is quoted as written by the brigade's regimental commander (Col. B. D. Fry): 'Every flag in the brigade excepting one was captured at or within the works of the enemy', with the colors of each regiment: the Fourteenth Tennessee 'The Fourteenth Tennessee had 4 shot down, the last of whom was at the enemy's works.' The line says that the regiment carried its colors in the charge; it describes no pattern. The passage names the regiment; the day is the 'engagement of the 3d' the report prints (offset in the same account, before the quote), and the line is inferred because the account is a quotation inside another officer's report.",
+   "anchor": [
+    {
+     "text": "In tlie engagement of the 3d. the brigade was on the right of our division",
+     "offset": 2406033
+    },
+    {
+     "text": "The First Tennessee had 3 color-bearers shot down",
+     "offset": 2408307
+    }
+   ]
+  },
+  "FP1H_ALEXANDER_PAGE_ADDS": {
+   "type": "evidence",
+   "id": "cs-mclaws:0130",
+   "unit_id": "cs-1c",
+   "field": "strength",
+   "value": {
+    "low": 21231,
+    "high": 21231,
+    "men": "officers_and_men",
+    "scope": "three divisions and five artillery battalions, return of 31 May 1863"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-05-31",
+   "source_id": "ALEXANDER-1907",
+   "report_id": null,
+   "offset": 970440,
+   "quote": "Totals 21,231 11 Brigades, 5 Battns. Arty.",
+   "note": "Alexander, Military Memoirs of a Confederate: the table of the reorganized army; the page adds that the figures are the returns of officers and men present for duty on May 31 (1863). The OCR prints the column of divisions and the column of figures apart; the figures follow the order McLaws, Pickett, Hood, artillery battalions.",
+   "anchor": [
+    {
+     "text": "- 1ST CORPS. LONGSTREET DIVISIONS STRENGTH BRIGADE",
+     "offset": 970092
+    },
+    {
+     "text": "In May our army was reorganized into three corps, each comprising three divisions of infantry, generally of four brigades each, and five battalions of artillery, averaging 16 guns each.",
+     "offset": 968371
+    }
+   ]
+  },
+  "FP1H_BENNING_ORDER": {
+   "type": "evidence",
+   "id": "cs-hood:0107",
+   "unit_id": "cs-1c-hood-benning-15ga",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 8
+    },
+    "wounded": {
+     "total": 64
+    },
+    "missing": {},
+    "total": 72,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     8,
+     64,
+     null,
+     72
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "15th Georgia"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 340,
+   "offset": 1268103,
+   "quote": "Benniag's Brifjadt'.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 346,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The aggregate carries a footnote star: according to regimental reports the loss of the Fifteenth Georgia was 171. That figure and the aggregate of the row on OR27-2 p. 340 are carried as alternatives in one conflict set and neither is chosen. The unit was not engaged on 1 July: Hood's division got within nearly the same distance of the town (4 miles from Gettysburg) 'about 12 o'clock at night' on 1 July and 'was moved on farther to our right, and got into position' on 2 July (Longstreet's report, OR27-2-R430 p. 358); Benning's report puts the order to attack, which he received from Hood, at about 2 or 3 p. m. on 2 July (OR27-2-R458 p. 414), so no loss of it is dated 1 July; as_of and period are the span the table prints, as on every row of the return, which dates no loss of any unit.",
+   "waive_numbers": "the aggregate 72 is the sum 8 + 64; the star marks the footnote that gives the regimental reports' 171",
+   "conflict": {
+    "key": "cs-1c-hood-benning-15ga|casualties|total-loss-at-gettysburg",
+    "alt": "A"
+   }
+  }
+ }
+}
