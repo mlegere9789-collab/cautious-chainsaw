@@ -87,6 +87,7 @@ RULE_CODES = RULE_CODES + ('DOC_DAY_SEPARATED', 'DERIVED_ON_ALTERNATIVE', 'DAY_F
 RULE_CODES = RULE_CODES + ('BADGE_BEFORE_CIRCULAR', 'DOC_BATTERY_UNNAMED', 'MOMENT_SPAN_WIDE', 'ONEDAY_REPORT_WIDE')          # QC 23, part B (kit_evidence_qc23b.py)
 RULE_CODES = RULE_CODES + ('NOLOSS_DAY_IN_SPAN',)          # QC 23, part C (kit_evidence_qc23c.py)
 RULE_CODES = RULE_CODES + ('NOTE_DAYTOKEN_MISREAD', 'SUPPORT_DAYTOKEN_MISREAD', 'CONTEXT_DAYTOKEN_MISREAD')          # QC 24, part B (kit_evidence_qc24b.py)
+RULE_CODES = RULE_CODES + ('FIGURE_TOKEN_MISREAD', 'NOTE_FIGURE_MISREAD', 'CONTEXT_FIGURE_MISREAD')          # QC 25, lane D (kit_evidence_qc25a.py)
 RULE_CODES = RULE_CODES + ('MEN_SPLIT_UNPRINTED', 'DOC_TABLE_DESIGNATION_UNANCHORED', 'VALUE_NOTE_GLOSS')          # QC 24, part C (kit_evidence_qc24c.py)
 RULE_CODES = RULE_CODES + ('NOTE_BRIGADE_ARRIVAL', 'NOTE_TEMPLATE_DAY', 'REVISED_STATEMENT_NO_KEY', 'NOTE_PAGE_OF_PASSAGE', 'NOTE_SOURCE_NOT_HELD', 'NOTE_EDIT_HISTORY')          # QC 23, part A (kit_evidence_qc23a.py)
 RULE_CODES = RULE_CODES + ('NOTE_QUOTE_UNPRINTED', 'NOTE_PAGE_OF_CLAIM', 'NOTE_DAYHOUR_UNPRINTED', 'NOTE_NAME_UNPRINTED', 'NOTE_DISTANCE_OF_CLAIM')          # QC 24, part A (kit_evidence_qc24a.py, kit_evidence_noteclaims.py)
@@ -99,7 +100,7 @@ RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 gr
 
 ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UNIT_DESIG (QC 18) stands at error: the 26 groups hold no unwaived hit (every line that carried the sentence was read against its source); rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
-ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD',)     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
+ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 
 
 def level(code):

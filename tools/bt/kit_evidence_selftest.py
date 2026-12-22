@@ -738,6 +738,35 @@ def qc24b_tests():
     ok('QC-24 NOTE_DAYTOKEN_MISREAD: the quoted tokens of a sentence', [(a, b) for a, b, c in Q.quoted_tokens('Cross prints "The regiment went into action, July 3, with 14 officers" and "the 2d"', DT)] == [('July 3', 'M:jul:3'), ('the 2d'.replace('the ', ''), 'O:2')])
 
 
+def qc25a_tests():
+    import kit_evidence_qc25a as Q
+    import kit_evidence_rules as RU
+    import kit_ocr_figuretoken as FT
+    f = lambda t: [(x[2], x[3]) for x in FT.find_figures(t)]
+    ok('QC-25 figure tokens: a figure with its thousands comma, the hour broken after its stop, the suffix of an ordinal', f('about 1,100 men at 6. 30 p. m. on the 2d, 3-inch') == [('1,100', '1,100'), ('6. 30', '6.30'), ('2d', '2'), ('3-inch', '3')])
+    ok('QC-25 figure tokens: a damaged word that holds a digit is a token, a word without one is not', f('the G84 and 1SG3- men, 134,') == [('G84', '84'), ('1SG3', '13'), ('134', '134')])
+    ok('QC-25 FIGURE_TOKEN_MISREAD: registered as errors that a waiver can excuse', 'FIGURE_TOKEN_MISREAD' in dict(K.ERRORS) and 'NOTE_FIGURE_MISREAD' in dict(K.ERRORS) and 'FIGURE_TOKEN_MISREAD' in RU.RULE_CODES and RU.level('FIGURE_TOKEN_MISREAD') == 'error')
+    # a table of one misread place, and a source text that holds it (the real volume is not read here)
+    path = 'qc25a-selftest'
+    text = 'x' * 50 + 'The division went into battle with less than 3,500 officers and men, and lost 134 killed.' + 'y' * 40
+    off = 50
+    Q._STATE[path] = {1: [(off + text[50:].index('3,500'), 5, 315, 291, '3,500', '3,500', '2,500', FT.MISREAD_TEXT), (off + text[50:].index('134'), 3, 315, 291, '134', '134', '134', 'agree')]}
+    Q._STATE[('text', 1)] = text
+    line = {'type': 'evidence', 'id': 'us-1c:0900', 'unit_id': 'us-1c-1d', 'field': 'strength', 'source_id': 'OR27-1', 'offset': off, 'quote': 'The division went into battle with less than 3,500 officers and men', 'value': {'low': 3500, 'high': 3500}}
+    st, en = off, off + len(line['quote']) + 1
+    hit = Q.support_findings(line, path, st, en)
+    ok('QC-25 FIGURE_TOKEN_MISREAD: a quote that holds the layer\'s figure at a place the table marks misread', [c for c, _m in hit] == ['FIGURE_TOKEN_MISREAD'])
+    fixed = dict(line, quote='The division went into battle with less than 2,500 officers and men', value={'low': 2500, 'high': 2500})
+    ok('QC-25 FIGURE_TOKEN_MISREAD: the quote that prints the scan\'s figure is no hit', not Q.support_findings(fixed, path, st, en))
+    stale = dict(fixed, value={'low': 3500, 'high': 3500})
+    ok('QC-25 FIGURE_TOKEN_MISREAD: a value that keeps the layer\'s figure under a corrected quote is a hit', [c for c, _m in Q.support_findings(stale, path, st, en)] == ['FIGURE_TOKEN_MISREAD'])
+    other = dict(line, quote='and lost 134 killed.', offset=off + text[50:].index('and lost'), value={'killed': {'total': 134}})
+    ok('QC-25 FIGURE_TOKEN_MISREAD: a figure that agrees is no hit', not Q.support_findings(other, path, other['offset'], other['offset'] + len(other['quote'])))
+    Q._STATE.pop(path, None)
+    Q._STATE.pop(('text', 1), None)
+    Q._STATE.pop(('mis', 1, path), None)
+
+
 def qc24c_tests():
     import kit_evidence_qc24c as Q
     m = {'type': 'evidence', 'id': 'us-3c-2d:0900', 'unit_id': 'us-3c-2d-carr-11nj', 'field': 'strength', 'basis': 'taken_into_action', 'tier': 'documented', 'as_of': '1863-07-02', 'quote': 'Number engaged, 275 ;',
@@ -801,6 +830,7 @@ def main():
     qc23b_tests()
     qc23c_tests()
     qc24b_tests()
+    qc25a_tests()
     qc24c_tests()
     qc18_tests()
     plan_tests()

@@ -1766,3 +1766,45 @@ Authority: the task of 2026-12-21 (QC-24 confirmed: main 8.0% (24 of 300), chang
 - Context: the same misprint cannot be looked for in the state volumes (no scan held).
 - Position taken under the delegation: qc23/SCANLESS.json, key day_ordinals_qc24b, lists the 568 Union evidence lines of those sources whose quote, anchor or basis text holds a day token that names a day of the line's as_of; no line was changed for it. Reversible: yes.
 - Basis: Law cl. 3, 7.
+
+## QC-25 lane D (2026-12-22): the OCR figure-token family
+
+### DEC-QC25A-FIGURETOKENS. Every figure of the quote, the anchors and the basis texts of every Official Records line was read against the scan with a second engine; the table is qc25/FIGURETOKENS.json; a figure that the scan contradicts is not cited as printed
+- Context: QC-24 part B found that the text layer of OR27-1, OR27-2 and OR27-3 misprints day digits ('3' for '2', '13.45' for '12.45'); the figures of the evidence (strengths, casualties, rounds, horses, guns, numbers engaged, the ordinals of regiments, the notes' page and clock figures) were read in exact mode from the same layer, and only a line with image_read, ocr_corrected or image_row had its digits read on a scan (DEC-OCR-DIGIT).
+- Position taken under the delegation (DEC-DELEG-K): tools/bt/kit_ocr_figuretoken.py reads, for the 4,951 Official Records lines of the 26 groups (OR27-1 2,964, OR27-2 1,929, OR27-3 58), every region that a line copies (quote, anchors, as_of_basis texts and contexts: 8,017 regions, 8,738 figure tokens at 4,876 places) at 300 dpi with tesseract (three scales and modes, the digits alone for a window of figures, and the full-leaf reading of part B as one more witness), aligns the engine's words with the layer's and compares token by token on the digit signature. Of the 4,876 places 2,856 agree by the machine and 2,020 do not (a disagreement, a table cell that the layer detaches from its row, or a token the engine cannot place). 316 places were read by eye on 300 dpi crops (every disagreement and unsettled place that a value, a date or a note depends on, every place marked misread-by-text-layer, and every place where a line's own reading differs): the page prints the layer's figure at 176, the engine's at 17, another figure at 43 ('3' for '2' in 3,500 / 2,500 men, 838 / 828, 1,385 / 1,285; the 135th and 136th Infantry of the casualty list for the 125th and 126th New York; '1803' for 1863; '1-J' for 1½ miles; 'S. 0.' for S. O. Bull), and the crop cannot tell at 80 (unsettled). The engine repeats its own misreading at every scale on a blotted print, so no machine-only 'misread' was taken as true and no machine 'agree' on a page of tables as read. The rules FIGURE_TOKEN_MISREAD (a quote, anchor or basis text that holds the layer's figure at a place the table marks misread; a value that carries it under a corrected quote) and NOTE_FIGURE_MISREAD (a note that cites such a figure as printed) are errors, waivable by a reasoned waive_rules; at the snapshot 36 lines hit and 0 are unwaived after the fixes (113 lines changed: 6 quotes corrected with image_read, 1 quote cut short of the figure, 21 anchors cut, 9 reasoned waivers, 74 plain ocr_corrected quotes that already printed the scan's figure now carry image_read). Reversible: yes (the rule is one module; a line's image_read is removed by putting back the layer's quote and a waiver).
+- Basis: Law cl. 3, 4, 7.
+
+### DEC-QC25A-IMAGEROW. The figures of an image_row quote are not the line's figures
+- Context: an image_row line quotes the text layer's run of a row of a return (a label, often with detached cells); the row's figures are value.row, read on the image, and the checker does not match them to the quote. 1,281 lines are image_row; their quotes hold figure tokens that the layer prints wrongly ('876' for 276, '8d' for 3d, '158d' for 153d).
+- Position taken under the delegation: the table lists them (status, evidence 'image_row locator'), the rule FIGURE_TOKEN_MISREAD does not read the quote of an image_row line, and a place of an image_row quote is not settled by the second engine on a page of tables (the layer detaches the cells): the recorded readings of the line (value.row, label_read) are set against it, and a difference is listed in 'crosscheck'. An anchor or a note that holds the same place is read. image_read belongs to ocr_corrected quotes only (DEC-OCR-DIGIT) and is not extended. Reversible: yes.
+- Basis: Law cl. 4, 7.
+
+### DEC-QC25A-EYE. What the eye could not read stays unsettled
+- Context: the crop of a token is found by aligning the engine's page with the layer's text; on a page of two columns or of tables the crop can show another row.
+- Position taken under the delegation: a token whose crop did not show it is U (not settled), not L; 80 places are U, 49 lines rest on one of them for a value, a date or a note and are listed in qc25/CHANGED-IDS-D.json. One reading made from a crop that showed another row (the 10th Georgia of Semmes's brigade, read as the 16th of Wofford's) was found and corrected to U before any line was changed on it. Reversible: yes (the readings are in qc25/figuretoken-dispositions.json, one place per key).
+- Basis: Law cl. 4, 7.
+
+### DEC-QC25A-CONTEXT. A context that quotes a dateline with a misprinted figure carries a warning
+- Context: DEC-QC24B-CONTEXTQUOTE for the figures of the dateline: 27 as_of_basis contexts hold a day or a year that the layer misprints ('July 211' for 27, 'September 13' for 12, '[18G3.J]').
+- Position taken under the delegation: the finding CONTEXT_FIGURE_MISREAD is a warning (the context is there for the month and the year of a bare day, the figure of the dateline is not used); the line stays. Reversible: yes.
+- Basis: Law cl. 4, 7.
+
+### DEC-QC25A-FORMALISE. A quote that already prints the scan's figure by the plain ocr_corrected mode carries image_read
+- Context: 104 lines of the earlier lanes print in their quote a figure that differs from the layer's ('84th Michigan' of the layer is the 24th), by the 0.5 token match of the plain mode, without the recorded reading of DEC-OCR-DIGIT.
+- Position taken under the delegation: 74 of them now carry image_read (the quote's figure is the scan's, the crop at 300 dpi, the entry of digit-scan-record.json); 80 image_read lines verified pixel by pixel against the volume. 27 cannot (a damaged word or name beside the figure, a line-end hyphen that the quote joins, '12-pounders'): their quotes stand as before and are listed. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-QC25A-CONFLICT86. The strength of the 86th New York on 2 July is one figure
+- Context: us-3c-1d:0148 (Higgins's report, 'left camp with 268 men') and 0310 (New York at Gettysburg, 'carried 268 men') were a conflict set because the layer printed Higgins's figure as 368 and the note could not say which hundred was misprinted.
+- Position taken under the delegation: the scan prints 268 (p. 511); both lines state 268 and the set is not declared (conflict removed from both lines); the note of 0310 says what the report prints. us-1c:0283's total is 828 (115 + 429 + 284), as us-1c:0452, which supersedes it. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-QC25A-HELDPDF. The held PDFs that the page tools do not render were read by the same tool
+- Context: the scan PDFs of nine NPS studies and one regimental history are held; the page tools render the Official Records only (qc23/SCANLESS.json class 4).
+- Position taken under the delegation: tools/bt/kit_ocr_figuretoken.py heldpdf finds the page of each passage by its words, reads it at 300 dpi and compares: 39 passages of 37 lines, 57 tokens, 53 agree, 4 not settled (qc25/FIGURETOKENS.json 'held_pdf'). Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-QC25A-SCANLESS. The lines whose figures rest on a volume of which no scan is held are listed, not read
+- Context: the same misprint cannot be looked for in the state volumes, the regimental histories, the rolls and the newspapers (no scan held; the archive.org data nodes are refused by the agent proxy with HTTP 403, final, qc23/SCANLESS.json 'fetch').
+- Position taken under the delegation: qc25/SCANLESS-FIGURES.json lists 1,885 evidence lines of 214 volumes (class, text path, archive identifier, the figures of the quote, the ones a value rests on, the reason) so that the owner can supply the PDFs; nothing was fetched, nothing changed for it. Reversible: yes.
+- Basis: Law cl. 3, 7.
