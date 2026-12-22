@@ -72,8 +72,12 @@ void main(){
     float od = kap * (mass / n) / (3.14159265 * (SPRITE_K * sh) * (SPRITE_K * sh));                // opacity per sprite: the sum over sprites is independent of n
     vOD = 3.0 * od; vKind = (ty == 10 || ty == 8 || ty == 9 || ty == 7) ? 1.0 : 0.0;
     vec3 v = normalize(uCam - c); float cosT = dot(-uSun, v);
-    float shadow = exp(-0.5 * min(od * n, 8.0));
-    vec3 lit = vec3(uLight.z * (uLight.x + uLight.y * hgPhase(cosT, uLight.w) * shadow));
+    // round 15 (DEC-CIN15-2, look only): the plume is lit as a volume. The old shadow was one number for the whole cloud (exp(-0.5 tau)); a sprite now sees the share tf of the cloud's mass that lies between it and the light
+    // (a Gaussian cloud: tf = 1 / (1 + exp(1.702 s / sigma)), s the sprite's offset along the light, sigma the cloud's spread along it), so the sun side of a column is bright and its far side and core are in shade. The mean of tf over the sprites is 0.5, so
+    // the exponent 2 x 0.5 tau x tf has the old mean; each sprite also carries a fixed brightness of 0.88 to 1.12 (its own hash) so that neighbouring billows differ. The optical depth (vOD, the physics) and the night floor are untouched.
+    float sy = uSun.y, sg2 = 0.64 * (sh * sh * (1.0 - sy * sy) + sv * sv * sy * sy), tf = 1.0 / (1.0 + exp(1.702 * dot(off, uSun) / sqrt(max(sg2, 1e-4))));
+    float shadow = exp(-min(od * n, 8.0) * tf);
+    vec3 lit = vec3(uLight.z * (uLight.x + uLight.y * hgPhase(cosT, uLight.w) * shadow)) * (0.88 + 0.24 * u01(seed, ui, 9u, 4u));
     lit = max(lit, vec3(uLight.z * uExtra.x));                                                     // luminance floor: never black (gate Q10)
     vec3 tint = vKind > 0.5 ? vec3(0.78, 0.70, 0.58) : (ty == 13 ? vec3(0.42, 0.40, 0.40) : vec3(1.0));
     float amb = uLight.x / max(uLight.x + uLight.y, 1e-4), nightK = smoothstep(0.55, 0.95, amb), young = exp(-age / 0.6), near = 1.0 / (1.0 + dot(c - a0.xyz, c - a0.xyz) / (4.0 * sh * sh + 1.0));
@@ -209,8 +213,10 @@ fn F(e: u32, k: u32) -> f32 { return ev[e * GSTRIDE + k]; }
     let kap = select(u.kappa.x, u.kappa.y, dusty);
     let od = kap * (mass / n) / (3.14159265 * (SPRITE_K * sh) * (SPRITE_K * sh));
     o.od = 3.0 * od; o.kind = select(0.0, 1.0, dusty);
-    let v = normalize(cam - c); let cosT = dot(-sun, v); let shadow = exp(-0.5 * min(od * n, 8.0));
-    var lit = u.light.z * (u.light.x + u.light.y * hgPhase(cosT, u.light.w) * shadow);
+    let v = normalize(cam - c); let cosT = dot(-sun, v);
+    // round 15 (DEC-CIN15-2, look only): the plume is lit as a volume (see the GLSL): tf is the share of the cloud's mass between the sprite and the light; each sprite carries its own brightness 0.88 to 1.12
+    let sy = sun.y; let sg2 = 0.64 * (sh * sh * (1.0 - sy * sy) + sv * sv * sy * sy); let tf = 1.0 / (1.0 + exp(1.702 * dot(off, sun) / sqrt(max(sg2, 1e-4)))); let shadow = exp(-min(od * n, 8.0) * tf);
+    var lit = u.light.z * (u.light.x + u.light.y * hgPhase(cosT, u.light.w) * shadow) * (0.88 + 0.24 * u01(seed, i, 9u, 4u));
     lit = max(lit, u.light.z * u.extra.x);
     var tint = vec3<f32>(1.0); if (dusty) { tint = vec3<f32>(0.78, 0.70, 0.58); } else if (ty == 13) { tint = vec3<f32>(0.42, 0.40, 0.40); }
     let amb = u.light.x / max(u.light.x + u.light.y, 1e-4); let nightK = smoothstep(0.55, 0.95, amb); let young = exp(-age / 0.6); let dm = c - vec3<f32>(F(e, 0u), F(e, 1u), F(e, 2u)); let nearK = 1.0 / (1.0 + dot(dm, dm) / (4.0 * sh * sh + 1.0));
