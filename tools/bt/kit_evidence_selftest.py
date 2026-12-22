@@ -836,6 +836,17 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+def qc27c_tests():
+    import kit_evidence_qc27c as Q
+    import kit_evidence_rules as RU
+    ok('QC-27 part C: PAGE_RANGE_DETERMINABLE is an error in the contract that a waiver can excuse', all(c in dict(K.ERRORS) and c in RU.RULE_CODES and RU.level(c) == 'error' for c in Q.CODES))
+    line = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'source_id': 'PA-GB-1914a', 'printed_page': '348-349', 'quote': 'x'}
+    ok('QC-27 PAGE_RANGE_DETERMINABLE: the range string of the page model is a hit', [c for c, _m in Q.line_findings(line)] == ['PAGE_RANGE_DETERMINABLE'])
+    ok('QC-27 PAGE_RANGE_DETERMINABLE: an integer, a page pair (printed_page_end) and a degenerate range are no hit', not Q.line_findings(dict(line, printed_page=348)) and not Q.line_findings(dict(line, printed_page=348, printed_page_end=349)) and not Q.line_findings(dict(line, printed_page='348-348')))
+    ok('QC-27 PAGE_RANGE_DETERMINABLE: an en dash is the same range and a gap line is not read', Q.page_range('348\u2013349') == (348, 349) and not Q.line_findings({'type': 'gap', 'id': 'x:1', 'printed_page': '1-2'}))
+    w = dict(line, waive_rules={'PAGE_RANGE_DETERMINABLE': 'no held scan shows this page: the leaf is a blank plate and the volume prints no folio on it'})
+    errs, waived = RU.resolve(w, Q.line_findings(w))
+    ok('QC-27 PAGE_RANGE_DETERMINABLE: a waiver with a reason clears the hit, and on an integer line it is stale', not errs and waived == ['PAGE_RANGE_DETERMINABLE'] and [c for c, _m in RU.resolve(dict(w, printed_page=348), [])[0]] == ['WAIVER'])
 
 
 def qc25b_tests():
@@ -1007,6 +1018,7 @@ def main():
     qc25b_tests()
     qc26a_tests()
     qc27a_tests()
+    qc27c_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()
