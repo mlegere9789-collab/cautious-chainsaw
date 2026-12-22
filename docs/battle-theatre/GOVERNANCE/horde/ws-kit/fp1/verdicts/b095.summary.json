@@ -1,0 +1,54 @@
+{
+ "batch": "b095",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 52,
+  "defect": 5,
+  "borderline": 10,
+  "unreadable": 1
+ },
+ "defect_ids": [
+  "us-5c:0249",
+  "us-art-reserve-horse:0277",
+  "us-art-reserve-horse:0288",
+  "us-cav:0287",
+  "us-cav:0251"
+ ],
+ "borderline_ids": [
+  "us-5c:0241",
+  "us-5c:0248",
+  "us-art-corps:0288",
+  "us-art-corps:0289",
+  "us-art-corps:0290",
+  "us-art-corps:0291",
+  "us-art-reserve-horse:0289",
+  "us-art-reserve-horse:0279",
+  "us-art-reserve-horse:0276",
+  "us-cav:0205"
+ ],
+ "unreadable": [
+  "us-cav:0280"
+ ],
+ "unreadable_reason": "us-cav:0280: the figure 73 (horses) rests on one text-layer token of a damaged OCR line in Rodenbough, From Everglade to Canon (1875, p.290 fn.6); no scan of that volume is held and no held passage repeats it.",
+ "classes": {
+  "documented_year_and_end_from_other_chapter": 1,
+  "note_false_no_day": 1,
+  "note_and_day": 1,
+  "documented_year_not_anchored": 4,
+  "note_wrong_page": 1,
+  "day_and_quote_head": 1,
+  "note_wrong_statements": 2,
+  "as_of_basis_foreign_section": 1,
+  "as_of_basis_wrong_unit": 1,
+  "note_distance_wrong": 1,
+  "documented_unit_and_year_not_anchored": 1,
+  "scan_not_held": 1
+ },
+ "notes": [
+  "Scan pages read by eye at 300 dpi (held PDFs): Bates v4 leaf 828; Rhodes (Battery B) leaves 231, 232, 249; Fifth Mass. Battery leaves 27, 651, 689, 700; Crowninshield leaves 203, 229, 672, 675, 695; Benedict leaves 607, 618; OR27-1 pdf leaf 140 (p.116, Meade: the scan prints 2 p. m., the text layer 3 p. m.).",
+  "Lines whose source scan is not held (Parker/Kimball 22nd Mass, Macnamara 9th Mass, Thomson Bucktails, Camp and Field, Aldrich Battery A, Lewis Battery E, Maryland commission report, Hard 8th Illinois, Kidd, Rodenbough, Grace 6th Pa, Vermont roster): judged on the text layer; digit tokens were clean and, where decisive, corroborated by sequence or a second printed passage; only us-cav:0280 has no such corroboration.",
+  "The held page model of Crowninshield (qc25/held-pagemodels.json) prints 460 for leaf 672 which prints p.462; us-cav:0284 and 0285 carry printed_page null so no stored line is affected.",
+  "us-art-corps:0288-0291 are borderline (year 1863 not printed on p.186, DEC-QC21-TIER); us-art-reserve-horse:0277 and 0279 share the retrospective-notes day question."
+ ]
+}
