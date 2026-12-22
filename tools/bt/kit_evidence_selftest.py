@@ -872,6 +872,22 @@ def qc27c_tests():
     ok('QC-27 PAGE_RANGE_DETERMINABLE: a waiver with a reason clears the hit, and on an integer line it is stale', not errs and waived == ['PAGE_RANGE_DETERMINABLE'] and [c for c, _m in RU.resolve(dict(w, printed_page=348), [])[0]] == ['WAIVER'])
 
 
+def fp1c_tests():
+    import kit_evidence_fp1c as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane C: the five rules are in the contract; three are errors that a waiver can excuse and two are advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning', 'warning'])
+    o = {'type': 'evidence', 'id': 'us-11c:0900', 'note': 'The OCR text runs the words of the line out of order ("Brig. G\u00abn. Adelbeet Ames."); the scan (p. 164) reads "Brig. Gen. Adelbert Ames.".'}
+    ok('FP1 NOTE_LAYER_ORDER_FALSE: a layer string that runs in the order of the scan reading is a hit; a real scramble is not',
+       [c for c, _m in Q.line_findings(o)] == ['NOTE_LAYER_ORDER_FALSE'] and not Q.line_findings(dict(o, note='The OCR text runs the words of the line out of order ("82d Sal- IlUnois, Lieut. Col. Edward S. omon."); the scan (p. 164) reads "82d Illinois, Lieut. Col. Edward S. Salomon.".')))
+    m = {'type': 'evidence', 'id': 'us-12c:0900', 'note': "Lockwood: 'arrived, and reported to the First Division, at 8 a. m. July 3' (OR27-1-R282 p. 804)"}
+    ok('FP1 NOTE_LAYER_MISQUOTE: a note that quotes Lockwood as July 3 is a hit, July 2 is not', [c for c, _m in Q.line_findings(m)] == ['NOTE_LAYER_MISQUOTE'] and not Q.line_findings(dict(m, note=m['note'].replace('July 3', 'July 2'))))
+    c = {'type': 'evidence', 'id': 'us-11c:0901', 'field': 'strength', 'report_id': 'OR27-1-R008', 'printed_page': 153, 'value': {'label_read': 'Total Eleventh Army Corps', 'scope': 'Total Eleventh Army Corps'}}
+    ok('FP1 STRENGTH_CAVEAT_NOT_CARRIED: the Eleventh Corps total without the Battery K caveat is a hit, with it not',
+       [x for x, _m in Q.line_findings(c)] == ['STRENGTH_CAVEAT_NOT_CARRIED'] and not Q.line_findings(dict(c, value=dict(c['value'], scope="its Artillery Brigade row 'Does not include Battery K, First Ohio Light Artillery'"))))
+    t = {'type': 'evidence', 'id': 'us-12c:0902', 'note': 'swords on the evening of 2 July;', 'quote': 'x', 'as_of_basis': [{'day': '1863-07-02', 'offset': 1, 'text': 'On the afternoon of the 2d of July'}]}
+    ok('FP1 TIME_OF_DAY_NOTE_VS_BASIS: evening in the note against afternoon in the basis is a hit', [x for x, _m in Q.line_findings(t)] == ['TIME_OF_DAY_NOTE_VS_BASIS'])
+
+
 def qc25b_tests():
     import kit_evidence_qc25b as Q
     import kit_evidence_qc22a as Q22A
@@ -1043,6 +1059,7 @@ def main():
     qc27a_tests()
     qc27c_tests()
     fp1b_tests()
+    fp1c_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

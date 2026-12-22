@@ -170,3 +170,10 @@ test('film plate: full film style up to FILM_PLATE_FADE.near, the far style from
   for (const k of ['fill', 'haloW', 'lineW']) { assert.equal(a[k], FILM_PLATE[k]); assert.equal(b[k], FILM_PLATE_FAR[k]); assert.ok(FILM_PLATE_FAR[k] > 0, k + ' stays above zero: the tier is still marked'); assert.ok(FILM_PLATE_FAR[k] <= FILM_PLATE[k], k); }
   let prev = Infinity; for (let d = 0; d <= 1200; d += 50) { const f = filmPlateAt(d).fill; assert.ok(f <= prev + 1e-12, 'monotone at ' + d); prev = f; }
 });
+
+// Round 15 (DEC-CIN15-1): the army fill of a far plate is light (alpha at most 0.16) and gives way with the share of the picture the plate takes
+test('round 15: the army fill of a plate at 700 m is at most 0.16 and is scaled by the plate-share factor', () => {
+  const T = '#8a6fa8', full = filmPlateFill(700, T, 0.02, 'union'), big = filmPlateFill(700, T, 0.02, 'union', 0.12);
+  assert.ok(FILM_PLATE_ARMY.alpha <= 0.16 && full.alpha <= 0.16, 'army alpha ' + FILM_PLATE_ARMY.alpha); assert.ok(Math.abs(big.alpha - (0.02 + (FILM_PLATE_ARMY.alpha * 0.12 - 0.02))) < 1e-9 && big.alpha < full.alpha, 'a plate that takes much of the picture is lighter: ' + big.alpha);
+  assert.deepEqual(filmPlateFill(250, T, 0.2, 'union', 0.12), { color: T, alpha: 0.2 }, 'inside 300 m nothing changes');
+});

@@ -43,7 +43,7 @@ export async function init(ctx) {
   s.shellToggle = ctx.host.api === 'webgl2' ? ctx.registerLayerToggle(ID + '-crop', 'Vegetation: standing crops near the camera', () => !!(S && S.gl && S.gl.on.shell), v => setShell(!!v)) : null;
   s.panel = ctx.registerPanel(ID, TITLE, renderPanel);
   if (ctx.host.api === 'webgl2') {
-    const t0 = performance.now(), decals = buildDecals(model, project), trees = buildTrees(model, project, ground, { choices: effChoices(s) });
+    const t0 = performance.now(), decals = buildDecals(model, project, { height: (x, z) => T.h(x, z) }), trees = buildTrees(model, project, ground, { choices: effChoices(s) });
     s.underKey = scenarioOption(model, effChoices(s), 'CF-VEG-UNDER'); addWitnessTrees(s, trees, model, project);
     s.build = { decalMs: 0, ms: Math.round(performance.now() - t0), decalTriangles: decals.triangles, trees: trees.n, notClean: decals.notClean };
     let coverage = null; try { coverage = buildCoverage(model, project, ground); } catch (e) { console.warn('vegetation: no feather', e); }      // round 10 (DEC-CIN10-7): the feather of the ground cover's edge: a presentation aid, a raster of the outlines (coverage.mjs)
@@ -171,12 +171,12 @@ export function update(frame) {
 // ---------------------------------------------------------------------------------------------------------------------------------------------- the notice on the picture
 function mountChip(s) {
   const th = s.th, left = th.root && th.root.querySelector('#bt-left'); if (!left) return;
-  const el = document.createElement('div'); el.id = 'veg-chip'; el.className = 'legend'; el.setAttribute('aria-label', 'Vegetation of July 1863 is shown'); el.style.cssText = 'margin-top:0;align-items:center';
+  const el = document.createElement('div'); el.id = 'veg-chip'; el.className = 'legend'; el.setAttribute('aria-label', s.ctx.host.api === 'webgl2' ? 'Vegetation of July 1863 is shown' : 'Vegetation of July 1863 is not drawn on this renderer'); el.style.cssText = 'margin-top:0;align-items:center';
   const c = s.model.data.meta.counts, tiers = s.model.data.meta.tiers.field_crops;
   // The notice reads in full on first view (about 8 s), then folds to one line (the tier mark and the title stay; "Details" opens it again). Nothing is withheld: the mark, the tier and the open question are on the line,
   // the full text, the panel, the tier overlay and the hide switch one click away. In the cinema view it stays folded.
   const full = `<span class="veg-detail">A reconstruction: ${tiers.documented || 0} documented field, ${tiers.inferred || 0} placed by a rule and ${tiers['plausible-procedural'] || 0} drawn from the district's crop mix; every tree is placed by a seeded scatter.</span><span class="veg-detail"><button type="button" class="btn-s" data-veg="about" style="min-height:28px">About it</button> <button type="button" class="btn-s" data-veg="tiers" style="min-height:28px">Show tiers</button> <button type="button" class="btn-s" data-veg="hide" style="min-height:28px">Hide</button></span>`;
-  el.innerHTML = `<span>${s.ctx.tierMark('plausible-procedural')}</span><span><b style="color:var(--text)">Vegetation of 1863 shown</b><span class="veg-reveal" hidden> · crowns thinned where you look, so the men under them show (no tree is moved or removed)</span></span><span class="veg-more"><button type="button" class="btn-s" data-veg="more" aria-expanded="true" style="min-height:26px">Details</button></span>${full}`;
+  el.innerHTML = `<span>${s.ctx.tierMark('plausible-procedural')}</span><span><b style="color:var(--text)">${s.ctx.host.api === 'webgl2' ? 'Vegetation of 1863 shown' : 'Vegetation of 1863 NOT drawn on this renderer (WebGL2 only)'}</b><span class="veg-reveal" hidden> · crowns thinned where you look, so the men under them show (no tree is moved or removed)</span></span><span class="veg-more"><button type="button" class="btn-s" data-veg="more" aria-expanded="true" style="min-height:26px">Details</button></span>${full}`;
   const fold = on => { el.classList.toggle('veg-compact', on); const b = el.querySelector('[data-veg=more]'); if (b) { b.setAttribute('aria-expanded', String(!on)); b.textContent = on ? 'Details' : 'Fold'; } };
   el.addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('[data-veg]') : null; if (!b || !S) return; if (b.dataset.veg === 'hide') S.toggle.set(false); else if (b.dataset.veg === 'about') S.panel.open(); else if (b.dataset.veg === 'more') { clearTimeout(s.foldT); fold(!el.classList.contains('veg-compact')); } else if (b.dataset.veg === 'tiers') S.tierToggle.set(!(S.gl && S.gl.on.overlay)); }, { signal: s.ac.signal });
   s.foldT = setTimeout(() => fold(true), 8000);
