@@ -1,0 +1,72 @@
+{
+ "batch": "b093",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 44,
+  "defect": 9,
+  "borderline": 11,
+  "unreadable": 4
+ },
+ "defect_ids": [
+  "us-2c-2d3d:0450",
+  "us-2c-2d3d:0451",
+  "us-2c-2d3d:0454",
+  "us-2c-2d3d:0460",
+  "us-2c-2d3d:0576",
+  "us-3c-1d:0373",
+  "us-3c-1d:0352",
+  "us-3c-1d:0343",
+  "us-3c-1d:0413"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0409",
+  "us-2c-2d3d:0419",
+  "us-2c-2d3d:0457",
+  "us-3c-1d:0353",
+  "us-3c-1d:0368",
+  "us-3c-1d:0349",
+  "us-3c-1d:0345",
+  "us-3c-1d:0346",
+  "us-3c-1d:0369",
+  "us-3c-1d:0471",
+  "us-3c-1d:0386"
+ ],
+ "unreadable": [
+  "us-2c-2d3d:0575",
+  "us-3c-1d:0390",
+  "us-3c-1d:0392",
+  "us-3c-1d:0393"
+ ],
+ "unreadable_reason": "us-2c-2d3d:0575 (Scharf, History of Delaware vol. 2) and us-3c-1d:0390, 0392, 0393 (Craft, 141st Pennsylvania) rest on volumes of which no scan is held (HELD-INVENTORY has no PDF for Scharf, Craft, Simons, Willson or Houghton); the text layers are rough or scramble the table, and the digits that decide the claim (8 July / 1862; the second column of the adjutant's return of 30 June; the roll-call figure 216) have no second source. For 0390/0392/0393 the lines themselves record that the scan is not held (DEC-QC23-SCANGAP).",
+ "classes": {
+  "note_attribution_in_parenthesis": 1,
+  "note_structure_of_table": 1,
+  "waiver_distance_wrong": 2,
+  "note_wrong_page": 3,
+  "note_sequence_not_printed": 1,
+  "note_time_of_day": 1,
+  "missing_conflict_note_claims_same_stint": 1,
+  "scan_not_held": 4,
+  "as_of_before_unit_existence": 1,
+  "value_detail_beyond_quote": 1,
+  "note_locates_sentence_wrongly": 1,
+  "as_of_wider_than_passage": 1,
+  "note_premise_contradicted": 1,
+  "value_company_null_and_note_premise": 1,
+  "value_note_sentence_boundary": 1,
+  "value_gloss_missing_sword_bayonet": 1,
+  "note_date_gloss_imprecise": 1,
+  "wrong_day_wrong_battle_and_wrong_company_gloss": 1
+ },
+ "notes": [
+  "Digit-, ordinal-, day- and name-bearing lines whose source scan is held were read by eye at 300 dpi: Ford (cu31924030906329), Walker (historyofsecond00walk), Kepler (historyofthreemo00kepl), Hussey (hist9thregiment00hussrich), Stevens/Berdan (berdansunitedsta00stev), Weygant (historyofonehund00weyg), Floyd (historyoffortiet00floy) and OR27-1 (tmp/kit-plan/or27-pdf/cu31924077699761.pdf: pp.158, 176, 177, 428, 516). Stevens has no page model: pages were located on the scan (printed 27 = pdf 61, printed 309 = pdf 377, printed 345 = pdf 417).",
+  "Volumes without a scan (Simons 125th NY, Willson 126th NY, Craft 141st PA, Houghton 17th ME, Scharf): days were accepted as ok only where the printed sequence or weekday settles them (Simons 31 Aug/1 Sept and 3/11 Dec 1862; Willson 3 July and Bull/Coleman 26 July by two entries; Craft 28 Aug and 7 March 1863 by weekday; Houghton days in words).",
+  "us-3c-1d:0413 is the strongest defect: the 'superior rifles' of Companies F and D are printed in the Battle of Fair Oaks chapter (Saturday 31 May 1862), not at Williamsburg on 5 May; the note's gloss that Company F came from Newburyport is also wrong (the Newburyport company is B; F was recruited in Philadelphia). The sibling us-3c-1d:0414 repeats 'May 1862', which stays true.",
+  "us-2c-2d3d:0576 (Hussey and Todd: Harrow commanding the Second Division on 3 July while Gibbon had the corps) is carried with no conflict key and a note that says it states 'the same stint' as the First Minnesota, which puts the end of that stint at 1 o'clock on 3 July; Harrow's own report (OR27-1-R099 p.421) has Gibbon commanding the division through 3 July until wounded.",
+  "Walker's waivers on us-2c-2d3d:0450 and 0451 put 'the second and third days' 'about 250 characters after the quote'; it stands 22 characters before it.",
+  "Three notes carry a wrong page: us-2c-2d3d:0454 (Webb's report p.428, not '429 region'), us-3c-1d:0352 (Stevens p.27, not p.26) and us-3c-1d:0343 (Stevens p.309, not p.308).",
+  "Stevens footnotes: us-3c-1d:0373 (2d Regiment) borrows the First Regiment's window bounds (30 July 1861; 'March, '62' of Company K of the First) although the same page prints 28 September 1861 as the start of the Second's authority.",
+  "The citation 'OR-25-1 p. 152' of the corps-badge circular (us-2c-2d3d:0409) is confirmed in the held text (series I, vol. XXV, part II, p.152: 'Second Corps, trefoil--First Division, red; Second, white; Third, blue'); the label 'OR-25-1' is the library's file prefix and is not flagged here."
+ ]
+}
