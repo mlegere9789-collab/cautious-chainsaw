@@ -1,8 +1,0 @@
-{
- "lane": "QC-16",
- "snapshot_commit": "df74851865fc1bbe6fa7f87ac11ca3d30c2eebc0",
- "snapshot_branch": "main-2hmypf",
- "seed": 20261221,
- "seed_written_before_drawing": true,
- "draw_rule": "one draw per sample, no redraw. Population of each sample = list of ids in sorted group-file order, file order inside the file. main: random.Random(20261221).sample(pop, 300). Each stratum: random.Random(20261221).sample(stratum_pop, n) (fresh generator per stratum, so a stratum does not depend on the order of the draws)."
-}

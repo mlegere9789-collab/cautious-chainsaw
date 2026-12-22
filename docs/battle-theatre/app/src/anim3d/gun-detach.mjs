@@ -1,5 +1,0 @@
-// Constants of a gun detachment's drill states that the cycle clips do not carry (plan B.6.14.3, states 1, 11, 12 (state 8's length is the library clip gun_recoil's own); gate Q14.7). Every length here is INFERRED or plausible-procedural: the manuals print the ORDER of the actions
-// (unlimbering: Instruction for Field Artillery paras 111-112, ART-FA-70, 71, 73; the prolonge: ART-FA-90, 93; the recoil and run-up: ART-FA-14) and motion counts for sponge and ram only, never seconds per state.
-export const UNLIMBER_S = 12;       // the window after a piece comes into action in which the gunner keys and raises the trail with No. 5 and the team drives the limber 10 to 15 yd back (plan row 1); inferred, no source prints a time
-export const PROLONGE_S = 10;       // the window before a piece retires by the prolonge (plan row 11: "fall back firing without limbering up"): No. 5 uncoils the rope, the gunner fixes the toggle; inferred
-export const MELEE = { swingS: 0.97, pauseS: [0.3, 1.5], basis: 'the clip clubbed_musket (one swing, 0.97 s) repeated at each man\'s own pace; plausible-procedural (G-ANIM-08)' };
