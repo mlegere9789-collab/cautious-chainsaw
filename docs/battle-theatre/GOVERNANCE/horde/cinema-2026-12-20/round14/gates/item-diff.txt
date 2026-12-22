@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/user/cautious-chainsaw/docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/item-diff.py", line 5, in <module>
+    g, new, old = sys.argv[1], load(sys.argv[2]), load(sys.argv[3])
+                                                  ~~~~^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/item-diff.py", line 4, in load
+    def load(p): return json.load(gzip.open(p, 'rt')) if p.endswith('.gz') else json.load(open(p))
+                                                                                          ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../round13/gates/q03/Q03.json'
+Traceback (most recent call last):
+  File "/home/user/cautious-chainsaw/docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/item-diff.py", line 5, in <module>
+    g, new, old = sys.argv[1], load(sys.argv[2]), load(sys.argv[3])
+                                                  ~~~~^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/item-diff.py", line 4, in load
+    def load(p): return json.load(gzip.open(p, 'rt')) if p.endswith('.gz') else json.load(open(p))
+                                                                                          ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../round13/gates/q23/Q23.json'
+Traceback (most recent call last):
+  File "/home/user/cautious-chainsaw/docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/item-diff.py", line 5, in <module>
+    g, new, old = sys.argv[1], load(sys.argv[2]), load(sys.argv[3])
+                                                  ~~~~^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/item-diff.py", line 4, in load
+    def load(p): return json.load(gzip.open(p, 'rt')) if p.endswith('.gz') else json.load(open(p))
+                                                                                          ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../round13/gates/q06/Q06.json'
