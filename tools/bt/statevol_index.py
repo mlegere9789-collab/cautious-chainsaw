@@ -31,8 +31,12 @@ VOLUMES = {
                 heads='pa', pages='pa'),
     'NY1': dict(file='newyorkatgettysb0001unse', source_id='NY-GB-1900', cite='New York at Gettysburg (1900) vol. 1', state='NY',
                 heads='ny', pages='ny'),
+    # the archive item finalreportonba00chatgoog binds two works: the Final Report on the Battlefield of Gettysburg (vol. 2, to the end of p. 934) and, after the library plates, Bigelow's The Campaign of
+    # Chancellorsville (Yale University Press, 1910; a second pagination). 'range' = [first, last+1) character offsets into the raw file that belong to the work (DEC-QC26A-BIGELOW).
     'NY2': dict(file='finalreportonba00chatgoog', source_id='NY-GB-1900-v2', cite='New York at Gettysburg (1900) vol. 2', state='NY',
-                heads='ny', pages='ny_google'),
+                heads='ny', pages='ny_google', range=(0, 1443824)),
+    'BIG': dict(file='finalreportonba00chatgoog', source_id='BIGELOW-1910', cite='Bigelow, The Campaign of Chancellorsville (1910)', state=None,
+                heads='bigelow', pages=['generic'], range=(1444406, None)),
     'NY3': dict(file='cu31924052145475', source_id='NY-GB-1902-v3', cite='New York at Gettysburg (1902) vol. 3', state='NY',
                 heads='ny', pages='ny'),
     'ME': dict(file='maineatgettysbu01commgoog', source_id='ME-GB-1898', cite='Maine at Gettysburg (1898)', state='ME',
@@ -308,6 +312,14 @@ def sections_bl(text, key):
     return secs
 
 
+def sections_chapters(text, key):
+    """Bigelow, The Campaign of Chancellorsville: a section begins at a line 'CHAPTER <roman numeral>' (the OCR loses some headings: a chapter whose heading is lost is part of the one before)."""
+    secs = []
+    for m in re.finditer(r'(?m)^[ \t]*(CHAPTER\s+[IVXL]+)[ \t]*$', text):
+        secs.append({'start': m.start(1), 'heading_offset': m.start(1), 'title_ocr': ' '.join(m.group(1).split()), 'number': None, 'arm': None, 'unit_label': None})
+    return secs
+
+
 def grade_ocr(seg):
     toks = re.findall(r'\S+', seg)
     if not toks:
@@ -330,7 +342,10 @@ def merge_adjacent(secs, text, max_gap=2500):
 
 def build_volume(key, spot=False):
     v = VOLUMES[key]
-    text = load(key)
+    full = load(key)
+    lo, hi = v.get('range', (0, None))
+    hi = len(full) if hi is None else hi
+    text = full[lo:hi]                    # every offset below is relative to the slice; they are shifted by lo when the record is made
     anchors = page_anchors(text, v['pages'])
     pm = PageModel(anchors)
     if v['heads'] == 'pa':
@@ -343,6 +358,8 @@ def build_volume(key, spot=False):
         secs = sections_words(text, key, RX_MI_HEAD)
     elif v['heads'] == 'fox':
         secs = sections_words(text, key, RX_FOX_HEAD)
+    elif v['heads'] == 'bigelow':
+        secs = sections_chapters(text, key)
     else:
         secs = sections_bl(text, key)
     secs.sort(key=lambda s: s['start'])
@@ -362,10 +379,17 @@ def build_volume(key, spot=False):
         # speakers / authors printed inside the section (state volumes print 'ADDRESS OF ...', 'ORATION OF ...')
         auth = re.findall(r"(?i)\n[ \t]*(?:ADDRESS|ORATION|REMARKS|HISTORICAL\s+SKETCH|POEM|HISTORY|SKETCH)\s+(?:OF|BY|READ\s+BY|DELIVERED\s+BY)\s+([^\n]{3,80})\n", text[s['start']:s['end']])
         s['authors_printed'] = [' '.join(a.split()) for a in auth][:12]
+    for s in secs:
+        s['start'] += lo
+        s['end'] += lo
+        s['heading_offset'] += lo
+    anchors = [(o + lo, p) for o, p in anchors]
     rec = {'key': key, 'file': v['file'] + '_djvu.txt', 'source_id': v['source_id'], 'cite': v['cite'], 'state': v['state'],
            'chars': len(text), 'sha256': sha256_file(os.path.join(RAW_DIR, v['file'] + '_djvu.txt')), 'page_anchors': len(anchors),
            'page_range': [anchors[0][1], anchors[-1][1]] if anchors else None, 'sections': len(secs), 'anchors': anchors}
-    return rec, secs, text, pm
+    if 'range' in v:
+        rec['range'] = [lo, hi]
+    return rec, secs, full, PageModel(anchors)
 
 
 def main():

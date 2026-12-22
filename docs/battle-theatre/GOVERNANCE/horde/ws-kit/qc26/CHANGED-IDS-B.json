@@ -1,5 +1,5 @@
 {
- "_doc": "QC-26 fixes, part B: the evidence lines changed by this part (ids as of the commit), by group, with the members of the line that changed; the two new image readings (us-3c-2d:0140, us-2c-2d3d:0456) and the two note readings are listed under scan_record. Lines changed by part A and other lanes are not listed.",
+ "_doc": "QC-26 fixes, part B: the evidence lines changed by this part (ids as of the commit), by group, with the members of the line that changed; the two note readings are listed under scan_record; merged_with_part_A lists the 41 lines that part A changed as well and which fields each side kept. Lines changed by part A and other lanes are not listed.",
  "by_group": {
   "army-hq": {
    "army-hq:0123": "as_of, as_of_basis, note",
@@ -120,23 +120,337 @@
   }
  },
  "scan_record": {
-  "lines": [
-   "us-3c-2d:0140",
-   "us-2c-2d3d:0456"
-  ],
   "note_readings": [
    "qc26b-or27p1-p745-1k2w",
    "qc26b-140pa-p117-total"
   ],
   "crops": [
-   "digit-reads/us-3c-2d-0140.png",
-   "digit-reads/us-2c-2d3d-0456.png",
    "digit-reads/qc26b-or27p1-p745-1k2w.png",
    "digit-reads/qc26b-140pa-p117-total.png"
-  ]
+  ],
+  "about": "the image readings of us-3c-2d:0140 and us-2c-2d3d:0456 are part A's (same lines, same digits: 32/81/4/117 and 102); this part's own crops of the two lines were dropped in the merge"
  },
  "counts": {
   "lines_changed": 79,
-  "groups": 19
+  "groups": 19,
+  "merged_with_part_A": 41
+ },
+ "merged_with_part_A": {
+  "cs-anderson:0008": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-anderson:0013": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-art-1c:0127": {
+   "mine_kept": [
+    "value"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-cav:0205": {
+   "mine_kept": [
+    "as_of"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0008": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0010": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0011": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0013": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0015": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0016": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0021": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-heth:0131": {
+   "mine_kept": [
+    "derived_from"
+   ],
+   "part_A_kept": []
+  },
+  "cs-heth:0146": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note",
+    "tier"
+   ]
+  },
+  "cs-heth:0156": {
+   "mine_kept": [
+    "quote"
+   ],
+   "part_A_kept": [
+    "note",
+    "value"
+   ]
+  },
+  "cs-hood:0010": {
+   "mine_kept": [
+    "waive_rules"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-hood:0046": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-hood:0060": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-johnson:0062": {
+   "mine_kept": [
+    "conflict"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-johnson:0089": {
+   "mine_kept": [
+    "conflict"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-johnson:0158": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-johnson:0159": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-johnson:0160": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "cs-pender:0032": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "us-11c:0144": {
+   "mine_kept": [
+    "conflict"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "us-11c:0198": {
+   "mine_kept": [
+    "conflict",
+    "offset",
+    "quote"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "us-1c:0480": {
+   "mine_kept": [
+    "note"
+   ],
+   "part_A_kept": [
+    "value"
+   ]
+  },
+  "us-2c-1d:0345": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note",
+    "value",
+    "waive_rules"
+   ]
+  },
+  "us-2c-1d:0376": {
+   "mine_kept": [
+    "anchor",
+    "value"
+   ],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "us-2c-2d3d:0259": {
+   "mine_kept": [
+    "as_of",
+    "note"
+   ],
+   "part_A_kept": []
+  },
+  "us-2c-2d3d:0456": {
+   "mine_kept": [
+    "image",
+    "printed_page",
+    "quote",
+    "quote_mode",
+    "value"
+   ],
+   "part_A_kept": [
+    "image_read",
+    "note"
+   ]
+  },
+  "us-3c-1d:0211": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "us-3c-1d:0330": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "note"
+   ]
+  },
+  "us-3c-2d:0088": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "value"
+   ]
+  },
+  "us-3c-2d:0127": {
+   "mine_kept": [
+    "waive_rules"
+   ],
+   "part_A_kept": []
+  },
+  "us-3c-2d:0140": {
+   "mine_kept": [
+    "image",
+    "quote",
+    "quote_mode",
+    "value"
+   ],
+   "part_A_kept": [
+    "image_read",
+    "note"
+   ]
+  },
+  "us-6c:0215": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "anchor",
+    "note"
+   ]
+  },
+  "us-6c:0219": {
+   "mine_kept": [],
+   "part_A_kept": [
+    "anchor",
+    "note"
+   ]
+  },
+  "us-6c:0228": {
+   "mine_kept": [
+    "tier"
+   ],
+   "part_A_kept": [
+    "anchor",
+    "note"
+   ]
+  },
+  "us-art-reserve-horse:0274": {
+   "mine_kept": [
+    "as_of",
+    "as_of_basis"
+   ],
+   "part_A_kept": [
+    "note",
+    "waive_rules"
+   ]
+  },
+  "us-cav:0037": {
+   "mine_kept": [
+    "value"
+   ],
+   "part_A_kept": []
+  },
+  "us-cav:0040": {
+   "mine_kept": [
+    "value"
+   ],
+   "part_A_kept": []
+  }
  }
 }

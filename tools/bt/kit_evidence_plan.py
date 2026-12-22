@@ -191,7 +191,7 @@ CLASS_RULES = [(r'^OR27-|^OR-2[59]-|^ORSER3', 'official_records', 'reports, retu
                (r'^FOX-', 'statistical_compilation', 'compiled from the muster rolls and returns'),
                (r'^NJ-TOOMBS|^MN-1ST|^OH-8TH', 'regimental_or_state_history', 'histories written by veterans or for a state'),
                (r'^(HASKELL|ALEXANDER|LONGSTREET|FREMANTLE|MEADE-LL|LETTERMAN|JACOBS|TPIERCE|HOSPSCENES|BL-3|SHSP-)', 'participant_account', 'letters, memoirs and articles by men who were there, most printed years later'),
-               (r'^BACH-|^PIERCE-F|^EVERETT|^LONG-GBV', 'period_or_later_history', 'early histories and guides'),
+               (r'^BACH-|^PIERCE-F|^EVERETT|^LONG-GBV|^BIGELOW-', 'period_or_later_history', 'early histories and guides'),
                (r'^(GBG-COMPILER|ADAMS-SENTINEL)', 'period_newspaper', 'Gettysburg newspapers of 1863')]
 LEAD_CLASSES = ['wikipedia', 'forum', 'blog', 'auction', 'memory', 'unsourced_web_page']
 PARTS = {1: 'cu31924077699761', 2: 'cu31924077728255', 3: 'cu31924077700262'}

@@ -26,12 +26,12 @@ Edit on a scratch copy; both checkers exit 0 on the copy (plain and --strict, --
 | us-3c-1d:0211 | the adjutant's signature | keeps 27 July, note says it is the day of signing |
 | us-3c-1d:0328-0331 | one sentence, four lines | 2-3 July kept together, 3 July a declared bound in the note |
 | us-2c-1d:0345 | the quote prints the three kinds | killed 3+50, wounded 8+120, missing 3+59, total 241 as printed (the kinds add to 243; waiver and note) |
-| us-3c-2d:0140 | scan: 32 killed, 81 wounded, 4 missing, 117 | quote corrected with image_read, three kinds entered |
+| us-3c-2d:0140 | scan: 32 killed, 81 wounded, 4 missing, 117 | quote corrected with image_read, three kinds entered (part A made the same change in the same lines; its crop and note are kept) |
 | cs-art-1c:0127 | two of the four howitzers dismounted | pieces note |
 | us-11c:0198 | scan: '1 killed and 2 wounded' earlier; the return's kinds differ | conflict key with us-11c:0144, quote extended to the printed fifteen minutes |
 | us-1c:0480 | hour and 'casualty list' not printed | value.note and note |
 | us-art-corps:0204 | Bucklyn names Battery E | left (rejected) |
-| also (second-reader value lines): us-2c-2d3d:0456 (total 102, image_read), us-cav:0037/0040 (no company letters), us-3c-2d:0088 (wound not in the quote), cs-heth:0156 (place), cs-heth:0146 (tier), us-2c-1d:0376 (company K), cs-johnson:0159 (key; 0158, 0160, 0062, 0089), us-6c:0215/0219/0228 (one tier), us-6c:0207/0208 (text_figure) | | all applied |
+| also (second-reader value lines): us-2c-2d3d:0456 (total 102, image_read), us-cav:0037/0040 (no company letters), us-3c-2d:0088 (wound not in the quote), cs-heth:0156 (place), cs-heth:0146 (part A anchored the day: stays documented), us-2c-1d:0376 (company K), cs-johnson:0159 (key; 0158, 0160, 0062, 0089), us-6c:0215/0219/0228 (one tier), us-6c:0207/0208 (text_figure) | | all applied |
 
 ## Task 2: the verify-after-fix pass over the 103 lines the sample did not read
 103 lines read (qc26/VERIFY-UNREAD.jsonl): 2 defects (us-6c:0207, 0208: text_figure 'about'), fixed; 2 of the 103 are also lines of task 1 (us-2c-2d3d:0318, us-3c-2d:0076), edited there. Limit: the scan was opened for us-1c:0198 (p. 173) and us-2c-2d3d:0525 (p. 466) and for the lines that carry an image reading; the others were read on the text layer around the offset against the earlier scan readings their notes cite.
@@ -40,3 +40,6 @@ Edit on a scratch copy; both checkers exit 0 on the copy (plain and --strict, --
 - NULL_ASOF_DATED_NOTE: 7 hits at the snapshot, all true; 0 unwaived after.
 - TIER_COMMANDER_ANCHORED: 9 hits at the snapshot, all true; 0 after (the four whose anchor misprints the man's name are no hit).
 - ADDENDA_FOOTNOTE_OWN_REPORT: 10 hits at the snapshot, all true; 0 after.
+
+## Merge with part A (commit 5778b5ad, pushed while this part ran)
+Part A changed 41 of the 79 lines of this part as well (the same family of defects: the 13 commander lines, us-6c:0215/0219/0228, cs-johnson:0158-0160 and the two return rows, us-11c:0198, us-2c-1d:0345 and 0376, us-3c-2d:0140, us-2c-2d3d:0456, cs-heth:0156, cs-art-1c:0127, ...). The merge is by line id and field: a field that only one side changed is taken; a field that both changed is part A's (its wording of notes, values, anchors, waivers, image readings and crops); the fields of this part that part A did not touch (tier, as_of, as_of_basis, conflict keys, derived_from, quote and offset of us-11c:0198) stay. Two changes of this part were dropped because part A anchored the support instead (cs-heth:0146 stays documented; us-3c-2d:0088 keeps its detail); the four notes of the Kearny-patch sentence (us-3c-1d:0328-0331) carry part A's wording of 0330. The lists are in `CHANGED-IDS-B.json` under merged_with_part_A, one 'merge' member per row of `APPLIED-B-VERIFY.jsonl`. This part's scan record keeps its two note readings; the image readings of us-3c-2d:0140 and us-2c-2d3d:0456 are part A's.

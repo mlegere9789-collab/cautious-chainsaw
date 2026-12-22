@@ -767,6 +767,41 @@ def qc25a_tests():
     Q._STATE.pop(('mis', 1, path), None)
 
 
+def qc26a_tests():
+    import kit_evidence_qc26a as Q
+    import kit_evidence_qc24c as Q24C
+    import kit_evidence_rules as RU
+    ok('QC-26 part A: the four rules are errors that a waiver can excuse', all(c in dict(K.ERRORS) and c in RU.RULE_CODES and RU.level(c) == 'error' for c in Q.CODES))
+    words = ['Capt.', 'Isaac', 'Shimer,', '126th', 'Infantry.']
+    ok('QC-26 CROP_TOKEN_MISSING: a corrected token that the crop shows is found, one that it does not show is not', Q.token_in_words('126th', words) and not Q.token_in_words('125th', words) and Q.token_in_words('Shimer', words))
+    ir = {'crop': {'file': 'x.png', 'sha256': 'f' * 64, 'box': [0, 0, 1, 1]}, 'printed_reading': 'Capt. Ephraim Wood, 125th Infantry.', 'changes': [{'ocr': '135th', 'printed': '125th'}]}
+    Q._STATE['crops'] = {'f' * 64: ['Lieut.', 'Charles', 'Clark,', '83d', 'Infantry']}
+    hit = Q.crop_findings({'type': 'evidence', 'id': 'g:1', 'image_read': ir})
+    ok('QC-26 CROP_TOKEN_MISSING: the crop of the neighbour row is a hit', [c for c, _m in hit] == ['CROP_TOKEN_MISSING'])
+    Q._STATE['crops'] = {'f' * 64: ['Capt.', 'Ephraim', 'Wood,', '125th', 'Infantry.']}
+    ok('QC-26 CROP_TOKEN_MISSING: the crop of the row itself is no hit', not Q.crop_findings({'type': 'evidence', 'id': 'g:1', 'image_read': ir}))
+    Q.reset()
+    leaf = Q.leaf_findings({'type': 'evidence', 'id': 'us-1c:0900', 'note': 'x', 'value': {'note': 'Bates, One Hundred and Forty-third Regiment (leaf 523 of the item): the arms drawn on the way to Washington.'}})
+    ok('QC-26 NOTE_LEAF_LOCATOR: "leaf N of the item" in a value note is a hit', [c for c, _m in leaf] == ['NOTE_LEAF_LOCATOR'])
+    ok('QC-26 NOTE_LEAF_LOCATOR: a sentence that names the held PDF or a printed page is not read', not Q.leaf_findings({'type': 'evidence', 'id': 'us-1c:0901', 'note': 'The scan of the held PDF (leaf 975, printed page 418) prints Aquia.', 'value': {'note': 'Bates, printed p. 487.'}}))
+    fig = Q.kind_figures('Casualties: Killed 16, Wounded 86; Total, 102.')
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: "Killed 16, Wounded 86" and "3 killed, 42 wounded" are read in their own form', fig == [(16, 'killed'), (86, 'wounded')] and Q.kind_figures('3 killed, 42 wounded, and 11 missing') == [(3, 'killed'), (42, 'wounded'), (11, 'missing')])
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: a run of kind words before one figure is a combined statement and gives none', Q.kind_figures('being, in killed, wounded, and missing, 162 men, officers and privates') == [])
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: "Killed and died of wounds, 3 officers and 50 men" gives both figures to killed', Q.kind_figures('Killed and died of wounds, 3 officers and 50 men. Wounded, 8 officers and 120 men.') == [(3, 'killed'), (50, 'killed'), (8, 'wounded'), (120, 'wounded')])
+    line = {'type': 'evidence', 'id': 'us-3c-2d:0900', 'field': 'casualties', 'basis': 'state_volume', 'quote': 'Casualties 32 Killed. 81 Wounded, 4 Missing. Total 117.',
+            'value': {'killed': {'total': 32}, 'wounded': {'total': 81}, 'missing': {}, 'total': 117}, 'note': 'only the missing (4) and the total (117) are legible, so only the total is entered'}
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: a legible 4 missing that the value leaves empty is a hit, whatever the note says', [c for c, _m in Q.datum_findings(line)] == ['VALUE_DATUM_NOT_CARRIED'])
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: the figure carried (missing total 4) clears it', not Q.datum_findings(dict(line, value=dict(line['value'], missing={'total': 4}))))
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: a combined entry that covers the kind clears it', not Q.datum_findings(dict(line, value=dict(line['value'], missing={}, combined=[{'kinds': ['missing'], 'total': 4}]))))
+    ok('QC-26 VALUE_DATUM_NOT_CARRIED: a return row (value.row) is read by ROW_ARITHMETIC and not here', not Q.datum_findings(dict(line, basis='casualty_return')))
+    import types
+    V = types.SimpleNamespace(range=(0, 1443824), text='x' * 10, vrec={'range': [0, 1443824], 'anchors': [[1438193, 933]]})
+    src = types.SimpleNamespace(kind='statevol', V=V)
+    ok('QC-26 SOURCE_BEYOND_VOLUME_END: a line at an offset after the end of the work named by its source id is a hit', [c for c, _m in Q.beyond_findings({'type': 'evidence', 'id': 'us-5c:0900', 'source_id': 'NY-GB-1900-v2', 'offset': 2595551}, src)] == ['SOURCE_BEYOND_VOLUME_END'])
+    ok('QC-26 SOURCE_BEYOND_VOLUME_END: an offset inside the range, and an anchor beyond it', not Q.beyond_findings({'type': 'evidence', 'id': 'us-5c:0901', 'source_id': 'NY-GB-1900-v2', 'offset': 1400000}, src) and [c for c, _m in Q.beyond_findings({'type': 'evidence', 'id': 'us-5c:0902', 'source_id': 'NY-GB-1900-v2', 'offset': 1400000, 'anchor': [{'text': 'x', 'offset': 1500000}]}, src)] == ['SOURCE_BEYOND_VOLUME_END'])
+    ok('QC-26 VALUE_NOTE_GLOSS: value.detail is read too ("A and C in the kit record")', [c for c, _m in Q24C.gloss_findings({'type': 'evidence', 'id': 'us-cav:0900', 'field': 'roster', 'value': {'detail': 'Two companies (A and C in the kit record).'}, 'quote': 'x', 'anchor': []})] == ['VALUE_NOTE_GLOSS'])
+
+
 def qc25b_tests():
     import kit_evidence_qc25b as Q
     import kit_evidence_qc22a as Q22A
@@ -910,6 +945,7 @@ def main():
     qc24b_tests()
     qc25a_tests()
     qc25b_tests()
+    qc26a_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

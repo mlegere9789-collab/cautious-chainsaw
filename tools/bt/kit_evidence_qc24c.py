@@ -13,7 +13,7 @@ groups before the part C fixes and after them (QC-SWEEP-4-LOG.md, 'QC-24 fixes, 
                                       nickname, an ordinal of a nickname: 'Company A, Sumter Battalion', '73d New York Infantry (4th Excelsior)') that neither the quote nor an anchor prints and that neither value.detail nor
                                       the note says where it comes from: the heading that prints the name is an anchor of the row (same report), or a name read from another passage leaves the designation for value.detail with its
                                       source named. The grouping of a row under its heading (value.place) is the table's printed structure (DEC-QC19-HEADING) and is not read (DEC-QC24C-TABLEHEADING)
-    VALUE_NOTE_GLOSS                  a note inside the value of a line (value.note, value.items[].note, value.weapons[].note) that (a) says what 'the kit' marks, holds or has (a statement about the product's own tables, not about the
+    VALUE_NOTE_GLOSS                  a note inside the value of a line (value.note, value.detail, value.items[].note, value.weapons[].note) that (a) says what 'the kit' marks, holds or has (a statement about the product's own tables, not about the
                                       source), or (b) of an arms, dress, ammunition or gun line, says that the catalog has no item for a thing described with a word that neither the quote, an anchor nor the printed words of the
                                       value print ('flintlock-converted' for 'altered smooth-bore muskets'): the note says what the source prints and what the catalog lacks, nothing more (DEC-QC24C-VALUEGLOSS)
 """
@@ -98,7 +98,7 @@ def designation_findings(o):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # VALUE_NOTE_GLOSS
-PRODUCT = re.compile(r"(?i)\bthe kit(?:'s)?\s+(?:marks?|holds?|table|treats?|rates?|has\b)")
+PRODUCT = re.compile(r"(?i)\bthe kit(?:'s)?\s+(?:marks?|holds?|table|treats?|rates?|has\b|record)")
 CATALOG_NONE = re.compile(r"(?i)(?:catalog(?:ue)?|kit)[^;()]{0,30}?\b(?:has|holds|carries|lists) no\b([^;()]*)|\bno (?:catalog|kit) item (?:for|of)\b([^;()]*)")
 _CAT_GENERIC = {'item', 'items', 'entry', 'such', 'name', 'that', 'this', 'pattern', 'model', 'same', 'kind', 'type', 'sort', 'with', 'from', 'which', 'their', 'there', 'where', 'for', 'the', 'and', 'musket', 'muskets', 'rifle', 'rifles'}
 EQUIPMENT_FIELDS = ('arms', 'dress', 'ammunition', 'guns', 'horses')
@@ -110,8 +110,8 @@ def _value_notes(v):
     def walk(x, path):
         if isinstance(x, dict):
             for k, y in x.items():
-                if k == 'note' and isinstance(y, str):
-                    out.append((path + '.note', y))
+                if k in ('note', 'detail') and isinstance(y, str):         # value.detail too (QC 26, part A: 'Two companies (A and C in the kit record)')
+                    out.append((path + '.' + k, y))
                 else:
                     walk(y, path + '.' + k)
         elif isinstance(x, list):
