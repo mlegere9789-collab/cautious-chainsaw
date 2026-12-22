@@ -101,7 +101,7 @@ out vec3 vWp; flat out float vU;
 void main() {
   float g = hAt(a.x, a.y); float dist = length(vec3(a.x, g, a.y) - cam.xyz);
   float s6 = 6.0, lap = abs(hAt(a.x + s6, a.y) + hAt(a.x - s6, a.y) + hAt(a.x, a.y + s6) + hAt(a.x, a.y - s6) - 4.0 * g);      // round 14: the plane of a 12 m square lies below a swell by about half the curvature of the ground over the square: lift by it (zero on a plane or a plain slope)
-  float lift = 0.03 + a.w * 0.045 + dist * 0.0011 * (1.0 + a.w * 0.5) + min(0.6 * lap, 1.2);
+  float lift = 0.05 + a.w * 0.045 + dist * 0.0011 * (1.0 + a.w * 0.5) + min(0.9 * lap, 1.2);
   vWp = vec3(a.x, g + lift, a.y); vU = a.z; gl_Position = vp * vec4(vWp, 1.0);
 }`;
 
@@ -137,11 +137,10 @@ void main() {
   else if (stage > 5.5 && stage < 6.5) { float r = abs(fract(across / 0.8) - 0.5) * 2.0; col *= 0.82 + 0.3 * r * fine + 0.1 * (1.0 - fine); }                              // plough furrows
   // trampled ground: matted straw, darker and browner than the standing crop, with bare soil showing through in patches where the ground was most trodden. The soil colour and the patches are
   // plausible-procedural stand-ins (the record gives the share trampled and when, not what the ground looked like); the share and the time are the state of the data.
-  if (crop == 8 || crop == 10) { col *= 0.72 + 0.56 * n4; col = mix(col, col * vec3(0.92, 0.95, 1.04), 0.5 * n3); }      // round 14: stone is speckled, a little cooler where it is bare (a plain flat grey read as a puddle or a patch of snow)
   float mat = 0.6 * vn2(xz * 0.9) + 0.4 * vn2(xz * 3.3);
-  vec3 flatCol = col * vec3(0.72, 0.55, 0.32) * (0.74 + 0.5 * mat);      // round 14 (DEC-CIN14-3): warmer (straw and soil, not a grey that read as a road slab under an overcast sky in the close frames)
+  vec3 flatCol = col * vec3(0.62, 0.54, 0.40) * (0.74 + 0.5 * mat);
   float bare = smoothstep(0.58, 0.82, 0.45 * n2 + 0.35 * n3 + 0.25 * mat);
-  flatCol = mix(flatCol, s2l(vec3(0.46, 0.33, 0.19)) * (0.8 + 0.4 * n4), 0.5 * bare);
+  flatCol = mix(flatCol, s2l(vec3(0.43, 0.34, 0.23)) * (0.8 + 0.4 * n4), 0.5 * bare);
   col = mix(col, flatCol, clamp(trampled, 0.0, 1.0));
   col = mix(col, col * vec3(0.80, 0.74, 0.58) * (0.85 + 0.3 * mat), lodged * 0.6);
   // burnt ground (a farmyard where the house and barn burned): charred grass and ash, in patches that grow with the share; a plausible-procedural stand-in, the record gives the fire, not the look of the ground
