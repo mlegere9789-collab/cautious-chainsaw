@@ -50,6 +50,7 @@ async function probe(b) {
   } finally { await ctx.close(); }
 }
 export async function launch(extra = []) {
+  if (process.env.BT_CHROME_ARGS) extra = [...extra, ...process.env.BT_CHROME_ARGS.split(/\s+/).filter(Boolean)];      // round 13: a flag set to try (the WebGPU path on the software adapter), appended to the launch
   const mode = process.env.BT_GL || 'auto', go = sw => chromium.launch({ channel: 'chrome', headless: true, args: [...GPU_ARGS, ...(sw ? SW_ARGS : []), ...extra] });
   let sw = mode === 'software', b = await go(sw), r = await probe(b);
   if (!r.webgl2 && mode === 'auto' && !sw) { await b.close(); sw = true; b = await go(true); r = await probe(b); }

@@ -42,5 +42,8 @@ test('tier: the plan\'s tier stays, the audit tier is shown beside it and is nev
 });
 test('the seeded, unverified pill is only for rows the seed file still has unverified', () => {
   const ver = TL.filter(e => !isUnverified(e)), un = TL.filter(isUnverified), seed = fs.readFileSync(path.join(BT, 'GOVERNANCE/timeline_seed.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
-  assert.equal(ver.length, seed.filter(s => s.status === 'verified').length); assert.ok(ver.length > 0 && un.length > 0); assert.equal(isUnverified(byId.get('T3-039')), true); assert.equal(isUnverified(byId.get('T1-001')), false);
+  assert.equal(ver.length, seed.filter(s => s.status === 'verified').length); assert.ok(ver.length > 0 && un.length > 0); assert.equal(isUnverified(byId.get('T3-039')), true);
+  // a row the seed file holds as verified is not marked unverified. T1-001 was verified once and the per-element cut (DEC-TLV-ELEMENTS, Law cl. 4 and 7) held it open again, so the row this test names is read from the seed file, never written into the test
+  const v0 = seed.find(s => s.status === 'verified'); assert.ok(v0, 'the seed file holds at least one verified row'); assert.equal(isUnverified(byId.get(v0.id)), false, v0.id);
+  assert.equal(isUnverified(byId.get('T1-001')), seed.find(s => s.id === 'T1-001').status !== 'verified');
 });

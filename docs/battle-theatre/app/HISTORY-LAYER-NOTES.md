@@ -300,7 +300,7 @@ Day stops applied in the default scenario, by the line state of their label (the
 | label | state | should be there by | late by (min) | units |
 |---|---|---|---|---|
 | `TMJ1-048` | first | 1 Jul 10:15 (the complete clock printed beside the line) | 65 to 85 | 5 |
-| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 73 to 74 | 5 |
+| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 70 to 71 | 5 |
 
 **Browser specs to run once the Release 1 acceptance run has finished** (not run here: node tests only): `real.spec.mjs`, `arrival.spec.mjs`, `scrub.spec.mjs`, `leak.spec.mjs`, `casualties.spec.mjs` (real layer), `ui.spec.mjs` (the card and the panels, including the troop-map section), `perf.spec.mjs`; `structures3d.spec.mjs` is unaffected but belongs to the full suite.
 
@@ -344,7 +344,7 @@ Units placed by each source (a unit can have several):
 | Bachelder sheet 3 (day position) | 199 |
 | LOC 99447494 (hour stop) | 0 |
 
-Day stops: 473 day entries over the drawn leaf units (one per unit and day), **441** applied in the default scenario (0 of them reached through a ledger place inside the position), tiers of the claims behind them: 422 documented, 19 inferred. Not applied: 33 (the position lies outside the loaded ground, or too close to its edge for the column). 73 ledger places of 72 units take their slot inside a position that overlaps them. The hour sheet: 10 brigade-level units may use it, 0 stops applied (0 units). Marches to a day position: median 1,171 m, longest 8,997 m. Defects (lateness of a timed place) in the default scenario: 0; offsets of the ledger time against the edge (unchanged): 302.
+Day stops: 473 day entries over the drawn leaf units (one per unit and day), **441** applied in the default scenario (0 of them reached through a ledger place inside the position), tiers of the claims behind them: 422 documented, 19 inferred. Not applied: 33 (the position lies outside the loaded ground, or too close to its edge for the column). 73 ledger places of 72 units take their slot inside a position that overlaps them. The hour sheet: 10 brigade-level units may use it, 0 stops applied (0 units). Marches to a day position: median 1,191 m, longest 8,997 m. Defects (lateness of a timed place) in the default scenario: 0; offsets of the ledger time against the edge (unchanged): 302.
 
 Arrival time of the day stops, by hour of the day (modelled: the unit leaves as soon as the record allows, so a stop of a new day is reached just after local midnight when the previous position is near; this is a property of the rule, not a historical claim, and the card gives the whole window):
 
@@ -701,7 +701,7 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 
 **Time.** 31 engagement clauses (`data/engagements.json`, built from `tools/engagement-clauses.mjs`) read the printed windows of the PDF master timeline for 58 units and formations; the OR27 audit verdicts of those rows: 25 supported by or, 4 ambiguous in or, 1 contradicted by or, 1 not found in or. 213 leaf units on the field take a window from themselves or a formation above them; the other 330 procedural shares have no printed window and stay a total (an open gap, not spread over the day).
 
-**On screen.** 170 of the 439 drawn units have a window: 17,601 men are placed in time by the sim's loss solver; 14,545 fall where their unit stands on the map (killed 2,343, wounded 8,891, missing 3,311; the killed and wounded lie down, the missing are counted but not animated) and 3,056 fall while the unit is marching in, away or not yet arrived and are NOT drawn (they stay in the unit's total). Per drawn unit:
+**On screen.** 170 of the 439 drawn units have a window: 17,601 men are placed in time by the sim's loss solver; 14,534 fall where their unit stands on the map (killed 2,342, wounded 8,883, missing 3,309; the killed and wounded lie down, the missing are counted but not animated) and 3,067 fall while the unit is marching in, away or not yet arrived and are NOT drawn (they stay in the unit's total). Per drawn unit:
 
 | unit | total | placed in time | shown | not shown |
 |---|---|---|---|---|
@@ -794,15 +794,15 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `us-11c-1d-ames-25oh` | 124 | 124 | 0 | 124 |
 | `us-11c-1d-ames-75oh` | 124 | 124 | 124 | 0 |
 | `us-11c-1d-ames-107oh` | 125 | 125 | 125 | 0 |
-| `us-3c-1d-ward-20in` | 100 | 100 | 79 | 21 |
-| `us-3c-1d-ward-4me` | 101 | 101 | 78 | 23 |
+| `us-3c-1d-ward-20in` | 100 | 100 | 77 | 23 |
+| `us-3c-1d-ward-4me` | 101 | 101 | 77 | 24 |
 | `us-3c-1d-ward-124ny` | 100 | 100 | 100 | 0 |
-| `us-3c-1d-trobriand-17me` | 101 | 101 | 73 | 28 |
-| `us-3c-1d-trobriand-3mi` | 100 | 100 | 69 | 31 |
-| `us-3c-1d-trobriand-5mi` | 100 | 100 | 76 | 24 |
-| `us-3c-1d-trobriand-110pa` | 101 | 101 | 71 | 30 |
-| `us-3c-1d-ward-99pa` | 101 | 101 | 74 | 27 |
-| `us-3c-1d-trobriand-40ny` | 101 | 101 | 73 | 28 |
+| `us-3c-1d-trobriand-17me` | 101 | 101 | 72 | 29 |
+| `us-3c-1d-trobriand-3mi` | 100 | 100 | 68 | 32 |
+| `us-3c-1d-trobriand-5mi` | 100 | 100 | 75 | 25 |
+| `us-3c-1d-trobriand-110pa` | 101 | 101 | 69 | 32 |
+| `us-3c-1d-ward-99pa` | 101 | 101 | 72 | 29 |
+| `us-3c-1d-trobriand-40ny` | 101 | 101 | 72 | 29 |
 | `us-cav-1d-merritt-6pa` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-1us` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-2us` | 20 | 20 | 0 | 20 |
@@ -882,7 +882,7 @@ The kit data states gun types for 29 of 125 batteries. 23 of them match one batt
 
 ### Per-figure kit manifests
 
-Every drawn figure (128,079 in 439 units) has a manifest made by `src/history/manifest.mjs`, a line-for-line port of `manifest_for` in `tools/bt/check_kit.py` (golden test: 2,616 reference digests equal). The kit record comes from `data/kit-crosswalk.json` (`tools/bt/kit_crosswalk.py`): by how it was found, 79 units kit presence, 213 units default, 43 units name, 17 units rule, 83 units brigade, 4 units alias; a unit with none uses the default of its army and arm. The B.6.12 validator (Python, `tools/bt/check_figures.py`) ran over all 128,359 figures: 0 fail, 2310 flagged (DISPUTED_FLAGGED 1070, FLAG_BADGE_UNRESOLVED 1019, FLAG_KEPI_PRIVATE_PURCHASE 221), and Python makes the same manifests as the shell. The renderer shows one thing of a manifest: the coat's brightness class follows the wear level (the renderer's per-figure variation scalar); headgear, coat, shirt, trousers, shoes, accoutrements, weapon, bayonet, sword, sash, pack, badge, colours and horse coat colour have no support in the renderer and are listed on the card.
+Every drawn figure (128,079 in 439 units) has a manifest made by `src/history/manifest.mjs`, a line-for-line port of `manifest_for` in `tools/bt/check_kit.py` (golden test: 2,616 reference digests equal). The kit record comes from `data/kit-crosswalk.json` (`tools/bt/kit_crosswalk.py`): by how it was found, 79 units kit presence, 213 units default, 43 units name, 17 units rule, 83 units brigade, 4 units alias; a unit with none uses the default of its army and arm. The B.6.12 validator (Python, `tools/bt/check_figures.py`) ran over all 133,277 figures: 0 fail, 2310 flagged (DISPUTED_FLAGGED 1070, FLAG_BADGE_UNRESOLVED 1019, FLAG_KEPI_PRIVATE_PURCHASE 221), and Python makes the same manifests as the shell. The renderer shows one thing of a manifest: the coat's brightness class follows the wear level (the renderer's per-figure variation scalar); headgear, coat, shirt, trousers, shoes, accoutrements, weapon, bayonet, sword, sash, pack, badge, colours and horse coat colour have no support in the renderer and are listed on the card.
 
 ### Changes of formation
 
@@ -1367,8 +1367,8 @@ Places that resolve but lie outside the loaded ground (6.2 x 6.1 km): Barlow's K
 |---|---|---|---|
 | ledger_vs_edge PO-41 Cemetery Ridge | 14 | 32 to 39 | 4,662 to 5,700 |
 | ledger_vs_edge PO-60 Seminary Ridge | 22 | 21 to 58 | 3,005 to 8,491 |
-| ledger_vs_edge PO-46 Herr Ridge | 5 | 44 to 47 | 6,508 to 6,836 |
-| ledger_vs_edge PO-47 Seminary Ridge | 10 | 55 to 57 | 8,015 to 8,297 |
+| ledger_vs_edge PO-46 Herr Ridge | 5 | 46 to 49 | 6,783 to 7,131 |
+| ledger_vs_edge PO-47 Seminary Ridge | 10 | 52 to 60 | 7,647 to 8,711 |
 | ledger_vs_edge PO-01 McPherson Ridge | 11 | 52 to 72 | 7,564 to 10,545 |
 | ledger_vs_edge PO-06 McPherson Ridge | 13 | 44 to 52 | 9,339 to 10,535 |
 | ledger_vs_edge PO-13 Cemetery Ridge | 3 | 46 to 47 | 6,669 to 6,839 |
@@ -1379,7 +1379,7 @@ Places that resolve but lie outside the loaded ground (6.2 x 6.1 km): Barlow's K
 | ledger_vs_edge PO-28 Devil’s Den | 1 | 38 to 38 | 5,517 to 5,517 |
 | ledger_vs_edge PO-33 Little Round Top | 9 | 3 to 4 | 9,820 to 9,941 |
 | ledger_vs_edge PO-51 Barlow’s Knoll | 18 | 7 to 18 | 999 to 2,621 |
-| ledger_vs_edge PO-57 Oak Hill | 23 | 11 to 26 | 1,541 to 3,795 |
+| ledger_vs_edge PO-57 Oak Hill | 23 | 12 to 25 | 1,810 to 3,609 |
 
 The ledger says the head of I Corps is on the Emmitsburg Road at 10:00 and the vanguard at McPherson Ridge at 10:20. It does not say where along the road the head was. From the point where the mapped road leaves the loaded ground, 7,564 to 10,545 m of marching separate the 1st Division's leaf units from McPherson Ridge, which no drill speed covers in 20 minutes. The layer keeps the gate (nothing before 10:20 for the division) and reports the difference.
 

@@ -2,7 +2,7 @@
 // and works whose tier shows in the outline pattern and glyph, never in colour alone.
 //   node --test docs/battle-theatre/app/tests/overlay-marks.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { Overlay, INDIVIDUAL_MARK_DIST, FILM_MARK, FILM_MARK_FAR, FILM_MARK_FADE, FILM_PLATE, filmMarkAt } from '../src/overlay.mjs';
+import { Overlay, INDIVIDUAL_MARK_DIST, FILM_MARK, FILM_MARK_FAR, FILM_MARK_FADE, FILM_PLATE, FILM_PLATE_FAR, FILM_PLATE_FADE, filmPlateAt, filmMarkAt } from '../src/overlay.mjs';
 import { TIER_STYLE } from '../src/config.mjs';
 
 function recorder() {
@@ -142,4 +142,11 @@ test('round 12: the film mark fades with distance (near style to 25 m, far style
   const film = run(true), norm = run(false), alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
   assert.equal(film.ov.individualsDrawn, 360); assert.equal(norm.ov.individualsDrawn, 360); assert.ok(FILM_PLATE.fill < 1 && FILM_PLATE.haloW < 3.6 && FILM_PLATE.lineW <= 1.4, 'the plate is lighter in the film view');
   assert.ok(!alphas(norm).includes(FILM_MARK.alpha) && !alphas(norm).includes(FILM_MARK_FAR.alpha), 'the normal view draws the full mark, never a film weight'); assert.ok(alphas(film).some(a => a < 1 && a >= FILM_MARK_FAR.alpha), 'the film view draws a lighter one');
+});
+
+// Round 13 (DEC-CIN13-2): the plate of a unit in the film view falls lighter with the unit's distance and never to nothing (the tier stays marked on the plate: outline in the tier's pattern, glyph, label)
+test('film plate: full film style up to FILM_PLATE_FADE.near, the far style from FILM_PLATE_FADE.far, in between a monotone blend, never zero', () => {
+  const a = filmPlateAt(FILM_PLATE_FADE.near - 50), b = filmPlateAt(FILM_PLATE_FADE.far + 500);
+  for (const k of ['fill', 'haloW', 'lineW']) { assert.equal(a[k], FILM_PLATE[k]); assert.equal(b[k], FILM_PLATE_FAR[k]); assert.ok(FILM_PLATE_FAR[k] > 0, k + ' stays above zero: the tier is still marked'); assert.ok(FILM_PLATE_FAR[k] <= FILM_PLATE[k], k); }
+  let prev = Infinity; for (let d = 0; d <= 1200; d += 50) { const f = filmPlateAt(d).fill; assert.ok(f <= prev + 1e-12, 'monotone at ' + d); prev = f; }
 });

@@ -22,7 +22,8 @@ test('the shader: limbs (part above 1.5) are built in the vertex program, hidden
   assert.ok(/\['near', 'branch'\]/.test(src) && src.includes('branch: branchMesh('), 'the limb mesh is drawn in the near pass');
 });
 test('the limbs vanish beyond the eye distance, leaves are cut out only at the rim or in the cluster gaps (the dark inside shows elsewhere), the underside takes the sun through the leaves from its lit side', () => {
-  assert.ok(/m\.z > 1\.5 && dist > uNearBranch\) keepOut = 0\.0/.test(src), 'limbs hidden beyond uNearBranch'); assert.ok(/if \(lc\.x < 0\.5 && \(rim0 > 0\.62 \|\| cg > 0\.76\)\) discard;/.test(src), 'gaps between leaves: rim or cluster gaps only');
+  assert.ok(/m\.z > 1\.5 && dist > uNearBranch\) keepOut = 0\.0/.test(src), 'limbs hidden beyond uNearBranch'); // the rule of Round 8 (leaves are cut out only at the rim or in the cluster gaps) stands for a crown seen from outside; Round 11 (DEC-CIN11-6) added that seen from under or inside a crown (the inner face of its shell) the gaps are fewer (cluster gaps only, a higher threshold): both halves are asserted, never a looser one
+  assert.ok(/if \(lc\.x < 0\.5 && \(inside \? cg > 0\.93 : \(rim0 > 0\.62 \|\| cg > 0\.76\)\)\) discard;/.test(src), 'gaps between leaves: from outside rim or cluster gaps only, from inside only the cluster gaps above a higher bar');
   assert.ok(src.includes('float back = max(dot(-N, sun.xyz), 0.0);'), 'transmission uses the face turned away from the sun'); assert.ok(/gl\.uniform1f\(U\.uNearBranch, NEAR_BRANCH_M\)/.test(src), 'the distance is uploaded');
 });
 test('placement and census are still the data\u2019s: the instance buffer layout is the same (stride and attributes)', () => {

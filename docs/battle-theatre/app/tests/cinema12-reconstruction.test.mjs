@@ -38,7 +38,7 @@ test('every phrase of a ledger basis is found again, verbatim, in the claim\'s r
   const norm = s => String(s).replace(/\s+/g, ' ').trim(), ledgers = new Map();
   for (const f of ['D', 'E']) for (const l of fs.readFileSync(path.join(BT, `history/positions/positions_${f}.jsonl`), 'utf8').split('\n')) if (l.trim()) { const r = JSON.parse(l); ledgers.set(r.claim_id, r); }
   let n = 0;
-  for (const e of R.positions) for (const b of e.basis) {
+  for (const e of R.positions) for (const b of [...e.basis, ...(e.echelon_basis || [])]) {      // Round 13: the phrases an echelon distance rests on are found again too
     if (b.kind !== 'ledger_claim') continue; n++;
     const c = ledgers.get(b.claim); assert.ok(c, `${b.claim} is in the position ledgers`); assert.equal(c.claim_support_verified, true, `${b.claim} is verified`); assert.ok(['documented', 'inferred'].includes(c.tier));
     const quotes = [c.source.quote, ...(c.source.additional_quotes || [])].map(norm); assert.ok(quotes.some(q => q.includes(norm(b.phrase))), `${b.claim}: “${b.phrase}” is not in its quote(s): ${quotes.join(' | ')}`);
@@ -62,7 +62,12 @@ test('the loader refuses a stop that breaks a rule (red first)', () => {
   refused(r => { r.positions[0].t_basis = 'printed'; }, /t_basis printed/);
   refused(r => { r.positions[0].units = ['nobody']; }, /unknown unit nobody/);
   refused(r => { r.decision = 'DEC-X'; }, /the decision and the register entry/);
-  refused(r => { r.places[0].claim = 'TM3-088'; }, /not the unit of claim|coordinates/);        // an arrow of the same unit is a real claim: its coordinates are not the place's
+  refused(r => { r.places[0].claim = 'TM3-088'; }, /not the unit of claim|coordinates/);
+  // Round 13 (DEC-CIN13-1): an echelon distance is bounded by the label's own uncertainty and names the phrases it rests on
+  const kemper2 = r => r.positions.find(e => e.id === 'RC-KEMPER-2');
+  refused(r => { kemper2(r).echelon_back_m = 80; }, /echelon_back_m 80 is not inside 90 percent/);
+  refused(r => { kemper2(r).echelon_back_m = -5; }, /echelon_back_m -5 is not inside/);
+  refused(r => { kemper2(r).echelon_basis = []; }, /an echelon distance names the report phrases/);        // an arrow of the same unit is a real claim: its coordinates are not the place's
 });
 
 test('the fifteen regiments are drawn; Dearing\'s battalion and every earlier unit still are; none appears before its gate', () => {
@@ -114,5 +119,20 @@ test('a reconstructed place can never shadow a gazetteer place; the first line f
   refused(r => { r.places[0].name = 'Seminary Ridge'; r.positions[0].place = 'Seminary Ridge'; }, /already in the gazetteer/);
   for (const [id, a, b] of [['cs-1c-pickett-garnett-18va', 'TM3-127', 'TM3-084'], ['cs-1c-pickett-kemper-7va', 'TM3-117', 'TM3-087'], ['cs-1c-pickett-armistead-14va', 'TM3-125', 'TM3-086']]) {
     const h = L.plans.get(id).stops[0].headingDeg, want = bearingDegLL(claims[a], claims[b]); assert.ok(Math.abs(((h - want + 540) % 360) - 180) < 1, `${id} faces ${Math.round(h)} degrees, the line it advances to lies at ${Math.round(want)}`);
+  }
+});
+
+// Round 13 (DEC-CIN13-1): the three brigades stand one behind the other at the line of the Union position, as Peyton's report puts them (Kemper 50 or 60 yards behind Garnett, Armistead in rear): the centre of each brigade's five regiments
+// is the stated distance behind the label's own place along the brigade's heading, and each distance is inside 90 percent of the label's uncertainty; Garnett's brigade stands on its label.
+test('the brigades stand in echelon at the line of the Union position: Garnett on its label, Kemper 54.9 m behind its own label, Armistead 66 m behind its own, each inside 90 percent of the label\'s sigma', () => {
+  const want = { garnett: 0, kemper: 54.9, armistead: 66 };
+  for (const [b, back] of Object.entries(want)) {
+    const stop = R.positions.find(e => e.id === `RC-${b.toUpperCase()}-2`), place = R.places.find(p => p.name === stop.place), leaves = PICKETT.filter(u => u.includes('-' + b + '-'));
+    assert.equal(leaves.length, 5, b); assert.equal(stop.echelon_back_m || 0, back, b + ' stop'); assert.ok(back <= 0.9 * place.sigma_m + 1e-9, b);
+    const slots = leaves.map(id => L.plans.get(id).stops.find(x => x.po === stop.id).slot), cx = slots.reduce((a, q) => a + q.lng, 0) / 5, cy = slots.reduce((a, q) => a + q.lat, 0) / 5;
+    const ps = L.plans.get(leaves[0]).stops.find(x => x.po === stop.id), sep = ps.separation && ps.separation.moved ? ps.separation : { dx: 0, dy: 0 };      // the separation rule moves a later group as a whole (separate.mjs): the echelon is what stands before that move
+    const hd = ps.headingDeg * Math.PI / 180, dN = (cy - place.lat) * 111320 - sep.dy, dE = (cx - place.lng) * 111320 * Math.cos(place.lat * Math.PI / 180) - sep.dx;
+    const along = dE * Math.sin(hd) + dN * Math.cos(hd);                       // metres ahead of the label along the heading (negative: behind)
+    assert.ok(Math.abs(-along - back) < 0.6, `${b}: ${(-along).toFixed(1)} m behind the label, expected ${back}`);
   }
 });

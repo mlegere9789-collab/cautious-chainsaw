@@ -190,10 +190,69 @@ function behaviourRecords(layer, both, sc) {
   _slot.sc = sc; _slot.layer = layer; _slot.val = val;
   return val;
 }
-export function unitBehaviours(layer, sc) {
-  const both = layer.both, hashes = behaviourRecords(layer, both, sc).hashes;
+// Round 13: the hashes of every scenario but the first were kept as a full unit -> hash map (726 strings, about 300 KB), so S* (15,515 scenarios) held 4.7 GB of them and the container's limit killed the gates.
+// A scenario now keeps only the units whose hash differs from the delegated scenario's (a few tens, because a unit depends on few conflicts): `DeltaHashes` answers get(id) exactly as the full map did
+// (the delegated map is the base; the same value for every unit, so every comparison and every dump line is unchanged). The delegated scenario is the first of every set and keeps its full map.
+let _base = null;                                        // the delegated scenario's full hash map (set when that scenario is read)
+export class DeltaHashes {
+  constructor(base, delta) { this.base = base; this.delta = delta; }
+  get(id) { const d = this.delta.get(id); return d !== undefined ? d : this.base.get(id); }
+  has(id) { return this.base.has(id); }
+  get size() { return this.base.size; }
+  *[Symbol.iterator]() { for (const [id] of this.base) yield [id, this.get(id)]; }
+}
+export function deltaOf(hashes) { const d = {}; if (hashes instanceof DeltaHashes) { for (const [id, h] of hashes.delta) d[id] = h; } return d; }
+// unitBehaviours(layer, sc, { delta }): `delta` ({unit: hash} against the delegated scenario, from the cache) skips the layer call; the records are rebuilt on demand by the getters, as before
+export function unitBehaviours(layer, sc, { delta = null } = {}) {
+  const both = layer.both; let hashes;
+  if (sc.id === 'delegated') { hashes = behaviourRecords(layer, both, sc).hashes; _base = hashes; }
+  else {
+    if (!_base) throw new Error('unitBehaviours: the delegated scenario must be read first');
+    if (delta) hashes = new DeltaHashes(_base, new Map(Object.entries(delta)));
+    else { const full = behaviourRecords(layer, both, sc).hashes, d = new Map(); for (const [id, h] of full) if (h !== _base.get(id)) d.set(id, h); hashes = new DeltaHashes(_base, d); }
+  }
   return { hashes, get arrivals() { return behaviourRecords(layer, both, sc).arrivals; }, get events() { return behaviourRecords(layer, both, sc).events; },
     get arrivalOf() { return behaviourRecords(layer, both, sc).arrivalOf; }, get eventsOf() { return behaviourRecords(layer, both, sc).eventsOf; } };
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------------------------------------
+// the content-hash cache of the behaviour deltas (Round 13): computing every scenario's behaviour takes about 0.19 s a scenario (49 minutes for S*), and Q04, Q05 and Q06 each did it again. The deltas are
+// stored in blocks of BLOCK scenarios of S.list under tmp/q456-cache/<key>/, where the key is the sha-256 of the content of every file the run read (data) and of every source file of the application and of
+// this library, so a changed input or changed code is a different key (a stale block cannot be read). A block holds the scenario ids it covers and is used only when they equal the ids of the set in hand.
+export const BLOCK = 256;
+export function cacheKey(extraFiles = []) {      // reads files through realRead, the unhooked reader: the key's own reads are not inputs of the run
+  const files = new Set(inputsRead().map(f => path.join(ROOT, f)));
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules') walk(f); } else if (/\.(mjs|js|json)$/.test(e.name)) files.add(f); } };
+  walk(path.join(APP, 'src'));
+  files.add(path.join(HERE, 'q456_lib.mjs')); for (const f of extraFiles) files.add(f);
+  const h = crypto.createHash('sha256');
+  for (const f of [...files].sort()) { try { h.update(path.relative(ROOT, f).split(path.sep).join('/') + '\0'); h.update(crypto.createHash('sha256').update(realRead.call(fs, f)).digest()); } catch { /* a file that went away is a different key */ } }
+  return h.digest('hex').slice(0, 20);
+}
+export class BehaviourCache {
+  constructor(P, S, { dir = null } = {}) {
+    this.list = S.list; this.dir = dir || path.join(ROOT, 'tmp', 'q456-cache', cacheKey()); fs.mkdirSync(this.dir, { recursive: true });
+    this.loaded = new Map(); this.pending = new Map(); this.hits = 0; this.misses = 0;
+    this.index = new Map(S.list.map((s, i) => [s.id, i]));
+  }
+  blockOf(sc) { return Math.floor(this.index.get(sc.id) / BLOCK); }
+  ids(b) { return this.list.slice(b * BLOCK, (b + 1) * BLOCK).map(s => s.id); }
+  load(b) {
+    if (this.loaded.has(b)) return this.loaded.get(b);
+    let blk = null; const f = path.join(this.dir, 'b' + String(b).padStart(4, '0') + '.json');
+    try { const o = JSON.parse(fs.readFileSync(f, 'utf8')); const ids = this.ids(b); if (o.ids.length === ids.length && o.ids.every((x, i) => x === ids[i])) blk = new Map(o.ids.map((id, i) => [id, o.deltas[i]])); } catch { /* absent or unreadable: computed again */ }
+    this.loaded.set(b, blk); return blk;
+  }
+  get(sc) { if (sc.id === 'delegated') return null; const blk = this.load(this.blockOf(sc)); const d = blk ? blk.get(sc.id) : undefined; if (d) this.hits++; else this.misses++; return d || null; }
+  put(sc, delta) {
+    if (sc.id === 'delegated') return;
+    const b = this.blockOf(sc); let m = this.pending.get(b); if (!m) this.pending.set(b, m = new Map()); m.set(sc.id, delta);
+    const ids = this.ids(b); if (ids.every(id => id === 'delegated' || m.has(id))) this.flush(b, ids, m);
+  }
+  flush(b, ids, m) {
+    const f = path.join(this.dir, 'b' + String(b).padStart(4, '0') + '.json'), t = f + '.' + process.pid + '.tmp';
+    fs.writeFileSync(t, JSON.stringify({ ids, deltas: ids.map(id => m.get(id) || {}) })); fs.renameSync(t, f); this.pending.delete(b); this.loaded.delete(b);
+  }
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -223,7 +282,14 @@ export function prepareScenarios(P, S, { only = null } = {}) {
   let scenarios = S.list;
   if (only) { const w = new Set(String(only).split(String(only).includes(';') ? ';' : ',')); scenarios = scenarios.filter(s => w.has(s.id) || s.id === 'delegated'); }      // round 12: a scenario id of an interacting group holds commas (G5:C-005=v1,C-007=v0,...): a list that holds a ';' is split on ';'
   const behaviours = new Map(), hashDefault = new Map();
-  for (const sc of scenarios) { const b = unitBehaviours(layer, sc); behaviours.set(sc.id, b); if (sc.id === 'delegated') for (const [id, h] of b.hashes) hashDefault.set(id, h); }
+  const first = scenarios.find(s => s.id === 'delegated'); { const b = unitBehaviours(layer, first); behaviours.set(first.id, b); for (const [id, h] of b.hashes) hashDefault.set(id, h); }
+  const cache = (!P.mutate || !Object.keys(P.mutate).length) && !process.env.BT_GATES_NO_CACHE ? new BehaviourCache(P, S) : null;      // a run with a defect injected is never cached
+  for (const sc of scenarios) {
+    if (sc.id === 'delegated') continue;
+    const hit = cache ? cache.get(sc) : null, b = unitBehaviours(layer, sc, { delta: hit }); behaviours.set(sc.id, b);
+    if (cache && !hit) cache.put(sc, deltaOf(b.hashes));
+  }
+  if (cache && process.env.BT_GATES_HEAPLOG) process.stderr.write('behaviour cache ' + cache.dir + ': ' + cache.hits + ' hits, ' + cache.misses + ' computed\n');
   const base = scenarios.find(s => s.id === 'delegated');
   const factor = { scenarios: scenarios.length, violations: [], joint: [], checked_units: U.length, rule: 'a unit depends on the conflicts of its own gate, on its parent\'s when its gate is a floor or absent (ArrivalModel.effective), and on stop.conflict for its legs' };
   for (const sc of scenarios) {

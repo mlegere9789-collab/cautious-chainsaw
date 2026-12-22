@@ -135,6 +135,11 @@ export class Placement {
       if (!e.window || isoToMin(e.window.from) == null || isoToMin(e.window.to) == null || !(isoToMin(e.window.from) <= tm && tm <= isoToMin(e.window.to))) bad.push(`${me}: the time ${e.t} is not inside its window ${JSON.stringify(e.window)}`);
       if (e.depart && !(isoToMin(e.depart) < tm)) bad.push(`${me}: departure ${e.depart} is not before ${e.t}`);
       if (e.step_off && (!e.depart || !e.conflict)) bad.push(`${me}: a step-off stop names its clock (depart) and the conflict that bounds it`);
+      if (e.echelon_back_m != null) {
+        const pe = this.gaz.resolve(e.place), cap = pe ? 0.9 * pe.sigma_m : 0;
+        if (!(e.echelon_back_m > 0) || !(e.echelon_back_m <= cap + 1e-9)) bad.push(`${me}: echelon_back_m ${e.echelon_back_m} is not inside 90 percent of the place's uncertainty (${cap.toFixed(1)} m)`);
+        if (!(e.echelon_basis || []).length || !(e.echelon_basis || []).every(b => b && b.report && b.phrase && b.says)) bad.push(`${me}: an echelon distance names the report phrases it rests on (report, phrase, says)`);
+      }
       if (!Array.isArray(e.basis) || !e.basis.length) bad.push(`${me}: a basis is required`);
       for (const b of e.basis || []) {
         if (!['ledger_claim', 'bachelder', 'conflict'].includes(b.kind)) bad.push(`${me}: basis kind ${b.kind}`);
@@ -381,7 +386,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     if (prev > 0) from = slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.slot || from; else if (p0.line) from = pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, place.center).s));
     let target = place.center;
     if (place.line) { target = nearestOnLine(place.line, from).point; }
-    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd0 = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), fto = e.face_to ? gaz.resolve(e.face_to) : null, hd = fto ? bearingDegLL(place.center, fto.center) : hd0, pack = packGroup({ target, sigma: place.sigma_m, hd, ls, abreast: !!e.abreast });      // round 12: a reconstructed first line faces the line it will advance to, its regiments abreast
+    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd0 = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), fto = e.face_to ? gaz.resolve(e.face_to) : null, hd = fto ? bearingDegLL(place.center, fto.center) : hd0, pack = packGroup({ target: echelonTarget(e, target, hd), sigma: place.sigma_m, hd, ls, abreast: !!e.abreast });      // round 12: a reconstructed first line faces the line it will advance to, its regiments abreast
     for (const l of ls) { const v = pack.get(l.id); slotOf.set(`${poId}|${l.id}`, { slot: v.slot, headingDeg: hd, center: place.center, sigma: place.sigma_m, row: v.row, col: v.col }); }
     // the window in which the group can stand here: from the ledger time to the next printed stop of any of its units (open at the end)
     let w0 = Infinity, w1 = -Infinity;
@@ -473,6 +478,13 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
 }
 // Slots of a group of leaves inside one place or position: rows across the place (2 sigma wide, or the width of the first column if that is more), roster order, each row centred; facing `hd`.
 // -> Map(leafId -> { slot, row, col })   (the packing of a ledger place and of a troop-map position is the same plausible-procedural rule)
+// Round 13 (DEC-CIN13-1): a reconstructed stop of a line that stood BEHIND another (Peyton, OR27-2-R441 p. 386: Kemper "some 50 or 60 yards behind and to the right" of Garnett, Armistead "in rear"; the plan's row T3-101: Armistead
+// "second line a few yd behind") is laid out that far behind the label's own place, along the group's own heading; never farther than 90 percent of the place's own uncertainty (the same bound the separation rule keeps), so the line is still inside the
+// circle in which the record puts the place. Plausible-procedural; the distance is the reconstruction's, bounded by the reports; validateRecon checks the bound.
+export function echelonTarget(e, target, hd) {
+  const d = e && e.echelon_back_m; if (!(d > 0)) return target; const a = hd * Math.PI / 180;
+  return offsetLL(target, -Math.sin(a) * d, -Math.cos(a) * d);
+}
 export function packGroup({ target, sigma, hd, ls, abreast = false }) {
   const a = hd * Math.PI / 180, fwd = [Math.sin(a), Math.cos(a)], right = [Math.cos(a), -Math.sin(a)], n = ls.length;
   const width = ls.map(l => Math.max(widthOf(l.kind, l.count), l.deployKind ? widthOf(l.deployKind, l.count) : 0) + DIM.laneM), depthMax = Math.max(...ls.map(l => l.depth));

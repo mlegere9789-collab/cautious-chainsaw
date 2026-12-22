@@ -11,7 +11,7 @@
 // The scan of a scenario is restricted to the units whose arrival record and events differ from a scan already made (a unit's behaviour is a pure function of its own record and events: the stage reduces per unit,
 // guns and crews follow their own battery); the equality of a restricted and a full scan is itself scanned (`restriction_check`).
 import path from 'node:path';
-import { buildProduct, chunkOf, buildScenarioSet, unitBehaviours, buildGrid, Runs, loadScenario, imp, parseArgs, loadMutation, writeOut, r6, readJSON, ROOT, inputsRead } from './q456_lib.mjs';
+import { buildProduct, chunkOf, buildScenarioSet, prepareScenarios, buildGrid, Runs, loadScenario, imp, parseArgs, loadMutation, writeOut, r6, readJSON, ROOT, inputsRead } from './q456_lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const mutate = await loadMutation(args.mutate);
@@ -44,37 +44,9 @@ const inBox = p => p && p.lng >= P.box.lng0 && p.lng <= P.box.lng1 && p.lat >= P
 
 // ---- the unit set, the scenarios, the behaviours
 const S = buildScenarioSet(P, { mode: args.scenarios === 'default' ? 'default' : 'S*' });
-let scenarios = S.list;
-if (args.only && args.only !== true) { const w = new Set(String(args.only).split(',')); scenarios = scenarios.filter(s => w.has(s.id) || s.id === 'delegated'); }
-const behaviours = new Map(), hashDefault = new Map();
-for (const sc of scenarios) { const b = unitBehaviours(layer, sc); behaviours.set(sc.id, b); if (sc.id === 'delegated') for (const [id, h] of b.hashes) hashDefault.set(id, h); }
-// the factorisation (GATE-SPEC 1.5): a unit may change in a scenario only if it depends on a conflict the scenario varies from the default
-const factor = { scenarios: scenarios.length, violations: [], joint: [], checked_units: U.length, rule: 'a unit depends on the conflicts of its own gate, on its parent\'s when its gate is a floor or absent (ArrivalModel.effective), and on stop.conflict for its legs' };
-const base = scenarios.find(s => s.id === 'delegated');
-for (const sc of scenarios) {
-  const varied = Object.keys(sc.choices).filter(c => sc.choices[c] !== base.choices[c] || sc.optionText[c] !== base.optionText[c]);
-  sc.varied_vs_default = varied;
-  const b = behaviours.get(sc.id), changed = [];
-  for (const u of U) if (b.hashes.get(u.id) !== hashDefault.get(u.id)) changed.push(u.id);
-  sc.changed = changed;
-  const bad = changed.filter(id => !(S.deps.get(id) || []).some(c => varied.includes(c)));
-  if (bad.length) factor.violations.push({ scenario: sc.id, units: bad.slice(0, 20), n: bad.length });
-}
-// a joint scenario (named: every conflict varied at once) must give every unit the behaviour of the scenario of its own group with the same coordinates
-const groupOfConflict = new Map(); S.groups.forEach((g, gi) => g.forEach(c => groupOfConflict.set(c, gi)));
-const groupScenarioHash = new Map();                 // `${gi}|${coords}` -> Map(unit -> hash)
-for (const sc of scenarios) if (sc.kind === 'group') groupScenarioHash.set(sc.group - 1 + '|' + S.groups[sc.group - 1].map(c => sc.choices[c]).join(','), behaviours.get(sc.id).hashes);
-const unitGroup = new Map();
-for (const u of U) { const ds = S.deps.get(u.id) || []; unitGroup.set(u.id, ds.length ? groupOfConflict.get(ds[0]) : null); }
-for (const sc of scenarios) if (sc.kind === 'named' && sc.id !== 'delegated') {
-  const b = behaviours.get(sc.id); let compared = 0; const bad = [];
-  for (const u of U) {
-    const gi = unitGroup.get(u.id); if (gi == null) { if (b.hashes.get(u.id) !== hashDefault.get(u.id)) bad.push(u.id); compared++; continue; }
-    const ref = groupScenarioHash.get(gi + '|' + S.groups[gi].map(c => sc.choices[c]).join(','));
-    if (!ref) continue; compared++; if (ref.get(u.id) !== b.hashes.get(u.id)) bad.push(u.id);
-  }
-  factor.joint.push({ scenario: sc.id, compared, mismatches: bad.slice(0, 20), n_mismatch: bad.length });
-}
+// the scenarios, their behaviours (as deltas against the delegated scenario, content-hash cached) and the factorisation checks are made by q456_lib.mjs prepareScenarios, the same code Q05 and Q06 run
+const R = prepareScenarios(P, S, { only: args.only && args.only !== true ? args.only : null });
+const { scenarios, behaviours, hashDefault, factor, unitGroup } = R;
 
 // ---- the scan of one scenario over a unit set
 function scanScenario(sc, keep, mode) {

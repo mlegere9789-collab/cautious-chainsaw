@@ -30,6 +30,14 @@ export const FILM_MARK = Object.freeze({ alpha: 0.85, r: 3, fill: 0x14, haloW: 1
 export const FILM_MARK_FADE = Object.freeze({ near: 25, far: 80 });
 export const FILM_MARK_FAR = Object.freeze({ alpha: 0.5, r: 1.4, fill: 0, haloW: 0.1, haloA: 0, lineW: 0.8, lift: 3.4 });      // lift: the height over the ground (m) the mark floats at: a man's head at 2.1, the far mark above it so that his body reads in his army's colour under it
 export const FILM_PLATE = Object.freeze({ fill: 0.3, haloW: 2.0, lineW: 1.0 });
+// Round 13 (DEC-CIN13-2): at 300 m and beyond a division is a field of plates over the picture and the men under them cannot be seen (round 12, picture of the charge at 650 to 900 m). The plate of a unit in the film view is lighter again with the unit's distance:
+// FILM_PLATE_FAR is its style at FILM_PLATE_FADE.far metres and beyond. The outline keeps the tier's pattern, the glyph and the label stay, so the tier is still marked on every unit; only the fill share and the widths fall. Presentation only, reversible by these constants.
+export const FILM_PLATE_FADE = Object.freeze({ near: 300, far: 900 });
+export const FILM_PLATE_FAR = Object.freeze({ fill: 0.1, haloW: 1.0, lineW: 0.8 });
+export function filmPlateAt(dist) {
+  const t0 = Math.min(1, Math.max(0, (dist - FILM_PLATE_FADE.near) / (FILM_PLATE_FADE.far - FILM_PLATE_FADE.near))), t = t0 * t0 * (3 - 2 * t0);
+  return { fill: mixN(FILM_PLATE.fill, FILM_PLATE_FAR.fill, t), haloW: mixN(FILM_PLATE.haloW, FILM_PLATE_FAR.haloW, t), lineW: mixN(FILM_PLATE.lineW, FILM_PLATE_FAR.lineW, t) };
+}
 const mixN = (a, b, t) => a + (b - a) * t;
 export function filmMarkAt(dist) {
   const t0 = Math.min(1, Math.max(0, (dist - FILM_MARK_FADE.near) / (FILM_MARK_FADE.far - FILM_MARK_FADE.near))), t = t0 * t0 * (3 - 2 * t0), N = FILM_MARK, Fa = FILM_MARK_FAR;
@@ -101,7 +109,7 @@ export class Overlay {
         const tier = units[i].tier, S = TIER_STYLE[tier], big = p[2] < 2200; let drawn = false;
         if (big && this.corners(i, 1.5) === 4) {
           const s = this.sx, area = Math.abs((s[0] * s[3] - s[1] * s[2]) + (s[2] * s[5] - s[3] * s[4]) + (s[4] * s[7] - s[5] * s[6]) + (s[6] * s[1] - s[7] * s[0])) / 2;
-          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); const FP = this.cinema && this.filmMark !== false ? FILM_PLATE : null; c.fillStyle = S.color + Math.round(0x33 * plateFillScale(Math.min(1, area / (w * h))) * (FP ? FP.fill : 1)).toString(16).padStart(2, '0'); c.fill(); this.halo(c, FP ? FP.haloW : 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); if (FP) c.lineWidth = FP.lineW; c.stroke(); c.lineWidth = 1.4; c.setLineDash([]); drawn = true; }
+          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); const FP = this.cinema && this.filmMark !== false ? filmPlateAt(p[2]) : null; c.fillStyle = S.color + Math.round(0x33 * plateFillScale(Math.min(1, area / (w * h))) * (FP ? FP.fill : 1)).toString(16).padStart(2, '0'); c.fill(); this.halo(c, FP ? FP.haloW : 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); if (FP) c.lineWidth = FP.lineW; c.stroke(); c.lineWidth = 1.4; c.setLineDash([]); drawn = true; }
         }
         if (!drawn) { const r = 5; GLYPH[S.glyph](c, p[0], p[1], r); c.fillStyle = S.color + '55'; c.fill(); this.halo(c, 3.2); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
         if (st.act && st.act[i] === 'fire') this.drawFireCue(c, i, p, units[i], tMin);                                                       // round 8: the cue of a regiment that is firing, in the tier of its window
