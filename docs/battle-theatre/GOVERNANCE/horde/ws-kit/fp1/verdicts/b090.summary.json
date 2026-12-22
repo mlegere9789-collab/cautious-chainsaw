@@ -1,0 +1,59 @@
+{
+ "batch": "b090",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 50,
+  "defect": 5,
+  "borderline": 11,
+  "unreadable": 2
+ },
+ "defect_ids": [
+  "us-2c-1d:0310",
+  "us-2c-1d:0412",
+  "us-2c-1d:0417",
+  "us-2c-1d:0415",
+  "us-2c-1d:0345"
+ ],
+ "borderline_ids": [
+  "us-2c-1d:0316",
+  "us-2c-1d:0317",
+  "us-2c-1d:0318",
+  "us-2c-1d:0320",
+  "us-2c-1d:0321",
+  "us-2c-1d:0410",
+  "us-2c-1d:0416",
+  "us-2c-1d:0335",
+  "us-2c-1d:0349",
+  "us-2c-1d:0358",
+  "us-2c-1d:0359"
+ ],
+ "unreadable": [
+  "us-2c-1d:0407",
+  "us-2c-1d:0409"
+ ],
+ "unreadable_reason": "us-2c-1d:0407 and us-2c-1d:0409 quote Corby, Memoirs of Chaplain Life (1893): no scan of that volume is held (tmp/digits2/pdf and HELD-INVENTORY.json have none; only the djvu text under tmp/kit-us-2c-1d/lib), so the printed page and the day token could not be read on a scan; the text layer read found no fault. us-2c-1d:0410 (same volume) is judged borderline on a note wording that does not depend on a digit, and says the scan is not held. Every other digit-, ordinal- or name-bearing line was read by eye on the held scan at 300 dpi (rosterofwisconsi01wisc.pdf pdf pp.576,579,583,586,590; historyoffifthre00chil.pdf pdf pp.261,300,303,637; 27thConnecticut dedication pdf p.16; briefaccountofse53smit.pdf pdf pp.26,39; irishbrigadeitsc00cony_1.pdf pdf p.294; storythregiment00mulhgoog.pdf pdf pp.45,126-127,199,381,405 (no text layer: located by running heads); cu31924030914984.pdf pdf pp.30,53,147,167-174) or on the stored crops under digit-reads/ (qc24a-or27p1-p383-july2.png, qc26b-140pa-p117-total.png: both show the located row and the corrected token).",
+ "classes": {
+  "note_wrong_statement": 1,
+  "note_process_wording": 5,
+  "as_of_too_narrow_vs_held_source": 1,
+  "note_citation_wrong": 1,
+  "scan_not_held": 2,
+  "note_points_into_evidence_file": 2,
+  "value_rank_contradicted_by_same_book_and_note_garbled": 1,
+  "note_garbled_citation": 2,
+  "note_wrong_word_address": 1,
+  "true_fact_left_null": 2
+ },
+ "notes": [
+  "us-2c-1d:0310: note calls William Child 'Chaplain-surgeon'; the title page prints 'M. D., Major and Surgeon' and the roster (p.204) lists the chaplains as Wilkins, Ransom and Dean.",
+  "us-2c-1d:0412: value.note cites '(OR27-1 p. 175 and 0135)'; 0135 is an evidence line number, the report is on OR27-1 p. 387.",
+  "us-2c-1d:0417: Mulholland p.76 says Lieutenant Nowlen was soon after 28 Feb 1863 promoted Captain of Company D, but p.300 of the same book prints 'first lieutenant and adjutant, March 1st, 1863; captain of Company D, November 21st, 1863' (scan read by eye); the line gives rank Captain for 1 Mar to 2 Jul 1863 with no conflict; its note is also garbled at the end ('in t p. 129') and the Nowlen revolver passage is on p.125, not p.129.",
+  "us-2c-1d:0415 and 0345: notes carry a corrupted citation (the book title cut off: 'in t p. 126', 'Pennsylvani p. 117'); 0345 also says 'see its note'.",
+  "us-2c-1d:0321 (borderline): Smith's 84 is the whole-battle return row but is dated 2 July 'in this charge'; Baily (OR27-1 p.403) puts the deaths of Lieuts. Ottey and Plank on the 3d.",
+  "us-2c-1d:0316-0318, 0320, 0349, 0410, 0335, 0416 (borderline): process or evidence-file pointers in free text ('Re-anchored to the re-fetched text ... see the source line', 'line above', 'Replaces the table-only line (0048)') and, for 0416, 'the address' for a narrative chapter.",
+  "us-2c-1d:0358 and 0359 (borderline): value.company is null though 'COMPANY B.' is printed on the line above the row (scan p.134).",
+  "The 10 us-1c Wisconsin rows (0872-0883) match scan pp.558, 561, 565, 568, 572 (Rank from date, remarks) and OR27-1-R036 (178 casualties, 'engagement at Gettysburg on July 1'); the printed page is null by the source's page model, the anchors carry the pages.",
+  "The 140th Pennsylvania roster marks were read on the scan (p.133 prints a key without the '**' entry and with 'Captured at Gettysburg'; pp.135-143 print 'Captured or missing' and '** Killed in subsequent battle'): the notes' general statement of the key is a little wider than p.133's own key, not decisive for any value."
+ ]
+}
