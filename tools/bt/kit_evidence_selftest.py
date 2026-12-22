@@ -836,6 +836,79 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+
+def fp1a_tests():
+    import kit_evidence_fp1a as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane A: the four rules are in the contract; three are errors, SCAN_HELD_CLAIMED_UNHELD is a warning until promoted', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning'])
+    ok('FP1 LABEL_READ_MULTI_ROW: a label_read of three corps is a hit, one corps is not', [c for c, _m in Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds) . . Second Army Corps (Hancock) . Third Army Corps (Sickles)'}})] == ['LABEL_READ_MULTI_ROW'] and not Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds)'}}))
+    ok('FP1 VALUE_NOTE_FRAGMENT: a value.note ending in a semicolon is a hit, a full stop is not', [c for c, _m in Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889);'}})] == ['VALUE_NOTE_FRAGMENT'] and not Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889).'}}))
+    ok('FP1 KILLED_ROW_SERVICE_AFTER: the roll template on a killed line is a hit, on another event it is not', [c for c, _m in Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'killed'}, 'note': 'The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row).'})] == ['KILLED_ROW_SERVICE_AFTER'] and not Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'other'}, 'note': 'keep him in the service after 3 July 1863'}))
+    Q.reset()
+    Q._STATE['held'] = {'NY-GB-1900-v2'}
+    ok('FP1 SCAN_HELD_CLAIMED_UNHELD: a not-held sentence on a line of a held source is a hit, of an unheld source it is not', [c for c, _m in Q.held_findings({'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'NY-GB-1900-v2', 'note': 'no scan of this volume is held to correct it'})] == ['SCAN_HELD_CLAIMED_UNHELD'] and not Q.held_findings({'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'us-1c:0219', 'note': 'no scan of this volume is held to correct it'}))
+    Q.reset()
+def fp1e_tests():
+    import kit_evidence_fp1e as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; four are errors, four advisory',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 4)
+    b = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-1c-art-2me', 'field': 'dress', 'kit_field': 'badge', 'as_of': '1863-03-21/1863-07-03',
+         'value': {'items': [{'printed': 'sphere badge', 'note': "the color is the division's by the circular; no passage names the color of this battery"}]}}
+    ok('FP1E BADGE_COLOUR_BY_DIVISION: the division colour of a battery is a hit, the corrected note is not',
+       [c for c, _m in Q.badge_findings(b)] == ['BADGE_COLOUR_BY_DIVISION'] and not Q.badge_findings(dict(b, value={'items': [{'printed': 'sphere badge', 'note': 'no passage names the color of this battery'}]})))
+    ok('FP1E BADGE_START_UNPLACED: a start on 21 March for a battery not bracketed by both tables is a hit',
+       [c for c, _m in Q.badge_findings(dict(b, unit_id='us-2c-art-1usi', value={'items': [{'printed': 'x', 'note': 'n'}]}))] == ['BADGE_START_UNPLACED'])
+    p = {'type': 'evidence', 'id': 'us-art-reserve-horse:0900', 'field': 'casualties', 'value': {'label_read': '3d United States, Batteries F and K', 'scope': 'battery'}}
+    ok('FP1E ROW_PAIR_SCOPE: a pair row scoped battery is a hit, consolidated is not',
+       [c for c, _m in Q.pair_scope_findings(p)] == ['ROW_PAIR_SCOPE'] and not Q.pair_scope_findings(dict(p, value={'label_read': '3d United States, Batteries F and K', 'scope': 'consolidated Batteries F and K'})))
+    ok('FP1E NOTE_PAGE_END_NO_FIELD: a note that names the end page without the field is a hit',
+       [c for c, _m in Q.page_end_findings({'type': 'evidence', 'id': 'g:1', 'note': 'x (p. 234 for the end)'})] == ['NOTE_PAGE_END_NO_FIELD'] and not Q.page_end_findings({'type': 'evidence', 'id': 'g:1', 'note': 'x (p. 234 for the end)', 'printed_page_end': 234}))
+    ok('FP1E NOTE_HEADING_OF_PART: the false sentence is a hit', [c for c, _m in Q.heading_findings({'type': 'evidence', 'id': 'g:1', 'note': 'the battery is named by the heading of its part of the report'})] == ['NOTE_HEADING_OF_PART'])
+
+
+def fp1b_tests():
+    import kit_evidence_fp1b as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane B: the five rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
+    banes = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'unit_id': 'us-2c-2d-webb-72pa', 'note': "the book prints for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15"}
+    ok('FP1 NOTE_OTHER_UNIT_SENTENCE: the 106th Pennsylvania\'s sentence on a line of the 72d is a hit, on a line of the 106th it is not',
+       [c for c, _m in Q.line_findings(banes)] == ['NOTE_OTHER_UNIT_SENTENCE'] and not Q.line_findings(dict(banes, unit_id='us-2c-2d-webb-106pa')))
+    ok('FP1 NOTE_FOX_STATE_VOLUME: "the Ohio volume (FOX-1889 p. 312-313)" is a hit, "Fox, Regimental Losses (FOX-1889 p. 313)" is not',
+       [c for c, _m in Q.line_findings({'type': 'evidence', 'id': 'g:1', 'note': 'and of the Ohio volume (FOX-1889 p. 312-313)'})] == ['NOTE_FOX_STATE_VOLUME'] and not Q.line_findings({'type': 'evidence', 'id': 'g:1', 'note': 'and of Fox, Regimental Losses (FOX-1889 p. 313)'}))
+    ok('FP1 ANCHOR_LAYER_MISPRINT: an anchor that copies WILLAKD\'S is a hit, the cut anchor is not',
+       [c for c, _m in Q.line_findings({'type': 'evidence', 'id': 'g:1', 'anchor': [{'text': "ONE HUNDRED AND ELEVENTH NEW YORK INFANTRY. WILLAKD'S BRIGADE", 'offset': 1}]})] == ['ANCHOR_LAYER_MISPRINT']
+       and not Q.line_findings({'type': 'evidence', 'id': 'g:1', 'anchor': [{'text': 'ONE HUNDRED AND ELEVENTH NEW YORK INFANTRY.', 'offset': 1}]}))
+    t2 = {'type': 'evidence', 'id': 'g:1', 'basis': 'organization_table', 'unit_id': 'us-2c-2d', 'note': 'Hays, R115, has the Third Division within about 3 miles'}
+    ok('FP1 ORGTABLE_DIVISION_CLAUSE: Hays\'s report on a Second Division table line and Harrow\'s on a Third Division line are hits, the own division\'s is not',
+       [c for c, _m in Q.line_findings(t2)] == ['ORGTABLE_DIVISION_CLAUSE'] and [c for c, _m in Q.line_findings(dict(t2, unit_id='us-2c-3d', note='Harrow, R099 p. 419'))] == ['ORGTABLE_DIVISION_CLAUSE']
+       and not Q.line_findings(dict(t2, unit_id='us-2c-3d')) and not Q.line_findings(dict(t2, basis='report_text')))
+    cb = {'type': 'evidence', 'id': 'g:1', 'quote': 'we lost 4 officers and 65 men.', 'value': {'combined': [{'kinds': ['killed', 'wounded'], 'total': 69}]}, 'note': 'x'}
+    ok('FP1 COMBINED_KINDS_UNPRINTED: kinds the quote does not print are a hit, a note that says the kinds are not printed or a quote that prints them is not',
+       [c for c, _m in Q.line_findings(cb)] == ['COMBINED_KINDS_UNPRINTED'] and not Q.line_findings(dict(cb, note='the sentence prints no kind'))
+       and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
+
+
+def fp1h_tests():
+    import kit_evidence_fp1h as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane H: the seven rules are in the contract and the rule codes; the three that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP1H_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-heth:0900', 'source_id': 'OR27-2', 'quote': "Pender's division", 'note': 'x', 'value': {'label_read': "Pender's division"}}
+    ok('FP1H_ORDINAL_LABEL_ND: 42nd is a hit, 42d is not, a state volume is not read',
+       [c for c, _m in Q.line_findings(dict(base, value={'label_read': '42nd Mississippi'}))] == ['FP1H_ORDINAL_LABEL_ND'] and not Q.line_findings(dict(base, value={'label_read': '42d Mississippi'})) and not Q.line_findings(dict(base, source_id='ME-GB-1898', value={'label_read': '42nd Mississippi'})))
+    ok('FP1H_ROW_LABEL_CALLED_HEADING: the heading sentence on an own-label quote is a hit; on a neighbour label it is not',
+       [c for c, _m in Q.line_findings(dict(base, note='The quote is a heading and the row is read from the scan.'.replace('The quote', 'the quote')))] == ['FP1H_ROW_LABEL_CALLED_HEADING'] and not Q.line_findings(dict(base, note='the quote is a heading and the row is read from the scan.', quote='Third Army Corps')))
+    ok('FP1H_PLACE_NOT_PRINTED / FP1H_BENNING_ORDER / FP1H_NOTE_QUOTATION_INSIDE_REPORT / FP1H_ALEXANDER_PAGE_ADDS / FP1H_EARLY_WAIVER_ONLY_DAY fire on their sentence only',
+       [c for c, _m in Q.line_findings(dict(base, note='the advance across Willoughby Run on the morning of 1 July'))] == ['FP1H_PLACE_NOT_PRINTED']
+       and [c for c, _m in Q.line_findings(dict(base, note="Benning's report puts the order to attack, which he received from Hood, at about 2 or 3 p. m."))] == ['FP1H_BENNING_ORDER']
+       and [c for c, _m in Q.line_findings(dict(base, note="the account is a quotation inside another officer's report"))] == ['FP1H_NOTE_QUOTATION_INSIDE_REPORT']
+       and [c for c, _m in Q.line_findings(dict(base, note='Alexander, Military Memoirs of a Confederate: the page adds that the figures are the returns'))] == ['FP1H_ALEXANDER_PAGE_ADDS']
+       and [c for c, _m in Q.line_findings(dict(base, waive_rules={'ASOF_WIDE': 'the only day near it is 11 June, when the march resumed'}))] == ['FP1H_EARLY_WAIVER_ONLY_DAY']
+       and not Q.line_findings(base) and not Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': 'Willoughby Run'}))
+
+
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -849,6 +922,16 @@ def qc27c_tests():
     ok('QC-27 PAGE_RANGE_DETERMINABLE: a waiver with a reason clears the hit, and on an integer line it is stale', not errs and waived == ['PAGE_RANGE_DETERMINABLE'] and [c for c, _m in RU.resolve(dict(w, printed_page=348), [])[0]] == ['WAIVER'])
 
 
+def fp1d_tests():
+    import kit_evidence_fp1d as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane D: NOTE_REANCHORED and NOTE_TITLE_CUT are errors, NOTE_LINE_POINTER a warning, all in the contract', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_REANCHORED') == 'error' and RU.level('NOTE_TITLE_CUT') == 'error' and RU.level('NOTE_LINE_POINTER') == 'warning')
+    line = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'note': 'x (next line). y', 'value': {'note': 'ok'}, 'quote': 'q'}
+    ok('FP1 NOTE_LINE_POINTER: a pointer at the next, previous, above or below line, or "see its note", is a hit', all([c for c, _m in Q.line_findings(dict(line, note=t))] == ['NOTE_LINE_POINTER'] for t in ('a (next line).', 'a (previous line).', 'a (line above).', 'a (line below).', 'dated 1861 to 1863, see its note)')))
+    ok('FP1 NOTE_LINE_POINTER: the quote and the anchors are not read, and a clean note is no hit', not Q.line_findings(dict(line, note='clean', quote='(next line)', anchor=[{'text': 'see its note', 'offset': 1}])))
+    ok('FP1 NOTE_REANCHORED: the re-anchoring sentence is a hit', [c for c, _m in Q.line_findings(dict(line, note='Re-anchored to the re-fetched text of the source (see the source line).'))] == ['NOTE_REANCHORED'])
+    ok('FP1 NOTE_TITLE_CUT: a title cut in the middle of a word is a hit, the whole title is none', [c for c, _m in Q.line_findings(dict(line, note='a History of the 148th Pennsylvan p. 760'))] == ['NOTE_TITLE_CUT'] and not Q.line_findings(dict(line, note='a History of the 148th Pennsylvania Volunteers, p. 760')))
+    ok('FP1 lane D rules read evidence lines only', not Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': '(next line)'}))
 def fp1f_tests():
     import kit_evidence_fp1f as Q
     import kit_evidence_rules as RU
@@ -1047,7 +1130,12 @@ def main():
     qc25b_tests()
     qc26a_tests()
     qc27a_tests()
+    fp1e_tests()
     qc27c_tests()
+    fp1a_tests()
+    fp1h_tests()
+    fp1b_tests()
+    fp1d_tests()
     fp1f_tests()
     fp1c_tests()
     qc24c_tests()
