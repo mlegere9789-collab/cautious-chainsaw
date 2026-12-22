@@ -298,6 +298,16 @@ ERRORS.update([
     ('VALUE_NOTE_FRAGMENT', 'a value.note or value.detail that ends with a semicolon, comma or colon: an unfinished clause (DEC-FP1A-FRAGMENT; waive_rules)'),
     ('KILLED_ROW_SERVICE_AFTER', 'a killed or mortally wounded officer line whose note says that the dates of the row keep him in the service after 3 July 1863: the last date of the row is the day of his death (DEC-FP1A-KILLEDROW; waive_rules)'),
     ('SCAN_HELD_CLAIMED_UNHELD', 'a note, value note or waiver that says the scan of the volume is not held where a PDF of the line\'s source is held (qc25/HELD-INVENTORY.json): read the page and say what it prints (DEC-FP1A-SCANHELD; waive_rules; warning until the other lanes land)'),
+    ('NOTE_LAYER_ORDER_FALSE', 'a note that says the text layer runs the words of the line out of order while the layer string it quotes and the scan reading it gives run word for word in the same order: the layer misprints letters (FP1, lane C)'),
+    ('NOTE_LAYER_MISQUOTE', 'a note that states as printed what the text layer misprints and the scan contradicts, or an error of reading found by the FP1 second readers (table MISQUOTES of kit_evidence_fp1c.py: Lockwood July 3, Thomson 234, Dobke 33 miles, Creighton 365, Hawley 339, Schenck 3 p. m., Howard to Meade, Greene night of the 3d, swords on the evening, spring camp near Stafford)'),
+    ('STRENGTH_CAVEAT_NOT_CARRIED', 'the strength line of the Total row of the Eleventh or Twelfth Army Corps of the consolidated return of 4 July (OR27-1-R008 p. 153) whose scope does not carry the footnote of the Artillery Brigade row that the total includes (Does not include Battery K, First Ohio Light Artillery / Battery M, First New York Light Artillery)'),
+    ('SCAN_HELD_WAIVER_FALSE', 'a note or waiver that says that no scan of the volume is held where the volume of the source is in qc25/HELD-INVENTORY.json (advisory)'),
+    ('TIME_OF_DAY_NOTE_VS_BASIS', 'a note that says evening where the as_of_basis text of the line prints afternoon and no quote, anchor or basis prints evening (advisory)'),
+])
+ERRORS.update([
+    ('NOTE_LINE_POINTER', 'a free-text member (note, value.note, an item note, waive_numbers, a waiver reason) that points at another evidence line with "(next line)", "(previous line)", "(line above)", "(line below)" or "see its note": the shipped text is read without the file order (kit_evidence_fp1d.py)'),
+    ('NOTE_REANCHORED', 'a note that says the line was re-anchored to the re-fetched text of the source (see the source line): an edit history that also points at a line of the file (DEC-QC23-EDITHISTORY; kit_evidence_fp1d.py)'),
+    ('NOTE_TITLE_CUT', 'a note that cites a work by a title cut in the middle of a word or of the title ("a History of the 148th Pennsylvan p. 760"): the citation cannot be followed (kit_evidence_fp1d.py)'),
 ])
 ERRORS.update([
     ('NOTE_MEADE_MISQUOTE', 'a note that quotes General Meade\'s report (OR27-1-R006, p. 116) in the text layer\'s misreading, "At 3 p. m. the Sixth Corps arrived, after a march of 33 miles": the scan prints 2 p. m. and 32 miles (kit_evidence_qc27a.MISQUOTES lists the scan-contradicted sentences a note may not quote)'),
@@ -306,6 +316,16 @@ ERRORS.update([
     ('CROP_TOKEN_ABSENT', 'an image_read line whose stored crop does not show a changed token of its reading: every printed side of `changes` must be among the words that one of two engines reads in the crop (tesseract, qc26/CROPTOKENS.json, and tesseract on the enlarged, thresholded crop, qc27/CROPTOKENS2.json); a token that neither reads is excused only by a waiver that says the crop was viewed at 300 dpi and what it shows'),
     ('NOTE_SPAN_ONE_DATE', 'the template sentence "The quoted passage and its anchors give no day; N July 1863 are the span the statement describes" with one date where as_of is a span: both ends of the span are named'),
     ('AS_OF_CONTEXT_AFTER', 'an as_of_basis item of an Official Records line whose context (the dateline that supplies the year) lies more than 400 characters after the text of the item: a dateline heads its report, so a later one is the dateline of another report of the same record'),
+])
+ERRORS.update([
+    ('BADGE_COLOUR_BY_DIVISION', "a badge line of a battery (kit_field badge, unit id '-art-') whose value note says that the colour is the division's by the circular: a battery stands in the corps artillery brigade, in no division, so the circular of 21 March 1863 gives it no colour (kit_evidence_fp1e.py)"),
+    ('BADGE_START_UNPLACED', 'a badge line of a battery whose as_of begins on 21 March 1863 while the held organization tables of OR-25-1 (31 January and 31 May 1863) do not list the battery in the same corps on both dates (fp1/fix/BADGE-BRACKET.json): the start is the day the held table first places it in the corps'),
+    ('ROW_PAIR_SCOPE', "a casualties line read from a return row that is one row for two batteries together ('Batteries F and K') whose scope says 'battery': say 'consolidated Batteries F and K', as the strength lines of the pair do"),
+    ('SAME_FIGURE_TWO_UNITS', 'two lines of different units with the same source, offset, field and value (one count for a consolidated command stored on both) of which this one says in neither scope nor note that the figure is one count for the two together and not additive (advisory)'),
+    ('NOTE_PAGE_END_NO_FIELD', "a note that names the page of the end of the quote ('p. 234 for the end') on a line without printed_page_end"),
+    ('OCR_CORRECTED_IS_LAYER', "quote_mode ocr_corrected, no image_read, and the quote is the text layer's own text at the offset: nothing was corrected (advisory)"),
+    ('NOTE_HEADING_OF_PART', "a note that says a unit 'is named by the heading of its part of the report' (DEC-QC21-TIERSENTENCE: the sentence is false; advisory)"),
+    ('DOC_HISTORY_YEAR_UNPRINTED', 'a documented regimental-history line whose as_of year is printed by neither the quote, an anchor nor the context of an as_of_basis item (DEC-QC21-TIER; advisory)'),
 ])
 ERRORS.update([
     ('MEN_SPLIT_UNPRINTED', "a strength line of a statement basis (taken_into_action, estimate_in_report, muster_or_roll) whose value.men is officers_and_men while neither the quote, an anchor, value.text_figure nor a breakdown in the value (officers, enlisted) prints a split of officers and men ('Number engaged, 275', 'out of 382 engaged', 'numbered about three hundred and fifty'): the value is not_stated, or the sentence that prints the split is an anchor (DEC-QC24C-MENSPLIT; waive_rules)"),
@@ -977,3 +997,11 @@ if __name__ == '__main__':
         except Exception:
             pass
     sys.exit(main(sys.argv[1:]))
+ERRORS.update([
+    ('WAIVER_SCAN_HELD', 'a note, value note or waiver that says the scan of the source is not held, where the volume of the line\'s source is held as a PDF under tmp/: the scan is read and the sentence is false (DEC-FP1F-RULES; waive_rules)'),
+    ('QUOTE_MODE_NO_CORRECTION', 'quote_mode ocr_corrected (without image_read) on a line whose quote equals the text layer at the offset once spacing is collapsed: no token is corrected, so the mode and the image block label a correction that does not exist (DEC-FP1F-RULES; waive_rules)'),
+    ('NOTE_BADGE_TEMPLATE_OFF_FIELD', 'the badge-line sentence "not a day any source gives for the badge" on a line whose kit_field is not badge (DEC-FP1F-RULES; waive_rules)'),
+    ('DETAIL_COMPANIES_PRESENT', 'a roster line whose value.detail is "N companies present.": the organization table prints the company count in parentheses and never says present (DEC-QC26B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('KIND_TOTAL_WITH_RANK', 'a casualties line whose quote prints "N enlisted men <kind>" while value.<kind> holds only a total: the printed rank is dropped (DEC-QC27B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('AS_OF_CONTEXT_CIRCULAR', 'an as_of_basis item whose context is the date of a circular that the report answers ("of date August 1, 1863"), not the dateline of the report (DEC-QC27A-CONTEXT, DEC-FP1F-RULES; waive_rules)'),
+])
