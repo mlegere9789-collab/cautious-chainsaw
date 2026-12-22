@@ -52,7 +52,7 @@ def _probe():
         def text_of(path):
             if path not in cache:
                 with open(os.path.join(P.ROOT, path), encoding='utf-8', newline='') as f:
-                    cache[path] = f.read()
+                    cache[path] = P.scan_corrected(path, f.read())
             return cache[path]
         _PROBE.update({'P': P, 'sources': P.load_sources(), 'text_of': text_of})
     return _PROBE

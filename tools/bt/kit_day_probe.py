@@ -243,6 +243,16 @@ def given_before(name, before):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def scan_corrected(path, text):
+    """the text of a held source with the day tokens that the scan contradicts put right (QC-24 part B, DEC-QC24B-DAYTOKENS: qc24/DAYTOKENS.json; the Official Records' text layer prints '3' for '2' in 'July 2', 'the 2d'); other texts, and the Official Records
+    without the table, are read as they are. Same length, so offsets stand."""
+    try:
+        import kit_ocr_daytoken as DT
+        return DT.corrected_for_path(path, text)
+    except Exception:
+        return text
+
+
 def load_sources():
     reg = json.load(open(os.path.join(EVD, 'sources.json'), encoding='utf-8'))['sources']
     return {sid: rec['local_path'] for sid, rec in reg.items() if not SKIP_SOURCES.match(sid) and rec.get('local_path')}
@@ -529,7 +539,7 @@ def one_day_unit_lines(groups=None):
     def text_of(path):
         if path not in cache:
             with open(os.path.join(ROOT, path), encoding='utf-8', newline='') as f:
-                cache[path] = f.read()
+                cache[path] = scan_corrected(path, f.read())
         return cache[path]
     gl = groups or sorted(os.path.basename(f)[:-6] for f in glob.glob(os.path.join(EVD, '*.jsonl')) if not os.path.basename(f).startswith('examples'))
     for g in gl:
@@ -561,7 +571,7 @@ def run(groups=None, window=600, only=None, quiet=False, override=None):
     def text_of(path):
         if path not in cache:
             with open(os.path.join(ROOT, path), encoding='utf-8', newline='') as f:
-                cache[path] = f.read()
+                cache[path] = scan_corrected(path, f.read())
         return cache[path]
     for g in gl:
         lines = group_lines(g)

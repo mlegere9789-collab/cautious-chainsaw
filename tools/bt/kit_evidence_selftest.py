@@ -719,6 +719,25 @@ def qc23c_tests():
         ok('QC-23 NOLOSS_DAY_IN_SPAN: the same line on 2 July is not a hit', not Q.line_findings(dict(l, as_of='1863-07-02')))
 
 
+def qc24b_tests():
+    import kit_evidence_qc24b as Q
+    import kit_ocr_daytoken as DT
+    ft = DT.find_tokens
+    keys = lambda t: [x[3] for x in ft(t)]
+    ok('QC-24 day tokens: month and day, with the list form that the layer misprints', keys('the action of July 2 and 3, and the pursuit') == ['M:jul:2,3'] and keys('Pa., July 3, 1863.') == ['M:jul:3'])
+    ok('QC-24 day tokens: a layer that prints 3 for 2 makes a day above 31, and the finder reads it', keys('June 38, 1863') == ['M:jun:38'] and keys('On the 38th, we resumed') == ['O:38'])
+    ok('QC-24 day tokens: the ordinal day and the hour', keys('on the 3d instant, at 6. 30 p. m. the') == ['O:3', 'H:6:30:p'])
+    ok('QC-24 day tokens: a unit number is no day', keys('the 3d Brigade, Second Corps, and the 2d New York') == [])
+    ok('QC-24 day tokens: a damaged month word is read', keys('Jvine 13. Lieut. Jacob') == ['M:jun:13'] and keys('Angust 7, 1882') == ['M:aug:7'])
+    DT._TABLE['t'] = {1: [(100, 6, 406, 383, 'month', 'July 3', 'July 2', 'misread', 'M:jul:3'), (400, 2, 410, 384, 'ordinal', '3d', '2d', 'agree', 'O:3')]}
+    txt = 'x' * 100 + 'July 3' + 'y' * 294 + '3d' + 'z' * 10
+    ok('QC-24 corrected_text: a misread token is replaced digit for digit and the offsets stand', DT.corrected_text(1, txt, 't')[100:106] == 'July 2' and len(DT.corrected_text(1, txt, 't')) == len(txt) and DT.corrected_text(1, txt, 't')[400:402] == '3d')
+    DT._TABLE.pop('t', None)
+    ok('QC-24 NOTE_DAYTOKEN_MISREAD: registered as an error that a waiver can excuse', 'NOTE_DAYTOKEN_MISREAD' in dict(K.ERRORS) and 'SUPPORT_DAYTOKEN_MISREAD' in dict(K.ERRORS))
+    ok('QC-24 NOTE_DAYTOKEN_MISREAD: a sentence that names the misprint is no citation', Q.ACKNOWLEDGED.search('prints "July 2" (the OCR prints "July 3"; the scan reads "July 2")') is not None and Q.ACKNOWLEDGED.search('Cross prints \'July 3\' for the action') is None)
+    ok('QC-24 NOTE_DAYTOKEN_MISREAD: the quoted tokens of a sentence', [(a, b) for a, b, c in Q.quoted_tokens('Cross prints "The regiment went into action, July 3, with 14 officers" and "the 2d"', DT)] == [('July 3', 'M:jul:3'), ('the 2d'.replace('the ', ''), 'O:2')])
+
+
 def qc24c_tests():
     import kit_evidence_qc24c as Q
     m = {'type': 'evidence', 'id': 'us-3c-2d:0900', 'unit_id': 'us-3c-2d-carr-11nj', 'field': 'strength', 'basis': 'taken_into_action', 'tier': 'documented', 'as_of': '1863-07-02', 'quote': 'Number engaged, 275 ;',
@@ -781,6 +800,7 @@ def main():
     qc22b_tests()
     qc23b_tests()
     qc23c_tests()
+    qc24b_tests()
     qc24c_tests()
     qc18_tests()
     plan_tests()
