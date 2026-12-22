@@ -1,0 +1,931 @@
+[
+ {
+  "id": "us-2c-2d3d:0381",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0381",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "a pair of black pants",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-04-29/1861-06-22",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 32838,
+   "quote": "the State soon furnished each private and non-commissioned officer with a shirt, a black felt hat, a pair of black pants, and a pair of socks",
+   "note": "The same sentence; 1861. Tier inferred: the bounds 29 April and 22 June 1861 are dates printed in other passages of the book, 13,000 characters before and 23,000 characters after the quote.",
+   "anchor": [
+    {
+     "text": "First Minnesota. Some of these",
+     "offset": 31961
+    }
+   ],
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The bounds are dates the book prints: 29 April 1861 ('On Monday, April 29, the ten companies ... assembled at Fort Snelling') some 13,000 characters before the quote, and 22 June 1861 ('on the morning of Saturday, June 22, the regiment ... was formed on the parade') some 23,000 characters after it, beyond the 20,000 characters the rule reads."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0381",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_too_wide",
+    "what_is_wrong": "same as us-2c-2d3d:0380: the book prints 9 May 1861 as the day black hats and black trousers were given the men (offset 41303, pp. 15-16); the line carries 29 April to 22 June.",
+    "proposed_correction": "as_of 1861-05-09/1861-06-22 (inferred), note naming the printed 9 May sentence.",
+    "source_passage_evidence": "Text layer offset 41303 (as us-2c-2d3d:0380); scan p.12 (leaf 32): 'a pair of black pants'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0382",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0382",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "shirt",
+   "value": {
+    "items": [
+     {
+      "printed": "woolen shirts of various colors, red predominating",
+      "item_id": null,
+      "share": "most"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-04-29/1861-06-22",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 33120,
+   "quote": "The shirts were woolen, but of various colors, red predominating.",
+   "note": "History of the First Minnesota (1916): the shirts of 1861. Nothing for 1863. Tier inferred: the bounds 29 April and 22 June 1861 are dates printed in other passages of the book, 13,000 characters before and 23,000 characters after the quote.",
+   "anchor": [
+    {
+     "text": "them into the First Minnesota. Some of these",
+     "offset": 31944
+    }
+   ],
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The bounds are dates the book prints: 29 April 1861 ('On Monday, April 29, the ten companies ... assembled at Fort Snelling') some 13,000 characters before the quote, and 22 June 1861 ('on the morning of Saturday, June 22, the regiment ... was formed on the parade') some 23,000 characters after it, beyond the 20,000 characters the rule reads."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0382",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_wide",
+    "what_is_wrong": "the same chapter prints 'on May 9 ... Then, with their red shirts, or the blue ones with the pictures on them, the men were picturesquely arrayed' (offset 41303 ff.) and the colonel's notice of about 3 May asks for shirts; the line carries 29 April to 22 June without naming this sentence. Arguable: p.12 does not say on which day the woolen shirts were issued.",
+    "proposed_correction": "Consider 1861-05-03/1861-06-22 or 05-09/06-22 and name the sentence; 'most' share is the reading of 'red predominating' (the colour), not of 'woolen' (all).",
+    "source_passage_evidence": "Scan p.12 (leaf 32): 'The shirts were woolen, but of various colors, red predominating.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0561",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0561",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "no knapsacks, canteens, tents, cooking utensils, axes, spades or picks",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-04-30/1861-05-09",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 41043,
+   "quote": "that they were without proper camp and garrison equipage and had no knapsacks, canteens, tents, cooking utensils, axes, spades, or picks",
+   "note": "History of the First Minnesota (1916), the chapter on the organization: three days after 30 April 1861 the colonel notified Governor Ramsey that the 867 men needed 'shoes, shirts, caps and socks of the regular army pattern' and 'had no knapsacks, canteens, tents, cooking utensils, axes, spades, or picks'. The notice is dated by the chapter's own count: the organization was complete on 30 April 1861, the colonel wrote 'three days later', and the next paragraph dates the issue of the black hats and trousers to 9 May; as_of runs from 30 April to 9 May. The passage says nothing of 1863. The sentence names the men by the pronoun 'they' (the colonel's notice named the regiment in the sentence before), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The date of the complete organization of the regiment was April 30, 1861",
+     "offset": 40216
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-05-09",
+     "offset": 41303,
+     "text": "It was six days after the colonel's notice, or on May 9, when black hats and black trousers were given the men.",
+     "context": {
+      "offset": 40269,
+      "text": "regiment was April 30, 1861, for on that day"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0561",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_window",
+    "what_is_wrong": "window 30 April-9 May: the notice is dated by the text to about 3 May ('Three days later' after 30 April; 'six days after the colonel's notice, or on May 9'), and 9 May is the day of black hats and trousers, which does not end the lack of knapsacks, canteens, tents, axes, spades or picks (nothing printed says they were issued on 9 May). The end bound is the line's own choice, the start precedes the notice.",
+    "proposed_correction": "as_of 1861-05-03 (the day the colonel's notice is dated by the text: 9 May minus six days), or span 05-03/06-22 with the declared end; say that the text does not date the issue of the knapsacks etc.",
+    "source_passage_evidence": "Text layer offsets 40216-41400: 'The date of the complete organization of the regiment was April 30, 1861 ... Three days later the colonel notified Governor Ramsey ... had no knapsacks, canteens, tents, cooking utensils, axes, spades, or picks ... It was six days after the colonel's notice, or on May 9, when black hats and black trousers were given the men.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0355",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0355",
+   "unit_id": "us-2c-2d-hall-42ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Harper's Ferry muskets, old smoothbore guns, altered from flint-locks to percussion",
+      "weapon_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-01/1861-10-31",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 138898,
+   "quote": "The regiment at the time was armed with what were known as Harper's Ferry muskets, old smoothbore guns, altered from flint-locks to percussion at the Harper's Ferry arsenal",
+   "note": "History of the First Minnesota (1916): the Tammany regiment (42d New York) at Conrad's Ferry in the autumn of 1861, \"The Tammanyites had them in the battle of Bull Run\". Nothing for 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 1 September 1861 and 31 October 1861 are the span the statement describes, not a day the report prints near the quotation."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0355",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_wrong_span; note",
+    "what_is_wrong": "as_of 1861-09-01/1861-10-31 ('autumn of 1861') contradicts the text immediately before the quote: the Conrad's Ferry passage is dated by the same chapter, 'On the 24th of August there was a skirmish at Conrad's Ferry ... The Tammany regiment was stationed on the Maryland side, at Conrad's ... on the 23d ... two Tammany officers crossed the river ... The next morning the Richmond Howitzers ... cannonaded the position of the Tammany regiment', after which 'The regiment at the time was armed with ... Harper's Ferry muskets'. 'At the time' is the cannonade of 24 August 1861 (the next morning after the 23d); neither September nor October is printed for it. The note's 'autumn of 1861' and 'the quoted passage ... give no day' are therefore wrong. (Reading: the book's own sequence is the skirmish 'On the 24th of August', the officers' reconnaissance 'on the 23d' and the cannonade 'the next morning'; the month of the 23d is not printed beside it, the August of the sentence is.)",
+    "proposed_correction": "as_of 1861-08-24 (inferred: 'the next morning' after 'the 23d', chapter dated by 'On the 24th of August'; year 1861 from the chapter) or 1861-08-23/1861-08-24; note: Conrad's Ferry, August 1861, the cannonade by the Richmond Howitzers.",
+    "source_passage_evidence": "Text layer offsets 133400-139100 (MN-1ST-1916): 'On the 24th of August there was a skirmish at Conrad's Ferry, five or six miles above Edward's Ferry ... on the 23d ... The next morning the Richmond Howitzers moved down to the river and cannonaded the position of the Tammany regiment ... The regiment at the time was armed with what were known as Harper's Ferry muskets'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0489",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0489",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a new flag presented by the ladies of Minnesota, inscribed with the battles in which the regiment had been engaged",
+      "item_id": null,
+      "share": "all",
+      "note": "the type of flag (regimental colour or national) is not stated"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "documented",
+   "as_of": "1863-04-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 563935,
+   "quote": "A heavy guard was constantly kept out and picket duty along the river was kept up but under discomforts and difficulties. April 2 Governor Ramsey paid the Regiment a visit, and was enthusiastically welcomed. He brought , a new flag for the Regiment, presented by the ladies 5 of Minnesota and inscribed upon it were the battles jin which the First Minnesota had then been engaged.",
+   "note": "History of the First Minnesota (1916): Governor Ramsey brought the flag to the camp on the Rappahannock on 2 April 1863. The book does not say it was the flag carried at Gettysburg."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0489",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_year_unprinted",
+    "what_is_wrong": "tier documented with as_of 1863-04-02, but the quote prints only 'April 2' and the line has no anchor; the year 1863 is printed in another passage 4,800 characters earlier ('during the winter and spring of 1863', offset ~559160). DEC-QC21-TIER: a documented line carries the year its quote or anchors print; the mechanical rule DOC_YEAR_UNPRINTED only looks at years other than 1863, so this passes it.",
+    "proposed_correction": "Add an anchor with the year ('the winter and spring of 1863') or make the line inferred with the note naming the passage that prints the year.",
+    "source_passage_evidence": "Text layer offsets 559160-564200 (MN-1ST-1916): '...encampment on the Rappahannock, opposite Fredericksburg during the winter and spring of 1863' ... 'April 2 Governor Ramsey paid the Regiment a visit ... He brought a new flag for the Regiment, presented by the ladies of Minnesota and inscribed upon it were the battles in which the First Minnesota had then been engaged.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0362",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0362",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "leveled bayonets",
+      "weapon_id": "socket_bayonet",
+      "share": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 677412,
+   "quote": "with leveled bayonets at full speed rushed upon it",
+   "note": "History of the First Minnesota (1916), Lochren's account of the charge on the evening of 2 July.",
+   "anchor": [
+    {
+     "text": "regiment is this?\" \"First Minnesota,\" replied Colvill. \"Charge",
+     "offset": 676226
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 673271,
+     "text": "Company F was sent on skirmish duty in 342 POSITIONS OF FEDERAL AND CONFEDERATE FORCES, JULY 2, AT DUSK ^ 15 \u2022J / ''CHARGE\" THAT MADE MINNESOTA FAMOUS",
+     "context": {
+      "offset": 672269,
+      "text": "Lochren says : \"On July 1st, 1863, our army was seek"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0362",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "weapon_id_not_printed",
+    "what_is_wrong": "value.weapons[0].weapon_id 'socket_bayonet' is not printed: the quote and the volume say only 'leveled bayonets' (the same book calls the arms of the regiment in 1861 Springfields and Mississippi rifles 'with sword bayonets'); the note does not say that the bayonet type is the kit's reading. Day (2 July evening) and text are right.",
+    "proposed_correction": "Set weapon_id null (or say in value.note that the pattern is not named and 'socket_bayonet' is the kit's reading).",
+    "source_passage_evidence": "Text layer offset 677412 (MN-1ST-1916 p. ~343, Lochren): 'with leveled bayonets at full speed rushed upon it'; no bayonet pattern named."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0554",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0554",
+   "unit_id": "us-2c-2d",
+   "field": "commander",
+   "value": {
+    "name": "Harrow",
+    "rank": "Brigadier General",
+    "rank_printed": "General",
+    "order": 3,
+    "role": "commanding the division while Gibbon commanded the corps"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 699855,
+   "quote": "General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath, of the Nineteenth Maine, had temporary command of the Brigade, but at 1 o'clock General Hancock resumed",
+   "note": "History of the First Minnesota (1916), the account of the charge: 'General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath ... had temporary command of the Brigade, but at 1 o'clock General Hancock resumed command of the Second Corps, General Gibbon came back to the Second Division, and General Harrow to the First Brigade' (the sentence runs across a page head, 356, and the quote stops before it). The quote stands in Chapter XLIV, headed 'THE THIRD DAY'S BATTLE' (the anchor; the sentence runs across the page head 356); the heading prints 'third day', not a date, and the sentence names no day, so the line is inferred. The text adds that later in the day, when Hancock was wounded, the commanders exchanged again, as the division report (OR27-1 no. 99, p. 421) says of Gibbon's command until his wound. The organization table (OR27-1 p. 158) names Harrow second among the Second Division's commanders; this line states a stint of its own, the division while Gibbon had the corps, and takes order 3; the order 2 of the table is Harrow's command from Gibbon's wound on 3 July (the division report, OR27-1 no. 99, p. 421).",
+   "anchor": [
+    {
+     "text": "THE THIRD DAY'S BATTLE.",
+     "offset": 687372
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0554",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_page_head",
+    "what_is_wrong": "note says the sentence 'runs across a page head, 356': 356 is the foot folio of the page that ends '...but at 1 o'clock General Hancock resumed'; the page head 'THE THIRD DAY'S BATTLE command of the Second Corps ...' is the head of p. 357 (scan). Sibling us-2c-2d3d:0555 says it right ('begins at the foot of p. 356 and ends at the head of p. 357').",
+    "proposed_correction": "Say: the sentence begins on p. 356 and runs over to the head of p. 357; the quote stops at the foot of p. 356.",
+    "source_passage_evidence": "Scan MN p.356-357 (leaves 391-392): '... had temporary command of the Brigade, but at 1 o'clock General Hancock resumed [356] / THE THIRD DAY'S BATTLE command of the Second Corps, General Gibbon came back to the Second Division, and General Harrow to ...'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0555",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0555",
+   "unit_id": "us-2c-2d-harrow",
+   "field": "commander",
+   "value": {
+    "name": "Francis E. Heath",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "role": "colonel commanding the brigade in Harrow's place"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 699855,
+   "quote": "General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath, of the Nineteenth Maine, had temporary command of the Brigade, but at 1 o'clock General Hancock resumed",
+   "note": "History of the First Minnesota (1916), the account of the charge: Colonel Heath of the Nineteenth Maine 'had temporary command of the Brigade' while Harrow commanded the division and Gibbon the corps, until Hancock resumed the corps at 1 o'clock and Harrow went back to the First Brigade (the sentence runs across a page head and the quote stops before it). The quote stands in Chapter XLIV, headed 'THE THIRD DAY'S BATTLE' (the first anchor; the sentence begins at the foot of p. 356 and ends at the head of p. 357); the sentence names no day. The full name Francis E. Heath is printed by the same book where it first names the colonel of the 19th Maine (anchor). The next sentence of the book (p. 357) reads 'Later in the day, when Hancock was wounded, the commanders again exchanged'; it names no commander, so no later period is entered for Heath.",
+   "anchor": [
+    {
+     "text": "THE THIRD DAY'S BATTLE.",
+     "offset": 687372
+    },
+    {
+     "text": "The Nineteenth Maine, Col. Francis E. Heath, went down to the left to support Brown's Rhode Island battery",
+     "offset": 671095
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0555",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_documented_but_day_not_printed",
+    "what_is_wrong": "tier documented for as_of 1863-07-03 while the line's own note says 'the sentence names no day'; the only dating is the heading 'THE THIRD DAY'S BATTLE' (anchor), which prints 'third day', not a date. The sibling line us-2c-2d3d:0554 (same quote, same offset, same anchor, same day) is inferred for exactly that reason ('the heading prints third day, not a date, and the sentence names no day'), and the same book's second-day siblings (us-2c-2d3d:0552, 0553) are inferred on the heading 'THE SECOND DAY'S BATTLE'. DEC-QC22-PRINTEDDAY: every end of as_of of a documented line must be printed by the quote or an anchor of the same section.",
+    "proposed_correction": "Make us-2c-2d3d:0555 inferred, with the note saying that the day is read from the heading 'THE THIRD DAY'S BATTLE' (as in us-2c-2d3d:0554); documented only if an anchor of the same section prints 'July 3'.",
+    "source_passage_evidence": "Scan MN pp.355-357 (leaves 390-392): head 'THE THIRD DAY'S BATTLE'; quote: 'General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath, of the Nineteenth Maine, had temporary command of the Brigade, but at 1 o'clock General Hancock resumed command of the Second Corps...': no date in the sentence."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0158",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0158",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "strength",
+   "value": {
+    "low": 385,
+    "high": 385,
+    "men": "officers_and_men",
+    "officers": 27,
+    "enlisted": 358,
+    "scope": "regiment without the sharpshooters",
+    "text_figure": "27 officers and 358 men, a total of 385"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 713412,
+   "quote": "the regiment had \"present for duty\" the day before the battle began, 27 officers and 358 men, a total of 385.",
+   "note": "History of the First Minnesota (1916), from the muster report for June, \"when the regiment mustered for pay near Uniontown\", excluding the sharpshooters. The quoted passage and its anchors give no day (the report names other days within 700 characters of the quotation, for other matter); as_of is 30 June 1863, the span the statement describes.",
+   "anchor": [
+    {
+     "text": "remnants of the First Minnesota came out in",
+     "offset": 712657
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0158",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_says_no_day_but_one_printed",
+    "what_is_wrong": "note says 'The quoted passage and its anchors give no day (the report names other days within 700 characters of the quotation, for other matter)'. The same paragraph prints the day for this very figure: scan p.363: 'the regiment had \"present for duty\" the day before the battle began, 27 officers and 358 men, a total of 385 ... this number deducted from 385, the strength June 30, leaves 153'. The June 30 is the book's own date of the 385; as_of 1863-06-30 is right but is printed, not 'the span the statement describes'.",
+    "proposed_correction": "Rewrite the note: the paragraph names the day ('385, the strength June 30', a few lines after the quote, and 'the day before the battle began' in the quote); keep as_of 1863-06-30; add that sentence as as_of_basis or an anchor (tier documented would then be possible).",
+    "source_passage_evidence": "Scan MN p.363 (leaf 400): 'The report for June, when the regiment mustered for pay near Uniontown, showed that, excluding the sharpshooters, the regiment had \"present for duty\" the day before the battle began, 27 officers and 358 men, a total of 385. ... deducted from 385, the strength June 30, leaves 153'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0542",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0542",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 237,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment, nominal list in the Adjutant General's office"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 714044,
+   "quote": "deducting the loss stated in the nominal list in the Adjutant General's office (237)",
+   "conflict": {
+    "key": "us-2c-2d-harrow-1mn|casualties|total-loss-at-gettysburg",
+    "alt": "E"
+   },
+   "note": "History of the First Minnesota (1916): the author reckons the regiment's strength by deducting the loss \"stated in the nominal list in the Adjutant General's office (237)\" from the 385 present for duty on 30 June (MN-1ST-1916); the figure is given without its kinds. Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default. The quoted passage and its anchors give no day (the report names other days within 700 characters of the quotation, for other matter); as_of is 2 to 3 July 1863, the span the statement describes.",
+   "anchor": [
+    {
+     "text": "remnants of the First Minnesota came out in",
+     "offset": 712657
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "the book speaks of 'the two days' fighting at Gettysburg' before the quote, a span of two days; the only date it prints near the quote is the monument's July 3rd"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0542",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_text",
+    "what_is_wrong": "The ASOF_WIDE waiver reason misquotes the text before the quote: it says the book speaks of 'the two days' fighting at Gettysburg' before the quote and that the only date printed near the quote is 'the monument's July 3rd'. Before this quote (MN-1ST-1916 off 714044) the book prints 'killed and wounded in the two days of battle' (Coates, 232); the phrase 'the two days' fighting at Gettysburg' stands only at off 745755, in the passage of lines :0540/:0541. The only date printed 300 characters after the quote is 'Friday, July 3rd', the morning muster of the regiment, not the monument. Value (237, period 2-3 July, inferred) is supported: 385-237=148 as printed.",
+    "proposed_correction": "Rewrite the waiver reason: 'the book speaks of the loss in \"the two days of battle\" in the sentence before the quote; the date printed after it is \"Friday, July 3rd\" (the morning muster), which dates other matter'. No change to value, tier or as_of.",
+    "source_passage_evidence": "Source text before quote: 'Captain Coates says there were 232 officers and men killed and wounded in the two days of battle and this number deducted from 385, the strength June 30, leaves 153 ... deducting the loss stated in the nominal list in the Adjutant General's office (237) leaves 148'; then 'Early on the morning of Friday, July 3rd, Captain Messick mustered his little band'. Page 362/363 of the volume (pdf leaf 400)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0540",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0540",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 4,
+     "enlisted": 47
+    },
+    "wounded": {
+     "officers": 13,
+     "enlisted": 162
+    },
+    "missing": {
+     "total": 6
+    },
+    "total": 232,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 745794,
+   "quote": "Captain Coates says it lost 4 commissioned officers and 47 men killed, 13 officers and 162 men wounded, and 6 missing, a total loss of 232",
+   "conflict": {
+    "key": "us-2c-2d-harrow-1mn|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "note": "History of the First Minnesota (1916): Coates's report of 5 July, which the book says is not the version printed in the Official Records; \"out of less than 330 men and officers engaged\" (MN-1ST-1916). The book sets against it the nominal list of 31 August (next line) and the list in the Adjutant General's office. Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default. The quoted passage and its anchors give no single day; 2 July 1863 and 3 July 1863 are the ends of the span the statement describes, not a day the report prints near the quotation. The sentence just before the quote prints 'the two days' fighting at Gettysburg'.",
+   "anchor": [
+    {
+     "text": "3RD, 1863. THE FIRST MINNESOTA ON THE THIRD",
+     "offset": 745681
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "the book speaks of 'the two days' fighting at Gettysburg' before the quote, a span of two days; the only date it prints near the quote is the monument's July 3rd"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 745640,
+     "text": "\"PICKETT'S CHARGE\" ON JULY 3RD, 1863. THE FIRST MINNESOTA ON"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0540",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_not_in_source",
+    "what_is_wrong": "Note says Coates's report of 5 July is one 'which the book says is not the version printed in the Official Records'. The book says no such thing: it prints only 'On the 5th Captain Coates made his report to Governor Ramsey of the part taken by the regiment in the battle on both days, (See Minnesota in Civil and Indian Wars, Vol. 2, p. 372)' and later 'this report was made July 5'. No sentence of MN-1ST-1916 compares it with the Official Records (searched all occurrences of Coates, Official Records, War Recs.). (The Official Records do print a report of Capt. H. C. Coates, OR27-1-R102 p. 424-425, but the book never says this one differs.) Figures 4/47/13/162/6=232 add and agree with the OCR.",
+    "proposed_correction": "Replace the clause with what the book prints: 'Coates's report of 5 July to Governor Ramsey (the book cites Minnesota in Civil and Indian Wars, vol. 2, p. 372)'. Value, tier and as_of stand.",
+    "source_passage_evidence": "MN-1ST-1916 off 745042-745700: 'On the 5th Captain Coates made his report to Governor Ramsey ... (See Minnesota in Civil and Indian AVars, Vol. 2, p. 372) signing himself Captain Commanding First Regiment Minnesota Volunteers, though Lochren says that he, as adjutant, made out the document.' Next page (monument caption and 'THE FIRST MINNESOTA ON THE THIRD DAY') continues 'the two days' fighting at Gettysburg, Captain Coates says it lost 4 ... total loss of 232'."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0136",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0136",
+   "unit_id": "us-3c-2d-burling-7nj",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 24
+    },
+    "wounded": {
+     "total": 77
+    },
+    "missing": {
+     "total": 13
+    },
+    "total": 114,
+    "period": "1863-07-02",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NJ-FINAL-1891",
+   "report_id": null,
+   "offset": 314111,
+   "quote": "Killed 24 ; wounded 77 ; missing 13 ; total 114.",
+   "conflict": {
+    "key": "us-3c-2d-burling-7nj|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "note": "Monument inscription of the 7th New Jersey (NJ-FINAL-1891, the sixth face of the octagonal die; the same in Toombs). The inscription is dated July 2, 1863 and gives the losses without another day. Source conflict: other statements of the same losses give a different figure (alternatives of one conflict set); no default.",
+   "anchor": [
+    {
+     "text": "1 . \" 7th New Jersey Vols. July 2,",
+     "offset": 313773
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0136",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_too_narrow",
+    "what_is_wrong": "as_of and period 1863-07-02 (single day, documented) for total 114 that the conflict key calls 'total-loss-at-gettysburg'. The inscription dates only face 1 ('7th New Jersey Vols. July 2, 1863'); face 6 prints the losses with no day. 114 is the same total as the unit's return for 1-4 July (OR27-1 return, 15+86+13 = 114), and the unit's own report (Cooper, OR27-1-R178 p. 579, line :0133) is carried as 2-3 July. The sibling inscriptions of the same monument group that name 3 July (6th, 8th NJ) are dated 2-3 July. A point date 2 July is narrower than the loss it labels.",
+    "proposed_correction": "Either as_of/period 1863-07-02/1863-07-03 with the note stating that the inscription's only printed day is 2 July and that the figure equals the return's 114 for the whole engagement, or keep 2 July and drop it from the 'total-loss-at-gettysburg' set. Owner/second reader to decide.",
+    "source_passage_evidence": "NJ-FINAL-1891 off 313900-314170: face 1 '7th New Jersey Vols. July 2, 1863.'; face 6 'Killed 24; wounded 77; missing 13; total 114.' (24+77+13=114). Toombs prints the same faces (p. 350, 'No. 2 - Killed 24, wounded 77, missing 13, total 114'). OR27-1 line us-3c-2d:0133 (Cooper, 112) is 2-3 July."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0180",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0180",
+   "unit_id": "us-3c-2d-burling-8nj",
+   "field": "strength",
+   "value": {
+    "low": 170,
+    "high": 170,
+    "men": "not_stated",
+    "scope": "regiment"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NJ-FINAL-1891",
+   "report_id": null,
+   "offset": 314474,
+   "quote": "Took into action 170.",
+   "note": "Monument inscription of the 8th New Jersey (Final Report of the New Jersey Gettysburg Battlefield Commission, 1891).",
+   "anchor": [
+    {
+     "text": "Eighth Infantry. - \"8th New Jersey Volunteers, Col. John",
+     "offset": 314230
+    },
+    {
+     "text": "Brig., (Burling's) 2d Div., 3d Corps. Engaged here July 2, 1863, being detached from the Brigade. Supported batteries",
+     "offset": 314307
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0180",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_inconsistent_with_sibling",
+    "what_is_wrong": "as_of 1863-07-02 (single day) for 'Took into action 170.', but in the same inscription the sentence immediately before it reads 'Supported batteries on Cemetery Ridge July 3.', and the sibling casualty line :0137 of the same inscription is dated 2-3 July with the anchors for both days. The quote's anchors in this very line include both July 2 and July 3 yet as_of keeps one; the note gives no basis for taking 170 as the 2 July engagement only (the inscription does not say 'Took into action ... on July 2').",
+    "proposed_correction": "Date :0180 like :0137 (1863-07-02/1863-07-03) or add in the note why 170 belongs to the engagement of 2 July alone (e.g. 'Engaged here July 2' preceding the figure).",
+    "source_passage_evidence": "NJ-FINAL-1891 off 314307-314500: 'Engaged here July 2, 1863, being detached from the Brigade. Supported batteries on Cemetery Ridge July 3. Took into action 170. Killed 7; wounded, 7 officers, 31 men; missing 2; total 47.' Toombs p. 351 prints the same order."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0138",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0138",
+   "unit_id": "us-3c-2d-carr-11nj",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 31
+    },
+    "wounded": {
+     "total": 109
+    },
+    "missing": {
+     "total": 12
+    },
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NJ-FINAL-1891",
+   "report_id": null,
+   "offset": 315455,
+   "quote": "Number engaged, 275 ; killed, 31 ; wounded, 109 ; missing, 12; total, 153.",
+   "conflict": {
+    "key": "us-3c-2d-carr-11nj|casualties|state_volume",
+    "alt": "A"
+   },
+   "note": "Monument inscription of the 11th New Jersey (NJ-FINAL-1891): \"Of the missing six are supposed to have been killed.\" The print says total, 153, but the three kinds add to 152; the printed total is carried as a rival statement of the same loss. The inscription is dated July 2, 1863 and gives the losses without another day.",
+   "anchor": [
+    {
+     "text": "- \" 11th New Jersey Volunteers, Col. Robert",
+     "offset": 314931
+    },
+    {
+     "text": "Robert McAllister, 1st Brig., 2d Div., 3d Corps, July 2, 1863.",
+     "offset": 314974
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0138",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "conflict_member_missing_held_reading",
+    "what_is_wrong": "11th NJ inscription: the line carries killed 31 / wounded 109 / missing 12 with the printed total 153 and notes 'the three kinds add to 152'. The same inscription in Toombs (held, NJ-TOOMBS-1888 off ~485867) prints 'Killed 31, wounded 109, missing 13. Total 153' (31+109+13=153): the sum is consistent in Toombs, and the final-report print 'missing, 12' (scan read at 300 dpi: 'ing, 12; total, 153') is the odd figure. The held second print of the same inscription, which explains the 152/153 gap, is neither carried as an alternative nor mentioned in the note.",
+    "proposed_correction": "Add the Toombs print of the inscription (missing 13, total 153) as a further alternative of the same set, or state it in the note; keep :0138 as printed.",
+    "source_passage_evidence": "NJ-FINAL-1891 pdf leaf 159 (printed p. 126-127), scan: 'Number engaged, 275; killed, 31; wounded, 109; missing, 12; total, 153. Of the missing six are supposed to have been killed.' NJ-TOOMBS-1888 text: 'Number engaged 275. Killed 31, wounded 109, missing 13. Total 153. Of the missing six are supposed to have been killed.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0220",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0220",
+   "unit_id": "us-3c-2d-carr-11nj",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 153,
+    "period": "1863-07-02",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NJ-FINAL-1891",
+   "report_id": null,
+   "offset": 315455,
+   "quote": "Number engaged, 275 ; killed, 31 ; wounded, 109 ; missing, 12; total, 153.",
+   "conflict": {
+    "key": "us-3c-2d-carr-11nj|casualties|state_volume",
+    "alt": "F"
+   },
+   "note": "Monument inscription of the 11th New Jersey (NJ-FINAL-1891): the total the print gives, 153, which is not the sum of the three kinds it prints (31, 109 and 12 make 152). The inscription is dated July 2, 1863 and gives the losses without another day.",
+   "anchor": [
+    {
+     "text": "- \" 11th New Jersey Volunteers, Col. Robert",
+     "offset": 314931
+    },
+    {
+     "text": "Robert McAllister, 1st Brig., 2d Div., 3d Corps, July 2, 1863.",
+     "offset": 314974
+    }
+   ],
+   "waive_rules": {
+    "VALUE_DATUM_NOT_CARRIED": "The same print's kinds (31 killed, 109 wounded, 12 missing) are carried by the line of the set that holds them without a total; this line carries the printed total 153, which is not their sum (152), and a documented value cannot hold kinds and a total that do not add."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0220",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "conflict_member_missing_held_reading",
+    "what_is_wrong": "Same as :0138 (line 15): the printed total 153 is called 'not the sum of the three kinds it prints (31, 109 and 12 make 152)', but Toombs's print of the same inscription reads 'missing 13' so that 31+109+13=153; the note does not say the other held print removes the discrepancy.",
+    "proposed_correction": "Mention the Toombs print (missing 13, total 153) in the note and carry it as an alternative of the set; value 153 as printed in the final report stands.",
+    "source_passage_evidence": "NJ-TOOMBS-1888: 'Number engaged 275. Killed 31, wounded 109, missing 13. Total 153.' NJ-FINAL-1891 scan: 'missing, 12; total, 153.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0372",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0372",
+   "unit_id": "us-2c-3d-smyth-12nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Second Corps badge, trefoil: Twelfth New Jersey, blue",
+      "item_id": "badge_II_blue",
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111589,
+   "quote": "Second Army Corps Badge - Trefoil. Twelfth New Jersey, Second Division: Blue.",
+   "note": "New Jersey Troops in the Gettysburg Campaign (1888): \"The badges worn by the New Jersey troops were as follows\". The book prints \"Second Division: Blue\" although it lists the regiment in the Third Division in the passage on Sawyer, A Military History of the 8th Regiment Ohio Vol. Inf; the colour blue is as printed."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0372",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_citation_not_printed",
+    "what_is_wrong": "Note says the book 'lists the regiment in the Third Division in the passage on Sawyer, A Military History of the 8th Regiment Ohio Vol. Inf'. NJ-TOOMBS-1888 prints no such work or passage (no occurrence of 'Military History' or '8th Regiment Ohio'); the only 'Sawyer' passages are Capt. Henry W. Sawyer of the cavalry and Lieut. Col. Franklin Sawyer's report in the 12th NJ chapter. The listing in the Third Division is printed on the same page 72, directly above the badge list: 'Second Corps - Third Division, Second Brigade. Twelfth Regiment, Major John T. Hill.'",
+    "proposed_correction": "Replace the clause with: 'although the list printed directly above it on the same page (p. 72) puts the regiment in the Third Division, Second Brigade of the Second Corps'. The colour blue (the Third Division's colour in Hooker's circular, OR-25-1 p. 152) is as printed.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 off 111400-111680, scan leaf 94 (printed p. 72): 'Second Army Corps Badge-Trefoil. Twelfth New Jersey, Second Division: Blue.' and above it 'Second Corps - Third Division, Second Brigade. Twelfth Regiment, Major John T. Hill.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0212",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0212",
+   "unit_id": "us-6c-1d-torbert-2nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-01/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 1 June to 31 July 1863, the edges of the months that the book's title names ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0212",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_basis_stated_wrongly",
+    "what_is_wrong": "Note says as_of 1 June to 31 July 1863 is 'the edges of the months that the book's title names (\"from June 5 to July 31, 1863\")'. The title names 5 June, not 1 June; 1 June is not an edge the title prints. Value and tier (Sixth Corps badge red for the First Division, five NJ regiments named by ordinal) are right and the scan of leaf 94 reads 'Sixth Army Corps Badge' (waiver correct).",
+    "proposed_correction": "Either as_of 1863-06-05/1863-07-31 (the title's own days) or state the basis as 'campaign window, no day printed' without claiming the title names 1 June. Applies equally to :0211 and :0210 (lines 30, 34) which carry the same as_of with a note that calls 1 June the span 'the statement describes'.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 title: 'New Jersey troops in the Gettysburg campaign from June 5 to July 31, 1863'; leaf 94 scan p. 72: 'Sixth Army Corps Badge-Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0213",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0213",
+   "unit_id": "us-6c-1d-torbert-3nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-01/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 1 June to 31 July 1863, the edges of the months that the book's title names ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0213",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_basis_stated_wrongly",
+    "what_is_wrong": "Note says as_of 1 June to 31 July 1863 is 'the edges of the months that the book's title names (\"from June 5 to July 31, 1863\")'. The title names 5 June, not 1 June; 1 June is not an edge the title prints. Value and tier (Sixth Corps badge red for the First Division, five NJ regiments named by ordinal) are right and the scan of leaf 94 reads 'Sixth Army Corps Badge' (waiver correct).",
+    "proposed_correction": "Either as_of 1863-06-05/1863-07-31 (the title's own days) or state the basis as 'campaign window, no day printed' without claiming the title names 1 June. Applies equally to :0211 and :0210 (lines 30, 34) which carry the same as_of with a note that calls 1 June the span 'the statement describes'.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 title: 'New Jersey troops in the Gettysburg campaign from June 5 to July 31, 1863'; leaf 94 scan p. 72: 'Sixth Army Corps Badge-Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0214",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0214",
+   "unit_id": "us-6c-1d-torbert-15nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-01/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 1 June to 31 July 1863, the edges of the months that the book's title names ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0214",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_basis_stated_wrongly",
+    "what_is_wrong": "Note says as_of 1 June to 31 July 1863 is 'the edges of the months that the book's title names (\"from June 5 to July 31, 1863\")'. The title names 5 June, not 1 June; 1 June is not an edge the title prints. Value and tier (Sixth Corps badge red for the First Division, five NJ regiments named by ordinal) are right and the scan of leaf 94 reads 'Sixth Army Corps Badge' (waiver correct).",
+    "proposed_correction": "Either as_of 1863-06-05/1863-07-31 (the title's own days) or state the basis as 'campaign window, no day printed' without claiming the title names 1 June. Applies equally to :0211 and :0210 (lines 30, 34) which carry the same as_of with a note that calls 1 June the span 'the statement describes'.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 title: 'New Jersey troops in the Gettysburg campaign from June 5 to July 31, 1863'; leaf 94 scan p. 72: 'Sixth Army Corps Badge-Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0111",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0111",
+   "unit_id": "us-6c-1d-torbert-2nj",
+   "field": "commander",
+   "value": {
+    "name": "Samuel L. Buck",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 1
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 112900,
+   "quote": "Second Regiment, Colonel Samuel L. Buck. Third Regiment, Colonel Henry W. Brown.",
+   "conflict": {
+    "key": "us-6c-1d-torbert-2nj|commander|in_july_1863",
+    "alt": "B"
+   },
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of the New Jersey regiments of the Sixth Corps (the book prints it before the account of 2 July). The organization table of the Official Records names the lieutenant colonels (Wiebecke of the 2d, Campbell of the 3d) as the commanders at the battle and does not name the colonels; Toombs gives the colonels of record. Carried as a set: the two sources name different men for the same command, and neither says the colonel was absent. No default is chosen. The quote prints the regiment's place in the list ('Second Regiment') but not its state, which is that of Toombs's list of the New Jersey regiments of the Sixth Corps in which it stands; the line is inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Toombs's list of the New Jersey regiments of the Sixth Corps prints no day: the day 2 July 1863 is that of the account the list precedes and of the corps's arrival on the field (the note says so); the line is tier inferred for its day."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0111",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "asof_and_note_unsupported",
+    "what_is_wrong": "as_of 1863-07-02 (a point day) is carried by the claim that Toombs 'prints it before the account of 2 July' and that 2 July is 'that of the account the list precedes' (waiver ASOF_SRC_DAY). The list (Toombs p. 73, 'The New Jersey troops were distributed as follows in the several corps') is followed on the same page by 'General Lee's plan of operations ... After Ewell had successfully driven Milroy from the Shenandoah Valley Hill moved to Culpeper ... On June 14th he had advanced his army' - the opening of the campaign narrative in mid-June, not an account of 2 July. The list prints no day; the day 2 July is not printed anywhere near it. The names (Samuel L. Buck, Henry W. Brown, 'Colonel') are as printed (scan leaf 95).",
+    "proposed_correction": "Date the line to the span the book gives for the list (the campaign window of the title, 1863-06-05/1863-07-31, as the badge lines of the same page do) or an as_of_basis/ note that states what is printed; delete 'the book prints it before the account of 2 July' and rewrite the ASOF_SRC_DAY waiver.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 off 112500-113500 (printed p. 73): after 'Fifteenth Regiment, Colonel William H. Penrose ... Cavalry Corps - Second Division, First Brigade. First Regiment, Major M. H. Beaumont ...' comes 'General Lee's plan of operations comprised, among other things, the drawing away of the Federal army from the Defences of Washington ... On June 14th he had advanced his army ...'."
+   }
+  ]
+ }
+]

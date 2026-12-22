@@ -1,0 +1,794 @@
+[
+ {
+  "id": "cs-pender:0047",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0047",
+   "unit_id": "cs-3c-pender-thomas-49ga",
+   "field": "roster",
+   "value": {
+    "designation": "49th Georgia",
+    "kind": "regiment",
+    "place": "Thomas' brigade (Third Brigade)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1104814,
+   "quote": "49th Georgia, Col. S. T. Player.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0047",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_not_recorded_300dpi",
+    "what_is_wrong": "The quote corrects the layer's '4Uth' to '49th' with an image block of 130 dpi only: no image_read, no 300-dpi crop, no digit-scan-record entry for the line, and qc25/FIGURETOKENS.json still lists the token as 'unsettled (the crop cannot tell)'. The reading is right (scan prints '49th Georgia, Col. S. T. Player.'), but the open token is on the line.",
+    "proposed_correction": "Add image_read ('4Uth' -> '49th', crop under digit-reads/ showing the row) and a digit-scan-record entry for 0047 and 0048.",
+    "source_passage_evidence": "scan p.290 (pdf 296, 300 dpi render, cropped and enlarged by eye): 'Third Brigade' block, last row '49th Georgia, Col. S. T. Player.'; the 9 is a closed bowl with a descending tail, not a U."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0048",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0048",
+   "unit_id": "cs-3c-pender-thomas-49ga",
+   "field": "commander",
+   "value": {
+    "name": "S. T. Player",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1104814,
+   "quote": "49th Georgia, Col. S. T. Player.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0048",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_not_recorded_300dpi",
+    "what_is_wrong": "Same as cs-pender:0047 (commander line of the same row): '4Uth' corrected to '49th' without image_read/crop; FIGURETOKENS lists the token 'unsettled'. Value (S. T. Player, Colonel) is right.",
+    "proposed_correction": "Same as 0047.",
+    "source_passage_evidence": "scan p.290 (pdf 296, 300 dpi render, cropped and enlarged by eye): '49th Georgia, Col. S. T. Player.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0051",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0051",
+   "unit_id": "cs-3c-pender-scales",
+   "field": "commander",
+   "value": {
+    "name": "G. T. Gordon",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1104904,
+   "quote": "Lieut. Col. G. T. Gordon.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "5th Georgia. 4Uth Georgia, Col. S. T. Player. Fourth Brigade. Brig. Gen. A. M. Scales. Lieut. Col. G. T. Gordon.",
+     "offset": 1104799
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0051",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "anchor_cites_layer_misprints",
+    "what_is_wrong": "The anchor '5th Georgia. 4Uth Georgia, Col. S. T. Player. Fourth Brigade. Brig. Gen. A. M. Scales. Lieut. Col. G. T. Gordon.' cites as printed two layer misprints (scan: '35th Georgia' and '49th Georgia'; FIGURETOKENS lists the '4Uth' token as unsettled). They do not decide the claim (Gordon under Scales), but DEC-QC25B-NAMETOKENS/qc28 s4 ruling on cs-pender:0010 treats an anchor that carries a misprinted token as to be cut or waived with the scan reading.",
+    "proposed_correction": "Cut the anchor to start at 'Fourth Brigade. Brig. Gen. A. M. Scales. Lieut. Col. G. T. Gordon.'",
+    "source_passage_evidence": "scan p.290 (pdf 296, 300 dpi render, cropped and enlarged by eye): the two rows above the Fourth Brigade heading read 35th Georgia. / 45th Georgia. / 49th Georgia, Col. S. T. Player."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0052",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0052",
+   "unit_id": "cs-3c-pender-scales",
+   "field": "commander",
+   "value": {
+    "name": "W. Lee J. Lowrance",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 3
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1104935,
+   "quote": "Col. W. Lee J. Lowrance.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan. The unit is named in the table only by its heading, and no passage of the same report ties W. Lee J. Lowrance to the unit in readable text (the text layer of the row is damaged or the person is named without the unit), so the line is inferred from the table position.",
+   "anchor": [
+    {
+     "text": "Brigade. Brig. Gen. A. M. Scales. Lieut. Col. G. T. Gordon. Col. W. Lee J.",
+     "offset": 1104863
+    },
+    {
+     "text": ". 13th North Carolina",
+     "offset": 1104962
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0052",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Tier inferred, but the first anchor prints 'Brigade. Brig. Gen. A. M. Scales. Lieut. Col. G. T. Gordon. Col. W. Lee J.' exactly as the anchor of the documented Gordon line 0051 does; the scan prints Fourth Brigade over Scales, Gordon, Lowrance (all small-capitals). The note's reason 'no passage of the same report ties Lowrance to the unit' is also too wide: the same page prints him as Col. of the 34th North Carolina of that brigade (0060/0061, documented).",
+    "proposed_correction": "Document it with the heading anchor, or keep inferred and word the note: 'the brigade is named by the heading above the three names, which the quote does not print'.",
+    "source_passage_evidence": "scan p.290 (pdf 296, 300 dpi render, cropped and enlarged by eye): 'Fourth Brigade.' / Brig. Gen. A. M. SCALES. / Lieut. Col. G. T. GORDON. / Col. W. LEE J. LOWRANCE."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0056",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0056",
+   "unit_id": "cs-3c-pender-scales-16nc",
+   "field": "roster",
+   "value": {
+    "designation": "16th North Carolina",
+    "kind": "regiment",
+    "place": "Scales' brigade (Fourth Brigade)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105047,
+   "quote": "16th North Carolina, Capt. L.W. Stowe.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0056",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_not_recorded_300dpi",
+    "what_is_wrong": "The quote corrects the layer's 'IGth' to '16th' (a numeral read as letters) at 130 dpi, with no image_read, crop or digit-scan-record entry; the token has no digit in the layer so FIGURETOKENS never listed it. Reading right (scan prints '16th North Carolina, Capt. L.W. Stowe.').",
+    "proposed_correction": "Add image_read with kind numberword/ordinal correction ('IGth' -> '16th') and a crop of the row, for 0056 and 0057.",
+    "source_passage_evidence": "scan p.290 (pdf 296, 300 dpi render, cropped and enlarged by eye): row '16th North Carolina, Capt. L. W. Stowe.' under the Fourth Brigade."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0057",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0057",
+   "unit_id": "cs-3c-pender-scales-16nc",
+   "field": "commander",
+   "value": {
+    "name": "L. W. Stowe",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105047,
+   "quote": "16th North Carolina, Capt. L.W. Stowe.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0057",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_not_recorded_300dpi",
+    "what_is_wrong": "Same as cs-pender:0056 (commander line of the same row).",
+    "proposed_correction": "Same as 0056.",
+    "source_passage_evidence": "scan p.290 (pdf 296, 300 dpi render, cropped and enlarged by eye): '16th North Carolina, Capt. L. W. Stowe.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0099",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0099",
+   "unit_id": null,
+   "unit_name": "Albemarle (Virginia) Artillery (Wyatt)",
+   "parent_unit_id": "cs-3c-pender-poague",
+   "field": "roster",
+   "value": {
+    "designation": "Albemarle (Virginia) Artillery",
+    "kind": "battery",
+    "place": "Poague's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105356,
+   "quote": "Albemarle (^'irgi^ia) ArtilleiTr, Capt. James W. Wyatt.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0099",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_silent_on_damaged_quote",
+    "what_is_wrong": "The designation 'Albemarle (Virginia) Artillery' (and unit_name) rests on a quote that the text layer misprints badly (\"Albemarle (^'irgi^ia) ArtilleiTr\"), carried raw with no quote_mode, no image_read and a note that says nothing of the damage or of the scan reading (DEC-QC24A-SCANNOTE: a quotation of a damaged line says that the layer is damaged). Sibling 0106 says it; 0099 and 0105 do not.",
+    "proposed_correction": "Add to the note: 'The text layer prints (^'irgi^ia) and ArtilleiTr; the scan (p. 290) prints Albemarle (Virginia) Artillery, Capt. James W. Wyatt.' or correct the quote with image_read.",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: Albemarle (Virginia) Artillery, Capt. James W. Wyatt."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0104",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0104",
+   "unit_id": null,
+   "unit_name": "Madison (Mississippi) Light Artillery (Ward)",
+   "parent_unit_id": "cs-3c-pender-poague",
+   "field": "commander",
+   "value": {
+    "name": "George Ward",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105485,
+   "quote": "Madison ( Jlississippi) Light Artillery, Capt. George Ward.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the commander of the unit. The table does not show changes of command inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0104",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_silent_on_residual_misprint",
+    "what_is_wrong": "The quote (ocr_corrected) still prints the layer's 'Jlississippi' while unit_name says 'Madison (Mississippi) Light Artillery (Ward)'; the note says 'the corrected quote was read from the scan' but does not name the layer's misprint of Mississippi (line 0019 does list the stray marks). A reader cannot tell why Mississippi is in unit_name.",
+    "proposed_correction": "Add: 'The text layer prints (Jlississippi) and Liglit; the quote corrects Liglit and keeps the layer's (Jlississippi); the scan prints Madison (Mississippi) Light Artillery.' or correct the word with image_read kind name.",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: Madison (Mississippi) Light Artillery, Capt. George Ward."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0105",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0105",
+   "unit_id": null,
+   "unit_name": "Virginia Battery (Brooke)",
+   "parent_unit_id": "cs-3c-pender-poague",
+   "field": "roster",
+   "value": {
+    "designation": "Virginia Battery",
+    "kind": "battery",
+    "place": "Poague's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105553,
+   "quote": "\\ irginia Battery, Capt. J. \\'. Brooke.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0105",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_silent_on_damaged_quote",
+    "what_is_wrong": "Same as cs-art-3c:0099: the quote '\\ irginia Battery, Capt. J. \\'. Brooke.' is the damaged layer; the designation 'Virginia Battery' and the captain's initials are read from the scan but the roster line's note does not say the layer is damaged or what the scan prints (the commander line 0106 does).",
+    "proposed_correction": "Add the sentence of 0106 to the note: the layer prints '\\ irginia ... J. \\'.'; the scan prints 'Virginia Battery, Capt. J. V. Brooke.'",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: Virginia Battery, Capt. J. V. Brooke."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0106",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0106",
+   "unit_id": null,
+   "unit_name": "Virginia Battery (Brooke)",
+   "parent_unit_id": "cs-3c-pender-poague",
+   "field": "commander",
+   "value": {
+    "name": "Brooke",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105553,
+   "quote": "\\ irginia Battery, Capt. J. \\'. Brooke.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the commander of the battery. The OCR misprints the first initials of the captain of the Virginia Battery (\"\\ irginia ... J. \\'.\"); the scan (pdf page 296) reads 'Virginia Battery, Capt. J. V. Brooke.'; the quote stays as the text layer prints it and the surname is read."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0106",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "The note states that the scan prints 'Capt. J. V. Brooke.' but value.name carries only 'Brooke': the initials J. V. printed on the scan are left out (the quote keeps only 'J.'). DEC-QC22-INITIALS keeps a letter out of a documented value unless the quote prints it, so the fix is a corrected quote, not a bare surname.",
+    "proposed_correction": "Correct the quote with image_read (kind name: '\\ irginia'->'Virginia', \"\\'.\"->'V.') and set value.name 'J. V. Brooke'; or keep the surname and say in value.note that the scan prints J. V.",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: Virginia Battery, Capt. J. V. Brooke."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0025",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0025",
+   "unit_id": "cs-3c-res-art-pegram",
+   "field": "roster",
+   "value": {
+    "designation": "Pegram's battalion",
+    "kind": "artillery_battalion",
+    "place": "Reserve Artillery, Third Corps (Walker)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105653,
+   "quote": "Pegram's Battalion. Maj. W. J. Pegram. Capt. E. B. Brunson. Crenshaw (Virginia) Battery. Fredericksburg (Vii-ginia) Artillery, Capt. E. A. Marye. Letcher (\\'irginia) Artillery, Capt. T. A. Brander. Pee Dee (South Carolina) Artillery , Lieut. William E. Zimmerman. Purcell (Virginia) Artiller;', Capt. Joseph McGraw.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander. The quote runs through the five batteries and the captains named."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0025",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_minor_inexact",
+    "what_is_wrong": "Note says the quote 'runs through the five batteries and the captains named'; the Pee Dee battery's officer is Lieut. William E. Zimmerman and Crenshaw's battery has no officer printed. Minor wording.",
+    "proposed_correction": "'... the five batteries and the officers named (one lieutenant; none for the Crenshaw battery).'",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: Pegram's Battalion. Maj. W. J. PEGRAM. Capt. E. B. BRUNSON. Crenshaw (Virginia) Battery. Fredericksburg (Virginia) Artillery, Capt. E. A. Marye. Letcher (Virginia) Artillery, Capt. T. A. Brander. Pee Dee (South Carolina) Artillery, Lieut. William E. Zimmerman. Purcell (Virginia) Artillery, Capt. Joseph McGraw."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0052",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0052",
+   "unit_id": "CS.ART.Crenshaw",
+   "field": "roster",
+   "value": {
+    "designation": "Crenshaw (Virginia) Battery",
+    "kind": "battery",
+    "place": "Pegram's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105725,
+   "quote": "Crenshaw (Virginia) Battery.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0052",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_states_unprinted_fact",
+    "what_is_wrong": "Note says the table 'prints the unit with its commander'; the scan (and text layer) prints 'Crenshaw (Virginia) Battery.' with no officer at all under Pegram's Battalion (Brunson is the battalion's second name, above the batteries).",
+    "proposed_correction": "Note: 'The organization table (p. 290) prints the battery under Pegram's Battalion; no commander is printed for it.' (the sentence the cavalry roster lines use for regiments without a printed colonel)",
+    "source_passage_evidence": "scan p.290: 'Crenshaw (Virginia) Battery.' alone on its line, next row 'Fredericksburg (Virginia) Artillery, Capt. E. A. Marye.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0046",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0046",
+   "unit_id": "CS.ART.Letcher",
+   "field": "roster",
+   "value": {
+    "designation": "Letcher (Virginia) Artillery",
+    "kind": "battery",
+    "place": "Pegram's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105830,
+   "quote": "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0046",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_correction_claim",
+    "what_is_wrong": "Note says 'The OCR misprints part of the line; the corrected quote was read from the scan', but quote_mode is absent and the quote is the raw text layer (\"Letcher (\\'irginia) Artillery, Capt. T. A. Brander.\"), not a corrected quote. The sentence states a correction that was not made.",
+    "proposed_correction": "Either set quote_mode ocr_corrected with the quote 'Letcher (Virginia) Artillery, Capt. T. A. Brander.' (the damaged word is a V of a state name, so the DEC-OCR-NAME name change or plain ocr_corrected applies), or change the note to: 'The text layer prints the V of Virginia as \\'; the quote stays as the layer prints it; the scan (p. 290) prints Letcher (Virginia) Artillery, Capt. T. A. Brander.'",
+    "source_passage_evidence": "scan p.290 right column: 'Letcher (Virginia) Artillery, Capt. T. A. Brander.'; text layer at offset 1105830: \"Letcher    (\\'irginia)   Artillery,    Capt.    T. A.  Brander.\""
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0047",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0047",
+   "unit_id": "CS.ART.Letcher",
+   "field": "commander",
+   "value": {
+    "name": "T. A. Brander",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105830,
+   "quote": "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the commander of the unit. The table does not show changes of command inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0047",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_correction_claim",
+    "what_is_wrong": "Note says 'The OCR misprints part of the line; the corrected quote was read from the scan', but quote_mode is absent and the quote is the raw text layer (\"Letcher (\\'irginia) Artillery, Capt. T. A. Brander.\"), not a corrected quote. The sentence states a correction that was not made.",
+    "proposed_correction": "Either set quote_mode ocr_corrected with the quote 'Letcher (Virginia) Artillery, Capt. T. A. Brander.' (the damaged word is a V of a state name, so the DEC-OCR-NAME name change or plain ocr_corrected applies), or change the note to: 'The text layer prints the V of Virginia as \\'; the quote stays as the layer prints it; the scan (p. 290) prints Letcher (Virginia) Artillery, Capt. T. A. Brander.'",
+    "source_passage_evidence": "scan p.290 right column: 'Letcher (Virginia) Artillery, Capt. T. A. Brander.'; text layer at offset 1105830: \"Letcher    (\\'irginia)   Artillery,    Capt.    T. A.  Brander.\""
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0023",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0023",
+   "unit_id": "cs-3c-res-art-mcintosh",
+   "field": "roster",
+   "value": {
+    "designation": "McIntosh's battalion",
+    "kind": "artillery_battalion",
+    "place": "Reserve Artillery, Third Corps (Walker)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106034,
+   "quote": "Mcintosh's Battalion. Maj. D. G. McIntosh. Danville (Virginia) Artillery, Capt. R. S. Rice. Hardawav (Alabama) Artillery, Capt. W. B. Hurt. 2d Rockljridge (\\' irginia) Artillery, Lieut. Samuel Wallace. Virgmia Battery, Capt. M. Johnson.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander. The quote runs through the four batteries and their captains."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0023",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_minor_inexact",
+    "what_is_wrong": "Note says the quote runs through 'the four batteries and their captains'; the 2d Rockbridge battery is under Lieut. Samuel Wallace. Minor wording.",
+    "proposed_correction": "'... the four batteries and their officers (Lieut. Wallace for the 2d Rockbridge).'",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: McIntosh's Battalion. Maj. D. G. McIntosh. Danville (Virginia) Artillery, Capt. R. S. Rice. Hardaway (Alabama) Artillery, Capt. W. B. Hurt. 2d Rockbridge (Virginia) Artillery, Lieut. Samuel Wallace. Virginia Battery, Capt. M. Johnson."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0025",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0025",
+   "unit_id": "cs-cav-hampton-1sc",
+   "field": "roster",
+   "value": {
+    "designation": "1st South Carolina Cavalry",
+    "kind": "regiment",
+    "place": "Hampton's Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106471,
+   "quote": "Ist South Carolina.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints Ist for 1st; no commander is printed in the table for this regiment.",
+   "anchor": [
+    {
+     "text": "Col. Abner Perrin. 1st South Carolina (Provisional Army), Maj.",
+     "offset": 1103843
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0025",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_anchor",
+    "what_is_wrong": "The anchor (offset 1103843) 'Col. Abner Perrin. 1st South Carolina (Provisional Army), Maj.' is the entry of the infantry regiment of Perrin's brigade (Pender's division, Third Corps), not the 1st South Carolina Cavalry of Hampton's brigade. It names no cavalry unit and supports nothing of this line; it invites reading the infantry regiment's text as evidence for the cavalry regiment.",
+    "proposed_correction": "Remove the anchor; the quote 'Ist South Carolina.' (OCR 'Ist' for 1st, named in the note) under the heading Hampton's Brigade is the whole support.",
+    "source_passage_evidence": "text layer 1103843: 'First Brigade. Col. Abner Perrin. 1st South Carolina (Provisional Army), Maj. C. W. McCreary.'; the cavalry row is at 1106471 under 'Hampton's Brigade.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0028",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0028",
+   "unit_id": "cs-cav-hampton-jeffdavislegion",
+   "field": "roster",
+   "value": {
+    "designation": "Jeff. Davis Legion",
+    "kind": "regiment",
+    "place": "Hampton's Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106552,
+   "quote": "Jeff. Davis Legion.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. No commander is printed in the table for this regiment.",
+   "anchor": [
+    {
+     "text": "Conner. 34th North Carolina",
+     "offset": 1105131
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0028",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_anchor",
+    "what_is_wrong": "The anchor (offset 1105131) 'Conner. 34th North Carolina' is the end of the 22d North Carolina row and the head of the 34th North Carolina entry in Scales' brigade; it contains nothing about the Jeff. Davis Legion or Hampton's brigade.",
+    "proposed_correction": "Remove the anchor; the quote 'Jeff. Davis Legion.' is clean and names the unit.",
+    "source_passage_evidence": "text layer 1105131: '2d North Carolina, Col. James Conner. 34th North Carolina : Col. William Lee J. Lowrance.'; Jeff. Davis Legion row at 1106552"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0029",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0029",
+   "unit_id": "cs-cav-hampton-phillipslegion",
+   "field": "roster",
+   "value": {
+    "designation": "Phillips (Georgia) Legion",
+    "kind": "regiment",
+    "place": "Hampton's Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106576,
+   "quote": "PhiUips (Cieorgia) Legion.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints Phillips (Georgia) as PhiUips (Cieorgia); no commander is printed in the table for this regiment.",
+   "anchor": [
+    {
+     "text": "Capt. B. L. Phillips. Fourth Brigade. Brig.",
+     "offset": 1103127
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0029",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_anchor",
+    "what_is_wrong": "The anchor (offset 1103127) 'Capt. B. L. Phillips. Fourth Brigade. Brig.' is the 14th Tennessee row of Archer's brigade (Capt. B. L. Phillips) followed by the heading of Davis' brigade; it names no Phillips (Georgia) Legion and shares only the surname Phillips with the unit.",
+    "proposed_correction": "Remove the anchor; the quote 'PhiUips (Cieorgia) Legion.' stands as the text layer prints it and the note already gives the scan reading (Phillips (Georgia) Legion).",
+    "source_passage_evidence": "text layer 1103127: '14th Tennessee, Capt. B. L. Phillips. Fourth Brigade. Brig. Gen. Joseph R. Davis.'; the Legion row is at 1106576"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0218",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0218",
+   "unit_id": "cs-cav-robertson-jones-imboden",
+   "field": "roster",
+   "value": {
+    "designation": "Robertson's and Jones's brigades; Imboden's command",
+    "kind": "group",
+    "place": "Stuart's Division (Robertson's and Jones's brigades); Imboden's command is printed as a command of its own after the division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106607,
+   "quote": "Robertson's Brigade. Brg. Gen. Beverly H. Robertson.*",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The quote does not print Robertson's and Jones's brigades; Imboden's command; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0218",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "inferred_note_names_no_passage",
+    "what_is_wrong": "Inferred roster line of the group 'Robertson's and Jones's brigades; Imboden's command' quotes only Robertson's heading and name (p. 290). Its note says only that the group 'is read from the report heading or the surrounding passage'; DEC-QC21-TIERSENTENCE asks an inferred line's note to say where the unit is named. Jones' Brigade (Brig. Gen. William E. Jones) and 'IMBODEN'S COMMAND. Brig. Gen. J. D. Imboden.' are printed on p. 291 (after the Stuart Horse Artillery), not on p. 290; the note does not say so.",
+    "proposed_correction": "Note: 'Robertson's Brigade is on p. 290 with the footnote that he commanded his own and W. E. Jones' brigade; Jones' Brigade and Imboden's Command (a heading of its own after the Stuart Horse Artillery) are on p. 291; the quote names only Robertson, so the group is inferred.'",
+    "source_passage_evidence": "text layer: 'Jones' Brigade. Brig. Gen. William E. Jones.' (p. 291 head) and 'IMBODEN'S COMMAND. Brig. Gen. J. D. Imboden.' at 1108340 and Jones' Brigade at 1107559"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0215",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0215",
+   "unit_id": "cs-cav-flee-chambliss",
+   "field": "roster",
+   "value": {
+    "designation": "Fitz. Lee's and W. H. F. Lee's (Chambliss') brigades",
+    "kind": "group",
+    "place": "Stuart's Division (Cavalry)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106772,
+   "quote": "Fitz. Lee's Brigade. Brig. Gen. Fitz. Lee.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The quote does not print Fitz. Lee's and W. H. F. Lee's (Chambliss') brigades; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0215",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "inferred_note_names_no_passage",
+    "what_is_wrong": "Same as cs-cav:0218 for the group 'Fitz. Lee's and W. H. F. Lee's (Chambliss') brigades': the quote prints only Fitz. Lee's Brigade; 'W. H. F. Lee's Brigade. Col. J. R. Chambliss, Jr.' is printed at the head of the next column on p. 291 and is the anchor of the commander line 0216, but the roster line's note names no passage.",
+    "proposed_correction": "Note: 'Fitz. Lee's Brigade is printed on p. 290; W. H. F. Lee's Brigade, Col. J. R. Chambliss, Jr., on p. 291; the quote names only the first, so the group is inferred.'",
+    "source_passage_evidence": "scan OR27-2 p.290 (pdf 296) viewed at 300/450 dpi prints: Fitz. Lee's Brigade. Brig. Gen. FITZ. LEE."
+   }
+  ]
+ }
+]

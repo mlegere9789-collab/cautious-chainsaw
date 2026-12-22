@@ -1,0 +1,1089 @@
+[
+ {
+  "id": "us-2c-1d:0222",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0222",
+   "unit_id": "us-2c-1d-brooke",
+   "field": "officer",
+   "value": {
+    "name": "C. F. Smith",
+    "rank": "Lieutenant",
+    "role": "staff",
+    "rank_printed": "Lieut.",
+    "event": "wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R092",
+   "printed_page": 401,
+   "offset": 1406979,
+   "quote": "Of my staff, Capt. H. J. Smith and Lieut. C. F. Smith were seriously wounded.",
+   "note": "Brooke's report (p. 401): of his staff, seriously wounded. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote does not state the day; as_of is 2 to 3 July 1863: the brigade reached the field only on the morning of 2 July (Brooke: halted 3 miles from Gettysburg at about 9.30 p.m. on 1 July).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1402172,
+     "text": "On the morning of July 2, at about 3 a. m., the command moved forward in column for the field",
+     "context": {
+      "offset": 1401245,
+      "text": "Second A. C, August 15, 1863. Sir: I have the"
+     }
+    },
+    {
+     "day": "1863-07-03",
+     "offset": 1406060,
+     "text": "July 3, early, the general commanding directed me to form on the left of the",
+     "context": {
+      "offset": 1401245,
+      "text": "Second A. C, August 15, 1863. Sir: I have the"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0222",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide",
+    "what_is_wrong": "as_of 2-3 July for the wounding of the staff officer. Brooke's own narrative of the 2 July action, 2,000 characters earlier on the same page, says 'Both my aides being wounded, and myself severely bruised' (the first lines of p. 401), i.e. his aides fell in the 2 July fight; the quote does not say the two Smiths were the aides, but only 3 July shelling is the other candidate ('killed and wounded several men'), and the note's own reason for 2 July as the earliest day does not help for 3 July. Names and initials read right on the scan ('Capt. H. J. Smith and Lieut. C. F. Smith').",
+    "proposed_correction": "Either narrow to 1863-07-02 on the ground of 'Both my aides being wounded' or add that sentence as an anchor and state that the two are probably the aides.",
+    "source_passage_evidence": "scan p.401 first paragraph: 'Both my aides being wounded, and myself severely bruised, I with great difficulty was able to maintain a proper knowledge of the enemy.'; p.401 later: 'Of my staff, Capt. H. J. Smith and Lieut. C. F. Smith were seriously wounded.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0287",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0287",
+   "unit_id": "us-2c-1d-brooke",
+   "field": "officer",
+   "value": {
+    "name": "J. J. Whitney",
+    "rank": "Lieutenant",
+    "role": "staff",
+    "rank_printed": "Lieut.",
+    "note": "Of Brooke's staff; the OCR prints the second initial with a semicolon (J; J.), read as J. J.; commended with Hatch and Wright."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R092",
+   "printed_page": 401,
+   "offset": 1407143,
+   "quote": "Capt. A. M. Wright, acting assistant inspector-general, and Lieut. J; J. Whitney rendered me efficient and valuable service",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote does not state the day. as_of is 2 to 3 July 1863: the brigade reached the field only on the morning of 2 July (Brooke).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1402172,
+     "text": "On the morning of July 2, at about 3 a. m., the command moved forward in column for the field",
+     "context": {
+      "offset": 1401245,
+      "text": "Second A. C, August 15, 1863. Sir: I have the"
+     }
+    },
+    {
+     "day": "1863-07-03",
+     "offset": 1406060,
+     "text": "July 3, early, the general commanding directed me to form on the left of the",
+     "context": {
+      "offset": 1401245,
+      "text": "Second A. C, August 15, 1863. Sir: I have the"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0287",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note: 'the OCR prints the second initial with a semicolon (J; J.)'. The scan prints 'Lieut. J: J. Whitney' (a printed colon after the FIRST initial, not an OCR artefact on the second). Reading J. J. is reasonable.",
+    "proposed_correction": "'the scan prints a colon after the first initial (J: J.), read as J. J.'",
+    "source_passage_evidence": "scan p.401: 'and Lieut. J: J. Whitney rendered me efficient and valuable service.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0245",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0245",
+   "unit_id": "us-2c-1d-brooke-53pa",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets were fixed, and I charged upon the enemy",
+      "weapon_id": "socket_bayonet",
+      "share": "all",
+      "note": "fixed on Col. Brooke's order for the charge through the wheat-field"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R095",
+   "printed_page": 410,
+   "offset": 1438415,
+   "quote": "when, in accordance with orders from Colonel Brooke, bayonets were fixed, and I charged upon the enemy",
+   "note": "Lieut. Col. McMichael's report of 3 August (OR27-1-R095 p. 411).",
+   "anchor": [
+    {
+     "text": "Fov/rth Brigade. Hdqes. Fifty-third Pennsylvania VoLtrNTEERS, August 3,",
+     "offset": 1437094
+    },
+    {
+     "text": "with my command about 8 a. m. on July 2, and was marched to a position in the",
+     "offset": 1437426
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0245",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note cites 'OR27-1-R095 p. 411' for the 3 Aug report; the quote and the report's heading are on p. 410 (p. 411 holds only the table), and the value note says the charge went 'through the wheat-field' whereas this report (the 3 Aug one the quote is from) prints 'grain-field' ('When midway in the grain-field ... bayonets were fixed'); 'wheat-field' is the word of the 17 July report and of Brooke, not of the quoted report. Value (socket_bayonet, fixed on Brooke's order), tier and day are right.",
+    "proposed_correction": "Cite p. 410; write 'through the grain-field (the 17 July report and Brooke call it a wheat-field)'.",
+    "source_passage_evidence": "scan p.410: 'When midway in the grain-field, firing commenced, lasting about fifteen minutes, when, in accordance with orders from Colonel Brooke, bayonets were fixed, and I charged upon the enemy' under heading 'HDQRS. FIFTY-THIRD PENNSYLVANIA VOLUNTEERS, August 3, 1863'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0175",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0175",
+   "unit_id": "us-2c-1d-brooke-53pa",
+   "field": "strength",
+   "value": {
+    "low": 135,
+    "high": 135,
+    "men": "officers_and_men",
+    "officers": 15,
+    "enlisted": 120
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R095",
+   "printed_page": 410,
+   "offset": 1439049,
+   "quote": "My command went into action with 15 officers and 120 enlisted men.",
+   "note": "Lieut. Col. McMichael's report of 3 August (OR27-1-R095 p. 411). The quote does not state the day; the report's own sentence 1,651 characters before it (anchor: \"I arrived on the field with my command about 8 a. m. on July 2\") puts the regiment on the field on the morning of 2 July, and the sentences after the quote put the night and the 3d behind the action, so as_of is 2 July 1863.",
+   "anchor": [
+    {
+     "text": "Brigade. Hdqes. Fifty-third Pennsylvania VoLtrNTEERS, August 3,",
+     "offset": 1437103
+    },
+    {
+     "text": "I arrived on the field with my command about 8 a. m. on July 2",
+     "offset": 1437398
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0175",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the report is 'OR27-1-R095 p. 411' and that 'the sentences after the quote put the night and the 3d behind the action'. The scan puts the Aug 3 report (heading, 'I arrived on the field ... July 2', the quote) on p. 410; p. 411 holds only the loss table. The night and the 3d sentences ('During the night of the 2d, my regiment was engaged in constructing breastworks. On the 3d, my command lay behind the intrenchments') stand BEFORE the quote; after it come only the footnote and the table. Value (15 officers + 120 enlisted = 135), tier and as_of 2 July are right.",
+    "proposed_correction": "Replace 'p. 411' by 'p. 410' and 'the sentences after the quote' by 'the sentences before the quote (night of the 2d, the 3d)'.",
+    "source_passage_evidence": "scan p.410 (pdf 434, 300 dpi): 'My command went into action with 15 officers and 120 enlisted men.' is the last line of p.410, directly under 'On the 3d, my command lay behind the intrenchments under a heavy artillery fire'; p.411 opens 'The loss in the regiment is as follows'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0091",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0091",
+   "unit_id": "us-2c-1d-brooke-145pa",
+   "field": "commander",
+   "value": {
+    "name": "Hiram L. Brown",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02",
+     "detail": "severely wounded in the wheat-field"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R096",
+   "printed_page": 414,
+   "offset": 1450052,
+   "quote": "Soon Colonel Brown was severely wounded and left the field, and, being the senior officer present, I assumed command of the regiment.",
+   "supersedes": "us-2c-1d:0061",
+   "note": "Report of Capt. Reynolds, 14 August (OR27-1-R096). Rank and order as printed in the organization table. Lieut. Col. David B. McCreary joined and took command on 18 July. Tier inferred: the report calls him \"Colonel Brown\" and gives no initials; Hiram L. Brown and the 145th Pennsylvania are read from the report heading (anchor). The day is read from the report: its account of the movement that ends here opens \"The next morning (July 2), we moved forward at daylight\". The quote prints the surname; the full name Hiram L. Brown is that of the organization table (OR27-1 p. 157: \"Col. Hiram L. Brown\").",
+   "anchor": [
+    {
+     "text": "Pennsylvania Infantry. Headquarters 145th Pennsylvania Volunteers, August 14,",
+     "offset": 1447185
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1448770,
+     "text": "The next morning (July 2), we moved forward at daylight about 2 nules, and turned to the right",
+     "context": {
+      "offset": 1447232,
+      "text": "Pennsylvania Volunteers, August 14, 1863. * Dear Sir:"
+     }
+    }
+   ],
+   "derived_from": [
+    "us-2c-1d:0061"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0091",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_unsupported_fact",
+    "what_is_wrong": "note names 'Lieut. Col. David B. McCreary'; the given names 'David B.' are printed nowhere in OR27-1 (Reynolds prints 'Lieutenant-Colonel McCreary' only; the organization table p. 157 lists the 145th as Col. Hiram L. Brown, Capt. John W. Reynolds, Capt. Moses W. Oliver, no McCreary) and no other line of the file carries them. A name not in the quote, an anchor or any cited source. The 18 July date is right (joined 'here', after 'the morning of July 18 ... near Keys' Pass').",
+    "proposed_correction": "'Lieut. Col. McCreary (given names not printed in the report) joined and assumed command near Keys' Pass on 18 July', or cite a held source that prints the given names.",
+    "source_passage_evidence": "scan p.415 top: 'Lieutenant-Colonel McCreary here joined the regiment, and assumed command.'; scan p.157 organization table, 145th Pennsylvania: Col. Hiram L. Brown / Capt. John W. Reynolds / Capt. Moses W. Oliver; or27_find 'David B' + McC: 0 hits in part 1."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0285",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0285",
+   "unit_id": "us-2c-1d-brooke",
+   "field": "officer",
+   "value": {
+    "name": "Charles P. Hatch",
+    "rank": "Lieutenant",
+    "role": "staff",
+    "rank_printed": "Lieut.",
+    "note": "Acting assistant adjutant-general of the Fourth Brigade, addressee of the reports of the 53d, 64th and 145th Pennsylvania and 2d Delaware."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-08-14",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R096",
+   "printed_page": 415,
+   "offset": 1453792,
+   "quote": "Lieut. Charles P. Hatch, Acting Assistant Adjutant- General, Fourth Brigade",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The day is the date of the report the line is taken from: Reynolds's report is dated August 14, 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0285",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_unit",
+    "what_is_wrong": "value.note says Hatch was addressee of 'the reports of the 53d, 64th and 145th Pennsylvania and 2d Delaware'. The 64th is the 64th NEW YORK (Bradley's report, R094, also addressed to Hatch); read as printed the note puts a '64th Pennsylvania' in the brigade (there is none).",
+    "proposed_correction": "'... addressee of the reports of the 53d and 145th Pennsylvania, the 64th New York and the 2d Delaware (R093-R096).'",
+    "source_passage_evidence": "scan p.405 'Reports of Maj. Leman W. Bradley, Sixty-fourth New York Infantry' ... 'Lieut. Charles P. Hatch, Acting Assistant Adjutant-General, Brooke's Brigade'; p.404 Baily, p.410 McMichael, p.415 Reynolds all to Hatch."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0192",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0192",
+   "unit_id": "us-2c-2d-harrow-15ma",
+   "field": "commander",
+   "value": {
+    "name": "George H. Ward",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel commanding the regiment",
+    "change": {
+     "event": "mortally_wounded",
+     "date": "1863-07-02",
+     "detail": "died of the wound"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R099",
+   "printed_page": 420,
+   "offset": 1471730,
+   "quote": "It was in this advanced line that Colonels Ward and Huston both fell, mortally wounded (each since dead)",
+   "supersedes": "us-2c-2d3d:0025",
+   "derived_from": [
+    "us-2c-2d3d:0025"
+   ],
+   "note": "Harrow's report. Gibbon and Hancock write that Ward was killed; the list of officers mortally wounded prints him in the list of officers killed. The unit is named by an anchor ('New York and Fifteenth Massachusetts Volunteers, from their', 746 characters before the quote), the man by the quote: two passages, so the line is inferred. The quote prints the surname; the full name George H. Ward is that of the organization table (OR27-1 p. 158: \"CoL George H. Ward\").",
+   "anchor": [
+    {
+     "text": "New York and Fifteenth Massachusetts Volunteers, from their",
+     "offset": 1470984
+    },
+    {
+     "text": "the 2d, and was ordered into position by Brig. Gen.",
+     "offset": 1468157
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0192",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note: 'the list of officers mortally wounded prints him in the list of officers killed'. There is no list of officers mortally wounded on these pages: p. 188 is headed OFFICERS KILLED and prints 'Col. George H. Ward, 15th Infantry' (Huston p. 189).",
+    "proposed_correction": "'the list of officers killed (p. 188) prints him: Col. George H. Ward, 15th Infantry'.",
+    "source_passage_evidence": "scan p.188 heading 'OFFICERS KILLED', Massachusetts: 'Col. George H. Ward, 15th Infantry.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0193",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0193",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "commander",
+   "value": {
+    "name": "William Colvill, jr.",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel commanding the regiment",
+    "change": {
+     "event": "wounded"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R099",
+   "printed_page": 420,
+   "offset": 1472139,
+   "quote": "Colonel Colvill, Lieutenant-Colonel Adams, and Major Downie were shot down, the two former severely, and I fear mortally, wounded",
+   "supersedes": "us-2c-2d3d:0028",
+   "derived_from": [
+    "us-2c-2d3d:0028"
+   ],
+   "note": "The text around the quote does not state the day of the change, so the change carries no date. The quoted passage does not by itself tie the named person to the unit (the unit is named only by the report or table heading, and no passage of the report names both); the line is inferred. as_of is 2 July: Harrow's narrative of the arrival on the morning of the 2d and the attack that followed Sickles's advance runs up to the sentence 'dispositions were made for the contest of the succeeding day (July 3)'; the wounding is therefore of 2 July. The quote prints the surname; the full name William Colvill, jr. is that of the organization table (OR27-1 p. 158: \"Col. WiUiam ColviU, jr\")."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0193",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says 'no passage of the report names both' the man and the unit; Harrow's report prints 'The First Minnesota. Volunteers. Colonel Colvill commanding' about 2,100 characters before the quote (the siblings us-2c-2d3d:0288/0289 anchor exactly that passage); this line has no anchor. Tier inferred stays right (two passages).",
+    "proposed_correction": "Add the anchor 'The First Minnesota Volunteers, Colonel Colvill commanding' and drop the sentence that no passage names both.",
+    "source_passage_evidence": "scan p.419: 'The First Minnesota Volunteers, Colonel Colvill commanding, by the direction of General Gibbon, were moved from their original position in the rear'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0188",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0188",
+   "unit_id": "us-2c-2d",
+   "field": "commander",
+   "value": {
+    "name": "William Harrow",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 2,
+    "role": "commanding the division from the wounding of Gibbon",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03",
+     "detail": "took the division when Gibbon was wounded on the 3d"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R099",
+   "printed_page": 421,
+   "offset": 1476561,
+   "quote": "until the day was well-nigh won on the 3d, Brigadier- General Gibbon commanded the division, and only relinquished the command when forced to quit the field, having been severely wounded.",
+   "supersedes": "us-2c-2d3d:0017",
+   "derived_from": [
+    "us-2c-2d3d:0017"
+   ],
+   "note": "The quote does not print the name; the name William Harrow is from the signature of the same report (\"WM. HAREOW, Brigadier-General, Comdg.\" in the OCR, anchor) and the organization table (OR27-1 p. 158), so the line is inferred. The quote prints the surname; the full name William Harrow is that of the organization table (OR27-1 p. 158: \"Brig. Gen. William Harrow\").",
+   "anchor": [
+    {
+     "text": "obedient servant, WM. HAREOW, Brigadier- General, Comdg.",
+     "offset": 1478641
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0188",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_fact_not_printed",
+    "what_is_wrong": "value says Harrow assumed command of the division on 3 July 'when Gibbon was wounded'. The quote says only that Gibbon 'commanded the division, and only relinquished the command when forced to quit the field, having been severely wounded'; no passage printed in OR27-1 (Harrow's report, Gibbon's, Hancock's R076) says that Harrow succeeded him on that day; the support is the heading 'Brig. Gen. William Harrow ... commanding Second Division' of a report dated 16 July and the order in the organization table.",
+    "proposed_correction": "Record that Gibbon relinquished command on being wounded on 3 July (successor not named in the passage) and that Harrow is printed as commanding the division from the 16 July report; date the assumption only if a held source prints it.",
+    "source_passage_evidence": "scan p.421: 'throughout the entire engagement of the 2d instant, and until the day was well-nigh won on the 3d, Brigadier-General Gibbon commanded the division, and only relinquished the command when forced to quit the field'; Hancock R076 p.375-376: Gibbon 'severely wounded', no successor named."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0328",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0328",
+   "unit_id": "US.MN_CO_L",
+   "field": "roster",
+   "value": {
+    "designation": "2d Company Minnesota Sharpshooters (Company L, 1st Minnesota)",
+    "kind": "company",
+    "place": "First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)",
+    "engaged": "not_stated",
+    "detail": "detached from the regiment as sharpshooters on 2 July (the sentence says Company F was detached as skirmishers and Company L as sharpshooters; it does not say that Company L was in action)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R102",
+   "printed_page": 424,
+   "offset": 1487286,
+   "quote": "Company F was abou this time detached from the regiment as skirmishers, and Company L as sharpshooters.",
+   "note": "Coates's report. The History of the First Minnesota says Company L was detached to support Kirby's battery (Woodruff's) near the cemetery and was \"absent from the regiment until after the battle\". The quote names the company by its letter ('Company L') without the regiment, which the heading of Coates's report gives, so the line is inferred. The quote does not print 2d Company Minnesota Sharpshooters (Company L, 1st Minnesota); it is read from the report heading or the surrounding passage.",
+   "anchor": [
+    {
+     "text": ": About 3 o'clock on the morning of July 2, we were ordered into Position near the center",
+     "offset": 1486848
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0328",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "the same report (p. 425) prints 'This company had been detached as sharpshooters, to support Kirby's battery, where it did very effective service'; the note attributes Kirby's battery only to the History of the First Minnesota and the value says engaged 'not_stated'/'does not say that Company L was in action'. 'Did very effective service' is the report's own statement of its work. The designation '2d Company Minnesota Sharpshooters' is printed as a footnote on p. 176 ('2d Company Minnesota Sharpshooters attached') and could be cited.",
+    "proposed_correction": "Add the p. 425 sentence as an anchor, set engaged to 'stated: very effective service as sharpshooters near Kirby's battery' or keep not_stated with the note that the report prints it; cite p. 176 for the designation.",
+    "source_passage_evidence": "scan p.425: 'This company had been detached as sharpshooters, to support Kirby's battery, where it did very effective service.'; p.176 footnote '* 2d Company Minnesota Sharpshooters attached.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0194",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0194",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "commander",
+   "value": {
+    "name": "Nathan S. Messick",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "captain",
+    "change": {
+     "event": "killed"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R102",
+   "printed_page": 425,
+   "offset": 1490171,
+   "quote": "Capt. Nathan S. Messick, while gallantly leading the regiment, fell early in the action.",
+   "supersedes": "us-2c-2d3d:0029",
+   "derived_from": [
+    "us-2c-2d3d:0029"
+   ],
+   "note": "Coates's report (OR27-1-R102 p. 425); the list of officers killed prints him (OR27-1-R013 p. 188), and the organization table (OR27-1 p. 158) prints him as the second commander of the regiment. The quoted passage does not by itself tie the named person to the unit (the unit is named only by the report heading, anchor), so the line is inferred. as_of is 2 to 3 July 1863: command of the regiment devolved on Messick on the evening of the 2d, after Colvill, Adams and Downie fell, and he fell 'early in the action' that follows 'At daybreak the next morning'. The History of the First Regiment Minnesota Volunteer Infantry (1916) puts the loss of Captain Messick in 'the fighting on July 3' (its list of the regiment's loss of that day: 3 officers, Captain Messick, Captain Farrell and Lieutenant Mason); the report of the quote prints no day token for his fall, so this line keeps the span of the report and the day of the book is carried by the line of the list of officers killed.",
+   "anchor": [
+    {
+     "text": "Coates, First Minnesota Infantry, Near Ellis'",
+     "offset": 1486573
+    }
+   ],
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The command came to Messick in the evening of the day the report opens with, when Colvill, Adams and Downie fell, and he fell 'early in the action' that follows 'At daybreak the next morning'; the report gives that opening day by its date and the other day only as 'the next morning', so the line spans the two days."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0194",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "day_too_wide",
+    "what_is_wrong": "as_of '1863-07-02/1863-07-03' (and the ASOF_REPORT_DAY waiver) dates Messick's fall to a span. The report prints the sequence: command devolved on Messick after Colvill, Adams, Downie fell (2 July), 'we slept on our arms during the night. At daybreak the next morning the enemy renewed the battle ... 3 p. m. ... heavy columns of infantry ... The regiment here again lost severely. Capt. Nathan S. Messick, while gallantly leading the regiment, fell early in the action.' That is the action of 3 July; nothing in the report or in the line's own note (History of the 1st Minnesota: 'the fighting on July 3') puts the fall on 2 July. The sibling line us-2c-2d3d:0195 says the same ('fell early in the action of the next morning (the 3d)').",
+    "proposed_correction": "as_of 1863-07-03 and change.date 1863-07-03 (the command devolving on Messick on the evening of 2 July is a different statement); drop the waiver.",
+    "source_passage_evidence": "scan p.425: 'The command of the regiment now devolved upon Capt. Nathan S. Messick, and we were moved again to the right ... slept on our arms during the night. At daybreak the next morning the enemy renewed the battle ... Capt. Nathan S. Messick, while gallantly leading the regiment, fell early in the action.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0195",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0195",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "commander",
+   "value": {
+    "name": "Henry C. Coates",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 3,
+    "change": {
+     "event": "assumed_command",
+     "detail": "signs the report as commanding the regiment; the date of the report is the day of the signature, not the day the command passed to him"
+    }
+   },
+   "basis": "report_signature",
+   "tier": "documented",
+   "as_of": "1863-08-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R102",
+   "printed_page": 425,
+   "offset": 1490962,
+   "quote": "H. C. COATES, Captain, Commanding Regiment.",
+   "derived_from": [
+    "us-2c-2d3d:0030"
+   ],
+   "note": "The signature is the evidence that he commanded; the report says that Messick fell leading the regiment. Name, rank and order are those of the organization table (OR27-1 p. 158); this line adds what the passage says happened. as_of is 3 August 1863, the date of the report that carries the signature (a signature line takes the date of its report): the report says that after the field officers fell on 2 July the command devolved on Capt. Messick, who fell early in the action of the next morning (the 3d), so the command came to Coates on 3 July 1863.",
+   "anchor": [
+    {
+     "text": "No. 102. Report of Capt. Henry C. Coates, First Minnesota Infantry, Near Ellis' Ford, Va., August 3,",
+     "offset": 1486531
+    },
+    {
+     "text": "Henry C. Coates, First Minnesota Infantry, Near Ellis'",
+     "offset": 1486562
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0195",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note concludes 'so the command came to Coates on 3 July 1863'. The report does not say who took the regiment after Messick fell; it prints only that Capt. W. B. Farrell was mortally wounded in the same action and Coates's signature 'Captain, Commanding Regiment'. The day Coates took command is an inference, and the value correctly leaves change.date null.",
+    "proposed_correction": "Say that the day command passed to Coates is not printed (after Messick's fall on 3 July).",
+    "source_passage_evidence": "scan p.425: 'Capt. Nathan S. Messick, while gallantly leading the regiment, fell early in the action. Capt. W. B. Farrell, Company C, was mortally wounded, and died on the day following.' ... 'H. C. COATES, Captain, Commanding Regiment.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0511",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0511",
+   "unit_id": "us-2c-2d-harrow-82ny",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03",
+    "scope": "regiment",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 69,
+      "officers": 4,
+      "enlisted": 65
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R103",
+   "printed_page": 426,
+   "offset": 1492974,
+   "quote": "with a loss of 4 officers and 65 men.",
+   "note": "Darrow's report (OR27-1-R103 p. 426), the charge of 3 July (the words are \"with a loss of 4 officers and 65 men\": the kinds are not named; 69 is 4 plus 65). The statement is read as killed and wounded, as for the 2d.",
+   "anchor": [
+    {
+     "text": "Capt. John Darrow, Eighty-second New York Inf cmtry {Second",
+     "offset": 1491285
+    },
+    {
+     "text": "In the action of the 3d, we lost a number of men during the cannonade.",
+     "offset": 1492653
+    }
+   ],
+   "distinct_basis": "This line and the statement on OR27-1 p. 176 count different things (period 1863-07-03 against 1863-07-01/1863-07-04; kinds [] against ['killed', 'wounded', 'missing']), so their figures are not rival values of one quantity."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0511",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_value_kinds_not_printed",
+    "what_is_wrong": "value.combined.kinds ['killed','wounded'] and tier documented: the quote is 'with a loss of 4 officers and 65 men' and prints no kind (the note admits 'The statement is read as killed and wounded'). The figures do not bear that reading: the report's own 2 July sentence is '13 officers and 140 men killed and wounded' and the 16 July table has officers killed 3 + wounded 12 = 15 (missing 1, 'buried' 37 printed on the officers' line), men 40 + 125 = 165; 13 + 4 officers = 17 > 15, 140 + 65 = 205 > 165, so the 69 of 3 July cannot all be killed or wounded of the table (NY at Gettysburg also says only 'lost 69 more').",
+    "proposed_correction": "Keep total 69 (4 officers, 65 men), period 1863-07-03, but do not assign kinds (kinds_not_stated) and put the line at tier inferred, or add a note that the kinds are not printed and do not reconcile with the 16 July table.",
+    "source_passage_evidence": "scan p.426: 'In this action we lost 13 officers and 140 men killed and wounded.' / 'with a loss of 4 officers and 65 men.'; table officers 3 12 1 [37] 53, men 40 125 14 179, total 43 137 15 37 232."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0201",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0201",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "commander",
+   "value": {
+    "name": "De Witt C. Baxter",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel commanding the regiment",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02",
+     "detail": "wounded in the repulse of the assault of the 2d"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R104",
+   "printed_page": 427,
+   "offset": 1496218,
+   "quote": "The enemy made the assault of the 2d at about 6. 30 p. m. Their line of battle advanced beyond one gun of Brown's battery, receiving at that point the fire of the Sixty -ninth Pennsylvania Volunteers and that of the Seventy-first Pennsylvania Volunteers, advanced to the support of the Sixty-ninth; also that of the One hundred and sixth and Seventy-second Pennsylvania Volunteers, which had previously been moved to the left, by command of Major-General Hancock. Colonel Baxter, Seventy-second Pennsylvania Volunteers, at this time was wounded.",
+   "supersedes": "us-2c-2d3d:0042",
+   "derived_from": [
+    "us-2c-2d3d:0042"
+   ],
+   "note": "Webb's report (OR27-1-R104 p. 427): the quoted passage, as the scan prints it, puts Colonel Baxter's wound at the assault of the 2d, at about 6.30 p. m., when the enemy's line advanced beyond one gun of Brown's battery; the text layer prints \"the 3d\" for \"the 2d\". Webb's mention, two paragraphs earlier, of four captains whose conduct was shown \"both on the 2d and 3d\" names both days for their service and does not date the wound. The quote prints the surname and the regiment; the full name is that of the organization table (OR27-1 p. 158: \"Col. De Witt C. Baxter\" under the 72d Pennsylvania). The line is inferred: the given name De and Witt is read from another passage, not from the quote or an anchor.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 451,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 451,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0201.png",
+     "sha256": "f2803c207c30eeee87a7a4d8955edc61b8c25330884aca08ee6c4cac78ff0072",
+     "box": [
+      210,
+      1533,
+      1527,
+      1906
+     ]
+    },
+    "ocr_reading": "The enemy made the assault of the 3d at about 6. 30 p. m. Their line of battle advanced beyond one gun of Brown's battery, receiving at that point the fire of the Sixty -ninth Pennsylvania Volunteers and that of the Seventy-first Pennsylvania Volunteers, advanced to the support of the Sixty-ninth; also that of the One hundred and sixth and Seventy-second Pennsylvania Volunteers, which had previously been moved to the left, by command of Major-General Hancock. Colonel Baxter, Seventy-second Pennsylvania Volunteers, at this time was wounded.",
+    "printed_reading": "The enemy made the assault of the 2d at about 6. 30 p. m. Their line of battle advanced beyond one gun of Brown's battery, receiving at that point the fire of the Sixty -ninth Pennsylvania Volunteers and that of the Seventy-first Pennsylvania Volunteers, advanced to the support of the Sixty-ninth; also that of the One hundred and sixth and Seventy-second Pennsylvania Volunteers, which had previously been moved to the left, by command of Major-General Hancock. Colonel Baxter, Seventy-second Pennsylvania Volunteers, at this time was wounded.",
+    "changes": [
+     {
+      "ocr": "3d",
+      "printed": "2d"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0201",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says Webb's 'four captains' mention ('both on the 2d and 3d') stands 'two paragraphs earlier'; on the scan it is the paragraph immediately before the paragraph of the quote. The reading 'assault of the 2d at about 6.30 p. m.' (text layer 3d) is right and the crop shows it.",
+    "proposed_correction": "'in the paragraph immediately before'.",
+    "source_passage_evidence": "scan p.427: '... deserve honorable mention for their coolness, intelligence, and zeal shown both on the 2d and 3d.' then new paragraph 'The enemy made the assault of the 2d at about 6.30 p. m.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0513",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0513",
+   "unit_id": "us-2c-2d-webb",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "brigade",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 525,
+      "officers": 43,
+      "enlisted": 482
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R104",
+   "printed_page": 428,
+   "offset": 1501237,
+   "quote": "The loss of the brigade on the 2d and 3d was 43 commissioned officers and 482 enlisted men. *\" But 47 enlisted men are missing.",
+   "note": "Webb's report of 12 July (OR27-1-R104 p. 428); 525 is 43 plus 482. The next sentence says \"But 47 enlisted men are missing\" (a footnote refers to the revised statement, which has 491 in all for the brigade, the statement on OR27-1 p. 176); whether the 47 are inside the 482 is not clear, so no missing figure is entered and the 525 is entered as killed and wounded only (the loss of the brigade 'on the 2d and 3d' is the passage's own wording, and neither figure is the printed total of the return). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default.",
+   "conflict": {
+    "key": "us-2c-2d-webb|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "waive_numbers": "525 = 43 + 482; the 47 enlisted missing of the next sentence is not entered because the text does not say whether they lie inside the 482"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0513",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_kinds_not_printed",
+    "what_is_wrong": "value.combined.kinds = [killed, wounded] is not printed by the quote (the sentence says only \"The loss of the brigade ... was 43 commissioned officers and 482 enlisted men ... But 47 enlisted men are missing\"); the note itself says it is not clear whether the 47 lie inside the 482, yet the line enters 525 as killed-and-wounded only. Also p.176 revised row gives 36 officers k+w / 5 missing, so 43 officers is not k+w by the return either.",
+    "proposed_correction": "Either carry the 525 as an unclassified loss (total 525 with officers 43, enlisted 482, kinds not stated) with the \"But 47 missing\" reading in the note as an inference, or keep the kinds and say in the note that the \"But\" of the next sentence is the only ground.",
+    "source_passage_evidence": "Scan p.428 (pdf 452, 300 dpi) prints \"The loss of the brigade on the 2d and 3d was 43 commissioned officers and 482 enlisted men.* But 47 enlisted men are missing.\" Revised row us-2c-2d3d:0117: 9+105 killed, 27+311 wounded, 5+84(34) missing, 491."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0199",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0199",
+   "unit_id": "us-2c-2d-webb-69pa",
+   "field": "commander",
+   "value": {
+    "name": "Dennis O'Kane",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel commanding the regiment",
+    "change": {
+     "event": "killed",
+     "date": "1863-07-03",
+     "detail": "killed in the repulse of the assault of the 3d (the list of officers mortally wounded prints him)"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R105",
+   "printed_page": 431,
+   "offset": 1510543,
+   "quote": "among the number killed we have to deplore our colonel, D. O'Kane, and lieutenant-colonel, M. Tschudy.",
+   "supersedes": "us-2c-2d3d:0037",
+   "derived_from": [
+    "us-2c-2d3d:0037"
+   ],
+   "note": "Davis's report, which also names Lieutenant Colonel Tschudy among the killed (and Gibbon, Hancock and Webb say the same of O'Kane); the list on p. 191 prints O'Kane among the officers mortally wounded. Name, rank and order are those of the organization table (OR27-1 p. 158); this line adds what the passage says happened. The unit is named by an anchor ('Davis, Sixty-ninth Pennsylvania Infantry. Jones' Cross-Roads,', 2861 characters before the quote), the man by the quote: two passages, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Davis, Sixty-ninth Pennsylvania Infantry. Jones' Cross-Roads,",
+     "offset": 1507682
+    },
+    {
+     "text": "on the 3d instant at about 4 p. m. We still",
+     "offset": 1509477
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0199",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statement",
+    "what_is_wrong": "note says \"Gibbon, Hancock and Webb say the same of O'Kane\"; Webb's report (R104 pp.428-429) never names O'Kane: it says only that \"The Sixty-ninth Pennsylvania Volunteers lost all its field officers, but held its ground\". Gibbon (p.418) and Hancock (p.375) do name him among the killed.",
+    "proposed_correction": "Replace \"and Gibbon, Hancock and Webb say the same of O'Kane\" by \"Gibbon (p. 418) and Hancock (p. 375) name him among the killed; Webb (p. 428) says only that the 69th lost all its field officers\".",
+    "source_passage_evidence": "Searched R104 (offsets 1495000-1504000) for Kane/Kano/Tschudy/Colonel: no hit for O'Kane; kit_evidence_lib find OR27-1 \"O.?Kane\" hits only R009 p.158, R013 p.191, R076 p.375 (Hancock: \"the following regimental commanders were killed: Col. Dennis O'Kane\"), R098 p.418 (Gibbon: \"Colonel O'Kane and Lieutenant-Colonel Tschudy, Sixty-ninth Pennsylvania ... were killed\"), R105 p.431. Scan p.431 (pdf 455) prints \"among the number killed we have to deplore our colonel, D. O'Kane, and lieutenant-colonel, M. Tschudy.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0360",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0360",
+   "unit_id": "us-2c-2d-webb-106pa",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets fixed",
+      "weapon_id": "socket_bayonet",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R108",
+   "printed_page": 434,
+   "offset": 1518421,
+   "quote": "ordered bayonets fixed and a charge to be made",
+   "note": "Curry's report: the counterattack of 2 July, after the regiment arrived on the ground the morning of the 2d and was engaged 'until the action became general'; the report prints no hour for it.",
+   "anchor": [
+    {
+     "text": "L. Curry, One hundred and sixth Pennsylvania Infantry. Jones' Ckoss-Roads,",
+     "offset": 1516636
+    },
+    {
+     "text": "After arriving upon the ground the morning of the 2d instant, by order of GenerEil Webb the regiment was placed in position near the * But see revised statement, p.",
+     "offset": 1516920
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0360",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_misattribution",
+    "what_is_wrong": "note says the regiment \"was engaged 'until the action became general'\"; Curry's report prints that of the two skirmish companies only: \"Two companies (A and B) were deployed as skirmishers in front of the line. They were warmly engaged until the action became general.\" The regiment itself was \"placed in position near the front and center of the line\". Value, tier and day (2 July) stand.",
+    "proposed_correction": "Rewrite: \"after the regiment arrived on the ground the morning of the 2d; its two skirmish companies (A and B) were 'warmly engaged until the action became general'\".",
+    "source_passage_evidence": "Scan p.434 (pdf 458, 300 dpi) lines 1-4: \"Two companies (A and B) were deployed as skirmishers in front of the line. They were warmly engaged until the action became general.\"; the charge sentence \"I ordered bayonets fixed and a charge to be made\" is on the same page; scan p.433 foot prints \"the morning of the 2d instant\"."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0297",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0297",
+   "unit_id": "us-2c-2d-webb-106pa",
+   "field": "officer",
+   "value": {
+    "name": "John H. Stover",
+    "rank": "Major",
+    "role": "field",
+    "rank_printed": "Maj.",
+    "event": null,
+    "note": "Curry's report: Maj. John H. Stover is named in the closing mention of the officers who rendered assistance."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-05",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R108",
+   "printed_page": 435,
+   "offset": 1522645,
+   "quote": "I make especial mention of Maj. John H. Stover",
+   "anchor": [
+    {
+     "text": "One hundred and Sixth Pennsylvania Volunteers: By direction",
+     "offset": 1521178
+    }
+   ],
+   "note": "The quote names the major but not his regiment; the report is Curry's, signed as commanding the 106th Pennsylvania, and an earlier sentence ('I left the regiment in charge of Major Stover', about 3,500 characters before the quote) names the major and 'the regiment' without its number, which comes from the heading and the signature; the quote itself ties the person to no unit, so the line is inferred. as_of is 2 to 5 July: Curry's closing mention of Major Stover is undated and the report is headed 'from July 2 to 5, inclusive'.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1516920,
+     "text": "After arriving upon the ground the morning of the 2d instant, by order of GenerEil Webb the regiment was placed in position",
+     "context": {
+      "offset": 1516700,
+      "text": "Jones' Ckoss-Roads, Md., July 11, 1863. Captain: I beg"
+     }
+    },
+    {
+     "day": "1863-07-05",
+     "offset": 1520974,
+     "text": "rning of the 5th, when we were relieved by the following order: Headquarters Eleventh Army Corps, Army of the Potomac, Gettysburg, Pa., July 5, 1863. 7%e Commanding Officer, One hundred and Sixth Pennsylvania Volunteers"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0297",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide",
+    "what_is_wrong": "as_of 2-5 July is wider than what the report prints for this man: the same report (p.434) names Stover only on 2 July (\"I left the regiment in charge of Major Stover, and personally applied to General Webb for support\", in the charge of the evening of 2 July), and the sibling officer line 0298 (Steel, same closing paragraph) was narrowed to 2 July on the ground that the regiment's own fight is of 2 July (3 July: two skirmish companies only, 4-5 July: positions). The note treats the closing mention as undated and keeps the report span, and cites the earlier sentence only for the unit.",
+    "proposed_correction": "Carry 2 July at tier inferred (DEC-QC25C-OWNREPORTDAY / QC22-ONEDAYREPORT) with the note that the closing mention is undated, or keep the span and say why the earlier dated sentence does not govern.",
+    "source_passage_evidence": "Scan p.435 (pdf 459): \"I make especial mention of Maj. John H. Stover, who, by his coolness and daring, rendered me much valuable assistance.\"; p.434: \"I left the regiment in charge of Major Stover, and personally applied to General Webb for support\"; report heading \"from July 2 to 5, inclusive\"."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0204",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0204",
+   "unit_id": "us-2c-2d-hall-20ma",
+   "field": "commander",
+   "value": {
+    "name": "George N. Macy",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "role": "lieutenant colonel; commanded after Revere fell",
+    "change": {
+     "event": "wounded",
+     "detail": "severely wounded"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R109",
+   "printed_page": 440,
+   "offset": 1540223,
+   "quote": "Lieutenant-Colonel Macy, Twentieth Massachusetts; Lieutenant-Colonel Wass and Major Kice, Nineteenth Massachusetts Volunteers, were severely wounded.",
+   "supersedes": "us-2c-2d3d:0052",
+   "derived_from": [
+    "us-2c-2d3d:0052"
+   ],
+   "note": "Hall's report (the OCR prints \"Kice\" for Rice). The passage names Hall's regimental commanders lost in the brigade's fight. The quote prints the surname and the regiment; the full name is that of the organization table (OR27-1 p. 158: \"Lieut. Col. George N. Macy\" under the 20th Massachusetts). as_of is 2 to 3 July: Hall's list gives no day for the wounding of Lieutenant-Colonel Macy, who took the regiment when Colonel Revere fell (2 July in Hall's narrative of the day's fight); the same sentence covers the officers lost in the whole fight of the brigade.",
+   "anchor": [
+    {
+     "text": "killed or have since died of their wounds, viz: Colonel Revere, of the Twentieth Massachusetts Volunteers;",
+     "offset": 1539965
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1528946,
+     "text": "No serious attempt was again made by the enemy on the 2d against the position of the Second Corps.",
+     "context": {
+      "offset": 1523340,
+      "text": "Corps, Pleasant Valley, Md., July 17, 1863. Captain: I have"
+     }
+    },
+    {
+     "day": "1863-07-03",
+     "offset": 1529247,
+     "text": "V Nothing more than occasional skirmishing occurred until the \\^ afternoon of the 3d.",
+     "context": {
+      "offset": 1523340,
+      "text": "Corps, Pleasant Valley, Md., July 17, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0204",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "fact_not_in_source",
+    "what_is_wrong": "value.role \"lieutenant colonel; commanded after Revere fell\" and the note \"who took the regiment when Colonel Revere fell (2 July in Hall's narrative)\" state that Macy took command of the regiment. Neither the quote, the anchor nor Hall's report prints this: Hall names Macy only once (the list of wounded, p.440); Abbott's report (p.446) prints only \"Colonel Macy drew my attention to a spot ... near a clump of trees\" on 3 July. The succession is the table's order (Macy second), not a printed event.",
+    "proposed_correction": "Set role to \"lieutenant colonel\" (as the table lines 0052 do) and in the note say that the report prints him among the regimental commanders severely wounded, gives no day, and that his taking command after Revere is not printed in the held reports; keep as_of 2-3 July.",
+    "source_passage_evidence": "Searched OR27-1 offsets 1500000-1620000 for \"Macy\": only 1540243 (Hall, p.440: \"Lieutenant-Colonel Macy, Twentieth Massachusetts; Lieutenant-Colonel Wass and Major Rice, Nineteenth Massachusetts Volunteers, were severely wounded\") and 1559361 (Abbott p.446). Scan p.440 (pdf 464, 300 dpi) confirms; the quote carries layer \"Kice\" for printed \"Rice\" (the note says so)."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0170",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0170",
+   "unit_id": "cs-1c-pickett-armistead-14va",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "flag marked with the number of the regiment",
+      "item_id": null,
+      "share": "all",
+      "note": "the regiment's flag taken in the fight at the wall on 3 July"
+     }
+    ],
+    "statement": "the flags of the Fourteenth, Nineteenth and Fifty-seventh Virginia were marked with the numbers of their regiments",
+    "note": "Devereux, 19th Massachusetts"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R110",
+   "printed_page": 444,
+   "offset": 1554869,
+   "quote": "Three of these (the Fourteenth, Nineteenth, and Fifty-seventh Virginia, and marked with the numbers of their regiments, respectively) have been turned over to the brigade commander",
+   "image": {
+    "pdf_page": 468,
+    "dpi": 170
+   },
+   "quote_mode": "ocr_corrected",
+   "note": "Colonel Devereux of the 19th Massachusetts, report of 7 July 1863: of the colors his regiment took, three were taken from the hands of the rebel color-bearers, and these three, those of the Fourteenth, Nineteenth and Fifty-seventh Virginia, were marked with the numbers of their regiments. The report prints no day for the capture; it places the regiment behind the crest through the night after 2 July, in support of a battery in the morning, and the capture in the hand-to-hand fight after the cannonade that began at 1 p.m., that is on 3 July. The pattern, the colors and the size of the flag are not described."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0170",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statement",
+    "what_is_wrong": "note says \"of the colors his regiment took, three were taken from the hands of the rebel color-bearers, and these three, those of the Fourteenth, Nineteenth and Fifty-seventh Virginia, were marked\". Devereux prints something else: of FOUR colors taken, three were taken from the color-bearers' hands and the fourth was picked up beyond the stone wall; \"Three of these\" (the four) - the 14th, 19th and 57th Virginia, marked with the regimental numbers - were turned over to the brigade commander, the fourth being unaccounted for. The report does not say that the three taken from the hands are the three marked flags; a marked flag may be the one picked up beyond the wall, so value.items[0].note \"taken in the fight at the wall\" is also more than the print says for any one of the three.",
+    "proposed_correction": "Rewrite note: four colors were taken by the regiment in the hand-to-hand fight; three of the four were taken from color-bearers and one picked up beyond the stone wall; three of the four (the 14th, 19th and 57th Virginia, marked with their regimental numbers) were turned over; the report does not say which were taken from hands. Drop \"taken in the fight at the wall\" from items[0].note or say the report does not give the circumstances of each flag.",
+    "source_passage_evidence": "Scan p.444 (pdf 468, 300 dpi): \"Three of the four taken by my regiment were taken from the hands of the rebel color-bearers, the fourth picked up beyond the stone wall. Three of these (the Fourteenth, Nineteenth, and Fifty-seventh Virginia, and marked with the numbers of their regiments, respectively) have been turned over to the brigade commander. The fourth I am unable positively to account for\". Heading Taneytown, Md., July 7, 1863. Quote and unit names match the scan."
+   }
+  ]
+ }
+]

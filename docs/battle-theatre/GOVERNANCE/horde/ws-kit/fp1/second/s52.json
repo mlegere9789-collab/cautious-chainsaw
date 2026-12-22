@@ -1,0 +1,993 @@
+[
+ {
+  "id": "cs-pender:0193",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0193",
+   "unit_id": "cs-3c-pender-mcgowan-14sc",
+   "field": "strength",
+   "value": {
+    "low": 472,
+    "high": 472,
+    "men": "not_stated",
+    "scope": "regiment, went into the fight on the morning of 1 July",
+    "text_figure": "472"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "cs-pender:0190",
+   "part": null,
+   "offset": 15699,
+   "quote": "Our regiment, the night after the first day's fighting at Gettysburg, stacked 82 guns out of the 472 that went into the fight in the morning",
+   "note": "From the memorial pamphlet of Company K, Fourteenth South Carolina: a member of the company writes that 'our regiment', the night after the first day's fighting at Gettysburg, 'stacked 82 guns out of the 472 that went into the fight in the morning'. The speaker is of Company K of the Fourteenth (the pamphlet's subject), and the passage speaks of 'the entire Fourteenth and First South Carolina Regiments' in the sentence before; the quote does not name the regiment, so the line is inferred. It is a recollection printed long after, and the figure is of men with guns.",
+   "anchor": [
+    {
+     "text": "Company K went into action, as stated above, with 39 men, rank and file.",
+     "offset": 14772
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0193",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "The 14th South Carolina strength rests on the digits 472 (and 82) of the text layer of the Company K memorial pamphlet (Emory copy 06269758.3416); no scan of the pamphlet is held (qc25/SCANLESS-FIGURES.json lists the line) and no other held text prints the figure, so the digits could not be read by eye. Everything else reads right in the text layer: the quote is at offset 15699, 'the entire Fourteenth and First South Carolina Regiments' stands in the sentence before, 'first day's fighting' fixes 1 July, the anchor with 39 men is at 14772, the tier inferred is right. One reading point for the owner: the note calls the figure 'of men with guns' where the pamphlet prints 'stacked 82 guns out of the 472 that went into the fight' (472 is not stated to be men or guns).",
+    "proposed_correction": "If the pamphlet scan is obtained, read 472 and 82 on the page; consider replacing \"the figure is of men with guns\" with the printed words.",
+    "source_passage_evidence": "Text layer: 'Our regiment, the night after the first day's fighting at Gettysburg, stacked 82 guns out of the 472 that went into the fight in the morning, and still we carried the line' (offset 15699, pamphlet p.20); scan not held, archive/Emory scan not in tmp."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0197",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0197",
+   "unit_id": "cs-3c-pender-lane-7nc",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a flag captured on the 2d or 3d at Gettysburg with the regimental mark on",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "a flag with the regimental mark of the regiment, captured on the 2d or 3d"
+   },
+   "basis": "newspaper_1863",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "cs-pender:0191",
+   "part": null,
+   "offset": 14603,
+   "quote": "Seventeen of them had their regimental marks on, viz: Seventh, Twenty-second, Twenty-third, and Thirty-fourth North Carolina; Thirteenth Alabama",
+   "note": "The Daily National Intelligencer of Washington, 10 July 1863, on the 'captured Confederate battle flags' brought to the War Department by Col. Schriver, thirty-one flags 'captured on the 2d and 3d instant at Gettysburg': seventeen of them 'had their regimental marks on', and the Seventh, Twenty-second, Twenty-third and Thirty-fourth North Carolina and the Thirteenth Alabama are among the marks named; the flags were 'more or less bloody and torn'. It says that the regiment's flag was at Gettysburg and bore the regiment's mark; the state of each flag is not given separately.",
+   "anchor": [
+    {
+     "text": "captured on the 2d and 3d instant at Gettysburg, Penn.",
+     "offset": 14234
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0197",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "The day tokens '2d and 3d instant' (as_of 2-3 July) and the ordinal 'Seventh North Carolina' decide the line and rest on the Chronicling America text layer of the Daily National Intelligencer of 10 July 1863 p.3 (seq-3.txt); no scan of the page is held and chroniclingamerica.loc.gov refuses the agent proxy (HTTP 403 Cloudflare challenge; not worked around), so the tokens could not be read by eye. The text layer reads cleanly and supports the note: 'On Wednesday Col. Schriver arrived at the War Department with thirty-one Confederate battle flags, captured on the 2d and 3d instant at Gettysburg, Penn.' ... 'Seventeen of them had their regimental marks on, viz: Seventh, Twenty-second, Twenty-third, and Thirty-fourth North Carolina; Thirteenth Alabama; ...' 'They are all more or less bloody and torn'; the regiment named belongs to Pender's division (Lane 7th, Scales 22d and 34th).",
+    "proposed_correction": "Read the ordinal and the days on the page image if the owner supplies it.",
+    "source_passage_evidence": "seq-3.txt offsets 14234 and 14603 (text layer only); SCANLESS-FIGURES lists the three lines."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0198",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0198",
+   "unit_id": "cs-3c-pender-scales-22nc",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a flag captured on the 2d or 3d at Gettysburg with the regimental mark on",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "a flag with the regimental mark of the regiment, captured on the 2d or 3d"
+   },
+   "basis": "newspaper_1863",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "cs-pender:0191",
+   "part": null,
+   "offset": 14603,
+   "quote": "Seventeen of them had their regimental marks on, viz: Seventh, Twenty-second, Twenty-third, and Thirty-fourth North Carolina; Thirteenth Alabama",
+   "note": "The Daily National Intelligencer of Washington, 10 July 1863, on the 'captured Confederate battle flags' brought to the War Department by Col. Schriver, thirty-one flags 'captured on the 2d and 3d instant at Gettysburg': seventeen of them 'had their regimental marks on', and the Seventh, Twenty-second, Twenty-third and Thirty-fourth North Carolina and the Thirteenth Alabama are among the marks named; the flags were 'more or less bloody and torn'. It says that the regiment's flag was at Gettysburg and bore the regiment's mark; the state of each flag is not given separately.",
+   "anchor": [
+    {
+     "text": "captured on the 2d and 3d instant at Gettysburg, Penn.",
+     "offset": 14234
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0198",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "The day tokens '2d and 3d instant' (as_of 2-3 July) and the ordinal 'Twenty-second North Carolina' decide the line and rest on the Chronicling America text layer of the Daily National Intelligencer of 10 July 1863 p.3 (seq-3.txt); no scan of the page is held and chroniclingamerica.loc.gov refuses the agent proxy (HTTP 403 Cloudflare challenge; not worked around), so the tokens could not be read by eye. The text layer reads cleanly and supports the note: 'On Wednesday Col. Schriver arrived at the War Department with thirty-one Confederate battle flags, captured on the 2d and 3d instant at Gettysburg, Penn.' ... 'Seventeen of them had their regimental marks on, viz: Seventh, Twenty-second, Twenty-third, and Thirty-fourth North Carolina; Thirteenth Alabama; ...' 'They are all more or less bloody and torn'; the regiment named belongs to Pender's division (Lane 7th, Scales 22d and 34th).",
+    "proposed_correction": "Read the ordinal and the days on the page image if the owner supplies it.",
+    "source_passage_evidence": "seq-3.txt offsets 14234 and 14603 (text layer only); SCANLESS-FIGURES lists the three lines."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0199",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0199",
+   "unit_id": "cs-3c-pender-scales-34nc",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a flag captured on the 2d or 3d at Gettysburg with the regimental mark on",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "a flag with the regimental mark of the regiment, captured on the 2d or 3d"
+   },
+   "basis": "newspaper_1863",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "cs-pender:0191",
+   "part": null,
+   "offset": 14603,
+   "quote": "Seventeen of them had their regimental marks on, viz: Seventh, Twenty-second, Twenty-third, and Thirty-fourth North Carolina; Thirteenth Alabama",
+   "note": "The Daily National Intelligencer of Washington, 10 July 1863, on the 'captured Confederate battle flags' brought to the War Department by Col. Schriver, thirty-one flags 'captured on the 2d and 3d instant at Gettysburg': seventeen of them 'had their regimental marks on', and the Seventh, Twenty-second, Twenty-third and Thirty-fourth North Carolina and the Thirteenth Alabama are among the marks named; the flags were 'more or less bloody and torn'. It says that the regiment's flag was at Gettysburg and bore the regiment's mark; the state of each flag is not given separately.",
+   "anchor": [
+    {
+     "text": "captured on the 2d and 3d instant at Gettysburg, Penn.",
+     "offset": 14234
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0199",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "The day tokens '2d and 3d instant' (as_of 2-3 July) and the ordinal 'Thirty-fourth North Carolina' decide the line and rest on the Chronicling America text layer of the Daily National Intelligencer of 10 July 1863 p.3 (seq-3.txt); no scan of the page is held and chroniclingamerica.loc.gov refuses the agent proxy (HTTP 403 Cloudflare challenge; not worked around), so the tokens could not be read by eye. The text layer reads cleanly and supports the note: 'On Wednesday Col. Schriver arrived at the War Department with thirty-one Confederate battle flags, captured on the 2d and 3d instant at Gettysburg, Penn.' ... 'Seventeen of them had their regimental marks on, viz: Seventh, Twenty-second, Twenty-third, and Thirty-fourth North Carolina; Thirteenth Alabama; ...' 'They are all more or less bloody and torn'; the regiment named belongs to Pender's division (Lane 7th, Scales 22d and 34th).",
+    "proposed_correction": "Read the ordinal and the days on the page image if the owner supplies it.",
+    "source_passage_evidence": "seq-3.txt offsets 14234 and 14603 (text layer only); SCANLESS-FIGURES lists the three lines."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0064",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0064",
+   "unit_id": "cs-1c-pickett-garnett-8va",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 190,
+    "period": "1863-07-03",
+    "scope": "regiment, the charge of 3 July",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded",
+       "missing"
+      ],
+      "total": 190
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "cs-pickett:0001",
+   "report_id": null,
+   "offset": 520775,
+   "quote": "The 8th Virginia Regiment, that carried into this charge an even two hundred men, as brave as ever carried musket - lost in killed, wounded and captured, one hundred and ninety.",
+   "note": "Hunton, Autobiography: the Eighth Virginia, of which he was colonel. Killed, wounded and captured together; the return of casualties gives 54 (killed 6, wounded 48) and the Addenda 54 with no missing; the Addenda preface says many of the missing of Pickett division were killed or wounded. The passage names the charge but no day, so the period of the value is the span of the battle. as_of is 3 July 1863: Hunton's own text names the day: the account of the charge ends 'This was July 3, 1863' (527 characters after the quote).",
+   "conflict": {
+    "key": "cs-1c-pickett-garnett-8va|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "anchor": [
+    {
+     "text": "This was July 3, 1863, and was the high tide of the war.",
+     "offset": 521302
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0064",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_contradicts_value",
+    "what_is_wrong": "The note says 'The passage names the charge but no day, so the period of the value is the span of the battle.' while value.period and as_of are the single day 1863-07-03 and the scope is 'regiment, the charge of 3 July'; the second half of the same note dates the charge 3 July from Hunton's own text. The sentence is a stale remainder and contradicts the line's own period (the 190 is Hunton's loss in the charge, not of the span of the battle). Figures (190 'killed, wounded and captured', 200 taken in), conflict key and the 54 of the two returns (rows cs-pickett:0081 and 0100: 6 killed, 48 wounded, 54) are right.",
+    "proposed_correction": "Replace the sentence by: 'The passage names the charge, which Hunton's text dates July 3, 1863 (see as_of); the period of the value is that day.'",
+    "source_passage_evidence": "Hunton p.245 (scan pdf p.275, 300 dpi): 'The 8th Virginia Regiment, that carried into this charge an even two hundred men ... lost in killed, wounded and captured, one hundred and ninety.' ... 'This was July 3, 1863, and was the high tide of the war.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0147",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0147",
+   "unit_id": "cs-1c-pickett-armistead-53va",
+   "field": "strength",
+   "value": {
+    "low": 452,
+    "high": 452,
+    "men": "not_stated",
+    "scope": "regiment, engaged in the attack of 3 July",
+    "text_figure": "452",
+    "row": [
+     452,
+     17,
+     87,
+     117
+    ],
+    "row_columns": [
+     "engaged",
+     "killed",
+     "wounded",
+     "missing"
+    ],
+    "label_read": "53rd Virginia",
+    "note": "Column \"Engaged\" of the study's table of Pickett's division by regiment."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-pickett:0139",
+   "report_id": null,
+   "offset": 61238,
+   "quote": "53rd Virginia",
+   "note": "Georg's table of the strength engaged and the loss of each regiment of Pickett's division (column \"Engaged\"), from the Official Records and muster rolls of 28 June to 1 July 1863; for Armistead's and Kemper's regiments the figures are carried from the known company strengths by averaging for the companies that did not report. The day is that of the attack on which the table is drawn (3 July).",
+   "anchor": [
+    {
+     "text": "Division July 3, 1863 PART III Kathleen R. Georg Research Historian GNMP",
+     "offset": 78
+    }
+   ],
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 54,
+    "dpi": 110
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0147",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "strength_basis_53rd",
+    "what_is_wrong": "The study says all ten companies of the 53rd Virginia reported and 'comprised 452 men' (p.479, pdf 56), so 452 is a count from the reports, not one of the extrapolated figures; line basis estimate_in_report, tier inferred and the note's generic sentence 'figures are carried ... by averaging for the companies that did not report' do not say that the 53rd needed none.",
+    "proposed_correction": "Add to the note/value.note that all ten companies of the 53rd reported (p.479) so the figure is the sum of the company returns, not an average; the basis/tier is the owner's reading (consider counted-from-muster-rolls).",
+    "source_passage_evidence": "scan p.477 (pdf 54 of NPS-COMMON-PRIDE-3.pdf, 300 dpi) prints the Pickett's Division table; 53rd Virginia 452 (no c.); pdf 56 prints 'the one regiment with all ten companies reporting (53rd Virginia) comprised 452 men'."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0150",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0150",
+   "unit_id": "cs-1c-pickett-kemper-3va",
+   "field": "strength",
+   "value": {
+    "low": 342,
+    "high": 342,
+    "men": "not_stated",
+    "scope": "regiment, engaged in the attack of 3 July",
+    "text_figure": "342",
+    "row": [
+     342,
+     16,
+     51,
+     66
+    ],
+    "row_columns": [
+     "engaged",
+     "killed",
+     "wounded",
+     "missing"
+    ],
+    "label_read": "3rd Virginia",
+    "note": "Column \"Engaged\" of the study's table of Pickett's division by regiment."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-pickett:0139",
+   "report_id": null,
+   "offset": 61239,
+   "quote": "3rd Virginia",
+   "note": "Georg's table of the strength engaged and the loss of each regiment of Pickett's division (column \"Engaged\"), from the Official Records and muster rolls of 28 June to 1 July 1863; for Armistead's and Kemper's regiments the figures are carried from the known company strengths by averaging for the companies that did not report. The day is that of the attack on which the table is drawn (3 July).",
+   "anchor": [
+    {
+     "text": "Division July 3, 1863 PART III Kathleen R. Georg Research Historian GNMP",
+     "offset": 78
+    }
+   ],
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 54,
+    "dpi": 110
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0150",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "offset_wrong_row",
+    "what_is_wrong": "The stored offset 61239 locates 'rd Virginia' inside the Armistead row '53rd Virginia' (offset 61238), not the Kemper row '3rd Virginia'; the figures themselves (342, 16, 51, 66) are the Kemper 3rd Virginia row on the scan and are right.",
+    "proposed_correction": "Quote/offset should locate the Kemper-section label (the text layer lists the Kemper labels after the 'Casualties' column heading, 'Kemper's Brigade staff 1st Virginia 3rd Virginia', about offset 62087) or the note should say the layer detaches the cells and the short label also stands in '53rd'.",
+    "source_passage_evidence": "scan p.477 (pdf 54 of NPS-COMMON-PRIDE-3.pdf, 300 dpi) prints the Pickett's Division table; 3rd Virginia 342, 16 k. 51 w. c. 66 m.; layer text at 61238-61251 is '53rd Virginia'."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0148",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0148",
+   "unit_id": "cs-1c-pickett-armistead-57va",
+   "field": "strength",
+   "value": {
+    "low": 518,
+    "high": 518,
+    "men": "not_stated",
+    "scope": "regiment, engaged in the attack of 3 July",
+    "text_figure": "c.518",
+    "row": [
+     518,
+     26,
+     95,
+     136
+    ],
+    "row_columns": [
+     "engaged",
+     "killed",
+     "wounded",
+     "missing"
+    ],
+    "label_read": "57th Virginia",
+    "note": "Column \"Engaged\" of the study's table. Printed with \"c.\" (about): an estimate from five companies that reported 259 men, doubled to 518; the study calls it possibly unrealistic."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-pickett:0139",
+   "report_id": null,
+   "offset": 61252,
+   "quote": "57th Virginia",
+   "note": "Georg's table of the strength engaged and the loss of each regiment of Pickett's division (column \"Engaged\"), from the Official Records and muster rolls of 28 June to 1 July 1863; for Armistead's and Kemper's regiments the figures are carried from the known company strengths by averaging for the companies that did not report. The day is that of the attack on which the table is drawn (3 July). Georg names the 57th Virginia as one of two instances where 'the extrapolation may be unrealistic because of the limited numbers of companies which reported' (the study, printed pp. 478-479): half of its ten companies reported a total of 259 men and the study adds another 259 for 518; she says that both averages raise the total for Armistead's brigade considerably, so that its aggregate of about 2230 'is a little high'. The figure is the study's estimate from five companies, not a count.  Georg (printed pp. 478-479) names the 57th Virginia as one of two cases where the extrapolation 'may be unrealistic because of the limited numbers of companies which reported' (half of its ten companies reporting a total of 259 men, and another 259 added for a total of 518); the figure is Georg's estimate, not a count of the regiment.",
+   "anchor": [
+    {
+     "text": "Division July 3, 1863 PART III Kathleen R. Georg Research Historian GNMP",
+     "offset": 78
+    }
+   ],
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 54,
+    "dpi": 110
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0148",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_hedge_dropped",
+    "what_is_wrong": "Note says Georg 'says that both averages raise the total ... so that its aggregate of about 2230 \"is a little high\"'; the study prints 'perhaps that aggregate of about 2230 for his brigade is a little high' (pdf 56, p.479): the hedge 'perhaps' is dropped from a quoted conclusion. The note also states the same facts twice (two paragraphs).",
+    "proposed_correction": "Write: Georg says the two averages raised the total considerably, 'perhaps that aggregate of about 2230 ... is a little high'; delete the duplicated second paragraph.",
+    "source_passage_evidence": "scan p.477 (pdf 54 of NPS-COMMON-PRIDE-3.pdf, 300 dpi) prints the Pickett's Division table; 57th Virginia c.518 and pdf 56 'obliging us to add another 259 for a total of 518 men ... perhaps that aggregate of about 2230 for his brigade is a little high'."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0151",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0151",
+   "unit_id": "cs-1c-pickett-kemper-7va",
+   "field": "strength",
+   "value": {
+    "low": 348,
+    "high": 348,
+    "men": "not_stated",
+    "scope": "regiment, engaged in the attack of 3 July",
+    "text_figure": "c. 348",
+    "row": [
+     348,
+     15,
+     79,
+     95
+    ],
+    "row_columns": [
+     "engaged",
+     "killed",
+     "wounded",
+     "missing"
+    ],
+    "label_read": "7th Virginia",
+    "note": "Column \"Engaged\" of the study's table of Pickett's division by regiment. The figure is printed with \"c.\" (about)."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-pickett:0139",
+   "report_id": null,
+   "offset": 61253,
+   "quote": "7th Virginia",
+   "note": "Georg's table of the strength engaged and the loss of each regiment of Pickett's division (column \"Engaged\"), from the Official Records and muster rolls of 28 June to 1 July 1863; for Armistead's and Kemper's regiments the figures are carried from the known company strengths by averaging for the companies that did not report. The day is that of the attack on which the table is drawn (3 July).",
+   "anchor": [
+    {
+     "text": "Division July 3, 1863 PART III Kathleen R. Georg Research Historian GNMP",
+     "offset": 78
+    }
+   ],
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 54,
+    "dpi": 110
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0151",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "offset_wrong_row",
+    "what_is_wrong": "The stored offset 61253 locates 'th Virginia' inside the Armistead row '57th Virginia' (offset 61252), not the Kemper row '7th Virginia'; the row figures (348, 15, 79, 95) are the 7th Virginia's on the scan and right.",
+    "proposed_correction": "Locate the Kemper-section label, or say in the note that the short label is also contained in '57th'.",
+    "source_passage_evidence": "scan p.477 (pdf 54 of NPS-COMMON-PRIDE-3.pdf, 300 dpi) prints the Pickett's Division table; 7th Virginia c. 348, 15 k. 79 w. c.95 m."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0158",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0158",
+   "unit_id": "cs-1c-pickett-armistead-14va",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonet",
+      "weapon_id": null,
+      "share": null,
+      "companies": "Company H",
+      "note": "one man's own bayonet, brought down at the Union line at the wall"
+     }
+    ],
+    "note": "Easley of Company H, quoted by the study."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-pickett:0140",
+   "report_id": null,
+   "offset": 362883,
+   "quote": "unexpectantly I ran into a whole line of Yankees. I brought down my bayonet, but soon saw that every man had his arms above his head",
+   "note": "D. B. Easley of Company H, 14th Virginia, quoted by the study: he met a line of Yankees at the wall of the Union position in the charge and \"brought down my bayonet\". One man's own bayonet; no count, share or pattern is stated. The day (3 July 1863) is that of the charge, named in the study's chapter.",
+   "anchor": [
+    {
+     "text": "One who was with Armistead as he crossed the wall and saw him fall was D. B. Easley, with Company H of the 14th Virginia:",
+     "offset": 362638
+    }
+   ],
+   "moment": "later in the day",
+   "distinct_basis": "This line is the statement of one man of Company H about his own bayonet at the wall; the regiment's other statement is Alexander's division-level phrase, 'shining bayonets'."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0158",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_place_not_printed",
+    "what_is_wrong": "Value and note put Easley's bayonet 'at the Union line at the wall'. The quote (p.398, pdf 181) has him run into a whole line of Yankees with arms above their heads and bring down his bayonet BEFORE he reaches the stone fence ('so I crowded through them ... By the time I was through them I struck the stone fence'); the place is the line in front of the wall, not the wall.",
+    "proposed_correction": "Say 'a line of Union men in front of the stone fence'; delete 'at the wall' from value.weapons[0].note and the note.",
+    "source_passage_evidence": "pdf 181 text: 'I brought down my bayonet, but soon saw that every man had his arms above his head; so I crowded through them ... I struck the stone fence in a battery of brass pieces'."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0266",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0266",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "smooth bore percussion muskets, with bayonets",
+      "weapon_id": null,
+      "share": "all",
+      "note": "first issued at Garysburg or Richmond, 1861"
+     }
+    ],
+    "note": "First issue of arms to the regiment in 1861; the passage adds that a little later the regiment was armed with rifles captured from the enemy (undated)."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-06-01/1861-07-21",
+   "source_id": "cs-rodes:0137",
+   "report_id": null,
+   "offset": 456370,
+   "quote": "The arms consisted of smooth bore percussion muskets, with bayonets",
+   "note": "Clark, Histories of the several regiments and battalions from North Carolina (1901): the sketch of the 23d North Carolina, vol. 2, by a member of the regiment; the passage speaks of 1861 and of 'a little later in the war'. Background for the arms of 1861, not of July 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Window read from the sketch: the companies assembled at Garysburg in June 1861, the arms were issued 'either here [Rocketts, four nights from 17 July], or just before leaving Garysburg', and the regiment entrained for Manassas early on 21 July; so the issue lies between 1 June and 21 July 1861.",
+   "as_of_basis": [
+    {
+     "day": "1861-07-21",
+     "offset": 456628,
+     "text": "Early on 21 July, a bright, hot Sunday, our seven companies entrained hurriedly in \"box",
+     "context": {
+      "offset": 454687,
+      "text": "190 North Carolina Troops, 1861-65. EoBEET I. Hicks"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0266",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_window_wide",
+    "what_is_wrong": "as_of 1861-06-01/1861-07-21 starts at the assembly of the companies in June; the passage prints the issue as 'either here [Rocketts, four nights from 17 July], or just before leaving Garysburg' (17 July): the printed window is the days before 17 July to 21 July, not June.",
+    "proposed_correction": "Declare the lower bound as 'just before 17 July 1861' (or state that the sketch gives no earlier bound than the assembly in June, as a declared choice).",
+    "source_passage_evidence": "Clark vol.2 p.190-191: 'Wednesday, 17 July ... left ... Garysburg ... Four nights were spent in camp at Rocketts ... It was either here, or just before leaving Garysburg, that arms ... were first issued'; 'Early on 21 July ... entrained'."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0267",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0267",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets",
+      "weapon_id": null,
+      "share": "all",
+      "note": "with the smooth bore percussion muskets of the first issue, 1861"
+     }
+    ],
+    "note": "First issue of arms in 1861."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-06-01/1861-07-21",
+   "source_id": "cs-rodes:0137",
+   "report_id": null,
+   "offset": 456370,
+   "quote": "The arms consisted of smooth bore percussion muskets, with bayonets",
+   "note": "Clark, Histories of the several regiments and battalions from North Carolina (1901): the sketch of the 23d North Carolina, vol. 2, by a member of the regiment; the passage speaks of 1861 and of 'a little later in the war'. Background for 1861, not of July 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Window read from the sketch: the companies assembled at Garysburg in June 1861, the arms were issued 'either here [Rocketts, four nights from 17 July], or just before leaving Garysburg', and the regiment entrained for Manassas early on 21 July; so the issue lies between 1 June and 21 July 1861.",
+   "as_of_basis": [
+    {
+     "day": "1861-07-21",
+     "offset": 456628,
+     "text": "Early on 21 July, a bright, hot Sunday, our seven companies entrained hurriedly in \"box",
+     "context": {
+      "offset": 454687,
+      "text": "190 North Carolina Troops, 1861-65. EoBEET I. Hicks"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0267",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_window_wide",
+    "what_is_wrong": "Same window as cs-rodes:0266 (1 June-21 July 1861) for a passage that prints the first issue at Rocketts (17-21 July) or 'just before leaving Garysburg' (17 July).",
+    "proposed_correction": "Same correction as cs-rodes:0266.",
+    "source_passage_evidence": "Clark vol.2 p.190: same passage as above."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0269",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0269",
+   "unit_id": "cs-2c-rodes-daniel-2ncbn",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "squirrel substitutes and double barrel shot guns of divers calibre",
+      "weapon_id": null,
+      "share": "most",
+      "note": "in place of the Enfield rifles ordered for the battalion"
+     },
+     {
+      "printed": "some 350 old flint lock muskets, percussioned by the Government",
+      "weapon_id": null,
+      "share": "some",
+      "count": 350,
+      "note": "turned over by the Governor of Virginia"
+     }
+    ],
+    "note": "Arms of the battalion at its raising, 1861."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-01-01/1861-12-12",
+   "source_id": "cs-rodes:0139",
+   "report_id": null,
+   "offset": 577890,
+   "quote": "Fortunately our uncouth armament was supplemented by some 350 old flint lock muskets which Governor Letcher, of Virginia, generously turned over to us, because his folks would not touch such tools. After being percussioned by the Government",
+   "note": "Clark, vol. 4: sketch of the 2d Battalion North Carolina Troops by its commander (Colonel Wharton J. Green's account of the raising of the battalion in 1861): after Governor Ellis's order for six hundred Enfield rifles was revoked, the battalion went 'with squirrel substitutes and double barrel shot guns', supplemented by some 350 old flint lock muskets from Governor Letcher of Virginia, before the order of 12 December 1861 to Wilmington. Background for the arms of 1861, not of July 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day (the report names other days within 700 characters of the quotation, for other matter); as_of is 1 January to 12 December 1861, the span the statement describes. The quoted passage and its anchors give no day; as_of is the window of the year 1861 up to the order of 12 December 1861 that the passage prints within 700 characters of the quotation (the year is a window, not a printed day).",
+   "as_of_basis": [
+    {
+     "day": "1861-12-12",
+     "offset": 578388,
+     "text": "On 12 December, 1861, was ordered to Wilmington and reported to General Joseph"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0269",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_not_in_quote_or_anchor; rank_not_as_printed",
+    "what_is_wrong": "(1) value.weapons[0] 'squirrel substitutes and double barrel shot guns of divers calibre', share 'most': this item is not in the quote or an anchor (anchor is null; the quote starts at 'Fortunately our uncouth armament was supplemented by some 350 old flint lock muskets') and the sketch prints no share for it (the 350 flint-locks 'supplemented' an armament of about 680 men, eight companies of about 85). (2) The note names 'Colonel Wharton J. Green'; the sketch heads 'By WHARTON J. GREEN, Lieutenant-Colonel' (the battalion's commander). (3) as_of starts 1 January 1861 although the sketch opens 'In the first days of April, 1861' and Ellis's successor revoked the order for Enfields later.",
+    "proposed_correction": "Add the sentence 'we would go with squirrel substitutes and double barrel shot guns of divers calibre' as an anchor (offset ~577200); set share null for that item (nothing prints a share); write 'Lieutenant-Colonel Wharton J. Green'; start as_of at April 1861 (declared) or say why 1 January.",
+    "source_passage_evidence": "Clark vol.4 pp.243-244 (held text 577300-578400): 'Though cheated of our \"Enfields,\" to the front we would go with squirrel substitutes and double barrel shot guns of divers calibre ... Fortunately our uncouth armament was supplemented by some 350 old flint lock muskets which Governor Letcher ... turned over'; heading 'By WHARTON J. GREEN, Lieutenant-Colonel'."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0286",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0286",
+   "unit_id": "cs-2c-rodes-ramseur-4nc",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "an excellent brass band attached to the regiment",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "the Fourth North Carolina, Colonel Grimes, had an excellent brass band attached"
+   },
+   "basis": "newspaper_1863",
+   "tier": "inferred",
+   "source_id": "cs-rodes:0284",
+   "part": null,
+   "offset": 4919,
+   "quote": "The Fourth North Carolina, Col. Grimes, was encamped in the public square, doing provost duty. Attached to this regiment was an excellent brass band",
+   "note": "The Evening Star of Washington, Tuesday 7 July 1863, in a column of news from a 'well-posted informant just from Hagerstown' on the passage of the Confederate army through that town: 'Ewell's corps, in the advance, remained in Hagerstown three days', and the Fourth North Carolina, Col. Grimes, was encamped in the public square on provost duty, with 'an excellent brass band' that played 'rebel airs' and 'Dixie' on the first evening of its arrival. A single informant's report at second hand in a newspaper; the page prints no day for the episode (it was during Ewell's stay in the town, in the march into Pennsylvania before the battle), so the line carries no as_of. Inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0286",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_quotation_word",
+    "what_is_wrong": "The note puts 'rebel airs' in quotation marks; the held text layer prints 'rebels airs' ('playing rebels airs'). The page image of the Evening Star is not held, so the letter cannot be settled by eye.",
+    "proposed_correction": "Quote as the layer prints it ('rebels airs') with 'sic/OCR' or record the reading from a held scan; the claim is unaffected.",
+    "source_passage_evidence": "tmp/library/web/ca/.../1863-07-07/ed-1/seq-2.txt: 'on the first evening of their arrival they enlivened the town by playing rebels airs. At last they struck up \"Dixie\"'. No scan held: letter unreadable."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0288",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0288",
+   "unit_id": "cs-2c-rodes-doles-4ga",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "Fourth Georgia Regiment Brass Band",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "the Fourth Georgia Regiment had a brass band, with a chief musician and musicians"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "cs-rodes:0287",
+   "part": null,
+   "offset": 285910,
+   "quote": "MEMBERS OF THE FOURTH GEORGIA REGIMENT BRASS BAND. Zitterbart, Louis Chief Musician, Company K.",
+   "note": "Thomas, History of the Doles-Cook Brigade (1903), the roster of the Fourth Georgia Regiment: after the field and staff and the non-commissioned staff the book prints 'Members of the Fourth Georgia Regiment Brass Band', a chief musician of Company K and musicians of Companies D, E, F, G, H and K. The company muster rolls in the same book name men 'detailed as musician in Fourth Georgia Band' from the spring of 1861, one wounded at Malvern Hill, one captured on 7 April 1865 and one 'detailed in Fourth Georgia Band' in a year the text layer prints as 1803 (read for 1863, not checked on the scan). The book does not date the band to July 1863 and gives no instruments; the line carries no as_of and is inferred. A diary of the Twelfth Alabama also names a brass band of Doles's brigade in a serenade of Colonel Battle at the end of August 1863, six weeks after the battle (the brigade's band, not a regiment's), which is another period and not a line."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0288",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "(1) The note lists the musicians as 'a chief musician of Company K and musicians of Companies D, E, F, G, H and K'; the quoted list also prints 'Westheimer, Henry Musician, Company B.' (and his Company B roll entry: 'Detailed as musician in Fourth Georgia Band'): Company B is dropped. (2) The note says the Twelfth Alabama diary serenade (28-29 August 1863) was 'six weeks after the battle'; 1 to 3 July to 28 August is eight weeks.",
+    "proposed_correction": "Write 'musicians of Companies B, D, E, F, G, H and K' (18 names: chief musician Zitterbart, K; Freeman G; Garner F; Geeks H; Harwell D x2; Lemon, Hendrick, Smith, Cleghorn, Ford x2, Twitty, Willey K; Hester E; McCants, Stern D; Westheimer B) and 'about eight weeks'.",
+    "source_passage_evidence": "Thomas, Doles-Cook Brigade p.96 (held text offset 285955-286750) prints 18 names, the last 'Westheimer, Henry Musician, Company B.'; 12th Alabama diary (tmp/library/rosters/C-ALMSTX/04680903_3233_djvu.txt line 2915) 'August 28 and 29. Colonel Battle ... serenaded by a brass band from Doles' Georgia brigade'. Thomas scan not held: the '1803' in the Freeman entry stays unread (the note says so)."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0287",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0287",
+   "unit_id": "us-11c-2d-coster",
+   "field": "strength",
+   "value": {
+    "low": 1356,
+    "high": 1356,
+    "men": "not_stated",
+    "scope": "Coster's brigade on the first day, 1 July 1863",
+    "text_figure": "Coster's brigade 1356"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-11c:0284",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 367105,
+   "quote": "Gilsa's brigade 1119 300 Ames's brigade 1246 550 Coster's brigade 1356",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 200
+   },
+   "note": "Vautier, History of the Eighty-eighth Pennsylvania (1894), the table 'An analysis of the Union strength and loss, July 1, 1863', which the author says is taken from the official reports, histories and inscriptions on the battle-field memorials: its columns are Strength and Loss. The table gives no basis for the strength figures (present, effective or aggregate) and no source for each row. The OCR damages the digits of this row; the quote is the row as the scanned page (p. 152) prints it, and the figures of the table add up on the scan to the printed total (7773: 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645). The day is not in the quoted row: the sentence before the table says that the data applies to the battle of July 1 only (the OCR prints 'i' for 1), which is the basis of as_of. The OCR prints this row as '13$6 4S\u00b0'; the scan prints 1356 and 450.",
+   "anchor": [
+    {
+     "text": "nth Corps. Strength. Loss. Head -quarters 25 4",
+     "offset": 367050
+    },
+    {
+     "text": "This data applies to the battle of July i only.",
+     "offset": 366517
+    }
+   ],
+   "conflict": {
+    "key": "us-11c-2d-coster|strength|estimate_1_july_1863",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0287",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_without_image_read",
+    "what_is_wrong": "The quote corrects OCR digits to the scan (Coster's brigade 1356 (OCR '13$6 4S0'; scan 1356, 450)) and the note states what the scan prints, but the line carries no image_read/crop and its image block is dpi 200 (DEC-QC25A-FORMALISE: a corrected figure carries image_read at 300 dpi; DEC-QC24A-SCANNOTE: a stated scan reading carries a recorded reading). No entry for the line in digit-scan-record.json lines/note_readings.",
+    "proposed_correction": "Record the 300 dpi reading and crop (pdf 186, rows of the 11th Corps table) in digit-scan-record.json; the figures themselves are right (I read them at 300 dpi).",
+    "source_passage_evidence": "pdf 186 at 300 dpi: Coster's brigade 1356 (OCR '13$6 4S0'; scan 1356, 450)"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0288",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0288",
+   "unit_id": "us-11c-3d-schimmelfennig",
+   "field": "strength",
+   "value": {
+    "low": 1990,
+    "high": 1990,
+    "men": "not_stated",
+    "scope": "Amsberg's brigade (the First Brigade of the Third Division) on the first day, 1 July 1863",
+    "text_figure": "Amsberg's brigade 1990"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-11c:0284",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 367192,
+   "quote": "Amsberg's brigade 1990 700 Kryzanowski's brigade 1392 575 Artillery brigade 645 50",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 200
+   },
+   "note": "Vautier, History of the Eighty-eighth Pennsylvania (1894), the table 'An analysis of the Union strength and loss, July 1, 1863', which the author says is taken from the official reports, histories and inscriptions on the battle-field memorials: its columns are Strength and Loss. The table gives no basis for the strength figures (present, effective or aggregate) and no source for each row. The OCR damages the digits of this row; the quote is the row as the scanned page (p. 152) prints it, and the figures of the table add up on the scan to the printed total (7773: 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645). The day is not in the quoted row: the sentence before the table says that the data applies to the battle of July 1 only (the OCR prints 'i' for 1), which is the basis of as_of. The OCR prints this row as '199\u00b0 700'; the scan prints 1990 and 700. Colonel von Amsberg commanded the brigade of the Third Division that stands under General Schimmelfennig in the organization table; the table of Vautier names it by the colonel.",
+   "anchor": [
+    {
+     "text": "nth Corps. Strength. Loss. Head -quarters 25 4",
+     "offset": 367050
+    },
+    {
+     "text": "This data applies to the battle of July i only.",
+     "offset": 366517
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0288",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_without_image_read",
+    "what_is_wrong": "The quote corrects OCR digits to the scan (Amsberg's brigade 1990 (OCR '199\u00b0'; scan 1990, 700)) and the note states what the scan prints, but the line carries no image_read/crop and its image block is dpi 200 (DEC-QC25A-FORMALISE: a corrected figure carries image_read at 300 dpi; DEC-QC24A-SCANNOTE: a stated scan reading carries a recorded reading). No entry for the line in digit-scan-record.json lines/note_readings.",
+    "proposed_correction": "Record the 300 dpi reading and crop (pdf 186, rows of the 11th Corps table) in digit-scan-record.json; the figures themselves are right (I read them at 300 dpi).",
+    "source_passage_evidence": "pdf 186 at 300 dpi: Amsberg's brigade 1990 (OCR '199\u00b0'; scan 1990, 700)"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0289",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0289",
+   "unit_id": "us-11c-3d-krzyzanowski",
+   "field": "strength",
+   "value": {
+    "low": 1392,
+    "high": 1392,
+    "men": "not_stated",
+    "scope": "Krzyzanowski's brigade on the first day, 1 July 1863",
+    "text_figure": "Kryzanowski's brigade 1392"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-11c:0284",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 367192,
+   "quote": "Amsberg's brigade 1990 700 Kryzanowski's brigade 1392 575 Artillery brigade 645 50",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 200
+   },
+   "note": "Vautier, History of the Eighty-eighth Pennsylvania (1894), the table 'An analysis of the Union strength and loss, July 1, 1863', which the author says is taken from the official reports, histories and inscriptions on the battle-field memorials: its columns are Strength and Loss. The table gives no basis for the strength figures (present, effective or aggregate) and no source for each row. The OCR damages the digits of this row; the quote is the row as the scanned page (p. 152) prints it, and the figures of the table add up on the scan to the printed total (7773: 25 + 1119 + 1246 + 1356 + 1990 + 1392 + 645). The day is not in the quoted row: the sentence before the table says that the data applies to the battle of July 1 only (the OCR prints 'i' for 1), which is the basis of as_of. The OCR prints this row as \"'392 575\"; the scan prints 1392 and 575. The table prints the name as Kryzanowski.",
+   "anchor": [
+    {
+     "text": "nth Corps. Strength. Loss. Head -quarters 25 4",
+     "offset": 367050
+    },
+    {
+     "text": "This data applies to the battle of July i only.",
+     "offset": 366517
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0289",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_correction_without_image_read",
+    "what_is_wrong": "The quote corrects OCR digits to the scan (Kryzanowski's brigade 1392 (OCR \"'392\"; scan 1392, 575; scan prints Kryzanowski)) and the note states what the scan prints, but the line carries no image_read/crop and its image block is dpi 200 (DEC-QC25A-FORMALISE: a corrected figure carries image_read at 300 dpi; DEC-QC24A-SCANNOTE: a stated scan reading carries a recorded reading). No entry for the line in digit-scan-record.json lines/note_readings.",
+    "proposed_correction": "Record the 300 dpi reading and crop (pdf 186, rows of the 11th Corps table) in digit-scan-record.json; the figures themselves are right (I read them at 300 dpi).",
+    "source_passage_evidence": "pdf 186 at 300 dpi: Kryzanowski's brigade 1392 (OCR \"'392\"; scan 1392, 575; scan prints Kryzanowski)"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0196",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0196",
+   "unit_id": "us-12c-2d-candy-7oh",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "old flint lock muskets converted into percussion locks, to carry \"buck and ball\"",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-06-20",
+   "source_id": "us-12c:0172",
+   "report_id": null,
+   "offset": 56703,
+   "quote": "Our guns consisted of old flint lock muskets converted into percussion locks, and destined to carry \"buck and ball,\"",
+   "note": "Wilson (1907), the arming of the regiment at its organization in 1861; the history does not date the issue within the first weeks. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "reelected, and on that day and on the 20th, the entire regiment was regularly mustered into the",
+     "offset": 54726
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0196",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_no_day; as_of_vs_printed_day",
+    "what_is_wrong": "Note says 'the history does not date the issue within the first weeks'; the page prints the day immediately before the quote: 'On June 22 arms, accouterments, and uniforms were drawn and issued, and the Seventh Regiment ... was placed upon a war footing. Our guns consisted of old flint lock muskets converted into percussion locks' (Wilson p.37). as_of is 1861-06-20 (the muster day, anchor) instead of 22 June 1861.",
+    "proposed_correction": "as_of 1861-06-22 (the day the arms were drawn and issued); note: 'Wilson prints On June 22 arms, accouterments, and uniforms were drawn and issued'; add that sentence as an anchor. us-12c:0197 (5 July 1862) keeps superseding it.",
+    "source_passage_evidence": "Wilson, Itinerary of the Seventh Ohio, p.37 (pdf 77 at 300 dpi) prints 'On June 22 arms, accouterments, and uniforms were drawn and issued' directly above 'Our guns consisted of old flint lock muskets converted into percussion locks, and destined to carry \"buck and ball\"'; June 19 and 20 are the muster; June 21 the officers' pledge."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0199",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0199",
+   "unit_id": "us-12c-1d-mcdougall-5ct",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a good Springfield rifle",
+      "weapon_id": "springfield_model_unspecified",
+      "note": "one soldier's equipment as the history describes it"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-05-24",
+   "source_id": "us-12c:0173",
+   "report_id": null,
+   "offset": 233613,
+   "quote": "carrjdng sixty rounds of prepared ammunition about him, and a good Springfield rifle to shoot it with",
+   "note": "Marvin (1889) on Banks' retreat from Strasburg to Winchester: the soldier carrying sixty rounds and a good Springfield rifle is in the account of the retreat down the valley (the page running head reads \"Banks' Retreat\" and 1862), \"two months ago, chasing Jackson up the valley\". The regiment arrived at Winchester \"in the early evening\" and the diary of May 25th follows (the night on their arms before the battle of the 25th), so the evening of the march is 24 May 1862; the day is read from the next day's diary entry and the line is inferred. The sentence speaks of the soldier carrying sixty rounds and a Springfield rifle, with no share word."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0199",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_generic_soldier",
+    "what_is_wrong": "The quote is a joke about dogs snapping at 'a military man carrying sixty rounds of prepared ammunition about him, and a good Springfield rifle to shoot it with'; it describes a generic soldier on the retreat, not a statement about the regiment's arms. The note says so ('one soldier's equipment') but the line is still filed as the regiment's weapon, without a share.",
+    "proposed_correction": "Keep as a weak inferred line with the scope 'a soldier of the column' or move it to the gap register as not stating the regiment's arm.",
+    "source_passage_evidence": "Marvin pp.97-98 (held text offset 233000-234500): 'even daring to snap at the heels of a military man carrying sixty rounds of prepared ammunition about him, and a good Springfield rifle to shoot it with'; 'We arrived at Winchester in the early evening'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,1065 @@
+[
+ {
+  "id": "us-art-corps:0136",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0136",
+   "unit_id": "us-3c-art-1njb",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 10-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "10pdr_parrott"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 776348,
+   "quote": "Clark (B, First New Jersey, six 10-pounders) in front",
+   "note": "Hunt's report (OR27-1-R028 p. 235), dated September 27, 1863: the battery placed on the line to the left of the peach orchard. The quoted sentence prints no day; the report's account of the day's artillery fight begins \"July 2, during the morning, several moving columns of the enemy\" (about 7,600 characters before the quotation) and the sentence belongs to that account, so as_of is 2 July 1863 by the sequence of the report; the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 768731,
+     "text": "July 2, during the morning, several moving columns of the enemy",
+     "context": {
+      "offset": 747177,
+      "text": "Artillery Headquarters, Army of the Potomac, September 27, 1863."
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0136",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Tier and note: the line is 'inferred' with the day read from 'July 2, during the morning' (7,617 characters before), while the adjacent sentence line us-art-corps:0135 (Winslow, 340 characters after, same paragraph, same report, same day) is 'documented' on the anchor 'The batteries of the Second Corps were posted on the morning of the 2d' (780948). The same anchor stands 4,600 characters after Clark's quote and was not used. The note also says the battery was 'placed on the line to the left of the peach orchard'; the quote ('Clark (B, First New Jersey, six 10-pounders) in front') and no anchor print that placement (it is in the first mention of Clark's, 'Clark's battery (B, First New Jersey, six 10-pounders) on the line to the left of the peach orchard', also on p. 235 at offset about 774600).",
+    "proposed_correction": "Treat 0135, 0136 alike (either both documented on anchor 780948 or both inferred), and either drop the placement clause or quote/anchor the first mention that prints it.",
+    "source_passage_evidence": "scan p.235 (pdf 259, 300 dpi) read by eye: Clark (B, First New Jersey, six 10-pounders) in front, soon silenced that battery - six 10-pounders read by eye; 'Clark's battery (B, First New Jersey, six 10-pounders) on the line to the left of the peach orchard' is a different sentence earlier on the page. Hunt report heading 'September 27, 1863' read on scan p.228 (pdf 252)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0159",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0159",
+   "unit_id": "us-art-reserve-mcgilvery-pac",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 3-inch",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 777053,
+   "quote": "Thompson's (C and F, Pennsylvania, six 3-inch)",
+   "note": "Hunt on the batteries ordered from the reserve: he prints one battery, Thompson's, for Batteries C and F of Pennsylvania (six 3-inch), so the six guns stand once and the two lines of C and F are the same guns, not additive; the consolidation of the two batteries is stated in the strength lines of the Adjutant General's letter. The quote prints no day: 2 July is read from the anchor, the sentence 'The batteries of the Second Corps were posted on the morning of the 2d', which stands in the same account some 3,900 characters after the quote, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0159",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Tier: the note says the line is inferred because the anchor 'The batteries of the Second Corps were posted on the morning of the 2d' stands 3,895 characters after the quote; the sibling lines us-art-reserve-horse:0152, 0147, 0148 (Weir's, Turnbull's: anchor 3,660 / 3,587 characters after, same sentence run, same anchor, same report) are 'documented', and 0155, 0153, 0157 (anchor 5,400 characters after) too. The same evidence is tiered both ways. (The consolidation convention, one battery for C and F, is declared and is right: scan prints 'Thompson's (C and F, Pennsylvania, six 3-inch)'.)",
+    "proposed_correction": "Give Thompson's lines the tier of the sibling lines of the same sentence run (documented on the anchor, DEC-QC22-PRINTEDDAY) or lower all of them to inferred.",
+    "source_passage_evidence": "scan p.235 (pdf 259, 300 dpi) read by eye: 'Thompson's (C and F, Pennsylvania, six 3-inch)' six 3-inch; no day heading between the quote (777053) and the anchor (780948)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0160",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0160",
+   "unit_id": "us-art-reserve-mcgilvery-paf",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 3-inch",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 777053,
+   "quote": "Thompson's (C and F, Pennsylvania, six 3-inch)",
+   "note": "Hunt on the batteries ordered from the reserve: he prints one battery, Thompson's, for Batteries C and F of Pennsylvania (six 3-inch), so the six guns stand once and the two lines of C and F are the same guns, not additive; the consolidation of the two batteries is stated in the strength lines of the Adjutant General's letter. The quote prints no day: 2 July is read from the anchor, the sentence 'The batteries of the Second Corps were posted on the morning of the 2d', which stands in the same account some 3,900 characters after the quote, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0160",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Same as us-art-reserve-horse:0159 (the same quote for Battery F): inferred on a 3,895-character anchor distance while documented siblings with the same anchor stand 3,587-5,487 characters before it.",
+    "proposed_correction": "As for 0159.",
+    "source_passage_evidence": "scan p.235 (pdf 259, 300 dpi) read by eye: 'Thompson's (C and F, Pennsylvania, six 3-inch)' six 3-inch."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0166",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0166",
+   "unit_id": "us-art-reserve-taft-2ct",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "four James rifles",
+      "count": 4,
+      "type_id": "14pdr_james_rifle",
+      "type_candidates": []
+     },
+     {
+      "printed": "two howitzers",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 777112,
+   "quote": "Sterling's (Second Connecticut, four James and two howitzers)",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 259,
+    "dpi": 170
+   },
+   "note": "Hunt's report (OR27-1-R028 p. 235), dated September 27, 1863: the batteries ordered up from the reserve (Sterling's Second Connecticut). The OCR prints foiir for four; the scan (p. 235) reads four. Hunt's table of losses says the battery of 4 James rifles and 2 12-pounder howitzers joined the army on the march to Gettysburg. The quoted sentence prints no day; the report's account of the day's artillery fight begins \"July 2, during the morning, several moving columns of the enemy\" (about 7,600 characters before the quotation) and the sentence belongs to that account, so as_of is 2 July 1863 by the sequence of the report; the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 768731,
+     "text": "July 2, during the morning, several moving columns of the enemy",
+     "context": {
+      "offset": 747177,
+      "text": "Artillery Headquarters, Army of the Potomac, September 27, 1863."
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0166",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_distance_wrong",
+    "what_is_wrong": "Note says the day-basis sentence 'July 2, during the morning, several moving columns of the enemy' is 'about 7,600 characters before the quotation'. The quote is at offset 777112 and the basis at 768731: 8,381 characters. The 7,600 is copied from us-art-corps:0136 (Clark, 7,617); DEC-QC24A-WINDOW corrected the same fault on us-art-reserve-horse:0182 (now 9,800) and missed this line. Also value.pieces[0].printed is 'four James rifles' but the quote prints 'four James' ('rifles' is printed only on p. 241, '4 James rifles'); and the line is inferred on the basis item while same-run lines with the anchor at 780948 are documented (see 0159).",
+    "proposed_correction": "note: 'about 8,400 characters before the quotation'; value.pieces[0].printed 'four James' (the p. 241 'James rifles' can stay in the note); tier as the sibling lines.",
+    "source_passage_evidence": "scan p.235 (pdf 259, 300 dpi) read by eye: 'Sterling's (Second Connecticut, four James and two howitzers)' - 'four' read on the scan (OCR foiir); the OCR claim in the note is true. p.241 (pdf 265): 'a battery of 4 James rifles and 2 12-pounder howitzers, which joined the army on the march to Gettysburg' read. Offsets: 777112 - 768731 = 8,381."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0182",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0182",
+   "unit_id": "us-art-reserve-fitzhugh-1nyg",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 12-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 778566,
+   "quote": "Ames' battery (G, First New York, six 12-pounders)",
+   "note": "Hunt's report (OR27-1-R028 p. 235), dated September 27, 1863: the relief of Ames' battery (G, First New York) on the Third Corps front by Watson's. The quoted sentence prints no day; the report's account of the day's artillery fight begins \"July 2, during the morning, several moving columns of the enemy\" (about 9,800 characters before the quotation) and the sentence belongs to that account, so as_of is 2 July 1863 by the sequence of the report; the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 768731,
+     "text": "July 2, during the morning, several moving columns of the enemy",
+     "context": {
+      "offset": 747177,
+      "text": "Artillery Headquarters, Army of the Potomac, September 27, 1863."
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0182",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Tier: inferred on the basis item 9,835 characters before, while the anchor 'The batteries of the Second Corps were posted on the morning of the 2d' stands only 2,382 characters after the quote (780948 - 778566) and is used for documented siblings 3,600-5,500 characters from it. The note's distance (about 9,800) is right.",
+    "proposed_correction": "Tier as the sibling lines (documented on anchor 780948) or lower the siblings; keep the note.",
+    "source_passage_evidence": "scan p.235 (pdf 259, 300 dpi) read by eye: 'Watson (I, Fifth United States, four 3-inch) relieved Ames' battery (G, First New York, six 12-pounders)' six 12 read (OCR 13 at the first mention only)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0129",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0129",
+   "unit_id": "us-2c-art-1rib",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two guns sent to the rear",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 2,
+    "state": "detached",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 236,
+   "offset": 782188,
+   "quote": "it became necessary to send two guns to the rear",
+   "note": "Hunt, on the evening of 2 July: the battery lost so many men and horses that two guns were sent to the rear.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    },
+    {
+     "text": "3-inch), Arnold's (A, First Rhode Island, six 3-incli), and",
+     "offset": 781434
+    },
+    {
+     "text": "Brown's battery suffered so",
+     "offset": 782116
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0129",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_moment_not_printed",
+    "what_is_wrong": "Note says 'on the evening of 2 July'. Hunt prints 'When the Third Corps fell back, about 6 p. m., ... Brown's battery suffered so severely ... that it became necessary to send two guns to the rear'; 'evening' is not printed (DEC-QC20-MOMENT: a moment needs its word or an hour of the same part of the day; 6 p. m. is on the afternoon/evening line and the loss may follow it by an unprinted interval).",
+    "proposed_correction": "Say 'after about 6 p. m. on 2 July (when the Third Corps fell back)'.",
+    "source_passage_evidence": "scan p.236 (pdf 260, 300 dpi) read by eye: 'Brown's battery suffered so severely in men and horses that it became necessary to send two guns to the rear' read; 'about 6 p. m.' read; the anchor 'Brown's battery suffered so' stands at 782116."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0142",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0142",
+   "unit_id": "us-5c-art-5usi",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "four 3-inch",
+      "count": 4,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ]
+     }
+    ],
+    "total": 4,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 236,
+   "offset": 782472,
+   "quote": "Watson's (I, Fifth United States, four 3-inch)",
+   "note": "Hunt, OR27-1 p. 236: the quote stands inside the sentence that gives the arrival of the artillery of the Fifth Corps 'between 4 and 5 p. m.', and the sentence prints no day. The account of the day opens on the same page (p. 236), two paragraphs above, with the anchor ('The batteries of the Second Corps were posted on the morning of the 2d') and the narrative runs on through the Third Corps falling back 'about 6 p. m.'; the day, 2 July, is read from that sequence.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0142",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_says_what_source_does_not_say",
+    "what_is_wrong": "Note says the quote 'stands inside the sentence that gives the arrival of the artillery of the Fifth Corps \"between 4 and 5 p. m.\"'. The arrival sentence ends '... between 4 and 5 p. m.'; the quote is in the next sentence ('Hazlett's (D, ...), Walcott's (...), and Watson's (I, Fifth United States, four 3-inch) batteries, with the First Division of the corps'). The values (four 3-inch, 2 July) are right.",
+    "proposed_correction": "Say 'in the sentence that follows \"The artillery of the Fifth Corps arrived on the field between 4 and 5 p. m.\"'.",
+    "source_passage_evidence": "scan p.236 (pdf 260, 300 dpi) read by eye: 'Watson's (I, Fifth United States, four 3-inch)' four 3-inch read."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0159",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0159",
+   "unit_id": "us-12c-art-1nym",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "four 10-pounders",
+      "count": 4,
+      "type_id": null,
+      "type_candidates": [
+       "10pdr_parrott"
+      ]
+     }
+    ],
+    "total": 4,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 237,
+   "offset": 786574,
+   "quote": "Winegar's battery (M, First New York, four 10- pounders)",
+   "note": "Hunt, 3 July, east of Slocum's hill.",
+   "anchor": [
+    {
+     "text": "of the 3d, Muhlenberg's (F, Fourth United States, six 12-poun(iers) and Kinzie's (K, Fifth United States, four 12-pounders) batteries were posted opposite the center of the line of the Twelfth Corps, so as to command the ravine formed by Rock Creek.",
+     "offset": 786780
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0159",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_too_high_day_not_printed",
+    "what_is_wrong": "Documented on the anchor 'At 1 a. m. of the 3d, Muhlenberg's ... and Kinzie's ... batteries were posted ...', which is the NEXT paragraph and names other batteries; Winegar's sentence is in the paragraph that opens 'On the evening of July 2' and prints no 3 July. The same sentence's first battery (Knap's, us-art-corps:0158) is correctly inferred for this reason ('the sentence prints no day; the span of the presence on the hill is read as 3 July'). Winegar's presence on 3 July is read from 'at 5.30 a. m. all the batteries opened', which is not in the quote or the anchor. The note 'Hunt, 3 July, east of Slocum's hill' hides that the placing sentence is dated by its own paragraph to the evening of 2 July.",
+    "proposed_correction": "inferred (as 0158), as_of 1863-07-03 with the note saying the placing is in the paragraph 'On the evening of July 2' and that the 3 July presence is read from the 1 a. m. and 5.30 a. m. sentences; or add 'at 5.30 a. m. all the batteries opened' as an anchor and span 2-3 July.",
+    "source_passage_evidence": "scan p.237 (pdf 261, 300 dpi) read by eye: 'Winegar's battery (M, First New York, four 10-pounders) at a short distance east of it' four 10 read (OCR hyphen-split '10- pounders'); paragraph begins 'On the evening of July 2, a portion of Slocum's corps ... was sent to re-enforce the left'."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0353",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0353",
+   "unit_id": "us-1c-1d-meredith-6wi",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the railroad cut was carried at the point of the bayonet",
+      "weapon_id": "socket_bayonet"
+     }
+    ],
+    "note": "Doubleday, 14 December 1863 (p. 246), on the charge at the railroad cut: the Sixth Wisconsin led the charge ordered by Lieut. Col. Dawes. It shows the bayonet carried and used; the pattern is not named."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 246,
+   "offset": 822224,
+   "quote": "The Ninety-fifth New York \"Volunteers, Colonel Biddle, and the Fourteenth Brooklyn, under Colonel Fowler, joined in the charge; the cut was carried at the point of the bayonet",
+   "note": "Doubleday, 14 December 1863 (p. 246), on the charge at the railroad cut: the Sixth Wisconsin led the charge ordered by Lieut. Col. Dawes. It shows the bayonet carried and used; the pattern is not named. Day: the passage lies in the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "anchor": [
+    {
+     "text": "Meredith's regiments (the Sixth Wisconsin), a gallant body",
+     "offset": 821719
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0353",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_printed_not_as_printed",
+    "what_is_wrong": "value.weapons[0].printed is 'the railroad cut was carried at the point of the bayonet'; the sentence prints 'the cut was carried at the point of the bayonet' ('railroad cut' is in the sentence before). The quote also carries a stray quotation mark ('New York \"Volunteers') that the scan does not print (the text layer does). Unit, day (1 July, no later day through offset 837100) and the weapon are right.",
+    "proposed_correction": "printed: 'the cut was carried at the point of the bayonet' (quote may drop the stray mark and say so).",
+    "source_passage_evidence": "scan p.246 (pdf 270, 300 dpi): 'The Ninety-fifth New York Volunteers, Colonel Biddle, and the Fourteenth Brooklyn, under Colonel Fowler, joined in the charge; the cut was carried at the point of the bayonet' - no quotation mark and no 'railroad' in this sentence; unit: Sixth Wisconsin (anchor names it)"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0354",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0354",
+   "unit_id": "us-1c-1d-cutler-95ny",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the railroad cut was carried at the point of the bayonet",
+      "weapon_id": "socket_bayonet"
+     }
+    ],
+    "note": "Doubleday, 14 December 1863 (p. 246), on the charge at the railroad cut: the Ninety-fifth New York. It shows the bayonet carried and used; the pattern is not named."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 246,
+   "offset": 822224,
+   "quote": "The Ninety-fifth New York \"Volunteers, Colonel Biddle, and the Fourteenth Brooklyn, under Colonel Fowler, joined in the charge; the cut was carried at the point of the bayonet",
+   "note": "Doubleday, 14 December 1863 (p. 246), on the charge at the railroad cut: the Ninety-fifth New York. It shows the bayonet carried and used; the pattern is not named. Day: the passage lies in the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0354",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_printed_not_as_printed",
+    "what_is_wrong": "value.weapons[0].printed is 'the railroad cut was carried at the point of the bayonet'; the sentence prints 'the cut was carried at the point of the bayonet' ('railroad cut' is in the sentence before). The quote also carries a stray quotation mark ('New York \"Volunteers') that the scan does not print (the text layer does). Unit, day (1 July, no later day through offset 837100) and the weapon are right.",
+    "proposed_correction": "printed: 'the cut was carried at the point of the bayonet' (quote may drop the stray mark and say so).",
+    "source_passage_evidence": "scan p.246 (pdf 270, 300 dpi): 'The Ninety-fifth New York Volunteers, Colonel Biddle, and the Fourteenth Brooklyn, under Colonel Fowler, joined in the charge; the cut was carried at the point of the bayonet' - no quotation mark and no 'railroad' in this sentence; unit: 95th New York"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0355",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0355",
+   "unit_id": "us-1c-1d-cutler-84ny",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the railroad cut was carried at the point of the bayonet",
+      "weapon_id": "socket_bayonet"
+     }
+    ],
+    "note": "Doubleday, 14 December 1863 (p. 246), on the charge at the railroad cut: the Fourteenth Brooklyn. It shows the bayonet carried and used; the pattern is not named."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 246,
+   "offset": 822224,
+   "quote": "The Ninety-fifth New York \"Volunteers, Colonel Biddle, and the Fourteenth Brooklyn, under Colonel Fowler, joined in the charge; the cut was carried at the point of the bayonet",
+   "note": "Doubleday, 14 December 1863 (p. 246), on the charge at the railroad cut: the Fourteenth Brooklyn. It shows the bayonet carried and used; the pattern is not named. Day: the passage lies in the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0355",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_printed_not_as_printed",
+    "what_is_wrong": "value.weapons[0].printed is 'the railroad cut was carried at the point of the bayonet'; the sentence prints 'the cut was carried at the point of the bayonet' ('railroad cut' is in the sentence before). The quote also carries a stray quotation mark ('New York \"Volunteers') that the scan does not print (the text layer does). Unit, day (1 July, no later day through offset 837100) and the weapon are right.",
+    "proposed_correction": "printed: 'the cut was carried at the point of the bayonet' (quote may drop the stray mark and say so).",
+    "source_passage_evidence": "scan p.246 (pdf 270, 300 dpi): 'The Ninety-fifth New York Volunteers, Colonel Biddle, and the Fourteenth Brooklyn, under Colonel Fowler, joined in the charge; the cut was carried at the point of the bayonet' - no quotation mark and no 'railroad' in this sentence; unit: Fourteenth Brooklyn = 84th New York"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0015",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0015",
+   "unit_id": "us-1c-2d-paul",
+   "field": "commander",
+   "value": {
+    "name": "Paul",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "role": "commanding the brigade",
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "fell severely wounded while directing his command"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 249,
+   "offset": 833839,
+   "quote": "I was deprived of the services of the veteran commander of the First Brigade, Brigadier-General Paul, who fell, severely -wounded, -while gallantly directing and encouraging his command.",
+   "note": "Day: the passage is the 1 July narrative of the division (Baxter, Paul, \"from about noon until nearly 5 p. m.\" and the withdrawal to the cemetery); the quoted report opens with the operations of the 1st. Tier inferred: the report opens 'On the eventful morning of July 1' about 21,600 characters before the quote; the day is the narrative day of the report, not a token beside the quote.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0015",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "quote_not_as_printed_and_speaker",
+    "what_is_wrong": "(1) The quote reads 'severely -wounded, -while gallantly directing'; the scan (p. 249) and the held text layer (offset 833839) both print 'severely wounded, while' - the two hyphens are in neither. (2) The sentence is not Doubleday's: it is General Robinson's report printed as an extract ('General Robinson says:', small type) inside Doubleday's report, so 'I was deprived of the services' is Robinson's; the note never says so and cites the passage as the division's 1 July narrative of 'the quoted report'. Day (1 July), rank (Brigadier-General printed) and the wound are right.",
+    "proposed_correction": "quote: 'I was deprived of the services of the veteran commander of the First Brigade, Brigadier-General Paul, who fell, severely wounded, while gallantly directing and encouraging his command.'; note: 'Robinson's words, an extract printed in Doubleday's report (OR27-1-R029 p. 249) after \"General Robinson says:\"; \"from about noon until nearly 5 p. m.\" in the same extract'.",
+    "source_passage_evidence": "scan p.249 (pdf 273, 300 dpi): 'General Robinson says: The enemy now made repeated attacks on the division ... In one of these attacks I was deprived of the services of the veteran commander of the First Brigade, Brigadier-General Paul, who fell, severely wounded, while gallantly directing and encouraging his command. ... from about noon until nearly 5 p. m.' (small type)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0357",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0357",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a gallant bayonet charge, led by Colonel Wister in person",
+      "weapon_id": "socket_bayonet"
+     }
+    ],
+    "note": "Doubleday, 14 December 1863 (p. 249): the 150th Pennsylvania under Lieut. Col. Huidekoper."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 249,
+   "offset": 837007,
+   "quote": "changed front forward and met the enemy precisely as Dwight had met them, with two volleys of musketry and a gallant bayonet charge, led by Colonel Wister in person",
+   "note": "Doubleday, 14 December 1863 (p. 249): the 150th Pennsylvania under Lieut. Col. Huidekoper. Day: the passage lies in the report's narrative of the first day (the report names July 1 earlier and no later day before the quote). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0357",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_says_what_source_does_not_say",
+    "what_is_wrong": "Note says 'The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading'. The unit is named in the same sentence, eight words before the quote begins: 'the One hundred and fiftieth Regiment, under Lieutenant-Colonel Huidekoper, changed front forward and met the enemy ...' (the quote starts at 'changed front forward'). The line has no anchor, so the unit and Huidekoper (value.note) stand on words that neither the quote nor an anchor carries; there is no 'list' or 'heading' involved (compare DEC-QC21-TIERSENTENCE).",
+    "proposed_correction": "Start the quote at 'the One hundred and fiftieth Regiment, under Lieutenant-Colonel Huidekoper, changed front forward ...' (or anchor that clause) and replace the note's sentence with 'The unit and Lieut. Col. Huidekoper are named in the same sentence before the quote; the weapon pattern is not named, so the line is inferred'.",
+    "source_passage_evidence": "scan p.249 (pdf 273, 300 dpi) bottom: 'The rebels now advanced from the northwest to flank the two regiments in the road, but the One hundred and fiftieth Regiment, under Lieutenant-Colonel Huidekoper, changed front forward and met the enemy precisely as Dwight had met them, with two volleys of musketry and a gallant bayonet charge, led by Colonel Wister in person; this dispersed them.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0446",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0446",
+   "unit_id": "us-1c",
+   "field": "strength",
+   "value": {
+    "low": 8200,
+    "high": 8200,
+    "men": "not_stated",
+    "scope": "First Corps on entering the battle of 1 July",
+    "text_figure": "about 8,200 men",
+    "note": "Doubleday, 14 December 1863 (p. 251): the scanned page reads 8,200; the OCR text of the volume prints 8,300; the same paragraph prints about 8,200 again three sentences on."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 251,
+   "offset": 842664,
+   "quote": "The First Corps only consisted of about 8,200 men when it entered the battle.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 275,
+    "dpi": 300
+   },
+   "supersedes": "us-1c:0134",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "note": "Doubleday's report (OR27-1-R029, dated December 14, 1863): the paragraph states the strength of the First Corps 'when it entered the battle' and follows his account of the day's fight and of the withdrawal through the town; the quoted sentence prints no day. The report's account of the day opens \"On the eventful morning of July 1, between 7 and 8 o'clock\" (30,464 characters before the quotation).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863."
+     }
+    }
+   ],
+   "image_read": {
+    "pdf_page": 275,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0446.png",
+     "sha256": "3427d7661678c0fe05e8f914edb6a9f866ca6861c94ac6e303aeb08c29ed6389",
+     "box": [
+      217,
+      790,
+      1568,
+      932
+     ]
+    },
+    "ocr_reading": "The First Corps only consisted of about 8,300 men when it entered the battle.",
+    "printed_reading": "The First Corps only consisted of about 8,200 men when it entered the battle.",
+    "changes": [
+     {
+      "ocr": "8,300",
+      "printed": "8,200"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0446",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_count_wrong",
+    "what_is_wrong": "value.note says the same paragraph 'prints about 8,200 again three sentences on'. The second 8,200 is in the sixth sentence of the paragraph, five sentences after the first (reduced to 2,450 / A. P. Hill's corps ... 30,000 more / Its two divisions ... 20,000 men / Reserves amounting to 20,000 ... march / When that part of the Eleventh Corps ... about 8,200). The line is superseded by us-1c:0494 (whose note has no count). The note's '30,464 characters' is 30,496 by offsets (842664 - 812168); trivial.",
+    "proposed_correction": "'again in the last sentence of the paragraph, five sentences on'.",
+    "source_passage_evidence": "scan p.251 (pdf 275, 300 dpi): first sentence 'about 8,200 men' (the 2 is slightly inked but a 2, same shape as the second), 'reduced ... to about 2,450.', last sentence '... which in the beginning only contained about 8,200.' stored crop digit-reads/us-1c-0446.png shows the located row and 8,200."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0135",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0135",
+   "unit_id": "us-1c",
+   "field": "strength",
+   "value": {
+    "low": 8200,
+    "high": 8200,
+    "men": "not_stated",
+    "scope": "First Corps in the beginning of the battle of 1 July",
+    "text_figure": "about 8,200",
+    "note": "Doubleday, 14 December 1863 (p. 251); a second estimate in the same report as the 8,300."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 251,
+   "offset": 843525,
+   "quote": "was thrown upon the First Corps, which in the beginning only contained about 8,200.",
+   "conflict": {
+    "key": "us-1c|strength|entering-battle",
+    "alt": "B"
+   },
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "note": "as_of is 1 July 1863: the scope of this line names the day.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 812168,
+     "text": "On the eventful morning of July 1, between 7 and 8 o'clock.",
+     "context": {
+      "offset": 810475,
+      "text": "Washington, D. C, December 14, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0135",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "stale_note_superseded_line",
+    "what_is_wrong": "value.note says this is 'a second estimate in the same report as the 8,300'. The scan prints 8,200 in both places; there is no 8,300 in the report (the 8,300 is a text-layer misprint). The line is superseded by us-1c:0447 (which says so) and then us-1c:0495, so no active line carries the false clause.",
+    "proposed_correction": "None needed if superseded lines are retired; otherwise 'a second statement in the same report (the first is read 8,200 on the scan; its text layer prints 8,300)'.",
+    "source_passage_evidence": "scan p.251: '... a force of 30,000 men was thrown upon the First Corps, which in the beginning only contained about 8,200.' read; first sentence of the paragraph 8,200 too."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0580",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0580",
+   "unit_id": "us-1c-1d-meredith-6wi",
+   "field": "officer",
+   "value": {
+    "name": "Edward P. Brooks",
+    "rank": "Adjutant",
+    "rank_printed": "Adjt.",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "adjutant; threw a body of men into the railroad cut to enfilade the rebel line"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 254,
+   "offset": 859757,
+   "quote": "In the Sixth Wisconsin, Adjt. Edward P. Brooks is mentioned for greatly aiding the successful capture of the two regiments in the railroad cut, by throwing a body of men into the cut so as to enfilade the rebel line.",
+   "note": "",
+   "anchor": [
+    {
+     "text": "Lieutenant-Colonel MiUer, commanding the One hundred and forty-seventh New York Volunteers, was severely wounded at the head of his regiment on the 1st instant.",
+     "offset": 855108
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0580",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_day_from_other_units_anchor",
+    "what_is_wrong": "tier documented and as_of 1 July rest on an anchor ('Lieutenant-Colonel Miller ... on the 1st instant', offset 855108, 4,649 characters before the quote) that is about the 147th New York in the Cutler paragraph; the quote itself prints no day, and the note is empty. The 19th Indiana siblings from the same paragraph (us-1c:0297-0298, 0554-0569) are inferred with a note saying the day comes from a paragraph on another brigade.",
+    "proposed_correction": "Either tier inferred with the sentence the 19th Indiana lines carry (day taken from the account of the 1st instant earlier in the report, p.253-254), or add the sentence that dates the Sixth Wisconsin capture of the railroad-cut regiments to 1 July in the same section; give the note a content.",
+    "source_passage_evidence": "scan p.254 (pdf 278): 'In the Sixth Wisconsin, Adjt. Edward P. Brooks is mentioned for greatly aiding the successful capture of the two regiments in the railroad cut'; name, rank and regiment right; no day in the sentence; the anchor sentence on p.253 (pdf 277) is about the 147th New York"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0607",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0607",
+   "unit_id": "us-1c",
+   "field": "officer",
+   "value": {
+    "name": "Edward C. Baird",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "assistant adjutant-general (Major and assistant adjutant-general of the Third Division in the report of Colonel Dana); the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 867102,
+   "quote": "Lieutenant-Colonel [Charles E.\" Livingston, acting assistant inspector-general; Captain [Edward C. Baird, assistant adjutant-general; Captain [Eminel P.] Halstead, assistant adjutant-general; Lieutenants [Henry T.] Lee and [Benjamin T.] Marten, aides-de-camp; Lieutenant [Harry C] Egbert, commissary of musters; Lieutenant [Frank H.] Cowdrey, assistant commissary of musters; Lieutenant [Harrison] Lambdin, acting aide-decamp, all distinguished on other fields of battle, were equally distinguished on the present occasion.",
+   "anchor": [
+    {
+     "text": "commendation Ca^ptain Reynolds, whose heroism was",
+     "offset": 866236
+    }
+   ],
+   "note": "The quoted passage does not name the unit; the unit is named only by the report heading or the table heading, so the line is inferred. The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0607",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_note_fact_not_in_quote_or_anchor",
+    "what_is_wrong": "value.note says '(Major and assistant adjutant-general of the Third Division in the report of Colonel Dana)'. Neither the quote nor the anchor prints it, and the line's note neither cites it nor says it conflicts with the printed rank Captain (sibling us-1c:0605 cites Newton for the same kind of addition). The passage exists: Dana's report (OR27-1 p.338, offset 1169284) is addressed 'Maj. E. C. Baird, Asst. Adjt. Gen., Third Div., First Army Corps'. That the Baird of Doubleday's staff list is that man is an identification the line does not state as inferred.",
+    "proposed_correction": "Cut the parenthesis from value.note, or keep it with the citation 'Dana's report, OR27-1 p. 338, is addressed to Maj. E. C. Baird, Asst. Adjt. Gen., Third Div., First Army Corps; Doubleday's list prints Captain [Edward C.] Baird; the identity of the two is inferred' in the note.",
+    "source_passage_evidence": "scan p.256 (pdf 280, 300 dpi) prints 'Captain [Edward C.] Baird, assistant adjutant-general'; the only other Baird in OR27-1 pp.155-300 is in this list; text layer offset 1169284 (p.338, pdf 361) prints 'Maj. E. C. Baird, Asst. Adjt. Gen., Third Div., First Army Corps' as the addressee"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0610",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0610",
+   "unit_id": "us-1c",
+   "field": "officer",
+   "value": {
+    "name": "Benjamin T. Marten",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenants",
+    "role": "aide",
+    "company": null,
+    "event": "other",
+    "note": "aide-de-camp (the aide whom Doubleday sent to Wadsworth for instructions on 1 July, printed Marten); the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 867102,
+   "quote": "Lieutenant-Colonel [Charles E.\" Livingston, acting assistant inspector-general; Captain [Edward C. Baird, assistant adjutant-general; Captain [Eminel P.] Halstead, assistant adjutant-general; Lieutenants [Henry T.] Lee and [Benjamin T.] Marten, aides-de-camp; Lieutenant [Harry C] Egbert, commissary of musters; Lieutenant [Frank H.] Cowdrey, assistant commissary of musters; Lieutenant [Harrison] Lambdin, acting aide-decamp, all distinguished on other fields of battle, were equally distinguished on the present occasion.",
+   "anchor": [
+    {
+     "text": "commendation Ca^ptain Reynolds, whose heroism was",
+     "offset": 866236
+    }
+   ],
+   "note": "The quoted passage does not name the unit; the unit is named only by the report heading or the table heading, so the line is inferred. The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0610",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_note_wrong_attribution",
+    "what_is_wrong": "value.note says Doubleday 'sent [Marten] to Wadsworth for instructions on 1 July'. The report prints 'I had previously sent an aide (Lieutenant Marten) to the general for instructions. He returned with orders for me to attend to the Millerstown road' (p.244, offset 814359). The general last named is Reynolds ('General Reynolds had directed his line of battle to be formed, and was himself superintending the placing of Cutler's brigade as I rode up'); Wadsworth is named only as the division overtaken earlier. The report does not name Wadsworth as the recipient. The passage is neither the quote nor an anchor and is not cited on p.244.",
+    "proposed_correction": "Replace by: 'Doubleday's report (p. 244) says he had sent an aide, Lieutenant Marten, 'to the general for instructions' on 1 July before the line was formed; the general is not named (the general last named is Reynolds).' or drop the clause.",
+    "source_passage_evidence": "text layer offset 814359 (leaf 267, printed p.244): 'General Reynolds had directed his line of battle ... I had previously sent an aide (Lieutenant Marten) to the general for instructions. He returned with orders for me to attend to the Millerstown road'; the staff list scan p.256 prints '[Benjamin T.] Marten, aides-de-camp'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0630",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0630",
+   "unit_id": "us-1c-1d-meredith",
+   "field": "officer",
+   "value": {
+    "name": "John G. Stephenson",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "role": "aide",
+    "company": null,
+    "event": "other",
+    "note": "the Librarian of Congress, acted as volunteer aide to General Meredith; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 868507,
+   "quote": "Colonel I^John G.] Stephenson, Librarian of Congress, acted as volunteer aide to General Meredith. He exposed himself freely on all occasions, and rendered many valuable services.",
+   "note": "The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0630",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_wider_than_unit_record",
+    "what_is_wrong": "as_of 1-3 July for a volunteer aide to General Meredith. Doubleday's own paragraph (p.254) says Meredith was injured and sent in no report, and the brigade's own report (Robinson, us-1c:0011) has Robinson ordered to take command of the brigade on arriving at the cemetery on 1 July; Meredith thus left the command on 1 July and his volunteer aide served him then. The note only says the quote prints no day.",
+    "proposed_correction": "Narrow to 1 July at tier inferred with a note naming Robinson's report (and that no held text names Stephenson), or add to the note that the days of Meredith's absence were not checked; keep 1-3 July only if a held text puts Meredith back on the field on 2 or 3 July.",
+    "source_passage_evidence": "scan p.256 (pdf 280, 300 dpi) prints 'Colonel [John G.] Stephenson, Librarian of Congress, acted as volunteer aide to General Meredith. He exposed himself freely on all occasions'; no other held text names Stephenson (searched OR27-1,2,3, MI-GB-1889, IN-1913, Fox)"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0615",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0615",
+   "unit_id": "us-1c",
+   "field": "officer",
+   "value": {
+    "name": "William Riddle",
+    "rank": "Major",
+    "rank_printed": "Major",
+    "role": "aide",
+    "company": null,
+    "event": "other",
+    "note": "one of General Reynolds' aides, who volunteered his services to Doubleday on 1 July; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 868714,
+   "quote": "I am much indebted, too, to Major [William] Riddle and Captains [Craig W.] Wadsworth and [Robert W.] Mitchell (General Reynolds' aides), who kindly volunteered their services and were of great assistance;",
+   "note": "The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0615",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_note_day_not_printed",
+    "what_is_wrong": "value.note says Riddle 'volunteered his services to Doubleday on 1 July'. The quote ('who kindly volunteered their services and were of great assistance') prints no day and the line's own note says 'The quote does not state the day; as_of is the span of the battle, 1 to 3 July'; the line is tier documented. The sibling us-1c:0616 (Wadsworth) says only 'who volunteered their services'. 1 July is an inference (Reynolds fell on 1 July) that is not marked as one.",
+    "proposed_correction": "Value.note: 'one of General Reynolds' aides, who volunteered their services'; or, if the day is wanted, mark the line inferred and say in the note that 1 July is read from Reynolds' death on that day.",
+    "source_passage_evidence": "scan p.256 (pdf 280, 300 dpi) prints 'Major [William] Riddle and Captains [Craig W.] Wadsworth and [Robert W.] Mitchell (General Reynolds' aides), who kindly volunteered their services and were of great assistance'"
+   }
+  ]
+ }
+]

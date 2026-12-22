@@ -1,0 +1,1001 @@
+[
+ {
+  "id": "us-12c:0096",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0096",
+   "unit_id": "us-12c-2d-greene-102ny",
+   "field": "commander",
+   "value": {
+    "name": "James C. Lane",
+    "rank": "Colonel",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "detail": "wounded about 9 p.m."
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R311",
+   "printed_page": 865,
+   "offset": 3049118,
+   "quote": "Colonel Lane was wounded about 9 p. m.",
+   "supersedes": "us-12c:0082",
+   "anchor": [
+    {
+     "text": "and the One hundred and second New York was ordered to",
+     "offset": 3048003
+    }
+   ],
+   "note": "The sentence is in the closing tribute and names no day. The report heading is \"battle of Gettysburg, July 1, 2, and 3\" but the engagement narrated begins shortly after 6 p.m. of the day after the march and position of the first day (the 3.30 a.m. recommencement of the engagement follows the night in which the sentence sits), and the closing section covers the day to its end (the regiment in reserve from 4 p.m. on the 3d), so the wound at about 9 p.m. is of the evening of 2 July or 3 July: 2 to 3 July (not 1 July, when the regiment only marched and took position). The report prints \"Colonel Lane\" only; the full name James C. Lane is from the organization table (OR27-1 p. 166), and the quoted sentence gives no day, so the date of the wound is not set; the 102d New York is named only by the anchor. The division's report (OR27-1) prints of the regiment's colonel 'Col. J. C. Lane (who was severely wounded on the night of the 3d instant ...)', which puts the night on 3 July, while this report's own account places the hour, about 9 p.m., in the night that precedes its 3.30 a.m. recommencement of the engagement, that is 2 July: the two statements differ and the line keeps the span of 2 to 3 July.",
+   "derived_from": [
+    "us-12c:0082"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0096",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statement_and_day",
+    "what_is_wrong": "note says 'The division's report prints of the regiment's colonel Col. J. C. Lane (who was severely wounded on the night of the 3d instant ...)', which puts the night on 3 July. The passage is Greene's brigade report (R307, p.857), not the division's, and the scan prints 'the night of the 2d instant' (the layer misprints 2d as 3d; DAYTOKENS row 3020894 misread). So the two reports agree on the night of 2 July and the claimed disagreement does not exist; Stegman's 'about 9 p. m.' sits in the account of the night of 2 July before the 3.30 a.m. recommencement. as_of 1863-07-02/1863-07-03 is therefore too wide: the wound is of 2 July.",
+    "proposed_correction": "as_of 1863-07-02; note: Greene's report (OR27-1-R307 p. 857) prints 'Col. J. C. Lane (who was severely wounded on the night of the 2d instant ...' (layer '3d'), agreeing with Stegman's 'about 9 p. m.' in the night of 2 July.",
+    "source_passage_evidence": "scan p.857 (pdf 881, 300 dpi): 'One hundred and second, Col. J. C. Lane (who was severely wounded on the night of the 2d instant while gallantly discharging his duty, and obliged to resign the command to Capt. L. R. Stegman)'; qc24/DAYTOKENS.json [1,880,857,3020894,'3d' -> '2d', misread]; Stegman p.865 'About 9 p. m.' follows 'The firing ceased along the line about 9.30 p. m.' text order: night of 2 July"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0214",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0214",
+   "unit_id": "us-12c-art-pae",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 1
+    },
+    "wounded": {
+     "total": 2
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "section",
+    "note": "the section of three guns of Knap's battery under Lieutenant Geary"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R314",
+   "printed_page": 870,
+   "offset": 3065832,
+   "quote": "In this engagement, or artillery duel, Lieutenant Geary had 1 killed and 2 wounded;",
+   "note": "Muhlenberg's report of the three guns of the battery under Lieutenant Geary on 2 July; the return (OR27-1-R013 p. 185) prints for the whole battery 3 wounded and no killed (Pennsylvania Light, Battery E), while Muhlenberg prints 1 killed and 2 wounded for the section under Lieutenant Geary: both count 3 men, the report puts one of them among the killed and the return among the wounded, and the two are of different scope (a section, the battery). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0214",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "missing_conflict_key",
+    "what_is_wrong": "Muhlenberg's 1 killed and 2 wounded for Geary's section on 2 July against the return's 3 wounded and no killed for the whole battery (us-art-corps:0193): a section's killed cannot exceed its battery's, so the two are rival statements of one loss. The note says 'different scope' but the line carries neither a shared conflict key nor a distinct_basis (DEC-QC25C-RETURNKEY).",
+    "proposed_correction": "give both a shared conflict key, or a distinct_basis that says why they are not rivals",
+    "source_passage_evidence": "scan p.870 (pdf 894): 'In this engagement, or artillery duel, Lieutenant Geary had 1 killed and 2 wounded'; us-art-corps:0193 row 0 killed / 3 wounded"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0277",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0277",
+   "unit_id": "us-12c-art",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two rifle batteries (ten guns)",
+      "count": 10,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "10pdr_parrott"
+      ]
+     },
+     {
+      "printed": "two light 12-pounder batteries (ten guns)",
+      "count": 10,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 20,
+    "state": "present",
+    "scope": "brigade"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-03T04:30",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R314",
+   "printed_page": 870,
+   "offset": 3067781,
+   "quote": "At 4.30 a. m. the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 894,
+    "dpi": 140
+   },
+   "note": "Muhlenberg's report on the morning of 3 July: the four batteries of the brigade. The OCR misprints rifle and 12-pounder; the scanned page (p. 870) reads as quoted. Hunt's figures for the four batteries add to the same total (6 + 4 + 4 + 6).",
+   "anchor": [
+    {
+     "text": "Lieut. Edward D. Muhlenberg, Fourth U. 8.",
+     "offset": 3061738
+    },
+    {
+     "text": "On the morning of the 3d, at 1 a.",
+     "offset": 3067349
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0277",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_state",
+    "what_is_wrong": "value state 'present' for a sentence that prints the batteries 'opened, and fired for fifteen minutes ... Commenced at 5.30 a. m., and continued firing'; the printed state is engaged (compare 0279, 0278).",
+    "proposed_correction": "state engaged",
+    "source_passage_evidence": "scan p.870 (pdf 894): 'At 4.30 a. m. the two rifle batteries (ten guns) and the two light 12-pounder batteries (ten guns) opened, and fired for fifteen minutes'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0262",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0262",
+   "unit_id": "us-art-reserve-taft-1ctheavy",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [
+     "Battery B",
+     "Battery M"
+    ],
+    "companies_present": 0,
+    "attached": null,
+    "strength_includes_detachment": null,
+    "detail": "ordered to Westminster to remain with the supply train"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R315",
+   "printed_page": 872,
+   "offset": 3073671,
+   "quote": "were ordered to Westminster, to remain with the supply train",
+   "note": "Tyler on the two batteries of 4 1/2-inch guns (B and M, 1st Connecticut): ordered to Westminster on 2 July. The organization table marks both * (not engaged). The order to Westminster is printed without a day; the heading 'July 2.' of the entry stands 644 characters before the quote, more than a quotation of 600 characters can reach, so the line stays inferred.",
+   "anchor": [
+    {
+     "text": "(B and M, First Connecticut Artillery)",
+     "offset": 3073626
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 3073027,
+     "text": "July 2. \u2014 In the morning I moved from camp with my brigades, and placed them",
+     "context": {
+      "offset": 3071551,
+      "text": "Junction, Va., August 30, 1863. General: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0262",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_unsupported_table_reading",
+    "what_is_wrong": "note says 'The organization table marks both * (not engaged)'; the table prints the asterisk on Batteries B and M (p.168) but the footnote text '* With Huey's Cavalry Brigade, and not engaged in the battle' stands on p.167 and belongs to Battery C, 3d U. S.; no footnote on p.168 explains the asterisks of B and M. 'Not engaged' is an inference.",
+    "proposed_correction": "Note: 'The table marks both with an asterisk; the footnote of the preceding page reads ...'",
+    "source_passage_evidence": "scan p.168 (pdf 192): '1st Connecticut Heavy, Battery B,* ... Battery M,*' ; p.167 footnote '* With Huey's Cavalry Brigade, and not engaged in the battle.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0250",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0250",
+   "unit_id": "us-art-reserve-mcgilvery-9ma",
+   "field": "commander",
+   "value": {
+    "name": "Richard S. Milton",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2,
+    "role": "commanding the battery after the other officers were killed or wounded",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-02",
+     "detail": "the command of the battery devolved on him after every other officer had been killed or wounded"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R315",
+   "printed_page": 875,
+   "offset": 3085845,
+   "quote": "Lieutenant Milton, upon whom the command of his battery devolved after every other officer belonging to it had been either killed or wounded",
+   "supersedes": "us-art-reserve-horse:0043",
+   "note": "Tyler on the officers named for their conduct; Milton's own report says he found himself in command of the battery on the evening of 2 July. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote prints the surname; the full name Richard S. Milton is that of the organization table (OR27-1 p. 167: \"Lieut. Richard S. Milton\").",
+   "derived_from": [
+    "us-art-reserve-horse:0043"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0250",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_time_of_day_not_printed",
+    "what_is_wrong": "note says Milton's report says he found himself in command 'on the evening of 2 July'; Milton prints no hour for it (he retired his section, 'found myself in command of the battery', then withdrew to park 'it being then 9 p. m.'); the 9 p.m. is the parking, and Tyler's passage prints no day. Day 2 July is right by Milton's narrative; 'evening' is not printed.",
+    "proposed_correction": "Note: 'Milton's own report (R320, p. 886) has him in command after retiring his section on 2 July and in park at 9 p. m.'",
+    "source_passage_evidence": "OR27-1-R320 text: 'Having succeeded in retiring my section, I found myself in command of the battery. ... went into park, it being then 9 p. m.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0240",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0240",
+   "unit_id": "us-art-reserve",
+   "field": "ammunition",
+   "value": {
+    "rounds_expended": 11653,
+    "rounds_on_hand": null,
+    "by_type": {}
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R315",
+   "printed_page": 876,
+   "offset": 3088720,
+   "quote": "Rounds of anununition expended, about 11, 653",
+   "note": "Tyler's statement of 4 July (the OCR prints anununition and 11, 653). The asterisks and the footnote 'But see revised statement, p. 187' of the statement stand beside its two casualty lines (officers wounded; privates killed, wounded, and missing), not beside the rounds expended.",
+   "waive_numbers": "the OCR prints 11, 653 with a comma and a space for 11,653",
+   "anchor": [
+    {
+     "text": "From the ammunition train, as already stated, seventy wagon-loads were issued on the night of the 2d to the batteries of the army, and, as shown by the report of my ordnance officer, 10,090 rounds were issued to batteries outside of the reserve during the battle.",
+     "offset": 3083852
+    },
+    {
+     "text": "My thanks are also due Captain Robertson, who did excellent service in withdrawing the reserve batteries during the confusion attending the heavy cannonading of the 3d, and upon whom devolved the command of the batteries during a temporary indisposition that succeeded the fall from my horse.",
+     "offset": 3087821
+    },
+    {
+     "text": "servant, R. O. TYLER, Brigadier- General of",
+     "offset": 3088222
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0240",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_day_basis",
+    "what_is_wrong": "documented line: the quote stands in Tyler's separate statement dated 'Near Gettysburg, Pa., July 4, 1863\u20142 p. m.'; its as_of 2 to 3 July is carried only by anchors of the earlier report (night of the 2d, the 3d), which that dateline separates from the quote (DEC-QC22-PRINTEDDAY); the statement itself prints no battle day for the rounds expended.",
+    "proposed_correction": "tier inferred with the days named in the note, or as_of the span the statement describes with a basis",
+    "source_passage_evidence": "scan p.876 (pdf 900, 300 dpi): 'Headquarters Artillery Reserve, Near Gettysburg, Pa., July 4, 1863\u20142 p. m. ... Rounds of ammunition expended, about 11,653 / on hand 3,900'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0251",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0251",
+   "unit_id": "us-art-reserve-ransom",
+   "field": "commander",
+   "value": {
+    "name": "Dunbar R. Ransom",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the brigade",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02",
+     "detail": "wounded while with Turnbull's battery"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R317",
+   "printed_page": 880,
+   "offset": 3103460,
+   "quote": "Capt. D. R. Ransom commanded the brigade, and was with Lieutenant TurnbuU's battery at the time he was wounded.",
+   "supersedes": "us-art-reserve-horse:0025",
+   "note": "Weir on the brigade commander (the OCR prints TurnbuU's); Tyler calls him severely wounded by a sharpshooter while reconnoitering a position for his guns. The quote prints the name without the given name Dunbar; the full name Dunbar R. Ransom is printed in another passage of the same source. The line is inferred: the given name Dunbar is read from another passage, not from the quote or an anchor.",
+   "anchor": [
+    {
+     "text": "Gettysburg. July 2. - Left camp near Taneytown, Md., and marched",
+     "offset": 3099824
+    }
+   ],
+   "derived_from": [
+    "us-art-reserve-horse:0025"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0251",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_day_basis",
+    "what_is_wrong": "the quote is Weir's closing sentence, after his 'July 3. \u2014 Replenished ammunition' section and the casualty/ammunition lines; the anchor 'July 2. - Left camp near Taneytown' is separated from it by the July 3 heading (DEC-QC22-PRINTEDDAY), and neither Weir nor Tyler dates the wound in this sentence. The day 2 July rests on Tyler's account that Turnbull's battery went forward on 2 July, which the note does not give.",
+    "proposed_correction": "as_of 1863-07-02/1863-07-03 or note the basis (Tyler OR27-1-R315 p. 873, Turnbull's battery on 2 July)",
+    "source_passage_evidence": "OR27-1-R317 text order: 'July 2.' ... 'July 3. \u2014 Replenished ammunition' ... 'Capt. D. R. Ransom commanded the brigade, and was with Lieutenant Turnbull's battery at the time he was wounded.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0167",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0167",
+   "unit_id": "us-art-reserve-taft-2ct",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "four James rifled guns",
+      "count": 4,
+      "type_id": "14pdr_james_rifle",
+      "type_candidates": []
+     },
+     {
+      "printed": "two howitzers",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R318",
+   "printed_page": 883,
+   "offset": 3115567,
+   "quote": "First [Second] Connecticut, four James rifled and two howitzers",
+   "note": "McGilvery's list of the batteries of his line on the morning of 3 July (the First is bracketed as a correction to the Second Connecticut in the printed report)."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0167",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_reversed_bracket",
+    "what_is_wrong": "note says 'the First is bracketed as a correction to the Second Connecticut'; the scan prints 'First [Second] Connecticut': 'First' is the printed word and '[Second]' is the editors' bracketed correction (same convention 'First [Fifth] Regulars' on the same page). The note states the reverse of what the page prints. Value (4 James rifled, 2 howitzers, 2d Connecticut) and as_of are right.",
+    "proposed_correction": "Note: '(the printed report has 'First', corrected in brackets to '[Second] Connecticut')'.",
+    "source_passage_evidence": "scan p.883 (pdf 907, 300 dpi): 'First [Second] Connecticut, four James rifled and two howitzers;' and 'Battery I, First [Fifth] Regulars'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0127",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0127",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 4
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 16
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R319",
+   "printed_page": 885,
+   "offset": 3123417,
+   "quote": "During the two days I fired 690 rounds; lost 1 officer, wounded; 4 men killed and 16 wounded, and 40 horses killed",
+   "note": "Phillips's report for the two days, Battery E (5th Massachusetts); the return gives 21 and includes the 10th New York Battery attached. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The two days are those of the report, 'the action of July [2] and 3' (the OCR prints 3 and 3): the battery marched from Taneytown on the morning of the 2d and was in action at daylight of the 3d, so the period and as_of are 2 to 3 July 1863.",
+   "waive_numbers": "the officer is the one officer wounded of the passage (1 officer, wounded)",
+   "conflict": {
+    "key": "us-art-reserve-mcgilvery-5ma|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0127",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_overstates",
+    "what_is_wrong": "note says the battery 'was in action at daylight of the 3d'; Phillips prints 'At daylight on the 3d, I was ordered to the front, and took position'; the fire opened about 1 p.m. after a half hour of silence. The span 2 to 3 July is right.",
+    "proposed_correction": "Note: 'in position at daylight of the 3d'",
+    "source_passage_evidence": "OR27-1-R319 text and scan p.885: 'At daylight on the 3d, I was ordered to the front, and took position ... About 1 o'clock the enemy opened a heavy fire'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0227",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0227",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "ammunition",
+   "value": {
+    "rounds_expended": 690,
+    "rounds_on_hand": null,
+    "by_type": {}
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R319",
+   "printed_page": 885,
+   "offset": 3123417,
+   "quote": "During the two days I fired 690 rounds",
+   "note": "Phillips's report for the two days (2 and 3 July 1863: marched on the morning of the 2d, in action at daylight of the 3d). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0227",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_incomplete",
+    "what_is_wrong": "Note says the battery was 'in action at daylight of the 3d' after marching on the morning of the 2d; Phillips's report also prints 'At 4 o'clock I was ordered into action' on the 2d (engaged, forced back toward 5 o'clock, retired), so the 2 July fight is omitted from the note's account of why the span is 2 to 3 July. Quote/value/as_of correct (690 read on 300 dpi scan; heading 'action of July 2 and 3').",
+    "proposed_correction": "Note: 'marched on the morning of the 2d, ordered into action at 4 o'clock that day and again at daylight of the 3d'.",
+    "source_passage_evidence": "OR27-1 p.885 (pdf 909): 'At 4 o'clock I was ordered into action...'; 'At daylight on the 3d, I was ordered to the front'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0275",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0275",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": null,
+    "killed": 40,
+    "note": "and a number disabled"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R319",
+   "printed_page": 885,
+   "offset": 3123417,
+   "quote": "During the two days I fired 690 rounds; lost 1 officer, wounded; 4 men killed and 16 wounded, and 40 horses killed and a number disabled",
+   "conflict": {
+    "key": "us-art-reserve-mcgilvery-5ma|horses|1863-07-01-1863-07-03",
+    "alt": "A"
+   },
+   "note": "Phillips's report of 6 July for the two days (2 and 3 July 1863: marched on the morning of the 2d, in action at daylight of the 3d). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0275",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_incomplete",
+    "what_is_wrong": "Same note as 0227: omits Phillips's action of 2 July at 4 o'clock (only 'in action at daylight of the 3d'). Value 40 horses killed + 'a number disabled', 'July 6, 1863' dateline (text layer 'July G') and 'action of July 2 and 3' read on scan; conflict key has alts A/B/C present.",
+    "proposed_correction": "Same note correction as 0227.",
+    "source_passage_evidence": "OR27-1 p.884-885 scan: dateline 'July 6, 1863'; p.885 'At 4 o'clock I was ordered into action'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0131",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0131",
+   "unit_id": "us-art-reserve-mcgilvery-15ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 1
+    },
+    "wounded": {
+     "officers": 2,
+     "enlisted": 4
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R322",
+   "printed_page": 889,
+   "offset": 3138734,
+   "quote": "Our loss on the 3d was 1 man killed, 2 commissioned officers and 4 men wounded, and 12 horses killed a;nd wounded.",
+   "note": "McMahon's report for 3 July. The two days together are 4 killed and 11 wounded (2 officers, 9 men) in the report (3 killed and 5 wounded on 2 July, 1 killed and 6 wounded on 3 July); the return gives 3 killed and 13 wounded (2 officers, 11 men).",
+   "anchor": [
+    {
+     "text": "commanded by Captain Hart, during the engagement",
+     "offset": 3136193
+    }
+   ],
+   "distinct_basis": "This line and the statement on OR27-1 p. 187 count different things (period 1863-07-03 against 1863-07-01/1863-07-04), so their figures are not rival values of one quantity."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0131",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_misprint",
+    "what_is_wrong": "Quote reproduces the text layer's 'a;nd' (printed: 'and', scan p.889 read at 300 dpi) without quote_mode ocr_corrected/image_read; value, day (3 July), tier and the note's sums (4 killed/11 wounded for the two days; return 3 killed, 13 wounded) are all right.",
+    "proposed_correction": "Quote 'Our loss on the 3d was 1 man killed, 2 commissioned officers and 4 men wounded, and 12 horses killed and wounded.' (scan reading, declared)",
+    "source_passage_evidence": "OR27-1 p.889 scan: 'and 12 horses killed and wounded.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0211",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0211",
+   "unit_id": "us-art-reserve-mcgilvery-pac",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 18,
+    "killed": null,
+    "note": "killed and wounded together; one more horse, the captain's, was shot under him"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R323",
+   "printed_page": 890,
+   "offset": 3141169,
+   "quote": "Had also 1 horse shot under me, and 18 more killed and wounded.",
+   "note": "Thompson's report for 2 July: his own horse and 18 more.",
+   "anchor": [
+    {
+     "text": "of Capt. James Thompson, Batteries C and",
+     "offset": 3139065
+    },
+    {
+     "text": "who, when the 4 lead horses of one of the guns were killed, 1 wheel horse' badly wounded, and drivers also wounded, assisted me to disengage the traces of the dead leaders, under a heavy musketry fire (in action of the 2d instant), and he mounted the wheel horses, and took the gun oflE the field, thereby saving it, and I recommend that a medal be granted him for his conduct on this occasion and subsequent good conduct on the 3d instant.",
+     "offset": 3141869
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0211",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_not_stated",
+    "what_is_wrong": "Thompson commands Batteries C and F as one consolidated command ('Capt. Comdg. Batteries C and F'); the 18 horses killed and wounded (plus his own horse) are one figure for both batteries, but the same figure is stored whole on each battery's line with no word in value.note or note that it belongs to the two batteries together (the sibling strength lines 0196/0197/0200/0201 carry scope 'consolidated Batteries C and F' and the guns lines say the two lines are the same battery). Summing the two units' lines would double the loss. Quote, 18, day (2 July: paragraph precedes 'At about 5 a. m. July 3') read on 300 dpi scan p.890.",
+    "proposed_correction": "Add to note: 'Thompson commands Batteries C and F together; the figure is for the two batteries as one command and stands on both lines.'",
+    "source_passage_evidence": "OR27-1 p.890: 'Casualties as follows.* Had also 1 horse shot under me, and 18 more killed and wounded.'; signed 'Capt. Comdg. Batteries C and F, Pennsylvania Artillery'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0212",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0212",
+   "unit_id": "us-art-reserve-mcgilvery-paf",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 18,
+    "killed": null,
+    "note": "killed and wounded together; one more horse, the captain's, was shot under him"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R323",
+   "printed_page": 890,
+   "offset": 3141169,
+   "quote": "Had also 1 horse shot under me, and 18 more killed and wounded.",
+   "note": "Thompson's report for 2 July: his own horse and 18 more.",
+   "anchor": [
+    {
+     "text": "of Capt. James Thompson, Batteries C and",
+     "offset": 3139065
+    },
+    {
+     "text": "who, when the 4 lead horses of one of the guns were killed, 1 wheel horse' badly wounded, and drivers also wounded, assisted me to disengage the traces of the dead leaders, under a heavy musketry fire (in action of the 2d instant), and he mounted the wheel horses, and took the gun oflE the field, thereby saving it, and I recommend that a medal be granted him for his conduct on this occasion and subsequent good conduct on the 3d instant.",
+     "offset": 3141869
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0212",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_not_stated",
+    "what_is_wrong": "Thompson commands Batteries C and F as one consolidated command ('Capt. Comdg. Batteries C and F'); the 18 horses killed and wounded (plus his own horse) are one figure for both batteries, but the same figure is stored whole on each battery's line with no word in value.note or note that it belongs to the two batteries together (the sibling strength lines 0196/0197/0200/0201 carry scope 'consolidated Batteries C and F' and the guns lines say the two lines are the same battery). Summing the two units' lines would double the loss. Quote, 18, day (2 July: paragraph precedes 'At about 5 a. m. July 3') read on 300 dpi scan p.890.",
+    "proposed_correction": "Add to note: 'Thompson commands Batteries C and F together; the figure is for the two batteries as one command and stands on both lines.'",
+    "source_passage_evidence": "OR27-1 p.890: 'Casualties as follows.* Had also 1 horse shot under me, and 18 more killed and wounded.'; signed 'Capt. Comdg. Batteries C and F, Pennsylvania Artillery'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0165",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0165",
+   "unit_id": "us-art-reserve-taft-5ny",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "one 20-pounder Parrott gun exploded",
+      "count": 1,
+      "type_id": "20pdr_parrott",
+      "type_candidates": []
+     }
+    ],
+    "total": 1,
+    "state": "disabled",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R325",
+   "printed_page": 892,
+   "offset": 3147168,
+   "quote": "One 20-pounder Parrott gun exploded.",
+   "note": "Taft's report: one gun burst at the muzzle on 3 July.",
+   "anchor": [
+    {
+     "text": "John C. Begg, Fifth New York Independent Battery, mortally",
+     "offset": 3146332
+    },
+    {
+     "text": "of the 3d instant.",
+     "offset": 3147021
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0165",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_day_basis",
+    "what_is_wrong": "Tier documented / as_of 3 July: the quote 'One 20-pounder Parrott gun exploded.' stands in the casualty list that runs over both days (Begg, 2 July, accidental explosion of a caisson limber; Thalheimer, Dillon, Wittenberg 3 July), and prints no day. The two anchors are the Begg entry (2 July, a different explosion) and the tail 'of the 3d instant' of the Wittenberg entry, which dates the wound, not the gun. The day 3 July and the identification of the exploded gun with 'one of my guns burst at the muzzle' come from the narrative sentence on p.891 ('Soon after, one of my guns burst at the muzzle', after 'On the 3d instant'), which is neither quote nor anchor; the note quotes 'burst at the muzzle', which the quote does not print. Per DEC-QC19-TIER a day or fact read from another passage makes the line inferred, or that sentence becomes an anchor.",
+    "proposed_correction": "Add the p.891 sentence 'Soon after, one of my guns burst at the muzzle' (with the 'On the 3d instant' sentence) as anchor, or make the line inferred.",
+    "source_passage_evidence": "OR27-1 p.891: 'On the 3d instant, the enemy opened fire about 8 a. m.... Soon after, one of my guns burst at the muzzle'; p.892 list: 'One caisson body broken... One 20-pounder Parrott gun exploded.' (scan read at 300 dpi)"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0132",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0132",
+   "unit_id": "us-art-reserve-huntington-1nh",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 3
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R326",
+   "printed_page": 893,
+   "offset": 3151940,
+   "quote": "The casualties in my battery were 3 men wounded (only 1 seriously).",
+   "note": "Edgell's report for the two days; the return gives the same. The report ends 'my battery was placed during the action of the 2d and 3d' (anchor), so as_of and the period are 2 to 3 July 1863.",
+   "anchor": [
+    {
+     "text": "operations of the First New Hampshire Battery during the",
+     "offset": 3148205
+    },
+    {
+     "text": "under whose direction my battery was placed during the action of the 2d and 3d",
+     "offset": 3152730
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0132",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_dropped",
+    "what_is_wrong": "The quote prints '3 men wounded (only 1 seriously)'; the value carries wounded enlisted 3 but drops 'only 1 seriously' (a printed figure; the casualties value allows a note, as other lines of the group use). Day span 2-3 July (anchor 'action of the 2d and 3d') and the return's 3 wounded (p.187) are right.",
+    "proposed_correction": "Add value.note 'only 1 seriously'.",
+    "source_passage_evidence": "OR27-1 p.893 scan: 'The casualties in my battery were 3 men wounded (only 1 seriously).'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0216",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0216",
+   "unit_id": "us-art-reserve-huntington-1paf",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": null,
+    "killed": 20
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R328",
+   "printed_page": 895,
+   "offset": 3157478,
+   "quote": "Horses killed, 20.",
+   "note": "Ricketts's report for the two days. The report is of \"the battle of July 2 and 3\" (heading; the battery arrived on 2 July), so the figure is that of 2 and 3 July.",
+   "anchor": [
+    {
+     "text": "F and G, First Pa. Artillery, August 30,",
+     "offset": 3155640
+    },
+    {
+     "text": "Captain : In compliance with your communication of the 29th instant, I have the honor to submit the following report of the part taken by my battery in the battle of July 2 and 3, at Gettysburg : On July 2, my battery moved from Taneytown to Gettysburg with Captain Huntington's brigade, to which it was attached, arriving on the field about noon.",
+     "offset": 3155698
+    },
+    {
+     "text": "During the battle of",
+     "offset": 3157303
+    },
+    {
+     "text": "and 3d, I expended 1,200 rounds of ammunition.",
+     "offset": 3157337
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0216",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_not_stated",
+    "what_is_wrong": "Ricketts commands Batteries F and G (consolidated; strength lines 0202/0203 carry scope 'consolidated Batteries F and G'); 'Horses killed, 20' is one figure for the whole command but is stored whole on each battery's line, and this note, unlike those of the sibling casualty and ammunition lines (0134/0135, 0231/0232: 'Batteries F and G'), does not say so. Value, quote and 2-3 July span are right (scan p.895 read).",
+    "proposed_correction": "Note: 'Ricketts's report for Batteries F and G together; the 20 horses are for the command and stand on both lines.'",
+    "source_passage_evidence": "OR27-1 p.895 scan: 'The casualties were as follows: Killed, 6; wounded, 14; missing, 3. Horses killed, 20.'; signed 'Comdg. Batteries F and G'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0217",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0217",
+   "unit_id": "us-art-reserve-huntington-1pag",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": null,
+    "killed": 20
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R328",
+   "printed_page": 895,
+   "offset": 3157478,
+   "quote": "Horses killed, 20.",
+   "note": "Ricketts's report for the two days. The report is of \"the battle of July 2 and 3\" (heading; the battery arrived on 2 July), so the figure is that of 2 and 3 July.",
+   "anchor": [
+    {
+     "text": "F and G, First Pa. Artillery, August 30,",
+     "offset": 3155640
+    },
+    {
+     "text": "Captain : In compliance with your communication of the 29th instant, I have the honor to submit the following report of the part taken by my battery in the battle of July 2 and 3, at Gettysburg : On July 2, my battery moved from Taneytown to Gettysburg with Captain Huntington's brigade, to which it was attached, arriving on the field about noon.",
+     "offset": 3155698
+    },
+    {
+     "text": "During the battle of",
+     "offset": 3157303
+    },
+    {
+     "text": "and 3d, I expended 1,200 rounds of ammunition.",
+     "offset": 3157337
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0217",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_not_stated",
+    "what_is_wrong": "Ricketts commands Batteries F and G (consolidated; strength lines 0202/0203 carry scope 'consolidated Batteries F and G'); 'Horses killed, 20' is one figure for the whole command but is stored whole on each battery's line, and this note, unlike those of the sibling casualty and ammunition lines (0134/0135, 0231/0232: 'Batteries F and G'), does not say so. Value, quote and 2-3 July span are right (scan p.895 read).",
+    "proposed_correction": "Note: 'Ricketts's report for Batteries F and G together; the 20 horses are for the command and stand on both lines.'",
+    "source_passage_evidence": "OR27-1 p.895 scan: 'The casualties were as follows: Killed, 6; wounded, 14; missing, 3. Horses killed, 20.'; signed 'Comdg. Batteries F and G'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0223",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0223",
+   "unit_id": "us-art-reserve-fitzhugh-1nyk",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 5,
+    "killed": null
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R330",
+   "printed_page": 897,
+   "offset": 3163972,
+   "quote": "Losses in materiel, &o. : Horses, 5.",
+   "note": "Fitzhugh's report on Battery K, 1st New York, with the 11th New York Battery attached (the first of the two entries Horses, 5). The report says the two batteries 'remained unengaged until 1 p. m. of Friday, July 3', so as_of is 3 July 1863.",
+   "anchor": [
+    {
+     "text": "K, First New York Artillery, and Eleventh",
+     "offset": 3163570
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0223",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "locator_page",
+    "what_is_wrong": "The quote/offset/printed_page locate the SECOND 'Losses in materiel, &c.: Horses, 5.' of Fitzhugh's closing paragraph, the entry of Battery A, 1st New Jersey, on p.897 (offset 3163972, text layer '&o.'), while the line is Battery K, 1st New York (with the 11th New York attached), and its own note says it is 'the first of the two entries'. Battery K's entry is in the same sentence group as the p.896 'Casualties in Battery K ... Wounded, 7' (offset 3163545, p.896; text layer '&c.'). The figure 5 is the same in both entries so the value stands, but printed_page 897 is not the page that prints the K entry (896) and the located quote is the other battery's entry.",
+    "proposed_correction": "Set offset to the first entry (offset 3163680, 'Losses in materiel, &c. : Horses, 5.', p.896), printed_page 896, quote with the layer's '&c.'; keep note.",
+    "source_passage_evidence": "OR27-1 p.896 scan: 'Wounded, 7. Losses in mat\u00e9riel, &c.: Horses, 5. Ammunition expended: Percussion shell, 57...' (Battery K); p.897 top: 'wounded, 7. Losses in mat\u00e9riel, &c.: Horses, 5. Ammunition expended: Shrapnel, 120; shell, 80' (Battery A)"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0136",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0136",
+   "unit_id": "us-art-reserve-fitzhugh-6me",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 8
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R331",
+   "printed_page": 898,
+   "offset": 3169381,
+   "quote": "I had only 8 men wounded, not one killed.",
+   "note": "Dow's report for 2 July. Tier inferred: Dow's report gives the day only by sequence (the action closes with 'next morning had the satisfaction of returning the guns' and 'I reported to Major McGilvery on the morning of the 3d'): 2 July is read from that order.",
+   "anchor": [
+    {
+     "text": "taken by the Sixth Maine Battery, under my",
+     "offset": 3164527
+    }
+   ],
+   "distinct_basis": "This line and the statement on OR27-1 p. 187 count different things (period 1863-07-02 against 1863-07-01/1863-07-04), so their figures are not rival values of one quantity.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Dow's report gives the day only by sequence: the action closes with 'next morning had the satisfaction of returning the guns' and 'I reported to Major McGilvery on the morning of the 3d', so the action is of 2 July; the tokens the rule found belong to the next reports."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0136",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_says_not_printed",
+    "what_is_wrong": "Note says Dow's report 'gives the day only by sequence'; the report's own first paragraph of the action prints the day ('to report to General Sickles' (Third) corps ... about 6 p. m. 2d instant'), and its opening sentence 'at the battle of July 2 and 3' (layer 'July 3 and 3'; scan prints 'July 2 and 3'). The hedged hour ('about 6 p. m.') may be why it is not cited, but the note's statement that the day is given only by sequence is not what the report prints. Value (8 wounded / 244 rounds), day 2 July and tier inferred are right (scan p.898 read).",
+    "proposed_correction": "Note: say that the opening of the action is dated by 'about 6 p. m. 2d instant' (hedged hour) and the 3 July narrative by 'the morning of the 3d'; tier may stay inferred.",
+    "source_passage_evidence": "OR27-1 p.897 scan: 'to report to General Sickles' (Third) corps, on the left center, about 6 p. m. 2d instant'; p.898: 'I had only 8 men wounded, not one killed. Ammunition expended, 244 rounds.'; 'I reported to Major McGilvery on the morning of the 3d'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,790 @@
+[
+ {
+  "id": "us-1c:0128",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0128",
+   "unit_id": null,
+   "unit_name": "15th Vermont",
+   "parent_unit_id": "us-1c-3d-stannard",
+   "field": "roster",
+   "value": {
+    "designation": "15th Vermont",
+    "kind": "regiment",
+    "place": "Third Brigade, Third Division, First Army Corps",
+    "engaged": "no",
+    "detail": "footnote of the table: guarding trains, and not engaged in the battle; Col. Redfield Proctor"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 540136,
+   "quote": "15th Vermont,\u2020 Col. Redfield Proctor.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 180,
+    "dpi": 150
+   },
+   "note": "The OCR prints a dagger as an exclamation mark and misspells Redfield."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0128",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value-fact-not-in-quote-or-anchor",
+    "what_is_wrong": "Same as us-1c:0127: engaged 'no' and the detail rest on the footnote '\u2020 Guarding trains, and not engaged in the battle.' that neither the quote '15th Vermont,\u2020 Col. Redfield Proctor.' nor an anchor prints (no anchor on the line); the footnote marker is not the footnote (ENGAGED_NO_UNSUPPORTED text).",
+    "proposed_correction": "Add the footnote as an anchor (see us-1c:0127). Value and tier unchanged.",
+    "source_passage_evidence": "Scan OR27-1 p.156 (pdf 180, 300 dpi): '15th Vermont,\u2020 Col. Redfield Proctor.' and the footnote '\u2020 Guarding trains, and not engaged in the battle.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0021",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0021",
+   "unit_id": "us-1c-art-5me",
+   "field": "roster",
+   "value": {
+    "designation": "Maine Light, 5th Battery (E)",
+    "kind": "battery",
+    "place": "Artillery Brigade, First Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 540529,
+   "quote": "Maine Light, 5th Battery (E) :",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The table gives the battery as a member of the artillery brigade of the corps and does not state whether it was engaged."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0021",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier-too-low",
+    "what_is_wrong": "tier is inferred, but the quote 'Maine Light, 5th Battery (E) :' prints the designation exactly as value.designation has it (and the place comes from the table structure, DEC-QC24C-TABLEHEADING (1)); the note gives no reason for 'inferred'. Every sibling roster row of the same table with the same form is documented (us-art-corps:0019 'Maine Light, 2d Battery (B)', 0024 '1st New York Light, Battery L:*', 0027, 0029), and the commander line of the same entry, 0022, is documented with the anchor 'Maine Light, 5th Battery (E) : Capt.' and a TIER_UNIT waiver that says the rule's search terms do not read that form. The inferred tier is the leftover of the QC-13 mechanical demotion (b65fdb72: 587 documented to inferred) that QC-18 (af01d1cb) raised for 35 lines and did not reach here; qc18/b08 read it 'ok' on content only.",
+    "proposed_correction": "Set tier to documented (as us-art-corps:0019/0024/0027/0029). Tested: kit_evidence_check.py us-art-corps on a copy with this one change gives 0 errors, no new warnings.",
+    "source_passage_evidence": "Scan OR27-1 p.157 (pdf 181, 300 dpi): 'Maine Light, 5th Battery (E):' (then 'Capt. Greenleaf T. Stevens.' 'Lieut. Edward N. Whittier.') under ARTILLERY BRIGADE / Col. Charles S. Wainwright; '5th' and '(E)' read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0001",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0001",
+   "unit_id": "us-2c",
+   "field": "roster",
+   "value": {
+    "designation": "Second Army Corps",
+    "kind": "corps",
+    "place": "Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "First, Second and Third Divisions"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 540854,
+   "quote": "SECOND ARMY CORPS, f Maj. Gen. Winfield S. Hancock. Brig. Gen. John Gibbon.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The corps heading carries a dagger; the footnote (p. 157) records the changes of command of 1, 2 and 3 July among Hancock, Gibbon and Hays (see the commander lines of the corps)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0001",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value-detail-not-in-quote-or-anchor",
+    "what_is_wrong": "value.detail 'First, Second and Third Divisions' names the divisions of the corps, which neither the quote (the heading and the two commanders) nor an anchor prints, and the note does not say the list is read from the entries that follow. The convention (qc12 DETAIL_UNITS_IN_QUOTE; us-2c-1d:0006) is to begin such a detail 'Read from the table entries that follow the heading ... not from the quoted words:'; the rule reads digit ordinals only, so 'First, Second and Third' passed. The statement is true of the table (First, Second and Third Divisions follow, with the Artillery Brigade and general headquarters).",
+    "proposed_correction": "Begin the detail 'Read from the table entries that follow the heading, not from the quoted words: First, Second and Third Divisions (and, in the table, the Artillery Brigade and general headquarters)', or trim it.",
+    "source_passage_evidence": "Scan OR27-1 p.157-158 (pdf 181-182): SECOND ARMY CORPS\u2020 Maj. Gen. Winfield S. Hancock / Brig. Gen. John Gibbon; GENERAL HEADQUARTERS; FIRST DIVISION (p.157); SECOND DIVISION (p.158); the footnote \u2020 runs from p.157 into p.158."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0255",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0255",
+   "unit_id": null,
+   "unit_name": "6th New York Cavalry, Companies D and K (Second Corps headquarters escort)",
+   "parent_unit_id": "us-2c",
+   "field": "commander",
+   "value": {
+    "name": "Riley Johnson",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the escort companies"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 540973,
+   "quote": "6th New York Cavalry, Companies D and K, Capt. Riley Johnson.",
+   "note": "As printed in the organization table."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0255",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "role-states-what-quote-does-not-print",
+    "what_is_wrong": "value.role 'commanding the escort companies' states an escort, which the quote ('6th New York Cavalry, Companies D and K, Capt. Riley Johnson.') does not print; the sibling roster line 0254 says outright that the table prints the companies under 'general headquarters' and not the word escort (the escort role comes from Walker pp. 213 and 259 and the 140th Pennsylvania history p. 86). This line's note says only 'As printed in the organization table', which is not true of the word escort.",
+    "proposed_correction": "Role 'commanding the companies' (or 'commanding Companies D and K'), or keep 'escort' and say in the note that the table prints no such word and that Walker, History of the Second Army Corps pp. 213 and 259 call Capt. Johnson commander of the corps headquarters' escort.",
+    "source_passage_evidence": "Scan OR27-1 p.157 (pdf 181, 300 dpi): 'GENERAL HEADQUARTERS. / 6th New York Cavalry, Companies D and K, Capt. Riley Johnson.' (no 'escort'); Walker p.259: 'Captain Johnson of the Sixth New York Cavalry, the commander of the corps headquarters' escort'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0027",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0027",
+   "unit_id": "us-2c-1d-kelly-63ny",
+   "field": "roster",
+   "value": {
+    "designation": "63d New York",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "printed \"(two companies)\""
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 541519,
+   "quote": "63d New York (two companies) : Lieut. Col. Richard C. Bentley. Capt. Thomas Touhy.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 63d, 69th and 88th New York are each printed as \"(two companies)\"; their reports say the three battalions were consolidated for the action and commanded by Lieut. Col. Bentley (OR27-1-R084)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0027",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_report_attribution",
+    "what_is_wrong": "same sentence as 0030/0033: 'their reports say the three battalions were consolidated ... (OR27-1-R084)'. True of the 63d's own report R084 (Touhy, p.388) but not of the reports of the 69th (R085) or 88th (R086); plural 'their reports' with one citation overstates.",
+    "proposed_correction": "Name R084 p.388 (Capt. Thomas Touhy, signing for the 63d battalion) as the one report that says it.",
+    "source_passage_evidence": "scan p.388 (pdf 412) read at 300 dpi: 'The three battalions, composed of two companies each, were commanded by Lieut. Col. R. C. Bentley, of the Sixty-third'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0030",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0030",
+   "unit_id": "us-2c-1d-kelly-69ny",
+   "field": "roster",
+   "value": {
+    "designation": "69th New York",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "printed \"(two companies)\""
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 541617,
+   "quote": "69th New York (two companies) : Capt. Richard Moroney. Lieut. James J. Smith.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 63d, 69th and 88th New York are each printed as \"(two companies)\"; their reports say the three battalions were consolidated for the action and commanded by Lieut. Col. Bentley (OR27-1-R084)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0030",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_report_attribution",
+    "what_is_wrong": "note says 'their reports say the three battalions were consolidated for the action and commanded by Lieut. Col. Bentley (OR27-1-R084)'. Only R084, the report of the 63d (Capt. Thomas Touhy, p.387-388), says so. The 69th's own report (R085 Lieut. James J. Smith, pp.388-390) does not mention a consolidation or Bentley; R085 says Capt. Richard Moroney 'commanded the regiment on entering the field' and gives the regiment's own 6 officers and 69 men; R086 gives the 88th's own strength of 90 men and speaks of 'this regiment'.",
+    "proposed_correction": "Reword for the 69th: 'The 63d, 69th and 88th New York are each printed as (two companies); the 63d's report (OR27-1-R084 p.388, signed Capt. Thomas Touhy) says the three battalions, of two companies each, were commanded by Lieut. Col. R. C. Bentley; the 69th's own report (R085, signed Lieut. James J. Smith) does not mention it.'",
+    "source_passage_evidence": "OR27-1 pt.1 R084 p.388 (scan pdf 412, read at 300 dpi): 'For more effective duty in action, the Sixty-third was consolidated with the Sixty-ninth and Eighty-eighth Battalions New York Volunteers. The three battalions, composed of two companies each, were commanded by Lieut. Col. R. C. Bentley, of the Sixty-third'; R085 pp.388-390 and R086 pp.390-391 (held text layer) carry no such statement"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0033",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0033",
+   "unit_id": "us-2c-1d-kelly-88ny",
+   "field": "roster",
+   "value": {
+    "designation": "88th New York",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "printed \"(two companies)\""
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 541709,
+   "quote": "88th New York (two companies), Capt. Denis F. Burke.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 63d, 69th and 88th New York are each printed as \"(two companies)\"; their reports say the three battalions were consolidated for the action and commanded by Lieut. Col. Bentley (OR27-1-R084)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0033",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_report_attribution",
+    "what_is_wrong": "note says 'their reports say the three battalions were consolidated for the action and commanded by Lieut. Col. Bentley (OR27-1-R084)'. Only R084, the report of the 63d (Capt. Thomas Touhy, p.387-388), says so. The 88th's own report (R086 Capt. Denis F. Burke, pp.390-391) does not mention a consolidation or Bentley; R085 says Capt. Richard Moroney 'commanded the regiment on entering the field' and gives the regiment's own 6 officers and 69 men; R086 gives the 88th's own strength of 90 men and speaks of 'this regiment'.",
+    "proposed_correction": "Reword for the 88th: 'The 63d, 69th and 88th New York are each printed as (two companies); the 63d's report (OR27-1-R084 p.388, signed Capt. Thomas Touhy) says the three battalions, of two companies each, were commanded by Lieut. Col. R. C. Bentley; the 88th's own report (R086, signed Capt. Denis F. Burke) does not mention it.'",
+    "source_passage_evidence": "OR27-1 pt.1 R084 p.388 (scan pdf 412, read at 300 dpi): 'For more effective duty in action, the Sixty-third was consolidated with the Sixty-ninth and Eighty-eighth Battalions New York Volunteers. The three battalions, composed of two companies each, were commanded by Lieut. Col. R. C. Bentley, of the Sixty-third'; R085 pp.388-390 and R086 pp.390-391 (held text layer) carry no such statement"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0051",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0051",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "commander",
+   "value": {
+    "name": "James H. Coburn",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "role": "major"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 542285,
+   "quote": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Cobum.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Cobum\"; the scan reads Coburn. The quote does not print James H. Coburn; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0051",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_too_low_and_note_states_what_source_does_not_say",
+    "what_is_wrong": "tier inferred and note say 'The quote does not print James H. Coburn; it is read from the report heading or the surrounding passage'. The quoted row itself prints the man: the scan (p.157, pdf 181, 300 dpi) reads '27th Connecticut (two companies): Lieut. Col. Henry C. Merwin. Maj. James H. Coburn.'; only the text layer misprints Coburn as 'Cobum'. The sibling lines on the same quote (0049 roster, 0050 Merwin, 0223 detachment) are documented and 0050/0223 carry a NAME_TOKEN_MISREAD waiver citing note_readings qc25b-name-1-542377.",
+    "proposed_correction": "tier documented; drop the generic 'quote does not print ... read from the report heading' sentence; keep 'The OCR reads Cobum; the scan reads Coburn'; add the same NAME_TOKEN_MISREAD waiver as 0050/0223 (or correct the quote with image_read kind name); DEC-QC25C-SIBLINGTIER (tier of a commander row = tier of the roster row of the same quote).",
+    "source_passage_evidence": "scan p.157 right column: '27th Connecticut (two companies): / Lieut. Col. Henry C. Merwin. / Maj. James H. Coburn.' (read on 300 dpi render of pdf p.181)"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0059",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0059",
+   "unit_id": "us-2c-1d-brooke-53pa",
+   "field": "commander",
+   "value": {
+    "name": "Richards McMichael",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 542535,
+   "quote": "53d Pennsylvania, Lieut. Col. Richards McMichael.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The colonel of the regiment, John R. Brooke, commanded the Fourth Brigade."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0059",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "fact_in_note_not_in_quote",
+    "what_is_wrong": "note adds 'The colonel of the regiment, John R. Brooke, commanded the Fourth Brigade.' The quote prints neither that Brooke is the 53d's colonel nor a citation; the fact is true and held but uncited.",
+    "proposed_correction": "cite it: OR27-1-R092 heading p.399 ('Reports of Col. John R. Brooke, Fifty-third Pennsylvania Infantry, commanding Fourth Brigade'), or drop the sentence.",
+    "source_passage_evidence": "OR27-1 pt.1 R092 p.399 heading and the index entry 'No. 92.- Col. John R. Brooke, Fifty-third Pennsylvania Infantry, commanding Fourth Brigade'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0274",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0274",
+   "unit_id": "us-1c-art-1nye",
+   "field": "roster",
+   "value": {
+    "designation": "1st New York Light, Battery E",
+    "kind": "battery",
+    "place": "attached to Battery L, 1st New York Light, First Army Corps artillery brigade",
+    "engaged": "not_stated",
+    "detail": "the table prints Battery E only in the footnote of Battery L: attached"
+   },
+   "basis": "footnote",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 542720,
+   "quote": "* Battery E, 1st New York Light Artillery, attached.",
+   "note": "The footnote marked on the Battery L row of the organization table. The return of casualties has the same footnote on the row of Battery L."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0274",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_host_unit_read_from_marker",
+    "what_is_wrong": "value.place 'attached to Battery L, 1st New York Light, First Army Corps artillery brigade' is read from the asterisk on the Battery L row, which neither the quote ('* Battery E, 1st New York Light Artillery, attached.') nor an anchor prints (the line has no anchor); the note says it is the footnote marked on the Battery L row. Arguable: DEC-QC19-TIER would make the host unit inferred, or an anchor with the Battery L row ('1st New York Light, Battery L:*') would keep it documented.",
+    "proposed_correction": "add an anchor for the Battery L row (offset of '1st New York Light, Battery L:*' in the table, text-layer offset 540654 area) or mark tier inferred.",
+    "source_passage_evidence": "scan p.157 (pdf 181): row '1st New York Light, Battery L:*  Capt. Gilbert H. Reynolds. Lieut. George Breck.' and foot of page '* Battery E, 1st New York Light Artillery, attached.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0028",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0028",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "commander",
+   "value": {
+    "name": "William Colvill, jr.",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel commanding the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 543838,
+   "quote": "1st Minnesota: * Col. WiUiam ColviU, jr. Capt. Nathan S. Messick. Capt. Henry C. Coates.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"WiUiam ColviU\"; the scan reads \"William Colvill\". The asterisk refers to the footnote \"2d Company Minnesota Sharpshooters attached\" (p. 158). The quote does not print William Colvill, jr.; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0028",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_too_low_and_note_states_what_source_does_not_say",
+    "what_is_wrong": "tier inferred and note say 'The quote does not print William Colvill, jr.; it is read from the report heading or the surrounding passage'. The quoted row prints him: the scan (p.158, pdf 182, 300 dpi) reads '1st Minnesota:* / Col. William Colvill, jr. / Capt. Nathan S. Messick. / Capt. Henry C. Coates.'; only the text layer misprints 'WiUiam ColviU'. The note itself (same line) says the scan reads William Colvill.",
+    "proposed_correction": "tier documented (the row prints name, rank and regiment on the scan); replace the generic sentence by 'The OCR reads WiUiam ColviU; the scan reads William Colvill, jr.' and add a NAME_TOKEN_MISREAD waiver or an image_read name correction of the quote, as DEC-QC25B-NAMETOKENS provides.",
+    "source_passage_evidence": "scan p.158 left column, First Brigade: '1st Minnesota:* Col. William Colvill, jr. Capt. Nathan S. Messick. Capt. Henry C. Coates.' (300 dpi render of pdf p.182)"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0034",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0034",
+   "unit_id": "us-2c-2d-webb",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade, Second Division, Second Army Corps",
+    "kind": "brigade",
+    "place": "Second Division, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Regiments: 69th, 71st, 72d and 106th Pennsylvania (the Philadelphia Brigade; the table does not use that name)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 544035,
+   "quote": "Second Brigcule. Brig. Gen. Alexander S. Webb.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Brigcule\"; the scan (p. 158) reads \"Brigade\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d')."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0034",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_gloss_not_printed",
+    "what_is_wrong": "value.detail adds \"(the Philadelphia Brigade; the table does not use that name)\". The nickname is in neither the quote, an anchor nor any page of OR27-1 (0 hits); it is printed in held histories (Banes, Pennsylvania at Gettysburg) that this line does not cite. A fact of the value with no supporting passage on the line.",
+    "proposed_correction": "Drop the parenthetical or cite the passage that gives the brigade the name (Banes p. ... / PA-GB) in the note.",
+    "source_passage_evidence": "scan p.158 left column: \"Second Brigade. / Brig. Gen. ALEXANDER S. WEBB. / 69th Pennsylvania: ... 71st Pennsylvania, Col. Richard Penn Smith. / 72d Pennsylvania: ... 106th Pennsylvania, Lieut. Col. William L. Curry.\" (regiments agree); no \"Philadelphia\" on the page."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0063",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0063",
+   "unit_id": "us-2c-2d-1comass",
+   "field": "commander",
+   "value": {
+    "name": "Plumer",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 544791,
+   "quote": "Unattached. Massachusetts Sharpshooters, 1st Com- CaptTwiUiam Plumer. Lieut. Emerson L. BickneU.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR runs \"1st Com-\" into the captain's name (\"CaptTwiUiam Plumer\") and drops \"pany:\"; the scan (p. 158) reads \"Massachusetts Sharpshooters, 1st Company: Capt. William Plumer. Lieut. Emerson L. Bicknell.\" The quote names the company ('Massachusetts Sharpshooters, 1st Com-'; the scan prints '1st Company') and its captain. The line is inferred because the text layer breaks the company's name at the line end and runs the captain's rank into his given name, so the quote is read against the scan. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d').",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the text layer runs \"Capt.\" into \"William\" (\"CaptTwiUiam\") and splits the heading; the scanned page (pdf page 182, p. 158) prints \"Massachusetts Sharpshooters, 1st Company: Capt. William Plumer.\" and no corrected quote can be aligned to the run-together word",
+    "NAME_GIVEN_PRINTED": "the quotation prints the given name only in the OCR join \"CaptTwiUiam\" (the scan reads \"Capt. William Plumer\", as the note says); no ocr_corrected quote can align that one token, so the surname is kept as the quotation prints it"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0063",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "value.name is \"Plumer\" only. The scan (p. 158, pdf 182, 300 dpi, read by eye) prints \"Capt. William Plumer.\" and the note of this very line says so; the given name William is a printed datum left out of the value (the waiver only explains why the quote cannot carry it, not why the value drops it). Sibling 0064 carries the full printed name Emerson L. Bicknell.",
+    "proposed_correction": "value.name \"William Plumer\" (tier stays inferred, as the quote cannot print the given name); add an image_read of the row (pdf 182 box around \"Capt. William Plumer.\") so the given name rests on the stored reading.",
+    "source_passage_evidence": "scan p.158 right column under Unattached: \"Massachusetts Sharpshooters, 1st Com-/pany: / Capt. William Plumer. / Lieut. Emerson L. Bicknell.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0069",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0069",
+   "unit_id": "us-2c-3d-carroll",
+   "field": "commander",
+   "value": {
+    "name": "Samuel S. Carroll",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 544956,
+   "quote": "First Brigade. Col'. Saitoel S. Carroll.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Saitoel\"; the scan (p. 158) reads \"Samuel\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Hays, R115, has the Third Division within about 3 miles of Gettysburg on 1 July and moving into line on 2 July). The quote prints the name without the given name Samuel; the full name Samuel S. Carroll is printed in another passage of the same source."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0069",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_name_not_printed_note_self_contradictory",
+    "what_is_wrong": "Documented with value.name \"Samuel S. Carroll\" while the quote prints the damaged \"Saitoel S. Carroll\" (scan: \"Col: SAMUEL S. CARROLL.\"); the given name rests on another passage, but Hays (0067, \"Hats\") and Ellis (0082, \"EUis\") whose damaged token is a surname are inferred and Willard/Sherrill got a corrected quote with image_read. The note says both that the OCR reads \"Saitoel\" and that \"the quote prints the name without the given name Samuel\", which is not what the quote prints.",
+    "proposed_correction": "Either correct the quote to the scan with image_read (as 0095/0096) or make the line inferred; reword the last sentence (the quote prints a damaged given name).",
+    "source_passage_evidence": "scan p.158 (pdf 182) Third Division First Brigade: \"Col: SAMUEL S. CARROLL.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0065",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0065",
+   "unit_id": "US.MN_CO_L",
+   "field": "roster",
+   "value": {
+    "designation": "2d Company Minnesota Sharpshooters (Company L, 1st Minnesota)",
+    "kind": "company",
+    "place": "First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)",
+    "engaged": "not_stated",
+    "detail": "the table names the company only in a footnote"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 545635,
+   "quote": "'2d Company Minnesota Sharpshooters attached.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 182,
+    "dpi": 300
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"'3d Company Minnesota Sharpshooters attached\"; the scan (p. 158) reads \"* 2d Company Minnesota Sharpshooters attached.\" The asterisk stands after \"1st Minnesota:\". The quote names the company ('2d Company Minnesota Sharpshooters'). The line is inferred because the footnote does not say to which regiment the company is attached: the regiment is read from the asterisk, which stands after '1st Minnesota' in the table above the footnote. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Hays, R115, has the Third Division within about 3 miles of Gettysburg on 1 July and moving into line on 2 July). 'Company L' is not printed in the table: it is the name that the history of the First Minnesota (1916) gives the company ('known as Company L, First Minnesota').",
+   "image_read": {
+    "pdf_page": 182,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0065.png",
+     "sha256": "2bb839efdf42eb50413f854ff81ca5925e534560d346ca6aa2c81843a70a943e",
+     "box": [
+      472,
+      2334,
+      1271,
+      2392
+     ]
+    },
+    "ocr_reading": "'3d Company Minnesota Sharpshooters attached.",
+    "printed_reading": "'2d Company Minnesota Sharpshooters attached.",
+    "changes": [
+     {
+      "ocr": "'3d",
+      "printed": "'2d"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0065",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_unit_attribution",
+    "what_is_wrong": "The as_of sentence of the note is the Third Division boilerplate: \"Hays, R115, has the Third Division within about 3 miles of Gettysburg on 1 July and moving into line on 2 July\". The line is a company attached to the 1st Minnesota (First Brigade, Second Division; value.place says so), whose division is dated by Gibbon (R098 p. 416: the corps arrived on the morning of the 2d) and Harrow (R099 p. 419: the division arrived upon the battle-field on the morning of the 2d), as every other Second Division line of this group says. Also \"the row states the unit and its commander\" is wrong for a footnote that names no commander; and the note cites the First Minnesota history (1916) for \"Company L\" without a page (the passage \"known as Company L, First Minnesota\" is on the page that follows folio 177 of that book).",
+    "proposed_correction": "Replace the Hays clause by the Gibbon/Harrow clause used on 0062-0064 and 0034, say the footnote names the company and no commander, and give the page of the MN-1ST-1916 passage (or the second passage near the Gettysburg chapter, \"attached to the First Minnesota and often called Company L\", folio 339).",
+    "source_passage_evidence": "Hays R115 p. 455 (scan pdf 479, \"within about 3 miles of Gettysburg\") is the Third Division; Harrow R099 p. 419 (pdf 443) \"The division arrived upon the battle-field on the morning of the 2d\"; footnote on scan p.158 \"* 2d Company Minnesota Sharpshooters attached.\" with the asterisk after \"1st Minnesota:*\" in the First Brigade column."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0094",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0094",
+   "unit_id": "us-2c-3d-willard",
+   "field": "roster",
+   "value": {
+    "designation": "Third Brigade, Third Division, Second Army Corps",
+    "kind": "brigade",
+    "place": "Third Division, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Regiments: 39th New York (four companies), 111th, 125th and 126th New York."
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 545742,
+   "quote": "Third Brigade. Col. Geoeoe L. Willaed. Col. EUAEIM SHEHRILL. Lieut. Col. James M. Bull.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Geoeoe L. Willaed\", \"EUAEIM SHEHRILL\"; the scan (p. 159) reads \"George L. Willard\", \"Eliakim Sherrill\". The quote prints the brigade's number with its commanders (the scan reads George L. Willard, Eliakim Sherrill, James M. Bull); the division and the corps are named by the headings of the table above the row, so the line is inferred. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Hays, R115, has the Third Division within about 3 miles of Gettysburg on 1 July and moving into line on 2 July)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0094",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_low_against_convention",
+    "what_is_wrong": "Roster row of the Third Brigade is inferred \"because the division and the corps are named by the headings of the table above the row\", while the same-kind rows 0034, 0046, 0068, 0078 (brigade rows under the same heading structure, same OCR damage in 0068) are documented under DEC-QC24C-TABLEHEADING (1); the quote prints \"Third Brigade.\" and the commanders.",
+    "proposed_correction": "Tier documented with the headings as table structure, or record why this row differs.",
+    "source_passage_evidence": "scan p.159 (pdf 183) \"Third Brigade.\" with Willard, Sherrill, Bull; regiments 39th (four companies), 111th, 125th, 126th New York as the detail says."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0097",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0097",
+   "unit_id": "us-2c-3d-willard",
+   "field": "commander",
+   "value": {
+    "name": "James M. Bull",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 3
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 545742,
+   "quote": "Third Brigade. Col. Geoeoe L. Willaed. Col. EUAEIM SHEHRILL. Lieut. Col. James M. Bull.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Geoeoe L. Willaed\", \"EUAEIM SHEHRILL\"; the scan (p. 159) reads \"George L. Willard\", \"Eliakim Sherrill\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0097",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_states_unit_not_named_tier_low",
+    "what_is_wrong": "The note says \"The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred\". The quote opens with \"Third Brigade.\" and lists Bull among its commanders, which is exactly what the quote of 0095 and 0096 (same printed row, documented) and of 0068/0078 (Third Division sibling brigade rows, documented) print; DEC-QC24C-TABLEHEADING (1) makes the division and corps grouping the table structure. Bull is the only name of that row left inferred although the quote prints his name and rank cleanly (James M. Bull).",
+    "proposed_correction": "Tier documented (SIBLINGTIER/TABLEHEADING) with the table note, or if inferred is kept say why; delete the sentence that the quote does not name the unit.",
+    "source_passage_evidence": "scan p.159 (pdf 183): \"Third Brigade. / Col. GEORGE L. WILLARD. / Col. ELIAKIM SHERRILL. / Lieut. Col. JAMES M. BULL.\""
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0022",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0022",
+   "unit_id": "us-3c-1d-graham-68pa",
+   "field": "commander",
+   "value": {
+    "name": "Andrew H. Tippin",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 547086,
+   "quote": "68th Pennsylvania: Col. Andrew H. Tippin. Capt. MUton S. Davis. [?]",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. Tippin also commanded the First Brigade after Graham fell. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Birney, OR27-1-R133, has two brigades of the division reaching Gettysburg at 5.30 p.m. on 1 July and the third on 2 July).",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD": "The quote is cited as the text layer prints it (the layer's run of the row, or the passage cited for the name): the scan (OR27-1 p. 159, read on a 300 dpi crop, note_readings qc25b-name-1-547142) prints 'Milton' where the text layer prints 'MUton'."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0022",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_fact_not_in_quote_or_anchor",
+    "what_is_wrong": "The note adds 'Tippin also commanded the First Brigade after Graham fell.' The quote ('68th Pennsylvania: Col. Andrew H. Tippin. Capt. Milton S. Davis. [?]') and the line (no anchor) print nothing of Graham's fall or of Tippin commanding the brigade; the table lists Tippin second under the First Brigade heading, which is a different statement. True, from other passages (Madill, OR27-1-R141 p.506: 'In the afternoon, under the command of Colonel Tippin' on 3 July), but none is cited, and 'fell' (Graham was wounded and captured) is not what any quoted word says.",
+    "proposed_correction": "Replace with 'The table also lists Tippin second under the First Brigade heading (us-3c-1d:0009); Madill, OR27-1-R141 p.506, has the brigade under Colonel Tippin on 3 July', or drop the sentence.",
+    "source_passage_evidence": "scan OR27-1 p.159 (pdf 183, 300 dpi, tmp/kit-plan/or27-pdf/cu31924077699761.pdf) '68th Pennsylvania: / Col. Andrew H. Tippin. / Capt. Milton S. Davis.[?]' and 'First Brigade. Brig. Gen. CHARLES K. GRAHAM. Col. ANDREW H. TIPPIN.'; Madill R141 p.506 found with or27_find."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0011",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0011",
+   "unit_id": "us-3c-1d-ward",
+   "field": "commander",
+   "value": {
+    "name": "J. H. Hobart Ward",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 547374,
+   "quote": "Brig. Gen. J. H. Hobart Ward. Col. Hiram Berdan.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The heading \"Second Brigade.\" stands just before the names; the OCR also prints a bullet mark after it."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0011",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_unit_not_named_by_quote_or_anchor",
+    "what_is_wrong": "Tier documented, but neither the quote ('Brig. Gen. J. H. Hobart Ward. Col. Hiram Berdan.') nor any anchor names the Second Brigade: the line has no anchor at all, and the heading 'Second Brigade.' is only named in the note, which the sibling convention does not accept (us-art-corps:0034, 0042, 0045 are inferred for exactly this: the name stands under a heading that neither quote nor anchor carries; DEC-QC24C-BERDANUNIT). Ward also appears as the First Division's commander in the same table, so his name alone does not say 'Second Brigade'. The mechanical TIER_UNIT check passes only because the brigade is known by its commander's surname.",
+    "proposed_correction": "Add the anchor {text: '. Second Brigade. \u2022', offset: 547347} that the roster line us-3c-1d:0010 already carries (keeps documented), or make the line inferred with the note naming the heading.",
+    "source_passage_evidence": "scan OR27-1 p.159 (pdf 183, 300 dpi, tmp/kit-plan/or27-pdf/cu31924077699761.pdf) column 2 prints 'Second Brigade.' above 'Brig. Gen. J. H. HOBART WARD. / Col. HIRAM BERDAN.'; text layer offset 547347 'Second Brigade. \u2022' then 547374 'Brig. Gen. J. H. Hobart Ward'. The quote begins at 547374, after the heading."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0012",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0012",
+   "unit_id": "us-3c-1d-ward",
+   "field": "commander",
+   "value": {
+    "name": "Hiram Berdan",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "colonel, 1st US Sharpshooters; took the brigade when Ward took the division"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 547374,
+   "quote": "Brig. Gen. J. H. Hobart Ward. Col. Hiram Berdan.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The heading \"Second Brigade.\" stands just before the names; the OCR also prints a bullet mark after it.",
+   "anchor": [
+    {
+     "text": "Maj. Gen. David B. Birney. Brig. Gen. J. H. Hobart Ward. First Brigade. Brig. Gen. Charles K. Graham.",
+     "offset": 546793
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0012",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_unit_not_named_and_role_fact_unanchored",
+    "what_is_wrong": "(1) Same as us-3c-1d:0011: documented with a quote that does not name the Second Brigade, and the one anchor (offset 546793: 'Maj. Gen. David B. Birney. Brig. Gen. J. H. Hobart Ward. First Brigade. Brig. Gen. Charles K. Graham.') names the FIRST Brigade and Graham, not the Second Brigade, so it does not name the unit. (2) value.role 'took the brigade when Ward took the division' is not printed by the table, the quote or the anchor: the table only lists Berdan second under the Second Brigade heading. The fact is true (Ward, OR27-1-R135 p.494: 'The unfortunate accident to Major-General Sickles placed me in command of the division. The action of the brigade on the succeeding day will be included in the report of Colonel Berdan, who succeeded me in command'), but that passage is neither quoted nor anchored, and the sibling Tippin line us-3c-1d:0009 says only 'listed after ... under the brigade heading'.",
+    "proposed_correction": "Add the anchor {text: '. Second Brigade. \u2022', offset: 547347}; set role to 'colonel; listed after Brig. Gen. J. H. Hobart Ward under the brigade heading' (as us-3c-1d:0009), or keep the succession gloss and anchor Ward's report (R135 p.494, 'Colonel Berdan, who succeeded me in command'); or make the line inferred.",
+    "source_passage_evidence": "scan OR27-1 p.159 (pdf 183, 300 dpi, tmp/kit-plan/or27-pdf/cu31924077699761.pdf) 'Second Brigade.' / 'Brig. Gen. J. H. HOBART WARD. / Col. HIRAM BERDAN.'; anchor text-layer offset 546793 is the division heading and the First Brigade heading (text layer read at that offset: 'FIRST DIVISION. Maj. Gen. David B. Birney. Brig. Gen. J. H. Hobart Ward. First Brigade. Brig. Gen. Charles K. Graham.'). Ward's report R135 p.494 found with or27_find."
+   }
+  ]
+ }
+]

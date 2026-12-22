@@ -1,0 +1,1017 @@
+[
+ {
+  "id": "us-1c:0691",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0691",
+   "unit_id": "us-1c-2d-baxter-88pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the Enfield rifle",
+      "weapon_id": null,
+      "share": "all",
+      "note": "pattern not named"
+     }
+    ],
+    "exchange": "the regiment had no arms until it moved from Washington to Alexandria on 12 October 1861",
+    "note": "Bates (printed p. 67): at Alexandria, after the move of 12 October 1861 and before 18 February 1862. Vautier (alternative A) says the arms received on 15 October were old muskets; the dates overlap."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-10-12/1862-02-18",
+   "source_id": "us-1c:0688",
+   "part": null,
+   "printed_page": null,
+   "offset": 363065,
+   "quote": "Patriotic speeches were also made by Colonel M'- Lean, General Montgomery, in command of the district, and others. It was armed with the Enfield rifle.",
+   "conflict": {
+    "key": "us-1c-2d-baxter-88pa|arms|autumn-1861",
+    "alt": "B"
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The end bound 18 February 1862 is printed two sentences after the quote ('The regiment continued on this duty ... until February 18th, 1862, when companies A, C, D, E and I, under Colonel M'Lean, were ordered to garrison the forts on the Maryland side of the Potomac': the text layer prints the year 1802, the page prints 1862, read on the scan at 300 dpi); it is the end of the stay at Alexandria at which the arms are stated, the passage prints no change of arms.",
+   "anchor": [
+    {
+     "text": "On the 12th of October, it moved to Alex- andria, Virginia, and was assigned to provost guard duty, in and around the city, relieving the Fourth New Jersey.",
+     "offset": 362467
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0691",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "fact_not_in_quote",
+    "what_is_wrong": "value.exchange says the regiment \"had no arms until it moved from Washington to Alexandria on 12 October 1861\"; the quote (\"... It was armed with the Enfield rifle.\") and the anchor (the 12 October move) do not print that; the printed sentence \"Until this time the command was without arms\" lies between them and is in neither. Also the start bound 12 Oct is that statement, not the date of the Enfield rifle.",
+    "proposed_correction": "Add the \"Until this time the command was without arms\" sentence as quote/anchor.",
+    "source_passage_evidence": "Bates v3 p.67: \"On the 12th of October, it moved to Alexandria ... Until this time the command was without arms ... It was armed with the Enfield rifle.\""
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0708",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0708",
+   "unit_id": "us-1c-2d-baxter-90pa",
+   "field": "officer",
+   "value": {
+    "name": "William A. Leech",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant Colonel",
+    "role": "field",
+    "company": null,
+    "event": "other",
+    "note": "absent on account of sickness at Gettysburg; he and Major Davis returned from detached duty and resumed command of the regiment on 24 August 1864 (Bates); the given names are those of the narrative's organization passage"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0688",
+   "part": null,
+   "printed_page": null,
+   "offset": 828087,
+   "quote": "Upon reaching this position Colonel Lyle \u25a0was ordered to assume command of the First Brigade, Major Sellers taking command of the regiment, in the absence of Lieutenant Colonel Leech on ac- count of sickness.",
+   "anchor": [
+    {
+     "text": "Eleventh, Eighty-eighth, and Ninetieth Penn- sylvania, Twelfth Massachusetts,",
+     "offset": 825683
+    },
+    {
+     "text": "and was finally disbanded. FIELD AXD STAFF OFFICERS. Peter Lyle William A. Leech... Alfred J. Sellers. Jacob M. Davis..., David P. Weaver...",
+     "offset": 840523
+    }
+   ],
+   "note": "Day: Bates narrates the retreat to Cemetery Hill and this order on reaching the new line; the next sentence opens \"During the 2d\", so the order falls on 1 July (the passage prints no hour). The unit is named by an anchor, not by the quote, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0708",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_date_in_value_note",
+    "what_is_wrong": "value.note says Lt Col Leech and Major Davis \"returned from detached duty and resumed command of the regiment on 24 August 1864\". Bates prints \"On the 24th\" after the 17th-18th June assaults and before \"picket duty until July 6th\": it is 24 June 1864. Leech and Davis were taken prisoner on the Weldon Railroad (18-19 Aug 1864), so they cannot have resumed command on 24 Aug. The fact is also in neither quote nor anchor.",
+    "proposed_correction": "value.note: \"returned from detached duty and resumed command on 24 June 1864 (Bates)\", or drop the sentence.",
+    "source_passage_evidence": "Bates v3 p.157: \"On the 17th of June ... On the 24th, Lieutenant Colonel Leech and Major Jacob M. Davis having returned from detached duty, and resumed command, the brigade moved to the left ... picket duty, until July 6th\"; later \"Lieutenant Colonel Leech, Major Davis and about ninety of the men were taken prisoners\" (Weldon Railroad)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0761",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0761",
+   "unit_id": "us-1c-3d-stannard-13vt",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new uniforms: the Vermont Brigade consisted of full regiments in new uniforms, in contrast with the thinned regiments in dusty garments of the Second Corps",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-1c:0746",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 37259,
+   "quote": "The Vermont Brigade consisted of full regiments in new uniforms, and was therefore noticeable in contrast with the thinned regiments, in dusty garments, of the Second Corps",
+   "note": "National Park Service, 'A Common Pride and Fame' (Georg, 1981), part I, quoting an officer's account of the second day: Stannard's Vermont Brigade, in its first battle, 'consisted of full regiments in new uniforms' and was noticeable beside the thinned regiments, in dusty garments, of the Second Corps. The account names the brigade, whose regiments were the 13th, 14th and 16th Vermont; no garment is named.",
+   "anchor": [
+    {
+     "text": "Stannard's Brigade of new nine-month volunteers",
+     "offset": 37435
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 36363,
+     "text": "t Brigade, ,. . . 10 also of their division, putting them just to the rear of the main line of battle- This close support line was strengthened by elements of the 2nd United States Sharpshooters (U.S.S.S.), which were \"scattered along the line\".**",
+     "context": {
+      "offset": 35517,
+      "text": "in his report of the attack on July 2, 1863. In front of the 121st"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0761",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_wrong_day / author_misstated",
+    "what_is_wrong": "as_of 1863-07-02 and note \"an officer's account of the second day\" are wrong. The passage is the 1st Minnesota narrative (Minnesota in the Civil and Indian Wars, p.36, footnote 14 of Georg; Lochren's regimental narrative) of the MORNING OF JULY 3: it follows \"In the morning of July 3d we were joined by Company F ... Soon after sunrise we were moved to our place in our brigade in the front line, passing Stannard's new brigade\". Georg frames it on 3 July (preceding paragraph \"on the morning of July 3 ... 8:00 a.m.\"). The as_of_basis (121st PA / \"attack on July 2\") does not date it, and the author is not an officer of the passage (the Ramsey footnote belongs to the sharpshooter sentence).",
+    "proposed_correction": "as_of 1863-07-03; note: account of the 1st Minnesota (Minnesota in the Civil and Indian Wars p.36) for the morning of 3 July; replace as_of_basis.",
+    "source_passage_evidence": "Minnesota in the Civil and Indian Wars (held: tmp/library/rosters/MW/minnesotacivil01minnrich_djvu.txt): \"In the morning of July 3d we were joined by Company F ... Soon after sunrise we were moved to our place in our brigade in the front line, passing Stannard's new brigade of Vermont troops as it was taking position to the left of our division under a sharp artillery fire from the enemy ... The Vermont Brigade consisted of full regiments in new uniforms\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0762",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0762",
+   "unit_id": "us-1c-3d-stannard-14vt",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new uniforms: the Vermont Brigade consisted of full regiments in new uniforms, in contrast with the thinned regiments in dusty garments of the Second Corps",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-1c:0746",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 37259,
+   "quote": "The Vermont Brigade consisted of full regiments in new uniforms, and was therefore noticeable in contrast with the thinned regiments, in dusty garments, of the Second Corps",
+   "note": "National Park Service, 'A Common Pride and Fame' (Georg, 1981), part I, quoting an officer's account of the second day: Stannard's Vermont Brigade, in its first battle, 'consisted of full regiments in new uniforms' and was noticeable beside the thinned regiments, in dusty garments, of the Second Corps. The account names the brigade, whose regiments were the 13th, 14th and 16th Vermont; no garment is named.",
+   "anchor": [
+    {
+     "text": "Stannard's Brigade of new nine-month volunteers",
+     "offset": 37435
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 36363,
+     "text": "t Brigade, ,. . . 10 also of their division, putting them just to the rear of the main line of battle- This close support line was strengthened by elements of the 2nd United States Sharpshooters (U.S.S.S.), which were \"scattered along the line\".**",
+     "context": {
+      "offset": 35517,
+      "text": "in his report of the attack on July 2, 1863. In front of the 121st"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0762",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_wrong_day / author_misstated",
+    "what_is_wrong": "as_of 1863-07-02 and note \"an officer's account of the second day\" are wrong. The passage is the 1st Minnesota narrative (Minnesota in the Civil and Indian Wars, p.36, footnote 14 of Georg; Lochren's regimental narrative) of the MORNING OF JULY 3: it follows \"In the morning of July 3d we were joined by Company F ... Soon after sunrise we were moved to our place in our brigade in the front line, passing Stannard's new brigade\". Georg frames it on 3 July (preceding paragraph \"on the morning of July 3 ... 8:00 a.m.\"). The as_of_basis (121st PA / \"attack on July 2\") does not date it, and the author is not an officer of the passage (the Ramsey footnote belongs to the sharpshooter sentence).",
+    "proposed_correction": "as_of 1863-07-03; note: account of the 1st Minnesota (Minnesota in the Civil and Indian Wars p.36) for the morning of 3 July; replace as_of_basis.",
+    "source_passage_evidence": "Minnesota in the Civil and Indian Wars (held: tmp/library/rosters/MW/minnesotacivil01minnrich_djvu.txt): \"In the morning of July 3d we were joined by Company F ... Soon after sunrise we were moved to our place in our brigade in the front line, passing Stannard's new brigade of Vermont troops as it was taking position to the left of our division under a sharp artillery fire from the enemy ... The Vermont Brigade consisted of full regiments in new uniforms\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0763",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0763",
+   "unit_id": "us-1c-3d-stannard-16vt",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new uniforms: the Vermont Brigade consisted of full regiments in new uniforms, in contrast with the thinned regiments in dusty garments of the Second Corps",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-1c:0746",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 37259,
+   "quote": "The Vermont Brigade consisted of full regiments in new uniforms, and was therefore noticeable in contrast with the thinned regiments, in dusty garments, of the Second Corps",
+   "note": "National Park Service, 'A Common Pride and Fame' (Georg, 1981), part I, quoting an officer's account of the second day: Stannard's Vermont Brigade, in its first battle, 'consisted of full regiments in new uniforms' and was noticeable beside the thinned regiments, in dusty garments, of the Second Corps. The account names the brigade, whose regiments were the 13th, 14th and 16th Vermont; no garment is named.",
+   "anchor": [
+    {
+     "text": "Stannard's Brigade of new nine-month volunteers",
+     "offset": 37435
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 36363,
+     "text": "t Brigade, ,. . . 10 also of their division, putting them just to the rear of the main line of battle- This close support line was strengthened by elements of the 2nd United States Sharpshooters (U.S.S.S.), which were \"scattered along the line\".**",
+     "context": {
+      "offset": 35517,
+      "text": "in his report of the attack on July 2, 1863. In front of the 121st"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0763",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_wrong_day / author_misstated",
+    "what_is_wrong": "as_of 1863-07-02 and note \"an officer's account of the second day\" are wrong. The passage is the 1st Minnesota narrative (Minnesota in the Civil and Indian Wars, p.36, footnote 14 of Georg; Lochren's regimental narrative) of the MORNING OF JULY 3: it follows \"In the morning of July 3d we were joined by Company F ... Soon after sunrise we were moved to our place in our brigade in the front line, passing Stannard's new brigade\". Georg frames it on 3 July (preceding paragraph \"on the morning of July 3 ... 8:00 a.m.\"). The as_of_basis (121st PA / \"attack on July 2\") does not date it, and the author is not an officer of the passage (the Ramsey footnote belongs to the sharpshooter sentence).",
+    "proposed_correction": "as_of 1863-07-03; note: account of the 1st Minnesota (Minnesota in the Civil and Indian Wars p.36) for the morning of 3 July; replace as_of_basis.",
+    "source_passage_evidence": "Minnesota in the Civil and Indian Wars (held: tmp/library/rosters/MW/minnesotacivil01minnrich_djvu.txt): \"In the morning of July 3d we were joined by Company F ... Soon after sunrise we were moved to our place in our brigade in the front line, passing Stannard's new brigade of Vermont troops as it was taking position to the left of our division under a sharp artillery fire from the enemy ... The Vermont Brigade consisted of full regiments in new uniforms\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0760",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0760",
+   "unit_id": "us-1c-3d-biddle-80ny",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "jackets off, some with sleeves rolled up, because the day was very hot",
+      "item_id": null,
+      "share": "most"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0747",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 156408,
+   "quote": "As the day was very hot many of the boys had their jackets off, some with sleeves rolled up",
+   "note": "Cultural Landscape Report for the first day, Union First Corps battlefield (National Park Service), quoting a participant of the 80th New York (Ulster Guard) at the line of the McPherson farm on 1 July: 'As the day was very hot many of the boys had their jackets off, some with sleeves rolled up'. The report's page names the 80th New York in the sentences around the quote.",
+   "anchor": [
+    {
+     "text": "80th New York",
+     "offset": 156702
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0760",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_attribution",
+    "what_is_wrong": "The quote \"As the day was very hot many of the boys had their jackets off, some with sleeves rolled up\" is introduced in the CLR by \"An artilleryman in Stewart's 4th U.S. Battery recalled,\" (footnote 106), i.e. a man of Battery B 4th U.S. Artillery, not of the 80th New York. The anchor \"80th New York\" is the first words of the NEXT paragraph (Harman Farm sharpshooters). The line assigns another unit's jackets-off passage to the 80th NY.",
+    "proposed_correction": "Withdraw from us-1c-3d-biddle-80ny (it belongs, if anywhere, to the artillery of Stewart's battery).",
+    "source_passage_evidence": "CLR First Day p.39 (layout read): \"An artilleryman in Stewart's 4th U.S. Battery recalled, First we could see the tips of their color-staffs ... As the day was very hot many of the boys had their jackets off, some with sleeves rolled up ...106 / At the Harman Farm ... sharpshooters and skirmishers of the 80th New York\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0771",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0771",
+   "unit_id": "us-1c-1d-cutler-7in",
+   "field": "officer",
+   "value": {
+    "name": "Jesse Armstrong",
+    "rank": "Captain",
+    "rank_printed": "Captains",
+    "role": "company",
+    "company": null,
+    "event": "other",
+    "note": "the roster of the regiment's officers as it stood on the day of muster out (20 September 1864) prints his commission in this rank on the date quoted; it prints no company and no word on the battle"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0768",
+   "part": null,
+   "printed_page": null,
+   "offset": 116588,
+   "quote": "Captains. * Jesse Armstrong 13 Sept., 61",
+   "anchor": [
+    {
+     "text": "SEVENTH REGIMENT. (Thia regiment was organized at Indianapolis, Ind.,",
+     "offset": 116088
+    }
+   ],
+   "note": "Official Army Register of the Volunteer Force, part VI, the Seventh Indiana Infantry: the roster of the officers 'as it stood on the day of muster out' with the date of each commission; the regiment was mustered out on 20 September 1864. The officer held this rank from the date printed to the muster out of the regiment, which includes 1 to 3 July 1863; the Register does not say that he was present at the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0771",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "The quote carries the page mark \"*\" before Jesse Armstrong; the page footnote prints \"* Prisoner of war; discharged March 6, 1865\", but value.event is \"other\" and the note says the Register \"prints ... no word on the battle\" without the prisoner-of-war/discharge datum (date of capture not stated).",
+    "proposed_correction": "Add to value.note: marked in the Register as prisoner of war, discharged 6 March 1865 (capture date not stated).",
+    "source_passage_evidence": "Register p.38-39 footnote line: \"* Prisoner of war; discharged March 6, 1865. + Prisoner of war; discharged January 20, 1865. ... \"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0773",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0773",
+   "unit_id": "us-1c-1d-cutler-7in",
+   "field": "officer",
+   "value": {
+    "name": "Homer Chisman",
+    "rank": "First Lieutenant",
+    "rank_printed": "First Lieutenants",
+    "role": "company",
+    "company": null,
+    "event": "other",
+    "note": "the roster of the regiment's officers as it stood on the day of muster out (20 September 1864) prints his commission in this rank on the date quoted; it prints no company and no word on the battle"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0768",
+   "part": null,
+   "printed_page": null,
+   "offset": 116909,
+   "quote": "First Lieutenants. t Homer Chisman 13 Sept., 61",
+   "anchor": [
+    {
+     "text": "SEVENTH REGIMENT. (Thia regiment was organized at Indianapolis, Ind.,",
+     "offset": 116088
+    }
+   ],
+   "note": "Official Army Register of the Volunteer Force, part VI, the Seventh Indiana Infantry: the roster of the officers 'as it stood on the day of muster out' with the date of each commission; the regiment was mustered out on 20 September 1864. The officer held this rank from the date printed to the muster out of the regiment, which includes 1 to 3 July 1863; the Register does not say that he was present at the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0773",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "Homer Chisman carries the page mark \"t\" (dagger) in the quote; the footnote reads \"+/t Prisoner of war; discharged January 20, 1865\" (the second mark list: * March 6, 1865; t January 20, 1865). Value.event \"other\" and the note do not record it.",
+    "proposed_correction": "Add to value.note: marked as prisoner of war, discharged 20 January 1865 (capture date not stated).",
+    "source_passage_evidence": "Register page footnote: \"* Prisoner of war; discharged March 6, 1865. t Prisoner of war; discharged January 20, 1865. + ... January 21, 1865. \u00a7 ... Sept. 28, 1864.\""
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0774",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0774",
+   "unit_id": "us-1c-1d-cutler-7in",
+   "field": "officer",
+   "value": {
+    "name": "James F. Vaughan",
+    "rank": "Second Lieutenant",
+    "rank_printed": "Second Lieutenants",
+    "role": "company",
+    "company": null,
+    "event": "other",
+    "note": "the roster of the regiment's officers as it stood on the day of muster out (20 September 1864) prints his commission in this rank on the date quoted; it prints no company and no word on the battle"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0768",
+   "part": null,
+   "printed_page": null,
+   "offset": 117252,
+   "quote": "Second Lieutenants. , James F. Vaughan 13 Sept., 61",
+   "anchor": [
+    {
+     "text": "SEVENTH REGIMENT. (Thia regiment was organized at Indianapolis, Ind.,",
+     "offset": 116088
+    }
+   ],
+   "note": "Official Army Register of the Volunteer Force, part VI, the Seventh Indiana Infantry: the roster of the officers 'as it stood on the day of muster out' with the date of each commission; the regiment was mustered out on 20 September 1864. The officer held this rank from the date printed to the muster out of the regiment, which includes 1 to 3 July 1863; the Register does not say that he was present at the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0774",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "possible_dropped_mark",
+    "what_is_wrong": "The quote prints a stray \",\" before the name (\", James F. Vaughan 13 Sept., 61) where the page marks of this roster are *, t, +, \u00a7 (footnote key: prisoner of war; discharged on dates in 1864-65). It may be the lost mark of a footnote; the Register scan is not held so the mark cannot be read. Dates (13 Sept. 61) are cross-consistent with the regiment organised 13 Sept. 1861.",
+    "proposed_correction": "If the scan shows a mark, add the footnote datum to value.note; otherwise none.",
+    "source_passage_evidence": "Register Seventh Indiana, Second Lieutenants: \", James F. Vaughan 13 Sept., 61\" (text layer)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0821",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0821",
+   "unit_id": "us-1c-2d-baxter-90pa",
+   "field": "officer",
+   "value": {
+    "name": "Horatio S. Howell",
+    "rank": "Chaplain",
+    "rank_printed": "Chap'n.",
+    "role": "staff",
+    "event": "killed",
+    "note": "the roll prints Horatio S. Howell as Chap'n. of the field and staff officers; the dates of the row put him in this rank from 1862-03-13 to 1863-07-01"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0812",
+   "part": null,
+   "printed_page": null,
+   "offset": 2672,
+   "quote": "Horatio S. Howell Chap'n. Mar. 13, '62, 3 Killed at Gettysburg, Pa., July 1, 1863.",
+   "anchor": [
+    {
+     "text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+     "offset": 609
+    }
+   ],
+   "note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Chap'n. with a date of muster into service of Mar. 13, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Killed at Gettysburg, Pa., July 1, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"Killed at Gettysburg, Pa., July 1, 1863\". The roll prints the day of the event, and the rank is the one it prints for him on that day.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0821",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_statement",
+    "what_is_wrong": "Value (Chaplain, killed, as_of 1863-07-01), quote and day are right. The note carries the template sentence 'The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row)'. The row's own remark is 'Killed at Gettysburg, Pa., July 1, 1863', so the second date is 1 July, and the row cannot keep him in the service after 3 July; value.note ('from 1862-03-13 to 1863-07-01') says so correctly, the note contradicts it.",
+    "proposed_correction": "Replace the template sentence in note with: 'The date of muster (Mar. 13, 62) puts him in this rank before 1 July 1863; the remark prints that he was killed at Gettysburg on 1 July 1863, the last day of the row.'",
+    "source_passage_evidence": "300 dpi scan Bates vol. 3 p. 158 (pdf 176), row Horatio S. Howell, Chap'n., Mar. 13, '62, 3, 'Killed at Gettysburg, Pa., July 1, 1863.' read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0827",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0827",
+   "unit_id": "us-1c-2d-baxter-90pa",
+   "field": "officer",
+   "value": {
+    "name": "Jesse W. Super",
+    "rank": "Lieutenant",
+    "rank_printed": "1st Lt.",
+    "role": "company",
+    "company": "C",
+    "event": "other",
+    "note": "the roll prints Jesse W. Super as 1st Lt. of company C; the dates of the row put him in this rank from 1863-04-25 to 1864-05-10"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0812",
+   "part": null,
+   "printed_page": null,
+   "offset": 5156,
+   "quote": "Jesse W. Super do. [1st Lt.] Sept. 19, '61, Promoted from Sergeant Major to 2d Lt., Jan. 3, 1863\u2014to 1st Lt., April 25, 1863\u2014killed at Spottsylvania C. H., Va., May 10, 1864.",
+   "anchor": [
+    {
+     "text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 164 (pdf page 182). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+     "offset": 4811
+    },
+    {
+     "text": "COMPANY C. RECRUITED AT PHILADELPHIA.",
+     "offset": 4946
+    }
+   ],
+   "note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 164, company C: the remarks print how he came to the rank: \"to 1st Lt., April 25, 1863\"; the remarks print how he left it or the regiment: \"killed at Spottsylvania C. H., Va., May 10, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0827",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_drops_printed_term",
+    "what_is_wrong": "Quote and value are right (Sept. 19, '61 muster; 2d Lt. Jan. 3, 1863; 1st Lt. April 25, 1863; killed 10 May 1864). The scan prints the term column '3' between the date and the remarks (like every other row of the page); the quote (and the roll-read text) goes from \"Sept. 19, '61,\" straight to 'Promoted' and omits it, so the quote is not the row as printed. No claim depends on it.",
+    "proposed_correction": "Restore the printed '3' in the roll-read text and quote ('Sept. 19, '61, 3 Promoted from Sergeant Major ...'), re-hash the roll-read.",
+    "source_passage_evidence": "300 dpi scan Bates vol. 3 p. 164 (pdf 182), row Jesse W. Super: '...do..... Sept. 19, '61, | 3 | Promoted from Sergeant Major to 2d Lt., Jan. 3, 1863 - to 1st Lt., April 25, 1863 - killed at Spottsylvania C. H., Va., May 10, 1864.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0856",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0856",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "officer",
+   "value": {
+    "name": "Hollon Richardson",
+    "rank": "Captain",
+    "rank_printed": "Captains.",
+    "role": "company",
+    "company": "A",
+    "event": "other",
+    "note": "the roll lists Hollon Richardson under the heading Captains. (company A); the dates of the row put him in this rank from 1862-02-17 to 1864-01-13"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0846",
+   "part": null,
+   "printed_page": null,
+   "offset": 4288,
+   "quote": "Hollon Richardson [Captains.] Chippewa Falls Feb. 17, '62. Enl. July 10,'61; 1st Lieut., July 26, '62; prom. Major, Jan. 13, '64.",
+   "anchor": [
+    {
+     "text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 540 (pdf page 558). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+     "offset": 4061
+    },
+    {
+     "text": "ROSTER OF COMPANY \"A.\"",
+     "offset": 4196
+    }
+   ],
+   "note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 540, company A: the roll prints the date from which he held this rank, Feb. 17, '62; the remarks print how he left it or the regiment: \"prom. Major, Jan. 13, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0856",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "row_internal_contradiction_not_disclosed",
+    "what_is_wrong": "The date column prints the Captain's date 'Feb. 17, '62' (read by eye at 6x, the year glyph is 62), yet the remarks of the same row print '1st Lieut., July 26, '62' and Prom. Major Jan. 13, '64: a captaincy before the first lieutenancy. value.note states 'from 1862-02-17' as the start of the rank without saying the row contradicts itself (likely a misprint for '63, but the print is what it is; the note on 0828, same kind of case, discloses it). The claim that he was Captain on 1-3 July 1863 stands either way.",
+    "proposed_correction": "Add to note: 'The date column prints Feb. 17, 62 for the captaincy while the remarks print 1st Lieut., July 26, 62; the print contradicts itself and the start bound of the rank is therefore not fixed; the end bound (prom. Major, Jan. 13, 64) and the muster-in of 10 July 1861 put him in the regiment before 1 July 1863.' and give value.note no 1862-02-17 start.",
+    "source_passage_evidence": "300 dpi scan Roster of Wisconsin Volunteers p. 540 (pdf 558), row Hollon Richardson: 'Chippewa Falls | Feb. 17, '62.. | Enl. July 10,'61; 1st Lieut., July 26, '62; prom. Major, Jan. 13, '64.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0858",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0858",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "officer",
+   "value": {
+    "name": "Willam W. Ryan",
+    "rank": "First Lieutenant",
+    "rank_printed": "First Lieutenants.",
+    "role": "company",
+    "company": "A",
+    "event": "other",
+    "note": "the roll lists Willam W. Ryan under the heading First Lieutenants. (company A); the dates of the row put him in this rank from 1862-07-03 to 1863-11-09"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0846",
+   "part": null,
+   "printed_page": null,
+   "offset": 4911,
+   "quote": "Willam W. Ryan [First Lieutenants.] Decorah, Iowa July 3, '62. Enl. June 12, '61; 1st Sergt.; 2d Lieut., Feb. 18, '62; wnd. Fitzhugh's Crossing; d'sch. Nov. 9, '63, d'sability.",
+   "anchor": [
+    {
+     "text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 540 (pdf page 558). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+     "offset": 4061
+    },
+    {
+     "text": "ROSTER OF COMPANY \"A.\"",
+     "offset": 4196
+    }
+   ],
+   "note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 540, company A: the roll prints the date from which he held this rank, July 3, '62; the remarks print how he left it or the regiment: \"d'sch. Nov. 9, '63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+    "ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0858",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_expands_printed_abbreviation",
+    "what_is_wrong": "Quote has 'wnd. Fitzhugh's Crossing'; the scan prints the abbreviation \"Cross'ng\" (apostrophe, as it prints \"d'sch.\" and \"d'sability\"). The roll-read text expanded it, so the quote is not the printed wording. Rank, dates and span are right.",
+    "proposed_correction": "Quote \"wnd. Fitzhugh's Cross'ng\" as printed (roll-read text corrected, re-hashed).",
+    "source_passage_evidence": "300 dpi scan Roster of Wisconsin Volunteers p. 540 (pdf 558), row Willam W. Ryan, 4x crop read by eye: \"wnd. Fitzhugh's Cross'ng; d'sch. Nov. 9, '63, d'sability.\" The name is printed 'Willam' (value matches)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0859",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0859",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "officer",
+   "value": {
+    "name": "Martin C. Hobart",
+    "rank": "Captain",
+    "rank_printed": "Captains.",
+    "role": "company",
+    "company": "B",
+    "event": "other",
+    "note": "the roll lists Martin C. Hobart under the heading Captains. (company B), with the date Aug. 29, '62; the roll prints the Major's commission of Sept. 2, '64 and the Lt. Col.'s of Dec. 29, '64 ('not mustered') and the muster out of July 3, '65, and does not say when he left the rank of Captain"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0846",
+   "part": null,
+   "printed_page": null,
+   "offset": 5902,
+   "quote": "Martin C. Hobart [Captains.] Fall River Aug. 29, '62. Enl. May 11, '61; Sergt., 1st Sergt.; 1st Lieut., July 3, '62; wnd. Gainesville, wnd. and pris. Wilderness; Major Sept. 2, '64, and Lt. Col., Dec. 29, '64, not mustered; M. O. July 3, '65.",
+   "anchor": [
+    {
+     "text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 544 (pdf page 562). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+     "offset": 5496
+    },
+    {
+     "text": "ROSTER OF COMPANY \"B.\"",
+     "offset": 5631
+    }
+   ],
+   "note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 544, company B: the roll prints the date from which he held this rank, Aug. 29, '62; the remarks print \"Major Sept. 2, '64, and Lt. Col., Dec. 29, '64, not mustered; M. O. July 3, '65\": the roll does not say that he left the rank of Captain on 2 Sept. 1864, and the muster out of 3 July 1865 shows that he was in the service after 3 July 1863. The date and the remarks put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+    "ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0859",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "held_source_wound_not_carried",
+    "what_is_wrong": "Roll row prints 'wnd. Gainesville, wnd. and pris. Wilderness' and no Gettysburg wound, so event 'other' follows the quote. Quiner (Military History of Wisconsin, held, us-1c:0714), list of Seventh Wisconsin wounded at Gettysburg (p. 463): 'Company B - Captain M. C. Hobart, Lieutenant C. Wicks ...'. A true fact of the same man in a held source of the unit is not carried and the note does not mention it or the disagreement with the roll.",
+    "proposed_correction": "Add a sentence to note that Quiner lists Capt. M. C. Hobart among the wounded at Gettysburg (day not printed; the roll's remarks name no Gettysburg wound), or add a separate wounded line from Quiner.",
+    "source_passage_evidence": "tmp/kit-us-1c/lib/militaryhistoryo00quiner/militaryhistoryo00quiner_djvu.txt, the Wounded list after the Seventh Wisconsin's Gettysburg account: 'Company B - Captain M. C. Hobart, Lieutenant C. Wicks, Privates H. Newell ...'; roll scan p. 544 (pdf 562) read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0863",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0863",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "officer",
+   "value": {
+    "name": "Ethan A. Andrews",
+    "rank": "First Lieutenant",
+    "rank_printed": "1st Lieut.",
+    "role": "company",
+    "company": "C",
+    "event": "other",
+    "note": "the roll lists Ethan A. Andrews under the heading Captains. (the rank of the date column); the rank at the battle, 1st Lieut. of company C, is read from the remarks; the dates of the row put him in this rank from 1863-03-08 to 1864-06-27"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0846",
+   "part": null,
+   "printed_page": null,
+   "offset": 7408,
+   "quote": "Ethan A. Andrews [Captains.] Platteville June 27, '64. Enl. June 1, '61; 2nd Lieut., Aug. 23, '61; 1st Lieut., Mar. 8, '63; Bvt. Maj., U. S. Vols., Mar. 13, '65; M. O. Aug. 7, '65.",
+   "anchor": [
+    {
+     "text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 547 (pdf page 565). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+     "offset": 6899
+    },
+    {
+     "text": "ROSTER OF COMPANY \"C.\"",
+     "offset": 7032
+    }
+   ],
+   "note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 547, company C: the remarks print how he came to the rank: \"1st Lieut., Mar. 8, '63\"; the date column prints the day from which he held the next rank, captain: \"June 27, '64.\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present. The regiment's own report (OR27-1-R036) is of 'the engagement at Gettysburg on July 1' and totals 178 casualties, the figure of the return for the whole battle, so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+    "ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0863",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_states_unprinted_wound",
+    "what_is_wrong": "The note ends with 'The regiment's own report (OR27-1-R036) is of the engagement at Gettysburg on July 1 and totals 178 casualties ... so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.' Andrews's row prints no wound at all (Enl. June 1, '61; 2nd Lieut., Aug. 23, '61; 1st Lieut., Mar. 8, '63; Bvt. Maj., U. S. Vols., Mar. 13, '65; M. O. Aug. 7, '65) and event is 'other'; Quiner's list of Seventh Wisconsin officers wounded (pp. 463-464) does not name him either. The sentence is copied from the wounded-man lines and states a wound the source does not.",
+    "proposed_correction": "Delete the last sentence of note (the OR27-1-R036 / 178 casualties / 'the wound is probably of 1 July' text); keep the rest.",
+    "source_passage_evidence": "300 dpi scan Roster of Wisconsin Volunteers p. 547 (pdf 565), row Ethan A. Andrews, remarks read by eye: no 'wnd.'; tmp/kit-us-1c/lib/militaryhistoryo00quiner text, Wounded list under Gettysburg: Lt. Col. Callis, Lt. Johnson, Capt. Hobart, Lt. Wicks, Capt. Bean, 2d Lt. Estis, Capt. Pond, Lt. Gibson ... no Andrews."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0869",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0869",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "officer",
+   "value": {
+    "name": "Henry Gibson",
+    "rank": "First Lieutenant",
+    "rank_printed": "First Lieutenants.",
+    "role": "company",
+    "company": "E",
+    "event": "other",
+    "note": "the roll lists Henry Gibson under the heading First Lieutenants. (company E); the dates of the row put him in this rank from 1862-12-22 to 1864-03-30"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0846",
+   "part": null,
+   "printed_page": null,
+   "offset": 10451,
+   "quote": "Henry Gibson [First Lieutenants.] Harrisville Dec. 22, '62. Enl. June 15,'61; Corp., Sergt., 1st Sergt.; wnd. 2nd Bull Run and Gainesville; resigned Mar. 30,'64, disability.",
+   "anchor": [
+    {
+     "text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 554 (pdf page 572). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+     "offset": 9537
+    },
+    {
+     "text": "ROSTER OF COMPANY \"E.\"",
+     "offset": 9672
+    }
+   ],
+   "note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 554, company E: the roll prints the date from which he held this rank, Dec. 22, '62; the remarks print how he left it or the regiment: \"resigned Mar. 30,'64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+    "ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0869",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "held_source_wound_not_carried",
+    "what_is_wrong": "Roll row prints wounds at 2nd Bull Run and Gainesville only, event 'other'. Quiner (held) lists among the Seventh Wisconsin wounded at Gettysburg: 'Company E - Captain L. E. Pond, Lieutenant Henry Gibson, Sergeant N. B. Prentice ...' (p. 463). Not carried in the line or the note.",
+    "proposed_correction": "Mention in note that Quiner names Lieut. Henry Gibson among the wounded at Gettysburg (no day), or add a separate wounded line from Quiner.",
+    "source_passage_evidence": "Quiner text (tmp/kit-us-1c/lib/militaryhistoryo00quiner), Gettysburg wounded list, Company E; roll scan p. 554 (pdf 572) row Henry Gibson read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0310",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0310",
+   "unit_id": "us-2c-1d-cross-5nh",
+   "field": "strength",
+   "value": {
+    "low": 177,
+    "high": 177,
+    "men": "officers_and_men",
+    "scope": "regiment",
+    "note": "Child gives the regiment's loss as eighty-six of 177; the same 177 as Fox (FOX-1889 p. 138-139), who splits it 12 officers and 165 men."
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0266",
+   "printed_page": 208,
+   "offset": 491752,
+   "quote": "The Fifth lost eighty-six officers and men out of one hundred and seventy-seven that went into the battle.",
+   "conflict": {
+    "key": "us-2c-1d-cross-5nh|strength|taken_into_action",
+    "alt": "D"
+   },
+   "note": "Chaplain-surgeon Child's regimental history (1893), the sentence closing his account of the battle; no source is named for the figure. It equals Fox's 177 and differs from Major Cross's report (14 officers and 165 men = 179). The quote does not state the day; as_of is 2 July 1863: the history has the regiment arrive on the field on 1 July without fighting and enter the fight on 2 July. Major Cross's report (OR27-1-R079 p. 383) prints \"The regiment went into action, July 2, with 14 commissioned officers and 165 men\" (the OCR prints \"July 3\"; the scan reads \"July 2\"), names the officers \"who particularly distinguished themselves on July 2\", and for the 3d prints only that the regiment \"occupied the same ground which it held on the morning of the 2d\", threw up intrenchments, and \"lost but 1 man, who was killed on the picket line\"; Hapgood's report as printed by Child (pp. 205-206) has the regiment engaged from about 5 o'clock on 2 July and 'on the morning of the 3rd' behind works; the 177 are the men who went into the battle, which every held text dates 2 July.",
+   "anchor": [
+    {
+     "text": "On the 2nd of July the brigade took position in line on the left of Cemetery hill, in the open field, where it remained until 5 p.",
+     "offset": 488541
+    },
+    {
+     "text": "a bullet 208 FIFTH NEW HAMPSHIRE. through the body",
+     "offset": 490049
+    },
+    {
+     "text": "On the morning of the 3rd it threw up a slight line of breastworks, where it lay under a terrible fire from the rebel artillery.",
+     "offset": 490357
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0310",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statement",
+    "what_is_wrong": "note opens 'Chaplain-surgeon Child's regimental history'; William Child is printed on the title page as 'M. D., Major and Surgeon' (Assistant Surgeon in 1863, Surgeon later); the chaplains of the regiment were Ransom, Wilkins and Dean (roster p.204). Value (177), tier, as_of, p.208 and the Fox figure are right.",
+    "proposed_correction": "Replace 'Chaplain-surgeon Child' by 'Surgeon William Child' (title page: William Child, M. D., Major and Surgeon).",
+    "source_passage_evidence": "Child title page: 'BY WILLIAM CHILD, M. D., Major and Surgeon. Historian of the Veterans' Association'; p.204 roster: SURGEONS ... William Child, Bath; ASSISTANT SURGEONS ... William Child; CHAPLAINS. Elijah R. Wilkins; Milo M. Ransom; Silas F. Dean. Quote on p.208 (pdf 262) 'The Fifth lost eighty-six officers and men out of one hundred and seventy-seven that went into the battle'; Fox p.139 'out of the 12 officers and 165 men engaged'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0316",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0316",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "strength",
+   "value": {
+    "low": 75,
+    "high": 75,
+    "men": "officers_and_men",
+    "scope": "regiment (the two companies present)",
+    "note": "inscription of the monument as printed in the dedication volume of 1886"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0267",
+   "offset": 19230,
+   "quote": "Merwin was killed while gallantly leading his command of 75 \noffic.ers and men, 38 of whom were killed or wounded in the \ncharge.",
+   "note": "The inscription on the regiment's monument at the Wheatfield (dedicated 22 October 1885), printed in the report of the dedication: the command Lieut. Col. Merwin led was 75 officers and men. Eight companies were prisoners of war since Chancellorsville. Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy. The day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863 (the new copy prints the month as J~ly).",
+   "anchor": [
+    {
+     "text": "the die: \"The 27th Conn. Vols., commanded",
+     "offset": 18809
+    },
+    {
+     "text": "Corps, charged over this \nground the afternoon of J~ly 2nd, 1863. The 4th Brigade forced",
+     "offset": 18948
+    },
+    {
+     "text": "was recruited and organized iu New H!!-ven county, .State of Connecticut.\" Beneath this in large block\u00b7 letters: \"July 2, 1863.\" The exercises took place from a stand erected for the purpose, which was occupied by the Governor and Staff, officers of the A!.<sociation, and a number of ladies.",
+     "offset": 19677
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0316",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_process_wording",
+    "what_is_wrong": "note ends 'Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy.': process and provenance wording that points into the evidence file (the source line), not a statement of the source. Value 75, tier, day (July 2nd on the die), p.12 and the digits are right (scan read by eye).",
+    "proposed_correction": "Delete the sentence 'Re-anchored ... new copy.' (keep the sentence on the day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863).",
+    "source_passage_evidence": "27th Conn. dedication volume p.12 (pdf 16, 300 dpi) read by eye: 'On this spot Lieut. Col. Merwin was killed while gallantly leading his command of 75 officers and men, 38 of whom were killed or wounded in the charge. Eight companies of the regiment captured at Chancellorsville were still prisoners of war.'; die inscription 'the afternoon of July 2nd, 1863'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0317",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0317",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "regiment",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 38
+     }
+    ],
+    "note": "the monument says 38 of the 75 were killed or wounded in the charge; the return (OR27-1 p. 175) gives 10 killed, 23 wounded and 4 missing, 37 in all"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0267",
+   "offset": 19230,
+   "quote": "Merwin was killed while gallantly leading his command of 75 \noffic.ers and men, 38 of whom were killed or wounded in the \ncharge.",
+   "note": "Same inscription as the strength line. 38 killed or wounded is more than the return's 33 killed and wounded (37 with the missing); the difference is carried in this note, not resolved. Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy. The day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863 (the new copy prints the month as J~ly).",
+   "anchor": [
+    {
+     "text": "the die: \"The 27th Conn. Vols., commanded",
+     "offset": 18809
+    },
+    {
+     "text": "Corps, charged over this \nground the afternoon of J~ly 2nd, 1863. The 4th Brigade forced",
+     "offset": 18948
+    },
+    {
+     "text": "was recruited and organized iu New H!!-ven county, .State of Connecticut.\" Beneath this in large block\u00b7 letters: \"July 2, 1863.\" The exercises took place from a stand erected for the purpose, which was occupied by the Governor and Staff, officers of the A!.<sociation, and a number of ladies.",
+     "offset": 19677
+    }
+   ],
+   "conflict": {
+    "key": "us-2c-1d-brooke-27ct|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0317",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_process_wording",
+    "what_is_wrong": "same sentence 'Re-anchored to the re-fetched text of the source (see the source line)' in the note; value (38 of 75 killed or wounded; return 10+23+4 = 37), tier, day and p.12 are right.",
+    "proposed_correction": "Delete the 'Re-anchored ...' sentence.",
+    "source_passage_evidence": "27th Conn. dedication volume p.12 (pdf 16, 300 dpi) read by eye: 'On this spot Lieut. Col. Merwin was killed while gallantly leading his command of 75 officers and men, 38 of whom were killed or wounded in the charge. Eight companies of the regiment captured at Chancellorsville were still prisoners of war.'; die inscription 'the afternoon of July 2nd, 1863'; return us-2c-1d:0110 (OR27-1 p.175) 2+8 killed, 4+19 wounded, 4 missing = 37 as the note says"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0318",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0318",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [
+     "8 companies"
+    ],
+    "companies_present": null,
+    "attached": null,
+    "strength_includes_detachment": false,
+    "detail": "eight companies, captured at Chancellorsville, were still prisoners of war; the organization table prints \"(two companies)\" for the regiment present, and this inscription says why"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0267",
+   "offset": 19360,
+   "quote": "Eight companies of the regiment captured at Chancellorsville were still prisoners of war.",
+   "anchor": [
+    {
+     "text": "the die: \"The 27th Conn. Vols., commanded",
+     "offset": 18809
+    },
+    {
+     "text": "Corps, charged over this \nground the afternoon of J~ly 2nd, 1863. The 4th Brigade forced",
+     "offset": 18948
+    },
+    {
+     "text": "was recruited and organized iu New H!!-ven county, .State of Connecticut.\" Beneath this in large block\u00b7 letters: \"July 2, 1863.\" The exercises took place from a stand erected for the purpose, which was occupied by the Governor and Staff, officers of the A!.<sociation, and a number of ladies.",
+     "offset": 19677
+    }
+   ],
+   "note": "Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy. The day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863 (the new copy prints the month as J~ly)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0318",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_process_wording",
+    "what_is_wrong": "the whole first sentence of the note is 'Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy.': process wording pointing into the evidence file. Value (eight companies prisoners of war), tier, day and p.12 are right.",
+    "proposed_correction": "Delete the 'Re-anchored ...' sentence.",
+    "source_passage_evidence": "27th Conn. dedication volume p.12 (pdf 16, 300 dpi) read by eye: 'On this spot Lieut. Col. Merwin was killed while gallantly leading his command of 75 officers and men, 38 of whom were killed or wounded in the charge. Eight companies of the regiment captured at Chancellorsville were still prisoners of war.'; die inscription 'the afternoon of July 2nd, 1863'"
+   }
+  ]
+ }
+]

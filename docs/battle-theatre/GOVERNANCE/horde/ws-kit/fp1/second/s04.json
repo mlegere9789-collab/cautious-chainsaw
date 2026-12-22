@@ -1,0 +1,941 @@
+[
+ {
+  "id": "us-6c:0112",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0112",
+   "unit_id": "us-6c-1d-torbert-3nj",
+   "field": "commander",
+   "value": {
+    "name": "Henry W. Brown",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 1
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 112900,
+   "quote": "Second Regiment, Colonel Samuel L. Buck. Third Regiment, Colonel Henry W. Brown.",
+   "conflict": {
+    "key": "us-6c-1d-torbert-3nj|commander|in_july_1863",
+    "alt": "B"
+   },
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of the New Jersey regiments of the Sixth Corps (the book prints it before the account of 2 July). The organization table of the Official Records names the lieutenant colonels (Wiebecke of the 2d, Campbell of the 3d) as the commanders at the battle and does not name the colonels; Toombs gives the colonels of record. Carried as a set: the two sources name different men for the same command, and neither says the colonel was absent. No default is chosen. The quote prints the regiment's place in the list ('Third Regiment') but not its state, which is that of Toombs's list of the New Jersey regiments of the Sixth Corps in which it stands; the line is inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Toombs's list of the New Jersey regiments of the Sixth Corps prints no day: the day 2 July 1863 is that of the account the list precedes and of the corps's arrival on the field (the note says so); the line is tier inferred for its day."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0112",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "asof_and_note_unsupported",
+    "what_is_wrong": "as_of 1863-07-02 (a point day) is carried by the claim that Toombs 'prints it before the account of 2 July' and that 2 July is 'that of the account the list precedes' (waiver ASOF_SRC_DAY). The list (Toombs p. 73, 'The New Jersey troops were distributed as follows in the several corps') is followed on the same page by 'General Lee's plan of operations ... After Ewell had successfully driven Milroy from the Shenandoah Valley Hill moved to Culpeper ... On June 14th he had advanced his army' - the opening of the campaign narrative in mid-June, not an account of 2 July. The list prints no day; the day 2 July is not printed anywhere near it. The names (Samuel L. Buck, Henry W. Brown, 'Colonel') are as printed (scan leaf 95).",
+    "proposed_correction": "Date the line to the span the book gives for the list (the campaign window of the title, 1863-06-05/1863-07-31, as the badge lines of the same page do) or an as_of_basis/ note that states what is printed; delete 'the book prints it before the account of 2 July' and rewrite the ASOF_SRC_DAY waiver.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 off 112500-113500 (printed p. 73): after 'Fifteenth Regiment, Colonel William H. Penrose ... Cavalry Corps - Second Division, First Brigade. First Regiment, Major M. H. Beaumont ...' comes 'General Lee's plan of operations comprised, among other things, the drawing away of the Federal army from the Defences of Washington ... On June 14th he had advanced his army ...'."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0314",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0314",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "strength",
+   "value": {
+    "low": 240,
+    "high": 240,
+    "men": "officers_and_men",
+    "scope": "regiment, in the action of 2 July",
+    "text_figure": "about 240, officers and men"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 46,
+   "offset": 146546,
+   "quote": "was commanded by Col. A. Vielibs Ellis, and numbered about 240, officers and men.",
+   "note": "New York at Gettysburg vol. 1 (1900), p. 46, the commission's account: the regiment \"numbered about 240, officers and men. It lost ninety in killed and wounded\" (the OCR reads \"Vielibs\" for Van Horne). The paragraph before the quote, in the account of Ward's brigade at the Devil's Den, names this action as the first infantry attack in the battle of the second day: 2 July.",
+   "anchor": [
+    {
+     "text": "1879.] The One hundred and twenty-fourth New York, an Orange County",
+     "offset": 146400
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 129775,
+     "text": "At 3 o\u2019clock, before the fighting commenced, General Meade sent the following despatch to Washington: HEADQUARTERS NEAR GETTYSBURG, PA., July 2, 1863 \u2014 3 P."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0314",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_misreading",
+    "what_is_wrong": "Note says 'the OCR reads \"Vielibs\" for Van Horne'. The scan (pdf leaf 70, printed p. 46, 300 dpi) prints the initials 'Col. A. V. H. Ellis'; 'Van Horne' is not printed there (it is printed in the order of battle, as the anchor of :0321 shows). The strength 'about 240, officers and men' and the day are right (scan read).",
+    "proposed_correction": "Say 'the OCR reads \"Vielibs\" for the printed initials \"V. H.\" (Col. A. Van Horne Ellis; the full name is printed in the order of battle)'.",
+    "source_passage_evidence": "NY-GB-1900 leaf 70 scan: 'was commanded by Col. A. V. H. Ellis, and numbered about 240, officers and men. It lost ninety in killed and wounded.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0421",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0421",
+   "unit_id": "us-2c-1d-kelly",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the green flag of the Irish Brigade",
+      "item_id": "flag_green_irish",
+      "share": "all",
+      "note": "this passage says \"its green flags\"; it is the Commission's narrative of the afternoon of 2 July, before Caldwell's division entered the Wheatfield"
+     }
+    ],
+    "statement": "the brigade's green flag"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 51,
+   "offset": 166259,
+   "quote": "One of these --- Kelly's --- was the famous Irish Brigade with its green flags",
+   "note": "New York at Gettysburg, vol. 1, p. 51 (the OCR reads the dashes as \"---\"); it agrees with Mulholland's words in Corby (Memoirs of Chaplain Life: Three Years with the Irish Brigade p. 182). The quote does not state the day, but the passage is the Commission's narrative of \"the second day\" (Caldwell's division ordered at 5:15 p. m. to Birney's support and entering the Wheatfield \"that day\"), so as_of is 2 July 1863.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 129775,
+     "text": "At 3 o\u2019clock, before the fighting commenced, General Meade sent the following despatch to Washington: HEADQUARTERS NEAR GETTYSBURG, PA., July 2, 1863 \u2014 3 P."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0421",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_printed_not_as_printed",
+    "what_is_wrong": "value.items[0].printed is 'the green flag of the Irish Brigade' and statement 'the brigade's green flag' (singular); the scan prints 'the famous Irish Brigade with its green flags' (plural). The item note repeats 'its green flags' but the printed token and the statement narrow it to one flag.",
+    "proposed_correction": "printed: 'its green flags' (or 'the famous Irish Brigade with its green flags'); statement: 'the brigade's green flags'.",
+    "source_passage_evidence": "NY-GB-1900 leaf 77 scan, p. 51: 'One of these --- Kelly's --- was the famous Irish Brigade with its green flags,'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0260",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0260",
+   "unit_id": "us-6c-2d-neill-33ny",
+   "field": "roster",
+   "value": {
+    "designation": "33d New York Infantry (detachment)",
+    "kind": "regiment",
+    "place": "Third Brigade, Second Division, Sixth Army Corps",
+    "engaged": "not_stated",
+    "detail": "The two-years' regiment was mustered out on 2 June 1863"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 71,
+   "offset": 241242,
+   "quote": "The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863",
+   "note": "The same footnote. The table prints \"33d New York (detachment), Capt. Henry J. Gifford\" (OR27-1-R009 p. 163). The footnote gives no day of the battle: the detachment of three-years' men is a state that the footnote carries from the muster-out of the regiment (2 June 1863) to the transfer of 1 October 1863, and the organization table (heading July 1-3, 1863) lists it at the battle; as_of is the table's span, not a day of the footnote. The designation and the place are those of the organization table row quoted on the roster line of the regiment; the quote is the footnote's sentence on the muster-out. The page says before the footnote, of the morning of 3 July, that 'The Forty-ninth and Thirty-third New York were also engaged, but with comparatively slight loss'; the line does not carry it (engaged not_stated), so the line is inferred.",
+   "waive_rules": {
+    "ASOF_BEFORE_LEDGER_ARRIVAL": "The footnote states an administrative state of the regiment, not a presence on the field (the ASOF_CORPS_DAY1 waiver of this line): the state holds on every day of the battle, 1 to 3 July, wherever the Sixth Corps stood; the line asserts no arrival or action on 1 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0260",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_not_carried",
+    "what_is_wrong": "roster value engaged = not_stated, with the note saying the line 'does not carry' that 'The Forty-ninth and Thirty-third New York were also engaged, but with comparatively slight loss'. That sentence is the one the footnote star hangs on ('Thirty- third New York*'), 120 characters before the quoted footnote, in the passage of the morning of 3 July (Neill's brigade crossed Rock Creek). The record therefore says the 33rd New York (detachment) was engaged on 3 July; leaving engaged not_stated drops a datum the page prints beside the quote.",
+    "proposed_correction": "Either carry engaged: yes (as_of 1863-07-03, quote the sentence with the footnote star) in a separate line, or keep not_stated and remove the sentence that the line 'does not carry' it as a decision. Second reader to rule.",
+    "source_passage_evidence": "NY-GB-1900 off 240900-241250 (p. 71): 'In this affair Capt. William Gilfillan, of the Forty-third New York, was killed. The Forty-ninth and Thirty-third New York* were also engaged, but with comparatively slight loss.' * 'The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863 - before the battle of Gettysburg.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0259",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0259",
+   "unit_id": "us-6c-2d-neill-33ny",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "companies_present": null,
+    "strength_includes_detachment": null,
+    "detail": "A small detachment of three-years' men, the rest of the regiment (two-years' men) having been mustered out 1863"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 71,
+   "offset": 241366,
+   "quote": "A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York, and on October 1, 1863, were permanently transferred to that regiment",
+   "note": "New York at Gettysburg vol. 1, the footnote of the account of the Second Division (Neill's brigade): \"The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863 - before the battle of Gettysburg.\" The footnote gives no day of the battle: the detachment of three-years' men is a state that the footnote carries from the muster-out of the regiment (2 June 1863) to the transfer of 1 October 1863, and the organization table (heading July 1-3, 1863) lists it at the battle; as_of is the table's span, not a day of the footnote.",
+   "anchor": [
+    {
+     "text": "The * The Thirty-third New York was a two-years'",
+     "offset": 241233
+    }
+   ],
+   "waive_rules": {
+    "ASOF_CORPS_DAY1": "The footnote states an administrative state of the regiment, not a presence on the field: the three-years' men who stayed in the field were attached to the 49th New York from the muster-out of the regiment (2 June 1863) to the transfer of 1 October 1863. The state holds on every day of the battle, 1 to 3 July, wherever the Sixth Corps stood; the line asserts no arrival or action on 1 July.",
+    "ASOF_BEFORE_LEDGER_ARRIVAL": "The footnote states an administrative state of the regiment, not a presence on the field (the ASOF_CORPS_DAY1 waiver of this line): the state holds on every day of the battle, 1 to 3 July, wherever the Sixth Corps stood; the line asserts no arrival or action on 1 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0259",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "The quote prints that the detachment 'were attached to the Forty-ninth New York, and on October 1, 1863, were permanently transferred to that regiment', yet value has no 'attached' (schema key attached: string or null) and detail says only 'A small detachment of three-years' men, the rest of the regiment (two-years' men) having been mustered out 1863'. The attachment to the Forty-ninth and the 1 October 1863 transfer, the very datum of the quote, are not in the value. (The note also says the footnote 'carries' the state 'from the muster-out ... (2 June 1863)'; the footnote prints no date of the attachment.)",
+    "proposed_correction": "value.attached = 'Forty-ninth New York' and detail = 'A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York and on 1 October 1863 permanently transferred to that regiment; the two-years' regiment was mustered out 2 June 1863'; delete 'from the muster-out ... (2 June 1863)'.",
+    "source_passage_evidence": "NY-GB-1900 leaf 112 / p. 71 footnote: 'The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863 - before the battle of Gettysburg. A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York, and on October 1, 1863, were permanently transferred to that regiment.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0544",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0544",
+   "unit_id": "us-2c-2d-hall-7mi",
+   "field": "strength",
+   "value": {
+    "low": 238,
+    "high": 238,
+    "men": "officers_and_men",
+    "officers": 20,
+    "enlisted": 218,
+    "scope": "regiment, return of 30 June 1863"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 103,
+   "offset": 353355,
+   "quote": "20 218 14 I5I",
+   "note": "New York at Gettysburg (1900) vol. 1, p. 103: the table of regiments \"returned as present for duty June 30th\" (War Department records) beside \"the number officially reported by the regimental commandant as carried into action at Gettysburg\" (Official Records): 7th Michigan 20 officers and 218 men on 30 June, 14 officers and 151 men carried into action (the last two figures are those of the regiment's own report, OR27-1 p. 449, report OR27-1-R112: 'We had then present 14 officers and 151 muskets'). The OCR of the table garbles the names of its rows and keeps the figures; the page image (pdf page 153 of the scan of the volume) reads \"7th Michigan ... 20 218 14 151\". The quote is the figures of the row without its label (the OCR garbles the label); the label, 7th Michigan, is read on the page image (above), and the days of the columns are printed in the heading of the table, not in the quote, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "loss was sustained by the Seventh Michigan. The Fifth Michigan, Col. Russell A. Alger, fought dismounted, and from",
+     "offset": 288122
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0544",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_anchor",
+    "what_is_wrong": "The anchor 'loss was sustained by the Seventh Michigan. The Fifth Michigan, Col. Russell A. Alger, fought dismounted, and from' (off 288122) is the account of the cavalry fight east of Gettysburg (Custer's brigade: 'the First Michigan Cavalry with Custer riding at its head ... the severest loss was sustained by the Seventh Michigan'), i.e. the 7th Michigan CAVALRY. The line is the 7th Michigan INFANTRY (unit us-2c-2d-hall-7mi, Hall's brigade; the figures 14 officers and 151 muskets are Maj. Curtis's report, OR27-1-R112 p. 449). The anchor names the wrong regiment as support for the unit. The figures themselves (20 officers, 218 men on 30 June; 14 and 151 in action) and the row label '7th Michigan' are confirmed on the scan (leaf 153).",
+    "proposed_correction": "Remove the anchor (or replace it with the row label read on the scan as image_row/ocr_corrected); keep tier inferred.",
+    "source_passage_evidence": "NY-GB-1900 off 287300-288700: 'On the Union side the First New Jersey, Third Pennsylvania, and First Michigan were conspicuous ... the severest loss was sustained by the Seventh Michigan. The Fifth Michigan, Col. Russell A. Alger, fought dismounted' (East Cavalry Field, p. 34-35). Scan leaf 153 p. 103: '7th Michigan ... 20 | 218 | 14 | 151'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0545",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0545",
+   "unit_id": "us-2c-3d-willard-111ny",
+   "field": "strength",
+   "value": {
+    "low": 475,
+    "high": 475,
+    "men": "officers_and_men",
+    "officers": 26,
+    "enlisted": 449,
+    "scope": "regiment, return of 30 June 1863"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 104,
+   "offset": 354411,
+   "quote": "cua tb obooone doc 26 449 390",
+   "note": "New York at Gettysburg (1900) vol. 1, p. 104: the table of the regiments that \"in reporting their strength in action, did not specify the number of officers and men separately\": 111th New York 26 officers and 449 men on 30 June, 390 officers and men carried into action (the figure of the statement on OR27-1 p. 475 and 0183). The OCR of the table garbles the names of its rows and keeps the figures; the page image (pdf page 154 of the scan of the volume) reads \"111th New York ... 26 449 390\". The quote is the figures of the row without its label (the OCR garbles the label); the label, 111th New York, is read on the page image (above), and the days of the columns are printed in the heading of the table, not in the quote, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "During the cannonade the One hundred and eleventh New York of this same brigade occupied an exposed position near the right of Smyth's",
+     "offset": 276738
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-30",
+     "offset": 353754,
+     "text": "The following regiments, in reporting their strength in action, did not specify the number of officers and men separately: NEE \u2014\u2014\u2014\u2014 EEE JUNE 30.",
+     "context": {
+      "offset": 348052,
+      "text": "PRESENT FOR Duty EQUIPPED, JUNE 30, 1863. F Agegre- ARMY"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0545",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "process_wording",
+    "what_is_wrong": "Note ends '(the figure of the statement on OR27-1 p. 475 and 0183)': '0183' is a fragment of an evidence-line id (us-2c-2d3d:0183, the Fox line), not a page; a reader cannot tell what it cites. Figures 26 / 449 / 390 and the row label '111th New York' are confirmed on the scan (leaf 154, p. 104; the June 30 columns are headed 'June 30.' 'Officers.' 'Men.' and the third 'July 1-3. Officers and men').",
+    "proposed_correction": "Write 'the figure of MacDougall's report, OR27-1-R129 p. 475, and Fox (1889)' or drop the fragment.",
+    "source_passage_evidence": "NY-GB-1900 leaf 154 scan: '111th New York ... 26 | 449 | 390'."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0225",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0225",
+   "unit_id": "cs-2c-johnson-jones-25va",
+   "field": "strength",
+   "value": {
+    "low": 350,
+    "high": 350,
+    "men": "not_stated",
+    "scope": "regiment, joined the army after the return of 31 May 1863",
+    "text_figure": "(350)"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "offset": 358930,
+   "quote": "Lee's army was increased by accessions consisting of Pettigrew's Brigade (2,880),+ Davis' Brigade (2,577),{ the Twenty-fifth (350) and Thirty-first (280)$ Virginia regiments",
+   "note": "The New York commission's final report: after the return of 31 May 1863 and before the battle Lee's army was increased by accessions including the Twenty-fifth Virginia (350) and the Thirty-first (280), both of which had been on detached service in West Virginia. The figure is the compilers'; the day of the regiment's joining is not printed.",
+   "anchor": [
+    {
+     "text": "In computing the strength of the Army of Northern Virginia at Gettysburg, recourse must be had to the return of May 31, 1863.",
+     "offset": 358015
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0225",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_span_not_supported; printed_page_absent",
+    "what_is_wrong": "(1) The quote dates the accession only as 'after this return was made [31 May 1863] and before the battle of Gettysburg'; footnote \u00a7 says the 25th and 31st Virginia were on detached service in West Virginia. Nothing printed says the 350 is a figure of 1 to 3 July (for the 1st Maryland Battalion the footnote '||' says the monument inscription gives 400 into action at Gettysburg; the footnote for the 25th has no such statement), so the battle span is the engineer's choice for a figure whose moment is 'between 31 May and the battle'. (2) printed_page is absent although the held scan prints the quote on p. 105.",
+    "proposed_correction": "Give printed_page 105; either date the figure as the compilers' accession figure (after 31 May, before 1 July 1863, say so in value.scope/note) or state in the note that 1-3 July is a declared choice because the commission counts the 350 in 'the strength of the army at Gettysburg'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.105 (pdf leaf 155, 300 dpi): '...Pettigrew's Brigade (2,880), Davis' Brigade (2,577), the Twenty-fifth (350) and Thirty-first (280) Virginia regiments, and First Maryland Battalion (400)'; folio 105 at the head of the leaf; footnote \u00a7 'on detached service in West Virginia'."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0226",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0226",
+   "unit_id": "cs-2c-johnson-steuart-1mdbn",
+   "field": "strength",
+   "value": {
+    "low": 400,
+    "high": 400,
+    "men": "not_stated",
+    "scope": "battalion, joined the army before the battle",
+    "text_figure": "(400)"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "offset": 359110,
+   "quote": "and First Maryland Battalion (400)|| of infantry;",
+   "note": "The New York commission's final report lists the First Maryland Battalion (400) among the accessions of Lee's army after the return of 31 May 1863 and before the battle; its note adds that the battalion joined the army at Winchester on 13 June and that the monument's inscription says it carried 400 into action at Gettysburg. The figure is the compilers'.",
+   "anchor": [
+    {
+     "text": "In computing the strength of the Army of Northern Virginia at Gettysburg, recourse must be had to the return of May 31, 1863.",
+     "offset": 358015
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0226",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "printed_page_absent",
+    "what_is_wrong": "printed_page is absent; the held scan (pdf leaf 155) prints the quote and its footnote on p. 105. Value 400, day span 1-3 July (supported by the footnote 'Inscription on monument says it carried 400 into action at Gettysburg') and the note (13 June at Winchester) match footnote ||.",
+    "proposed_correction": "Add printed_page 105.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.105 (pdf leaf 155, 300 dpi): 'First Maryland Battalion (400)||'; footnote '|| Joined the army at Winchester, June 13th; was in the Valley District previously. Inscription on monument says it carried 400 into action at Gettysburg.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0191",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0191",
+   "unit_id": "cs-3c-heth-davis",
+   "field": "strength",
+   "value": {
+    "low": 2577,
+    "high": 2577,
+    "men": "officers_and_men",
+    "officers": 163,
+    "enlisted": 2414,
+    "scope": "brigade, return of French's Division, Department North Carolina",
+    "text_figure": "163 officers and 2,414 men present for duty"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-05-31",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "offset": 359349,
+   "quote": "In a return of French's Division, Department North Carolina, dated May 31, 1863, the strength of Davis' Brigade is stated at 163 officers and 2,414 men present for duty.",
+   "note": "The New York commission's final report, citing the return of French's Division, Department of North Carolina, of 31 May 1863 (Official Records, vol. XVIII, p. 1086): Davis' Brigade 163 officers and 2,414 men present for duty. The same report counts the brigade among the accessions of Lee's army as 2,577, the sum of the two figures."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0191",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "printed_page_absent",
+    "what_is_wrong": "Value (163 officers + 2,414 men = 2,577), as_of 31 May 1863, basis and the OR XVIII p. 1086 citation all agree with the scan; only printed_page is absent (the footnote stands on p. 105).",
+    "proposed_correction": "Add printed_page 105.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.105 (pdf leaf 155, 300 dpi): footnote \u2021 'In a return of French's Division, Department North Carolina, dated May 31, 1863, the strength of Davis' Brigade is stated at 163 officers and 2,414 men present for duty.\u2014 Official Records, vol. XVIII, p. 1086.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0309",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0309",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "the emblem of Kearny's Division on the cap, with the number Forty",
+      "item_id": "badge_III_red",
+      "note": "the passage does not name the colour or shape; the Kearny patch is the red diamond of the division in the other sources of the group"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S076",
+   "printed_page": 295,
+   "offset": 875803,
+   "quote": "on the cap of each comrade the proud emblem of Kearny's Division and the number Forty",
+   "note": "Oration at the 40th New York's monument, New York at Gettysburg vol. 1 (1900), p. 295: of the dead and wounded on 2 July, \"on the cap of each comrade the proud emblem of Kearny's Division and the number Forty\".",
+   "anchor": [
+    {
+     "text": "In the early morning of the 2d we passed over the Emmitsburg Pike and were soon in bivouac near Gettysburg, in the grove of oaks opposite the Wheatfield.",
+     "offset": 870810
+    },
+    {
+     "text": "said of the Fortieth New York's timely arrival and",
+     "offset": 874922
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0309",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_item_id_from_other_sources",
+    "what_is_wrong": "Tier documented but the value carries item_id badge_III_red although the passage names neither colour nor shape of the 'emblem of Kearny's Division'; the note itself takes the red diamond 'from the other sources of the group'. The sentence is also the orator's imagined scene ('I see a thin line of blue... on the cap of each comrade'), not a statement of the regiment's dress on a day.",
+    "proposed_correction": "Make the line inferred, or leave item_id null and keep the printed words only; say that the colour/shape come from other sources.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.295 (pdf leaf 351, 300 dpi): 'Again, alas! I see a thin line of blue, some silent in death, while others lie wounded and dying, and on the cap of each comrade the proud emblem of Kearny's Division and the number Forty.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0308",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0308",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "smooth-bore, caliber 69",
+      "weapon_id": "smoothbore_69_musket_unspecified",
+      "caliber_in": 0.69,
+      "note": "pattern not named"
+     }
+    ],
+    "note": "the outfit given the regiment by the Union Defence Committee in June 1861"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-04-01/1861-06-01",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S076",
+   "printed_page": 297,
+   "offset": 880034,
+   "quote": "arms (smooth-bore, caliber 69)",
+   "note": "New York at Gettysburg vol. 1 (1900), p. 297, the regiment's sketch: \"uniforms, arms (smooth-bore, caliber 69), 200 common and 40 officers' tents ... 2 brass 12-pound howitzers\" given in June 1861; nothing in the sketch says whether the regiment was re-armed before July 1863. The sketch dates the organization from April 1861, the Union Defence Committee outfit from the time the regiment took the name Mozart Regiment until it was mustered in, and the move to Yonkers \"about June 1st\" (the sentence after the quote); as_of is April to about 1 June 1861. The quoted passage and its anchors give no single day; 1 April 1861 and 1 June 1861 are the ends of the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "Mozart Regiment,\" or Fortieth New York Volunteers. From this",
+     "offset": 879763
+    },
+    {
+     "text": "The organization of the Fortieth New York Volunteers dates from April, 1861",
+     "offset": 878886
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0308",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_end_not_printed; note_states_unprinted_date",
+    "what_is_wrong": "value.note and note say the Union Defence Committee outfit was given 'in June 1861', which the sketch does not print; the as_of ends 1 June 1861 on the strength of the NEXT sentence ('About June 1st the regiment moved to Yonkers'), yet the sentence of the quote says the committee provided for the regiment 'From this time, until mustered into the United States service' and the sketch prints the muster 'between June 14th and July 1st'. The statement therefore cannot be shown to end on 1 June, and 'in June 1861' contradicts the line's own as_of.",
+    "proposed_correction": "Delete 'in June 1861' from value.note and note; set as_of to 1861-04-01/1861-07-01 (organization dates from April; outfit given from the name 'Mozart Regiment' until muster, 14 June-1 July printed) or keep the window and state that the end is the engineer's reading of 'About June 1st'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.297 (pdf leaf 353, 300 dpi): 'From this time, until mustered into the United States service, the Union Defence Committee provided for the care and maintenance of the regiment. This committee gave them a munificent outfit, consisting of uniforms, arms (smooth-bore, caliber 69)... About June 1st the regiment moved to Yonkers... mustered into the United States service by companies, for three years, at Yonkers, between June 14th and July 1st.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0306",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0306",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 23
+    },
+    "wounded": {
+     "total": 120
+    },
+    "missing": {
+     "total": 7
+    },
+    "total": 150,
+    "period": "1863-07-02/1863-07-04",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-04",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S076",
+   "printed_page": 301,
+   "offset": 895927,
+   "quote": "The loss in the Fortieth, at Gettysburg, was: 23 killed, 120 wounded (including the mortally wounded), and 7 missing; total, 150.",
+   "conflict": {
+    "key": "us-3c-1d-trobriand-40ny|casualties|new_york_volume",
+    "alt": "A"
+   },
+   "note": "New York at Gettysburg vol. 1 (1900), p. 301, the regiment's sketch: the same as the return (1 + 22 killed, 4 + 116 wounded, 7 missing, 150). as_of is 2 to 4 July: the unit's first engagement is 2 July (its own report or Birney's start the fighting 'on the morning of the 2d'; two brigades of the division only marched in and bivouacked on the evening of 1 July, the Third Brigade came up on 2 July), and no source read reports a loss or action of 1 July; the source of this line counts the whole stay (the return it agrees with adds the skirmishes of 4 July).",
+   "anchor": [
+    {
+     "text": "On the night of the 2d, the regiment was moved to a position a little to the left of the clump of trees",
+     "offset": 895481
+    },
+    {
+     "text": "noble regiment, the Fortieth New York (Mozart Regiment), at",
+     "offset": 895198
+    },
+    {
+     "text": "The next day - the 4th - we were employed in burying the dead and caring for the wounded, and on the 5th again started for Virginia, with the rest of the army, in pursuit of General Lee.",
+     "offset": 896061
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0306",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_documented_bound_from_other_source",
+    "what_is_wrong": "Documented line whose period/as_of end (4 July) is taken from the agreement with the OR return ('the return it agrees with adds the skirmishes of 4 July'), not from the quote: the sketch prints only 'The loss in the Fortieth, at Gettysburg, was...' and then 'The next day - the 4th - we were employed in burying the dead'. A bound read from another source is an inferred bound.",
+    "proposed_correction": "Make the line inferred (period/as_of 2-4 July by agreement with the return) or give the span of the printed sentence (2-3 July).",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.301 (pdf leaf 357, 300 dpi): 'The loss in the Fortieth, at Gettysburg, was: 23 killed, 120 wounded (including the mortally wounded), and 7 missing; total, 150.' 23+120+7 = 150; sibling OR27-1 p.178 row 1+22, 4+116, 7 = 150."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0290",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0290",
+   "unit_id": "us-11c-1d-gilsa-41ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a set of colors: the National flag, the State flag and a pair of guidons, with a band of twenty-five pieces and a drum corps of twenty attached to the regiment",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-06-10",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S077",
+   "printed_page": 305,
+   "offset": 901023,
+   "quote": "On June roth a set of colors, including the National flag, the State flag, and a pair of guidons, were presented by Mr. and Mrs. R. A. Witthaus and Miss Pauline A. Witthaus, of New York.",
+   "note": "New York at Gettysburg (vol. 1), the sketch of the 41st New York (De Kalb Regiment, Colonel von Gilsa): a band of twenty-five pieces with a drum corps of twenty were attached to the command (the sentence before, at p. 304), and on 10 June 1861 'a set of colors, including the National flag, the State flag, and a pair of guidons' were presented to the regiment by Mr. and Mrs. R. A. Witthaus and Miss Pauline A. Witthaus of New York, Colonel von Gilsa receiving them in a hollow square. The date is that of the presentation, two years before the campaign; the sentence does not say that these colors were carried at Gettysburg. The quoted sentence names the regiment only as 'the regiment' (the sentences before name it as the De Kalb regiment and its colonel), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "A fine band of twenty-five pieces, with a drum corps of twenty, were attached to the command.",
+     "offset": 900894
+    },
+    {
+     "text": "He was given the colonelecy of the Forty-first New York Infantry",
+     "offset": 899611
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0290",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "digit_misread_day",
+    "what_is_wrong": "The text layer prints 'June roth'; the scan prints 'On June 19th a set of colors, including the National flag, the State flag, and a pair of guidons'. as_of 1861-06-10, the quote and note ('on 10 June 1861') carry the misread day; the correct day is 19 June 1861 (the same page prints the muster of 9 June, so the 19th also follows it).",
+    "proposed_correction": "as_of 1861-06-19; quote 'On June 19th a set of colors...' (quote_mode ocr_corrected with the image read, pdf leaf 363 p.305); note: 'on 19 June 1861'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.305 (pdf leaf 363, 300 dpi, crop L13): 'On June 19th a set of colors, including the National flag, the State flag, and a pair of guidons, were presented by Mr. and Mrs. R. A. Witthaus and Miss Pauline A. Witthaus, of New York.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0196",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0196",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "14 commissioned officers, 187 enlisted men and 17 musicians"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S077",
+   "printed_page": 307,
+   "offset": 908446,
+   "quote": "The regiment, its nine companies now numbering 14 commissioned officers, 187 enlisted men and 17 musicians, did not arrive at Gettysburg until 10 o\u2019clock in the evening of the first day.",
+   "note": "New York at Gettysburg (1900), vol. 1, on the Forty-first New York (De Kalb regiment, Von Gilsa's brigade of the Eleventh Corps): the nine companies of the regiment, 'now numbering 14 commissioned officers, 187 enlisted men and 17 musicians', reached Gettysburg at 10 o'clock in the evening of the first day. The 17 musicians are counted apart from the enlisted men of the companies. The quoted sentence prints 'the first day' of the battle; the sentence before it prints 'July 1st' ('But the Forty-first was not engaged in this fighting on July 1st') and the corps reached Emmitsburg on 30 June, so as_of is 1 July 1863 (the evening of the regiment's arrival). Inferred. Scope of the passage: one regiment, the Forty-first New York (Von Gilsa's brigade, Eleventh Corps).",
+   "anchor": [
+    {
+     "text": "The corps arrived at Emmitsburg, Md., on June 30th",
+     "offset": 908251
+    }
+   ],
+   "as_of": "1863-07-01",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 908424,
+     "text": "fighting on July 1st",
+     "context": {
+      "offset": 907943,
+      "text": "On June 12, 1863"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0196",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_overstated_in_value",
+    "what_is_wrong": "The value places 'musicians' in 'the Army of the Potomac' (engaged not_stated) while the quote and the note say the figure is that of ONE regiment, the 41st New York (Von Gilsa's brigade, Eleventh Corps); the 17 musicians are not shown as the 41st's in the value, and the whole regiment's 14 officers and 187 men are carried under a musicians' roster line. The passage prints that the regiment was engaged on the Second and Third Days.",
+    "proposed_correction": "value.place: '41st New York (Von Gilsa's brigade, Eleventh Corps)'; keep detail; engaged: 'yes' for 2-3 July if the line is meant to say it (the same passage), else leave not_stated and say why.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.307 (pdf leaf 365, 300 dpi): 'The regiment, its nine companies now numbering 14 commissioned officers, 187 enlisted men and 17 musicians, did not arrive at Gettysburg until 10 o'clock in the evening of the first day. It went into position on Cemetery Hill where it was engaged during the fighting on the Second and Third Days'."
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0252",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0252",
+   "unit_id": "us-6c-2d-neill-49ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "smooth-bore muskets, calibre 69, \"buck-and-ball\"",
+      "weapon_id": "smoothbore_69_musket_unspecified",
+      "caliber_in": 0.69,
+      "share": null,
+      "note": "the State issued 846 of them at muster-in, 18 September 1861; the sentence gives no strength of the regiment, so how many men carried them is not stated"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1861-09-18",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S081",
+   "printed_page": 387,
+   "offset": 1142089,
+   "quote": "The State issued 846 smooth-bore muskets, calibre 69, \" buck-and-ball,\"",
+   "note": "New York at Gettysburg vol. 1, the sketch of the 49th New York (NY1-S081, historical sketch by Sergeant A. H. McKelvey, p. 387). The sketch names no later exchange; the statement is of 1861.",
+   "anchor": [
+    {
+     "text": "Forty-ninth New York was organized at",
+     "offset": 1141633
+    },
+    {
+     "text": "regiment was mustered into the United States service, September 18, 1861.",
+     "offset": 1142014
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0252",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_point_day_from_adjacent_sentence",
+    "what_is_wrong": "documented line dated 18 September 1861 and value.note says the State issued the muskets 'at muster-in, 18 September 1861'; the sketch prints the muster day in the sentence BEFORE and 'Two days later, it left its barracks', but not the day of the issue. A point day on a documented line whose quote does not print it.",
+    "proposed_correction": "as_of 1861-09-18/1861-09-20 (muster, departure two days later) or tier inferred; drop 'at muster-in' from value.note.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.387 (pdf leaf 455, 300 dpi): 'The regiment was mustered into the United States service, September 18, 1861. The State issued 846 smooth-bore muskets, calibre 69, \"buck-and-ball,\" and Governor Morgan... presented it with a stand of National colors. Two days later, it left its barracks at Fort Porter'. 846 / 69 read on the scan."
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0210",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0210",
+   "unit_id": "us-6c-2d-neill-49ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "white flannel cross on the cap",
+      "item_id": "badge_VI_white",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-04-28",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S081",
+   "printed_page": 388,
+   "offset": 1147187,
+   "quote": "The men of the Forty-ninth affixed the white flannel crosses to their caps, an honored badge which they were destined to wear throughout the remainder of the war",
+   "note": "New York at Gettysburg, the sketch of the 49th New York (NY1-S081): the regiment belonged to the Second Division, white; \"an honored badge which they were destined to wear throughout the remainder of the war\". The men affixed the crosses before the campaign opened on 28 April; the day is not printed.",
+   "anchor": [
+    {
+     "text": "to which the Forty-ninth New York still belonged, by",
+     "offset": 1146853
+    },
+    {
+     "text": "remained until April 28, 1863, when the army broke camp for the Chancellorsville campaign",
+     "offset": 1146648
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0210",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_documented_day_not_printed",
+    "what_is_wrong": "Tier documented with as_of 28 April 1863, but the note says 'The men affixed the crosses before the campaign opened on 28 April; the day is not printed'. The 28 April is the day the army broke camp (an anchor sentence), the last day the cross can have been affixed; a day read from another sentence is inferred (the sibling badge line us-6c:0209 for the same passage is inferred with that very reason).",
+    "proposed_correction": "Tier inferred (as_of 28 April 1863 as the declared last day, or the window 21 March-28 April 1863 from the held circular), keeping the note; the 'throughout the remainder of the war' words may carry the July 1863 days as a second, separate line.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.388: 'remained until April 28, 1863, when the army broke camp for the Chancellorsville campaign... Prior to the opening of the campaign, General Hooker issued his notable order... The men of the Forty-ninth affixed the white flannel crosses to their caps, an honored badge which they were destined to wear throughout the remainder of the war'. No day printed for the affixing."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0216",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0216",
+   "unit_id": "us-11c-1d-gilsa-54ny",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "uniformed in black and silver",
+      "item_id": null,
+      "share": "all",
+      "note": "the regiment of the summer of 1861; the \"Black Rifles\", after Lutzow's Schwarzer Jaeger"
+     }
+    ],
+    "statement": "dress of the 54th New York when it was raised in the summer of 1861; nothing is said"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-06-01/1861-08-31",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S082",
+   "printed_page": 402,
+   "offset": 1187953,
+   "quote": "They were uniformed in black and silver like the regiment after which they were named",
+   "note": "New York at Gettysburg, vol. 1, the historical sketch read at the monument dedication (4 July 1890). The same sketch says the division was \"reuniformed\" at Winchester in 1862; it does not describe the dress of 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The sketch says only that the regiment was recruited 'during the summer of 1861'; as_of is those three summer months. The quoted passage and its anchors give no day; 1 June 1861 and 31 August 1861 are the span the statement describes, not a day the report prints near the quotation."
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0216",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "truncated_value_statement",
+    "what_is_wrong": "value.statement ends mid-sentence: 'dress of the 54th New York when it was raised in the summer of 1861; nothing is said' (the clause that should follow, e.g. 'nothing is said of 1863', is cut off). The as_of window 1 June-31 August reads 'during the summer of 1861' as three calendar months while the next paragraph prints the muster between September 5th and October 16th; arguable, declared in the note.",
+    "proposed_correction": "Complete the statement: '...raised in the summer of 1861; nothing is said of its dress in July 1863'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.402: 'recruited by Col. Eugene E. Kozlay, during the summer of 1861, in New York City, as the \"Black Rifles.\" They were uniformed in black and silver like the regiment after which they were named, \"Lutzow's Schwarzer Jaeger,\"'; p.403: mustered 'between September 5th and October 16th'. Dedication 4 July 1890 printed on p.397."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0176",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0176",
+   "unit_id": "us-11c-3d-krzyzanowski-58ny",
+   "field": "strength",
+   "value": {
+    "low": 222,
+    "high": 222,
+    "men": "officers_and_men",
+    "officers": 11,
+    "enlisted": 211,
+    "text_figure": "11 officers and 211 enlisted men, present for duty equipped"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-06-30",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S084",
+   "printed_page": 430,
+   "offset": 1272950,
+   "quote": "At this time the Fifty-eighth numbered 11 officers and 211 enlisted men, \"present for duty equipped,\" as shown by the returns of the muster made the previous day.",
+   "note": "The historical sketch of the 58th New York in New York at Gettysburg, vol. 1: the return of the muster of 30 June (the sum 222 is derived from 11 + 211). The kind is \"present for duty equipped\".",
+   "waive_numbers": "222 is the sum of 11 + 211",
+   "anchor": [
+    {
+     "text": "their fire. The Fifty-eighth New York shared in this",
+     "offset": 1271522
+    },
+    {
+     "text": "During the night of June 30th -the night before the First Day's Battle - Capt.",
+     "offset": 1273117
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0176",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "documented_day_reckoned",
+    "what_is_wrong": "Documented line dated 30 June 1863, but the day is reckoned: the quote says only 'At this time... as shown by the returns of the muster made the previous day'; 'this time' is 'the morning of July 1, 1863' in the sentence 760 characters earlier, which is not an anchor, and the anchor 'During the night of June 30th' dates the Koenig reconnaissance, not the muster. A reckoned day is an inferred day.",
+    "proposed_correction": "Tier inferred with as_of_basis (July 1 minus one day), or add the 'morning of July 1, 1863' sentence as an anchor and mark the day reckoned.",
+    "source_passage_evidence": "New York at Gettysburg vol. 1 (NY-GB-1900) p.430 (pdf leaf 506, 300 dpi): 'resting on the morning of July 1, 1863, the day on which the battle opened at Gettysburg. At this time the Fifty-eighth numbered 11 officers and 211 enlisted men, \"present for duty equipped,\" as shown by the returns of the muster made the previous day.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0155",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0155",
+   "unit_id": "us-2c-1d-cross-61ny",
+   "field": "strength",
+   "value": {
+    "low": 93,
+    "high": 93,
+    "men": "not_stated",
+    "scope": "regiment",
+    "text_figure": "93 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S002",
+   "printed_page": 461,
+   "offset": 27382,
+   "quote": "Of the 93 men who came upon this field in its ranks to battle for the right, 63 fell, killed or wounded.",
+   "conflict": {
+    "key": "us-2c-1d-cross-61ny|strength|taken_into_action",
+    "alt": "C"
+   },
+   "note": "Address at the dedication of the monument of the 61st New York; the return gives 62 casualties. The quote does not state the day; as_of is 2 July 1863: the address has the regiment reach the field on the evening of 1 July and go forward the next morning, and the regiment's own report (Broady, OR27-1-R080 pp. 384-385) has it exposed to artillery fire without loss in the forenoon of the 2d, 'bring into action only 90 [muskets]' about 6 p. m. and lose 6 officers and 56 men in that engagement, and for 3 July only 'a very heavy artillery fire from the enemy during the day, but without any loss to our number'.",
+   "anchor": [
+    {
+     "text": "it stands. The Sixty-first New York was a service",
+     "offset": 27089
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0155",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "address_conflated",
+    "what_is_wrong": "The note calls the passage the 'Address at the dedication of the monument' and says 'the address has the regiment reach the field on the evening of 1 July and go forward the next morning'; the quote stands in the separate address headed 'TRANSFER OF MONUMENT. Address of Capt. Lee Nutting' (p. 461); the 1-July evening arrival is printed in the preceding address (pp. 459-460). Value 93 and the 2 July day are right (Broady OR27-1-R080 p. 384-385 checked: 'forenoon of the 2d', 'bring into action only 90 muskets', loss 6 officers + 56 men).",
+    "proposed_correction": "Name the speaker (Capt. Lee Nutting, transfer address) and say that the 1 July evening / morning of 2 July sequence is from the preceding address.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.461 (pdf leaf 20, 200 dpi): 'TRANSFER OF MONUMENT. ADDRESS OF CAPT. LEE NUTTING... Of the 93 men who came upon this field in its ranks to battle for the right, 63 fell, killed or wounded.'"
+   }
+  ]
+ }
+]

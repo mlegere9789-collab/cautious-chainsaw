@@ -1,0 +1,902 @@
+[
+ {
+  "id": "cs-pickett:0159",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0159",
+   "unit_id": "cs-1c-pickett-armistead-9va",
+   "field": "strength",
+   "value": {
+    "low": 250,
+    "high": 250,
+    "men": "not_stated",
+    "scope": "regiment, went in the charge of Pickett's division",
+    "text_figure": "250 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "VT-GB-1914",
+   "report_id": null,
+   "offset": 25380,
+   "quote": "The Ninth Virginia went in with 250 men and came out with but 38",
+   "note": "The state volume of Vermont at Gettysburg, in its account of the repulse of Pickett's charge by the Vermont brigade: the Ninth Virginia went in with 250 men and came out with 38. The figure is stated without a source; the day (3 July 1863) is that of the charge, which the passage describes. It differs from the 375 of the study of the National Park Service for the same regiment (carried as an alternative).",
+   "anchor": [
+    {
+     "text": "poured a most destructive fire into Pickett's men",
+     "offset": 24934
+    }
+   ],
+   "conflict": {
+    "key": "cs-1c-pickett-armistead-9va|strength|engaged-1863-07-03",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0159",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_origin_of_figure_not_said",
+    "what_is_wrong": "Quote, 250 and 38, as_of 3 July and the conflict key are right. The note says 'The figure is stated without a source'. That is true of the Vermont at Gettysburg page, but the same sentence is Pollard's: Benedict, Vermont in the Civil War vol. 2 (held, tmp/kit-us-1c/lib/vermontincivilwa02bene) prints it inside quotation marks as the words of 'The Confederate historian. Pollard' ('Every brigadier in the division was killed or wounded. Out of twenty-four regimental officers only two escaped unhurt ... The Ninth Virginia went in 250 strong, and came out with only 38 men'); the 1914 volume repeats Pollard's two sentences without his name. A historian would want the note to say that the figure is a secondary writer's, not a count.",
+    "proposed_correction": "Add to the note: the passage repeats, unattributed, the words that Benedict (Vermont in the Civil War, 1888, p. 471) credits to the Confederate historian Pollard; the figure is not a return or a report.",
+    "source_passage_evidence": "VT-GB-1914 offset 25380 (on the page that ends before the running head '14 VERMONT AT GETTYSBURG'; text layer 'went in \\nwith 250 men and came out with but 38', same digits in the independent layer of Benedict offset 1179309 '250 strong ... only 38 men'); the preceding sentences 'Every brigadier in the division was killed or wounded. Out of twenty-four regimental officers, only two escaped unhurt' are Benedict's Pollard quotation. The scan of VT-GB-1914 is not held; the digits are read in two independent text layers."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0464",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0464",
+   "unit_id": "us-3c-1d-ward-2ussharpshooters",
+   "field": "strength",
+   "value": {
+    "low": 48,
+    "high": 48,
+    "men": "not_stated",
+    "scope": "Companies E and H of the regiment only, not the regiment",
+    "text_figure": "Number engaged, 48"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-04",
+   "source_id": "VT-MON-1890",
+   "part": null,
+   "offset": 29758,
+   "quote": "Number engaged, 48 ; wounded, 9 ; captured, 6.",
+   "note": "Inscription of the Vermont monument to Companies E and H, 2d United States Sharpshooters, as the Vermont commissioners' report prints it: 'Arrived on the field July 1 at 6 p. m. ... July 4, skirmished all day along the Emmitsburg road. Number engaged, 48; wounded, 9; captured, 6.' It counts the two companies, not the regiment (the rear of the monument gives 430 officers and men for the companies over their whole service); the regiment's figure is not in it. The inscription names no year, so the day basis (2 to 4 July) is read from the heading and the days it lists, and the line is inferred.",
+   "anchor": [
+    {
+     "text": "COMPANIES E AND H, SECOND UNITED STATES SHARPSHOOTERS ; SECOND BRIGADE, FIRST DIVISION, THIRD CORPS.",
+     "offset": 29307
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 29476,
+     "text": "July 2, met the onset of Longstreet's Corps near this point and helped to check",
+     "context": {
+      "offset": 28703,
+      "text": "April, 1862 ; To 3d Corps, 1863, And to 2d Corps"
+     }
+    },
+    {
+     "day": "1863-07-04",
+     "offset": 29690,
+     "text": "July 4, skirmished all day along the Emmittsburg road.",
+     "context": {
+      "offset": 28703,
+      "text": "April, 1862 ; To 3d Corps, 1863, And to 2d Corps"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0464",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_context_from_other_monument",
+    "what_is_wrong": "Value (48 engaged; scope the two companies only), quote, anchor and tier are right. The as_of_basis items (2 July, 4 July) carry as context the text 'April, 1862 ; To 3d Corps, 1863, And to 2d Corps' at offset 28703; that is the LEFT FACE inscription of the monument to Co. F, 1st U.S. Sharpshooters, a different unit and a different monument, printed before the Co. E and H inscription. The Co. E and H inscription prints no year at all (the note says so), so the year 1863 of the as_of rests on the neighbour's text.",
+    "proposed_correction": "Take the year from a text of the two companies themselves: Benedict, Vermont in the Civil War vol. 2 (held), the list of the battles of Companies E and H prints 'Gettysburg, July 2 to 4, 1863'; or say in the note that the year is that of the Gettysburg battle the inscription names and drop the Co. F context.",
+    "source_passage_evidence": "VT-MON-1890 offsets 28703 (Co. F, 1st USS left face), 29307 (heading COMPANIES E AND H), 29476, 29690, 29758 ('Number engaged, 48 ; wounded, 9 ; captured, 6.'). Benedict offset 1910097 'Gettysburg, - July 2 to 4, 1863' under THE BATTLES OF COMPANIES E AND H; Benedict 1897085 'company E had four or five men wounded and four captured, and company H had four wounded and two captured at Gettysburg' (8-9 wounded, 6 captured: agrees with the inscription). Scan of VT-MON-1890 not held."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0043",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0043",
+   "unit_id": "default.union.cavalry",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "sabres, originally the regular United States weapon made at the Ames Works; in 1863 a lighter weapon of English make took their place",
+      "weapon_id": null,
+      "share": null
+     },
+     {
+      "printed": "the Colt's large holster pistol",
+      "weapon_id": null,
+      "share": null,
+      "note": "model not stated"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-01/1863-12-31",
+   "source_id": "army-hq:0006",
+   "report_id": null,
+   "offset": 686258,
+   "quote": "In 1863, a hghter weapon, of EngHsh make, took their place.",
+   "note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891. The quote is the OCR text exactly (hghter is lighter, EngHsh is English); the anchors print the sentence before it (The sabres were originally the regular United States weapon, made at the Ames Works, Springfield, Mass.) and, a few lines below, the sentence on the revolvers (the Colt's large holster pistol). The quoted passage and its anchors give no day; the quotation names the year 1863 (\"In 1863\") and no month or day; as_of takes the whole year.",
+   "anchor": [
+    {
+     "text": "The sabres were originaUy the regular United States",
+     "offset": 686126
+    },
+    {
+     "text": "weapon, made at the Ames Works, Springfield, Mass.",
+     "offset": 686199
+    },
+    {
+     "text": "The revolvers were the Colt's large holster pistol",
+     "offset": 686566
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0043",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "The first sentence of the note is that of the uniform lines (0038-0041) and does not belong to this arms line: 'the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred'. The passage is about the sabre and revolver, and it prints a year ('In 1863'), so 'no date is given' contradicts the quote and the note's own last sentence. Value (sabres originally the regulation weapon made at the Ames Works, a lighter English-made weapon from 1863; Colt's large holster pistol), as_of 1863 and tier are right.",
+    "proposed_correction": "Replace the first sentence by what the page prints: Crowninshield, p. 295, on the sabre of the United States cavalry: the sabres were originally the regular United States weapon made at the Ames Works; 'In 1863' a lighter weapon of English make took their place; the revolvers were the Colt's large holster pistol. The year is printed, no month or day; a statement of 1891; inferred.",
+    "source_passage_evidence": "Scan pdf p. 441 (printed p. 295) read at 110 dpi: 'The sabres were originally the regular United States weapon, made at the Ames Works, Springfield, Mass. In 1863, a lighter weapon, of English make, took their place.' (layer misprints hghter, EngHsh); the Colt sentence follows. Layer offset 686258."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0045",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0045",
+   "unit_id": "default.confederate.cavalry",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a heavy Austrian cavalry sabre",
+      "weapon_id": null,
+      "share": "some",
+      "note": "sometimes; the sabres are otherwise described as of all sorts, usually English make"
+     },
+     {
+      "printed": "Colt's revolvers",
+      "weapon_id": null,
+      "share": "most",
+      "note": "sometimes an English Kerr revolver"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-01/1863-12-31",
+   "source_id": "army-hq:0006",
+   "report_id": null,
+   "offset": 687033,
+   "quote": "but sometimes with a heavy Austrian cavalry sabre. They had usually Colt's revolvers, which they managed skillfully",
+   "note": "Same chapter of Crowninshield: a Union officer's general statement about Confederate cavalry sabres and revolvers, undated; inferred. No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0045",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_detail_not_in_quote_or_anchor",
+    "what_is_wrong": "Two facts of value.weapons[].note are in neither the quote nor an anchor (the line has no anchor): (1) the sabres 'are otherwise described as of all sorts, usually English make' (the sentence before the quote: 'The Confederates were armed with sabres of all sorts, usually English make, but sometimes ...'; the quote begins at 'but sometimes'); (2) the revolver 'sometimes an English Kerr revolver' (the clause after the quote: 'but sometimes they had an English revolver - \"Kerr's patent\"'). The Kerr revolver is a separate weapon, not a gloss. Both are true of the page; the line does not carry them.",
+    "proposed_correction": "Add the two clauses as anchors (or extend the quote from 'The Confederates were armed with sabres of all sorts' to 'not as good a pistol as Colt's'), so that the quote supports 'usually English make' and the Kerr revolver.",
+    "source_passage_evidence": "Scan p. 295 (leaf 441) prints: 'The Confederates were armed with sabres of all sorts, usually English make, but sometimes with a heavy Austrian cavalry sabre. They had usually Colt's revolvers, which they managed skillfully; but sometimes they had an English revolver - \"Kerr's patent\" - not as good a pistol as Colt's.' Quote offset 687033 starts at 'but sometimes'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0044",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0044",
+   "unit_id": "default.confederate.cavalry",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "English Enfield carbines",
+      "weapon_id": null,
+      "share": "some",
+      "note": "the compiler's reading: carbine, not the Enfield musketoon"
+     },
+     {
+      "printed": "a carbine made in Richmond, like a short Springfield rifle, made to sling",
+      "weapon_id": "richmond_carbine",
+      "share": "some"
+     },
+     {
+      "printed": "long rifles slung across the shoulders",
+      "weapon_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-01/1863-12-31",
+   "source_id": "army-hq:0006",
+   "report_id": null,
+   "offset": 687492,
+   "quote": "Some of their regiments had English Enfield carbines, and some were'' armed with a carbine made in Richmond, like a short Springfield rifle, made to sling; while some had long rifles slung across the shoulders",
+   "note": "Crowninshield, a Union officer, describes the Confederate cavalry's arms in general in a chapter of 1891 recollections; it is not dated to July 1863 and is a northern observer's statement, so the line is inferred. The sentence has three kinds of arms: English Enfield carbines, a carbine made in Richmond like a short Springfield rifle made to sling, and long rifles slung across the shoulders; the sentence before it says each regiment had one or two sharpshooter companies while the rest of the companies were armed with pistols and sabres. No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0044",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_paraphrase_overstates_and_value_gloss",
+    "what_is_wrong": "(1) The note says 'the sentence before it says each regiment had one or two sharpshooter companies'. The page prints 'They had sharpshooter companies in a regiment, often two, while the balance of the companies was armed with pistols and sabres': not 'each regiment', not 'one or two'. (2) value.weapons[0].note 'the compiler's reading: carbine, not the Enfield musketoon' is a gloss that the print does not carry (the print says carbines); VALUE_NOTE_GLOSS convention (DEC-QC24C-VALUEGLOSS). Weapons, shares, quote and window are right.",
+    "proposed_correction": "Note: 'the sentence before it prints: They had sharpshooter companies in a regiment, often two, while the balance of the companies was armed with pistols and sabres'; drop 'the compiler's reading ...' from the weapon note.",
+    "source_passage_evidence": "Scan p. 295 (pdf p. 441): 'They had sharpshooter companies in a regi- ment, often two, while the balance of the companies was armed with pistols and sabres. Some of their regiments had English Enfield carbines, and some were armed with a carbine made in Richmond, like a short Springfield rifle, made to sling; while some had long rifles slung across the shoulders.' (a stray mark after 'were' is on the scan, as in the layer)."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0148",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0148",
+   "unit_id": "CS.SUP.MEDICAL",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the yellow flag flown over the hospitals where surgeons were left with the wounded",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "the yellow flag flies as much protection as the white"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0071",
+   "report_id": null,
+   "offset": 581315,
+   "quote": "Surgeons in the discharge of their duties are never made prisoners, and the yellow flag flies as much protection as the white.",
+   "note": "Dickert, History of Kershaw's Brigade (1899), after the battle of Gettysburg: the badly wounded were left in charge of surgeons detailed by the medical directors, and 'the yellow flag flies as much protection as the white'. The passage speaks of the hospitals of the wounded left behind at Gettysburg. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "cs.sup.medical|dress|flag-or-instrument|sources",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0148",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_gloss_not_printed",
+    "what_is_wrong": "value.items[0].printed reads 'the yellow flag flown over the hospitals where surgeons were left with the wounded'. The quote prints only 'Surgeons in the discharge of their duties are never made prisoners, and the yellow flag flies as much protection as the white'; it says nothing of a flag over hospitals (the sentence before the quote, not in quote or anchor, speaks of the wounded left in charge of surgeons; 'hospitals' appears in the next sentence, about a guard). The note admits the reading ('The passage speaks of the hospitals ... Inferred').",
+    "proposed_correction": "Set printed to the words of the quote ('the yellow flag flies as much protection as the white', of surgeons left with the wounded) and keep the hospital reading in the note, or anchor the sentence 'Those who were too badly wounded to be moved were left in charge of Surgeons'.",
+    "source_passage_evidence": "Dickert (Gutenberg 13124) offset 581315: 'Those who were too badly wounded to be moved were left in charge of Surgeons, detailed by the Medical Directors to remain with the wounded. Surgeons in the discharge of their duties are never made prisoners, and the yellow flag flies as much protection as the white. A guard is placed around the hospitals ...'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0105",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0105",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "hats and caps made at home from the colored jeans; straw hats",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "almost the entire Southern Army clothed by cloth carded, spun and woven by hand"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0071",
+   "report_id": null,
+   "offset": 1154894,
+   "quote": "almost the entire Southern Army was clothed by cloth carded, spun, and woven by hand, and mostly by the white ladies of the South? Hats and caps were made at home from the colored jeans. Beautiful hats were made out of straw, and so adapt had the makers become in utilizing home commodities, that ladies' hats were made out of wheat, oat, and rice straw. Splendid and serviceable house shoes were made from the products of the loom, the cobbler only putting on the soles.",
+   "note": "Dickert, History of Kershaw's Brigade (1899), on the clothing of the Southern army in general: almost the whole army clothed in cloth carded, spun and woven by hand, mostly by the white women of the South; hats and caps made at home from colored jeans. The passage gives no date and speaks of the war as a whole; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|headgear|sources",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0105",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_attribution",
+    "what_is_wrong": "value.items[0].printed adds 'straw hats' (share some) to the soldiers' headgear. The passage prints 'Hats and caps were made at home from the colored jeans. Beautiful hats were made out of straw, and so adapt had the makers become ... that ladies' hats were made out of wheat, oat, and rice straw'; the straw hats are not said to be the soldiers'. The note leaves the straw out, the value carries it.",
+    "proposed_correction": "Drop 'straw hats' from the value, or say that the straw hats are not tied to the soldiers in the passage.",
+    "source_passage_evidence": "Dickert offset 1154894 (Gutenberg text): 'Hats and caps were made at home from the colored jeans. Beautiful hats were made out of straw, and so adapt had the makers become in utilizing home commodities, that ladies' hats were made out of wheat, oat, and rice straw.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0094",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0094",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "a wretched mixture of all cuts and colors; not the slightest attempt at uniformity",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0072",
+   "report_id": null,
+   "offset": 62190,
+   "quote": "wretched mixture of all cuts and colors.",
+   "note": "Bates, History of the Battle of Gettysburg (1875), quoting Mr. Gall of the Sanitary Commission on Early's men as seen at York, 'a fair specimen of the make-up of the entire rebel army'. The quotation is a witness's, written down by Bates; the garment is not named (dress). Early's division at York, 28 June, is the body seen; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|coat|sources",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0094",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_beyond_quote_and_day_not_printed",
+    "what_is_wrong": "(1) value.items[0].printed ends '...; not the slightest attempt at uniformity'; the quote stops at 'wretched mixture of all cuts and colors.' and the words are the next sentence ('There was not the slightest attempt at uniformity in this respect'). (2) The note says 'Early's division at York, 28 June, is the body seen'; Bates prints no day for York here; the nearest day he prints, 'on Saturday, the 28th', dates Early's departure from Gettysburg (and Saturday was the 27th), so 28 June at York is not from this passage.",
+    "proposed_correction": "Extend the quote to the next sentence (or drop the phrase from value); in the note say that the passage names York and no day (or cite the Official Records for the day).",
+    "source_passage_evidence": "Bates (battlegettysbur00bategoog) offset 62190, running head '32 HISTORY OF THE BATTLE OF GETTYSBURG': 'Their dress was a wretched mixture of all cuts and colors. There was not the slightest attempt at uniformity in this respect.' Offset 57867: 'Soon after the departure of Early from Gettysburg, on Saturday, the 28th, three mounted Union scouts came in'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0095",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0095",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "a pretty large sprinkling of blue pants, doubtless left by Milroy at Winchester",
+      "item_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0072",
+   "report_id": null,
+   "offset": 62423,
+   "quote": "sprinkling of blue pants among them, some of those, doubtless, that were left by Milroy at Winchester.",
+   "note": "Bates quoting Mr. Gall of the Sanitary Commission on Early's men at York: 'a pretty large sprinkling of blue pants among them, some of those, doubtless, that were left by Milroy at Winchester'. The cause is Gall's supposition. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|trousers|sources",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0095",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_beyond_quote",
+    "what_is_wrong": "The value and the note give 'a pretty large sprinkling of blue pants'; the quote begins at 'sprinkling of blue pants among them', so 'pretty large' (which fixes share 'some') is not in it. The rest (Milroy at Winchester, Gall's supposition) is in the quote.",
+    "proposed_correction": "Begin the quote at 'I noticed a pretty large sprinkling of blue pants among them'.",
+    "source_passage_evidence": "Bates offset 62423 (p. 32): 'I noticed a pretty large sprinkling of blue pants among them, some of those, doubtless, that were left by Milroy at Winchester.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0097",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0097",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "a thin woollen blanket, coiled up and slung from the shoulder in the form of a sash, and a haversack swung from the opposite shoulder; no knapsack named",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0072",
+   "report_id": null,
+   "offset": 62616,
+   "quote": "Their equipments were light, as compared with those of our men. They consisted of a thin woollen blanket, coiled up and slung from the shoulder in the form of a sash, a haversack swung from the opposite shoulder, and a cartridge-box.",
+   "note": "Bates quoting Mr. Gall of the Sanitary Commission on the equipments of Early's men at York: a thin woollen blanket coiled and slung from the shoulder like a sash, a haversack on the other shoulder and a cartridge-box; the whole not more than twelve or fourteen pounds. The passage names no knapsack. Inferred."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0097",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_detail_beyond_quote",
+    "what_is_wrong": "The note adds 'the whole not more than twelve or fourteen pounds'; the quote ends at 'and a cartridge-box.' and the sentence ('The whole cannot weigh more than twelve or fourteen pounds') follows it, so it is in neither quote nor anchor. value.items[0].printed ends with '; no knapsack named', which is the compiler's remark on the print, not printed words.",
+    "proposed_correction": "Anchor the pounds sentence or drop it from the note; take 'no knapsack named' out of printed (keep it in the note).",
+    "source_passage_evidence": "Bates offset 62616 (p. 32): 'They consisted of a thin woollen blanket, coiled up and slung from the shoulder in the form of a sash, a haversack swung from the opposite shoulder, and a cartridge-box. The whole cannot weigh more than twelve or fourteen pounds.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0138",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0138",
+   "unit_id": "CS.SUP.MEDICAL",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a yellow flag flown by the Confederate surgeons left with a hospital",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "Flying the yellow flag, they were left with the hospital"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "army-hq:0073",
+   "report_id": null,
+   "offset": 3736880,
+   "quote": "Flying the yellow flag, they were left with the hospital for the purpose of keeping the place, the point being within range of Fort Sumter aiul the ground occupied by our troops.",
+   "note": "Medical and Surgical History of the War of the Rebellion, Medical Volume (1870), the report of a Union medical officer on Morris Island, on the morning of the 11th (July 1863): two Confederate surgeons were left with the hospital, 'flying the yellow flag'. The passage is of one hospital; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "cs.sup.medical|dress|flag-or-instrument|sources",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0138",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_null_while_note_dates",
+    "what_is_wrong": "The note dates the passage ('on the morning of the 11th (July 1863)') and the page prints both the day and the month, but the line has no as_of and does not say why it stays undated (DEC-QC26B-NULLASOF). The report's heading prints 'in July, 1863' and the sentence before the quote 'by four o'clock on the morning of the 11th, the field was clear ... Flying the yellow flag, they were left with the hospital'. Value, quote and place (Morris Island, not Gettysburg, as the note says) are right.",
+    "proposed_correction": "as_of 1863-07-11 (inferred) with the two as_of_basis items, or a sentence saying why no day is entered.",
+    "source_passage_evidence": "MSHWR Medical Volume offset 3736880 (p. 242 running head 'APPENDED DOCUMENTS COAST EXPEDITIONS'); heading at offset about 3734040 'CXCI. Extracts from a Report on Wounded after the Assault on Fort Wagner, in July, 1863'; 'by four o'clock on the morning of the 11th, the field was clear, except of a few rebel wounded remaining in a hospital occupied by Surgeons Ilapwood and Ilannehan (layer), of the Confederate army. Flying the yellow flag, they were left with the hospital'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0137",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0137",
+   "unit_id": "US.SUP.MEDICAL",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the hospitals designated by a yellow flag, on a portable staff 14 feet long in two joints, displayed before the tent of the headquarters it designates",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "The Hospitals will be designated by a yellow flag"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-24",
+   "source_id": "army-hq:0075",
+   "report_id": null,
+   "offset": 57981,
+   "quote": "The Hospitals will be designated by a yellow flag. These flags will be attached to a portable staff 14 feet long, in two joints, and will be habitually displayed in front of the tent, or from some prominent part of the house or grounds occupied as the Head Quarters which they designate",
+   "note": "History of the Fifth Massachusetts Battery, printing General Orders No. 102 of the Army of the Potomac of 24 March 1862 on flags for headquarters: 'The Hospitals will be designated by a yellow flag'. The order is of 1862; Haskell's red flags of the same hospitals are of 1863. Inferred.",
+   "as_of_basis": [
+    {
+     "day": "1862-03-24",
+     "offset": 56904,
+     "text": "March 24, 1862"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0137",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_dropped",
+    "what_is_wrong": "The value says the flag is 'displayed before the tent of the headquarters it designates'. The order prints 'habitually displayed in front of the tent, or from some prominent part of the house or grounds occupied as the Head Quarters which they designate, and on the march shall be carried near the person of the officer commanding the Corps, Division, Brigade or Regiment': the alternative place (house or grounds) is dropped from the value though it is in the quote. 14 feet, 'two joints', 24 March 1862 and General Orders No. 102 are right (scan).",
+    "proposed_correction": "Add 'or from some prominent part of the house or grounds occupied as the Head Quarters' to printed.",
+    "source_passage_evidence": "Scan pdf p. 41 (printed p. 19) at 120 dpi: 'March 24, 1862. General Orders No. 102. ... The Hospitals will be designated by a yellow flag. These flags will be attached to a portable staff 14 feet long, in two joints, and will be habitually displayed in front of the tent, or from some prominent part of the house or grounds occupied as the Head Quarters which they designate'. The Haskell red flags of the note are army-hq:0136."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0192",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0192",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "no",
+    "detail": "the sutlers are not allowed to come out from Washington"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-23",
+   "source_id": "army-hq:0075",
+   "report_id": null,
+   "offset": 1338072,
+   "quote": "the sutlers are not allowed to come out from Wash ington",
+   "note": "History of the Fifth Massachusetts Battery, printing Captain Phillips's letter from 'Camp near Fairfax Court House, Tuesday morning, June 23, 1863': the men live on hard bread and salt pork, and 'the sutlers are not allowed to come out from Washington'. The letter is of the days of the march into Maryland. Inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-06-23",
+     "offset": 1337327,
+     "text": "June 23, 1863"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0192",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_engaged_no_unsupported",
+    "what_is_wrong": "value.engaged is 'no'. The quote is Captain Phillips's letter of Tuesday 23 June at Fairfax Court House: 'the sutlers are not allowed to come out from Washington'. That bars the Washington sutlers from the camp on 23 June; it says nothing about the battle, and the line's own roster siblings (0191, 0194) carry not_stated. The advisory rule ENGAGED_NO_UNSUPPORTED is satisfied by the words 'not allowed', not by a statement that the sutlers were absent from the fight.",
+    "proposed_correction": "engaged not_stated (the detail already says what the letter prints), or keep 'no' only with a note that it means 'not with the army on 23 June'.",
+    "source_passage_evidence": "Scan pdf p. 670 (printed p. 616) and 669 (p. 615) at 120 dpi: 'Camp near Fairfax Court House, Tuesday morning, June 23, 1863 ... as if to prevent them from improving the bill of fare the sutlers are not allowed to come out from Washington,-rather aggravating, to be within 15 miles of a good market and not allowed to buy anything.' Letter spans p. 615-616; the quote is on p. 616."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0146",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0146",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "rusty butternut dress and long uncouth hair",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "Confederate prisoners in their rusty butternut dress"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0075",
+   "report_id": null,
+   "offset": 1750050,
+   "quote": "Now a group of Confederate prisoners, in their rusty butternut dress, and long uncouth hair",
+   "note": "History of the Fifth Massachusetts Battery, in the author's recollection of the battle days of the battery: a group of Confederate prisoners in their rusty butternut dress and long uncouth hair. The passage is a reminiscence of prisoners and gives no day. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|coat|sources",
+    "alt": "E"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0146",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements_and_wrong_campaign_in_conflict_set",
+    "what_is_wrong": "The quote is the same paragraph of Appleton's notes as army-hq:0147: 'Now a group of Confederate prisoners, in their rusty butternut dress, and long uncouth hair' follows eight lines after 'the red flag marking them ...' and belongs to his recollection of 'that fearful three days' struggle', the Wilderness of 5 to 7 May 1864. The note of 0146 says only 'the author's recollection of the battle days of the battery ... gives no day' and the line is carried as alt E of the conflict set of the July 1863 coat of default.confederate.infantry; the note of 0147 (same passage) correctly says the passage is of May 1864 and keeps it out of the Gettysburg set (DEC-QC26B-NULLASOF: the dated span keeps a wrong-campaign line out of the July default). So 0146 says no day when the page prints the days and puts May 1864 clothing among the July 1863 alternatives.",
+    "proposed_correction": "Date the line 1864-05-05/1864-05-07 as 0147 is, say in the note that it is Appleton's recollection of the Wilderness of May 1864 (and that it is not a statement of July 1863), and take it out of the conflict set of default.confederate.infantry|dress|coat|sources (as 0147 stands outside the Gettysburg set).",
+    "source_passage_evidence": "Fifth Mass. Battery offsets 1749499 and 1750050 (p. 809): 'As I look back to that fearful three days' struggle ... The great tents of the field hospitals stand up before my vision ... Now a group of Confederate prisoners, in their rusty butternut dress, and long uncouth hair, would pass in the lines escorted by their guard'; the section headings 'THE FIGHT OF MAY 5/6/7' with 'May 5, 1864' (about 8,500 characters before the quote) precede."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0169",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0169",
+   "unit_id": "CS.SUP.MEDICAL",
+   "field": "dress",
+   "kit_field": "sash",
+   "value": {
+    "items": [
+     {
+      "printed": "a sash that marked a Confederate surgeon",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "a Confederate surgeon recognized by his sash"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0076",
+   "report_id": null,
+   "offset": 201686,
+   "quote": "Captain Durkee recognized him as such by his sash and, thinking that he might possibly be a brother Mason, gave the Masonic sign of distress.",
+   "note": "Campaigns of the 146th New York: after Captain Durkee of Company A was wounded and captured, laid on the ground among wounded prisoners, a group of Confederate officers rode by, one of whom was a surgeon (named in the text as Dr. Todd, brother of the wife of President Lincoln); Durkee recognized him as a surgeon by his sash. The passage comes in the narrative of the Chancellorsville campaign (the fighting of Sykes's division east of Chancellorsville, 1 May 1863); it prints no day, so the line carries no date. The sash is named, its colour is not. Inferred.",
+   "anchor": [
+    {
+     "text": "a group of Confederate officers rode by, one of whom was a surgeon.",
+     "offset": 201605
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0169",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_says_no_day_printed",
+    "what_is_wrong": "The note says the passage 'prints no day, so the line carries no date', and in the same sentence gives 1 May 1863. The chapter prints the day for these movements of Sykes's division: 'by the morning of Friday, May first' and 'These movements were begun on Friday, May first, about eleven o'clock in the morning', 9,600 characters before the footnote, and the page of the footnote goes on to 'By five o'clock in the afternoon the Fifth Corps occupied a line'. So a day is printed near the quote; as_of could be 1863-05-01 with that item, or the note should say that the day is that of the chapter's narrative.",
+    "proposed_correction": "as_of 1863-05-01 (inferred) with as_of_basis 'Friday, May first', or reword: the footnote prints no day; the narrative it stands in is of Friday, May first (p. 72-73).",
+    "source_passage_evidence": "Campaigns of the 146th NY offset 201686 (footnote of p. 76, text of p. 77 follows); offset 192048 'These movements were begun on Friday, May first, about eleven o'clock in the morning' (p. 72-73); 190771 'by the morning of Friday, May first, the two hostile armies lay between Fredericksburg and Chancellorsville'. Footnote: 'Captain Durkee recognized him as such by his sash and, thinking that he might possibly be a brother Mason, gave the Masonic sign of distress' ... 'the surgeon, who proved to be Dr. Todd, brother of the wife of President Lincoln'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0119",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0119",
+   "unit_id": "default.union.infantry",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a muzzle-loading rifle musket, the most common the Springfield and the English-made Enfield",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "most",
+      "note": "both armies; about 4.7 feet long, about 9 pounds, a half-inch Minie ball"
+     },
+     {
+      "printed": "Enfield",
+      "weapon_id": "p1853_enfield",
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0080",
+   "report_id": null,
+   "offset": 71698,
+   "quote": "but the basic infantry weapon of both armies was a muzzle-loading rifle musket about 4.7 feet long, weighing approximately 9 pounds. They came in many models, but the most common and popular were the Springfield and the English-made Enfield.",
+   "note": "National Park Service Historical Handbook No. 9 (1962), on the arms at Gettysburg: the basic infantry weapon of both armies was the muzzle-loading rifle musket, the Springfield and the English-made Enfield the most common. A modern account that gives no source for the statement; the line is inferred and states the arms of both armies together. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.union.infantry|arms|weapon|sources",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0119",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_not_in_quote",
+    "what_is_wrong": "value.weapons[0].note says 'a half-inch Minie ball'; the quote ends '... the Springfield and the English-made Enfield.' and the Minie ball sentence ('lead slugs half an inch in diameter and an inch long') is two sentences later, in neither quote nor anchor. The Enfield is also entered twice (inside the 'most' item, whose printed text names both, and again as 'some'), which understates the Enfield the handbook puts beside the Springfield as the most common.",
+    "proposed_correction": "Anchor the Minie ball sentence or drop it from the note; give the Enfield one share.",
+    "source_passage_evidence": "Scan pdf p. 52 (printed p. 49) at 110 dpi: 'the basic infantry weapon of both armies was a muzzle-loading rifle musket about 4.7 feet long, weighing approximately 9 pounds. They came in many models, but the most common and popular were the Springfield and the English-made Enfield. ... they fired \"Minie Balls\"-hollow-based lead slugs half an inch in diameter and an inch long.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0120",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0120",
+   "unit_id": "default.confederate.infantry",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a muzzle-loading rifle musket, the most common the Springfield and the English-made Enfield",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "most",
+      "note": "both armies"
+     },
+     {
+      "printed": "Enfield",
+      "weapon_id": "p1853_enfield",
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0080",
+   "report_id": null,
+   "offset": 71698,
+   "quote": "but the basic infantry weapon of both armies was a muzzle-loading rifle musket about 4.7 feet long, weighing approximately 9 pounds. They came in many models, but the most common and popular were the Springfield and the English-made Enfield.",
+   "note": "National Park Service Historical Handbook No. 9 (1962): the basic infantry weapon of both armies at Gettysburg was the muzzle-loading rifle musket, the Springfield and the English-made Enfield the most common. A modern account that gives no source for the statement; inferred, and the same words stand for the Union infantry. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. The passage gives no day beyond \"In Pennsylvania\"; the line carries no as_of by design (a statement of the army's arms in the campaign, dated by no sentence).",
+   "conflict": {
+    "key": "default.confederate.infantry|arms|weapon|sources",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0120",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "The last sentence of the note is Ross's, copied from army-hq:0084: 'The passage gives no day beyond \"In Pennsylvania\"; the line carries no as_of by design (a statement of the army's arms in the campaign, dated by no sentence).' The NPS handbook passage does not say 'In Pennsylvania'; it says 'at Gettysburg' ('A variety of weapons was carried at Gettysburg') and speaks of both armies. Value, quote and tier are right.",
+    "proposed_correction": "Replace by: the passage prints no day (it is the handbook's general account of the weapons at Gettysburg, of both armies); no as_of.",
+    "source_passage_evidence": "Scan p. 49: 'A variety of weapons was carried at Gettysburg. Revolvers, swords, and bayonets were abundant, but the basic infantry weapon of both armies was a muzzle-loading rifle musket about 4.7 feet long ...'; the words 'In Pennsylvania' are Ross's p. 155 sentence (army-hq:0084)."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0145",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0145",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "a large share of their clothing taken from captured Union goods, prisoners, and the dead and wounded left on the field",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "the rebel soldiers received a large share of their clothing from Union goods, prisoners and the dead"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0082",
+   "report_id": null,
+   "offset": 249962,
+   "quote": "From this source, and from what was robbed from our men who were taken prisoners, and stripped from the dead and wounded left on the field, the rebel soldiers received a large share of their clothing.",
+   "note": "History of the Twelfth Regiment, New Hampshire Volunteers, in the account of the march to Chancellorsville: the clothing the Union supply wagons lost to the country people, and what was taken from prisoners and from the dead and wounded left on the field, clothed 'the ill-clad soldiers of the rebel armies'. The passage speaks of the armies' clothing in general and gives no day. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|coat|sources",
+    "alt": "D"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0145",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements_and_value_misdescribes_source",
+    "what_is_wrong": "The note says the passage is about 'the clothing the Union supply wagons lost to the country people'; no wagons are in it (no 'wagon' within 9,000 characters before the quote). The text says that on the forced march to United States Ford (the day of Hooker's order of 30 April) some men 'deliberately threw' their overcoats away, 'to be quickly gathered up by the close following citizens to be sent off to their relations and friends in the rebel army', that 'Many loads of Uncle Sam's dressing goods were picked up in this way' by the 'picking-up teams of the stay-at-home natives' and 'sent to help clothe the ill-clad soldiers of the rebel armies'. The value's 'captured Union goods' is not what it prints: the goods were thrown away by Union soldiers and picked up by civilians; 'captured' applies to men taken prisoner. 'From this source', the quote's first words, is not explained by quote or anchor.",
+    "proposed_correction": "value.printed: 'a large share of their clothing from goods that Union soldiers threw away and local people picked up and sent on, from what was taken from prisoners, and from the dead and wounded left on the field'; note: soldiers threw away overcoats on the march to Chancellorsville and citizens gathered them for the rebel army; anchor 'deliberately threw them away'.",
+    "source_passage_evidence": "History of the Twelfth NH offset 249962 (p. 69) and the text of p. 68-69 before it: 'And some, regardless of want or worth ... deliberately threw them away - to be picked up, perhaps, by other soldiers ..., or to lie until the army had passed, and then to be quickly gathered up by the close following citizens to be sent off to their relations and friends in the rebel army.' 'Many loads of \"Uncle Sam's\" dressing goods were picked up in this way ... sent to help clothe the ill-clad soldiers of the rebel armies.' No 'wagon' in the preceding 9,000 characters."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0204",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0204",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "regimental band: their efforts as nurses"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-15",
+   "source_id": "army-hq:0165",
+   "report_id": null,
+   "offset": 422510,
+   "quote": "Our regimental band deserve credit for their efforts as nurses.",
+   "note": "History of the Twenty-fourth Michigan (Curtis, 1891), in a letter headed 'Gettysburg, July 15, 1863' (a letter of the regiment's surgeon or chaplain), after the battle: 'Our regimental band deserve credit for their efforts as nurses.' The band of the 24th Michigan (Iron Brigade) nursed the wounded at Gettysburg; the musicians are named as the band. Inferred. Scope of the passage: one regiment, the Twenty-fourth Michigan (its regimental band).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-15",
+     "offset": 422336,
+     "text": "July 15, 1863"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0204",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_author_vague_and_as_of_letter_day",
+    "what_is_wrong": "(1) The note calls the letter 'a letter of the regiment's surgeon or chaplain'; the page prints the author: 'The following are extracts from Chaplain William C. Way's letters to the Detroit Tribune' (the letters are headed GETTYSBURG July 7, July 15, August 7). (2) as_of is the day of the letter (15 July); the band's nursing is of the days after the battle up to that letter, which the value detail does not say.",
+    "proposed_correction": "Name Chaplain William C. Way; either carry a span (4 to 15 July, inferred) or say in the note that 15 July is the day of the letter, not of the nursing.",
+    "source_passage_evidence": "24th Michigan (Curtis) offset 422510; preceding text a few hundred characters before offset 422336: 'the following are extracts from Chaplain William C. Way's letters to the Detroit Tribune: GETTYSBURG, PA., July 7, 1863. ... GETTYSBURG, July 15, 1863. - I have been constantly engaged in the comfort of our wounded ... Our regimental band deserve credit for their efforts as nurses.' Scan not held; the three dates run in order (7 July, 15 July, 7 August)."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0191",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0191",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "The army sutlers tendered their services as a mounted patrol; the force to be commanded by Major William Graves, sutler of the 24th"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-29",
+   "source_id": "army-hq:0170",
+   "report_id": null,
+   "offset": 38513,
+   "quote": "tendered their services to Gen. Heintzleman",
+   "note": "The Evening Star of Monday 29 June 1863, local news ('Sutlers' organization for patrol duty'): the army sutlers 'to the number of one hundred' tendered their services to General Heintzelman to act as a mounted patrol for the city and so release the cavalry doing duty there; the General accepted; many more sutlers were in the city; the force was to be commanded by Major William Graves, sutler of the 24th Michigan regiment, and the rolls lay at a store on Pennsylvania Avenue. The OCR prints 'one hun dred' and 'Heintzleman'. The paper is of the day after the order of the army's headquarters of 28 June and says 'this morning'. Inferred.",
+   "anchor": [
+    {
+     "text": "The army sutlers, to the number of one hun dred, this morning",
+     "offset": 38451
+    },
+    {
+     "text": "The force thus organized is to be commanded by Major William Graves, sutler of the 24tli",
+     "offset": 38870
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0191",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "The note says 'The paper is of the day after the order of the army's headquarters of 28 June'. No such order is in the quote, the anchors or the page: the page (Monday 29 June 1863, the day of the Evening Star) carries an extra 'A NEW COMMANDER FOR THE ARMY OF THE POTOMAC' on Meade's assignment by the President and no order of headquarters. The rest (100 sutlers 'this morning', 'Heintzleman' as the layer prints it, Major William Graves, sutler of the 24th Michigan) matches; the value's 'sutler of the 24th' drops the printed 'Michigan regiment' that the anchor ('24tli') and the note give.",
+    "proposed_correction": "Drop the sentence on the order of 28 June (or cite where it is printed); keep 'this morning' as the basis of 29 June.",
+    "source_passage_evidence": "Evening Star 1863-06-29 seq 2: heading 'MONDAY JUNK 29, 1863'; 'SCTLKRS'f>RGANIZ.(.TION PORPaTROL DOTY. The army sutlers, to the number of one hundred, this morning tendered their services to Gen. Heintzleman to act as a mounted patrol for this city ... The force thus organized is to be commanded by Major William Graves, sutler of the 24th Michigan regiment.'"
+   }
+  ]
+ }
+]

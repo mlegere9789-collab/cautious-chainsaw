@@ -1,0 +1,957 @@
+[
+ {
+  "id": "us-art-reserve-horse:0235",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0235",
+   "unit_id": "us-art-reserve-fitzhugh-6me",
+   "field": "ammunition",
+   "value": {
+    "rounds_expended": 244,
+    "rounds_on_hand": null,
+    "by_type": {}
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R331",
+   "printed_page": 898,
+   "offset": 3169435,
+   "quote": "Ammunition expended, 244 rounds.",
+   "note": "Dow's report for 2 July. Tier inferred: Dow's report gives the day only by sequence (the action closes with 'next morning had the satisfaction of returning the guns' and 'I reported to Major McGilvery on the morning of the 3d'): 2 July is read from that order.",
+   "anchor": [
+    {
+     "text": "taken by the Sixth Maine Battery, under my",
+     "offset": 3164527
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Dow's report gives the day only by sequence: the action closes with 'next morning had the satisfaction of returning the guns' and 'I reported to Major McGilvery on the morning of the 3d', so the action is of 2 July; the tokens the rule found belong to the next reports."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0235",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_says_not_printed",
+    "what_is_wrong": "Note says Dow's report 'gives the day only by sequence'; the report's own first paragraph of the action prints the day ('to report to General Sickles' (Third) corps ... about 6 p. m. 2d instant'), and its opening sentence 'at the battle of July 2 and 3' (layer 'July 3 and 3'; scan prints 'July 2 and 3'). The hedged hour ('about 6 p. m.') may be why it is not cited, but the note's statement that the day is given only by sequence is not what the report prints. Value (8 wounded / 244 rounds), day 2 July and tier inferred are right (scan p.898 read).",
+    "proposed_correction": "Note: say that the opening of the action is dated by 'about 6 p. m. 2d instant' (hedged hour) and the 3 July narrative by 'the morning of the 3d'; tier may stay inferred.",
+    "source_passage_evidence": "OR27-1 p.897 scan: 'to report to General Sickles' (Third) corps, on the left center, about 6 p. m. 2d instant'; p.898: 'I had only 8 men wounded, not one killed. Ammunition expended, 244 rounds.'; 'I reported to Major McGilvery on the morning of the 3d'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0140",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0140",
+   "unit_id": "us-art-reserve-fitzhugh-1nyg",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 7
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R334",
+   "printed_page": 901,
+   "offset": 3179374,
+   "quote": "loss diiring the two and a half hours' fighting was 7 men wounded, 1 mortally and 2 seriously",
+   "note": "Ames's report for 2 July. His total for the two days, 8 men wounded, is one more than the return's 7. The sentences around the quote give the day: \"At 11 o'clock on the morning of the 2d\" before it (relieved at 5.30 p. m.) and \"At daylight on the morning of the 3d\" after it.",
+   "anchor": [
+    {
+     "text": "of Company G, First New York Light Artillery, in",
+     "offset": 3175761
+    },
+    {
+     "text": "At 11 o'clock on the morning of the 2d, I received orders from headquarters Artillery Reserve to report with my battery to",
+     "offset": 3175880
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0140",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_misprint_value_dropped",
+    "what_is_wrong": "(a) The quote keeps the text layer's 'diiring'; the scan prints 'My loss during the two and a half hours' fighting was 7 men wounded, 1 mortally and 2 seriously' (no quote_mode/image_read declared). (b) The value carries wounded enlisted 7 but drops the printed 'mortally 1' and 'seriously 2' that the quote itself prints (the sentence also prints 'also a loss of 11 horses killed', not carried by any line of this day). Day (2 July), return comparison (7) and 2-day total 8 are right.",
+    "proposed_correction": "Quote with scan reading 'during'; add value.note '1 mortally, 2 seriously'.",
+    "source_passage_evidence": "OR27-1 p.901 scan (300 dpi): 'My loss during the two and a half hours' fighting was 7 men wounded, 1 mortally and 2 seriously; also a loss of 11 horses killed.'"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0231",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0231",
+   "unit_id": "us-cav-1d-gamble-8il",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "pistols",
+      "weapon_id": null,
+      "share": null,
+      "note": "pistol firing of the brigade"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-21",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R338",
+   "printed_page": 933,
+   "offset": 3280703,
+   "quote": "repulsing the repeated charges of the enemy by well-directed carbine and pistol firing.",
+   "note": "Gamble's report of 22 June on the cavalry fight 'of yesterday' (Upperville, 21 June): after the charge of the Eighth Illinois, Third Indiana and Twelfth Illinois the brigade held its position by 'carbine and pistol firing'. The statement is of the brigade; the regiment is inferred to share it (the pistol is the only side arm named). The day is counted from 'yesterday' in a report dated June 22.",
+   "anchor": [
+    {
+     "text": "Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column",
+     "offset": 3280113
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SRC_DAY": "the report of 22 June speaks of 'the cavalry fight of yesterday', so 21 June is counted from the dateline; no token of the day 21 June stands in the report"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0231",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "unit_scope",
+    "what_is_wrong": "Value.note and note say the carbine-and-pistol statement is 'of the brigade' (and the note: 'the brigade held its position'). The sentence 'We retired ... behind a stone wall, and maintained our position, repulsing the repeated charges ... by well-directed carbine and pistol firing' follows directly the passage on 'The Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column'; the Eighth New York and the artillery section arrive only after this ('after which the section of artillery arrived, supported by the Eighth New York Cavalry'). The 'we' is the three leading regiments, not the whole brigade, which is also why 8th NY has no such line. The attribution to each of the three regiments is sound (inferred) but the scope wording 'of the brigade' is not what the passage supports.",
+    "proposed_correction": "Value.note/note: 'pistol firing of the three regiments that led the column (Eighth Illinois, Third Indiana, Twelfth Illinois); the Eighth New York came up later'.",
+    "source_passage_evidence": "OR27-1 p.933 scan: 'We retired a short distance behind a stone wall, and maintained our position, repulsing the repeated charges of the enemy by well-directed carbine and pistol firing. The enemy then ... attempted to turn both flanks ... after which the section of artillery arrived, supported by the Eighth New York Cavalry'"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0232",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0232",
+   "unit_id": "us-cav-1d-gamble-12il",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "pistols",
+      "weapon_id": null,
+      "share": null,
+      "note": "pistol firing of the brigade"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-21",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R338",
+   "printed_page": 933,
+   "offset": 3280703,
+   "quote": "repulsing the repeated charges of the enemy by well-directed carbine and pistol firing.",
+   "note": "Gamble's report of 22 June on the cavalry fight 'of yesterday' (Upperville, 21 June): after the charge of the Eighth Illinois, Third Indiana and Twelfth Illinois the brigade held its position by 'carbine and pistol firing'. The statement is of the brigade; the regiment is inferred to share it (the pistol is the only side arm named). The day is counted from 'yesterday' in a report dated June 22.",
+   "anchor": [
+    {
+     "text": "Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column",
+     "offset": 3280113
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SRC_DAY": "the report of 22 June speaks of 'the cavalry fight of yesterday', so 21 June is counted from the dateline; no token of the day 21 June stands in the report"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0232",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "unit_scope",
+    "what_is_wrong": "Value.note and note say the carbine-and-pistol statement is 'of the brigade' (and the note: 'the brigade held its position'). The sentence 'We retired ... behind a stone wall, and maintained our position, repulsing the repeated charges ... by well-directed carbine and pistol firing' follows directly the passage on 'The Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column'; the Eighth New York and the artillery section arrive only after this ('after which the section of artillery arrived, supported by the Eighth New York Cavalry'). The 'we' is the three leading regiments, not the whole brigade, which is also why 8th NY has no such line. The attribution to each of the three regiments is sound (inferred) but the scope wording 'of the brigade' is not what the passage supports.",
+    "proposed_correction": "Value.note/note: 'pistol firing of the three regiments that led the column (Eighth Illinois, Third Indiana, Twelfth Illinois); the Eighth New York came up later'.",
+    "source_passage_evidence": "OR27-1 p.933 scan: 'We retired a short distance behind a stone wall, and maintained our position, repulsing the repeated charges of the enemy by well-directed carbine and pistol firing. The enemy then ... attempted to turn both flanks ... after which the section of artillery arrived, supported by the Eighth New York Cavalry'"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0233",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0233",
+   "unit_id": "us-cav-1d-gamble-3in",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "pistols",
+      "weapon_id": null,
+      "share": null,
+      "note": "pistol firing of the brigade"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-21",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R338",
+   "printed_page": 933,
+   "offset": 3280703,
+   "quote": "repulsing the repeated charges of the enemy by well-directed carbine and pistol firing.",
+   "note": "Gamble's report of 22 June on the cavalry fight 'of yesterday' (Upperville, 21 June): after the charge of the Eighth Illinois, Third Indiana and Twelfth Illinois the brigade held its position by 'carbine and pistol firing'. The statement is of the brigade; the regiment is inferred to share it (the pistol is the only side arm named). The day is counted from 'yesterday' in a report dated June 22.",
+   "anchor": [
+    {
+     "text": "Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column",
+     "offset": 3280113
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SRC_DAY": "the report of 22 June speaks of 'the cavalry fight of yesterday', so 21 June is counted from the dateline; no token of the day 21 June stands in the report"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0233",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "unit_scope",
+    "what_is_wrong": "Value.note and note say the carbine-and-pistol statement is 'of the brigade' (and the note: 'the brigade held its position'). The sentence 'We retired ... behind a stone wall, and maintained our position, repulsing the repeated charges ... by well-directed carbine and pistol firing' follows directly the passage on 'The Eighth Illinois, Third Indiana, and Twelfth Illinois Cavalry, about 900 strong, leading the column'; the Eighth New York and the artillery section arrive only after this ('after which the section of artillery arrived, supported by the Eighth New York Cavalry'). The 'we' is the three leading regiments, not the whole brigade, which is also why 8th NY has no such line. The attribution to each of the three regiments is sound (inferred) but the scope wording 'of the brigade' is not what the passage supports.",
+    "proposed_correction": "Value.note/note: 'pistol firing of the three regiments that led the column (Eighth Illinois, Third Indiana, Twelfth Illinois); the Eighth New York came up later'.",
+    "source_passage_evidence": "OR27-1 p.933 scan: 'We retired a short distance behind a stone wall, and maintained our position, repulsing the repeated charges of the enemy by well-directed carbine and pistol firing. The enemy then ... attempted to turn both flanks ... after which the section of artillery arrived, supported by the Eighth New York Cavalry'"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0185",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0185",
+   "unit_id": "us-cav-3d",
+   "field": "strength",
+   "value": {
+    "low": 3500,
+    "high": 3500,
+    "men": "not_stated",
+    "scope": "Third Division when Kilpatrick took command",
+    "text_figure": "The actual strength of the division was 3,500"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-06-29",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R359",
+   "printed_page": 991,
+   "offset": 3488877,
+   "quote": "The actual strength of the division was 3,500, although it numbered on paper upward of 4,000 men for duty.",
+   "note": "Kilpatrick's report on assuming command, on 29 June, of the former Stahel division; he says \"actual strength\" and does not say whether officers are counted.",
+   "anchor": [
+    {
+     "text": "Captain: I have the honor to submit the following report of the part taken by the Third Division in the Maryland and Pennsylvania campaign : On June 29, in compliance with orders from headquarters Cavalry Corps, I assumed command of the Third Division, till then known as Stahel's division.",
+     "offset": 3488536
+    },
+    {
+     "text": "command of the Third Division, till then known",
+     "offset": 3488796
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0185",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_dropped",
+    "what_is_wrong": "The quote prints two figures of one sentence: 'The actual strength of the division was 3,500, although it numbered on paper upward of 4,000 men for duty.' The value carries only 3,500 (text_figure keeps 'actual strength') and drops the paper strength 'upward of 4,000 men for duty', Kilpatrick's own contrast; per DEC-QC25C-VALUES a source's own caveat travels with its figure. 3,500 (scan p.991 read at 300 dpi), day 29 June and unit are right.",
+    "proposed_correction": "Add the printed paper figure to value.text_figure/note ('on paper upward of 4,000 men for duty').",
+    "source_passage_evidence": "OR27-1 p.991 scan: 'The actual strength of the division was 3,500, although it numbered on paper upward of 4,000 men for duty.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0143",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0143",
+   "unit_id": "US.ART.9th_Mich",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 1
+    },
+    "wounded": {
+     "enlisted": 4
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R368",
+   "printed_page": 1021,
+   "offset": 3598953,
+   "quote": "Captain Daniels' loss in this engagement was 1 man killed, 4 wounded, and 23 horses killed.",
+   "note": "Robertson on the 9th Michigan Battery on 3 July; the return gives the same.",
+   "anchor": [
+    {
+     "text": "On the morning of the 3d, I again moved to the front, and occupied the same ground as the day previous, and, by direction of General Pleasonton, I reported to Brigadier-General Tyler, to assist him with the Reserve Artillery, While out with General Tyler examining our lines, with",
+     "offset": 3597599
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0143",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier too high (unit named only in a preceding paragraph)",
+    "what_is_wrong": "p.1021 scan: \"Captain Daniels' loss in this engagement was 1 man killed, 4 wounded, and 23 horses killed.\" Figures confirmed (Daniels R369 names Barber killed; Hass, Smith, Collins, Forbes wounded). Concern is tier only: neither quote nor the single anchor names Daniels or the Ninth Michigan Battery; the battery is named in the previous paragraph of the same report (not an anchor).",
+    "proposed_correction": "Make the line inferred (note: the battery is named in the preceding paragraph, not in the quote or an anchor), or add the sentence \"the battery of horse artillery (Ninth Michigan) commanded by Capt. J. J. Daniels\" as an anchor.",
+    "source_passage_evidence": "p.1021 scan: \"Captain Daniels' loss in this engagement was 1 man killed, 4 wounded, and 23 horses killed.\" Figures confirmed (Daniels R369 names Barber killed; Hass, Smith, Collins, Forbes wounded). Concern is tier only: neither quote nor the single anchor names Daniels or the Ninth Michigan Battery; the battery is named in the previous paragraph of the same report (not an anchor)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0273",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0273",
+   "unit_id": "US.ART.2nd_US_A",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "companies_present": null,
+    "strength_includes_detachment": null
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-14/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R374",
+   "printed_page": 1029,
+   "offset": 3628563,
+   "quote": "Same day joined the cavalry command of General Buford.",
+   "note": "Calef's report: the battery of the Second Brigade, Horse Artillery, joined Buford's command on 14 June and was assigned to Colonel Gamble's brigade on 16 June. Attached: General Buford's cavalry division (Colonel Gamble's brigade) from 14 June.",
+   "anchor": [
+    {
+     "text": "Light Company A, Second U. S. Artillery, since it",
+     "offset": 3628259
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-14",
+     "offset": 3628362,
+     "text": "Buford on June 14 : June 14",
+     "context": {
+      "offset": 3628152,
+      "text": "July 27, 1863."
+     }
+    },
+    {
+     "day": "1863-07-03",
+     "offset": 3641072,
+     "text": "m., and went into camp. July 3",
+     "context": {
+      "offset": 3628152,
+      "text": "July 27, 1863."
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0273",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "true fact dropped (value omits the attachment the note states)",
+    "what_is_wrong": "Calef R374 p.1029 prints \"June 14. - Battery arrived at Warrenton Junction ... Same day joined the cavalry command of General Buford\" and p.1029 \"June 16 ... Battery assigned to Colonel Gamble's brigade, Buford's division\". The line's own note states \"Attached: General Buford's cavalry division (Colonel Gamble's brigade) from 14 June\", but value carries only companies_absent [], companies_present null, strength_includes_detachment null: no attached, no detail. Siblings 0271/0272 fill value.attached.",
+    "proposed_correction": "Set value.attached to \"General Buford's cavalry division (Colonel Gamble's brigade from 16 June)\" and value.detail to what Calef prints (joined Buford's command 14 June, assigned to Gamble's brigade 16 June), as 0271/0272 do.",
+    "source_passage_evidence": "Calef R374 p.1029 prints \"June 14. - Battery arrived at Warrenton Junction ... Same day joined the cavalry command of General Buford\" and p.1029 \"June 16 ... Battery assigned to Colonel Gamble's brigade, Buford's division\". The line's own note states \"Attached: General Buford's cavalry division (Colonel Gamble's brigade) from 14 June\", but value carries only companies_absent [], companies_present null, strength_includes_detachment null: no attached, no detail. Siblings 0271/0272 fill value.attached."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0035",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0035",
+   "unit_id": "cs-anv",
+   "field": "roster",
+   "value": {
+    "designation": "Army of Northern Virginia",
+    "kind": "army",
+    "place": "Confederate army at Gettysburg",
+    "engaged": "not_stated",
+    "detail": "First Army Corps, Second Army Corps and Third Army Corps, the cavalry division and the artillery reserve."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1086664,
+   "quote": "Organization of the Army of Northern Virginia at the battle of Gettysburg, July 1-3.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 289,
+    "dpi": 150
+   },
+   "note": "The head of the Confederate organization table; the OCR reads (xetti/sburg for Gettysburg. The table's footnote says \"The actual commanders are indicated as far as practicable.\""
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0035",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "fact in value not in quote or anchor; wrong structure",
+    "what_is_wrong": "OR27-2 p.283 scan: the quote (title of No. 424) is exact and the page prints only First Army Corps in full. value.detail \"First Army Corps, Second Army Corps and Third Army Corps, the cavalry division and the artillery reserve\" is in neither quote nor anchor, and the table prints no single army artillery reserve: it prints \"Artillery Reserve\" under the First Corps (Col. J. B. Walton, p.285), under the Second Corps (Col. J. Thompson Brown, offset 1099617) and under the Third Corps (Col. R. Lindsay Walker, offset 1105601), and \"Cavalry\" with Stuart's command.",
+    "proposed_correction": "Drop the detail or restate it from the table: First, Second and Third Army Corps (each with its own artillery reserve) and the cavalry (Stuart's command); cite the pages that print them, or keep the line to what p.283 prints.",
+    "source_passage_evidence": "OR27-2 p.283 scan: the quote (title of No. 424) is exact and the page prints only First Army Corps in full. value.detail \"First Army Corps, Second Army Corps and Third Army Corps, the cavalry division and the artillery reserve\" is in neither quote nor anchor, and the table prints no single army artillery reserve: it prints \"Artillery Reserve\" under the First Corps (Col. J. B. Walton, p.285), under the Second Corps (Col. J. Thompson Brown, offset 1099617) and under the Third Corps (Col. R. Lindsay Walker, offset 1105601), and \"Cavalry\" with Stuart's command."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0017",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0017",
+   "unit_id": "CS.ART.Pulaski_GA",
+   "field": "commander",
+   "value": {
+    "name": "W. J. Furlong",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1088423,
+   "quote": "Lieut. W. J. Furlong.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer prints this line 'Lieut.  W.J.  FuiJong.'; the scanned page (pdf page 289, read at 300 dpi) prints 'Lieut. W. J. Furlong.' under 'Pulaski (Georgia) Artillery : Capt. J. C. Fraser.'. The battery's name stands on the line above the quote and is the anchor, in the text layer's reading; the quote and the name are two lines of one entry, so the line is inferred.",
+   "quote_mode": "ocr_corrected",
+   "image_read": {
+    "pdf_page": 289,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0017.png",
+     "sha256": "906432fbd31eeb3ed695cc284e2145ea3b5b0a46f13d75db99c4c239f5437767",
+     "box": [
+      395,
+      1982,
+      775,
+      2013
+     ]
+    },
+    "ocr_reading": "Lieut. W.J. FuiJong.",
+    "printed_reading": "Lieut. W. J. Furlong.",
+    "changes": [
+     {
+      "ocr": "W.J. FuiJong.",
+      "printed": "W. J. Furlong.",
+      "kind": "name"
+     }
+    ]
+   },
+   "image": {
+    "pdf_page": 289,
+    "dpi": 300
+   },
+   "anchor": [
+    {
+     "text": "Pulaski (Geormai Artillery :",
+     "offset": 1088365
+    }
+   ],
+   "waive_rules": {
+    "CROP_TOKEN_MISSING": "The stored crop shows the line's own row ('Lieut. W. J. Furlong.'), read by eye at 300 dpi; the print of the page is faint.",
+    "CROP_TOKEN_ABSENT": "the crop was viewed at 300 dpi: it shows 'Lieut. W. J. Furlong.' (the upper third of the letters is clipped; the initial J. is legible); neither engine reads the initial"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0017",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_citation_vague",
+    "what_is_wrong": "note says the battery's name 'stands on the line above the quote'; on the scan and in the text layer the name 'Pulaski (Georgia) Artillery :' is two printed lines above the quote, with 'Capt. J. C. Fraser.' between (anchor offset 1088365, quote 1088423, 58 characters, one line between). Value (W. J. Furlong, Lieutenant, order 2), tier inferred, as_of, page 283 and the crop are right.",
+    "proposed_correction": "Replace 'stands on the line above the quote' by 'stands two printed lines above the quote (Capt. J. C. Fraser's line is between)'.",
+    "source_passage_evidence": "scan p.283 (pdf 289, 300 dpi, viewed): 'Pulaski (Georgia) Artillery :' / 'Capt. J. C. Fraser.' / 'Lieut. W. J. Furlong.' on three separate lines; stored crop (395,1982,775,2013) shows 'Lieut. W. J. Furlong.' with the upper third clipped, as the waiver says; sha256 of the crop matches."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0019",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0019",
+   "unit_id": "CS.ART.1st_Richmond_Howitzers",
+   "field": "commander",
+   "value": {
+    "name": "E. S. McCarthy",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1088478,
+   "quote": "Capt. E. S. McCarthy.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of this line is garbled ('l.st liiciiTuond Kowit/xrs, ( a) it, E, S. McCarthy.'); the quote is the captain's entry as the scanned page (pdf page 289, read at 300 dpi) prints it. The same printed line begins with the battery's name, '1st Richmond Howitzers.', which the text layer damages. The battery's name stands on the line above the quote and is printed in no anchor; the quote and the name are two lines of one entry, so the line is inferred.",
+   "quote_mode": "ocr_corrected",
+   "image_read": {
+    "pdf_page": 289,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0019.png",
+     "sha256": "39eb4d442174c4199a08aee2ca2f1ccf3a07662e65f0a146903b4007e98e0441",
+     "box": [
+      305,
+      2008,
+      1075,
+      2041
+     ]
+    },
+    "ocr_reading": "( a) it, E, S. McCarthy.",
+    "printed_reading": "Capt. E. S. McCarthy.",
+    "changes": [
+     {
+      "ocr": "( a) it, E,",
+      "printed": "Capt. E.",
+      "kind": "name"
+     }
+    ]
+   },
+   "image": {
+    "pdf_page": 289,
+    "dpi": 300
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0019",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "the note first says (correctly) that 'the same printed line begins with the battery's name, 1st Richmond Howitzers.', then says 'the battery's name stands on the line above the quote ... the quote and the name are two lines of one entry'. On the scan the battery's name and 'Capt. E. S. McCarthy.' are ONE printed line (and one text-layer line), so the second sentence states what the source does not say and contradicts the first. Value (E. S. McCarthy, Captain, order 1) and tier inferred are right (the name is on the same line but neither in the quote nor in an anchor).",
+    "proposed_correction": "Replace the last sentence by: 'The battery's name stands before the captain's name on the same printed line, and neither the quote nor an anchor prints it (the text layer damages it), so the line is inferred.'",
+    "source_passage_evidence": "scan p.283 (pdf 289, 300 dpi, viewed) and stored crop cs-art-1c-0019.png (305,2008,1075,2041): '1st Richmond Howitzers. Capt. E. S. McCarthy.' on one line; text layer offset 1088447 'l.st liiciiTuond Kowit/xrs, ( a) it, E, S. McCarthy.' on one line; anchor is null."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0022",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0022",
+   "unit_id": "CS.ART.Troup_GA",
+   "field": "commander",
+   "value": {
+    "name": "C. W. Motes",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1088508,
+   "quote": "Troup (Ge<irgia) Artillrrv \u25a0 ^.'apt. H. H. Carlton. 'Lieut. C. A\\'. Motes.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this line is garbled (the quote is the OCR text; it reads \"C. A\\'. :.Iotes\" for the lieutenant); the scan (OR27-2 pdf p. 289, printed p. 283, read at 300 dpi) prints \"Troup (Georgia) Artillery: Capt. H. H. Carlton. Lieut. C. W. Motes.\".",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 289,
+    "dpi": 300
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0022",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "quote_hybrid_note_misdescribes_quote",
+    "what_is_wrong": "the quote is neither the text layer nor the scan: it keeps the layer's 'Ge<irgia', 'Artillrrv', '^.'apt.' and 'C. A\\'.' but reads 'Motes' where the layer prints ':.Iotes'. The note says 'the quote is the OCR text; it reads \"C. A\\'. :.Iotes\" for the lieutenant', which the quote does not read. The value's initial W (C. W. Motes) is not printed in the quote (the quote has 'A\\''), the line carries no image_read and no stored crop (only an image stub), and the tier is documented on a quote whose battery name and initial are the layer's misprints. Value 'C. W. Motes' / Lieutenant / order 2 is right on the scan.",
+    "proposed_correction": "Give the line an ocr_corrected quote that the scan prints, 'Troup (Georgia) Artillery : Capt. H. H. Carlton. Lieut. C. W. Motes.' (or 'Lieut. C. W. Motes.' at inferred with the Troup anchor, like 0021), with image_read (pdf p.289, 300 dpi, crop of the row, changes: Ge<irgia->Georgia, Artillrrv->Artillery, A\\'.->W., :.Iotes->Motes) and fix the note; or keep the layer's run and drop 'Motes' to ':.Iotes' with a waiver naming the scan reading.",
+    "source_passage_evidence": "scan p.283 (pdf 289, 300 dpi, viewed, 2x zoom): 'Troup (Georgia) Artillery :' / 'Capt. H. H. Carlton.' / 'Lieut. C. W. Motes.'; text layer offset 1088508: \"Troup  (Ge<irgia)  Artillrrv  \u25a0 \\n^.'apt.  H.  H.  Carlton. \\n'Lieut.  C.  A\\\\'.  :.Iotes.\"; the report of the same man is signed 'C. W. MOTES, Lieutenant, Commanding Company' (offset 1423827) and indexed 'Lieut. C. W. Motes, Troup (Georgia) Artillery' (offset 15496)."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0047",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0047",
+   "unit_id": "cs-1c-hood-anderson",
+   "field": "roster",
+   "value": {
+    "designation": "G. T. Anderson's brigade",
+    "kind": "brigade",
+    "place": "Hood's division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1091765,
+   "quote": "Anderson's Brigade.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote does not print G. T. Anderson's brigade; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0047",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_and_note_generic_designation_initials",
+    "what_is_wrong": "Roster line of Anderson's brigade is inferred and its note says 'The quote does not print G. T. Anderson's brigade; it is read from the report heading or the surrounding passage'. The quote 'Anderson's Brigade.' is the table's own heading for the brigade and prints the brigade's name; only the initials 'G. T.' of the designation are not in the quote, and they are printed on the very next line of the same entry ('Brig. Gen. George T. Anderson.', scan p.285, pdf 291, 300 dpi). The note names a 'report heading' although the passage is the organization table, and it does not say where the initials come from. Every other brigade roster row of the Confederate groups whose heading prints the name (cs-hood:0004, 0021, 0035; cs-pickett, cs-rodes, cs-early) carries the printed form of the heading at documented tier; only the added initials make this one inferred.",
+    "proposed_correction": "Either designation \"Anderson's brigade\" at documented tier (the heading prints it; the commander is George T. Anderson on the next line, cs-hood:0048), or keep inferred and replace the generic sentence by: the heading prints 'Anderson's Brigade.' and the initials G. T. are printed on the next line, 'Brig. Gen. George T. Anderson.' (OR27-2 p. 285).",
+    "source_passage_evidence": "scan p.285 (pdf 291, 300 dpi): italic heading 'Anderson's Brigade.' then 'Brig. Gen. GEORGE T. ANDERSON. / Lieut. Col. WILLIAM LUFFMAN.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0048",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0048",
+   "unit_id": "cs-1c-res-art-alexander-ashland",
+   "field": "roster",
+   "value": {
+    "designation": "Ashland (Virginia) Artillery",
+    "kind": "battery",
+    "place": "Alexander's battalion (Artillery Reserve)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1092905,
+   "quote": "Ashland (Virginia) Artillery \u2022- Capt. P. Woolfolk, jr. Lieut. James Woolfolk.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0048",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_carries_unflagged_layer_misprint",
+    "what_is_wrong": "The quote keeps the text layer's damaged glyphs '\u2022-' where the scan prints a colon ('Ashland (Virginia) Artillery :'); the note does not say that the layer is damaged (DEC-QC24A-SCANNOTE, DEC-GAP23-PUNCT correct such punctuation to the scan). Value, rank, order, day and tier are right.",
+    "proposed_correction": "Quote the scan's punctuation ('Ashland (Virginia) Artillery : Capt. P. Woolfolk, jr.' etc.) with ocr_corrected + image_read, or add one note sentence that the layer prints '\u2022-' for the scan's colon. No change of value or tier.",
+    "source_passage_evidence": "OR27-2 p.285 (pdf p.291, 300 dpi): 'Ashland (Virginia) Artillery :' then 'Capt. P. Woolfolk, jr.' and 'Lieut. James Woolfolk.' on separate lines; text layer at offset 1092905 reads 'Artillery  \u2022- Capt.'."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0049",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0049",
+   "unit_id": "cs-1c-res-art-alexander-ashland",
+   "field": "commander",
+   "value": {
+    "name": "P. Woolfolk, jr.",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1092905,
+   "quote": "Ashland (Virginia) Artillery \u2022- Capt. P. Woolfolk, jr.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0049",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_carries_unflagged_layer_misprint",
+    "what_is_wrong": "The quote keeps the text layer's damaged glyphs '\u2022-' where the scan prints a colon ('Ashland (Virginia) Artillery :'); the note does not say that the layer is damaged (DEC-QC24A-SCANNOTE, DEC-GAP23-PUNCT correct such punctuation to the scan). Value, rank, order, day and tier are right.",
+    "proposed_correction": "Quote the scan's punctuation ('Ashland (Virginia) Artillery : Capt. P. Woolfolk, jr.' etc.) with ocr_corrected + image_read, or add one note sentence that the layer prints '\u2022-' for the scan's colon. No change of value or tier.",
+    "source_passage_evidence": "OR27-2 p.285 (pdf p.291, 300 dpi): 'Ashland (Virginia) Artillery :' then 'Capt. P. Woolfolk, jr.' and 'Lieut. James Woolfolk.' on separate lines; text layer at offset 1092905 reads 'Artillery  \u2022- Capt.'."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0050",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0050",
+   "unit_id": "cs-1c-res-art-alexander-ashland",
+   "field": "commander",
+   "value": {
+    "name": "James Woolfolk",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1092905,
+   "quote": "Ashland (Virginia) Artillery \u2022- Capt. P. Woolfolk, jr. Lieut. James Woolfolk.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0050",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_carries_unflagged_layer_misprint",
+    "what_is_wrong": "The quote keeps the text layer's damaged glyphs '\u2022-' where the scan prints a colon ('Ashland (Virginia) Artillery :'); the note does not say that the layer is damaged (DEC-QC24A-SCANNOTE, DEC-GAP23-PUNCT correct such punctuation to the scan). Value, rank, order, day and tier are right.",
+    "proposed_correction": "Quote the scan's punctuation ('Ashland (Virginia) Artillery : Capt. P. Woolfolk, jr.' etc.) with ocr_corrected + image_read, or add one note sentence that the layer prints '\u2022-' for the scan's colon. No change of value or tier.",
+    "source_passage_evidence": "OR27-2 p.285 (pdf p.291, 300 dpi): 'Ashland (Virginia) Artillery :' then 'Capt. P. Woolfolk, jr.' and 'Lieut. James Woolfolk.' on separate lines; text layer at offset 1092905 reads 'Artillery  \u2022- Capt.'."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0013",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0013",
+   "unit_id": "cs-2c-early-jones",
+   "field": "roster",
+   "value": {
+    "designation": "Jones's battalion",
+    "kind": "artillery_battalion",
+    "place": "Artillery of Early's division, Second Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 286,
+   "offset": 1094645,
+   "quote": "Artillery. Lieut. Col. H. P. Jones. Charlottesville (Virginia) Artillery, Capt. James McD. Carrington. Courtney (Virginia) Artillery. Capt. W. A. Tanner. Louisiana GTiard Artillery. Capt. C. A. Green. Staunton (Virginia) Artillery, Capt. A. W. Garber.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 286) prints the unit with its commander. The quote runs through the four batteries and their captains."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0013",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_ocr_misprint_unsaid",
+    "what_is_wrong": "The quote carries the text layer's misprint 'Louisiana GTiard Artillery' (scan: 'Louisiana Guard Artillery, Capt. C. A. Green.'). The line is not in ocr_corrected mode and its note does not say the layer misprints the battery name, although the sibling lines 0030/0031 correct the same words from the scan and say so. Value (Jones's battalion, Lieut. Col. H. P. Jones) is right; nothing in the value depends on the misprint.",
+    "proposed_correction": "Add to the note: the text layer prints 'Guard' as 'GTiard'; the scan prints 'Louisiana Guard Artillery' (or set quote_mode ocr_corrected with 'Guard' and an image_read). Value, tier and day stand.",
+    "source_passage_evidence": "scan p.286 band under Gordon's brigade: Artillery. Lieut. Col. H. P. JONES.; Charlottesville / Courtney / Louisiana Guard / Staunton batteries; text layer at offset 1094645 reads 'Louisiana  GTiard  Artillery.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0057",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0057",
+   "unit_id": "cs-2c-johnson-jones-48va",
+   "field": "roster",
+   "value": {
+    "designation": "48th Virginia",
+    "kind": "regiment",
+    "place": "Jones' brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 286,
+   "offset": 1096318,
+   "quote": "48th Virginia: Lieut. Col. R. H. Dungan.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 292,
+    "dpi": 300
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan.",
+   "image_read": {
+    "pdf_page": 292,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0057.png",
+     "sha256": "88c936b10eb0b7b0587aa392ba851a9a937b5e1f8ad7e59c57e31a80ee70997c",
+     "box": [
+      764,
+      1728,
+      1176,
+      1832
+     ]
+    },
+    "ocr_reading": " 4Hth Virginia: Lieut. Col. R. H. Dungan.",
+    "printed_reading": "48th Virginia: Lieut. Col. R. H. Dungan.",
+    "changes": [
+     {
+      "ocr": "4Hth",
+      "printed": "48th"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0057",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "digit_crop_truncated",
+    "what_is_wrong": "The stored 300 dpi crop digit-reads/cs-johnson-0057.png (box [764,1728,1176,1832]) shows the corrected token '48th Virginia :' but cuts the quoted row off at x=1176: the next line reads 'Lieut. Col. R. H. [cut]' and 'Dungan.' is not in the crop; a clipped 'Capt. T. R. Buckr' of the row above sits at the top. The located entry is therefore not shown whole. The reading itself (48th) is right on the scan.",
+    "proposed_correction": "Re-crop wider (the row runs to about x=1300 at 300 dpi: box about [764,1728,1330,1832]), keep the 48th token, update the sha in image_read and digit-scan-record.json. Value, tier, day unchanged.",
+    "source_passage_evidence": "scan p.286 Jones' Brigade column: '48th Virginia :' / 'Lieut. Col. R. H. Dungan.' / 'Maj. Oscar White.' read at 450 dpi; crop sha 88c936b1... reviewed: 48th visible, Dungan truncated"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0015",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0015",
+   "unit_id": "cs-2c-johnson-andrews",
+   "field": "roster",
+   "value": {
+    "designation": "Andrews' battalion",
+    "kind": "artillery_battalion",
+    "place": "Artillery of Johnson's division, Second Corps",
+    "engaged": "not_stated",
+    "detail": "The table prints the names of Major J. W. Latimer and Captain C. I. Raine under the heading Artillery of the division"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 286,
+   "offset": 1096443,
+   "quote": "Artillery. Maj. J. W. Latimer. Capt. C. I. Raine. 1st Maryland Battery. Capt. William F. Dement. Alleghany (Virginia) Artillery, Capt. J. C. Carpenter. Chesapeake (Maiyland) Artillery, Capt. William D. Brown. Lee (Virginia) Battery : Capt. C. I. Kiiine.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 286) prints the unit with its commander. The quote runs through the four batteries and their captains (the table prints the names of Major Latimer and Captain Raine under the heading). The designation Andrews' battalion is the kit's: this table does not print it and prints only the names of Major Latimer and Captain Raine under 'Artillery.' after Johnson's division. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the quote is the table's artillery entry of Johnson's division, 'Artillery. Maj. J. W. Latimer. Capt. C. I. Raine.', which prints no battalion name; the plan's name 'Andrews's battalion' (Lieut. Col. R. Snowden Andrews) is not printed in the table"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0015",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_ocr_misprint_unsaid",
+    "what_is_wrong": "The quote carries two text-layer misprints that the note does not mention: 'Chesapeake (Maiyland) Artillery' (scan: Maryland) and 'Lee (Virginia) Battery : Capt. C. I. Kiiine.' (scan: Capt. C. I. Raine, the same name the quote prints correctly two sentences earlier). The note says the quote runs through the four batteries and their captains but is silent on the misprints; the line is not ocr_corrected. Value, detail (Latimer and Raine), tier inferred and waiver are right.",
+    "proposed_correction": "Add to the note that the text layer prints 'Maryland' as 'Maiyland' and 'Raine' as 'Kiiine' (scan: Maryland, Raine), or correct the quote from the scan under ocr_corrected. Value, tier and day stand.",
+    "source_passage_evidence": "scan p.286 Artillery. / Maj. J. W. LATIMER. / Capt. C. I. RAINE. / 1st Maryland Battery. Capt. William F. Dement. / Alleghany (Virginia) Artillery, Capt. J. C. Carpenter. / Chesapeake (Maryland) Artillery, Capt. William D. Brown. / Lee (Virginia) Battery: Capt. C. I. Raine. Lieut. William W. Hardwicke.; text layer at offset 1096443 'Maiyland', 'Kiiine'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0119",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0119",
+   "unit_id": "CS.ART.Lee",
+   "field": "commander",
+   "value": {
+    "name": "William W. Hardwicke",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2,
+    "role": "first section of the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 286,
+   "offset": 1096684,
+   "quote": "Lee (Virginia) Battery : Capt. C. I. Raine. Lieut. William W. Hardwicke.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 292,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 286) prints the second name of the Lee battery. Captain Raine, the senior captain of the battalion, took over the battalion when Major Latimer fell on 2 July (Andrews' report, p. 544). The OCR misprints part of the line; the corrected quote was read from the scan.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the battery's own designation, Lee (Virginia) Battery, which is the unit; the plan's short name 'Lee battery' does not match the printed words as a phrase"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0119",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "fact_not_in_quote",
+    "what_is_wrong": "value.role 'first section of the battery' is not printed in the quote (the table prints only 'Lieut. William W. Hardwicke.' under the Lee Battery) and the line carries no anchor and the note does not say it; the only printer is Andrews' report (OR27-2 p. 544, 'First section. Lieutenant [William W.] Hardwicke commanding'). The note cites p. 544 only for Raine taking over the battalion.",
+    "proposed_correction": "Drop the role or replace it by 'listed after Capt. C. I. Raine in the table'; or keep 'first section' only with an anchor on OR27-2 p. 544 (offset ~2022778) and a note naming Andrews' report, p. 544, for it.",
+    "source_passage_evidence": "Scan p. 286 (pdf p. 292, 300 dpi): 'Lee (Virginia) Battery : Capt. C. I. Raine. Lieut. William W. Hardwicke.' with no section named. OR27-2 p. 544: 'Casualties in Captain Raine's battery: Second section, commanded by Captain Raine ... First section. Lieutenant [William W.] Hardwicke commanding'."
+   }
+  ]
+ }
+]

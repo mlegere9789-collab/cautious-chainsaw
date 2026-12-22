@@ -1,0 +1,841 @@
+[
+ {
+  "id": "cs-rodes:0036",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0036",
+   "unit_id": "cs-2c-rodes-iverson-5nc",
+   "field": "commander",
+   "value": {
+    "name": "Benjamin Robinson",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1097739,
+   "quote": "5th North Carolina :* Capt. Speight B. West. ' Capt. Benjamin Robinson,",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 5th North Carolina is marked with an asterisk; the footnote (p. 287) says the four captains present (West, Robinson, James M. Taylor, Thomas N. Jordan) were reported as wounded July 1; Robinson and Taylor as having rejoined July 2, but it does not appear who commanded during Robinson's absence. The OCR reads \":* Capt. Sijeight B. West. ' 'apt. Beujauiin Robinson\"; the scan (p. 287) reads \":* Capt. Speight B. West. ' Capt. Benjamin Robinson\".",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 130
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0036",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Quote and note state a stray apostrophe before 'Capt.' and a trailing comma after 'Robinson' that the scan does not print. The note says the scan reads \":* Capt. Speight B. West. ' Capt. Benjamin Robinson\"; the 300 dpi scan prints 'Capt. Speight B. West.' / 'Capt. Benjamin Robinson.' with no apostrophe (the C of 'Capt.' is only broken) and a full stop after Robinson. The quote keeps the text-layer specks as if printed.",
+    "proposed_correction": "Quote: \"5th North Carolina :* Capt. Speight B. West. Capt. Benjamin Robinson.\"; note: delete the claim that the scan prints an apostrophe, say the scan prints 'Capt. Benjamin Robinson.' (the layer's \"' 'apt.\" is a speck and a broken C).",
+    "source_passage_evidence": "Scan p. 287 (pdf p. 293, 300 dpi, right column, 5th North Carolina): 'Capt. Speight B. West.' then '(apt. Benjamin Robinson.' (broken C, no apostrophe, period at the end)."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0060",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0060",
+   "unit_id": "cs-2c-rodes-oneal-3al",
+   "field": "roster",
+   "value": {
+    "designation": "3rd Alabama",
+    "kind": "regiment",
+    "place": "O'Neal's brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098451,
+   "quote": "3d Alabama, Col. C. .\\. Battle.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table prints O'Neal's Brigade; the same brigade is called Rodes' brigade in other reports (O'Neal's report is headed 'commanding Rodes' brigade', OR27-2-R523 p. 591; R506 p. 560 has 'Rodes' old brigade, under Colonel O'Neal'), so the name stands only in the note (DEC-QC24C-TABLEHEADING)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0060",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_letter_not_shown",
+    "what_is_wrong": "Quote carries the text layer's misprint 'C. .\\. Battle.' (the initial A of C. A. Battle is not shown) with no ocr_corrected mode, no waiver and no crop, while the name letter A in value.name (line 0061) rests on the scan. Value is right; the quote itself does not show it. The roster value does not carry the name, so only the quote is affected.",
+    "proposed_correction": "Mark the quote ocr_corrected with the scan reading ('3d Alabama, Col. C. A. Battle.') and store a 300 dpi crop, or add a NAME_TOKEN_MISREAD waiver as on cs-rodes:0034.",
+    "source_passage_evidence": "Scan p. 287 (pdf p. 293, 300 dpi): '3d Alabama, Col. C. A. Battle.' (the A is faint but reads A); text layer '3d Alabama, Col. C. .\\. Battle.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0061",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0061",
+   "unit_id": "cs-2c-rodes-oneal-3al",
+   "field": "commander",
+   "value": {
+    "name": "C. A. Battle",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098451,
+   "quote": "3d Alabama, Col. C. .\\. Battle.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0061",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_letter_not_shown",
+    "what_is_wrong": "Value.name 'C. A. Battle' rests on the initial A, which the quote ('C. .\\. Battle.') does not show; the line has no ocr_corrected mode, no waiver and no stored crop. The scan prints A (faintly). Value is right.",
+    "proposed_correction": "Mark the quote ocr_corrected with the scan reading ('3d Alabama, Col. C. A. Battle.') and store a 300 dpi crop under digit-reads/, or add a NAME_TOKEN_MISREAD waiver.",
+    "source_passage_evidence": "Scan p. 287 (pdf p. 293, 300 dpi): '3d Alabama, Col. C. A. Battle.'; layer '.\\.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0063",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0063",
+   "unit_id": "cs-2c-rodes-oneal-5al",
+   "field": "commander",
+   "value": {
+    "name": "J. M. Hall",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098491,
+   "quote": "5th Alabama, Col. J, M. Hall.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan.",
+   "anchor": [
+    {
+     "text": "Col. E. A. O'Neal. 3d Alabama, Col. C. .\\. Battle. 5tli Alabama,",
+     "offset": 1098427
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0063",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "quote keeps the text-layer comma in 'J, M.' (quote_mode ocr_corrected, note says corrected from the scan)",
+    "proposed_correction": "quote '5th Alabama, Col. J. M. Hall.'; value, tier, day unchanged",
+    "source_passage_evidence": "scan p.287 (pdf 293, crop) prints '5th Alabama, Col. J. M. Hall.' (period after J); Rodes Appendix B p.563 prints 'Col. J. M. Hall, 5th Alabama.'; value J. M. Hall, Colonel is right",
+    "class": "quote_misprint_retained"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0046",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0046",
+   "unit_id": "CS.ART.Morris",
+   "field": "roster",
+   "value": {
+    "designation": "Morris (Virginia) Artillery",
+    "kind": "battery",
+    "place": "Carter's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098863,
+   "quote": "Morris (Virginia) iVitillery, Capt. R. C. M. Page.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 287) prints the unit with its commander. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0046",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "quote keeps the text-layer misprint 'iVitillery' while the note says the corrected quote was read from the scan; the sibling cs-art-2c:0018 corrects the same word to 'Artillery'",
+    "proposed_correction": "quote 'Morris (Virginia) Artillery, Capt. R. C. M. Page.'",
+    "source_passage_evidence": "scan p.287 prints 'Morris (Virginia) Artillery, Capt. R. C. M. Page.'; value is right",
+    "class": "quote_misprint_retained"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0047",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0047",
+   "unit_id": "CS.ART.Morris",
+   "field": "commander",
+   "value": {
+    "name": "R. C. M. Page",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098863,
+   "quote": "Morris (Virginia) iVitillery, Capt. R. C. M. Page.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 287) prints the commander of the unit. The table does not show changes of command inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0047",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "same as 0046: quote keeps 'iVitillery'",
+    "proposed_correction": "quote 'Morris (Virginia) Artillery, Capt. R. C. M. Page.'",
+    "source_passage_evidence": "scan p.287 prints 'Morris (Virginia) Artillery, Capt. R. C. M. Page.'; value is right",
+    "class": "quote_misprint_retained"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0022",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0022",
+   "unit_id": "cs-2c-res-art-1vaartbn",
+   "field": "roster",
+   "value": {
+    "designation": "First Virginia Artillery",
+    "kind": "artillery_battalion",
+    "place": "Reserve Artillery, Second Corps (Brown)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099668,
+   "quote": "First Virginia Artillery. l Capt. Willis J. Dance. ' Nelson's Battalion. Lieut. Col. William Nelson.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the unit with its commander. The OCR misprints part of the line; the corrected quote was read from the scan. The table prints the Reserve in two columns; the OCR runs the headings of the First Virginia Artillery (left, five batteries) and of Nelson's Battalion (right, three batteries) together and then the left column. The quote keeps the OCR order and the stray marks (l, ' and 2(1 for 2d); the five batteries listed are those of the left column, read on the scan. The quote is the heading of the battalion; the text layer misreads the numeral of the 2d Richmond Howitzers as \"2(1\" in the rows that follow, so those rows are quoted in the lines of their own units. Carter's report of his battalion (OR27-2-R531 p. 603) says that on Friday, July 3, three batteries of the First Virginia Artillery, under Captain Dance, were temporarily in his command.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the battalion's own heading, First Virginia Artillery, which is the unit; the plan's short name '1st VA Artillery Bn' does not match the printed words as a phrase"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0022",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "note says the quote keeps the stray marks 'l, ' and 2(1 for 2d'; the quote holds only l and ', the 2(1 lies after the quote and is dealt with in the next sentence",
+    "proposed_correction": "drop '2(1 for 2d' from the list of stray marks kept in the quote",
+    "source_passage_evidence": "scan p.288 prints First Virginia Artillery / Capt. Willis J. Dance left, Nelson's Battalion / Lieut. Col. William Nelson right, five batteries left (2d, 3d Richmond, Powhatan, Rockbridge, Salem), three right (Amherst, Fluvanna, Georgia); Carter R531 p.603 prints 'three batteries of the First Virginia Artillery, under Captain Dance, and temporarily in my command' on Friday July 3",
+    "class": "note_wrong_statements"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0062",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0062",
+   "unit_id": "CS.ART.2nd_and_3rd_Richmond_Howitzers",
+   "field": "roster",
+   "value": {
+    "designation": "Richmond (Virginia) Howitzers",
+    "kind": "battery",
+    "place": "First Virginia Artillery",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Two batteries on one kit record, the 2d and the 3d Richmond (Virginia) Howitzers: the 2d (Capt. David Watson; its numeral is misread in the text layer, the scan reads 2d) and the 3d (Capt. B. H. Smith, jr.)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099794,
+   "quote": "Richmond (Virginia) Howitzers, Capt. David Watson. 3d Richmond (Virginia) Howitzers. Capt. B. H. Smith, jr.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the unit with its commander. The row reads \"2d Richmond (Virginia) Howitzers\" on the scan (p. 288, read at 150 dpi); the text layer misreads the numeral as \"2(1\", so the quote starts after it and copies the text layer as it stands."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0062",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "note says the quote 'copies the text layer as it stands'; the layer prints 'Riclimond' and 'Capt,' and the quote corrects both. The numeral 2d that the value and role rest on is read from the scan and is in neither quote nor anchor (accepted by earlier readers)",
+    "proposed_correction": "note: 'the quote starts after it and is the text layer with the two misprints Riclimond and Capt, corrected'",
+    "source_passage_evidence": "scan p.288 (pdf 294, 300 dpi) prints '2d Richmond (Virginia) Howitzers, Capt. David Watson. 3d Richmond (Virginia) Howitzers, Capt. B. H. Smith, jr.' under First Virginia Artillery (left column); text layer: 2(1 Riclimond (Virginia) Howitzers, Capt, David Watson.",
+    "class": "note_wrong_statements"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0063",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0063",
+   "unit_id": "CS.ART.2nd_and_3rd_Richmond_Howitzers",
+   "field": "commander",
+   "value": {
+    "name": "David Watson",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "2d Richmond Howitzers"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099794,
+   "quote": "Richmond (Virginia) Howitzers, Capt. David Watson. 3d Richmond (Virginia) Howitzers. Capt. B. H. Smith, jr.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the commander of the unit. The table does not show changes of command inside the battle. The row reads \"2d Richmond (Virginia) Howitzers\" on the scan (p. 288, read at 150 dpi); the text layer misreads the numeral as \"2(1\", so the quote starts after it and copies the text layer as it stands."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0063",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "same note sentence as 0062: 'copies the text layer as it stands' is not what the quote does (Riclimond, Capt, corrected)",
+    "proposed_correction": "same correction as 0062",
+    "source_passage_evidence": "scan p.288 as for 0062; value Watson, Captain, role 2d Richmond Howitzers is right",
+    "class": "note_wrong_statements"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0064",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0064",
+   "unit_id": "CS.ART.2nd_and_3rd_Richmond_Howitzers",
+   "field": "commander",
+   "value": {
+    "name": "B. H. Smith, jr.",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "3d Richmond Howitzers"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099794,
+   "quote": "Richmond (Virginia) Howitzers, Capt. David Watson. 3d Richmond (Virginia) Howitzers. Capt. B. H. Smith, jr.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the commander of the unit. The table does not show changes of command inside the battle. The row reads \"2d Richmond (Virginia) Howitzers\" on the scan (p. 288, read at 150 dpi); the text layer misreads the numeral as \"2(1\", so the quote starts after it and copies the text layer as it stands."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0064",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "same note sentence as 0062",
+    "proposed_correction": "same correction as 0062",
+    "source_passage_evidence": "scan p.288 as for 0062; value B. H. Smith, jr., Captain, role 3d is right (the quote prints '3d')",
+    "class": "note_wrong_statements"
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0013",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0013",
+   "unit_id": "cs-3c-anderson-wilcox-10al",
+   "field": "commander",
+   "value": {
+    "name": "James E. Shelley",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1100588,
+   "quote": "Lieut. Col. James E. Shelley.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan. The unit's designation (10th Alabama) stands in the anchor, in the same printed row as the quote; the text layer misprints the man's name in that anchor ('Sl'ielley'; the scan prints it as the quote does), so the anchor does not hold name and unit together as the layer prints them, and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Alabama, Capt. J. H. King. 10th Alabama: Col. WUliam H. Forney. Lieut. Col. James E. Sl'ielley. 11th Alabama:",
+     "offset": 1100512
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD": "The anchor is cited for the name or the rank beside it, as the text layer prints the passage: the scan (OR27-2 p. 288, read on a 300 dpi crop, note_readings qc25b-name-2-1100567) prints 'William' where the text layer prints 'WUliam'; the scan (OR27-2 p. 288, read on a 300 dpi crop, note_readings qc25b-name-2-1100613) prints 'Shelley' where the text layer prints 'Sl'ielley'."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0013",
+    "sample": "fp",
+    "verdict": "borderline",
+    "what_is_wrong": "tier inferred although the scan prints unit heading and name in one entry; siblings 0012 (Forney, same anchor, NAME_TOKEN_MISREAD waiver, documented) and 0016 (Tayloe, garbled anchor, documented) are documented, DEC-QC19-TIER cs-mclaws:0172-0174 precedent says the scan's reading counts",
+    "proposed_correction": "documented with the NAME_TOKEN_MISREAD waiver naming note_readings qc25b-name-2-1100613, as 0012; or leave inferred and treat 0012/0016 alike (conservative, no harm to the record)",
+    "source_passage_evidence": "scan p.288 (pdf 294) prints '10th Alabama: / Col. William H. Forney. / Lieut. Col. James E. Shelley.'; crop qc25b-name-2-1100613 shows the row",
+    "class": "tier_inconsistent"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0031",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0031",
+   "unit_id": "cs-3c-heth-archer",
+   "field": "commander",
+   "value": {
+    "name": "B. D. Fry",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1102885,
+   "quote": "13th Alabama, Col. B. D. Fry.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of the line under the brigade heading garbles the surname of this colonel; the same name stands as the commander of the Thirteenth Alabama in the line printed next to it in the table (the Thirteenth Alabama), where the OCR is clean. The unit is named in the table only by its heading, and no passage of the same report ties B. D. Fry to the unit in readable text (the text layer of the row is damaged or the person is named without the unit), so the line is inferred from the table position.",
+   "anchor": [
+    {
+     "text": "Brigade. Brig. Gen. James J. Archer. Col. B. D. Vwi. Lieut. Col. S. G. Shepard. 13th Alabama, Col. B. D.",
+     "offset": 1102786
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0031",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_too_low_quote_not_supporting_value",
+    "what_is_wrong": "The line claims B. D. Fry as the second-named commander of Archer's brigade (order 2) but quotes the 13th Alabama regiment row ('13th Alabama, Col. B. D. Fry.'), which supports Fry as that regiment's colonel only, and is therefore inferred. The scan prints the heading line plainly: under 'Third Brigade. Brig. Gen. JAMES J. ARCHER.' comes 'Col. B. D. FRY.' and then 'Lieut. Col. S. G. SHEPARD.'. Only the text layer garbles it ('Col. B. D. Vwi.'). The note's 'no passage of the same report ties B. D. Fry to the unit in readable text' is true of the text layer, not of the scan; siblings with a garbled text layer (cs-anderson:0035, cs-heth:0003, 0028) are documented on a scan-corrected quote.",
+    "proposed_correction": "Make the line documented on a scan-corrected quote 'Col. B. D. Fry.' at the heading line (quote_mode ocr_corrected, text-layer reading 'Col. B. D. Vwi.', 300 dpi crop of the heading row), with the 13th Alabama row as an anchor; or keep inferred and reword the note to say the scan prints the heading row and the line is inferred only because its quote is the regiment row.",
+    "source_passage_evidence": "Scan p.289 (pdf 295, 300 dpi, read by eye): 'Third Brigade. / Brig. Gen. JAMES J. ARCHER. / Col. B. D. FRY. / Lieut. Col. S. G. SHEPARD.' then '13th Alabama, Col. B. D. Fry.'. Text layer: 'Col. B. D. Vwi.'. Value (Fry, Colonel, order 2) matches the scan."
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0045",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0045",
+   "unit_id": "cs-3c-heth-davis-2ms",
+   "field": "commander",
+   "value": {
+    "name": "J. M. Stone",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1103227,
+   "quote": "Col. J. M. Stone,",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "2d Mississippi, Col. J. M. Stone, nth Mississippi, Col.",
+     "offset": 1103208
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0045",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "anchor_cites_layer_misprints",
+    "what_is_wrong": "The anchor '2d Mississippi, Col. J. M. Stone, nth Mississippi, Col.' carries the layer's 'nth' for '11th' as printed text (the same row is corrected by cs-heth:0046/0047). The Stone claim does not depend on it, and the quote 'Col. J. M. Stone,' has the layer's comma where the scan prints a full stop. Value, tier and as_of are right.",
+    "proposed_correction": "Cut the anchor after 'Stone,' (or waive with the scan reading 11th).",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): '2d Mississippi, Col. J. M. Stone.' (full stop), next row '11th Mississippi'."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0028",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0028",
+   "unit_id": "CS.ART.Donaldsonville",
+   "field": "roster",
+   "value": {
+    "designation": "Donaldsonville (Louisiana) Artillery",
+    "kind": "battery",
+    "place": "Garnett's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1103436,
+   "quote": "Donaldson ville (Louisiana) Artillery, Capt. V. Maurin.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 295,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 289) prints the unit with its commander. The OCR misprints part of the line; the corrected quote was read from the scan.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the battery's own designation, Donaldsonville (Louisiana) Artillery, which is the unit; the plan's short name 'Donaldsonville battery' does not match the printed words as a phrase"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0028",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_not_as_printed_undeclared",
+    "what_is_wrong": "quote_mode ocr_corrected, the note says the corrected quote was read from the scan, but the quote keeps the layer's 'Donaldson ville' (space) which the scan prints as one word 'Donaldsonville'. The sibling lines 0016 (and 0029) differ: 0016 declares the space as the OCR's; 0028 and 0029 do not. Value designation is right.",
+    "proposed_correction": "Add to the note: 'the space in Donaldson ville is the OCR's; the scan prints Donaldsonville' (as 0016), or correct the quote to 'Donaldsonville'.",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): 'Donaldsonville (Louisiana) Artillery, Capt. V. Maurin.' one word."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0029",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0029",
+   "unit_id": "CS.ART.Donaldsonville",
+   "field": "commander",
+   "value": {
+    "name": "V. Maurin",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1103436,
+   "quote": "Donaldson ville (Louisiana) Artillery, Capt. V. Maurin.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 295,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 289) prints the commander of the unit. The table does not show changes of command inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the battery's own designation, Donaldsonville (Louisiana) Artillery, which is the unit; the plan's short name 'Donaldsonville battery' does not match the printed words as a phrase"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0029",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_not_as_printed_undeclared",
+    "what_is_wrong": "Same as cs-art-3c:0028 (commander line of the same row): the retained 'Donaldson ville' space is not declared in the note.",
+    "proposed_correction": "Same as 0028.",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): 'Donaldsonville (Louisiana) Artillery, Capt. V. Maurin.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0008",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0008",
+   "unit_id": "cs-3c-pender",
+   "field": "roster",
+   "value": {
+    "designation": "Pender's division",
+    "kind": "division",
+    "place": "Third Army Corps",
+    "engaged": "not_stated",
+    "detail": "Pender's division of the Third Army Corps (A. P. Hill); the table also names Lane and Trimble, who commanded it after Pender was wounded."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1103673,
+   "quote": "PENDER'S DIVISION. Maj. Gen. William D. Pender.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 295,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan.",
+   "anchor": [
+    {
+     "text": "John Milledge, jr. THIRD ARMY CORPS. Lieut. Gen. Ambrose P. Hill. Anderson's diviskjn. Maj. Gen. R. H. Anderson.",
+     "offset": 1100259
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0008",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_fact_not_printed",
+    "what_is_wrong": "value.detail says Lane and Trimble 'commanded it after Pender was wounded'. The table prints the four names in order (Pender, Lane, Trimble, Lane) and says nothing about a wounding; the fact is from Engelhard's report (cs-pender:0125/0126) and is not in the quote or the Hill anchor. True, but a fact of another passage inside a documented value (DEC-QC24C-VALUEGLOSS).",
+    "proposed_correction": "detail: 'Pender's division of the Third Army Corps (A. P. Hill); the table prints under the division heading the names Pender, Lane, Trimble and Lane, in that order.'",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): PENDER'S DIVISION heading with the four-name list; no wording on wounding. Anchor 'THIRD ARMY CORPS. Lieut. Gen. Ambrose P. Hill.' supports only the corps and Hill."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0011",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0011",
+   "unit_id": "cs-3c-pender",
+   "field": "commander",
+   "value": {
+    "name": "J. R. Trimble",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 3
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1103762,
+   "quote": "Maj. Gen. J. R. Trimble.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table prints the initials J. R.; the same volume prints I. R. Trimble elsewhere, so the printed form is kept."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0011",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "initials_misread_text_layer",
+    "what_is_wrong": "value.name 'J. R. Trimble', quote 'Maj. Gen. J. R. Trimble.' and the note ('The table prints the initials J. R.; the same volume prints I. R. Trimble elsewhere, so the printed form is kept') are wrong: the scan of p.289 prints 'Maj. Gen. I. R. TRIMBLE.' (serifed I, no descender; the text layer misprints J.). The note's claim that the table prints J. R. is false; the printed form is I. R. Known sibling finding of QC-28 s4 (ruling on cs-pender:0010); the line itself is still uncorrected and is superseded only for 3 July by cs-pender:0126 (I. R. Trimble, p.660).",
+    "proposed_correction": "Re-read the row as ocr_corrected with image_read kind name ('J.' -> 'I.', crop kept under digit-reads/), quote 'Maj. Gen. I. R. Trimble.', value.name 'I. R. Trimble', and replace the note by: 'The text layer prints J. R.; the scan prints I. R. (Isaac R. Trimble, as the report of Engelhard, p. 660, prints the name).'",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): fourth line of the Pender's division block reads 'Maj. Gen. I. R. TRIMBLE.' between the two 'Brig. Gen. JAMES H. LANE.' rows; layer at offset 1103762 'Maj. Gen. J. R. Trimble.'; cs-pender:0126 (OR27-2-R556 p.660) already carries 'I. R. Trimble'."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0025",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0025",
+   "unit_id": "cs-3c-pender-lane",
+   "field": "roster",
+   "value": {
+    "designation": "Lane's brigade (Second Brigade)",
+    "kind": "brigade",
+    "place": "Pender's division",
+    "engaged": "not_stated",
+    "detail": "The table prints the two names twice, Lane and Avery, Lane and Avery (Lane commanded the division in the interval, and Avery the brigade)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1104199,
+   "quote": "Second Brigade. Brig. Gen. James H. Lane. Col. C. M. Avery. Brig. Gen. James H. Lane. Col. C. M. Avery.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0025",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_detail_fact_not_printed",
+    "what_is_wrong": "value.detail says '(Lane commanded the division in the interval, and Avery the brigade)'. Neither the quote nor an anchor prints that: the table prints only 'Second Brigade. Brig. Gen. James H. Lane. Col. C. M. Avery. Brig. Gen. James H. Lane. Col. C. M. Avery.' with no word on who commanded what or when. The gloss comes from another passage (Engelhard R556 p.659-660), is not sourced, and does not account for the second printed pair (Lane, Avery again, after Trimble in the division block). DEC-QC24C-VALUEGLOSS: a note inside the value says what the source prints, nothing more.",
+    "proposed_correction": "Cut the parenthetical: detail = 'The table prints the two names twice, Lane and Avery, Lane and Avery, in this order, and dates none of them.'",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): Second Brigade block prints four lines Brig. Gen. JAMES H. LANE. / Col. C. M. AVERY. / Brig. Gen. JAMES H. LANE. / Col. C. M. AVERY. and nothing else about command."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0027",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0027",
+   "unit_id": "cs-3c-pender-lane",
+   "field": "commander",
+   "value": {
+    "name": "C. M. Avery",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1104249,
+   "quote": "Col. C. M. Avery.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The unit is named in the table only by its heading, and no passage of the same report ties C. M. Avery to the unit in readable text (the text layer of the row is damaged or the person is named without the unit), so the line is inferred from the table position.",
+   "anchor": [
+    {
+     "text": "Brigade. Brig. Gen. James H. Lane. Col. C. M. Avery. Brig. Gen. James H. Lane. Col. C. M. Avery. 7th North",
+     "offset": 1104207
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0027",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Tier inferred with the reason that the unit is named only by its heading. The anchor prints 'Brigade. Brig. Gen. James H. Lane. Col. C. M. Avery. ...' and the scan prints the Second Brigade heading directly above the four names; under DEC-QC24C-TABLEHEADING (1) and DEC-QC22-LISTHEADING the heading is the table's printed structure and the line could be documented, as the Lane lines 0026/0028 and the Gordon line 0051 are under the same layout. Either the Avery lines and 0052 are documented or the sibling commander lines are inferred; the table cannot be both.",
+    "proposed_correction": "Make 0027, 0029 and 0052 documented with the heading as anchor and a note saying that the heading prints the brigade and the quote the man, or state in the notes of 0026/0028/0051 the reason that they stay documented (the name of the unit is the man's).",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): 'Second Brigade.' heading over Lane / Avery / Lane / Avery; S290: 'Fourth Brigade.' over Scales / Gordon / Lowrance."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0029",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0029",
+   "unit_id": "cs-3c-pender-lane",
+   "field": "commander",
+   "value": {
+    "name": "C. M. Avery",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 4
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1104302,
+   "quote": "Col. C. M. Avery.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table row anchored here prints Col. C. M. Avery under Brig. Gen. James H. Lane's brigade; the unit is named only by that heading, so the line is inferred from the table position.",
+   "anchor": [
+    {
+     "text": "M. Avery. Brig. Gen. James H. Lane. Col. C. M. Avery. 7th North Carolina: Capt. J. McLeod Turner. Capt.",
+     "offset": 1104259
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0029",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_sibling",
+    "what_is_wrong": "Same as cs-pender:0027: inferred 'from table position' although the anchor prints Lane's name and the brigade word directly before the row, while the Lane order 1 and 3 lines (0026, 0028) with the same layout are documented.",
+    "proposed_correction": "Same as 0027.",
+    "source_passage_evidence": "scan p.289 (pdf 295, 300 dpi render, cropped and enlarged by eye): Second Brigade block, fourth line 'Col. C. M. AVERY.'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,988 @@
+[
+ {
+  "id": "cs-early:0133",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0133",
+   "unit_id": "cs-2c-early",
+   "field": "strength",
+   "value": {
+    "low": 7226,
+    "high": 7226,
+    "men": "officers_and_men",
+    "officers": 610,
+    "enlisted": 6616
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-06-10",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 586735,
+   "quote": "shows present for duty 610 officers and 6,616 enlisted men, total 7,226.",
+   "note": "Early, Autobiographical Sketch (1912), the chapter on the Pennsylvania campaign. The same figures stand in Southern Historical Society Papers vol. 4.",
+   "anchor": [
+    {
+     "text": "GENERAL JUBAL A. EARLY former positions, which",
+     "offset": 579405
+    },
+    {
+     "text": "The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226.",
+     "offset": 586631
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0133",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_caveat_not_carried",
+    "what_is_wrong": "Figures, day (10 June), unit and basis are right. The note adds 'The same figures stand in Southern Historical Society Papers vol. 4' without carrying what that held text prints with the same figures: 'In all, exclusive of division and brigade staff ... 7,226' and the split by brigade (Hays 137 officers/1,495 men, Hoke 136/1,684, Gordon 188/2,194, Smith 149/1,243). Early's 1912 book prints no 'exclusive of staff' words, so the caveat of the same figure in the other printing is dropped; the value carries no scope (division) while the sibling 0134 does.",
+    "proposed_correction": "Add to the note: 'Early's Southern Historical Society Papers vol. 4 (pp. 243-244) prints the same totals with the words exclusive of division and brigade staff and by brigade'; add value.scope 'division' (the anchor prints 'my division').",
+    "source_passage_evidence": "scan p.237 (pdf 285, 300 dpi, read by eye) prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226' (610+6,616=7,226); SHSP-04 text layer (tmp/library/ws9/SHSP-04) prints the 10 June table with 610 / 6,616 / 7,226 'exclusive of division and brigade staff'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0192",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0192",
+   "unit_id": "cs-2c-early-hays-5la",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0192",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0193",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0193",
+   "unit_id": "cs-2c-early-hays-6la",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0193",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0194",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0194",
+   "unit_id": "cs-2c-early-hays-7la",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0194",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0195",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0195",
+   "unit_id": "cs-2c-early-hays-8la",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0195",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0196",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0196",
+   "unit_id": "cs-2c-early-hays-9la",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0196",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0197",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0197",
+   "unit_id": "cs-2c-early-smith-31va",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0197",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0198",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0198",
+   "unit_id": "cs-2c-early-smith-49va",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0198",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0199",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0199",
+   "unit_id": "cs-2c-early-smith-52va",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0199",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0200",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0200",
+   "unit_id": "cs-2c-early-hoke-6nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0200",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_no_statement",
+    "what_is_wrong": "The note says 'No statement of the bayonets of this regiment was found (see the gap line)'. The same file holds one for the 6th North Carolina: cs-early:0209 (kit_field bayonet, Tate's report R474 p. 486, 2 July: 'with bayonet, clubbed musket, sword, and pistol'), and the gap line cs-early:0188 does not list cs-2c-early-hoke-6nc, so the pointer leads nowhere for this unit. (as_of 4-11 June is also wide, see the sibling lines.)",
+    "proposed_correction": "Replace the last two sentences of the note by: 'The only other bayonet statement of this regiment is Tate's of 2 July (cs-early:0209, R474 p. 486), a use in the charge, not the equipment in June.'",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'. cs-early.jsonl at snapshot: 0209 unit cs-2c-early-hoke-6nc, 0188 unit_ids omit hoke-6nc."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0201",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0201",
+   "unit_id": "cs-2c-early-hoke-21nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0201",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0202",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0202",
+   "unit_id": "cs-2c-early-hoke-57nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0202",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0203",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0203",
+   "unit_id": "cs-2c-early-gordon-13ga",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0203",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0204",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0204",
+   "unit_id": "cs-2c-early-gordon-26ga",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0204",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0205",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0205",
+   "unit_id": "cs-2c-early-gordon-31ga",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0205",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0206",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0206",
+   "unit_id": "cs-2c-early-gordon-38ga",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0206",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0208",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0208",
+   "unit_id": "cs-2c-early-gordon-61ga",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0208",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_wide_vs_printed_day",
+    "what_is_wrong": "Quote, value (about one-third without; deficiency in the rest of the army, not about this regiment), tier inferred and note are right. as_of is the span 4-11 June although the source prints the day of the brigade inspection reports it cites: 10 June (the sentences just before the quote print 'The brigade inspection reports of the same date' for the return 'of the 10th of June, made at this place'). The statement is not dated outright, so arguable; the 11 June end is the next paragraph's march and is not a day of the statement.",
+    "proposed_correction": "Either keep the span and say in the note that the same brigade inspection reports are dated 10 June in the previous paragraph, or date the line 10 June at inferred.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi, read by eye): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; the paragraph before (p.237) prints 'The brigade inspection reports of the same date [10th of June] show about the same number of effectives present'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0137",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0137",
+   "unit_id": "cs-2c-early-hays-5la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement describes the equipment of the army at the start of the campaign, in the account of the march of 4 June and the stay at Culpeper, and gives no day of its own; the only day near it is 11 June, when the march resumed in the next paragraph, which ends the passage and is not the day of the shortage, so the range 4 to 11 June is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0137",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_text_wrong",
+    "what_is_wrong": "Quote, value, tier inferred and the note's reading (DEC-QC21-EARLYSHOES) are right. The ASOF_WIDE waiver says 'the only day near it is 11 June' but the page prints 10 June twice a few hundred characters before (the division's report 'of the 10th of June, made at this place' and the brigade inspection reports 'of the same date'), and the shoe sentence is the second sentence after the bayonet sentence of the same inspection reports. The 4-11 June window holds 10 June, so the date is arguable, but the waiver's reason is not true to the page.",
+    "proposed_correction": "Correct the waiver: the day nearest the sentence is 10 June (return and brigade inspection reports, p. 237); the statement is not dated to it; 4-11 June kept as the declared span.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi): 'There was a very great deficiency in shoes for the infantry, a large number of the men being indifferently shod, and some barefooted. A like deficiency existed in regard to the equipment ...'; p.237 (pdf 285): 'tri-monthly report of my division of the 10th of June'; p.238: 'On the 11th of June, Ewell's corps resumed the march'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0140",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0140",
+   "unit_id": "cs-2c-early-hays-6la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement describes the equipment of the army at the start of the campaign, in the account of the march of 4 June and the stay at Culpeper, and gives no day of its own; the only day near it is 11 June, when the march resumed in the next paragraph, which ends the passage and is not the day of the shortage, so the range 4 to 11 June is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0140",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_text_wrong",
+    "what_is_wrong": "Quote, value, tier inferred and the note's reading (DEC-QC21-EARLYSHOES) are right. The ASOF_WIDE waiver says 'the only day near it is 11 June' but the page prints 10 June twice a few hundred characters before (the division's report 'of the 10th of June, made at this place' and the brigade inspection reports 'of the same date'), and the shoe sentence is the second sentence after the bayonet sentence of the same inspection reports. The 4-11 June window holds 10 June, so the date is arguable, but the waiver's reason is not true to the page.",
+    "proposed_correction": "Correct the waiver: the day nearest the sentence is 10 June (return and brigade inspection reports, p. 237); the statement is not dated to it; 4-11 June kept as the declared span.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi): 'There was a very great deficiency in shoes for the infantry, a large number of the men being indifferently shod, and some barefooted. A like deficiency existed in regard to the equipment ...'; p.237 (pdf 285): 'tri-monthly report of my division of the 10th of June'; p.238: 'On the 11th of June, Ewell's corps resumed the march'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0143",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0143",
+   "unit_id": "cs-2c-early-hays-7la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement describes the equipment of the army at the start of the campaign, in the account of the march of 4 June and the stay at Culpeper, and gives no day of its own; the only day near it is 11 June, when the march resumed in the next paragraph, which ends the passage and is not the day of the shortage, so the range 4 to 11 June is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0143",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_text_wrong",
+    "what_is_wrong": "Quote, value, tier inferred and the note's reading (DEC-QC21-EARLYSHOES) are right. The ASOF_WIDE waiver says 'the only day near it is 11 June' but the page prints 10 June twice a few hundred characters before (the division's report 'of the 10th of June, made at this place' and the brigade inspection reports 'of the same date'), and the shoe sentence is the second sentence after the bayonet sentence of the same inspection reports. The 4-11 June window holds 10 June, so the date is arguable, but the waiver's reason is not true to the page.",
+    "proposed_correction": "Correct the waiver: the day nearest the sentence is 10 June (return and brigade inspection reports, p. 237); the statement is not dated to it; 4-11 June kept as the declared span.",
+    "source_passage_evidence": "scan p.238 (pdf 286, 300 dpi): 'There was a very great deficiency in shoes for the infantry, a large number of the men being indifferently shod, and some barefooted. A like deficiency existed in regard to the equipment ...'; p.237 (pdf 285): 'tri-monthly report of my division of the 10th of June'; p.238: 'On the 11th of June, Ewell's corps resumed the march'."
+   }
+  ]
+ }
+]

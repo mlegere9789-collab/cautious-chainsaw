@@ -1,0 +1,912 @@
+[
+ {
+  "id": "us-2c-1d:0380",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0380",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the lighter .58 caliber Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": 0.58,
+      "share": null,
+      "note": "a recollection of Company I; the exchange is dated \"about the middle of April\" here and before 9 February in Beaver's account (line above)"
+     }
+    ],
+    "exchange": "exchanged for \"our heavy rifles\""
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-15/1863-04-30",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 760,
+   "offset": 1976721,
+   "quote": "About the middle of April the paymaster paid us his first visit with very gratifying results and a few days later our overcoats and dress coats were packed and sent to Washington for storage. Our A tents were exchanged for the light shelter tent, and our heavy rifles for the lighter .58 caliber Springfield rifles.",
+   "note": "Company I's story; the two dates are for one exchange and are not a statement about 2 July. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; the quotation reads \"About the middle of April\"; as_of runs from 15 April to 30 April 1863 (the history prints \"April 27th\" a few lines later).",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote itself says \"about the middle of April\" and \"a few days later\"; the 27th named in the context belongs to a later event of the narrative, so as_of stays the second half of April.",
+    "ASOF_ENDPOINT": "The range is the second half of April 1863: 15 April reads 'about the middle of April' and 'a few days later', and 30 April is the month edge; no day token stands beside the quote (the ASOF_WIDE waiver says so)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0380",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_end_wider_than_passage",
+    "what_is_wrong": "as_of 15-30 April: the passage puts the exchange before 'On April 27th Sergeant Major Muffly was appointed Adjutant' and 'Next morning [28 April] the start was made for United States Ford', so 28-30 April are ruled out by the same page; the 'month edge' end bound is wider than the print.",
+    "proposed_correction": "End the span at 27 April (or 28 April, declared).",
+    "source_passage_evidence": "Muffly p.760 (scan leaf 852) paragraph after 'About the middle of April'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0382",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0382",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "overcoats and dress coats packed and sent to Washington for storage",
+      "item_id": null,
+      "share": null,
+      "note": "about the middle of April 1863; a Company I account"
+     }
+    ],
+    "statement": "the overcoats and dress coats were stored in April 1863 before the Chancellorsville campaign"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-15/1863-04-30",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 760,
+   "offset": 1976721,
+   "quote": "About the middle of April the paymaster paid us his first visit with very gratifying results and a few days later our overcoats and dress coats were packed and sent to Washington for storage. Our A tents were exchanged for the light shelter tent",
+   "note": "The sack coat or blouse the men wore instead is not named; the passage speaks of \"our\" overcoats and dress coats without a share word. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; the quotation reads \"About the middle of April\"; as_of runs from 15 April to 30 April 1863 (the history prints \"April 27th\" a few lines later).",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote itself says \"about the middle of April\" and \"a few days later\"; the 27th named in the context belongs to a later event of the narrative, so as_of stays the second half of April.",
+    "ASOF_ENDPOINT": "The range is the second half of April 1863: 15 April reads 'about the middle of April' and 'a few days later', and 30 April is the month edge; no day token stands beside the quote (the ASOF_WIDE waiver says so)."
+   },
+   "anchor": [
+    {
+     "text": "to be gin the campaign preliminary to the tragic battle of Chancellorsville where the company was first under fire.",
+     "offset": 1977402
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0382",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_end_wider_than_passage",
+    "what_is_wrong": "as_of 15-30 April: the passage puts the exchange before 'On April 27th Sergeant Major Muffly was appointed Adjutant' and 'Next morning [28 April] the start was made for United States Ford', so 28-30 April are ruled out by the same page; the 'month edge' end bound is wider than the print.",
+    "proposed_correction": "End the span at 27 April (or 28 April, declared).",
+    "source_passage_evidence": "Muffly p.760 (scan leaf 852) paragraph after 'About the middle of April'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0383",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0383",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "the light shelter tent",
+      "item_id": "shelter_half",
+      "share": null,
+      "note": "in place of the A tents, about the middle of April 1863"
+     }
+    ],
+    "statement": "the A tents were exchanged for the light shelter tent"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-15/1863-04-30",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 760,
+   "offset": 1976721,
+   "quote": "About the middle of April the paymaster paid us his first visit with very gratifying results and a few days later our overcoats and dress coats were packed and sent to Washington for storage. Our A tents were exchanged for the light shelter tent",
+   "note": "Same passage as the passage on The Story of Our Regiment: a History of the 148th Pennsylvan p. 760. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; the quotation reads \"About the middle of April\"; as_of runs from 15 April to 30 April 1863 (the history prints \"April 27th\" a few lines later).",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote itself says \"about the middle of April\" and \"a few days later\"; the 27th named in the context belongs to a later event of the narrative, so as_of stays the second half of April.",
+    "ASOF_ENDPOINT": "The range is the second half of April 1863: 15 April reads 'about the middle of April' and 'a few days later', and 30 April is the month edge; no day token stands beside the quote (the ASOF_WIDE waiver says so)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0383",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_end_wider_than_passage",
+    "what_is_wrong": "as_of 15-30 April: the passage puts the exchange before 'On April 27th Sergeant Major Muffly was appointed Adjutant' and 'Next morning [28 April] the start was made for United States Ford', so 28-30 April are ruled out by the same page; the 'month edge' end bound is wider than the print.",
+    "proposed_correction": "End the span at 27 April (or 28 April, declared).",
+    "source_passage_evidence": "Muffly p.760 (scan leaf 852) paragraph after 'About the middle of April'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0327",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0327",
+   "unit_id": "us-2c-1d-zook-57ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "the Second Corps trefoil, the red one",
+      "item_id": "badge_II_red",
+      "share": "all",
+      "note": "\"the red was the prettiest of the trefoils. We became quite vain of this badge\"; elsewhere the history says the veterans \"wore the trefoil on their caps\""
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "us-2c-1d:0274",
+   "printed_page": 142,
+   "offset": 214961,
+   "quote": "The Second Corps trefoil was about the prettiest of , them all, and the red was the prettiest of the trefoils. We became quite vain of this badge",
+   "note": "Frederick, historian of the 57th, on the corps badges introduced by Hooker in the spring of 1863; the regiment belonged to the First Division. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "as the reserve and at that word the old veterans who once wore the trefoil on their caps - the little red, white or blue badge so",
+     "offset": 384134
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0327",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "season_not_printed",
+    "what_is_wrong": "Note says Hooker introduced the badges 'in the spring of 1863'; p.142 prints no season, the sentence sits in the paragraph of Hooker's accession before the endorsement of 25 February 1863. Line carries no as_of.",
+    "proposed_correction": "Drop 'in the spring of 1863' or cite the circular of 21 March 1863 as the note's own reading.",
+    "source_passage_evidence": "Scan leaf 166 p.142."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0328",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0328",
+   "unit_id": "us-2c-1d-zook-57ny",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 250,
+    "men": "not_stated",
+    "text_figure": "could not have been greater than two hundred and fifty",
+    "note": "an upper bound stated by the regimental historian, not a count"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-04-01/1863-04-30",
+   "source_id": "us-2c-1d:0274",
+   "printed_page": 144,
+   "offset": 218343,
+   "quote": "The strength of the regiment present for duty could not have been greater than two hundred and fifty",
+   "note": "Written in the account of the winter camp, with the muster order of 9 April 1863 following; it is the only figure of the history for the regiment before Gettysburg. It is not a figure of men taken into action on 2 July, which the record does not give for this regiment. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 1 April 1863 and 30 April 1863 are the span the statement describes, not a day the report prints near the quotation.",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote gives no date for the strength statement; the 9 April named in the context belongs to the muster order that follows it, so as_of stays the range of April 1863."
+   },
+   "hedge": {
+    "word": "could not have been greater than",
+    "bound": "upper"
+   },
+   "waive_numbers": "the printed figure is the bound ('could not have been greater than two hundred and fifty'); low 0 is the floor of the range, the source gives no lower end"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0328",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_states_only_figure_false",
+    "what_is_wrong": "Note says the quoted bound 'is the only figure of the history for the regiment before Gettysburg'. The same page (p.142, scan leaf 166) prints 'dated February 25th, 1863, Lieutenant-Colonel Chapman says \"There are 225 men present for duty and two absent on furlough\"' (the text layer misprints 20th and 2^5); the history also prints 712 on 6 February (1862) and 11 officers and 181 men at Fredericksburg.",
+    "proposed_correction": "Delete 'only figure'; say the book prints 225 present for duty on 25 Feb 1863 (p.142, scan read) and that this line is a bound for April 1863 (consider a separate line for 225).",
+    "source_passage_evidence": "Scan leaf 166 p.142 line 'Chapman says There are 225 men present for duty and two absent on furlough'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0418",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0418",
+   "unit_id": null,
+   "unit_name": "6th New York Cavalry, Companies D and K",
+   "parent_unit_id": "us-2c",
+   "field": "roster",
+   "value": {
+    "designation": "6th New York Cavalry, Companies D and K",
+    "kind": "detachment",
+    "place": "with the Second Corps (headquarters escort) until July 1863, then in the Department of Washington until October 1863",
+    "engaged": "not_stated"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0277",
+   "printed_page": 21,
+   "offset": 30343,
+   "quote": "Companies D and K served with the Second Corps until July, 1863, and in the Department of Washington until October, 1863",
+   "note": "Hall's History of the Sixth New York Cavalry (1908), the \"Regimental Engagements\" page; the organization table prints the two companies under Second Corps headquarters (OR27-1 p. 157). The page is read from the running head (\"1861] Sixth New York Cavalry. 21\" stands in the officers' list just before).",
+   "anchor": [
+    {
+     "text": "designated as the Sixth Regiment. New York Volunteer Cavalry. The",
+     "offset": 27076
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0418",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "fact_not_in_quote_documented",
+    "what_is_wrong": "Documented line carries value.place '(headquarters escort)'. Hall's quote prints only 'served with the Second Corps until July, 1863 ...'; the OR table does not print the word escort (see us-2c-1d:0254 note: only Walker prints 'Escort : Companies D and K'), and the note cites the table for 'headquarters' only. The span 1-3 July is likewise not what the quote prints ('until July, 1863').",
+    "proposed_correction": "Remove '(headquarters escort)' from value.place or make the line inferred with Walker/OR p.157 cited; say as_of is the battle span, not printed.",
+    "source_passage_evidence": "Hall p.21 text offset 30343; us-2c-1d:0254 note."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0354",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0354",
+   "unit_id": "us-2c-2d-hall-20ma",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Enfield rifles",
+      "weapon_id": "p1853_enfield",
+      "share": "all",
+      "note": "the passage calls them the regulation muskets of the English Army, bought in England for the State of Massachusetts"
+     }
+    ],
+    "exchange": "the old smooth-bore muskets were exchanged for Enfield rifles in the autumn of 1861"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "us-2c-2d3d:0001",
+   "report_id": null,
+   "offset": 26114,
+   "quote": "Soon afterwards our old smooth-bore muskets were exchanged for Enfield rifles which were carried for the remainder of the war.",
+   "note": "Bruce (1906), the autumn of 1861; the passage says the Enfields were carried \"for the remainder of the war\", which includes July 1863. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "TWENTIETH MASSACHUSETTS CAPTAINS FIRST LIEUTENANTS",
+     "offset": 23560
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0354",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "time_of_year_not_printed",
+    "what_is_wrong": "value.exchange and note say the Enfield exchange was 'in the autumn of 1861'. Bruce prints it between the presentation of the standard on 30 August and 'On September 2 we received orders to leave for the front two days later' (left 4 September): 30 August-4 September 1861, i.e. late summer.",
+    "proposed_correction": "Replace 'autumn of 1861' by 'between 30 August and 4 September 1861 (after the standard of 30 August, before the departure orders of 2 September)'.",
+    "source_passage_evidence": "Bruce pp.9-10 text offset 24800-26700."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0324",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0324",
+   "unit_id": "us-2c-2d-hall-20ma",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 31
+    },
+    "wounded": {
+     "total": 93
+    },
+    "missing": {
+     "total": 3
+    },
+    "total": 127,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "us-2c-2d3d:0001",
+   "report_id": null,
+   "offset": 612103,
+   "quote": "There were in the battle thirteen officers and two hundred and thirty men, of which number thirty-one were killed, ninety-three wounded, and three missing",
+   "conflict": {
+    "key": "us-2c-2d-hall-20ma|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "note": "Bruce (1906): 31 killed (Colonel Revere, mortally wounded on the 2d, is counted among them), 93 wounded, 3 missing. Fox gives 30, 94 and 3; the revised return has 2 officers and 28 men killed (30), 8 and 86 wounded (94), 3 missing. Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default. The quoted passage and its anchors give no single day; 2 July 1863 and 3 July 1863 are the ends of the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "and 296 THE TWENTIETH MASSACHUSETTS four thousand prisoners.",
+     "offset": 610003
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 615898,
+     "text": "IN LINE OF BATTLE JULY 2\u00b0- and 3\u00b0.- 1863 UNTIL"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0324",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_day_contradicts_source",
+    "what_is_wrong": "Note says Colonel Revere was 'mortally wounded on the 2d'. Bruce, on the page before the list, prints 'During the bombardment of the third day Colonel Paul J. Revere was wounded by a shell and died two days later'.",
+    "proposed_correction": "Say: wounded by a shell in the bombardment of the third day (3 July), died two days later (Bruce p.296); counted among the 31 killed.",
+    "source_passage_evidence": "Bruce p.296, text offset 610500-611200."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0565",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0565",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a band, organized 18 June, the instruments bought by Lieutenant-Colonel Andrews",
+      "item_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-06-18",
+   "source_id": "us-2c-2d3d:0002",
+   "report_id": null,
+   "offset": 29407,
+   "quote": "A band was organized on the i8th of June, for which Lieutenant-Colonel Andrews purchased the instruments",
+   "note": "Seville, History of the First Regiment, Delaware Volunteers (1884), the chapter on the departure for the front: at Camp Andrews, Havre de Grace, 'A band was organized on the i8th of June, for which Lieutenant-Colonel Andrews purchased the instruments'. The OCR prints the day 'i8th' (the 18th) and the page head gives the year ([1861]). The statement is of 1861 and of the regiment in its three months' service; it says nothing of 1863. The sentence does not name the regiment (the chapter does), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "DEPARTURE FOR THE FRONT.",
+     "offset": 29604
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer prints the day as 'i8th' (the figure 1 read as i, as it prints the previous sentence's day 'June nth' for the 11th); the band's day is the 18th, a day after the 11th of the preceding sentence and before the next sentence's reconnaissance; the scan of this 1884 history is not held, so the figure is the text layer's with the one damaged character restored."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0565",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_place_and_organization",
+    "what_is_wrong": "Note puts the band at 'Camp Andrews, Havre de Grace'. Camp Andrews is the camp at Hare's Corner named in autumn 1861 for the three-year regiment (pp.24-27); in June 1861 the three-months regiment under Col. Lockwood was at Havre de Grace (barracks/camp), which Seville calls the 'first term' that 'ended' before the reorganization. Sibling 0568 calls that regiment 'a separate body', 0565 attributes its band to the 1863 unit's three months' service: the two notes contradict each other and the line is a statement of a disbanded organization. Day 'i8th' restored without scan.",
+    "proposed_correction": "Fix the place; state that the June 1861 band belongs to the three-months organization (Col. Lockwood), say whether it is carried for the 1863 regiment, and keep the 'i8th' as a marked gap (scan not held).",
+    "source_passage_evidence": "Seville text offsets 28063-29700 and 40500-43300."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0566",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0566",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "the regulation felt hat and plumes (the officers); brass shoulder-scales and white gloves (the men); the drum-major's tall shako",
+      "item_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-01-01/1861-12-31",
+   "source_id": "us-2c-2d3d:0002",
+   "report_id": null,
+   "offset": 50420,
+   "quote": "Colonel Andrews had secured brass shoulder-scales and white gloves for the men, required the officers to provide themselves with epaulets and the regulation felt hat and plumes, and had furnished Drum-Major Dooley with the tallest and most gorgeous of shakos, with trimmings to match.",
+   "note": "Seville, History of the First Regiment, Delaware Volunteers (1884), the chapter on the first winter camp (Camp Hamilton, from 21 October 1861): 'Colonel Andrews had secured brass shoulder-scales and white gloves for the men, required the officers to provide themselves with epaulets and the regulation felt hat and plumes, and had furnished Drum-Major Dooley with the tallest and most gorgeous of shakos'. The passage is undated; the page head prints [1861] and the chapter runs from 21 October 1861 'for several months', before the narrative of May 1862, so as_of is the year 1861 the page head prints. The statement is of the winter of 1861-62 and says nothing of 1863. The unit is read from the chapter, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Notwithstanding the inclemency of the weather, dress-parade was gone through with",
+     "offset": 48691
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0566",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "asof_before_regiment_existed",
+    "what_is_wrong": "as_of 1861-01-01/1861-12-31 starts before the three-year regiment existed; the note itself places the statement in the camp from 21 October 1861 (and calls it the winter of 1861-62). kit_field headgear carries gloves and shoulder-scales.",
+    "proposed_correction": "as_of 1861-10-21/1861-12-31 as the declared reading of the page head [1861].",
+    "source_passage_evidence": "Seville p.30 text offset 50420, ch. on Camp Hamilton."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0326",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0326",
+   "unit_id": "us-2c-3d-smyth",
+   "field": "commander",
+   "value": {
+    "name": "Dwight Morris",
+    "rank": "Colonel",
+    "order": 3,
+    "rank_printed": "Colonel",
+    "role": "colonel of the 14th Connecticut",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-2d3d:0002",
+   "report_id": null,
+   "offset": 161389,
+   "quote": "took Command, and was in turn relieved by Colonel Dwight Morris, of the Fourteenth Connecticut Volunteers.",
+   "note": "Seville (1884), the 1st Delaware: after Smyth was wounded Pierce took the command \"and was in turn relieved by Colonel Dwight Morris\". Hill's report of the 12th New Jersey (OR27-1-R126, 16 July) is addressed to \"Colonel Morris, Comdg. Second Brig., Third Div., Second Army Corps\". The organization table does not print Morris (the 14th Connecticut is shown under Major Ellis). The unit is named by an anchor in the same paragraph as the quote ('this charge Colonel Smyth, commanding the brigade,', 437 characters before the quote), the man by the quote: two passages, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "this charge Colonel Smyth, commanding the brigade,",
+     "offset": 160952
+    },
+    {
+     "text": "Hill, at our right. On the morning of the 3d a dropping fire of skirmishers began at daylight,",
+     "offset": 158682
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0326",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_not_printed",
+    "what_is_wrong": "change.date and as_of 3 July are given for Morris relieving Pierce; Seville prints 'was in turn relieved by Colonel Dwight Morris' with no day and the note does not say so. Page (0516) has Morris 'had returned' and in command of the brigade by the afternoon of 5 July, so the 3 July is a reading, not a print.",
+    "proposed_correction": "Say that no day is printed for Morris's relief (after Smyth was wounded in the charge); set change.date null, keep as_of 3-5 July or inferred span.",
+    "source_passage_evidence": "Seville text offset 161000-161500; Page p.168 offset 335016."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0383",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0383",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "Zouave uniform",
+      "item_id": "zouave_dress_unspecified_coat",
+      "share": "few",
+      "note": "Company A (Captain Watson) only"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "documented",
+   "as_of": "1862-09-17",
+   "source_id": "us-2c-2d3d:0003",
+   "report_id": null,
+   "offset": 111931,
+   "quote": "His company wore the Zouave uniform and were always conspicuous",
+   "note": "Murphy (1866), the 1st Delaware at Antietam: one company (A) in Zouave uniform. Nothing for 1863.",
+   "anchor": [
+    {
+     "text": "AV. ANDREWS, Colonel First Delaware Infantry. September 18th,",
+     "offset": 111550
+    },
+    {
+     "text": "here I would rather not draw any.\" The 17th of September, 1862, can never bo togotten as long as",
+     "offset": 108356
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0383",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_documented_fact_from_adjacent_sentence",
+    "what_is_wrong": "Documented, but 'Company A (Captain Watson)' is in the sentence before the quote ('Captain Watson was commander of Company A ... His company wore the Zouave uniform'); neither quote nor anchors print Watson or Company A.",
+    "proposed_correction": "Extend the quote to the preceding sentence or make the line inferred.",
+    "source_passage_evidence": "Murphy p.79-80 text offset 111700-112000."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0374",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0374",
+   "unit_id": "us-2c-3d-smyth-14ct",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "the trefoil badge of the Second Corps",
+      "item_id": null,
+      "share": null,
+      "note": "seen by Confederate prisoners; the colour is not stated"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-2d3d:0004",
+   "report_id": null,
+   "offset": 308789,
+   "quote": "when they saw the ace of clubs, the trefoil badge of the Second Corps",
+   "note": "Page (1906) quotes Rodenbough's Saber and Bayonet on the prisoners taken in front of the Second Corps on 3 July; that the 14th Connecticut's men wore the badge is inferred from the passage being about the troops that took them."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0374",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_author_in_note",
+    "what_is_wrong": "Note says Page quotes Rodenbough on prisoners 'taken in front of the Second Corps'. The ace-of-clubs sentence is inside Sergeant Wade's statement ('Sergeant Wade of this regiment says: ...'), quoted by Rodenbough, about prisoners the 14th Connecticut itself took ('taken by our regiment', 'told us'). The inference that the regiment's men wore the badge rests on a member of the regiment speaking of the regiment's own prisoners.",
+    "proposed_correction": "Attribute to Sergeant Wade of the 14th (as quoted by Rodenbough and printed by Page, pp.154-155); state the prisoners were the regiment's own.",
+    "source_passage_evidence": "Page text offsets 306600-308900."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0516",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0516",
+   "unit_id": "us-2c-3d-smyth",
+   "field": "commander",
+   "value": {
+    "name": "Dwight Morris",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 3,
+    "role": "colonel of the 14th Connecticut; commanding the brigade after Pierce",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-05",
+     "detail": "returned to the army and took the brigade in place of Colonel Smyth, who had been wounded; by the afternoon of 5 July at the latest"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-05",
+   "source_id": "us-2c-2d3d:0004",
+   "report_id": null,
+   "offset": 335016,
+   "quote": "In the afternoon of July 5th. the regiment was again in motion, under command of Colonel Morris who had returned and assumed command of the brigade, in place of Colonel Smyth who had been wounded.",
+   "supersedes": "us-2c-2d3d:0326",
+   "note": "Page (1906), the history of the 14th Connecticut. Seville (\"was in turn relieved by Colonel Dwight Morris\", no date) and the OR (Hill's report of the 12th New Jersey is addressed to \"Colonel Morris, Comdg. Second Brig.\" on 16 July) do not date it, and Page says Morris, who \"had returned\", had the brigade by the afternoon of 5 July. The 14th Connecticut itself was commanded by Major Ellis (the table, his report).",
+   "anchor": [
+    {
+     "text": "Commanding Fourteenth Regiment Connecticut Volunteers. Colonel Dwight Morris, Commanding Second Brigade, General French's Division.\" Burnside's",
+     "offset": 110969
+    },
+    {
+     "text": "Connecticut in connection with other regiments: - \"'l'be Fourteenth Connecticut. One Hundred and Eighth New York and Tentli I'attalion deserve great credit for the heavy fighting they did; driving a superior force of the enemy and frequerrtly using the bayonet. Lieutenant-Colonel F. E. Pierce, Lieutenant-Colonel T. II. Davis, Lieutenant-Colonel",
+     "offset": 467199
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"Tentli\" and the scan of the held volume (the PDF of us-2c-2d3d:0004, leaf 238, printed page 228) prints \"Tenth\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0516",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "changedate_is_bound",
+    "what_is_wrong": "value.change.date 1863-07-05 is the day the regiment moved; the quote says Morris 'had returned and assumed command of the brigade', and the value.change.detail says 'by the afternoon of 5 July at the latest'. The date field states an event day the passage does not give.",
+    "proposed_correction": "change.date null; keep 'by 5 July' in detail and as_of.",
+    "source_passage_evidence": "Page p.168 offset 335016."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0371",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0371",
+   "unit_id": "us-2c-3d-carroll-8oh",
+   "field": "dress",
+   "kit_field": "accoutrements",
+   "value": {
+    "items": [
+     {
+      "printed": "belts, boxes and plates polished",
+      "item_id": null,
+      "share": "all",
+      "note": "at the review of the Second Corps on 6 March 1863"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-03-06",
+   "source_id": "us-2c-2d3d:0005",
+   "report_id": null,
+   "offset": 169612,
+   "quote": "the men appeanng throaghoat in new pants and blouses, and belts, boxes and plates polished",
+   "note": "The same passage: belts, cartridge boxes and plates \"polished to fine order\", of the corps at the review of 6 March 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0371",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "quotation_word_changed",
+    "what_is_wrong": "Note puts in quotation marks that belts, cartridge boxes and plates were 'polished to fine order'. Scan p.105 prints 'belts, boxes and plates polished in fine order' (text layer 'io'); 'cartridge' is not printed either.",
+    "proposed_correction": "Quote 'polished in fine order' and write 'boxes' (not 'cartridge boxes').",
+    "source_passage_evidence": "Scan leaf 110, printed page 105, lines 1-3."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0465",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0465",
+   "unit_id": "us-2c-3d-carroll-8oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "a white trefoil (the division badge)",
+      "item_id": "badge_II_white",
+      "share": null,
+      "note": "\"our division, the Second\": the regiment was in the Second Division after the reorganization of March 1864"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1864-01-01/1864-12-31",
+   "source_id": "us-2c-2d3d:0005",
+   "report_id": null,
+   "offset": 169927,
+   "quote": "The badge of the Second Corps was a trefoil, and that of our division, the Second, a white trefoil.",
+   "supersedes": "us-2c-2d3d:0368",
+   "note": "Sawyer (1881) writes the sentence in the account of the winter of 1863, but the Eighth Ohio was in the Third Division (blue) until the reorganization of the Second Corps in 1864 (the sources read here give no month), when it became the Second Division (white): the 4th Ohio of the same brigade says it wore the blue trefoil for a year and changed to the white one in 1864 (Kepler, History of the Three Months' and Three Years' Service). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is the year 1864 (those days are not in the sources read here): the 4th Ohio's history says the blue trefoil was worn 'for a year' and changed to the white 'in 1864'; tier inferred. The quoted passage and its anchors give no day."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0465",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_denies_held_date_and_asof_too_wide",
+    "what_is_wrong": "as_of is the whole of 1864 and the note says 'those days are not in the sources read here' and 'the sources read here give no month'. Kepler's chronology (us-2c-2d3d:0449, held) prints in the March entries after St. Patrick's day: 'Th. Cold rain. Army is consolidated. Exchange blue for white trefoil' (Thursday 24 March 1864), and Kepler's text says 'we were now required to remove our blue trefoil badge and place in its stead the white trefoil' with the new Second Division brigade. The blue badge was worn until then, so a start of 1 January 1864 is wrong; value.note already says 'March 1864'.",
+    "proposed_correction": "as_of 1864-03-24/1864-12-31 (or 1864-03-01/...), note cites Kepler's chronology; remove the denial.",
+    "source_passage_evidence": "Kepler text offsets 397000-397400 and 536200-538200 (entry after 23d, snow melting); Sawyer ch.XXVI (Carroll's Third Brigade of the Second Division)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0392",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0392",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "regulation cap",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-08-03/1861-09-30",
+   "source_id": "us-2c-2d3d:0007",
+   "report_id": null,
+   "offset": 12991,
+   "quote": "It consisted of light-blue pants, cut wide, with red stripes 12 HISTORY OF THE PHILADELPHIA BRIGADE. at the side ; a cut-away jacket, with rows of bright bell buttons, only one of which was for use, - that next the throat ; a shirt of some bright color, not unfrequently having the letter of the company embroidered on the bosom ; regulation cap ; and white leggings, confining the bottom of the pants.",
+   "note": "Banes (1876), the Fire Zouaves (the 72d) at their formation in August-September 1861. The same book says the Zouave uniform was discarded for the regulation dress after a few months. as_of begins on 3 August 1861, the day on which the book says recruiting began ('Recruiting was commenced on the 3d of August, 1861, and in one week its ranks were full', pp. 10-11), which is not a day on which the dress was worn, and ends on 30 September 1861, the end of the month of formation, a declared bound that the book does not print (it prints the departure of the regiment for Washington on 15 September, p. 13, and, for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15). The book says that 'after a few months' experience, the zouave uniform was discarded for the regulation dress' (p. 12) and prints no day for the change, so the state lasted beyond the end bound; the span overlaps that of the same book's statement of the regulation dress (a few months after the formation, taken from 1 September 1861) because neither passage gives a day, and the two spans are the outer bounds of the two statements.",
+   "anchor": [
+    {
+     "text": "the capital. The Seventy-Second Pennsylvania, known in its",
+     "offset": 10746
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0392",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_in_note",
+    "what_is_wrong": "The note gives 'between the 14th of August and the 31st of September, 1861' (p. 15) as the organization of the 72d. Banes prints that span for the 106th (Morehead's regiment, the Fifth California; Company K mustered into the 106th), not for the 72d. The end bound 30 September is justified in the note as 'the end of the month of formation' on the strength of that wrong-unit span.",
+    "proposed_correction": "Delete the p.15 quotation from the note; justify the end bound only from the 72d's own printed days (departure for Washington on Sunday 15 September, p. 13) and say 30 September is a declared bound (DEC-QC23-DECLAREDBOUND) or move the end to 15 September.",
+    "source_passage_evidence": "Banes p.15 (pdf p.21): 'The regiment was organized, with the exception of Company K, between the 14th of August and the 31st of September, 1861' follows the paragraph on Colonel Turner G. Morehead and Company K 'mustered into the One Hundred and Sixth Regiment' and p.16 'This organization, known at first as the Fifth California Regiment, but subsequently as the One Hundred and Sixth Pennsylvania Volunteers'. The 72d's own formation is pp.10-13: recruiting began 3 Aug 1861 (scan p.10 bottom, read by eye), regiment left Camp Lyon for Washington on Sunday 15 September (p.13)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0393",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0393",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "a cut-away jacket, with rows of bright bell buttons, only one of which was for use",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-08-03/1861-09-30",
+   "source_id": "us-2c-2d3d:0007",
+   "report_id": null,
+   "offset": 12991,
+   "quote": "It consisted of light-blue pants, cut wide, with red stripes 12 HISTORY OF THE PHILADELPHIA BRIGADE. at the side ; a cut-away jacket, with rows of bright bell buttons, only one of which was for use, - that next the throat ; a shirt of some bright color, not unfrequently having the letter of the company embroidered on the bosom ; regulation cap ; and white leggings, confining the bottom of the pants.",
+   "note": "Banes (1876), the Fire Zouaves (the 72d) at their formation in August-September 1861. The same book says the Zouave uniform was discarded for the regulation dress after a few months. as_of begins on 3 August 1861, the day on which the book says recruiting began ('Recruiting was commenced on the 3d of August, 1861, and in one week its ranks were full', pp. 10-11), which is not a day on which the dress was worn, and ends on 30 September 1861, the end of the month of formation, a declared bound that the book does not print (it prints the departure of the regiment for Washington on 15 September, p. 13, and, for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15). The book says that 'after a few months' experience, the zouave uniform was discarded for the regulation dress' (p. 12) and prints no day for the change, so the state lasted beyond the end bound; the span overlaps that of the same book's statement of the regulation dress (a few months after the formation, taken from 1 September 1861) because neither passage gives a day, and the two spans are the outer bounds of the two statements.",
+   "anchor": [
+    {
+     "text": "the capital. The Seventy-Second Pennsylvania, known in its",
+     "offset": 10746
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0393",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_in_note",
+    "what_is_wrong": "The note gives 'between the 14th of August and the 31st of September, 1861' (p. 15) as the organization of the 72d. Banes prints that span for the 106th (Morehead's regiment, the Fifth California; Company K mustered into the 106th), not for the 72d. The end bound 30 September is justified in the note as 'the end of the month of formation' on the strength of that wrong-unit span.",
+    "proposed_correction": "Delete the p.15 quotation from the note; justify the end bound only from the 72d's own printed days (departure for Washington on Sunday 15 September, p. 13) and say 30 September is a declared bound (DEC-QC23-DECLAREDBOUND) or move the end to 15 September.",
+    "source_passage_evidence": "Banes p.15 (pdf p.21): 'The regiment was organized, with the exception of Company K, between the 14th of August and the 31st of September, 1861' follows the paragraph on Colonel Turner G. Morehead and Company K 'mustered into the One Hundred and Sixth Regiment' and p.16 'This organization, known at first as the Fifth California Regiment, but subsequently as the One Hundred and Sixth Pennsylvania Volunteers'. The 72d's own formation is pp.10-13: recruiting began 3 Aug 1861 (scan p.10 bottom, read by eye), regiment left Camp Lyon for Washington on Sunday 15 September (p.13)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0394",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0394",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "dress",
+   "kit_field": "shirt",
+   "value": {
+    "items": [
+     {
+      "printed": "a shirt of some bright color, not unfrequently having the letter of the company embroidered on the bosom",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-08-03/1861-09-30",
+   "source_id": "us-2c-2d3d:0007",
+   "report_id": null,
+   "offset": 12991,
+   "quote": "It consisted of light-blue pants, cut wide, with red stripes 12 HISTORY OF THE PHILADELPHIA BRIGADE. at the side ; a cut-away jacket, with rows of bright bell buttons, only one of which was for use, - that next the throat ; a shirt of some bright color, not unfrequently having the letter of the company embroidered on the bosom ; regulation cap ; and white leggings, confining the bottom of the pants.",
+   "note": "Banes (1876), the Fire Zouaves (the 72d) at their formation in August-September 1861. The same book says the Zouave uniform was discarded for the regulation dress after a few months. as_of begins on 3 August 1861, the day on which the book says recruiting began ('Recruiting was commenced on the 3d of August, 1861, and in one week its ranks were full', pp. 10-11), which is not a day on which the dress was worn, and ends on 30 September 1861, the end of the month of formation, a declared bound that the book does not print (it prints the departure of the regiment for Washington on 15 September, p. 13, and, for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15). The book says that 'after a few months' experience, the zouave uniform was discarded for the regulation dress' (p. 12) and prints no day for the change, so the state lasted beyond the end bound; the span overlaps that of the same book's statement of the regulation dress (a few months after the formation, taken from 1 September 1861) because neither passage gives a day, and the two spans are the outer bounds of the two statements.",
+   "anchor": [
+    {
+     "text": "the capital. The Seventy-Second Pennsylvania, known in its",
+     "offset": 10746
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0394",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_in_note",
+    "what_is_wrong": "The note gives 'between the 14th of August and the 31st of September, 1861' (p. 15) as the organization of the 72d. Banes prints that span for the 106th (Morehead's regiment, the Fifth California; Company K mustered into the 106th), not for the 72d. The end bound 30 September is justified in the note as 'the end of the month of formation' on the strength of that wrong-unit span.",
+    "proposed_correction": "Delete the p.15 quotation from the note; justify the end bound only from the 72d's own printed days (departure for Washington on Sunday 15 September, p. 13) and say 30 September is a declared bound (DEC-QC23-DECLAREDBOUND) or move the end to 15 September.",
+    "source_passage_evidence": "Banes p.15 (pdf p.21): 'The regiment was organized, with the exception of Company K, between the 14th of August and the 31st of September, 1861' follows the paragraph on Colonel Turner G. Morehead and Company K 'mustered into the One Hundred and Sixth Regiment' and p.16 'This organization, known at first as the Fifth California Regiment, but subsequently as the One Hundred and Sixth Pennsylvania Volunteers'. The 72d's own formation is pp.10-13: recruiting began 3 Aug 1861 (scan p.10 bottom, read by eye), regiment left Camp Lyon for Washington on Sunday 15 September (p.13)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0395",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0395",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "light-blue pants, cut wide, with red stripes at the side",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-08-03/1861-09-30",
+   "source_id": "us-2c-2d3d:0007",
+   "report_id": null,
+   "offset": 12991,
+   "quote": "It consisted of light-blue pants, cut wide, with red stripes 12 HISTORY OF THE PHILADELPHIA BRIGADE. at the side ; a cut-away jacket, with rows of bright bell buttons, only one of which was for use, - that next the throat ; a shirt of some bright color, not unfrequently having the letter of the company embroidered on the bosom ; regulation cap ; and white leggings, confining the bottom of the pants.",
+   "note": "Banes (1876), the Fire Zouaves (the 72d) at their formation in August-September 1861. The same book says the Zouave uniform was discarded for the regulation dress after a few months. as_of begins on 3 August 1861, the day on which the book says recruiting began ('Recruiting was commenced on the 3d of August, 1861, and in one week its ranks were full', pp. 10-11), which is not a day on which the dress was worn, and ends on 30 September 1861, the end of the month of formation, a declared bound that the book does not print (it prints the departure of the regiment for Washington on 15 September, p. 13, and, for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15). The book says that 'after a few months' experience, the zouave uniform was discarded for the regulation dress' (p. 12) and prints no day for the change, so the state lasted beyond the end bound; the span overlaps that of the same book's statement of the regulation dress (a few months after the formation, taken from 1 September 1861) because neither passage gives a day, and the two spans are the outer bounds of the two statements.",
+   "anchor": [
+    {
+     "text": "the capital. The Seventy-Second Pennsylvania, known in its",
+     "offset": 10746
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0395",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_in_note",
+    "what_is_wrong": "The note gives 'between the 14th of August and the 31st of September, 1861' (p. 15) as the organization of the 72d. Banes prints that span for the 106th (Morehead's regiment, the Fifth California; Company K mustered into the 106th), not for the 72d. The end bound 30 September is justified in the note as 'the end of the month of formation' on the strength of that wrong-unit span.",
+    "proposed_correction": "Delete the p.15 quotation from the note; justify the end bound only from the 72d's own printed days (departure for Washington on Sunday 15 September, p. 13) and say 30 September is a declared bound (DEC-QC23-DECLAREDBOUND) or move the end to 15 September.",
+    "source_passage_evidence": "Banes p.15 (pdf p.21): 'The regiment was organized, with the exception of Company K, between the 14th of August and the 31st of September, 1861' follows the paragraph on Colonel Turner G. Morehead and Company K 'mustered into the One Hundred and Sixth Regiment' and p.16 'This organization, known at first as the Fifth California Regiment, but subsequently as the One Hundred and Sixth Pennsylvania Volunteers'. The 72d's own formation is pp.10-13: recruiting began 3 Aug 1861 (scan p.10 bottom, read by eye), regiment left Camp Lyon for Washington on Sunday 15 September (p.13)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,807 @@
+[
+ {
+  "id": "us-art-corps:0276",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0276",
+   "unit_id": null,
+   "unit_name": "14th New York Battery",
+   "parent_unit_id": "us-2c-art-1nyb",
+   "field": "roster",
+   "value": {
+    "designation": "14th New York Battery",
+    "kind": "battery",
+    "place": "attached to Battery B, 1st New York Light, Artillery Brigade, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "attached to Battery B on its transfer from the Artillery Reserve on 1 July"
+   },
+   "basis": "footnote",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 547981,
+   "quote": "Transferred from ArtiQery Reserve, July 1; 14th New York Battery attached.",
+   "note": "The footnote of the Battery B row of the organization table. Captain Rorty, who took command of Battery B on 2 July, belonged to it."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0276",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_detail_date_not_printed_and_note_uncited",
+    "what_is_wrong": "(1) value.detail says the 14th New York Battery was 'attached to Battery B on its transfer from the Artillery Reserve on 1 July' and as_of is the single day 1863-07-01. The footnote 'Transferred from Artillery Reserve, July 1; 14th New York Battery attached.' dates only the transfer of Battery B (the clause before the semicolon); the attachment of the 14th is undated, so the day and the 'on its transfer' link are not printed. (2) The note states 'Captain Rorty, who took command of Battery B on 2 July, belonged to it' with no source, quote or anchor. Both facts have passages in the held text (Hazard, OR27-1-R132 p.480: 'having assumed command of Battery B, First New York Artillery, on July 2'; return of casualties p.~188 'Capt. James McKay Rorty, 14th Battery, Light Artillery'), but Hunt (OR27-1-R028 p.~240) says 'Captain Rorty, who had taken command of his battery but three days before', which does not agree with 2 July (Hazard's own 'one day' fits 2 July), and the line carries no conflict or caveat. (3) The quote is the text layer's 'ArtiQery' (scan: Artillery) with no ocr_corrected mark and no note of the misprint (sibling lines with misprints say so).",
+    "proposed_correction": "detail: 'attached to Battery B (footnote of the Battery B row; the day of the attachment is not printed)'; as_of 1863-07-01/1863-07-03 (the table span) or keep 1863-07-01 only for the transfer of Battery B and say so; note: cite Hazard R132 p.480 and the p.~188 casualty row for Rorty, state Hunt's 'three days before' beside Hazard's 2 July, and state the OCR 'ArtiQery' / mark quote ocr_corrected with 'Artillery'.",
+    "source_passage_evidence": "scan OR27-1 p.159 (pdf 183, 300 dpi, tmp/kit-plan/or27-pdf/cu31924077699761.pdf) footnote under the table: '*Transferred from Artillery Reserve, July 1; 14th New York Battery attached.' (asterisk on 'Battery B:*'); text layer offset 547981 'ArtiQery'. or27_find: Hazard R132 p.480; Hunt R028 p.~240-241; casualty return R013 p.~188."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0031",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0031",
+   "unit_id": "us-3c-2d-carr-11nj",
+   "field": "commander",
+   "value": {
+    "name": "John Schoonover",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 6
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 548872,
+   "quote": "11th New Jersey: Col. Robert McAllister. Capt. Luther Martin. Lieut. John Schoonover. Capt. William H. Lloyd. Capt. Samuel T. Sleeper. Lieut. John Schoonover.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg))."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0031",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_silent_repeat",
+    "what_is_wrong": "the table prints 'Lieut. John Schoonover.' twice under the 11th New Jersey (third and sixth name); line 0031 (order 6) and 0028 (order 3) are two lines for the one printed name and the note of neither says that the table prints it twice or that the same man is not asserted to have commanded twice; a reader sees a duplicate.",
+    "proposed_correction": "Add to the note of 0028 and 0031: 'The table prints the name twice in the regiment's list (third and sixth place); it does not say whether one man or two are meant.'",
+    "source_passage_evidence": "scan p.160 (pdf 184, 300 dpi): 11th New Jersey: Col. Robert McAllister. / Capt. Luther Martin. / Lieut. John Schoonover. / Capt. William H. Lloyd. / Capt. Samuel T. Sleeper. / Lieut. John Schoonover."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0034",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0034",
+   "unit_id": "us-3c-2d-carr-84pa",
+   "field": "roster",
+   "value": {
+    "designation": "84th Pennsylvania Infantry",
+    "kind": "regiment",
+    "place": "First Brigade",
+    "engaged": "no",
+    "detail": "The row carries an asterisk; the footnote of the page reads \"Guarding corps trains, and not engaged in the battle.\" (next line)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549111,
+   "quote": "84th Pennsylvania,* Lieut. Col. Milton Opp.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text of the row is garbled (read from the scan, p. 160): '84th Pennsylvania,* Lieut. Col. Milton 0pp.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)).",
+   "anchor": [
+    {
+     "text": "Guarding corps trains, and not engaged in the battle.",
+     "offset": 550034
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0034",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_dangling_reference",
+    "what_is_wrong": "value.detail ends '(next line)'; the footnote is not on the next line of the file (0035 is the commander line of the same row; the footnote line is 0066) nor of the page: it is at the foot of p.160. A cross-reference that points to nothing.",
+    "proposed_correction": "Replace '(next line)' by '(line us-3c-2d:0066)' or delete it.",
+    "source_passage_evidence": "scan p.160: '84th Pennsylvania,* Lieut. Col. Milton Opp.' in the First Brigade block; '*Guarding corps trains, and not engaged in the battle.' under the Third Brigade block at the foot of the page"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0012",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0012",
+   "unit_id": "us-3c-2d-brewster",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade (Excelsior Brigade), Second Division, Third Army Corps",
+    "kind": "brigade",
+    "place": "Second Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 70th to 74th New York (the First to Fifth Excelsior, the 72d New York being the Third) and the 120th New York; the numerals of the regiments run 70th, 71st, 72d, 73d, 74th, 120th."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549164,
+   "quote": "Second Brigade. Col. William R. Brewster.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Bbewster\"; the scan (p. 160) reads \"Brewster\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg))."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0012",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "designation_nickname_unsourced",
+    "what_is_wrong": "value.designation carries '(Excelsior Brigade)' and value.detail '(the First to Fifth Excelsior, the 72d New York being the Third)'; neither the quote ('Second Brigade. Col. William R. Brewster.'), an anchor nor the note prints or sources the name: the table pages 159-161 print no 'Excelsior' at all. DEC-QC24C-TABLEHEADING (2) takes such a nickname out of the designation (done on the five regiment rows 0036-0045) or the note names the report and page that print it; the brigade row was missed and its note names no source.",
+    "proposed_correction": "Designation 'Second Brigade, Second Division, Third Army Corps'; delete the Excelsior parentheses from the detail, or keep them with a note sentence 'The table prints no nickname; the name Excelsior Brigade is read from another report (OR27-1-R159 Prince p. 539: \"the charge of the Excelsior Brigade\"; R169 p. 558)' as for the regiments.",
+    "source_passage_evidence": "scan p.160 (pdf 184, 300 dpi) prints 'Second Brigade. Col. WILLIAM R. BREWSTER.' and the six regiments 70th, 71st, 72d, 73d, 74th, 120th New York with no nickname; text of OR27-1 offsets 545688-552782 holds no 'xcelsior'; or27_find 'Excelsior Brigade' prints it in R159 (Prince, p. ~539), R169, R170 (Hugo, heading), R171 (Potter, heading)"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0049",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0049",
+   "unit_id": "us-3c-2d-brewster-120ny",
+   "field": "commander",
+   "value": {
+    "name": "John R. Tappen",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549472,
+   "quote": "120th New York: Lieut. Col. Cornelius D. Westbrook. ^. \u2022\u2022'\"Maj. John B. Tappen.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote is the OCR text, which reads \"John B. Tappen\"; the scan reads \"John R. Tappen\" (the Excelsior address names him John Rudolph Tappen)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0049",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_source_named",
+    "what_is_wrong": "note says 'the Excelsior address names him John Rudolph Tappen'; the sentence is in the address at the dedication of the monument of the 120th New York Infantry by Gen. George H. Sharpe (NY-GB-1900-v2, pp. 819-820), not an address of the Excelsior Brigade (the Excelsior Brigade address stands under the 74th New York, from p. 588, and prints no Tappen: the only three 'Tappen' of the volume are in the 120th address). Value (John R. Tappen, Major, order 2), tier, as_of and page 160 are right; scan p.160 prints 'Maj. John R. Tappen.'",
+    "proposed_correction": "Replace '(the Excelsior address names him John Rudolph Tappen)' by '(the address at the dedication of the monument of the 120th New York, Gen. George H. Sharpe, New York at Gettysburg vol. 2 p. 819, prints 'succeeded in command by that fearless soldier, John Rudolph Tappen')'",
+    "source_passage_evidence": "NY-GB-1900-v2 text layer: 'succeeded in command by that fearless soldier, John Rudolph Tappen, who' at the foot of printed p.819 (pdf 394, viewed); the heading before it reads DEDICATION OF MONUMENT, 120th New York Infantry, Gen. George H. Sharpe, 'of the One hundred and twentieth'; scan OR27-1 p.160 (pdf 184, 300 dpi) prints 'Maj. John R. Tappen.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0066",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0066",
+   "unit_id": "us-3c-2d-carr-84pa",
+   "field": "roster",
+   "value": {
+    "designation": "84th Pennsylvania Infantry",
+    "kind": "regiment",
+    "place": "First Brigade",
+    "engaged": "no",
+    "detail": "Footnote of the table of pp. 160-161: guarding corps trains, and not engaged in the battle."
+   },
+   "basis": "footnote",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 550034,
+   "quote": "Guarding corps trains, and not engaged in the battle.",
+   "note": "The footnote stands under the Third Brigade block and is the mark of the asterisk after \"84th Pennsylvania,\" in the First Brigade block above it (the only asterisk of the page). as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)).",
+   "anchor": [
+    {
+     "text": "Robert L. Bodine* 84th Pennsylvania,* Lieut. Col. Milton",
+     "offset": 549087
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0066",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "anchor_shows_second_asterisk",
+    "what_is_wrong": "the anchor ('Robert L. Bodine* 84th Pennsylvania,* Lieut. Col. Milton') carries the text layer's asterisk after 'Bodine' beside the real one; the note says the asterisk after '84th Pennsylvania,' is 'the only asterisk of the page' without saying that the layer prints a second one after Bodine (a speck on the scan, as the notes of 0032/0033 say), so the anchor and the note disagree on their face.",
+    "proposed_correction": "Add to the note: 'The layer also prints an asterisk after \"Bodine\"; the scan shows a speck there.'",
+    "source_passage_evidence": "scan p.160 (pdf 184, 300 dpi): 'dine' followed by a dark blot, '84th Pennsylvania,* Lieut. Col. Milton' with a true asterisk; footnote line at foot"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0009",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0009",
+   "unit_id": "us-3c-art",
+   "field": "commander",
+   "value": {
+    "name": "A. Judson Clark",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "commanding the artillery brigade, Third Army Corps"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550206,
+   "quote": "Capt. A. JuDSON Clark.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The quote names the man only: the battery is named by the heading of the entry above his name in the table, which neither the quote nor an anchor carries, so the unit is read from another passage and the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0009",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statement_tier",
+    "what_is_wrong": "note says 'the battery is named by the heading of the entry above his name ... so the unit is read from another passage'; the unit of the line is the Artillery Brigade, Third Army Corps (unit_id us-3c-art, role 'commanding the artillery brigade'), not a battery, and its heading ARTILLERY BRIGADE stands directly above the two commander lines, 52 characters before the quote (offset 550154), on the same page. The sibling lines 0008 and 0010 (the line above, same table block) carry that heading as anchor and are documented; 0009 is the same kind of row (the second name of the succession) without the anchor, so it is inferred for want of an anchor, with a note that misdescribes the passage (DEC-QC21-TIERSENTENCE, DEC-QC26B-ANCHORROW).",
+    "proposed_correction": "Add the anchor 'ABTILLEEY BRIGADE.' (offset 550154) as on 0008 and make the line documented, with the note of 0008; or keep it inferred and replace the sentence by 'The unit is named by the heading ARTILLERY BRIGADE, 52 characters before the quote, which no anchor of this line carries; the man by the quote: two passages, so the line is inferred'.",
+    "source_passage_evidence": "scan p.161 (pdf 185, 300 dpi) prints ARTILLERY BRIGADE. / Capt. GEORGE E. RANDOLPH. / Capt. A. JUDSON CLARK., then 'New Jersey Light, 2d Battery: Capt. A. Judson Clark. Lieut. Robert Sims.'; the text layer offset 550206 is the second commander line of the brigade heading, not the battery entry"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0051",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0051",
+   "unit_id": "us-3c-art-4ny",
+   "field": "roster",
+   "value": {
+    "designation": "New York Light, 4th Battery",
+    "kind": "battery",
+    "place": "Artillery Brigade, Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550388,
+   "quote": "New York Light, 4th Battery, Capt. James B. Smith.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The table gives the battery as a member of the artillery brigade of the corps and does not state whether it was engaged.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD": "The quote is the layer's run of the row and is cited as the layer prints it: the scan (OR27-1 p. 161, read on a 300 dpi crop, note_readings qc25b-name-1-550436) prints the initial E in 'Capt. James E. Smith' where the text layer prints B."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0051",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_as_layer_misprint",
+    "what_is_wrong": "Quote 'Capt. James B. Smith.' carries the layer's misprinted initial; the scan prints 'James E. Smith' (the value of the sibling line 0052). Only a NAME_TOKEN_MISREAD waiver (not the note) says so, and the line is not marked ocr_corrected, unlike its twin 0052 at the same offset. The row is a roster row (no name in value), so no fact is wrong.",
+    "proposed_correction": "Either mark the quote ocr_corrected as 0052 does ('James E. Smith') or add to the note that the layer prints 'B.' where the scan prints 'E.'.",
+    "source_passage_evidence": "scan p.161 'New York Light, 4th Battery, Capt. James E. Smith.' (crop a_art; stored crop qc25b-name-1-550436.png shows E); layer 'James B. Smith'."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0053",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0053",
+   "unit_id": "us-3c-art-1rie",
+   "field": "roster",
+   "value": {
+    "designation": "1st Rhode Island Light, Battery E",
+    "kind": "battery",
+    "place": "Artillery Brigade, Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550448,
+   "quote": "Ist Rhode Island Light, Battery E;",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The table gives the battery as a member of the artillery brigade of the corps and does not state whether it was engaged.",
+   "anchor": [
+    {
+     "text": "A. Arnold. 1st Rhode Island Light, Battery B : Lieut. T. Fred. Brown. Ideut. Walter S. Perrin. 1st United States, Battery",
+     "offset": 546383
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0053",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "quote_and_anchor",
+    "what_is_wrong": "Quote 'Ist Rhode Island Light, Battery E;' is the text layer's misprint carried without correction or note: the scan prints '1st Rhode Island Light, Battery E:' (digit 1, colon). The anchor (offset 546383, p. 159) is 'A. Arnold. 1st Rhode Island Light, Battery B : Lieut. T. Fred. Brown. Ideut. Walter S. Perrin. 1st United States, Battery', the Second Corps artillery (Battery B, a different battery on another page); it does not name Battery E or the Third Corps artillery brigade and supports nothing in this line.",
+    "proposed_correction": "Correct the quote to '1st Rhode Island Light, Battery E:' with quote_mode ocr_corrected and image_read (crop at 300 dpi) and the note's sentence that the layer prints 'Ist'/';'; remove the anchor (the quote prints the designation in full).",
+    "source_passage_evidence": "scan p.161 line 'lst Rhode Island Light, Battery E:' printed '1st ... E:' (crop a_art); layer text '*Ist Rhode Island Light, Battery E;'. Offset 546383 lies in leaf 182 = printed p.159 (or27_leaf_pages), Second Corps artillery, 'Battery B' of the same regiment."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0259",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0259",
+   "unit_id": null,
+   "unit_name": "17th Pennsylvania Cavalry, Companies D and H",
+   "parent_unit_id": "us-5c",
+   "field": "commander",
+   "value": {
+    "name": "William Thompson",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the detachment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550791,
+   "quote": "17th Pennsylvania Cavalry, Companies D and H, Capt. William Thompson."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0259",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_missing_role_gloss",
+    "what_is_wrong": "value.role 'commanding the detachment' is the table's convention gloss, not a printed phrase (DEC-QC18-ROLE asks the note to say so), but note is None; the sibling table lines carry the order-of-succession sentence. (Roster lines 0256 and 0258 of the same two rows also carry no note.)",
+    "proposed_correction": "Give 0259 (and 0256, 0258) the standard organization-table note sentence.",
+    "source_passage_evidence": "scan p.161 '17th Pennsylvania Cavalry, Companies D and H, Capt. William Thompson.' under GENERAL HEADQUARTERS; no 'commanding' printed."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0010",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0010",
+   "unit_id": "us-5c-1d-tilton",
+   "field": "roster",
+   "value": {
+    "designation": "First Brigade, First Division, Fifth Army Corps",
+    "kind": "brigade",
+    "place": "First Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 18th and 22d Massachusetts, 1st Michigan, 118th Pennsylvania."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550921,
+   "quote": "Second Brigade. First Brigade. Col. William S. Tilton.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0010",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_column_artifact",
+    "what_is_wrong": "Quote 'Second Brigade. First Brigade. Col. William S. Tilton.' is the layer's reading order across two columns: on the scan 'First Brigade.' (left) and 'Second Brigade.' (right) are separate column headings and 'Second Brigade.' does not stand before Tilton's line. The words 'Second Brigade.' sit in a roster line whose designation is the First Brigade, with no note that they are the neighbouring column's heading.",
+    "proposed_correction": "Shorten the quote to 'First Brigade. Col. William S. Tilton.' (printed together in the left column) or note the column artifact.",
+    "source_passage_evidence": "scan p.161: left column 'First Brigade. / Col. WILLIAM S. TILTON.', right column 'Second Brigade. / Col. JACOB B. SWEITZER.'; layer offset 550921 'Second Brigade.\\n\\n\\nFirst Brigade.\\nCol. William S. Tilton.'"
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0011",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0011",
+   "unit_id": "us-5c-1d-tilton",
+   "field": "commander",
+   "value": {
+    "name": "William S. Tilton",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550921,
+   "quote": "Second Brigade. First Brigade. Col. William S. Tilton.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0011",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_column_artifact",
+    "what_is_wrong": "Same as us-5c:0010: the commander line quotes 'Second Brigade.' (the other column's heading) before 'First Brigade. Col. William S. Tilton.'",
+    "proposed_correction": "Shorten the quote to 'First Brigade. Col. William S. Tilton.' or note the column artifact.",
+    "source_passage_evidence": "scan p.161 two-column layout; layer offset 550921."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0038",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0038",
+   "unit_id": "us-5c-1d-sweitzer-9ma",
+   "field": "commander",
+   "value": {
+    "name": "Patrick R. Guiney",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551021,
+   "quote": "9th Massachusetts, Col. Patrick R. ' Guiney.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161), where the line breaks after \"Patrick R.\" and \"Guiney.\" stands on the following printed line; the stray apostrophe is the OCR of the column rule and is kept so the quote lines up with the text.",
+   "anchor": [
+    {
+     "text": "Patrick R. ' Guiney.",
+     "offset": 551052
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0038",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_cause_unprinted",
+    "what_is_wrong": "Quote keeps a stray apostrophe ('Patrick R. ' Guiney.') and the note says it 'is the OCR of the column rule'; on the scan the marks before 'Guiney.' are two specks (a dot and a short diagonal tick) to the right of the column rule, not the rule itself. A cause the source does not show; the quote is not words the page prints.",
+    "proposed_correction": "Say that the apostrophe is a speck/OCR artefact that the scan does not print (or quote 'Patrick R.' and 'Guiney.' without it, as us-5c:0037 stops at 'Patrick R.').",
+    "source_passage_evidence": "stored crop digit-reads/us-5c-0039.png shows the vertical rule at the left edge and, before 'Guiney.', a dot and a diagonal tick."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0044",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0044",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "roster",
+   "value": {
+    "designation": "62d Pennsylvania",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551220,
+   "quote": "62d Pennsylvania, Lieut. Col. James C. Hull.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161)."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0044",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_correction",
+    "what_is_wrong": "Note says 'The OCR misprints part of the line; the corrected quote was read from the scan' and quote_mode is ocr_corrected, but the quote equals the text layer's words exactly ('62d Pennsylvania, Lieut. Col. James C. / Hull.'); there is no misprint and no corrected token (FIGURETOKENS: 62d agree).",
+    "proposed_correction": "Drop quote_mode ocr_corrected/image and the OCR-misprint sentence (note = the standard table sentence only).",
+    "source_passage_evidence": "layer offset 551220: '62d    Pennsylvania, Lieut. Col. James C.\\n\\nHull.'; scan p.161 right column '62d Pennsylvania, Lieut. Col. James C. / Hull.' identical."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0045",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0045",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "commander",
+   "value": {
+    "name": "James C. Hull",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551220,
+   "quote": "62d Pennsylvania, Lieut. Col. James C. Hull.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161)."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0045",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_correction",
+    "what_is_wrong": "Same as us-5c:0044: note and quote_mode claim an OCR correction of the quote, but the quote equals the layer's words; nothing was misprinted.",
+    "proposed_correction": "Drop quote_mode ocr_corrected/image and the OCR-misprint sentence.",
+    "source_passage_evidence": "layer offset 551220 identical to quote after whitespace normalisation; scan p.161 prints the same words."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0006",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0006",
+   "unit_id": "us-5c-2d",
+   "field": "commander",
+   "value": {
+    "name": "Romeyn B. Ayres",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "role": "commanding the division"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551873,
+   "quote": "Gen. Romeyn B. Ayres.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161)."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0006",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "rank_printed_not_in_quote",
+    "what_is_wrong": "rank_printed 'Brig. Gen.' / rank 'Brigadier General' rest on a quote 'Gen. Romeyn B. Ayres.' that omits 'Brig.', which the scan prints on the same line ('Brig. Gen. Romeyn B. Ayres.'); the layer displaced 'Brig.' to an earlier line. The note of this line does not say so (only the roster line 0005 does); with no anchor, 'Gen.' alone does not give Brigadier.",
+    "proposed_correction": "Quote 'Brig. Gen. Romeyn B. Ayres.' (as printed, ocr_corrected) or copy the displaced-'Brig.' sentence of us-5c:0005 into this note.",
+    "source_passage_evidence": "scan p.161 'Brig. Gen. ROMEYN B. AYRES.'; layer offset 551873 'Gen. Romeyn B. Ayrks.' with 'Brig.' two lines above (offset ~551787)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0061",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0061",
+   "unit_id": "us-5c-art-1nyc",
+   "field": "roster",
+   "value": {
+    "designation": "1st New York Light, Battery C",
+    "kind": "battery",
+    "place": "Artillery Brigade, Fifth Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 554114,
+   "quote": "1st New York Liglit, Battery C, Capt. Almont Barnes.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The table gives the battery as a member of the artillery brigade of the corps and does not state whether it was engaged."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0061",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_letter_misprint_unmarked",
+    "what_is_wrong": "The quote is the text layer verbatim, '1st New York Liglit, Battery C, Capt. Almont Barnes.', and neither quote_mode ocr_corrected nor the note records that the scan prints 'Light' (value.designation '1st New York Light, Battery C' is right). Sibling us-art-corps:0062 (same row) carries the corrected quote with ocr_corrected and image; the other lines of the batch whose quote keeps a layer misprint (us-5c:0023, 0083, 0007) state it in the note or a waiver. Value, tier, day unaffected.",
+    "proposed_correction": "quote_mode ocr_corrected with quote '1st New York Light, Battery C, Capt. Almont Barnes.' (as us-art-corps:0062), or add to the note: 'The OCR reads \"Liglit\"; the scan (p. 162) reads Light.'",
+    "source_passage_evidence": "scan p.162 (pdf 186, 300 dpi, read by eye): '1st New York Light, Battery C, Capt. Almont Barnes.'; text layer offset 554114 prints 'Liglit'."
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0043",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0043",
+   "unit_id": "us-6c-1d-bartlett-96pa",
+   "field": "commander",
+   "value": {
+    "name": "William H. Lessig",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 555298,
+   "quote": "96th Pennsylvania, Maj. William H.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text breaks after \"William H.\" and the surname Lessig falls at the end of the next column line; the scan reads \"96th Pennsylvania, Maj. William H. Lessig.\" The quote does not print William H. Lessig; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0043",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note states what the source does not say (location of the surname)",
+    "what_is_wrong": "The note says the surname Lessig 'falls at the end of the next column line' of the OCR text and that the name 'is read from the report heading or the surrounding passage'. The text layer of OR27-1 p. 162 holds no 'Lessig' at all (the OCR line ends 'Maj. William H.' and the footnotes follow); the name is read from the scan, on the next line of the same table row ('96th Pennsylvania, Maj. William / H. / Lessig.'). It is not read from a heading or another passage.",
+    "proposed_correction": "Keep tier inferred (same convention as us-5c:0008, quote without the surname) but rewrite the last sentences: the text layer drops the surname; the scan (p. 162, pdf p. 186, 300 dpi) prints 'Lessig.' on the next line of the row, in the same entry. Drop 'read from the report heading or the surrounding passage'. (Alternative: documented with quote_mode ocr_corrected/image read of the full row.)",
+    "source_passage_evidence": "Scan p. 162, right column: '96th Pennsylvania, Maj. William H.' / 'Lessig.' directly under '95th Pennsylvania, Lieut. Col. Edward Carroll.'; text layer offsets 555298-555400 contain no 'Lessig' (grep of OR27-1 chars 540000-580000: 0 hits)."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0009",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0009",
+   "unit_id": "us-5c-3d",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "companies_present": null,
+    "attached": null,
+    "strength_includes_detachment": null,
+    "detail": "joined the corps on 28 June; the Second Brigade of the division was left in the Department of Washington"
+   },
+   "basis": "footnote",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 555346,
+   "quote": "Joined corps June 28. The Second Brigade 1 eft in the Department of Washington",
+   "note": "The footnote of the organization table, printed on p. 162, is the one marked by the asterisk on the heading 'THIRD DIVISION.*' (the OCR 'THIED'; first anchor) of Brig. Gen. Samuel W. Crawford; the OCR splits \"left\" as \"1 eft\".",
+   "anchor": [
+    {
+     "text": "THIED DIVISION.* Brig. Gen. Samuel W.",
+     "offset": 553197
+    },
+    {
+     "text": "Jackson. 12th Pennsylvania Reserves (nine companies), Col.",
+     "offset": 553899
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0009",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of narrower than the event the value states (28 June)",
+    "what_is_wrong": "value.detail states 'joined the corps on 28 June' (printed 'Joined corps June 28.') but as_of is 1863-07-01/1863-07-03, a span that does not contain the printed day 28 June; the Second Brigade's absence is a state with no printed start (DEC-QC24C-DETACHMENTSTATE asks the span to run from the beginning of the state). Quote, unit (Crawford's Third Division, Fifth Corps) and the digits 28 / 'left in the Department of Washington' are correct on the scan.",
+    "proposed_correction": "Either split the 28 June joining into its own line dated 1863-06-28, or date this line from 1863-06-28 to 1863-07-03 and say in the note that the table prints no start for the Second Brigade's absence. Not a change of unit or of figure.",
+    "source_passage_evidence": "Scan p. 162 footnote under the Fifth Corps heading 'THIRD DIVISION.*': '* Joined corps June 28. The Second Brigade left in the Department of Washington.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0066",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0066",
+   "unit_id": "us-6c-2d-neill-43ny",
+   "field": "roster",
+   "value": {
+    "designation": "43d New York Infantry",
+    "kind": "regiment",
+    "place": "Third Brigade, Second Division, Sixth Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 556342,
+   "quote": "43d New York, Lieut. Col. John Wilson.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 187,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0066",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_mode ocr_corrected where the quote equals the text layer and the note names no correction",
+    "what_is_wrong": "quote_mode is ocr_corrected with an image, but the quote '43d New York, Lieut. Col. John Wilson.' is character for character the text layer (offset 556342) and the note names no corrected token. The scan prints the row as quoted (a blot sits on the n of 'John'). No value or name is wrong.",
+    "proposed_correction": "Set quote_mode to exact (or say in the note what was corrected, e.g. the blot on 'John' read on the scan).",
+    "source_passage_evidence": "Scan p. 163 (pdf 187), Neill's column: '43d New York, Lieut. Col. John Wilson.' (smudge on 'John'); text layer offset 556342 identical."
+   }
+  ]
+ }
+]

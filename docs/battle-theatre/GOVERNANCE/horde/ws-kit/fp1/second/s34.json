@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "cs-cav:0059",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0059",
+   "unit_id": "cs-cav-jones",
+   "field": "roster",
+   "value": {
+    "designation": "Jones' Brigade",
+    "kind": "brigade",
+    "place": "Stuart's Division (Cavalry)",
+    "engaged": "not_stated",
+    "detail": "footnote of the table: Robertson commanded his own and W. E. Jones' brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1107559,
+   "quote": "Jones' Brigade. Brig. Gen. William E. Jones.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line.",
+   "anchor": [
+    {
+     "text": "Legion. Robertson's Brigade. Brg. Gen. Beverly H. Robertson.* 4th North Carohna, Col. D. D. Ferebec.",
+     "offset": 1106597
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0059",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "detail_footnote_unanchored",
+    "what_is_wrong": "value.detail states the text of the p. 290 footnote ('Robertson commanded his own and W. E. Jones' brigade') on a documented line of p. 291. Neither the quote (Jones' Brigade. Brig. Gen. William E. Jones.) nor the anchor (which prints only 'Robertson.*', the sign, at offset 1106597) prints the footnote text; it sits at offset 1107411 on p. 290.",
+    "proposed_correction": "Add the footnote line (offset 1107411, '* Commanded his own and W. E. Jones' brigade.') as a second anchor, or mark the detail as read from the p. 290 footnote at inferred tier.",
+    "source_passage_evidence": "OR27-2 p. 290 foot: '*Commanded his own and W. E. Jones' brigade. \u2020Serving with Ewell's corps.'; the * is on 'Brig. Gen. Beverly H. Robertson.*'. P. 291: Jones' Brigade is printed under its own heading with Jones as general."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0060",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0060",
+   "unit_id": "cs-cav-jones",
+   "field": "commander",
+   "value": {
+    "name": "William E. Jones",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1107559,
+   "quote": "Jones' Brigade. Brig. Gen. William E. Jones.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0060",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "source_caveat_dropped",
+    "what_is_wrong": "The table's own footnote on p. 290 says Robertson commanded his own and W. E. Jones' brigade; the sibling line cs-cav:0031 (Robertson) carries that caveat in value.role, but this line, documented for 1-3 July, gives Jones as commander with no caveat in value or note (the boilerplate note names the footnote only for Robertson).",
+    "proposed_correction": "Add value.role (or value.note) 'listed as the brigade's general; the table's footnote says Robertson commanded his own and W. E. Jones' brigade', with the footnote line as an anchor.",
+    "source_passage_evidence": "OR27-2 p. 290 foot '*Commanded his own and W. E. Jones' brigade.' (sign on Robertson's line); p. 291 'Jones' Brigade. Brig. Gen. William E. Jones.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0220",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0220",
+   "unit_id": "cs-cav-robertson-jones-imboden",
+   "field": "commander",
+   "value": {
+    "name": "William E. Jones",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1107559,
+   "quote": "Jones' Brigade. Brig. Gen. William E. Jones.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0220",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "source_caveat_and_role_dropped",
+    "what_is_wrong": "The table's own footnote on p. 290 says Robertson commanded his own and W. E. Jones' brigade; the sibling line cs-cav:0031 (Robertson) carries that caveat in value.role, but this line, documented for 1-3 July, gives Jones as commander with no caveat in value or note (the boilerplate note names the footnote only for Robertson). It also has no value.role, while 0216, 0217 and 0219 of the same combined unit name the brigade each man stands for; 'Jones' Brigade' is printed in the quote.",
+    "proposed_correction": "Add value.role \"Jones' brigade\" and the footnote caveat as on 0219/0060.",
+    "source_passage_evidence": "OR27-2 p. 291 'Jones' Brigade. Brig. Gen. William E. Jones.'; p. 290 footnote as above."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0074",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0074",
+   "unit_id": "cs-cav-chambliss-13va",
+   "field": "roster",
+   "value": {
+    "designation": "13th Virginia Cavalry",
+    "kind": "regiment",
+    "place": "W. H. F. Lee's Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1107920,
+   "quote": "13th Vu-ginia.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints Vu-ginia for Virginia; no commander is printed in the table for this regiment.",
+   "anchor": [
+    {
+     "text": "13th Virginia, Col. D. A.",
+     "offset": 1100881
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0074",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit_anchor",
+    "what_is_wrong": "The anchor {text:'13th Virginia, Col. D. A.', offset:1100881} is not the 13th Virginia Cavalry. It is the row of Mahone's Brigade (Anderson's division, Third Corps) on OR27-2 p. 288, which the scan prints as '12th Virginia, Col. D. A. Weisiger.' (12th Virginia Infantry); the text layer misreads 12th as 13th. A wrong-unit passage, with a misread ordinal, supports a roster line of W. H. F. Lee's cavalry brigade. The note's claim 'no commander is printed' is true; the anchor adds nothing true.",
+    "proposed_correction": "Drop the anchor. Where the misprinted word 'Vu-ginia' must be corrected, quote '13th Virginia.' with quote_mode ocr_corrected and an image_read (kind name, 300 dpi crop of p. 291, W. H. F. Lee's block, last row), or keep the exact quote and waive with the scan reading. The value (13th Virginia Cavalry, W. H. F. Lee's Brigade, not_stated) is correct.",
+    "source_passage_evidence": "OR27-2 p. 291 (scan pdf p. 297, 300 dpi): W. H. F. Lee's Brigade block ends '13th Virginia.' with no commander. OR27-2 p. 288 (scan pdf p. 294, 300 dpi): Mahone's Brigade prints '12th Virginia, Col. D. A. Weisiger.'; the layer at offset 1100881 reads '13th Virginia, Col. D. A. Weisiger.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0085",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0085",
+   "unit_id": "CS.ART.McGregor",
+   "field": "roster",
+   "value": {
+    "designation": "McGregor's (Virginia) Battery",
+    "kind": "battery",
+    "place": "Stuart Horse Artillery",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1108220,
+   "quote": "McGregor's (Virginia) Battery,\" Capt. W. M. McGregor.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints a quotation mark in place of the footnote sign after Battery."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0085",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "The note says the OCR 'prints a quotation mark in place of the footnote sign after Battery', i.e. that the scan prints a footnote sign there. At 300 dpi the McGregor line prints 'Battery, Capt. W. M. McGregor.' with no sign; there is only a speck above the comma between the lines. The only sign on the page's list is '*' (Mounted) on the 62d Virginia Infantry, and the abstract's \u2020 and \u2021; none has a referent on this line.",
+    "proposed_correction": "Say 'The OCR prints a quotation mark after Battery; the scan prints a comma and no footnote sign (a speck above the line)'.",
+    "source_passage_evidence": "OR27-2 p. 291 (pdf p. 297, 300 dpi, enlarged 700%): 'McGregor's (Virginia) Battery, Capt. W. M. McGregor.'; name, rank and initials as in the value."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0086",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0086",
+   "unit_id": "CS.ART.McGregor",
+   "field": "commander",
+   "value": {
+    "name": "W. M. McGregor",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1108220,
+   "quote": "McGregor's (Virginia) Battery,\" Capt. W. M. McGregor.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints a quotation mark in place of the footnote sign after Battery."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0086",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "The note says the OCR 'prints a quotation mark in place of the footnote sign after Battery', i.e. that the scan prints a footnote sign there. At 300 dpi the McGregor line prints 'Battery, Capt. W. M. McGregor.' with no sign; there is only a speck above the comma between the lines. The only sign on the page's list is '*' (Mounted) on the 62d Virginia Infantry, and the abstract's \u2020 and \u2021; none has a referent on this line.",
+    "proposed_correction": "Same sentence as for 0085.",
+    "source_passage_evidence": "OR27-2 p. 291 (pdf p. 297, 300 dpi): 'Capt. W. M. McGregor.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0221",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0221",
+   "unit_id": "cs-cav-robertson-jones-imboden",
+   "field": "commander",
+   "value": {
+    "name": "J. D. Imboden",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 3
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1108340,
+   "quote": "IMBODEN'S COMMAND. Brig. Gen. J. D. Imboden.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0221",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "role_dropped",
+    "what_is_wrong": "Commander line of the combined unit cs-cav-robertson-jones-imboden has no value.role although 0216, 0217 and 0219 give one, and the quote prints it ('IMBODEN'S COMMAND'). Minor: order 3 alone does not say whose command he held.",
+    "proposed_correction": "Add value.role \"Imboden's command\".",
+    "source_passage_evidence": "OR27-2 p. 291 'IMBODEN'S COMMAND. Brig. Gen. J. D. Imboden.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0067",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0067",
+   "unit_id": "cs-1c-pickett",
+   "field": "strength",
+   "value": {
+    "low": 3385,
+    "high": 3385,
+    "men": "enlisted_only",
+    "scope": "division",
+    "row": [
+     348,
+     3385,
+     4696,
+     11644,
+     null
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Pickett's division",
+    "enlisted": 3385
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109087,
+   "quote": "Pickett's division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The last column of this row prints (*), a mark whose page footnote reads 'Mounted'; no figure is given there. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0067",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_quote_role",
+    "what_is_wrong": "The note says 'the quote is a heading'. The quote 'Pickett's division' (offset 1109087) is the row's own printed label, as the text layer reads it (DEC-QC21-ROWLABEL: such notes say 'The quote is this row's own printed label, as the text layer reads it; the row's figures were read from the scan'). The sibling Hood and McLaws lines quote the corps heading, so their 'heading' sentence is right; Pickett's is not. Smaller point: the note ties the (*) in the last column to the page footnote 'Mounted'; the only asterisk footnote of p. 291 reads '*Mounted.' and is also the footnote of '62d Virginia Infantry,*'. The same abstract's p. 292 uses (*) for 'Not reported on original'. The link is the page's, not the cell's.",
+    "proposed_correction": "Replace 'the quote is a heading' by the row-label sentence of DEC-QC21-ROWLABEL. Say that the last-column cell prints (*), that the page's only asterisk footnote reads 'Mounted.', and that no figure is printed.",
+    "source_passage_evidence": "OR27-2 p. 291 at 300 dpi: row 'Pickett's division ... 348 | 3,385 | 4,696 | 11,644 | (*)'. Footnotes at the foot of the page: '*Mounted.', '\u2020 See the battalions attached to the army corps and Stuart's division.', '\u2021 Field returns for June 10, 20, and 30, and July 10, and the monthly return for June, are not on file.' Figures read and checked: 4,150/3,385/4,196 add to 11,731; 11+5,641+4,696+5,693 = 16,041; 13+12,301+11,644+11,428 = 35,386; 11+5,463+5,691 = 11,165."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0069",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0069",
+   "unit_id": "cs-1c-pickett",
+   "field": "strength",
+   "value": {
+    "low": 4696,
+    "high": 4696,
+    "men": "aggregate",
+    "scope": "division",
+    "row": [
+     348,
+     3385,
+     4696,
+     11644,
+     null
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Pickett's division"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109087,
+   "quote": "Pickett's division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0069",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "Figures, page, day (20 July) and tier are right, but the note (1) says 'the quote is a heading' when the quote \"Pickett's division\" is the row's own printed label (DEC-QC21-ROWLABEL requires 'the row's own printed label'); (2) says no day of the row stands in an anchor and leaves out that the scan prints 'FIELD RETURN FOR JULY 20' directly above the table (the text layer misreads only the month: 'JLT.Y 20'); (3) is silent that the last-field-report cell prints '(*)' (not reported on original, footnote of p.292), which is why row[4] is null, while the Heth and Anderson notes of the same table say so.",
+    "proposed_correction": "Rewrite the note: the quote is this row's own printed label as the text layer reads it; the scan prints 'FIELD RETURN FOR JULY 20' above the table (text layer 'JLT.Y 20'), the line stays inferred because the figures are read from the scan and the heading is no anchor; the last cell of the row prints '(*)' (not reported on original, p.292 footnote), so row[4] is null.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0070",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0070",
+   "unit_id": "cs-1c-pickett",
+   "field": "strength",
+   "value": {
+    "low": 11644,
+    "high": 11644,
+    "men": "aggregate",
+    "scope": "division",
+    "row": [
+     348,
+     3385,
+     4696,
+     11644,
+     null
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Pickett's division"
+   },
+   "basis": "aggregate_present_and_absent",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109087,
+   "quote": "Pickett's division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0070",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "Figures, page, day (20 July) and tier are right, but the note (1) says 'the quote is a heading' when the quote \"Pickett's division\" is the row's own printed label (DEC-QC21-ROWLABEL requires 'the row's own printed label'); (2) says no day of the row stands in an anchor and leaves out that the scan prints 'FIELD RETURN FOR JULY 20' directly above the table (the text layer misreads only the month: 'JLT.Y 20'); (3) is silent that the last-field-report cell prints '(*)' (not reported on original, footnote of p.292), which is why row[4] is null, while the Heth and Anderson notes of the same table say so.",
+    "proposed_correction": "Rewrite the note: the quote is this row's own printed label as the text layer reads it; the scan prints 'FIELD RETURN FOR JULY 20' above the table (text layer 'JLT.Y 20'), the line stays inferred because the figures are read from the scan and the heading is no anchor; the last cell of the row prints '(*)' (not reported on original, p.292 footnote), so row[4] is null.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0093",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0093",
+   "unit_id": "cs-2c-early",
+   "field": "strength",
+   "value": {
+    "low": 4371,
+    "high": 4371,
+    "men": "enlisted_only",
+    "scope": "division",
+    "row": [
+     449,
+     4371,
+     5553,
+     13056,
+     4791
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Early's division",
+    "enlisted": 4371
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0093",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0094",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0094",
+   "unit_id": "cs-2c-early",
+   "field": "strength",
+   "value": {
+    "low": 449,
+    "high": 449,
+    "men": "officers_only",
+    "scope": "division",
+    "row": [
+     449,
+     4371,
+     5553,
+     13056,
+     4791
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Early's division",
+    "officers": 449
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0094",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0096",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0096",
+   "unit_id": "cs-2c-early",
+   "field": "strength",
+   "value": {
+    "low": 13056,
+    "high": 13056,
+    "men": "aggregate",
+    "scope": "division",
+    "row": [
+     449,
+     4371,
+     5553,
+     13056,
+     4791
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Early's division"
+   },
+   "basis": "aggregate_present_and_absent",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0096",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0102",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0102",
+   "unit_id": "cs-2c",
+   "field": "strength",
+   "value": {
+    "low": 12440,
+    "high": 12440,
+    "men": "enlisted_only",
+    "scope": "corps",
+    "row": [
+     1387,
+     12440,
+     16436,
+     40289,
+     14807
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Total Second Army Corps",
+    "enlisted": 12440
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0102",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0103",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0103",
+   "unit_id": "cs-2c",
+   "field": "strength",
+   "value": {
+    "low": 1387,
+    "high": 1387,
+    "men": "officers_only",
+    "scope": "corps",
+    "row": [
+     1387,
+     12440,
+     16436,
+     40289,
+     14807
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Total Second Army Corps",
+    "officers": 1387
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0103",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0104",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0104",
+   "unit_id": "cs-2c",
+   "field": "strength",
+   "value": {
+    "low": 16436,
+    "high": 16436,
+    "men": "aggregate",
+    "scope": "corps",
+    "row": [
+     1387,
+     12440,
+     16436,
+     40289,
+     14807
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Total Second Army Corps"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0104",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0105",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0105",
+   "unit_id": "cs-2c",
+   "field": "strength",
+   "value": {
+    "low": 40289,
+    "high": 40289,
+    "men": "aggregate",
+    "scope": "corps",
+    "row": [
+     1387,
+     12440,
+     16436,
+     40289,
+     14807
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Total Second Army Corps"
+   },
+   "basis": "aggregate_present_and_absent",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0105",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0126",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0126",
+   "unit_id": "cs-2c-johnson",
+   "field": "strength",
+   "value": {
+    "low": 3309,
+    "high": 3309,
+    "men": "enlisted_only",
+    "scope": "division",
+    "row": [
+     442,
+     3309,
+     4642,
+     12211,
+     4194
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Johnson's division",
+    "enlisted": 3309
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0126",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0127",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0127",
+   "unit_id": "cs-2c-johnson",
+   "field": "strength",
+   "value": {
+    "low": 442,
+    "high": 442,
+    "men": "officers_only",
+    "scope": "division",
+    "row": [
+     442,
+     3309,
+     4642,
+     12211,
+     4194
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Johnson's division",
+    "officers": 442
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0127",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0128",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0128",
+   "unit_id": "cs-2c-johnson",
+   "field": "strength",
+   "value": {
+    "low": 4642,
+    "high": 4642,
+    "men": "aggregate",
+    "scope": "division",
+    "row": [
+     442,
+     3309,
+     4642,
+     12211,
+     4194
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Johnson's division"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 291,
+   "offset": 1109174,
+   "quote": "Second Army Corps, Ewell",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 297,
+    "dpi": 150
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. The field return for 20 July (p. 291) prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report, with no effective-total column; only the monthly return for July prints that. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan. The title of the abstract names two returns (July 20 and 31, 1863); this row is of the field return of 20 July, whose own heading the text layer prints damaged (\"JLT.Y 20\"), so no day of this row stands in the quote or in an anchor and the line stays inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0128",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_day_printed_on_scan",
+    "what_is_wrong": "Note says the heading's text layer is damaged ('JLT.Y 20') and that no day of the row stands in the quote or an anchor; true of the line's structure, but the scan prints 'FIELD RETURN FOR JULY 20' above the table (only the month is damaged in the text layer, the day 20 reads), a printed fact the note does not state. Value, as_of 1863-07-20, page and tier are correct.",
+    "proposed_correction": "Add that the scan prints 'FIELD RETURN FOR JULY 20' as the table's heading and that the line stays inferred because the figures are read from the scan and the heading is not in the quote or an anchor.",
+    "source_passage_evidence": "OR27-2 p.291 scan (pdf 297, 300 dpi, read by eye on 2x crops): table under 'FIELD RETURN FOR JULY 20' prints Pickett's 348 | 3,385 | 4,696 | 11,644 | (*); Rodes' 478 | 4,760 | 6,223 | 15,001 | 5,822; Early's 449 | 4,371 | 5,553 | 13,056 | 4,791; Johnson's 442 | 3,309 | 4,642 | 12,211 | 4,194; Total 2d Corps 1,387 | 12,440 | 16,436 | 40,289 | 14,807; every column adds with the staff row (18/-/18/21/-) and the corps total; First Corps column adds to 1,272 | 11,731 | 16,041 | 35,386 | 11,165 without Pickett's (*). Text-layer heading reads 'FIELD  RETURN  FOR  JLT.Y  20' at offset 1109087-250."
+   }
+  ]
+ }
+]

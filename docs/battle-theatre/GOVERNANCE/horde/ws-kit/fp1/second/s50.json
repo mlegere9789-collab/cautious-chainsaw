@@ -1,0 +1,840 @@
+[
+ {
+  "id": "cs-heth:0199",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0199",
+   "unit_id": "cs-3c-heth-pettigrew-11nc",
+   "field": "strength",
+   "value": {
+    "low": 550,
+    "high": 550,
+    "men": "not_stated",
+    "scope": "regiment, engaged on 1 July",
+    "text_figure": "550"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "cs-heth:0192",
+   "part": null,
+   "offset": 315035,
+   "quote": "The Eleventh Regiment some 250 out of 550.",
+   "note": "A first-person account of the fight of Pettigrew's brigade on the first day, printed in Clark's Histories (the volume's account of the Twenty-sixth North Carolina): 'The marked achievement of Pettigrew's Brigade on this day ... The Twenty-sixth North Carolina Regiment lost 549 out of 800. The Eleventh Regiment some 250 out of 550.' The figure 550 is the strength with which the regiment went in, given with 'some' for the loss; the quote does not name the day, which the account gives as the first day's fight, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The marked achievement of Pettigrew's Brigade on this occasion was accomplished only at great sacrifice of life.",
+     "offset": 314691
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0199",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_source_vague_scan_not_held",
+    "what_is_wrong": "note says 'printed in Clark's Histories (the volume's account of the Twenty-sixth North Carolina)'. The passage is not in the Twenty-sixth chapter: the hOCR volume is VOL. V (topical volume), and the page (printed 120) stands in the article 'PETTIGREW'S BRIGADE AT GETTYSBURG, 1-3 JULY, 1863. By CAPTAIN LOUIS G. YOUNG, A. A. G.' (begins at offset 296022). The note names neither author nor article. The figures 550/250/800 could not be read on the scan (no scan of Clark vol. V is held; hOCR text only).",
+    "proposed_correction": "name the source as Clark, vol. V, Captain Louis G. Young, A.A.G., 'Pettigrew's Brigade at Gettysburg, 1-3 July, 1863', p.120, and drop the reference to the Twenty-sixth chapter; keep tier inferred; figures need a scan reading when a scan is obtained.",
+    "source_passage_evidence": "hOCR text offset 296022 'PETTIGREW'S BRIGADE AT GETTYSBURG. 1-3 JULY, 1863. By CAPTAIN LOUIS G. YOUNG, A. A. G.'; p.120 text 'The Twenty-sixth North Carolina Regiment lost 549 out of 800. The Eleventh Regiment some 250 out of 550.' and 'more hotly engaged than were any of the troops that participated in the first day's fight' (the account's 'this occasion' is 1 July); volume title page prints 'VOL. V WITH INDEX'"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0200",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0200",
+   "unit_id": "cs-3c-heth-brockenbrough",
+   "field": "strength",
+   "value": {
+    "low": 1100,
+    "high": 1100,
+    "men": "not_stated",
+    "scope": "brigade, engaged on 1 July",
+    "text_figure": "c. 1100",
+    "row": [
+     1100,
+     100,
+     9
+    ],
+    "row_columns": [
+     "engaged",
+     "casualties",
+     "percentage"
+    ],
+    "label_read": "Brockenbrough's Brigade"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "cs-heth:0193",
+   "part": null,
+   "offset": 103721,
+   "quote": "Broekenbrough' s Brigade",
+   "image": {
+    "pdf_page": 71,
+    "dpi": 110
+   },
+   "quote_mode": "image_row",
+   "note": "The study's appendix of the first day ('Confederate Third Corps', columns Engaged, Casualties, Percentage): the subtotal of Brockenbrough's brigade is c. 1100 engaged, c. 100 casualties, 9%; the strengths of its four regiments are not known (question marks). The page prints no day (the study is of the fight on the first day at the McPherson farm); the figure is the study's estimate. The scan was read for the row."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0200",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_says_no_day_printed",
+    "what_is_wrong": "note says 'The page prints no day'. The table page (printed 69, pdf 71) does not, but the lead-in on the page before (printed 68, pdf 70) prints 'Total casualties on and about the McPherson Farm on July 1, 1863 were staggering ... A list of numbers engaged and casualties incurred ... follows' directly above the table; the day is printed beside the table's introduction and the line carries no anchor for it. Figures verified by eye.",
+    "proposed_correction": "cite the lead-in sentence on printed p.68 as the day anchor and correct the note to say the table's own page prints none while the sentence introducing the list prints 1 July 1863.",
+    "source_passage_evidence": "NPS-HS-MCPHERSON.pdf pdf p.71 at 300 dpi: 'Brockenbrough's Brigade ... 40/47/55/22 Virginia ? ? ? ... subtotal c. 1100 | c. 100 | 9%' (read by eye); pdf p.70 prints 'Total casualties on and about the McPherson Farm on July 1, 1863 were staggering ... A list of numbers engaged and casualties incurred (where possible) ... follows'"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0224",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0224",
+   "unit_id": "cs-1c-hood-robertson-1tx",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted",
+      "share": "majority"
+     }
+    ],
+    "statement": "two-thirds of the three Texas regiments badly clothed and shod, 180 barefooted"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0155",
+   "part": null,
+   "offset": 436658,
+   "quote": "On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.",
+   "note": "Confederate Military History (Texas) of the Texas Brigade: on 14 November 1862 the report of the adjutant-general of the army showed two-thirds of the three Texas regiments badly clothed and shod and 180 of them barefooted (p. 215; the passage does not say where that report is printed). The figure is of the three regiments together and is eight months before Gettysburg."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0224",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "decisive figure 180 (barefooted) and the day 14 November rest on a text layer only; no held witness corroborates them (the held CMH Alabama prints Chilton's inspection of 14 November 1862, a different quote).",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Confederate Military History vol. XV (Texas, extended edition) is not held, so the figure 180 (and the day token) cannot be read by eye; text layer p.215 prints 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted'. Nothing else found wrong (unit group, page, eight-month gap, 'passage does not say where that report is printed' all as printed)."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0225",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0225",
+   "unit_id": "cs-1c-hood-robertson-4tx",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted",
+      "share": "majority"
+     }
+    ],
+    "statement": "two-thirds of the three Texas regiments badly clothed and shod, 180 barefooted"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0155",
+   "part": null,
+   "offset": 436658,
+   "quote": "On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.",
+   "note": "Confederate Military History (Texas) of the Texas Brigade: on 14 November 1862 the report of the adjutant-general of the army showed two-thirds of the three Texas regiments badly clothed and shod and 180 of them barefooted (p. 215; the passage does not say where that report is printed). The figure is of the three regiments together and is eight months before Gettysburg."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0225",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "decisive figure 180 (barefooted) and the day 14 November rest on a text layer only; no held witness corroborates them (the held CMH Alabama prints Chilton's inspection of 14 November 1862, a different quote).",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Confederate Military History vol. XV (Texas, extended edition) is not held, so the figure 180 (and the day token) cannot be read by eye; text layer p.215 prints 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted'. Nothing else found wrong (unit group, page, eight-month gap, 'passage does not say where that report is printed' all as printed)."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0226",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0226",
+   "unit_id": "cs-1c-hood-robertson-5tx",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted",
+      "share": "majority"
+     }
+    ],
+    "statement": "two-thirds of the three Texas regiments badly clothed and shod, 180 barefooted"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0155",
+   "part": null,
+   "offset": 436658,
+   "quote": "On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.",
+   "note": "Confederate Military History (Texas) of the Texas Brigade: on 14 November 1862 the report of the adjutant-general of the army showed two-thirds of the three Texas regiments badly clothed and shod and 180 of them barefooted (p. 215; the passage does not say where that report is printed). The figure is of the three regiments together and is eight months before Gettysburg."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0226",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "decisive figure 180 (barefooted) and the day 14 November rest on a text layer only; no held witness corroborates them (the held CMH Alabama prints Chilton's inspection of 14 November 1862, a different quote).",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Confederate Military History vol. XV (Texas, extended edition) is not held, so the figure 180 (and the day token) cannot be read by eye; text layer p.215 prints 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted'. Nothing else found wrong (unit group, page, eight-month gap, 'passage does not say where that report is printed' all as printed)."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0188",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0188",
+   "unit_id": "cs-1c-hood-law-4al",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Arms mixed, in tolerable order, 12 wanting",
+      "weapon_id": null,
+      "share": null,
+      "note": "twelve arms wanting; the patterns are mixed and not named"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0184",
+   "report_id": null,
+   "offset": 132198,
+   "quote": "Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.",
+   "note": "Chilton's inspection of the Fourth Alabama on 14 November 1862, quoted by Confederate Military History from the Official Records (Vol. XIX, Part 2, p. 719): arms mixed, in tolerable order, twelve wanting. The date is eight months before Gettysburg.",
+   "anchor": [
+    {
+     "text": "Inspection report of Gen. R. H. Chilton, November 14, 1862:",
+     "offset": 132135
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0188",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "decisive figures (12, 50, 2) and the day token rest on a text layer only; no held witness.",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Confederate Military History vol. III (Alabama) and of OR vol. XIX part 2 are not held; the figures 12 wanting / 50 men / 2 barefooted and the day 14 November 1862 cannot be read by eye. Text layer (CMH Alabama, Fourth Alabama sketch, p.64): 'Vol. XIX, Part 2 - (719) Inspection report of Gen. R. H. Chilton, November 14, 1862: \"Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.\"\" Nothing else found wrong."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0189",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0189",
+   "unit_id": "cs-1c-hood-law-4al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "50 men needing clothes and shoes; 2 barefooted",
+      "item_id": null,
+      "share": "few",
+      "note": "fifty of the regiment needed clothes and shoes; two were barefooted"
+     }
+    ],
+    "statement": "Chilton, 14 November 1862: 50 men needing clothes and shoes, 2 barefooted"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0184",
+   "report_id": null,
+   "offset": 132198,
+   "quote": "Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.",
+   "note": "Chilton's inspection of the Fourth Alabama on 14 November 1862, quoted by Confederate Military History from the Official Records (Vol. XIX, Part 2, p. 719): 50 men needing clothes and shoes, 2 barefooted. The date is eight months before Gettysburg.",
+   "anchor": [
+    {
+     "text": "Inspection report of Gen. R. H. Chilton, November 14, 1862:",
+     "offset": 132135
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0189",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "decisive figures (12, 50, 2) and the day token rest on a text layer only; no held witness.",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Confederate Military History vol. III (Alabama) and of OR vol. XIX part 2 are not held; the figures 12 wanting / 50 men / 2 barefooted and the day 14 November 1862 cannot be read by eye. Text layer (CMH Alabama, Fourth Alabama sketch, p.64): 'Vol. XIX, Part 2 - (719) Inspection report of Gen. R. H. Chilton, November 14, 1862: \"Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.\"\" Nothing else found wrong."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0187",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0187",
+   "unit_id": "cs-1c-hood-law-47al",
+   "field": "strength",
+   "value": {
+    "low": 154,
+    "high": 154,
+    "men": "aggregate",
+    "companies": 7,
+    "scope": "seven companies of the 47th Alabama present, by the muster roll",
+    "text_figure": "an aggregate of but 154 men"
+   },
+   "basis": "muster_or_roll",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "cs-hood:0185",
+   "report_id": null,
+   "offset": 187962,
+   "quote": "His is an over-estimate of the number of the dead from the Fifteenth Alabama. There were present in the seven companies of the Forty-seventh, as shown by the muster roll, an aggregate of but 154 men.",
+   "note": "Norton, answering Captain Prince of the 20th Maine on the number of the Fifteenth Alabama dead: the seven companies of the Forty-seventh that were present, as the muster roll shows, numbered an aggregate of 154 men. The passage is on the fight on Little Round Top (2 July 1863); the day is not printed beside it."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0187",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_author",
+    "what_is_wrong": "note says 'Norton, answering Captain Prince of the 20th Maine'. The passage is not Norton's: it stands inside the extended quotation that Norton opens with the heading 'The War Between the Union and the Confederacy, By William C. Oates, Colonel Fifteenth Alabama Infantry' (offset 154378), every paragraph of which opens in quotation marks; the speaker says 'I have examined the muster rolls of the companies of the Fifteenth ... most of them being with Adjutant Waddell' and 'I aided their gallant Major Campbell'. The words are Colonel Oates's (15th Alabama, Law's brigade), quoted by Norton, answering Captain Prince's oration.",
+    "proposed_correction": "rewrite the note: 'Colonel William C. Oates, Fifteenth Alabama (his book, as quoted by Norton, The Attack and Defense of Little Round Top, p.91), answering Captain Prince of the 20th Maine'; the basis 'participant_account' then rests on Oates, not on Norton (a 44th New York man); figure 154 stays (it is repeated '(only 154)' and 84 + 154 = 238 in the same passage).",
+    "source_passage_evidence": "Norton text offsets 154378-190000: heading 'The War Between the Union and the Confederacy, By William C. Oates, Colonel Fifteenth Alabama Infantry' then quoted paragraphs; p.91 'Captain Prince of the Twentieth Maine ... claims that fifty dead bodies of the Fifteenth Alabama men were buried ... There were present in the seven companies of the Forty-seventh, as shown by the muster roll, an aggregate of but 154 men'; p.92 '(only 154) ... it would make but 238'; scan of Norton 1913 not held, 154 corroborated by the passage's own '(only 154)' and 84 + 154 = 238"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0228",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0228",
+   "unit_id": "cs-1c-hood-anderson-11ga",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "the seedi-ness of our garments"
+     }
+    ],
+    "statement": "the garments of the regiment were seedy"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-11-07/1862-11-19",
+   "source_id": "cs-hood:0202",
+   "part": null,
+   "offset": 177732,
+   "quote": "the seedi-ness of our garments",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the account prints the days (the 3d November, the 6th and 7th, the 19th) and names the month only at the arrival at Gordonsville (the 3d November); the months of the passage are the same"
+   },
+   "note": "Warren's History of the Eleventh Georgia (Richmond, 1863), of the regiment's quarters in a corner of Madison County after the march that reached Gordonsville on 3 November and Orange on the 6th and 7th, and before its march back across the Rapidan on the 19th (November 1862): 'the seediness of our garments, the scarcity of blankets, and the increasing rigors of the season sadly interfered with our comfort'; rawhide moccasins were made for the barefooted soldiers. The writer is of the regiment; the quote does not name it, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Here we remained ([uiet for a short time.",
+     "offset": 177677
+    },
+    {
+     "text": "we once more marched back",
+     "offset": 178877
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0228",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "as_of bounds (7 and 19 November) rest on day tokens of a rough text layer; no scan held.",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Warren (historyofelevent00warr) is not held; the days 3d November, 6th and 7th, 19th that bound as_of rest on a text layer with a rough OCR ('ijuarantino', 'Ilapidan'), no held witness. Text p.56-57: 'reached Gordonsville on the 3d November ... From Gordonsville on the 6th and 7th we moved up through Orange Courthouse ... quartered in a corner of Madison ... the seediness of our garments ... rawhide moccasins were made for, and worn by the barefooted soldiers ... On the 19th we once more marched back'. Nothing else found wrong (unit is Anderson's brigade, Hood's division; quote as printed)."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0227",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0227",
+   "unit_id": "cs-1c-hood-anderson-11ga",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "rawhide moccasins were made for, and worn by the barefooted soldiers"
+     }
+    ],
+    "statement": "barefooted soldiers of the regiment wore rawhide moccasins"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-11-07/1862-11-19",
+   "source_id": "cs-hood:0202",
+   "part": null,
+   "offset": 177889,
+   "quote": "To alleviate these difficulties as far as practicable, rawhide moccasins were made for, and worn by the barefooted soldiers",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the account prints the days (the 3d November, the 6th and 7th, the 19th) and names the month only at the arrival at Gordonsville (the 3d November); the months of the passage are the same"
+   },
+   "note": "Warren's History of the Eleventh Georgia (Richmond, 1863), of the regiment's quarters in a corner of Madison County after the march that reached Gordonsville on 3 November and Orange on the 6th and 7th, and before its march back across the Rapidan on the 19th (November 1862): 'the seediness of our garments, the scarcity of blankets, and the increasing rigors of the season sadly interfered with our comfort'; rawhide moccasins were made for the barefooted soldiers. The writer is of the regiment; the quote does not name it, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Here we remained ([uiet for a short time.",
+     "offset": 177677
+    },
+    {
+     "text": "we once more marched back",
+     "offset": 178877
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0227",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "as_of bounds (7 and 19 November) rest on day tokens of a rough text layer; no scan held.",
+    "proposed_correction": "",
+    "source_passage_evidence": "scan of Warren (historyofelevent00warr) is not held; the days 3d November, 6th and 7th, 19th that bound as_of rest on a text layer with a rough OCR ('ijuarantino', 'Ilapidan'), no held witness. Text p.56-57: 'reached Gordonsville on the 3d November ... From Gordonsville on the 6th and 7th we moved up through Orange Courthouse ... quartered in a corner of Madison ... the seediness of our garments ... rawhide moccasins were made for, and worn by the barefooted soldiers ... On the 19th we once more marched back'. Nothing else found wrong (unit is Anderson's brigade, Hood's division; quote as printed)."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0164",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0164",
+   "unit_id": "cs-2c-johnson-steuart-1mdbn",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0164",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0166",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0166",
+   "unit_id": "cs-2c-johnson-steuart-1nc",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0166",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0168",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0168",
+   "unit_id": "cs-2c-johnson-steuart-3nc",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0168",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0170",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0170",
+   "unit_id": "cs-2c-johnson-steuart-10va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0170",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0174",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0174",
+   "unit_id": "cs-2c-johnson-steuart-37va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0174",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0176",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0176",
+   "unit_id": "cs-2c-johnson-stonewall-2va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0176",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0178",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0178",
+   "unit_id": "cs-2c-johnson-stonewall-4va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0178",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0180",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0180",
+   "unit_id": "cs-2c-johnson-stonewall-5va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0180",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0182",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0182",
+   "unit_id": "cs-2c-johnson-stonewall-27va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0182",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0184",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0184",
+   "unit_id": "cs-2c-johnson-stonewall-33va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "small arms taken from the enemy on the various battlefields",
+      "weapon_id": null,
+      "share": "most",
+      "note": "nearly all of the small arms of the army; the model is not stated"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign (4 to 11 June 1863), not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588425,
+   "quote": "nearly all of our small arms had been taJien from the enemy on the various battlefields",
+   "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it. Early says nearly all the small arms had been taken from the enemy; the quote carries the OCR misprint taJien for taken."
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0184",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "day_too_wide_10_june_printed",
+    "what_is_wrong": "as_of 4 June to 11 June is wide against what the page prints: the brigade inspection reports that Early invokes ('The brigade inspection reports in my division show ... nearly all of our small arms had been taken from the enemy') are those 'of the same date' as his division's tri-monthly report 'of the 10th of June, made at this place' (printed on the preceding page); the note does not mention the 10 June reports. Same class on all 21 arms lines (the other lines of the group differ only in unit).",
+    "proposed_correction": "narrow as_of to 1863-06-10 (the date of the reports) or state in the note that the day of the reports is 10 June and why the wider range is kept; add the 10 June sentence as an anchor.",
+    "source_passage_evidence": "scan p.237-238 (pdf 285-286 of cu31924030913630, 300 dpi): p.237 prints 'The official tri-monthly report of my division of the 10th of June, made at this place, shows present for duty 610 officers and 6,616 enlisted men, total 7,226. The brigade inspection reports of the same date show about the same number of effectives'; p.238 prints 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army, owing in a great measure to the fact that nearly all of our small arms had been taken from the enemy on the various battlefields' and then 'On the 11th of June, Ewell's corps resumed the march' (scan prints 'taken')."
+   }
+  ]
+ }
+]

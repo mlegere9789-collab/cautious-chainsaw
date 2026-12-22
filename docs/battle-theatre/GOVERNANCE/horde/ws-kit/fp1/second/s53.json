@@ -1,0 +1,901 @@
+[
+ {
+  "id": "us-1c:0240",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0240",
+   "unit_id": "us-1c-1d-meredith-6wi",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "uniformed by the State of Wisconsin in the color of the Confederacy, gray",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-06-01/1861-08-31",
+   "source_id": "us-1c:0215",
+   "part": null,
+   "printed_page": null,
+   "offset": 40183,
+   "quote": "Our regiment, strange to say, was uniformed by the State of Wisconsin in the color of the Confederacy, gray.",
+   "note": "Dawes (1890) pp. 14-15, Camp Randall: the regiment \"was uniformed by the State of Wisconsin in the color of the Confederacy, gray\"; background to the dress of 1863, which this passage does not describe. The next sentence, over the page break, says that the regiment exchanged these uniforms \"with regret a few months later\" for blue from the general government and gives no day; the exchange is not in the value. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day and no month; as_of is a declared window, June to August 1861, the summer of Camp Randall (the commissions of May and the muster into the United States service of July 1861 are printed in the same account); it is not a day the passage prints."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0240",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_false_no_month",
+    "what_is_wrong": "Note says 'the quoted passage and its anchors give no day and no month'; the same page run prints 'On July 9th [layer: Qth], I reported progress in a letter' about 1,900 characters before and 'About this time we received ... payment' directly before the uniform sentence, which dates the passage to July 1861. The declared window June-August is wider than what the text near the quote prints.",
+    "proposed_correction": "Say that the account around the quote is of July 1861 (letter of 'July 9th', pay roll, muster) and either narrow as_of to July-August 1861 or declare the wider window as a choice.",
+    "source_passage_evidence": "Dawes pp.14-15 (held text 38000-41500): 'On July 9th, I reported progress in a letter to my sister ... About this time we received from the State of Wisconsin payment for our services ... Our regiment, strange to say, was uniformed by the State of Wisconsin in the color of the Confederacy, gray ... exchanged them with regret a few months later'. (Layer 'July Qth': day digit not read, does not change the verdict.)"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0239",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0239",
+   "unit_id": "us-1c-1d-meredith-6wi",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Springfield rifles, exchanged for the Belgian muskets",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "all"
+     }
+    ],
+    "exchange": "the Belgian muskets of Patterson Park, August 1861, were exchanged for Springfield rifles in the winter of 1861-62",
+    "note": "Dawes, winter quarters of 1861-62 (the sentence precedes the entry for Washington's birthday, 22 February 1862). Dawes does not mention a later change of arm."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-02-22",
+   "source_id": "us-1c:0215",
+   "part": null,
+   "printed_page": null,
+   "offset": 93786,
+   "quote": "Our Belgian muskets had been exchanged for Springfield rifles, a much lighter and better gun, and this gave great satisfaction.",
+   "note": "Dawes, winter quarters of 1861-62 (the sentence precedes the entry for Washington's birthday, 22 February 1862). Dawes does not mention a later change of arm.",
+   "anchor": [
+    {
+     "text": "officer in the 6th Wisconsin, undertook to pump",
+     "offset": 91678
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0239",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_not_in_quote_or_anchor",
+    "what_is_wrong": "value.exchange states 'the Belgian muskets of Patterson Park, August 1861' and 'in the winter of 1861-62'; the quote prints only 'Our Belgian muskets had been exchanged for Springfield rifles' and the anchor is the 1 February diary line. Patterson Park/August 1861 come from p.19 (held text offset 51298, 'The regiment had been armed, while at Patterson Park, with Belgian muskets'), not named in the note or an anchor; the pluperfect 'had been exchanged' gives no day of the exchange.",
+    "proposed_correction": "Anchor the p.19 sentence or cut the Patterson Park/August 1861 words from value.exchange; say that the exchange is undated and before the Washington's birthday sentence.",
+    "source_passage_evidence": "Dawes p.19: 'On the seventh day of August we moved on to Washington ... The regiment had been armed, while at Patterson Park, with Belgian muskets'; p.35 prints the quote after the 6 February entry and before 'Washington's birthday was celebrated by Congress'."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0277",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0277",
+   "unit_id": "us-1c-1d-meredith",
+   "field": "strength",
+   "value": {
+    "low": 1800,
+    "high": 1800,
+    "men": "not_stated",
+    "scope": "Iron Brigade on 1 July",
+    "text_figure": "eighteen hundred men",
+    "note": "Dawes, Service with the Sixth Wisconsin; \"here\" is Culp's Hill on the evening of 1 July (700 left). Fox prints 1,883 engaged."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0215",
+   "part": null,
+   "printed_page": null,
+   "offset": 461060,
+   "quote": "Of eighteen hundred men who marched with the splendid brigade in the morning, but seven hundred were here.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 July 1863: the scope of this line names the day.",
+   "conflict": {
+    "key": "us-1c-1d-meredith|strength|iron-brigade-1-july",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0277",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "time_of_day_not_printed",
+    "what_is_wrong": "Same passage as 0278: note says Culp's Hill 'on the evening of 1 July'; no 'evening' is printed.",
+    "proposed_correction": "as 0278.",
+    "source_passage_evidence": "servsixthwiscon00dawerich pdf 207 (300 dpi)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0278",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0278",
+   "unit_id": "us-1c-1d-meredith",
+   "field": "strength",
+   "value": {
+    "low": 700,
+    "high": 700,
+    "men": "not_stated",
+    "scope": "Iron Brigade on the evening of 1 July",
+    "text_figure": "seven hundred were here",
+    "note": "Dawes: the remainder on Culp's Hill after the battle of the first day."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0215",
+   "part": null,
+   "printed_page": null,
+   "offset": 461060,
+   "quote": "Of eighteen hundred men who marched with the splendid brigade in the morning, but seven hundred were here.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 July 1863: the scope of this line names the day.",
+   "moment": "later in the day",
+   "distinct_basis": "The seven hundred are the men left on Culp Hill later on 1 July, a different quantity from the eighteen hundred who marched in the morning (Service with the Sixth Wisconsin Volunteers)."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0278",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "time_of_day_not_printed",
+    "what_is_wrong": "Scope 'Iron Brigade on the evening of 1 July' and note 'Culp's Hill ... evening': Dawes prints no 'evening'; the passage says 'The men now lay down to rest after the arduous labors of this great and terrible day' and, earlier, 'that afternoon' (of the Army's march). The hour is the reader's inference. Figures 700 and 1,800 read correctly on the scan.",
+    "proposed_correction": "scope/note: 'at the close of 1 July on Culp's Hill (after the day's fighting; no hour printed)'.",
+    "source_passage_evidence": "servsixthwiscon00dawerich pdf 207 (300 dpi): 'Of eighteen hundred men who marched with the splendid brigade in the morning, but seven hundred were here.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0241",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0241",
+   "unit_id": "us-1c-1d-meredith-6wi",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "almost half of the men"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-09",
+   "source_id": "us-1c:0215",
+   "part": null,
+   "printed_page": null,
+   "offset": 474591,
+   "quote": "Almost half of our men have marched barefooted for a week.",
+   "note": "Dawes writes in a letter of 9 July 1863 from the bivouac near Boonsboro (the heading prints \"JULY gth, 1863\", 563 characters before the quotation; the next letter, from near South Mountain, is headed \"JULY 9th, 1863\", 1,547 characters after it); \"our men\" is read as the men of the 6th Wisconsin, which he commanded; the sentence may also mean the brigade. The quoted sentence prints no day; \"for a week\" counted back from 9 July gives 2 July, so as_of is 2 to 9 July 1863 by that count (reckoned, not printed).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-09",
+     "offset": 476138,
+     "text": "NEAR SOUTH MOUNTAIN, ) JULY 9th, 1863."
+    },
+    {
+     "day": "1863-07-02",
+     "how": "reckoned",
+     "from": "1863-07-09",
+     "days": -7,
+     "offset": 474625,
+     "text": "marched barefooted for a week"
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "The end, 9 July 1863, is the printed date of the letter (the heading prints JULY 9th, 1863); the start, 2 July, is reckoned from the quoted words \"for a week\" counted back from it (as_of_basis, how reckoned): the range is the week the sentence describes."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0241",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_misdescribes_scan",
+    "what_is_wrong": "Note says the letter's heading prints 'JULY gth, 1863' ('gth' is the text layer's misreading); the scan prints 'JULY 9th, 1863' (Bivouac near Boonesboro, Md.). The as_of_basis cites the next letter's heading (near South Mountain) for the 9 July end, not this letter's own heading. Day range 2 to 9 July is the declared reckoning and is not disputed.",
+    "proposed_correction": "note: 'the heading prints JULY 9th, 1863 (the layer reads gth)'; cite offset of the heading of this letter in as_of_basis.",
+    "source_passage_evidence": "servsixthwiscon00dawerich pdf 215 (300 dpi): 'BIVOUAC NEAR BOONESBORO, MD., JULY 9th, 1863.' and 'Almost half of our men have marched barefooted for a week.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0242",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0242",
+   "unit_id": "us-1c-2d-baxter-12ma",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the Enfield rifle",
+      "weapon_id": null,
+      "share": "all",
+      "note": "pattern not stated"
+     }
+    ],
+    "note": "Cook, on the departure from Boston on 23 July 1861; the history names no later change of arm."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-23",
+   "source_id": "us-1c:0217",
+   "part": null,
+   "printed_page": null,
+   "offset": 37866,
+   "quote": "The strength was 1,040 men, armed with the Enfield rifle.",
+   "note": "Cook, on the departure from Boston on 23 July 1861; the history names no later change of arm. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. the page dates the passage to Tuesday, July 23 (1861), when the regiment was reviewed and went to Boston. The page prints \"July 23. On Tuesday, July 23, the regiment was reviewed\" without a year; the running heads of the chapter (\"MUSTER IN. - OFF FOR THE FRONT\") print 1861 on the pages before and after, and the regiment left Boston in 1861.",
+   "as_of_basis": [
+    {
+     "day": "1861-07-23",
+     "offset": 37219,
+     "text": "On Tuesday, July 23, the regiment was reviewed by Brig. -Gen.",
+     "context": {
+      "offset": 35195,
+      "text": "Webster Regiment, April 21st, 1861.\" A halo of light"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0242",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_false_no_year",
+    "what_is_wrong": "Note says the page prints 'July 23. On Tuesday, July 23, the regiment was reviewed' 'without a year'. The scan prints the year in the margin above the first entry of the page ('1861.' at the top left of the page, with 'July 23.' beside the entry). 1,040 and Enfield rifle read correctly on the scan.",
+    "proposed_correction": "note: the page prints '1861.' in its margin above the entry; delete 'without a year' and the argument from running heads.",
+    "source_passage_evidence": "websterregiment00cookrich pdf 30 (300 dpi): margin '1861.' top left, 'July 23.' margin beside 'On Tuesday, July 23'; 'The strength was 1,040 men, armed with the Enfield rifle.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0755",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0755",
+   "unit_id": "us-1c-2d-baxter-12ma",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "ordered to fix bayonets and hold the hill against assault when entirely out of ammunition",
+      "weapon_id": "socket_bayonet",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0217",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 221618,
+   "quote": "being entirely out of ammunition, was ordered to fix bayonets, and hold the hill against assault",
+   "note": "History of the Twelfth Massachusetts (Webster Regiment), the first day at Gettysburg on Oak Ridge: the regiment, 'being entirely out of ammunition, was ordered to fix bayonets, and hold the hill against assault', and stayed exposed to artillery and infantry fire until the line gave way on the right.",
+   "anchor": [
+    {
+     "text": "Twelfth Massachusetts",
+     "offset": 221123
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0755",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "brigade_statement_as_regiment",
+    "what_is_wrong": "The quote is Baxter's brigade, not the regiment: 'Baxter's brigade \" was once more marched to the crest ... and, being entirely out of ammunition, was ordered to fix bayonets, and hold the hill against assault\"' (Cook quoting the Massachusetts Adjutant-General's report, footnote 3). The note says 'the regiment, \"being entirely out of ammunition, was ordered to fix bayonets\"' and the value gives share 'all' to the 12th Massachusetts without saying it is a brigade-wide statement.",
+    "proposed_correction": "value.printed / note: 'Baxter's brigade (of which the 12th Massachusetts was a part), out of ammunition, was ordered to fix bayonets and hold the hill'; mark brigade-wide (the passage names no regiment); keep tier inferred.",
+    "source_passage_evidence": "websterregiment00cookrich layer 221618-222022 (pdf 112-113): 'Ammunition being \"nearly all expended,\" Baxter's brigade was withdrawn ... Baxter's brigade \"was once more marched ... was ordered to fix bayonets\"'."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0276",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0276",
+   "unit_id": "us-1c-2d",
+   "field": "strength",
+   "value": {
+    "low": 833,
+    "high": 833,
+    "men": "not_stated",
+    "scope": "Second Division on reaching Cemetery Hill, evening of 1 July",
+    "text_figure": "could muster but 833",
+    "note": "Cook, History of the Twelfth Massachusetts."
+   },
+   "basis": "muster_or_roll",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0217",
+   "part": null,
+   "printed_page": null,
+   "offset": 222375,
+   "quote": "he could muster but 833",
+   "anchor": [
+    {
+     "text": "reached Cemetery Hill, Robinson found that of",
+     "offset": 222283
+    },
+    {
+     "text": "So, out of nine divisions composing the Confederate arm}-, Lee fought the battle of July 1 with four (Heth, Fender, Rodes, Early) , the latter only arriving at the close of the fray.",
+     "offset": 227530
+    }
+   ],
+   "note": " Day: the muster of 833 is on reaching Cemetery Hill, the evening of 1 July (July 1, 1863); the line before it (0275) is the same sentence dated 1 July. The basis is muster_or_roll: it is a count of the men mustered, not an estimate stated in a report."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0276",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_too_high",
+    "what_is_wrong": "Tier documented rests on an anchor (offset 227530, 'Lee fought the battle of July 1 with four') that stands behind the side-heading 'July 2.' (offset 223910), 5,100 characters after the quote; sibling us-1c:0450's own note says that anchor 'stands behind the later side-headings and does not date' the passage. The unit 'Second Division' is not printed in the quote or an anchor either (anchor prints only 'Robinson found that of'). DEC-QC19-TIER / DEC-QC22-PRINTEDDAY: a day or unit read from another passage makes the line inferred.",
+    "proposed_correction": "tier inferred; drop the 227530 anchor or state that the day is read from the side-heading 'July 1.' (text layer 'July i.') that opens the first-day account, as 0450 does; keep basis and value (833).",
+    "source_passage_evidence": "Cook (pdf 113, 300 dpi): 'When the division reached Cemetery Hill, Robinson found that of 2,500 men taken into the action, he could muster but 833.' read by eye; layer shows side-heading 'July 2.' at offset 223910 between quote (222375) and anchor (227530)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0065",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0065",
+   "unit_id": "us-1c-2d-paul-16me",
+   "field": "commander",
+   "value": {
+    "name": "Leavitt",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "role": "commanding the regiment"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03/1863-07-04",
+   "source_id": "us-1c:0219",
+   "part": null,
+   "printed_page": null,
+   "offset": 233887,
+   "quote": "Major Leavitt joined the regiment, and assumed command at ten o'clock p.m.",
+   "note": "Small, History of the Sixteenth Maine (1886), a regimental history (basis token state_volume is the nearest); the date of the evening is not in the passage. Maine at Gettysburg says the regiment \"under Captain Marston\" changed position on 2 July; Lieut. Col. Farnham rejoined from sick leave on 25 July and assumed command. The unit is named by an anchor, not by the quote, so the line is inferred. The passage prints no given name for Major Leavitt (the surname is kept as printed). The passage gives no day; in the history it follows the account of the great charge of the third day (and the heavy rain), so as_of is 3 to 4 July 1863, the night of 3-4 July: the days come from the order of the history, not from a printed day.",
+   "anchor": [
+    {
+     "text": "of the fourth. SIXTEENTH MAINE REGIMENT. 127 1863",
+     "offset": 232905
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0065",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "day_printed_not_used",
+    "what_is_wrong": "Note says 'the date of the evening is not in the passage' and 'the days come from the order of the history, not from a printed day', and as_of is the wide 3 to 4 July. The history's margin date for the entry that holds the quote is printed: the text layer shows the margin token 'Juh-4.' (July 4) beside 'The remnant of the Sixteenth is sadly depressed.' (offset 231744), 2,100 characters before the quote, with no other margin date between; the entry also says 'Worth rejoined the regiment on the morning of the fourth' and the quote follows in the same entry ('at ten o'clock p.m.'). The ten o'clock is therefore of 4 July.",
+    "proposed_correction": "as_of 1863-07-04 (inferred; day from the margin date of the entry, text layer 'Juh-4.' = July 4); rewrite the note to cite the margin date instead of 'no printed day'. Scan of Small (sixteenthmainere00smal) is not held, so the margin token is read from the layer only.",
+    "source_passage_evidence": "us-1c:0219 text layer offsets 231744 ('sadly depressed. Juh-4.'), 232905-233887 ('Worth rejoined the regiment on the morning of the fourth' ... 'Major Leavitt joined the regiment, and assumed command at ten o'clock p.m. The heavy rain'); other entries of the book print margin dates the same way ('juiy 25.', 'July 12.')."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0263",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0263",
+   "unit_id": "us-1c-3d-stannard-14vt",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifles, replacing old muskets",
+      "weapon_id": null,
+      "share": "all",
+      "note": "model not named"
+     }
+    ],
+    "note": "Benedict, Vermont in the Civil War: the replacement is undated; the history of the regiment ends with the Gettysburg campaign."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-10-06/1863-07-01",
+   "source_id": "us-1c:0221",
+   "part": null,
+   "printed_page": null,
+   "offset": 1030765,
+   "quote": "The regiment went into camp at Brattleboro on the 6th of October, and was at first armed with old muskets, which were subsequently replaced by Austrian rifles.",
+   "note": "Benedict, Vermont in the Civil War: the replacement is undated; the history of the regiment ends with the Gettysburg campaign. The unit is named by an anchor, not by the quote, so the line is inferred. The quotation stands in the chapter of the Fourteenth Regiment (anchor: its heading), not in that of the Thirteenth. The quoted passage and its anchors give no day; 6 October 1862 and 1 July 1863 are the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "THE FOURTEENTH REGIMENT. The companies which formed the Fourteenth regiment were recruited in the counties of Addison, Piutland and Bennington.",
+     "offset": 1026155
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "the history does not date the exchange of the old muskets for Austrian rifles: as_of runs from the arrival at Brattleboro on 6 October 1862 (the quotation) to 1 July 1863, the eve of the battle, as the note says; the day named near the quotation (18 January 1863) is another event",
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"Piutland\" and the scan of the held volume (the PDF of us-1c:0221, leaf 428, printed page 408) prints \"Rutland\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0263",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "day_too_wide_note_false",
+    "what_is_wrong": "Note says 'the replacement is undated' and as_of runs 6 October 1862 to 1 July 1863 (ASOF_WIDE waiver). The same book dates it: p. 418 ('While in Camp Vermont, the Fourteenth, Fifteenth and Sixteenth regiments exchanged the old French and Belgian muskets ... for Austrian and Enfield rifles'; Camp Vermont 5 November to 12 December 1862), which is the held source of the same unit and the basis of lines 0264/0265. The note's 'undated' is false and the span is far wider than the book allows.",
+    "proposed_correction": "as_of 1862-11-05/1862-12-12 (as 0264), or keep 6 Oct 1862 as the start only if the line is split; replace 'undated' by a cross-reference to Benedict p. 418 (Austrian and Enfield rifles, in Camp Vermont); remove the waiver.",
+    "source_passage_evidence": "vermontincivilwa02bene pdf 430 (p. 410, 300 dpi) 'armed with old muskets, which were subsequently replaced by Austrian rifles' and pdf 438 (p. 418) read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0438",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0438",
+   "unit_id": "us-1c-3d-stannard",
+   "field": "strength",
+   "value": {
+    "low": 2000,
+    "high": 2000,
+    "men": "not_stated",
+    "scope": "Second Vermont Brigade",
+    "text_figure": "nearly 2,000 muskets",
+    "note": "Benedict: nearly 2,000 muskets; a high-end estimate of a history, not a return."
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0221",
+   "part": null,
+   "printed_page": null,
+   "offset": 1138939,
+   "quote": "With its nearly 2,000 muskets, it undoubtedly looked like a division.",
+   "conflict": {
+    "key": "us-1c-3d-stannard|strength|estimate",
+    "alt": "A"
+   },
+   "note": "Benedict, Vermont in the Civil War vol. 2: the brigade as Colonel Meade saw it going into position; the 12th and 15th Vermont were with the train. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863.",
+   "anchor": [
+    {
+     "text": "the column was Stannard's Vermont brigade. It",
+     "offset": 1138452
+    }
+   ],
+   "hedge": {
+    "word": "nearly",
+    "bound": "approx"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0438",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "day_too_wide_tier",
+    "what_is_wrong": "as_of 1 to 3 July and note 'the quote does not state the day' are wrong: the quote (p. 455) lies in Benedict's section THE SECOND DAY with the side-heading 'Thursday, July 2.' (offsets 1121940-1122177, no later day heading before the quote), and the sentences just before it put the scene after 'General Sickles was wounded' and describe Wright's Georgia brigade being repulsed (Doubleday's footnote: 'contributed greatly to the victory of the next day'). The column Colonel Meade saw is the evening of 2 July, not a span of the battle. A day read from a heading is also not what a documented line may carry (DEC-QC19-TIER).",
+    "proposed_correction": "as_of 1863-07-02 (evening, the repulse of Wright's brigade, per the section 'THE SECOND DAY'); tier inferred (day from the section heading, not the quote); keep the 2,000 value with hedge 'nearly' and the note that the 12th and 15th Vermont were with the train.",
+    "source_passage_evidence": "vermontincivilwa02bene pdf 479 (printed p. 455, 300 dpi) 'With its nearly 2,000 muskets, it undoubtedly looked like a division.' read by eye; layer: 'THE SECOND DAY.' 1121940, 'Thursday, July 2.' 1122177, 'after General Sickles was wounded' ~1132400, quote 1138939."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0481",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0481",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "officer",
+   "value": {
+    "name": "Richard L. Ashhurst",
+    "rank": "Adjutant",
+    "rank_printed": "Adjutant",
+    "role": "staff",
+    "company": null,
+    "event": "wounded",
+    "note": "shot through the shoulder; held the remnants of several companies together in the retreat; the casualty list prints R. L. Ashurst"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0473",
+   "part": null,
+   "printed_page": null,
+   "offset": 265834,
+   "quote": "A little later Adjutant Ashhurst was shot through the shoulder",
+   "note": "Day: the passage (it begins \"A little later Adjutant Ashhurst was shot\") lies in chapter XIV of the regiment's history, headed \"Gettysburg first day\" (it opens \"On the morning of July 1\"); the next chapter opens on the 2d. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The day is the chapter's: the regiment's history headed 'Gettysburg first day' opens 'On the morning of July 1', beyond the characters the rule reads, and the next chapter opens on the 2d (as the note says)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0481",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_list",
+    "what_is_wrong": "Note says 'the casualty list prints R. L. Ashurst'. The history's own list of the wounded prints 'Adjutant R. L. Ashhurst, shoulder' (offset 333267, the anchor of 0480); 'Ashurst' is the spelling of Wister's report (OR27-1-R062 p. 333, 'Adjt. R. L. Ashurst ... through the arm'), of Dana, Doubleday, Rowley and Huidekoper.",
+    "proposed_correction": "note: 'Wister's report (OR27-1-R062 p. 333) prints Adjt. R. L. Ashurst; the history prints Ashhurst throughout'.",
+    "source_passage_evidence": "us-1c:0473 layer 333267; or27_find 'Ashurst' R062 p.333."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0484",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0484",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "officer",
+   "value": {
+    "name": "G. B. Perkins",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenant",
+    "role": "company",
+    "company": "C",
+    "event": "wounded",
+    "note": "commanding Company C; received a ball in the thigh; the roster of the history prints Gilbert B. Perkins"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0473",
+   "part": null,
+   "printed_page": null,
+   "offset": 266999,
+   "quote": "Lieutenant Perkins, commanding Company C, received a ball in the thigh",
+   "note": "Day: the passage (it begins \"Lieutenant Perkins, commanding Company C, received a\") lies in chapter XIV of the regiment's history, headed \"Gettysburg first day\" (it opens \"On the morning of July 1\"); the next chapter opens on the 2d. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The day is the chapter's: the regiment's history headed 'Gettysburg first day' opens 'On the morning of July 1', beyond the characters the rule reads, and the next chapter opens on the 2d (as the note says)."
+   },
+   "anchor": [
+    {
+     "text": "Private James Wilson. . . . . .4 Company C. First Lieutenant Gilbert B. Perkins. Sergeant Duffy B. Torbett. Sergeant Wilson N. Clark. Corporal",
+     "offset": 333955
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0484",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "name_form_not_printed",
+    "what_is_wrong": "value.name 'G. B. Perkins' is neither the quote ('Lieutenant Perkins') nor the anchor ('First Lieutenant Gilbert B. Perkins', the history's list of the wounded); it is the index's form ('Perkins, Lieut. G. B.'). Sibling lines 0483/0485 take the full name and 'First Lieutenant' from the same list. The note names only the roster.",
+    "proposed_correction": "name 'Gilbert B. Perkins', rank 'First Lieutenant' (rank_printed Lieutenant) as for 0485, note citing the list of the wounded and the index form G. B.",
+    "source_passage_evidence": "us-1c:0473 layer 334043 ('First Lieutenant Gilbert B. Perkins'), 874073 (index 'Perkins, Lieut. G. B.')."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0487",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0487",
+   "unit_id": "us-1c-3d-stone",
+   "field": "officer",
+   "value": {
+    "name": "Dalgliesh",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenant",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "of the brigade staff; brought the order to withdraw between half-past three and four o'clock; the full name is that of the roster and index of the history and of Colonel Stone's report"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0473",
+   "part": null,
+   "printed_page": null,
+   "offset": 269942,
+   "quote": "Lieutenant Dalgliesh, of the brigade staff, brought the order to withdraw",
+   "note": "Day: the passage (it begins \"Lieutenant Dalgliesh, of the brigade staff, brought\") lies in chapter XIV of the regiment's history, headed \"Gettysburg first day\" (it opens \"On the morning of July 1\"); the next chapter opens on the 2d. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0487",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_report_and_roster",
+    "what_is_wrong": "Note says the full name is 'that of the roster and index of the history and of Colonel Stone's report'. Stone's report (OR27-1-R061 p. 331) prints only 'Lieutenants Dalgliesh and Walters'; the roster of the history does not print him (searched 'gliesh'; only the index 'Dalgliesh, Lieut. Wm. M.' and the order of 6 Aug 1862 'Wm. M. Dalgliesh'); the full 'William M. Dalgliesh' is printed in Wister's report (R062 p. 334) and Dana's (R063 p. 337). The value also stays surname-only although the note claims a printed full name.",
+    "proposed_correction": "note: 'the history's index prints Dalgliesh, Lieut. Wm. M.; Wister (OR27-1-R062 p. 334) and Dana (R063 p. 337) print Lieuts. William M. Dalgliesh; Stone (R061 p. 331) prints Dalgliesh only'; consider name 'William M. Dalgliesh' (inferred line).",
+    "source_passage_evidence": "us-1c:0473 layer 858299 (index), 22966 (order); or27_find 'Dalgliesh' parts R061 p.331, R062 p.334, R063 p.337."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0498",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0498",
+   "unit_id": "us-1c",
+   "field": "strength",
+   "value": {
+    "low": 2500,
+    "high": 2500,
+    "men": "not_stated",
+    "scope": "First Corps left at the end of 1 July",
+    "text_figure": "only about 2,500 were left",
+    "note": "Warren, 1889, on the evening of 1 July; Doubleday: reduced at the close of the engagement to about 2,450."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0488",
+   "part": null,
+   "printed_page": null,
+   "offset": 47866,
+   "quote": "and now only about 2,500 were left.",
+   "anchor": [
+    {
+     "text": "Reynolds in command, and",
+     "offset": 45551
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "note": "No hour is printed; the text gives the end of the first day, so as_of is the date alone.",
+   "moment": "later in the day",
+   "distinct_basis": "This is the strength remaining at the close of the first day, a different quantity from the strength taken into the battle; it is stated by Warren (2,500) and by Doubleday (2,450) and the two are alternatives to each other.",
+   "conflict": {
+    "key": "us-1c|strength|left-at-end-of-1-july",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0498",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "time_of_day_not_printed",
+    "what_is_wrong": "value.note says Warren's 2,500 is 'on the evening of 1 July'; the passage prints no time of day ('now only about 2,500 were left', after forming a line among the gravestones, before 'That night'), and the line's own extra note says 'No hour is printed'. The scope 'left at the end of 1 July' is likewise a reading.",
+    "proposed_correction": "note: 'after the retreat to the Seminary/Cemetery Hill on 1 July (the passage prints no hour; the next sentence says \"That night\")'.",
+    "source_passage_evidence": "tworeunionsof00warr pdf 30-31 (300 dpi): 'and now only about 2,500 were left. That night our regiment mustered seventy-five men and three officers'; digits read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0503",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0503",
+   "unit_id": "us-1c-2d-baxter-88pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "muskets, a species of ancient weapon difficult to classify",
+      "weapon_id": null,
+      "share": "all",
+      "note": "pattern not stated"
+     }
+    ],
+    "note": "Vautier, at Camp Moore near the Capitol, October 1861. A search of the whole text for arms words found no later statement of the regiment's arms but an anecdote of 1864 with a private's Enfield."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-10-15",
+   "source_id": "us-1c:0489",
+   "part": null,
+   "printed_page": null,
+   "offset": 30598,
+   "quote": "On October 15 the men received muskets, a species of ancient weapon difficult to classify",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0503",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_place",
+    "what_is_wrong": "Note says 'at Camp Moore near the Capitol, October 1861'. The history says the regiment left Camp Moore on 12 October 1861 for Alexandria and 'On October 15 the men received muskets' at Alexandria (encamped near the Episcopal Church; moved into the town on the 18th); at Camp Moore the sentries had no guns and carried clubs.",
+    "proposed_correction": "note: 'Vautier, at Alexandria, Va., 15 October 1861 (the regiment had left Camp Moore on 12 October); the men had had no guns at Camp Moore.' Value and as_of 1861-10-15 stand.",
+    "source_passage_evidence": "hist88thpennvol00vautrich pdf 32 (printed p. 20, 300 dpi) 'On October 15 the men received muskets, a species of ancient weapon difficult to classify' read by eye; layer offsets 27363 (Camp Moore, clubs), ~29900 ('remained in this camp until October 12, 1861 ... proceeded to Alexandria')."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0510",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0510",
+   "unit_id": "us-1c-2d-baxter-88pa",
+   "field": "officer",
+   "value": {
+    "name": "Cuskaden",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenants",
+    "role": "company",
+    "company": null,
+    "event": "wounded",
+    "note": "the roster of the history also says wounded at Gettysburg; later captain of Company D"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0489",
+   "part": null,
+   "printed_page": null,
+   "offset": 247442,
+   "quote": "among the latter Major Foust (Captain Mass succeeding in command) ; Lieutenants Ninesteel and Cuskaden",
+   "anchor": [
+    {
+     "text": "plain view, Evans EIGHTY-EIGHTH PENNA. VOLS. 107 remarked,",
+     "offset": 244864
+    }
+   ],
+   "note": "Day: the passage lies in the first-day narrative of the regiment's history (chapter XVI opens \"The first day of July, 1863, dawned clear and warm\"); the 2d is first named after the quote. The unit is named by an anchor, not by the quote, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0510",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "given_name_dropped",
+    "what_is_wrong": "Name left 'Cuskaden' although the same note cites the held roster, which prints Robert E. Cuskaden (2d Lt. 18 Jan 1863, Capt. Co. D 17 Feb 1864, 'wounded at Gettysburg'); the sibling line 0509 takes the given names from the roster. The roster also holds another Cuskaden (George C., musician), so the surname alone is ambiguous.",
+    "proposed_correction": "name 'Robert E. Cuskaden', rank Lieutenant (2d Lt. from 18 Jan 1863), note citing the roster entry.",
+    "source_passage_evidence": "hist88thpennvol00vautrich layer 639814 ('Robert E. Cuskaden. Aug. 30, '61 To 2d Lt., Jan. 18, '63; to Capt. Co. D, Feb. 17, '64; wounded at Gettysburg'), 619929 (George C. Cuskaden)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0496",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0496",
+   "unit_id": "us-1c",
+   "field": "strength",
+   "value": {
+    "low": 8200,
+    "high": 8200,
+    "men": "not_stated",
+    "scope": "First Corps going into the battle (1 to 3 July)",
+    "text_figure": "8,200 men",
+    "note": "Gates, 1879: the corps went into battle with 8,200 men and came out with 2,450, so 5,750 killed, wounded and captured; the same figures as Doubleday, whom the author cites on the first day."
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0490",
+   "part": null,
+   "printed_page": null,
+   "offset": 1054794,
+   "quote": "It went into battle with 8,200 men and came out with but 2,450",
+   "conflict": {
+    "key": "us-1c|strength|entering-battle-b",
+    "alt": "C"
+   },
+   "anchor": [
+    {
+     "text": "whole day.\" The First corps was nearly annihilated.",
+     "offset": 1054733
+    }
+   ],
+   "note": "The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0496",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_too_wide / note_false",
+    "what_is_wrong": "as_of is the span 1-3 July and the note says the quote and surrounding text state no day, but the figure is an entry-moment statement (went into battle) printed on p.450 under the running head \"GETTYSBURG CAMPAIGN - FIRST DAY\", right after the 1 July diary/dispatch quotations (\"July 1st ... First and Eleventh corps engaged\"); the corps was engaged on 1 July only (2-3 July reserve). The sibling lines A and B of the same conflict set are dated 1 July.",
+    "proposed_correction": "as_of 1863-07-01; note: running head FIRST DAY and the 1 July context print the day; drop the \"no day stated\" sentence.",
+    "source_passage_evidence": "p.450 head \"GETTYSBURG CAMPAIGN-FIRST DAY. [1863.\"; \"The First corps was nearly annihilated. It went into battle with 8,200 men and came out with but 2,450 - 5,750 killed, wounded and captured.\""
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0514",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0514",
+   "unit_id": "us-1c-1d-cutler-84ny",
+   "field": "strength",
+   "value": {
+    "low": 356,
+    "high": 356,
+    "men": "officers_and_men",
+    "text_figure": "356 OFFICERS AND MeN",
+    "note": "Inscription of the regiment's monument as printed in the souvenir of the dedication of 19 October 1887; the same figure as the address in New York at Gettysburg vol. 2; the OCR prints Men as MeN."
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-1c:0492",
+   "part": null,
+   "printed_page": null,
+   "offset": 2714,
+   "quote": "TOOK INTO TOE ENGAGEMENT 356 OFFICERS AND MeN, AND, BY THE WaR DEPARTMENT RECORDS, LOST DURING THE THREE DAYS 217.",
+   "note": "The inscription gives the losses of the three days beside the number taken into the engagement; it does not say 356 is the number of 1 July. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0514",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_wide",
+    "what_is_wrong": "Inscription sentence is anchored \"On this spot at 10.30 A.M., July 1, 1863 ... took into the engagement 356\"; the engagement (entry figure) is the 1 July one, losses alone are \"during the three days\". as_of 1-3 July and note \"does not say 356 is the number of 1 July\" arguable; also note calls NY at Gettysburg vol.2 p.689 \"the address\" (it prints the inscription text as anchor of 0267).",
+    "proposed_correction": "Arguably as_of 1863-07-01 with the three-day loss in value.note.",
+    "source_passage_evidence": "Souvenir p.7-8 inscription: \"On this spot, at 10.30 A.M., July 1, 1863, this Regiment ... TOOK INTO THE ENGAGEMENT 356 OFFICERS AND MEN, AND, BY THE WAR DEPARTMENT RECORDS, LOST DURING THE THREE DAYS 217.\""
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0516",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0516",
+   "unit_id": "us-1c-3d-stannard-13vt",
+   "field": "officer",
+   "value": {
+    "name": "Stephen F. Brown",
+    "rank": "First Lieutenant",
+    "rank_printed": "First Lieutenant",
+    "role": "company",
+    "company": "K",
+    "event": "other",
+    "note": "relieved of his sword on the march when arrested for taking water, released on the morning of 2 July; he went into the battle with a camp hatchet and used it, his sword being in the wagon train"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-29/1863-07-02",
+   "source_id": "us-1c:0493",
+   "part": null,
+   "printed_page": null,
+   "offset": 476312,
+   "quote": "First Lieutenant Stephen F. Brown of Company K prompted only by motives of humanity",
+   "note": "The quote does not state a day and neither does the passage for the arrest: Lieutenant Brown was arrested for fetching water on the march through Maryland, the narrator says Stannard taught the enforcement of the order 'two days back' (counted from the evening of 1 July, when he writes), so as_of begins on 29 June as an inference; the release was 'in the early morning of July 2nd', and the hatchet and the captured sword belong to the battle days, so it ends with the release on 2 July (the hatchet and the captured sword are other matters). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The passage does not date the arrest, which falls on the march through Maryland: Lieutenant Brown was arrested for fetching water before the battle, so the 1 July the probe found dates the fighting and not the arrest; as_of runs from 29 June (an inference counted back from the evening of 1 July, see the note) to the release on the early morning of 2 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0516",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "fact_not_in_quote",
+    "what_is_wrong": "Quote carries only name, rank and company (\"First Lieutenant Stephen F. Brown of Company K prompted only by motives of humanity\"); value/note facts (arrest, relieved of sword, release on early morning of July 2nd, camp hatchet, sword in wagon train, \"two days back\") are in the following 1,500 characters and no anchor holds them. Scan p.229 (pdf p.241) read: \"July 2nd\", \"two days back\" confirmed.",
+    "proposed_correction": "Lengthen quote/add anchors for the arrest and release sentences.",
+    "source_passage_evidence": "Sturtevant p.229: \"for this act Lieutenant Brown was placed under arrest and relieved of his sword ... release from arrest had been procured in the early morning of July 2nd, but his sword was miles distant in the wagon train\"."
+   }
+  ]
+ }
+]

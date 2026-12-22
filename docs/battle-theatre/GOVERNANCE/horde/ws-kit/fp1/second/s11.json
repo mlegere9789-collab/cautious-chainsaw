@@ -1,0 +1,1213 @@
+[
+ {
+  "id": "us-2c-1d:0445",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0445",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "row": [
+     525,
+     7151,
+     8933,
+     516,
+     6426,
+     null,
+     60,
+     13,
+     527,
+     22
+    ],
+    "row_columns": [
+     "present_for_duty_officers",
+     "present_for_duty_men",
+     "aggregate_present",
+     "equipped_infantry_officers",
+     "equipped_infantry_men",
+     "equipped_cavalry_officers",
+     "equipped_cavalry_men",
+     "equipped_artillery_officers",
+     "equipped_artillery_men",
+     "pieces_of_artillery"
+    ],
+    "label_read": "Second Army Corps (Hays)",
+    "low": 7151,
+    "high": 7151,
+    "men": "enlisted_only",
+    "officers": 525,
+    "scope": "Second Army Corps, July 31 (under Hays)"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-31",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 152,
+   "offset": 529739,
+   "quote": "Second Army Cforps (Hays)",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 176,
+    "dpi": 240
+   },
+   "checks": [
+    "the officers, men, aggregate present and infantry-men columns of the 15 rows add to the printed totals 5,145, 80,923, 100,152 and 59,126 (checked by hand)"
+   ],
+   "note": "Abstract from returns of the Army of the Potomac, July 31 1863 (OR27-1-R008 p. 152): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; the row is headed \"Second Army Corps (Hays)\"; figures read from the scan at 240 dpi.",
+   "anchor": [
+    {
+     "text": "587 2 9,591 47 64 Artillery Beserve (Tyler) 36 697 78 Total 6,898 86,949 106,623 4,695 64,606 550 9,860 190 6,484 330 JULY 31, 1863.",
+     "offset": 529048
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0445",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "checks_claim_not_reproducible",
+    "what_is_wrong": "The check says the aggregate-present column of the 15 rows adds to the printed 100,152 (checked by hand). On the cells as the scan prints them it adds to 100,202 (40+2,003+452+379+57+6+9,032+8,933+15,129+11,430+15,513+11,857+8,950+13,984+2,437); one smeared cell (Engineer Brigade 452 or similar) is off by 50. The Hays cells (525, 7,151, 8,933, 516, 6,426, 60, 13, 527, 22) are right; officers, men and infantry-men columns do add (5,145; 80,923; 59,126).",
+    "proposed_correction": "State that officers, men and infantry-men columns add and that the aggregate column differs by 50 on the cells as read (a smeared cell elsewhere), as us-2c-1d:0441 does for 20 July.",
+    "source_passage_evidence": "scan p.152 (pdf 176, 300 and 600 dpi) JULY 31 table, Second Army Corps (Hays) 525 7,151 8,933 | 516 6,426 | - 60 | 13 527 | 22; printed total 100,152."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0141",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0141",
+   "unit_id": "us-1c-1d",
+   "field": "strength",
+   "value": {
+    "low": 1602,
+    "high": 1602,
+    "men": "officers_and_men",
+    "scope": "First Division, First Army Corps",
+    "row": [
+     144,
+     1458,
+     null,
+     null,
+     1602
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "label_read": "First Army Corps: 144 124 144 1,458 906 2,125 1,602 1,030",
+    "identity": {
+     "sum": [
+      0,
+      1
+     ],
+     "equals": 4
+    },
+    "note": "Consolidated field return of 4 July, present for duty: 144 officers and 1,458 men, aggregate 1,602. The OCR gives the three divisions' columns as one run of figures."
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 530560,
+   "quote": "First Army Corps: 144 124 144 1,458 906 2,125 1,602 1,030",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 200
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0141",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_peers",
+    "what_is_wrong": "Tier inferred because 'the quote does not name the unit', but the scan prints the row 'First Division' under 'First Army Corps:' and the same table's division rows of us-11c, us-12c, us-3c-2d are documented on the same footing (us-1c:0143 is documented).",
+    "proposed_correction": "Align the tier of the First Corps division rows with the other division rows of the 4 July return (one convention for all).",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return First Army Corps: First Division 144 1,458 1,602; 144+1,458=1,602."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0142",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0142",
+   "unit_id": "us-1c-2d",
+   "field": "strength",
+   "value": {
+    "low": 1030,
+    "high": 1030,
+    "men": "officers_and_men",
+    "scope": "Second Division, First Army Corps",
+    "row": [
+     124,
+     906,
+     null,
+     null,
+     1030
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "label_read": "First Army Corps: 144 124 144 1,458 906 2,125 1,602 1,030",
+    "identity": {
+     "sum": [
+      0,
+      1
+     ],
+     "equals": 4
+    },
+    "note": "Consolidated field return of 4 July, present for duty: 124 officers and 906 men, aggregate 1,030 (the OCR prints 1,080)."
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 530560,
+   "quote": "First Army Corps: 144 124 144 1,458 906 2,125 1,602 1,030",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 200
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0142",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_ocr_figure_vs_quote_tier",
+    "what_is_wrong": "value.note says '(the OCR prints 1,080)' but the line's own quote (the held text layer) prints 1,030; 1,080 is only a second engine's reading (qc25 FIGURETOKENS), not said. Also tier inferred because the quote does not name the division, while the same table's division rows (us-1c:0143, us-11c:0161-0163, us-12c:0136) are documented on the scan row label.",
+    "proposed_correction": "Say 'a second OCR engine reads 1,080; the held text layer and the scan print 1,030'; align tier with the peer division rows (documented where the scan row prints 'Second Division') or make peers inferred.",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return First Army Corps: Second Division 124 906 1,030 (124+906=1,030); layer at offset 530560 prints 1,030."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0167",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0167",
+   "unit_id": "us-5c-2d",
+   "field": "strength",
+   "value": {
+    "low": 3022,
+    "high": 3022,
+    "men": "officers_and_men",
+    "officers": 188,
+    "enlisted": 2834,
+    "scope": "Second Division, Fifth Army Corps (infantry)",
+    "row": [
+     188,
+     2834,
+     null,
+     null,
+     3022
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1
+     ],
+     "equals": 4
+    },
+    "label_read": "Second Division"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531255,
+   "quote": "Fifth Army Corps: First Division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote of the return says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\" and the Twelfth \"for duty equipped\": the Fifth Corps figures are present for duty. The columns are infantry officers and men, artillery officers and men, aggregate.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0167",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_quote_names_other_unit",
+    "what_is_wrong": "The quote 'Fifth Army Corps: First Division' prints only the First Division label, but the line is the Second Division row (188 / 2,834 / 3,022). The note is word for word that of us-5c:0166 and never says the OCR runs the three division rows together or that the Second Division figures are the second of each group (the other division lines of the same table say so). The line is documented although neither the quote nor an anchor prints 'Second Division'.",
+    "proposed_correction": "Add to the note that the layer drops the 'Second Division' and 'Third Division' labels and runs the rows together (figures of the Second Division are the second of each group, as us-5c:0165's anchor shows), or add that anchor; if the table-row convention is not read as the scan row naming its unit, tier inferred as for us-1c:0142.",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return prints Fifth Army Corps: First Division 237 3,235 3,472 / Second Division 188 2,834 3,022 / Third Division 201 2,414 2,615 / Artillery Brigade 14 430 444; 188+2,834=3,022 correct; figures themselves right."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0168",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0168",
+   "unit_id": "us-5c-3d",
+   "field": "strength",
+   "value": {
+    "low": 2615,
+    "high": 2615,
+    "men": "officers_and_men",
+    "officers": 201,
+    "enlisted": 2414,
+    "scope": "Third Division, Fifth Army Corps (infantry)",
+    "row": [
+     201,
+     2414,
+     null,
+     null,
+     2615
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1
+     ],
+     "equals": 4
+    },
+    "label_read": "Third Division"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531255,
+   "quote": "Fifth Army Corps: First Division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote of the return says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\" and the Twelfth \"for duty equipped\": the Fifth Corps figures are present for duty. The columns are infantry officers and men, artillery officers and men, aggregate.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0168",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_quote_names_other_unit",
+    "what_is_wrong": "Same as us-5c:0167: the quote names the First Division, the value is the Third Division row (201 / 2,414 / 2,615) and the note is the First Division's text with no statement that the rows are run together.",
+    "proposed_correction": "As for us-5c:0167 (note says the Third Division figures are the third of each group; anchor of the run or tier inferred).",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return Third Division 201 2,414 2,615; 201+2,414=2,615 (text layer misprints 2,616); figures right."
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0193",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0193",
+   "unit_id": "us-6c",
+   "field": "strength",
+   "value": {
+    "low": 12832,
+    "high": 12832,
+    "men": "aggregate",
+    "scope": "Sixth Army Corps: three divisions (headquarters and cavalry companies not in the table) and the Artillery Brigade",
+    "row": [
+     783,
+     11042,
+     29,
+     978,
+     12832
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "equals": 4
+    },
+    "label_read": "Total Sixth Army Corps"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531623,
+   "quote": "Total Sixth Army Corps 783 11,012 29 978 12,832",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "checks": [
+    "783 + 11,042 + 29 + 978 = 12,832",
+    "first, second and third division rows 4,173 + 3,424 + 4,228 + artillery brigade 1,007 = 12,832"
+   ],
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). Its footnote says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\", the Twelfth \"for duty equipped\"; the Sixth Corps is not named, so the kind of figure is not stated for this corps and is read as the one of its returns of 30 June and 10 July (present for duty): an inference. Figures read from the scan; the row adds up. The OCR prints the infantry men as 11,012; the scan reads 11,042 (287 + 215 + 281 officers = 783; 3,886 + 3,209 + 3,947 men = 11,042; with 29 + 978 artillery, 12,832).",
+   "anchor": [
+    {
+     "text": "9,553 Sixth Army Corps: 287 215 281 3,886 3,209 3,947 4,173 3,424 4,228 Artillery Brigade 29 978 1,007",
+     "offset": 531491
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-04",
+     "offset": 530466,
+     "text": "JULY 4, 1863. 153 Strength.* Command."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0193",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_scope_fact_not_printed",
+    "what_is_wrong": "value.scope says '(headquarters and cavalry companies not in the table)'. The return's footnotes name no headquarters or cavalry of the Sixth Corps (the \u2016 footnote concerns the army's general headquarters, Cavalry Corps and Artillery Reserve); 'cavalry companies' of the Sixth Corps is in neither quote, anchor nor note.",
+    "proposed_correction": "Drop the parenthesis or source it (page of the Sixth Corps organization) in the note.",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return Total Sixth Army Corps 783 11,042 29 978 12,832 (783+11,042+29+978=12,832); no Sixth Corps headquarters/cavalry row or footnote."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0164",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0164",
+   "unit_id": "us-11c",
+   "field": "strength",
+   "value": {
+    "low": 5513,
+    "high": 5513,
+    "men": "aggregate",
+    "row": [
+     301,
+     4718,
+     10,
+     484,
+     5513
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "equals": 4
+    },
+    "label_read": "Total Eleventh Army Corps"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531812,
+   "quote": "Total Eleventh Army Corps 301 4,718 10 484 6,518",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "checks": [
+    "301 + 4,718 + 10 + 484 = 5,513",
+    "division rows 1,182 + 2,109 + 1,728 + artillery brigade 494 = 5,513"
+   ],
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). Its footnote says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\", the Twelfth \"for duty equipped\"; the Eleventh Corps is named, so the figure is present for duty. The figures were read from the scan; each row adds up. The OCR lost the row labels of the three divisions and runs the rows together (figures of the First, Second and Third Division are the first, second and third of each group). The OCR prints the aggregate as 6,518; the scan reads 5,513, which is 301 + 4,718 + 10 + 484 and also 1,182 + 2,109 + 1,728 + 494.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0164",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "caveat_not_carried",
+    "what_is_wrong": "The total includes the Artillery Brigade (10 / 484), whose row carries footnote \u2021 'Does not include Battery K, First Ohio Light Artillery'; the total's note and scope do not carry that caveat (DEC-QC25C-VALUES: a source's own caveat travels with its figure). us-art-corps:0305 carries it.",
+    "proposed_correction": "Add the Battery K caveat to the note and value.note of the total.",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return Artillery Brigade\u2021 10 484 494; footnote \u2021 Does not include Battery K, First Ohio Light Artillery; total 301 4,718 10 484 5,513."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0139",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0139",
+   "unit_id": null,
+   "unit_name": "10th Maine Infantry (four companies), Provost Guard",
+   "parent_unit_id": "us-12c",
+   "field": "strength",
+   "value": {
+    "low": 170,
+    "high": 170,
+    "men": "officers_and_men",
+    "officers": 6,
+    "enlisted": 164,
+    "scope": "10th Maine Infantry (provost guard)",
+    "row": [
+     6,
+     164,
+     null,
+     null,
+     170
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1
+     ],
+     "equals": 4
+    },
+    "label_read": "10th Maine Infantry"
+   },
+   "basis": "effective_total",
+   "basis_note": "\"for duty equipped\" (footnote of the return)",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531876,
+   "quote": "Twelfth Army Corps; 275 167 83 6 4,088 3,287 1,379 164 4,363 3,454 1,462 170",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote says the Twelfth Corps reported \"for duty equipped\" (the First, Second, Fifth and Eleventh \"present for duty\", the Third \"effective strength\"); the contract has no token of that name and the nearest is effective_total. The OCR scrambles the rows, so the figures were read from the scan and each row was added up. The Artillery Brigade of the corps (9 officers, 299 men) is a row of its own and is not in the division rows. The OCR prints the rows of the First Division, Second Division, Lockwood's brigade and the 10th Maine as columns after the corps heading; the quote is that heading with the figures.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0139",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "unit_name_not_printed_documented",
+    "what_is_wrong": "Value.scope '10th Maine Infantry (provost guard)' and top-level unit_name '10th Maine Infantry (four companies), Provost Guard' carry 'provost guard' and 'four companies', which the 4 July return does not print: the row prints only '10th Maine Infantry' and the quote (the Twelfth Corps run) does not name the regiment at all. The words come from the organization table (us-12c:0004) and no note names a page for them (DEC-QC24C-TABLEHEADING (2)); the line is documented.",
+    "proposed_correction": "Drop '(provost guard)' / '(four companies), Provost Guard' from the line's scope and unit_name, or keep them and make the line inferred with a note naming the report and page of the organization table that prints them.",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return prints '10th Maine Infantry' 6 / 164 / 170 under Twelfth Army Corps, no word 'provost' or 'four companies' on the page."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0135",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0135",
+   "unit_id": "us-12c",
+   "field": "strength",
+   "value": {
+    "low": 9757,
+    "high": 9757,
+    "men": "officers_and_men",
+    "officers": 540,
+    "enlisted": 9217,
+    "scope": "Twelfth Army Corps, with its Artillery Brigade",
+    "row": [
+     531,
+     8918,
+     9,
+     299,
+     9757
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "equals": 4
+    },
+    "label_read": "Total Twelfth Army Corps"
+   },
+   "basis": "effective_total",
+   "basis_note": "\"for duty equipped\" (footnote of the return)",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531981,
+   "quote": "Artillery Brigades 9 299 308 631 8,918 9 299 9,757",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote says the Twelfth Corps reported \"for duty equipped\" (the First, Second, Fifth and Eleventh \"present for duty\", the Third \"effective strength\"); the contract has no token of that name and the nearest is effective_total. The OCR scrambles the rows, so the figures were read from the scan and each row was added up. The Artillery Brigade of the corps (9 officers, 299 men) is a row of its own and is not in the division rows. Total row: 531 + 8,918 infantry, 9 + 299 artillery, 9,757 aggregate; the OCR quote is the end of the artillery row and the total.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0135",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "caveat_not_carried",
+    "what_is_wrong": "The total (scope 'Twelfth Army Corps, with its Artillery Brigade') includes the Artillery Brigade row, footnote \u00a7 'Does not include Battery M, First New York Light Artillery'; the note says the brigade is a row of its own but not this caveat, which us-art-corps:0306 carries.",
+    "proposed_correction": "Add the Battery M caveat to note and scope of the total.",
+    "source_passage_evidence": "scan p.153 (pdf 177, 300 dpi) 4 July return Artillery Brigade\u00a7 9 299 308; footnote \u00a7 Does not include Battery M; Total Twelfth Army Corps 531 8,918 9 299 9,757."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0449",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0449",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "low": 6973,
+    "high": 6973,
+    "men": "enlisted_only",
+    "officers": 575,
+    "scope": "Second Army Corps, infantry, 14 July (under Hays)",
+    "row": [
+     575,
+     6973,
+     3,
+     12,
+     17,
+     725,
+     8305
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "cavalry_officers",
+     "cavalry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "equals": 6
+    },
+    "label_read": "Second Army Corps (Hays)"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-14",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 154,
+   "offset": 532653,
+   "quote": "Consolidated field return of the Army of the Potomac - Continued. JULY 14, 1863.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 178,
+    "dpi": 240
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 14 July 1863 (OR27-1-R008 p. 154): columns infantry, cavalry and artillery (officers, men) and aggregate; the row is headed \"Second Army Corps (Hays)\" (the OCR drops the corps labels of this table, so the quotation is the heading of the return); figures read from the scan at 240 dpi. The return is headed \"Strength\"; the kind of figure is stated in the footnote of the return of 4 July (p. 153: the Second Corps reported \"present for duty\")."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0449",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_basis_kind_not_printed",
+    "what_is_wrong": "Documented at basis present_for_duty, but the 14 July return is headed only 'Strength.'; the kind (present for duty) is read from the footnote of the 4 July return on p.153, as the note itself says. The quote is the dateline of the return, which names neither the corps nor the kind. Peers that read a kind from elsewhere are inferred (us-6c:0190-0193, us-cav:0177-0184) and DEC-QC27B-BASISKIND asks that an unnamed kind be said.",
+    "proposed_correction": "Make the line inferred (kind and unit read from another page/row label) or basis estimate_in_report with value.note 'the return prints Strength only; the kind is not named', keeping the note's explanation.",
+    "source_passage_evidence": "scan p.154 (pdf 178, 300 dpi) JULY 14 table headed 'Strength.' with columns Infantry/Cavalry/Artillery/Aggregate, no footnote naming a kind; row Second Army Corps (Hays) 575 6,973 | 3 12 | 17 725 | 8,305 (575+6,973+3+12+17+725=8,305). Figures right (text layer 676 / 6,978)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0450",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0450",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "low": 8305,
+    "high": 8305,
+    "men": "aggregate",
+    "scope": "Second Army Corps, 14 July (under Hays): infantry, cavalry and artillery",
+    "row": [
+     575,
+     6973,
+     3,
+     12,
+     17,
+     725,
+     8305
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "cavalry_officers",
+     "cavalry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "equals": 6
+    },
+    "label_read": "Second Army Corps (Hays)"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-14",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 154,
+   "offset": 532653,
+   "quote": "Consolidated field return of the Army of the Potomac - Continued. JULY 14, 1863.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 178,
+    "dpi": 240
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 14 July 1863 (OR27-1-R008 p. 154): columns infantry, cavalry and artillery (officers, men) and aggregate; the row is headed \"Second Army Corps (Hays)\" (the OCR drops the corps labels of this table, so the quotation is the heading of the return); figures read from the scan at 240 dpi. The return is headed \"Strength\"; the kind of figure is stated in the footnote of the return of 4 July (p. 153: the Second Corps reported \"present for duty\")."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0450",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "tier_basis_kind_not_printed",
+    "what_is_wrong": "Same as us-2c-1d:0449: aggregate 8,305 of the 14 July return is documented at present_for_duty although the return prints only 'Strength.' and the kind is read from p.153's footnote for 4 July.",
+    "proposed_correction": "Same correction as us-2c-1d:0449.",
+    "source_passage_evidence": "scan p.154 row Second Army Corps (Hays) aggregate 8,305; sum of the six cells = 8,305."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0029",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0029",
+   "unit_id": "US.SUP.ENGINEER",
+   "field": "roster",
+   "value": {
+    "designation": "Engineer Brigade, Army of the Potomac (pioneers and engineers)",
+    "kind": "group",
+    "place": "General headquarters",
+    "engaged": "no",
+    "detail": "the footnote of the heading prints 'Not engaged' with an exception for the regular battalion; it does not say that the regular battalion was engaged"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 155,
+   "offset": 535807,
+   "quote": "ENGINEER BRIGADE.^ Brig. Gen. Henry W. Benham. 15th New York (three companies), Maj. Walter L. Cassin. 50th New York, Col. William H. Pettes.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.' The anchor carries the footnote of the heading; the footnote says 'Not engaged' and adds that, with the exception of the regular battalion, the brigade was ordered to Washington on 1 July and arrived there on 3 July, so the value says no and does not say that the regular battalion was engaged.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the unit's own heading, ENGINEER BRIGADE, which is the unit; the plan's name 'Engineer Brigade' has no further token to match"
+   },
+   "anchor": [
+    {
+     "text": "Not engaged. With exception of the regular battalion",
+     "offset": 537236
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0029",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "detail_misplaces_footnote_exception",
+    "what_is_wrong": "value.detail says the footnote 'prints Not engaged with an exception for the regular battalion'; the printed exception belongs to the second sentence (ordered to Washington), not to 'Not engaged'. The value engaged 'no' is right; the detail wording, and the designation gloss '(pioneers and engineers)' which the table does not print, are the arguable parts. Same fault as army-hq:0025 (defect).",
+    "proposed_correction": "detail: \"Footnote: 'Not engaged'; with the exception of the regular battalion the brigade was ordered to Washington on 1 July from Beaver Dam Creek and arrived there on 3 July.\" Designation: 'Engineer Brigade, Army of the Potomac' (drop the unprinted gloss or say it is the plan's label).",
+    "source_passage_evidence": "scan p.155 (pdf 179, 300 dpi, read by eye) footnote \u2021 as quoted under army-hq:0025; heading prints only 'ENGINEER BRIGADE.\u2021 Brig. Gen. Henry W. Benham.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0025",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0025",
+   "unit_id": null,
+   "unit_name": "United States Engineer Battalion",
+   "parent_unit_id": "us-aop-hq",
+   "field": "roster",
+   "value": {
+    "designation": "United States Engineer Battalion",
+    "kind": "battalion",
+    "place": "Engineer Brigade, general headquarters",
+    "engaged": "not_stated",
+    "detail": "Footnote of the Engineer Brigade: not engaged, with exception of the regular battalion; the footnote does not say whether the regular battalion was engaged."
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 155,
+   "offset": 535976,
+   "quote": "United States Battalion, Capt. George H. Mendell.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 179,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads MendeU; the scan reads Mendell. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.' The quote does not print United States Engineer Battalion; it is read from the report heading or the surrounding passage."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0025",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_states_what_source_does_not_say",
+    "what_is_wrong": "value.engaged is not_stated and value.detail says 'Footnote of the Engineer Brigade: not engaged, with exception of the regular battalion; the footnote does not say whether the regular battalion was engaged'. The footnote is two sentences: 'Not engaged.' (a complete sentence for the whole brigade) and 'With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.' The exception qualifies only the order to Washington, not 'Not engaged'. So the footnote does say the brigade, which includes the United States Battalion listed under the heading, was not engaged; the detail attaches the exception to the wrong clause and denies a statement the source prints. Siblings army-hq:0021 and 0023 carry engaged 'no' from the same footnote.",
+    "proposed_correction": "engaged: 'no' (tier stays inferred, the quote does not print the arm 'Engineer'); detail: \"Footnote of the Engineer Brigade: 'Not engaged'; the regular battalion alone was not ordered to Washington on 1 July (the brigade's other regiments were).\" Same correction of wording in army-hq:0029 detail.",
+    "source_passage_evidence": "scan p.155 (pdf 179, 300 dpi, read by eye) prints 'ENGINEER BRIGADE.\u2021 ... United States Battalion, Capt. George H. Mendell.' and, at the foot, '\u2021 Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.' (full stop after 'Not engaged'; the exception sits in the second sentence with 'ordered to Washington'). army-hq.REPORT.md line 30 itself reads it so: 'the Engineer Brigade, except the regular battalion, was ordered to Washington on 1 July'."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0076",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0076",
+   "unit_id": "us-1c-2d-paul-107pa",
+   "field": "commander",
+   "value": {
+    "name": "Emanuel D. Roath",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "commanding the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 538306,
+   "quote": "107th Pennsylvania: Lieut. Col. James MacThomson. Capt. Emanuel X). Roath."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0076",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote_name_letter_unmarked",
+    "what_is_wrong": "the quote is the text layer verbatim, 'Capt. Emanuel X). Roath.', while value.name is 'Emanuel D. Roath' (the scan prints D.). The line is not quote_mode ocr_corrected and neither note nor image_read records the correction of the initial (sibling lines us-1c:0069, 0072, 0073 mark their corrections ocr_corrected). The value is right; the quote as stored does not support the initial and the correction is undocumented. us-1c:0074 (roster) carries the same quote but no name in value.",
+    "proposed_correction": "quote_mode ocr_corrected with quote 'Capt. Emanuel D. Roath.' (and the same for us-1c:0074), or a note: 'The OCR reads \"X).\" for D.; the scan (p. 156) reads Emanuel D. Roath.'",
+    "source_passage_evidence": "scan p.156 (pdf 180, 300 dpi, read by eye) prints '107th Pennsylvania: Lieut. Col. James MacThomson. Capt. Emanuel D. Roath.' (pen marks over the 'a' of James and the 'u' of Emanuel; the D. is clear). Text layer offset 538306: 'Capt.  Emanuel  X).  Roath.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0085",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0085",
+   "unit_id": "us-1c-2d-baxter-11pa",
+   "field": "roster",
+   "value": {
+    "designation": "11th Pennsylvania",
+    "kind": "regiment",
+    "place": "Second Brigade, Second Division, First Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 538648,
+   "quote": "11th Pennsylvania:* Col. Richard Coulter. Capt. Benjamin F. Haines. Capt. John B. Overmyer.",
+   "note": "The 11th Pennsylvania is marked with an asterisk; the footnote (p. 156) reads 'Transferred, in afternoon of July 1, to the First Brigade.'"
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0085",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "place_ignores_printed_transfer",
+    "what_is_wrong": "roster value.place is 'Second Brigade, Second Division, First Army Corps' for as_of 1863-07-01/1863-07-03, but the table's own footnote on the 11th Pennsylvania reads 'Transferred, in afternoon of July 1, to the First Brigade.' (the regiment is not in the First Brigade list; the note quotes the footnote but the value says nothing of it). For 2 and 3 July the place is First Brigade; the sibling casualty line us-1c:0198 already says 'in Paul's brigade'. The datum printed in the footnote is carried only in the note, not in value.detail.",
+    "proposed_correction": "value.detail: \"Second Brigade at the table's heading; transferred in the afternoon of 1 July to the First Brigade (footnote *).\" (or as_of 1863-07-01 for place Second Brigade and a second line for the transfer).",
+    "source_passage_evidence": "scan p.156 (pdf 180, 300 dpi, read by eye) prints '11th Pennsylvania:*' in the Second Brigade (Baxter) list and the foot-of-page '* Transferred, in afternoon of July 1, to the First Brigade.' Paul's First Brigade list (16th Maine, 13th Massachusetts, 94th New York, 104th New York, 107th Pennsylvania) does not list it."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0100",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0100",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "commander",
+   "value": {
+    "name": "Chapman Biddle",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "commanding the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 539181,
+   "quote": "121st Pennsylvania: Maj. Alexander Biddle. Col. Chapman Biddle. Maj. Alexander Biddle.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 180,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 180,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0100.png",
+     "sha256": "db211150ce2de63ba3a19a21bffd39ceadf870f8e918ccac788d8092680ddcde",
+     "box": [
+      212,
+      1558,
+      1465,
+      1647
+     ]
+    },
+    "ocr_reading": "131st Pennsylvania: Maj. Alexander Biddle. Col. Chapman Biddle. Maj. Alexander Biddle.",
+    "printed_reading": "121st Pennsylvania: Maj. Alexander Biddle. Col. Chapman Biddle. Maj. Alexander Biddle.",
+    "changes": [
+     {
+      "ocr": "131st",
+      "printed": "121st"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0100",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "crop-does-not-show-located-row",
+    "what_is_wrong": "The stored 300 dpi crop digit-reads/us-1c-0100.png (box [212,1558,1465,1647], sha db211150..., identical file to us-1c-0098/0099/0101) shows the heading '121st Pennsylvania:' (the corrected token) and the first name 'Maj. Alexander Biddle.' only; the row this line locates, 'Col. Chapman Biddle.' (order 2), is cut off at the bottom edge of the box (only the tops of the letters show).",
+    "proposed_correction": "Re-crop for the line with a box that covers the heading and the three names, about [212,1558,1465,1705] on the 300 dpi grey render (heading y~1580, Alexander Biddle ~1615, Chapman Biddle ~1648, Alexander Biddle ~1681); update crop sha and the digit-scan-record entry. Value, tier, quote unchanged.",
+    "source_passage_evidence": "Scan OR27-1 p.156 (pdf 180, 300 dpi): '121st Pennsylvania: / Maj. Alexander Biddle. / Col. Chapman Biddle. / Maj. Alexander Biddle.' The corrected token 121st is right (text layer 131st); only the crop framing is short."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0101",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0101",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "commander",
+   "value": {
+    "name": "Alexander Biddle",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 3,
+    "role": "commanding the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 539181,
+   "quote": "121st Pennsylvania: Maj. Alexander Biddle. Col. Chapman Biddle. Maj. Alexander Biddle.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 180,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 180,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0101.png",
+     "sha256": "db211150ce2de63ba3a19a21bffd39ceadf870f8e918ccac788d8092680ddcde",
+     "box": [
+      212,
+      1558,
+      1465,
+      1647
+     ]
+    },
+    "ocr_reading": "131st Pennsylvania: Maj. Alexander Biddle. Col. Chapman Biddle. Maj. Alexander Biddle.",
+    "printed_reading": "121st Pennsylvania: Maj. Alexander Biddle. Col. Chapman Biddle. Maj. Alexander Biddle.",
+    "changes": [
+     {
+      "ocr": "131st",
+      "printed": "121st"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0101",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "crop-does-not-show-located-row",
+    "what_is_wrong": "Same stored crop as us-1c-0098 (box [212,1558,1465,1647]); it shows the heading '121st' and the first 'Maj. Alexander Biddle.' but not this line's row, the third entry 'Maj. Alexander Biddle.' (order 3), which lies below the box.",
+    "proposed_correction": "Re-crop with a box covering the heading and all three names (about [212,1558,1465,1705]); refresh crop sha and digit-scan-record. Value, tier, quote unchanged.",
+    "source_passage_evidence": "Scan OR27-1 p.156 (pdf 180, 300 dpi): third name under 121st Pennsylvania reads 'Maj. Alexander Biddle.'; the 121st correction is right."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0027",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0027",
+   "unit_id": "us-1c-3d-stone",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade, Third Division",
+    "kind": "brigade",
+    "place": "Third Division, First Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 539483,
+   "quote": "Second Brigade. Col. Roy Stone. Col. Langhorne Wistee. Col. Edmund L. Dana."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0027",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote-keeps-text-layer-name-misprint",
+    "what_is_wrong": "The quote (text layer, not ocr_corrected) prints 'Col. Langhorne Wistee.'; the scan prints 'Col. LANGHORNE WISTER.' The roster value does not use the name, so no value is wrong, but the sibling row us-1c:0096 (80th New York) corrects its text-layer name misprints ('Grates' to 'Gates') in ocr_corrected mode, and this misprint is not on qc25 NAMETOKENS (probe blind spot; the qc19 reader of us-1c:0029 saw 'Wistee' as the table's OCR).",
+    "proposed_correction": "Optional: quote_mode ocr_corrected with the printed 'Col. Langhorne Wister.' (image 300 dpi, p.156); or leave and accept as the layer's quote. Sibling: us-1c:0115 (same class).",
+    "source_passage_evidence": "Scan OR27-1 p.156 (pdf 180, 300 dpi): 'Second Brigade. Col. ROY STONE. Col. LANGHORNE WISTER. Col. EDMUND L. DANA.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0115",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0115",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "roster",
+   "value": {
+    "designation": "150th Pennsylvania",
+    "kind": "regiment",
+    "place": "Second Brigade, Third Division, First Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 539732,
+   "quote": "150th Pennsylvania: ' Col. Langhorne Wister. Lieut. Col. H. S. Hmdekoper. Capt. Cornelius C. Widdis."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0115",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "quote-keeps-text-layer-name-misprint",
+    "what_is_wrong": "The quote keeps the text layer's 'Hmdekoper' (printed 'Huidekoper') and a stray mark (\"150th Pennsylvania: ' Col. Langhorne Wister.\"); not ocr_corrected, not on NAMETOKENS. No value depends on it (roster line; the commander lines carry the names), and qc25/qc19 readers ruled it ok on that ground; recorded here because the same table's sibling roster row us-1c:0096 is corrected and the probe never listed the token.",
+    "proposed_correction": "Optional: ocr_corrected quote '150th Pennsylvania: Col. Langhorne Wister. Lieut. Col. H. S. Huidekoper. Capt. Cornelius C. Widdis.' read on p.156; otherwise accept.",
+    "source_passage_evidence": "Scan OR27-1 p.156 (pdf 180, 300 dpi): '150th Pennsylvania: / Col. Langhorne Wister. / Lieut. Col. H. S. Huidekoper. / Capt. Cornelius C. Widdis.' (a stray dot precedes Col. Wister)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0127",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0127",
+   "unit_id": null,
+   "unit_name": "12th Vermont",
+   "parent_unit_id": "us-1c-3d-stannard",
+   "field": "roster",
+   "value": {
+    "designation": "12th Vermont",
+    "kind": "regiment",
+    "place": "Third Brigade, Third Division, First Army Corps",
+    "engaged": "no",
+    "detail": "footnote of the table: guarding trains, and not engaged in the battle; Col. Asa P. Blunt"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 156,
+   "offset": 539937,
+   "quote": "12th Vermont,\u2020 Col. Asa P. Blunt.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 180,
+    "dpi": 150
+   },
+   "note": "The OCR prints 13th Vermont.t; the scan reads 12th Vermont with the dagger footnote (guarding trains, not engaged)."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0127",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value-fact-not-in-quote-or-anchor",
+    "what_is_wrong": "value.engaged 'no' and value.detail ('footnote of the table: guarding trains, and not engaged in the battle') rest on the table's footnote '\u2020 Guarding trains, and not engaged in the battle.' (p.156, below the 16th Vermont row), which neither the quote ('12th Vermont,\u2020 Col. Asa P. Blunt.') nor any anchor prints; the line has no anchor. The project's own rule text (kit_evidence_rules.engaged_no_findings, ENGAGED_NO_UNSUPPORTED) says 'a footnote marker beside the name is not the footnote; quote the footnote, or anchor it'. The two earlier readers ruled ok because the table does support it; the fact is true, the line just does not carry it. (Also: the 13th->12th digit correction is plain ocr_corrected at 150 dpi without image_read; the digit is right on the scan and was read by eye in qc25 FIGURETOKENS, so this is procedural only.)",
+    "proposed_correction": "Add an anchor with the footnote text '\u2020 Guarding trains, and not engaged in the battle.' (text layer: '*  Transferred, in afternoon of July 1, to the First Brigade. t  Guarding trains, and not engaged in the battle.', just after the 16th Vermont row, offset 540302 in OR27-1 part 1) and, if wanted, a 300 dpi image_read for 13th->12th. Value and tier unchanged. Sibling: us-1c:0128.",
+    "source_passage_evidence": "Scan OR27-1 p.156 (pdf 180, 300 dpi): '12th Vermont,\u2020 Col. Asa P. Blunt.' and, under the table, '\u2020 Guarding trains, and not engaged in the battle.'"
+   }
+  ]
+ }
+]

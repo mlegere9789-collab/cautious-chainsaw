@@ -1,0 +1,944 @@
+[
+ {
+  "id": "us-2c-1d:0428",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0428",
+   "unit_id": "us-2c-1d-kelly",
+   "field": "strength",
+   "value": {
+    "low": 530,
+    "high": 530,
+    "men": "not_stated",
+    "scope": "brigade, five regiments, on 2 July"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S003",
+   "printed_page": 477,
+   "offset": 77552,
+   "quote": "The Irish Brigade when it went into battle here numbered only 530 men",
+   "note": "Oration of Gen. Denis F. Burke (vol. 2, p. 477); the figure of Kelly's report and of Walker (OR27-1 p. 386 and 0406). as_of is 2 July 1863: the address is of the brigade at the Wheatfield on 2 July.",
+   "anchor": [
+    {
+     "text": "to mark the locality where they so heroically fought twenty-five years ago. The Irish Brigade when it went",
+     "offset": 77464
+    },
+    {
+     "text": "why our ranks were depleted from nearly 5,000 men to the size of half a regiment, it is necessary for me to give a synopsis of its achievements from the time of its organization until it arrived on the held of battle, July 2, 1863.",
+     "offset": 78033
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0428",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "garbled_citation_in_note",
+    "what_is_wrong": "The note reads 'the figure of Kelly's report and of Walker (OR27-1 p. 386 and 0406)'. Kelly's report is OR27-1 p. 386 (530, line us-2c-1d:0149); '0406' is not a page: it is the id fragment of the Walker line (us-2c-1d:0406, Walker's History of the Second Army Corps pp. 279-280, 'five hundred and thirty'), and Walker is not on an OR page.",
+    "proposed_correction": "Note: 'the figure of Kelly's report (OR27-1-R082 p. 386) and of Walker, History of the Second Army Corps, pp. 279-280'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.477 (pdf leaf 39, 200 dpi): 'The Irish Brigade when it went into battle here numbered only 530 men, consisting of five regiments'; the Burke oration heads the page after the poem; digit 530 read on the scan."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0162",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0162",
+   "unit_id": "us-2c-1d-kelly-63ny",
+   "field": "strength",
+   "value": {
+    "low": 80,
+    "high": 80,
+    "men": "not_stated",
+    "scope": "the two companies of the 63d",
+    "text_figure": "80 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S004",
+   "printed_page": 502,
+   "offset": 151251,
+   "quote": "Of the 80 men in the two companies of the SLxty-tJiird brought into the fight",
+   "conflict": {
+    "key": "us-2c-1d-kelly-63ny|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "New York at Gettysburg vol. 2 (the OCR reads \"SLxty-tJiird\"); the same sentence gives 23 casualties, which is the return's figure. The quote names the regiment by number ('the SLxty-tJiird', the OCR's misprint of 'Sixty-third') without its state; the volume is New York at Gettysburg, so the line is inferred. The quote does not state the day. as_of is 2 to 3 July 1863: the regiment belonged to the Second Corps, which reached the field on 2 July, and it was engaged on 2 and 3 July; the passage states no day."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0162",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_too_wide",
+    "what_is_wrong": "as_of 2-3 July 1863 with the note 'it was engaged on 2 and 3 July'. The sentence is about the Wheatfield fight ('At the Wheatfield at Gettysburg... brought into the fight, 23 were put hors-de-combat'); the regiment's own report (OR27-1-R084 p.387-388, Capt. Touhy) dates its part in the battle 'July 2' and only under artillery fire on 3 July (1 man wounded); the sibling lines for the same battalion (us-2c-1d:0127, 0161) are 2 July. Nothing read puts the 80 men in a fight on 3 July.",
+    "proposed_correction": "as_of 1863-07-02 (inferred), note: the Wheatfield fight; 3 July under artillery fire only.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.502 (pdf leaf 60, 200 dpi): 'At the Wheatfield at Gettysburg, the remnant of the old brigade acted their part nobly... Of the 80 men in the two companies of the Sixty-third brought into the fight, 23 were put hors-de-combat. But 57, alone remained'. OR27-1 p.388 (Touhy): 'the part the Sixty-third Battalion... took in the battle of Gettysburg, July 2'; 'under heavy fire... all the succeeding day (July 3), having 1 man wounded'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0239",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0239",
+   "unit_id": "us-2c-1d-kelly-88ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball muskets",
+      "weapon_id": null,
+      "caliber_in": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-10/1862-05-31",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S005",
+   "printed_page": 511,
+   "offset": 178276,
+   "quote": "The regiment was armed with buck-and-ball muskets, as were the Stxty-third and Sixty-ninth New York",
+   "note": "History of the 88th New York (New York at Gettysburg vol. 2): armed so when the regiment left for the Peninsula in the spring of 1862 (\"General Meagher had a theory that most of our fighting would be at very close quarters\"). The OCR reads \"Stxty-third\". Not stated for July 1863. The passage is undated: it follows the march of 10 March 1862 to Warrenton and precedes the baptism of fire at Fair Oaks (31 May 1862), so as_of is that span. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 10 March 1862 is printed in the history 'up to about March 10, 1862, when we broke camp and marched to Union Mills' about 14,500 characters before the quote (the word 'about' qualifies it); the end 31 May 1862 is the baptism of fire at Fair Oaks the note names, the day of that battle, not printed beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0239",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_cites_other_sentence; as_of_end_arguable",
+    "what_is_wrong": "(1) The ASOF_ENDPOINT waiver says the start 10 March 1862 'is printed in the history \"up to about March 10, 1862, when we broke camp and marched to Union Mills\" about 14,500 characters before the quote (the word 'about' qualifies it)'. That sentence is the 69th New York's own sketch; the 88th's sketch that holds the quote prints 'they proceeded on March 10, 1862, to investigate the deserted camps... as far as Warrenton' two sentences BEFORE the quote, without 'about'. The waiver names the wrong passage and a qualifier the printed sentence does not have. (2) The end 31 May 1862 is the engineer's day for 'the baptism of fire came at Fair Oaks'; the same volume says the brigade reached Fair Oaks 'at the close of the first day's battle' (31 May), i.e. its fight was 1 June, so 31 May may be a day short.",
+    "proposed_correction": "Waiver/note: cite the 88th's own sentence ('proceeded on March 10, 1862', p. 511) for the start; for the end say 'Fair Oaks, 31 May-1 June 1862' (or 1 June 1862) as the engineer's reading of 'baptism of fire'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.511 (pdf leaf 69, 200 dpi, read): 'As a part of Richardson's Division in Sumner's Corps of the Army of the Potomac they proceeded on March 10, 1862, to investigate the deserted camps of the Rebels as far as Warrenton; then returned to Alexandria, and embarked for Yorktown and the Peninsular campaign. The regiment was armed with buck-and-ball muskets, as were the Sixty-third and Sixty-ninth New York... The baptism of fire came at Fair Oaks'. OR27-1 p.388 (Touhy) prints buck-and-ball .69 for 2 July 1863."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0240",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0240",
+   "unit_id": "us-2c-1d-kelly-63ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball muskets",
+      "weapon_id": null,
+      "caliber_in": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-10/1862-05-31",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S005",
+   "printed_page": 511,
+   "offset": 178276,
+   "quote": "The regiment was armed with buck-and-ball muskets, as were the Stxty-third and Sixty-ninth New York",
+   "note": "The same sentence of the 88th's history names the 63d New York. Not stated for July 1863 by this passage (the 63d's report does, the statement on OR27-1 p. 388). The quote names the regiment ('the Stxty-third and Sixty-ninth New York'; the text layer misprints 'Sixty-third'). The line is inferred because the passage is undated and its span is read from the chapter (below). The passage is undated: it follows the march of 10 March 1862 to Warrenton and precedes the baptism of fire at Fair Oaks (31 May 1862), so as_of is that span.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 10 March 1862 is printed in the history 'up to about March 10, 1862, when we broke camp and marched to Union Mills' about 14,500 characters before the quote (the word 'about' qualifies it); the end 31 May 1862 is the baptism of fire at Fair Oaks the note names, the day of that battle, not printed beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0240",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_cites_other_sentence; as_of_end_arguable",
+    "what_is_wrong": "(1) The ASOF_ENDPOINT waiver says the start 10 March 1862 'is printed in the history \"up to about March 10, 1862, when we broke camp and marched to Union Mills\" about 14,500 characters before the quote (the word 'about' qualifies it)'. That sentence is the 69th New York's own sketch; the 88th's sketch that holds the quote prints 'they proceeded on March 10, 1862, to investigate the deserted camps... as far as Warrenton' two sentences BEFORE the quote, without 'about'. The waiver names the wrong passage and a qualifier the printed sentence does not have. (2) The end 31 May 1862 is the engineer's day for 'the baptism of fire came at Fair Oaks'; the same volume says the brigade reached Fair Oaks 'at the close of the first day's battle' (31 May), i.e. its fight was 1 June, so 31 May may be a day short.",
+    "proposed_correction": "Waiver/note: cite the 88th's own sentence ('proceeded on March 10, 1862', p. 511) for the start; for the end say 'Fair Oaks, 31 May-1 June 1862' (or 1 June 1862) as the engineer's reading of 'baptism of fire'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.511 (pdf leaf 69, 200 dpi, read): 'As a part of Richardson's Division in Sumner's Corps of the Army of the Potomac they proceeded on March 10, 1862, to investigate the deserted camps of the Rebels as far as Warrenton; then returned to Alexandria, and embarked for Yorktown and the Peninsular campaign. The regiment was armed with buck-and-ball muskets, as were the Sixty-third and Sixty-ninth New York... The baptism of fire came at Fair Oaks'. OR27-1 p.388 (Touhy) prints buck-and-ball .69 for 2 July 1863."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0241",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0241",
+   "unit_id": "us-2c-1d-kelly-69ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball muskets",
+      "weapon_id": null,
+      "caliber_in": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-10/1862-05-31",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S005",
+   "printed_page": 511,
+   "offset": 178276,
+   "quote": "The regiment was armed with buck-and-ball muskets, as were the Stxty-third and Sixty-ninth New York",
+   "note": "The same sentence of the 88th's history names the 69th New York. Not stated for July 1863. The passage is undated: it follows the march of 10 March 1862 to Warrenton and precedes the baptism of fire at Fair Oaks (31 May 1862), so as_of is that span.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 10 March 1862 is printed in the history 'up to about March 10, 1862, when we broke camp and marched to Union Mills' about 14,500 characters before the quote (the word 'about' qualifies it); the end 31 May 1862 is the baptism of fire at Fair Oaks the note names, the day of that battle, not printed beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0241",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "waiver_cites_other_sentence; as_of_end_arguable",
+    "what_is_wrong": "(1) The ASOF_ENDPOINT waiver says the start 10 March 1862 'is printed in the history \"up to about March 10, 1862, when we broke camp and marched to Union Mills\" about 14,500 characters before the quote (the word 'about' qualifies it)'. That sentence is the 69th New York's own sketch; the 88th's sketch that holds the quote prints 'they proceeded on March 10, 1862, to investigate the deserted camps... as far as Warrenton' two sentences BEFORE the quote, without 'about'. The waiver names the wrong passage and a qualifier the printed sentence does not have. (2) The end 31 May 1862 is the engineer's day for 'the baptism of fire came at Fair Oaks'; the same volume says the brigade reached Fair Oaks 'at the close of the first day's battle' (31 May), i.e. its fight was 1 June, so 31 May may be a day short.",
+    "proposed_correction": "Waiver/note: cite the 88th's own sentence ('proceeded on March 10, 1862', p. 511) for the start; for the end say 'Fair Oaks, 31 May-1 June 1862' (or 1 June 1862) as the engineer's reading of 'baptism of fire'.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.511 (pdf leaf 69, 200 dpi, read): 'As a part of Richardson's Division in Sumner's Corps of the Army of the Potomac they proceeded on March 10, 1862, to investigate the deserted camps of the Rebels as far as Warrenton; then returned to Alexandria, and embarked for Yorktown and the Peninsular campaign. The regiment was armed with buck-and-ball muskets, as were the Sixty-third and Sixty-ninth New York... The baptism of fire came at Fair Oaks'. OR27-1 p.388 (Touhy) prints buck-and-ball .69 for 2 July 1863."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0178",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0178",
+   "unit_id": "us-11c-1d-gilsa-68ny",
+   "field": "strength",
+   "value": {
+    "low": 277,
+    "high": 277,
+    "men": "not_stated",
+    "scope": "regiment, \"present for duty\" at the muster on 30 June, with a large number of musicians and other noncombatants",
+    "text_figure": "277 present for duty"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-06-30",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S007",
+   "printed_page": 569,
+   "offset": 365897,
+   "quote": "the 277 \"present for duty*' at the muster on the previous day",
+   "conflict": {
+    "key": "us-11c-1d-gilsa-68ny|strength|present_for_duty|1863-06-30",
+    "alt": "B"
+   },
+   "note": "The same sketch of the 68th New York says a few lines after the 16 officers and 251 men that 277 were \"present for duty\" at the muster on the previous day (the day before the battle); the two statements differ by 10.",
+   "anchor": [
+    {
+     "text": "Sixty-eighth New York, in company with",
+     "offset": 361661
+    },
+    {
+     "text": "The regiment reached Emmitsburg, Md., on the evening of the 30th, and on the morning of the ist of July, found itself in a drenching rain on the road to Gettysburg.",
+     "offset": 362767
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0178",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "documented_day_reckoned",
+    "what_is_wrong": "Documented line dated 30 June 1863, but the quote says only 'the 277 \"present for duty\" at the muster on the previous day': 'the previous day' is relative to the battle/first day of the preceding sentences and the day is reckoned (the note adds '(the day before the battle)'). No anchor prints 30 June for this muster (the anchor 'reached Emmitsburg on the evening of the 30th' dates the arrival, 3,000 characters earlier); the sibling line with 16+251 prints 'June 30' itself.",
+    "proposed_correction": "Tier inferred (30 June reckoned from 'previous day' before the first-day battle), or an as_of_basis item that prints the day.",
+    "source_passage_evidence": "New York at Gettysburg vol. 2 (NY-GB-1900-v2) p.569 (pdf leaf 133, 200 dpi, read): 'The actual percentage of loss was still greater than the figures given indicate; for the 277 \"present for duty\" at the muster on the previous day included a large number of musicians and other noncombatants'."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0198",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0198",
+   "unit_id": "us-3c-2d-brewster-70ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball",
+      "weapon_id": "buck_and_ball_load",
+      "share": "all",
+      "note": "the cartridge load named for the Excelsior Brigade at Williamsburg, 5 May 1862; the musket itself is not named"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-05-05",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S012",
+   "printed_page": 589,
+   "offset": 411793,
+   "quote": "You stand to your work, and with your deadly buck-and-ball soon throw his lines into confusion",
+   "note": "Address on the Excelsior Brigade in New York at Gettysburg, vol. 2 (the monument of the 74th New York), speaking to the brigade at Williamsburg; the arms of July 1863 are not stated. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The address dates the march into the battle \"May 5th\" in the paragraph before the quote (the passage does not print the year; the address speaks of Williamsburg).",
+   "as_of_basis": [
+    {
+     "day": "1862-05-05",
+     "offset": 408332,
+     "text": "May 5th, you resume your march, and you do not fail to notice that your commanding",
+     "context": {
+      "offset": 397558,
+      "text": "placid winter of 1861 and 1862, and ending only"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0198",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the address dates 'May 5th' 'in the paragraph before the quote' and calls the address 'the monument of the 74th New York'; 'May 5th' is on p.588 several paragraphs (3,461 characters) before the quote on p.589, and the monument is the Excelsior Brigade monument of all five regiments (section heading 74th only because the section index starts there). Value (buck-and-ball), tier inferred, as_of 5 May 1862 and the page 589 are right, but the note has to be changed.",
+    "proposed_correction": "Replace by: 'May 5th' stands on p. 588, some paragraphs before the quote; the address is the dedication of the Excelsior Brigade monument (printed under the 74th New York's section heading).",
+    "source_passage_evidence": "'May 5th, you resume your march' is at offset 408332 on p.588 (head at 406774); the quote is at 411793 on p.589 (head at 410572), 3,461 characters and several paragraphs later (the notes say 'in the paragraph before the quote'). The address is the DEDICATION OF MONUMENT. EXCELSIOR BRIGADE (heading at 396150), printed in the section that the index heads '74TH NEW YORK INFANTRY (5TH Excelsior)'; the pdf scan of p.573 and the photograph on pdf p.137 show the monument is the one monument of the 70th-74th, the Excelsior Brigade."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0199",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0199",
+   "unit_id": "us-3c-2d-brewster-71ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball",
+      "weapon_id": "buck_and_ball_load",
+      "share": "all",
+      "note": "the cartridge load named for the Excelsior Brigade at Williamsburg, 5 May 1862; the musket itself is not named"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-05-05",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S012",
+   "printed_page": 589,
+   "offset": 411793,
+   "quote": "You stand to your work, and with your deadly buck-and-ball soon throw his lines into confusion",
+   "note": "Address on the Excelsior Brigade in New York at Gettysburg, vol. 2 (the monument of the 74th New York), speaking to the brigade at Williamsburg; the arms of July 1863 are not stated. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The address dates the march into the battle \"May 5th\" in the paragraph before the quote (the passage does not print the year; the address speaks of Williamsburg).",
+   "as_of_basis": [
+    {
+     "day": "1862-05-05",
+     "offset": 408332,
+     "text": "May 5th, you resume your march, and you do not fail to notice that your commanding",
+     "context": {
+      "offset": 397558,
+      "text": "placid winter of 1861 and 1862, and ending only"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0199",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the address dates 'May 5th' 'in the paragraph before the quote' and calls the address 'the monument of the 74th New York'; 'May 5th' is on p.588 several paragraphs (3,461 characters) before the quote on p.589, and the monument is the Excelsior Brigade monument of all five regiments (section heading 74th only because the section index starts there). Value (buck-and-ball), tier inferred, as_of 5 May 1862 and the page 589 are right, but the note has to be changed.",
+    "proposed_correction": "Replace by: 'May 5th' stands on p. 588, some paragraphs before the quote; the address is the dedication of the Excelsior Brigade monument (printed under the 74th New York's section heading).",
+    "source_passage_evidence": "'May 5th, you resume your march' is at offset 408332 on p.588 (head at 406774); the quote is at 411793 on p.589 (head at 410572), 3,461 characters and several paragraphs later (the notes say 'in the paragraph before the quote'). The address is the DEDICATION OF MONUMENT. EXCELSIOR BRIGADE (heading at 396150), printed in the section that the index heads '74TH NEW YORK INFANTRY (5TH Excelsior)'; the pdf scan of p.573 and the photograph on pdf p.137 show the monument is the one monument of the 70th-74th, the Excelsior Brigade."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0200",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0200",
+   "unit_id": "us-3c-2d-brewster-72ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball",
+      "weapon_id": "buck_and_ball_load",
+      "share": "all",
+      "note": "the cartridge load named for the Excelsior Brigade at Williamsburg, 5 May 1862; the musket itself is not named"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-05-05",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S012",
+   "printed_page": 589,
+   "offset": 411793,
+   "quote": "You stand to your work, and with your deadly buck-and-ball soon throw his lines into confusion",
+   "note": "Address on the Excelsior Brigade in New York at Gettysburg, vol. 2 (the monument of the 74th New York), speaking to the brigade at Williamsburg; the arms of July 1863 are not stated. The address dates the march into the battle \"May 5th\" in the paragraph before the quote (the passage does not print the year; the address speaks of Williamsburg).",
+   "as_of_basis": [
+    {
+     "day": "1862-05-05",
+     "offset": 408332,
+     "text": "May 5th, you resume your march, and you do not fail to notice that your commanding",
+     "context": {
+      "offset": 397558,
+      "text": "placid winter of 1861 and 1862, and ending only"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0200",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "same two note statements as the sibling lines (paragraph before the quote; 74th New York monument); in addition this line's note omits the reason for tier inferred (the quote does not name the unit) that its four siblings state.",
+    "proposed_correction": "as siblings, plus add the sentence that the quote does not name the unit by itself so the line is inferred.",
+    "source_passage_evidence": "'May 5th, you resume your march' is at offset 408332 on p.588 (head at 406774); the quote is at 411793 on p.589 (head at 410572), 3,461 characters and several paragraphs later (the notes say 'in the paragraph before the quote'). The address is the DEDICATION OF MONUMENT. EXCELSIOR BRIGADE (heading at 396150), printed in the section that the index heads '74TH NEW YORK INFANTRY (5TH Excelsior)'; the pdf scan of p.573 and the photograph on pdf p.137 show the monument is the one monument of the 70th-74th, the Excelsior Brigade."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0201",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0201",
+   "unit_id": "us-3c-2d-brewster-73ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball",
+      "weapon_id": "buck_and_ball_load",
+      "share": "all",
+      "note": "the cartridge load named for the Excelsior Brigade at Williamsburg, 5 May 1862; the musket itself is not named"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-05-05",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S012",
+   "printed_page": 589,
+   "offset": 411793,
+   "quote": "You stand to your work, and with your deadly buck-and-ball soon throw his lines into confusion",
+   "note": "Address on the Excelsior Brigade in New York at Gettysburg, vol. 2 (the monument of the 74th New York), speaking to the brigade at Williamsburg; the arms of July 1863 are not stated. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The address dates the march into the battle \"May 5th\" in the paragraph before the quote (the passage does not print the year; the address speaks of Williamsburg).",
+   "as_of_basis": [
+    {
+     "day": "1862-05-05",
+     "offset": 408332,
+     "text": "May 5th, you resume your march, and you do not fail to notice that your commanding",
+     "context": {
+      "offset": 397558,
+      "text": "placid winter of 1861 and 1862, and ending only"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0201",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the address dates 'May 5th' 'in the paragraph before the quote' and calls the address 'the monument of the 74th New York'; 'May 5th' is on p.588 several paragraphs (3,461 characters) before the quote on p.589, and the monument is the Excelsior Brigade monument of all five regiments (section heading 74th only because the section index starts there). Value (buck-and-ball), tier inferred, as_of 5 May 1862 and the page 589 are right, but the note has to be changed.",
+    "proposed_correction": "Replace by: 'May 5th' stands on p. 588, some paragraphs before the quote; the address is the dedication of the Excelsior Brigade monument (printed under the 74th New York's section heading).",
+    "source_passage_evidence": "'May 5th, you resume your march' is at offset 408332 on p.588 (head at 406774); the quote is at 411793 on p.589 (head at 410572), 3,461 characters and several paragraphs later (the notes say 'in the paragraph before the quote'). The address is the DEDICATION OF MONUMENT. EXCELSIOR BRIGADE (heading at 396150), printed in the section that the index heads '74TH NEW YORK INFANTRY (5TH Excelsior)'; the pdf scan of p.573 and the photograph on pdf p.137 show the monument is the one monument of the 70th-74th, the Excelsior Brigade."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0202",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0202",
+   "unit_id": "us-3c-2d-brewster-74ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "buck-and-ball",
+      "weapon_id": "buck_and_ball_load",
+      "share": "all",
+      "note": "the cartridge load named for the Excelsior Brigade at Williamsburg, 5 May 1862; the musket itself is not named"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-05-05",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S012",
+   "printed_page": 589,
+   "offset": 411793,
+   "quote": "You stand to your work, and with your deadly buck-and-ball soon throw his lines into confusion",
+   "note": "Address on the Excelsior Brigade in New York at Gettysburg, vol. 2 (the monument of the 74th New York), speaking to the brigade at Williamsburg; the arms of July 1863 are not stated. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The address dates the march into the battle \"May 5th\" in the paragraph before the quote (the passage does not print the year; the address speaks of Williamsburg).",
+   "as_of_basis": [
+    {
+     "day": "1862-05-05",
+     "offset": 408332,
+     "text": "May 5th, you resume your march, and you do not fail to notice that your commanding",
+     "context": {
+      "offset": 397558,
+      "text": "placid winter of 1861 and 1862, and ending only"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0202",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the address dates 'May 5th' 'in the paragraph before the quote' and calls the address 'the monument of the 74th New York'; 'May 5th' is on p.588 several paragraphs (3,461 characters) before the quote on p.589, and the monument is the Excelsior Brigade monument of all five regiments (section heading 74th only because the section index starts there). Value (buck-and-ball), tier inferred, as_of 5 May 1862 and the page 589 are right, but the note has to be changed.",
+    "proposed_correction": "Replace by: 'May 5th' stands on p. 588, some paragraphs before the quote; the address is the dedication of the Excelsior Brigade monument (printed under the 74th New York's section heading).",
+    "source_passage_evidence": "'May 5th, you resume your march' is at offset 408332 on p.588 (head at 406774); the quote is at 411793 on p.589 (head at 410572), 3,461 characters and several paragraphs later (the notes say 'in the paragraph before the quote'). The address is the DEDICATION OF MONUMENT. EXCELSIOR BRIGADE (heading at 396150), printed in the section that the index heads '74TH NEW YORK INFANTRY (5TH Excelsior)'; the pdf scan of p.573 and the photograph on pdf p.137 show the monument is the one monument of the 70th-74th, the Excelsior Brigade."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0309",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0309",
+   "unit_id": "us-2c-2d-harrow-82ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 45
+    },
+    "wounded": {
+     "total": 132
+    },
+    "missing": {
+     "total": 15
+    },
+    "total": 192,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S016",
+   "printed_page": 659,
+   "offset": 599850,
+   "quote": "Casualties. Killed 45 Wounded 132 Missing 15.",
+   "note": "New York at Gettysburg, vol. 2: the inscription of the monument of the 82d New York; the same as the revised return (192). Source conflict: another line of this unit gives a different figure for the same losses (shared conflict key); carried with no default. The quoted passage and its anchors give no day; the inscription prints \"July 2nd and jrd, 1863\" (the OCR reads 3rd as jrd) 122 characters before the quotation, and as_of takes 2 and 3 July 1863 from it.",
+   "anchor": [
+    {
+     "text": "82nd new YORK INFANTRY (2nd N.",
+     "offset": 599728
+    }
+   ],
+   "conflict": {
+    "key": "us-2c-2d-harrow-82ny|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "waive_rules": {
+    "ASOF_WIDE": "the monument heading before the quote prints 'July 2nd and jrd, 1863' (OCR of 3rd), a span of two days stated by the inscription itself"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0309",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_distance_wrong",
+    "what_is_wrong": "the note says the inscription prints 'July 2nd and jrd, 1863' '122 characters before the quotation'; the date words begin 31 characters before the quote (122 is the distance from the start of the anchor heading, offset 599728, to the quote). Values, tier, as_of and page are right (scan p.659 prints JULY 2ND AND 3RD, 1863 and KILLED 45 WOUNDED 132 MISSING 15).",
+    "proposed_correction": "Say '31 characters before the quotation' (or 'in the heading lines directly above the quotation').",
+    "source_passage_evidence": "scan p.659 (pdf 222, 300 dpi): 82ND NEW YORK INFANTRY ... JULY 2ND AND 3RD, 1863. CASUALTIES. KILLED 45 WOUNDED 132 MISSING 15.; return row us-2c-2d3d:0116 3+42, 12+120, 1+14 = 192"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0269",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0269",
+   "unit_id": "us-1c-2d-paul-94ny",
+   "field": "strength",
+   "value": {
+    "low": 445,
+    "high": 445,
+    "men": "officers_and_men",
+    "scope": "94th New York on the morning of 1 July",
+    "officers": 30,
+    "enlisted": 415,
+    "note": "New York at Gettysburg, vol. 2, history of the 94th (consolidated with the 105th New York on 19 March 1863)."
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S020",
+   "printed_page": 723,
+   "offset": 791606,
+   "quote": "the Ninety-fourth New York, numbering 30 officers and 415 men present for duty, was resting near Emmitsburg",
+   "note": "The quoted passage and its anchors give no day; 1 July 1863 is the span the statement describes, not a day the report prints near the quotation."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0269",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_false_no_day",
+    "what_is_wrong": "the note says 'The quoted passage and its anchors give no day; 1 July 1863 is the span the statement describes, not a day the report prints near the quotation.' The report prints the day in the words immediately before the quote: 'On the morning of July 1, 1863, the Ninety-fourth New York, numbering 30 officers and 415 men present for duty, was resting near Emmitsburg' (p.723). The quote begins after the date words. In addition the value.note dates the consolidation with the 105th New York to 19 March 1863 and calls that the history's date, but the history itself prints 'consolidated March 17, 1863' (p.722); 19 March is the monument inscription's date (as us-1c:0407 says).",
+    "proposed_correction": "Start the quote at 'On the morning of July i, 1863, the Ninety-fourth New York, numbering 30 officers and 415 men present for duty' (ocr_corrected, pdf 289, i -> 1), make the day printed in the quote, tier documented if the checker allows (unit named in the quote), delete the 'no day' sentence; in value.note say the history prints 17 March (p.722) and the inscription 19 March.",
+    "source_passage_evidence": "scan p.723 (pdf 289, 300 dpi): 'On the morning of July 1, 1863, the Ninety-fourth New York, numbering 30 officers and 415 men present for duty, was resting near Emmitsburg'; p.722 (pdf 288): 'it was consolidated March 17, 1863, into five companies'; inscription heading (offset 777641) 'consolidated as 94TH N. Y. Inf'ty, at White Oak Chapel, Va., Mar. 19, 1863'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0407",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0407",
+   "unit_id": "us-1c-2d-paul-94ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifles",
+      "weapon_id": null,
+      "companies": "F to K",
+      "note": "pattern not stated"
+     }
+    ],
+    "note": "The 105th New York, armed with Austrian rifles in April 1862, became companies F to K of the 94th in March 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-04-01/1862-04-05",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S020",
+   "printed_page": 729,
+   "offset": 809441,
+   "quote": "The regiment arrived in New York City, April i, 1862, and was stationed at the Park Barracks, where it was armed with Austrian rifles.",
+   "note": "New York at Gettysburg vol. 2, the sketch \"The 105th New York Volunteers\" by Gen. Adrian R. Root in the section of the 94th; the same section says the 105th was consolidated into the 94th in March 1863 (the text gives 17 March, the monument inscription 19 March). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote prints \"April i, 1862\" (the OCR reads the figure 1 as i; no scan of this volume is held to correct it) and \"April 5, 1862\" stands 47 characters after it (\"It left New York April 5, 1862\"), so as_of is 1 to 5 April 1862.",
+   "as_of_basis": [
+    {
+     "day": "1862-04-05",
+     "offset": 809601,
+     "text": "It left New York April 5, 1862, via steamer to Elizabetliport, N."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0407",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_scan_held_claimed_unheld",
+    "what_is_wrong": "the note says 'the OCR reads the figure 1 as i; no scan of this volume is held to correct it'. The scan of New York at Gettysburg vol. 2 is held (tmp/digits2/pdf/finalreportonba00chatgoog.pdf) and the page 729 prints 'April 1, 1862'; the quote still carries the text-layer 'April i, 1862' as an exact quote. Also the note's 'April 5, 1862 stands 47 characters after it' does not match the text (the words 'It left New York April 5, 1862' begin 3 characters after the quote's end).",
+    "proposed_correction": "Read the day on pdf page 294 at 300 dpi, make the quote ocr_corrected with an image_read block (i -> 1, kind digit) and delete the 'no scan of this volume is held' sentence. Replace the distance figure by 'in the next sentence'.",
+    "source_passage_evidence": "scan p.729 (pdf 294): 'The regiment arrived in New York City, April 1, 1862, and was stationed at the Park Barracks, where it was armed with Austrian rifles. It left New York April 5, 1862'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0404",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0404",
+   "unit_id": "us-1c-1d-cutler-95ny",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 250,
+    "men": "not_stated",
+    "scope": "95th New York, 1 July",
+    "text_figure": "less than 250 engaged"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S021",
+   "printed_page": 737,
+   "offset": 830665,
+   "quote": "The regiment lost 7 killed, 62 wounded, and 46 captured or missing; total, 115, out of less than 250 engaged.",
+   "note": "New York at Gettysburg vol. 2, history of the 95th: an upper bound only. The same section: 24 officers and 239 men present for duty at the muster of 30 June (another basis). The sentence after the quote says \"Nearly all these casualties occurred in the battle of the first day\"; the strength engaged is that of 1 July 1863. The printed day ('Nearly all these casualties occurred in the battle of the first day', the sentence after the quote) is said of the casualties and qualified by 'nearly all'; it does not date the strength engaged, so the line stays inferred.",
+   "anchor": [
+    {
+     "text": "Eighty- fourth and Ninety- fifth New York were assisted by",
+     "offset": 828918
+    }
+   ],
+   "hedge": {
+    "word": "less than",
+    "bound": "upper"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 826573,
+     "text": "Leaving Marsh Creek on the morning of July 1st, at 8 o'clock, Wadsworth's Division, which had the advance of the corps",
+     "context": {
+      "offset": 826105,
+      "text": "division arrived on June 30, 1863, at Marsh Run,"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0404",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_vs_note",
+    "what_is_wrong": "as_of is the single day 1 July 1863, but the quote ties 'out of less than 250 engaged' to 'the regiment lost 7 killed, 62 wounded, 46 captured or missing' in the battle (and the sentence before it says the Ninety-fifth remained in the works 'during the succeeding two days of fighting'); the note first says 'the strength engaged is that of 1 July 1863' and then that the printed day 'does not date the strength engaged'. The sibling 84th New York line (us-1c:0267, 'in the battle of Gettysburg ... out of 356 engaged') carries 1 to 3 July.",
+    "proposed_correction": "Either carry 1 to 3 July (as us-1c:0267) or keep 1 July and drop the sentence 'the strength engaged is that of 1 July 1863'; the note must not contradict itself.",
+    "source_passage_evidence": "scan p.737 (pdf 304): 'The regiment lost 7 killed, 62 wounded, and 46 captured or missing; total, 115, out of less than 250 engaged. Nearly all these casualties occurred in the battle of the first day.'; p.735 (pdf 302): muster of June 30, 24 officers and 239 men present for duty"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0291",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0291",
+   "unit_id": "us-11c-3d-krzyzanowski-119ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the colors that the survivors bring to the dedication, whose details were successively shot down",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S025",
+   "printed_page": 821,
+   "offset": 1092778,
+   "quote": "All the details to these colors that we bring with us to-day, were successively shot down",
+   "note": "New York at Gettysburg (vol. 2), the address at the dedication of the monument of the 119th New York: the speaker describes the fight of the regiment on 1 July at Gettysburg and says that all the details to the colors the survivors brought to the ceremony were successively shot down, and went down one after another 'to be immediately raised in defiance'. The colors are 'these colors' of the survivors; the sentence does not describe them. The address names the regiment in the sentences before (the paragraph that says the 119th lost all save honor on both fields); the quoted sentence does not, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "On both these fields the One hundred and nineteenth New York Regiment lost all save honor.",
+     "offset": 1052665
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0291",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_unit",
+    "what_is_wrong": "the quote 'All the details to these colors that we bring with us to-day, were successively shot down' stands at offset 1092778 on p.821 in the address at the dedication of the monument of the 120th New York (the speaker says 'this undaunted left was the One hundred and twentieth Regiment', names Major Tappen, Sergt. John L. Spoor and Everett, who were of the 120th, and describes the 2 July fight against Barksdale's advance near the Emmitsburg Road, De Trobriand, Humphreys). It is not in the 119th New York's address (Col. Dodge's, which starts at offset 1047724 on pp.806-808). The anchor chosen for the 119th (offset 1052665, 'On both these fields the One hundred and nineteenth New York Regiment lost all save honor') is about 40,000 characters earlier, in the other address; the 119th was in the Eleventh Corps and fought on 1 July, so unit and as_of (1863-07-01) are both wrong for this passage.",
+    "proposed_correction": "Withdraw the line from us-11c-3d-krzyzanowski-119ny; if kept, re-assign to us-3c-2d-brewster-120ny with as_of 1863-07-02, tier inferred, anchor the 120th address ('this undaunted left was the One hundred and twentieth Regiment', offset about 1090400) and fix the note.",
+    "source_passage_evidence": "NY-GB-1900-v2 offsets 1090300-1093800 (p.820-821): 'this undaunted left was the One hundred and twentieth Regiment ... All the details to these colors that we bring with us to-day, were successively shot down ... The national color was last committed by Major Tappen to the hands of Sergt. John L. Spoor'; the 120th dedication heading at offset 1064075 precedes it; the 119th dedication (Dodge) begins at offset 1047650"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0322",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0322",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "haversacks slung and blankets rolled (no knapsack is named)",
+      "item_id": null,
+      "note": "on the morning of 1 July, at the bivouac near Emmitsburg"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S027",
+   "printed_page": 867,
+   "offset": 1212811,
+   "quote": "with haversacks slung and blankets rolled were awaiting orders",
+   "note": "Weygant, \"What They Did Here\", New York at Gettysburg vol. 2 (1902), p. 867: the regiment on the 1st of July; on the march that followed \"Blankets, tents, clothing and even food, guns and cartridge boxes lay strewn along the line of march\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1212334,
+     "text": "Weygant, \" The world will lit tie ttote, nor long remember wimt we say here, but it can never forget ivhat they did here.\" The 1st day of July, 1863, broke clear and bright."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0322",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_time_of_day",
+    "what_is_wrong": "value.note says 'on the morning of 1 July'; the passage prints no hour for the haversacks-slung bivouac: it runs from 'The 1st day of July, 1863, broke clear and bright' through 'with haversacks slung and blankets rolled were awaiting orders' to 'about 2 o'clock that afternoon, as we lay upon the ground' (p.867), so the waiting reaches into the afternoon; 'morning' is the note's inference.",
+    "proposed_correction": "Say 'on 1 July, before the call to arms at about 2 o'clock in the afternoon' instead of 'on the morning of 1 July'.",
+    "source_passage_evidence": "scan p.867 (pdf 445, 300 dpi): 'The 1st day of July, 1863, broke clear and bright ... We had bivouacked the night before in the open fields just off the Emmitsburg Pike ... with haversacks slung and blankets rolled were awaiting orders. The First and Eleventh Corps had moved over into Pennsylvania the day before, and about 2 o'clock that afternoon, as we lay upon the ground'"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0211",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0211",
+   "unit_id": "us-12c-2d-greene-137ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "white star of flannel on hat or cap (Second Division)",
+      "item_id": "badge_XII_div2nd",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-04-15/1863-04-25",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 940,
+   "offset": 21904,
+   "quote": "Soon after this we received white stars cut .out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.",
+   "note": "New York at Gettysburg, vol. 3, the history of the 137th New York: the star of flannel issued in April 1863, before the march of 27 April to Chancellorsville; white for the Second Division, red for the First. A history of the 28th Pennsylvania says the divisions of Williams and Geary wore their star badges through the Atlanta campaign. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 15 April 1863 is 'the morning of the 15th' printed 92 characters before the quote (the entry after that of the 14th), the month not beside the day; the end 25 April is 'On the 25th the surgeon received orders to send all that were unable to march' of the same history, printed about 260 characters after the quote (the issue came before Chancellorsville), the next dated entry, the month not beside the day.",
+    "ASOF_SIBLING": "This line is the receipt of the stars by the 137th New York itself, 15 to 25 April 1863 (the date of the issue the passage shows); the lines of the other regiments that quote the same passage, and the 137th's own state line (0237), carry the badge as worn to 3 July, which is inferred. One passage, two meanings of the day: the issue, and the state that lasted to the battle."
+   },
+   "anchor": [
+    {
+     "text": "We expected to move on the morning of the 15th, but the rain came down in torrents and in consequence we did not move.",
+     "offset": 21761
+    },
+    {
+     "text": "On the 25th the surgeon received orders to send all that were unable to march to the corps hospital.",
+     "offset": 22155
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0211",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_citation_vague",
+    "what_is_wrong": "the note says 'A history of the 28th Pennsylvania says the divisions of Williams and Geary wore their star badges through the Atlanta campaign' with no source id, page or quotation. The sentence is printed in Pennsylvania at Gettysburg (PA-GB-1904 offset 567244; PA-GB-1914a offset 575896, p.207) inside the dedication address of the 28th Pennsylvania monument (Foering, 11 September 1889) as a quotation, not in 'a history of the 28th Pennsylvania'; the note therefore names neither the real source nor a page. Value, tier and as_of of the line are correct (scan p.940 prints the quote on one page).",
+    "proposed_correction": "Name the source and page: 'Pennsylvania at Gettysburg, address at the dedication of the monument of the 28th Pennsylvania (11 September 1889), p. 207 of the 1914 edition'.",
+    "source_passage_evidence": "PA-GB-1914a offset 575896: 'The veteran divisions of Williams and Geary wore their star badges through all the bloody battles of the Atlanta campaign and the Carolinas' within the address that begins 'DEDICATION OF MONUMENT 28TH REGIMENT INFANTRY. September 11th, 1889. ADDRESS OF BREVET CAPTAIN JOHN O. FOERING'; NY-GB-1902-v3 p.940 (pdf 18 text layer of the volume) prints the quote on one page"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0225",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0225",
+   "unit_id": "us-12c-2d-candy-5oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "white stars cut out of flannel (Second Division)",
+      "item_id": "badge_XII_div2nd",
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 940,
+   "offset": 21904,
+   "quote": "Soon after this we received white stars cut .out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.",
+   "note": "The 137th New York's history says the star was the badge of the Twelfth Corps and that the colour marked the division: red for the First, white for the Second. The history is of the 137th New York (Second Division); the regiment of this line belonged to the Second Division (organization table of OR27-1), so the colour is read for it by division, and no statement about this regiment's own badge or the day it received it was found: the date is the 137th New York's receipt, the first day the passage shows the Twelfth Corps star in use (the corps badge order of 21 March 1863, printed in OR-25-1, is a different source and not quoted here). The passage dates the issue of the stars to the spring camp near Stafford Court House (after the entry of the 14th, the move expected on the morning of the 15th of April 1863 stopped by rain, \"Soon after this\", and before the entry of the 25th, before Chancellorsville) and says nothing of July; that the badge was still worn on 1 to 3 July is inferred, because no later change of badge is named, so as_of is the days of the battle, 1 to 3 July 1863; the April evidence stays in this note."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0225",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_from_other_unit",
+    "what_is_wrong": "value.items[0].printed reads 'white stars cut out of flannel (Second Division)'. 'cut out of flannel' is what the 137th New York's history says of its own issue ('we received white stars cut out of flannel'); the note of this very line says 'no statement about this regiment's own badge ... was found' and reads only the colour by division. The material is thus attributed to the 5th Ohio without any statement about it. The First Division siblings (us-12c:0212-0221) print only 'star, red (First Division)' and the 137th's own derived line us-12c:0237 prints 'white star (Second Division)'. Value of the colour, tier, day and page are right.",
+    "proposed_correction": "Print 'white star (Second Division)' as us-12c:0237 does (or keep the flannel words only on the 137th New York's own line us-12c:0211). The same wording stands on 0225-0233 and on 0227-0238 of the group (12 lines).",
+    "source_passage_evidence": "NY-GB-1902-v3 p.940 (pdf 18 scan): 'Soon after this we received white stars cut out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.' (the 137th New York's own account)"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0226",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0226",
+   "unit_id": "us-12c-2d-candy-7oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "white stars cut out of flannel (Second Division)",
+      "item_id": "badge_XII_div2nd",
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 940,
+   "offset": 21904,
+   "quote": "Soon after this we received white stars cut .out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.",
+   "note": "The 137th New York's history says the star was the badge of the Twelfth Corps and that the colour marked the division: red for the First, white for the Second. The history is of the 137th New York (Second Division); the regiment of this line belonged to the Second Division (organization table of OR27-1), so the colour is read for it by division, and no statement about this regiment's own badge or the day it received it was found: the date is the 137th New York's receipt, the first day the passage shows the Twelfth Corps star in use (the corps badge order of 21 March 1863, printed in OR-25-1, is a different source and not quoted here). The passage dates the issue of the stars to the spring camp near Stafford Court House (after the entry of the 14th, the move expected on the morning of the 15th of April 1863 stopped by rain, \"Soon after this\", and before the entry of the 25th, before Chancellorsville) and says nothing of July; that the badge was still worn on 1 to 3 July is inferred, because no later change of badge is named, so as_of is the days of the battle, 1 to 3 July 1863; the April evidence stays in this note."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0226",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_detail_from_other_unit",
+    "what_is_wrong": "value.items[0].printed reads 'white stars cut out of flannel (Second Division)'. 'cut out of flannel' is what the 137th New York's history says of its own issue ('we received white stars cut out of flannel'); the note of this very line says 'no statement about this regiment's own badge ... was found' and reads only the colour by division. The material is thus attributed to the 7th Ohio without any statement about it. The First Division siblings (us-12c:0212-0221) print only 'star, red (First Division)' and the 137th's own derived line us-12c:0237 prints 'white star (Second Division)'. Value of the colour, tier, day and page are right.",
+    "proposed_correction": "Print 'white star (Second Division)' as us-12c:0237 does (or keep the flannel words only on the 137th New York's own line us-12c:0211). The same wording stands on 0225-0233 and on 0227-0238 of the group (12 lines).",
+    "source_passage_evidence": "NY-GB-1902-v3 p.940 (pdf 18 scan): 'Soon after this we received white stars cut out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.' (the 137th New York's own account)"
+   }
+  ]
+ }
+]

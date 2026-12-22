@@ -1,0 +1,979 @@
+[
+ {
+  "id": "cs-heth:0198",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0198",
+   "unit_id": "cs-3c-heth-archer-5albn",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the battalion lost its flag at the enemy's works",
+      "item_id": null
+     }
+    ],
+    "statement": "the battalion lost its flag at the works"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R552",
+   "printed_page": 647,
+   "offset": 2408906,
+   "quote": "The Fifth Alabama Battalion also lost their flag at the enemy's works.",
+   "note": "Archer's brigade, charge of 3 July beside Pickett's division, in the account within the report of Lieut. Col. Shepard (R552, OR27-2 p. 647-648) that is quoted as written by the brigade's regimental commander (Col. B. D. Fry): 'Every flag in the brigade excepting one was captured at or within the works of the enemy', with the colors of each regiment: the Fifth Alabama Battalion 'The Fifth Alabama Battalion also lost their flag at the enemy's works.' The line says that the regiment carried its colors in the charge; it describes no pattern. The passage names the regiment; the day is the 'engagement of the 3d' the report prints (offset in the same account, before the quote), and the line is inferred because the account is a quotation inside another officer's report.",
+   "anchor": [
+    {
+     "text": "In tlie engagement of the 3d. the brigade was on the right of our division",
+     "offset": 2406033
+    },
+    {
+     "text": "The First Tennessee had 3 color-bearers shot down",
+     "offset": 2408307
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0198",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "same unsupported \"quoted as written by ... Col. B. D. Fry\" / \"quotation inside another officer's report\" and \"p. 647-648\" as cs-heth:0195.",
+    "proposed_correction": "Same correction as cs-heth:0195.",
+    "source_passage_evidence": "same passage: scan p.647 prints \"The Fifth Alabama Battalion also lost their flag at the enemy's works.\" with no quotation marks and no Fry attribution; the note's Fry-quotation claim and \"p. 647-648\" are not supported"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0154",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0154",
+   "unit_id": "cs-3c-heth-archer",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 1
+    },
+    "wounded": {
+     "total": 7
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-14"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-14",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R552",
+   "printed_page": 648,
+   "offset": 2411735,
+   "quote": "We lost in this encounter 1 man killed and 7 wounded.",
+   "note": "Shepard's report of the cavalry charge on 14 July at Falling Waters. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Shepard's report says the brigade 'retired on the night of the 13th instant' (about 1,500 characters before the quote, 'instant' being July) and then gives the engagement at Falling Waters that followed, 14 July (the note), by sequence; the rule does not read 'instant' and finds no token of the 14th."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0154",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "note names \"Falling Waters\" and \"14 July\" as what Shepard's report states (\"the cavalry charge on 14 July at Falling Waters\"); Shepard prints neither (only \"the night of the 13th instant\" and \"at daylight\"); the place is Hill's and Perrin's.",
+    "proposed_correction": "Say the report prints the night of the 13th and daylight, that 14 July is by sequence, and that Falling Waters is named in Hill p.609 and Perrin p.664.",
+    "source_passage_evidence": "OR27-2 p.648 text: \"retired on the night of the 13th instant ... at daylight\" then the cavalry squad; \"We lost in this encounter 1 man killed and 7 wounded.\" The report prints neither \"14 July\" nor \"Falling Waters\" (Hill p.609 and Perrin p.664 name Falling Waters)"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0124",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0124",
+   "unit_id": "cs-3c-heth-pettigrew",
+   "field": "commander",
+   "value": {
+    "name": "James K. Marshall",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-03"
+    }
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R553",
+   "printed_page": 651,
+   "offset": 2424484,
+   "quote": "Col. James K. Marshall, of the Fifty-second North Carolina, commanding Pettigrew's. were wounded and taken prisoners while gallantly leading their brigades.",
+   "conflict": {
+    "key": "cs-3c-heth-pettigrew|commander|fate_of_colonel_marshall",
+    "alt": "A"
+   },
+   "supersedes": "cs-heth:0006",
+   "note": "Davis' report on 3 July (the sentence also names Colonel Fry of Archer's brigade). Young's letter of 4 July says Marshall was supposed killed; the Fifty-second North Carolina chapter of Clark's volume (Adjutant John H. Robinson) says he fell dead.",
+   "anchor": [
+    {
+     "text": "Early on the morning of the 3d, the enemy threw some shells at the artillery in our front, from which a few casualties occurred in one of the brigades.",
+     "offset": 2420241
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0124",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_dropped_fact",
+    "what_is_wrong": "the quote prints \"were wounded and taken prisoners\"; value.change has event wounded + date only, and neither change.detail nor the note says \"taken prisoner\". As alternative A of the conflict \"fate_of_colonel_marshall\" against alternative B (killed), the capture is the datum that distinguishes A. The sibling Fry line (cs-heth:0141) carries event captured with the wound in value.note.",
+    "proposed_correction": "Add change.detail \"wounded and taken prisoner while leading his brigade (Davis)\" (or event captured with the wound in the detail, as cs-heth:0141 does).",
+    "source_passage_evidence": "OR27-2 p.651: the quote prints \"were wounded and taken prisoners\". Value change = {event: wounded, date} only: \"taken prisoner\" (printed, and the point of difference from alternative B \"killed\") is in neither change.detail nor the note"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0063",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0063",
+   "unit_id": "cs-3c-heth-garnett",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "nine rifled pieces",
+      "count": 9,
+      "type_id": null
+     }
+    ],
+    "total": 9,
+    "state": "engaged",
+    "scope": "battalion",
+    "note": "the rifled pieces under Major Richardson, dispatched on the morning of 2 July"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R554",
+   "printed_page": 652,
+   "offset": 2428419,
+   "quote": "dispatched Major Richai-dson with the nine rifled pieces of the battalion",
+   "note": "Garnett's report: on 2 July the nine rifled pieces of the battalion were sent under Major Richardson to the hill opposite Cemetery Hill; they fired until about thirty minutes before sunset. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0063",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_wrong",
+    "what_is_wrong": "value.scope \"battalion\" for \"the nine rifled pieces of the battalion\"; Garnett's battalion had 15 pieces (9 rifled + the remaining six of p.653), so scope battalion with total 9 reads as the battalion total; sibling lines 0068 and 0064 use scope other for partial figures.",
+    "proposed_correction": "scope other (the rifled pieces of the battalion).",
+    "source_passage_evidence": "OR27-2 p.652: \"On the morning of the second day ... I accordingly dispatched Major Richardson with the nine rifled pieces of the battalion\"; Garnett totals 9 rifled + 6 other (p.653) = 15 pieces, so the figure 9 is not the battalion total"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0263",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0263",
+   "unit_id": "CS.ART.Hart",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two 3-inch United States rifles",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ],
+      "note": "turned over to Hart by Lieutenant Landry of Garnett's battalion because his horses had broken down"
+     }
+    ],
+    "total": null,
+    "state": "present",
+    "scope": "section",
+    "note": "in addition to the howitzer section; reported on 6 July as turned over to Captain Hart by Lieutenant Landry"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-06",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R555",
+   "printed_page": 655,
+   "offset": 2439995,
+   "quote": "turned over to Captain [J. F.] Hart, of General Hampton's legion, his two 3-inch United States rifles",
+   "note": "Richardson's report on the guns of Garnett's battalion at Williamsport, 6 July; the text layer prints iS-inch, the page prints 3-inch (the calibre is not a figure of the value). as_of is 6 July, the morning of Richardson's meeting with Lieutenant Landry at Williamsport (the report's 'the morning of July 6'): the day of the statement, not of the turn-over, which took place before 6 July on a day the report does not give; the report does not say that Hart still held the guns on 6 July. The quote names Captain Hart of Hampton's legion and not the battery, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The report says 'General Imboden ordered me, the morning of Jidy G, to ride around the line of battle' (OCR 'Jidy G' for 'July 6', after 'the afternoon of the 5th ultimo' misread 'rdtimo'); the rule does not match the garbled month and day."
+   },
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 661,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 661,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0263.png",
+     "sha256": "c056836536c0b77fa546d6dc9e48f96941ef7118ce505effb9cf493cf96b6cf1",
+     "box": [
+      42,
+      1721,
+      1478,
+      1933
+     ]
+    },
+    "ocr_reading": "turned over to Captain [J. F.] Hart, of General Hampton's legion, his two iS-inch United States rifles",
+    "printed_reading": "turned over to Captain [J. F.] Hart, of General Hampton's legion, his two 3-inch United States rifles",
+    "changes": [
+     {
+      "ocr": "iS-inch",
+      "printed": "3-inch"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0263",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_note_and_note_unprinted",
+    "what_is_wrong": "value.note says \"in addition to the howitzer section\": no quote or anchor of this line prints it (it rests on cs-cav:0262); note says as_of 6 July is \"the morning of Richardson's meeting with Lieutenant Landry\": the report prints the morning of July 6 for Imboden's order to ride round the line and the meeting follows his return, hour not printed.",
+    "proposed_correction": "Drop the howitzer clause from value.note (or cite its source); say the meeting followed the ride ordered for the morning of July 6.",
+    "source_passage_evidence": "scan p.655 (pdf 661, 300 dpi, stored crop sha matches): \"turned over to Captain [J. F.] Hart, of General Hampton's legion, his two 3-inch United States rifles\". Passage: \"General Imboden ordered me, the morning of July 6, to ride around the line of battle ... on returning to camp ... Lieutenant Landry arrived ... and informed me\" - the time of the meeting is not printed. No quote or anchor prints a \"howitzer section\" of Hart (value.note \"in addition to the howitzer section\" rests on the other line cs-cav:0262)"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0073",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0073",
+   "unit_id": "CS.ART.HURT",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two Whitworth guns",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "12pdr_whitworth"
+      ]
+     }
+    ],
+    "total": 2,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R563",
+   "printed_page": 675,
+   "offset": 2516908,
+   "quote": "The two Whitworth guns were moved Friday morning",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 681,
+    "dpi": 150
+   },
+   "note": "McIntosh's report: the two Whitworth guns (Hurt's section) were moved on Friday morning, 3 July, by order of General Hill. Tier inferred: McIntosh's report prints 'Friday morning' and no day of the month; 3 July is read from the weekday.",
+   "anchor": [
+    {
+     "text": "A.] Ferrell, of Hurt's Ijattery, lieing wounded.",
+     "offset": 2516525
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0073",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "scope_section",
+    "what_is_wrong": "value.scope battery for \"the two Whitworth guns\"; McIntosh p.674 prints \"a section of Whitworths\" and \"the remaining section of Captain Hurt's\", and the note itself says \"Hurt's section\"; scope should be section.",
+    "proposed_correction": "scope section.",
+    "source_passage_evidence": "OR27-2 p.675: \"The two Whitworth guns were moved Friday morning, by direction of Lieut. Gen. A. P. Hill\"; p.674 \"One battery of Napoleons ... and a section of Whitworths\" and \"the remaining section of Captain Hurt's\" - the two Whitworths are a section of Hurt's battery, value.scope says battery"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0076",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0076",
+   "unit_id": "CS.ART.Pee_Dee",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "one rifle (of Lieutenant Zimmerman)",
+      "count": 1,
+      "type_id": null
+     }
+    ],
+    "total": 1,
+    "state": "disabled",
+    "scope": "section",
+    "note": "one of the guns of the battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R564",
+   "printed_page": 678,
+   "offset": 2525882,
+   "quote": "one of Lieutenant [J. W. E.] Zimmerman's rifles was disabled",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 684,
+    "dpi": 150
+   },
+   "note": "Brunson's report: one of Lieutenant Zimmerman's rifles was disabled while being brought rapidly into action on 1 July. The OCR misprints the line. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0076",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "quote_name_not_as_printed",
+    "what_is_wrong": "quote reads \"[J. W. E.] Zimmerman's\" and is marked ocr_corrected from the scan, but the scan (read by eye at 300 dpi) prints \"Lieutenant [W. E.] Zimmerman's\"; the layer's \"J W. E.]\" is a misread bracket, so the quote carries a J. the page does not print.",
+    "proposed_correction": "Quote: \"one of Lieutenant [W. E.] Zimmerman's rifles was disabled\"; record the correction (\"J\" read for \"[\") in image_read with a 300 dpi crop showing the row.",
+    "source_passage_evidence": "scan p.678 (pdf 684, 300 dpi, read by eye): \"one of Lieutenant [W. E.] Zimmerman's rifles was disabled\". The scan prints the initials W. E.; the text layer has \"J W. E.]\" (the J is a misread bracket) and the line's quote reads \"[J. W. E.]\" - a J that the page does not print"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0077",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0077",
+   "unit_id": "CS.ART.Purcell",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two of Captain McGraw's guns",
+      "count": 2,
+      "type_id": null
+     }
+    ],
+    "total": 2,
+    "state": "engaged",
+    "scope": "section",
+    "note": "on the road to Culpeper Court-House after the retreat"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R564",
+   "printed_page": 679,
+   "offset": 2531336,
+   "quote": "Two of Captain [Joseph] McGraw's guns were also placed in position",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 685,
+    "dpi": 150
+   },
+   "note": "Brunson's report: on the march to Culpeper Court-House, after the recrossing of the Potomac, Zimmerman's battery and two of McGraw's guns were placed in position against the enemy's cavalry (not a Gettysburg date). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0077",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_missing_with_printed_bounds",
+    "what_is_wrong": "as_of is null and the note says only \"not a Gettysburg date\"; the passage prints its bounds (\"the night of the 13th, when we recrossed the Potomac\" and \"reached this encampment on July 28\"), DEC-QC24C-WINDOWBOUNDS / DEC-QC26B-NULLASOF.",
+    "proposed_correction": "as_of 1863-07-14/1863-07-28 with the two printed bounds named in the note.",
+    "source_passage_evidence": "OR27-2 p.679 text: \"Two of Captain [Joseph] McGraw's guns were also placed in position\" on the road to Culpeper after \"the night of the 13th, when we recrossed the Potomac\" (p.679) and before \"reached this encampment on July 28\": the passage prints both bounds, the line carries no as_of"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0224",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0224",
+   "unit_id": "cs-cav-chambliss-13va",
+   "field": "commander",
+   "value": {
+    "name": "J. R. Chambliss, Jr.",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel; took W. H. F. Lee's brigade when Lee was wounded",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-06-09",
+     "detail": "the command of W. H. F. Lee's brigade devolved on him"
+    }
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 683,
+   "offset": 2548234,
+   "quote": "The command of his brigade thereafter devolved upon Col. J. R. Chambliss, nr.. Thirteenth Virginia Cavalry.",
+   "note": "Stuart's report on Brandy Station: Chambliss of the 13th Virginia took W. H. F. Lee's brigade when Lee was wounded; the OCR prints nr.. for Jr.",
+   "anchor": [
+    {
+     "text": "morning of the 9th, sharp firing of smallarms was heard in the",
+     "offset": 2532480
+    },
+    {
+     "text": "as well as on the rest of the command. Brig. Gen. W. H. F. Lee's brigade was handled in a handsome and",
+     "offset": 2547519
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0224",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "wrong_unit_arguable",
+    "what_is_wrong": "the sentence is about W. H. F. Lee's brigade; filed under the 13th Virginia Cavalry as commander order 1 with event assumed_command 1863-06-09, which reads as Chambliss taking the regiment on 9 June (cs-cav:0225 shows Lt. Col. Phillips as order 2 of the regiment the same day).",
+    "proposed_correction": "Put the brigade-command change on the brigade unit (cs-cav-chambliss) or make the regiment line say the regiment passed out of his hands on 9 June.",
+    "source_passage_evidence": "OR27-2 p.683 text: \"Brig. Gen. W. H. F. Lee's brigade ... received a severe wound ... The command of his brigade thereafter devolved upon Col. J. R. Chambliss, Jr., Thirteenth Virginia Cavalry\"; heading \"battle of Fleetwood, fought on the 9th instant\". The command that devolved is the brigade's, the line is filed under the regiment (cs-cav-chambliss-13va) as order 1 with event assumed_command; the sibling cs-cav:0225 gives the regiment to Lt. Col. Phillips on 9 June"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0170",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0170",
+   "unit_id": "cs-cav-jenkins-16va",
+   "field": "commander",
+   "value": {
+    "name": "M. J. Ferguson",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 1,
+    "role": "colonel of the regiment",
+    "change": {
+     "event": "other",
+     "date": null
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 698,
+   "offset": 2602346,
+   "quote": "that officer was wounded the day previous, before reporting to me, and his brigade was now commanded by Colonel [M. J.] Ferguson, Sixteenth Virginia Cavalry",
+   "note": "Stuart's report names Colonel Ferguson as of the Sixteenth Virginia Cavalry; the organization table prints no name for the regiment. The report narrates the action of July 3; as_of is that day. The sentence gives no day on which he took command, so change.date is null.",
+   "waive_rules": {
+    "ASOF_SIBLING": "One passage, two statements: 'that officer was wounded the day previous' dates the wounding of Jenkins to 2 July (line 0168, inferred from the sentence's own words), and 'his brigade was now commanded by Colonel Ferguson' states the command on 3 July (lines 0169 and 0170, the day of the action the report narrates). Each line carries its own part of the sentence, so the as_of days differ."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0170",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "value_vs_quote",
+    "what_is_wrong": "The line dates Ferguson as commander (order 1, 'colonel of the regiment') of the 16th Virginia Cavalry on 3 July, but the quote itself says that on that day he commanded the whole brigade; the note does not say that the regiment was therefore led by another (unnamed) officer on 3 July, so a reader takes him as the regiment's field commander that day.",
+    "proposed_correction": "Keep him as the regiment's colonel but add to the note (and value.role) that Stuart has him commanding Jenkins' brigade on 3 July, so the regiment's field commander that day is not named; or date the line to the day the report attests him only as colonel of the regiment.",
+    "source_passage_evidence": "scan p.698 (pdf 704): 'his brigade was now commanded by Colonel [M. J.] Ferguson, Sixteenth Virginia Cavalry'; the same report p.703: 'Jenkins' brigade, under Ferguson' on 8 July"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0291",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0291",
+   "unit_id": "CS.ART.McGregor",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {
+     "enlisted": 5
+    },
+    "total": 5,
+    "period": "1863-06-24/1863-07-02",
+    "scope": "battery",
+    "row": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     5,
+     5
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "McGregor's battery"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-24/1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 714,
+   "offset": 2660811,
+   "quote": "Breathed's battery",
+   "image": {
+    "pdf_page": 720,
+    "dpi": 300
+   },
+   "quote_mode": "image_row",
+   "note": "Inclosure No. 2 to Stuart's report (OR27-2 p. 714, the foot of the table that begins on p. 713), Return of Casualties in the Cavalry Division 'on the march from Rector's Cross-Roads to Gettysburg, and including the battle at Hanover, Pa.': McGregor's battery 5 men missing, total 5. The heading prints no day; the days are those of Stuart's report, which has the brigades rendezvous on the night of the 24th, fight at Hanover on 30 June and reach Gettysburg on 2 July. The columns are killed, wounded and missing, each split into officers and men, then the total (seven figures); the row was read from the scan of the page (the OCR text of the table lacks most row labels and scrambles the figures), and the figures of the Stuart Horse Artillery rows add to the printed total of the block. The quote is the nearest printed label (Breathed's battery, the first row of the block); the McGregor row is the fifth of it.",
+   "anchor": [
+    {
+     "text": "on the march from Rector's Cross-Roads to Gettysburg, and including tlie battle at Hanover, Pa.",
+     "offset": 2659635
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0291",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "The note says 'the McGregor row is the fifth of it' (the Stuart Horse Artillery block). On the scan the block runs Breathed's, Chew's, Hart's, McGregor's, Moorman's: McGregor's row (missing 5, total 5) is the FOURTH row; the 5 sits on the McGregor line, not on Moorman's (the fifth, blank). Value (missing 5, total 5) is right.",
+    "proposed_correction": "Change the note's last words to 'the McGregor row is the fourth of it'.",
+    "source_passage_evidence": "scan p.714 (pdf 720, 300 dpi), top block: Breathed's battery 10/10 (missing men), Chew's blank, Hart's blank, McGregor's battery 5/5, Moorman's blank, block Total 15/15; Grand total 1,8,5,45,2,56,117"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0251",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0251",
+   "unit_id": "cs-cav-hampton-jeffdavislegion",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Pistols, 9",
+      "weapon_id": null,
+      "count": 9,
+      "note": "captured on 9 June"
+     },
+     {
+      "printed": "sabers, 5",
+      "weapon_id": null,
+      "count": 5,
+      "note": "captured on 9 June"
+     }
+    ],
+    "note": "Arms and equipments captured on 9 June; the saddles and bridles were distributed to men without them; the pistols and sabers are listed as captured, not as issued"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R572",
+   "printed_page": 733,
+   "offset": 2721949,
+   "quote": "The arms and equipments are as follows : Pistols, 9 ; sabers, 5 ; rifles, 3 ; saddles, 5 ; bridles, 4. These last have been distributed to men who were without these articles",
+   "note": "Waring's report of Brandy Station: arms captured by the legion; the distribution to men without them is stated for 'these last' (the saddles and bridles), so the arms are listed as captured, not as issued. The report is dated 10 June 1863 and speaks of 'yesterday's engagement'; it prints no day number for that day, which is reckoned from the dateline: 9 June, the day the arms were captured."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0251",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_states_reading_as_fact",
+    "what_is_wrong": "Note and value.note say the distribution is 'stated for \"these last\" (the saddles and bridles)' and that pistols and sabers are 'not as issued'. The sentence only says 'These last have been distributed to men who were without these articles'; which items 'these last' covers is not printed (it can be the whole list). The sibling line cs-cav:0252 reads the same words as covering 'the arms and equipments' generally, so the two notes contradict each other on one passage.",
+    "proposed_correction": "State in both notes that the antecedent of 'these last' is not printed; do not assert that the pistols and sabers were not issued; harmonise value.note of 0251 and 0252.",
+    "source_passage_evidence": "text p.733: 'The arms and equipments are as follows: Pistols, 9; sabers, 5; rifles, 3; saddles, 5; bridles, 4. These last have been distributed to men who were without these articles, and my ordnance sergeant will account for them.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0252",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0252",
+   "unit_id": "cs-cav-hampton-jeffdavislegion",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "rifles, 3",
+      "weapon_id": null,
+      "count": 3,
+      "note": "captured on 9 June"
+     }
+    ],
+    "note": "Captured arms; the report does not say whether the arms were issued or used."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R572",
+   "printed_page": 733,
+   "offset": 2721949,
+   "quote": "The arms and equipments are as follows : Pistols, 9 ; sabers, 5 ; rifles, 3 ; saddles, 5 ; bridles, 4. These last have been distributed to men who were without these articles",
+   "note": "Waring's report of Brandy Station, dated 10 June 1863 ('during yesterday's engagement'). The report speaks of prisoners and horses captured and then lists 'the arms and equipments' (pistols, sabers, rifles, saddles, bridles), 'distributed to men who were without these articles'; the sentence does not itself say that they were captured, which is read from the sentences before it, so the line is inferred. The report prints no day number for the engagement; the day, 9 June, is reckoned from the dateline."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0252",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_states_reading_as_fact",
+    "what_is_wrong": "Same passage as cs-cav:0251: the note reads 'distributed to men who were without these articles' as applying to the whole list of arms and equipments while 0251 limits it to saddles and bridles; the antecedent of 'These last' is not printed. One of the two readings is stated as fact in each note.",
+    "proposed_correction": "Same fix as 0251: say the antecedent is not printed and drop the contradictory assertions.",
+    "source_passage_evidence": "text p.733 (see cs-cav:0251)"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0235",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0235",
+   "unit_id": "CS.ART.Moorman",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 1
+    },
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-06-09",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R588",
+   "printed_page": 773,
+   "offset": 2866527,
+   "quote": "Killed - Corporal [A. E.J Dornin, of Moorman's battery ; wounded, 3 privates ; missing 1. Wounded - 1 of Hart's battery, 3 of Chew's battery, and 3 of Breathed's battery.",
+   "note": "Beckham's report of Brandy Station: Corporal Dornin of Moorman's battery killed; the division's wounded and missing are listed without a battery.",
+   "anchor": [
+    {
+     "text": "Freeman's, reports that about 8 a. m. of the 9th instant, one section, under Lieutenant [P. P.] Johnston,",
+     "offset": 2865145
+    }
+   ],
+   "waive_rules": {
+    "VALUE_DATUM_NOT_CARRIED": "The sentence lists the casualties of Beckham's horse artillery by battery: the killed corporal of Moorman's battery, 'wounded, 3 privates; missing 1' with no battery named, and the wounded of Hart's, Chew's and Breathed's batteries; this line carries the killed of Moorman's battery, the only figure the sentence gives for it."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0235",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_dropped_or_ambiguous",
+    "what_is_wrong": "The note and waiver say the division's 'wounded, 3 privates; missing 1' are listed 'without a battery'. The clause stands in the same clause as 'Corporal Dornin, of Moorman's battery' (Killed - Corporal Dornin, of Moorman's battery; wounded, 3 privates; missing 1) and the totals (wounded 10 = 3 + Hart 1 + Chew 3 + Breathed 3; killed 1; missing 1) leave Moorman's battery as the only battery the clause can refer to. The line carries only the killed and leaves wounded and missing empty without saying that the sentence probably gives Moorman's 3 wounded and 1 missing.",
+    "proposed_correction": "Either carry wounded 3 and missing 1 for Moorman's battery at inferred tier, or say in the note that the clause most naturally describes Moorman's battery (arithmetic of the printed totals) but names no battery for the 3 privates and the 1 missing.",
+    "source_passage_evidence": "text p.773: 'Killed - Corporal [A. E.] Dornin, of Moorman's battery; wounded, 3 privates; missing 1. Wounded - 1 of Hart's battery, 3 of Chew's battery, and 3 of Breathed's battery. Total - Killed, 1; wounded, 10; and missing, 1.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0158",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0158",
+   "unit_id": "cs-44nc-hanover-junction",
+   "field": "commander",
+   "value": {
+    "name": "Hargrove",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "change": {
+     "event": "captured",
+     "date": null
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-26",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-S4-01",
+   "printed_page": 794,
+   "offset": 2933064,
+   "quote": "The enemy, consisting of 125 infantry, under Lieutenant-Colonel Hargrove, of the Forty-fourth North Carolina",
+   "note": "General Dix's report of Colonel Spear's expedition (a Union report). The quoted sentence prints 'Lieutenant-Colonel Hargrove'; Colonel Spear's report names him Lieut. Col. T. L. Hargrove, Forty-fourth North Carolina (OR27-2 p. 796), and rank_printed is that form. The report is headed White House, June 28, 1863, and the quoted sentence gives no day of the capture, so change.date is null. as_of is 26 June 1863: the regiment's own report (Colonel Singeltary, June 27, OR27-2 p. 797) says 'On the 26th, the enemy attacked the Central Railroad bridge over South Anna River, which was defended by Lieutenant-Colonel Hargrove ... captured him'; 28 June is only the date of Dix's covering letter. The force is 125 men in Dix's sentence ('consisting of 125 infantry') and in Spear's report ('a force of 125 men', p. 796); Singeltary prints 'with 50 men of Company A' and forty men of Company G not heard from (p. 797): the figures conflict and the note chooses none."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0158",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "fact_not_in_quote_or_anchor",
+    "what_is_wrong": "value.change.event is 'captured' (and the note speaks of 'the day of the capture'), but the quote ('The enemy, consisting of 125 infantry, under Lieutenant-Colonel Hargrove, of the Forty-fourth North Carolina') prints no capture and the line has no anchor; the capture is printed only in Spear's report (p.796 'his entire force captured') and Singeltary's (p.797 'captured him'), which the note names but neither quote nor anchor carries.",
+    "proposed_correction": "Add an anchor (Spear p.796 'The enemy ... captured' or Singeltary p.797 'captured him and the 50 men of Company A') or move the capture into the note as the reason for the inferred tier.",
+    "source_passage_evidence": "text p.794 Dix: 'The enemy, consisting of 125 infantry, under Lieutenant-Colonel Hargrove ... made a spirited defense'; p.796 Spear: 'found a force of 125 men, under command of Lieut. Col. T. L. Hargrove ... his entire force captured'; p.797 Singeltary 'On the 26th ... defended by Lieutenant-Colonel Hargrove with 50 men of Company A ... captured him'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0189",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0189",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "Private vehicles, sutlers' wagons, and all irregular transportation must be excluded entirely from the column"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-18",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D0416",
+   "printed_page": 198,
+   "offset": 525277,
+   "quote": "Private vehicles, sutlers' wagons, and all irregular transportation must be excluded entirely from the column.",
+   "note": "Circular of the headquarters of the Army of the Potomac of 18 June 1863 on trains and supplies, to the corps: 'Private vehicles, sutlers' wagons, and all irregular transportation must be excluded entirely from the column.' The circular is an exclusion order for the marching column: it prints no sutler's presence with the army on any day, and as_of is the day of the circular (18 June 1863); that sutlers followed the army is inferred from the order. Inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-06-18",
+     "offset": 523367,
+     "text": "June 18, 1863"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0189",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "The note calls the circular one 'to the corps'. The circular prints no addressee (heading 'Circular. Headquarters Army of the Potomac, June 18, 1863', then 'The major-general commanding desires a field return of your approximate strength'); 'corps commanders' appear only inside the text (as the officers who enforce the rule on division and brigade commanders).",
+    "proposed_correction": "Replace 'to the corps' by 'addressed to no named recipient (the text speaks to 'you' and names corps commanders as the enforcers)'.",
+    "source_passage_evidence": "text p.197-198 (OR27-3): heading with no addressee; quote on p.198 after the '198' head"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0252",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0252",
+   "unit_id": "us-cav-3d-custer-1mi",
+   "field": "strength",
+   "value": {
+    "low": 300,
+    "high": 300,
+    "men": "not_stated",
+    "scope": "the men of the regiment ordered to join the cavalry command, 23 June 1863",
+    "text_figure": "The 300 men of the First Michigan Regiment"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-06-23",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D0574",
+   "printed_page": 269,
+   "offset": 707035,
+   "quote": "The 300 men of the First Michigan Regiment will join you here.",
+   "note": "Williams (assistant adjutant-general) to a commander at Fairfax, 23 June 1863 (OR27-3): 'The 300 men of the First Michigan Regiment will join you here'. The dispatch does not say Cavalry; the regiment was with Stahel's cavalry command at the date (it is in Custer's brigade at Gettysburg); the figure is of the men ordered to join, not of the whole regiment. A round figure ten days before the battle: inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-06-23",
+     "offset": 706531,
+     "text": "Headquartees Army of the Potomac, June 23, 1863\u20145 p. m."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0252",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the dispatch goes 'to a commander at Fairfax' and states as fact that the regiment 'was with Stahel's cavalry command at the date'. The scan prints the addressee: 'General J. Stahel, Gainesville' (Headquarters Army of the Potomac, June 23, 1863-5 p. m., signed S. Williams, Assistant Adjutant-General); Fairfax Court-House is only the place Stahel is told to return to. That the regiment was with Stahel's command is not printed (the dispatch says only 'will join you here'). Value 300, as_of 1863-06-23 and p.269 are right.",
+    "proposed_correction": "Note: 'Williams (assistant adjutant-general), Headquarters Army of the Potomac, 5 p. m. 23 June 1863, to General J. Stahel at Gainesville (who is told in the same dispatch to return to Fairfax Court-House): The 300 men of the First Michigan Regiment will join you here. The dispatch does not say Cavalry; the unit is read as the cavalry regiment because the dispatch is to a cavalry commander (inference).'",
+    "source_passage_evidence": "OR27-3 p.269 (pdf 275, 300 dpi rendered and read): 'General J. STAHEL, Gainesville:' / 'Your dispatch just received ... return with your command at once to Fairfax Court-House' / 'The 300 men of the First Michigan Regiment will join you here.' / 'S. WILLIAMS, Assistant Adjutant-General'. Digits 300 and 'June 23, 1863-5 p. m.' read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0213",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0213",
+   "unit_id": "US.CAV.PURNELL_A",
+   "field": "strength",
+   "value": {
+    "low": 70,
+    "high": 70,
+    "men": "not_stated",
+    "text_figure": "70 strong"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D0671",
+   "printed_page": 303,
+   "offset": 798271,
+   "quote": "Company of cavalry, Purnell's cavalry, 70 strong, intended for scouting.",
+   "note": "A dispatch of the Baltimore command (end of the passage; the next dispatch is dated June 24, 1863) counts the garrison of the Middle Department; the passage gives no date of its own. The company of Purnell's cavalry is taken to be the Purnell Legion company in the order of battle, since the table names Company A of the Purnell Legion alone; the passage does not give the company letter."
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0213",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "as_of_missing_dated_passage / note_wrong_statements",
+    "what_is_wrong": "as_of is absent and the note says 'the passage gives no date of its own' and calls it 'a dispatch of the Baltimore command (end of the passage; the next dispatch is dated June 24, 1863)'. The quote is in the postscript of the same letter of Butterfield to Hooker that sits under the printed heading 'Headquarters, Baltimore, June 24, 1863-11.30 p. m.' (offset 788795, p.301); lines us-12c:0264 and 0265 take exactly that day and anchor for the neighbouring sentences of the same postscript (Outside forts, 150th NY, 1st PHB). The scan p.303 shows the postscript running on directly to the Company of cavalry sentence, then a rule line, then the next dispatch (Halleck to Burnside, 24 June). The day is printed, so a printed datum is left null and the note's statement is false.",
+    "proposed_correction": "as_of 1863-06-24; add anchor {text 'Headquarters, Baltimore, June 24, 1863', offset 788795}; note: 'The sentence ends the postscript of Butterfield's letter to Maj. Gen. Hooker, Headquarters, Baltimore, June 24, 1863-11.30 p. m. (the Schenck garrison list); the passage names no company letter ...'",
+    "source_passage_evidence": "OR27-3 p.301 heading 'Headquarters, Baltimore, June 24, 1863 - 11.30 p. m. Major-General Hooker' ... 'DANL. BUTTERFIELD, Major-General, Chief of Staff.' then '[P. S.]-Tyler, thirty pieces of artillery ...' (p.303 scan, pdf 309) down to 'Company of cavalry, Purnell's cavalry, 70 strong, intended for scouting.' and 'First Connecticut Cavalry, 100-mounted men' before the rule line; '70' read by eye."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0271",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0271",
+   "unit_id": "us-12c-1d-lockwood-1mdeasternshore",
+   "field": "strength",
+   "value": {
+    "low": 600,
+    "high": 600,
+    "men": "not_stated",
+    "scope": "regiment at Baltimore on 25 June 1863",
+    "text_figure": "600 men"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-06-25",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D0741",
+   "printed_page": 327,
+   "offset": 859337,
+   "quote": "First Eastern Shore Infantry, 600 men.",
+   "note": "Dispatch of Maj. Gen. Schenck from Baltimore to Halleck, 25 June 1863 (received 3 p. m.): 'to-morrow I will send to the Monocacy, after re-arming them, the First Eastern Shore Infantry, 600 men.' The passage does not print the state; the dateline (Baltimore, Md.), the Second Eastern Shore named in the same dispatch and the Monocacy destination fix it as the Maryland regiment of Lockwood's brigade, so the line is inferred. The figure is a round number in a dispatch, not a return.",
+   "anchor": [
+    {
+     "text": "Baltimore, Md., June 25, 1863.",
+     "offset": 858526
+    },
+    {
+     "text": "Brigadier-General Lockwood marches to-day with the One hundred and fiftieth New York",
+     "offset": 858855
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0271",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_wrong_statements",
+    "what_is_wrong": "note says the dispatch of Schenck to Halleck of 25 June 1863 was '(received 3 p. m.)'. The scan of p.327 prints 'BALTIMORE, MD., June 25, 1863. (Received 2 p. m.)'; the text layer's '3' is a misprint of 2. Value 600, as_of 1863-06-25, p.327 and the quote are right.",
+    "proposed_correction": "Replace '(received 3 p. m.)' by '(received 2 p. m.)' in the note.",
+    "source_passage_evidence": "OR27-3 p.327 (pdf 333, 300 dpi crop read): 'BALTIMORE, MD., June 25, 1863. (Received 2 p. m.) H. W. Halleck, General-in-Chief' ... 're-arming them, the First Eastern Shore Infantry, 600 men.' ... 'ROBT. C. SCHENCK.' (600 read by eye; text layer prints 'Received 3 p. m.')."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0579",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0579",
+   "unit_id": "us-2c-3d-smyth-108ny",
+   "field": "commander",
+   "value": {
+    "name": "Charles J. Power",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "colonel commanding the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-31",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D1664",
+   "printed_page": 797,
+   "offset": 2125274,
+   "quote": "108th New York, Col. Charles J. Power?",
+   "anchor": [
+    {
+     "text": "Organization of the Army of the Potomac, Maj. Gen. George G. Meade, U. S. Army, commanding, July 31, 1863.",
+     "offset": 2117362
+    }
+   ],
+   "note": "Organization of the Army of the Potomac as printed in OR27-3 (Correspondence, p. 797), headed 'Maj. Gen. George G. Meade, U. S. Army, commanding, July 31, 1863': Third Division of the Second Corps, Brig. Gen. Alexander Hays, Second Brigade, the 108th New York under Col. Charles J. Power; the last letter of the surname is lost at the margin of the page (the scan reads 'Power' and a damaged character, the text layer 'Power?'). The table is dated 31 July 1863, after the battle; it does not answer who commanded the regiment between 3 July and the day of the table. Printed forms kept."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0579",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "name_not_as_printed",
+    "what_is_wrong": "value.name is 'Charles J. Power' and the note says the scan reads 'Power' plus a damaged character. At 300 dpi (and 3x zoom) the scan of p.797 prints 'Col. Charles J. Powers' with the final 's' clipped at its lower half at the page margin; its upper curve is plainly an s, not a lost unknown character. The printed surname is Powers (the colonel of the 108th New York is Charles J. Powers; no held text prints 'Power' for him: the only other hit in the kit evidence is this line family itself).",
+    "proposed_correction": "value.name 'Charles J. Powers'; quote 'Col. Charles J. Powers' (ocr_corrected, text layer 'Power?', image_read crop); note: 'the final s is partly clipped at the margin of the scan but legible'.",
+    "source_passage_evidence": "OR27-3 p.797 (pdf 803) row '108th New York, Col. Charles J. Powers' (last letter clipped at bottom); text layer 'Power?'. Checked against the same page's neighbouring rows (all full)."
+   }
+  ]
+ }
+]

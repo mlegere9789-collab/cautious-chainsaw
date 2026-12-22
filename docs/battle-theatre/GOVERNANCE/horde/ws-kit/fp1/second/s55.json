@@ -1,0 +1,940 @@
+[
+ {
+  "id": "us-2c-1d:0320",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0320",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "officer",
+   "value": {
+    "name": "Jedediah Chapman, jr.",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed",
+    "note": "commanded a company organized from detached members of the eight companies taken prisoner at Chancellorsville; the list of officers killed (p. 188) prints Lieut. Jedediah Chapman, jr., 27th Infantry (OR27-1 p. 188)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0267",
+   "offset": 19463,
+   "quote": "Capt. J edediah Chapman, jr., wa!l also killed in the charge \nwhile commanding a company organized from detached members \nof the eight companies taken prisoner\" at. Chancellorsville.",
+   "conflict": {
+    "key": "us-2c-1d-brooke-27ct|officer|jedediah_chapman_rank",
+    "alt": "B"
+   },
+   "note": "The inscription calls him Capt.; the Official Records list calls him Lieutenant. Both are carried; neither is chosen. The unit is named by an anchor in the same paragraph as the quote ('the die: \"The 27th Conn. Vols., commanded', 654 characters before the quote), the man by the quote: two passages, so the line is inferred. Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy. The day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863 (the new copy prints the month as J~ly).",
+   "anchor": [
+    {
+     "text": "the die: \"The 27th Conn. Vols., commanded",
+     "offset": 18809
+    },
+    {
+     "text": "of J~ly 2nd, 1863. The 4th Brigade forced",
+     "offset": 18995
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 19671,
+     "text": "Vols. was recruited and organized iu New H!!-ven county, .State of Connecticut.\" Beneath this in large block\u00b7 letters: \"July 2, 1863.\" The exercises took place from a stand erected for the purpose, which was"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0320",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_process_wording",
+    "what_is_wrong": "note carries the same 'Re-anchored to the re-fetched text of the source (see the source line)' sentence. Value (Capt. Jedediah Chapman, jr., killed in the charge, rank carried as a conflict with the OR list's Lieut.), tier, day and p.13 are right.",
+    "proposed_correction": "Delete the 'Re-anchored ...' sentence.",
+    "source_passage_evidence": "dedication volume p.13: 'Capt. Jedediah Chapman, jr., was also killed in the charge while commanding a company organized from detached members of the eight companies taken prisoner at Chancellorsville'; OR27-1 killed list (R013) prints Lieut. Jedediah Chapman, jr., 27th Infantry (line us-2c-1d:0181 p.188); conflict carried"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0321",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0321",
+   "unit_id": "us-2c-1d-brooke-2de",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 9
+    },
+    "wounded": {
+     "officers": 7,
+     "enlisted": 54
+    },
+    "missing": {
+     "enlisted": 12
+    },
+    "total": 84,
+    "period": "1863-07-02",
+    "scope": "regiment",
+    "note": "Smith, a member of the regiment who was wounded on 2 July; the figures are the return's row (OR27-1 p. 175), not Baily's 87 (OR27-1 p. 403)"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0268",
+   "offset": 43369,
+   "quote": "The regiment lost in this charge, two officersi and nine enlisted men killed; seven officers and 54 enlisted men wounded; 12 enlisted men captured or missing, making a total of 84.",
+   "note": "The OCR prints \"officersi\" for \"officers\".",
+   "anchor": [
+    {
+     "text": "them, and 1971255 SECOND DELAWARE VOLUNIEEBS. 25 reached",
+     "offset": 42590
+    },
+    {
+     "text": "AT GETTYSBURG. In the battle of Gettysburg, on July 2nd, 1863, the regiment was in the same brigade",
+     "offset": 41983
+    }
+   ],
+   "conflict": {
+    "key": "us-2c-1d-brooke-2de|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"VOLUNIEEBS\" and the scan of the held volume (the PDF of us-2c-1d:0268, leaf 39, printed page 25) prints \"VOLUNTEERS\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0321",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "as_of_too_narrow_vs_held_source",
+    "what_is_wrong": "as_of and period are 2 July, taken from Smith's phrase 'lost in this charge', but the figures (2+9 killed, 7+54 wounded, 12 missing, 84) are word for word the return's row for the whole battle (us-2c-1d:0111, 1-4 July), and the held report of the same regiment (OR27-1-R093 Baily p.403) says the two officers killed, Lieut. Ottey (Co. B) and Lieut. Plank (Co. E), were 'killed ... in the action of the 3d'; Smith himself says he lay on the field until the morning of the 3rd. The note says the figures are the return's row but not that two of the killed fell on 3 July.",
+    "proposed_correction": "Either as_of 1863-07-02/1863-07-03 (or 07-01/07-04 like the return) or add to the note: 'Baily (OR27-1 p.403) puts the deaths of the two officers (Lieuts. Ottey and Plank) on 3 July; Smith attributes the whole figure to the charge of 2 July.'",
+    "source_passage_evidence": "Smith p.25 (pdf 39, 300 dpi, digits 54, 12, 84 read by eye) 'The regiment lost in this charge, two officers and nine enlisted men killed; seven officers and 54 enlisted men wounded; 12 enlisted men captured or missing, making a total of 84'; OR27-1 p.403 (R093): 'I regret to report the loss of Lieut. H. W. Ottey, Company B, and Lieut. George G. Plank, Company E, who were killed in the discharge of their duty in the action of the 3d'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0412",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0412",
+   "unit_id": "us-2c-1d-kelly-28ma",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 107,
+    "period": "1863-07-02",
+    "scope": "regiment",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded",
+       "missing"
+      ],
+      "total": 107
+     }
+    ],
+    "note": "the return and the report give 100 (OR27-1 p. 175 and 0135)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0269",
+   "printed_page": 289,
+   "offset": 928368,
+   "quote": "One hundred and seven officers and enlisted men were killed, wounded, and missing, out of two hundred and twenty-four on this day.",
+   "note": "Same sentence as the strength line: killed, wounded and missing \"out of two hundred and twenty-four on this day\". The quote does not name the regiment; the anchor, which begins 480 characters before it ('In the afternoon the Twenty-eighth Regiment, with the'), names it by number without the state, which the heading of the history gives, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "of Gettysburg, Pennsylvania, early a. m. of the 2d of July. In the afternoon the Twenty-eighth Regiment, with the",
+     "offset": 927888
+    }
+   ],
+   "conflict": {
+    "key": "us-2c-1d-kelly-28ma|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0412",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_citation_wrong",
+    "what_is_wrong": "value.note ends 'the return and the report give 100 (OR27-1 p. 175 and 0135)': '0135' is not a printed page; it is the bare number of an evidence line (us-2c-1d:0135) and points into the evidence file. The report that gives 100 is on OR27-1 p. 387 (line 0135 printed_page 387), the return on p. 175. Value 107, tier inferred, as_of 2 July, p.289 and the conflict key are right.",
+    "proposed_correction": "In value.note replace 'OR27-1 p. 175 and 0135' by 'OR27-1 p. 175 (return) and p. 387 (the regiment's statement, 100 of 224)'.",
+    "source_passage_evidence": "Conyngham p.289 (pdf 295) prints 'One hundred and seven officers and enlisted men were killed, wounded, and missing, out of two hundred and twenty-four on this day'; us-2c-1d:0135 is the OR27-1 p.387 statement 'Our loss in this action was 100 in killed, wounded, and missing, out of 224 taken into the engagement'; us-2c-1d:0099 is the return row, p.175, total 100"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0407",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0407",
+   "unit_id": "us-2c-1d-kelly",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the green flag of the Irish Brigade",
+      "item_id": "flag_green_irish",
+      "share": "all",
+      "note": "\"whose green flag had been unfurled in every battle in which the Army of the Potomac had been engaged\"; at the absolution \"the flags were dropped\" (Corby, p. 385)"
+     }
+    ],
+    "statement": "the brigade's green flag"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0270",
+   "printed_page": 182,
+   "offset": 285225,
+   "quote": "The Irish Brigade, which had been commanded formerly by Gen. Thomas Francis Meagher, and whose green flag had been unfurled in every battle in which the Army of the Potomac had been engaged from the first Bull Kun to A^pom^ttox",
+   "note": "Maj.-Gen. St. Clair Mulholland, then colonel in the brigade, quoted by Chaplain Corby (Memoirs, 1893, p. 182) on the afternoon of 2 July; the OCR prints \"Bull Kun\" and \"A^pom^ttox\".",
+   "anchor": [
+    {
+     "text": "cause for which they fought. Every man fell upon his knees, the flags were dropped, and Father Corby, looking up to- heaven,",
+     "offset": 625860
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 282713,
+     "text": "In doing this we spent most of July 2, until about four o'clock, p. m.",
+     "context": {
+      "offset": 280147,
+      "text": "yet at an end! July 1, 1863, one o'clock, p."
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0407",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "digit-bearing claims (printed page 182 and the day 2 July) cannot be read on a scan: the scan of Corby's Memoirs of Chaplain Life (1893, archive.org memoirschaplain00corbuoft) is not held (tmp/digits2/pdf has no copy; HELD-INVENTORY.json does not list us-2c-1d:0270; only the djvu text under tmp/kit-us-2c-1d/lib). Text-layer reading found no fault.",
+    "proposed_correction": "",
+    "source_passage_evidence": "Corby 1893 text layer read (scan of memoirschaplain00corbuoft is not held, tmp/kit-us-2c-1d/lib has the djvu text only): p.181-182 prints Mulholland's account 'The Irish Brigade, ... whose green flag had been unfurled in every battle ... from the first Bull Run to Appomattox, and was now commanded by Col. Patrick Kelly of the Eighty-eighth New York', after 'At about four o'clock the Confederates commenced firing'; the running head '182 MEMOIRS OF CHAPLAIN LIFE.' stands inside the passage before the quote; p.385 'the flags were dropped' confirmed in the text layer; page and day digits could not be checked on a scan"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0409",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0409",
+   "unit_id": "us-2c-1d-kelly",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Load! Fix bayonets!",
+      "weapon_id": "socket_bayonet",
+      "share": "all",
+      "note": "the passage does not name the pattern of the bayonet"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0270",
+   "printed_page": 386,
+   "offset": 626972,
+   "quote": "Amen! Load! Fix bayonets!",
+   "note": "The sketch of the Irish Brigade that closes Corby's Memoirs (p. 386), unsigned; it follows the absolution of 2 July with the advance of the brigade.",
+   "anchor": [
+    {
+     "text": "Kelly, colonel Eighty-eighth New",
+     "offset": 624845
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0409",
+    "sample": "fp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "digit-bearing claims (printed page 386 and the day 2 July) cannot be read on a scan: the scan of Corby's Memoirs of Chaplain Life (1893, archive.org memoirschaplain00corbuoft) is not held (tmp/digits2/pdf has no copy; HELD-INVENTORY.json does not list us-2c-1d:0270; only the djvu text under tmp/kit-us-2c-1d/lib). Text-layer reading found no fault.",
+    "proposed_correction": "",
+    "source_passage_evidence": "Corby text layer p.385-386: 'on the afternoon of July 2, a religious ceremony was performed ... Amen! Load! Fix bayonets! And on the right of the division (Caldwell's) the brigade swept toward the fire' with the running head '386 MEMOIRS OF CHAPLAIN LIFE.' before it (scan not held, digits not checked on a scan)"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0410",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0410",
+   "unit_id": "us-2c-1d-kelly",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "revolvers (the officers emptied their revolvers in the melee)",
+      "weapon_id": "revolver_unspecified",
+      "share": null,
+      "note": "no make or model named; the next words say the officers then took up the muskets of the dead"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0270",
+   "printed_page": 386,
+   "offset": 627786,
+   "quote": "the officers emptying their revolvers in the melee",
+   "note": "Same sketch as the line above (p. 386), the fight in the woods beyond the wheat-field. The day is read from the sketch: the passage that precedes this fight says \"Before advancing upon the enemy, on the afternoon of July 2, a religious ceremony was performed\" (the absolution of the brigade), and the fight follows it.",
+   "anchor": [
+    {
+     "text": "At Gettysburg the brigade was led by a new commander, the aimable, noble Patrick Kelly, colonel Eighty-eighth New York",
+     "offset": 624748
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0410",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_points_into_evidence_file",
+    "what_is_wrong": "note opens 'Same sketch as the line above (p. 386)': 'the line above' is an evidence line of the file, not a source passage; a reader of the shipped note cannot follow it (the other lines of the sketch are 0407/0409, quoted from pp. 182 and 386). Value, quote, p.386 and day are right.",
+    "proposed_correction": "Replace 'Same sketch as the line above (p. 386)' by 'The sketch of the Irish Brigade in Corby's Memoirs, p. 385-386'.",
+    "source_passage_evidence": "Corby text layer p.386: 'the officers emptying their revolvers in the melee, then snatching up the muskets of the dead'; p.385 'Before advancing upon the enemy, on the afternoon of July 2, a religious ceremony was performed' (scan not held); the digits (p.386, July 2) could not be read on a scan: the scan of Corby's Memoirs is not held"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0417",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0417",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "officer",
+   "value": {
+    "name": "Garrett Nowlen",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain",
+    "company": "D",
+    "note": "promoted from lieutenant to captain of Company D in the winter of 1863; the book's roster of 1864 gives Captain Garrett Nowlen for Company D; killed at Reams Station, 25 August 1864"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-03-01/1863-07-02",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 76,
+   "offset": 191282,
+   "quote": "Captain Peet resigned and Lieutenant Nowlen was soon after promoted to Captain of Company D",
+   "note": "Mulholland's history, p. 76 (the winter of 1862-63; the quotation begins in the middle of a sentence). At Gettysburg he drew his revolver in the line beyond the wheat-field (line above). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; the history prints \"February 28th\" in the sentence before the quoted words (the quotation begins after it); as_of begins on 1 March 1863, the day after, and ends on 2 July 1863, the day of the Gettysburg incident of the passage on The Story of the 116th Regiment Pennsylvania Volunteers in t p. 129.",
+   "anchor": [
+    {
+     "text": ": Major commanding - St. Clair A. Mulholland. Adjutant - Lieutenant Garrett Nowlen. Quarter-Master - Lieutenant Richard Wade. Surgeon - William",
+     "offset": 187382
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0417",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "value_rank_contradicted_by_same_book_and_note_garbled",
+    "what_is_wrong": "Rank Captain for 1 March to 2 July 1863 rests on p.76 'February 28th Captain Peet resigned and Lieutenant Nowlen was soon after promoted to Captain of Company D', but the same book dates the promotion in its biography of Nowlen (p.300): 'promoted to first lieutenant and adjutant, March 1st, 1863; to captain of Company D, November 21st, 1863; to brevet-major, August 25th, 1864'. The line neither carries this as a conflict nor states it; at as_of 2 July 1863 the book's dated rank is first lieutenant and adjutant. The note is also garbled at its end ('the day of the Gettysburg incident of the passage on The Story of the 116th Regiment Pennsylvania Volunteers in t p. 129.') and calls the printed 'February 28th' 'the sentence before the quoted words' although p.76 prints it as the first words of the same sentence.",
+    "proposed_correction": "Make the rank a conflict set (p.76: Captain of Company D soon after 28 Feb 1863; p.300: captain of Company D 21 Nov 1863, first lieutenant and adjutant from 1 Mar 1863) or restrict as_of to what p.76 supports and state the p.300 date in the note; rewrite the last sentence of the note (p.129: 'Captain Nowlen drew his revolver and opened fire'; February 28th is the first word of the sentence that holds the quote).",
+    "source_passage_evidence": "Mulholland p.76 (pdf 127, 200 dpi, read by eye): 'February 28th Captain Peet resigned and Lieutenant Nowlen was soon after promoted to Captain of Company D, and Lieutenant Sacriste became Adjutant.'; p.300 (pdf 405, 200 dpi, read by eye): 'was promoted to first lieutenant and adjutant, March 1st, 1863; to captain of Company D, November 21st, 1863; to brevet-major, August 25th, 1864'; p.74 roster of 26 Jan 1863 names Lieutenant Garrett Nowlen as Adjutant; p.129 (text layer) 'Captain Nowlen drew his revolver and opened fire'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0415",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0415",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Captain Nowlen drew his revolver and opened fire; nearly all the other officers followed his example",
+      "weapon_id": "revolver_unspecified",
+      "share": "most",
+      "note": "the officers of the regiment in the fight beyond the wheat-field; no make or model named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 125,
+   "offset": 290232,
+   "quote": "Captain Nowlen drew his revolver and opened fire ; nearly all the other officers followed his example.",
+   "note": "Mulholland, The Story of the 116th (1903), p. 125: the regiment's fire at the crest, with its muskets loaded with ball and buckshot (The Story of the 116th Regiment Pennsylvania Volunteers in t p. 126). The quote does not state the day. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July 1863: the history has the regiment arrive near the field on the evening of 1 July and go into the line on the morning of the 2d; the fight on the crest is of 2 July (as in the same passage)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0415",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_garbled_citation",
+    "what_is_wrong": "The note contains a corrupted citation: '(The Story of the 116th Regiment Pennsylvania Volunteers in t p. 126)' (the book title cut off at 'in t'). The reader cannot tell what 'p. 126' is cited for. Value (revolver, officers), quote, p.125, as_of 2 July and tier are right; the day statement of the note ('arrive near the field late on the evening of July 1st, and early on the morning of the 2d moved on to the line') is printed on p.123.",
+    "proposed_correction": "Replace '(The Story of the 116th Regiment Pennsylvania Volunteers in t p. 126)' by '(Mulholland, p. 126: \"The large ball (calibre 69) and three buck shot with which the pieces were loaded ...\")' or delete it.",
+    "source_passage_evidence": "Mulholland p.125 (text layer, running head 'Gettysburg - The Battle of the Century. 125' before the quote, 126 after): 'Captain Nowlen drew his revolver and opened fire ; nearly all the other officers followed his example.'; p.123: 'The One Hundred and Sixteenth Regiment arrived near the field late on the evening of July 1st, and early on the morning of the 2d moved on to the line of Cemetery Ridge'; p.126 (scan read by eye) 'The large ball (calibre 69) and three buck shot'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0416",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0416",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "companies_present": null,
+    "strength_includes_detachment": null,
+    "attached": "Company B, provost guard of the division",
+    "detail": "Company B \"formed the Provost Guard of the division\" and was deployed in rear of the battle line; during the fire the men suffered more than the men in front"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 129,
+   "offset": 298813,
+   "quote": "The men of Company B, who formed the Provost Guard of the division, were deployed in rear of the battle line and, during the fire, they suffered more than the men in front.",
+   "note": "Mulholland, p. 129. The passage does not say whether the 142 men or the regiment's other figures count Company B. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The day is read from the address: an earlier sentence of this part of it reads \"Daybreak, on the morning of July 3d, found Hancock on the line\", and the quote describes the cannonade that followed."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0416",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_wrong_word_address",
+    "what_is_wrong": "note says 'The day is read from the address: an earlier sentence of this part of it reads \"Daybreak, on the morning of July 3d, found Hancock on the line\"'. The passage is not an address: it is Mulholland's narrative chapter 'Gettysburg - The Battle of the Century' (the word address does not occur in the chapter; the 'address' wording is a carry-over from the adjutant's address quoted in Stewart's history). The sentence quoted is printed on p.128, the quote on p.129, so the day 3 July is right. Value, quote, p.129 and tier are right.",
+    "proposed_correction": "Replace 'the address' by 'Mulholland's narrative' ('an earlier sentence of this chapter ... p. 128').",
+    "source_passage_evidence": "Mulholland p.129 (text layer: running head 129 before, 130 after): 'The men of Company B, who formed the Provost Guard of the division, were deployed in rear of the battle line and, during the fire, they suffered more than the men in front' after the cannonade preceding Pickett's charge; 'Daybreak, on the morning of July 3d, found Hancock on the line' on p.128 (text layer)"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0335",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0335",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "heavy Belgian muskets, with sabre bayonets and accoutrements",
+      "weapon_id": null,
+      "caliber_in": null,
+      "share": "all",
+      "note": "the same history calls the regiment's muskets \"Vincennes\" muskets on their issue (line above) and \"heavy Belgian muskets\" on this march; it does not say whether they are one pattern"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-12-13/1862-12-20",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 25,
+   "offset": 62076,
+   "quote": "heavy Belgian muskets, with sabre bayonets and accoutrements",
+   "note": "The march from Washington (left on 13 December 1862) to Aquia Creek; the regiment reached Falmouth and the Second Corps on 20 December. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end 20 December 1862 is printed 'on the 20th of Decem- ber' (Walker, quoted by the history: the 140th came on the 20th of December) about 3,800 characters after the quote; the OCR breaks the month at a line end, so the rule does not match it. The start 13 December is the departure from Washington the note names."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0335",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_points_into_evidence_file",
+    "what_is_wrong": "value.note says the muskets are called Vincennes muskets 'on their issue (line above)': 'line above' is an evidence line of the file (0333), not a source passage; the shipped note cannot be followed (Stewart, p. 12, is the passage). Value (heavy Belgian muskets, sabre bayonets), p.25, as_of 13-20 Dec 1862 (left Washington the thirteenth of December; 20th of December arrival) and tier are right.",
+    "proposed_correction": "Replace '(line above)' by '(p. 12)'.",
+    "source_passage_evidence": "Stewart p.25 (text layer; running head 'SOUTHWARD FROM MARYLAND TO DIXIELAND 25' before the quote at pdf 45): 'forty rounds of ammunition, - heavy Belgian muskets, with sabre bayonets and accoutrements, - averaged sixty-five or seventy pounds per man'; p.23-24 'At three o'clock on the afternoon of the thirteenth of December, the Regiment left Washington City'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0349",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0349",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "commander",
+   "value": {
+    "name": "John Fraser",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant Colonel",
+    "order": 2,
+    "role": "lieutenant colonel; succeeded Roberts",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-02",
+     "detail": "succeeded to the command of the regiment on the death of Colonel Roberts"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 109,
+   "offset": 269643,
+   "quote": "The official report of the part taken by the One Hundred and Fortieth Regiment in the Gettysburg battle, by Lieutenant Colonel Fraser, who succeeded to the command on the death of Colonel Roberts",
+   "supersedes": "us-2c-1d:0048",
+   "note": "Replaces the table-only line (0048) with the same man and the event; Stewart is the regiment's historian and prints Fraser's own report of 2 July. The quote names the regiment by number ('the One Hundred and Fortieth Regiment') without its state; the book is the history of the 140th Pennsylvania, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "and about fifty paces in rear of the Second Brigade. (Signed) John Fraser, Lieutenant-Colonel. This portion of the report above given",
+     "offset": 272777
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0349",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_process_wording",
+    "what_is_wrong": "note opens 'Replaces the table-only line (0048) with the same man and the event': a bare evidence-line number, process wording that points into the file; a reader of the shipped note cannot follow it. Value (Lieut. Col. John Fraser succeeded Roberts, 2 July), quote, p.109 and tier are right.",
+    "proposed_correction": "Delete 'Replaces the table-only line (0048) with the same man and the event;' and keep 'Stewart is the regiment's historian and prints Fraser's own report'.",
+    "source_passage_evidence": "140th Pa (Stewart 1912) p.109 (text layer, pdf 137): 'The official report of the part taken by the One Hundred and Fortieth Regiment in the Gettysburg battle, by Lieutenant Colonel Fraser, who succeeded to the command on the death of Colonel Roberts'; signed 'John Fraser, Lieutenant-Colonel'; Roberts fell on 2 July after six o'clock"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0345",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0345",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 3,
+     "enlisted": 50
+    },
+    "wounded": {
+     "officers": 8,
+     "enlisted": 120
+    },
+    "missing": {
+     "officers": 3,
+     "enlisted": 59
+    },
+    "total": 241,
+    "period": "1863-07-02",
+    "scope": "regiment",
+    "note": "the print does not add: the kinds as printed total 243 (14 officers, 229 men) and the monument prints 'Total of losses, 241' (the return's figure too); kinds and printed total are carried as printed"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 117,
+   "offset": 290436,
+   "quote": "Present at Gettysburg, July 2d, 588 officers and men. Killed and died of wounds, 3 officers and 50 men. Wounded, 8 officers and 120 men. Captured or missing, 3 officers and 59 men. Total of losses, 241.",
+   "conflict": {
+    "key": "us-2c-1d-zook-140pa|casualties|monument_inscription",
+    "alt": "B"
+   },
+   "note": "Same inscription as the passage on History of the One Hundred and Fortieth Regiment Pennsylvani p. 117; see its note. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The monument's print does not add: killed 53 + wounded 128 + missing 62 = 243 against the printed 'Total of losses, 241'; the kinds and the printed total are carried as printed.",
+   "waive_numbers": "the monument's print does not add: killed 53 + wounded 128 + missing 62 = 243 against the printed 'Total of losses, 241' (scan of p. 117 read for every figure); the kinds and the printed total are carried as printed, and the note says so"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0345",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "note_garbled_citation",
+    "what_is_wrong": "The note begins 'Same inscription as the passage on History of the One Hundred and Fortieth Regiment Pennsylvani p. 117; see its note.': the book title is cut off ('Pennsylvani') and 'see its note' sends the reader to another evidence line, not to a source passage. Value, quote, p.117, digits, as_of and the declared non-addition (243 against 241) are right.",
+    "proposed_correction": "Replace the first sentence by 'The inscription of the Pennsylvania monument of the regiment, printed on p. 117 of Stewart's history ('It bears on its face this official record'), with the footnote that all of the losses occurred after 6 o'clock P. M.'",
+    "source_passage_evidence": "140th Pa (Stewart 1912) p.117 (pdf 147, 300 dpi, read by eye): 'Present at Gettysburg, July 2d, 588 officers and men. Killed and died of wounds, 3 officers and 50 men. Wounded, 8 officers and 120 men. Captured or missing, 3 officers and 59 men. Total of losses, 241.' "
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0358",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0358",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Jason T. Giebner",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain",
+    "company": null,
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 134,
+   "offset": 332420,
+   "quote": "Captain, Jason T. Giebner.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor).",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0358",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_left_null",
+    "what_is_wrong": "value.company is null although the roster prints 'COMPANY B.' on the line directly above the quoted row (text layer: 'COMPANY B. Captain, Jason T. Giebner. First Lieutenant, George Tanner.'; scan p.134 read by eye); the quote and the two anchors do not carry the heading, but the page prints the letter, and the lines of companies D, E and F of the same roster (0361-0363) carry theirs.",
+    "proposed_correction": "Set value.company to 'B' (and add an anchor 'COMPANY B.' at its offset).",
+    "source_passage_evidence": "Stewart p.134 (pdf 168, 300 dpi, read by eye): 'COMPANY B. Captain, Jason T. Giebner. First Lieutenant, George Tanner. Sergeants, \u2020James C. Nolan'; no mark before Giebner"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0359",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0359",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "George Tanner",
+    "rank": "First Lieutenant",
+    "role": "company",
+    "rank_printed": "First Lieutenant",
+    "company": null,
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 134,
+   "offset": 332452,
+   "quote": "First Lieutenant, George Tanner.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor).",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0359",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "true_fact_left_null",
+    "what_is_wrong": "value.company is null although the roster prints 'COMPANY B.' on the line directly above the quoted row (text layer: 'COMPANY B. Captain, Jason T. Giebner. First Lieutenant, George Tanner.'; scan p.134 read by eye); the quote and the two anchors do not carry the heading, but the page prints the letter, and the lines of companies D, E and F of the same roster (0361-0363) carry theirs.",
+    "proposed_correction": "Set value.company to 'B' (and add an anchor 'COMPANY B.' at its offset).",
+    "source_passage_evidence": "Stewart p.134 (pdf 168, 300 dpi, read by eye): 'First Lieutenant, George Tanner.' under COMPANY B; no mark before Tanner"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0371",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0371",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "William McCallister",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain",
+    "company": null,
+    "event": "wounded",
+    "note": "Regimental roster, July 1-3, 1863. The narrative lists Captain McCallister, Company I, among the wounded."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 141,
+   "offset": 345665,
+   "quote": "Captain, fWilliam McCallister.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor). as_of is 2 July 1863 (inferred): the roster prints no day of the man's event; Fraser (OR27-1-R088 p. 395) dates the regiment's action 'at the commencement of the action on July 2' and says that the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July.",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The roster of the regiment is headed 'July 1, 2, 3, 1863' and the line's value note says so: that is the span of the roster, not of this man's event. The line carries the day of his event, 2 July: Fraser (OR27-1-R088 p. 395) dates the regiment's action 'on July 2' and says the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0371",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_denies_printed_day",
+    "what_is_wrong": "Value, tier, mark (dagger = wounded, scan p.141) and 2 July are right, but the note says 'the roster prints no day of the man's event' and rests 2 July on Fraser's report alone. The same volume prints the day for this man: company roster of Company I, p.490, 'wounded at Gettysburg July 2, 1863'.",
+    "proposed_correction": "Add to note/value.note: p.490 prints 'wounded at Gettysburg July 2, 1863' for Capt. William McCallister; keep inferred (quote does not name the unit).",
+    "source_passage_evidence": "Scan leaf 175 (p.141) 'Captain, \u2020William McCallister.'; text layer p.490 remarks column, second captain row."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0372",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0372",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Thomas C. Nicholson",
+    "rank": "First Lieutenant",
+    "role": "company",
+    "rank_printed": "First Lieutenant",
+    "company": "I",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "offset": 345881,
+   "quote": "First Lieutenant, Thomas C. Nicholson.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor), the page of the entry printing the regiment in its running head.",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    },
+    {
+     "text": "Alexander Flanegan \u2666Henry Ewing wounded, 9; missing, 3. COMPANY I. Captain, fWilliam McCallister. \u2666Killed at Gettysburg. fWounded at Gettysburg. |Missiag at Gettysburg. \u2666\u2666Killed in subsequent hattle. 142 THE ONE HUNDRED AND FORTIETH REGIMENT First Lieutenant, Thomas C. Nicholson. Second Lieutenant, Lewis R. Darragh. Sergeants,",
+     "offset": 345584
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"Missiag\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 175, printed page 141) prints \"Missing\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0372",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "span_note_lacks_arrival",
+    "what_is_wrong": "Name, rank, company and page (142, scan leaf 176: 'Lewis R. Darragh' as printed) are right. The line carries the roster-heading span 1-3 July (DEC-QC19-HEADING) but, unlike siblings 0370/0374/0375, the note does not say that the 140th reached the field on 2 July (Fraser, OR27-1 p.394-395).",
+    "proposed_correction": "Add the sentence of 0370/0374 (Fraser dates the action to 2 July; regiment not on the field on 1 July).",
+    "source_passage_evidence": "OR27-1-R088 pp.394-395 'On the morning of July 2, this regiment ... arrived on the battle-ground'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0373",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0373",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Lewis R. Darragh",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Second Lieutenant",
+    "company": "I",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "offset": 345926,
+   "quote": "Second Lieutenant, Lewis R. Darragh.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor), the page of the entry printing the regiment in its running head.",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    },
+    {
+     "text": "Alexander Flanegan \u2666Henry Ewing wounded, 9; missing, 3. COMPANY I. Captain, fWilliam McCallister. \u2666Killed at Gettysburg. fWounded at Gettysburg. |Missiag at Gettysburg. \u2666\u2666Killed in subsequent hattle. 142 THE ONE HUNDRED AND FORTIETH REGIMENT First Lieutenant, Thomas C. Nicholson. Second Lieutenant, Lewis R. Darragh. Sergeants, fDavid W. Scott, :j:James H.",
+     "offset": 345584
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"Missiag\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 175, printed page 141) prints \"Missing\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0373",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "span_note_lacks_arrival",
+    "what_is_wrong": "Name, rank, company and page (142, scan leaf 176: 'Lewis R. Darragh' as printed) are right. The line carries the roster-heading span 1-3 July (DEC-QC19-HEADING) but, unlike siblings 0370/0374/0375, the note does not say that the 140th reached the field on 2 July (Fraser, OR27-1 p.394-395).",
+    "proposed_correction": "Add the sentence of 0370/0374 (Fraser dates the action to 2 July; regiment not on the field on 1 July).",
+    "source_passage_evidence": "OR27-1-R088 pp.394-395 'On the morning of July 2, this regiment ... arrived on the battle-ground'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0376",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0376",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "William B. Cook",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Second Lieutenant",
+    "company": "K",
+    "event": "captured",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 143,
+   "offset": 347753,
+   "quote": "Second Lieutenant, JWilliam B. Cook.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The roster heading 'COMPANY K' with Captain Stockton stands at the foot of p. 142; this page (p. 143) carries no company heading, and the anchor holds the heading and the entry together. as_of is 2 July 1863 (inferred): the roster prints no day of the man's event; Fraser (OR27-1-R088 p. 395) dates the regiment's action 'at the commencement of the action on July 2' and says that the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"JWilliam\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 177, printed page 143) prints \"William\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   },
+   "anchor": [
+    {
+     "text": "Wise captured at Gettysburg; all but latter died in prison. COMPANY K. Captain, William A. F. Stockton. \u2666Killed at Gettysburg. fWounded at Gettysburg. ^Captured at Gettysburg. **Killed in subsequent battle. THE HIGH WATER MARK ON CEMETERY HILL 143 First Lieutenant, Alexander Sweeney. Second Lieutenant, JWilliam B. Cook. First",
+     "offset": 347409
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0376",
+    "sample": "fp",
+    "verdict": "borderline",
+    "class": "note_denies_printed_day",
+    "what_is_wrong": "Same fault as 0371: note says the roster prints no day, but the Company K roster p.494 prints for 2d Lieut. William B. Cook 'Captured at Gettysburg July 2, 1863'; Stewart's narrative also names Lieuts. Cook and Paxton captured 'in or near the wheatfield'. Mark (double dagger = captured, key printed at foot of p.142) and name read on scan leaf 177 are right.",
+    "proposed_correction": "Cite p.494 and the narrative for the day.",
+    "source_passage_evidence": "Scan leaf 177 (p.143) 'Second Lieutenant, \u2021William B. Cook.'; p.494 roster remarks."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0341",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0341",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "a red trefoil, the badge of the First Division of the Second Corps",
+      "item_id": "badge_II_red",
+      "share": "all",
+      "note": "the history says the badges were adopted under Hooker in the winter quarters of 1863 and that red was the First Division's colour (pp. 45-46)"
+     }
+    ],
+    "statement": "the badge of the regiment was the red trefoil"
+   },
+   "basis": "regimental_history",
+   "tier": "documented",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 446,
+   "offset": 1113013,
+   "quote": "The badge of the One Hundred and Fortieth was a red trefoil, the badge of the First Division of the fighting Second Corps",
+   "note": "Stewart, in the summary that closes the account of the brigade; the passage on pp. 45-46 places the badges in the spring of 1863 (\"they all had red for the First Division, white for the Second and blue for the Third. The device assigned to the Second Corps was the trefoil or shamrock\").",
+   "anchor": [
+    {
+     "text": "was the One Hundred and Fortieth Pennsylvania Volunteers, under Colonel",
+     "offset": 1111044
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0341",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_author_in_note",
+    "what_is_wrong": "Note says 'Stewart, in the summary that closes the account of the brigade'. The quote is from a sketch 'published by the Pittsburgh Gazette-Times in the spring of 1910' reprinted at p.446, not Stewart's own text. Also the note says pp.45-46 place the badges 'in the spring of 1863' while value.note says 'winter quarters of 1863'; the pages say 'During the three months which were spent in winter quarters, under command of Major-General Hooker ... the adoption of corps badges' and print no season of adoption beyond that.",
+    "proposed_correction": "Name the Pittsburgh Gazette-Times sketch (1910) as the author of the quoted sentence, reprinted by Stewart p.446; make note and value.note agree (winter quarters under Hooker, as p.45 prints).",
+    "source_passage_evidence": "Text layer p.446 and p.45-46 (offsets 1110000-1113100, 113500-115400)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0379",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0379",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a full supply of new .58 caliber Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": 0.58,
+      "share": "all",
+      "note": "no model year named; Beaver: \"the Regiment is supplied with the best arms in the world\""
+     }
+    ],
+    "exchange": "the Vincennes rifles of .69 caliber were replaced before 9 February 1863"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-02-09",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 74,
+   "offset": 167570,
+   "quote": "we were fortunate, prior to the 9th of February, in securing a full supply of new .58 caliber Springfield rifles, and 1 had the satisfaction of writing, on the 9th of February, 1863 : \"We have received new arms during the past week and T now have the satisfaction of knowing that the Regiment is supplied with the best arms in the world",
+   "note": "Beaver's own account; the date is the date of his letter. A comrade says the exchange was on 8 February (p. 628) and a Company I account puts it about the middle of April (p. 760). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0379",
+    "sample": "fp",
+    "verdict": "defect",
+    "class": "wrong_page_in_note",
+    "what_is_wrong": "Note says a comrade dates the exchange to 8 February '(p. 628)'. The sentence 'February 8th was a notable day ... exchanged our clumsy guns for new Springfield rifles' stands at the foot of printed p.627 (scan leaf 693 heads 627); p.628 begins after it.",
+    "proposed_correction": "Change '(p. 628)' to '(p. 627)'.",
+    "source_passage_evidence": "Scan leaf 693, printed page 627, last paragraph; the head '628 THE STORY OF OUR REGIMENT' follows 'details must go and come in'."
+   }
+  ]
+ }
+]
