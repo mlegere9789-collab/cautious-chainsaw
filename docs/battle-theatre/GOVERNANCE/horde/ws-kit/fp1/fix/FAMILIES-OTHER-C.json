@@ -1,0 +1,56 @@
+{
+ "lane": "C",
+ "note": "ids found by the family probes of lane C in groups it does not own; each was read for the pattern named, not yet against its source by lane C unless it says read",
+ "families": {
+  "scan_held_waiver_false": {
+   "rule": "SCAN_HELD_WAIVER_FALSE (advisory in lane C; promote when these land)",
+   "ids": [
+    "us-1c:0407",
+    "us-2c-2d3d:0432",
+    "us-3c-2d:0191",
+    "us-5c:0231"
+   ],
+   "what": "a note or waiver says that no scan of the volume is held, but the volume is in qc25/HELD-INVENTORY.json (second reader of us-12c:0266 named all four); read the scan and say what it shows"
+  },
+  "time_of_day_evening_for_afternoon": {
+   "rule": "TIME_OF_DAY_NOTE_VS_BASIS (advisory)",
+   "ids": [
+    "cs-hood:0209",
+    "cs-hood:0210"
+   ],
+   "maybe_false_positives": [
+    "cs-art-1c:0129",
+    "us-3c-1d:0191"
+   ],
+   "what": "note says 'on the evening of the 27th' for Alexander's account where the page prints 'rather early in the afternoon of the 27th' (second reader of cs-hood:0209)"
+  },
+  "badge_lines_from_the_circular_of_21_march_1863": {
+   "ids_by_group": {
+    "us-1c": 24,
+    "us-2c-2d3d": 3,
+    "us-3c-2d": 5,
+    "us-art-corps": 9,
+    "us-cav": 1
+   },
+   "what": "lines that quote the circular of Hooker's headquarters of 21 March 1863 and carry as_of from 21 March: in us-11c the division of 21 March is read from the held organization tables of 31 January 1863 (OR-25-1 pp. 26-27) and 31 May 1863 (p. 582); 4 of 26 regiments changed division between them (68th, 45th New York, 55th, 82d Ohio) and begin on 31 May. The same check is due for the other groups' regiments"
+  },
+  "out_of_order_sentence": {
+   "ids": [],
+   "what": "the false sentence 'the text layer runs the words of the line out of order' stood on us-11c only (7 lines, 5 false, fixed); the other groups' 'out of order' notes (cs-hood:0203-0208, us-2c-2d3d:0521, us-5c:0269, 0270) say something else"
+  },
+  "lockwood_july_3": {
+   "ids": [],
+   "what": "the layer's 'at 8 a. m. July 3' of Lockwood (R282 p. 804) stood on us-12c only (5 lines, fixed)"
+  }
+ },
+ "replacement_line_for_other_group": {
+  "for_group": "us-3c-2d",
+  "unit": "us-3c-2d-brewster-120ny",
+  "field": "dress/flag_or_instrument",
+  "source": "NY-GB-1900-v2 p. 821, address at the dedication of the monument of the 120th New York (heading DEDICATION OF MONUMENT. 120TH REGIMENT INFANTRY, June 29, 1889, offset 1064075)",
+  "quote": "All the details to these colors that we bring with us to-day, were successively shot down",
+  "offset": 1092778,
+  "as_of": "1863-07-02 (inferred: Barksdale advance and Humphreys change of front)",
+  "why": "us-11c:0291 put this passage on the 119th New York (Eleventh Corps, 1 July); it stands in the 120th's address (Third Corps, 2 July); the line was removed from us-11c"
+ }
+}
