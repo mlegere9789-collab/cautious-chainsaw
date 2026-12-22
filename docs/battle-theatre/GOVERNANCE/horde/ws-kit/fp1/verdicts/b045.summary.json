@@ -1,0 +1,47 @@
+{
+ "batch": "b045",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 53,
+  "defect": 4,
+  "borderline": 11,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-3c-2d:0120",
+  "us-3c-2d:0132",
+  "us-art-corps:0227",
+  "us-5c:0177"
+ ],
+ "borderline_ids": [
+  "army-hq:0214",
+  "us-3c-2d:0070",
+  "us-3c-2d:0081",
+  "us-3c-2d:0129",
+  "us-3c-2d:0181",
+  "us-3c-2d:0088",
+  "us-art-corps:0201",
+  "us-5c:0180",
+  "us-5c:0178",
+  "us-5c:0170",
+  "us-5c:0172"
+ ],
+ "unreadable": [],
+ "method": "Frozen snapshot (the evidence files of the working tree equal the snapshot; tools/bt/fullpass_draw.py is the only changed path). All 68 lines are OR27-1 (reports R160-R193 of Carr's, Brewster's and Burling's brigades, Randolph's artillery brigade and Barnes's First Division, Fifth Corps). Every quote was matched to the text layer at its offset (hyphen breaks, dashes and the declared ocr_corrected tokens explain every non-literal match) and the printed page checked against the leaf map; the whole report of each line was read in the text layer; every quote, value figure, ordinal, hour and day, and the note facts that carry a digit, were read by eye on 300 dpi renders of the scan pages of tmp/kit-plan/or27-pdf/cu31924077699761.pdf (pdf pages 567-637, 202 and 203 for the returns of pp. 178-179), with 600/900 dpi crops for the three tokens that the 300 dpi render left in doubt (Carr's missing-enlisted cell 72, Brewster's 4-5 o'clock, James's '16 of which'). Stored crop digit-reads/us-3c-2d-0079.png viewed. Declared conventions (DEC-QC18-LABEL, QC19-TIER, QC20-NAME, QC21-ROWLABEL, QC25A-IMAGEROW, QC25A-FORMALISE, QC26A-KINDFIGURES, QC26B-VALUES, QC26B-RETURNKEY2, QC27B-ANCHORSIGNATURE) were read first; kit_evidence_check --strict on us-3c-2d, us-art-corps and us-5c reports no error (warnings only) and was used to avoid re-flagging mechanical findings.",
+ "families": {
+  "value_dropped_datum": [
+   "us-3c-2d:0120",
+   "us-3c-2d:0132 (siblings of us-3c-2d:0122, QC-28 s4 confirmed_defect)"
+  ],
+  "text_layer_digit_carried_outside_quote": [
+   "us-art-corps:0227 (scan 16, layer 10)",
+   "us-5c:0177 (scan 4 and 5 o'clock, layer 4 and 6)"
+  ],
+  "printed_detail_not_carried": [
+   "us-3c-2d:0129 (1 of 8 officers since died)",
+   "us-art-corps:0201 (2 of 3 missing known prisoners)"
+  ]
+ },
+ "renders_deleted": true
+}
