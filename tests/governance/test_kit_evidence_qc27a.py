@@ -144,8 +144,11 @@ class CropAbsent(unittest.TestCase):
             self.assertEqual(codes(self.run_old(i)), ['CROP_TOKEN_ABSENT'], i)
 
     def test_the_second_engine_reads_what_the_first_misses(self):
-        self.assertFalse(Q26.token_in_words('2d', Q26.crop_table().get(live('cs-anderson:0045')['image_read']['crop']['sha256'], [])))
-        self.assertEqual(Q.crop_absent_findings(live('cs-anderson:0045')), [])
+        o = live('cs-anderson:0053')
+        sha = o['image_read']['crop']['sha256']
+        self.assertFalse(Q26.token_in_words('5th', Q26.crop_table().get(sha, [])))
+        self.assertTrue(Q26.token_in_words('5th', Q.crop_table2().get(sha, [])))
+        self.assertEqual(Q.crop_absent_findings(o), [])
 
     def test_the_recut_crops_show_their_token(self):
         for i in ('us-1c:0077', 'cs-anderson:0045', 'us-12c:0156'):
