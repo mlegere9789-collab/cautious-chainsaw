@@ -2282,3 +2282,27 @@ Authority: the task of 2026-12-22 (QC-27 confirmed: main 7.0%, changed lines 9.9
 
 ### DEC-FP1C-VERIFY. Every changed line was read again after the write
 - Position taken under the delegation: fp1/fix/APPLIED-C-VERIFY.jsonl has one row per changed id (129) from the edited files; the first edits had three faults of the lane's own (two patches whose note was not applied, a conflict with a sibling line, a quote the checker could not place), found by the re-read and the checks and corrected before any commit. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1F-RULES. Six mechanical rules from the families of FP1 lane F, enforced on the three groups it owns
+- Context: the full-population second reader confirmed 57 defects and 43 borderline lines in us-5c, us-6c and us-cav; the faults that repeat and that a check can see are a false "scan not held" statement, an ocr_corrected label without a correction, the badge template on an arms line, "N companies present.", a printed rank dropped from a killed total, and a circular's date as the context of a day.
+- Position taken under the delegation: `tools/bt/kit_evidence_fp1f.py` carries WAIVER_SCAN_HELD, QUOTE_MODE_NO_CORRECTION, NOTE_BADGE_TEMPLATE_OFF_FIELD, DETAIL_COMPANIES_PRESENT, KIND_TOTAL_WITH_RANK and AS_OF_CONTEXT_CIRCULAR (error, waivable, in RULE_CODES), read on us-5c, us-6c and us-cav only (lane C's SCAN_HELD_WAIVER_FALSE is the advisory form of the first, over all groups); six lines of other groups carry the same faults (fp1/fix/FAMILIES-OTHER-F.json) and are not read until ENFORCE_ALL is set. Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP1F-WRONGUNIT. us-5c:0233 (the 93d Pennsylvania's address under the 91st) stays until the 91st's arms pair is stamped as a gap
+- Context: the sentence "It was first armed with Belgian rifles ... Springfield muskets" is in the address of Chaplain J. S. Lane on the 93d (PA-GB-1904 pp. 503-504); the section index runs the 91st's section on over it. The line is the only arms line of the 91st.
+- Position taken under the delegation: as DEC-QC21-WRONGUNIT: the line is listed as a known wrong-unit line and withdrawn when the not_found gap is stamped by the gap tools (kit_gap_open.py, a rebuilt corpus scan and a reading of its cards, which lane F did not run); the 93d has the statement in us-6c:0249. The 91st's own address (pp. 496-503) prints no arm. Reversible: yes. Basis: Law cl. 3, 4, 7.
+
+### DEC-FP1F-ROWPAGE. A return row that stands on the next page is quoted on its own page
+- Context: us-5c:0139 (Total Second Division) and 0152 (Total Fifth Army Corps) quoted the heading on p. 179 with image 203, but the rows are printed on p. 180; the checker requires the image to be the page of the quote.
+- Position taken under the delegation: printed_page 180, image 204 (400 dpi), the quote is the nearest label of that page that the text layer keeps (the Third Brigade heading, Total Artillery Brigade), the anchor is the heading of the division or corps on p. 179, and the note says where the row stands. Figures unchanged (read on the scan, p. 180 viewed). Reversible: yes. Basis: Law cl. 4; DEC-QC24A-HEDGEPAGE.
+
+### DEC-FP1F-BLOT. The blot cells of the cavalry return (pp. 185-186) are said in the notes, with the sums that give the figure
+- Context: DEC-QC23-BLOTCELL asked a note to say which cell is a halftone blot; us-cav:0136, 0140, 0154, 0162, 0164 (second reader) and 0153 did not.
+- Position taken under the delegation: each note names the cell and the legible cells that give its figure (e.g. 16 = 40 - 2 - 1 - 21 and 28 = 1 + 6 + 5 + 16); us-cav:0133 and 0135 (heavily inked cells read by eye on the 2x crop) say so too. The text layer of these pages is scrambled, so the notes do not say that the layer prints the figure. Reversible: yes. Basis: Law cl. 7.
+
+### DEC-FP1F-NOENGAGED. us-5c:0251 does not claim that the 5th New York was absent from Gettysburg
+- Context: the order of 4 May 1863 supports the regiment and its colonel in the Fifth Corps, not an absence in July; the absence rested on the silence of the Fifth Corps table.
+- Position taken under the delegation: engaged is not_stated, the ENGAGED_NO_UNSUPPORTED waiver is removed, the note says the absence is an inference from a silence and not claimed. Reversible: yes (a line from the table can carry it). Basis: Law cl. 4.
+
+### DEC-FP1F-VERIFY. Every line that lane F changed was read again after the write
+- Context: about 10% of freshly edited lines were wrong in every round.
+- Position taken under the delegation: fp1/fix/APPLIED-F-VERIFY.jsonl has one row per changed line (130 rows): passage, page and offset, what was checked, result; the notes in italic wording "second reader's scan reading" mark readings of the scan that lane F did not repeat. The re-read found three faults in the lane's own first edits (the doubled sentence of us-5c:0277, a wrong "same dispatch" of us-cav:0252, a circular's date taken for the dateline of us-6c:0160), all corrected before the commit. Reversible: yes. Basis: Law cl. 4.
