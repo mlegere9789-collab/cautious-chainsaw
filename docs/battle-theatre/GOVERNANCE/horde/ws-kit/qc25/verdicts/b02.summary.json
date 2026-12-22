@@ -1,0 +1,61 @@
+{
+ "batch": "b02",
+ "lines": 68,
+ "counts_by_sample": {
+  "main": {
+   "ok": 37,
+   "defect": 2,
+   "borderline": 1
+  },
+  "s2": {
+   "ok": 10
+  },
+  "s1": {
+   "borderline": 2,
+   "ok": 16
+  }
+ },
+ "counts_total": {
+  "ok": 63,
+  "borderline": 3,
+  "defect": 2
+ },
+ "defects": [
+  {
+   "id": "us-cav:0025",
+   "sample": "main",
+   "class": "name_not_as_printed"
+  },
+  {
+   "id": "cs-hood:0139",
+   "sample": "main",
+   "class": "day_too_wide"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-5c:0254",
+   "sample": "s1",
+   "class": "tier_too_high"
+  },
+  {
+   "id": "us-3c-1d:0305",
+   "sample": "s1",
+   "class": "fact_not_in_quote"
+  },
+  {
+   "id": "us-art-corps:0108",
+   "sample": "main",
+   "class": "scope"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none of the 68 lines was left unreadable. Scans read by eye at 200-300 dpi: OR27-1/2 pages for all lines on OR27; NY-GB-1900, NJ-FINAL-1891 and SHSP-05 from the held PDFs under tmp/digits2/pdf (they have a text layer to find the page). Not read on a scan: us-1c:0409 (ME-GB-1898 p.69; the held Google Books PDF has no text layer and the pages tried were blank, so the digits rest on the text layer and the weekday check: 27 Nov 1862 was a Thursday), cs-early:0111 (ALEXANDER-1907, digits checked by the column sum 21,961), us-1c:0791 (Bates roll text file from an earlier scan reading), us-3c-1d:0361 / us-2c-2d3d:0411 / cs-early:0192 / us-2c-1d:0151 (no decisive digit or checked by arithmetic against other lines).",
+ "extra_findings_outside_batch": [
+  "cs-hood:0140 (Bryan wounded) and cs-hood:0141 (Rogers assumed command) carry the same 2-3 July span and the same note as cs-hood:0139: same correction (2 July, Bryan R456 p.412)."
+ ],
+ "minor_not_flagged": [
+  "us-art-corps:0254 and army-hq:0016 notes say the page was read at 400 dpi, image_read says 300 dpi.",
+  "cs-anderson:0024 note does not say that the text layer prints 13th for 12th."
+ ]
+}
