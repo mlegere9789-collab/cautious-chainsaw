@@ -1,0 +1,140 @@
+{
+ "batch": "b06",
+ "lines": 68,
+ "reader": "independent first reader, QC-27, from the frozen snapshot fdd4f346 (batch file qc27/batches/b06.json)",
+ "counts_by_verdict": {
+  "ok": 57,
+  "borderline": 6,
+  "defect": 5
+ },
+ "counts_by_sample": {
+  "main": {
+   "ok": 34,
+   "borderline": 3,
+   "defect": 4
+  },
+  "s1": {
+   "ok": 18,
+   "borderline": 3
+  },
+  "s2": {
+   "ok": 5,
+   "defect": 1
+  }
+ },
+ "sample_sizes": {
+  "main": 41,
+  "s1": 21,
+  "s2": 6
+ },
+ "defects": [
+  {
+   "id": "us-cav:0268",
+   "sample": "main",
+   "class": "VALUE_DROPPED"
+  },
+  {
+   "id": "cs-art-3c:0115",
+   "sample": "main",
+   "class": "VALUE_DROPPED"
+  },
+  {
+   "id": "us-1c:0463",
+   "sample": "main",
+   "class": "VALUE_CAVEAT_LOST"
+  },
+  {
+   "id": "cs-anderson:0045",
+   "sample": "s2",
+   "class": "CROP"
+  },
+  {
+   "id": "cs-pender:0131",
+   "sample": "main",
+   "class": "DAY"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "cs-rodes:0060",
+   "sample": "main",
+   "class": "VALUE_NAMES/place gloss"
+  },
+  {
+   "id": "cs-johnson:0062",
+   "sample": "s1",
+   "class": "NOTE_ATTRIBUTION"
+  },
+  {
+   "id": "us-2c-2d3d:0578",
+   "sample": "main",
+   "class": "NOTE_CITATION"
+  },
+  {
+   "id": "us-1c:0700",
+   "sample": "s1",
+   "class": "BASIS_KIND"
+  },
+  {
+   "id": "us-1c:0697",
+   "sample": "main",
+   "class": "NOTE_ATTRIBUTION"
+  },
+  {
+   "id": "cs-johnson:0153",
+   "sample": "s1",
+   "class": "ASOF_MOMENT"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "No line was left unreadable: every Official Records line was read on a 300 dpi render of the held scan; every state-volume line whose volume has a held PDF was read on the page.",
+ "text_layer_only_not_scan_verifiable": [
+  {
+   "id": "us-1c:0775",
+   "why": "Army Register of the Volunteer Force part VI (cu31924092911126): no scan held (qc25/SCANLESS-FIGURES). Decisive date digits (Harry Fisk 3 Aug 62) are read from the layer; the ascending order of the commission dates (13 Sept 61, 3 Aug 62, 31 Nov 62, 1 Mar 63) corroborates 62."
+  },
+  {
+   "id": "us-1c:0770",
+   "why": "same volume; Merit C. Welsh 5 June 63 (Grover and Banta carry the same date)."
+  },
+  {
+   "id": "us-1c:0700",
+   "why": "Bates vol. 2 (historyofpennsyl02bate): no scan held; figures are spelled words; 2Sth read as 28th by the sequence (next sentence: morning of the 29th)."
+  },
+  {
+   "id": "us-cav:0250",
+   "why": "Kidd 1908 (personalrecollec00kidd): no scan held; 500 and 600 and June 21 read from the layer."
+  },
+  {
+   "id": "army-hq:0221",
+   "why": "Parker 1887 (text file of item davidhkimblediar00mich; the item is Parker's History of the 22nd Massachusetts): no scan held; Aug. 11 from the layer, the next sentence dates 14 Aug."
+  },
+  {
+   "id": "army-hq:0216",
+   "why": "Curtis 1891 (24thmichiganiron00curtrich): no scan held; Sunday July 19 from the layer."
+  },
+  {
+   "id": "us-3c-1d:0421",
+   "why": "Rauscher 1892 (musiconmarch186200raus): no scan held; August 11th, 1862 and 29th of August read from the layer."
+  },
+  {
+   "id": "army-hq:0144",
+   "why": "Chronicling America page text only (no page image held): dateline Baltimore, June 23 read from the damaged layer; consistent with the sequence of the following dateline (Washington, June 25)."
+  }
+ ],
+ "related_lines_outside_the_batch_found_on_the_way": [
+  {
+   "id": "cs-pender:0135",
+   "why": "Major Croft (14th South Carolina) officer line carries the same wrong day as cs-pender:0131: as_of 1 July, note says the quote belongs to the action of 1 July; Perrin R557 p.663 puts it in the skirmish of the 3d."
+  },
+  {
+   "id": "cs-johnson:0089",
+   "why": "same \"McKim's three estimates\" sentence as cs-johnson:0062."
+  },
+  {
+   "id": "cs-rodes:0062..0069",
+   "why": "regiment rows of O'Neal's brigade carry the alias (Rodes' brigade) in value.place like cs-rodes:0060 without the note that cs-rodes:0058 has."
+  }
+ ],
+ "method": "Quote and offset checked in the held text; every decisive digit, ordinal, day and name letter eye-read on a 300 dpi render (600 dpi for us-12c:0140/0141 footnote); stored digit-reads crops viewed for the 8 image_read lines of the batch; qc24 DAYTOKENS, qc25 FIGURETOKENS, NAMETOKENS and FIGURETOKENS-HELD tables consulted line by line; the notes were checked against the held reports they cite."
+}
