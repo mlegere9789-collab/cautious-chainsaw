@@ -294,6 +294,16 @@ ERRORS.update([
     ('SOURCE_BEYOND_VOLUME_END', 'a line whose quote or anchor lies beyond the end of the volume that its source id names (the work ends at the `range` of its volume in statevol_index.json, or 12,000 characters after its last running head): the archive item binds another work there (Bigelow, The Campaign of Chancellorsville, after New York at Gettysburg vol. 2); cite that work by its own source id (DEC-QC26A-BIGELOW; waive_rules)'),
     ('VALUE_DATUM_NOT_CARRIED', 'a casualties line whose quote prints a figure beside a kind word (killed, wounded, missing, captured, prisoners: "4 Missing", "Killed 16", "Killed and died of wounds, 3 officers and 50 men") while the value carries no figure at all for that kind (the kind is {} and no combined entry covers it): enter the figure, or say in a waiver why the quote\'s figure is another line\'s; a note that mentions the figure does not carry it (DEC-QC26A-KINDFIGURES; waive_rules)'),
     ('PAGE_RANGE_DETERMINABLE', 'an evidence line whose printed_page is the range string "a-b" of the page model of a state volume: the quote stands on one page, which the running head or the folio of the held scan prints (a quote that runs over a page break gives printed_page_end); give the integer, or waive the rule with the reason that no held scan shows the page (DEC-QC27C-RANGE; waive_rules)'),
+    ('NOTE_LAYER_ORDER_FALSE', 'a note that says the text layer runs the words of the line out of order while the layer string it quotes and the scan reading it gives run word for word in the same order: the layer misprints letters (FP1, lane C)'),
+    ('NOTE_LAYER_MISQUOTE', 'a note that states as printed what the text layer misprints and the scan contradicts, or an error of reading found by the FP1 second readers (table MISQUOTES of kit_evidence_fp1c.py: Lockwood July 3, Thomson 234, Dobke 33 miles, Creighton 365, Hawley 339, Schenck 3 p. m., Howard to Meade, Greene night of the 3d, swords on the evening, spring camp near Stafford)'),
+    ('STRENGTH_CAVEAT_NOT_CARRIED', 'the strength line of the Total row of the Eleventh or Twelfth Army Corps of the consolidated return of 4 July (OR27-1-R008 p. 153) whose scope does not carry the footnote of the Artillery Brigade row that the total includes (Does not include Battery K, First Ohio Light Artillery / Battery M, First New York Light Artillery)'),
+    ('SCAN_HELD_WAIVER_FALSE', 'a note or waiver that says that no scan of the volume is held where the volume of the source is in qc25/HELD-INVENTORY.json (advisory)'),
+    ('TIME_OF_DAY_NOTE_VS_BASIS', 'a note that says evening where the as_of_basis text of the line prints afternoon and no quote, anchor or basis prints evening (advisory)'),
+])
+ERRORS.update([
+    ('NOTE_LINE_POINTER', 'a free-text member (note, value.note, an item note, waive_numbers, a waiver reason) that points at another evidence line with "(next line)", "(previous line)", "(line above)", "(line below)" or "see its note": the shipped text is read without the file order (kit_evidence_fp1d.py)'),
+    ('NOTE_REANCHORED', 'a note that says the line was re-anchored to the re-fetched text of the source (see the source line): an edit history that also points at a line of the file (DEC-QC23-EDITHISTORY; kit_evidence_fp1d.py)'),
+    ('NOTE_TITLE_CUT', 'a note that cites a work by a title cut in the middle of a word or of the title ("a History of the 148th Pennsylvan p. 760"): the citation cannot be followed (kit_evidence_fp1d.py)'),
 ])
 ERRORS.update([
     ('NOTE_MEADE_MISQUOTE', 'a note that quotes General Meade\'s report (OR27-1-R006, p. 116) in the text layer\'s misreading, "At 3 p. m. the Sixth Corps arrived, after a march of 33 miles": the scan prints 2 p. m. and 32 miles (kit_evidence_qc27a.MISQUOTES lists the scan-contradicted sentences a note may not quote)'),
@@ -982,3 +992,11 @@ if __name__ == '__main__':
         except Exception:
             pass
     sys.exit(main(sys.argv[1:]))
+ERRORS.update([
+    ('WAIVER_SCAN_HELD', 'a note, value note or waiver that says the scan of the source is not held, where the volume of the line\'s source is held as a PDF under tmp/: the scan is read and the sentence is false (DEC-FP1F-RULES; waive_rules)'),
+    ('QUOTE_MODE_NO_CORRECTION', 'quote_mode ocr_corrected (without image_read) on a line whose quote equals the text layer at the offset once spacing is collapsed: no token is corrected, so the mode and the image block label a correction that does not exist (DEC-FP1F-RULES; waive_rules)'),
+    ('NOTE_BADGE_TEMPLATE_OFF_FIELD', 'the badge-line sentence "not a day any source gives for the badge" on a line whose kit_field is not badge (DEC-FP1F-RULES; waive_rules)'),
+    ('DETAIL_COMPANIES_PRESENT', 'a roster line whose value.detail is "N companies present.": the organization table prints the company count in parentheses and never says present (DEC-QC26B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('KIND_TOTAL_WITH_RANK', 'a casualties line whose quote prints "N enlisted men <kind>" while value.<kind> holds only a total: the printed rank is dropped (DEC-QC27B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('AS_OF_CONTEXT_CIRCULAR', 'an as_of_basis item whose context is the date of a circular that the report answers ("of date August 1, 1863"), not the dateline of the report (DEC-QC27A-CONTEXT, DEC-FP1F-RULES; waive_rules)'),
+])
