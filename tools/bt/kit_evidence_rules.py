@@ -96,6 +96,7 @@ RULE_CODES = RULE_CODES + ('NOTE_BRIGADE_ARRIVAL', 'NOTE_TEMPLATE_DAY', 'REVISED
 RULE_CODES = RULE_CODES + ('NOTE_QUOTE_UNPRINTED', 'NOTE_PAGE_OF_CLAIM', 'NOTE_DAYHOUR_UNPRINTED', 'NOTE_NAME_UNPRINTED', 'NOTE_DISTANCE_OF_CLAIM')          # QC 24, part A (kit_evidence_qc24a.py, kit_evidence_noteclaims.py)
 RULE_CODES = RULE_CODES + ('REPORT_RETURN_NO_KEY', 'TIER_SIBLING_QUOTE', 'ASSUMED_COMMAND_UNPRINTED', 'NAME_TOKEN_MISREAD_HELD')          # QC 25, part B (kit_evidence_qc25c.py)
 RULE_CODES = RULE_CODES + ('NULL_ASOF_DATED_NOTE', 'TIER_COMMANDER_ANCHORED', 'ADDENDA_FOOTNOTE_OWN_REPORT')          # QC 26, part B (kit_evidence_qc26b.py)
+RULE_CODES = RULE_CODES + ('ASOF_BEFORE_LEDGER_ARRIVAL', 'WEAPONS_COMPANIES_UNCARRIED', 'SUPERSEDE_CAVEAT_LOST', 'ANCHOR_AFTER_SIGNATURE')          # QC 27, part B (kit_evidence_qc27b.py)
 GROUP_CODES = GROUP_CODES + ('DERIVED_ON_ALTERNATIVE',)          # judged over the lines of a group (QC 22, part B)
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').

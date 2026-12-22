@@ -962,6 +962,30 @@ def qc26b_tests():
        note=a['note'] + " The footnote prints no day; the span is read from the regiment's own report (Lieut. Col. Scruggs, OR27-2-R443 pp. 391-392).")))
 
 
+def qc27b_tests():
+    import kit_evidence_qc27b as Q
+    d = {'type': 'evidence', 'id': 'us-5c:0900', 'unit_id': 'us-5c-1d-vincent-20me', 'field': 'dress', 'kit_field': 'flag_or_instrument', 'basis': 'state_volume', 'tier': 'inferred', 'as_of': '1863-07-01/1863-07-03',
+         'quote': 'At one moment it looked as if the colors of the Twentieth Maine must be lost.', 'anchor': [{'text': 'the Color-Sergeant was standing his ground', 'offset': 5}], 'note': 'The passage prints no day.'}
+    ok('QC-27 ASOF_BEFORE_LEDGER_ARRIVAL: a flag line of the Fifth Corps that begins on 1 July', [x for x, _m in Q.line_findings(d)] == ['ASOF_BEFORE_LEDGER_ARRIVAL'])
+    ok('QC-27 ASOF_BEFORE_LEDGER_ARRIVAL: the day of arrival, a table row, or a first day that an anchor prints is no hit', not Q.line_findings(dict(d, as_of='1863-07-02')) and not Q.line_findings(dict(d, basis='organization_table'))
+       and not Q.line_findings(dict(d, anchor=[{'text': 'On the evening of July 1 the regiment lay at Hanover', 'offset': 5}])))
+    ok('QC-27 ASOF_BEFORE_LEDGER_ARRIVAL: an event floor or a named-period convention is no gate', 'us-1c-3d-stannard' not in Q.gates() and 'cs-1c-pickett' not in Q.gates() and not Q.line_findings(dict(d, unit_id='us-1c-3d-stannard-13vt')))
+    a = {'type': 'evidence', 'id': 'us-cav:0900', 'unit_id': 'us-cav-2d-mcintosh-1pa', 'field': 'arms', 'basis': 'state_volume', 'tier': 'inferred', 'as_of': '1863-07-16',
+         'quote': 'the balance of the regiment present, consisting of company A; B; E and F, remained mounted with drawn sabers', 'value': {'weapons': [{'printed': 'drawn sabers', 'weapon_id': None, 'share': None}]}}
+    ok('QC-27 WEAPONS_COMPANIES_UNCARRIED: a quote that prints companies and a weapons item without them', [x for x, _m in Q.line_findings(a)] == ['WEAPONS_COMPANIES_UNCARRIED'])
+    ok('QC-27 WEAPONS_COMPANIES_UNCARRIED: the companies carried, or no companies in the quote, is no hit', not Q.line_findings(dict(a, value={'weapons': [{'printed': 'drawn sabers', 'companies': 'A, B, E and F'}]}))
+       and not Q.line_findings(dict(a, quote='the balance of the regiment present remained mounted with drawn sabers')))
+    old = {'type': 'evidence', 'id': 'us-1c:0398', 'quote': 'It lost on THIS field, KILLED 11 OUT OF 275 ENGAGED.', 'value': {'note': 'Monument inscription; per the volume, present for duty at the last roll-call before the battle.'},
+           'note': "the volume says elsewhere that the inscription's numbers are those present for duty at the last roll-call before the battle, and that its list of participants has 100 men and 6 officers more."}
+    new = {'type': 'evidence', 'id': 'us-1c:0463', 'supersedes': 'us-1c:0398', 'value': {'note': 'the inscription of the position marker; Fox prints 248 (B).'}, 'note': ''}
+    ok('QC-27 SUPERSEDE_CAVEAT_LOST: a superseding line that drops the caveat of the line it supersedes', [x for x, _m in Q.line_findings(new, {'us-1c:0398': old, 'us-1c:0463': new})] == ['SUPERSEDE_CAVEAT_LOST'])
+    ok('QC-27 SUPERSEDE_CAVEAT_LOST: the caveat carried is no hit', not Q.line_findings(dict(new, note='The volume says (p. 58) that the numbers are those present for duty at the last roll-call before the battle; the list has 100 men and 6 officers more.'), {'us-1c:0398': old}))
+    raw = 'Colonel Smith was mortally wounded. Very respectfully, your obedient servant,\n\nJOS. R. DAVIS,\nColonel.\n\nHeadquarters, August 22, 1863. Pettigrew moved to the front.'
+    o = {'type': 'evidence', 'id': 'cs-heth:0900', 'basis': 'report_text', 'anchor': [{'text': 'Pettigrew moved to the front', 'offset': raw.index('Pettigrew')}]}
+    ok('QC-27 ANCHOR_AFTER_SIGNATURE: an anchor behind the signature of the report of the quote', [x for x, _m in Q.line_findings(o, None, raw, 0, 33)] == ['ANCHOR_AFTER_SIGNATURE'])
+    ok('QC-27 ANCHOR_AFTER_SIGNATURE: an anchor before the signature is no hit', not Q.line_findings(dict(o, anchor=[{'text': 'Colonel Smith', 'offset': 0}]), None, raw, 17, 33))
+
+
 def main():
     tests()
     qc16_tests()
@@ -986,6 +1010,7 @@ def main():
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()
+    qc27b_tests()
     qc18_tests()
     plan_tests()
     try:
