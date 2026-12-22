@@ -12085,6 +12085,198 @@
    "crop_sha256": "0693575649a7f55cbc60ee9e599b5489ed9cd71f5c36472419ccc96e93bb4a44",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0043.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d Virginia, Col. T. T. Munford.' under Fitz. Lee's Brigade; the text layer's 2il is the printed 2d."
+  },
+  "us-2c-1d:0278": {
+   "sha": "0d8304768c0e2b67",
+   "page": 381,
+   "source_id": "OR27-1",
+   "pdf_page": 405,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Assisiant",
+     "printed": "Assistant",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "d613542640fa2d974bc5331ac4bdad2a286e673ed8b9632e39d6cdb5eef93b0e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0278.png",
+   "method": "read on the scan at 300 dpi: the addressee block of Caldwell's report prints Assistant, the text layer Assisiant; every changed token checked on the crop"
+  }
+ },
+ "note_readings": {
+  "or27p1-p383-july2": {
+   "source": "OR27-1",
+   "page": 383,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 407,
+   "dpi": 300,
+   "box": [
+    200,
+    1480,
+    1550,
+    1600
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0151",
+    "us-2c-1d:0185",
+    "us-2c-1d:0310"
+   ],
+   "what_the_scan_prints": "Cross's report prints 'The regiment went into action, July 2, with 14 commissioned officers and 165 men' (the text layer reads July 3)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p1-p383-july2.png",
+   "crop_sha256": "9159d748c8a2e2848d76534602a89dab9759cd38d7e10b28d3d0aa901842ed21",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p1-p331-12m": {
+   "source": "OR27-1",
+   "page": 331,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 355,
+   "dpi": 300,
+   "box": [
+    200,
+    2390,
+    1550,
+    2510
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0260"
+   ],
+   "what_the_scan_prints": "Wister's report prints 'the brigade arriving at or near the Gettysburg Seminary at about 12 m.' (the text layer reads 13 m.)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p1-p331-12m.png",
+   "crop_sha256": "bd3d1734b637e87edb005aa0b8227d7bb82e71e90aebe3d032fb69ec7402c526",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p1-p746-2pm": {
+   "source": "OR27-1",
+   "page": 746,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 770,
+   "dpi": 300,
+   "box": [
+    200,
+    1800,
+    1550,
+    1900
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-11c:0199"
+   ],
+   "what_the_scan_prints": "Jacobs's report prints 'About 2 p. m. on July 1, the regiment arrived' (the text layer reads 3 p. m.)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p1-p746-2pm.png",
+   "crop_sha256": "f765fc30ef5bc935c6a08624f70865fb8c94f87d4121ace402c6ffb45c6c5c99",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p1-p379-sept5": {
+   "source": "OR27-1",
+   "page": 379,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 403,
+   "dpi": 300,
+   "box": [
+    900,
+    480,
+    1500,
+    570
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0278"
+   ],
+   "what_the_scan_prints": "Caldwell's report is headed 'Headquarters First Division, Second Corps, September 5, 1863'",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p1-p379-sept5.png",
+   "crop_sha256": "f8f317db4849caee333e323bd909bbcdd4bcaa93e87e2fea7fdec911a67596a7",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "vautier-p152-table": {
+   "source": "Vautier, History of the 88th Pennsylvania (1894)",
+   "page": 152,
+   "pdf": "tmp/digits2/pdf/hist88thpennvol00vautrich.pdf",
+   "pdf_page": 186,
+   "dpi": 300,
+   "box": [
+    240,
+    690,
+    1500,
+    1140
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0742"
+   ],
+   "what_the_scan_prints": "the table 'An analysis of the Union strength and loss, July 1, 1863' prints Cutler's 1636, Paul's 1370, Baxter's 1394, Biddle's 1396 (Baxter's row between Paul's and Biddle's), total 9558",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-vautier-p152-table.png",
+   "crop_sha256": "237c76bed4cbfee384711e6b5fe7667f92f20832c0efa06ee1353dbb7368a5ab",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p3-p1015-signature": {
+   "source": "OR27-3",
+   "page": 1015,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077700262.pdf",
+   "pdf_page": 1021,
+   "dpi": 300,
+   "box": [
+    900,
+    820,
+    1560,
+    960
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-johnson:0245"
+   ],
+   "what_the_scan_prints": "the field return of troops commanded by Col. J. M. Williams is signed 'Camp near Martinsburg, Va., July 17, 1863' (the text layer reads 'Caup hsab Martinsbubo')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p3-p1015-signature.png",
+   "crop_sha256": "a91c1bde3c4352851f57ca6fdf3320bc5196d069b9a288229bff8c2857d69f43",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p2-p283-footnote": {
+   "source": "OR27-2",
+   "page": 283,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 289,
+   "dpi": 300,
+   "box": [
+    200,
+    2160,
+    1500,
+    2400
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-mclaws:0028"
+   ],
+   "what_the_scan_prints": "the dagger footnote of Semmes' Brigade prints 'given as reported for June 22 and July 31' (the text layer reads June 23)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p2-p283-footnote.png",
+   "crop_sha256": "15a0bac2d2f6eb4ed35423292fb858aac09ecfeb84060ec7bd63536feec0446e",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p2-p718-heading": {
+   "source": "OR27-2",
+   "page": 718,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 724,
+   "dpi": 300,
+   "box": [
+    100,
+    1630,
+    1450,
+    1760
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-cav:0227"
+   ],
+   "what_the_scan_prints": "Inclosure No. 9 is headed 'Recapitulation of losses in the Cavalry Division, Army of Northern Virginia, during the campaign in Maryland and Pennsylvania, and subsequent to the battle of Fleetwood, June 9, 1863' (the text layer damages the heading)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc24a-or27p2-p718-heading.png",
+   "crop_sha256": "8f72121271cfeb5164afc971a6522f97fd09c9e53aca36b854b944269f899707",
+   "about": "QC-24 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
   }
  }
 }

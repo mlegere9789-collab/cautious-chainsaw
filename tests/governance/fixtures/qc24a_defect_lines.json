@@ -1,0 +1,1515 @@
+{
+ "about": "The lines as the kit held them at the QC-24 snapshot (commit c6561734) that carry the note defects of QC-24 part A; the rules of kit_evidence_qc24a.py must fire on them. groups: the declared sources and the sources cited by the lines of each group (the texts the note may quote).",
+ "lines": {
+  "army-hq:0144": {
+   "type": "evidence",
+   "id": "army-hq:0144",
+   "unit_id": "default.confederate.officers",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "newly uniformed",
+      "item_id": null,
+      "share": "all",
+      "note": "the garment is not named"
+     }
+    ],
+    "statement": "the officers newly uniformed"
+   },
+   "basis": "newspaper_1863",
+   "tier": "inferred",
+   "source_id": "army-hq:0083",
+   "report_id": null,
+   "offset": 19826,
+   "quote": "And the relator further says that all the rebel officers have been newly uniformed and equipped, and their advance forces made to present",
+   "note": "A newspaper of 26 June 1863 (a Chronicling America page; the title of the paper is not printed in the text read), in a dispatch from the Maryland border: 'the relator' of the dispatch, who reports what a Hagerstown informant told 'a loyal gentleman here', 'further says that all the rebel officers have been newly uniformed and equipped'. The same dispatch is printed on other pages of the same day. A single informant's report at second hand; inferred."
+  },
+  "cs-johnson:0163": {
+   "type": "evidence",
+   "id": "cs-johnson:0163",
+   "unit_id": "cs-2c-johnson-stonewall-27va",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 7
+    },
+    "wounded": {
+     "total": 34
+    },
+    "missing": {
+     "total": 6
+    },
+    "total": 47,
+    "period": "1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R493",
+   "printed_page": 528,
+   "offset": 1965317,
+   "quote": "Out of this number, 47 were killed, wounded, and missing - 7 killed, 34 wounded, and 6 missing.",
+   "note": "Shriver, 27th Virginia. The text layer prints 6 missing as \"G\"; the page prints 6. The Guild and Addenda rows give 7 killed and 34 wounded. The quoted sentence names no day; the day is read from the regiment's own report (OR27-2-R493 pp. 527-528), the account of one fight: the regiment reached Gettysburg 'a little before dark' on 1 July and took position for the night; on the 2d it changed position, 'Remained here until about 5 p. m.', moved to a position 'about 300 yards in advance' and 'changed position frequently during the night'; 'at about daybreak on Friday [3d]' it occupied the hill in front of the enemy's works, 'became engaged' a short time after daylight, was withdrawn about 10 a. m. and 'a second time engaged the enemy'; and the report goes on 'Out of this number, 47 were killed, wounded, and missing'. The report prints no fight and no loss for 1 or 2 July; Walker's brigade report (R488 pp. 515-519) has skirmishing 'during the day' of the 2d without naming this regiment, and the heavy loss of the brigade on the 3d.",
+   "anchor": [
+    {
+     "text": "Twenty-seventh Virginia Infantry. [1863.] Sir:",
+     "offset": 1961536
+    }
+   ],
+   "distinct_basis": "This line and the statement on OR27-2 p. 331 count different things (kinds ['killed', 'wounded', 'missing'] against ['killed', 'wounded']), so their figures are not rival values of one quantity.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 534,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 534,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0163.png",
+     "sha256": "0ccc5f878e1319ad62c4588d23f753fc788c15b153a876f27ba6d5f98887d191",
+     "box": [
+      39,
+      1116,
+      1474,
+      1289
+     ]
+    },
+    "ocr_reading": "Out of this number, 47 were killed, wounded, and missing - 7 killed, 34 wounded, and G missing.",
+    "printed_reading": "Out of this number, 47 were killed, wounded, and missing - 7 killed, 34 wounded, and 6 missing.",
+    "changes": [
+     {
+      "ocr": "G",
+      "printed": "6"
+     }
+    ]
+   }
+  },
+  "us-1c:0260": {
+   "type": "evidence",
+   "id": "us-1c:0260",
+   "unit_id": "us-1c-3d-stone-143pa",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "knapsacks and blankets left behind",
+      "item_id": "pack_dropped",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R063",
+   "printed_page": 334,
+   "offset": 1157569,
+   "quote": "leaving knapsacks and blankets behind, agreeably to orders",
+   "note": "Col. Dana (p. 334), for the brigade of three regiments; Col. Wister (p. 332): Col. Stone \"ordered the men to unsling and pile knapsacks and to load\". The place of the pile is not given beyond \"a short distance west or northwest of the town\".",
+   "anchor": [
+    {
+     "text": "regiment - One hundred and forty-third Pennsylvania Volunteers. All the",
+     "offset": 1156597
+    },
+    {
+     "text": "command of the brigade devolved upon me early in the action of July 1, in the midst of a severe fire, and after the preliminary dispositions",
+     "offset": 1156278
+    }
+   ]
+  },
+  "us-2c-1d:0185": {
+   "type": "evidence",
+   "id": "us-2c-1d:0185",
+   "unit_id": "us-2c-1d-cross-5nh",
+   "field": "officer",
+   "value": {
+    "name": "Ruel G. Austin",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "event": "mortally_wounded"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 191,
+   "offset": 621664,
+   "quote": "Lieut. Ruel G. Austin, 5th Infantry.",
+   "note": "List of officers mortally wounded (OR27-1-R013 p. 191), under New Hampshire. The quote does not state the day; as_of is 2 to 3 July 1863: the return prints the span of the battle, 1 to 3 July, and the First Division of the Second Corps was not on the field on 1 July (the corps was at Taneytown and the brigades halted 2-3 miles south of Gettysburg that evening: Hancock, OR27-1-R076; Brooke, McKeen, Mulholland reports) and fought on 2 and 3 July. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Child's roster of the regiment prints \"wd. July 3, '63, Gettysburg, Pa.; died wds. July 26, '63, Baltimore, Md.\" for Ruel G. Austin, while the regiment's narrative (Hapgood's report in Child pp. 205-206) puts its fight on 2 July and Major Cross's report (OR27-1-R079 p. 383) prints the action as 'July 3'; the held texts print both days and the line carries both.",
+   "waive_rules": {
+    "ONEDAY_REPORT_WIDE": "The held report of the regiment (OR27-1-R079) is 'of the part taken ... in the actions of July 2 and 3' and prints losses of both days in one paragraph, naming no day for the devolution of the command or for the wounds of officers; it does not date the regiment's only fight to one day."
+   }
+  },
+  "us-2c-2d3d:0451": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0451",
+   "unit_id": "us-2c-3d",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 1291,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "Third Division"
+   },
+   "basis": "state_volume",
+   "basis_note": "Walker, History of the Second Army Corps (1886)",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "us-2c-2d3d:0448",
+   "report_id": null,
+   "offset": 632286,
+   "quote": "Gibbon's division had lost 1,634; Caldwell's, 1,269; Hays', 1,291",
+   "note": "Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R013 p. 176) has 1,291 for the Third Division (OR27-1 p. 177): the two agree. as_of is 2 to 3 July: Walker's paragraph prints no period; it closes the corps' account of the battle with 'the corps had captured, on the second and third days, 4,500 prisoners', and the Second and Third Divisions reached the field on 2 July (Gibbon, OR27-1-R098; Hays, OR27-1-R115).",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters after the quote): the days are named in words with no month beside them, which the rule does not read as tokens of 2 and 3 July; the note adds the arrival of the divisions on 2 July (Gibbon, Hays)."
+   }
+  },
+  "us-2c-2d3d:0453": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0453",
+   "unit_id": "us-2c-3d-willard",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 714,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "brigade"
+   },
+   "basis": "state_volume",
+   "basis_note": "Walker, History of the Second Army Corps (1886)",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "us-2c-2d3d:0448",
+   "report_id": null,
+   "offset": 632469,
+   "quote": "The brigades which had suffered most were the First Brigade (Harrow), Second Division, 764 ; the Third Brigade (Willard) of the Third Division, 714; the Second Brigade (Webb) of the Second Division, 482",
+   "note": "Walker, History of the Second Army Corps (1886), p. 301, the paragraph on the corps at Gettysburg. It prints no period. The revised return (OR27-1-R013 p. 176) has 714 for Willard's brigade (OR27-1 p. 177): the two agree. as_of is 2 to 3 July: Walker prints no period for the brigade figures; the same paragraph, about 250 characters before the quote, dates the corps' fighting to 'the second and third days' ('the corps had captured, on the second and third days, 4,500 prisoners'), and the Second and Third Divisions reached the field on 2 July (Gibbon, OR27-1-R098; Hays, OR27-1-R115): the window rests on Walker's paragraph and those arrival reports, not on a period printed beside the figure.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Walker's paragraph dates the corps' captures 'on the second and third days' (about 250 characters before the quote): the days are named in words with no month beside them, which the rule does not read as tokens of 2 and 3 July; the note adds the arrival of the divisions on 2 July (Gibbon, Hays)."
+   }
+  },
+  "us-2c-2d3d:0554": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0554",
+   "unit_id": "us-2c-2d",
+   "field": "commander",
+   "value": {
+    "name": "Harrow",
+    "rank": "Brigadier General",
+    "rank_printed": "General",
+    "order": 3,
+    "role": "commanding the division while Gibbon commanded the corps"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 699855,
+   "quote": "General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath, of the Nineteenth Maine, had temporary command of the Brigade, but at 1 o'clock General Hancock resumed",
+   "note": "History of the First Minnesota (1916), the account of the charge: 'General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath ... had temporary command of the Brigade, but at 1 o'clock General Hancock resumed command of the Second Corps, General Gibbon came back to the Second Division, and General Harrow to the First Brigade' (the sentence runs across a page head, 356, and the quote stops before it). The chapter is headed 'THE FIRST MINNESOTA ON THE THIRD DAY' two pages before; the day is not in the sentence, so the line is inferred. The text adds that later in the day, when Hancock was wounded, the commanders exchanged again, as the division report (OR27-1 no. 99, p. 421) says of Gibbon's command until his wound. The organization table (OR27-1 p. 158) names Harrow second among the Second Division's commanders; this line states a stint of its own, the division while Gibbon had the corps, and takes order 3; the order 2 of the table is Harrow's command from Gibbon's wound on 3 July (the division report, OR27-1 no. 99, p. 421).",
+   "anchor": [
+    {
+     "text": "THE FIRST MINNESOTA ON THE THIRD DAY",
+     "offset": 712509
+    }
+   ]
+  },
+  "us-3c-1d:0233": {
+   "type": "evidence",
+   "id": "us-3c-1d:0233",
+   "unit_id": "us-3c-1d-graham-57pa",
+   "field": "officer",
+   "value": {
+    "name": "Nelson",
+    "rank": "Acting Adjutant",
+    "role": "staff",
+    "rank_printed": "Acting Adjutant",
+    "event": "wounded"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "PA-GB-1904",
+   "report_id": "PA1-S019",
+   "printed_page": "356-357",
+   "offset": 1155364,
+   "quote": "Among the wounded were Lieutenant-Colonel Sides, Acting Adjutant Nelson and Captain Houser.",
+   "note": "Strouss, address of the 57th (PA-GB-1904 p. 357): \"Acting Adjutant Nelson\" wounded. The OR report signed by Captain Alanson H. Nelson as commanding the regiment (OR27-1 p. 497) is dated 10 July; the address prints the surname only. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July: Strouss's address narrates the fight of the 57th on 2 July (the sibling the statement on PA-GB-1904 p. 356-357 is 2 July) and names no later day before the wounded; the 6,000 characters before the quote name only 2 July."
+  },
+  "us-3c-2d:0091": {
+   "type": "evidence",
+   "id": "us-3c-2d:0091",
+   "unit_id": "us-3c-2d-carr-1ma",
+   "field": "commander",
+   "value": {
+    "name": "Clark B. Baldwin",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment",
+    "change": {
+     "event": "other"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-3c-2d:0002",
+   "report_id": null,
+   "offset": 750548,
+   "quote": "In the First, Col. Baldwin and Adjutant Miidgc had been crippled",
+   "supersedes": "us-3c-2d:0017",
+   "note": "Cudworth, History of the First Regiment (1866), p. 396 (the OCR prints \"Miidgc\" for Mudge). The report of the regiment, OR27-1-R161 p. 548, is signed by Baldwin as \"Comdg. First Massachusetts\". The quoted sentence prints \"Col. Baldwin\" only; the full name Clark B. Baldwin is from the organization table line that this one supersedes (OR27-1 p. 160), so the line is inferred. as_of is 2 July 1863: the history says Baldwin was crippled \"in the evening of 2 July\" (the line change detail); the page heads the 2d instant. as_of is 2 July 1863: the passage narrates the repulse of the Third Corps in the action that the history dates 'Thursday forenoon, the 2d instant' (about 5,300 characters before the quote); the next day, 'Friday, the 3d', opens after it.",
+   "anchor": [
+    {
+     "text": "limping. oOG THE FIRST MASSACHUSETTS REGIMENT. out of",
+     "offset": 750256
+    },
+    {
+     "text": "Company K: Killed, Private Henry S. Washburn. Wounded : Lieut.-Col. Clark B. Baldwin, slight, in the arm ; Adjutant Charles E. Mudge, slight, in",
+     "offset": 761410
+    }
+   ]
+  }
+ },
+ "groups": {
+  "army-hq": {
+   "declared": {
+    "army-hq:0006": {
+     "id": "army-hq:0006",
+     "title": "A History of the First Regiment of Massachusetts Cavalry Volunteers (Crowninshield, 1891)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-cav/lib/historyoffirstre00crow.txt",
+     "sha256": "30f06c8403cb02faf655f2e68196b61c7f85ec8e78ddb955e9223452d9716945",
+     "part": null
+    },
+    "army-hq:0070": {
+     "id": "army-hq:0070",
+     "title": "A Visit to the Cities and Camps of the Confederate States (Fitzgerald Ross, 1865)",
+     "class": "participant_account",
+     "local_path": "tmp/library/conflicts/C-006/ross-1865_djvu.txt",
+     "sha256": "0c7ba2b888f2c2d939b2f7e02e5ff1acc1ab394896cce3730c3eb031828d5009",
+     "part": null
+    },
+    "army-hq:0071": {
+     "id": "army-hq:0071",
+     "title": "History of Kershaw's Brigade (D. Augustus Dickert, 1899)",
+     "class": "participant_account",
+     "local_path": "tmp/library/conflicts/C-007/dickert-1899-gutenberg-13124.txt",
+     "sha256": "f1f2dff13f9a1b8af2318e71bc785a5efc210cf021508b9ec3af8c02ecd3515f",
+     "part": null
+    },
+    "army-hq:0072": {
+     "id": "army-hq:0072",
+     "title": "History of the Battle of Gettysburg (Samuel P. Bates, 1875)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/tl-02/acq/BATES-1875/battlegettysbur00bategoog_djvu.txt",
+     "sha256": "3b48d1a57c76dbb10af4d05ae2babd999c10c4e2598cf16f576491603e56b717",
+     "part": null
+    },
+    "army-hq:0073": {
+     "id": "army-hq:0073",
+     "title": "The Medical and Surgical History of the War of the Rebellion, Part I, vol. 1: Medical Volume (1870)",
+     "class": "official_records",
+     "local_path": "tmp/library/medical/MSHWR-P1V1-1870/MSHWRMedical1_djvu.txt",
+     "sha256": "fa88b9d893b6ad7afbcd3d01fd6d249a349b22888e881e9e52fbaf2a9ba14dcb",
+     "part": null
+    },
+    "army-hq:0074": {
+     "id": "army-hq:0074",
+     "title": "The History of Battery B, First Regiment Rhode Island Light Artillery (Rhodes, 1894)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-art-corps/lib/historyofbattery04rhod/historyofbattery04rhod_djvu.txt",
+     "sha256": "6815f77ab10b21b3bf56bb56a6f49e4c281cc7ac80bf21dad50195562475f102",
+     "part": null
+    },
+    "army-hq:0075": {
+     "id": "army-hq:0075",
+     "title": "History of the Fifth Massachusetts Battery",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-art-reserve-horse/lib/historyoffifthma00massrich/historyoffifthma00massrich_djvu.txt",
+     "sha256": "fc3d5de8817138dc5a53de90a88785dac89ab856a8b61e1fa14cddb558f41373",
+     "part": null
+    },
+    "army-hq:0076": {
+     "id": "army-hq:0076",
+     "title": "Campaigns of the One Hundred and Forty-sixth Regiment, New York State Volunteers",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-5c/lib/campaignsonehun00braigoog/campaignsonehun00braigoog_djvu.txt",
+     "sha256": "0a45a977361f0146fc4038bc6381ba8165217c0a9c211076504474cf95d4a77d",
+     "part": null
+    },
+    "army-hq:0077": {
+     "id": "army-hq:0077",
+     "title": "A Manual of Military Surgery for the Use of Surgeons in the Confederate States Army, third edition (J. Julian Chisolm, Columbia, S.C., 1864)",
+     "class": "primary_manual",
+     "local_path": "tmp/library/medical/CHISOLM-1864/manualofmilita00chis_djvu.txt",
+     "sha256": "570941de6cc68e49f826eeed17c3be3ee0771f3bd52dc2231610f75ff126427d",
+     "part": null
+    },
+    "army-hq:0078": {
+     "id": "army-hq:0078",
+     "title": "Gettysburg: What They Fought For and What They Did There (1892 guide)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/web/retry/F-353/gettysburgwhatth1892minn_djvu.txt",
+     "sha256": "2477dd322c343893f0c60356b13fcb3abac5eaf4efe51835fef31d016e167d89",
+     "part": null
+    },
+    "army-hq:0079": {
+     "id": "army-hq:0079",
+     "title": "The Pennsylvania College Book, 1832-1882 (Gettysburg, 1882)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/town/PACOLLEGE-BOOK-1882/pennsylvaniacoll01gett_djvu.txt",
+     "sha256": "fb208d0432ba66ce69ed59b90f9e816ca5600b1b9ebbf56fabf4769805d9197f",
+     "part": null
+    },
+    "army-hq:0080": {
+     "id": "army-hq:0080",
+     "title": "Gettysburg, National Military Park, Pennsylvania (National Park Service Historical Handbook Series No. 9, 1962)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/web/nps/NPS-HB9-1962/NPS-HB9-1962.txt",
+     "sha256": "cc2992ea30d5972bd9477551f31e9d2ed93e386f2288ca9692f0d37d8c1bdd8e",
+     "part": null
+    },
+    "army-hq:0081": {
+     "id": "army-hq:0081",
+     "title": "The Evening Star (Washington, D.C.), Friday, 26 June 1863, page 1",
+     "class": "period_newspaper",
+     "local_path": "tmp/library/web/ca/pages/sn83045462/1863-06-26/ed-1/seq-1.txt",
+     "sha256": "6c5acef1cdc77dc94482a40b352c8350c3172c63e2516cad887e5a681a6187fa",
+     "part": null
+    },
+    "army-hq:0082": {
+     "id": "army-hq:0082",
+     "title": "History of the Twelfth Regiment, New Hampshire Volunteers",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/cu31924030907939/cu31924030907939_djvu.txt",
+     "sha256": "6ab81bea6e65bb8bf55aa28e5d9d3cccbdf004e3a4261eabc91eb601be2f5bef",
+     "part": null
+    },
+    "army-hq:0083": {
+     "id": "army-hq:0083",
+     "title": "Chronicling America page sn83016025, 26 June 1863, edition 1, page 3 (the title of the paper is not printed in the text read)",
+     "class": "period_newspaper",
+     "local_path": "tmp/library/web/ca/pages/sn83016025/1863-06-26/ed-1/seq-3.txt",
+     "sha256": "89a35341702de18a7f99f1998e56678584a4fceb320cef41eaad9b492ca45b43",
+     "part": null
+    },
+    "army-hq:0150": {
+     "id": "army-hq:0150",
+     "title": "Confederate Military History, vol. 3: Virginia (1899)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-cs-pickett/lib/cu31924092914450_djvu.txt",
+     "sha256": "caf041c36bfcb662d8507ac4617a84df1f2a9d869f12f07b6a35f2f62ca8af8c",
+     "part": null
+    },
+    "army-hq:0165": {
+     "id": "army-hq:0165",
+     "title": "History of the Twenty-fourth Michigan of the Iron Brigade (Curtis, 1891)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/24thmichiganiron00curtrich/24thmichiganiron00curtrich_djvu.txt",
+     "sha256": "722f4b6fe42095cc8e85aba788402fbd63e41129794cd522af43fffa7be9f1f9",
+     "part": null
+    },
+    "army-hq:0166": {
+     "id": "army-hq:0166",
+     "title": "Personal Recollections of a Cavalryman with Custer's Michigan Cavalry Brigade (Kidd, 1908)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-cav/lib/personalrecollec00kidd.txt",
+     "sha256": "ce667f50b24678a097ec478821d0339c7123d82dfcc823f539565ba73f538b6c",
+     "part": null
+    },
+    "army-hq:0170": {
+     "id": "army-hq:0170",
+     "title": "The Evening Star (Washington, D.C.), Monday, 29 June 1863, Chronicling America page sn83045462, edition 1, seq. 2",
+     "class": "period_newspaper",
+     "local_path": "tmp/library/web/ca/pages/sn83045462/1863-06-29/ed-1/seq-2.txt",
+     "sha256": "beef6f37c7f9711f8fd9d69ca5cff87504dc0f501734c1e1a4594575091309a3",
+     "part": null
+    },
+    "army-hq:0171": {
+     "id": "army-hq:0171",
+     "title": "History of the Third Pennsylvania Cavalry, Sixtieth Regiment Pennsylvania Volunteers (Brooke-Rawle and others, 1905)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-cav/lib/cu31924030915171.txt",
+     "sha256": "a90c9474f586a3b94ee218dcc590a5e74c8d1996eb5e536731a99d903dacf82b",
+     "part": null
+    },
+    "army-hq:0172": {
+     "id": "army-hq:0172",
+     "title": "Pictorial History, Thirteenth Regiment Vermont Volunteers, War of 1861-1865 (Sturtevant, 1910)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/cu31924030916187/cu31924030916187_djvu.txt",
+     "sha256": "37d65ce671134f9eada982e1ef7a4638b1e72a1d6e95453fa802fdbde08683d7",
+     "part": null
+    },
+    "army-hq:0173": {
+     "id": "army-hq:0173",
+     "title": "Seville, History of the First Regiment, Delaware Volunteers (1884)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/de1.txt",
+     "sha256": "db827dbabc2823de4a5b68cea669bbd943eb316e088de6663a7652ae3781d24c",
+     "part": null
+    },
+    "army-hq:0174": {
+     "id": "army-hq:0174",
+     "title": "Willson, Disaster, Struggle, Triumph: the Adventures of 1000 \"Boys in Blue,\" from August, 1862, to June, 1865 (the 126th New York, 1870)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ny126_willson.txt",
+     "sha256": "fe2ae156f972f1f52a00c1074a22b0b44730d00fb02a5cd14be065c045371484",
+     "part": null
+    },
+    "army-hq:0175": {
+     "id": "army-hq:0175",
+     "title": "History of the Corn Exchange Regiment, 118th Pennsylvania Volunteers (1888)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-5c/lib/historyofcornexc00unit/historyofcornexc00unit_djvu.txt",
+     "sha256": "25f8bc8c7ccaf622d7874c25632ebbd8787b254e583ae4ff9989f786f47de46b",
+     "part": null
+    },
+    "army-hq:0176": {
+     "id": "army-hq:0176",
+     "title": "The Story of Our Regiment: a History of the 148th Pennsylvania Vols. (J. W. Muffly, editor, 1904)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/pennsvolsregi00muffrich/pennsvolsregi00muffrich_djvu.txt",
+     "sha256": "ee73d42207d94c1f1f8b7891ca5ac4c970dc2ce84e9bfeff60b5b482aa695d4b",
+     "part": null
+    },
+    "army-hq:0177": {
+     "id": "army-hq:0177",
+     "title": "Service with the Sixth Wisconsin Volunteers (Dawes, 1890)",
+     "class": "participant_account",
+     "local_path": "tmp/kit-us-1c/lib/servsixthwiscon00dawerich/servsixthwiscon00dawerich_djvu.txt",
+     "sha256": "b168059e595763a9d53e209a09d286f84ce60cb55a67654e28cabd18e9c367a7",
+     "part": null
+    },
+    "army-hq:0178": {
+     "id": "army-hq:0178",
+     "title": "The \"Dutchess County Regiment\" (150th New York) in the Civil War (Cook, 1907)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-12c/lib/dutchesscountyr00cook.txt",
+     "sha256": "751f97df9a06850470e2751073642ff217012a8326aae32e3bc386c77c576821",
+     "part": null
+    },
+    "army-hq:0179": {
+     "id": "army-hq:0179",
+     "title": "History of the One Hundred and Fortieth Regiment Pennsylvania Volunteers (Robert Laird Stewart, 1912)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/cu31924030914984/cu31924030914984_djvu.txt",
+     "sha256": "9b9ac98fc84be0aa86ca1e2bbcff84a9d45936c34bc97b7e8410f83bc689a14d",
+     "part": null
+    },
+    "army-hq:0180": {
+     "id": "army-hq:0180",
+     "title": "Simons, A Regimental History: The One Hundred and Twenty-fifth New York State Volunteers (1888)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ny125_simons.txt",
+     "sha256": "045971c039aa42127cc6c1c4bfe894e8270b0ba59f2292ffb244e3f7ef1c5d3d",
+     "part": null
+    },
+    "army-hq:0181": {
+     "id": "army-hq:0181",
+     "title": "Reminiscences of the War: the Thirteenth Regiment New Jersey Volunteers (Toombs, 1876)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-12c/lib/reminiscencesofw00toom.txt",
+     "sha256": "ce5fa8d9325634b08337af5d1d9bdb7b9c769326de0b0c8644062b2cda10c6c0",
+     "part": null
+    },
+    "army-hq:0182": {
+     "id": "army-hq:0182",
+     "title": "Banes, History of the Philadelphia Brigade: Sixty-ninth, Seventy-first, Seventy-second, and One Hundred and Sixth Pennsylvania Volunteers (1876)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/pa_banes.txt",
+     "sha256": "30b68931cab0122ebc20ecee2ad586c01fe4dbdfb98412173a0c3b1aa33fe395",
+     "part": null
+    },
+    "army-hq:0183": {
+     "id": "army-hq:0183",
+     "title": "Norton, The Attack and Defense of Little Round Top (1913)",
+     "class": "participant_account",
+     "local_path": "tmp/library/conflicts/C-016/norton-1913_djvu.txt",
+     "sha256": "4b3fa5c215a3dde66b7af53d9ab18045c2da27ad0506b8e4e2c7cc1348cfa7a1",
+     "part": null
+    },
+    "army-hq:0184": {
+     "id": "army-hq:0184",
+     "title": "Record of Officers and Men of New Jersey in the Civil War, 1861-1865, vol. 1 (compiled in the office of the Adjutant General, Trenton; the copy read prints 1878 on its title page)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/library/rosters/OJC/newjerseyincivil01recorich_djvu.txt",
+     "sha256": "706499379d45e4caec146e69e107a860ca21b4401799b8c15bef7f82ab04d8a7",
+     "part": null
+    },
+    "army-hq:0185": {
+     "id": "army-hq:0185",
+     "title": "Revised Roster of Vermont Volunteers and Lists of Vermonters Who Served in the Army and Navy of the United States during the War of the Rebellion, 1861-66 (1892)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-cav/lib/vt-roster-1892_cu31924080774148_hocr_searchtext.txt",
+     "sha256": "75105078fe92ab3e321aba5071c49cf551c7b2452ab3d12fadee15cabdff8322",
+     "part": null
+    },
+    "army-hq:0186": {
+     "id": "army-hq:0186",
+     "title": "Henry Wilson's Regiment: History of the Twenty-second Massachusetts Infantry (Parker, 1887)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-5c/lib/davidhkimblediar00mich/davidhkimblediar00mich_djvu.txt",
+     "sha256": "989b79048122dc6441af2e7a25bf98ee377f811b394ca491942e9577d2b93180",
+     "part": null
+    },
+    "army-hq:0187": {
+     "id": "army-hq:0187",
+     "title": "Ward, History of the One Hundred and Sixth Regiment Pennsylvania Volunteers, 2d Brigade, 2d Division, 2d Corps, 1861-1865 (1906)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/pa106_ward.txt",
+     "sha256": "d3117509ce2ba64b54f7cdf5bca59bf6fbdc6945b469a5d150db4894d5867213",
+     "part": null
+    }
+   },
+   "sources": [
+    "LETTERMAN-1866",
+    "OR27-1",
+    "OR27-2",
+    "army-hq:0006",
+    "army-hq:0070",
+    "ALEXANDER-1907",
+    "FREMANTLE-1864",
+    "MN-1ST-1916",
+    "army-hq:0072",
+    "army-hq:0076",
+    "CEM-REPORT-1867",
+    "army-hq:0071",
+    "army-hq:0078",
+    "SHSP-12",
+    "army-hq:0080",
+    "OR-25-1",
+    "ORSER3-v2",
+    "army-hq:0074",
+    "NJ-TOOMBS-1888",
+    "HASKELL-1908",
+    "army-hq:0075",
+    "army-hq:0073",
+    "army-hq:0077",
+    "army-hq:0079",
+    "army-hq:0081",
+    "army-hq:0083",
+    "army-hq:0082",
+    "NY-GB-1900-v2",
+    "army-hq:0150",
+    "OR27-3",
+    "army-hq:0165",
+    "army-hq:0166",
+    "OR-29-1",
+    "army-hq:0170",
+    "NY-GB-1902-v3",
+    "army-hq:0171",
+    "NY-GB-1900",
+    "PA-GB-1914-v2",
+    "army-hq:0172",
+    "army-hq:0176",
+    "army-hq:0173",
+    "army-hq:0178",
+    "army-hq:0177",
+    "army-hq:0175",
+    "army-hq:0174",
+    "army-hq:0179",
+    "army-hq:0180",
+    "army-hq:0182",
+    "army-hq:0181",
+    "army-hq:0183",
+    "army-hq:0184",
+    "army-hq:0185",
+    "army-hq:0186",
+    "army-hq:0187"
+   ]
+  },
+  "cs-johnson": {
+   "declared": {
+    "cs-johnson:0148": {
+     "id": "cs-johnson:0148",
+     "title": "Lieutenant General Jubal Anderson Early, C.S.A.: Autobiographical sketch and narrative of the war between the states (1912)",
+     "class": "participant_account",
+     "local_path": "tmp/kit-cs-early/lib/cu31924030913630_djvu.txt",
+     "sha256": "1378da864f1229b7157e37ca4960dc5680b0c79fe80bcb44a03e861106a8e4cd",
+     "part": null
+    },
+    "cs-johnson:0149": {
+     "id": "cs-johnson:0149",
+     "title": "Clark, Histories of the several regiments and battalions from North Carolina in the great war 1861-65, vol. 1 (1901)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-cs-johnson/lib/cu31924092908536_djvu.txt",
+     "sha256": "d5d8f3f8d547189e84d6dbb01156e8678bf23050b7c1ca39331e24f4305a907b",
+     "part": null
+    },
+    "cs-johnson:0150": {
+     "id": "cs-johnson:0150",
+     "title": "Confederate Military History, vol. 4: North Carolina (1899)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-cs-johnson/lib/confedmilhist04evanrich_djvu.txt",
+     "sha256": "3a08e7c0f1b784625add77d7495f996bfdc769926553350402e75339b16274ac",
+     "part": null
+    },
+    "cs-johnson:0151": {
+     "id": "cs-johnson:0151",
+     "title": "Confederate Military History, vol. 10: Louisiana (1899)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-cs-johnson/lib/confedmilhist10evanrich_djvu.txt",
+     "sha256": "2afb1e08df0657cf002303cb91bf9509e1a349721665c1696b4428bcc09be4a1",
+     "part": null
+    },
+    "cs-johnson:0152": {
+     "id": "cs-johnson:0152",
+     "title": "Confederate Military History, vol. 3: Virginia (1899)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-cs-pickett/lib/cu31924092914450_djvu.txt",
+     "sha256": "caf041c36bfcb662d8507ac4617a84df1f2a9d869f12f07b6a35f2f62ca8af8c",
+     "part": null
+    }
+   },
+   "sources": [
+    "OR27-2",
+    "SHSP-05",
+    "cs-johnson:0148",
+    "NY-GB-1900",
+    "OR27-3"
+   ]
+  },
+  "us-1c": {
+   "declared": {
+    "us-1c:0215": {
+     "id": "us-1c:0215",
+     "title": "Service with the Sixth Wisconsin Volunteers (Dawes, 1890)",
+     "class": "participant_account",
+     "local_path": "tmp/kit-us-1c/lib/servsixthwiscon00dawerich/servsixthwiscon00dawerich_djvu.txt",
+     "sha256": "b168059e595763a9d53e209a09d286f84ce60cb55a67654e28cabd18e9c367a7",
+     "part": null
+    },
+    "us-1c:0216": {
+     "id": "us-1c:0216",
+     "title": "History of the Twenty-fourth Michigan of the Iron Brigade (Curtis, 1891)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/24thmichiganiron00curtrich/24thmichiganiron00curtrich_djvu.txt",
+     "sha256": "722f4b6fe42095cc8e85aba788402fbd63e41129794cd522af43fffa7be9f1f9",
+     "part": null
+    },
+    "us-1c:0217": {
+     "id": "us-1c:0217",
+     "title": "History of the Twelfth Massachusetts Volunteers (Webster Regiment) (Cook, 1882)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/websterregiment00cookrich/websterregiment00cookrich_djvu.txt",
+     "sha256": "217db358359e24249c7b0803b28244ed35e3e84b22aa74e894486ae7696e0340",
+     "part": null
+    },
+    "us-1c:0218": {
+     "id": "us-1c:0218",
+     "title": "Three Years in the Army: the Thirteenth Massachusetts Volunteers (Davis, 1894)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/threeyearsinarmy00davis/threeyearsinarmy00davis_djvu.txt",
+     "sha256": "bfbdb08986b3c8e28ef6e9d9b443d5e1e94d9290f8cb4b381d774dd5877e3330",
+     "part": null
+    },
+    "us-1c:0219": {
+     "id": "us-1c:0219",
+     "title": "The Sixteenth Maine Regiment in the War of the Rebellion (Small, 1886)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/sixteenthmainere00smal/sixteenthmainere00smal_djvu.txt",
+     "sha256": "3845f130acd381b7779f4dbc3bbbe602616bdc09f950756d4570bc88d01f882f",
+     "part": null
+    },
+    "us-1c:0220": {
+     "id": "us-1c:0220",
+     "title": "History of the Seventy-sixth Regiment New York Volunteers (A. P. Smith, 1867)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/infantryhist00smitrich/infantryhist00smitrich_djvu.txt",
+     "sha256": "5c74756553774d95bc12105d09ccd4fe110068f4a5ad467c326a0c5a80ee85f1",
+     "part": null
+    },
+    "us-1c:0221": {
+     "id": "us-1c:0221",
+     "title": "Vermont in the Civil War, volume 2 (Benedict, 1886)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/vermontincivilwa02bene/vermontincivilwa02bene_djvu.txt",
+     "sha256": "53437ad1219dcbb2cfa33bf9d40e03d818f0238d10182e41911764b35feb6827",
+     "part": null
+    },
+    "us-1c:0473": {
+     "id": "us-1c:0473",
+     "title": "History of the One Hundred and Fiftieth Regiment Pennsylvania Volunteers, Second Regiment, Bucktail Brigade (Chamberlin, 1905)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/histhundreddiff00chamrich/histhundreddiff00chamrich_djvu.txt",
+     "sha256": "a001bbcc26b62dcc6856403b3d4ed32f4ae1c6f2143b918748d2192372040d4d",
+     "part": null
+    },
+    "us-1c:0488": {
+     "id": "us-1c:0488",
+     "title": "Two Reunions of the 142d Regiment, Pa. Vols., including a history of the regiment (Warren, 1890)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/tworeunionsof00warr/tworeunionsof00warr_djvu.txt",
+     "sha256": "afd4fb2389e9b5501e0e8dee620e1a570ea6022a37950611fb791867bb9ae4ad",
+     "part": null
+    },
+    "us-1c:0489": {
+     "id": "us-1c:0489",
+     "title": "History of the 88th Pennsylvania Volunteers in the War for the Union (Vautier, 1894)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/hist88thpennvol00vautrich/hist88thpennvol00vautrich_djvu.txt",
+     "sha256": "e1ba5365676c27bb54658e3f5a9d943d74483f39f23f498c839308e9c4d542d2",
+     "part": null
+    },
+    "us-1c:0490": {
+     "id": "us-1c:0490",
+     "title": "The \"Ulster Guard\" (20th N. Y. State Militia) and the War of the Rebellion (Gates, 1879)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/ulsterguard20thn00gate/ulsterguard20thn00gate_djvu.txt",
+     "sha256": "c6635f81da133aab353b5a80a47f919c7dd16ff1e08fe598470b4c20477506d5",
+     "part": null
+    },
+    "us-1c:0491": {
+     "id": "us-1c:0491",
+     "title": "History of the Ninth Regiment N. Y. S. M. (Eighty-third N. Y. Volunteers), 1845-1888 (Hussey and Todd, 1889)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/hist9thregiment00hussrich/hist9thregiment00hussrich_djvu.txt",
+     "sha256": "9c30160a8b071a827e21a4ec3cb09da19be75b78e942be48cf8a4334383d8e7f",
+     "part": null
+    },
+    "us-1c:0492": {
+     "id": "us-1c:0492",
+     "title": "Souvenir of the Dedication of the Brooklyn Fourteenth Regiment Monument on the Battlefield of Gettysburg, October 19th, 1887",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/souvenirofbrookl00newy/souvenirofbrookl00newy_djvu.txt",
+     "sha256": "c4de48b556e43d9cb5475d716e6ae0cb4afa6f78ae885190f6f0d1acf9148757",
+     "part": null
+    },
+    "us-1c:0493": {
+     "id": "us-1c:0493",
+     "title": "Pictorial History, Thirteenth Regiment Vermont Volunteers, War of 1861-1865 (Sturtevant, 1910)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/cu31924030916187/cu31924030916187_djvu.txt",
+     "sha256": "37d65ce671134f9eada982e1ef7a4638b1e72a1d6e95453fa802fdbde08683d7",
+     "part": null
+    },
+    "us-1c:0518": {
+     "id": "us-1c:0518",
+     "title": "Life in Camp: a History of the Nine Months' Service of the Fourteenth Vermont Regiment (Williams, 1864)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/lifeincampahist00willgoog/lifeincampahist00willgoog_djvu.txt",
+     "sha256": "0d0d4aa02435576aa26a4a8d1dcb5d627d89d4bdf7d5806ab43892e4fb3e3a1c",
+     "part": null
+    },
+    "us-1c:0686": {
+     "id": "us-1c:0686",
+     "title": "History of Pennsylvania Volunteers, 1861-5 (Bates, 1869-71), volume 1",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/bates/bates_v1.txt",
+     "sha256": "f446b3dfbe480bcb9c9d3fd355c76814c1e7895a073bd680a15a8ce2ac947a0e",
+     "part": null
+    },
+    "us-1c:0687": {
+     "id": "us-1c:0687",
+     "title": "History of Pennsylvania Volunteers, 1861-5 (Bates, 1869-71), volume 2",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/bates/bates_v2.txt",
+     "sha256": "0734b42e13c7da2c40ad757803658f6a525ba0153ee0125b79c8072959e62146",
+     "part": null
+    },
+    "us-1c:0688": {
+     "id": "us-1c:0688",
+     "title": "History of Pennsylvania Volunteers, 1861-5 (Bates, 1869-71), volume 3",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/bates/bates_v3.txt",
+     "sha256": "834ba40960f062deea0270d0c846f4ce5e91999fa62c944ff964e3ec75094357",
+     "part": null
+    },
+    "us-1c:0689": {
+     "id": "us-1c:0689",
+     "title": "History of Pennsylvania Volunteers, 1861-5 (Bates, 1869-71), volume 4",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/bates/bates_v4.txt",
+     "sha256": "8398a8b73a900e1e7ebfbcef6928f0efd88ee59ba7e7a63a7f3dc936a33dd78d",
+     "part": null
+    },
+    "us-1c:0714": {
+     "id": "us-1c:0714",
+     "title": "The Military History of Wisconsin (Quiner, 1866)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/militaryhistoryo00quiner/militaryhistoryo00quiner_djvu.txt",
+     "sha256": "5713b1307a1d1121d04a4c5e438c3bfc42b6627240dd3cb4200f14189bec2923",
+     "part": null
+    },
+    "us-1c:0715": {
+     "id": "us-1c:0715",
+     "title": "History of Duryee's Brigade, during the campaign in Virginia under Gen. Pope, and in Maryland under Gen. McClellan (Hough, 1864)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/durybeesbrigade00hougrich/durybeesbrigade00hougrich_djvu.txt",
+     "sha256": "24dc08674b31fbd9215f92076f08db36c0caf9cd1ea558ee2f3de1059aec897b",
+     "part": null
+    },
+    "us-1c:0716": {
+     "id": "us-1c:0716",
+     "title": "Michigan in the War (Adjutant General's Department of Michigan, 1882)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/michiganinwar00robegoog/michiganinwar00robegoog_djvu.txt",
+     "sha256": "cfd84d1d7c514980a83ba55519dc925da77bca38925262511907fe951177d8d6",
+     "part": null
+    },
+    "us-1c:0717": {
+     "id": "us-1c:0717",
+     "title": "Report of the Adjutant General of the State of Indiana, volume 2 (Terrell, 1865-69)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/reportofadjutant02indi/reportofadjutant02indi_djvu.txt",
+     "sha256": "21f9ba8f4379e6dbec232f6cfa1cc5a755e2a5345d054e7b446d4aa5ef47ac7a",
+     "part": null
+    },
+    "us-1c:0738": {
+     "id": "us-1c:0738",
+     "title": "History of the Eighty-eighth Pennsylvania Volunteers in the War for the Union (Vautier, 1894)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/hist88thpennvol00vautrich/hist88thpennvol00vautrich_djvu.txt",
+     "sha256": "e1ba5365676c27bb54658e3f5a9d943d74483f39f23f498c839308e9c4d542d2",
+     "part": null
+    },
+    "us-1c:0745": {
+     "id": "us-1c:0745",
+     "title": "Georg, \"A Common Pride and Fame\": The Attack and Repulse of Pickett's Division, July 3, 1863, Part II, Gettysburg National Military Park, 1981",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/web/nps/NPS-COMMON-PRIDE-2/NPS-COMMON-PRIDE-2.txt",
+     "sha256": "ac2c120ca7436e301772a579d70cf0dede1af2d24930164612002940c108c431",
+     "part": null
+    },
+    "us-1c:0746": {
+     "id": "us-1c:0746",
+     "title": "Georg, \"A Common Pride and Fame\": The Attack and Repulse of Pickett's Division, July 3, 1863, Part I, Gettysburg National Military Park, 1981",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/web/nps/NPS-COMMON-PRIDE-1/NPS-COMMON-PRIDE-1.txt",
+     "sha256": "fcc1c87159129c0b549133b9e52e151854afaa831f6e6045ad9f4227f8603079",
+     "part": null
+    },
+    "us-1c:0747": {
+     "id": "us-1c:0747",
+     "title": "Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg National Military Park, National Park Service, 2021",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+     "sha256": "d3567cdb16b1520208e6bb00593c2a3b0c5240405518a271b7a88ec82fead58f",
+     "part": null
+    },
+    "us-1c:0748": {
+     "id": "us-1c:0748",
+     "title": "Lossing, Pictorial History of the Civil War in the United States of America, volume 3 (Hartford, 1877)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/town/LOSSING-FIELDBOOK-V3/picfieldbook03lossrich_djvu.txt",
+     "sha256": "28927842fe463a58072d8cc3a978e4ab38f13540d55463316d2c9d2c5c04827c",
+     "part": null
+    },
+    "us-1c:0749": {
+     "id": "us-1c:0749",
+     "title": "Miller, Historic Views of Gettysburg (Mumper and Miller, Gettysburg)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/conflicts/C-026/historicviewsofg00mill_0_djvu.txt",
+     "sha256": "9230bf4461e677d392e11dd3ec3a672cce03dcd66c5364769b970cd77f7fdf7e",
+     "part": null
+    },
+    "us-1c:0768": {
+     "id": "us-1c:0768",
+     "title": "Official Army Register of the Volunteer Force of the United States Army for the years 1861 to 1865, part VI (Indiana, Illinois; Adjutant General's Office, 1867)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/library/rosters/MW/cu31924092911126_djvu.txt",
+     "sha256": "85871636a4e7c30bc64cb448356db540c6567608fc106d5ce5b2f6faddfdd52b",
+     "part": null
+    },
+    "us-1c:0777": {
+     "id": "us-1c:0777",
+     "title": "Revised Roster of Vermont Volunteers and Lists of Vermonters Who Served in the Army and Navy of the United States during the War of the Rebellion, 1861-66 (Adjutant and Inspector General, 1892)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/vt-roster-1892/vt_roster_1892.txt",
+     "sha256": "75105078fe92ab3e321aba5071c49cf551c7b2452ab3d12fadee15cabdff8322",
+     "part": null
+    },
+    "us-1c:0783": {
+     "id": "us-1c:0783",
+     "title": "Bates, History of Pennsylvania Volunteers, vol. 1: the roll of the Eleventh Regiment (three years' service), the rows of the commissioned officers (printed pages 267 to 302), read from the scan of the volume",
+     "class": "state_or_commission_report",
+     "local_path": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/roll-reads/bates1-11pa.txt",
+     "sha256": "d892ded8ae5002423a04044d877ea49ce26076d9ce3b708fe1a1ef1259d6bdcc",
+     "part": null
+    },
+    "us-1c:0812": {
+     "id": "us-1c:0812",
+     "title": "Bates, History of Pennsylvania Volunteers, vol. 3: the roll of the Ninetieth Regiment (three years' service), the rows of the commissioned officers (printed pages 158 to 182), read from the scan of the volume",
+     "class": "state_or_commission_report",
+     "local_path": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/roll-reads/bates3-90pa.txt",
+     "sha256": "06ee69264d51f2b3547d6e93fe5001488bdc289982ff725831bf97f3d73070db",
+     "part": null
+    },
+    "us-1c:0846": {
+     "id": "us-1c:0846",
+     "title": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865, vol. 1 (Adjutant General, 1886): the roll of the Seventh Regiment Infantry, the rows of the commissioned officers (printed pages 538 to 572), read from the scan of the volume",
+     "class": "state_or_commission_report",
+     "local_path": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/roll-reads/wis1886-7wi.txt",
+     "sha256": "332d54bfc671b358ebb74508d2d6d8b8634915f727a4df136ade851664f83c4f",
+     "part": null
+    },
+    "us-1c:0884": {
+     "id": "us-1c:0884",
+     "title": "A Record of the Commissioned Officers, Non-Commissioned Officers and Privates of the Regiments which were organized in the State of New York ... as taken from the muster-in rolls on file in the Adjutant General's Office, vol. III (Albany, 1864)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/library/rosters/NY/cu31924092925183_djvu.txt",
+     "sha256": "6638e1f8479ab6c352daa9bd1f157dfe4fc1078dd800c2f5d4b05b7508a4a511",
+     "part": null
+    }
+   },
+   "sources": [
+    "OR27-1",
+    "ME-GB-1898",
+    "us-1c:0219",
+    "FOX-1889",
+    "us-1c:0216",
+    "us-1c:0215",
+    "us-1c:0217",
+    "us-1c:0218",
+    "NY-GB-1900-v2",
+    "us-1c:0220",
+    "PA-GB-1914-v2",
+    "us-1c:0221",
+    "BL-3",
+    "PA-GB-1904",
+    "NY-GB-1902-v3",
+    "PA-GB-1914a",
+    "us-1c:0473",
+    "us-1c:0490",
+    "us-1c:0488",
+    "us-1c:0489",
+    "us-1c:0491",
+    "us-1c:0492",
+    "us-1c:0493",
+    "us-1c:0518",
+    "NY-GB-1900",
+    "us-1c:0686",
+    "us-1c:0688",
+    "us-1c:0689",
+    "us-1c:0687",
+    "OR27-2",
+    "us-1c:0738",
+    "OR27-3",
+    "us-1c:0745",
+    "us-1c:0747",
+    "us-1c:0746",
+    "us-1c:0748",
+    "us-1c:0749",
+    "us-1c:0768",
+    "us-1c:0777",
+    "us-1c:0783",
+    "us-1c:0812",
+    "us-1c:0846"
+   ]
+  },
+  "us-2c-1d": {
+   "declared": {
+    "us-2c-1d:0266": {
+     "id": "us-2c-1d:0266",
+     "title": "A History of the Fifth Regiment, New Hampshire Volunteers, in the American Civil War, 1861-1865 (William Child, 1893)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/historyoffifthre00chil/historyoffifthre00chil_djvu.txt",
+     "sha256": "2dea72773595748d0e508e7e9173623049f5636caed50e5aea8ade6eb1f920de",
+     "part": null
+    },
+    "us-2c-1d:0267": {
+     "id": "us-2c-1d:0267",
+     "title": "Dedication of the Monument of the 27th Conn. Vols., Gettysburg, October 22d, 1885 (New Haven, 1886)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/27thConnecticutVolunteersDedicationOfTheMonumentAtGettysburg1885/27thConnecticutVolunteersDedicationOfTheMonumentAtGettysburg1885_djvu.txt",
+     "sha256": "a7e1a91a33c6603cfbd17caf3b93a97472f75f54e310297610a6edf5c807a85d",
+     "part": null
+    },
+    "us-2c-1d:0268": {
+     "id": "us-2c-1d:0268",
+     "title": "A Brief Account of the Services Rendered by the Second Regiment Delaware Volunteers in the War of the Rebellion (Robert G. Smith, 1909)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/briefaccountofse53smit/briefaccountofse53smit_djvu.txt",
+     "sha256": "7741a540c746372deb69c74f24754036e1591a8a1336204b459baa17067707cb",
+     "part": null
+    },
+    "us-2c-1d:0269": {
+     "id": "us-2c-1d:0269",
+     "title": "The Irish Brigade and Its Campaigns (D. P. Conyngham, 1866)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/irishbrigadeitsc00cony_1/irishbrigadeitsc00cony_1_djvu.txt",
+     "sha256": "7f1173090c51de4afde5596d4672e0a3a4eb57d27df5a18b3f2a1ade14e4f533",
+     "part": null
+    },
+    "us-2c-1d:0270": {
+     "id": "us-2c-1d:0270",
+     "title": "Memoirs of Chaplain Life: Three Years with the Irish Brigade in the Army of the Potomac (William Corby, 1893)",
+     "class": "participant_account",
+     "local_path": "tmp/kit-us-2c-1d/lib/memoirschaplain00corbuoft/memoirschaplain00corbuoft_djvu.txt",
+     "sha256": "de4339c3be7629eef3263f23c227197a1df237f08bb82ff78bd611c582457fbd",
+     "part": null
+    },
+    "us-2c-1d:0271": {
+     "id": "us-2c-1d:0271",
+     "title": "The Story of the 116th Regiment Pennsylvania Volunteers in the War of the Rebellion (St. Clair A. Mulholland, 1903)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/storythregiment00mulhgoog/storythregiment00mulhgoog_djvu.txt",
+     "sha256": "a04ca534dd8daec9d9cec3095cbde3725c4c7d955afb76ee5da7d144f8deed54",
+     "part": null
+    },
+    "us-2c-1d:0272": {
+     "id": "us-2c-1d:0272",
+     "title": "History of the One Hundred and Fortieth Regiment Pennsylvania Volunteers (Robert Laird Stewart, 1912)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/cu31924030914984/cu31924030914984_djvu.txt",
+     "sha256": "9b9ac98fc84be0aa86ca1e2bbcff84a9d45936c34bc97b7e8410f83bc689a14d",
+     "part": null
+    },
+    "us-2c-1d:0273": {
+     "id": "us-2c-1d:0273",
+     "title": "The Story of Our Regiment: a History of the 148th Pennsylvania Vols. (J. W. Muffly, editor, 1904)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/pennsvolsregi00muffrich/pennsvolsregi00muffrich_djvu.txt",
+     "sha256": "ee73d42207d94c1f1f8b7891ca5ac4c970dc2ce84e9bfeff60b5b482aa695d4b",
+     "part": null
+    },
+    "us-2c-1d:0274": {
+     "id": "us-2c-1d:0274",
+     "title": "The Story of a Regiment: Fifty-seventh New York State Volunteer Infantry (Gilbert Frederick, 1895)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/cu31924030909844/cu31924030909844_djvu.txt",
+     "sha256": "d1a7a64571602652a4fbfcb09517714b855a2049802c676a58e7fd7e8fca609c",
+     "part": null
+    },
+    "us-2c-1d:0275": {
+     "id": "us-2c-1d:0275",
+     "title": "Personal Recollections of the War of 1861 as Private, Sergeant and Lieutenant in the Sixty-first New York Volunteer Infantry (Charles A. Fuller, 1906)",
+     "class": "participant_account",
+     "local_path": "tmp/kit-us-2c-1d/lib/personalrecollec00full/personalrecollec00full_djvu.txt",
+     "sha256": "7776a044dcec1717ad19bc54e242722fbf34615f5147a337f0be45c75298e99c",
+     "part": null
+    },
+    "us-2c-1d:0276": {
+     "id": "us-2c-1d:0276",
+     "title": "History of the Second Army Corps in the Army of the Potomac (Francis A. Walker, 1886)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/historyofsecond00walk/historyofsecond00walk_djvu.txt",
+     "sha256": "910cfb65b0ecb50faf8b65dfb1dd4a57b59c885e9f1ee05dbf2ceeb309a4780e",
+     "part": null
+    },
+    "us-2c-1d:0277": {
+     "id": "us-2c-1d:0277",
+     "title": "History of the Sixth New York Cavalry (Second Ira Harris Guard) (Hillman A. Hall and others, 1908)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-1d/lib/historyofsixthne00hall/historyofsixthne00hall_djvu.txt",
+     "sha256": "9f00db919720b8f5102db55f85bcedf1ae54db9d39b0492890e0a83838447742",
+     "part": null
+    }
+   },
+   "sources": [
+    "OR27-1",
+    "PA-GB-1914-v2",
+    "FOX-1889",
+    "NY-GB-1900-v2",
+    "NY-GB-1900",
+    "PA-GB-1904",
+    "HASKELL-1908",
+    "us-2c-1d:0266",
+    "us-2c-1d:0267",
+    "us-2c-1d:0268",
+    "us-2c-1d:0275",
+    "us-2c-1d:0274",
+    "us-2c-1d:0271",
+    "us-2c-1d:0272",
+    "us-2c-1d:0273",
+    "us-2c-1d:0276",
+    "us-2c-1d:0270",
+    "us-2c-1d:0269",
+    "us-2c-1d:0277",
+    "OR27-3"
+   ]
+  },
+  "us-2c-2d3d": {
+   "declared": {
+    "us-2c-2d3d:0001": {
+     "id": "us-2c-2d3d:0001",
+     "title": "Bruce, The Twentieth Regiment of Massachusetts Volunteer Infantry, 1861-1865 (1906)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ma20.txt",
+     "sha256": "0f9485a3d75152a48f4cf6cdfe3100bc4dd724a6d8c18bef198a632af337b744",
+     "part": null
+    },
+    "us-2c-2d3d:0002": {
+     "id": "us-2c-2d3d:0002",
+     "title": "Seville, History of the First Regiment, Delaware Volunteers (1884)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/de1.txt",
+     "sha256": "db827dbabc2823de4a5b68cea669bbd943eb316e088de6663a7652ae3781d24c",
+     "part": null
+    },
+    "us-2c-2d3d:0003": {
+     "id": "us-2c-2d3d:0003",
+     "title": "Murphy, Four Years in the War: the history of the First Regiment of Delaware Veteran Volunteers (1866)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/de1m.txt",
+     "sha256": "272c5347f9533aa7ac3b445c700919f7d9a3e398f320ef5266ea624007fde64e",
+     "part": null
+    },
+    "us-2c-2d3d:0004": {
+     "id": "us-2c-2d3d:0004",
+     "title": "Page, History of the Fourteenth Regiment, Connecticut Vol. Infantry (1906)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ct14b.txt",
+     "sha256": "3d9184c7aa349bc5c877850a63d3fc6d27a7889b595be19a19adba2f13553ed7",
+     "part": null
+    },
+    "us-2c-2d3d:0005": {
+     "id": "us-2c-2d3d:0005",
+     "title": "Sawyer, A Military History of the 8th Regiment Ohio Vol. Inf'y (1881)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/oh8.txt",
+     "sha256": "62e81691704c5343cd9fdcdd80ed68e9f30ccbb86499c6d5b415d89e1899832e",
+     "part": null
+    },
+    "us-2c-2d3d:0006": {
+     "id": "us-2c-2d3d:0006",
+     "title": "Roster of the Twelfth Regiment, New Jersey Volunteers, with the oration of Col. William E. Potter (1875)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/nj12.txt",
+     "sha256": "4f067ed020d67336b6728209b12dcdc4778dd6159ab373d508122eeebce67946",
+     "part": null
+    },
+    "us-2c-2d3d:0007": {
+     "id": "us-2c-2d3d:0007",
+     "title": "Banes, History of the Philadelphia Brigade: Sixty-ninth, Seventy-first, Seventy-second, and One Hundred and Sixth Pennsylvania Volunteers (1876)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/pa_banes.txt",
+     "sha256": "30b68931cab0122ebc20ecee2ad586c01fe4dbdfb98412173a0c3b1aa33fe395",
+     "part": null
+    },
+    "us-2c-2d3d:0008": {
+     "id": "us-2c-2d3d:0008",
+     "title": "Ward, History of the One Hundred and Sixth Regiment Pennsylvania Volunteers, 2d Brigade, 2d Division, 2d Corps, 1861-1865 (1906)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/pa106_ward.txt",
+     "sha256": "d3117509ce2ba64b54f7cdf5bca59bf6fbdc6945b469a5d150db4894d5867213",
+     "part": null
+    },
+    "us-2c-2d3d:0009": {
+     "id": "us-2c-2d3d:0009",
+     "title": "McDermott, A Brief History of the 69th Regiment Pennsylvania Veteran Volunteers, from its Formation until Final Muster Out (1889)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/pa69_mcdermott.txt",
+     "sha256": "efb7d4c9a90ffe7856c638b50d5ff0375a69de93fa7e874895c1a86ebb2b8927",
+     "part": null
+    },
+    "us-2c-2d3d:0010": {
+     "id": "us-2c-2d3d:0010",
+     "title": "Cowtan, Services of the Tenth New York Volunteers (National Zouaves) in the War of the Rebellion (1882)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ny10_cowtan.txt",
+     "sha256": "2513a33d94f58ffc4eb5b316c3c8b6679fdd8bee0aac9365f81d575377006927",
+     "part": null
+    },
+    "us-2c-2d3d:0011": {
+     "id": "us-2c-2d3d:0011",
+     "title": "Smith, The History of the Nineteenth Regiment of Maine Volunteer Infantry, 1862-1865 (1909)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/me19_smith.txt",
+     "sha256": "a81cacb90b4d771d2829c7a5e3cd5754e9e2a38d2191ba4b64663ab95de86407",
+     "part": null
+    },
+    "us-2c-2d3d:0012": {
+     "id": "us-2c-2d3d:0012",
+     "title": "Ford, The Story of the Fifteenth Regiment Massachusetts Volunteer Infantry in the Civil War, 1861-1864 (1898)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ma15.txt",
+     "sha256": "b2171704a2c9c65e28e2513397b50ae34f0e0a588be090522ce56921e9f1f0be",
+     "part": null
+    },
+    "us-2c-2d3d:0013": {
+     "id": "us-2c-2d3d:0013",
+     "title": "Simons, A Regimental History: The One Hundred and Twenty-fifth New York State Volunteers (1888)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ny125_simons.txt",
+     "sha256": "045971c039aa42127cc6c1c4bfe894e8270b0ba59f2292ffb244e3f7ef1c5d3d",
+     "part": null
+    },
+    "us-2c-2d3d:0014": {
+     "id": "us-2c-2d3d:0014",
+     "title": "Willson, Disaster, Struggle, Triumph: the Adventures of 1000 \"Boys in Blue,\" from August, 1862, to June, 1865 (the 126th New York, 1870)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ny126_willson.txt",
+     "sha256": "fe2ae156f972f1f52a00c1074a22b0b44730d00fb02a5cd14be065c045371484",
+     "part": null
+    },
+    "us-2c-2d3d:0448": {
+     "id": "us-2c-2d3d:0448",
+     "title": "History of the Second Army Corps in the Army of the Potomac (Francis A. Walker, 1886)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/walker.txt",
+     "sha256": "910cfb65b0ecb50faf8b65dfb1dd4a57b59c885e9f1ee05dbf2ceeb309a4780e",
+     "part": null
+    },
+    "us-2c-2d3d:0449": {
+     "id": "us-2c-2d3d:0449",
+     "title": "Kepler, History of the Three Months' and Three Years' Service of the Fourth Regiment Ohio Volunteer Infantry (1886)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/oh4_kepler.txt",
+     "sha256": "754fe8c6814d3395475b0f4e3395f89a11ec1c6541dda75e92960a85408479fd",
+     "part": null
+    },
+    "us-2c-2d3d:0487": {
+     "id": "us-2c-2d3d:0487",
+     "title": "Reminiscences of the Nineteenth Massachusetts Regiment (John G. B. Adams, 1899)",
+     "class": "participant_account",
+     "local_path": "tmp/kit-us-2c-2d3d/lib/ma19r.txt",
+     "sha256": "344863c2ed3d70bad2bf8c25b94b8710360902c00afcb243248eb93a152ff523",
+     "part": null
+    },
+    "us-2c-2d3d:0549": {
+     "id": "us-2c-2d3d:0549",
+     "title": "History of the Ninth Regiment N. Y. S. M. (Eighty-third N. Y. Volunteers), 1845-1888 (Hussey and Todd, 1889)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-1c/lib/hist9thregiment00hussrich/hist9thregiment00hussrich_djvu.txt",
+     "sha256": "9c30160a8b071a827e21a4ec3cb09da19be75b78e942be48cf8a4334383d8e7f",
+     "part": null
+    },
+    "us-2c-2d3d:0550": {
+     "id": "us-2c-2d3d:0550",
+     "title": "Scharf, History of Delaware, 1609-1888, vol. 2 (1888)",
+     "class": "period_or_later_history",
+     "local_path": "tmp/library/rosters/REG/historyofdelawar11scha_djvu.txt",
+     "sha256": "6b9af2d3491bef1fd0f8884f4553b5380cd0fe1011ab7a873a90d34200c1eef9",
+     "part": null
+    }
+   },
+   "sources": [
+    "OR27-1",
+    "PA-GB-1914a",
+    "ME-GB-1898",
+    "FOX-1889",
+    "MN-1ST-1916",
+    "NY-GB-1900-v2",
+    "PA-GB-1904",
+    "MI-GB-1889",
+    "NY-GB-1900",
+    "OH-8TH-1889",
+    "us-2c-2d3d:0001",
+    "us-2c-2d3d:0005",
+    "us-2c-2d3d:0002",
+    "us-2c-2d3d:0006",
+    "us-2c-2d3d:0004",
+    "NJ-TOOMBS-1888",
+    "us-2c-2d3d:0003",
+    "us-2c-2d3d:0007",
+    "us-2c-2d3d:0009",
+    "us-2c-2d3d:0008",
+    "us-2c-2d3d:0011",
+    "us-2c-2d3d:0012",
+    "us-2c-2d3d:0010",
+    "us-2c-2d3d:0013",
+    "us-2c-2d3d:0014",
+    "us-2c-2d3d:0448",
+    "us-2c-2d3d:0449",
+    "PA-GB-1914-v2",
+    "us-2c-2d3d:0550",
+    "us-2c-2d3d:0549",
+    "OR27-3"
+   ]
+  },
+  "us-3c-1d": {
+   "declared": {
+    "us-3c-1d:0333": {
+     "id": "us-3c-1d:0333",
+     "title": "Berdan's United States Sharpshooters in the Army of the Potomac, 1861-1865 (C. A. Stevens, 1892)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/berdansunitedsta00stev/berdansunitedsta00stev_djvu.txt",
+     "sha256": "57981b6a367a2e229b2950d0c42a5b461d748261116c6cb91a1da45dcc6c3aa2",
+     "part": null
+    },
+    "us-3c-1d:0374": {
+     "id": "us-3c-1d:0374",
+     "title": "History of the 124th Regiment, N. Y. S. V. (Weygant, 1877)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/historyofonehund00weyg/historyofonehund00weyg_djvu.txt",
+     "sha256": "cc911fab8206010e2e007005bfa34317e4fc1b8f4b1630312ebf306899904203",
+     "part": null
+    },
+    "us-3c-1d:0375": {
+     "id": "us-3c-1d:0375",
+     "title": "History of the One Hundred Forty-first Regiment, Pennsylvania Volunteers, 1862-1865 (Craft, 1885)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/historyofonehund00craf/historyofonehund00craf_djvu.txt",
+     "sha256": "da2ff8534b3f5f6c7f77597442f580a2eb0e546b60db0b0e8f8abf41d6436c22",
+     "part": null
+    },
+    "us-3c-1d:0376": {
+     "id": "us-3c-1d:0376",
+     "title": "The Campaigns of the Seventeenth Maine (Houghton, 1866)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/campaignssevent00houggoog/campaignssevent00houggoog_djvu.txt",
+     "sha256": "ebb8cf056b41f563ea6da2eeda4313063b2350c8174228b7a8e375396045ce90",
+     "part": null
+    },
+    "us-3c-1d:0377": {
+     "id": "us-3c-1d:0377",
+     "title": "History of the Fortieth (Mozart) Regiment, New York Volunteers (Floyd, 1909)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/historyoffortiet00floy/historyoffortiet00floy_djvu.txt",
+     "sha256": "78f5d9caa258725e93a9ae16221bbc969490f5931ea472c9651d2d74c4ac3692",
+     "part": null
+    },
+    "us-3c-1d:0378": {
+     "id": "us-3c-1d:0378",
+     "title": "Under the Red Patch: Story of the Sixty-third Regiment, Pennsylvania Volunteers, 1861-1864 (1908)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/underredpatchsto01hays/underredpatchsto01hays_djvu.txt",
+     "sha256": "1979c6cfa2ff77c853ae0e174b06eb8d8745d4a037b865353e436d7ce98bd69f",
+     "part": null
+    },
+    "us-3c-1d:0379": {
+     "id": "us-3c-1d:0379",
+     "title": "History of the One Hundred and Fifth Regiment of Pennsylvania Volunteers (Scott, 1877)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/historyofonehund00scot/historyofonehund00scot_djvu.txt",
+     "sha256": "568c55b213fc2d83241b2a9ff41e150be153f4ce6287e560155b062f71c5000f",
+     "part": null
+    },
+    "us-3c-1d:0380": {
+     "id": "us-3c-1d:0380",
+     "title": "Music on the March, 1862-65, with the Army of the Potomac: 114th Regt. P. V., Collis' Zouaves (Rauscher, 1892)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/musiconmarch186200raus/musiconmarch186200raus_djvu.txt",
+     "sha256": "3b14b0cce7ce78b6621a505b1a37c5dbe7c54d7b0fef0b41d6c69973cf6a558f",
+     "part": null
+    },
+    "us-3c-1d:0381": {
+     "id": "us-3c-1d:0381",
+     "title": "History of the Fifty-seventh Regiment, Pennsylvania Veteran Volunteer Infantry (1900)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-1d/lib/historyoffiftys00penn/historyoffiftys00penn_djvu.txt",
+     "sha256": "6a9a7602ac0efe2bea8c103aea8a918cdb1d1f84d422d98867f02f2d91b377bd",
+     "part": null
+    },
+    "us-3c-1d:0473": {
+     "id": "us-3c-1d:0473",
+     "title": "Michigan in the War (Adjutant General's Department of Michigan, 1882)",
+     "class": "state_or_commission_report",
+     "local_path": "tmp/kit-us-1c/lib/michiganinwar00robegoog/michiganinwar00robegoog_djvu.txt",
+     "sha256": "cfd84d1d7c514980a83ba55519dc925da77bca38925262511907fe951177d8d6",
+     "part": null
+    }
+   },
+   "sources": [
+    "OR27-1",
+    "PA-GB-1904",
+    "PA-GB-1914a",
+    "FOX-1889",
+    "PA-GB-1914-v2",
+    "IN-1913",
+    "ME-GB-1898",
+    "MI-GB-1889",
+    "NY-GB-1900",
+    "NY-GB-1900-v2",
+    "us-3c-1d:0333",
+    "us-3c-1d:0374",
+    "us-3c-1d:0375",
+    "us-3c-1d:0378",
+    "us-3c-1d:0379",
+    "us-3c-1d:0376",
+    "us-3c-1d:0377",
+    "us-3c-1d:0380",
+    "us-3c-1d:0381",
+    "VT-MON-1890"
+   ]
+  },
+  "us-3c-2d": {
+   "declared": {
+    "us-3c-2d:0001": {
+     "id": "us-3c-2d:0001",
+     "title": "A Narrative of the Formation and Services of the Eleventh Massachusetts Volunteers (1893)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/narrativeofforma00hutc/narrativeofforma00hutc_djvu.txt",
+     "sha256": "a18f407bd8f16725c404063ec64df5acc5387b08b357c12bca0abbcc0b5f6e7a",
+     "part": null
+    },
+    "us-3c-2d:0002": {
+     "id": "us-3c-2d:0002",
+     "title": "History of the First Regiment (Massachusetts Infantry), 25 May 1861 to 25 May 1864 (Cudworth, 1866)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/historyoffirstre00cudwo/historyoffirstre00cudwo_djvu.txt",
+     "sha256": "bdd0e99a57dc5c4ff5adce25b40fe26f5ae15f6610369bc61c01a728663390c4",
+     "part": null
+    },
+    "us-3c-2d:0003": {
+     "id": "us-3c-2d:0003",
+     "title": "History of the Twelfth Regiment, New Hampshire Volunteers in the War of the Rebellion (Bartlett, 1897)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/cu31924030907939/cu31924030907939_djvu.txt",
+     "sha256": "6ab81bea6e65bb8bf55aa28e5d9d3cccbdf004e3a4261eabc91eb601be2f5bef",
+     "part": null
+    },
+    "us-3c-2d:0004": {
+     "id": "us-3c-2d:0004",
+     "title": "A History of the Second Regiment, New Hampshire Volunteer Infantry, in the War of the Rebellion (Haynes, 1896)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/historyofsecond00hayn/historyofsecond00hayn_djvu.txt",
+     "sha256": "ba19c5fab2dbfb806d4ebe2c5dcc315db77d46690caea3118fea64f5a03d9c54",
+     "part": null
+    },
+    "us-3c-2d:0005": {
+     "id": "us-3c-2d:0005",
+     "title": "History of the Eleventh New Jersey Volunteers, from its Organization to Appomattox (Marbaker, 1898)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/cu31924030908416/cu31924030908416_djvu.txt",
+     "sha256": "ac433c757de135ab3804308f259425b235f376a033d589b89e99202f37828141",
+     "part": null
+    },
+    "us-3c-2d:0006": {
+     "id": "us-3c-2d:0006",
+     "title": "History of the Third Regiment, Excelsior Brigade, 72d New York Volunteer Infantry, 1861-1865 (Brown, 1902)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/historyofthirdre00brow/historyofthirdre00brow_djvu.txt",
+     "sha256": "f70e8bbf9d8b7076c7125bc01f51baea68b4123167c392a4c01872db8c5a6b90",
+     "part": null
+    },
+    "us-3c-2d:0007": {
+     "id": "us-3c-2d:0007",
+     "title": "The One Hundred and Twentieth Regiment New York State Volunteers: a narrative of its services in the war for the Union (Van Santvoord, 1894)",
+     "class": "regimental_or_state_history",
+     "local_path": "tmp/kit-us-3c-2d/lib/onehundtwentieth00vansrich/onehundtwentieth00vansrich_djvu.txt",
+     "sha256": "d45ac233b4ba86a61b3170a2324995381a41da00a89a410ad0b0039cff5c662d",
+     "part": null
+    }
+   },
+   "sources": [
+    "OR27-1",
+    "NY-GB-1900-v2",
+    "us-3c-2d:0002",
+    "us-3c-2d:0005",
+    "NJ-FINAL-1891",
+    "us-3c-2d:0006",
+    "FOX-1889",
+    "PA-GB-1904",
+    "us-3c-2d:0007",
+    "us-3c-2d:0004",
+    "us-3c-2d:0001",
+    "us-3c-2d:0003",
+    "NJ-TOOMBS-1888"
+   ]
+  }
+ }
+}

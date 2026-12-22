@@ -574,6 +574,30 @@ def qc23a_tests():
     ok('QC-23 NOTE_EDIT_HISTORY: the earlier bounds came from no sentence', 'NOTE_EDIT_HISTORY' in codes(dict(base, note='so as_of is 12 June to 22 July 1863; the earlier bounds 4 June and 19 July came from no sentence of this report.')))
 
 
+def qc24a_tests():
+    import kit_evidence_qc24a as Q
+    import kit_evidence_noteclaims as N
+    src = K.get_source('OR27-1')
+    off = 1342831
+    q = 'The regiment went into action, July 3, with 14 commissioned officers and 165 men'
+    base = {'type': 'evidence', 'id': 'us-2c-1d:0150', 'unit_id': 'u', 'field': 'strength', 'tier': 'documented', 'source_id': 'OR27-1', 'part': 1, 'report_id': 'OR27-1-R079', 'printed_page': 383, 'offset': off, 'quote': q, 'value': {}}
+    codes = lambda note, **kw: sorted({c for c, _m in Q.line_findings(dict(base, note=note, **kw), src, off, off + len(q), {}, {})})
+    ok('QC-24 NOTE_QUOTE_UNPRINTED: a quotation that no held text prints', 'NOTE_QUOTE_UNPRINTED' in codes("Cross's report (OR27-1-R079 p. 383) prints 'a loyal gentleman here' of the regiment."))
+    ok('QC-24 NOTE_QUOTE_UNPRINTED: a phrase of the quote is not a hit', 'NOTE_QUOTE_UNPRINTED' not in codes("Cross's report (OR27-1-R079 p. 383) prints 'The regiment went into action, July 3' on the day."))
+    ok('QC-24 NOTE_QUOTE_UNPRINTED: a scan reading is not read against the text layer', 'NOTE_QUOTE_UNPRINTED' not in codes("The scan prints 'went into action, July 2, with fourteen' where the text layer reads July 3."))
+    ok('QC-24 NOTE_PAGE_OF_CLAIM: a figure cited at the page before the one that prints it', 'NOTE_PAGE_OF_CLAIM' in codes("The revised return (OR27-1-R013 p. 176) has 714 for Willard's brigade."))
+    ok('QC-24 NOTE_PAGE_OF_CLAIM: the page of the figure is not a hit', 'NOTE_PAGE_OF_CLAIM' not in codes("The revised return (OR27-1-R013 p. 177) has 714 for Willard's brigade."))
+    ok('QC-24 NOTE_DAYHOUR_UNPRINTED: a day that the report does not print', 'NOTE_DAYHOUR_UNPRINTED' in codes("Cross's report (OR27-1-R079 p. 383) prints the action as July 29."))
+    ok('QC-24 NOTE_DAYHOUR_UNPRINTED: a day that the report prints is not a hit', 'NOTE_DAYHOUR_UNPRINTED' not in codes("Cross's report (OR27-1-R079 p. 383) prints the action as July 3."))
+    ok('QC-24 NOTE_DAYHOUR_UNPRINTED: an hour is compared with its period', 'NOTE_DAYHOUR_UNPRINTED' in codes("Cross's report (OR27-1-R079 p. 383) puts the relief at 7 a. m."))
+    ok('QC-24 NOTE_DISTANCE_OF_CLAIM: words said to stand after the quote that stand before it', 'NOTE_DISTANCE_OF_CLAIM' in codes("The report opens 'taken by the Fifth New Hampshire Volunteers in the' about 900 characters after the quote."))
+    ok('QC-24 NOTE_DISTANCE_OF_CLAIM: words at the distance said are not a hit', 'NOTE_DISTANCE_OF_CLAIM' not in codes("The report opens 'taken by the Fifth New Hampshire Volunteers in the' (about 130 characters before the quote)."))
+    ok('QC-24 NOTE_NAME_UNPRINTED: a place that the passage does not print', 'NOTE_NAME_UNPRINTED' in codes('The passage names Timbuktu for the regiment.'))
+    ok('QC-24 NOTE_NAME_UNPRINTED: a negated name is not a claim', 'NOTE_NAME_UNPRINTED' not in codes('The passage names no place, Timbuktu least of all.'))
+    ok('QC-24 skeleton: case, spacing, punctuation, hyphenation and OCR letters', N.sk('sympathiz-\ner  Western Maryland.') == N.sk('Sympathizer western maryland'))
+    ok('QC-24 a gap line is not read', Q.line_findings({'type': 'gap', 'id': 'x:0001', 'note': "'nothing printed here at all'"}, src, 0, 1, {}, {}) == [])
+
+
 def qc18b_tests():
     import kit_evidence_qc18b as Q
     base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred'}
@@ -753,6 +777,7 @@ def main():
     qc21a_tests()
     qc22a_tests()
     qc23a_tests()
+    qc24a_tests()
     qc22b_tests()
     qc23b_tests()
     qc23c_tests()
