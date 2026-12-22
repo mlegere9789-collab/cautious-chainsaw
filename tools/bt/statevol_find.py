@@ -32,8 +32,10 @@ class Vol:
         self.sec_starts = [s['start'] for s in self.secs]
         self.pm = SI.PageModel([tuple(a) for a in self.vrec['anchors']])
         sha = hashlib.sha256(self.text.encode('utf-8', 'replace')).hexdigest()[:16]
+        self.range = tuple(self.vrec.get('range') or (0, len(self.text)))
+        rng = '' if self.range == (0, len(self.text)) else '_r%d_%d' % self.range      # a volume bound with another work: the view holds the text of its own work only
         os.makedirs(CACHE_DIR, exist_ok=True)
-        cp = os.path.join(CACHE_DIR, 'sv_nview_%s_%s_v1.pkl' % (key, sha))
+        cp = os.path.join(CACHE_DIR, 'sv_nview_%s_%s%s_v1.pkl' % (key, sha, rng))
         got = None
         if os.path.exists(cp):
             try:
@@ -56,6 +58,11 @@ class Vol:
         for off, _ in self.vrec['anchors']:
             e = self.text.find('\n', off)
             spans.append((off, len(self.text) if e < 0 else e))
+        lo, hi = self.range
+        if lo > 0:
+            spans.append((0, lo))                       # the text before the work (another work of the same item)
+        if hi < len(self.text):
+            spans.append((hi, len(self.text)))          # the text after it
         return sorted(spans)
 
     def section_at(self, off):

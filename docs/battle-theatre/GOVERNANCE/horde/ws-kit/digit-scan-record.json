@@ -5551,19 +5551,28 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item newyorkatgettysb0001unse, PDF page 371) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-2c-2d3d:0456": {
-   "sha": "86a46cb3da8e8eed",
-   "page": "780-781",
+   "sha": "cb449344ab44510f",
+   "page": 780,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 350,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
     "200",
-    "16",
-    "86"
+    "16,",
+    "86",
+    "102"
    ],
-   "leaf": 350,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 350): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "loa.",
+     "printed": "102."
+    }
+   ],
+   "crop_sha256": "d47895d8fcf8e06de2558e2cd856539528ed833ac200813b26a71c52a2f0a0ec",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0456.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 350 of finalreportonba00chatgoog.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '102' where the text layer prints 'loa'; DEC-OCR-DIGIT, DEC-QC26A-CROPS"
   },
   "us-2c-2d3d:0458": {
    "sha": "bb81d98880abfd97",
@@ -6876,18 +6885,35 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item cu31924030908416, PDF page 125): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-3c-2d:0140": {
-   "sha": "e2f7d5051c82e0ea",
+   "sha": "b00df09c71fadac3",
    "page": 572,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 136,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
    "numbers": [
+    "2",
+    "1863,",
+    "3,",
+    "32",
+    "81",
     "4",
     "117"
    ],
-   "leaf": 136,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 136): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "3SI",
+     "printed": "32"
+    },
+    {
+     "ocr": "8x",
+     "printed": "81"
+    }
+   ],
+   "crop_sha256": "ddf028b4f00df4743785659d28c14bff4473706c9d6447320dc628761d3ed45d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0140.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 136 of finalreportonba00chatgoog.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '32' and '81' where the text layer prints '3SI' and '8x'; DEC-OCR-DIGIT, DEC-QC26A-CROPS"
   },
   "us-3c-2d:0141": {
    "sha": "0e0c71719f03ba87",
@@ -13183,9 +13209,9 @@
      "printed": "2d"
     }
    ],
-   "crop_sha256": "9d1b9b6cbe39c9aeb91e83f2fb7a0080c79928459672e6216c2a328b2dd0a848",
+   "crop_sha256": "e5efe60500fc5c70bab2a09a4a56dedcb608ed539cf437d6a87b9dbb36c9d978",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0475.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 802 of cu31924077700262.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d' where the text layer prints '3d'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 802 of cu31924077700262.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d' where the text layer prints '3d'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1873, 1600, 1911])."
   },
   "us-2c-2d3d:0031": {
    "sha": "f03ebc53d8acc06b",
@@ -13349,9 +13375,9 @@
      "printed": "125th"
     }
    ],
-   "crop_sha256": "833c2fd772911eb3fb3ad0d97b7766f6d0bbfb66fa55292c9b1f1de1de847c88",
+   "crop_sha256": "73178947a4803e66f86785d9f35f192ff79b38c7b50c3d401ba687b99408b5ab",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0254.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '125th' where the text layer prints '135th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '125th' where the text layer prints '135th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1314, 1620, 1351])."
   },
   "us-2c-2d3d:0255": {
    "sha": "110557f3e22ea4d4",
@@ -13375,9 +13401,9 @@
      "printed": "126th"
     }
    ],
-   "crop_sha256": "833c2fd772911eb3fb3ad0d97b7766f6d0bbfb66fa55292c9b1f1de1de847c88",
+   "crop_sha256": "ae888bd6d6dea30850f120c7739627181d7b9300ea3182cbfed1006b745d86cc",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0255.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'Eliakim' where the text layer prints 'EUakim'; the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'Eliakim' where the text layer prints 'EUakim'; the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1346, 1620, 1383])."
   },
   "us-2c-2d3d:0256": {
    "sha": "6fb9ba8d57cd3e2f",
@@ -13396,9 +13422,9 @@
      "printed": "126th"
     }
    ],
-   "crop_sha256": "833c2fd772911eb3fb3ad0d97b7766f6d0bbfb66fa55292c9b1f1de1de847c88",
+   "crop_sha256": "c2f6e10ffc1e0e016365e221a25eb94de45ffa62eb27507b2c16054156faad74",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0256.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1379, 1620, 1415])."
   },
   "us-2c-2d3d:0257": {
    "sha": "a60f354b37871060",
@@ -13417,9 +13443,9 @@
      "printed": "126th"
     }
    ],
-   "crop_sha256": "833c2fd772911eb3fb3ad0d97b7766f6d0bbfb66fa55292c9b1f1de1de847c88",
+   "crop_sha256": "7280f586185c01b853458ea31048fba9c48692602152b6b7694889f6450c6c2f",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0257.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1411, 1620, 1447])."
   },
   "us-2c-2d3d:0259": {
    "sha": "615f50e0241436e7",
@@ -13438,9 +13464,9 @@
      "printed": "126th"
     }
    ],
-   "crop_sha256": "833c2fd772911eb3fb3ad0d97b7766f6d0bbfb66fa55292c9b1f1de1de847c88",
+   "crop_sha256": "b22b045439db6166745e76dfd4b354f483d1c9eb963d6d1d7b59b22f1e7e8db8",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0259.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '126th' where the text layer prints '136th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544]). Re-cropped in QC-26 part A to the located row of the quote (box [880, 1507, 1620, 1544])."
   },
   "us-2c-2d3d:0270": {
    "sha": "4445258a3c264686",
@@ -13459,9 +13485,9 @@
      "printed": "72d"
     }
    ],
-   "crop_sha256": "300f85572443d36e26ff2edd98f871139fc41399c4b5c47bea69ee45ace85bf1",
+   "crop_sha256": "5a095d98f507bee4fb1797723520e9a9eda00cc982bdf0371bcf78d59d2368f5",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0270.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 214 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '72d' where the text layer prints '73d'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 214 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '72d' where the text layer prints '73d'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294]). Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294]). Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294]). Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294]). Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294]). Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294]). Re-cropped in QC-26 part A to the located row of the quote (box [205, 1258, 870, 1294])."
   },
   "us-3c-1d:0030": {
    "sha": "12a14a23a785892b",
@@ -13506,9 +13532,9 @@
      "printed": "20th"
     }
    ],
-   "crop_sha256": "16ee9c3ae251cf4251468446cd2082c03392407ff9d271a94c306cdb638c3403",
+   "crop_sha256": "ed7ae65749d48169f1663d9956560838a959c2876da6229b535d730da6d0cd1d",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0031.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '20th' where the text layer prints '30th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '20th' where the text layer prints '30th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [835, 1800, 1500, 1901]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866])."
   },
   "us-3c-1d:0032": {
    "sha": "e5fcf177741e7069",
@@ -13527,9 +13553,9 @@
      "printed": "20th"
     }
    ],
-   "crop_sha256": "16ee9c3ae251cf4251468446cd2082c03392407ff9d271a94c306cdb638c3403",
+   "crop_sha256": "ed7ae65749d48169f1663d9956560838a959c2876da6229b535d730da6d0cd1d",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0032.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '20th' where the text layer prints '30th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '20th' where the text layer prints '30th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [835, 1800, 1500, 1901]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 1774, 1500, 1866])."
   },
   "us-3c-1d:0042": {
    "sha": "7b6efe58f2673e91",
@@ -13553,9 +13579,9 @@
      "kind": "name"
     }
    ],
-   "crop_sha256": "67a71a64648669d7770b64b22dff203c1b2afbd354d87483ee238a81f34e6ff6",
+   "crop_sha256": "4ea8d087961051f450f486e9ead5406277622215f9fec5a096c917cec6edec28",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0042.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '124th' where the text layer prints 'ia4th'; the page prints 'Horne' where the text layer prints 'Home'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '124th' where the text layer prints 'ia4th'; the page prints 'Horne' where the text layer prints 'Home'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162]). Re-cropped in QC-26 part A to the located row of the quote (box [835, 2060, 1500, 2162])."
   },
   "us-3c-1d:0049": {
    "sha": "f47fd0ae33098a68",
@@ -14210,6 +14236,30 @@
    "crop_sha256": "502cf13ebe864d0b25fb684d3da7526271aad3599e9320fe734f3befa65c371e",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0255.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 504 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'Rorty,' where the text layer prints 'Eorty,'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+  },
+  "us-5c:0190": {
+   "sha": "20f020b85767d906",
+   "page": 650,
+   "source_id": "OR27-1",
+   "pdf_page": 674,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "261",
+    "25",
+    "106",
+    "10"
+   ],
+   "corrections": [
+    {
+     "ocr": "361",
+     "printed": "261"
+    }
+   ],
+   "crop_sha256": "274afdae3c40e35a437e5cc76e951dfe6855c04f193ea9ae1f7e65d366603758",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-5c-0190.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 674 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '261' where the text layer prints '361'; DEC-OCR-DIGIT, DEC-QC26A-CROPS"
   }
  },
  "note_readings": {
@@ -15075,6 +15125,69 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc25b-name-1-550436.png",
    "crop_sha256": "452ea36404f3a8c648f79a204e3c89ca2bd9b6841230015181246941629d1aec",
    "about": "QC-25 part A (DEC-QC25B-NAMETOKENS): a name that the text layer prints with a misread letter in a passage cited as the layer prints it; read on the crop at 300 dpi"
+  },
+  "qc26a-or27p1-p164-footnote": {
+   "source": "OR27-1",
+   "page": 164,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 188,
+   "dpi": 300,
+   "box": [
+    100,
+    2320,
+    1620,
+    2470
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-11c:0099"
+   ],
+   "what_the_scan_prints": "the footnote prints 'General Howard, General Schurz taking command of the Eleventh Corps, and General Schimmelfennig of the Third Division' (the layer damages General and Eleventh Corps)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc26a-or27p1-p164-footnote.png",
+   "crop_sha256": "cd02907a898e3a4d946b4f4fa92480e879d07ac28fab90d06ec6967778764bd7",
+   "about": "QC-26 part A (DEC-QC24A-SCANNOTE): the note says that the text layer damages a quoted passage and what the scan prints; read on the crop at 300 dpi"
+  },
+  "qc26a-or27p1-p745-1k2w": {
+   "source": "OR27-1",
+   "page": 745,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 769,
+   "dpi": 300,
+   "box": [
+    100,
+    1010,
+    1620,
+    1095
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-11c:0198"
+   ],
+   "what_the_scan_prints": "Ledig's report prints 'which caused a loss in the regiment of 1 killed and 2 wounded' (the text layer reads 3)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc26a-or27p1-p745-1k2w.png",
+   "crop_sha256": "da639e6bd4d4e8f29d84daadb417c16c21cb14ffc286cae7657d33f2739f5834",
+   "about": "QC-26 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "qc26a-shsp5-p241-columns": {
+   "source": "SHSP-05",
+   "page": 241,
+   "pdf": "tmp/digits2/pdf/southernhistoricv5sout.pdf",
+   "pdf_page": 251,
+   "dpi": 300,
+   "box": [
+    130,
+    1340,
+    1400,
+    2040
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-cav:0188"
+   ],
+   "what_the_scan_prints": "the table of p. 241 is headed COMMANDS | PRESENT FOR DUTY (Enlisted men. | Officers.) | EFFECTIVE TOTAL; the Cavalry row reads 9,536 | 756 | 10,292",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc26a-shsp5-p241-columns.png",
+   "crop_sha256": "7689ec2234214431420514ba7fc8712255ff65efba860b4f85fa94f18046e962",
+   "about": "QC-26 part A: a scan reading that a note states (the heading of the columns); read on the crop at 300 dpi"
   }
  }
 }
