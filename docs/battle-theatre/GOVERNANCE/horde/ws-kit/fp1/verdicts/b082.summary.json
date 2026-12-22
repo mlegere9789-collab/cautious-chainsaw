@@ -1,0 +1,81 @@
+{
+ "batch": "b082",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 34,
+  "defect": 17,
+  "borderline": 12,
+  "unreadable": 5
+ },
+ "defect_ids": [
+  "cs-anderson:0177",
+  "cs-anderson:0192",
+  "cs-anderson:0195",
+  "cs-art-1c:0140",
+  "cs-art-1c:0141",
+  "cs-art-1c:0142",
+  "cs-art-1c:0143",
+  "cs-art-1c:0144",
+  "cs-art-1c:0145",
+  "cs-art-1c:0146",
+  "cs-art-1c:0147",
+  "cs-art-1c:0148",
+  "cs-art-1c:0149",
+  "cs-art-1c:0150",
+  "cs-art-1c:0151",
+  "cs-cav:0233",
+  "cs-cav:0176"
+ ],
+ "borderline_ids": [
+  "cs-anderson:0196",
+  "cs-anderson:0193",
+  "cs-anderson:0190",
+  "cs-anderson:0191",
+  "cs-cav:0193",
+  "cs-cav:0209",
+  "cs-cav:0231",
+  "cs-cav:0232",
+  "cs-cav:0172",
+  "cs-cav:0183",
+  "cs-cav:0186",
+  "cs-cav:0208"
+ ],
+ "unreadable": [
+  "cs-anderson:0229",
+  "cs-art-1c:0152",
+  "cs-art-1c:0153",
+  "cs-art-1c:0155",
+  "cs-art-1c:0156"
+ ],
+ "unreadable_reason": "scan not held (DEC-GAP23-SCANLESS; archive.org data hosts refused by the proxy): Confederate Military History, Extended Edition, Alabama (cs-anderson:0144) for cs-anderson:0229 (1,932 / 613); Owen, In Camp and Battle with the Washington Artillery (cs-art-1c:0139) for the inspection date and 170 pairs of cs-art-1c:0152, 0153, 0155, 0156. Other sources whose scan is not held (Ward 106th Pa., Hinman, Beale, Goldsborough, Clark vol. 1) were judged on the text layer where no digit decides the claim or another held scan corroborates it (listed in each line's evidence). Scans read at 300 dpi by eye: CMH vol. XI (Florida chapter), CMH vol. 3 Virginia, CMH vol. 5 South Carolina, McClellan Life of Stuart, History of the Laurel Brigade, Clark vols. 2 and 3, OR27-2 pp. 291-292.",
+ "classes": {
+  "value_note_outside_quote": 1,
+  "wrong_unit_scope": 1,
+  "as_of_wide_note_false_no_day": 1,
+  "order_unsupported": 1,
+  "note_wrong_statement": 1,
+  "as_of_wide_vs_unit_report": 2,
+  "note_line_id_for_page": 1,
+  "scan_not_held": 5,
+  "note_false_report_date": 12,
+  "value_scope_only_in_note": 1,
+  "value_fact_dropped": 1,
+  "note_false_kinds": 1,
+  "note_passage_misdescribed": 1,
+  "note_next_sentence": 2,
+  "quote_punctuation_vs_scan": 2,
+  "note_false_day_location": 1,
+  "note_given_name_source": 1,
+  "source_conflict_not_carried": 1
+ },
+ "notes": [
+  "cs-art-1c:0140-0151 (twelve lines, one fault): the note dates the Report of Inspection 'at the head-quarters of the Artillery Corps on 30 July 1863'; 'Head-quarters Artillery Corps, July 30, 1863. Order No : -' is the dateline of the promotion order that follows the report's signatures (Owen p.262). The same sentence should be searched for in the other lines of that report's battalion paragraphs outside this batch (for example cs-art-1c:0154 and the lines of the remaining Washington Artillery, Henry and Alexander entries).",
+  "cs-anderson:0192/0193/0194/0195 (Florida chapter, p.155): the chapter's 'first day' for Moore and Ballantine is the day of the 2 July charge (Lang's letter p.152 prints the wounding in that charge; the same charge in which Gardner lost an arm, 'the second day' of 0194); as_of 1-2 July includes a day the line's own note excludes. The anchor of 0195 on Baya is the Bristoe Station sentence (14 October 1863), not a Gettysburg wound.",
+  "cs-anderson:0177: 1,400 is the figure of Wilcox's and Perry's brigades together; stored as Perry's strength with no scope in the value.",
+  "cs-cav:0233: McClellan's 'thirty men, only one of whom was captured' leaves missing empty in the value although one captured is printed (the OR row of the 7th Virginia, cs-cav:0118, adds 8+21+1=30).",
+  "cs-cav:0176: the note locates 'June 9' in 'the sentence before the quote'; it is printed on p.259, about 5,000 characters earlier, where the Second South Carolina is also named.",
+  "cs-cav:0172 and 0208: the stored quotes carry the text layer's full stop where the scan prints a comma (Cochrane; 'wagon train, Captain Graham'): borderline under DEC-GAP23-PUNCT.",
+  "Clean (34 ok): the figures of the Clark vol. 3 Robertson-brigade cluster 0197-0204, McClellan's 9,536 and 1,500/1,200, the Laurel Brigade 150, CMH XI 22 line officers and 233 enlisted men, CMH vol. 5 'about 100 men', Clark vol. 3 8,500 and Clark vol. 2 forty men were confirmed digit by digit on the scan."
+ ]
+}
