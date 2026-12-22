@@ -836,6 +836,20 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+
+def fp1a_tests():
+    import kit_evidence_fp1a as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane A: the four rules are in the contract; three are errors, SCAN_HELD_CLAIMED_UNHELD is a warning until promoted', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning'])
+    ok('FP1 LABEL_READ_MULTI_ROW: a label_read of three corps is a hit, one corps is not', [c for c, _m in Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds) . . Second Army Corps (Hancock) . Third Army Corps (Sickles)'}})] == ['LABEL_READ_MULTI_ROW'] and not Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds)'}}))
+    ok('FP1 VALUE_NOTE_FRAGMENT: a value.note ending in a semicolon is a hit, a full stop is not', [c for c, _m in Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889);'}})] == ['VALUE_NOTE_FRAGMENT'] and not Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889).'}}))
+    ok('FP1 KILLED_ROW_SERVICE_AFTER: the roll template on a killed line is a hit, on another event it is not', [c for c, _m in Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'killed'}, 'note': 'The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row).'})] == ['KILLED_ROW_SERVICE_AFTER'] and not Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'other'}, 'note': 'keep him in the service after 3 July 1863'}))
+    Q.reset()
+    Q._STATE['held'] = {'NY-GB-1900-v2'}
+    ok('FP1 SCAN_HELD_CLAIMED_UNHELD: a not-held sentence on a line of a held source is a hit, of an unheld source it is not', [c for c, _m in Q.held_findings({'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'NY-GB-1900-v2', 'note': 'no scan of this volume is held to correct it'})] == ['SCAN_HELD_CLAIMED_UNHELD'] and not Q.held_findings({'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'us-1c:0219', 'note': 'no scan of this volume is held to correct it'}))
+    Q.reset()
+
+
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -1019,6 +1033,7 @@ def main():
     qc26a_tests()
     qc27a_tests()
     qc27c_tests()
+    fp1a_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

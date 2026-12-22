@@ -2343,7 +2343,7 @@
   },
   "us-1c:0266": {
    "sha": "8a4e8e5254e68882",
-   "page": 141,
+   "page": 142,
    "source_id": "BL-3",
    "archive_id": "battlesleadersof03cent",
    "numbers": [
@@ -2384,18 +2384,28 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 238) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-1c:0269": {
-   "sha": "414943c69fc731d6",
-   "page": "722-729",
+   "sha": "5a2b6a51f75a81a2",
+   "page": 723,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
+    "1,",
+    "1863,",
     "30",
     "415"
    ],
-   "leaf": 289,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 289): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "i,",
+     "printed": "1,"
+    }
+   ],
+   "crop_sha256": "af50a980751e7ae20b15a98af11204c4ce18a688f20d237883910d46ef7c8a07",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0269.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of finalreportonba00chatgoog.pdf; crop kept in digit-reads): the page prints 'July 1, 1863' (old-style numeral) where the text layer prints 'July i, 1863'; DEC-OCR-DIGIT, DEC-FP1A-DAYPRINTED"
   },
   "us-1c:0270": {
    "sha": "218661459bc0d6db",
@@ -2774,17 +2784,26 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 304): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-1c:0407": {
-   "sha": "d141202909441d94",
-   "page": "722-729",
+   "sha": "fa4bdbefc829dd9f",
+   "page": 729,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
-    "1862"
+    "1,",
+    "1862,"
    ],
-   "leaf": 294,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 294): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "i,",
+     "printed": "1,"
+    }
+   ],
+   "crop_sha256": "f909c86372530186b465bf2909b0b372dcc4cb0eb5371bdbb8ccfa0331666ba1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0407.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of finalreportonba00chatgoog.pdf; crop kept in digit-reads): the page prints 'April 1, 1862' (old-style numeral) where the text layer prints 'April i, 1862'; DEC-OCR-DIGIT, DEC-FP1A-DAYPRINTED"
   },
   "us-1c:0409": {
    "sha": "d5cfae5640c87ece",
@@ -12829,7 +12848,7 @@
    "source_id": "OR27-1",
    "pdf_page": 180,
    "dpi": 300,
-   "reading": "visual+tesseract",
+   "reading": "visual",
    "verdict": "corrected",
    "numbers": [
     "121"
@@ -12840,9 +12859,9 @@
      "printed": "121st"
     }
    ],
-   "crop_sha256": "db211150ce2de63ba3a19a21bffd39ceadf870f8e918ccac788d8092680ddcde",
+   "crop_sha256": "cb8a071556def94471a7b126cc0fdec9ec1fc7c15bc97b5062613a71b2a602dd",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0098.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads, the four lines of the entry): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS, DEC-FP1A-CROPS"
   },
   "us-1c:0099": {
    "sha": "ae820ab106d1dcf0",
@@ -12850,7 +12869,7 @@
    "source_id": "OR27-1",
    "pdf_page": 180,
    "dpi": 300,
-   "reading": "visual+tesseract",
+   "reading": "visual",
    "verdict": "corrected",
    "numbers": [
     "121"
@@ -12861,9 +12880,9 @@
      "printed": "121st"
     }
    ],
-   "crop_sha256": "db211150ce2de63ba3a19a21bffd39ceadf870f8e918ccac788d8092680ddcde",
+   "crop_sha256": "cb8a071556def94471a7b126cc0fdec9ec1fc7c15bc97b5062613a71b2a602dd",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0099.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads, the four lines of the entry): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS, DEC-FP1A-CROPS"
   },
   "us-1c:0100": {
    "sha": "ae820ab106d1dcf0",
@@ -12871,7 +12890,7 @@
    "source_id": "OR27-1",
    "pdf_page": 180,
    "dpi": 300,
-   "reading": "visual+tesseract",
+   "reading": "visual",
    "verdict": "corrected",
    "numbers": [
     "121"
@@ -12882,9 +12901,9 @@
      "printed": "121st"
     }
    ],
-   "crop_sha256": "db211150ce2de63ba3a19a21bffd39ceadf870f8e918ccac788d8092680ddcde",
+   "crop_sha256": "cb8a071556def94471a7b126cc0fdec9ec1fc7c15bc97b5062613a71b2a602dd",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0100.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads, the four lines of the entry): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS, DEC-FP1A-CROPS"
   },
   "us-1c:0101": {
    "sha": "ae820ab106d1dcf0",
@@ -12892,7 +12911,7 @@
    "source_id": "OR27-1",
    "pdf_page": 180,
    "dpi": 300,
-   "reading": "visual+tesseract",
+   "reading": "visual",
    "verdict": "corrected",
    "numbers": [
     "121"
@@ -12903,9 +12922,9 @@
      "printed": "121st"
     }
    ],
-   "crop_sha256": "db211150ce2de63ba3a19a21bffd39ceadf870f8e918ccac788d8092680ddcde",
+   "crop_sha256": "cb8a071556def94471a7b126cc0fdec9ec1fc7c15bc97b5062613a71b2a602dd",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0101.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads, the four lines of the entry): the page prints '121st' where the text layer prints '131st'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS, DEC-FP1A-CROPS"
   },
   "us-1c:0106": {
    "sha": "1982d812e7bb0729",
@@ -14321,6 +14340,28 @@
    "crop_sha256": "5df26151f4c7099726e9c9e7b4cc165872568e4eb5883a61edddef399867a838",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0281.png",
    "method": "QC-27 part A: read by eye on a 300 dpi render of the scanned page (pdf page 773 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '2d' and 'fifty-two' where the text layer prints '3d' and 'flfty-two'; DEC-OCR-DIGIT"
+  },
+  "us-1c:0076": {
+   "sha": "7beb0890ea312629",
+   "page": 156,
+   "source_id": "OR27-1",
+   "pdf_page": 180,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "107"
+   ],
+   "corrections": [
+    {
+     "ocr": "X).",
+     "printed": "D.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4a5329367d01cb4d8b6880c31b6d3bd5beabef0c8fe8905762f77a04bdb11eeb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0076.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Capt. Emanuel D. Roath.' (a pen mark crosses the line above the name) where the text layer prints 'Emanuel X). Roath.'; DEC-OCR-NAME, DEC-QC25B-NAMETOKENS, DEC-FP1A-NAMELETTER"
   }
  },
  "note_readings": {

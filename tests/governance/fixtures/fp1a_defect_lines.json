@@ -1,0 +1,348 @@
+{
+ "_doc": "Lines of the 26 groups as origin/main-2hmypf (commit 4359b932) held them before the FP1 lane A fixes: the fixtures of tests/governance/test_kit_evidence_fp1a.py",
+ "lines": {
+  "us-1c:0138": {
+   "type": "evidence",
+   "id": "us-1c:0138",
+   "unit_id": "us-1c",
+   "field": "strength",
+   "value": {
+    "low": 9596,
+    "high": 9596,
+    "men": "enlisted_only",
+    "scope": "First Army Corps (Reynolds), all arms, present for duty (men)",
+    "row": [
+     759,
+     9596,
+     12157,
+     687,
+     8716,
+     null,
+     null,
+     21,
+     598,
+     28
+    ],
+    "row_columns": [
+     "present_for_duty_officers",
+     "present_for_duty_men",
+     "aggregate_present",
+     "equipped_infantry_officers",
+     "equipped_infantry_men",
+     "equipped_cavalry_officers",
+     "equipped_cavalry_men",
+     "equipped_artillery_officers",
+     "equipped_artillery_men",
+     "pieces_of_artillery"
+    ],
+    "label_read": "First Army Corps (Reynolds) . . Second Army Corps (Hancock) . Third Army Corps (Sickles)",
+    "officers": 759,
+    "note": "Abstract from returns, 30 June 1863: present for duty 759 officers and 9,596 men; the table prints no total of the two. The columns of the table add to its printed totals (6,629 officers, 97,627 men, 117,930 aggregate present)."
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-06-30",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 151,
+   "offset": 525893,
+   "quote": "First Army Corps (Reynolds) . . Second Army Corps (Hancock) . Third Army Corps (Sickles)",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 175,
+    "dpi": 330
+   },
+   "anchor": [
+    {
+     "text": "JUNE 30, 1863.",
+     "offset": 525516
+    }
+   ]
+  },
+  "us-1c:0316": {
+   "type": "evidence",
+   "id": "us-1c:0316",
+   "unit_id": "us-1c-2d-paul-16me",
+   "field": "officer",
+   "value": {
+    "name": "Augustus B. Farnham",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "role": "field",
+    "event": "other",
+    "note": "Small, History of the Sixteenth Maine (1886), entry for 25 July 1863: absent on sick leave;"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-25",
+   "source_id": "us-1c:0219",
+   "part": null,
+   "printed_page": null,
+   "offset": 252977,
+   "quote": "Lieutenant-Colonel Farnham rejoined the regiment from sick leave, and assumed command.",
+   "anchor": [
+    {
+     "text": "John D. Conley, 16th Me. Lieutenant A. K.",
+     "offset": 250768
+    },
+    {
+     "text": "esteem of his comrades, but also upon the roll of honor.\" COLONEL AUGUSTUS B. FARNHAM Was commissioned first lieutenant, of Company H, Second Maine",
+     "offset": 414599
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. The quoted passage and its anchors give no day; the entry of the same day prints \"Marched at seven, juiy 25\" (the OCR reads July as juiy) before the quoted words; 25 July 1863 is that day."
+  },
+  "us-1c:0407": {
+   "type": "evidence",
+   "id": "us-1c:0407",
+   "unit_id": "us-1c-2d-paul-94ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifles",
+      "weapon_id": null,
+      "companies": "F to K",
+      "note": "pattern not stated"
+     }
+    ],
+    "note": "The 105th New York, armed with Austrian rifles in April 1862, became companies F to K of the 94th in March 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-04-01/1862-04-05",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S020",
+   "printed_page": 729,
+   "offset": 809441,
+   "quote": "The regiment arrived in New York City, April i, 1862, and was stationed at the Park Barracks, where it was armed with Austrian rifles.",
+   "note": "New York at Gettysburg vol. 2, the sketch \"The 105th New York Volunteers\" by Gen. Adrian R. Root in the section of the 94th; the same section says the 105th was consolidated into the 94th in March 1863 (the text gives 17 March, the monument inscription 19 March). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote prints \"April i, 1862\" (the OCR reads the figure 1 as i; no scan of this volume is held to correct it) and \"April 5, 1862\" stands 47 characters after it (\"It left New York April 5, 1862\"), so as_of is 1 to 5 April 1862.",
+   "as_of_basis": [
+    {
+     "day": "1862-04-05",
+     "offset": 809601,
+     "text": "It left New York April 5, 1862, via steamer to Elizabetliport, N."
+    }
+   ]
+  },
+  "us-1c:0467": {
+   "type": "evidence",
+   "id": "us-1c:0467",
+   "unit_id": "us-1c-2d-baxter-12ma",
+   "field": "strength",
+   "value": {
+    "low": 200,
+    "high": 200,
+    "men": "not_stated",
+    "scope": "12th Massachusetts at Gettysburg",
+    "text_figure": "about 200 in line",
+    "note": "Fox, Regimental Losses (1889);"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "FOX-1889",
+   "part": null,
+   "report_id": "FOX-S038",
+   "printed_page": 160,
+   "offset": 613799,
+   "quote": "the regiment losing there 5 killed, 52 wounded, and 62 missing, out of about 200 in line.",
+   "anchor": [
+    {
+     "text": "TWELFTH MASSACHUSETTS INFANTRY. BAXTER'S BRIGADE",
+     "offset": 611254
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "note": "Day: Fox names the battle only (\"the regiment losing there\"), so as_of is the span of the battle, 1 to 3 July 1863 (it was 1 July by the scope alone).",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fox's regimental entry says only 'the regiment losing there' of the battle and prints no day; the as_of is the span of the battle, 1 to 3 July 1863, declared in the note."
+   }
+  },
+  "us-1c:0550": {
+   "type": "evidence",
+   "id": "us-1c:0550",
+   "unit_id": "us-1c-3d-stone",
+   "field": "officer",
+   "value": {
+    "name": "B. Walters",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieuts.",
+    "role": "aide",
+    "company": null,
+    "event": "other",
+    "note": "acting aide of Stone's brigade, afterwards of Wister and Dana;"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R063",
+   "printed_page": 337,
+   "offset": 1166394,
+   "quote": "Lieuts. William M. Dalgliesh and B. Walters, acting aides, rendered efficient services during the first and also the second and third days' engagement. The horse of the former was shot under him ; that of the latter -while temporarily dismounted.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote says that the two aides served during 'the first and also the second and third days' engagement', so as_of is 1 to 3 July 1863."
+  },
+  "us-1c:0821": {
+   "type": "evidence",
+   "id": "us-1c:0821",
+   "unit_id": "us-1c-2d-baxter-90pa",
+   "field": "officer",
+   "value": {
+    "name": "Horatio S. Howell",
+    "rank": "Chaplain",
+    "rank_printed": "Chap'n.",
+    "role": "staff",
+    "event": "killed",
+    "note": "the roll prints Horatio S. Howell as Chap'n. of the field and staff officers; the dates of the row put him in this rank from 1862-03-13 to 1863-07-01"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0812",
+   "part": null,
+   "printed_page": null,
+   "offset": 2672,
+   "quote": "Horatio S. Howell Chap'n. Mar. 13, '62, 3 Killed at Gettysburg, Pa., July 1, 1863.",
+   "anchor": [
+    {
+     "text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+     "offset": 609
+    }
+   ],
+   "note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Chap'n. with a date of muster into service of Mar. 13, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Killed at Gettysburg, Pa., July 1, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"Killed at Gettysburg, Pa., July 1, 1863\". The roll prints the day of the event, and the rank is the one it prints for him on that day.",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+   }
+  },
+  "us-12c:0266": {
+   "type": "evidence",
+   "id": "us-12c:0266",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the regimental flag, which received eighty-one bullets through its folds and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "part": null,
+   "report_id": "NY1-S001",
+   "printed_page": 63,
+   "offset": 211816,
+   "quote": "The flag of the One hundred and forty-ninth received cighty-one bullets through its folds, and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell.",
+   "note": "New York at Gettysburg vol. 1, the narrative of the defence of Culp's Hill by Greene's New York brigade on the evening of the second day. The words say what befell the flag and its staff; they say nothing of the design. The sentence names the regiment as the One hundred and forty-ninth, in the account of the New York brigade of Greene, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "the great battle of the second day was not yet over",
+     "offset": 202842
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer prints the number as 'cighty-one' (the c of 'eighty' damaged, one letter; no other number word lies within one letter of it); the scan of the volume is not held, so the value's 81 is the text layer's word read with that one letter restored and no figure is added to it."
+   }
+  },
+  "us-2c-2d3d:0432": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0432",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Springfield rifle",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "some",
+      "note": "the model year is not named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "documented",
+   "as_of": "1863-07-25",
+   "source_id": "us-2c-2d3d:0011",
+   "report_id": null,
+   "offset": 375197,
+   "quote": "Stevens deserted service July 25th, 1863, on the march from Manassas Gap to White Plains, Va. Took one Springfield rifle and set of equipments with him",
+   "note": "Smith (1909): the record against James O. Stevens, who deserted on the march from Manassas Gap to White Plains on 25 July 1863. On the muster roll of 31 August 1863 the company roll records of him: \"Took one Springfield rifle and set of equipments with him, value I22.60\" (the OCR text prints I22.60; no scan of this volume is held). It shows the issue arm of the regiment in July 1863, not the share.",
+   "anchor": [
+    {
+     "text": "captured 124 THE NINETEENTH MAINE REGIMENT by the",
+     "offset": 373435
+    }
+   ]
+  },
+  "us-3c-2d:0191": {
+   "type": "evidence",
+   "id": "us-3c-2d:0191",
+   "unit_id": "us-3c-2d-carr-12nh",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "dark blue dress coats, worn for the first time on 1 January 1863",
+      "item_id": null,
+      "share": "all",
+      "note": "those present for duty on dress parade"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-01",
+   "source_id": "us-3c-2d:0003",
+   "report_id": null,
+   "offset": 198828,
+   "quote": "January i, 1863, those present for duty in the regiment appeared on dress-parade in dark blue dress coats, worn for the first time",
+   "note": "Bartlett (1897). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; the quoted sentence prints \"January i, 1863\" (the OCR reads the figure 1 as i): the day is 1 January 1863.",
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer prints the day as 'January i, 1863' (the figure 1 read as i, the same damage as the 'i8th' of the other histories in these volumes); the day is the 1st, the first day of the year the sentence names; the scan of this 1897 history is not held, so the figure is the text layer's with the one damaged character restored."
+   }
+  },
+  "us-5c:0231": {
+   "type": "evidence",
+   "id": "us-5c:0231",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "old Harper's Ferry muskets",
+      "weapon_id": null,
+      "share": "all",
+      "note": "the first issue, a week at Meridian Hill"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-20/1861-09-27",
+   "source_id": "us-5c:0214",
+   "report_id": null,
+   "offset": 49775,
+   "quote": "during that time the men were uniformed and were armed with the old Harper's P\"'errv muskets. These were exchanged lor the new SpringfieM muskels, a lew weeks afier arriving wt Hall's Hill.",
+   "note": "Judson (1865): the OCR of the passage is damaged (\"P\"'errv\", \"SpringfieM muskels\", \"lor\", \"afier\"); the printed words are Harper's Ferry muskets exchanged for the new Springfield muskets. The account before the quote prints 'On the 8th of September' (the muster-in), 'On the 16th we left for Washington' and 'On the evening of the 20th we arrived at Washington'; 'We lay at Meridian Hill a week, and during that time the men were uniformed and were armed with the old Harper's Ferry muskets', so the issue falls in the week from 20 September, which is read as 20 to 27 September 1861. A later passage of the same history states the exchange for Springfield muskets and carries no date. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 20 September is 'On the evening of the 20th we arrived at Washington' (the month from 'On the 8th of September' earlier in the account); the end 27 September is the week at Meridian Hill counted from that arrival, computed (tier inferred).",
+    "PRINTED_NAMES": "The text layer prints the arm as 'Harper's P\"'errv muskets' (the F of Ferry and its letters damaged); the same sentence pair says the arms were exchanged for the new Springfield muskets, and the damage is recorded in the note; the scan of the volume is not held, so Harper's Ferry is the text layer's word with the damaged letters restored."
+   }
+  }
+ }
+}
