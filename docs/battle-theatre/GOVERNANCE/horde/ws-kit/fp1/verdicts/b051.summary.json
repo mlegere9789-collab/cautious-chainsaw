@@ -1,0 +1,31 @@
+{
+ "batch": "b051",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 65,
+  "defect": 2,
+  "borderline": 1,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-art-1c:0019",
+  "cs-art-1c:0022"
+ ],
+ "borderline_ids": [
+  "cs-art-1c:0017"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: all 68 lines are OR27-2 organization-table lines on printed pp. 283-284 (pdf 289-290 of tmp/kit-plan/or27-pdf/cu31924077728255.pdf); every quote was found in the held text layer and every ordinal, regiment number and name letter was read by eye on the 300 dpi scan; the six stored crops (0017, 0019, 0020, 0021, pickett 0013, 0014) were viewed and their sha256 match",
+ "classes": {
+  "note_wrong_statements": 1,
+  "quote_hybrid_note_misdescribes_quote": 1,
+  "note_citation_vague": 1
+ },
+ "notes": [
+  "cs-art-1c:0019: note says the battery name stands on the line above the quote and that quote and name are two lines of one entry; the scan prints '1st Richmond Howitzers. Capt. E. S. McCarthy.' on one line.",
+  "cs-art-1c:0022: quote is a hybrid of layer and scan readings (Motes for the layer's ':.Iotes', layer misprints elsewhere), the note says it is the OCR text, the initial W of the value is not in the quote, no image_read or crop.",
+  "cs-art-1c:0017 (borderline): the battery name is two printed lines above the quote, not 'the line above'.",
+  "Checked and left: regiment numbers 1st-57th, initials and surnames of every officer on pp. 283-284 against the scan; Peyton's full name is printed at OR27-2 offsets 15496 and 1423827; Motes is signed 'C. W. MOTES' at offset 1423827; 53d (cs-pickett:0049, 0050) quote has the scan's figure by plain ocr_corrected without image_read, which DEC-QC25A-FORMALISE lists as a declared state; arrival of Pickett's, Hood's and McLaws' divisions after 1 July is not stated in the notes of table rows, which DEC-QC20-ROWDAY limits to return rows."
+ ]
+}
