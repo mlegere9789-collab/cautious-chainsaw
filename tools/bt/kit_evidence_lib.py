@@ -973,3 +973,11 @@ if __name__ == '__main__':
         except Exception:
             pass
     sys.exit(main(sys.argv[1:]))
+ERRORS.update([
+    ('WAIVER_SCAN_HELD', 'a note, value note or waiver that says the scan of the source is not held, where the volume of the line\'s source is held as a PDF under tmp/: the scan is read and the sentence is false (DEC-FP1F-RULES; waive_rules)'),
+    ('QUOTE_MODE_NO_CORRECTION', 'quote_mode ocr_corrected (without image_read) on a line whose quote equals the text layer at the offset once spacing is collapsed: no token is corrected, so the mode and the image block label a correction that does not exist (DEC-FP1F-RULES; waive_rules)'),
+    ('NOTE_BADGE_TEMPLATE_OFF_FIELD', 'the badge-line sentence "not a day any source gives for the badge" on a line whose kit_field is not badge (DEC-FP1F-RULES; waive_rules)'),
+    ('DETAIL_COMPANIES_PRESENT', 'a roster line whose value.detail is "N companies present.": the organization table prints the company count in parentheses and never says present (DEC-QC26B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('KIND_TOTAL_WITH_RANK', 'a casualties line whose quote prints "N enlisted men <kind>" while value.<kind> holds only a total: the printed rank is dropped (DEC-QC27B-VALUES, DEC-FP1F-RULES; waive_rules)'),
+    ('AS_OF_CONTEXT_CIRCULAR', 'an as_of_basis item whose context is the date of a circular that the report answers ("of date August 1, 1863"), not the dateline of the report (DEC-QC27A-CONTEXT, DEC-FP1F-RULES; waive_rules)'),
+])

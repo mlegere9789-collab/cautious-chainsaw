@@ -1,0 +1,411 @@
+{
+ "_doc": "Lines of us-5c, us-6c and us-cav as HEAD held them before FP1 fix lane F (origin/main-2hmypf 4359b932); expected = the code that tools/bt/kit_evidence_fp1f.py finds in each.",
+ "expected": {
+  "us-5c:0231": "WAIVER_SCAN_HELD",
+  "us-5c:0044": "QUOTE_MODE_NO_CORRECTION",
+  "us-5c:0045": "QUOTE_MODE_NO_CORRECTION",
+  "us-6c:0066": "QUOTE_MODE_NO_CORRECTION",
+  "us-6c:0067": "QUOTE_MODE_NO_CORRECTION",
+  "us-6c:0103": "QUOTE_MODE_NO_CORRECTION",
+  "us-6c:0248": "NOTE_BADGE_TEMPLATE_OFF_FIELD",
+  "us-6c:0251": "NOTE_BADGE_TEMPLATE_OFF_FIELD",
+  "us-5c:0055": "DETAIL_COMPANIES_PRESENT",
+  "us-5c:0073": "DETAIL_COMPANIES_PRESENT",
+  "us-5c:0104": "DETAIL_COMPANIES_PRESENT",
+  "us-5c:0194": "KIND_TOTAL_WITH_RANK",
+  "us-6c:0160": "AS_OF_CONTEXT_CIRCULAR"
+ },
+ "lines": {
+  "us-5c:0231": {
+   "type": "evidence",
+   "id": "us-5c:0231",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "old Harper's Ferry muskets",
+      "weapon_id": null,
+      "share": "all",
+      "note": "the first issue, a week at Meridian Hill"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-20/1861-09-27",
+   "source_id": "us-5c:0214",
+   "report_id": null,
+   "offset": 49775,
+   "quote": "during that time the men were uniformed and were armed with the old Harper's P\"'errv muskets. These were exchanged lor the new SpringfieM muskels, a lew weeks afier arriving wt Hall's Hill.",
+   "note": "Judson (1865): the OCR of the passage is damaged (\"P\"'errv\", \"SpringfieM muskels\", \"lor\", \"afier\"); the printed words are Harper's Ferry muskets exchanged for the new Springfield muskets. The account before the quote prints 'On the 8th of September' (the muster-in), 'On the 16th we left for Washington' and 'On the evening of the 20th we arrived at Washington'; 'We lay at Meridian Hill a week, and during that time the men were uniformed and were armed with the old Harper's Ferry muskets', so the issue falls in the week from 20 September, which is read as 20 to 27 September 1861. A later passage of the same history states the exchange for Springfield muskets and carries no date. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 20 September is 'On the evening of the 20th we arrived at Washington' (the month from 'On the 8th of September' earlier in the account); the end 27 September is the week at Meridian Hill counted from that arrival, computed (tier inferred).",
+    "PRINTED_NAMES": "The text layer prints the arm as 'Harper's P\"'errv muskets' (the F of Ferry and its letters damaged); the same sentence pair says the arms were exchanged for the new Springfield muskets, and the damage is recorded in the note; the scan of the volume is not held, so Harper's Ferry is the text layer's word with the damaged letters restored."
+   }
+  },
+  "us-5c:0044": {
+   "type": "evidence",
+   "id": "us-5c:0044",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "roster",
+   "value": {
+    "designation": "62d Pennsylvania",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551220,
+   "quote": "62d Pennsylvania, Lieut. Col. James C. Hull.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161)."
+  },
+  "us-5c:0045": {
+   "type": "evidence",
+   "id": "us-5c:0045",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "commander",
+   "value": {
+    "name": "James C. Hull",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551220,
+   "quote": "62d Pennsylvania, Lieut. Col. James C. Hull.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161)."
+  },
+  "us-6c:0066": {
+   "type": "evidence",
+   "id": "us-6c:0066",
+   "unit_id": "us-6c-2d-neill-43ny",
+   "field": "roster",
+   "value": {
+    "designation": "43d New York Infantry",
+    "kind": "regiment",
+    "place": "Third Brigade, Second Division, Sixth Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 556342,
+   "quote": "43d New York, Lieut. Col. John Wilson.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 187,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "us-6c:0067": {
+   "type": "evidence",
+   "id": "us-6c:0067",
+   "unit_id": "us-6c-2d-neill-43ny",
+   "field": "commander",
+   "value": {
+    "name": "John Wilson",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 556342,
+   "quote": "43d New York, Lieut. Col. John Wilson.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 187,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "us-6c:0103": {
+   "type": "evidence",
+   "id": "us-6c:0103",
+   "unit_id": null,
+   "unit_name": "4th New Jersey Infantry (three companies), provost guard of the First Division",
+   "parent_unit_id": "us-6c-1d",
+   "field": "roster",
+   "value": {
+    "designation": "4th New Jersey Infantry (three companies), provost guard",
+    "kind": "detachment",
+    "place": "Provost Guard, First Division, Sixth Army Corps",
+    "engaged": "not_stated",
+    "detail": "Capt. William R. Maxwell."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 554751,
+   "quote": "4th New Jersey (three companies), Capt. William R. Maxwell.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The scan (p. 162) reads \"4th New Jersey (three companies), Capt. William R. Maxwell.\" under the heading \"Provost Guard.\""
+  },
+  "us-6c:0248": {
+   "type": "evidence",
+   "id": "us-6c:0248",
+   "unit_id": "us-6c-1d-russell-49pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifles of .54 caliber",
+      "weapon_id": "lorenz_m1854",
+      "caliber_in": 0.54,
+      "share": "most",
+      "note": "the history names no later arm before 1864"
+     }
+    ]
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-6c:0247"
+   ],
+   "note": "Inferred: the history names the Austrian rifles of the winter 1861-62 and no exchange before the spring of 1864 (the section was searched for the Enfield, Springfield, rifle musket and smoothbore); the share word is \"most\" because no source says every company still carried them in July 1863. as_of is 2 July 1863, the day the Sixth Corps came onto the field of Gettysburg: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+  },
+  "us-6c:0251": {
+   "type": "evidence",
+   "id": "us-6c:0251",
+   "unit_id": "us-6c-3d-wheaton-93pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Springfield muskets",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "all",
+      "note": "between the statements of 1862 and 1864"
+     }
+    ]
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-6c:0249",
+    "us-6c:0250"
+   ],
+   "note": "Inferred: the history gives the Springfield musket of the spring of 1862 and the Springfield rifle of May 1864 and names no other arm between them; the Springfield of July 1863 follows from both statements, model not stated. as_of is 2 July 1863, the day the Sixth Corps came onto the field of Gettysburg: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+  },
+  "us-5c:0055": {
+   "type": "evidence",
+   "id": "us-5c:0055",
+   "unit_id": "us-5c-2d-day-3us",
+   "field": "roster",
+   "value": {
+    "designation": "3d United States",
+    "kind": "regiment",
+    "place": "First Brigade, Second Division",
+    "engaged": "not_stated",
+    "detail": "Six companies present."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551920,
+   "quote": "3d United States (six companies):",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "us-5c:0073": {
+   "type": "evidence",
+   "id": "us-5c:0073",
+   "unit_id": "us-5c-2d-burbank-11us",
+   "field": "roster",
+   "value": {
+    "designation": "11th United States",
+    "kind": "regiment",
+    "place": "Second Brigade, Second Division",
+    "engaged": "not_stated",
+    "detail": "Six companies present."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 552625,
+   "quote": "11th United States (six companies), Maj. De Lancey Floyd-Jones.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "us-5c:0104": {
+   "type": "evidence",
+   "id": "us-5c:0104",
+   "unit_id": "us-5c-3d-fisher-12pareserves",
+   "field": "roster",
+   "value": {
+    "designation": "12th Pennsylvania Reserves",
+    "kind": "regiment",
+    "place": "Third Brigade, Third Division",
+    "engaged": "not_stated",
+    "detail": "Nine companies present."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 553910,
+   "quote": "12th Pennsylvania Reserves (nine com-",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "us-5c:0194": {
+   "type": "evidence",
+   "id": "us-5c:0194",
+   "unit_id": "us-5c-2d-day-3us",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 8
+    },
+    "wounded": {
+     "officers": 4,
+     "enlisted": 60
+    },
+    "missing": {
+     "total": 3
+    },
+    "total": null,
+    "period": "1863-07-02/1863-07-04",
+    "scope": "3d United States",
+    "note": "Captain Sheridan: 4 commissioned officers wounded and 60 enlisted men wounded (64), 8 killed and 3 missing, for the engagements and marches; a footnote mark follows \"missing\" (revised statement, p. 179); the row's own figures add to 73 (6 + 4 + 62 + 1)."
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R205",
+   "printed_page": 638,
+   "offset": 2237451,
+   "quote": "During the engagements and marches the regiment lost 4 commissioned officers wounded, 8 enlisted men killed, 60 wounded, and 3 missing.",
+   "note": "Captain Sheridan: 4 commissioned officers wounded and 60 enlisted men wounded (64), 8 killed and 3 missing, for the engagements and marches; the OCR places a footnote mark after \"missing\" (\"But see revised statement, p. 179\"); the return gives 6 killed, 4 + 62 wounded and 1 missing, 73 in all, for 1 to 4 July (the row of OR27-1-R013 p. 179, alternative A of the conflict set), and the two figures are carried side by side with neither chosen; the row's own figures add to 73 (6 + 4 + 62 + 1). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 2235409,
+     "text": "Marched next morning (July 2",
+     "context": {
+      "offset": 2234442,
+      "text": "July 28, 1863."
+     }
+    },
+    {
+     "day": "1863-07-04",
+     "offset": 2235980,
+     "text": "so during July 3. July 4",
+     "context": {
+      "offset": 2234442,
+      "text": "July 28, 1863."
+     }
+    }
+   ],
+   "conflict": {
+    "key": "us-5c-2d-day-3us|casualties|loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "us-6c:0160": {
+   "type": "evidence",
+   "id": "us-6c:0160",
+   "unit_id": "us-6c-1d-russell",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 0,
+    "period": "1863-07-02/1863-07-04",
+    "scope": "brigade"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R228",
+   "printed_page": 674,
+   "offset": 2362626,
+   "quote": "There were no casualties in this command during any of the engagements on July 2, 3, and 4.",
+   "note": "Russell's report of 3 August 1863 (the OCR line \"casualties\" is plain). The return gives 2 wounded in the 119th Pennsylvania of this brigade (OR27-1-R013 p. 181); the two statements are a discrepancy for the integration, carried as two lines of different basis. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_numbers": "no casualties is a total of zero",
+   "conflict": {
+    "key": "us-6c-1d-russell|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 2362687,
+     "text": "of the engagements on July 2",
+     "context": {
+      "offset": 2361550,
+      "text": "August 1, 1863"
+     }
+    },
+    {
+     "day": "1863-07-04",
+     "offset": 2362228,
+     "text": "day. On the morning of July 4",
+     "context": {
+      "offset": 2361550,
+      "text": "August 1, 1863"
+     }
+    }
+   ]
+  }
+ }
+}
