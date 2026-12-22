@@ -2193,4 +2193,10 @@ class RowArithmeticOnTheData(unittest.TestCase):
                     if o.get('supersedes'):
                         sup.update(o['supersedes'] if isinstance(o['supersedes'], list) else [o['supersedes']])
             lines += [(o['id'], o) for o in rows if o.get('type') == 'evidence' and o['id'] not in sup]
-        self.assertEqual(RS.row_arithmetic_findings(lines), {})
+        found = RS.row_arithmetic_findings(lines)
+        # a print that does not add is carried as printed with a waiver of ROW_ARITHMETIC (reason, scan reading, note: PRINTED_SUM_NOT_SAID); the one such line of the data is listed here so that a new one cannot pass unseen
+        printed_not_adding = {'us-2c-1d:0345'}            # the monument of the 140th Pennsylvania prints kinds that add to 243 and 'Total of losses, 241' (QC-26, DEC-QC26B-VALUES)
+        by_id = dict(lines)
+        for lid in printed_not_adding & set(found):
+            self.assertIn('ROW_ARITHMETIC', by_id[lid].get('waive_rules') or {}, lid)
+        self.assertEqual({k: v for k, v in found.items() if k not in printed_not_adding}, {})
