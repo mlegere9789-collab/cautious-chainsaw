@@ -802,6 +802,42 @@ def qc26a_tests():
     ok('QC-26 VALUE_NOTE_GLOSS: value.detail is read too ("A and C in the kit record")', [c for c, _m in Q24C.gloss_findings({'type': 'evidence', 'id': 'us-cav:0900', 'field': 'roster', 'value': {'detail': 'Two companies (A and C in the kit record).'}, 'quote': 'x', 'anchor': []})] == ['VALUE_NOTE_GLOSS'])
 
 
+def qc27a_tests():
+    import kit_evidence_qc27a as Q
+    import kit_evidence_qc26a as Q26
+    import kit_evidence_rules as RU
+    import types
+    ok('QC-27 part A: the six rules are errors that a waiver can excuse', all(c in dict(K.ERRORS) and c in RU.RULE_CODES and RU.level(c) == 'error' for c in Q.CODES))
+    hit = Q.meade_findings({'type': 'evidence', 'id': 'us-6c:0900', 'note': "Meade's report: 'At 3 p. m. the Sixth Corps arrived, after a march of 33 miles, accomplished from 9 p. m. the day previous'"})
+    ok('QC-27 NOTE_MEADE_MISQUOTE: the text layer\'s 3 p. m. and 33 miles in a note are a hit, the scan\'s 2 p. m. and 32 miles are not',
+       [c for c, _m in hit] == ['NOTE_MEADE_MISQUOTE'] and not Q.meade_findings({'type': 'evidence', 'id': 'us-6c:0901', 'note': "Meade's report: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'"}))
+    Q._STATE['last'] = {'OR27-2-R451': {'last_page': 403, 'index_end_page': 404, 'letters_on_last_leaf': 22}}
+    line = {'type': 'evidence', 'id': 'cs-hood:0900', 'part': 2, 'note': 'Gee, OR27-2-R451 pp. 403-404, dated July 7.'}
+    ok('QC-27 NOTE_PAGE_BEYOND_REPORT: a page after the last page of the report is a hit, the last page is not',
+       [c for c, _m in Q.report_end_findings(line)] == ['NOTE_PAGE_BEYOND_REPORT'] and not Q.report_end_findings(dict(line, note='Gee, OR27-2-R451 p. 403, dated July 7.')))
+    ok('QC-27 NOTE_PAGE_BEYOND_REPORT: a bare R number is read in the part of the line', [c for c, _m in Q.report_end_findings(dict(line, note='Gee (R451 pp. 403-404)'))] == ['NOTE_PAGE_BEYOND_REPORT'])
+    Q._STATE['rec'] = {'lines': {'army-hq:0900': {'method': 'read by eye on a 300 dpi render of the scanned page'}}, 'note_readings': {'k': {'dpis': [300, 600], 'lines': ['us-1c:0900']}}}
+    dl = {'type': 'evidence', 'id': 'army-hq:0900', 'image': {'pdf_page': 1, 'dpi': 300}, 'note': 'the page (p. 155, read at 400 dpi) reads 2d.'}
+    ok('QC-27 NOTE_DPI_RECORD: a note naming 400 dpi where the records of the line carry 300 is a hit, 300 is not',
+       [c for c, _m in Q.dpi_findings(dl)] == ['NOTE_DPI_RECORD'] and not Q.dpi_findings(dict(dl, note='the page (p. 155, read at 300 dpi) reads 2d.')))
+    ok('QC-27 NOTE_DPI_RECORD: a note reading of the scan record (dpis 300 and 600) carries both', not Q.dpi_findings({'type': 'evidence', 'id': 'us-1c:0900', 'note': 'at 300 and 600 dpi the digit is blurred'}) and [c for c, _m in Q.dpi_findings({'type': 'evidence', 'id': 'us-1c:0900', 'note': 'at 900 dpi the digit is blurred'})] == ['NOTE_DPI_RECORD'])
+    Q.reset()
+    ir = {'crop': {'file': 'x.png', 'sha256': 'e' * 64, 'box': [0, 0, 1, 1]}, 'printed_reading': 'Capt. Ephraim Wood, 125th Infantry.', 'changes': [{'ocr': '135th', 'printed': '125th'}]}
+    Q26._STATE['crops'] = {'e' * 64: ['Lieut.', 'Charles', 'Clark,', '83d', 'Infantry']}
+    Q._STATE['crops2'] = {'e' * 64: ['Lieut', 'Clark']}
+    ok('QC-27 CROP_TOKEN_ABSENT: a changed token that neither engine reads in the crop is a hit', [c for c, _m in Q.crop_absent_findings({'type': 'evidence', 'id': 'g:1', 'image_read': ir})] == ['CROP_TOKEN_ABSENT'])
+    Q._STATE['crops2'] = {'e' * 64: ['Capt.', 'Ephraim', 'Wood,', '125th']}
+    ok('QC-27 CROP_TOKEN_ABSENT: a token that the second engine reads is no hit', not Q.crop_absent_findings({'type': 'evidence', 'id': 'g:1', 'image_read': ir}))
+    Q.reset()
+    Q26.reset()
+    sp = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'as_of': '1863-07-02/1863-07-03', 'note': 'The quoted passage and its anchors give no day; 3 July 1863 are the span the statement describes, not a day.'}
+    ok('QC-27 NOTE_SPAN_ONE_DATE: one date for a span is a hit, both ends are not',
+       [c for c, _m in Q.span_findings(sp)] == ['NOTE_SPAN_ONE_DATE'] and not Q.span_findings(dict(sp, note='The quoted passage and its anchors give no single day; 2 July 1863 and 3 July 1863 are the ends of the span the statement describes.')))
+    cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
+    ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
+       [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+
+
 def qc25b_tests():
     import kit_evidence_qc25b as Q
     import kit_evidence_qc22a as Q22A
@@ -946,6 +982,7 @@ def main():
     qc25a_tests()
     qc25b_tests()
     qc26a_tests()
+    qc27a_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

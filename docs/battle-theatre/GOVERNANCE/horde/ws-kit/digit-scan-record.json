@@ -12413,9 +12413,9 @@
      "printed": "2d"
     }
    ],
-   "crop_sha256": "f77db7c3808cde12c7f240313dbca6b641ffe1cc3ef7619617cb3098ce020208",
+   "crop_sha256": "bb4da3a9255161f104949179048413c9f777f32a7518406f7fe7e29478cb453a",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0045.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d' where the text layer prints '3d'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d' where the text layer prints '3d'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS; QC-27 part A: the crop re-cut (box 640,1420,1300,1625) so that the label line '2d Georgia Battalion:' is inside"
   },
   "cs-anderson:0186": {
    "sha": "f7d7e319b88d0dd4",
@@ -12819,9 +12819,9 @@
      "printed": "12th"
     }
    ],
-   "crop_sha256": "b21f8e40cccae34379329c49d15c7126629b5ffa5f6d2d26b1596d7f03c7cf9c",
+   "crop_sha256": "18aece0d23f61fddf7282e398553fa6c480e22464dcd52b6256708991e9768c5",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0077.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '12th' where the text layer prints '13th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '12th' where the text layer prints '13th'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS; QC-27 part A: the crop re-cut (box 296,470,1536,624) so that the whole label line '12th Massachusetts:' is inside; QC-27 part A: the crop re-cut (box 296,470,1536,624) so that the whole label line '12th Massachusetts:' is inside"
   },
   "us-1c:0098": {
    "sha": "ae820ab106d1dcf0",
@@ -14260,6 +14260,67 @@
    "crop_sha256": "274afdae3c40e35a437e5cc76e951dfe6855c04f193ea9ae1f7e65d366603758",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-5c-0190.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 674 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '261' where the text layer prints '361'; DEC-OCR-DIGIT, DEC-QC26A-CROPS"
+  },
+  "us-1c:0699": {
+   "sha": "0900c0ee3528e269",
+   "page": null,
+   "source_id": "us-1c:0689",
+   "archive_id": "historyofpennsyl04bate",
+   "numbers": [],
+   "leaf": 708,
+   "reading": "visual",
+   "verdict": "agree",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-bates4-p680-151pa.png",
+   "crop_sha256": "0da60ad45560f9a1c1e53229db600911bc60ba6ea64f10a3cb7df01428a62fca",
+   "method": "QC-27 part A: read by eye on a 300 dpi render of the scanned page (archive.org item historyofpennsyl04bate, PDF page 708 = printed p. 680; crop kept in digit-reads): the page prints 'It went into the fight with twenty-one officers, and four hundred and sixty-six men.' where the text layer prints 'ofiicors'"
+  },
+  "us-1c:0280": {
+   "sha": "5c19382a53f3f734",
+   "page": 291,
+   "source_id": "OR27-1",
+   "pdf_page": 315,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1,667,",
+    "124"
+   ],
+   "corrections": [
+    {
+     "ocr": "134",
+     "printed": "124"
+    }
+   ],
+   "crop_sha256": "a8051cf1480e2f8cb49f71ff313e7a33c46cfeb3cdc68e8b62e06dcb17cc138b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0280.png",
+   "method": "QC-27 part A: read by eye on a 300 dpi render of the scanned page (pdf page 315 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '124' where the text layer prints '134'; DEC-OCR-DIGIT"
+  },
+  "us-art-corps:0281": {
+   "sha": "cc192fbbb78d0b28",
+   "page": 749,
+   "source_id": "OR27-1",
+   "pdf_page": 773,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "3d",
+     "printed": "2d"
+    },
+    {
+     "ocr": "flfty-two",
+     "printed": "fifty-two",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "5df26151f4c7099726e9c9e7b4cc165872568e4eb5883a61edddef399867a838",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0281.png",
+   "method": "QC-27 part A: read by eye on a 300 dpi render of the scanned page (pdf page 773 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '2d' and 'fifty-two' where the text layer prints '3d' and 'flfty-two'; DEC-OCR-DIGIT"
   }
  },
  "note_readings": {
@@ -15321,6 +15382,220 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p2-p286-salyer.png",
    "crop_sha256": "7135d012203b1b702612e055628490aa530f8a61fc2bff15bcdce6d0ee5d1b17",
    "about": "QC-27 part A: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "qc27a-or27p2-p283-mccarthy": {
+   "source": "OR27-2",
+   "page": 283,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 289,
+   "dpi": 300,
+   "box": [
+    200,
+    1960,
+    1560,
+    2080
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-art-1c:0018"
+   ],
+   "what_the_scan_prints": "the organization table prints '1st Richmond Howitzers, Capt. E. S. McCarthy.' (the text layer is garbled)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p2-p283-mccarthy.png",
+   "crop_sha256": "da989c8f67a8b8f9a4c8aac392fb2f23a8f3c54c8de7325511003db332b0d39c",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p2-p283-luse": {
+   "source": "OR27-2",
+   "page": 283,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 289,
+   "dpi": 300,
+   "box": [
+    200,
+    1560,
+    1560,
+    1690
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-mclaws:0155",
+    "cs-mclaws:0162"
+   ],
+   "what_the_scan_prints": "the organization table prints 'Mississippi: Col. T. M. Griffin. Lieut. Col. W. H. Luse.' (the text layer is too damaged to quote the row)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p2-p283-luse.png",
+   "crop_sha256": "5bca8f8315b25b725dfee0cdfa163fd28ddd4a36959951fff672f4d12c933174",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p1-p296-farnham": {
+   "source": "OR27-1",
+   "page": 296,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 320,
+   "dpi": 300,
+   "box": [
+    200,
+    150,
+    1560,
+    420
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0886"
+   ],
+   "what_the_scan_prints": "Farnham's entry of 'July 1' continues on p. 296 (the sentence opens 'Our loss in killed, wounded, and missing for the day was: Officers' at the foot of p. 295): 'killed, 1; enlisted men killed, 8; officers wounded, 5; enlisted men wounded, 47; officers missing, 11; enlisted men missing, 151; total, 223.'",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p1-p296-farnham.png",
+   "crop_sha256": "0d1be29383098a85cd6f453058850c0bca1072d79ff97ced90e0faee169de93b",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p1-p459-willard": {
+   "source": "OR27-1",
+   "page": 459,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 483,
+   "dpi": 300,
+   "box": [
+    200,
+    2380,
+    1560,
+    2520
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0509"
+   ],
+   "what_the_scan_prints": "Willard's report prints 'My command consisted of 2 lieutenants and 50 enlisted men, all of' (the text layer reads 5(T; an ink blot lies on the zero)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p1-p459-willard.png",
+   "crop_sha256": "07ef86494954174e8c6353cd25fed9a7c4b0ec5df9b6670f024fb5a0b5075058",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p1-p163-parsons": {
+   "source": "OR27-1",
+   "page": 163,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 187,
+   "dpi": 300,
+   "box": [
+    200,
+    1330,
+    1560,
+    1450
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-6c:0087"
+   ],
+   "what_the_scan_prints": "the organization table prints '10th Massachusetts, Lieut. Col. Joseph B. Parsons.' ('Parsons.' on the next line of the column)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p1-p163-parsons.png",
+   "crop_sha256": "593bb5de7dfef12e5b1999e2821a20f6c9c40312bd4ec1b51b13e4167af7d616",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p1-p154-cavalry": {
+   "source": "OR27-1",
+   "page": 154,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 178,
+   "dpi": 300,
+   "box": [
+    100,
+    1030,
+    1700,
+    1580
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0189",
+    "us-cav:0190",
+    "us-cav:0191"
+   ],
+   "what_the_scan_prints": "the field report of the Cavalry Corps of 28 June 1863: First Division horses serviceable 4,570, unserviceable 590; Second Division 4,534 and 834; Stahel's division (*) (*); total 10,195 and 1,424",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p1-p154-cavalry.png",
+   "crop_sha256": "efbc0e7521161f5d3bc04417b0d388bc0599884ac74df37472daa6c996939924",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-shsp5-p204-benning": {
+   "source": "SHSP-05",
+   "page": 204,
+   "pdf": "tmp/digits2/pdf/southernhistoricv5sout.pdf",
+   "pdf_page": 214,
+   "dpi": 300,
+   "box": [
+    100,
+    2020,
+    1396,
+    2115
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-hood:0229"
+   ],
+   "what_the_scan_prints": "'Four regiments: Present, 1,420; average per regiment, 372; present for duty, -; average per regiment, -. Benning's brigade.' (the text layer prints the same figures)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-shsp5-p204-benning.png",
+   "crop_sha256": "e03f78c06d2b1dadfa84e4547d635c5f384817bb3c3b5f97f2e161ad9e239223",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p1-p151-cell": {
+   "source": "OR27-1",
+   "page": 151,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 175,
+   "dpi": 900,
+   "dpis": [
+    300,
+    600,
+    900
+   ],
+   "box": [
+    3300,
+    6165,
+    4290,
+    6315
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0139"
+   ],
+   "what_the_scan_prints": "the cell of equipped artillery men of the Second Army Corps (Hancock) reads 587 or 537 at 300, 600 and 900 dpi: its middle digit is a halftone blot (crops at 600 and 900 dpi kept)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p1-p151-cell-900.png",
+   "crop_sha256": "26047e340b5b7ab6198a79f5e4914481aaf9c8f3ba0ccae3abf480ca188549b7",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
+  },
+  "qc27a-or27p3-p1015-williams": {
+   "source": "OR27-3",
+   "page": 1015,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077700262.pdf",
+   "pdf_page": 1021,
+   "dpi": 300,
+   "box": [
+    200,
+    580,
+    1720,
+    880
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-johnson:0227",
+    "cs-johnson:0228",
+    "cs-johnson:0229",
+    "cs-johnson:0230",
+    "cs-johnson:0231",
+    "cs-johnson:0232",
+    "cs-johnson:0233",
+    "cs-johnson:0234",
+    "cs-johnson:0235",
+    "cs-johnson:0236",
+    "cs-johnson:0237",
+    "cs-johnson:0238",
+    "cs-johnson:0239",
+    "cs-johnson:0240",
+    "cs-johnson:0241",
+    "cs-johnson:0242",
+    "cs-johnson:0243",
+    "cs-johnson:0244"
+   ],
+   "what_the_scan_prints": "the field return of troops commanded by Col. J. M. Williams: 1st Louisiana 12 | 121 | 140, 14th 13 | 153 | 167, 15th 17 | 101 | 119, 10th 16 | 93 | 109, 2d 21 | 165 | 187, Total 80 | 633 | 723",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27a-or27p3-p1015-williams.png",
+   "crop_sha256": "ccab48f02c1f46ec561c39ab335f160cd4085f90d41e4e6686362df3ea139a92",
+   "about": "QC-27 part A: a scan reading that a note states (the dpi that the note names); read on the crop"
   }
  }
 }
