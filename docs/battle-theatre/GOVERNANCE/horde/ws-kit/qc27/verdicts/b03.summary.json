@@ -1,0 +1,89 @@
+{
+ "batch": "b03",
+ "reader": "first reader (independent), QC-27",
+ "snapshot": "fdd4f346df900104554408cd6c3f010f3f25720b",
+ "lines_read": 68,
+ "batch_lines": 68,
+ "counts_by_sample": {
+  "main": {
+   "ok": 40,
+   "defect": 1,
+   "borderline": 3,
+   "unreadable": 0,
+   "total": 44
+  },
+  "s1": {
+   "ok": 13,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0,
+   "total": 14
+  },
+  "s2": {
+   "ok": 9,
+   "defect": 1,
+   "borderline": 0,
+   "unreadable": 0,
+   "total": 10
+  }
+ },
+ "counts_total": {
+  "ok": 62,
+  "defect": 2,
+  "borderline": 4,
+  "unreadable": 0,
+  "total": 68
+ },
+ "defects_and_borderlines": [
+  {
+   "id": "cs-johnson:0142",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "NOTE_FALSE_STATEMENT"
+  },
+  {
+   "id": "cs-heth:0131",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "AS_OF_BASIS_CONTEXT_OTHER_REPORT"
+  },
+  {
+   "id": "cs-art-1c:0021",
+   "sample": "s2",
+   "verdict": "defect",
+   "class": "TIER_TOO_HIGH"
+  },
+  {
+   "id": "cs-art-3c:0064",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "VALUE_SCOPE"
+  },
+  {
+   "id": "cs-johnson:0060",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "NOTE_LAYER_WORD_UNNAMED"
+  },
+  {
+   "id": "us-1c:0257",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "NOTE_SOURCE_UNNAMED"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none; every line was read against the text layer and, where a digit, ordinal, day or name letter decided a claim, against a 300 dpi render of the scan or the stored crop",
+ "scans_not_held_noted": [
+  {
+   "id": "us-11c:0245",
+   "why": "source OR-25-1 (text of the circular of 21 March 1863): no scan held (qc25/SCANLESS-FIGURES.json); the text layer is clean and the logic of the line (blue for the Third Division, crescent for the Eleventh Corps, cap) was checked in the layer; the day token March 21 was read from the layer only; verdict ok"
+  }
+ ],
+ "method": "frozen snapshot lines (git show fdd4f34:...) compared with the batch (0 differences); source text at the stated offset; DAYTOKENS, FIGURETOKENS, NAMETOKENS and FIGURETOKENS-HELD rows near each line; scan pages rendered at 300 dpi with pdftoppm and cropped by the leaf offset (held PDFs for Toombs, Minnesota, Mulholland read by page); stored digit-reads crops viewed for image_read lines; sibling lines of the same unit read (conflict sets, supersession, tiers).",
+ "observations_not_flagged": [
+  "us-3c-1d:0020, us-cav:0020: ocr_corrected quotes that correct a name (Dahks/Danks, Jolin/John) carry image at 150 dpi and no image_read record of kind name; notes name the layer word; judged process only, value/tier right",
+  "cs-art-2c:0024: quote keeps layer words Riclimond / M>issie (note names only the 2(1 correction)",
+  "cs-art-1c:0019 (not in batch) has the same layout as cs-art-1c:0021 but names the battery on the same printed line, so it is not affected"
+ ]
+}
