@@ -1,0 +1,73 @@
+{
+ "batch": "b00",
+ "lines": 68,
+ "by_verdict": {
+  "ok": 59,
+  "unreadable": 2,
+  "borderline": 4,
+  "defect": 3
+ },
+ "by_sample": {
+  "s1": {
+   "ok": 14,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 1
+  },
+  "main": {
+   "ok": 37,
+   "defect": 2,
+   "borderline": 3,
+   "unreadable": 1
+  },
+  "s2": {
+   "ok": 8,
+   "defect": 1,
+   "borderline": 0,
+   "unreadable": 0
+  }
+ },
+ "defect": [
+  {
+   "id": "us-6c:0014",
+   "class": "note_wrong_report_unit"
+  },
+  {
+   "id": "us-5c:0200",
+   "class": "missing_conflict_key"
+  },
+  {
+   "id": "us-3c-1d:0289",
+   "class": "note_wrong_page"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-1d:0212",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-3c-1d:0174",
+   "class": "fact_dropped"
+  },
+  {
+   "id": "us-2c-1d:0173",
+   "class": "scanless_figure_inconsistent"
+  },
+  {
+   "id": "us-3c-2d:0183",
+   "class": "day_window_end"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-1c:0398",
+   "reason": "scan not held (text-layer only): scan_not_held"
+  },
+  {
+   "id": "us-2c-1d:0375",
+   "reason": "scan not held (text-layer only): scan_not_held"
+  }
+ ],
+ "method": "frozen snapshot 75feef2d lines (verified identical to batch); OR27-1/-2/-3 scan pages rendered at 300 dpi and read by eye for every digit/ordinal/day that decides a claim; state-volume / history sources have no held scan: figures there are read in the text layer only and marked unreadable only where no independent cross-check exists."
+}
