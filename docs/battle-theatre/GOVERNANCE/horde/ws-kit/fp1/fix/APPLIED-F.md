@@ -1,19 +1,20 @@
 # FP1 fixes, lane F (us-5c, us-6c, us-cav): applied
 
-Base: origin/main-2hmypf 4359b932. Owner order: 100% completion, nothing claimed that was not read. Record: this file, `CHANGED-IDS-F.json`, `APPLIED-F-VERIFY.jsonl` (one re-read row per changed line, 130 rows), `FAMILIES-OTHER-F.json`, fixture `tests/governance/fixtures/fp1f_defect_lines.json`, tool `tools/bt/kit_evidence_fp1f.py`, tests `tests/governance/test_kit_evidence_fp1f.py`, selftest `fp1f_tests`, decisions DEC-FP1F-* (`decision_log.md`).
+Base: origin/main-2hmypf 4359b932. Owner order: 100% completion, nothing claimed that was not read. Record: this file, `CHANGED-IDS-F.json`, `APPLIED-F-VERIFY.jsonl` (one re-read row per changed line, 129 rows), `FAMILIES-OTHER-F.json`, fixture `tests/governance/fixtures/fp1f_defect_lines.json`, tool `tools/bt/kit_evidence_fp1f.py`, tests `tests/governance/test_kit_evidence_fp1f.py`, selftest `fp1f_tests`, decisions DEC-FP1F-* (`decision_log.md`).
 
 ## Found / fixed / kept
 | Class | Lane F ids | Fixed | Kept | Unreadable |
 |---|---|---|---|---|
 | confirmed defect | 57 (us-5c 22, us-6c 18, us-cav 17) | 56 | 1 (us-5c:0233, see below) | 0 |
-| confirmed borderline | 43 (15, 14, 14) | 40 | 3 (us-cav:0143, 0155, 0171) | 0 |
+| confirmed borderline | 43 (15, 14, 14) | 39 | 4 (us-cav:0143, 0155, 0171, us-5c:0198) | 0 |
 | unreadable | 1 (us-cav:0280) | note corrected | line stays | 1 |
 
-Changed lines: 130 (125 edited, 5 new: us-6c:0288 and 0289, the 49th and 33d New York roster lines of NY at Gettysburg p. 71; us-cav:0305-0307, the carbine counterparts of the pistol lines of Gamble's sentence).
+Changed lines: 129 (124 edited, 5 new: us-6c:0288 and 0289, the 49th and 33d New York roster lines of NY at Gettysburg p. 71; us-cav:0305-0307, the carbine counterparts of the pistol lines of Gamble's sentence).
 
 ## Kept, with the reason
 - us-5c:0233 (wrong unit: the sentence is the 93d Pennsylvania's address, PA-GB-1904 pp. 503-504, which the section index PA1-S034 runs on from the 91st's). It is the only arms line of the 91st Pennsylvania; withdrawing it opens the pair, and a not_found gap needs the stamp of the gap search (kit_gap_open.py over a rebuilt scan of the held corpus, one verdict per card). Precedent DEC-QC21-WRONGUNIT (us-11c:0175, later withdrawn by the gap lane, DEC-GAP23-WRONGUNIT). The 93d's own pair is covered by us-6c:0249 (the same sentence in PA-GB-1914a p. 508). Owner of the next step: the gap lane. The section index (library/statevol_index.json, built by tools/bt/statevol_index.py) still ends PA1-S034 at the 95th's heading.
 - us-cav:0143, 0155, 0171: tier of the return's brigade-total rows (documented 0137, 0166; inferred 0143, 0149, 0155, 0160, 0171): the tier follows whether the quote or an anchor reads the brigade cleanly (TIER_UNIT); inferred is the conservative tier; the second reader rules a change reasonable, not required.
+- us-5c:0198: the second reader asks for killed {total: 30} beside the total 136. A kind figure without the other kinds makes the row not add, and the 26 groups hold no row that does not add (tests/governance/test_kit_evidence_rules.py, class RowArithmeticOnTheData; rule ROW_ARITHMETIC): the 30 killed stays in the note and in the value note, the quote stops at 136.
 - us-cav:0280 (unreadable): the scan of Rodenbough 1875 is not held, the archive host is refused; the 73 rests on one clean layer token.
 
 ## Families probed over all lines of the three groups (and found elsewhere)
