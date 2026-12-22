@@ -89,3 +89,78 @@ Node.js v22.23.5
 # 100 minutes, 13.84 s each, at 51682
 # 125 minutes, 14.41 s each, at 53102
 # 150 minutes, 14.69 s each, at 51665
+# renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (SOFTWARE; hardware flags); WebGPU adapter: google swiftshader; serving the frozen source snapshot /tmp/claude-0/s/936231452697/scratchpad/snap1/docs/battle-theatre
+# slow renderer: frame 2532 ms on this page, wait scale K = 25.3, entry took 19 s
+# 175 minutes, 14.90 s each, at 51698
+# 25 minutes, 17.18 s each, at 50242
+page.evaluate: Target page, context or browser has been closed
+    at frames (/home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:25:47)
+    at /home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:39:130 {
+  log: []
+}
+page.evaluate: Target page, context or browser has been closed
+    at /home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:39:154 {
+  log: []
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /opt/google/chrome/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --enable-unsafe-webgpu --enable-features=Vulkan,WebGPUService --ignore-gpu-blocklist --force_high_performance_gpu --user-data-dir=/tmp/playwright_chromiumdev_profile-VteGau --remote-debugging-pipe --no-startup-window
+<launched> pid=18335
+[pid=18335][err] [18335:18356:1222/022932.324924:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=18335][err] [18335:18356:1222/022932.324999:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18356:1222/022932.325021:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=18335][err] [18335:18356:1222/022932.325037:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=18335][err] [18335:18356:1222/022932.325047:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=18335][err] [18335:18356:1222/022932.325053:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18356:1222/022932.325060:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18360:1222/022932.347440:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18360:1222/022932.347480:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18360:1222/022932.347491:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18356:1222/022932.397579:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18335:1222/022932.416512:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18335:1222/022932.416819:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18356:1222/022932.417032:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18356:1222/022932.419301:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18335:1222/022932.421586:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18356:1222/022932.424105:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=18335][err] [18335:18356:1222/022932.424411:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=18335][err] [18335:18335:1222/022932.424494:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18335:1222/022932.424538:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18356:1222/022932.424672:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18335:1222/022932.426567:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[pid=18335][err] [18335:18335:1222/022932.426692:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18356:1222/022932.426752:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18335:1222/022932.427651:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18335:18356:1222/022932.427821:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=18335][err] [18335:18335:1222/022932.430990:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=18335][err] [18385:18385:1222/022935.114728:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x321400c7e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=18335][err] [18385:18385:1222/022940.467835:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x321400c7e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=18335][err] [18385:18385:1222/022945.040451:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x321400c7e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=18335][err] [18385:18385:1222/022947.408916:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x321400c7e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=18335] <gracefully close start>
+    at async file:///home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:48:1 {
+  log: []
+}
+
+Node.js v22.23.5
+# renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (SOFTWARE; hardware flags); WebGPU adapter: google swiftshader; serving the frozen source snapshot /tmp/claude-0/s/936231452697/scratchpad/snap1/docs/battle-theatre
+# slow renderer: frame 1836 ms on this page, wait scale K = 18.4, entry took 11 s
+page.evaluate: Target page, context or browser has been closed
+    at frames (/home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:25:47)
+    at /home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:27:576 {
+  log: []
+}
+# renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (SOFTWARE; hardware flags); WebGPU adapter: google swiftshader; serving the frozen source snapshot /tmp/claude-0/s/936231452697/scratchpad/snap1/docs/battle-theatre
+# slow renderer: frame 1790 ms on this page, wait scale K = 17.9, entry took 11 s
+page.evaluate: Target page, context or browser has been closed
+    at frames (/home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:25:47)
+    at /home/user/cautious-chainsaw/docs/battle-theatre/app/tests/night-scan.mjs:27:576 {
+  log: []
+}
+# renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (SOFTWARE; hardware flags); WebGPU adapter: google swiftshader; serving the frozen source snapshot /tmp/claude-0/s/936231452697/scratchpad/snap1/docs/battle-theatre
+# slow renderer: frame 1752 ms on this page, wait scale K = 17.5, entry took 12 s
