@@ -1,0 +1,24 @@
+{
+ "batch": "b052",
+ "lines": 68,
+ "counts": {
+  "ok": 67,
+  "defect": 0,
+  "borderline": 1,
+  "unreadable": 0
+ },
+ "defect_ids": [],
+ "borderline_ids": [
+  "cs-hood:0047"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: OR27-2 pdf pages 290 and 291 (cu31924077728255.pdf) are held; both were rendered at 300 dpi and every quote, ordinal, initial, rank, name and footnote mark of the 68 lines was compared with the scan",
+ "notes": [
+  "All 68 lines are OR27-2-R424, the organization table of the Army of Northern Virginia, pp. 284-285: Hood's division (Law's, Robertson's, Benning's, Anderson's brigades, 52 cs-hood lines) and Henry's battalion, Alexander-reserve and Washington Artillery rows (16 cs-art-1c lines). Batch lines equal the snapshot c0ccf778 lines of cs-hood.jsonl and cs-art-1c.jsonl.",
+  "Quotes and anchors re-found in the text layer at their offsets (text-layer misprints Dates, Ldeut., WaddeU, Luffmau, Henrv, i7th, Squii eh are the only differences, all named by the lines); printed pages 284 (up to offset 1091394) and 285 (from 1091474) agree with the running head at offset 1091419.",
+  "The scan prints no dagger or asterisk on any row read, so engaged not_stated is right; the table title prints 'July 1-3', the span of every line (DEC-QC19-HEADING).",
+  "Stored crops cs-hood-0042.png and cs-hood-0043.png are one file; it shows the 17th Georgia row and the token 17th.",
+  "Declared conventions not flagged: boilerplate order-of-succession note, role gloss, table-structure grouping without anchor (DEC-QC24C-TABLEHEADING), inferred tier of commanders whose name the layer damages in the anchor (DEC-QC26B-ANCHORROW: cs-hood:0010, 0046, 0060), plain ocr_corrected name corrections on roster rows, a garbled exact quote with a note naming the damage (cs-art-1c:0041).",
+  "Left as ok, arguable: cs-hood:0061 is documented although the layer damages the given name 'Henrv' in its anchor (the surname McDaniel and initial D. are clean and tie him to the 11th Georgia; waiver cites the scan); cs-hood:0060's quote ends in the dangling word 'Maj.' (the next entry's rank) without effect on value, tier or note."
+ ]
+}
