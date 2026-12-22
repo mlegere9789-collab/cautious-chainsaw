@@ -1,0 +1,14 @@
+{
+ "batch": "b050",
+ "lines": 68,
+ "ok": 65,
+ "defect": 2,
+ "borderline": 1,
+ "unreadable": 0,
+ "defect_ids": ["us-art-reserve-horse:0273", "army-hq:0035"],
+ "borderline_ids": ["us-art-reserve-horse:0143"],
+ "unreadable_notes": "none; every scan page of the batch is held (OR27-1 pp. 991-1059 and OR27-2 p. 283) and was rendered at 300 dpi; digits that decide a claim were read by eye (36/6/30/21, 250, 60, 4/14/281, 322, 13, 21st, July 3/4/8, June 22, August 22).",
+ "text_layer_misprints_met": ["OR27-1 p.1020 heading Aug 22 (text 23, already declared)", "OR27-1 p.1005 Hanover loss 2 killed 2 wounded 3 missing (text layer 3 killed; not a line of this batch)"],
+ "method": "text layer plus 300 dpi scan crops of every page of the batch; stored digit-reads crops viewed for us-art-reserve-horse:0239 and :0225; cross citations checked in held OR27-3, NY-GB-1902-v3, PA-GB-1914-v2",
+ "process_note": "One reader error to disclose: to stop my own background OCR job I ran a name-wide pkill of tesseract on the shared machine, which may have ended other readers' tesseract processes; no files were touched."
+}
