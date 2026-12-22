@@ -1,0 +1,29 @@
+q03: round 10 1408 items, round 11 1423 items; only in round 10: 0, only in round 11: 15; verdict differences: 0; same verdict, reason differs: 0
+  round 11 counts {'PASS': 965, 'NOT-RUN': 1, 'BLOCKED-INPUT': 3, 'FAIL': 453, 'N/A': 1}
+  round 10 counts {'PASS': 950, 'NOT-RUN': 1, 'BLOCKED-INPUT': 3, 'FAIL': 453, 'N/A': 1}
+q06: round 10 5934 items, round 11 9699 items; only in round 10: 15, only in round 11: 3780; verdict differences: 0; same verdict, reason differs: 0
+  round 11 counts {'PASS': 9570, 'N/A': 14, 'FAIL': 115}
+  round 10 counts {'PASS': 5790, 'N/A': 14, 'FAIL': 130}
+q05: round 10 6995 items, round 11 10845 items; only in round 10: 114, only in round 11: 3964; verdict differences: 0; same verdict, reason differs: 1184
+  round 11 counts {'PASS': 10344, 'BLOCKED-INPUT': 497, 'FAIL': 4}
+  round 10 counts {'PASS': 6494, 'BLOCKED-INPUT': 497, 'FAIL': 4}
+  REASON Q05/Q05.2/cs-1c-hood-anderson-11ga/delegated | unit cs-1c-hood-anderson-11ga under delegated: the largest step between two samples is 2.4430 m/s over 20874 pairs; no teleport
+  REASON Q05/Q05.2/cs-1c-hood-anderson-11ga/latest | unit cs-1c-hood-anderson-11ga under latest: the largest step between two samples is 2.4430 m/s over 19441 pairs; no teleport
+  REASON Q05/Q05.2/cs-1c-hood-anderson-11ga/pdf | unit cs-1c-hood-anderson-11ga under pdf: the largest step between two samples is 2.4430 m/s over 19344 pairs; no teleport
+  REASON Q05/Q05.2/cs-1c-hood-anderson-11ga/range | unit cs-1c-hood-anderson-11ga under range: the largest step between two samples is 2.4430 m/s over 19364 pairs; no teleport
+  REASON Q05/Q05.2/cs-1c-hood-anderson-59ga/delegated | unit cs-1c-hood-anderson-59ga under delegated: the largest step between two samples is 2.4428 m/s over 20874 pairs; no teleport
+q23: round 10 108 items, round 11 108 items; only in round 10: 0, only in round 11: 0; verdict differences: 0; same verdict, reason differs: 4
+  round 11 counts {'PASS': 81, 'N/A': 6, 'FAIL': 19, 'NOT-RUN': 2}
+  round 10 counts {'PASS': 81, 'N/A': 6, 'FAIL': 19, 'NOT-RUN': 2}
+  REASON Q23/Q23.2/data.anim_clips | all 402 members carry a tier that the product reads (271 not documented)
+  REASON Q23/Q23.2/layer.events | all 24384 members carry a tier that the product reads (24352 not documented)
+  REASON Q23/Q23.2/layer.unit.approach | all 454 members carry a tier that the product reads (454 not documented)
+  REASON Q23/Q23.8/units-map-marker | 93 open-gap units are not drawn and the overlay draws a mark only for a unit that is present on the stage: they have no map marker (the Units list shows their g
+q04: round 10 5120 items, round 11 6270 items; only in round 10: 249, only in round 11: 1399; verdict differences: 0; same verdict, reason differs: 96
+  round 11 counts {'PASS': 6269, 'FAIL': 1}
+  round 10 counts {'PASS': 5119, 'FAIL': 1}
+  REASON Q04/Q04.1/cs-1c-pickett-armistead-14va/delegated | unit cs-1c-pickett-armistead-14va under delegated: presence is zero before 45844.0 at every grid time in every class that exists (casualties, manifest, soldiers
+  REASON Q04/Q04.1/cs-1c-pickett-armistead-14va/earliest | unit cs-1c-pickett-armistead-14va under earliest: presence is zero before 45844.0 at every grid time in every class that exists (casualties, manifest, soldiers)
+  REASON Q04/Q04.1/cs-1c-pickett-armistead-14va/latest | unit cs-1c-pickett-armistead-14va under latest: presence is zero before 45844.0 at every grid time in every class that exists (casualties, manifest, soldiers)
+  REASON Q04/Q04.1/cs-1c-pickett-armistead-14va/pdf | unit cs-1c-pickett-armistead-14va under pdf: presence is zero before 45844.0 at every grid time in every class that exists (casualties, manifest, soldiers)
+  REASON Q04/Q04.1/cs-1c-pickett-armistead-14va/range | unit cs-1c-pickett-armistead-14va under range: presence is zero before 45844.0 at every grid time in every class that exists (casualties, manifest, soldiers)
