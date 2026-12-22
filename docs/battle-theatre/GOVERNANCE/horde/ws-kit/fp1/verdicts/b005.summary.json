@@ -1,0 +1,57 @@
+{
+ "batch": "b005",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 47,
+  "defect": 8,
+  "borderline": 13,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-3c-2d:0198",
+  "us-3c-2d:0199",
+  "us-3c-2d:0201",
+  "us-3c-2d:0202",
+  "us-3c-2d:0200",
+  "us-1c:0269",
+  "us-1c:0407",
+  "us-11c:0291"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0309",
+  "us-1c:0404",
+  "us-3c-1d:0322",
+  "us-12c:0211",
+  "us-12c:0225",
+  "us-12c:0226",
+  "us-12c:0227",
+  "us-12c:0228",
+  "us-12c:0229",
+  "us-12c:0230",
+  "us-12c:0231",
+  "us-12c:0232",
+  "us-12c:0233"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every quote was found in the held text layer and every digit-, ordinal- or name-bearing line was read by eye on the held scan (NY-GB-1900-v2 = tmp/digits2/pdf/finalreportonba00chatgoog.pdf, NY-GB-1902-v3 = tmp/digits2/pdf/cu31924052145475.pdf) at 300 dpi",
+ "classes": {
+  "note_wrong_statements": 5,
+  "note_distance_wrong": 1,
+  "note_false_no_day": 1,
+  "note_scan_held_claimed_unheld": 1,
+  "as_of_vs_note": 1,
+  "wrong_unit": 1,
+  "note_time_of_day": 1,
+  "note_citation_vague": 1,
+  "value_detail_from_other_unit": 9
+ },
+ "notes": [
+  "us-3c-2d:0198-0202 (five arms lines): the note places May 5th in the paragraph before the quote and the address at the monument of the 74th New York; May 5th is on p.588 (3,461 characters earlier), the quote on p.589, and the monument is the Excelsior Brigade monument (heading DEDICATION OF MONUMENT. EXCELSIOR BRIGADE).",
+  "us-1c:0269: day printed in the words directly before the quote (On the morning of July 1, 1863) but the note says none is printed; consolidation date 19 March (inscription) given as the history date, the history prints 17 March.",
+  "us-1c:0407: note says no scan of NY-GB-1900-v2 is held; it is held (pdf p.294 prints April 1, 1862).",
+  "us-11c:0291: wrong unit: the quote is from the 120th New York monument address (p.821, Sharpe), not the 119th (Dodge address pp.806-808); as_of 1 July is wrong too.",
+  "us-12c:0225-0233 (+ 0227-0238 siblings outside this batch): value text cut out of flannel is the 137th New York own issue, attributed to regiments the note says nothing is known about.",
+  "The scan PDF of NY-GB-1900-v2 has no text layer; pdf pages were located by the printed page head on the scan (printed minus pdf page runs from 434 at p.573 to 415 at p.931 because of plates and blanks); the held page model (qc25/held-pagemodels.json) is off by one or more for several pages (p.723 is pdf 289, p.735 pdf 302, p.745 pdf 314, p.862 pdf 436, p.912 pdf 496); the printed page numbers stored in all 68 lines were confirmed on the scan."
+ ]
+}
