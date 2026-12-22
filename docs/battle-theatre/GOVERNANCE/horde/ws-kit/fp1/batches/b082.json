@@ -1,0 +1,2433 @@
+[
+{
+"sample": "fp",
+"id": "army-hq:0227",
+"line": {
+"type": "evidence",
+"id": "army-hq:0227",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "present for duty, from which must be deducted the non-combatants, viz: Musicians, Ambulance Corps and Medical Department and Teamsters"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0187",
+"report_id": null,
+"offset": 563534,
+"quote": "Our reports showed a total of thirty officers and three hundred and thirteen men present for duty, from which must be deducted the non-combatants, viz : Musicians, Ambulance Corps and Medical Department and Teamsters",
+"note": "Ward, History of the 106th Pennsylvania (1906), in the account of the regiment's part in the battle, before the list of its killed: the reports showed thirty officers and three hundred and thirteen men present for duty, and the musicians are counted among the non-combatants to be deducted, leaving about three hundred officers and men in the fight. The passage as read carries no day. Scope of the passage: one regiment, the 106th Pennsylvania.",
+"anchor": [
+{
+"text": "considering the important part taken by the Regiment, its exposed positions, on picket, charging the enemy",
+"offset": 563300
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0196",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0196",
+"unit_id": "cs-3c-anderson-perry",
+"field": "officer",
+"value": {
+"name": "Perry",
+"rank": "Brigadier General",
+"role": "other",
+"rank_printed": "General",
+"company": null,
+"event": "other",
+"note": "Confederate Military History vol. XI: the brigade was commanded at Gettysburg by Colonel Lang, General Perry (the brigade's general) being disabled with typhoid fever; the table prints Colonel Lang under the heading Perry's brigade."
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 971761,
+"quote": "General Perry being disabled with typhoid fever",
+"waive_rules": {
+"ASOF_BEFORE_LEDGER_ARRIVAL": "The passage names 'the Gettysburg fight' (the battle) and prints no day: the line carries the span of the battle, the default window of a statement of the battle, and is a member of the set of the battle's figures of this unit keyed by that period; the ledger gate is the unit's arrival on the field, and no presence on the field on 1 July is claimed."
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0177",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0177",
+"unit_id": "cs-3c-anderson-perry",
+"field": "strength",
+"value": {
+"low": 1400,
+"high": 1400,
+"men": "not_stated",
+"text_figure": "about 1,400 men"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 977872,
+"quote": "Our two brigades, of about 1,400 men, advanced to the charge nobly.",
+"note": "Colonel Lang's letter of 19 July 1863 in Confederate Military History vol. XI: the figure is for the two brigades together (Wilcox's and Perry's, which advanced together on 3 July) and is not the strength of Perry's brigade alone. Wilcox's own report gives about 1,200 for his brigade that afternoon. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"hedge": {
+"word": "about",
+"bound": "approx"
+},
+"as_of_basis": [
+{
+"day": "1863-07-03",
+"offset": 976546,
+"text": "On the 3d, General Longstreet bringing sixty pieces of artillery up, and General",
+"context": {
+"offset": 971969,
+"text": "Lang : Bunker Hill, Va. , July 19, 1863. General Perry:"
+}
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0176",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0176",
+"unit_id": "cs-3c-anderson-perry",
+"field": "strength",
+"value": {
+"low": 255,
+"high": 255,
+"men": "officers_and_men",
+"officers": 22,
+"enlisted": 233,
+"scope": "brigade, for duty, after the battle",
+"text_figure": "22 line officers and 233 enlisted men for duty"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-19",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 979382,
+"quote": "There are now but 22 line officers and 233 enlisted men for duty in the brigade.",
+"note": "Colonel Lang's letter to General Perry, Bunker Hill, 19 July 1863, reprinted in Confederate Military History vol. XI (Florida chapter). The letter is dated; the volume was printed in 1899.",
+"anchor": [
+{
+"text": ", July 19, 1863.",
+"offset": 971997
+},
+{
+"text": "then Perry, Wright, Posey and",
+"offset": 972668
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0192",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0192",
+"unit_id": "cs-3c-anderson-perry-2fl",
+"field": "commander",
+"value": {
+"name": "Ballantine",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 2,
+"change": {
+"event": "wounded",
+"date": null,
+"detail": "second in command, wounded and left on the field"
+}
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-02",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 985020,
+"quote": "The Second Florida was commanded on the first day by Major Moore, who was wounded and left on the field, as was Captain Ballantine, second in command",
+"note": "Confederate Military History vol. XI, Florida chapter (Lang, July 1863; the chapter text). The sentence says 'on the first day' and the next says 'On the third day Captain Fleming assumed command', so its ordinals count the days of the battle and the first day reads 1 July; but the chapter's own account has the brigade first in action on the afternoon of 2 July (Lang's report, OR R545, has it in no action on 1 July), so the day is 1 or 2 July: as_of is 1 to 2 July 1863; the date is not stated. The quote starts at the sentence that names the regiment.",
+"anchor": [
+{
+"text": "While marching through a piece of woods to his proper place, on the 2d, Wilcox became en\u00ac gaged with the enemy and soon repulsed him.",
+"offset": 983095
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0193",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0193",
+"unit_id": "cs-3c-anderson-perry-2fl",
+"field": "commander",
+"value": {
+"name": "Fleming",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 3,
+"change": {
+"event": "assumed_command",
+"date": "1863-07-03",
+"detail": "assumed command of the regiment on the third day"
+}
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 985198,
+"quote": "On the third day Captain Fleming assumed command",
+"note": "Confederate Military History vol. XI, Florida chapter; the name has no initials in the text. The passage names Captain Fleming without initial or given name, so no passage can tie a full name to the unit; the Second Florida is named in the anchor.",
+"anchor": [
+{
+"text": "frightful losses. The Second Florida was commanded on",
+"offset": 984999
+},
+{
+"text": "called on to record a different result. On the 3d Wright was not engaged, but Wilcox and Lang",
+"offset": 984263
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0194",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0194",
+"unit_id": "cs-3c-anderson-perry-5fl",
+"field": "commander",
+"value": {
+"name": "Hollyman",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 2,
+"change": {
+"event": "assumed_command",
+"date": "1863-07-02",
+"detail": "command devolved on him when Captain Gardner lost an arm"
+}
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 985303,
+"quote": "The Fifth Florida was commanded by Captain Gardner, who lost an arm on the second day, when the command devolved on Captain Hollyman.",
+"note": "Confederate Military History vol. XI, Florida chapter; the quote says Gardner lost an arm 'on the second day', and the chapter counts the days of the battle ('On the 3d', 'On the third day Captain Fleming assumed command'), so the second day is 2 July 1863."
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0195",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0195",
+"unit_id": "cs-3c-anderson-perry-8fl",
+"field": "commander",
+"value": {
+"name": "William Baya",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 2,
+"role": "regiment, while Colonel Lang commanded the brigade"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 985460,
+"quote": "The Eighth was commanded by Lieutenant- Colonel Baya.",
+"note": "Confederate Military History vol. XI, Florida chapter: the Eighth Florida under Lieutenant Colonel Baya, the brigade under Colonel Lang. The anchors carry the chapter's own account: the brigade was under Colonel Lang of the Eighth Florida, and the Eighth Florida's wounded included Lieutenant-Colonel Baya commanding the Eighth. The line is inferred: the quote prints the regiment's number ('The Eighth') and the anchors carry the state.",
+"anchor": [
+{
+"text": "While marching through a piece of woods to his proper place, on the 2d, Wilcox became en\u00ac gaged with the enemy and soon repulsed him.",
+"offset": 983095
+},
+{
+"text": "On the 3d Wright was not engaged, but Wilcox and Lang were ordered to co-operate with Pickett and Petti\u00ac grew in the assault on Cemetery hill.",
+"offset": 984311
+},
+{
+"text": "regiments made up the bri\u00ac gade, which was under Colonel Lang of the Eighth Flor\u00ac ida, who handled it",
+"offset": 985536
+},
+{
+"text": "considerable number killed and wounded; among the latter Lieut. - Col. William Baya, commanding the Eighth, and Ser\u00ac geant-Major Arnou of the same",
+"offset": 988775
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0190",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0190",
+"unit_id": "cs-3c-anderson-perry-2fl",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 11
+},
+"wounded": {
+"total": 70
+},
+"missing": {},
+"total": null,
+"period": "1863-07-01/1863-07-03",
+"scope": "regiment"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 988331,
+"quote": "The Sec\u00ac ond lost 11 killed and 70 wounded.",
+"note": "Confederate Military History vol. XI; the returns give 11 killed, 70 wounded, 81. The passage says 'In the Gettysburg fight' and gives no day, so as_of and the period are the span of the battle, 1 to 3 July 1863. The quote prints the regiment's number ('The Sec\u00acond') but not its state, which is that of the Florida chapter of the volume in which it stands; the line is inferred.",
+"waive_rules": {
+"ASOF_BEFORE_LEDGER_ARRIVAL": "The passage names 'the Gettysburg fight' (the battle) and prints no day: the line carries the span of the battle, the default window of a statement of the battle, and is a member of the set of the battle's figures of this unit keyed by that period; the ledger gate is the unit's arrival on the field, and no presence on the field on 1 July is claimed."
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0191",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0191",
+"unit_id": "cs-3c-anderson-perry-8fl",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 5
+},
+"wounded": {
+"total": 65
+},
+"missing": {},
+"total": null,
+"period": "1863-07-01/1863-07-03",
+"scope": "regiment"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "cs-anderson:0143",
+"report_id": null,
+"offset": 988384,
+"quote": "The casualties of the Eighth were 5 killed and 65 wounded.",
+"note": "Confederate Military History vol. XI. The returns (OR27-2 p. 333 and 0113) give 10 killed, 84 wounded, 94 for the same regiment and the same battle: a source conflict, carried as alternatives with no default. The passage says 'In the Gettysburg fight' and gives no day, so as_of and the period are the span of the battle, 1 to 3 July 1863. The quote prints the regiment's number ('the Eighth') but not its state, which is that of the Florida chapter of the volume in which it stands; the line is inferred.",
+"conflict": {
+"key": "cs-3c-anderson-perry-8fl|casualties|loss-1863-07-01_to_1863-07-03",
+"alt": "B"
+},
+"waive_rules": {
+"ASOF_BEFORE_LEDGER_ARRIVAL": "The passage names 'the Gettysburg fight' (the battle) and prints no day: the line carries the span of the battle, the default window of a statement of the battle, and is a member of the set of the battle's figures of this unit keyed by that period; the ledger gate is the unit's arrival on the field, and no presence on the field on 1 July is claimed."
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-anderson:0229",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0229",
+"unit_id": "cs-3c-anderson-wright",
+"field": "strength",
+"value": {
+"low": 1932,
+"high": 1932,
+"men": "not_stated",
+"scope": "brigade, taken into the battle (second and third days)",
+"text_figure": "1,932"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "cs-anderson:0144",
+"part": null,
+"offset": 1904748,
+"quote": "Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.",
+"conflict": {
+"key": "cs-3c-anderson-wright|strength|taken-into-action-at-gettysburg",
+"alt": "B"
+},
+"waive_rules": {
+"ASOF_WIDE": "the quoted sentence is of 'this battle', which the sentences just before date to the second day (the drive on Cemetery Hill) and the third ('Next day Pickett and Pettigrew'); the figure covers both days"
+},
+"note": "Confederate Military History (Alabama volume, in the biography of D. D. Updegraff of the Second Georgia Battalion, Wright's brigade): 'At Gettysburg, on the second day of the great battle, Wright's brigade drove the enemy from a part of Cemetery Hill ... Next day Pickett and Pettigrew made their famous and unsuccessful attempt ... Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.' A recollection of a member of the brigade's battalion in a biographical volume of 1899; the figure is of the whole battle, which the sentences before date to the second day (Cemetery Hill) and the third ('Next day Pickett and Pettigrew made their famous and unsuccessful attempt'): 3 July is read from that sentence, Pickett's charge having been on the third day, and as_of is 2 July to 3 July. The two figures of the brigade's strength (about 1800 in Alexander's narrative, 1,932 here) are alternatives of one conflict set; neither is preferred.",
+"anchor": [
+{
+"text": "At Gettysburg, on the second day of the great battle, Wright's brigade drove the enemy from a part of Cemetery Hill",
+"offset": 1904428
+},
+{
+"text": "Next day Pickett and Pettigrew made their famous and unsuccessful attempt to gain the same position.",
+"offset": 1904645
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0140",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0140",
+"unit_id": "CS.ART.Squires",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "badly off for shoes",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' (the OCR prints 'Aktillebt') says 'men badly off for shoes and under-clothing'; it is read of the four companies of the battalion at the inspection of 25 July (the paragraph does not name the companies), so the line is inferred. The same words give the line of the under-clothing.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0141",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0141",
+"unit_id": "CS.ART.Squires",
+"field": "dress",
+"kit_field": "shirt",
+"value": {
+"items": [
+{
+"printed": "under-clothing",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' says 'men badly off for shoes and under-clothing'; under-clothing is carried in the line of the shirt (the words do not name the garments); the paragraph does not name the companies, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0142",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0142",
+"unit_id": "CS.ART.Richardson",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "badly off for shoes",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' (the OCR prints 'Aktillebt') says 'men badly off for shoes and under-clothing'; it is read of the four companies of the battalion at the inspection of 25 July (the paragraph does not name the companies), so the line is inferred. The same words give the line of the under-clothing.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0143",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0143",
+"unit_id": "CS.ART.Richardson",
+"field": "dress",
+"kit_field": "shirt",
+"value": {
+"items": [
+{
+"printed": "under-clothing",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' says 'men badly off for shoes and under-clothing'; under-clothing is carried in the line of the shirt (the words do not name the garments); the paragraph does not name the companies, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0144",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0144",
+"unit_id": "CS.ART.Miller",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "badly off for shoes",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' (the OCR prints 'Aktillebt') says 'men badly off for shoes and under-clothing'; it is read of the four companies of the battalion at the inspection of 25 July (the paragraph does not name the companies), so the line is inferred. The same words give the line of the under-clothing.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0145",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0145",
+"unit_id": "CS.ART.Miller",
+"field": "dress",
+"kit_field": "shirt",
+"value": {
+"items": [
+{
+"printed": "under-clothing",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' says 'men badly off for shoes and under-clothing'; under-clothing is carried in the line of the shirt (the words do not name the garments); the paragraph does not name the companies, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0146",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0146",
+"unit_id": "CS.ART.Norcom",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "badly off for shoes",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' (the OCR prints 'Aktillebt') says 'men badly off for shoes and under-clothing'; it is read of the four companies of the battalion at the inspection of 25 July (the paragraph does not name the companies), so the line is inferred. The same words give the line of the under-clothing.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0147",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0147",
+"unit_id": "CS.ART.Norcom",
+"field": "dress",
+"kit_field": "shirt",
+"value": {
+"items": [
+{
+"printed": "under-clothing",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the men of the battalion were badly off for shoes and under-clothing"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565633,
+"quote": "Men badly off for shoes and under-clothing.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of the Battalion 'Washington Artillery' says 'men badly off for shoes and under-clothing'; under-clothing is carried in the line of the shirt (the words do not name the garments); the paragraph does not name the companies, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Battalion \"Washington Aktillebt.",
+"offset": 565466
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0148",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0148",
+"unit_id": "CS.ART.Branch_NC",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "all well shod",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the men of the battalion were all well shod"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565856,
+"quote": "Men all well shod.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of Major Henry's Battalion says 'men all well shod' and names no battery; it is read of the four batteries of the battalion at the inspection of 25 July, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Majob Henbt's Battalion.",
+"offset": 565720
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0149",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0149",
+"unit_id": "CS.ART.Charleston_German_SC",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "all well shod",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the men of the battalion were all well shod"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565856,
+"quote": "Men all well shod.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of Major Henry's Battalion says 'men all well shod' and names no battery; it is read of the four batteries of the battalion at the inspection of 25 July, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Majob Henbt's Battalion.",
+"offset": 565720
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0150",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0150",
+"unit_id": "CS.ART.Palmetto_SC",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "all well shod",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the men of the battalion were all well shod"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565856,
+"quote": "Men all well shod.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of Major Henry's Battalion says 'men all well shod' and names no battery; it is read of the four batteries of the battalion at the inspection of 25 July, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Majob Henbt's Battalion.",
+"offset": 565720
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0151",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0151",
+"unit_id": "CS.ART.Rowan_NC",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "all well shod",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the men of the battalion were all well shod"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 565856,
+"quote": "Men all well shod.",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant, and dated at the head-quarters of the Artillery Corps on 30 July 1863. It reports by battalion, not by battery; the paragraph of Major Henry's Battalion says 'men all well shod' and names no battery; it is read of the four batteries of the battalion at the inspection of 25 July, so the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Majob Henbt's Battalion.",
+"offset": 565720
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0152",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0152",
+"unit_id": "cs-1c-res-art-alexander-ashland",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "tolerably well shod up",
+"item_id": null,
+"share": null,
+"note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+}
+],
+"statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 566035,
+"quote": "Tolerably well shod up",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+"offset": 565966
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0153",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0153",
+"unit_id": "cs-1c-res-art-alexander-bedford",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "tolerably well shod up",
+"item_id": null,
+"share": null,
+"note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+}
+],
+"statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 566035,
+"quote": "Tolerably well shod up",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+"offset": 565966
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0155",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0155",
+"unit_id": "cs-1c-res-art-alexander-madisonla",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "tolerably well shod up",
+"item_id": null,
+"share": null,
+"note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+}
+],
+"statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 566035,
+"quote": "Tolerably well shod up",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+"offset": 565966
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0156",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0156",
+"unit_id": "cs-1c-res-art-alexander-richmond",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "tolerably well shod up",
+"item_id": null,
+"share": null,
+"note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+}
+],
+"statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-25",
+"source_id": "cs-art-1c:0139",
+"part": null,
+"offset": 566035,
+"quote": "Tolerably well shod up",
+"note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+"anchor": [
+{
+"text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+"offset": 564960
+},
+{
+"text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+"offset": 565966
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-art-1c:0158",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0158",
+"unit_id": "cs-1c-res-art-washington",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "a red cap bearing on its front an artillerist's cross cannon",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the cap of a soldier of the Washington Artillery of New Orleans, marked W. A. on its front",
+"note": "one man of the battery, recognized by his cap; the recollection of a Union lieutenant taken at Gettysburg"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "cs-art-1c:0157",
+"report_id": null,
+"offset": 762650,
+"quote": "who wore a red cap bearing on its front an artillerist's cross cannon and the initials \" W. A.\"",
+"note": "Hinman, Camp and Field, in the account of a Union lieutenant taken prisoner at Gettysburg: on the day the column of prisoners crossed the Potomac, in bivouac on the Virginia shore near Bunker Hill (p. 296), a Confederate soldier wore a red cap bearing on its front an artillerist's cross cannon and the initials W. A., which the narrator recognized as those of the Washington Artillery of New Orleans; the soldier told that his battery had engaged near the Sherfy house. The page before (p. 295) dates the army's crossing 'ten days after the victory of Gettysburg'; p. 296 gives the column's crossing no number of days, so the line states no day (as_of stays null).",
+"anchor": [
+{
+"text": "instantly recognized as belonging to the famous \"Washington Artillery\" of New Orleans",
+"offset": 762843
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0210",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0210",
+"unit_id": "cs-cav-flee",
+"field": "strength",
+"value": {
+"low": 1500,
+"high": 1500,
+"men": "not_stated",
+"text_figure": "1,500 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-03-31",
+"source_id": "cs-cav:0001",
+"report_id": null,
+"offset": 529802,
+"quote": "General Fitzhugh Lee estimated his own brigade at 1,500 men, and that of W. II. F. Lee at 1,200 men.",
+"note": "McClellan: Fitz. Lee's own estimate in his Chancellorsville address, which McClellan says rests on the monthly report of 31 March and is probably an over-estimate.",
+"anchor": [
+{
+"text": "This estimate is based on the monthly report of March 31, 1863, and is probably an over-estimate.",
+"offset": 529923
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0211",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0211",
+"unit_id": "cs-cav-chambliss",
+"field": "strength",
+"value": {
+"low": 1200,
+"high": 1200,
+"men": "not_stated",
+"scope": "W. H. F. Lee's brigade",
+"text_figure": "1,200 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-03-31",
+"source_id": "cs-cav:0001",
+"report_id": null,
+"offset": 529802,
+"quote": "General Fitzhugh Lee estimated his own brigade at 1,500 men, and that of W. II. F. Lee at 1,200 men.",
+"note": "Same sentence of McClellan: Fitz. Lee's estimate of his cousin's brigade.",
+"anchor": [
+{
+"text": "This estimate is based on the monthly report of March 31, 1863",
+"offset": 529923
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0193",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0193",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 4000,
+"high": 4000,
+"men": "not_stated",
+"text_figure": "About four thousand men assembled on that day"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-05-22",
+"source_id": "cs-cav:0001",
+"report_id": null,
+"offset": 613053,
+"quote": "About four thousand men assembled on that day.",
+"note": "McClellan: Stuart reviewed the three brigades of Hampton and the two Lees; Jones' brigade and Robertson's arrived afterwards. Scope: Hampton's brigade and the two Lees' brigades assembled for the review of 22 May.",
+"anchor": [
+{
+"text": "of May, General Stuart reviewed the three",
+"offset": 612861
+},
+{
+"text": "the sound shoes nailed to them. On the 22d of May, General Stuart reviewed the three brigades of Hampton",
+"offset": 612808
+}
+],
+"hedge": {
+"word": "about",
+"bound": "approx"
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0234",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0234",
+"unit_id": "cs-cav-hampton-cobbslegion",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "sabre",
+"weapon_id": null,
+"share": "all",
+"note": "used 'alone' in the charge of 9 June; the pattern is not stated"
+}
+],
+"note": "McClellan: 'His regiment used the sabre alone' (the charge up Fleetwood Hill, 9 June)."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0001",
+"report_id": null,
+"offset": 651056,
+"quote": "His regiment used the sabre alone, and his movement was one of the finest",
+"note": "McClellan on Colonel Young's charge at Brandy Station: the sabre was the weapon used; it does not say what the regiment carried besides. as_of is 9 June 1863, the day of the fight at Brandy Station, which the report dates \"On the morning of the 9th of June\"."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0187",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0187",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 9536,
+"high": 9536,
+"men": "not_stated",
+"scope": "five brigades and the horse artillery",
+"text_figure": "an effective total of 9,536"
+},
+"basis": "effective_total",
+"tier": "documented",
+"as_of": "1863-05-31",
+"source_id": "cs-cav:0001",
+"report_id": null,
+"offset": 687054,
+"quote": "On the monthly return for May 31, 1863, these five brigades and the horse artillery reported an effective total of 9,536.",
+"note": "McClellan on the cavalry at Brandy Station: five brigades and the horse artillery. The cavalry rows of the abstracts of 20 and 31 July (OR27-2 pp. 291-292) are blank; the monthly return of July says 'Not reported on original'.",
+"anchor": [
+{
+"text": "Stuart's adjutant -general. Stuart did lose his",
+"offset": 686189
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0233",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0233",
+"unit_id": "CS.CAV.7VA",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {},
+"total": 30,
+"period": "1863-07-03"
+},
+"basis": "report_statement",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0001",
+"report_id": null,
+"offset": 801602,
+"quote": "The 7th regiment lost in this affair thirty men, only one of whom was captured.",
+"conflict": {
+"key": "cs.cav.7va|casualties|fairfield-3-july",
+"alt": "B"
+},
+"note": "McClellan on the fight at Fairfield (3 July) against the 6th United States Cavalry: thirty men lost, only one of them captured (the aggregate is the figure; the kinds are not given); the History of the Laurel Brigade gives three killed and twenty-one wounded for the same regiment and day. McClellan prints no day for the fight at Fairfield; the day is read from the sequence that the anchor opens: Robertson's command \"had reached Cashtown on the 3d\", orders came at Cashtown that a force should go to Fairfield, and General Jones \"immediately proceeded\" (the History of the Laurel Brigade dates the same fight to 3 July by the artillery \"supporting Pickett in his desperate charge\"), so the line is inferred.",
+"anchor": [
+{
+"text": "He had moved from the vicinity of Berryville on the 1st of July, and proceeding by way of Williamsport and Chambersburg, had reached Cashtown on the 3d.",
+"offset": 799598
+},
+{
+"text": "- Colonel Thomas Marshall, commanding this regiment,",
+"offset": 801359
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0255",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0255",
+"unit_id": "cs-cav-chambliss-9va",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "inferior carbines",
+"weapon_id": null,
+"share": "minority",
+"companies": "three of the companies",
+"note": "partly armed with inferior carbines and pistols by the counties"
+},
+{
+"printed": "sporting guns",
+"weapon_id": null,
+"share": "most",
+"note": "collected by the officers from the people of the country"
+}
+],
+"note": "April 1862, when the regiment was reorganized."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1862-04-01/1862-04-30",
+"source_id": "cs-cav:0002",
+"report_id": null,
+"offset": 22941,
+"quote": "Three of the companies had been partly armed with inferior carbines and pistols by the counties in which they were raised; most of them were supplied with such sporting guns as could be collected by the officers from the people of the country.",
+"note": "Beale, History of the Ninth Virginia Cavalry, chapter II: the state of the regiment in April 1862, background for the arms of 1863 (nothing in the book states the arms of June 1863 in so many words). The book says only 'Near the close of April the regiment reorganized'; as_of is that month. The quoted passage and its anchors give no day; 1 April 1862 and 30 April 1862 are the span the statement describes, not a day the report prints near the quotation.",
+"anchor": [
+{
+"text": "R. L. T. Beale lieutenantcolonel, and Meriwether",
+"offset": 22277
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0205",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0205",
+"unit_id": "cs-cav-chambliss-9va",
+"field": "strength",
+"value": {
+"low": 750,
+"high": 750,
+"men": "not_stated",
+"scope": "regiment",
+"text_figure": "seven hundred and fifty men for duty"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-04-01/1863-05-15",
+"source_id": "cs-cav:0002",
+"report_id": null,
+"offset": 128413,
+"quote": "On reaching this camp the regiment numbered seven hundred and fifty men for duty.",
+"note": "Beale (p. 60) on the camp at Botts' farm near Brandy Station in the spring of 1863: the paragraph opens 'The campaign of 1863 opened about the 1st of April' (the layer prints 'ist') and the sentence of the quote follows on reaching the camp; it prints no day for the count. p. 62 says 'The regiment remained inactive until about the middle of May, when the Federal army advanced', so the arrival that the figure dates lies between about 1 April and about 15 May; both ends are Beale's hedged words, declared as bounds, and the quoted sentence prints no day, so the line is inferred.",
+"anchor": [
+{
+"text": "History of tJie Ninth Virginia Cavalry. found the",
+"offset": 126958
+},
+{
+"text": "The campaign of 1863 opened about the ist of April.",
+"offset": 127997
+},
+{
+"text": "The regiment remained inactive until about the middle of May",
+"offset": 132234
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0209",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0209",
+"unit_id": "CS.CAV.6VA",
+"field": "strength",
+"value": {
+"low": 150,
+"high": 150,
+"men": "not_stated",
+"scope": "men got together by the major to meet the attack of 9 June",
+"text_figure": "about 150 men"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0003",
+"report_id": null,
+"offset": 255121,
+"quote": "Maj. C. E. Flournoy, hastily getting together about 150 men, came rapidly to the rescue.",
+"note": "History of the Laurel Brigade on the Sixth Virginia at Brandy Station (the passage on Colonel Davis of the 8th New York falling). The passage prints no day: the page before it says that \"on the 8th of June ... the Federals were concentrating for an advance next day\" over the fords, and the fight of the Sixth Virginia at Beverly Ford follows at the head of that advance, so the day is 9 June (a day read from the text before the quote; the line is inferred).",
+"hedge": {
+"word": "about",
+"bound": "approx"
+},
+"anchor": [
+{
+"text": "It was met at the ford by Company A of the Sixth Virginia, under Captain Gibson",
+"offset": 254561
+},
+{
+"text": "In the meantime the Sixth Regiment was aroused.",
+"offset": 254989
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0231",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0231",
+"unit_id": "CS.CAV.6VA",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 3
+},
+"wounded": {
+"total": 17
+},
+"missing": {},
+"total": null,
+"period": "1863-07-03"
+},
+"basis": "report_statement",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0003",
+"report_id": null,
+"offset": 297692,
+"quote": "The Seventh Virginia lost three killed and twenty-one wounded. The Sixth Virginia lost three killed and seventeen wounded.",
+"note": "History of the Laurel Brigade on the fight at Fairfield, Pa., against the 6th United States Cavalry; the passage dates the fight by the artillery 'supporting Pickett in his desperate charge' in the next sentence, which is 3 July 1863. The figure is that one day's fight, a component of the return for 1 to 3 July (OR27-2 p. 346), not a rival value of it.",
+"anchor": [
+{
+"text": "Colonel Flournoy at the head",
+"offset": 295566
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0232",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0232",
+"unit_id": "CS.CAV.7VA",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 3
+},
+"wounded": {
+"total": 21
+},
+"missing": {},
+"total": null,
+"period": "1863-07-03"
+},
+"basis": "report_statement",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0003",
+"report_id": null,
+"offset": 297692,
+"quote": "The Seventh Virginia lost three killed and twenty-one wounded. The Sixth Virginia lost three killed and seventeen wounded.",
+"conflict": {
+"key": "cs.cav.7va|casualties|fairfield-3-july",
+"alt": "A"
+},
+"note": "History of the Laurel Brigade on the fight at Fairfield, Pa., against the 6th United States Cavalry (the day is that of Pickett's charge, which the text gives in the next sentence). McClellan gives the 7th Virginia a loss of thirty men, one of them captured. The passage dates the fight by the artillery 'supporting Pickett in his desperate charge' in the next sentence, which is 3 July 1863.",
+"anchor": [
+{
+"text": "Marshall's Report. 156 A",
+"offset": 295927
+}
+],
+"distinct_basis": "This line and the statement on OR27-2 p. 346 count different things (period 1863-07-03 against 1863-07-01/1863-07-03; kinds ['killed', 'wounded'] against ['killed', 'wounded', 'missing']), so their figures are not rival values of one quantity."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0267",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0267",
+"unit_id": "CS.ART.Griffin",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "Griffin's Parrott's",
+"count": null,
+"type_id": null,
+"type_candidates": [
+"10pdr_parrott",
+"20pdr_parrott"
+],
+"note": "Parrott guns; the calibre and the number are not stated; the OCR prints Parrott's"
+}
+],
+"total": null,
+"state": "present",
+"scope": "battery"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-15/1863-06-30",
+"source_id": "cs-cav:0007",
+"report_id": null,
+"offset": 703907,
+"quote": "come within rantje of Griffin's Parrott's",
+"note": "Goldsborough on the Baltimore Light Artillery with Jenkins' brigade at Shippensburg in June 1863. The text gives no day for Shippensburg; it dates only the move toward Winchester ('the 13th of June'), the battle 'the next afternoon' (14 June), 'the day after the battle' when Ewell's corps marched (15 June) and, garbled, the crossing of the Potomac ('[8th of June'); the march to Shippensburg and Carlisle follows the day after the battle and precedes Gettysburg, so as_of is 15 to 30 June 1863. The OCR prints rantje for range. Tier inferred: the window 15 to 30 June is computed from the order of the text and the month edge, not printed.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 15 June 1863 is 'the day after the battle' of Winchester (14 June) that the note computes from the text ('the 13th of June', 'the next afternoon'); 'at early dawn of the 15th' stands 12,100 characters before the quote without the month beside it; the end 30 June is the month edge."
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0268",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0268",
+"unit_id": "CS.ART.Griffin",
+"field": "detachment",
+"value": {
+"companies_absent": [],
+"companies_present": null,
+"attached": "Jenkins' cavalry brigade; at Gettysburg reported to Major Latimer, who assigned it a position left of the Cashtown pike",
+"strength_includes_detachment": null
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "cs-cav:0007",
+"report_id": null,
+"offset": 705623,
+"quote": "Upon arriving at Gettysburg the battery was ordered to report to Major Latimer, who assigned it a position a short distance to the left of the Cashtown pike.",
+"note": "Goldsborough, The Maryland line in the Confederate army, chapter on the Baltimore Light Artillery (Second Maryland Artillery), commanded by Captain W. H. Griffin; the organization table places the battery under the Stuart Horse Artillery. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863.",
+"anchor": [
+{
+"text": "ordered the battery to join Albert G. Jenkins' brigade of cavalry, which was the van of the army in the invasion of Pennsylvania",
+"offset": 701238
+},
+{
+"text": "a shot from Griffin caused them to",
+"offset": 704931
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0172",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0172",
+"unit_id": "cs-cav-jenkins-14va",
+"field": "commander",
+"value": {
+"name": "James Cochrane",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"note": "the volume spells the name Cochrane"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "cs-cav:0009",
+"report_id": null,
+"offset": 2153719,
+"quote": "the Fourteenth Virginia cavalry regiment. Col. James Cochrane. This regiment was part of Jenkins' brigade",
+"note": "Confederate Military History vol. 3, sketch of Captain E. E. Bouldin; the page is not given by the text file. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The sketch does not date Colonel Cochrane's command: 1 to 3 July is the span of the battle read from outside the quote, and on 3 July the same sketch has Captain Bouldin commanding the regiment; the line is inferred.",
+"waive_rules": {
+"ASOF_WIDE": "the only day near the quote is July 3, 1863, for Captain Bouldin's command in the next sentence; the quote gives no day for Colonel Cochrane's command, so the range of the battle is kept"
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0173",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0173",
+"unit_id": "cs-cav-jenkins-14va",
+"field": "commander",
+"value": {
+"name": "E. E. Bouldin",
+"rank": "Captain",
+"rank_printed": "Captain",
+"order": 2,
+"role": "commanded the regiment on 3 July"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0009",
+"report_id": null,
+"offset": 2154013,
+"quote": "On July 3, 1863, he commanded his regiment in the famous cavalry fight between Stuart and Gregg on the Federal right",
+"note": "Confederate Military History vol. 3, sketch of Captain E. E. Bouldin, of Danville, Va., of Company B of the Fourteenth Virginia Cavalry. The quote says 'he' and the sentences before name Captain Bouldin; the sketch prints his initials (E. E.) and no given name, so the identification rests on the surname, the squadron and the regiment named in the anchors. The sketch says only that he commanded his regiment on 3 July and does not call him the senior captain of those engaged.",
+"anchor": [
+{
+"text": "Captain E. E. Bouldin, of Danville, Va., was born in Charlotte county",
+"offset": 2151925
+},
+{
+"text": "B of the Fourteenth Virginia cavalry regiment. Col.",
+"offset": 2153712
+},
+{
+"text": "campaign, and Captain Bouldin, with a squadron",
+"offset": 2153902
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0176",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0176",
+"unit_id": "cs-cav-hampton-2sc",
+"field": "commander",
+"value": {
+"name": "Lipscomb",
+"rank": "Major",
+"rank_printed": "Maj.",
+"order": 2
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0011",
+"report_id": null,
+"offset": 600502,
+"quote": "Major Lipscomb took command and drew off slowly toward Brandy Station",
+"note": "Confederate Military History vol. 5 (South Carolina) on Brandy Station; Lipscomb signs the regiment's report of 11 June. The sentence before the quote places the battle on June 9 (Brandy Station); as_of is that day."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0207",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0207",
+"unit_id": "cs-cav-hampton-1sc",
+"field": "strength",
+"value": {
+"low": 100,
+"high": 100,
+"men": "not_stated",
+"scope": "regiment",
+"text_figure": "about 100 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0011",
+"report_id": null,
+"offset": 626981,
+"quote": "Black had only about 100 men in his regiment.",
+"note": "Confederate Military History vol. 5: the First South Carolina Cavalry on the right of Longstreet's line on 3 July.",
+"hedge": {
+"word": "about",
+"bound": "approx"
+},
+"anchor": [
+{
+"text": "He was weaker in numbers on the 3d than he was on the morning of the ad, and his enemy was stronger by reinforcements and the occupation of the greater of the two Round Tops.",
+"offset": 627167
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0191",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0191",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 8000,
+"high": 10000,
+"men": "not_stated",
+"scope": "all the cavalry at the review of 8 June",
+"text_figure": "numbering eight thousand to ten thousand men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-08",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1037392,
+"quote": "had a grand review of all his cavalry at that point - numbering eight thousand to ten thousand men",
+"note": "Clark vol. 1, chapter on the Ninth North Carolina (First Cavalry): the review by Lee at Brandy Station.",
+"anchor": [
+{
+"text": "indicating oifensive movements. Stuart was in Culpeper",
+"offset": 1037160
+},
+{
+"text": "plains admirably suited for cavalry movements. On the 8th of June General R. E. Lee",
+"offset": 1037291
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0183",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0183",
+"unit_id": "cs-cav-chambliss-2nc",
+"field": "commander",
+"value": {
+"name": "Solomon Williams",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 1,
+"change": {
+"event": "killed",
+"date": "1863-06-09",
+"detail": "killed at Brandy Station"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1039872,
+"quote": "Colonel Sol. Williams, of the Nineteenth North Carolina (Second Cav.), and Lieutenant-Colonel Frank Hampton, of the Second South Carolina, were killed",
+"note": "Clark vol. 1 on the losses of Brandy Station; the table prints no name for the regiment.",
+"anchor": [
+{
+"text": "Georgia, was added to the Hampton Brigade. On the 9th of October Stuart started on his famous horse",
+"offset": 1033653
+},
+{
+"text": "oifensive movements. Stuart was in Culpeper county, around Brandy Station, one of the few large open plains admirably",
+"offset": 1037174
+},
+{
+"text": "and the Rifles - at Fort Macon, before their arriving at Raleigh. Solomon Williams, of Nash, a graduate of the West Point Academy, of the class",
+"offset": 1490771
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0175",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0175",
+"unit_id": "cs-cav-hampton-2sc",
+"field": "commander",
+"value": {
+"name": "M. C. Butler",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"change": {
+"event": "wounded",
+"date": "1863-06-09",
+"detail": "severely wounded at Brandy Station"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1040047,
+"quote": "Brigadier-General W. H. F. Lee, Colonel M. C. Butler, Colonel A. W. Harmon and (acting) Major Rufus Barringer, with many others, were severely wounded",
+"note": "Clark vol. 1 on the losses of Brandy Station (9 June); Lipscomb reports the regiment commanded by Butler on that day. The quote names Colonel M. C. Butler without his regiment; the Second South Carolina is named in the sentence before for Lieutenant-Colonel Hampton, not for Butler, so the unit is tied only by the unit assignment of the line and not by this passage.",
+"anchor": [
+{
+"text": "oifensive movements. Stuart was in Culpeper county, around Brandy Station, one of the few large open plains admirably",
+"offset": 1037174
+},
+{
+"text": "Hampton, of the Second South Carolina, were killed;",
+"offset": 1039987
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0180",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0180",
+"unit_id": "CS.CAV.12VA",
+"field": "commander",
+"value": {
+"name": "A. W. Harmon",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 1,
+"change": {
+"event": "wounded",
+"date": "1863-06-09",
+"detail": "wounded at Brandy Station"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1040110,
+"quote": "Colonel A. W. Harmon and (acting) Major Rufus Barringer, with many others, were severely wounded",
+"note": "Clark vol. 1 on the losses of Brandy Station; the volume spells the name Harmon, the regiment's own report is signed Harman. The table lists neither the 12th Virginia nor a name for it. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote prints no day. The page prints \"On the 8th of June General R. E. Lee had a grand review of all his cavalry\" (2,900 characters before the quotation) and goes on \"The next morning he was to cross the Rappahannock ... At early dawn the Federal cavalry ... forced the passage\", so the fight at Brandy Station in which the wound was received is that of the morning after 8 June, 9 June 1863; the page prints no year near the passage.",
+"anchor": [
+{
+"text": "oifensive movements. Stuart was in Culpeper county, around Brandy Station, one of the few large open plains admirably",
+"offset": 1037174
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0186",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0186",
+"unit_id": "CS.CAV.5NC",
+"field": "commander",
+"value": {
+"name": "Peter G. Evans",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 1,
+"change": {
+"event": "killed",
+"date": null
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-10/1863-06-30",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1040811,
+"quote": "Colonel Peter G. Evans, of the Sixty-third North Carolina (Fifth Cav.), Major John H. Whitaker and Captain W. J. Houston, of the Ninth North Carolina (First Cav.), were killed",
+"note": "Clark vol. 1 on the advance into Pennsylvania: the passage names the regiment ('Colonel Peter G. Evans, of the Sixty-third North Carolina (Fifth Cav.)') and prints no day for the deaths; it places them in the ten days of attacks of Pleasanton at Aldie, Middleburg, Upperville and Fairfax that follow Brandy Station, and the next sentence turns to Gettysburg, July 1st-3d. The line is inferred for the day: as_of takes 10 to 30 June 1863. Stuart's report (OR27-2) says of the fight at Upperville that Colonel [P. G.] Evans, of the Sixty-third North Carolina, 'was, however, severely, and it was feared fatally, wounded, his body falling into the hands of the enemy': a statement of the same man's fate that differs from Clark's 'killed', printed without a day number in the passage held. The line follows Clark and does not reconcile the two.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 10 June 1863 is the day after Brandy Station (9 June) that the passage's 'for ten days resisting incessant attacks of Pleasanton at Aldie, Middleburg, Upperville and Fairfax' counts from (the passage tells of Brandy Station before it); the end 30 June is the day before the Gettysburg sentence ('Gettysburg, July 1st-3d') that follows the quote; the passage gives no day for the deaths (the note says so)."
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0194",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0194",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 0,
+"high": 3000,
+"men": "not_stated",
+"text_figure": "less than three thousand men",
+"note": "less than"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-28",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1042640,
+"quote": "this small cavalry force of less than three thousand men penetrated the enemy's country as far as Carlisle",
+"conflict": {
+"key": "cs-cav-div|strength|three-brigades-with-stuart",
+"alt": "A"
+},
+"note": "Clark vol. 1: the force Stuart took from Brookville on 28 June. Another source gives less than 4,000 for the same three brigades.",
+"anchor": [
+{
+"text": "this account General Stuart had been severely",
+"offset": 1042318
+},
+{
+"text": "Beginning at Brookville, on the 28th of June, this small cavalry force of less than three thousand men penetrated the enemy's country as far as Carlisle, Penn., where it burned the Federal barracks, and in five days and nights fought more than a dozen actions, and finally came out successful",
+"offset": 1042586
+}
+],
+"hedge": {
+"word": "less than",
+"bound": "upper"
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0166",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0166",
+"unit_id": "cs-cav-hampton-1nc",
+"field": "commander",
+"value": {
+"name": "L. S. Baker",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 1,
+"role": "commanded the brigade after Hampton was wounded",
+"change": {
+"event": "assumed_command",
+"date": null,
+"detail": "took command of Hampton's brigade"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1043262,
+"quote": "the command devolved on Colonel Baker, of the Ninth North Carolina (First Cav.), leaving Lieutenant-Colonel Gordon in charge of the latter",
+"note": "Clark vol. 1, chapter on the Ninth North Carolina (First Cavalry): Hampton twice wounded in front of Gettysburg. The quote does not state the day. as_of is 3 July 1863, the day Hampton was wounded: Lee's report (OR27-2-R426 p. 322) puts the engagement of the cavalry 'the day after its arrival at Gettysburg' ('In this action Brigadier-General Hampton was seriously wounded'), and Stuart's report (OR27-2-R565 p. 698) puts the fight in which Hampton 'was seriously wounded twice' on the morning of July 3. Clark's passage dates only Stuart's junction with Lee ('until the second day of the Gettysburg fight, July 2d'; SHSP-05 has Stuart's three brigades reach Gettysburg on 2 July) and the brigade's successful fight of the afternoon of the 2d, not the wound. The text around the quote states no day for the change of command, so change.date is null.",
+"supersedes": "cs-cav:0024",
+"anchor": [
+{
+"text": "interest. The colonel and lieutenant-colonel, Robert Ransom and Lawrence S. Baker, were fresh from the cavalry of the United States Army, while",
+"offset": 1023489
+},
+{
+"text": "Brigade bore the brunt of a severe fight, in which General Hampton himself was twice painfully wounded, and",
+"offset": 1043136
+}
+],
+"derived_from": [
+"cs-cav:0024"
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0167",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0167",
+"unit_id": "cs-cav-hampton-1nc",
+"field": "commander",
+"value": {
+"name": "J. B. Gordon",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieutenant-Colonel",
+"order": 2,
+"role": "in charge of the regiment while Baker commanded the brigade",
+"change": {
+"event": "assumed_command",
+"date": null,
+"detail": "left in charge of the regiment"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0014",
+"report_id": null,
+"offset": 1043262,
+"quote": "the command devolved on Colonel Baker, of the Ninth North Carolina (First Cav.), leaving Lieutenant-Colonel Gordon in charge of the latter",
+"note": "Clark vol. 1: the second name of the table (Gordon) is the lieutenant colonel left in charge of the regiment when the command devolved on Baker; the text gives no first name. The quote prints no day for the change of command. as_of is 3 July 1863, the day Hampton was wounded: Lee's report (OR27-2-R426 p. 322) puts the engagement of the cavalry 'the day after its arrival at Gettysburg' ('In this action Brigadier-General Hampton was seriously wounded'), and Stuart's report (OR27-2-R565 p. 698) puts the fight in which Hampton 'was seriously wounded twice' on the morning of July 3. Clark's passage dates only Stuart's junction with Lee ('until the second day of the Gettysburg fight, July 2d') and the brigade's successful fight of the afternoon of the 2d, not the wound. The line is inferred: the day is read from those two reports and not from the quote or its anchor. The text around the quote states no day for the change of command, so change.date is null.",
+"anchor": [
+{
+"text": "to special duty. This also caused the promotion of Lieutenant-Colonel J. B. Gordon to Brigadier-General, who was put in charge of a North Carolina",
+"offset": 1045169
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0208",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0208",
+"unit_id": "cs-cav-chambliss-2nc",
+"field": "strength",
+"value": {
+"low": 40,
+"high": 40,
+"men": "not_stated",
+"scope": "remnant gathered on the morning of 3 July",
+"text_figure": "a force of forty men"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0015",
+"report_id": null,
+"offset": 242513,
+"quote": "On the morning of 3 July, gathering up the fragments left from Hanover and what was available from the wagon train. Captain Graham, as officer commanding, had a force of forty men.",
+"note": "Clark vol. 2, Graham's chapter: the regiment after its losses at Hanover on 30 June ('hardly thirty men escaped being killed or captured'). The quoted passage names Captain Graham but not the regiment or its number; the unit (the 2d North Carolina Cavalry, Nineteenth North Carolina Troops) is read from the chapter heading, so the line is inferred."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0184",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0184",
+"unit_id": "cs-cav-chambliss-2nc",
+"field": "commander",
+"value": {
+"name": "W. A. Graham, Jr.",
+"rank": "Captain",
+"rank_printed": "Captain",
+"order": 2,
+"role": "officer commanding the remnant of the regiment on 3 July",
+"change": {
+"event": "wounded",
+"date": "1863-07-03",
+"detail": "wounded while supporting a section of Breathed's battery"
+}
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0015",
+"report_id": null,
+"offset": 242650,
+"quote": "Captain Graham, as officer commanding, had a force of forty men. That afternoon, while supporting a section of Breathed's Battery, he was wounded.",
+"note": "Clark vol. 2, Captain Graham's chapter on the Nineteenth North Carolina (Second Cavalry); Graham is the author.",
+"anchor": [
+{
+"text": "Second Lieutenants, John C. Baker and James A. Cole. Company K - Captain, W. A. Graham, Jr. ; First Lieutenant, John P. Lockhart; Second Lieutenants,",
+"offset": 220055
+},
+{
+"text": "all the intermission allowed. On the morning of 3 July, gathering up the fragments left from Hanover and",
+"offset": 242478
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0185",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0185",
+"unit_id": "cs-cav-chambliss-2nc",
+"field": "commander",
+"value": {
+"name": "Joseph Baker",
+"rank": "Lieutenant",
+"rank_printed": "Lieutenant",
+"order": 3,
+"role": "Company D; command of the regiment devolved on him",
+"change": {
+"event": "assumed_command",
+"date": "1863-07-03",
+"detail": "command devolved on him when Graham was wounded"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-cav:0015",
+"report_id": null,
+"offset": 242969,
+"quote": "The command of the regiment devolved upon Lieutenant Jos. Baker, Company D.",
+"note": "Clark vol. 2, Graham's chapter. The quote names Lieutenant Jos. Baker, Company D, and says 'the regiment'; the Second North Carolina is named by the report and not by the sentence, so the unit is tied by the report and not by one anchor.",
+"anchor": [
+{
+"text": "all the intermission allowed. On the morning of 3 July, gathering up the fragments left from Hanover and",
+"offset": 242478
+},
+{
+"text": "wagon train. Captain Graham, as officer commanding,",
+"offset": 242635
+},
+{
+"text": "loss of the regiment was inconsiderable, but it was here that Lieutenant Joseph Baker, of Company D, was either killed or captured, and his fate",
+"offset": 249095
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0192",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0192",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 8500,
+"high": 8500,
+"men": "not_stated",
+"scope": "Confederate cavalry including the horse artillery, 9 June",
+"text_figure": "the effective total numbered about 8,500 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1137200,
+"quote": "on the Confederate side, including the horse artillery, the effective total numbered about 8,500 men",
+"note": "Clark vol. 3, Lieutenant Shaw on the Fifty-ninth North Carolina (Fourth Cavalry) at Brandy Station.",
+"anchor": [
+{
+"text": "5 June General Stuart, surrounded by a",
+"offset": 1134958
+},
+{
+"text": "Though the light continued nearly throughout this long day of 9 June",
+"offset": 1137317
+}
+],
+"hedge": {
+"word": "about",
+"bound": "approx"
+}
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0248",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0248",
+"unit_id": "CS.CAV.5NC",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "very little clothes except what they got from home",
+"item_id": null,
+"share": null
+}
+],
+"statement": "The Confederates had no tent, no fly cloths, and very little clothes except what they got from home"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1334373,
+"quote": "The Confederates had no tent, no fly cloths, and very little clothes except what they got from home.",
+"note": "Clark vol. 3, Major Galloway of the Sixty-third North Carolina: written of the Confederate cavalry in general; the kit field is the nearest of the twelve (clothes in general); no date is given. The passage gives no date, so the line carries none."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0245",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0245",
+"unit_id": "CS.CAV.5NC",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "an English carbine",
+"weapon_id": null,
+"share": "all",
+"note": "muzzle-loading, as the author says; the maker and pattern are not stated"
+}
+],
+"note": "Galloway's account (Clark vol. 3 pp. 542-543, in the chapter of the Sixty-third North Carolina, Fifth Cavalry) of the arms issued to the Confederate trooper in general."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1334782,
+"quote": "Confederate trooper had issued to him a saddle, a haversack, a canteen, a part of a bridle, an English carbine, a",
+"note": "Clark vol. 3, Major Galloway of the Sixty-third North Carolina (Fifth Cavalry): written of the Confederate trooper in general, in the chapter of his own regiment; no date is given. The sentence runs over a page break (the OCR of the next page prints 'londescript' for 'nondescript'). The passage gives no date, so the line carries none."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0247",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0247",
+"unit_id": "CS.CAV.5NC",
+"field": "dress",
+"kit_field": "accoutrements",
+"value": {
+"items": [
+{
+"printed": "a saddle, a haversack, a canteen, a part of a bridle",
+"item_id": null,
+"share": "all",
+"note": "as issued to the trooper"
+}
+],
+"statement": "issued a saddle, a haversack, a canteen, a part of a bridle"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1334782,
+"quote": "Confederate trooper had issued to him a saddle, a haversack, a canteen, a part of a bridle, an English carbine, a",
+"note": "Clark vol. 3, Major Galloway: written of the Confederate trooper in general, in the chapter of his own regiment; no date is given. The passage gives no date, so the line carries none."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0197",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0197",
+"unit_id": "cs-cav-robertson",
+"field": "strength",
+"value": {
+"low": 1068,
+"high": 1068,
+"men": "enlisted_only",
+"scope": "Robertson's brigade (the 4th and 5th North Carolina)",
+"enlisted": 1068,
+"text_figure": "1,068 effective mounted men"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1366706,
+"quote": "constituted Robertson's Brigade in Virginia and jointly numbered 1,068 \"effective mounted men\" and 67 officers",
+"note": "Clark vol. 3, chapter on the Sixty-third North Carolina (Fifth Cavalry): figures of the opening of the campaign, which the author cites to the Official Records ('Vol. 40, p. 823') without a date. The quote prints no day: the span is bounded by the sentence before the quote, which puts the regiments' arrival in Virginia in May 1863 (the month, no day), and by the review of 8 June 1863 printed about 1,000 characters after the quote, so the line is inferred.",
+"anchor": [
+{
+"text": "Lee's own selection. The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry), constituted Robertson's Brigade",
+"offset": 1366596
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0198",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0198",
+"unit_id": "cs-cav-robertson",
+"field": "strength",
+"value": {
+"low": 67,
+"high": 67,
+"men": "officers_only",
+"scope": "Robertson's brigade (the 4th and 5th North Carolina)",
+"officers": 67,
+"text_figure": "67 officers"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1366706,
+"quote": "constituted Robertson's Brigade in Virginia and jointly numbered 1,068 \"effective mounted men\" and 67 officers",
+"note": "Same sentence of Clark vol. 3: 67 officers beside the 1,068 effective mounted men. the chapter prints no day for the figures: the span runs from the regiments' arrival in Virginia in May 1863 (the month, no day) to the review of 8 June 1863 printed about 1,000 characters after the quote, so the line is inferred. The passage calls only the 1,068 men 'effective mounted men'; the officers are counted beside them and the passage does not say that they are effective, so effective_total is the nearest kind for a count given with the effective figure, not a label the passage puts on the officers.",
+"anchor": [
+{
+"text": "Lee's own selection. The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry), constituted Robertson's Brigade",
+"offset": 1366596
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0199",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0199",
+"unit_id": "CS.CAV.4NC",
+"field": "strength",
+"value": {
+"low": 568,
+"high": 568,
+"men": "enlisted_only",
+"scope": "regiment",
+"enlisted": 568,
+"text_figure": "568 men"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1366922,
+"quote": "The Fifty-ninth had 568 men and 36 officers, and the Sixty-third 500 men and 31 officers",
+"note": "Clark vol. 3: the Fifty-ninth North Carolina is the 4th Cavalry; the figures are the effective mounted men of the preceding sentence. The span is that of the brigade line. The anchor carries the sentence that names the regiments: 'The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry)'. The line is inferred because its span of as_of is that of the brigade line and the sentence prints no day.",
+"anchor": [
+{
+"text": "The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry), constituted Robertson's Brigade in Virginia and jointly numbered 1,068",
+"offset": 1366621
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0200",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0200",
+"unit_id": "CS.CAV.4NC",
+"field": "strength",
+"value": {
+"low": 36,
+"high": 36,
+"men": "officers_only",
+"scope": "regiment",
+"officers": 36,
+"text_figure": "36 officers"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1366922,
+"quote": "The Fifty-ninth had 568 men and 36 officers, and the Sixty-third 500 men and 31 officers",
+"note": "Clark vol. 3, same sentence. The passage calls only the 1,068 men 'effective mounted men'; the officers are counted beside them and the passage does not say that they are effective, so effective_total is the nearest kind for a count given with the effective figure, not a label the passage puts on the officers. The anchor carries the sentence that names the regiments: 'The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry)'. The line is inferred because its span of as_of is that of the brigade line and the sentence prints no day.",
+"anchor": [
+{
+"text": "The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry), constituted Robertson's Brigade in Virginia and jointly numbered 1,068",
+"offset": 1366621
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0201",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0201",
+"unit_id": "CS.CAV.5NC",
+"field": "strength",
+"value": {
+"low": 500,
+"high": 500,
+"men": "enlisted_only",
+"scope": "regiment",
+"enlisted": 500,
+"text_figure": "500 men"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1366922,
+"quote": "The Fifty-ninth had 568 men and 36 officers, and the Sixty-third 500 men and 31 officers",
+"note": "Clark vol. 3: the Sixty-third North Carolina is the 5th Cavalry. The anchor carries the sentence that names the regiments: 'The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry)'. The line is inferred because its span of as_of is that of the brigade line and the sentence prints no day.",
+"anchor": [
+{
+"text": "The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry), constituted Robertson's Brigade in Virginia and jointly numbered 1,068",
+"offset": 1366621
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0202",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0202",
+"unit_id": "CS.CAV.5NC",
+"field": "strength",
+"value": {
+"low": 31,
+"high": 31,
+"men": "officers_only",
+"scope": "regiment",
+"officers": 31,
+"text_figure": "31 officers"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1366922,
+"quote": "The Fifty-ninth had 568 men and 36 officers, and the Sixty-third 500 men and 31 officers",
+"note": "Clark vol. 3, same sentence. The passage calls only the 1,068 men 'effective mounted men'; the officers are counted beside them and the passage does not say that they are effective, so effective_total is the nearest kind for a count given with the effective figure, not a label the passage puts on the officers. The anchor carries the sentence that names the regiments: 'The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry)'. The line is inferred because its span of as_of is that of the brigade line and the sentence prints no day.",
+"anchor": [
+{
+"text": "The Fifty-ninth and Sixty-third North Carolina (Fourth and Fifth Cavalry), constituted Robertson's Brigade in Virginia and jointly numbered 1,068",
+"offset": 1366621
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0203",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0203",
+"unit_id": "cs-cav-hampton-1nc",
+"field": "strength",
+"value": {
+"low": 534,
+"high": 534,
+"men": "officers_and_men",
+"scope": "regiment",
+"text_figure": "534 officers and men"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1367089,
+"quote": "except the Ninth North Carolina (First Cavalry) and the Ninth Virginia, which had, respectively, 534 officers and men Sixty-Third Regiment. 557 and 616 officers and mien.",
+"note": "Clark vol. 3 (the quote runs over a page break); the kind of figure is not stated. The text cites the Official Records (Vol. 40, p. 823) without a date. The quoted passage and its anchors give no day; 8 June 1863 is printed in the same chapter (the review at Brandy Station); the start of the range is the month, May 1863 (\"to Virginia, in May, 1863\"), taken as 1 May. The passage names two regiments and prints two figures after 'respectively': 534 officers and men for the Ninth North Carolina (First Cavalry), the first named, and 616 for the Ninth Virginia; 'Sixty-Third Regiment. 557' between them is the running head of the page, not a figure."
+}
+},
+{
+"sample": "fp",
+"id": "cs-cav:0204",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0204",
+"unit_id": "cs-cav-chambliss-9va",
+"field": "strength",
+"value": {
+"low": 616,
+"high": 616,
+"men": "officers_and_men",
+"scope": "regiment",
+"text_figure": "616 officers and men"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-05-01/1863-06-08",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1367089,
+"quote": "except the Ninth North Carolina (First Cavalry) and the Ninth Virginia, which had, respectively, 534 officers and men Sixty-Third Regiment. 557 and 616 officers and mien.",
+"note": "Clark vol. 3 (the quote runs over a page break); the kind of figure is not stated. The quoted passage and its anchors give no day; 8 June 1863 is printed in the same chapter (the review at Brandy Station); the start of the range is the month, May 1863 (\"to Virginia, in May, 1863\"), taken as 1 May."
+}
+}
+]
