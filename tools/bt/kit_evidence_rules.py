@@ -93,6 +93,7 @@ RULE_CODES = RULE_CODES + ('CROP_TOKEN_MISSING', 'NOTE_LEAF_LOCATOR', 'SOURCE_BE
 RULE_CODES = RULE_CODES + ('NOTE_MEADE_MISQUOTE', 'NOTE_PAGE_BEYOND_REPORT', 'NOTE_DPI_RECORD', 'CROP_TOKEN_ABSENT', 'NOTE_SPAN_ONE_DATE', 'AS_OF_CONTEXT_AFTER')          # QC 27, part A (kit_evidence_qc27a.py)
 RULE_CODES = RULE_CODES + ('BADGE_COLOUR_BY_DIVISION', 'BADGE_START_UNPLACED', 'ROW_PAIR_SCOPE', 'SAME_FIGURE_TWO_UNITS', 'NOTE_PAGE_END_NO_FIELD', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')          # FP1 fix lane E (kit_evidence_fp1e.py)
 RULE_CODES = RULE_CODES + ('PAGE_RANGE_DETERMINABLE',)          # QC 27, part C (kit_evidence_qc27c.py)
+RULE_CODES = RULE_CODES + ('NOTE_LAYER_ORDER_FALSE', 'NOTE_LAYER_MISQUOTE', 'STRENGTH_CAVEAT_NOT_CARRIED', 'SCAN_HELD_WAIVER_FALSE', 'TIME_OF_DAY_NOTE_VS_BASIS')          # FP1 fix lane C (kit_evidence_fp1c.py)
 RULE_CODES = RULE_CODES + ('MEN_SPLIT_UNPRINTED', 'DOC_TABLE_DESIGNATION_UNANCHORED', 'VALUE_NOTE_GLOSS')          # QC 24, part C (kit_evidence_qc24c.py)
 RULE_CODES = RULE_CODES + ('NOTE_BRIGADE_ARRIVAL', 'NOTE_TEMPLATE_DAY', 'REVISED_STATEMENT_NO_KEY', 'NOTE_PAGE_OF_PASSAGE', 'NOTE_SOURCE_NOT_HELD', 'NOTE_EDIT_HISTORY')          # QC 23, part A (kit_evidence_qc23a.py)
 RULE_CODES = RULE_CODES + ('NOTE_QUOTE_UNPRINTED', 'NOTE_PAGE_OF_CLAIM', 'NOTE_DAYHOUR_UNPRINTED', 'NOTE_NAME_UNPRINTED', 'NOTE_DISTANCE_OF_CLAIM')          # QC 24, part A (kit_evidence_qc24a.py, kit_evidence_noteclaims.py)
@@ -110,6 +111,7 @@ ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UN
 
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 ADVISORY = ADVISORY + ('SAME_FIGURE_TWO_UNITS', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')     # FP1 lane E: these four also fire in groups that lane E does not own (FAMILIES-OTHER-E.json): warnings until the owning lanes fix their hits; promote to errors afterwards
+ADVISORY = ADVISORY + ('SCAN_HELD_WAIVER_FALSE', 'TIME_OF_DAY_NOTE_VS_BASIS')     # FP1 lane C: the hits that remain stand in groups of other lanes (us-1c:0407, us-2c-2d3d:0432, us-5c:0231; FAMILIES-OTHER-C.json); the coordinator promotes them to error when those lanes have landed
 
 
 def level(code):

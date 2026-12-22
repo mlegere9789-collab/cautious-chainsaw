@@ -40,13 +40,14 @@ export const FILM_PLATE_FADE = Object.freeze({ near: 300, far: 900 });
 // Round 14 (DEC-CIN14-6): THE MASS READS IN ITS ARMY'S COLOUR. Past 300 m of the film view a line of men is 2 to 4 pixels and the tier-coloured (violet) fill of the plate was all the eye saw of a division. From FILM_PLATE_ARMY.from to .to metres the FILL of the plate goes over to the
 // army's generic coat colour (the palette's Union dark-blue and Confederate grey, the same table the men are dressed from) at FILM_PLATE_ARMY.alpha; the outline keeps the tier's colour and pattern, the glyph and the label stay, so the tier is marked as before (never by colour alone).
 // A unit with no side keeps the tier colour. No man is dropped, nothing is drawn per man: the plate is the unit's footprint. Presentation only, reversible by these constants.
-export const FILM_PLATE_ARMY = Object.freeze({ from: 300, to: 600, alpha: 0.26, union: '#2f3d63', confederate: '#7d7f77' });
+// Round 15 (DEC-CIN15-1): the army fill was the heaviest thing in the picture at 400 to 650 m (dark blue-grey slabs over the ground between the ranks): alpha 0.15 (from 0.26), and it gives way with the share of the picture the plate takes (plateFillScale, as the tier fill does) and with the distance beyond FILM_PLATE_FADE.near.
+export const FILM_PLATE_ARMY = Object.freeze({ from: 300, to: 600, alpha: 0.15, union: '#2f3d63', confederate: '#7d7f77' });
 const hex3 = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 // the fill of a plate in the film view: its colour (a '#rrggbb' string) and alpha (0..1) at `dist`, given the tier colour, the alpha it would have had and the unit's side
-export function filmPlateFill(dist, tierColor, tierAlpha, side) {
+export function filmPlateFill(dist, tierColor, tierAlpha, side, scale = 1) {
   const A = FILM_PLATE_ARMY, army = A[side]; if (!army || dist <= A.from) return { color: tierColor, alpha: tierAlpha };
   const t0 = Math.min(1, (dist - A.from) / (A.to - A.from)), k = t0 * t0 * (3 - 2 * t0), a = hex3(tierColor), b = hex3(army), m = a.map((v, i) => Math.round(v + (b[i] - v) * k));
-  return { color: '#' + m.map(v => v.toString(16).padStart(2, '0')).join(''), alpha: tierAlpha + (A.alpha - tierAlpha) * k };
+  return { color: '#' + m.map(v => v.toString(16).padStart(2, '0')).join(''), alpha: tierAlpha + (A.alpha * scale - tierAlpha) * k };
 }
 export const FILM_PLATE_FAR = Object.freeze({ fill: 0.1, haloW: 1.0, lineW: 0.8 });
 export function filmPlateAt(dist) {
@@ -125,7 +126,7 @@ export class Overlay {
         const tier = units[i].tier, S = TIER_STYLE[tier], big = p[2] < 2200; let drawn = false;
         if (big && this.corners(i, 1.5) === 4) {
           const s = this.sx, area = Math.abs((s[0] * s[3] - s[1] * s[2]) + (s[2] * s[5] - s[3] * s[4]) + (s[4] * s[7] - s[5] * s[6]) + (s[6] * s[1] - s[7] * s[0])) / 2;
-          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); const FP = this.cinema && this.filmMark !== false ? filmPlateAt(p[2]) : null; const fa = 0x33 * plateFillScale(Math.min(1, area / (w * h))) * (FP ? FP.fill : 1), ff = FP ? filmPlateFill(p[2], S.color, fa / 255, units[i].side) : null; c.fillStyle = ff ? ff.color + Math.round(255 * ff.alpha).toString(16).padStart(2, '0') : S.color + Math.round(fa).toString(16).padStart(2, '0'); c.fill(); this.halo(c, FP ? FP.haloW : 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); if (FP) c.lineWidth = FP.lineW; c.stroke(); c.lineWidth = 1.4; c.setLineDash([]); drawn = true; }
+          if (area > 140) { c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(s[2], s[3]); c.lineTo(s[4], s[5]); c.lineTo(s[6], s[7]); c.closePath(); const FP = this.cinema && this.filmMark !== false ? filmPlateAt(p[2]) : null; const fa = 0x33 * plateFillScale(Math.min(1, area / (w * h))) * (FP ? FP.fill : 1), ff = FP ? filmPlateFill(p[2], S.color, fa / 255, units[i].side, plateFillScale(Math.min(1, area / (w * h)))) : null; c.fillStyle = ff ? ff.color + Math.round(255 * ff.alpha).toString(16).padStart(2, '0') : S.color + Math.round(fa).toString(16).padStart(2, '0'); c.fill(); this.halo(c, FP ? FP.haloW : 3.6); c.strokeStyle = S.color; c.setLineDash(S.dash); if (FP) c.lineWidth = FP.lineW; c.stroke(); c.lineWidth = 1.4; c.setLineDash([]); drawn = true; }
         }
         if (!drawn) { const r = 5; GLYPH[S.glyph](c, p[0], p[1], r); c.fillStyle = S.color + '55'; c.fill(); this.halo(c, 3.2); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
         if (st.act && st.act[i] === 'fire') this.drawFireCue(c, i, p, units[i], tMin);                                                       // round 8: the cue of a regiment that is firing, in the tier of its window

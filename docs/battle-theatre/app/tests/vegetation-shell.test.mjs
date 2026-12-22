@@ -108,3 +108,25 @@ test('round 14: a ground-cover triangle is within 0.2 m of the height field for 
     e.sort((a, b) => a - b); return e[Math.floor(e.length * 0.95)]; };
   const p12 = dev(D), p40 = dev(buildDecals(M, FLAT, { cell: 40 })); assert.ok(p12 < 0.2, '12 m squares, 95th percentile above the plane: ' + p12.toFixed(3)); assert.ok(p40 > p12 * 1.5, '40 m squares: ' + p40.toFixed(3));
 });
+
+// Round 15 (DEC-CIN15-4): the cover follows the ground where it bends inside a square, without cracks (refineCover, mesh.mjs; buildDecals with opts.height)
+import { refineCover } from '../src/ext/vegetation/mesh.mjs';
+test('round 15: refineCover cuts a bumpy square along split EDGES: the area is kept, every inner edge is shared (no T-junction), the plane follows the bump, and a flat square is left alone', () => {
+  const bump = (x, z) => 2.5 * Math.exp(-((x - 9) ** 2 + (z - 5) ** 2) / 6), flat = () => 3;
+  const sq = () => [0, 0, 12, 0, 12, 12, 0, 0, 12, 12, 0, 12], area = t => { let s = 0; for (let k = 0; k < t.length; k += 6) s += Math.abs((t[k + 2] - t[k]) * (t[k + 5] - t[k + 1]) - (t[k + 4] - t[k]) * (t[k + 3] - t[k + 1])) / 2; return s; };
+  const F = sq(); refineCover(F, 0, flat); assert.deepEqual(F, sq(), 'a flat square is not cut');
+  const T = sq(); refineCover(T, 0, bump, 0.25, 1.5, 6); assert.ok(T.length / 6 > 2 && T.length / 6 < 400, 'triangles: ' + T.length / 6); assert.ok(Math.abs(area(T) - 144) < 1e-6, 'area ' + area(T));
+  const E = new Map(), add = (a, b, c, d) => { const k = a + ',' + b + ',' + c + ',' + d; E.set(k, (E.get(k) || 0) + 1); };
+  for (let k = 0; k < T.length; k += 6) for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; add(T[k + 2 * i], T[k + 2 * i + 1], T[k + 2 * j], T[k + 2 * j + 1]); }
+  let lone = 0; for (const [k] of E) { const [a, b, c, d] = k.split(',').map(Number), onB = (a === 0 && c === 0) || (a === 12 && c === 12) || (b === 0 && d === 0) || (b === 12 && d === 12); if (!E.has([c, d, a, b].join(',')) && !onB) lone++; }
+  assert.equal(lone, 0, 'an inner edge has no twin: a T-junction');
+  const centreDev = Tr => { let w = 0; for (let k = 0; k < Tr.length; k += 6) { const hs = [0, 1, 2].map(i => bump(Tr[k + 2 * i], Tr[k + 2 * i + 1])), cx = (Tr[k] + Tr[k + 2] + Tr[k + 4]) / 3, cz = (Tr[k + 1] + Tr[k + 3] + Tr[k + 5]) / 3; w = Math.max(w, Math.abs(bump(cx, cz) - (hs[0] + hs[1] + hs[2]) / 3)); } return w; };
+  assert.ok(centreDev(T) * 2 < centreDev(sq()), 'the plane at the centre of every piece is within ' + centreDev(T).toFixed(2) + ' m of the bump (the unrefined square: ' + centreDev(sq()).toFixed(2) + ')');
+});
+test('round 15: on the real ground the refined cover keeps the area, grows less than 2x, and leaves several times less terrain above the plane', () => {
+  const Dr = buildDecals(M, FLAT, { height: (x, z) => TER.h(x, z) }), ar = Dm => { let s = 0; for (let t = 0; t < Dm.triangles; t++) { const o = t * 12; s += Math.abs((Dm.verts[o + 4] - Dm.verts[o]) * (Dm.verts[o + 9] - Dm.verts[o + 1]) - (Dm.verts[o + 8] - Dm.verts[o]) * (Dm.verts[o + 5] - Dm.verts[o + 1])) / 2; } return s; };
+  assert.ok(Math.abs(ar(Dr) - ar(D)) < 1e-3 * ar(D), 'area kept: ' + ar(Dr) + ' vs ' + ar(D)); assert.ok(Dr.triangles > D.triangles && Dr.triangles < 2 * D.triangles, 'triangles ' + D.triangles + ' to ' + Dr.triangles);
+  const lap = (x, z, s) => Math.abs(TER.h(x + s, z) + TER.h(x - s, z) + TER.h(x, z + s) + TER.h(x, z - s) - 4 * TER.h(x, z)), lift = (x, z) => 0.05 + 0.044 + Math.min(0.3 * lap(x, z, 6), 1.2);      // the vertex shader's lift 40 m from the camera
+  const poke = Dm => { let n = 0, bad = 0; const step = Math.max(1, Math.floor(Dm.triangles / 20000)); for (let t = 0; t < Dm.triangles; t += step) { const o = t * 12, P = [0, 1, 2].map(i => [Dm.verts[o + 4 * i], Dm.verts[o + 4 * i + 1]]), L = P.map(([x, z]) => TER.h(x, z) + lift(x, z)); for (const b of [[1 / 3, 1 / 3, 1 / 3], [.6, .2, .2], [.2, .6, .2], [.2, .2, .6]]) { const x = b[0] * P[0][0] + b[1] * P[1][0] + b[2] * P[2][0], z = b[0] * P[0][1] + b[1] * P[1][1] + b[2] * P[2][1]; n++; if (TER.h(x, z) - (b[0] * L[0] + b[1] * L[1] + b[2] * L[2]) > 0.1) bad++; } } return bad / n; };
+  const p0 = poke(D), p1 = poke(Dr); assert.ok(p1 * 4 < p0, 'terrain more than 0.1 m above the cover: ' + (100 * p0).toFixed(3) + ' percent before, ' + (100 * p1).toFixed(3) + ' after');
+});

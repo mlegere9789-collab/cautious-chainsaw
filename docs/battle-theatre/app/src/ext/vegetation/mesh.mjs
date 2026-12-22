@@ -37,6 +37,50 @@ export const clipRect = (pts, x0, z0, x1, z1) => clipPlane(clipPlane(clipPlane(c
 const area2 = pts => { let a = 0; const n = pts.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n; a += pts[2 * i] * pts[2 * j + 1] - pts[2 * j] * pts[2 * i + 1]; } return a / 2; };
 
 /**
+ * Round 15 (DEC-CIN15-4): the cover follows the ground where the ground bends inside a square, WITHOUT cracks. `tri` is a flat list of triangles (x, z pairs) from index `from`; up to `rounds` times,
+ * an EDGE is split at its middle when the ground height there departs from the straight line between its two ends by more than `tol` metres, or when a triangle that has it as its longest edge departs from
+ * the ground at seven interior points by more than `tol` (the edge is then "forced"). Whether an edge is split is a function of the edge alone (its two ends, and the set of forced edges), so the two triangles
+ * on either side of it agree and no T-junction opens; each triangle is cut by the pattern of its split edges (1: two triangles, 2: three, 3: four). No edge shorter than 2 x `minEdge` is split. The result replaces
+ * tri[from..]. Pure: no GPU, no data; `height(x, z)` is the terrain's height function.
+ */
+export function refineCover(tri, from, height, tol = 0.25, minEdge = 3, rounds = 3) {
+  const W = [[1 / 3, 1 / 3, 1 / 3], [.5, .5, 0], [0, .5, .5], [.5, 0, .5], [.7, .15, .15], [.15, .7, .15], [.15, .15, .7]], MINL2 = 4 * minEdge * minEdge;
+  const key = (x1, z1, x2, z2) => { const a = x1 < x2 || (x1 === x2 && z1 <= z2); return a ? x1 + ',' + z1 + ',' + x2 + ',' + z2 : x2 + ',' + z2 + ',' + x1 + ',' + z1; };
+  let cur = tri.slice(from);
+  for (let round = 0; round < rounds; round++) {
+    const forced = new Set(), memo = new Map();
+    const edgeSplit = (x1, z1, x2, z2) => {                                    // by the edge alone: long enough and its middle is off the straight line
+      if ((x2 - x1) ** 2 + (z2 - z1) ** 2 <= MINL2) return false; const k = key(x1, z1, x2, z2); let v = memo.get(k);
+      if (v === undefined) { v = forced.has(k) || Math.abs(height((x1 + x2) / 2, (z1 + z2) / 2) - (height(x1, z1) + height(x2, z2)) / 2) > tol; memo.set(k, v); } return v;
+    };
+    for (let k = 0; k < cur.length; k += 6) {                                  // pass 1: triangles that bend inside force their longest edge
+      const x1 = cur[k], z1 = cur[k + 1], x2 = cur[k + 2], z2 = cur[k + 3], x3 = cur[k + 4], z3 = cur[k + 5];
+      const d12 = (x2 - x1) ** 2 + (z2 - z1) ** 2, d23 = (x3 - x2) ** 2 + (z3 - z2) ** 2, d31 = (x1 - x3) ** 2 + (z1 - z3) ** 2, m = Math.max(d12, d23, d31); if (m <= MINL2) continue;
+      const h1 = height(x1, z1), h2 = height(x2, z2), h3 = height(x3, z3); let dev = 0;
+      for (const b of W) { const e = Math.abs(height(b[0] * x1 + b[1] * x2 + b[2] * x3, b[0] * z1 + b[1] * z2 + b[2] * z3) - (b[0] * h1 + b[1] * h2 + b[2] * h3)); if (e > dev) dev = e; }
+      if (dev > tol) forced.add(m === d12 ? key(x1, z1, x2, z2) : m === d23 ? key(x2, z2, x3, z3) : key(x3, z3, x1, z1));
+    }
+    const out = []; let changed = false;
+    for (let k = 0; k < cur.length; k += 6) {                                  // pass 2: cut each triangle by the pattern of its split edges
+      const ax = cur[k], az = cur[k + 1], bx = cur[k + 2], bz = cur[k + 3], cx = cur[k + 4], cz = cur[k + 5];
+      const sAB = edgeSplit(ax, az, bx, bz), sBC = edgeSplit(bx, bz, cx, cz), sCA = edgeSplit(cx, cz, ax, az), n = (sAB ? 1 : 0) + (sBC ? 1 : 0) + (sCA ? 1 : 0);
+      if (!n) { out.push(ax, az, bx, bz, cx, cz); continue; } changed = true;
+      const abx = (ax + bx) / 2, abz = (az + bz) / 2, bcx = (bx + cx) / 2, bcz = (bz + cz) / 2, cax = (cx + ax) / 2, caz = (cz + az) / 2;
+      if (n === 3) out.push(ax, az, abx, abz, cax, caz, abx, abz, bx, bz, bcx, bcz, cax, caz, bcx, bcz, cx, cz, abx, abz, bcx, bcz, cax, caz);
+      else if (n === 1) { if (sAB) out.push(ax, az, abx, abz, cx, cz, abx, abz, bx, bz, cx, cz); else if (sBC) out.push(bx, bz, bcx, bcz, ax, az, bcx, bcz, cx, cz, ax, az); else out.push(cx, cz, cax, caz, bx, bz, cax, caz, ax, az, bx, bz); }
+      else {                                                                  // two split edges: the corner they share is cut off, the rest (a quadrilateral) is cut by its shorter diagonal
+        const quad = (px, pz, mx, mz, nx, nz, qx, qz) => { const d1 = (nx - px) ** 2 + (nz - pz) ** 2, d2 = (qx - mx) ** 2 + (qz - mz) ** 2; if (d1 <= d2) out.push(px, pz, mx, mz, nx, nz, px, pz, nx, nz, qx, qz); else out.push(px, pz, mx, mz, qx, qz, mx, mz, nx, nz, qx, qz); };
+        if (sAB && sBC) { out.push(abx, abz, bx, bz, bcx, bcz); quad(ax, az, abx, abz, bcx, bcz, cx, cz); }         // corner B
+        else if (sBC && sCA) { out.push(bcx, bcz, cx, cz, cax, caz); quad(bx, bz, bcx, bcz, cax, caz, ax, az); }    // corner C
+        else { out.push(cax, caz, ax, az, abx, abz); quad(cx, cz, cax, caz, abx, abz, bx, bz); }                    // corner A
+      }
+    }
+    cur = out; if (!changed) break;
+  }
+  tri.length = from; for (let k = 0; k < cur.length; k++) tri.push(cur[k]);
+}
+
+/**
  * The ground-cover mesh: vertices (x, z, unit index, layer) in triples, non-indexed. Every outline is laid over a lattice of squares fixed to the ground (opts.cell metres, default 40):
  * a square wholly inside the outline is two triangles; a square the outline passes through is cut along it, and the cut piece is triangulated and checked (the triangles must add up to the
  * piece). A piece the ear clipping cannot do exactly (the outline leaves the square and comes back, so the piece has zero-width bridges) is made again from the triangles of the whole outline,
@@ -81,6 +125,7 @@ export function buildDecals(model, project, opts = {}) {
         for (let m = 1; m + 1 < cnt; m++) { const x1 = f[2 * m], z1 = f[2 * m + 1], x2 = f[2 * m + 2], z2 = f[2 * m + 3]; if (Math.abs((x1 - f[0]) * (z2 - f[1]) - (x2 - f[0]) * (z1 - f[1])) / 2 < 1e-6) continue; tri.push(f[0], f[1], x1, z1, x2, z2); }
       }
     }
+    if (opts.height) refineCover(tri, before, opts.height, opts.refineTol ?? 0.25, opts.refineMinEdge ?? 3);      // round 15 (DEC-CIN15-4): only when the caller gives the ground's height
     per[u] = (tri.length - before) / 6; n += per[u];
   }
   const verts = new Float32Array(n * 3 * 4); let o = 0, k = 0;

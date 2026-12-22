@@ -904,3 +904,39 @@ Nothing was lowered: Q10 floor 24 and margin 5 kept (darkest 29.35); S* was grow
 3. The smoke volume, G6 seams, far crowns and group billboards: a real GPU for the cost and the look.
 4. The Q05.5 speed classes of limbers, caissons and gun pieces: a source for the march rates of field artillery (not searched this round).
 5. The night scan of 1,395 and the refit; the fence delay if a report is found that prints one.
+
+# Round 15 (2026-12-22, eighth pass): the pale rims round the woodlot floors found and removed, the specks reduced, lighter army plates, a lit plume, the Q05.5 sources read, round 14's slow gates found to have left no result
+
+## 1. What was done
+
+- **Round 14's slow gates left no result** (DEC-CIN15-7): Q05 and the dense Q04 over the 46,331-scenario S* were killed at the runner's 21,600 s limit for one node child (`round14/gates/q05.log`, `q04.log`; exit 3). Nothing is claimed for them on that set; round 13's verdicts on 15,515 scenarios are the last measured. Round 15 runs them in four chunks each with a stated limit (`BT_GATES_NODE_HOURS`, `BT_GATES_CHUNKS`), after the cache fill for the new key (every `app/src` file changed, so the key is new).
+- **Q05.5 searched** (DEC-CIN15-6): 26 held OCR texts. Printed: horse speeds (FA 1863 p. 47, Gibbon appendix p. 54) and a road-convoy ceiling of 5 miles an hour at a slow trot (Gibbon p. 393, digit read from damaged OCR). Not printed: any rate of a gun carriage, limber or caisson in action. A PROPOSED register entry with three owner options and a dated search log; no number invented, no check changed.
+- **The pale rim round every woodlot floor** (DEC-CIN15-5): the layers of the ground cover were separated by a HEIGHT (a woodlot floor about 1 m above the field beside it at 650 m), and the terrain's pale aerial showed as a strip under the raised edge. The separating margin is now taken along the ray to the eye: the rim is gone (`probe-rim/default/mass-charge.jpg` against `round14/critique-c/mass-charge.jpg`).
+- **Specks of the cover** (DEC-CIN15-4): the cover is cut where the ground bends inside a square (`refineCover`: edge decisions, no cracks; 1.36 times the triangles) and the curvature lift is a third of what it was. `pk-1520-wall`: one speck of 4 pixels left of round 14's two; `pk-1512-from-angle`: none.
+- **Army plates** lighter (alpha 0.15 from 0.26, scaled by the plate's share of the picture) (DEC-CIN15-1); **the plume is lit as a volume** (DEC-CIN15-2); **the vegetation notice says "NOT drawn on this renderer" on WebGPU** (DEC-CIN15-3); **the dusk shot** is 120 m from Hays's regiments (DEC-CIN15-8).
+- **Tests:** 8 new; the 36 files that import the changed code: 346 tests, 0 fail (the guard test `cinema-trees` compares mesh.mjs with the last commit: green once committed); mutation 10 of 10 killed (`round15/mutation15.log`); the smoke WGSL compiles in the browser's WebGPU; vegetation GLSL compiles on Mesa. The whole node suite and the gates on the final tree: see `round15/README.md`.
+
+## 2. The worst things in the frames after round 15 (frames of `round15/frames-a|b`, `round14/critique-c` for the ones not redrawn)
+
+1. **Units under a solid canopy show only their outlines** (`round14/critique-c/rain-4jul-film.jpg`): the crowns are heavy mossy blobs and nothing says the men are there but the dashed plates. Far crowns: not changed (needs a real GPU).
+2. **The ground where no cover polygon exists is the modern aerial photograph, smeared** (`frames-a/dusk-a.jpg`, `dusk-old.jpg`: the whole foreground of the dusk shot; `round14/webgpu/t7`): not an 1863 depiction, not marked on the picture (the panel's "The ground" says so). OPEN.
+3. **Wedges of terrain through the cover on 6 m scarps** (`frames-a/steep-cover-1|2-nooverlay.jpg`, made with the first margin version and the 0.9 curvature factor): the final shader's frames of the same places were NOT obtained (the renderer was killed by the memory limit of the machine, `frames-c/stats.json`): owed.
+4. **The plume is still a sprite cloud** (a lit column, not a volume): a march needs a cost measured on a real GPU.
+5. **The night slope of Little Round Top** is a flat dark slab and the men barely read (`round14/critique-c/night-lrt-film.jpg`); the night frames of this round were not redrawn.
+6. **Seams between crops** are data polygon edges (G6): straight and hard; not softened.
+7. **Men at 600 m and beyond** are lines under a plate colour; no group billboard.
+8. **The "Open gap" strip** across the top of every frame is long and sits on the picture; it is the marked gap and stays.
+9. **Dark flat woodlot floors** read as holes from above (`frames-b/pk-1512-from-angle.jpg`): by design (the reveal).
+10. **WebGPU draws no vegetation** (now said on the picture); parity not done.
+
+## 3. Law check (round 15)
+
+Nothing was lowered: no gate, threshold, S* or check was changed (the node-child limit is a tool parameter, DEC-CIN15-7); no number, quote or time was invented (the Q05.5 entry reads figures from the held texts, names the one digit that is OCR-damaged, and asks the owner); no unit, soldier, tree or earthwork was added, removed, moved or capped (the cover mesh and the plates are presentation); tier marking is unchanged and a concealed gap on WebGPU was closed (Law cl. 7); the night floor (Q10, 24, margin 5) was not touched by any change except the smoke's light, which keeps `max(lit, floor)`; the Q10 spec on the final tree is part of the pipeline (`round15/gates`), not yet claimed.
+
+## What is left, ranked (after round 15)
+
+1. The gates on the final tree: cache fill, Q03, Q23, Q06, Q10 spec, then Q05 and the dense Q04 in chunks (`round15/gates`, `finish15.sh` commits the outputs and item differences).
+2. Frames of the steep scarps, dusk and night with the final shader; the whole node suite on the final tree.
+3. The owner's decision on the Q05.5 options; the digit of Gibbon p. 393 on a scan.
+4. Far crowns and the canopy over units, the smoke volume, WebGPU vegetation, G6 seams: a real GPU.
+5. The night scan of 1,395 minutes (round 14's frozen tree) and the refit; the base terrain's marked gap on the picture.
