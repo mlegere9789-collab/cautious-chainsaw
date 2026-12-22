@@ -867,6 +867,48 @@ def fp1e_tests():
     ok('FP1E NOTE_HEADING_OF_PART: the false sentence is a hit', [c for c, _m in Q.heading_findings({'type': 'evidence', 'id': 'g:1', 'note': 'the battery is named by the heading of its part of the report'})] == ['NOTE_HEADING_OF_PART'])
 
 
+def fp1b_tests():
+    import kit_evidence_fp1b as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane B: the five rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
+    banes = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'unit_id': 'us-2c-2d-webb-72pa', 'note': "the book prints for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15"}
+    ok('FP1 NOTE_OTHER_UNIT_SENTENCE: the 106th Pennsylvania\'s sentence on a line of the 72d is a hit, on a line of the 106th it is not',
+       [c for c, _m in Q.line_findings(banes)] == ['NOTE_OTHER_UNIT_SENTENCE'] and not Q.line_findings(dict(banes, unit_id='us-2c-2d-webb-106pa')))
+    ok('FP1 NOTE_FOX_STATE_VOLUME: "the Ohio volume (FOX-1889 p. 312-313)" is a hit, "Fox, Regimental Losses (FOX-1889 p. 313)" is not',
+       [c for c, _m in Q.line_findings({'type': 'evidence', 'id': 'g:1', 'note': 'and of the Ohio volume (FOX-1889 p. 312-313)'})] == ['NOTE_FOX_STATE_VOLUME'] and not Q.line_findings({'type': 'evidence', 'id': 'g:1', 'note': 'and of Fox, Regimental Losses (FOX-1889 p. 313)'}))
+    ok('FP1 ANCHOR_LAYER_MISPRINT: an anchor that copies WILLAKD\'S is a hit, the cut anchor is not',
+       [c for c, _m in Q.line_findings({'type': 'evidence', 'id': 'g:1', 'anchor': [{'text': "ONE HUNDRED AND ELEVENTH NEW YORK INFANTRY. WILLAKD'S BRIGADE", 'offset': 1}]})] == ['ANCHOR_LAYER_MISPRINT']
+       and not Q.line_findings({'type': 'evidence', 'id': 'g:1', 'anchor': [{'text': 'ONE HUNDRED AND ELEVENTH NEW YORK INFANTRY.', 'offset': 1}]}))
+    t2 = {'type': 'evidence', 'id': 'g:1', 'basis': 'organization_table', 'unit_id': 'us-2c-2d', 'note': 'Hays, R115, has the Third Division within about 3 miles'}
+    ok('FP1 ORGTABLE_DIVISION_CLAUSE: Hays\'s report on a Second Division table line and Harrow\'s on a Third Division line are hits, the own division\'s is not',
+       [c for c, _m in Q.line_findings(t2)] == ['ORGTABLE_DIVISION_CLAUSE'] and [c for c, _m in Q.line_findings(dict(t2, unit_id='us-2c-3d', note='Harrow, R099 p. 419'))] == ['ORGTABLE_DIVISION_CLAUSE']
+       and not Q.line_findings(dict(t2, unit_id='us-2c-3d')) and not Q.line_findings(dict(t2, basis='report_text')))
+    cb = {'type': 'evidence', 'id': 'g:1', 'quote': 'we lost 4 officers and 65 men.', 'value': {'combined': [{'kinds': ['killed', 'wounded'], 'total': 69}]}, 'note': 'x'}
+    ok('FP1 COMBINED_KINDS_UNPRINTED: kinds the quote does not print are a hit, a note that says the kinds are not printed or a quote that prints them is not',
+       [c for c, _m in Q.line_findings(cb)] == ['COMBINED_KINDS_UNPRINTED'] and not Q.line_findings(dict(cb, note='the sentence prints no kind'))
+       and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
+
+
+def fp1h_tests():
+    import kit_evidence_fp1h as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane H: the seven rules are in the contract and the rule codes; the three that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP1H_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-heth:0900', 'source_id': 'OR27-2', 'quote': "Pender's division", 'note': 'x', 'value': {'label_read': "Pender's division"}}
+    ok('FP1H_ORDINAL_LABEL_ND: 42nd is a hit, 42d is not, a state volume is not read',
+       [c for c, _m in Q.line_findings(dict(base, value={'label_read': '42nd Mississippi'}))] == ['FP1H_ORDINAL_LABEL_ND'] and not Q.line_findings(dict(base, value={'label_read': '42d Mississippi'})) and not Q.line_findings(dict(base, source_id='ME-GB-1898', value={'label_read': '42nd Mississippi'})))
+    ok('FP1H_ROW_LABEL_CALLED_HEADING: the heading sentence on an own-label quote is a hit; on a neighbour label it is not',
+       [c for c, _m in Q.line_findings(dict(base, note='The quote is a heading and the row is read from the scan.'.replace('The quote', 'the quote')))] == ['FP1H_ROW_LABEL_CALLED_HEADING'] and not Q.line_findings(dict(base, note='the quote is a heading and the row is read from the scan.', quote='Third Army Corps')))
+    ok('FP1H_PLACE_NOT_PRINTED / FP1H_BENNING_ORDER / FP1H_NOTE_QUOTATION_INSIDE_REPORT / FP1H_ALEXANDER_PAGE_ADDS / FP1H_EARLY_WAIVER_ONLY_DAY fire on their sentence only',
+       [c for c, _m in Q.line_findings(dict(base, note='the advance across Willoughby Run on the morning of 1 July'))] == ['FP1H_PLACE_NOT_PRINTED']
+       and [c for c, _m in Q.line_findings(dict(base, note="Benning's report puts the order to attack, which he received from Hood, at about 2 or 3 p. m."))] == ['FP1H_BENNING_ORDER']
+       and [c for c, _m in Q.line_findings(dict(base, note="the account is a quotation inside another officer's report"))] == ['FP1H_NOTE_QUOTATION_INSIDE_REPORT']
+       and [c for c, _m in Q.line_findings(dict(base, note='Alexander, Military Memoirs of a Confederate: the page adds that the figures are the returns'))] == ['FP1H_ALEXANDER_PAGE_ADDS']
+       and [c for c, _m in Q.line_findings(dict(base, waive_rules={'ASOF_WIDE': 'the only day near it is 11 June, when the march resumed'}))] == ['FP1H_EARLY_WAIVER_ONLY_DAY']
+       and not Q.line_findings(base) and not Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': 'Willoughby Run'}))
+
+
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -1091,6 +1133,8 @@ def main():
     fp1e_tests()
     qc27c_tests()
     fp1a_tests()
+    fp1h_tests()
+    fp1b_tests()
     fp1d_tests()
     fp1f_tests()
     fp1c_tests()
