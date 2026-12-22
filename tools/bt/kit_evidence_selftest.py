@@ -820,6 +820,28 @@ def qc24c_tests():
     ok('QC-24 VALUE_NOTE_GLOSS: a statement about what the kit marks', [c for c, _m in Q.line_findings(k)] == ['VALUE_NOTE_GLOSS'])
 
 
+def qc25c_tests():
+    import kit_evidence_qc25c as Q
+    r = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-3c-art-4ny', 'field': 'casualties', 'basis': 'report_statement', 'tier': 'documented', 'as_of': '1863-07-02', 'quote': 'the loss of 2 brave men and the wounding of 10 privates',
+         'value': {'killed': {'total': 2}, 'wounded': {'total': 10}, 'missing': {}, 'total': None, 'period': '1863-07-02', 'scope': 'battery'}, 'note': "Captain Smith's report; the return gives 13 (2 killed, 10 wounded, 1 missing)."}
+    ok('QC-25 REPORT_RETURN_NO_KEY: the return gives another total and no key', [c for c, _m in Q.line_findings(r)] == ['REPORT_RETURN_NO_KEY'])
+    ok('QC-25 REPORT_RETURN_NO_KEY: a conflict key, a distinct_basis or the same figure is no hit', not Q.line_findings(dict(r, conflict={'key': 'us-3c-art-4ny|casualties|loss-at-gettysburg', 'alt': 'B'}))
+       and not Q.line_findings(dict(r, distinct_basis='the report counts the killed and the wounded and prints no missing: they agree on every kind they share'))
+       and not Q.line_findings(dict(r, note='the return gives the same 12 (2 killed, 10 wounded).')))
+    ok('QC-25 REPORT_RETURN_NO_KEY: a return row is not read', not Q.line_findings(dict(r, basis='casualty_return')))
+    t = {'type': 'evidence', 'id': 'cs-anderson:0900', 'unit_id': 'cs-3c-anderson-mahone-12va', 'field': 'commander', 'basis': 'organization_table', 'tier': 'inferred', 'as_of': '1863-07-01/1863-07-03', 'source_id': 'OR27-2',
+         'report_id': 'OR27-2-R424', 'offset': 1100881, 'quote': '12th Virginia, Col. D. A. Weisiger.', 'value': {'name': 'D. A. Weisiger', 'rank': 'Colonel', 'order': 1}}
+    s = dict(t, id='cs-anderson:0901', field='roster', tier='documented', value={'designation': '12th Virginia'})
+    ok('QC-25 TIER_SIBLING_QUOTE: an inferred row beside a documented row of the same quote', [c for c, _m in Q.line_findings(t, {t['id']: t, s['id']: s})] == ['TIER_SIBLING_QUOTE'])
+    ok('QC-25 TIER_SIBLING_QUOTE: documented, another day or no file is no hit', not Q.line_findings(dict(t, tier='documented'), {t['id']: t, s['id']: s}) and not Q.line_findings(dict(t, as_of='1863-06-14'), {t['id']: dict(t, as_of='1863-06-14'), s['id']: s})
+       and not Q.line_findings(t))
+    a = {'type': 'evidence', 'id': 'cs-anderson:0902', 'unit_id': 'cs-3c-anderson-wright', 'field': 'commander', 'basis': 'report_text', 'tier': 'documented', 'as_of': '1863-07-23', 'quote': "Wright's brigade, under command of Colonel Walker",
+         'value': {'name': 'Walker', 'rank': 'Colonel', 'order': 4, 'change': {'event': 'assumed_command', 'date': '1863-07-23', 'detail': 'detached to Manassas Gap'}}}
+    ok('QC-25 ASSUMED_COMMAND_UNPRINTED: a dated assuming that the quote does not print', [c for c, _m in Q.line_findings(a)] == ['ASSUMED_COMMAND_UNPRINTED'])
+    ok('QC-25 ASSUMED_COMMAND_UNPRINTED: event other, an undated succession or a printed devolving is no hit', not Q.line_findings(dict(a, value=dict(a['value'], change={'event': 'other', 'date': '1863-07-23'})))
+       and not Q.line_findings(dict(a, tier='inferred', value=dict(a['value'], change={'event': 'assumed_command', 'date': None}))) and not Q.line_findings(dict(a, quote='the command devolved upon Captain McCurry')))
+
+
 def qc23b_tests():
     import kit_evidence_qc23b as Q
     b = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'field': 'dress', 'kit_field': 'badge', 'tier': 'inferred', 'as_of': '1863-01-25/1863-04-27',
@@ -866,6 +888,7 @@ def main():
     qc25a_tests()
     qc25b_tests()
     qc24c_tests()
+    qc25c_tests()
     qc18_tests()
     plan_tests()
     try:
