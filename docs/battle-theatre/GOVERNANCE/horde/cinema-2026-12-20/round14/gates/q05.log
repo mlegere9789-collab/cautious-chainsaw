@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/user/cautious-chainsaw/tools/bt/gates/lib/pq_common.py", line 327, in guarded_main
+    code = fn()
+  File "/home/user/cautious-chainsaw/tools/bt/gates/q05_speed.py", line 307, in main
+    rec, out = run(env, dump=dump, write=not a.no_write, mutate=a.mutate, argv=['python3', 'tools/bt/gates/q05_speed.py'] + list(argv if argv is not None else sys.argv[1:]), extra=extra)
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/tools/bt/gates/q05_speed.py", line 281, in run
+    D = dump if dump is not None else layer_dump(env, 'q05_speed.mjs', list(extra), mutate=mutate, timeout=6 * 3600)
+                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/tools/bt/gates/oobgates_common.py", line 42, in layer_dump
+    return _layer_dump(env, script, extra_args, mutate, timeout)
+  File "/home/user/cautious-chainsaw/tools/bt/gates/oobgates_common.py", line 55, in _layer_dump
+    rc, out, err = run_node(env, os.path.join(HERE, script), args, timeout=timeout)
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cautious-chainsaw/tools/bt/gates/lib/pq_common.py", line 296, in run_node
+    p = subprocess.run(['node', script, *args], capture_output=True, text=True, timeout=timeout, cwd=cwd or env.root, env=e, encoding='utf-8')
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['node', '/home/user/cautious-chainsaw/tools/bt/gates/q05_speed.mjs', '--out', '/tmp/gate-dump-_jchwreb.json', '--scenarios', 'S*', '--grid', 'dense']' timed out after 21600 seconds
+[memcap] {"label": "q05", "cmd": ["python3", "-I", "tools/bt/gates/q05_speed.py", "--out", "docs/battle-theatre/GOVERNANCE/horde/cinema-2026-12-20/round14/gates/q05"], "exit": 3, "seconds": 21601.3, "peak_mb": 2645, "cap_mb": 6000, "stopped_by_cap": false}
