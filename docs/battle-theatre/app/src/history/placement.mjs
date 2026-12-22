@@ -51,7 +51,7 @@ export class Placement {
     this.recon = reconDoc || null; this.dayClaims = dayClaims || {}; this.reconPlaces = new Map();
     if (this.recon) {
       for (const p of this.recon.places || []) { const c = this.dayClaims[p.claim]; if (!c) throw new Error(`reconstructions.json: place ${p.id}: claim ${p.claim} is not in daypositions.json`); const pl = { id: p.id, name: p.name, center: { lng: c.lng, lat: c.lat }, sigma_m: c.sigma_m, line: null, kind: p.kind || 'reconstructed position', reconstructed: true, claim: p.claim, unit: c.unit }; this.reconPlaces.set(p.id, pl); gaz.addPlace(pl); }
-      this.po = [...this.po, ...(this.recon.positions || []).map(e => ({ ...e, recon: true }))]; this.ap = [...this.ap, ...(this.recon.approach || [])];      // the modelled roads of the reconstructed units (kind sibling, the rule of DEC-015, built by tools/build-reconstructions.mjs)
+      this.po = [...this.po, ...(this.recon.positions || []).map(e => ({ ...e, recon: true }))]; this.ap = [...this.ap, ...(this.recon.approach || [])];      // the modelled roads of the reconstructed units (kind sibling, the rule of DEC-015)
     }
   }
   // ---- an entry read from a ledger claim: every field is re-checked against the claim's own digest (id, unit, verified, fidelity, tier, quote, printed words, printed clock)
@@ -289,6 +289,8 @@ export class Placement {
 //   The times of a day entry belong to real.mjs; here only geometry and the rules that do not depend on a scenario. startOf(id): the default-scenario start of the unit (for the status only).
 export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = null, startOf = null, marchMps = 1.25 }) {
   const plans = new Map(), groups = new Map();                                    // approach id -> leaves in column order
+  // round 12 (DEC-CIN12-10): a regiment with a printed or reconstructed change to a line is packed at the width of its line, not of its column: laid out side by side at column width, its deployed lines crossed (cinema9-placement counted 67 crossing pairs once the plate followed the deployment, 57 of them with such a regiment)
+  for (const L of leaves) L.deployKind = placement.formationsOf(L.id).some(f => f.formation === 'line') ? 'line' : null;
   for (const L of leaves) {
     const info = placement.approachInfo(L.id);
     if (!info) { const b = placement.blockOf(L.id); plans.set(L.id, { unit: L.id, status: 'unresolved', reason: b ? `a road of approach is printed for ${b.inherited_from || 'a formation above'}${b.road ? ' (' + b.road + ')' : ''}, but reports of this unit print another (${(b.values || []).join('; ')}) and disagree: none is chosen (${(b.claims || []).join(', ')})` : 'no road or direction of approach is printed in the ledger for this unit or any unit above it', stops: [], ...(b ? { blocked: true } : {}) }); continue; }
@@ -394,7 +396,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
   if (dayPos || ledgerGroups.length) {
     const dayFeas = [...dgroups.values()].filter(g => g.feasible && g.pack), cmpId = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
     const first = dayFeas.length ? dayFeas[0].center : ledgerGroups.length ? ledgerGroups[0].place.center : { lng: 0, lat: 0 }, ref = toXY(first);
-    const meters = p => { const q = toXY(p); return [q[0] - ref[0], q[1] - ref[1]]; }, stripsOf = (ls, pack, hd) => ls.map(l => { const v = pack.get(l.id), a = hd * Math.PI / 180, c = meters(v.slot); return { cx: c[0], cy: c[1], ux: Math.cos(a), uy: -Math.sin(a), half: widthOf(l.kind, l.count) / 2, thick: l.depth / 2 + 1.5 }; });
+    const meters = p => { const q = toXY(p); return [q[0] - ref[0], q[1] - ref[1]]; }, stripsOf = (ls, pack, hd) => ls.map(l => { const v = pack.get(l.id), a = hd * Math.PI / 180, c = meters(v.slot); return { cx: c[0], cy: c[1], ux: Math.cos(a), uy: -Math.sin(a), half: Math.max(widthOf(l.kind, l.count), l.deployKind ? widthOf(l.deployKind, l.count) : 0) / 2, thick: l.depth / 2 + 1.5 }; });
     // when the units of a position stop standing in it: the end of the day of the next entry of the unit (a later position, a later printed place); open if there is none
     const entriesOf = id => [...dayFeas.filter(g => g.leaves.some(l => l.id === id)).map(g => ({ from: g.kind === 'day' ? g.window.from : isoToMin(g.claim.t_start_iso), to: g.kind === 'day' ? g.window.to : isoToMin(g.claim.t_end_iso), key: g.id })), ...(stopsOf.get(id) || []).filter(e => !retarget.has(`${e.id}|${id}`)).map(e => ({ from: isoToMin(e.t), to: isoToMin(e.t), key: e.id }))];   // a ledger stop that lies inside a position is that position's own
     const endOf = (id, from, ownKey) => { let best = null; for (const x of entriesOf(id)) if (x.key !== ownKey && x.from > from + 1e-9 && (!best || x.from < best.from)) best = x; return best ? Math.max(best.from, best.to) : Infinity; };
@@ -473,7 +475,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
 // -> Map(leafId -> { slot, row, col })   (the packing of a ledger place and of a troop-map position is the same plausible-procedural rule)
 export function packGroup({ target, sigma, hd, ls, abreast = false }) {
   const a = hd * Math.PI / 180, fwd = [Math.sin(a), Math.cos(a)], right = [Math.cos(a), -Math.sin(a)], n = ls.length;
-  const width = ls.map(l => widthOf(l.kind, l.count) + DIM.laneM), depthMax = Math.max(...ls.map(l => l.depth));
+  const width = ls.map(l => Math.max(widthOf(l.kind, l.count), l.deployKind ? widthOf(l.deployKind, l.count) : 0) + DIM.laneM), depthMax = Math.max(...ls.map(l => l.depth));
   const span = Math.max(2 * sigma, width[0]), perRow = abreast ? n : Math.max(1, Math.min(n, Math.floor(span / Math.max(...width)))), rows = Math.ceil(n / perRow), rowPitch = depthMax + PLAN.rowGapM, out = new Map();
   ls.forEach((l, i) => {
     const r = Math.floor(i / perRow), c = i % perRow, inRow = Math.min(perRow, n - r * perRow), lat = (c - (inRow - 1) / 2) * Math.max(...width), back = (r - (rows - 1) / 2) * rowPitch;

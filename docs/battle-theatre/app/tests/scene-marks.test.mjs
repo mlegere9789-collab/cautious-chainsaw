@@ -7,13 +7,13 @@ const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 const DATA = { fx: J('app/data/fx3d/TIERS.json'), fxGaps: J('app/data/fx3d/GAPS.json'), clips: J('app/data/anim3d/clips.json'), hospitals: J('structures/hospitals.json') };
 
 test('tier counts are read from the data, none invented', () => {
-  assert.deepEqual(tierCounts(DATA.clips.clips), { documented: 131, inferred: 39, 'plausible-procedural': 227 });
+  assert.deepEqual(tierCounts(DATA.clips.clips), { documented: 131, inferred: 39, 'plausible-procedural': 232 });      // round 12: five mounted colour clips (DEC-CIN12-6), each plausible-procedural: 227 before
   const c = tierCounts(Object.values(DATA.fx.params)); assert.equal(c['plausible-procedural'] + c.inferred + c.documented, Object.keys(DATA.fx.params).length);
 });
 test('every class has a row with its tiers and its note: weather, effects, clips, hospitals', () => {
   const rows = sceneMarks(DATA, { tier: 'documented (secondary)', sky: 'rain' }), by = Object.fromEntries(rows.map(r => [r.id, r]));
   assert.deepEqual(rows.map(r => r.id), ['weather', 'effects', 'clips', 'hospitals']);
-  assert.equal(by.weather.tier, 'documented (secondary)'); assert.equal(by.clips.counts['plausible-procedural'], 227); assert.match(by.clips.note, /EG-0001/);
+  assert.equal(by.weather.tier, 'documented (secondary)'); assert.equal(by.clips.counts['plausible-procedural'], 232); assert.match(by.clips.note, /EG-0001/);
   assert.ok(by.effects.gaps.length === DATA.fxGaps.gaps.length && by.effects.gaps.every(g => g.id && g.title && g.tier));
   assert.equal(by.hospitals.sites, 23); assert.equal(by.hospitals.tier, null); assert.match(by.hospitals.note, /tier not stated/i);
 });

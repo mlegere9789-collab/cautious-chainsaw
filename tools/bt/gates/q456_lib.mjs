@@ -221,7 +221,7 @@ export class Runs {                                // presence as maximal runs o
 export function prepareScenarios(P, S, { only = null } = {}) {
   const { layer } = P, U = layer.units;
   let scenarios = S.list;
-  if (only) { const w = new Set(String(only).split(',')); scenarios = scenarios.filter(s => w.has(s.id) || s.id === 'delegated'); }
+  if (only) { const w = new Set(String(only).split(String(only).includes(';') ? ';' : ',')); scenarios = scenarios.filter(s => w.has(s.id) || s.id === 'delegated'); }      // round 12: a scenario id of an interacting group holds commas (G5:C-005=v1,C-007=v0,...): a list that holds a ';' is split on ';'
   const behaviours = new Map(), hashDefault = new Map();
   for (const sc of scenarios) { const b = unitBehaviours(layer, sc); behaviours.set(sc.id, b); if (sc.id === 'delegated') for (const [id, h] of b.hashes) hashDefault.set(id, h); }
   const base = scenarios.find(s => s.id === 'delegated');
