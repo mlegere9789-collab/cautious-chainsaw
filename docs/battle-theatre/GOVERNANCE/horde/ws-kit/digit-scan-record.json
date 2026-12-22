@@ -5551,19 +5551,28 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item newyorkatgettysb0001unse, PDF page 371) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-2c-2d3d:0456": {
-   "sha": "86a46cb3da8e8eed",
-   "page": "780-781",
+   "sha": "cb449344ab44510f",
+   "page": 780,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 350,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
     "200",
-    "16",
-    "86"
+    "16,",
+    "86",
+    "102"
    ],
-   "leaf": 350,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 350): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "loa.",
+     "printed": "102."
+    }
+   ],
+   "crop_sha256": "2f5734cc614df7de878da6146fe335c5465970ce63c4b77edb905329f40b87d2",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0456.png",
+   "method": "read by eye on the 300 dpi crop of the leaf (printed p. 780): the inscription of the 108th New York prints 'NUMBER ENGAGED, 200. CASUALTIES: KILLED 16, WOUNDED 86; TOTAL, 102.'; the 2 and the stop of 102 are blotted in the print but read 102, which is 16 + 86"
   },
   "us-2c-2d3d:0458": {
    "sha": "bb81d98880abfd97",
@@ -6876,18 +6885,35 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item cu31924030908416, PDF page 125): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-3c-2d:0140": {
-   "sha": "e2f7d5051c82e0ea",
+   "sha": "b00df09c71fadac3",
    "page": 572,
    "source_id": "NY-GB-1900-v2",
-   "archive_id": "finalreportonba00chatgoog",
+   "pdf_page": 136,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
+    "2",
+    "1863,",
+    "3,",
+    "32",
+    "81",
     "4",
     "117"
    ],
-   "leaf": 136,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item finalreportonba00chatgoog, PDF page 136): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "3SI",
+     "printed": "32"
+    },
+    {
+     "ocr": "8x",
+     "printed": "81"
+    }
+   ],
+   "crop_sha256": "82aeb9d265aa4aef957d77f28cd3908795d9365e7481b7fc493028edb07f7ac7",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0140.png",
+   "method": "read by eye on the 300 dpi crop of the leaf (printed p. 572): the line prints '3a KILLED. 8I WOUNDED, 4 MISSING.' and 'TOTAL II7.' in the page's old-style type (the 2 of 32 is a glyph that looks like an a, the 1s are printed as I); the first figure is settled by the sum 117 - 81 - 4 = 32"
   },
   "us-3c-2d:0141": {
    "sha": "0e0c71719f03ba87",
@@ -15075,6 +15101,49 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc25b-name-1-550436.png",
    "crop_sha256": "452ea36404f3a8c648f79a204e3c89ca2bd9b6841230015181246941629d1aec",
    "about": "QC-25 part A (DEC-QC25B-NAMETOKENS): a name that the text layer prints with a misread letter in a passage cited as the layer prints it; read on the crop at 300 dpi"
+  },
+  "qc26b-or27p1-p745-1k2w": {
+   "source": "OR27-1",
+   "page": 745,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 769,
+   "dpi": 300,
+   "box": [
+    150,
+    1020,
+    1700,
+    1110
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-11c:0198",
+    "us-11c:0144"
+   ],
+   "what_the_scan_prints": "Ledig's report prints 'a loss in the regiment of 1 killed and 2 wounded' from the fire of the 10-pounder rifled guns (the text layer reads 3 wounded)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc26b-or27p1-p745-1k2w.png",
+   "crop_sha256": "1b5c318c4dadebbde24307e1a0d0f4964d02738dc5270ccdf4fedfb22aa1a69b",
+   "about": "QC-26 part B: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "qc26b-140pa-p117-total": {
+   "source": "us-2c-1d:0272",
+   "page": 117,
+   "pdf": "tmp/digits2/pdf/cu31924030914984.pdf",
+   "pdf_page": 147,
+   "dpi": 300,
+   "box": [
+    220,
+    820,
+    1330,
+    1130
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0345"
+   ],
+   "what_the_scan_prints": "the monument record of the 140th Pennsylvania prints 'Killed and died of wounds, 3 officers and 50 men. Wounded, 8 officers and 120 men. Captured or missing, 3 officers and 59 men. Total of losses, 241.' (the kinds add to 243)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc26b-140pa-p117-total.png",
+   "crop_sha256": "19b53174888e72bcd5189f6198f3dfb08024f3bc4c64d4a4885bddd1d79e4d88",
+   "about": "QC-26 part B: a scan reading that a note states (the print does not add); read on the crop at 300 dpi"
   }
  }
 }
