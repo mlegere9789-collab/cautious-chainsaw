@@ -1,0 +1,328 @@
+{
+ "_doc": "Lines of cs-art-1c, cs-art-2c, cs-art-3c and cs-anderson as the FP1 snapshot (origin/main-2hmypf at 4359b932) held them before lane G fixed them; expect maps each rule to its lines.",
+ "expect": {
+  "NOTE_FALSE_CORRECTION_CLAIM": [
+   "cs-art-3c:0046",
+   "cs-art-3c:0047"
+  ],
+  "LABEL_READ_ORDINAL": [
+   "cs-anderson:0078",
+   "cs-anderson:0083",
+   "cs-anderson:0109"
+  ],
+  "VALUE_PRINTED_LAYER_MISPRINT": [
+   "cs-art-1c:0095"
+  ],
+  "DAMAGED_QUOTE_NOTE_SILENT": [
+   "cs-art-3c:0099",
+   "cs-art-3c:0100",
+   "cs-art-2c:0117"
+  ]
+ },
+ "lines": {
+  "cs-art-3c:0046": {
+   "type": "evidence",
+   "id": "cs-art-3c:0046",
+   "unit_id": "CS.ART.Letcher",
+   "field": "roster",
+   "value": {
+    "designation": "Letcher (Virginia) Artillery",
+    "kind": "battery",
+    "place": "Pegram's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105830,
+   "quote": "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "cs-art-3c:0047": {
+   "type": "evidence",
+   "id": "cs-art-3c:0047",
+   "unit_id": "CS.ART.Letcher",
+   "field": "commander",
+   "value": {
+    "name": "T. A. Brander",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105830,
+   "quote": "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the commander of the unit. The table does not show changes of command inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan."
+  },
+  "cs-anderson:0078": {
+   "type": "evidence",
+   "id": "cs-anderson:0078",
+   "unit_id": "cs-3c-anderson-wright-3ga",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "total": 100
+    },
+    "missing": {},
+    "total": 100,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     null,
+     100,
+     100
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "3rd Georgia"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256300,
+   "quote": "3d Georgia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-3c-anderson-wright-3ga|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "cs-anderson:0083": {
+   "type": "evidence",
+   "id": "cs-anderson:0083",
+   "unit_id": "cs-3c-anderson-perry-2fl",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 11
+    },
+    "wounded": {
+     "total": 70
+    },
+    "missing": {},
+    "total": 81,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     11,
+     70,
+     81
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "2nd Florida"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256404,
+   "quote": "2d Florida",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "cs-anderson:0109": {
+   "type": "evidence",
+   "id": "cs-anderson:0109",
+   "unit_id": "cs-3c-anderson-wright-2gabn",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "total": 46
+    },
+    "missing": {},
+    "total": 49,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     3,
+     46,
+     null,
+     49
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "2nd Georgia Battalion"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 343,
+   "offset": 1275242,
+   "quote": "2d Georeia Battalion",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 349,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The OCR prints the label as 2d Georeia Battalion; the scan reads 2d Georgia Battalion. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "cs-art-1c:0095": {
+   "type": "evidence",
+   "id": "cs-art-1c:0095",
+   "unit_id": "CS.ART.Pulaski_GA",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two lO-pounder Parrotts",
+      "count": 2,
+      "type_id": "10pdr_parrott"
+     },
+     {
+      "printed": "two 3-inch rifled guns",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ]
+     }
+    ],
+    "total": 4,
+    "state": "engaged",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R438",
+   "printed_page": 382,
+   "offset": 1411524,
+   "quote": "the battery opened fire from four guns (two lO-pounder Parrotts and two 3-inch rifled guns)",
+   "note": "Furlong's report; the OCR prints lO for 10. The report is of the engagements near Gettysburg on the 2d and 3d (heading) and the paragraph of the quote opens \"On the 2d, the battery was placed in position\": the day is 2 July.",
+   "anchor": [
+    {
+     "text": "Furlong, Pulaski (Georgia) Artillery. Camp",
+     "offset": 1410927
+    },
+    {
+     "text": "On the 2d, the battery was placed in position on the right of the battalion, behind a loose rock fence.",
+     "offset": 1411276
+    }
+   ]
+  },
+  "cs-art-3c:0099": {
+   "type": "evidence",
+   "id": "cs-art-3c:0099",
+   "unit_id": null,
+   "unit_name": "Albemarle (Virginia) Artillery (Wyatt)",
+   "parent_unit_id": "cs-3c-pender-poague",
+   "field": "roster",
+   "value": {
+    "designation": "Albemarle (Virginia) Artillery",
+    "kind": "battery",
+    "place": "Poague's battalion",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105356,
+   "quote": "Albemarle (^'irgi^ia) ArtilleiTr, Capt. James W. Wyatt.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the unit with its commander."
+  },
+  "cs-art-3c:0100": {
+   "type": "evidence",
+   "id": "cs-art-3c:0100",
+   "unit_id": null,
+   "unit_name": "Albemarle (Virginia) Artillery (Wyatt)",
+   "parent_unit_id": "cs-3c-pender-poague",
+   "field": "commander",
+   "value": {
+    "name": "James W. Wyatt",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105356,
+   "quote": "Albemarle (^'irgi^ia) ArtilleiTr, Capt. James W. Wyatt.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the commander of the unit. The table does not show changes of command inside the battle."
+  },
+  "cs-art-2c:0117": {
+   "type": "evidence",
+   "id": "cs-art-2c:0117",
+   "unit_id": "cs-2c-res-art-1vaartbn",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 18
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "battalion"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R532",
+   "printed_page": 605,
+   "offset": 2247239,
+   "quote": "We lost 3 men killed (2 of Captain Watson's company and 1 of Captain Smith's), all of whom were struck do^vn in the active dis-charge of their duties, and 1 officer (Lieutenant [W. M.] Brown) and 18 men wounded.",
+   "note": "Dance's report on the regiment. The Addenda return (OR27-2 p. 342) gives 3 killed and 19 wounded, the same. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 to 3 July 1863: Dance's report says the regiment 'arrived on the ground on the evening of July 1, too late to participate in the engagement of that day'; its batteries were in action on 2 and 3 July. The quote does not state a day."
+  }
+ }
+}

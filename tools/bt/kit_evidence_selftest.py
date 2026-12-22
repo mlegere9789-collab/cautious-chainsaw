@@ -836,6 +836,22 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+def fp1g_tests():
+    import kit_evidence_fp1g as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane G: the four rules are in the contract and waivable, one error and three advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_FALSE_CORRECTION_CLAIM') == 'error' and all(RU.level(c) == 'warning' for c in Q.ADVISORY_CODES))
+    line = {'type': 'evidence', 'id': 'cs-art-3c:0900', 'quote': "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.", 'note': 'The OCR misprints part of the line; the corrected quote was read from the scan.'}
+    ok('FP1 NOTE_FALSE_CORRECTION_CLAIM: a claimed correction with no ocr_corrected mode is a hit, the mode clears it',
+       [c for c, _m in Q.line_findings(line)] == ['NOTE_FALSE_CORRECTION_CLAIM'] and not Q.line_findings(dict(line, quote_mode='ocr_corrected', quote='Letcher (Virginia) Artillery, Capt. T. A. Brander.')))
+    lab = {'type': 'evidence', 'id': 'cs-anderson:0900', 'source_id': 'OR27-2', 'value': {'label_read': '3rd Georgia'}, 'quote': 'x'}
+    ok('FP1 LABEL_READ_ORDINAL: 3rd is a hit, 3d is not', [c for c, _m in Q.line_findings(lab)] == ['LABEL_READ_ORDINAL'] and not Q.line_findings(dict(lab, value={'label_read': '3d Georgia'})))
+    pr = {'type': 'evidence', 'id': 'cs-art-1c:0900', 'quote': 'x', 'value': {'pieces': [{'printed': 'two lO-pounder Parrotts'}]}}
+    ok('FP1 VALUE_PRINTED_LAYER_MISPRINT: lO-pounder is a hit, 10-pounder is not', [c for c, _m in Q.line_findings(pr)] == ['VALUE_PRINTED_LAYER_MISPRINT'] and not Q.line_findings(dict(pr, value={'pieces': [{'printed': 'two 10-pounder Parrotts'}]})))
+    dm = {'type': 'evidence', 'id': 'cs-art-3c:0901', 'quote': "Albemarle (^'irgi^ia) ArtilleiTr, Capt. James W. Wyatt.", 'note': 'The table prints the unit.'}
+    ok('FP1 DAMAGED_QUOTE_NOTE_SILENT: a damaged quote with a silent note is a hit, a note that names the layer clears it',
+       [c for c, _m in Q.line_findings(dm)] == ['DAMAGED_QUOTE_NOTE_SILENT'] and not Q.line_findings(dict(dm, note='The text layer prints (^irgi^ia) for (Virginia).')))
+    errs, waived = RU.resolve(dict(line, waive_rules={'NOTE_FALSE_CORRECTION_CLAIM': 'the quote is the raw text layer and the note describes the scan reading of the line before it'}), Q.line_findings(line))
+    ok('FP1 NOTE_FALSE_CORRECTION_CLAIM: a waiver with a reason clears the hit', not errs and waived == ['NOTE_FALSE_CORRECTION_CLAIM'])
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -1019,6 +1035,7 @@ def main():
     qc26a_tests()
     qc27a_tests()
     qc27c_tests()
+    fp1g_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()
