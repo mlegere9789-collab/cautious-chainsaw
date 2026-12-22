@@ -1,0 +1,46 @@
+{
+ "batch": "b040",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 56,
+  "defect": 3,
+  "borderline": 9,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-2c-1d:0138",
+  "us-2c-1d:0207",
+  "us-2c-1d:0128"
+ ],
+ "borderline_ids": [
+  "us-art-corps:0119",
+  "us-2c-1d:0078",
+  "us-3c-1d:0067",
+  "us-2c-1d:0071",
+  "us-2c-1d:0213",
+  "us-2c-1d:0211",
+  "us-2c-1d:0212",
+  "us-2c-1d:0281",
+  "us-2c-1d:0291"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every quote was found in the held text layer (tmp/library/or27/cu31924077699761_djvu.txt) and every digit-, ordinal-, day- or name-bearing line was read by eye on the held scan tmp/kit-plan/or27-pdf/cu31924077699761.pdf (pdf pages 388-414 = printed 364-390, 300 dpi); the stored digit-reads crops of us-2c-1d:0212 and 0150 were opened (sha256 match) and show the located row and the corrected token.",
+ "classes": {
+  "note_fact_not_in_quote_or_anchor": 1,
+  "value_detail_not_in_quote": 1,
+  "note_distance_wrong_and_value_detail_outside_quote": 1,
+  "quote_does_not_support_value_day": 1,
+  "note_wrong_statements": 1,
+  "note_states_what_source_does_not_say": 2,
+  "waiver_misdescribes_passage": 2,
+  "day_too_narrow": 1,
+  "value_note_fact_not_in_quote_or_anchor": 1,
+  "day_too_wide": 1
+ },
+ "notes": [
+  "Defects: us-2c-1d:0128 (69th N.Y. casualty line dated 2-3 July though the scan of its own report prints July 2 as the time of the engagement); us-2c-1d:0138 (note says the losses are in the NEXT sentence, they are in the PRECEDING one); us-2c-1d:0207 (Parker dated 2 July only though the same report prints him as a staff officer on 1 July, p. 368).",
+  "Value figures, names and initials read on the scan were all right: 1,290/523/715/52, 1,050, 4,323, 10,000, 59/259/12/330, 780, 14+165, 1+25/4+49, 90 muskets, 62, 530, 30/112/60/202, 100/224, 60 rounds, 75, 6/10/7/1/24, R. C. Bentley, 6+69, 28, 90; the layer misprints found (July 3 for July 2 on pp. 383 and 389, S. O. Bull, Dougli,erty, George W7, woTinded, inuskets, ofiBcers) are all as the lines or notes say or harmless.",
+  "Page numbers: pdf p. = printed p. + 24 over pp. 364-390 (the scan prints 364, 366, ... on even pages); the printed pages of all 68 lines (and the two page_end values) were confirmed."
+ ]
+}
