@@ -1,0 +1,1021 @@
+{
+ "doc": "Lines of us-11c and us-12c as HEAD (origin/main-2hmypf at 4359b932) held them before the FP1 fixes of lane C: the defect fixtures of tests/governance/test_kit_evidence_fp1c.py",
+ "groups": {
+  "order": [
+   "us-11c:0019",
+   "us-11c:0060"
+  ],
+  "order_true": [
+   "us-11c:0063"
+  ],
+  "misquote": [
+   "us-12c:0105",
+   "us-12c:0107",
+   "us-12c:0108",
+   "us-12c:0115",
+   "us-12c:0087",
+   "us-11c:0172",
+   "us-11c:0194",
+   "us-11c:0217",
+   "us-12c:0147",
+   "us-12c:0165",
+   "us-12c:0271",
+   "us-12c:0096",
+   "us-12c:0212",
+   "us-12c:0225"
+  ],
+  "caveat": [
+   "us-11c:0164",
+   "us-12c:0135"
+  ],
+  "held": [
+   "us-11c:0294",
+   "us-12c:0266"
+  ],
+  "time": [
+   "us-12c:0201",
+   "us-12c:0205",
+   "us-12c:0209"
+  ]
+ },
+ "lines": {
+  "us-11c:0019": {
+   "type": "evidence",
+   "id": "us-11c:0019",
+   "unit_id": "us-11c-1d-ames",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade, First Division, Eleventh Army Corps",
+    "kind": "brigade",
+    "place": "First Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 17th Connecticut, 25th, 75th and 107th Ohio. The table prints two commanders, Ames and Col. Andrew L. Harris."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 164,
+   "offset": 559005,
+   "quote": "Brig. G«n. Adelbeet Ames.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text runs the words of the line out of order (\"Brig. G«n. Adelbeet Ames.\"); the scan (p. 164) reads \"Brig. Gen. Adelbert Ames.\".",
+   "anchor": [
+    {
+     "text": "John F. Fmeauff. Second Brigade.",
+     "offset": 558961
+    }
+   ]
+  },
+  "us-11c:0060": {
+   "type": "evidence",
+   "id": "us-11c:0060",
+   "unit_id": "us-11c-3d-schimmelfennig",
+   "field": "roster",
+   "value": {
+    "designation": "First Brigade, Third Division, Eleventh Army Corps",
+    "kind": "brigade",
+    "place": "Third Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 82d Illinois, 45th and 157th New York, 61st Ohio, 74th Pennsylvania. The table prints two commanders, Schimmelfennig and Col. George von Amsberg."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 164,
+   "offset": 560014,
+   "quote": "Brig. G«n. Alex. Schimmelfennig.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text runs the words of the line out of order (\"Brig. G«n. Alex. Schimmelfennig.\"); the scan (p. 164) reads \"Brig. Gen. Alex. Schimmelfennig.\".",
+   "anchor": [
+    {
+     "text": "Schurz. First Brigade.",
+     "offset": 559984
+    }
+   ]
+  },
+  "us-11c:0063": {
+   "type": "evidence",
+   "id": "us-11c:0063",
+   "unit_id": "us-11c-3d-schimmelfennig-82il",
+   "field": "roster",
+   "value": {
+    "designation": "82d Illinois Infantry",
+    "kind": "regiment",
+    "place": "First Brigade, Third Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 164,
+   "offset": 560082,
+   "quote": "82d Sal- IlUnois, Lieut. Col. Edward S. omon.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text runs the words of the line out of order (\"82d Sal- IlUnois, Lieut. Col. Edward S. omon.\"); the scan (p. 164) reads \"82d Illinois, Lieut. Col. Edward S. Salomon.\".",
+   "waive_rules": {
+    "TIER_UNIT": "The quote prints '82d' and 'IlUnois' (Illinois, one letter misread by the OCR) beside the commander; the scan (p. 164) prints '82d Illinois, Lieut. Col. Edward S. Salomon.'; the rule does not read the damaged state."
+   }
+  },
+  "us-11c:0164": {
+   "type": "evidence",
+   "id": "us-11c:0164",
+   "unit_id": "us-11c",
+   "field": "strength",
+   "value": {
+    "low": 5513,
+    "high": 5513,
+    "men": "aggregate",
+    "row": [
+     301,
+     4718,
+     10,
+     484,
+     5513
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "equals": 4
+    },
+    "label_read": "Total Eleventh Army Corps"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531812,
+   "quote": "Total Eleventh Army Corps 301 4,718 10 484 6,518",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "checks": [
+    "301 + 4,718 + 10 + 484 = 5,513",
+    "division rows 1,182 + 2,109 + 1,728 + artillery brigade 494 = 5,513"
+   ],
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). Its footnote says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\", the Twelfth \"for duty equipped\"; the Eleventh Corps is named, so the figure is present for duty. The figures were read from the scan; each row adds up. The OCR lost the row labels of the three divisions and runs the rows together (figures of the First, Second and Third Division are the first, second and third of each group). The OCR prints the aggregate as 6,518; the scan reads 5,513, which is 301 + 4,718 + 10 + 484 and also 1,182 + 2,109 + 1,728 + 494.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "us-11c:0172": {
+   "type": "evidence",
+   "id": "us-11c:0172",
+   "unit_id": "us-11c-3d-krzyzanowski-82oh",
+   "field": "strength",
+   "value": {
+    "low": 312,
+    "high": 312,
+    "men": "not_stated",
+    "scope": "regiment on 1 July under Col. James S. Robinson",
+    "text_figure": "312 men present for duty"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R261",
+   "printed_page": 744,
+   "offset": 2603279,
+   "quote": "numbering 312 men present for duty",
+   "note": "Lieut. Col. Thomson (82d Ohio), report of 21 August: \"On July 1 last, this regiment, numbering 312 men present for duty, under the command of Col. James S. Robinson\". The report says \"men\"; whether officers are included is not stated. Later figures in the same report (220 on 11 July, 234 on 25 July) are other dates.",
+   "anchor": [
+    {
+     "text": "Col. David Thomson, Eighty-second Ohio In- . fantry.",
+     "offset": 2602838
+    },
+    {
+     "text": ": On July 1 last, this regiment, numbering 312 men present for duty, under the command of Col.",
+     "offset": 2603238
+    },
+    {
+     "text": "312 men present for duty, under the command of Col. James S. Robinson, and forming part of the Second Brigade,",
+     "offset": 2603290
+    }
+   ]
+  },
+  "us-11c:0194": {
+   "type": "evidence",
+   "id": "us-11c:0194",
+   "unit_id": "us-11c",
+   "field": "casualties",
+   "value": {
+    "period": "1863-07-01",
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 3000,
+    "scope": "corps, estimate on the evening of 1 July"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R243",
+   "printed_page": 697,
+   "offset": 2436530,
+   "quote": "The loss in my corps is about 3,000 killed, wounded, and missing.",
+   "note": "Howard to Meade, 10 p. m., 1 July (OR27-1-R243): an estimate of the corps' loss after the first day, \"about 3,000\". The revised return gives 3,801 for 1 to 4 July.",
+   "anchor": [
+    {
+     "text": "the Potomac. Headquarters Eleventh Corps, July 1, 1863-10",
+     "offset": 2436452
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "distinct_basis": "an estimate of the corps' loss on the evening of 1 July (the first day only), not the loss of 1 to 4 July that the revised return gives: the period and the kind of figure differ"
+  },
+  "us-11c:0217": {
+   "type": "evidence",
+   "id": "us-11c:0217",
+   "unit_id": "us-11c-3d-schimmelfennig-45ny",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "most soldiers without shoes, barefooted, or with shoes so ragged or torn that they did not deserve the name",
+      "item_id": null,
+      "share": "most"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-07",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R256",
+   "printed_page": 736,
+   "offset": 2574620,
+   "quote": "On July 7, the heaviest march of the campaign was executed, marching 33 miles from Emmitsburg, and arrived at 10 p. m. at Midr dletown, a distance of 34 miles, through the open fields, taking a narrow pass road over the mountains in a circuit. Toward night the rain descended in torrents, amid which men and beasts sank down, tired to death, most of the soldiers without any shoes, barefooted, or shoes so ragged or torn that they did not deserve the name",
+   "note": "Lieut. Col. Dobke, report of 21 August (45th New York), on the heavy march of 7 July (33 miles, in rain); this is after the battle and does not describe the shoes on 1 July.",
+   "anchor": [
+    {
+     "text": "loss of the Forty-fifth Regiment New York Volunteers proved as",
+     "offset": 2573093
+    }
+   ]
+  },
+  "us-11c:0294": {
+   "type": "evidence",
+   "id": "us-11c:0294",
+   "unit_id": "us-11c-1d-ames-75oh",
+   "field": "officer",
+   "value": {
+    "name": "Benj. Morgan",
+    "rank": "Major",
+    "rank_printed": "Major",
+    "role": "field",
+    "event": "wounded"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OH-DED-1887",
+   "report_id": null,
+   "offset": 6896,
+   "quote": "Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.",
+   "note": "Dedication of the Ohio memorials (1887), the footnotes of the list of the Ohio commands in the Eleventh Corps: footnote 8 reads 'Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.' It is Major Benj. Morgan's of the 75th Infantry by the sequence of the marks of the list, not by the character the text layer prints: the marks of the whole list run once each from 1 to 10 and the text layer prints them as 'i', 2, 3, 4, 5, 'e', 7, 'a', 9, 10, so the three letters are the missing 1, 6 and 8 in order and the mark after Morgan is the 8 (the volume has no page model and no scan of it is held). The footnote prints no year: the Gettysburg of 1 July is the battle of 1863, which the footnote does not say itself, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "75th Infantry, Colonel Andrew L. Harris, e Capt. George B. Fox, 7 Major Benj. Morgan, a",
+     "offset": 5994
+    }
+   ]
+  },
+  "us-12c:0087": {
+   "type": "evidence",
+   "id": "us-12c:0087",
+   "unit_id": "us-12c-1d-lockwood-1mdeasternshore",
+   "field": "commander",
+   "value": {
+    "name": "Wallace",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 1,
+    "note": "The organization table (OR27-1 p. 165, read on the scan) prints Col. James Wallace; the OCR of the table drops the given name."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R282",
+   "printed_page": 805,
+   "offset": 2824040,
+   "quote": "First Eastern Shore [Regiment], Maryland Volunteers, Colonel Wallace",
+   "note": "Lockwood's report names Colonel Wallace of the First Eastern Shore Maryland as joining the command: 'now increased by the arrival of the First Eastern Shore [Regiment], Maryland Volunteers, Colonel Wallace'; the organization table prints Col. James Wallace, which the quote lacks, so the line is inferred. The report prints no day for that arrival (the only arrival it dates, 'at 8 a. m. July 3', is that of the First Potomac Home Brigade and the 150th New York). as_of is 3 July 1863, read from the sequence: the sentence stands after 'Early on the morning of the 3d' and 'Soon after our return'.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 2822675,
+     "text": "Early on the morning of the 3d, these regiments supported a battery placed to shell the woods in front",
+     "context": {
+      "offset": 2820085,
+      "text": "First Div., Twelfth Corps, July 16, 1863. Captain: I liave"
+     }
+    }
+   ]
+  },
+  "us-12c:0096": {
+   "type": "evidence",
+   "id": "us-12c:0096",
+   "unit_id": "us-12c-2d-greene-102ny",
+   "field": "commander",
+   "value": {
+    "name": "James C. Lane",
+    "rank": "Colonel",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "detail": "wounded about 9 p.m."
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R311",
+   "printed_page": 865,
+   "offset": 3049118,
+   "quote": "Colonel Lane was wounded about 9 p. m.",
+   "supersedes": "us-12c:0082",
+   "anchor": [
+    {
+     "text": "and the One hundred and second New York was ordered to",
+     "offset": 3048003
+    }
+   ],
+   "note": "The sentence is in the closing tribute and names no day. The report heading is \"battle of Gettysburg, July 1, 2, and 3\" but the engagement narrated begins shortly after 6 p.m. of the day after the march and position of the first day (the 3.30 a.m. recommencement of the engagement follows the night in which the sentence sits), and the closing section covers the day to its end (the regiment in reserve from 4 p.m. on the 3d), so the wound at about 9 p.m. is of the evening of 2 July or 3 July: 2 to 3 July (not 1 July, when the regiment only marched and took position). The report prints \"Colonel Lane\" only; the full name James C. Lane is from the organization table (OR27-1 p. 166), and the quoted sentence gives no day, so the date of the wound is not set; the 102d New York is named only by the anchor. The division's report (OR27-1) prints of the regiment's colonel 'Col. J. C. Lane (who was severely wounded on the night of the 3d instant ...)', which puts the night on 3 July, while this report's own account places the hour, about 9 p.m., in the night that precedes its 3.30 a.m. recommencement of the engagement, that is 2 July: the two statements differ and the line keeps the span of 2 to 3 July.",
+   "derived_from": [
+    "us-12c:0082"
+   ]
+  },
+  "us-12c:0105": {
+   "type": "evidence",
+   "id": "us-12c:0105",
+   "unit_id": "us-12c-1d-lockwood-1mdphb",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 3,
+     "enlisted": 20
+    },
+    "wounded": {
+     "officers": 3,
+     "enlisted": 77
+    },
+    "missing": {
+     "enlisted": 1
+    },
+    "total": 104,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     3,
+     20,
+     3,
+     77,
+     null,
+     1,
+     104
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "1st Maryland, Potomac Home Brigade"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 184,
+   "offset": 601316,
+   "quote": "1st Maryland, Potomac Home Brigade",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 208,
+    "dpi": 330
+   },
+   "checks": [
+    "the figures of the row add to the printed aggregate 104"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows after the brigade heading and loses some labels; the rows were read from the scan. The unit was not engaged on 1 July: the brigade did not take the field with the Twelfth Corps on 1 July, but came from Baltimore: Lockwood's report has the First Potomac Home Brigade, marching from Baltimore with the 150th New York, 'arrived, and reported to the First Division, Twelfth Army Corps, at 8 a. m. July 3' (OR27-1-R282 p. 804), and Maulsby's report for it 'arrived on the morning of the 2d instant' (OR27-1-R283 p. 805); the two reports differ by a day, so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "us-12c:0107": {
+   "type": "evidence",
+   "id": "us-12c:0107",
+   "unit_id": "us-12c-1d-lockwood-150ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 7
+    },
+    "wounded": {
+     "enlisted": 23
+    },
+    "missing": {
+     "enlisted": 15
+    },
+    "total": 45,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     7,
+     null,
+     23,
+     null,
+     15,
+     45
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "150th New York"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 184,
+   "offset": 601445,
+   "quote": "IBOth New York 4S",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 208,
+    "dpi": 330
+   },
+   "checks": [
+    "the figures of the row add to the printed aggregate 45"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows after the brigade heading and loses some labels; the rows were read from the scan. The OCR reads \"IBOth New York 4S\". The unit was not engaged on 1 July: the brigade did not take the field with the Twelfth Corps on 1 July, but came from Baltimore: Lockwood's report has the 150th New York, marching from Baltimore with the First Potomac Home Brigade, 'arrived, and reported to the First Division, Twelfth Army Corps, at 8 a. m. July 3' (OR27-1-R282 p. 804), and Ketcham's report for it 'This regiment arrived here about 8 a. m. July 2' (OR27-1-R285 p. 809); the two reports differ by a day, so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "us-12c:0108": {
+   "type": "evidence",
+   "id": "us-12c:0108",
+   "unit_id": "us-12c-1d-lockwood",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 3,
+     "enlisted": 32
+    },
+    "wounded": {
+     "officers": 3,
+     "enlisted": 118
+    },
+    "missing": {
+     "enlisted": 18
+    },
+    "total": 174,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "brigade",
+    "row": [
+     3,
+     32,
+     3,
+     118,
+     null,
+     18,
+     174
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total Second Brigade"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 184,
+   "offset": 601469,
+   "quote": "Total Second Brigade 3 32 3 118 18 174",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 208,
+    "dpi": 330
+   },
+   "checks": [
+    "killed enlisted 20 + 5 + 7 = 32; wounded enlisted 77 + 18 + 23 = 118; missing enlisted 1 + 2 + 15 = 18",
+    "the figures of the row add to the printed aggregate 174 (104 + 25 + 45)"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The unit was not engaged on 1 July: the brigade did not take the field with the Twelfth Corps on 1 July, but came from Baltimore: Lockwood's report has two regiments of the brigade, the First Potomac Home Brigade and the 150th New York, marching from Baltimore, 'arrived, and reported to the First Division, Twelfth Army Corps, at 8 a. m. July 3' (OR27-1-R282 p. 804), Maulsby's and Ketcham's reports have them arriving on the morning of 2 July (OR27-1-R283 p. 805, R285 p. 809), and Wallace's report, dated 4 July, has the First Eastern Shore, which marched on 3 July, having 'reached the field of battle a short time before 8 o'clock' (OR27-1-R284 p. 808), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "anchor": [
+    {
+     "text": "Qen. Henby H. Lockwood. 1st Maryland, Potomac",
+     "offset": 601288
+    }
+   ]
+  },
+  "us-12c:0115": {
+   "type": "evidence",
+   "id": "us-12c:0115",
+   "unit_id": "us-12c-1d",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 6,
+     "enlisted": 90
+    },
+    "wounded": {
+     "officers": 27,
+     "enlisted": 379
+    },
+    "missing": {
+     "officers": 1,
+     "enlisted": 30
+    },
+    "total": 533,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "division",
+    "row": [
+     6,
+     90,
+     27,
+     379,
+     1,
+     30,
+     533
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total First Division"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 184,
+   "offset": 601811,
+   "quote": "Z19 6 SO 27 379 1 30 S33",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 208,
+    "dpi": 330
+   },
+   "checks": [
+    "First Brigade 80 + Second 174 + Third 279 = 533",
+    "killed officers 1 + 3 + 2 = 6; killed enlisted 11 + 32 + 47 = 90; wounded officers 4 + 3 + 20 = 27; wounded enlisted 56 + 118 + 205 = 379; missing officers 1; missing enlisted 7 + 18 + 5 = 30",
+    "the figures of the row add to the printed aggregate 533"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR reads the aggregate 533 as \"S33\" and the killed enlisted 90 as \"SO\". The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773); Lockwood's brigade of the division came from Baltimore: its First Potomac Home Brigade and 150th New York 'arrived, and reported to the First Division, Twelfth Army Corps, at 8 a. m. July 3' (Lockwood, OR27-1-R282 p. 804), and its First Eastern Shore reached the field on 3 July 'a short time before 8 o'clock' (Wallace, OR27-1-R284 p. 808), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "us-12c:0135": {
+   "type": "evidence",
+   "id": "us-12c:0135",
+   "unit_id": "us-12c",
+   "field": "strength",
+   "value": {
+    "low": 9757,
+    "high": 9757,
+    "men": "officers_and_men",
+    "officers": 540,
+    "enlisted": 9217,
+    "scope": "Twelfth Army Corps, with its Artillery Brigade",
+    "row": [
+     531,
+     8918,
+     9,
+     299,
+     9757
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "equals": 4
+    },
+    "label_read": "Total Twelfth Army Corps"
+   },
+   "basis": "effective_total",
+   "basis_note": "\"for duty equipped\" (footnote of the return)",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531981,
+   "quote": "Artillery Brigades 9 299 308 631 8,918 9 299 9,757",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote says the Twelfth Corps reported \"for duty equipped\" (the First, Second, Fifth and Eleventh \"present for duty\", the Third \"effective strength\"); the contract has no token of that name and the nearest is effective_total. The OCR scrambles the rows, so the figures were read from the scan and each row was added up. The Artillery Brigade of the corps (9 officers, 299 men) is a row of its own and is not in the division rows. Total row: 531 + 8,918 infantry, 9 + 299 artillery, 9,757 aggregate; the OCR quote is the end of the artillery row and the total.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    }
+   ]
+  },
+  "us-12c:0147": {
+   "type": "evidence",
+   "id": "us-12c:0147",
+   "unit_id": "us-12c-1d-colgrove-3wi",
+   "field": "strength",
+   "value": {
+    "low": 246,
+    "high": 246,
+    "men": "officers_and_men",
+    "scope": "regiment"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R287",
+   "printed_page": 815,
+   "offset": 2864832,
+   "quote": "Third Wisconsin, 246 ;",
+   "conflict": {
+    "key": "us-12c-1d-colgrove-3wi|strength|taken_into_action",
+    "alt": "A"
+   },
+   "note": "Figure for the 3d Wisconsin in Colgrove's footnote. It differs from the 21 officers and 339 enlisted men of Colonel Hawley's own report; the two are carried as a conflict set and no default is chosen. Footnote at the foot of p. 815, to Colgrove's report of the Third Brigade: \"The number of officers and men carried into action by this brigade was as follows\". The scan reads the figures as quoted.",
+   "anchor": [
+    {
+     "text": "The number of officers and men carried into action by this brigade was as follows :",
+     "offset": 2864703
+    }
+   ]
+  },
+  "us-12c:0165": {
+   "type": "evidence",
+   "id": "us-12c:0165",
+   "unit_id": "us-12c-2d-candy-7oh",
+   "field": "strength",
+   "value": {
+    "low": 265,
+    "high": 265,
+    "men": "enlisted_only",
+    "scope": "regiment",
+    "enlisted": 265
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R296",
+   "printed_page": 841,
+   "offset": 2961911,
+   "quote": "I went into action with 265 enlisted men and came out with 247",
+   "note": "Creighton's report: 365 enlisted men went in and 347 came out. The report is headed \"the engagement of July 2 and 3, near Gettysburg\" and the sentence gives the men who went in and came out, so as_of is 2 to 3 July 1863. The OCR text prints 365 and 347; the scanned page (p. 841, read at 300 dpi) reads 265 and 247.",
+   "anchor": [
+    {
+     "text": "taken by the Seventh Regiment Ohio Volunteer Infantry in",
+     "offset": 2956968
+    },
+    {
+     "text": ": On Thursday morning, July 2, we were encamped on the left side of the Gettysburg and Littlestown pike.",
+     "offset": 2957098
+    },
+    {
+     "text": "Soon after .daylight on the morning of the 3d, in compliance with your order, I drew in my skirmishers, and in a few moments moved my regiment by the left flank back near the position which we had occupied the morning previous.",
+     "offset": 2959709
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 865,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 865,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-12c-0165.png",
+     "sha256": "766df18517b34ea97d2b7772601dc93d9cd3e5eef93356b3d6aca4f8a11fb60a",
+     "box": [
+      207,
+      1561,
+      1529,
+      1667
+     ]
+    },
+    "ocr_reading": "I went into action with 365 enlisted men and came, out with 347",
+    "printed_reading": "I went into action with 265 enlisted men and came out with 247",
+    "changes": [
+     {
+      "ocr": "365",
+      "printed": "265"
+     },
+     {
+      "ocr": "came,",
+      "printed": "came"
+     },
+     {
+      "ocr": "347",
+      "printed": "247"
+     }
+    ]
+   }
+  },
+  "us-12c:0201": {
+   "type": "evidence",
+   "id": "us-12c:0201",
+   "unit_id": "us-12c-2d-greene-60ny",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "swords (70 in the five regiments)",
+      "share": "rare",
+      "note": "brigade figure"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S007",
+   "printed_page": 1013,
+   "offset": 273881,
+   "quote": "five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all.",
+   "note": "New York at Gettysburg, vol. 3: 70 swords in the five regiments of Greene's brigade on the evening of 2 July; the share word \"rare\" follows from 70 swords in 1,310 men. Brigade figure (Greene's five regiments); the regiment's own count is not stated.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 273635,
+     "text": "On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order: Seventy",
+     "context": {
+      "offset": 268126,
+      "text": "Reverse.) 5 P. M. July i, 1863, occupied position"
+     }
+    }
+   ]
+  },
+  "us-12c:0205": {
+   "type": "evidence",
+   "id": "us-12c:0205",
+   "unit_id": "us-12c-2d-greene-102ny",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "swords (70 in the five regiments)",
+      "share": "rare",
+      "note": "brigade figure"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S007",
+   "printed_page": 1013,
+   "offset": 273881,
+   "quote": "five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all.",
+   "note": "New York at Gettysburg, vol. 3: 70 swords in the five regiments of Greene's brigade on the evening of 2 July; the share word \"rare\" follows from 70 swords in 1,310 men. Brigade figure (Greene's five regiments); the regiment's own count is not stated.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 273635,
+     "text": "On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order: Seventy",
+     "context": {
+      "offset": 268126,
+      "text": "Reverse.) 5 P. M. July i, 1863, occupied position"
+     }
+    }
+   ]
+  },
+  "us-12c:0209": {
+   "type": "evidence",
+   "id": "us-12c:0209",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "swords (70 in the five regiments)",
+      "share": "rare",
+      "note": "brigade figure"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S007",
+   "printed_page": 1013,
+   "offset": 273881,
+   "quote": "five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all.",
+   "note": "New York at Gettysburg, vol. 3: 70 swords in the five regiments of Greene's brigade on the evening of 2 July; the share word \"rare\" follows from 70 swords in 1,310 men. Brigade figure (Greene's five regiments); the regiment's own count is not stated.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 273635,
+     "text": "On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order: Seventy",
+     "context": {
+      "offset": 268126,
+      "text": "Reverse.) 5 P. M. July i, 1863, occupied position"
+     }
+    }
+   ]
+  },
+  "us-12c:0212": {
+   "type": "evidence",
+   "id": "us-12c:0212",
+   "unit_id": "us-12c-1d-mcdougall-5ct",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "star, red (First Division)",
+      "item_id": "badge_XII_div1st",
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 940,
+   "offset": 21904,
+   "quote": "Soon after this we received white stars cut .out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.",
+   "note": "The 137th New York's history says the star was the badge of the Twelfth Corps and that the colour marked the division: red for the First, white for the Second. The history is of the 137th New York (Second Division); the regiment of this line belonged to the First Division (organization table of OR27-1), so the colour is read for it by division, and no statement about this regiment's own badge or the day it received it was found: the date is the 137th New York's receipt, the first day the passage shows the Twelfth Corps star in use (the corps badge order of 21 March 1863, printed in OR-25-1, is a different source and not quoted here). The passage dates the issue of the stars to the spring camp near Stafford Court House (after the entry of the 14th, the move expected on the morning of the 15th of April 1863 stopped by rain, \"Soon after this\", and before the entry of the 25th, before Chancellorsville) and says nothing of July; that the badge was still worn on 1 to 3 July is inferred, because no later change of badge is named, so as_of is the days of the battle, 1 to 3 July 1863; the April evidence stays in this note."
+  },
+  "us-12c:0225": {
+   "type": "evidence",
+   "id": "us-12c:0225",
+   "unit_id": "us-12c-2d-candy-5oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "white stars cut out of flannel (Second Division)",
+      "item_id": "badge_XII_div2nd",
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 940,
+   "offset": 21904,
+   "quote": "Soon after this we received white stars cut .out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.",
+   "note": "The 137th New York's history says the star was the badge of the Twelfth Corps and that the colour marked the division: red for the First, white for the Second. The history is of the 137th New York (Second Division); the regiment of this line belonged to the Second Division (organization table of OR27-1), so the colour is read for it by division, and no statement about this regiment's own badge or the day it received it was found: the date is the 137th New York's receipt, the first day the passage shows the Twelfth Corps star in use (the corps badge order of 21 March 1863, printed in OR-25-1, is a different source and not quoted here). The passage dates the issue of the stars to the spring camp near Stafford Court House (after the entry of the 14th, the move expected on the morning of the 15th of April 1863 stopped by rain, \"Soon after this\", and before the entry of the 25th, before Chancellorsville) and says nothing of July; that the badge was still worn on 1 to 3 July is inferred, because no later change of badge is named, so as_of is the days of the battle, 1 to 3 July 1863; the April evidence stays in this note."
+  },
+  "us-12c:0266": {
+   "type": "evidence",
+   "id": "us-12c:0266",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the regimental flag, which received eighty-one bullets through its folds and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "part": null,
+   "report_id": "NY1-S001",
+   "printed_page": 63,
+   "offset": 211816,
+   "quote": "The flag of the One hundred and forty-ninth received cighty-one bullets through its folds, and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell.",
+   "note": "New York at Gettysburg vol. 1, the narrative of the defence of Culp's Hill by Greene's New York brigade on the evening of the second day. The words say what befell the flag and its staff; they say nothing of the design. The sentence names the regiment as the One hundred and forty-ninth, in the account of the New York brigade of Greene, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "the great battle of the second day was not yet over",
+     "offset": 202842
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer prints the number as 'cighty-one' (the c of 'eighty' damaged, one letter; no other number word lies within one letter of it); the scan of the volume is not held, so the value's 81 is the text layer's word read with that one letter restored and no figure is added to it."
+   }
+  },
+  "us-12c:0271": {
+   "type": "evidence",
+   "id": "us-12c:0271",
+   "unit_id": "us-12c-1d-lockwood-1mdeasternshore",
+   "field": "strength",
+   "value": {
+    "low": 600,
+    "high": 600,
+    "men": "not_stated",
+    "scope": "regiment at Baltimore on 25 June 1863",
+    "text_figure": "600 men"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-06-25",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D0741",
+   "printed_page": 327,
+   "offset": 859337,
+   "quote": "First Eastern Shore Infantry, 600 men.",
+   "note": "Dispatch of Maj. Gen. Schenck from Baltimore to Halleck, 25 June 1863 (received 3 p. m.): 'to-morrow I will send to the Monocacy, after re-arming them, the First Eastern Shore Infantry, 600 men.' The passage does not print the state; the dateline (Baltimore, Md.), the Second Eastern Shore named in the same dispatch and the Monocacy destination fix it as the Maryland regiment of Lockwood's brigade, so the line is inferred. The figure is a round number in a dispatch, not a return.",
+   "anchor": [
+    {
+     "text": "Baltimore, Md., June 25, 1863.",
+     "offset": 858526
+    },
+    {
+     "text": "Brigadier-General Lockwood marches to-day with the One hundred and fiftieth New York",
+     "offset": 858855
+    }
+   ]
+  }
+ }
+}
