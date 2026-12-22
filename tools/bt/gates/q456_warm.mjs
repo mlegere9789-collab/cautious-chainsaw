@@ -1,5 +1,5 @@
 // Fills the content-hash cache of the scenario behaviours (q456_lib.mjs BehaviourCache) for the whole of S*, so that the gates Q04, Q05 and Q06 read the behaviour of every scenario instead of recomputing it (about 0.19 s a scenario).
-//   node tools/bt/gates/q456_warm.mjs [--part i/n]     part i of n takes the blocks whose number modulo n is i (run the parts as separate processes; a block is written only when every scenario of it is computed)
+//   node tools/bt/gates/q456_warm.mjs [--part i/n] [--reverse]     part i of n takes the blocks whose number modulo n is i (run the parts as separate processes; a block is written only when every scenario of it is computed)
 // The result is exactly what prepareScenarios computes: the same unitBehaviours, the same hashes; nothing is sampled.
 import { buildProduct, buildScenarioSet, unitBehaviours, deltaOf, BehaviourCache, BLOCK, parseArgs, chunkOf } from './q456_lib.mjs';
 
@@ -7,7 +7,8 @@ const args = parseArgs(process.argv.slice(2)), part = chunkOf({ chunk: args.part
 const P = await buildProduct({ stage: false }), S = buildScenarioSet(P, {});
 const first = S.list.find(s => s.id === 'delegated'); unitBehaviours(P.layer, first);
 const cache = new BehaviourCache(P, S), nb = Math.ceil(S.list.length / BLOCK), t0 = Date.now(); let done = 0, kept = 0;
-for (let b = 0; b < nb; b++) {
+const order = Array.from({ length: nb }, (_, b) => b); if (args.reverse) order.reverse();      // --reverse: a second process of the same part works from the other end (a block already written is skipped; two processes writing the same block write the same bytes)
+for (const b of order) {
   if (b % part.n !== part.i) continue;
   const ids = cache.ids(b);
   if (cache.load(b)) { kept++; continue; }

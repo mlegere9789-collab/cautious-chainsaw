@@ -806,3 +806,37 @@ No unit, soldier, horse, gun, wagon, flag, earthwork, fence or tree was added, r
 4. **Smoke:** a volume (DEC-CIN11-3). **Trees (G2):** crowns past 100 m are lobed. **G6:** the seams between grounds. **The WebGPU path in a frame:** a frame was attempted (`round12/night/webgpu-*`) if the software renderer allowed it.
 5. **Night:** the scan's remaining minutes (resume: `bash round12/after-render.sh`, or `run-night-r12.sh` with the list and the table of `round12/night/`).
 6. **The cue, placement (five groups marked "Lines overlap"), the gap shot:** as after round 10.
+
+# Round 13 (2026-12-22, sixth pass): the gates over the whole of S* in bounded memory, Pickett's echelon at the wall, the film plate by distance, the three red tests, the night scan resumed, the ten worst things
+
+Evidence: `cinema-2026-12-20/round13/` (README.md). Decisions DEC-CIN13-1 to DEC-CIN13-9 (delegated, DEC-DELEG-K, reversible). Register proposal `register/proposed/cinema13/cinema13-pickett-echelon-and-night-rodes.md`. Software GL (SwiftShader), 1440 x 900, thresholds unchanged; the machine was shared (load 7 to 9 on 4 vCPUs, other lanes' evidence checkers and OCR): every frame took 1 to 3 minutes, the gates much longer.
+
+## 1. What was done
+
+| # | Item | Done | Evidence |
+|---|---|---|---|
+| 1 | Gate memory | A scenario of S* kept 301.7 KB of hashes (726 units); 15,515 of them were the 4.7 GB the container killed. Now only the units that differ from the delegated scenario are kept (`DeltaHashes`), the deltas are cached by content hash (`BehaviourCache`, 61 blocks of 256), Q04 uses the same `prepareScenarios` as Q05 and Q06. Same 166-scenario subset, old library against new: the dump differs in nothing but the wall clock; `tests/q456-cache.test.mjs` 4 tests, 4 mutants killed | DEC-CIN13-3, `round13/gates/` |
+| 2 | Red tests | `cinema9-placement` 15 pairs to 14 by the echelon of Kemper and Armistead at the wall (cap not touched); `cinema8-trees` (the test named the Round 8 shader line, Round 11 had added the inside rule); `timeline-overlay` (T1-001 was held open by the per-element cut, the test had it hard-coded) | DEC-CIN13-1, -4 |
+| 3 | Pickett | echelon, the pace, distance and arrival hours timed from the held reports; no halt drawn (none is timed; the fence state is a conflict without a default); the 93 units: each keeps its reason (`round12/unplaced/UNPLACED-108.md`, unchanged) | DEC-CIN13-1, -5 |
+| 5 | 2D layer | the plate of a unit in the film view falls lighter with distance (fill 0.3 to 0.1, underlay 2.0 to 1.0, line 1.0 to 0.8 between 300 and 900 m), the tier stays marked | DEC-CIN13-2 |
+| 6 | WebGPU | see section 3 | DEC-CIN13-7 |
+| 7 | Mutation | 11 of 11 mutants of the Round 13 code and tests killed (`mutate13.py`, `mutation13.log`) | DEC-CIN13-8 |
+
+## 2. The ten worst things in the frames of this round (`round13/critique/`, 16 frames, every one looked at)
+
+1. **Smoke is one flat grey smudge, not a volume** (`smoke-cannonade-film.jpg`, `pk-1507-from-seminary.jpg`): no billow, no depth, no light from the flash. NOT DONE: the route is DEC-CIN11-3 (a volume march in the fx layer); it needs a measured cost per frame and about a dozen frames on a real GPU to judge; registered again.
+2. **Pale grey blotches and slabs on the fields** in every mass frame (`mass-cemetery-ridge.jpg`, `smoke-cannonade-film.jpg`, `pk-1520-wall.jpg`; the same in round 12): a cold grey; none of the colours I read in the decal shader (trampled straw, bare soil, burnt ground: brown or black) is that grey, with a hard straight edge where it meets another parcel. Cause not found this round (it is not the plate, not the overlay). OPEN.
+3. **Hard seams between parcels of different colour** (G6; `pk-1507-wide.jpg`: straight lines between yellow and green fields). NOT DONE: the route is DEC-CIN11-7 (a colour raster blurred over the cover, a change of the ground layer's data path); the state of a field (stage, trampling) is time-varying, so the raster cannot be static; registered.
+4. **At 600 to 900 m the men are not readable** (`mass-charge.jpg`, `mass-cemetery-ridge.jpg`, `wide-angle-film.jpg`): a regiment is a 2 to 4 px line and the plates carry the picture; the plate is lighter now (DEC-CIN13-2) but the mass still reads in the plates' pattern. In `wide-angle-film.jpg` the forest in front of the camera hides the units under their plates. PARTLY (the plate weight); the rest is the figure LOD and the canopy thinning radius (the tree crowns are thinned only where the camera looks within a few hundred metres).
+5. **The per-man tier mark makes a continuous violet band over every line seen from 100 to 300 m** (`pk-1520-wall.jpg`, `rain-4jul-film.jpg`, `night-9jul.jpg`): the army's colours do not read there. The owner's marking (round 7): not changed; the choice (fade the mark further, or keep it) is the owner's (Law cl. 7).
+6. **WebGPU draws no 3D scene on the software adapter** (`webgpu/*.jpg`: sky, terrain, trees and men are missing, the overlay is drawn): see section 3. OPEN, owed on a real GPU.
+7. **Stars are large soft blobs** (`night-9jul.jpg`, `night-lrt-film.jpg`): at 1440 px they read as snow, not stars. Not touched (the night's luminance is gate-bound: a change of the sky pass needs the night scan again).
+8. **The firing pose seen from behind reads as hands on the head** (`day-close-front.jpg`: the men's arms raised behind the hat line): the cause (the clip, or the camera behind the line) was not examined; not changed.
+9. **The road is a flat grey slab wider than the line** (`day-close-front.jpg`: about 60 m of bare grey ground under 40 men): the road decal's width; not changed (a road's width is a documented value, not to be narrowed for the picture).
+10. **The scripted dusk shot frames empty ground** (`dusk-ech-film.jpg`): the unit the shot is aimed at is not in the picture at 19:25 on 2 July (the shot list of round 10 names a unit by position, and the day's positions have moved since). A shot-list defect, not a product one; the crossing pairs of Rodes's group at PO-56 (7 of 14) stay marked (DEC-CIN13-1).
+
+Fixed: the Armistead x Kemper crossing at the wall (item 1 of `pk-1520-wall.jpg`'s earlier state, DEC-CIN13-1), the plate weight at distance (part of 4). Registered, not fixed: 1, 2, 3, 5, 6, 7, 8, 9, 10 and the rest of 4.
+
+## 3. WebGPU
+
+Five flag sets (the product's own; `--in-process-gpu --disable-gpu-sandbox`; `--use-vulkan=swiftshader --no-sandbox`; an older ANGLE pipeline `--use-angle=swiftshader-webgl` without Skia Vulkan; `--single-process`) all give the adapter "google swiftshader", a device, a compute pass with the right result, and no loss in 6 seconds idle (`tests/webgpu-probe13.mjs` and the probe in the README). The product on `BT_API=webgpu` selects WebGPU (both canvases `webgpu`), draws NO 3D (the same 112,361-byte frame for three flag sets: the overlay on a white page) and logs once, during the page's life, "A valid external Instance reference no longer exists" (the Dawn instance of the GPU process is gone); the product's own `destroy()` of the device (`render-host.mjs`) is deliberate and quiet. The loss in round 12 was this one, not the teardown. Not solved on the software adapter. OWED on a real GPU (a register line, `cinema13`).
