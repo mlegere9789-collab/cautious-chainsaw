@@ -1,0 +1,37 @@
+{
+ "batch": "b087",
+ "lines": 68,
+ "counts": {
+  "ok": 53,
+  "defect": 7,
+  "borderline": 8,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-1c:0755",
+  "us-1c:0276",
+  "us-1c:0065",
+  "us-1c:0263",
+  "us-1c:0438",
+  "us-1c:0487",
+  "us-1c:0503"
+ ],
+ "borderline_ids": [
+  "us-1c:0277",
+  "us-1c:0278",
+  "us-1c:0241",
+  "us-1c:0242",
+  "us-1c:0481",
+  "us-1c:0484",
+  "us-1c:0498",
+  "us-1c:0510"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every digit-bearing quote was read on a held scan at 300 dpi except lines whose source scan is not held (Curtis 24th Michigan, Davis 13th Massachusetts, Small 16th Maine, A. P. Smith 76th New York: no PDF under tmp/digits2/pdf); those were judged on the text layer and none of their decisive tokens is a digit that the layer could misprint except the marginal days of Small (us-1c:0065, read from the layer token 'Juh-4.') and the 'May 2/th' of Curtis (us-1c:0238, kept as the line states, not contradicted by context).",
+ "notes": [
+  "Sources: Dawes (0215), Curtis (0216), Cook (0217), Davis (0218), Small (0219), A. P. Smith (0220), Benedict vol. 2 (0221), Chamberlin 150th PA (0473), Warren 142nd PA (0488), Vautier 88th PA (0489).",
+  "OR27-1 p. 291 (pdf 315, 300 dpi) read: Robinson's 'less than 2,500' (report and addendum of 15 Nov 1863) supports the notes of 0275/0450.",
+  "Declared conventions not flagged: cosmetic rank_printed abbreviations (DEC-QC22-RANKFORM), OCR-corrected quotes, badge lines dated by review sentence, ASOF waivers where the line's own text gives the endpoints.",
+  "Siblings: 0277/0278 share the unprinted 'evening'; 0264/0265 are right and 0263 is the line that contradicts them; no other line of the batch shares the 0276 tier fault (0275/0450/0274 are inferred)."
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "batch": "b085",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 61,
+  "defect": 1,
+  "borderline": 1,
+  "unreadable": 5
+ },
+ "defect_ids": [
+  "cs-pickett:0064"
+ ],
+ "borderline_ids": [
+  "cs-mclaws:0059"
+ ],
+ "unreadable": [
+  {
+   "id": "cs-mclaws:0060",
+   "reason": "The initials 'L. N.' of Lieut.-Col. Hutchins decide the line and rest on the text layer of Confederate Military History vol.6 Georgia (pp.134-135); no scan of the volume is held (qc25/SCANLESS-FIGURES.json) and the archive route is refused by the proxy. The same text layer prints 'N. L. Hutchins (I)' as captain of Company I of the 16th Georgia in Wofford's brigade (16th Georgia's organization paragraph, text line 197"
+  },
+  {
+   "id": "cs-pender:0193",
+   "reason": "The 14th South Carolina strength rests on the digits 472 (and 82) of the text layer of the Company K memorial pamphlet (Emory copy 06269758.3416); no scan of the pamphlet is held (qc25/SCANLESS-FIGURES.json lists the line) and no other held text prints the figure, so the digits could not be read by eye. Everything else reads right in the text layer: the quote is at offset 15699, 'the entire Fourteenth and First South"
+  },
+  {
+   "id": "cs-pender:0197",
+   "reason": "The day tokens '2d and 3d instant' (as_of 2-3 July) and the ordinal 'Seventh North Carolina' decide the line and rest on the Chronicling America text layer of the Daily National Intelligencer of 10 July 1863 p.3 (seq-3.txt); no scan of the page is held and chroniclingamerica.loc.gov refuses the agent proxy (HTTP 403 Cloudflare challenge; not worked around), so the tokens could not be read by eye. The text layer reads"
+  },
+  {
+   "id": "cs-pender:0198",
+   "reason": "The day tokens '2d and 3d instant' (as_of 2-3 July) and the ordinal 'Twenty-second North Carolina' decide the line and rest on the Chronicling America text layer of the Daily National Intelligencer of 10 July 1863 p.3 (seq-3.txt); no scan of the page is held and chroniclingamerica.loc.gov refuses the agent proxy (HTTP 403 Cloudflare challenge; not worked around), so the tokens could not be read by eye. The text layer"
+  },
+  {
+   "id": "cs-pender:0199",
+   "reason": "The day tokens '2d and 3d instant' (as_of 2-3 July) and the ordinal 'Thirty-fourth North Carolina' decide the line and rest on the Chronicling America text layer of the Daily National Intelligencer of 10 July 1863 p.3 (seq-3.txt); no scan of the page is held and chroniclingamerica.loc.gov refuses the agent proxy (HTTP 403 Cloudflare challenge; not worked around), so the tokens could not be read by eye. The text layer"
+  }
+ ],
+ "unreadable_reason": "scan not held: cs-pender:0193 (Company K, 14th SC memorial pamphlet, digits 472/82), cs-pender:0197-0199 (Daily National Intelligencer 10 July 1863 p.3, days 2d/3d and the ordinals; chroniclingamerica.loc.gov answers the proxy with HTTP 403, not worked around), cs-mclaws:0060 (Confederate Military History vol.6 Georgia, initials L. N. Hutchins; the same text layer prints N. L. Hutchins for a captain of the 16th Georgia). All other digit-, ordinal-, day- and name-bearing lines were read by eye on held scans at 130 to 300 dpi (Early 1912 pdf pp.285-286; Clark vol.2 pdf pp.52-53, 661; CMH vol.5 pdf p.278; Hunton pdf pp.274-275; Georg pdf p.54).",
+ "classes": {
+  "scan_not_held": 5,
+  "as_of_before_arrival": 1,
+  "note_contradicts_value": 1
+ },
+ "notes": [
+  "cs-pickett:0064 (defect): the note says the period of the value is the span of the battle, but value.period/as_of are the single day 3 July and the same note dates the charge 3 July.",
+  "cs-mclaws:0059 (borderline): as_of starts 1 July, the waiver itself says no presence on 1 July is claimed and cites the Marsh Creek arrival after dark on 1 July; sibling cs-mclaws:0056 carries 2 July.",
+  "cs-mclaws:0060: the held text layer of the volume prints 'N. L. Hutchins (I)' for a captain of the 16th Georgia and 'L. N. Hutchins' for the lieutenant colonel of the 3d battalion; only the page can settle it; no scan of CMH vol.6 or vol.7 is held.",
+  "Early lines (14 shoes, 15 bayonet, 17 weapon; cs-johnson:0179-0207, cs-pender:0146-0162, 0168-0184): the scan p.237-238 confirms the text and the 4th and 11th of June; it also prints the 10th of June (tri-monthly report and brigade inspection reports 'of the same date') about 1,700 characters before the shoe sentence, whereas the ASOF_WIDE waiver says the only day near it is 11 June; the declared range 4 to 11 June includes 10 June and the earlier readers (qc28) kept it, so the lines stand ok.",
+  "Text layer of Early prints 'taJien'; the scan prints 'taken' (cs-pender:0146-0162 quotes keep the text layer and say so)."
+ ]
+}

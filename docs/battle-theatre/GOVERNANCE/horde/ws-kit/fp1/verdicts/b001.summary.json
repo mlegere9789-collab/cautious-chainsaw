@@ -1,0 +1,66 @@
+{
+ "batch": "b001",
+ "lines": 68,
+ "counts": {
+  "ok": 38,
+  "borderline": 24,
+  "defect": 2,
+  "unreadable": 4
+ },
+ "defect_ids": [
+  "us-2c-2d3d:0543",
+  "us-art-reserve-horse:0198"
+ ],
+ "borderline_ids": [
+  "us-1c:0256",
+  "us-1c:0257",
+  "us-2c-2d3d:0174",
+  "us-2c-2d3d:0539",
+  "army-hq:0088",
+  "army-hq:0112",
+  "cs-mclaws:0135",
+  "cs-mclaws:0136",
+  "cs-mclaws:0137",
+  "cs-mclaws:0138",
+  "cs-mclaws:0139",
+  "cs-mclaws:0140",
+  "cs-mclaws:0141",
+  "cs-mclaws:0142",
+  "cs-mclaws:0143",
+  "cs-mclaws:0144",
+  "cs-mclaws:0133",
+  "cs-mclaws:0134",
+  "cs-pickett:0080",
+  "army-hq:0003",
+  "us-art-corps:0248",
+  "us-1c:0441",
+  "us-1c:0443",
+  "us-1c:0410"
+ ],
+ "unreadable": [
+  {
+   "id": "army-hq:0005",
+   "reason": "as_of day digits (Aug. 2, 1862) of Letterman 1866: no scan held (not in tmp/digits2/pdf nor qc25 HELD-INVENTORY); content otherwise read against the text layer, nothing else wrong"
+  },
+  {
+   "id": "army-hq:0001",
+   "reason": "as_of day digits (Aug. 2, 1862) of Letterman 1866: no scan held (not in tmp/digits2/pdf nor qc25 HELD-INVENTORY); content otherwise read against the text layer, nothing else wrong"
+  },
+  {
+   "id": "army-hq:0002",
+   "reason": "as_of day digits (Aug. 2, 1862) of Letterman 1866: no scan held (not in tmp/digits2/pdf nor qc25 HELD-INVENTORY); content otherwise read against the text layer, nothing else wrong"
+  },
+  {
+   "id": "army-hq:0004",
+   "reason": "as_of day digits (Aug. 2, 1862) of Letterman 1866: no scan held (not in tmp/digits2/pdf nor qc25 HELD-INVENTORY); content otherwise read against the text layer, nothing else wrong"
+  }
+ ],
+ "scans_read": {
+  "FOX-1889": "300 dpi crops of pdf leaves 262,263,275,290,316,319,322,325,397,414,474 and the three stored digit-reads crops (0321,0322,0539: show the row and the corrected token)",
+  "ME-GB-1898": "pdf leaves 56 (p.23), 73 (p.38), 77 (p.42)",
+  "IN-1913": "leaf 116 (p.100)",
+  "FREMANTLE-1864": "leaves 233,241,242,270,271,298,301 (headings 22d, 25th June, 3d, 9th July; 2,800; under 5,000; 8,000 to 10,000)"
+ },
+ "not_held_no_digit_decides": "HASKELL-1908, LONGSTREET-1896 (no scan held; no digit decides: Longstreet figure is a spelled number read from the text layer)",
+ "notes": "Snapshot c0ccf778a3a7c0a1e96e5da563e6f8c075ede672 batch lines used as given; us-1c:0398 is superseded by us-1c:0463 (judged as written). Convention lines (DEC-QC22-RANKFORM on us-2c-1d:0265, DEC-QC27B-OWNREPORTSPAN, DEC-QC23C-NOLOSSDAY for Fox spans of the 26th PA, 71st PA) were not re-flagged."
+}

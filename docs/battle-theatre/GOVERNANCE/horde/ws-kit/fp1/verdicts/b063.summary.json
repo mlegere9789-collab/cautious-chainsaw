@@ -1,0 +1,31 @@
+{
+ "batch": "b063",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 65,
+  "defect": 2,
+  "borderline": 1,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-mclaws:0085",
+  "cs-johnson:0088"
+ ],
+ "borderline_ids": [
+  "cs-hood:0066"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: all 68 lines are OR27-2 pp. 330-331 (Return of the killed and wounded, Army of Northern Virginia); both leaves are held (tmp/kit-plan/or27-pdf/cu31924077728255.pdf, pdf pp. 336-337) and were read by eye at 300 dpi, every row re-added to its brigade, division and corps total; Addenda pp. 339-341 (pdf 345, 347) read for the conflict statements.",
+ "classes": {
+  "note_citation_wrong_page": 1,
+  "note_false_ocr_label_claim_quote_not_row_label": 1,
+  "note_wording_ambiguous": 1
+ },
+ "notes": [
+  "All 68 stored figures match the scan and all brigade/division/corps sums close (Longstreet's corps 861/4,051/4,912 = McLaws 289/1,372/1,661 + Pickett 214/1,152/1,366 + Hood 335/1,392/1,727 + Alexander + Washington).",
+  "Every report cited in the notes was checked on the held text with tools/bt/or27_find.py --verify and by eye: Longstreet R430 p.358, Scruggs R443 p.391, Robertson R452 p.404, Benning R458 p.414, Alexander R464 p.429, Pendleton R428 p.352, Johnson R481 pp.503-504; Addenda p.339 footnote (4th Alabama 87); McKim SHSP-05 p.300. The text-layer quote/offset comparison differs from the stored quotes only by whitespace.",
+  "Population observation (not a line defect): cs-mclaws:0085 (cs-1c corps total) has no counterpart line for the Addenda corps total (p.340 Total First Army Corps), whereas cs-2c has both (cs-early:0069 alt A, 0092 alt B); the cs-1c Addenda total is not carried as a conflict alternative.",
+  "No stored digit-reads crop exists for any line of this batch."
+ ]
+}

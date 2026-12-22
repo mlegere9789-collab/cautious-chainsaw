@@ -1,0 +1,45 @@
+{
+ "batch": "b073",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 59,
+  "defect": 5,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-rodes:0185",
+  "cs-rodes:0188",
+  "cs-art-2c:0120",
+  "cs-art-3c:0015",
+  "cs-art-3c:0109"
+ ],
+ "borderline_ids": [
+  "cs-rodes:0213",
+  "cs-rodes:0215",
+  "cs-rodes:0194",
+  "cs-rodes:0195"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: all 68 lines are OR27-2 (Rodes' division, Second Corps artillery, Third Corps); every quote was found in the held text layer and every digit-, ordinal- or name-bearing line was read by eye on the 300 dpi renders of the held scan tmp/kit-plan/or27-pdf/cu31924077728255.pdf (pdf page = printed page + 6 throughout pp.342-616), with the stored digit-read crops cs-rodes-0197, cs-rodes-0211, cs-anderson-0178 viewed.",
+ "classes": {
+  "note_wrong_page": 1,
+  "note_wrong_statement": 1,
+  "note_citation_not_in_held_source": 1,
+  "value_role_contradicts_quote": 1,
+  "waiver_wrong_report": 1,
+  "note_name_source_missing": 2,
+  "note_time_of_day": 2
+ },
+ "notes": [
+  "cs-rodes:0185: note and ASOF_ENDPOINT waiver cite Ewell's 'reached Hagerstown about noon of July 7' as OR27-2 p. 449; the scan prints it on p. 448. Daniel's own day-count (4th, 5th, 6th, Waynesborough that night, 'the following day' Hagerstown) also gives 7 July.",
+  "cs-rodes:0188: Brabble prints 'Of the 14 reported missing, 2 have since joined the regiment, and 2 others have been heard from, and are not in the enemy's hands', not '4 have been heard from'.",
+  "cs-art-2c:0120: the 'Jones' report of June' with Hupp's battery under Lieutenant Charles B. Griffin is in no held OR27 text (text-layer search of all three parts); 'Charles B.' is printed only in the Part 2 index. Second reader to confirm.",
+  "cs-art-3c:0015: the quote says Cutts's battalion is 'under command of Major Lane'; the value makes Cutts the commander (order 2).",
+  "cs-art-3c:0109: the waiver's 'Walker's report prints on the 27th, through Chambersburg to Fayetteville' is Anderson's report No. 536 p.613; the foraging party is dated by Brunson's report (No. 564, p.677: arrived June 27, encamped two days).",
+  "cs-rodes:0213, 0215: given names Tyler and Francis come from the organization table (p.287), not from the quote; the notes do not say so (0214's note does).",
+  "cs-rodes:0194, 0195: 11 a.m. is the 12th Alabama's arrival near Gettysburg, not the start of fighting.",
+  "All figures of the Rodes' division return (p.564, 16 lines), the Addenda p.342-343 cross-checks, and the Third Corps loss line (p.609, comma-only correction, no crop stored) read correct on the scan."
+ ]
+}
