@@ -1,0 +1,42 @@
+{
+ "batch": "b048",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 48,
+  "defect": 5,
+  "borderline": 15,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-12c:0087",
+  "us-12c:0147",
+  "us-12c:0165",
+  "us-12c:0096",
+  "us-art-reserve-horse:0167"
+ ],
+ "borderline_ids": [
+  "us-12c:0091",
+  "us-12c:0092",
+  "us-12c:0094",
+  "us-12c:0262",
+  "us-12c:0180",
+  "us-12c:0161",
+  "us-12c:0097",
+  "us-12c:0167",
+  "us-art-corps:0214",
+  "us-art-corps:0277",
+  "us-art-reserve-horse:0262",
+  "us-art-reserve-horse:0250",
+  "us-art-reserve-horse:0240",
+  "us-art-reserve-horse:0251",
+  "us-art-reserve-horse:0127"
+ ],
+ "unreadable": [],
+ "method": "every line read against the OR27-1 text layer and, for each digit, ordinal, day or name that decides a claim, against the 300 dpi render of the scan page (tmp/kit-plan/or27-pdf/cu31924077699761.pdf); pages read: 755, 757, 778, 782, 788, 804-805, 815, 821, 823-824, 833, 841-842, 846-847, 854, 856-858, 861, 864-865, 868, 870, 872-873, 876, 880, 883-885 (plus p.165, 168, 819 for table and footnote claims)",
+ "observations": [
+  "us-12c:0148 (not in this batch) already records the 239 reading that us-12c:0147 contradicts",
+  "Crane R290 p.819 footnote (322 enlisted men) is carried by no line of us-12c",
+  "twin-unit duplication of F/K 3d US and C/F Pennsylvania lines read as the standing convention, not flagged"
+ ]
+}
