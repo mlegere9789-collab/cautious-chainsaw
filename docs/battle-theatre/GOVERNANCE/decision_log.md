@@ -2201,3 +2201,35 @@ Authority: the task of 2026-12-22 (QC-27 confirmed: main 7.0%, changed lines 9.9
 ### DEC-QC27C-VERIFY. Every line that the lane changed was read again on the scan after the write; the family probe's text-layer pages were not taken on trust
 - Context: QC-26 found 10% of freshly fixed lines wrong again; the second reader's family probe (161 pages 'determinable by the text layer') disagrees with the scan on three lines.
 - Position taken under the delegation: qc27/APPLIED-C-VERIFY.jsonl has one row per changed line (id, old, new, the scan page read, the head or folio seen, result) written from the edited files after 195 page blocks (294 lines; 7 crossing quotes read on both pages) were viewed at 300 dpi, the 8 chapter-opening pages with their neighbours and the foot folios on separate crops: 294 confirmed. The probe's army-hq:0193 (943), us-cav:0297 (1174) and us-1c:0685 (10) are p. 942, 1176 and 12 on the scan (the first quote is the opening of p. 942; us-cav:0297's note already said p. 1176 'checked against the page'). Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1C-NOTES. A note says what the print says and what the text layer misprints, and no more
+- Context: FP1 lane C (us-12c, us-11c) found false sentences about the text layer (the words 'out of order' on five lines whose layer runs in the printed order), a layer misprint quoted as printed (Lockwood's 'July 3' on five lines, Thomson's 234, Creighton's 365/347, Hawley's 339, Schenck's 'received 3 p. m.', Greene's 'night of the 3d'), wrong addressee, office, page and distance (Howard to Butterfield, not Meade; Assistant Adjutant-General Greene; the footnote on p. 1055; 'about 700' for about 970 and 930 characters), a camp and a flannel star that the page does not print for the regiment, and 'no scan is held' on volumes whose scan is held.
+- Position taken under the delegation: every such sentence is rewritten to the print, the layer's reading is named as the layer's, and the scan reading is recorded (note_readings). Rules NOTE_LAYER_ORDER_FALSE, NOTE_LAYER_MISQUOTE (table MISQUOTES) and SCAN_HELD_WAIVER_FALSE (advisory) find the family. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1C-DIGITS. A digit that the layer misprints enters a line only through the scan reading
+- Context: us-11c:0219-0225 (60 rounds), 0287-0289 (Vautier 1356, 1990, 1392), 0290 (19th, not 10th), 0172 (224), us-12c:0147 (239), 0161 (220), 0096 (2d), 0271 (2 p. m.), 0087/0105/0107/0108/0115 (July 2).
+- Position taken under the delegation: quotes become ocr_corrected with image_read, crop and record entry (DEC-OCR-DIGIT); notes name the layer's reading and the scan's; the old-style figures that the engines cannot read carry a CROP_TOKEN_ABSENT waiver that says what the crop shows (DEC-QC27A-CROPS). Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1C-TIERDAY. A day reckoned from another sentence, or a span wider than the report's own days, is inferred or narrowed
+- Context: us-11c:0176, 0178 (the muster 'on the previous day'), us-12c:0147 (footnote with no day), 0285 (Fox prints no day), us-11c:0201 (58th New York: losses printed on 1 and 2 July only).
+- Position taken under the delegation: tier inferred with the reckoning named (DEC-QC19-TIER); us-11c:0201 narrows to 1-2 July with the report's own days (DEC-QC23C-NOLOSSDAY). us-11c:0292 keeps the span of the battle because a one-day as_of would collide with us-11c:0272 under CONFLICT; the waiver no longer says that the footnote prints a day. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1C-CIRCULAR. The colour of a regiment's badge on 21 March 1863 is that of the division it stood in then, and only a held table shows that
+- Context: the 26 badge lines of the Eleventh Corps carried as_of from 21 March by the division of 1 July; the held tables of 31 January 1863 (OR-25-1 pp. 26-27) and 31 May 1863 (p. 582) show four regiments elsewhere in January (68th New York Third Division, 45th New York and 55th Ohio First Division, 82d Ohio at the headquarters of the Grand Reserve Division).
+- Position taken under the delegation: those four begin on 31 May 1863 with the January placement in the note; the other 22 name both tables as bracketing the circular's date. The other groups' lines on the same circular are listed in FAMILIES-OTHER-C.json for the same check. Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP1C-WILLIAMS. The table prints Williams second under the corps heading; the start of his command is carried as a conflict of reports, not as a role
+- Position taken under the delegation: us-12c:0003 says what the table prints, names the cross-reference of its footnote and the three printed starts (Williams: 1 July; Slocum: part of 1 July; Ruger: daylight of 2 July) and takes none; the three-line conflict set is open (APPLIED-C.md). Reversible: yes. Basis: Law cl. 4, 6.
+
+### DEC-FP1C-WRONGUNIT. A line on the wrong unit is withdrawn from its group and the right line is handed to the group of the right unit
+- Context: us-11c:0291 quoted the 120th New York's dedication address (Third Corps, 2 July) under the 119th (Eleventh Corps, 1 July).
+- Position taken under the delegation: the line is removed from us-11c (coverage 196 of 196 unchanged); the replacement is described in FAMILIES-OTHER-C.json for us-3c-2d, which another lane owns. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1C-SCANLESS. A figure that no held scan can settle stays on its text layer and is recorded as unreadable
+- Position taken under the delegation: us-11c:0276 (Howard's 'now not over 800 men'; no scan of the autobiography is held; the archive host is refused) is neither changed nor claimed; it remains in qc25/SCANLESS-FIGURES.json. Reversible: yes (a scan read). Basis: Law cl. 3, 4.
+
+### DEC-FP1C-CAVEAT. A source's own caveat travels with the total that it qualifies
+- Position taken under the delegation: the totals of the Eleventh and Twelfth Corps of the return of 4 July carry the footnotes of their Artillery Brigade rows in scope and note; rule STRENGTH_CAVEAT_NOT_CARRIED (error). Reversible: yes. Basis: Law cl. 4 (DEC-QC25C-VALUES).
+
+### DEC-FP1C-VERIFY. Every changed line was read again after the write
+- Position taken under the delegation: fp1/fix/APPLIED-C-VERIFY.jsonl has one row per changed id (129) from the edited files; the first edits had three faults of the lane's own (two patches whose note was not applied, a conflict with a sibling line, a quote the checker could not place), found by the re-read and the checks and corrected before any commit. Reversible: yes. Basis: Law cl. 4.
