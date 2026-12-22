@@ -219,6 +219,57 @@
 ]
 },
 {
+"id": "cs-hood:0190",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0190",
+"unit_id": "cs-1c-hood-robertson-1tx",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "a beautiful Lone Star flag made from her wedding dress",
+"item_id": null,
+"share": "all",
+"note": "a State flag, carried along although the unfolding of State flags in action was prohibited after the battle flag was adopted"
+}
+],
+"statement": "the 1st Texas carried the Lone Star flag given it by Mrs. Wigfall; Dr. Sam Burroughs of Company G writes of the fighting of 2 July 1863"
+},
+"basis": "regimental_history",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "cs-hood:0154",
+"report_id": null,
+"offset": 752108,
+"quote": "Writing of his observations and experiences during the fighting on July 2, 1863, Dr. Sam says : \" Mrs. Wigfall, you know, gave the First Texas a beautiful Lone Star flag made from her wedding dress. When Saint Andrew's cross was adopted as the battle flag of the Confederacy, the unfolding of State flags in action was prohibited. Nevertheless the First Texas carried along with it the flag given it by Mrs. Wigfall.",
+"note": "Polley, Hood's Texas Brigade, quoting Dr. Sam R. Burroughs of Company G, First Texas, on the fighting of 2 July 1863: the regiment carried the Lone Star flag Mrs. Wigfall gave it, made from her wedding dress, though State flags were not to be unfolded in action; the bearer unfolded it at Gettysburg, as the passage goes on.",
+"anchor": [
+{
+"text": "but he never unfolded it in battle after the order mentioned was given, until the battle of Gettysburg.",
+"offset": 752697
+},
+{
+"text": "Dr.  Sam  R.  Burkoughs \nCompany  G,  First  Texas  Regiment",
+"offset": 752966
+}
+],
+"moment": "later in the day",
+"distinct_basis": "This line is the pattern of the flag of the regiment, from Burroughs's account of the day; another statement of the regiment records the colors kept on the hill by Captain Moss."
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "borderline",
+"class": "moment: \"later in the day\" is not what the passage prints; Burroughs places the unfolding at the start of the advance",
+"what_is_wrong": "Polley/Burroughs print the Lone Star flag being unrolled \"while the Texas Brigade was forming in line of battle\" and then twenty minutes before the Devil's Den fight, i.e. at the beginning of the brigade's attack; the sister line cs-hood:0173 (Work, OR27-2 p.409) has the colors held on the hill \"during the evening\", after the fight. The moment word \"later in the day\" on this line therefore runs against the sequence the sources print (this passage is the earlier of the two) and names no hour.",
+"proposed_correction": "Drop the moment word (the passage gives none) or give it as earlier in the day than the evening of 0173 and say in distinct_basis that Burroughs' flag is at the advance and Work's colors at the evening.",
+"source_passage_evidence": "Polley offset 752108 ff: \"There, while the Texas Brigade was forming in line of battle, a Federal battery got its range ... In another twenty minutes the First Texas was engaged in the fierce ... struggle that occurred in the Devil's Den\"; OR27-2 p.409 Work: \"Once during the evening ... directing Capt. H. E. Moss, Company D, to take charge of the colors\""
+}
+]
+},
+{
 "id": "cs-hood:0229",
 "line": {
 "type": "evidence",
@@ -255,6 +306,106 @@
 "what_is_wrong": "Values, tier and window are right (held PDF tmp/digits2/pdf/southernhistoricv5sout.pdf pdf page 214 = printed p.204, 300dpi: \"Four regiments: Present, 1,420; average per regiment, 372; present for duty, -; average per regiment, -. Benning's brigade\", preceded by \"a few days before the battle\"). Only the note is stale: it says \"the scan of the page is not held, so the digits are those of the text layer\", but a scan PDF of SHSP vol. V is held in the project (tmp/digits2) and the figures 1,420 and 372 read on it agree with the layer (the 372 / 355 disagreement is genuinely printed).",
 "proposed_correction": "Note: replace \"the scan of the page is not held ...\" by \"the digits were read on the scan of p.204 (1,420 and 372); the printed average does not agree with the total ...\".",
 "source_passage_evidence": "Held PDF read at 300dpi, printed p.204 SHSP vol. V."
+}
+]
+},
+{
+"id": "cs-pender:0202",
+"line": {
+"type": "evidence",
+"id": "cs-pender:0202",
+"unit_id": "cs-3c-pender-thomas-35ga",
+"field": "commander",
+"value": {
+"name": "Bolling H. Holt",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-31",
+"source_id": "OR27-3",
+"part": 3,
+"report_id": "OR27-3-D2062",
+"printed_page": 1062,
+"offset": 2914867,
+"quote": "35th Georgia, Col. Boiling H. Holt.",
+"note": "Same table as the line for the Fourteenth Georgia: the Thirty-fifth Georgia under Col. Bolling H. Holt (the text layer prints 'Boiling'; the name is Bolling H. Holt, as the Confederate Military History list of the regiment's colonels and the 1864 tables print it). The table is dated 31 July 1863, after the battle; the organization table of OR27-2 (p. 290) prints no commander for this regiment.",
+"anchor": [
+{
+"text": "Organization of the Army of Northern Virginia, commanded by General Eobert E. Lee, C. S. Army, July 31, 1863.",
+"offset": 2904621
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "note: wrong source/date named (a table the held text dates otherwise); the scan reading omitted",
+"what_is_wrong": "The note supports the name Bolling (layer: Boiling) from \"the Confederate Military History list of the regiment's colonels and the 1864 tables\". No held table of 1864 prints it: the held volume that prints \"35th Georgia, Col. Bolling H. Holt.\" under Thomas' Brigade is OR-29-1 (Organization of the Army of Northern Virginia, August 31, 1863, pp. 682-686), and the scan of the line itself (OR27-3 p.1062) prints Bolling, which the note does not say.",
+"proposed_correction": "Note: the scan (OR27-3 p.1062, pdf page 1068) prints \"35th Georgia, Col. Bolling H. Holt.\"; OR-29-1 (table of 31 August 1863) and CMH Georgia (list of colonels) print Bolling; drop \"the 1864 tables\"; record the name token in image_read (kind name) or say that the layer is damaged.",
+"source_passage_evidence": "scan OR27-3 pdf 1068 (eye): \"35th Georgia, Col. Bolling H. Holt.\"; OR-29-1 offset 1706735: \"35th Georgia, Col. Bolling H. Holt.\" in the table headed \"Organization of the Army of Northern Virginia ... August 31, 1863\"; CMH (confederatemilit0000unse_e9j7) offset 261899: \"Col. Bolling H. Holt\""
+}
+]
+},
+{
+"id": "cs-pickett:0146",
+"line": {
+"type": "evidence",
+"id": "cs-pickett:0146",
+"unit_id": "cs-1c-pickett-armistead-38va",
+"field": "strength",
+"value": {
+"low": 440,
+"high": 440,
+"men": "not_stated",
+"scope": "regiment, engaged in the attack of 3 July",
+"text_figure": "c.440",
+"row": [
+440,
+23,
+147,
+191
+],
+"row_columns": [
+"engaged",
+"killed",
+"wounded",
+"missing"
+],
+"label_read": "38th Virginia",
+"note": "Column \"Engaged\" of the study's table of Pickett's division by regiment. The figure is printed with \"c.\" (about)."
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-pickett:0139",
+"report_id": null,
+"offset": 61224,
+"quote": "38th Virginia",
+"note": "Georg's table of the strength engaged and the loss of each regiment of Pickett's division (column \"Engaged\"), from the Official Records and muster rolls of 28 June to 1 July 1863; for Armistead's and Kemper's regiments the figures are carried from the known company strengths by averaging for the companies that did not report. The day is that of the attack on which the table is drawn (3 July).",
+"anchor": [
+{
+"text": "Division July 3, 1863 PART III Kathleen R. Georg Research Historian GNMP",
+"offset": 78
+}
+],
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 54,
+"dpi": 110
+}
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "note: source's own caveat for this very regiment dropped; figure is an extrapolation from two companies",
+"what_is_wrong": "The note says only that the figures of Armistead's and Kemper's regiments are carried from known company strengths by averaging. Georg (p.55-56, the page after the table) names the 38th Virginia as one of the two cases where the extrapolation \"may be unrealistic\": only two companies reported, 88 men, and the other eight were averaged at 44 apiece (88 + 8 x 44 = 440). The line gives 440 as a point figure (low = high) with no word of this, so a reader takes it as the regiment's count of the same quality as the 53rd Virginia's 452 (all ten companies reporting).",
+"proposed_correction": "Say in note and value.note that c.440 is Georg's estimate from two reporting companies (88 men) and eight averaged at 44, which Georg herself calls possibly unrealistic; keep inferred, and widen the range (e.g. 88 as a floor) or carry the caveat so the theatre does not treat 440 as a count.",
+"source_passage_evidence": "NPS-COMMON-PRIDE-3 text pp.55-56: \"These were the 38th Virginia (with only two companies reporting 88 men, thus forcing the averaging of the eight remaining companies at 44 men apiece) and the 57th Virginia ...\" ; scan p.54 (pdf 54, eye): \"38th Virginia c.440 | 23 k. 147 w. c. 191 m. | c. 82%\""
 }
 ]
 },
@@ -514,221 +665,47 @@
 ]
 },
 {
-"id": "us-12c:0280",
+"id": "us-12c:0191",
 "line": {
 "type": "evidence",
-"id": "us-12c:0280",
-"unit_id": "us-12c-1d-lockwood-1mdeasternshore",
-"field": "arms",
-"kit_field": "bayonet",
-"value": {
-"weapons": [
-{
-"printed": "ordered to form line, fix bayonets and charge at double-quick with the brigade",
-"weapon_id": "socket_bayonet",
-"share": "all"
-}
-]
-},
-"basis": "state_volume",
-"tier": "inferred",
-"as_of": "1863-07-02",
-"source_id": "us-12c:0267",
-"report_id": null,
-"printed_page": null,
-"offset": 111188,
-"quote": "it was ordered to form line, fix ba3^onets and charge at double-quick on the enemy",
-"note": "Report of the State of Maryland on the Gettysburg monuments: the brigade of General H. H. Lockwood, the Independent Brigade of the Twelfth Corps (which held the First Maryland Potomac Home Brigade, the First Maryland Eastern Shore and the 150th New York), was sent in the afternoon of 2 July to the left of the line and 'ordered to form line, fix bayonets and charge at double-quick on the enemy'. The sentence names the brigade and the passage before it does not list its regiments by name; the line is the regiment's through the brigade.",
-"anchor": [
-{
-"text": "the brigade commanded by General H. H. Lockwood as the Independent Brigade, Twelfth Corps",
-"offset": 110734
-}
-]
-},
-"first_readings": [
-{
-"sample": "main",
-"verdict": "defect",
-"class": "wrong-unit-attribution",
-"what_is_wrong": "The quoted charge ('ordered to form line, fix bayonets and charge at double-quick on the enemy') is the 2 July evening charge of the First Potomac Home Brigade and the 150th New York, not of the First Maryland Eastern Shore: the same passage goes on 'These regiments were both full, the First Potomac Home Brigade ... and the One Hundred and Fiftieth New York ... The Potomac Home Brigade formed the front line, and the One Hundred and Fiftieth New York the rear'; the section is Lockwood's narrative of the First Potomac Home Brigade ('This regiment, First Potomac Home Brigade'). The First Eastern Shore reached Gettysburg on 3 July (Wallace: 'put my command in motion at 6.30 A. M. on yesterday [3 July], and reached the field of battle a short time before 8 o'clock'; Lockwood: his regiments 'now increased by the arrival of the First Eastern Shore Regiment' after the PHB/150th NY withdrew from Culp's Hill; Slocum 'leading the First Eastern Shore Maryland Regiment, which had just arrived'). So as_of 1863-07-02, the bayonet item and the note's 'the passage before it does not list its regiments by name; the line is the regiment's through the brigade' are wrong: the passage before names the 150th New York and the First Potomac Home Brigade.",
-"proposed_correction": "Withdraw the line (the sentence supports the First Potomac Home Brigade and the 150th New York only, as brigade lines of those units); if an Eastern Shore bayonet fact is wanted, it needs its own source for 3 July (Wallace's report p.93: the regiment advanced at 8 a.m. on 3 July).",
-"source_passage_evidence": "Report of the State of Maryland Gettysburg Monument Commission (1891) text layer: offsets ~110700-112700 (the charge, 'These regiments were both full, the First Potomac Home Brigade ... and the One Hundred and Fiftieth New York'), 116359 ('General Slocum came by leading the First Eastern Shore Maryland Regiment, which had just arrived'), 191244 (Lockwood: 'now increased by the arrival of the First Eastern Shore Regiment'), 199574 (Wallace's report, 6.30 a.m. on 3 July, reached the field before 8 o'clock)."
-}
-]
-},
-{
-"id": "us-1c:0029",
-"line": {
-"type": "evidence",
-"id": "us-1c:0029",
-"unit_id": "us-1c-3d-stone",
-"field": "commander",
-"value": {
-"name": "Langhorne Wister",
-"rank": "Colonel",
-"rank_printed": "Col.",
-"order": 2,
-"role": "commanding the brigade",
-"from": null,
-"change": {
-"event": "wounded",
-"date": null,
-"detail": "wounded in the mouth; sent word to Col. Dana to take command; he took the brigade after Col. Stone was wounded"
-}
-},
-"basis": "report_text",
-"tier": "inferred",
-"as_of": "1863-07-01",
-"source_id": "OR27-1",
-"part": 1,
-"report_id": "OR27-1-R062",
-"printed_page": 333,
-"offset": 1150012,
-"quote": "Five minutes after, I was wounded in the mouth, which made it impossible for me longer to command ; consequently I sent word to Coi. E. L. Dana to take command of the brigade.",
-"note": "The OCR prints Wistee; the scan reads Wister. The quote does not print Langhorne Wister; it is read from the report heading or the surrounding passage. The quote and the text around it state no day. Day: the quote is part of the 1 July narrative of the report (July 1 and June 30 are named earlier, July 2 and 3 only after the quote).",
-"anchor": [
-{
-"text": "this time Colonel Stone was wounded severely,",
-"offset": 1148062
-}
-],
-"as_of_basis": [
-{
-"day": "1863-07-01",
-"offset": 1144570,
-"text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
-"context": {
-"offset": 1143881,
-"text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
-}
-}
-]
-},
-"first_readings": [
-{
-"sample": "main",
-"verdict": "borderline",
-"class": "note-inaccurate",
-"what_is_wrong": "Note says '(July 1 and June 30 are named earlier, July 2 and 3 only after the quote)'; Wister's report names 'July 1, 2, and 3' in its first paragraph, before the quote (the narrative of the day itself is 1 July; as_of 1863-07-01 stands).",
-"proposed_correction": "Reword: the report's opening sentence names 'July 1, 2, and 3'; the narrative in which the quote stands is that of 1 July (march at 9.30 a.m. on July 1, Stone wounded, Wister wounded, Dana takes command; July 2 and 3 are narrated only after the quote).",
-"source_passage_evidence": "R062 p.331-333: 'to report the action taken by this brigade in the battle of Gettysburg on July 1, 2, and 3.' then 'On the morning of July 1, at about 9.30 o'clock...' then the quote on p.333; 'Wistee' is the OCR of the table row (R009 offset 539539), not of this report."
-}
-]
-},
-{
-"id": "us-1c:0146",
-"line": {
-"type": "evidence",
-"id": "us-1c:0146",
-"unit_id": "us-1c-3d-biddle",
+"id": "us-12c:0191",
+"unit_id": "us-12c-2d-greene",
 "field": "strength",
 "value": {
-"low": 1287,
-"high": 1287,
-"men": "officers_and_men",
-"note": "Col. Biddle, report of 3 July (p. 315): the 151st Pennsylvania was detached early in the afternoon to the right; \"But see revised statement\" (the footnote)."
+"low": 1310,
+"high": 1310,
+"men": "not_stated",
+"scope": "Third Brigade"
 },
-"basis": "taken_into_action",
-"tier": "inferred",
-"as_of": "1863-07-01",
-"source_id": "OR27-1",
-"part": 1,
-"report_id": "OR27-1-R056",
-"printed_page": 315,
-"offset": 1083230,
-"quote": "The total number of officers and men who went into the action was 1,287",
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1902-v3",
+"report_id": "NY3-S007",
+"printed_page": 1013,
+"offset": 273881,
+"quote": "five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all.",
+"note": "New York at Gettysburg, vol. 3 (the section of the 149th New York): the five regiments of Greene's brigade on the evening of 2 July, 1,240 muskets and 70 swords, 1,310 men in all.",
 "anchor": [
 {
-"text": "of the 1st, I was directed to move with the brigade",
-"offset": 1079806
+"text": "On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order: Seventy-eighth, Sixtieth, One hundred and second.",
+"offset": 273635
 },
 {
-"text": "Gates, of the Twentieth New York; Lieutenant-Colonel *But see revised statement, p. \"174. McCalmont, of the One hundred",
-"offset": 1084229
+"text": "the regiments of Greene's Brigade lay in",
+"offset": 273679
 }
 ],
-"note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+"distinct_basis": "This line and the statement on OR27-1 p. 858 count different things (period 1863-07-02 against 1863-07-02/1863-07-03), so their figures are not rival values of one quantity."
 },
 "first_readings": [
 {
 "sample": "main",
 "verdict": "defect",
-"class": "value_note_report_date_misread",
-"what_is_wrong": "value.note says \"Col. Biddle, report of 3 July (p. 315)\". The text layer of the dateline reads \"July 3\"; the scan prints July 2 (qc24 DAYTOKENS: July 3 -> July 2, misread; us-1c:0546 of the same report already says the report is dated 2 July 1863 on the scan). The figure 1,287, tier, as_of (1 July) and footnote mention are right.",
-"proposed_correction": "Value.note: \"Col. Biddle, report of 2 July 1863 (the OCR dateline reads July 3), p. 315: ... But see revised statement (the footnote)\". Same repair for the sibling us-1c:0282 value.note (\"Col. Biddle, 3 July 1863\").",
-"source_passage_evidence": "OR27-1 report R056 dateline offset 1079510: layer \"July 3\" -> scan \"July 2\" (DAYTOKENS misread, eye); scan of p.315/316 pages viewed, strength sentence \"1,287\" agrees (FIGURETOKENS no misread)."
-}
-]
-},
-{
-"id": "us-1c:0214",
-"line": {
-"type": "evidence",
-"id": "us-1c:0214",
-"unit_id": "us-1c-3d-stannard-16vt",
-"field": "casualties",
-"value": {
-"killed": {
-"enlisted": 16
-},
-"wounded": {
-"officers": 5,
-"enlisted": 97
-},
-"missing": {
-"enlisted": 1
-},
-"total": 119,
-"period": "1863-07-01/1863-07-04",
-"scope": "16th Vermont",
-"row": [
-null,
-16,
-5,
-97,
-null,
-1,
-119
-],
-"row_columns": [
-"killed_officers",
-"killed_enlisted",
-"wounded_officers",
-"wounded_enlisted",
-"missing_officers",
-"missing_enlisted",
-"aggregate"
-],
-"label_read": "16th Vermont",
-"note": "The OCR scrambles the columns of the return (labels and figures come apart); the figures were read from the scanned page and the six cells add to the printed aggregate. The label is lost in the OCR; the quote is the run of the Vermont rows."
-},
-"basis": "casualty_return",
-"tier": "documented",
-"as_of": "1863-07-01/1863-07-04",
-"source_id": "OR27-1",
-"part": 1,
-"report_id": "OR27-1-R013",
-"printed_page": 174,
-"offset": 582617,
-"quote": "13th Vermont .. . 10 18 16 sn 6fi iff 10 21 1 1 lUth Vernu)nt",
-"quote_mode": "image_row",
-"image": {
-"pdf_page": 198,
-"dpi": 260
-},
-"checks": [
-"the four cells add to 119"
-]
-},
-"first_readings": [
-{
-"sample": "main",
-"verdict": "borderline",
-"class": "note_missing_first_day_statement",
-"what_is_wrong": "Row figures are right (scan p.174: 16th Vermont killed enlisted 16, wounded officers 5, wounded enlisted 97, missing enlisted 1, aggregate 119; the quote is only a mangled run of the 13th/14th Vermont rows and the label is lost, which value.note declares). But the line has no note at all, so the first-day sentence that the convention (DEC-QC20-ROWDAY/QC22-ROWDAY2) puts on return rows of units not engaged on 1 July is missing: Veazey's report (OR27-1-R378 p.1041) says the 16th Vermont \"arrived on the field near the close of the action of the first day, but was not engaged\", so no loss is dated 1 July although as_of/period carry the printed span 1-4 July.",
-"proposed_correction": "Add a note: the return prints no day; the regiment reached the field near the close of 1 July and was not engaged that day (Veazey, OR27-1-R378 p.1041), so no loss of it is dated 1 July; as_of/period are the printed span.",
-"source_passage_evidence": "Scan OR27-1 p.174 (pdf 198) 300dpi rows 13th/14th/16th Vermont; Veazey report text at offset 3669569."
+"class": "note: states what the source does not say",
+"what_is_wrong": "value.note/note says the five regiments counted 1,240 muskets and 70 swords \"on the evening of 2 July\"; the source (anchor and the sentence the quote ends) prints \"On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order ...\" and the 4 o'clock attack comes after it",
+"proposed_correction": "note: \"... the five regiments of Greene's brigade on the afternoon of 2 July (before the 4 o'clock attack), 1,240 muskets and 70 swords, 1,310 men in all.\"",
+"source_passage_evidence": "NY-GB-1902-v3 offset 273635 (anchor): \"On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order: ... five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all.\" next paragraph: \"About 4 o'clock in the afternoon the first awakening incident\""
 }
 ]
 }
