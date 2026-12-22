@@ -1,0 +1,45 @@
+{
+ "batch": "b039",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 57,
+  "defect": 3,
+  "borderline": 8,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-1c:0667",
+  "us-1c:0170",
+  "us-1c:0358"
+ ],
+ "borderline_ids": [
+  "us-1c:0550",
+  "us-1c:0551",
+  "us-1c:0552",
+  "us-1c:0733",
+  "us-1c:0603",
+  "us-1c:0600",
+  "us-1c:0601",
+  "us-art-corps:0198"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every quote was found in the held text layer of OR27-1 (tools/bt kit_evidence_lib cite: offset, report and printed page of all 68 lines agree with the leaf map) and every digit-, ordinal-, day- or name-bearing line was read by eye on the held scan tmp/kit-plan/or27-pdf/cu31924077699761.pdf (pdf page = printed page + 24) at 200 dpi (pp.336-351, 354, 357, 360-364) and at 300 dpi (p.191 for Lyman R. Nicholson; the stored crops digit-reads/us-1c-0733.png and us-art-corps-0254.png, both show the located row and the corrected token)",
+ "classes": {
+  "value_detail_dropped": 1,
+  "note_wrong_statements": 2,
+  "note_distance_wrong": 1,
+  "value_detail_paraphrase": 1,
+  "value_detail_other_passage": 1,
+  "note_citation_page": 2,
+  "note_overstates": 2,
+  "value_kinds_not_carried": 1
+ },
+ "notes": [
+  "us-1c:0667 (defect): the note and the waiver place the 'July 3.' heading about 2,200 characters before the quote; it stands 1,339 characters before it in the text layer (1,126 in the collapsed view). Day, tier and value are right (scan p.340 prints 'July 3.-This morning at daylight').",
+  "us-1c:0170 and us-1c:0358 (defects): value.note cites p.346 / p.351 (the first page of the report) for passages the scan prints on p.347 / p.352 (DEC-QC23-PASSAGEPAGE). In 0358 'evening' is also not printed by Randall near the charge (he prints 'It was dark' after it; Stannard p.349 'Just before dark').",
+  "borderlines: us-1c:0550 (horse of Walters dropped, dangling semicolon), us-1c:0551/0552 ('the sentence after the quote' is the rest of the same sentence), us-1c:0600/0601 (note states 'the detail was made on 1 July' beside 'on or before 1 July'), us-1c:0603 (detail facts and a null date that Irvin's own p.345 passage prints: assumed command on the morning of 6 July), us-1c:0733 (value.printed is a paraphrase and drops '20 paces on the left flank'), us-art-corps:0198 (kinds 'a private', 'Captain Reynolds', '2 non-commissioned officers' not carried in the value).",
+  "read and left as conventions the log declares: the text-layer dateline 'September 13' for the scan's 'September 12' (Dwight, p.341; DEC-QC25A-CONTEXT), rank_printed in the table's form beside a quote that prints the word (DEC-QC22-RANKFORM), the '14:9th' misprint in the quote of us-1c:0603 (qc25/FIGURETOKENS agree 149), battery named by its captain (us-art-corps:0117), staff lines of Stannard dated 2-3 July by a declared span.",
+  "checked and correct: all strength figures (465, 450, 400, 1,315, nearly 400, 350 against the return's 351, 83/80), the horse and ammunition figures (28/6, 635, 384+380+112+103 = 979, 7/10, 22), the 2d of Stevens's wound on the scan (text layer 3d), Lyman R. Nicholson on p.191, the four conflict-key cross-references (Fox p.25 and p.33, Doubleday pp.250 and 258, Wister 1,300) and the printed pages of all 68 lines."
+ ]
+}
