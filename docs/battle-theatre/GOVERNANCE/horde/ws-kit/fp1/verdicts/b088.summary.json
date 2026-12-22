@@ -1,0 +1,32 @@
+{
+ "batch": "b088",
+ "lines": 68,
+ "ok": 56,
+ "defect": 6,
+ "borderline": 6,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-1c:0496",
+  "us-1c:0708",
+  "us-1c:0761",
+  "us-1c:0762",
+  "us-1c:0763",
+  "us-1c:0760"
+ ],
+ "borderline_ids": [
+  "us-1c:0514",
+  "us-1c:0516",
+  "us-1c:0691",
+  "us-1c:0771",
+  "us-1c:0773",
+  "us-1c:0774"
+ ],
+ "unreadable_detail": "none; sources whose scans are not held (Official Army Register, Lossing, Miller, Vermont Roster 1892, Williams Life in Camp, Bates v2) were judged on the text layer with digits cross-checked inside the same held text (noted per line); all Bates v1/v3/v4, Sturtevant, Vautier, Huss(text), Gates(text) digit-decisive lines were read on 300 dpi renders; Minnesota in the Civil and Indian Wars (held text) used to date lines 0761-0763.",
+ "defect_classes": {
+  "us-1c:0496": "as_of span 1-3 July and \"no day stated\" for an entry-moment figure under running head FIRST DAY",
+  "us-1c:0708": "value.note date 24 August 1864 should be 24 June 1864 (Bates p.157)",
+  "us-1c:0760": "wrong unit: jackets-off passage is an artilleryman of Stewart's 4th US Battery, not the 80th NY",
+  "us-1c:0761/0762/0763": "as_of 2 July and \"officer's account of the second day\" wrong: 1st Minnesota narrative of the morning of 3 July"
+ },
+ "method": "Frozen snapshot c0ccf778; text layers of held sources plus 300 dpi renders of Bates v1/v3/v4, Sturtevant, Vautier; private scratch dir deleted after commit."
+}
