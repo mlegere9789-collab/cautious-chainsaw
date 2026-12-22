@@ -1,0 +1,86 @@
+{
+ "batch": "b06",
+ "lines": 68,
+ "by_verdict": {
+  "ok": 58,
+  "defect": 7,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "by_sample": {
+  "main": {
+   "ok": 33,
+   "defect": 3,
+   "borderline": 3,
+   "unreadable": 0
+  },
+  "s1": {
+   "ok": 20,
+   "defect": 1,
+   "borderline": 0,
+   "unreadable": 0
+  },
+  "s2": {
+   "ok": 5,
+   "defect": 3,
+   "borderline": 0,
+   "unreadable": 0
+  }
+ },
+ "defect": [
+  {
+   "id": "us-5c:0286",
+   "sample": "main",
+   "class": "note_misstates_source"
+  },
+  {
+   "id": "us-1c:0444",
+   "sample": "s1",
+   "class": "asof_window_start_unsupported"
+  },
+  {
+   "id": "cs-heth:0131",
+   "sample": "main",
+   "class": "note_says_no_day_when_printed"
+  },
+  {
+   "id": "us-2c-2d3d:0270",
+   "sample": "s2",
+   "class": "day_too_wide_held_source; image_crop_wrong_row"
+  },
+  {
+   "id": "us-2c-2d3d:0255",
+   "sample": "s2",
+   "class": "image_crop_wrong_row"
+  },
+  {
+   "id": "us-2c-2d3d:0256",
+   "sample": "s2",
+   "class": "image_crop_wrong_row"
+  },
+  {
+   "id": "us-1c:0765",
+   "sample": "main",
+   "class": "note_attribution_wrong; tier_too_high"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-art-corps:0046",
+   "sample": "main",
+   "class": "designation_name_from_other_passage"
+  },
+  {
+   "id": "us-1c:0480",
+   "sample": "main",
+   "class": "note_claim_not_in_source"
+  },
+  {
+   "id": "us-art-corps:0142",
+   "sample": "main",
+   "class": "note_wording_distance"
+  }
+ ],
+ "unreadable": [],
+ "notes": "No line unreadable: every digit/ordinal/name-letter bearing line was read on a 300 dpi render of the scan (OR27 PDFs, Fox pdf 146, Maine at Gettysburg pdf 231, Stewart 140th Pa pdf 177) or settled by column sums; Bates, Fremantle, Michigan in the War, NY at Gettysburg read as held text. Systematic finding: the stored image_read crops of us-2c-2d3d-0255, 0256, 0270 do not contain the corrected rows (other groups were not checked). Read-only; no evidence, rule or tool edited."
+}
