@@ -114,6 +114,7 @@ CS_SPAN = '1863-07-01/1863-07-03'
 # group -> unit_id pattern of the units that were not on the field (or not engaged) on 1 July and that RETURN_ROW_FIRST_DAY does not read
 LATE_UNITS = {
     'us-art-corps': r'^us-(?:2c|3c|5c|6c|12c)-art',
+    'us-1c': r'^us-1c-3d-stannard',
     'us-cav': r'^us-cav-(?:1d-merritt|2d|3d)',
     'cs-johnson': r'^cs-2c-johnson',
     'cs-anderson': r'^cs-3c-anderson',

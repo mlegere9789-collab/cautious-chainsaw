@@ -767,6 +767,39 @@ def qc25a_tests():
     Q._STATE.pop(('mis', 1, path), None)
 
 
+def qc25b_tests():
+    import kit_evidence_qc25b as Q
+    import kit_evidence_qc22a as Q22A
+    import kit_evidence_rules as RU
+    import kit_ocr_figuretoken as FT
+    ok('QC-25 part A: the four rules are errors that a waiver can excuse', all(c in dict(K.ERRORS) and c in RU.RULE_CODES and RU.level(c) == 'error' for c in Q.CODES))
+    d = {k: cue for k, _s, _y, cue in Q.dates_of('Col. Wister, 13 September 1863 (p. 334). The report of 31 August. The attack of July 2 and the as_of 2 to 3 July 1863.')}
+    ok('QC-25 NOTE_REPORT_DATE_MISREAD: a date given as the date of a report is read in either order (13 September, August 31)', d.get('M:sep:13') and d.get('M:aug:31'))
+    ok('QC-25 NOTE_REPORT_DATE_MISREAD: the day of a battle and the span of as_of are no dateline', not d.get('M:jul:2') and not d.get('M:jul:3'))
+    path = 'qc25b-selftest'
+    Q._STATE[path] = {1: [(1000, 5, 100, 311, 'Kice', 'Rice')]}
+    Q25A = Q.Q25A
+    text = 'x' * 990 + 'Major Kice, Nineteenth Massachusetts Volunteers, were wounded.' + 'y' * 20
+    Q25A._STATE[('text', 1)] = text
+    line = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'source_id': 'OR27-1', 'offset': 994, 'quote': 'Major Kice, Nineteenth Massachusetts Volunteers, were wounded.', 'note': 'Hall.', 'value': {'name': 'Rice'}}
+    hit = Q.name_findings(line, path, 994, 994 + len(line['quote']))
+    ok('QC-25 NAME_TOKEN_MISREAD: a quote that holds the layer\'s word where the table marks it misread', [c for c, _m in hit] == ['NAME_TOKEN_MISREAD'])
+    ok('QC-25 NAME_TOKEN_MISREAD: a note that names the layer\'s word as the misprint is no hit', not Q.name_findings(dict(line, note='The text layer prints Kice; the scan prints Rice.'), path, 994, 994 + len(line['quote'])))
+    ok('QC-25 NAME_TOKEN_MISREAD: an ocr_corrected quote is the page\'s reading and no hit', not Q.name_findings(dict(line, quote_mode='ocr_corrected', quote='Major Rice, Nineteenth Massachusetts Volunteers, were wounded.'), path, 994, 994 + len(line['quote'])))
+    ok('QC-25 NAME_TOKEN_MISREAD: the reading keeps the case of the layer\'s token', FT._case_like('HAREIS', 'harris') == 'HARRIS' and FT._case_like('Kice', 'rice') == 'Rice' and FT._case_like('E', 'R') == 'R')
+    Q._STATE.pop(path, None)
+    Q25A._STATE.pop(('text', 1), None)
+    ok('QC-25 NOTE_UNIT_ATTRIBUTION: a brigade gloss that disagrees with the place of the unit\'s roster line', [c for c, _m in Q.unit_findings({'type': 'evidence', 'id': 'us-cav:0900', 'unit_id': 'u1', 'note': 'the address in the section of the First Pennsylvania Cavalry (Second Brigade, Second Division, Cavalry Corps)'},
+                                                                  {'r': {'type': 'evidence', 'id': 'r', 'field': 'roster', 'unit_id': 'u1', 'value': {'place': 'First Brigade (McIntosh), Second Division'}}})] == ['NOTE_UNIT_ATTRIBUTION'])
+    ok('QC-25 NOTE_UNIT_ATTRIBUTION: a division named for another unit is not read', not Q.unit_findings({'type': 'evidence', 'id': 'us-12c:0900', 'unit_id': 'u1', 'note': 'the 137th New York (Second Division) printed it'},
+                                                                                                          {'r': {'type': 'evidence', 'id': 'r', 'field': 'roster', 'unit_id': 'u1', 'value': {'place': 'First Brigade, First Division'}}}))
+    ok('QC-25 NOTE_TIME_OF_DAY_UNPRINTED: a time word tied to another day does not count as printed', not Q._prints_time('On the 4th, nine companies went out on picket in the evening.', 'evening', 2) and Q._prints_time('On the 2d the line formed in the evening.', 'evening', 2))
+    ok('QC-25 NOTE_TIME_OF_DAY_UNPRINTED: an hour of the afternoon counts, an hour of the morning does not', Q._prints_time('the regiment arrived about 3 p. m.', 'afternoon', 2) and not Q._prints_time('the regiment arrived about 9 a. m.', 'afternoon', 2))
+    row = {'type': 'evidence', 'id': 'us-1c:0900', 'unit_id': 'us-1c-3d-stannard-13vt', 'field': 'casualties', 'basis': 'casualty_return', 'as_of': '1863-07-01/1863-07-04', 'note': 'The return prints no day.'}
+    ok('QC-25 RETURN_ROW_FIRST_DAY_LATE: a row of the Vermont brigade without the first day', [c for c, _m in Q22A.first_day_findings(row)] == ['RETURN_ROW_FIRST_DAY_LATE'])
+    ok('QC-25 RETURN_ROW_FIRST_DAY_LATE: the sentence of the late arrival clears it', not Q22A.first_day_findings(dict(row, note='The brigade reached the field too late to take part in the battle of 1 July, so no loss of it is dated 1 July.')))
+
+
 def qc24c_tests():
     import kit_evidence_qc24c as Q
     m = {'type': 'evidence', 'id': 'us-3c-2d:0900', 'unit_id': 'us-3c-2d-carr-11nj', 'field': 'strength', 'basis': 'taken_into_action', 'tier': 'documented', 'as_of': '1863-07-02', 'quote': 'Number engaged, 275 ;',
@@ -831,6 +864,7 @@ def main():
     qc23c_tests()
     qc24b_tests()
     qc25a_tests()
+    qc25b_tests()
     qc24c_tests()
     qc18_tests()
     plan_tests()

@@ -85,7 +85,7 @@ def name_pool(o, entry=None):
     """The lower-case words a name change may print: the words of the line's own value (name, rank, rank_printed, company, role) plus designation, state and rank words."""
     v = o.get('value') if isinstance(o.get('value'), dict) else {}
     pool = set(STATES) | DESIGNATION | RANK_WORDS
-    for k in ('name', 'rank', 'rank_printed', 'company', 'role'):
+    for k in ('name', 'rank', 'rank_printed', 'company', 'role', 'detail', 'note'):
         if isinstance(v.get(k), str):
             pool |= {w.lower().strip("'") for w in _words(v[k])}
     if o.get('field') == 'roster':                                    # a roster line states the unit by its designation and its unit_name (QC-19: Company A (Ross), Sumter Battalion)

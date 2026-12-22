@@ -1415,12 +1415,414 @@ def stage_heldpdf(a):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# QC-25 part A (DEC-QC25B-NAMETOKENS): the same comparison for the LETTERS of names. Lane D compared figures; a letter that the text layer misprints in a name ('Kice' for Rice, 'Boiling' for Bolling,
+# 'E.' for the initial R.) was copied by quotes and anchors whose value was already corrected. Every alphabetic word of the quote, the anchors and the as_of_basis texts of every Official Records line is compared with
+# the second engine's full-leaf reading (tmp/daytoken/read) at its aligned place; a disagreement is classed by the vocabulary of the volume (a layer word that occurs rarely in the volume while the engine's occurs often is
+# a layer garble to look at; a layer word that the volume prints often is the page's) and the ones that remain are read by eye on a 300 dpi crop (contact sheets of the printed row).
+NAME_WORK = os.path.join(ROOT, 'tmp', 'nametoken')
+NAME_TABLE = os.path.join(Q25, 'NAMETOKENS.json')
+NAME_DISP = os.path.join(Q25, 'nametoken-dispositions.json')
+_ALPHA = re.compile(r"[A-Za-z][A-Za-z'\u2019\-]*[A-Za-z]|[A-Za-z]")
+
+
+def _ncompact(w):
+    return ''.join(ch.lower() for ch in w if ch.isalnum())
+
+
+def _vocab(part):
+    p = os.path.join(NAME_WORK, 'vocab%s.json' % part)
+    if os.path.exists(p):
+        return jload(p)
+    txt = DT.text_of(part)
+    c = collections.Counter(w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'\u2019]*[A-Za-z]|[A-Za-z]", txt))
+    c = {w: n for w, n in c.items()}
+    os.makedirs(NAME_WORK, exist_ok=True)
+    jsave(p, c, indent=None)
+    return c
+
+
+def stage_names(a):
+    """every alphabetic word of the regions of the OR27 lines against the second engine's full-leaf reading -> tmp/nametoken/places-<part>.json"""
+    sp = jload(os.path.join(WORK, 'spans.json'))
+    parts = [a.part] if a.part else ['1', '2', '3']
+    for part in parts:
+        lt, starts, leaves = leaf_starts(part)
+        raw = DT.text_of(part)
+        per_leaf = {}
+        for lid, rec in sp.items():
+            if PARTS.get(rec['source_id']) != part:
+                continue
+            for r in rec['regions']:
+                for (leaf, s, e) in segments_of(part, r['start'], r['end'], lt, starts, leaves):
+                    per_leaf.setdefault(leaf, []).append((lid, r['kind'], s, e))
+        voc = _vocab(part)
+        out = {}
+        for n, (leaf, regs) in enumerate(sorted(per_leaf.items())):
+            lo, txt, printed = lt[leaf]
+            cp = DT.cache_path(part, leaf)
+            if not os.path.exists(cp):
+                continue
+            cd = jload(cp)
+            stext, soffs = DT.scan_text(cd['words'])
+            la, lidx = DT.compact(txt)
+            sa, sidx = DT.compact(stext)
+            blocks = DT.align_map(la, sa)
+            for (lid, kind, s, e) in regs:
+                seg = raw[s:e]
+                for m in _ALPHA.finditer(seg):
+                    w = m.group(0)
+                    off = s + m.start()
+                    key = off
+                    pl = out.get(key)
+                    if pl is None:
+                        cs, ce = bisect.bisect_left(lidx, off - lo), bisect.bisect_left(lidx, off - lo + len(w))
+                        b0, b1 = DT.map_pos(blocks, cs), DT.map_pos(blocks, ce)
+                        b0, b1 = max(0, min(b0, len(sidx) - 1)), max(0, min(b1, len(sidx)))
+                        if not sidx or b1 <= b0:
+                            eng, st = None, 'unparsed'
+                        else:
+                            c0, c1 = sidx[b0], sidx[b1 - 1] + 1
+                            while c0 > 0 and not stext[c0 - 1].isspace():
+                                c0 -= 1
+                            while c1 < len(stext) and not stext[c1].isspace():
+                                c1 += 1
+                            eng = stext[c0:c1].replace('\n', ' ')
+                            ec = {_ncompact(x) for x in eng.split()}
+                            ec |= {_ncompact(x) for y in eng.split() for x in re.split(r'[-\u2013]', y)}
+                            st = 'agree' if (_ncompact(w) in ec or (off > 0 and raw[off - 1].isdigit())) else 'diff'
+                        pl = {'part': part, 'leaf': leaf, 'page': printed, 'off': off, 'end': off + len(w), 'layer': w, 'engine': eng, 'status': st, 'ids': []}
+                        out[key] = pl
+                    if lid not in pl['ids'] and len(pl['ids']) < 12:
+                        pl['ids'].append(lid)
+            if n % 100 == 0:
+                print(part, n, len(per_leaf), len(out), flush=True)
+        rows = []
+        cnt = collections.Counter()
+        for pl in out.values():
+            cnt[pl['status']] += 1
+            if pl['status'] == 'agree':
+                continue
+            lw, ew = pl['layer'].lower(), (pl['engine'] or '')
+            ewords = [x for x in re.findall(r"[A-Za-z][A-Za-z'\u2019\-]*[A-Za-z]|[A-Za-z]", ew)]
+            pl['lfreq'] = voc.get(lw.strip("'-"), 0)
+            best = max(ewords, key=lambda x: _sim(x.lower(), lw)) if ewords else None
+            pl['ebest'] = best
+            pl['esim'] = round(_sim(best.lower(), lw), 3) if best else 0
+            pl['efreq'] = voc.get(best.lower(), 0) if best else 0
+            rows.append(pl)
+        jsave(os.path.join(NAME_WORK, 'places-%s.json' % part), {'counts': cnt, 'rows': rows}, indent=None)
+        print('part %s: %d places, %s' % (part, len(out), dict(cnt)))
+
+
+
+_STOPNAME = {'the', 'and', 'for', 'was', 'were', 'his', 'her', 'its', 'not', 'with', 'from', 'that', 'this', 'which', 'had', 'has', 'are', 'but', 'who', 'one', 'two', 'all', 'out', 'men', 'our', 'their', 'there', 'then',
+             'brigade', 'division', 'regiment', 'corps', 'infantry', 'battery', 'artillery', 'cavalry', 'colonel', 'captain', 'major', 'general', 'lieutenant', 'report', 'killed', 'wounded', 'missing'}
+
+
+def _free_strings(o):
+    """the free text of a line that is not its own quote or anchors: note, value.* strings, unit_name, distinct_basis, waivers"""
+    out = []
+
+    def walk(x, k=None):
+        if isinstance(x, str):
+            if k not in ('quote', 'text', 'id', 'unit_id', 'source_id', 'report_id', 'parent_unit_id', 'derived_from', 'supersedes', 'conflict', 'image_read', 'crop', 'file'):
+                out.append(x)
+        elif isinstance(x, dict):
+            for kk, y in x.items():
+                if kk in ('anchor', 'as_of_basis', 'image_read', 'image', 'conflict'):
+                    continue
+                walk(y, kk)
+        elif isinstance(x, list):
+            for y in x:
+                walk(y, k)
+    walk(o)
+    return out
+
+
+def _initials_mismatch(o, raw_by_region):
+    """[(token in the region, expected initial, offset)] where the value's name has surname S and the initials I1 I2 before it, and a region prints S with other initials before it"""
+    v = o.get('value') if isinstance(o.get('value'), dict) else {}
+    nm = v.get('name') if isinstance(v.get('name'), str) else None
+    out = []
+    if not nm:
+        return out
+    toks = [t for t in re.split(r'\s+', nm.strip()) if t]
+    if len(toks) < 3:
+        return out
+    sur = toks[-1].strip(',.').lower()
+    inits = [t for t in toks[:-1] if re.fullmatch(r'[A-Z]\.?', t)]
+    if not inits or len(sur) < 3:
+        return out
+    for (s, text) in raw_by_region:
+        for m in re.finditer(r'((?:[A-Za-z]\.\s*){1,3})' + re.escape(toks[-1].strip(',.')) + r'\b', text):
+            got = re.findall(r'[A-Za-z]', m.group(1))
+            want = [t[0] for t in toks[:-1] if t[0].isalpha()]
+            if len(got) == len(want) and any(g.upper() != w.upper() for g, w in zip(got, want)) and all(w.isupper() for w in want):
+                # the initial that differs
+                for k, (g, w) in enumerate(zip(got, want)):
+                    if g.upper() != w.upper() and re.fullmatch(r'[A-Za-z]', g):
+                        pos = [mm for mm in re.finditer(r'[A-Za-z](?=\.)', m.group(1))]
+                        if k < len(pos):
+                            out.append((g, w, s + m.start(1) + pos[k].start()))
+    return out
+
+
+def stage_namecand(a):
+    """the name tokens that matter: (a) a token of a quote or anchor that is near (letters) a name word of the line's own value or note but not equal to it (the line corrects it in the value and copies it in the quote), (b) an initial of the quote that differs
+    from the initial of value.name beside the same surname, (c) a token of value.name that the engine reads otherwise -> tmp/nametoken/cands.json"""
+    sp = jload(os.path.join(WORK, 'spans.json'))
+    lines = {}
+    for g, f in group_files():
+        for ln in open(f, encoding='utf-8'):
+            if ln.strip():
+                o = json.loads(ln)
+                if o.get('type') == 'evidence' and o.get('id') in sp:
+                    lines[o['id']] = o
+    vocs = {p: _vocab(p) for p in '123'}
+    raws = {p: DT.text_of(p) for p in '123'}
+    places = {}
+    for p in '123':
+        pj = jload(os.path.join(NAME_WORK, 'places-%s.json' % p))
+        for r in pj['rows']:
+            places[(p, r['off'])] = r
+    out = []
+    for lid, rec in sp.items():
+        o = lines.get(lid)
+        if not o:
+            continue
+        part = PARTS.get(rec['source_id'])
+        raw = raws[part]
+        voc = vocs[part]
+        pool = set()
+        v0 = o.get('value') if isinstance(o.get('value'), dict) else {}
+        for t in (v0.get('name'), v0.get('designation'), v0.get('place'), v0.get('label_read'), o.get('unit_name')):
+            for w in re.findall(r"[A-Za-z][A-Za-z'\u2019]*[A-Za-z]", t if isinstance(t, str) else ''):
+                if len(w) >= 4:
+                    pool.add(re.sub(r"['\u2019]s$", '', w.lower()).strip("'"))
+        regs = []
+        for r in rec['regions']:
+            regs.append((r['start'], raw[r['start']:r['end']], r['kind']))
+        seen = set()
+        for (s0, text, kind) in regs:
+            for m in _ALPHA.finditer(text):
+                w = m.group(0)
+                wl = re.sub(r"['\u2019]s$", '', w.lower()).strip("'-")
+                if len(wl) < 4 or wl in pool or wl in _STOPNAME:
+                    continue
+                best = None
+                for n in pool:
+                    if n == wl or abs(len(n) - len(wl)) > 2 or n in _STOPNAME:
+                        continue
+                    sim = _sim(n, wl)
+                    if sim >= 0.72 and (best is None or sim > best[0]):
+                        best = (sim, n)
+                pl0 = places.get((part, s0 + m.start()))
+                if best and (voc.get(wl, 0) <= 30 or voc.get(best[1], 0) >= 8 * voc.get(wl, 0)) and pl0 and pl0['status'] in ('diff', 'unparsed'):
+                    off = s0 + m.start()
+                    if (off, 'a') in seen:
+                        continue
+                    seen.add((off, 'a'))
+                    pl = places.get((part, off))
+                    out.append({'id': lid, 'kind': 'a', 'part': part, 'off': off, 'end': off + len(w), 'layer': w, 'expect': best[1], 'sim': round(best[0], 3), 'region': kind,
+                                'engine': pl['engine'] if pl else None, 'estatus': pl['status'] if pl else 'agree-or-absent'})
+        for (g, w, off) in _initials_mismatch(o, [(s0, t) for (s0, t, k) in regs]):
+            out.append({'id': lid, 'kind': 'b', 'part': part, 'off': off, 'end': off + 1, 'layer': g, 'expect': w, 'sim': 0, 'region': 'quote/anchor', 'engine': None, 'estatus': ''})
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        if isinstance(v.get('name'), str):
+            nms = {x.lower().strip("'.,") for x in re.findall(r"[A-Za-z][A-Za-z'\u2019]*[A-Za-z]", v['name']) if len(x) >= 4}
+            for (s0, text, kind) in regs:
+                for m in _ALPHA.finditer(text):
+                    w = m.group(0)
+                    if w.lower().strip("'-") in nms:
+                        off = s0 + m.start()
+                        pl = places.get((part, off))
+                        if pl and pl['status'] == 'diff' and pl['ebest'] and pl['esim'] >= 0.6 and (off, 'c') not in seen:
+                            seen.add((off, 'c'))
+                            out.append({'id': lid, 'kind': 'c', 'part': part, 'off': off, 'end': off + len(w), 'layer': w, 'expect': pl['ebest'], 'sim': pl['esim'], 'region': kind, 'engine': pl['engine'], 'estatus': 'diff'})
+    os.makedirs(NAME_WORK, exist_ok=True)
+    jsave(os.path.join(NAME_WORK, 'cands.json'), out, indent=0)
+    c = collections.Counter(x['kind'] for x in out)
+    print('candidates: %d (%s) in %d lines' % (len(out), dict(c), len({x['id'] for x in out})))
+
+
+
+# the initials that the second reader of QC-25 saw copied from the layer by eye (qc25/second/s4.families.json): the place is found by the line's own quote or anchor
+EXTRA_NAMES = {'cs-hood:0137': (r'(Caminhell)', 'Campbell'), 'us-1c:0329': (r'(WiUiam)', 'William')}
+S4_INITIALS = {'cs-art-2c:0121': (r'\b(E)\.\s+SNOWDEN', 'R'), 'cs-johnson:0137': (r'\b(E)\.\s+H\.\s+Dungan', 'R'), 'cs-johnson:0162': (r'\b(E)\.\s+H\.\s+Dungan', 'R'), 'us-1c:0187': (r'Gabriel\s+(E)\.', 'R'),
+               'us-1c:0198': (r'Gabriel\s+(E)\.', 'R'), 'us-2c-1d:0025': (r'Col\.\s+(E)\.\s+Byrnes', 'R'), 'us-2c-1d:0082': (r'Col\.\s+(E)\.\s+C\.\s+Bentley', 'R'), 'us-2c-1d:0115': (r'John\s+(E)\.\s+Brooke', 'R'),
+               'us-art-corps:0051': (r'James\s+(B)\.\s+Smith', 'E')}
+
+
+def _ack(o, token):
+    """True when a note, value.note or detail of the line names the layer's token (the line says what the layer prints) or the quote carries a recorded scan reading of it"""
+    for t in _free_strings(o):
+        if token in t:
+            return True
+    ir = o.get('image_read')
+    return isinstance(ir, dict) and any(token in (c.get('ocr') or '') for c in ir.get('changes') or [])
+
+
+def stage_nameeye(a):
+    """the places to be read by eye -> tmp/nametoken/eye.json: the candidates of kind a whose expected word is a word of value.name, kind b, kind c whose engine word is a plausible word, and the initials that the second reader saw"""
+    cands = jload(os.path.join(NAME_WORK, 'cands.json'))
+    sp = jload(os.path.join(WORK, 'spans.json'))
+    lines = {}
+    for g, f in group_files():
+        for ln in open(f, encoding='utf-8'):
+            if ln.strip():
+                o = json.loads(ln)
+                if o.get('type') == 'evidence':
+                    lines[o['id']] = o
+    vocs = {p: _vocab(p) for p in '123'}
+    out = {}
+    for x in cands:
+        o = lines[x['id']]
+        v = o.get('value') if isinstance(o.get('value'), dict) else {}
+        nm = v.get('name') if isinstance(v.get('name'), str) else ''
+        nw = [re.sub(r"['\u2019]s$", '', w.lower()) for w in re.findall(r"[A-Za-z'\u2019]+", nm)]
+        keep = False
+        if x['kind'] == 'a' and x['expect'] in nw:
+            keep = True
+        elif x['kind'] == 'b':
+            keep = True
+        elif x['kind'] == 'c':
+            ef = vocs[x['part']].get(re.sub(r'[^a-z]', '', (x['expect'] or '').lower()), 0)
+            keep = ef >= 3 and x['sim'] >= 0.7
+        if not keep:
+            continue
+        key = '%s:%d' % (x['part'], x['off'])
+        e = out.setdefault(key, dict(x, ids=[]))
+        e['ids'].append(x['id'])
+    # tokens that the reading of a line found by hand (the heading of a report whose name the line corrects)
+    for lid, (rx, want) in EXTRA_NAMES.items():
+        rec = sp.get(lid)
+        if not rec or lid not in lines:
+            continue
+        part = PARTS[rec['source_id']]
+        raw = DT.text_of(part)
+        for r in rec['regions']:
+            m = re.search(rx, raw[r['start']:r['end']])
+            if m:
+                off = r['start'] + m.start(1)
+                key = '%s:%d' % (part, off)
+                e = out.setdefault(key, {'id': lid, 'kind': 'a', 'part': part, 'off': off, 'end': off + len(m.group(1)), 'layer': m.group(1), 'expect': want, 'sim': 0, 'region': r['kind'], 'engine': None, 'estatus': '', 'ids': []})
+                if lid not in e['ids']:
+                    e['ids'].append(lid)
+    # the initials of the second reader
+    for lid, (rx, want) in S4_INITIALS.items():
+        rec = sp.get(lid)
+        if not rec or lid not in lines:
+            continue
+        part = PARTS[rec['source_id']]
+        raw = DT.text_of(part)
+        for r in rec['regions']:
+            seg = raw[r['start']:r['end']]
+            m = re.search(rx, seg)
+            if m:
+                off = r['start'] + m.start(1)
+                key = '%s:%d' % (part, off)
+                e = out.setdefault(key, {'id': lid, 'kind': 'b', 'part': part, 'off': off, 'end': off + 1, 'layer': raw[off], 'expect': want, 'sim': 0, 'region': r['kind'], 'engine': None, 'estatus': '', 'ids': []})
+                if lid not in e['ids']:
+                    e['ids'].append(lid)
+    jsave(os.path.join(NAME_WORK, 'eye.json'), out, indent=0)
+    print('places to read by eye: %d' % len(out))
+
+
+def stage_namesheets(a):
+    eye = jload(os.path.join(NAME_WORK, 'eye.json'))
+    done = jload(NAME_DISP) if (a.part == 'missing' and os.path.exists(NAME_DISP)) else {}
+    eye = {k: x for k, x in eye.items() if k not in done}
+    targets = []
+    for key, x in sorted(eye.items(), key=lambda kv: (kv[1]['part'], kv[1]['off'])):
+        lt, starts, leaves = leaf_starts(x['part'])
+        leaf = segments_of(x['part'], x['off'], x['end'], lt, starts, leaves)[0][0]
+        pl = {'part': x['part'], 'leaf': leaf, 'off': x['off'], 'end': x['end'], 'printed_page': lt[leaf][2], 'layer': '%s>%s' % (x['layer'], x['expect']), 'scan_sig': (x['engine'] or '?')[:18], 'layer_word': x['layer']}
+        targets.append((key, pl, x['ids']))
+    items = make_items(targets)
+    m = make_sheets(items, a.prefix or 'name', per=a.per or 10)
+    print('name sheets: %d places in %d rows on %d sheets' % (len(targets), len(items), len(m)))
+
+
+def stage_namerecord(a):
+    """--prefix name --sheet name-000.png --ids "1:P" "2:L" "3:P=Rice": item number, verdict P (the page prints the expected word / the engine's word), L (the page prints the layer's), U (not settled) with an optional reading"""
+    man = jload(os.path.join(WORK, 'sheets', '%s-manifest.json' % (a.prefix or 'name')))
+    items = man[a.sheet]
+    d = jload(NAME_DISP) if os.path.exists(NAME_DISP) else {}
+    n = 0
+    for spec in a.ids:
+        num, vs = spec.split(':', 1)
+        keys = items[int(num) - 1][0]
+        vl = [v.strip() for v in vs.split(',')]
+        if len(vl) == 1 and vl[0].endswith('*'):
+            vl = [vl[0][:-1]] * len(keys)
+        if len(vl) != len(keys):
+            raise SystemExit('item %s has %d targets, %d verdicts given' % (num, len(keys), len(vl)))
+        for key, v in zip(keys, vl):
+            verdict, _, reading = v.partition('=')
+            d[key] = [verdict, reading or None, 'eye, sheet %s item %s' % (a.sheet, num)]
+            n += 1
+    jsave(NAME_DISP, d, indent=0)
+    print('recorded %d readings (%d in the file)' % (n, len(d)))
+
+
+
+def _case_like(layer, word):
+    """the expected word in the case of the layer's token ('HAREIS' -> 'HARRIS', 'Kice' -> 'Rice', 'E' -> 'R')"""
+    if len(layer) > 1 and layer.isupper():
+        return word.upper()
+    if layer[:1].isupper():
+        return word[:1].upper() + word[1:]
+    return word
+
+
+def stage_namebuild(a):
+    """tmp/nametoken + the dispositions by eye -> qc25/NAMETOKENS.json: the counts of the comparison, every place read by eye (line, token, expected word, scan reading, status) and the 'misread' list that the rule NAME_TOKEN_MISREAD reads"""
+    eye = jload(os.path.join(NAME_WORK, 'eye.json'))
+    d = jload(NAME_DISP)
+    counts = {}
+    for p in '123':
+        pj = jload(os.path.join(NAME_WORK, 'places-%s.json' % p))
+        counts['OR27-' + p] = dict(pj['counts'])
+    lt = {p: leaf_starts(p) for p in '123'}
+    rows, mis = [], []
+    for key, x in sorted(eye.items(), key=lambda kv: (kv[1]['part'], kv[1]['off'])):
+        verdict, reading, how = d.get(key, ['unread', None, ''])
+        part = x['part']
+        leaf = segments_of(part, x['off'], x['end'], lt[part][0], lt[part][1], lt[part][2])[0][0]
+        page = lt[part][0][leaf][2]
+        status = {'P': MISREAD_TEXT, 'L': 'agree', 'U': 'unsettled'}.get(verdict, 'unsettled')
+        scan = reading or (_case_like(x['layer'], x['expect']) if verdict == 'P' else (x['layer'] if verdict == 'L' else None))
+        rows.append([x['ids'][0], x['region'], x['kind'], int(part), leaf, page, x['off'], x['end'] - x['off'], x['layer'], x['expect'], x['engine'], scan, status, len(x['ids'])])
+        if status == MISREAD_TEXT:
+            mis.append([int(part), x['off'], x['end'] - x['off'], leaf, page, x['layer'], scan, status])
+    doc = {'_doc': 'QC-25 part A (DEC-QC25B-NAMETOKENS): the letters of the names of the text layer of OR27-1, OR27-2 and OR27-3 against the second engine and the scan. counts: the alphabetic words of the quotes, anchors and basis texts of the 4,951 Official Records '
+                   'lines of the 26 groups compared with the second engine\'s full-leaf reading of tmp/daytoken at their aligned place (agree / diff / unparsed: a table, a column or a page the alignment cannot place). A diff is a candidate when it is a word near a word of '
+                   'value.name (or of the designation, the place, the label) of the same line that the line gives corrected, or an initial that differs from the initial of value.name beside the same surname, or a word of value.name that the engine reads otherwise; '
+                   'every candidate was read by eye on a 300 dpi crop of the printed row (tools/bt/kit_ocr_figuretoken.py nameeye, namesheets, namerecord; verdict P: the page prints the expected word, the layer misprints it; L: the page prints the layer\'s; U: the crop does not '
+                   'show the token). rows: [line, region, kind, part, leaf, printed page, offset, length, layer, expected, engine, scan, status, lines]; misread: the places that the scan prints otherwise than the layer [part, offset, rawlen, leaf, printed page, layer, scan, status].',
+           'counts': counts, 'columns': ['line', 'region', 'kind', 'part', 'leaf', 'printed_page', 'offset', 'rawlen', 'layer', 'expected', 'engine', 'scan', 'status', 'lines'], 'rows': rows,
+           'misread': mis, 'by_verdict': dict(collections.Counter(r[12] for r in rows))}
+    jsave(NAME_TABLE, doc, indent=0)
+    print('NAMETOKENS.json: %d places read by eye, %d misread by the text layer, %s' % (len(rows), len(mis), doc['by_verdict']))
+
+
+def stage_held(a):
+    """QC-25 part B (DEC-QC25C-HELDVOLUMES): the figure and name tokens of every line of a volume of which a scan PDF is held (the state volumes, the regimental histories, Fox, Fremantle, SHSP ...): the stages are those of
+    tools/bt/kit_ocr_figuretoken_held.py (inventory, pages, locate, read, compare, needb, triage, sheets, record, build, scanless); the first argument after 'held' names the stage"""
+    import kit_ocr_figuretoken_held as H
+    sub = (a.ids or ['inventory'])[0]
+    sys.argv = [sys.argv[0], sub] + [x for x in sys.argv[3:]]
+    return H.main()
+
+
 STAGES = {}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('stage', choices=['spans', 'read', 'reread', 'compare', 'table', 'sheets', 'record', 'build', 'verify', 'scanless', 'heldpdf'])
+    ap.add_argument('stage', choices=['spans', 'names', 'namecand', 'nameeye', 'namesheets', 'namerecord', 'namebuild', 'read', 'reread', 'compare', 'table', 'sheets', 'record', 'build', 'verify', 'scanless', 'heldpdf', 'held'])
     ap.add_argument('--part')
     ap.add_argument('--worker')
     ap.add_argument('--redo', action='store_true')
