@@ -15,21 +15,21 @@ L, EXP = F['lines'], F['expected']
 SOURCES = json.load(open(os.path.join(K.EV, 'sources.json'), encoding='utf-8'))['sources']
 
 
+class Light:
+    """what the rules read of a Source (its record and the path of its text), without building the full source model"""
+    def __init__(self, rec):
+        self.rec = rec
+        self.path = os.path.join(K.ROOT, rec['local_path'])
+
+
 def source_of(o):
     sid = o.get('source_id')
     if sid in SOURCES:
-        try:
-            return K.Source(sid, SOURCES[sid])
-        except Exception:
-            return None
+        return Light(SOURCES[sid])
     g = o['id'].split(':')[0]
     for l in open(os.path.join(K.EV, g + '.jsonl'), encoding='utf-8'):
         if l.startswith('{"type":"source"') and '"%s"' % sid in l[:60]:
-            r = json.loads(l)
-            try:
-                return K.Source(sid, dict(r, index=None))
-            except Exception:
-                return None
+            return Light(json.loads(l))
     return None
 
 
