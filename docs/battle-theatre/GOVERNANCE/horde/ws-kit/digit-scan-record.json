@@ -7361,17 +7361,25 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item historyofsecond00hayn, PDF page 33): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-3c-2d:0191": {
-   "sha": "0aa16b1bcc49394e",
-   "page": null,
+   "sha": "c62c9d2a28f47256",
+   "page": 53,
    "source_id": "us-3c-2d:0003",
-   "archive_id": "cu31924030907939",
+   "pdf_page": 73,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
-    "1863"
+    "1,"
    ],
-   "leaf": 73,
-   "reading": "tesseract",
-   "verdict": "agree",
-   "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item cu31924030907939, PDF page 73): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
+   "corrections": [
+    {
+     "ocr": "i,",
+     "printed": "1,"
+    }
+   ],
+   "crop_sha256": "de1a1e578fe5a94d2f67f8c1fe5e8ec339b3aa055466da1849bac643777c0800",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0191.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 73 of cu31924030907939.pdf, printed p. 53; crop kept in digit-reads): the page prints 'January 1, 1863' where the text layer prints 'January i, 1863' (the typeface sets the numeral 1 in a form that the layer reads as i); DEC-OCR-DIGIT"
   },
   "us-3c-2d:0196": {
    "sha": "a315e4db9129f19e",
@@ -14321,6 +14329,60 @@
    "crop_sha256": "5df26151f4c7099726e9c9e7b4cc165872568e4eb5883a61edddef399867a838",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0281.png",
    "method": "QC-27 part A: read by eye on a 300 dpi render of the scanned page (pdf page 773 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '2d' and 'fifty-two' where the text layer prints '3d' and 'flfty-two'; DEC-OCR-DIGIT"
+  },
+  "us-3c-2d:0120": {
+   "sha": "3d5ea369c9fe4559",
+   "page": 545,
+   "source_id": "OR27-1",
+   "pdf_page": 569,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "72"
+   ],
+   "corrections": [
+    {
+     "ocr": "78",
+     "printed": "72"
+    }
+   ],
+   "crop_sha256": "a5466605c5bf36dc2fd1f7ef70cd3e0e3de1c05375b77c30fc5359f9e5e2d545",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0120.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 569 of cu31924077699761.pdf; crop kept in digit-reads): the Total row of Carr's table prints 10, 105, 45, 556, 2, 72, 57, 733, 790 where the text layer prints 78 for the missing enlisted men; the columns add (killed enlisted 15+22+12+29+14+13 = 105; wounded officers 45; 105+556+72 = 733; 57+733 = 790)"
+  },
+  "us-3c-2d:0132": {
+   "sha": "a5fcc9df8c9566bd",
+   "page": 578,
+   "source_id": "OR27-1",
+   "pdf_page": 602,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "33"
+   ],
+   "corrections": [
+    {
+     "ocr": "a3",
+     "printed": "33"
+    }
+   ],
+   "crop_sha256": "df93f36fd66977e2f34a8a0e10ad8331670354f9c4ccd99c37f455f40854644b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0132.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 602 of cu31924077699761.pdf; crop kept in digit-reads): the Total row prints 1 killed, 33 wounded, 7 missing, 41 where the text layer prints a3; the rows add (officers wounded 3; enlisted men 1, 30, 7 = 38; 1+33+7 = 41)"
+  },
+  "us-3c-2d:0226": {
+   "sha": "2570f91f8efbc906",
+   "page": 353,
+   "source_id": "NJ-TOOMBS-1888",
+   "method": "read by eye on a 300 dpi render of the scanned page (leaf 375 of newjerseytroopsi00toom.pdf): every number of the quote (31, 109, 13, 153) agrees with the scan; the text layer reads the same; read 2026-12-22"
+  },
+  "us-2c-1d:0477": {
+   "sha": "e3ba2149e75bb683",
+   "page": 300,
+   "source_id": "us-2c-1d:0271",
+   "method": "read by eye on a 130 dpi render of the scanned page (leaf 405 of storythregiment00mulhgoog.pdf, printed p. 300): every number of the quote (March 1st, 1863; November 21st, 1863) agrees with the scan; the text layer reads the same; read 2026-12-22"
   }
  },
  "note_readings": {
@@ -15745,6 +15807,27 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27b-or27p1-p876-july4-2pm.png",
    "crop_sha256": "60075a0c7686437bebda998fcb221d4c4a803b6ccb1374b18066f8df3b47a9f6",
    "about": "QC-27 part B: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp1d-or27p1-p571-total": {
+   "source": "OR27-1",
+   "page": 571,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 595,
+   "dpi": 300,
+   "box": [
+    150,
+    1900,
+    1580,
+    2060
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-2d:0122"
+   ],
+   "what_the_scan_prints": "the Total row of Burling's tabular statement prints [blot], 43, 49, 53, 333, 78, 464, 513 (the officers-killed cell is a blot; 6 follows from 49 - 43 and from the column)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1d-or27p1-p571-total.png",
+   "crop_sha256": "d67f6baa436327346d99545c9a8397c3fc46ad7feb51c1b3236fbca9999aff5c",
+   "about": "FP1 fix lane D: a scan reading that a note states; read on the crop at 300 dpi"
   }
  }
 }

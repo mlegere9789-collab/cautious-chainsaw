@@ -849,6 +849,18 @@ def qc27c_tests():
     ok('QC-27 PAGE_RANGE_DETERMINABLE: a waiver with a reason clears the hit, and on an integer line it is stale', not errs and waived == ['PAGE_RANGE_DETERMINABLE'] and [c for c, _m in RU.resolve(dict(w, printed_page=348), [])[0]] == ['WAIVER'])
 
 
+def fp1d_tests():
+    import kit_evidence_fp1d as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane D: NOTE_REANCHORED and NOTE_TITLE_CUT are errors, NOTE_LINE_POINTER a warning, all in the contract', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_REANCHORED') == 'error' and RU.level('NOTE_TITLE_CUT') == 'error' and RU.level('NOTE_LINE_POINTER') == 'warning')
+    line = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'note': 'x (next line). y', 'value': {'note': 'ok'}, 'quote': 'q'}
+    ok('FP1 NOTE_LINE_POINTER: a pointer at the next, previous, above or below line, or "see its note", is a hit', all([c for c, _m in Q.line_findings(dict(line, note=t))] == ['NOTE_LINE_POINTER'] for t in ('a (next line).', 'a (previous line).', 'a (line above).', 'a (line below).', 'dated 1861 to 1863, see its note)')))
+    ok('FP1 NOTE_LINE_POINTER: the quote and the anchors are not read, and a clean note is no hit', not Q.line_findings(dict(line, note='clean', quote='(next line)', anchor=[{'text': 'see its note', 'offset': 1}])))
+    ok('FP1 NOTE_REANCHORED: the re-anchoring sentence is a hit', [c for c, _m in Q.line_findings(dict(line, note='Re-anchored to the re-fetched text of the source (see the source line).'))] == ['NOTE_REANCHORED'])
+    ok('FP1 NOTE_TITLE_CUT: a title cut in the middle of a word is a hit, the whole title is none', [c for c, _m in Q.line_findings(dict(line, note='a History of the 148th Pennsylvan p. 760'))] == ['NOTE_TITLE_CUT'] and not Q.line_findings(dict(line, note='a History of the 148th Pennsylvania Volunteers, p. 760')))
+    ok('FP1 lane D rules read evidence lines only', not Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': '(next line)'}))
+
+
 def qc25b_tests():
     import kit_evidence_qc25b as Q
     import kit_evidence_qc22a as Q22A
@@ -1019,6 +1031,7 @@ def main():
     qc26a_tests()
     qc27a_tests()
     qc27c_tests()
+    fp1d_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

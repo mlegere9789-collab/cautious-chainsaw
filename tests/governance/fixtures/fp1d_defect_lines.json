@@ -1,0 +1,202 @@
+{
+ "_doc": "FP1 fix lane D: lines of us-3c-1d, us-3c-2d and us-2c-1d as HEAD held them before the lane fixed them (a defect fixture of kit_evidence_fp1d.py)",
+ "lines": {
+  "us-2c-1d:0316": {
+   "type": "evidence",
+   "id": "us-2c-1d:0316",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "strength",
+   "value": {
+    "low": 75,
+    "high": 75,
+    "men": "officers_and_men",
+    "scope": "regiment (the two companies present)",
+    "note": "inscription of the monument as printed in the dedication volume of 1886"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0267",
+   "offset": 19230,
+   "quote": "Merwin was killed while gallantly leading his command of 75 \noffic.ers and men, 38 of whom were killed or wounded in the \ncharge.",
+   "note": "The inscription on the regiment's monument at the Wheatfield (dedicated 22 October 1885), printed in the report of the dedication: the command Lieut. Col. Merwin led was 75 officers and men. Eight companies were prisoners of war since Chancellorsville. Re-anchored to the re-fetched text of the source (see the source line); the quote is the same passage with the OCR spelling of the new copy. The day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863 (the new copy prints the month as J~ly).",
+   "anchor": [
+    {
+     "text": "the die: \"The 27th Conn. Vols., commanded",
+     "offset": 18809
+    },
+    {
+     "text": "Corps, charged over this \nground the afternoon of J~ly 2nd, 1863. The 4th Brigade forced",
+     "offset": 18948
+    },
+    {
+     "text": "was recruited and organized iu New H!!-ven county, .State of Connecticut.\" Beneath this in large block· letters: \"July 2, 1863.\" The exercises took place from a stand erected for the purpose, which was occupied by the Governor and Staff, officers of the A!.<sociation, and a number of ladies.",
+     "offset": 19677
+    }
+   ]
+  },
+  "us-2c-1d:0383": {
+   "type": "evidence",
+   "id": "us-2c-1d:0383",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "the light shelter tent",
+      "item_id": "shelter_half",
+      "share": null,
+      "note": "in place of the A tents, about the middle of April 1863"
+     }
+    ],
+    "statement": "the A tents were exchanged for the light shelter tent"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-15/1863-04-30",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 760,
+   "offset": 1976721,
+   "quote": "About the middle of April the paymaster paid us his first visit with very gratifying results and a few days later our overcoats and dress coats were packed and sent to Washington for storage. Our A tents were exchanged for the light shelter tent",
+   "note": "Same passage as the passage on The Story of Our Regiment: a History of the 148th Pennsylvan p. 760. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; the quotation reads \"About the middle of April\"; as_of runs from 15 April to 30 April 1863 (the history prints \"April 27th\" a few lines later).",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote itself says \"about the middle of April\" and \"a few days later\"; the 27th named in the context belongs to a later event of the narrative, so as_of stays the second half of April.",
+    "ASOF_ENDPOINT": "The range is the second half of April 1863: 15 April reads 'about the middle of April' and 'a few days later', and 30 April is the month edge; no day token stands beside the quote (the ASOF_WIDE waiver says so)."
+   }
+  },
+  "us-2c-1d:0415": {
+   "type": "evidence",
+   "id": "us-2c-1d:0415",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Captain Nowlen drew his revolver and opened fire; nearly all the other officers followed his example",
+      "weapon_id": "revolver_unspecified",
+      "share": "most",
+      "note": "the officers of the regiment in the fight beyond the wheat-field; no make or model named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 125,
+   "offset": 290232,
+   "quote": "Captain Nowlen drew his revolver and opened fire ; nearly all the other officers followed his example.",
+   "note": "Mulholland, The Story of the 116th (1903), p. 125: the regiment's fire at the crest, with its muskets loaded with ball and buckshot (The Story of the 116th Regiment Pennsylvania Volunteers in t p. 126). The quote does not state the day. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July 1863: the history has the regiment arrive near the field on the evening of 1 July and go into the line on the morning of the 2d; the fight on the crest is of 2 July (as in the same passage)."
+  },
+  "us-3c-1d:0156": {
+   "type": "evidence",
+   "id": "us-3c-1d:0156",
+   "unit_id": "us-3c-1d-ward-99pa",
+   "field": "officer",
+   "value": {
+    "name": "John R. Nice",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "company": null,
+    "event": "killed"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 190,
+   "offset": 618127,
+   "quote": "Lieut. John R. Nice, 99th Infantry.",
+   "conflict": {
+    "key": "us-3c-1d-ward-99pa|officer|john_r_nice_event",
+    "alt": "A"
+   },
+   "note": "The list of officers killed of the return (OR27-1-R013 p. 190, by state and regiment) He is listed among the officers killed; Moore's report says he \"was mortally wounded in the action of the 2d, and died a few hours afterward\" (next line). The quote prints the regiment's number and arm ('99th Infantry') but not its state, which the heading of the list above the entries gives; the line is inferred."
+  },
+  "us-3c-1d:0352": {
+   "type": "evidence",
+   "id": "us-3c-1d:0352",
+   "unit_id": "us-3c-1d-ward-1ussharpshooters",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Colt's five-shot revolving rifles",
+      "weapon_id": null,
+      "companies": "all but two companies"
+     },
+     {
+      "printed": "target rifles of different descriptions (two companies, C of Michigan and E of New Hampshire)",
+      "weapon_id": "scoped_target_rifle",
+      "companies": "C and E",
+      "share": "minority"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-20/1862-05-07",
+   "source_id": "us-3c-1d:0333",
+   "report_id": null,
+   "offset": 101681,
+   "quote": "The regiment, except the two companies having target rifles, were armed with Colt's five-shot revolving rifles, the long promised Sharps not having arrived.",
+   "note": "Stevens (1892) p. 26 in the account of the departure from the camp at Washington, which began 'On the 20th of March, 1S62' (the OCR prints 1S62) about 1,800 characters before the quote; the sentence itself prints no day. The two companies with target rifles are not named in this sentence: the anchor, a passage on the autumn of 1861, names them as C of Michigan and E of New Hampshire, and they are read here as the companies of the March 1862 sentence. The date range ends on 7 May 1862, the day before the Sharps rifles came on 8 May (next line). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The range starts on 20 March 1862, the day of the departure that the account opens with (printed 'On the 20th of March, 1S62' about 1,800 characters before the quote; the OCR damages the year), and ends on 7 May 1862, the day before the Sharps rifles came on 8 May (the next line, 0353); the end is computed from that printed day, so no token for 7 May stands in the text."
+   },
+   "anchor": [
+    {
+     "text": "But two companies of the regiment- C, of Michigan, and E, of New Hampshire - were fully armed, having target rifles of different descriptions. The Vermont company also had a few guns.",
+     "offset": 55730
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1862-03-20",
+     "offset": 99613,
+     "text": "On the 20th of March, 1S62, the First Regiment of Sharpshooters broke "
+    }
+   ]
+  },
+  "us-3c-2d:0034": {
+   "type": "evidence",
+   "id": "us-3c-2d:0034",
+   "unit_id": "us-3c-2d-carr-84pa",
+   "field": "roster",
+   "value": {
+    "designation": "84th Pennsylvania Infantry",
+    "kind": "regiment",
+    "place": "First Brigade",
+    "engaged": "no",
+    "detail": "The row carries an asterisk; the footnote of the page reads \"Guarding corps trains, and not engaged in the battle.\" (next line)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549111,
+   "quote": "84th Pennsylvania,* Lieut. Col. Milton Opp.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text of the row is garbled (read from the scan, p. 160): '84th Pennsylvania,* Lieut. Col. Milton 0pp.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)).",
+   "anchor": [
+    {
+     "text": "Guarding corps trains, and not engaged in the battle.",
+     "offset": 550034
+    }
+   ]
+  }
+ }
+}
