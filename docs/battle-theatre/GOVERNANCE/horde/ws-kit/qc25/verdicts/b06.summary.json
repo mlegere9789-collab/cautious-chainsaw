@@ -1,0 +1,125 @@
+{
+ "batch": "b06",
+ "reader": "first reader (QC-25)",
+ "snapshot": "75feef2d3ad50326ac3538eccc1730d3c244a23b",
+ "lines": 68,
+ "counts": {
+  "ok": 56,
+  "defect": 4,
+  "borderline": 8,
+  "unreadable": 0
+ },
+ "per_sample": {
+  "main": {
+   "lines": 32,
+   "ok": 24,
+   "defect": 4,
+   "borderline": 4,
+   "unreadable": 0
+  },
+  "s1": {
+   "lines": 27,
+   "ok": 23,
+   "defect": 0,
+   "borderline": 4,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 9,
+   "ok": 9,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  }
+ },
+ "defects": [
+  {
+   "id": "us-12c:0191",
+   "sample": "main",
+   "class": "note: states what the source does not say"
+  },
+  {
+   "id": "us-1c:0736",
+   "sample": "main",
+   "class": "day too wide against a held report of the same unit; note says sentence gives no day while Morrow's own report dates the event"
+  },
+  {
+   "id": "cs-pender:0202",
+   "sample": "main",
+   "class": "note: wrong source/date named (a table the held text dates otherwise); the scan reading omitted"
+  },
+  {
+   "id": "cs-pickett:0146",
+   "sample": "main",
+   "class": "note: source's own caveat for this very regiment dropped; figure is an extrapolation from two companies"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-2c-2d3d:0559",
+   "sample": "main",
+   "class": "note/as_of: sequence of an undated letter stated as fact; single day from another paragraph"
+  },
+  {
+   "id": "us-1c:0351",
+   "sample": "main",
+   "class": "note: wrong scan page named; spelling of the name in the held history not carried"
+  },
+  {
+   "id": "us-3c-2d:0210",
+   "sample": "s1",
+   "class": "conflict: note says two statements are carried unresolved but only one value is carried, no alternative line or conflict key"
+  },
+  {
+   "id": "us-12c:0244",
+   "sample": "main",
+   "class": "support: trousers and the grey are in the preceding sentence, not in the quote or an anchor"
+  },
+  {
+   "id": "us-1c:0378",
+   "sample": "main",
+   "class": "note: day asserted then retracted; single day for an undated order"
+  },
+  {
+   "id": "cs-hood:0190",
+   "sample": "s1",
+   "class": "moment: \"later in the day\" is not what the passage prints; Burroughs places the unfolding at the start of the advance"
+  },
+  {
+   "id": "us-5c:0199",
+   "sample": "s1",
+   "class": "day too wide against the unit's own report (no loss printed for 3 July)"
+  },
+  {
+   "id": "us-2c-2d3d:0555",
+   "sample": "s1",
+   "class": "note: later part of the same sentence group dropped (the commanders exchanged again); a day-long command given as one line"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "No line was unreadable. Where a decisive digit rests on a text for which no scan is held, the line was judged on the text layer and its context and the gap is listed under scan_not_held.",
+ "scan_not_held": [
+  {
+   "id": "cs-hood:0190",
+   "what": "Polley, Hood's Texas Brigade (no PDF held): \"fighting on July 2, 1863\" read from the text layer only; consistent with the narrative (Devil's Den, 2 July)"
+  },
+  {
+   "id": "us-2c-2d3d:0367",
+   "what": "OH-8TH-1889 (no PDF held): \"evening of the 2d and morning of the 3d\" and the sunrise skirmish read from the text layer only"
+  },
+  {
+   "id": "army-hq:0144",
+   "what": "Chronicling America page images are not held (alto text only); the damaged dateline \"June 23\" is read from the layer; the line has no as_of"
+  },
+  {
+   "id": "us-2c-2d3d:0408, us-2c-2d3d:0477, us-2c-2d3d:0466, us-1c:0351 (Benedict), us-2c-1d:0201 (Muffly), us-2c-2d3d:0257 (Willson)",
+   "what": "regimental histories read in the text layer; their figures/days do not rest on a digit the layer is known to misprint, or are corroborated by an OR27 scan read by eye"
+  }
+ ],
+ "method": "Each line read against the held source text at the stated offset and, for every line whose quote, value or note carries a digit, ordinal or day that decides a claim, against the scan at 300 dpi (OR27-1/2/3 PDFs and the state-volume PDFs under tmp/digits2/pdf, the Georg typescript PDF). Reads by eye were made of: OR27-1 pp.155,156,160,161,162,178,179,183,184,185,190,191-192(192),251,381,383,403,628,; OR27-2 pp.283,284,287,289,331,332,458,564,645; OR27-3 p.1062; NY at Gettysburg v1 p.427, v2 p.737, v3 p.1013; PA at Gettysburg v1 p.218, v2 p.691; Maine at Gettysburg pp.81,278; NJ Final Report p.127; Bates v3 (90th Pa); Stewart p.107; MN 1st pp.56-57,356-357; CMH XI pp.154-155; Georg p.54.",
+ "notes_for_second_reader": [
+  "us-1c:0134 is superseded by us-1c:0446 and 0494 (same quote); judged on its own content: ok.",
+  "us-3c-2d:0210 and us-5c:0199 are borderline on conventions the log declares (DEC-QC24C-PERSONDAY, DEC-QC23C-NOLOSSDAY); the second reader should decide whether the declared reading applies.",
+  "cs-pender:0202: value (Bolling) is right (scan, OR-29-1, CMH print Bolling); the defect is the note naming \"the 1864 tables\" when the held table is the Organization of 31 August 1863 (OR-29-1 pp.682-686)."
+ ]
+}
