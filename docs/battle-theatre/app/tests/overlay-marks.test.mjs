@@ -2,7 +2,7 @@
 // and works whose tier shows in the outline pattern and glyph, never in colour alone.
 //   node --test docs/battle-theatre/app/tests/overlay-marks.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { Overlay, INDIVIDUAL_MARK_DIST, FILM_MARK, FILM_MARK_FAR, FILM_MARK_FADE, FILM_PLATE, FILM_PLATE_FAR, FILM_PLATE_FADE, filmPlateAt, filmMarkAt } from '../src/overlay.mjs';
+import { Overlay, INDIVIDUAL_MARK_DIST, FILM_INDIVIDUAL_MARK_DIST, FILM_PLATE_ARMY, filmPlateFill, FILM_MARK, FILM_MARK_FAR, FILM_MARK_FADE, FILM_PLATE, FILM_PLATE_FAR, FILM_PLATE_FADE, filmPlateAt, filmMarkAt } from '../src/overlay.mjs';
 import { TIER_STYLE } from '../src/config.mjs';
 
 function recorder() {
@@ -11,11 +11,11 @@ function recorder() {
   return { c, log };
 }
 // orthographic-like camera: screen x = world x, screen y = H - world z; w (distance) = cw
-function mk({ n = 1, men = 6, cw = 100, present = 1, tiers = ['documented'], withPlace = true, W = 800, H = 800 } = {}) {
+function mk({ n = 1, men = 6, cw = 80, present = 1, tiers = ['documented'], withPlace = true, W = 800, H = 800, side = undefined } = {}) {
   const { c, log } = recorder(), k = 2 / W * cw, vp = new Float32Array(16); vp[0] = k; vp[9] = k; vp[10] = 1; vp[15] = cw; vp[12] = -cw; vp[13] = -cw;
   const st = { n, present: new Uint8Array(n).fill(present), cx: new Float32Array(n).fill(400), cz: new Float32Array(n).fill(400), sig: new Float32Array(n), footprint(i, o) { o.x = this.cx[i]; o.z = this.cz[i]; o.c = 1; o.s = 0; o.b = [-30, 30, -30, 30]; return o; } };
   if (withPlace) { st.w = { units: Array.from({ length: n }, (_, i) => ({ first: i * men, count: men })) }; st.individualPlace = (g, out) => { out[0] = 100 + (g % 40) * 10; out[1] = 100 + Math.floor(g / 40) * 10; out[2] = 0; return out; }; }
-  const units = Array.from({ length: n }, (_, i) => ({ id: 'u' + i, short: 'u' + i, tier: tiers[i % tiers.length] }));
+  const units = Array.from({ length: n }, (_, i) => ({ id: 'u' + i, short: 'u' + i, tier: tiers[i % tiers.length], side }));
   const ov = new Overlay({ canvas: { getContext: () => c, width: W, height: H }, stage: st, layer: { units }, cam: { vp }, T: { h: () => 0 }, scope: { add() {} } }); ov.resize(W, H, 1); ov.show = true;
   return { ov, log, st };
 }
@@ -135,13 +135,33 @@ test('round 9: in the film view, the men inside the reveal disc carry the full-s
 // Round 12 (DEC-CIN12-2): the armies' colours at film distance. The mark of the film view is the same mark (one per man, the tier's colour, glyph and outline pattern, none thinned) but lighter and smaller with the distance of the unit; the near style holds to
 // FILM_MARK_FADE.near, the far style from FILM_MARK_FADE.far; the plate of a unit is lighter in the film view; the normal view and the M key are untouched.
 test('round 12: the film mark fades with distance (near style to 25 m, far style from 80 m, monotone between), one per man either way; the plate of the film view is lighter; the analysis view is unchanged', () => {
-  assert.deepEqual(filmMarkAt(FILM_MARK_FADE.near - 1), { ...FILM_MARK, fill: FILM_MARK.fill }); const far = filmMarkAt(FILM_MARK_FADE.far + 50); for (const k of Object.keys(FILM_MARK_FAR)) assert.ok(Math.abs(far[k] - FILM_MARK_FAR[k]) < 1e-9 || (k === 'fill' && far.fill === FILM_MARK_FAR.fill), k);
+  assert.deepEqual(filmMarkAt(FILM_MARK_FADE.near - 1), { ...FILM_MARK, fill: FILM_MARK.fill }); const far = filmMarkAt(FILM_MARK_FADE.far); for (const k of Object.keys(FILM_MARK_FAR)) assert.ok(Math.abs(far[k] - FILM_MARK_FAR[k]) < 1e-9 || (k === 'fill' && far.fill === FILM_MARK_FAR.fill), k);
   let prev = filmMarkAt(0); for (let d = 5; d <= 200; d += 5) { const m = filmMarkAt(d); assert.ok(m.alpha <= prev.alpha + 1e-9 && m.r <= prev.r + 1e-9 && m.lineW <= prev.lineW + 1e-9, `monotone at ${d} m`); prev = m; }
   assert.equal(FILM_MARK.lift, 2.1, 'the near mark is at the head, as before'); assert.ok(FILM_MARK_FAR.lift > FILM_MARK.lift + 1, 'the far mark floats over the head: the body reads in the army\'s colour'); assert.ok(FILM_MARK_FAR.r >= 1.4 && FILM_MARK_FAR.alpha >= 0.5, 'a mark stays on every man at distance: lighter, never gone');
-  const run = cinema => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; a.ov.draw(0, { objects: false }); return a; };
+  const run = cinema => { const a = mk({ n: 3, men: 120, cw: 60 }); a.ov.cinema = cinema; a.ov.draw(0, { objects: false }); return a; };
   const film = run(true), norm = run(false), alphas = a => a.log.filter(e => e[0] === 'set:globalAlpha').map(e => e[1]);
   assert.equal(film.ov.individualsDrawn, 360); assert.equal(norm.ov.individualsDrawn, 360); assert.ok(FILM_PLATE.fill < 1 && FILM_PLATE.haloW < 3.6 && FILM_PLATE.lineW <= 1.4, 'the plate is lighter in the film view');
   assert.ok(!alphas(norm).includes(FILM_MARK.alpha) && !alphas(norm).includes(FILM_MARK_FAR.alpha), 'the normal view draws the full mark, never a film weight'); assert.ok(alphas(film).some(a => a < 1 && a >= FILM_MARK_FAR.alpha), 'the film view draws a lighter one');
+});
+
+// Round 14 (DEC-CIN14-5): in the film view the per-man mark is cut at FILM_INDIVIDUAL_MARK_DIST (it faded out toward it); the analysis view keeps the 160 m of INDIVIDUAL_MARK_DIST
+test('round 14: the film view marks every man inside 100 m and none beyond (the unit plate carries the tier there); the analysis view still marks to 160 m; the fade is monotone to zero at the cut', () => {
+  assert.equal(FILM_INDIVIDUAL_MARK_DIST, 100); assert.ok(FILM_INDIVIDUAL_MARK_DIST < INDIVIDUAL_MARK_DIST && FILM_INDIVIDUAL_MARK_DIST > FILM_MARK_FADE.far);
+  const at = (cw, cinema) => { const a = mk({ n: 3, men: 120, cw }); a.ov.cinema = cinema; a.ov.draw(0, { objects: false }); return a; };
+  assert.equal(at(90, true).ov.individualsDrawn, 360, 'inside 100 m: all 360 men, none thinned'); assert.equal(at(130, true).ov.individualsDrawn, 0, 'film view: no per-man mark from 100 m');
+  assert.equal(at(130, false).ov.individualsDrawn, 360, 'analysis view: the mark of every man to 160 m'); assert.equal(at(170, false).ov.individualsDrawn, 0);
+  assert.ok(at(130, true).log.some(e => e[0] === 'dash'), 'the unit plate (outline pattern of its tier) is still drawn');
+  assert.ok(filmMarkAt(FILM_MARK_FADE.far + 1).alpha < FILM_MARK_FAR.alpha && filmMarkAt(FILM_INDIVIDUAL_MARK_DIST).alpha < 1e-9, 'the far mark fades out as the cut-off nears');
+});
+
+// Round 14 (DEC-CIN14-6): the fill of the plate goes over to the army's colour with the distance in the film view; the outline keeps the tier's colour and pattern
+test('round 14: the film plate\'s fill is the army\'s colour from 600 m (the tier colour to 300 m, a blend between); no side keeps the tier colour; the outline is the tier\'s', () => {
+  const T = '#8a6fa8', near = filmPlateFill(FILM_PLATE_ARMY.from - 10, T, 0.2, 'union'), far = filmPlateFill(FILM_PLATE_ARMY.to + 50, T, 0.1, 'union'), mid = filmPlateFill((FILM_PLATE_ARMY.from + FILM_PLATE_ARMY.to) / 2, T, 0.2, 'confederate');
+  assert.deepEqual(near, { color: T, alpha: 0.2 }); assert.equal(far.color, FILM_PLATE_ARMY.union); assert.ok(Math.abs(far.alpha - FILM_PLATE_ARMY.alpha) < 1e-9);
+  assert.notEqual(mid.color, T); assert.notEqual(mid.color, FILM_PLATE_ARMY.confederate); assert.deepEqual(filmPlateFill(900, T, 0.1, undefined), { color: T, alpha: 0.1 }, 'a unit with no side keeps the tier colour');
+  const draw = (cw, side) => { const a = mk({ n: 1, men: 20, cw, side }); a.ov.cinema = true; a.ov.draw(0, { objects: false }); return a; }, fills = a => a.log.filter(e => e[0] === 'set:fillStyle').map(e => String(e[1]));
+  const f = fills(draw(700, 'union')); assert.ok(f.some(x => x.startsWith(FILM_PLATE_ARMY.union)), 'the plate is filled in the Union colour at 700 m: ' + f.slice(0, 6));
+  const P = TIER_STYLE.documented; const d = draw(700, 'union'); assert.ok(d.log.some(e => e[0] === 'set:strokeStyle' && e[1] === P.color), 'and its outline is the tier colour'); assert.ok(d.log.some(e => e[0] === 'dash' && JSON.stringify(e[1]) === JSON.stringify(P.dash)), 'in the tier\'s pattern');
 });
 
 // Round 13 (DEC-CIN13-2): the plate of a unit in the film view falls lighter with the unit's distance and never to nothing (the tier stays marked on the plate: outline in the tier's pattern, glyph, label)

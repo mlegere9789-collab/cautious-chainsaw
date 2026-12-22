@@ -121,8 +121,13 @@ export function unitDeps(P) {
     else { for (const c of am.linked.get(id) || []) s.add(c); if (FLOOR_KINDS.has(own.kind)) for (const c of parent) s.add(c); }
     memo.set(id, s); return s;
   };
+  // Round 14 (DEC-CIN14-1): the fire windows of the gun record and of the infantry record are per unit and per conflict (a window with a `conflict` is one alternative of that source conflict: fire-windows.mjs resolveFireWindows),
+  // so a unit's behaviour (its events) depends on the conflict of every window that names it. Until round 13 these were left out of the list and the factorisation check reported 14 artillery units as changing
+  // "without depending on a conflict the scenario varies": the list was incomplete, not the check too strict.
+  const fireConf = new Map();
+  for (const rec of [P.layer.gunRecord, P.layer.infantryRecord]) for (const w of (rec && rec.windows) || []) if (w.conflict) for (const id of w.units || []) { if (!fireConf.has(id)) fireConf.set(id, new Set()); fireConf.get(id).add(w.conflict); }
   const out = new Map();
-  for (const u of P.layer.units) { const s = new Set(deps(u.id)); for (const c of stopConf.get(u.id) || []) s.add(c); out.set(u.id, [...s].sort()); }
+  for (const u of P.layer.units) { const s = new Set(deps(u.id)); for (const c of stopConf.get(u.id) || []) s.add(c); for (const c of fireConf.get(u.id) || []) s.add(c); out.set(u.id, [...s].sort()); }
   return out;
 }
 export function interactionGroups(P, deps) {

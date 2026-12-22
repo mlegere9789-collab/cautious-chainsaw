@@ -42,7 +42,7 @@ float hAt(float x, float z) { vec2 uv = vec2(x / terr.x + 0.5, z / terr.y + 0.5)
 // the prototype renderer's own sky colour (webgl2.mjs skyCol), used only to undo its baked fog on geometry
 vec3 protoSky(vec3 d) { float h = clamp(d.y, -0.2, 1.0); vec3 c = mix(vec3(0.78, 0.84, 0.92), vec3(0.22, 0.38, 0.72), pow(max(h, 0.0), 0.45)); float sd = max(dot(d, sun.xyz), 0.0); c += vec3(1.0, 0.8, 0.55) * (pow(sd, 8.0) * 0.25 + pow(sd, 800.0) * 12.0); return c * 1.1; }
 
-vec3 skyColor(vec3 d) {
+vec3 skyColor(vec3 d, float pxa) {
   float h = clamp(d.y, -0.2, 1.0);
   vec3 c = mix(uHor, uZen, pow(max(h, 0.0), 0.45));
   float sd = max(dot(d, uSunDir), 0.0);
@@ -59,7 +59,7 @@ vec3 skyColor(vec3 d) {
       if (h31(cell) > uStars.z) continue;
       vec3 sp = cell + vec3(h31(cell + 11.0), h31(cell + 23.0), h31(cell + 37.0));
       float r = length(sp) ; vec3 sdv = sp / max(r, 1e-4); float dd = length(p - sdv * uStars.y) ;
-      float mag = pow(h31(cell + 51.0), 5.0); float sig = 0.22 + 0.18 * mag;
+      float mag = pow(h31(cell + 51.0), 5.0); float sig = clamp(pxa * uStars.y * (0.62 + 0.38 * mag), 0.02, 0.4);      // Round 14 (DEC-CIN14-4): a star is a point of about one pixel at any field of view and size of the frame (it was a Gaussian of 0.11 to 0.2 degrees: 5 to 7 px, soft blobs); the brightness by magnitude is the same
       acc += (0.12 + mag) * exp(-dd * dd / (sig * sig));
     }
     float ext = smoothstep(0.0, 0.22, d.y);                                                                 // horizon extinction
@@ -97,9 +97,10 @@ void main() {
   float dep = texelFetch(uDepth, ivec2(gl_FragCoord.xy), 0).r;
   vec4 w4 = invVp * vec4(vN, dep * 2.0 - 1.0, 1.0); vec3 wp = w4.xyz / w4.w;
   vec3 dv = wp - cam.xyz; float dist = length(dv); vec3 d = dv / max(dist, 1e-4);
+  float pxa = max(length(dFdx(d)), length(dFdy(d)));                                                         // the angle one pixel spans (rad), for the size of a star
   vec3 Dm = vec3(1.0), Ad = vec3(0.0);
   if (dep >= 0.999999) {
-    Dm = vec3(0.0); Ad = skyColor(d);
+    Dm = vec3(0.0); Ad = skyColor(d, pxa);
   } else {
     // 1. undo the prototype's baked fog toward its daylight sky
     float fp = 0.0; vec3 Sd = vec3(0.0);

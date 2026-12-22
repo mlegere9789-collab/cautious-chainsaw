@@ -50,7 +50,7 @@ fn hAt(x: f32, z: f32) -> f32 { let uv = vec2f(x / F.terr.x + 0.5, z / F.terr.y 
 // the prototype renderer's own sky colour (shaders.mjs skyCol), used only to undo its baked fog on geometry
 fn protoSky(d: vec3f) -> vec3f { let h = clamp(d.y, -0.2, 1.0); var c = mix(vec3f(0.78, 0.84, 0.92), vec3f(0.22, 0.38, 0.72), pow(max(h, 0.0), 0.45)); let sd = max(dot(d, F.sun.xyz), 0.0); c += vec3f(1.0, 0.8, 0.55) * (pow(sd, 8.0) * 0.25 + pow(sd, 800.0) * 12.0); return c * 1.1; }
 
-fn skyColor(d: vec3f) -> vec3f {
+fn skyColor(d: vec3f, pxa: f32) -> vec3f {
   let h = clamp(d.y, -0.2, 1.0);
   var c = mix(W.hor.xyz, W.zen.xyz, pow(max(h, 0.0), 0.45));
   let sd = max(dot(d, W.sunDir.xyz), 0.0);
@@ -67,7 +67,7 @@ fn skyColor(d: vec3f) -> vec3f {
       if (h31(cell) > W.stars.z) { continue; }
       let sp = cell + vec3f(h31(cell + 11.0), h31(cell + 23.0), h31(cell + 37.0));
       let r = length(sp); let sdv = sp / max(r, 1e-4); let dd = length(p - sdv * W.stars.y);
-      let mag = pow(h31(cell + 51.0), 5.0); let sig = 0.22 + 0.18 * mag;
+      let mag = pow(h31(cell + 51.0), 5.0); let sig = clamp(pxa * W.stars.y * (0.62 + 0.38 * mag), 0.02, 0.4);      // Round 14 (DEC-CIN14-4): about one pixel at any field of view (was 0.11 to 0.2 degrees, 5 to 7 px)
       acc += (0.12 + mag) * exp(-dd * dd / (sig * sig));
     } } }
     let ext = smoothstep(0.0, 0.22, d.y);                                                                    // horizon extinction
@@ -105,9 +105,10 @@ fn skyColor(d: vec3f) -> vec3f {
   let dep = textureLoad(sceneDepth, vec2i(i.pos.xy), 0);
   let w4 = F.invVp * vec4f(i.ndc, dep, 1.0); let wp = w4.xyz / w4.w;
   let dv = wp - F.cam.xyz; let dist = length(dv); let d = dv / max(dist, 1e-4);
+  let pxa = max(length(dpdx(d)), length(dpdy(d)));                                                           // the angle one pixel spans (rad), for the size of a star (taken outside the branch: derivatives need uniform control flow)
   var Dm = vec3f(1.0); var Ad = vec3f(0.0);
   if (dep >= 0.999999) {
-    Dm = vec3f(0.0); if (!MODE_MUL) { Ad = skyColor(d); }
+    Dm = vec3f(0.0); if (!MODE_MUL) { Ad = skyColor(d, pxa); }
   } else {
     // 1. undo the prototype's baked fog toward its daylight sky
     var fp = 0.0; var Sd = vec3f(0.0);
