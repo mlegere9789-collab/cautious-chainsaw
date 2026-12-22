@@ -5121,6 +5121,15 @@ Lane: the note-, page-citation-, anchor-, crop- and dpi-class lines of the QC-27
 - Note on the run: no process of another lane was stopped (this lane ended only its own `run_dpi.py` run, once, by pid pattern); the lane ran three timed-out tool calls in the background and re-ran them.
 - Checks, on the committed tree (06c44953, the merge of this part with origin/main-2hmypf at 308c1e55, parts B and C included; tmp linked): the 26 groups under `kit_evidence_check.py <group> --coverage --require-complete` and under `--strict --coverage --require-complete`, one group at a time: 26 plain 0, 26 strict 0. `kit_evidence_selftest.py`: 456 checks, 0 failed (10 of them QC-27 part A). `pytest tests/governance/test_kit_evidence_*.py`: 973 passed. `check_governance.py`: exit 0 (ok: true). A first run of the same commands on the tree before the merge with part C (69a5071b) had one failure, test_every_image_read_crop_is_in_the_table of QC-26 (the five new crops were not in qc26/CROPTOKENS.json): added, the four affected groups, the selftest, check_governance and the full pytest (961 passed) were run again on 105ca2fc and passed. PLAN.md, INVENTORY.md and groups.json were not regenerated.
 
+## FP1 fixes, lane C (us-12c, us-11c)
+- Scope: 120 ids of fp1/confirmed.json (81 defects, 38 borderline, 1 unreadable) and 10 family lines; 129 lines changed, us-11c:0291 removed, us-11c:0276 unreadable. Record: `fp1/fix/APPLIED-C.md`, `APPLIED-C-VERIFY.jsonl`, `CHANGED-IDS-C.json`, `FAMILIES-OTHER-C.json`; decisions DEC-FP1C-NOTES, -DIGITS, -TIERDAY, -CIRCULAR, -WILLIAMS, -WRONGUNIT, -SCANLESS, -CAVEAT, -VERIFY.
+- Rules (`tools/bt/kit_evidence_fp1c.py`, 5 codes): NOTE_LAYER_ORDER_FALSE, NOTE_LAYER_MISQUOTE, STRENGTH_CAVEAT_NOT_CARRIED (errors; hits at the snapshot 5 / 41 / 2, after the fixes 0 in the 26 groups) and SCAN_HELD_WAIVER_FALSE, TIME_OF_DAY_NOTE_VS_BASIS (warnings in this lane because 3 hits stand in groups of other lanes: us-1c:0407, us-2c-2d3d:0432, us-5c:0231; the coordinator can promote them when those lanes land). Tests: `tests/governance/test_kit_evidence_fp1c.py` (11), 5 selftest checks, fixture of 24 pre-fix lines.
+- The selftest check 'QC-27 ASOF_BEFORE_LEDGER_ARRIVAL: a flag line of the Fifth Corps that begins on 1 July' fails at origin/main-2hmypf 4359b932 as well (456 checks, 1 failed, checked on an archive of HEAD): not this lane's.
+
+## FP1 fixes, lane F (us-5c, us-6c, us-cav)
+- Input: fp1/confirmed.json: 57 defects, 43 borderline lines, 1 unreadable in the three groups. Result: 56 defects and 40 borderline lines fixed, 3 borderline kept with a reason, us-5c:0233 left as a known wrong-unit line (DEC-FP1F-WRONGUNIT), us-cav:0280 stays unreadable (note corrected). 130 changed lines (5 new), one verify row each (fp1/fix/APPLIED-F-VERIFY.jsonl); fp1/fix/APPLIED-F.md, CHANGED-IDS-F.json, FAMILIES-OTHER-F.json.
+- Rules: kit_evidence_fp1f.py (6 rules, error, three groups), tests/governance/test_kit_evidence_fp1f.py (fixture of 13 pre-fix lines), selftest fp1f_tests. Decisions: DEC-FP1F-RULES, -WRONGUNIT, -ROWPAGE, -BLOT, -NOENGAGED, -VERIFY.
+
 
 ## FP1 fixes, lane D (us-3c-1d, us-3c-2d, us-2c-1d)
 

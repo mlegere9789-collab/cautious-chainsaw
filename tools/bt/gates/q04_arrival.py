@@ -444,7 +444,7 @@ def register_state_light(reg, eid):
 def run(env, dump=None, inputs=None, write=True, mutate=None, argv=None, extra=()):
     rec = Record(GATE, env, renderer_class='node', argv=argv)
     rec.tool_versions['node'] = node_version()
-    D = dump if dump is not None else layer_dump(env, 'q04_arrival.mjs', list(extra), mutate=mutate, timeout=6 * 3600)
+    D = dump if dump is not None else layer_dump(env, 'q04_arrival.mjs', list(extra), mutate=mutate, timeout=int(float(os.environ.get('BT_GATES_NODE_HOURS', '6')) * 3600))      # round 15: the limit of ONE node child (a chunk of a chunked scan), hours; the default is the old 6 (round 14's whole-S* children were killed at it with no result)
     K = inputs if inputs is not None else load_inputs(rec, env, D['units'])
     rec.extra['time_grid'] = {'step_s': 60, 'boundaries': True, 'mode': D['grid']['mode'], 'fraction_done': 1.0 if D['grid']['mode'] == 'dense' and D['scenario_set'].get('complete') else 0.0}
     rec.extra['scenario_set'] = {'id': D['scenario_set']['id'], 'count': D['scenario_set']['count'], 'groups': D['scenario_set']['groups']}

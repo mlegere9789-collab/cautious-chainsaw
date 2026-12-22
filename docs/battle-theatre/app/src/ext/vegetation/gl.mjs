@@ -101,8 +101,11 @@ out vec3 vWp; flat out float vU;
 void main() {
   float g = hAt(a.x, a.y); float dist = length(vec3(a.x, g, a.y) - cam.xyz);
   float s6 = 6.0, lap = abs(hAt(a.x + s6, a.y) + hAt(a.x - s6, a.y) + hAt(a.x, a.y + s6) + hAt(a.x, a.y - s6) - 4.0 * g);      // round 14: the plane of a 12 m square lies below a swell by about half the curvature of the ground over the square: lift by it (zero on a plane or a plain slope)
-  float lift = 0.05 + a.w * 0.045 + dist * 0.0011 * (1.0 + a.w * 0.5) + min(0.9 * lap, 1.2);
-  vWp = vec3(a.x, g + lift, a.y); vU = a.z; gl_Position = vp * vec4(vWp, 1.0);
+  float lift = 0.05 + dist * 0.0011 + min(0.3 * lap, 1.2);      // round 15: 0.3 (from 0.9) of the curvature: the mesh is cut where the ground bends (mesh.mjs refineCover), so the plane is much nearer the ground; measured over the cover mesh 40 m from the eye, 4.6 times fewer samples have ground more than 0.1 m above the plane than with 0.9 on the uncut mesh, and the share of the cover lifted more than 0.5 m is 9 percent (13 percent before)
+  // round 15 (DEC-CIN15-5): what separates the LAYERS (the upper layers, woodlot floors and orchards, over the fields: 0.045 m a layer and 0.00055 m per metre of distance a layer) is a DEPTH margin taken along the ray to the eye: the vertex keeps its place on the screen. It was a height: a woodlot floor (layer 3)
+  // stood 1 m above the field beside it at 650 m, and the strip of terrain that shows under the raised edge (the pale aerial) was a pale rim round every woodlot floor, wider the lower the camera. The part every layer shares (0.05 m, 0.0011 m per metre, the curvature of the ground) stays a height: it is what keeps the terrain from
+  // showing through the cover, and a margin along the ray is worth less the lower the camera (a height H shows at 10 degrees as a depth H / 0.17).
+  vWp = vec3(a.x, g + lift, a.y); vU = a.z; vec3 toEye = cam.xyz - vWp; gl_Position = vp * vec4(vWp + toEye * (a.w * (0.045 + dist * 0.00055) / max(length(toEye), 1.0)), 1.0);
 }`;
 
 const DECAL_FS = /* glsl */`
