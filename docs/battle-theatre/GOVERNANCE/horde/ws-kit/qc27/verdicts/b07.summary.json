@@ -1,0 +1,52 @@
+{
+ "batch": "b07",
+ "reader": "independent first reader (QC-27)",
+ "snapshot": "fdd4f346df900104554408cd6c3f010f3f25720b",
+ "lines": 25,
+ "counts_by_sample": {
+  "s2": {
+   "ok": 5
+  },
+  "main": {
+   "ok": 12,
+   "borderline": 1,
+   "defect": 2
+  },
+  "s1": {
+   "ok": 4,
+   "defect": 1
+  }
+ },
+ "counts_total": {
+  "ok": 21,
+  "borderline": 1,
+  "defect": 3
+ },
+ "defects": [
+  {
+   "id": "us-2c-2d3d:0259",
+   "sample": "s1",
+   "class": "note_wrong_page"
+  },
+  {
+   "id": "us-3c-1d:0284",
+   "sample": "main",
+   "class": "value_fact_not_in_quote_or_anchor"
+  },
+  {
+   "id": "us-art-reserve-horse:0226",
+   "sample": "main",
+   "class": "note_says_no_day_printed"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "cs-hood:0216",
+   "sample": "main",
+   "class": "dress_item_clothing_clause"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan needed was held (OR27-1/2 PDFs, tmp/digits2/pdf Maine at Gettysburg and Fremantle, stored digit-reads crops). One limit, not a verdict: Willson (126th NY, 1870) is held as a text layer only, so the day token \"July 4th\" of the Holmes sketch behind us-2c-2d3d:0259 (as_of 4 July) could not be checked on a scan; the line itself says so. Batch file holds 25 lines (main 15, s1 5, s2 5), not 34.",
+ "method": "each quote located in the held text at its offset with context; digits, ordinals, names and rows read by eye on 300 dpi renders of the scan pages (or the stored crops for image_read lines); notes checked against held sources; renders deleted at the end."
+}
