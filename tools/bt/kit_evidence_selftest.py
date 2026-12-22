@@ -836,6 +836,29 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+def fp1b_tests():
+    import kit_evidence_fp1b as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane B: the five rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
+    banes = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'unit_id': 'us-2c-2d-webb-72pa', 'note': "the book prints for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15"}
+    ok('FP1 NOTE_OTHER_UNIT_SENTENCE: the 106th Pennsylvania\'s sentence on a line of the 72d is a hit, on a line of the 106th it is not',
+       [c for c, _m in Q.line_findings(banes)] == ['NOTE_OTHER_UNIT_SENTENCE'] and not Q.line_findings(dict(banes, unit_id='us-2c-2d-webb-106pa')))
+    ok('FP1 NOTE_FOX_STATE_VOLUME: "the Ohio volume (FOX-1889 p. 312-313)" is a hit, "Fox, Regimental Losses (FOX-1889 p. 313)" is not',
+       [c for c, _m in Q.line_findings({'type': 'evidence', 'id': 'g:1', 'note': 'and of the Ohio volume (FOX-1889 p. 312-313)'})] == ['NOTE_FOX_STATE_VOLUME'] and not Q.line_findings({'type': 'evidence', 'id': 'g:1', 'note': 'and of Fox, Regimental Losses (FOX-1889 p. 313)'}))
+    ok('FP1 ANCHOR_LAYER_MISPRINT: an anchor that copies WILLAKD\'S is a hit, the cut anchor is not',
+       [c for c, _m in Q.line_findings({'type': 'evidence', 'id': 'g:1', 'anchor': [{'text': "ONE HUNDRED AND ELEVENTH NEW YORK INFANTRY. WILLAKD'S BRIGADE", 'offset': 1}]})] == ['ANCHOR_LAYER_MISPRINT']
+       and not Q.line_findings({'type': 'evidence', 'id': 'g:1', 'anchor': [{'text': 'ONE HUNDRED AND ELEVENTH NEW YORK INFANTRY.', 'offset': 1}]}))
+    t2 = {'type': 'evidence', 'id': 'g:1', 'basis': 'organization_table', 'unit_id': 'us-2c-2d', 'note': 'Hays, R115, has the Third Division within about 3 miles'}
+    ok('FP1 ORGTABLE_DIVISION_CLAUSE: Hays\'s report on a Second Division table line and Harrow\'s on a Third Division line are hits, the own division\'s is not',
+       [c for c, _m in Q.line_findings(t2)] == ['ORGTABLE_DIVISION_CLAUSE'] and [c for c, _m in Q.line_findings(dict(t2, unit_id='us-2c-3d', note='Harrow, R099 p. 419'))] == ['ORGTABLE_DIVISION_CLAUSE']
+       and not Q.line_findings(dict(t2, unit_id='us-2c-3d')) and not Q.line_findings(dict(t2, basis='report_text')))
+    cb = {'type': 'evidence', 'id': 'g:1', 'quote': 'we lost 4 officers and 65 men.', 'value': {'combined': [{'kinds': ['killed', 'wounded'], 'total': 69}]}, 'note': 'x'}
+    ok('FP1 COMBINED_KINDS_UNPRINTED: kinds the quote does not print are a hit, a note that says the kinds are not printed or a quote that prints them is not',
+       [c for c, _m in Q.line_findings(cb)] == ['COMBINED_KINDS_UNPRINTED'] and not Q.line_findings(dict(cb, note='the sentence prints no kind'))
+       and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
+
+
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -1019,6 +1042,7 @@ def main():
     qc26a_tests()
     qc27a_tests()
     qc27c_tests()
+    fp1b_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

@@ -1,0 +1,26 @@
+{
+ "lane": "B",
+ "note": "Ids of groups that lane B does not own, found by the family probes over all lines of us-2c-2d3d and over the 26 groups (not edited by lane B). Each id is a candidate to be read against its source by the owning lane; 'read' says whether lane B read it.",
+ "families": {
+  "COMBINED_KINDS_UNPRINTED (rule advisory in lane B: a combined casualty entry whose kinds the quote does not print and the note does not call unprinted)": {
+   "ids": ["cs-hood:0152", "cs-pickett:0064", "us-2c-1d:0346", "us-3c-1d:0126", "us-3c-1d:0127", "us-3c-2d:0119"],
+   "read": "found by the rule on the snapshot (quote and note compared); not read against the scan; the second reader named us-2c-1d:0346, us-3c-1d:0126, us-3c-1d:0127 for us-2c-2d3d:0511"
+  },
+  "officers' kind folded into a combined killed/wounded entry (value carries every printed kind)": {
+   "ids": ["us-3c-1d:0122"],
+   "read": "named by the second reader of us-2c-2d3d:0531; not read by lane B"
+  },
+  "boilerplate 'The quote does not print <name>; it is read from the report heading' on a line whose scan prints the name damaged by the layer (same fault as us-2c-2d3d:0028)": {
+   "ids": ["us-2c-1d:0051"],
+   "read": "named by the second reader of us-2c-2d3d:0028; the template sentence stands on 30 further inferred lines of other groups (army-hq:0021,0023,0025,0027,0032; cs-anderson:0166; cs-cav:0215,0223; cs-hood:0047,0137; cs-pender:0013; us-1c:0029; us-2c-1d:0064,0069,0070,0076,0203,0211; us-3c-1d:0066,0067,0069,0150,0152,0326; us-3c-2d:0068; us-6c:0043,0102; us-art-reserve-horse:0256,0257; us-cav:0088): probe hits, not read"
+  },
+  "documented line whose anchor holds a 'day's battle' heading, not a date (same fault as us-2c-2d3d:0555)": {
+   "ids": ["us-11c:0176", "us-1c:0169"],
+   "read": "named by the second reader of us-2c-2d3d:0555; not read by lane B"
+  },
+  "'numbered' strength quote with basis muster_or_roll and no note that the kind is not named": {
+   "ids": ["us-cav:0186"],
+   "read": "named by the second reader of us-2c-2d3d:0151; not read by lane B"
+  }
+ }
+}
