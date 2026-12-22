@@ -1,0 +1,29 @@
+{
+ "batch": "b014",
+ "lines": 68,
+ "counts": {
+  "ok": 62,
+  "defect": 3,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-2c-2d3d:0063",
+  "us-2c-2d3d:0065",
+  "us-2c-2d3d:0097"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0034",
+  "us-2c-2d3d:0069",
+  "us-2c-2d3d:0094"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: OR27-1 pdf pages 179, 182, 183 (cu31924077699761.pdf), and 440, 443, 479 for the cited Gibbon, Harrow and Hays passages, are held and were rendered at 300 dpi and read by eye; every quote, name, ordinal, rank and footnote of the 68 lines was compared with the scan",
+ "notes": [
+  "All 68 lines are OR27-1-R009 pp.158-159 (Second Corps, Second Division Webb/Hall/unattached and Third Division Carroll/Smyth/Willard).",
+  "Stored crops us-2c-2d3d-0065 and 0089 show the located row and the corrected token (2d, 12th).",
+  "Digit changes 30th->20th (0050-0053), 43d->42d (0057, 0058) and 13th->12th (0088) carry only 150/130 dpi image records, no image_read crop; the scan reads 20th, 42d, 12th, so no value is wrong (declared exceptions of DEC-QC25A-FORMALISE where a damaged word stands beside the figure; 0050-0053 have none and could take an image_read).",
+  "Declared conventions not flagged: table row heading span (DEC-QC19-HEADING), role \"commanding the regiment\" (DEC-QC18-ROLE), OCR-damaged surnames kept inferred (0067, 0082), Willard/Sherrill quotes corrected by ocr_corrected.",
+  "Checked and found supported: 0038 (Webb R104 p. 428 \"lost all its field officers\", Gibbon p. 418 Tschudy killed, Davis R105 \"our major was also wounded\"); 0065 history passage \"known as Company L, First Minnesota\" is printed in MN-1ST-1916."
+ ]
+}

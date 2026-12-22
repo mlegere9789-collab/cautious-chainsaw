@@ -1,0 +1,109 @@
+{
+ "batch": "b05",
+ "snapshot": "60adb4806760906e2a20b2ad29678c20b754ccf5",
+ "lines_read": 68,
+ "counts_by_sample": {
+  "main": {
+   "ok": 28,
+   "defect": 3,
+   "borderline": 4
+  },
+  "s1": {
+   "ok": 21,
+   "borderline": 2,
+   "defect": 2
+  },
+  "s2": {
+   "ok": 7,
+   "defect": 1
+  }
+ },
+ "totals": {
+  "ok": 56,
+  "defect": 6,
+  "borderline": 6
+ },
+ "flagged": [
+  {
+   "id": "cs-pender:0138",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "as_of narrower than support; note contradicts sibling"
+  },
+  {
+   "id": "us-1c:0809",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "note says what the roll does not"
+  },
+  {
+   "id": "cs-johnson:0187",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "note overstates scope of the source sentence"
+  },
+  {
+   "id": "us-1c:0666",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "value asserts more than the source"
+  },
+  {
+   "id": "us-2c-1d:0176",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "true fact in quote dropped from value"
+  },
+  {
+   "id": "us-1c:0616",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "value.note states a day the quote and line note disclaim"
+  },
+  {
+   "id": "us-1c:0817",
+   "sample": "s1",
+   "verdict": "defect",
+   "class": "garbled note (states what the roll does not)"
+  },
+  {
+   "id": "us-art-corps:0291",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "fact in value not in the quote"
+  },
+  {
+   "id": "cs-art-3c:0088",
+   "sample": "s2",
+   "verdict": "defect",
+   "class": "note wrong about where the start date stands; tier reason false"
+  },
+  {
+   "id": "us-6c:0215",
+   "sample": "s1",
+   "verdict": "defect",
+   "class": "tier too high; value fact not in the quote"
+  },
+  {
+   "id": "cs-cav:0252",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "as_of is the report date, not the event day; note says no day is printed"
+  },
+  {
+   "id": "us-1c:0600",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "note denies a day the surrounding text gives"
+  }
+ ],
+ "unreadable": [],
+ "not_done_or_limits": [
+  "Every image_row line (us-3c-2d:0104, cs-early:0075, us-cav:0163, cs-heth:0082, cs-johnson:0107, cs-rodes:0118, us-1c:0212) was rendered from the held scan PDFs (OR27 parts 1 and 2) at 300 dpi and the row read by eye; every kept image_read crop of this batch (us-3c-2d:0079, cs-heth:0116, us-2c-2d3d:0539, us-cav:0187, cs-anderson:0038, cs-cav:0069, cs-rodes:0048, us-2c-2d3d:0040, cs-art-3c:0088, us-3c-1d:0382, us-art-reserve-horse:0196) was viewed; us-1c:0332 (rank column) was read on the scan page.",
+  "OCR-corrected org-table ordinals without a kept crop (us-2c-2d3d:0053, us-11c:0017) were read against the OCR text of the table in context, not on a fresh scan crop (the scan page of us-2c-2d3d:0053 was rendered but only the table context was read).",
+  "State-volume / regimental-history sources (Bates, Wisconsin roster, Craft, Seville, Maine at Gettysburg, NY at Gettysburg, PA at Gettysburg, Fox, Maryland report, Stevens, Weygant) were read in the held text layer only; their scans are not held here, so OCR-damaged words (cighty-one in us-12c:0266; i8th in us-2c-2d3d:0565) were judged from context, not on the page.",
+  "All files read from the working tree copies of tmp/ and the library (untracked source texts); evidence lines read from batches/b05.json (frozen snapshot extract); sibling lines for context via git show 60adb48.",
+  "Another reader shares the scratchpad directory; my own scripts live in a private subdirectory."
+ ],
+ "reader_note": "One independent reader; lines passed ok were not re-read by a second reader."
+}

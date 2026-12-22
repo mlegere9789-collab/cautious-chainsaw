@@ -1,0 +1,58 @@
+{
+ "f": "roster-qa-detector/1",
+ "note": "computed from the verdicts that were looked at on all three levels",
+ "families": {
+  "ME-RET": {
+   "rows_looked_at_all_levels": 66,
+   "rows_in_error": 49,
+   "rows_clean": 17,
+   "error_rows_marked_SUSPECT": 46,
+   "error_rows_marked_NEAR": 0,
+   "error_rows_marked_AGREE": 3,
+   "clean_rows_marked_AGREE": 10,
+   "clean_rows_marked_NEAR": 0,
+   "clean_rows_marked_SUSPECT": 7,
+   "recall_of_errors": 0.939,
+   "agree_share_of_clean_rows": 0.588
+  },
+  "VT-REV": {
+   "rows_looked_at_all_levels": 193,
+   "rows_in_error": 144,
+   "rows_clean": 49,
+   "error_rows_marked_SUSPECT": 143,
+   "error_rows_marked_NEAR": 0,
+   "error_rows_marked_AGREE": 1,
+   "clean_rows_marked_AGREE": 25,
+   "clean_rows_marked_NEAR": 8,
+   "clean_rows_marked_SUSPECT": 16,
+   "recall_of_errors": 0.993,
+   "agree_share_of_clean_rows": 0.51
+  },
+  "NH-AYL": {
+   "rows_looked_at_all_levels": 77,
+   "rows_in_error": 57,
+   "rows_clean": 20,
+   "error_rows_marked_SUSPECT": 57,
+   "error_rows_marked_NEAR": 0,
+   "error_rows_marked_AGREE": 0,
+   "clean_rows_marked_AGREE": 12,
+   "clean_rows_marked_NEAR": 2,
+   "clean_rows_marked_SUSPECT": 6,
+   "recall_of_errors": 1.0,
+   "agree_share_of_clean_rows": 0.6
+  },
+  "MA-SSM": {
+   "rows_looked_at_all_levels": 148,
+   "rows_in_error": 55,
+   "rows_clean": 93,
+   "error_rows_marked_SUSPECT": 54,
+   "error_rows_marked_NEAR": 0,
+   "error_rows_marked_AGREE": 1,
+   "clean_rows_marked_AGREE": 78,
+   "clean_rows_marked_NEAR": 0,
+   "clean_rows_marked_SUSPECT": 15,
+   "recall_of_errors": 0.982,
+   "agree_share_of_clean_rows": 0.839
+  }
+ }
+}

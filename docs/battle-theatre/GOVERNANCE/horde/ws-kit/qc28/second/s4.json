@@ -1,0 +1,674 @@
+[
+ {
+  "id": "us-3c-2d:0122",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0122",
+   "unit_id": "us-3c-2d-burling",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 513,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "brigade"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R174",
+   "printed_page": 571,
+   "offset": 2001376,
+   "quote": "Total 6 43 49 . 53 333 78 464 513",
+   "note": "Burling's \"tabular statement of the casualties\" (OR27-1-R174 p. 571); the OCR scrambles the columns, the aggregate 513 equals the return's. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the span the statement describes, not a day the report prints near the quotation."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0122",
+    "sample": "main",
+    "verdict": "defect",
+    "class": "value_dropped_datum",
+    "what_is_wrong": "value carries only total 513 and empty killed/wounded/missing although the quote prints the Total row figures (6 43 49 . 53 333 78 464 513) and the scan (p.571, 300 dpi) labels them: officers killed 6 (cell blotted; column sums 1+1+1+3=6), officers wounded 43, officers total 49; enlisted killed 53, wounded 333, missing 78, enlisted total 464; aggregate 513 (49+464=513; 53+333+78=464). The note says the OCR scrambles the columns but the line does not use the scan.",
+    "proposed_correction": "value: killed {officers 6, enlisted 53, total 59}, wounded {officers 43, enlisted 333, total 376}, missing {enlisted 78}, total 513; ideally quote_mode image_row with row_columns killed_officers, wounded_officers, killed_enlisted, wounded_enlisted, missing_enlisted, aggregate and a blot-cell remark for the officers-killed cell (DEC-QC23-BLOTCELL)",
+    "source_passage_evidence": "OR27-1 p.571 scan 300dpi tabular statement (Burling): Total row . 6(blot) | 43 | 49 | 53 | 333 | 78 | 464 | 513"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0339",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0339",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "dress",
+   "kit_field": "accoutrements",
+   "value": {
+    "items": [
+     {
+      "printed": "cartridge box, with forty rounds of ammunition",
+      "item_id": null,
+      "share": "all",
+      "note": "no pattern named"
+     }
+    ],
+    "statement": "the cartridge box with forty rounds is part of the marching load"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-12-13/1862-12-20",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 24,
+   "offset": 61806,
+   "quote": "On this march our personal impedimenta, including overcoat, blanket, knapsack, haversack, with three days' rations, shelter tent section, cartridge box, with SOUTHWARD FROM MARYLAND TO DIXIELAND 25 forty rounds of ammunition, - heavy Belgian muskets, with sabre bayonets and accoutrements, - averaged sixty-five or seventy pounds per man.",
+   "printed_page_end": 25,
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 13 December 1862 and 20 December 1862 are the span the statement describes, not a day the report prints near the quotation.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end 20 December 1862 is printed 'on the 20th of Decem- ber' (Walker, quoted by the history: the 140th came on the 20th of December) about 3,800 characters after the quote; the OCR breaks the month at a line end, so the rule does not match it. The start 13 December is the departure from Washington the note names."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0339",
+    "sample": "main",
+    "verdict": "borderline",
+    "class": "note_incomplete",
+    "what_is_wrong": "The note gives 13 and 20 December 1862 as the span but names no passage for the 13th; the ASOF_ENDPOINT waiver says the start is the departure from Washington 'the note names', which the note does not. The history prints 'At three o'clock on the afternoon of the thirteenth of December, the Regiment left Washington City' ~1,100 chars before the quote and the arrival on the 20th (Walker) ~3,800 after. Value and tier fine.",
+    "proposed_correction": "note: add that Stewart prints the departure from Washington on the 13th of December (p. 24) and quotes Walker for the arrival on the 20th of December (p. 26); correct the waiver wording",
+    "source_passage_evidence": "Stewart, 140th PA (us-2c-1d:0272) pp.24-25: At three o'clock on the afternoon of the thirteenth of December, the Regiment left Washington City...On this march ... cartridge box, with forty rounds of ammunition"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0249",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0249",
+   "unit_id": "us-1c-art-5me",
+   "field": "strength",
+   "value": {
+    "low": 136,
+    "high": 136,
+    "men": "officers_and_men",
+    "scope": "battery, morning of 1 July"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "ME-GB-1898",
+   "report_id": "ME-S004",
+   "printed_page": 82,
+   "offset": 223127,
+   "quote": "made the battery at Gettysburg on the morning of July 1st, one hundred and thirty-six strong.",
+   "note": "Maine at Gettysburg: eighty men of the battery proper and three commissioned officers, with an infantry detachment, made the battery 136 strong on the morning of 1 July.",
+   "anchor": [
+    {
+     "text": "OF GETTYSBURG. THE Fifth Maine Battery, belonging to",
+     "offset": 221970
+    },
+    {
+     "text": "This detachment, with the eighty men belonging to the battery proper, with three conmiissioned officers, present for duty,",
+     "offset": 222986
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0249",
+    "sample": "s1",
+    "verdict": "borderline",
+    "class": "value_dropped_datum",
+    "what_is_wrong": "The anchor (offset 222986) prints 'eighty men belonging to the battery proper, with three commissioned officers, present for duty' and the passage the 53-man infantry detachment (80+53+3=136); the value carries men officers_and_men but leaves officers null and carries no text_figure. Day, tier, figure 136 are right.",
+    "proposed_correction": "value: add officers 3 (anchor prints three commissioned officers) and text_figure 'one hundred and thirty-six strong'; optionally enlisted 133 as printed 80+53 (derived)",
+    "source_passage_evidence": "ME-GB-1898 p.82: ...detail of fifty-three men from the 83d and 94th New York... This detachment, with the eighty men belonging to the battery proper, with three commissioned officers, present for duty, made the battery at Gettysburg on the morning of July 1st, one hundred and thirty-six strong."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0092",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0092",
+   "unit_id": "us-2c-1d-brooke-145pa",
+   "field": "commander",
+   "value": {
+    "name": "John W. Reynolds",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "captain",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-02",
+     "detail": "senior officer present after Col. Brown fell; slightly wounded in the head and went to the hospital"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R096",
+   "printed_page": 414,
+   "offset": 1450052,
+   "quote": "Soon Colonel Brown was severely wounded and left the field, and, being the senior officer present, I assumed command of the regiment.",
+   "supersedes": "us-2c-1d:0062",
+   "note": "Report of Capt. Reynolds (OR27-1-R096). Rank and order as printed in the organization table. The day is read from the report: its account of the movement that ends in this passage opens \"The next morning (July 2), we moved forward at daylight\".",
+   "anchor": [
+    {
+     "text": "JOHN W. REYNOLDS, Capt., Comdg. One hundred and forty-fifth Pennsylvania Vols.",
+     "offset": 1453701
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1448770,
+     "text": "The next morning (July 2), we moved forward at daylight about 2 nules, and turned to the right",
+     "context": {
+      "offset": 1447232,
+      "text": "Pennsylvania Volunteers, August 14, 1863. * Dear Sir:"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0092",
+    "sample": "main",
+    "verdict": "borderline",
+    "class": "value_fact_not_in_quote",
+    "what_is_wrong": "value.change.detail says Reynolds was 'slightly wounded in the head and went to the hospital'; neither the quote nor the signature anchor prints this (it stands ~1,000 chars after the quote in the same report: 'Having received a slight wound in the head, I went to the hospital'). Name, rank, order, day and tier are right.",
+    "proposed_correction": "detail: 'senior officer present after Col. Brown fell' only (or add the sentence on the wound as an anchor)",
+    "source_passage_evidence": "OR27-1 p.414 (Reynolds R096): Soon Colonel Brown was severely wounded and left the field, and, being the senior officer present, I assumed command...; later: Having received a slight wound in the head, I went to the hospital, and the command ... devolved upon Captain Oliver"
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0010",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0010",
+   "unit_id": "cs-3c-pender",
+   "field": "commander",
+   "value": {
+    "name": "James H. Lane",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1103730,
+   "quote": "Brig. Gen. James H. Lane.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this line is garbled; the scan reads Brig. Gen. James H. Lane.",
+   "anchor": [
+    {
+     "text": "Maj. Gen. J. R. Trimble. Brig. Gen. James H. Lane. First Brigade. Col. Abner Perrin. 1st South Carolina (Provisional",
+     "offset": 1103762
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 295,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 295,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0010.png",
+     "sha256": "cc28295be47429f21938a63adaa8263ddd30e41954bd67a01c824ff277ed7dcc",
+     "box": [
+      496,
+      1645,
+      964,
+      1734
+     ]
+    },
+    "ocr_reading": "Brig. Cifn, Jamer H, Lane.",
+    "printed_reading": "Brig. Gen. James H. Lane.",
+    "changes": [
+     {
+      "ocr": "Cifn, Jamer H,",
+      "printed": "Gen. James H.",
+      "kind": "name"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0010",
+    "sample": "s2",
+    "verdict": "borderline",
+    "class": "anchor_misprint",
+    "what_is_wrong": "Value, quote, order 2 and tier are right (table order Pender, Lane, Trimble, Lane). The anchor text 'Maj. Gen. J. R. Trimble.' is the text layer's misprint: the 300 dpi crop of p.289 prints 'Maj. Gen. I. R. TRIMBLE.' (Isaac R. Trimble). The anchor therefore cites as printed a letter the scan contradicts. Side finding for cs-pender:0011 (not in this batch): its value name 'J. R. Trimble' and note 'the table prints the initials J. R.' contradict the scan, which prints I. R.",
+    "proposed_correction": "anchor: cut the anchor to start at 'Brig. Gen. James H. Lane. First Brigade' or carry a name correction (I. R.); cs-pender:0011 should be re-read (I. R. Trimble, as line 0126 already has)",
+    "source_passage_evidence": "OR27-2 p.289 300dpi crop (digit-reads/cs-pender-0010.png): Brig. Gen. JAMES H. LANE. / Maj. Gen. I. R. TRIMBLE. / Brig. Gen. JAMES H. LANE."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0420",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0420",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "altered Springfield muskets, of the model of 1842",
+      "weapon_id": "m1842_smoothbore",
+      "share": "all",
+      "note": "the OCR prints the year as \"184-2\""
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-05-01/1861-06-30",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 38889,
+   "quote": "instead of rifles as the regiment had expected, it received altered Springfield muskets, of the model of 184-2",
+   "note": "Cowtan (1882): the National Zouaves at Sandy Hook, New York harbour, in May 1861 (\"much dissatisfaction ... instead of rifles\"). The Tenth Battalion of July 1863 is the three-year remnant of this regiment. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 1 May 1861 and 30 June 1861 are the span the statement describes, not a day the report prints near the quotation."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0420",
+    "sample": "main",
+    "verdict": "defect",
+    "class": "day_too_wide",
+    "what_is_wrong": "as_of 1861-05-01/1861-06-30 is wider than the held text allows. Cowtan prints the regiment going to Sandy Hook on 7 May (p.25), new uniforms on the 15th, 'Soon after this came blankets, knapsacks, haversacks, canteens, followed by arms and accoutrements' (p.27-28) and, right after the muskets paragraph, 'At length, on June 1st, the long-desired orders were received to prepare to leave Sandy Hook' (p.28). The arms were therefore issued between about 15 May and 1 June; 30 June (and the note's own 'in May 1861') is not supported. Value, tier and quote are right (scan prints 1842).",
+    "proposed_correction": "as_of 1861-05-15/1861-06-01 (or 1861-05-07/1861-06-01 with the bound declared); note: add that Cowtan prints the move to Sandy Hook on 7 May and the order to leave on 1 June (p.28), so the issue of arms falls between",
+    "source_passage_evidence": "Cowtan p.28 scan (leaf 59): ...it received altered Springfield muskets, of the model of 1842... At length, on June 1st, the long-desired orders were received to prepare to leave Sandy Hook. On the 3d the command was reviewed by Gen. John A. Dix"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0106",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0106",
+   "unit_id": "us-1c-3d-biddle-151pa",
+   "field": "commander",
+   "value": {
+    "name": "George F. McFarland",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment",
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "hit in both legs at 4.20 p. m.; the right leg was amputated (McFarland)"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R060",
+   "printed_page": 328,
+   "offset": 1131887,
+   "quote": "At this instant, 4.20 p. m., I was hit by a flank fire in both legs at the same instant, which caused the amputation of my right leg",
+   "note": "The quoted sentence does not print the name; the person is identified by the heading of the report ('Report of Lieut. Col. George F. McFarland, One hundred and fifty-first Pennsylvania Infantry', the anchor), which names him and the regiment. The quote and the text around it state no day, so the value carries no date. The OCR text prints 4.30; the scanned page (p. 328, read at 300 dpi) reads 4.20. as_of is 1 July 1863, the day of the engagement the report describes.",
+   "anchor": [
+    {
+     "text": "Report of Lieut. Col.",
+     "offset": 1124330
+    },
+    {
+     "text": "F. McFarland, One hundred and fifty-first Pennsylvania Infantry.",
+     "offset": 1124365
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 352,
+    "dpi": 300
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1124501,
+     "text": "General: On the morning of July 1, 1863, at 8 a. m., the One hundred and fifty-first Regiment Pennsylvania"
+    }
+   ],
+   "image_read": {
+    "pdf_page": 352,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0106.png",
+     "sha256": "ff9ca104b36ce75b1afe5e2b30116cc38cc037bb688e1c7de7270cf03003b369",
+     "box": [
+      205,
+      1508,
+      1533,
+      1643
+     ]
+    },
+    "ocr_reading": "At this instant, 4.30 p. m., I was hit by a flank fire in both legs at the same instant, which caused the amputation of my right leg",
+    "printed_reading": "At this instant, 4.20 p. m., I was hit by a flank fire in both legs at the same instant, which caused the amputation of my right leg",
+    "changes": [
+     {
+      "ocr": "4.30",
+      "printed": "4.20"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0106",
+    "sample": "main",
+    "verdict": "borderline",
+    "class": "value_dropped_datum",
+    "what_is_wrong": "change.date is null while the line is dated 1 July (as_of and as_of_basis) and the report narrates one engagement of 1 July from 8 a.m.; the wound at 4.20 p.m. belongs to that day. The note says the value carries no date. Figures (4.20 read on scan), name, rank, tier right.",
+    "proposed_correction": "change.date 1863-07-01 (the report's narrative day) or say in the note why it stays null",
+    "source_passage_evidence": "OR27-1 p.328 crop 300dpi: At this instant, 4.20 p. m., I was hit by a flank fire in both legs...amputation of my right leg; report opens On the morning of July 1, 1863, at 8 a. m."
+   }
+  ]
+ },
+ {
+  "id": "cs-mclaws:0162",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0162",
+   "unit_id": "cs-1c-mclaws-barksdale-18ms",
+   "field": "commander",
+   "value": {
+    "name": "T. M. Griffin",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-31",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D2062",
+   "printed_page": 1058,
+   "offset": 2905298,
+   "quote": "18th Mississippi, Col. Thomas M. Griffin.",
+   "anchor": [
+    {
+     "text": "Organization of the Army of Northern Virginia, commanded by General",
+     "offset": 2904621
+    },
+    {
+     "text": "E. Lee, C. S. Army, July 31, 1863.",
+     "offset": 2904707
+    }
+   ],
+   "note": "Organization of the Army of Northern Virginia as printed in OR27-3 (Correspondence, pp. 1058-1063), headed 'commanded by General Robert E. Lee, C. S. Army, July 31, 1863': Barksdale's brigade, the Eighteenth Mississippi of McLaws' division prints the colonel here. The table is dated 31 July 1863, after the battle; the organization table of OR27-2 (R424, p. 283) prints the battle-day commanders. Printed forms kept. The battle-day table (R424, p. 283) prints beneath him 'Lieut. Col. W. H. Luse' on the scan (read at 300 dpi); the text layer is too damaged to quote that row."
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0162",
+    "sample": "s1",
+    "verdict": "defect",
+    "class": "name_not_as_printed",
+    "what_is_wrong": "value.name is 'T. M. Griffin' but the quote of this line prints '18th Mississippi, Col. Thomas M. Griffin.' (OR27-3 p.1058 scan, Barksdale's Brigade column); a documented line carries the given name its quote prints (DEC-QC20-NAME), and the note says 'printed forms kept'. The sibling lines 0155/0169 print T. M. in their own quotes, 0162 does not.",
+    "proposed_correction": "value.name: 'Thomas M. Griffin'",
+    "source_passage_evidence": "OR27-3 p.1058 scan 200dpi: Barksdale's Brigade Col. B. G. Humphreys: ... 18th Mississippi, Col. Thomas M. Griffin.; heading July 31, 1863"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0071",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0071",
+   "unit_id": "us-3c-1d-graham",
+   "field": "commander",
+   "value": {
+    "name": "Charles K. Graham",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "role": "commanding the brigade",
+    "change": {
+     "event": "captured",
+     "date": null,
+     "detail": "wounded and taken prisoner by the enemy"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R133",
+   "printed_page": 484,
+   "offset": 1693878,
+   "quote": "General Graham was wounded and fell into the hands of the enemy, with Lieutenant-Colonel Cavada, of the One hundred and fourteenth Pennsylvania Volunteers, and Major Neeper, of the Fifty-seventh Pennsylvania Volunteers.",
+   "supersedes": "us-3c-1d:0008",
+   "note": "Birney's report (OR27-1-R133 p. 484); Tippin: \"the gallant general was severely wounded and subsequently made prisoner\" (OR27-1-R138 p. 499). as_of is 2 July: Birney's report opens the day's narrative 'On the morning of July 2' and next names July 3 about 7,000 characters after the quote; the sentence lies inside the narrative of 2 July.",
+   "anchor": [
+    {
+     "text": "Brigade, conrposed of Pennsylvania regiments, commanded by Brig. Gen. C. K. Graham,, tried with its skeleton ranks to even outdo Chancellorsville.",
+     "offset": 1693708
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1686572,
+     "text": "On the morning of July 2, about 9 o'clock, the Third Brigade, Colonel De Trobriand, relieved by",
+     "context": {
+      "offset": 1684824,
+      "text": ", Third Corps, AttguM 7, 1863. Colonel : I have"
+     }
+    }
+   ],
+   "derived_from": [
+    "us-3c-1d:0008"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0071",
+    "sample": "main",
+    "verdict": "borderline",
+    "class": "value_dropped_datum",
+    "what_is_wrong": "value.change.date is null although as_of is the single day 2 July and the line cites as_of_basis (Birney's narrative 'On the morning of July 2'); the siblings us-2c-1d:0092 and us-3c-1d:0284 carry change.date for the same kind of event. Graham's capture belongs to the engagement of 2 July (Birney p.484; Tippin p.499). Name, rank, order, tier right.",
+    "proposed_correction": "change.date 1863-07-02, or the note to say why the event date stays null while as_of is the day",
+    "source_passage_evidence": "OR27-1 p.484 (Birney R133): General Graham was wounded and fell into the hands of the enemy, with Lieutenant-Colonel Cavada...and Major Neeper; Tippin R138 p.499: severely wounded and subsequently made prisoner"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0142",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0142",
+   "unit_id": "default.confederate.cavalry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "blue overcoats",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "advancing Rebel cavalry dressed in blue overcoats and at first mistaken for Union troops"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0079",
+   "report_id": null,
+   "offset": 1320693,
+   "quote": "dressed in blue overcoats, and were at first mistaken for Union troops This skirmish impressed the colonel with the necessity of using every endeavor to get beyond the Rebel advance.",
+   "note": "The Pennsylvania College Book (1882), in the sketch of a militia regiment's service in the days before the battle: the advancing Confederate cavalry were dressed in blue overcoats and at first mistaken for Union troops. The sketch gives no year within the passage; inferred."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0142",
+    "sample": "main",
+    "verdict": "defect",
+    "class": "day dropped / as_of null",
+    "what_is_wrong": "The quoted skirmish (Co. A, 26th Pa. Militia vs advancing Rebel cavalry at Bailey's Hill) is dated by the sketch itself: 'With the morning of Friday, June 26th, came fresh orders to advance' (about 5,400 chars before the quote, same sketch, same day through the skirmish and the night crossing of the Big Conewago; the next dated entry is 'Saturday morning, June 27th' after it). as_of is left null and the note says only that no year is printed, although the sketch prints the month, day and weekday.",
+    "proposed_correction": "set as_of 1863-06-26 (year reckoned: weekday Friday + June 26 fits 1863; precedent army-hq:0108/0111 Fremantle entries) with as_of_basis {day 1863-06-26, text 'With the morning of Friday, June 26th, came fresh orders to advance', offset 1315242}; revise note to say the sketch prints Friday, June 26th and no year",
+    "source_passage_evidence": "PA College Book 1882 sketch of Co. A, 26th Regt PA Militia: 'With the morning of Friday, June 26th, came fresh orders to advance' ... skirmish at Bailey's Hill ... 'About nightfall'... 'Saturday morning, June 27th'"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0209",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0209",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "swords (70 in the five regiments)",
+      "share": "rare",
+      "note": "brigade figure"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S007",
+   "printed_page": 1013,
+   "offset": 273881,
+   "quote": "five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all.",
+   "note": "New York at Gettysburg, vol. 3: 70 swords in the five regiments of Greene's brigade on the evening of 2 July; the share word \"rare\" follows from 70 swords in 1,310 men. Brigade figure (Greene's five regiments); the regiment's own count is not stated.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 273635,
+     "text": "On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order: Seventy",
+     "context": {
+      "offset": 268126,
+      "text": "Reverse.) 5 P. M. July i, 1863, occupied position"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0209",
+    "sample": "main",
+    "verdict": "defect",
+    "class": "note time of day not as printed",
+    "what_is_wrong": "Note says '70 swords ... on the evening of 2 July'; p.1013 prints 'On the afternoon of the 2d of July, the regiments of Greene's Brigade lay in the following order ... five regiments, numbering only 1,240 muskets and 70 swords; 1,310 men in all'. 'Evening' is not printed (the 'dim twilight' paragraph comes later). Value, as_of (2 July) and digits are right.",
+    "proposed_correction": "change note to 'on the afternoon of 2 July'",
+    "source_passage_evidence": "NY-GB-1902-v3 p.1013 scan (pdf 103): 'On the afternoon of the 2d of July ... 1,240 muskets and 70 swords; 1,310 men in all.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0466",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0466",
+   "unit_id": "us-1c-2d-baxter-83ny",
+   "field": "strength",
+   "value": {
+    "low": 75,
+    "high": 75,
+    "men": "not_stated",
+    "scope": "83rd New York (9th Militia) on 2 July",
+    "note": "New York at Gettysburg vol. 2: the figure of 2 July, after the first day (148 men taken into the battle)."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S017",
+   "printed_page": 678,
+   "offset": 648440,
+   "quote": "During July 2d the Ninth, about seventy-five strong, supported a battery",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "note": "The quote names the regiment by its militia number ('the Ninth'), not by the volunteer number or the state, which the section heading gives (83rd New York, 9th Militia), so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0466",
+    "sample": "s1",
+    "verdict": "borderline",
+    "class": "value.note fact outside quote/anchor",
+    "what_is_wrong": "value.note says '(148 men taken into the battle)'; neither the quote ('During July 2d the Ninth, about seventy-five strong, supported a battery') nor any anchor prints 148 (the figure is printed higher on the same p. 678: 'The Ninth took into this battle 148 men, including officers'). Value 75/75, hedge 'about', day 2 July, page 678 and tier inferred are right.",
+    "proposed_correction": "add an anchor for 'The Ninth took into this battle 148 men, including officers' (same page) or drop the parenthesis from value.note",
+    "source_passage_evidence": "NY-GB-1900-v2 p.678 scan (pdf 238): 'During July 2d the Ninth, about seventy-five strong, supported a battery' (last line of page); '148 men' earlier on the same page"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0266",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0266",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the regimental flag, which received eighty-one bullets through its folds and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "part": null,
+   "report_id": "NY1-S001",
+   "printed_page": 63,
+   "offset": 211816,
+   "quote": "The flag of the One hundred and forty-ninth received cighty-one bullets through its folds, and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell.",
+   "note": "New York at Gettysburg vol. 1, the narrative of the defence of Culp's Hill by Greene's New York brigade on the evening of the second day. The words say what befell the flag and its staff; they say nothing of the design. The sentence names the regiment as the One hundred and forty-ninth, in the account of the New York brigade of Greene, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "the great battle of the second day was not yet over",
+     "offset": 202842
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer prints the number as 'cighty-one' (the c of 'eighty' damaged, one letter; no other number word lies within one letter of it); the scan of the volume is not held, so the value's 81 is the text layer's word read with that one letter restored and no figure is added to it."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0266",
+    "sample": "s1",
+    "verdict": "borderline",
+    "class": "waiver states a false fact (scan not held); numberword misprint kept in quote",
+    "what_is_wrong": "waive_rules.PRINTED_NAMES says 'the scan of the volume is not held', but NY-GB-1900 vol.1 is held (tmp/digits2/pdf/newyorkatgettysb0001unse.pdf, HELD-INVENTORY: 71 lines). The scan p.63 (pdf 97) prints 'eighty-one bullets through its folds, and seven in its staff', so the value (81) is right; but the quote keeps the text-layer misprint 'cighty-one' in exact mode with a waiver whose stated reason is untrue, where the line contract (DEC-OCR-NAME numberword) offers ocr_corrected + image_read for a held scan.",
+    "proposed_correction": "re-issue as quote_mode ocr_corrected with image_read (kind numberword: cighty -> eighty) and a stored 300 dpi crop, or at least rewrite the waiver reason",
+    "source_passage_evidence": "NY-GB-1900 p.63 scan (pdf 97): 'The flag of the One hundred and forty-ninth received eighty-one bullets through its folds, and seven in its staff, the color sergeant splicing it and replacing it on the works as fast as it fell.'"
+   }
+  ]
+ }
+]

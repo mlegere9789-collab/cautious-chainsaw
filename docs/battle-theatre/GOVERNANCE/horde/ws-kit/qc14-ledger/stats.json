@@ -1,0 +1,170 @@
+{
+ "strata": {
+  "removed": {
+   "population": 363,
+   "sample": 40,
+   "defects": 10,
+   "rate": 0.25,
+   "ci95": [
+    0.142,
+    0.402
+   ],
+   "est_defective_units": 91,
+   "est_range": [
+    51,
+    146
+   ]
+  },
+  "asof": {
+   "population": 296,
+   "sample": 30,
+   "defects": 17,
+   "rate": 0.567,
+   "ci95": [
+    0.392,
+    0.726
+   ],
+   "est_defective_units": 168,
+   "est_range": [
+    116,
+    215
+   ]
+  },
+  "tier": {
+   "population": 587,
+   "sample": 60,
+   "defects": 18,
+   "rate": 0.3,
+   "ci95": [
+    0.199,
+    0.425
+   ],
+   "est_defective_units": 176,
+   "est_range": [
+    117,
+    250
+   ]
+  },
+  "anchor": {
+   "population": 1131,
+   "sample": 70,
+   "defects": 7,
+   "rate": 0.1,
+   "ci95": [
+    0.049,
+    0.192
+   ],
+   "est_defective_units": 113,
+   "est_range": [
+    56,
+    218
+   ]
+  },
+  "value": {
+   "population": 427,
+   "sample": 100,
+   "defects": 33,
+   "rate": 0.33,
+   "ci95": [
+    0.246,
+    0.427
+   ],
+   "est_defective_units": 141,
+   "est_range": [
+    105,
+    182
+   ]
+  }
+ },
+ "overall_unweighted": {
+  "n": 300,
+  "defects": 85,
+  "rate": 0.283,
+  "ci95": [
+   0.235,
+   0.337
+  ]
+ },
+ "overall_stratified": {
+  "units": 2804,
+  "est_rate": 0.246,
+  "ci95": [
+   0.198,
+   0.293
+  ]
+ },
+ "per_class": {
+  "true_fact_removed": {
+   "sample_rows_any": 40,
+   "rate_any": 0.133,
+   "ci95_any": [
+    0.099,
+    0.176
+   ],
+   "primary_only": 36
+  },
+  "note_wrong_or_stale": {
+   "sample_rows_any": 24,
+   "rate_any": 0.08,
+   "ci95_any": [
+    0.054,
+    0.116
+   ],
+   "primary_only": 20
+  },
+  "anchor_unsupported": {
+   "sample_rows_any": 6,
+   "rate_any": 0.02,
+   "ci95_any": [
+    0.009,
+    0.043
+   ],
+   "primary_only": 6
+  },
+  "unit_misattribution": {
+   "sample_rows_any": 1,
+   "rate_any": 0.003,
+   "ci95_any": [
+    0.001,
+    0.019
+   ],
+   "primary_only": 0
+  },
+  "tier_wrongly_lowered": {
+   "sample_rows_any": 14,
+   "rate_any": 0.047,
+   "ci95_any": [
+    0.028,
+    0.077
+   ],
+   "primary_only": 14
+  },
+  "quote_offset_mismatch": {
+   "sample_rows_any": 1,
+   "rate_any": 0.003,
+   "ci95_any": [
+    0.001,
+    0.019
+   ],
+   "primary_only": 1
+  },
+  "corrupted_text": {
+   "sample_rows_any": 3,
+   "rate_any": 0.01,
+   "ci95_any": [
+    0.003,
+    0.029
+   ],
+   "primary_only": 3
+  },
+  "corrupted_name_rank_number": {
+   "sample_rows_any": 8,
+   "rate_any": 0.027,
+   "ci95_any": [
+    0.014,
+    0.052
+   ],
+   "primary_only": 5
+  }
+ }
+}

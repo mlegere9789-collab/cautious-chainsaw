@@ -1,0 +1,2202 @@
+[
+{
+"sample": "fp",
+"id": "cs-pickett:0159",
+"line": {
+"type": "evidence",
+"id": "cs-pickett:0159",
+"unit_id": "cs-1c-pickett-armistead-9va",
+"field": "strength",
+"value": {
+"low": 250,
+"high": 250,
+"men": "not_stated",
+"scope": "regiment, went in the charge of Pickett's division",
+"text_figure": "250 men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "VT-GB-1914",
+"report_id": null,
+"offset": 25380,
+"quote": "The Ninth Virginia went in with 250 men and came out with but 38",
+"note": "The state volume of Vermont at Gettysburg, in its account of the repulse of Pickett's charge by the Vermont brigade: the Ninth Virginia went in with 250 men and came out with 38. The figure is stated without a source; the day (3 July 1863) is that of the charge, which the passage describes. It differs from the 375 of the study of the National Park Service for the same regiment (carried as an alternative).",
+"anchor": [
+{
+"text": "poured a most destructive fire into Pickett's men",
+"offset": 24934
+}
+],
+"conflict": {
+"key": "cs-1c-pickett-armistead-9va|strength|engaged-1863-07-03",
+"alt": "B"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-3c-1d:0464",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0464",
+"unit_id": "us-3c-1d-ward-2ussharpshooters",
+"field": "strength",
+"value": {
+"low": 48,
+"high": 48,
+"men": "not_stated",
+"scope": "Companies E and H of the regiment only, not the regiment",
+"text_figure": "Number engaged, 48"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-04",
+"source_id": "VT-MON-1890",
+"part": null,
+"offset": 29758,
+"quote": "Number engaged, 48 ; wounded, 9 ; captured, 6.",
+"note": "Inscription of the Vermont monument to Companies E and H, 2d United States Sharpshooters, as the Vermont commissioners' report prints it: 'Arrived on the field July 1 at 6 p. m. ... July 4, skirmished all day along the Emmitsburg road. Number engaged, 48; wounded, 9; captured, 6.' It counts the two companies, not the regiment (the rear of the monument gives 430 officers and men for the companies over their whole service); the regiment's figure is not in it. The inscription names no year, so the day basis (2 to 4 July) is read from the heading and the days it lists, and the line is inferred.",
+"anchor": [
+{
+"text": "COMPANIES E AND H, SECOND UNITED STATES SHARPSHOOTERS ; SECOND BRIGADE, FIRST DIVISION, THIRD CORPS.",
+"offset": 29307
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 29476,
+"text": "July 2, met the onset of Longstreet's Corps near this point and helped to check",
+"context": {
+"offset": 28703,
+"text": "April, 1862 ; To 3d Corps, 1863, And to 2d Corps"
+}
+},
+{
+"day": "1863-07-04",
+"offset": 29690,
+"text": "July 4, skirmished all day along the Emmittsburg road.",
+"context": {
+"offset": 28703,
+"text": "April, 1862 ; To 3d Corps, 1863, And to 2d Corps"
+}
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0043",
+"line": {
+"type": "evidence",
+"id": "army-hq:0043",
+"unit_id": "default.union.cavalry",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "sabres, originally the regular United States weapon made at the Ames Works; in 1863 a lighter weapon of English make took their place",
+"weapon_id": null,
+"share": null
+},
+{
+"printed": "the Colt's large holster pistol",
+"weapon_id": null,
+"share": null,
+"note": "model not stated"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-01-01/1863-12-31",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 686258,
+"quote": "In 1863, a hghter weapon, of EngHsh make, took their place.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891. The quote is the OCR text exactly (hghter is lighter, EngHsh is English); the anchors print the sentence before it (The sabres were originally the regular United States weapon, made at the Ames Works, Springfield, Mass.) and, a few lines below, the sentence on the revolvers (the Colt's large holster pistol). The quoted passage and its anchors give no day; the quotation names the year 1863 (\"In 1863\") and no month or day; as_of takes the whole year.",
+"anchor": [
+{
+"text": "The sabres were originaUy the regular United States",
+"offset": 686126
+},
+{
+"text": "weapon, made at the Ames Works, Springfield, Mass.",
+"offset": 686199
+},
+{
+"text": "The revolvers were the Colt's large holster pistol",
+"offset": 686566
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0045",
+"line": {
+"type": "evidence",
+"id": "army-hq:0045",
+"unit_id": "default.confederate.cavalry",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "a heavy Austrian cavalry sabre",
+"weapon_id": null,
+"share": "some",
+"note": "sometimes; the sabres are otherwise described as of all sorts, usually English make"
+},
+{
+"printed": "Colt's revolvers",
+"weapon_id": null,
+"share": "most",
+"note": "sometimes an English Kerr revolver"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-01-01/1863-12-31",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 687033,
+"quote": "but sometimes with a heavy Austrian cavalry sabre. They had usually Colt's revolvers, which they managed skillfully",
+"note": "Same chapter of Crowninshield: a Union officer's general statement about Confederate cavalry sabres and revolvers, undated; inferred. No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0044",
+"line": {
+"type": "evidence",
+"id": "army-hq:0044",
+"unit_id": "default.confederate.cavalry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "English Enfield carbines",
+"weapon_id": null,
+"share": "some",
+"note": "the compiler's reading: carbine, not the Enfield musketoon"
+},
+{
+"printed": "a carbine made in Richmond, like a short Springfield rifle, made to sling",
+"weapon_id": "richmond_carbine",
+"share": "some"
+},
+{
+"printed": "long rifles slung across the shoulders",
+"weapon_id": null,
+"share": "some"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-01-01/1863-12-31",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 687492,
+"quote": "Some of their regiments had English Enfield carbines, and some were'' armed with a carbine made in Richmond, like a short Springfield rifle, made to sling; while some had long rifles slung across the shoulders",
+"note": "Crowninshield, a Union officer, describes the Confederate cavalry's arms in general in a chapter of 1891 recollections; it is not dated to July 1863 and is a northern observer's statement, so the line is inferred. The sentence has three kinds of arms: English Enfield carbines, a carbine made in Richmond like a short Springfield rifle made to sling, and long rifles slung across the shoulders; the sentence before it says each regiment had one or two sharpshooter companies while the rest of the companies were armed with pistols and sabres. No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0038",
+"line": {
+"type": "evidence",
+"id": "army-hq:0038",
+"unit_id": "default.union.cavalry",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "four-button dark blue blouse",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "regulation uniform simplified to a four-button dark blue blouse, light blue trousers and a cloth fatigue cap; boots bought by the men"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 688391,
+"quote": "the uniform was curtailed to a fourbutton, dark blue blouse, light blue trousers, and a cloth fatigue cap. Boots of various kinds were bought by the men, into which the trousers were tucked.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891.",
+"conflict": {
+"key": "default.union.cavalry|dress|coat|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0039",
+"line": {
+"type": "evidence",
+"id": "army-hq:0039",
+"unit_id": "default.union.cavalry",
+"field": "dress",
+"kit_field": "trousers",
+"value": {
+"items": [
+{
+"printed": "light blue trousers",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "regulation uniform simplified to a four-button dark blue blouse, light blue trousers and a cloth fatigue cap; boots bought by the men"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 688391,
+"quote": "the uniform was curtailed to a fourbutton, dark blue blouse, light blue trousers, and a cloth fatigue cap. Boots of various kinds were bought by the men, into which the trousers were tucked.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891 and one officer's general description of the regular cavalry soldier. The next paragraph on the same page names a variation of the trousers: 'Many troopers of the regular United States cavalry used to cut open the trouser legs, Mexican fashion', or 'have them cut over, with very wide spring bottoms'; the colour 'light blue' is not contradicted, and the share 'all' is the kit's reading of an unhedged sentence."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0040",
+"line": {
+"type": "evidence",
+"id": "army-hq:0040",
+"unit_id": "default.union.cavalry",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "cloth fatigue cap",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "regulation uniform simplified to a four-button dark blue blouse, light blue trousers and a cloth fatigue cap; boots bought by the men"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 688391,
+"quote": "the uniform was curtailed to a fourbutton, dark blue blouse, light blue trousers, and a cloth fatigue cap. Boots of various kinds were bought by the men, into which the trousers were tucked.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0041",
+"line": {
+"type": "evidence",
+"id": "army-hq:0041",
+"unit_id": "default.union.cavalry",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "boots of various kinds bought by the men, the trousers tucked into them",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "regulation uniform simplified to a four-button dark blue blouse, light blue trousers and a cloth fatigue cap; boots bought by the men"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 688391,
+"quote": "the uniform was curtailed to a fourbutton, dark blue blouse, light blue trousers, and a cloth fatigue cap. Boots of various kinds were bought by the men, into which the trousers were tucked.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0084",
+"line": {
+"type": "evidence",
+"id": "army-hq:0084",
+"unit_id": "default.confederate.infantry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Enfield and Springfield rifles",
+"weapon_id": null,
+"share": null,
+"note": "Hood's division excepted: the passage says Lee's army in Pennsylvania, except Hood's division, was armed with them"
+}
+],
+"note": "the principal small-arms list of the same page gives the Enfield rifle bore 0.57 and the Springfield rifle 0.58"
+},
+"basis": "report_text",
+"tier": "inferred",
+"source_id": "army-hq:0070",
+"report_id": null,
+"offset": 172596,
+"quote": "In Pennsylvania, Lee\u2019s army, with the exception of Hood\u2019s division, was armed with Enfield and Springfield rifles.",
+"note": "Ross, a foreign visitor to the Confederacy, in the chapter on the army's organization and arms of his book (1865): the army in Pennsylvania, except Hood's division, was armed with Enfield and Springfield rifles. The passage does not name the arms of Hood's division and gives no day; the kit unit is a default drawn over the infantry of the army, so the line is inferred. The same chapter adds that the writer never saw a breech-loader in the hands of a Southern soldier. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. The passage gives no day beyond \"In Pennsylvania\"; the line carries no as_of by design (a statement of the army's arms in the campaign, dated by no sentence).",
+"conflict": {
+"key": "default.confederate.infantry|arms|weapon|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0148",
+"line": {
+"type": "evidence",
+"id": "army-hq:0148",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "the yellow flag flown over the hospitals where surgeons were left with the wounded",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the yellow flag flies as much protection as the white"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0071",
+"report_id": null,
+"offset": 581315,
+"quote": "Surgeons in the discharge of their duties are never made prisoners, and the yellow flag flies as much protection as the white.",
+"note": "Dickert, History of Kershaw's Brigade (1899), after the battle of Gettysburg: the badly wounded were left in charge of surgeons detailed by the medical directors, and 'the yellow flag flies as much protection as the white'. The passage speaks of the hospitals of the wounded left behind at Gettysburg. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "cs.sup.medical|dress|flag-or-instrument|sources",
+"alt": "C"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0105",
+"line": {
+"type": "evidence",
+"id": "army-hq:0105",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "hats and caps made at home from the colored jeans; straw hats",
+"item_id": null,
+"share": "some"
+}
+],
+"statement": "almost the entire Southern Army clothed by cloth carded, spun and woven by hand"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0071",
+"report_id": null,
+"offset": 1154894,
+"quote": "almost the entire Southern Army was clothed by cloth carded, spun, and woven by hand, and mostly by the white ladies of the South? Hats and caps were made at home from the colored jeans. Beautiful hats were made out of straw, and so adapt had the makers become in utilizing home commodities, that ladies' hats were made out of wheat, oat, and rice straw. Splendid and serviceable house shoes were made from the products of the loom, the cobbler only putting on the soles.",
+"note": "Dickert, History of Kershaw's Brigade (1899), on the clothing of the Southern army in general: almost the whole army clothed in cloth carded, spun and woven by hand, mostly by the white women of the South; hats and caps made at home from colored jeans. The passage gives no date and speaks of the war as a whole; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|headgear|sources",
+"alt": "B"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0106",
+"line": {
+"type": "evidence",
+"id": "army-hq:0106",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "house shoes made from the products of the loom, the cobbler putting on only the soles",
+"item_id": null,
+"share": "some"
+}
+],
+"statement": "splendid and serviceable house shoes made from the products of the loom"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0071",
+"report_id": null,
+"offset": 1154894,
+"quote": "almost the entire Southern Army was clothed by cloth carded, spun, and woven by hand, and mostly by the white ladies of the South? Hats and caps were made at home from the colored jeans. Beautiful hats were made out of straw, and so adapt had the makers become in utilizing home commodities, that ladies' hats were made out of wheat, oat, and rice straw. Splendid and serviceable house shoes were made from the products of the loom, the cobbler only putting on the soles.",
+"note": "Dickert, History of Kershaw's Brigade, same passage: 'house shoes' made from the products of the loom with soles put on by the cobbler. Undated; speaks of the war as a whole. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|shoes|sources",
+"alt": "C"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0094",
+"line": {
+"type": "evidence",
+"id": "army-hq:0094",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "a wretched mixture of all cuts and colors; not the slightest attempt at uniformity",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0072",
+"report_id": null,
+"offset": 62190,
+"quote": "wretched mixture of all cuts and colors.",
+"note": "Bates, History of the Battle of Gettysburg (1875), quoting Mr. Gall of the Sanitary Commission on Early's men as seen at York, 'a fair specimen of the make-up of the entire rebel army'. The quotation is a witness's, written down by Bates; the garment is not named (dress). Early's division at York, 28 June, is the body seen; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|coat|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0095",
+"line": {
+"type": "evidence",
+"id": "army-hq:0095",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "trousers",
+"value": {
+"items": [
+{
+"printed": "a pretty large sprinkling of blue pants, doubtless left by Milroy at Winchester",
+"item_id": null,
+"share": "some"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0072",
+"report_id": null,
+"offset": 62423,
+"quote": "sprinkling of blue pants among them, some of those, doubtless, that were left by Milroy at Winchester.",
+"note": "Bates quoting Mr. Gall of the Sanitary Commission on Early's men at York: 'a pretty large sprinkling of blue pants among them, some of those, doubtless, that were left by Milroy at Winchester'. The cause is Gall's supposition. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|trousers|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0096",
+"line": {
+"type": "evidence",
+"id": "army-hq:0096",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "shoes, as a general thing, poor; some of the men entirely barefooted",
+"item_id": null,
+"share": "most"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0072",
+"report_id": null,
+"offset": 62527,
+"quote": "Their shoes, as a general thing, were poor ; some of the men were entirely barefooted.",
+"note": "Bates quoting Mr. Gall of the Sanitary Commission on Early's men at York: shoes 'as a general thing' poor and some of the men 'entirely barefooted'. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|shoes|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0097",
+"line": {
+"type": "evidence",
+"id": "army-hq:0097",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "a thin woollen blanket, coiled up and slung from the shoulder in the form of a sash, and a haversack swung from the opposite shoulder; no knapsack named",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0072",
+"report_id": null,
+"offset": 62616,
+"quote": "Their equipments were light, as compared with those of our men. They consisted of a thin woollen blanket, coiled up and slung from the shoulder in the form of a sash, a haversack swung from the opposite shoulder, and a cartridge-box.",
+"note": "Bates quoting Mr. Gall of the Sanitary Commission on the equipments of Early's men at York: a thin woollen blanket coiled and slung from the shoulder like a sash, a haversack on the other shoulder and a cartridge-box; the whole not more than twelve or fourteen pounds. The passage names no knapsack. Inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0098",
+"line": {
+"type": "evidence",
+"id": "army-hq:0098",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "accoutrements",
+"value": {
+"items": [
+{
+"printed": "a haversack swung from the shoulder, and a cartridge-box",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0072",
+"report_id": null,
+"offset": 62616,
+"quote": "Their equipments were light, as compared with those of our men. They consisted of a thin woollen blanket, coiled up and slung from the shoulder in the form of a sash, a haversack swung from the opposite shoulder, and a cartridge-box.",
+"note": "Same passage of Bates quoting Mr. Gall: equipments a thin woollen blanket, a haversack and a cartridge-box. Inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0138",
+"line": {
+"type": "evidence",
+"id": "army-hq:0138",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "a yellow flag flown by the Confederate surgeons left with a hospital",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "Flying the yellow flag, they were left with the hospital"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0073",
+"report_id": null,
+"offset": 3736880,
+"quote": "Flying the yellow flag, they were left with the hospital for the purpose of keeping the place, the point being within range of Fort Sumter aiul the ground occupied by our troops.",
+"note": "Medical and Surgical History of the War of the Rebellion, Medical Volume (1870), the report of a Union medical officer on Morris Island, on the morning of the 11th (July 1863): two Confederate surgeons were left with the hospital, 'flying the yellow flag'. The passage is of one hospital; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "cs.sup.medical|dress|flag-or-instrument|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0133",
+"line": {
+"type": "evidence",
+"id": "army-hq:0133",
+"unit_id": "default.union.cavalry",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "short jackets with yellow trimmings",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "short jackets and yellow trimmings of the cavalry"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0074",
+"report_id": null,
+"offset": 209202,
+"quote": "short jackets and yellow trimmings of the cavalry",
+"note": "Rhodes, History of Battery B, on the camp at the landing of the Army of the Potomac before the march up the Peninsula: the short jackets and yellow trimmings of the cavalry among the other dress of the army. The scene is of 1862, not of 1863, and the passage names no day; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.union.cavalry|dress|coat|sources",
+"alt": "B"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0134",
+"line": {
+"type": "evidence",
+"id": "army-hq:0134",
+"unit_id": "US.SUP.TEAMSTER",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "ragged and many colored costumes",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the ragged and many colored costumes of the white and black teamsters"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0074",
+"report_id": null,
+"offset": 209322,
+"quote": "the ragged and many colored costumes of the white and black teamsters, all busy in preparations for an onward move of the Army of the Potomac",
+"note": "Rhodes, History of Battery B, on the camp at the landing of the Army of the Potomac before the march up the Peninsula: the 'ragged and many colored costumes of the white and black teamsters'. The passage names no garment (costumes), is of 1862 and names no day; inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0128",
+"line": {
+"type": "evidence",
+"id": "army-hq:0128",
+"unit_id": "default.union.officers",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "corps badge fastened on the centre of the top of the cap, worn by the officers and mustered men of all the regiments of the corps named",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "badges worn by the officers and mustered men; securely fastened upon the centre of the top of the cap"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-03-21",
+"source_id": "army-hq:0074",
+"report_id": null,
+"offset": 464247,
+"quote": "the chief quartermaster will furnish without delay, the following badges, to be worn by the officers and mustered men of all the regiments of the various corps mentioned. They will be securely fastened upon the centre of the top of the cap.",
+"note": "Rhodes, History of Battery B, printing the circular order of the headquarters of the Army of the Potomac of 21 March 1863: the badges are to be worn by the officers and the mustered men of all the regiments of the corps named. Inferred as a default of the officers of those regiments.",
+"as_of_basis": [
+{
+"day": "1863-03-21",
+"offset": 464001,
+"text": "March 21, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0127",
+"line": {
+"type": "evidence",
+"id": "army-hq:0127",
+"unit_id": "default.union.infantry",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "sphere (First Corps), trefoil (Second), lozenge (Third), Maltese cross (Fifth), cross four points (Sixth), crescent points up (Eleventh), star five points (Twelfth); red for the first division, white for the second, blue for the third, light green for the fourth",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "badges ordered for the officers and mustered men of all the regiments of the corps named"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-03-21",
+"source_id": "army-hq:0074",
+"report_id": null,
+"offset": 464639,
+"quote": "First Corps, sphere; Second Corps, trefoil; Third Corps, lozenge; Fifth Corps, Maltese cross; Sixth Corps, cross, four points; Eleventh Corps, crescent, points up; Twelfth Corps, star, five points. Color to designate divisions, red for first division; white for second division; blue for third division; light green for fourth division.",
+"note": "Rhodes, History of Battery B, First Rhode Island Light Artillery (1894), printing the circular order of the headquarters of the Army of the Potomac of 21 March 1863 for the corps badges. The circular lists only the corps named; it does not name the Cavalry Corps, artillery, or the Reserve. Inferred as a default of the infantry.",
+"as_of_basis": [
+{
+"day": "1863-03-21",
+"offset": 464001,
+"text": "March 21, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0129",
+"line": {
+"type": "evidence",
+"id": "army-hq:0129",
+"unit_id": "default.union.xi_corps_german",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "crescent, points up (Eleventh Corps); red for the first division, white for the second, blue for the third",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "Eleventh Corps, crescent, points up"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-03-21",
+"source_id": "army-hq:0074",
+"report_id": null,
+"offset": 464639,
+"quote": "First Corps, sphere; Second Corps, trefoil; Third Corps, lozenge; Fifth Corps, Maltese cross; Sixth Corps, cross, four points; Eleventh Corps, crescent, points up; Twelfth Corps, star, five points. Color to designate divisions, red for first division; white for second division; blue for third division; light green for fourth division.",
+"note": "Rhodes, History of Battery B, printing the circular order of the headquarters of the Army of the Potomac of 21 March 1863: the Eleventh Corps badge is a crescent, points up, in the color of the division. Inferred as a default of the corps; the circular names the corps and not a German regiment.",
+"as_of_basis": [
+{
+"day": "1863-03-21",
+"offset": 464001,
+"text": "March 21, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0137",
+"line": {
+"type": "evidence",
+"id": "army-hq:0137",
+"unit_id": "US.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "the hospitals designated by a yellow flag, on a portable staff 14 feet long in two joints, displayed before the tent of the headquarters it designates",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "The Hospitals will be designated by a yellow flag"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1862-03-24",
+"source_id": "army-hq:0075",
+"report_id": null,
+"offset": 57981,
+"quote": "The Hospitals will be designated by a yellow flag. These flags will be attached to a portable staff 14 feet long, in two joints, and will be habitually displayed in front of the tent, or from some prominent part of the house or grounds occupied as the Head Quarters which they designate",
+"note": "History of the Fifth Massachusetts Battery, printing General Orders No. 102 of the Army of the Potomac of 24 March 1862 on flags for headquarters: 'The Hospitals will be designated by a yellow flag'. The order is of 1862; Haskell's red flags of the same hospitals are of 1863. Inferred.",
+"as_of_basis": [
+{
+"day": "1862-03-24",
+"offset": 56904,
+"text": "March 24, 1862"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0192",
+"line": {
+"type": "evidence",
+"id": "army-hq:0192",
+"unit_id": "US.SUP.SUTLER",
+"field": "roster",
+"value": {
+"designation": "sutlers",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "no",
+"detail": "the sutlers are not allowed to come out from Washington"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-23",
+"source_id": "army-hq:0075",
+"report_id": null,
+"offset": 1338072,
+"quote": "the sutlers are not allowed to come out from Wash ington",
+"note": "History of the Fifth Massachusetts Battery, printing Captain Phillips's letter from 'Camp near Fairfax Court House, Tuesday morning, June 23, 1863': the men live on hard bread and salt pork, and 'the sutlers are not allowed to come out from Washington'. The letter is of the days of the march into Maryland. Inferred.",
+"as_of_basis": [
+{
+"day": "1863-06-23",
+"offset": 1337327,
+"text": "June 23, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0147",
+"line": {
+"type": "evidence",
+"id": "army-hq:0147",
+"unit_id": "US.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "a red flag marking the great tents of the field hospitals as a place of refuge for friend or foe",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the red flag marking the field hospitals"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0075",
+"report_id": null,
+"offset": 1749499,
+"quote": "The great tents of the field hospitals stand up before my vision in their white sepulchral lines, well out of reach of the firing, the red flag marking them as a place of refuge for friend or foe alike",
+"note": "History of the Fifth Massachusetts Battery, from Appleton's notes: his recollection of 'that fearful three days' struggle' of the Wilderness (the battery's fights of 5, 6 and 7 May 1864, the night march of the 7th to Spottsylvania), in which 'the great tents of the field hospitals' stood well out of the firing, 'the red flag marking them as a place of refuge for friend or foe alike'. The passage is of May 1864, not of Gettysburg: it is the red hospital flag of the Army of the Potomac in the next year's campaign, kept as a line of that army's usage and not as a statement of July 1863, so it is not an alternative of the Gettysburg set of this field. Inferred.",
+"as_of": "1864-05-05/1864-05-07"
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0146",
+"line": {
+"type": "evidence",
+"id": "army-hq:0146",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "rusty butternut dress and long uncouth hair",
+"item_id": null,
+"share": "some"
+}
+],
+"statement": "Confederate prisoners in their rusty butternut dress"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0075",
+"report_id": null,
+"offset": 1750050,
+"quote": "Now a group of Confederate prisoners, in their rusty butternut dress, and long uncouth hair",
+"note": "History of the Fifth Massachusetts Battery, in the author's recollection of the battle days of the battery: a group of Confederate prisoners in their rusty butternut dress and long uncouth hair. The passage is a reminiscence of prisoners and gives no day. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|coat|sources",
+"alt": "E"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0169",
+"line": {
+"type": "evidence",
+"id": "army-hq:0169",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "sash",
+"value": {
+"items": [
+{
+"printed": "a sash that marked a Confederate surgeon",
+"item_id": null,
+"share": null
+}
+],
+"statement": "a Confederate surgeon recognized by his sash"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0076",
+"report_id": null,
+"offset": 201686,
+"quote": "Captain Durkee recognized him as such by his sash and, thinking that he might possibly be a brother Mason, gave the Masonic sign of distress.",
+"note": "Campaigns of the 146th New York: after Captain Durkee of Company A was wounded and captured, laid on the ground among wounded prisoners, a group of Confederate officers rode by, one of whom was a surgeon (named in the text as Dr. Todd, brother of the wife of President Lincoln); Durkee recognized him as a surgeon by his sash. The passage comes in the narrative of the Chancellorsville campaign (the fighting of Sykes's division east of Chancellorsville, 1 May 1863); it prints no day, so the line carries no date. The sash is named, its colour is not. Inferred.",
+"anchor": [
+{
+"text": "a group of Confederate officers rode by, one of whom was a surgeon.",
+"offset": 201605
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0100",
+"line": {
+"type": "evidence",
+"id": "army-hq:0100",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "hats of black, some of grey, and caps intended originally for the Union army",
+"item_id": null,
+"share": "some"
+}
+],
+"statement": "some wore hats of black, some of grey, and some caps originally intended for the Union army"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0076",
+"report_id": null,
+"offset": 246301,
+"quote": "They were clad in either butternut or grey clothes and were generally well dressed so far as comfort was concerned, but they did not present a very military appearance. Some wore hats of black, some of grey, and some wore caps which we recognized as having been intended originally for use in the Union army but which had been pressed into the service of the Confederacy by right of conquest.",
+"note": "Campaigns of the 146th New York: the Confederates at Richards's Ford wore hats, some black, some grey, and caps of the pattern made for the Union army and 'pressed into the service of the Confederacy by right of conquest'. The passage prints no day: the window is the bounds that the chapter prints, 'June third' (Lee marched from Fredericksburg) and 'eight days after the Confederate forces had started' (Hooker's general advance northward), 3 to 11 June 1863 (declared bounds). Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|headgear|sources",
+"alt": "A"
+},
+"as_of": "1863-06-03/1863-06-11",
+"as_of_basis": [
+{
+"day": "1863-06-03",
+"offset": 248051,
+"text": "General Lee had marched from Fredericksburg on June third",
+"context": {
+"offset": 229535,
+"text": "the remainder of the month of May, 1863"
+}
+},
+{
+"day": "1863-06-11",
+"how": "reckoned",
+"from": "1863-06-03",
+"days": 8,
+"offset": 249588,
+"text": "began a general advance northward eight days after the Confederate forces had started"
+}
+],
+"waive_rules": {
+"ASOF_ENDPOINT": "The end bound 11 June is reckoned from the printed day: the chapter prints that Lee 'marched from Fredericksburg on June third' and that Hooker 'began a general advance northward eight days after the Confederate forces had started' (the second as_of_basis item); no token of 11 June stands in the text.",
+"ASOF_WIDE": "The passage prints no day; the window takes the bounds that the chapter's own words give (Lee's march from Fredericksburg on June third and the general advance 'eight days after the Confederate forces had started'), declared in the note: the regiment watched the Confederate pickets at Richards's Ford between them."
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0141",
+"line": {
+"type": "evidence",
+"id": "army-hq:0141",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "accoutrements",
+"value": {
+"items": [
+{
+"printed": "light leather waterproof cases, carried by an orderly",
+"item_id": null,
+"share": "some"
+}
+],
+"statement": "medicine cases carried by an orderly"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0077",
+"report_id": null,
+"offset": 307551,
+"quote": "light leather water proof cases, which are carried by an orderly, are found preferable",
+"note": "Chisolm, Manual of Military Surgery for the Confederate States Army (1864): light leather waterproof medicine cases carried by an orderly are preferable. A manual, not a report of Gettysburg; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "cs.sup.medical|dress|accoutrements|sources",
+"alt": "B"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0140",
+"line": {
+"type": "evidence",
+"id": "army-hq:0140",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "accoutrements",
+"value": {
+"items": [
+{
+"printed": "framed similarly to the ordinary knapsack, but larger, being sixteen inches long, fourteen inches wide, and six inches deep. The interior is divided by wooden partitions into four compartments",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "hospital knapsack issued to the Confederate army"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0077",
+"report_id": null,
+"offset": 307963,
+"quote": "The hospital knapsack which has been issued to tin* Confederate army is framed similarly to the ordinary knapsack, but larger, being sixteen inches long, fourteen inches wide, and six inches deep. The interior is divided by wooden partitions into four compartments,",
+"note": "Chisolm, Manual of Military Surgery for the Use of Surgeons in the Confederate States Army, third edition (1864): the hospital knapsack issued to the Confederate army; the OCR prints 'tin*' for the. A manual of 1864, not a report of the surgeons at Gettysburg; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "cs.sup.medical|dress|accoutrements|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0139",
+"line": {
+"type": "evidence",
+"id": "army-hq:0139",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "a red flag marking the spot where those slightly wounded can seek surgical aid",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "marked by a suitable red flag"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0077",
+"report_id": null,
+"offset": 315239,
+"quote": "several of these points should be selected and marked by a suitable red flag, which designates the spot where those slightly wounded can seek surgical aid.",
+"note": "Chisolm, Manual of Military Surgery for the Use of Surgeons in the Confederate States Army, third edition (1864), on the field infirmary before battle: points near the line selected and marked by a suitable red flag for the slightly wounded. A manual's directive, not a report of the flags used at Gettysburg; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "cs.sup.medical|dress|flag-or-instrument|sources",
+"alt": "B"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0107",
+"line": {
+"type": "evidence",
+"id": "army-hq:0107",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "no badge to represent the different corps",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the Confederate army had no badge to represent their different corps"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0078",
+"report_id": null,
+"offset": 269965,
+"quote": "The Confederate army had no badge to represent their difierent corps.",
+"note": "Gettysburg: What They Fought For and What They Did There (1892), in its account of the corps badges of the Union army: the Confederate army had no badge to represent its different corps. The passage gives no date; it is an author's statement of 1892. Inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0119",
+"line": {
+"type": "evidence",
+"id": "army-hq:0119",
+"unit_id": "default.union.infantry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "a muzzle-loading rifle musket, the most common the Springfield and the English-made Enfield",
+"weapon_id": "springfield_model_unspecified",
+"share": "most",
+"note": "both armies; about 4.7 feet long, about 9 pounds, a half-inch Minie ball"
+},
+{
+"printed": "Enfield",
+"weapon_id": "p1853_enfield",
+"share": "some"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0080",
+"report_id": null,
+"offset": 71698,
+"quote": "but the basic infantry weapon of both armies was a muzzle-loading rifle musket about 4.7 feet long, weighing approximately 9 pounds. They came in many models, but the most common and popular were the Springfield and the English-made Enfield.",
+"note": "National Park Service Historical Handbook No. 9 (1962), on the arms at Gettysburg: the basic infantry weapon of both armies was the muzzle-loading rifle musket, the Springfield and the English-made Enfield the most common. A modern account that gives no source for the statement; the line is inferred and states the arms of both armies together. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.union.infantry|arms|weapon|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0120",
+"line": {
+"type": "evidence",
+"id": "army-hq:0120",
+"unit_id": "default.confederate.infantry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "a muzzle-loading rifle musket, the most common the Springfield and the English-made Enfield",
+"weapon_id": "springfield_model_unspecified",
+"share": "most",
+"note": "both armies"
+},
+{
+"printed": "Enfield",
+"weapon_id": "p1853_enfield",
+"share": "some"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0080",
+"report_id": null,
+"offset": 71698,
+"quote": "but the basic infantry weapon of both armies was a muzzle-loading rifle musket about 4.7 feet long, weighing approximately 9 pounds. They came in many models, but the most common and popular were the Springfield and the English-made Enfield.",
+"note": "National Park Service Historical Handbook No. 9 (1962): the basic infantry weapon of both armies at Gettysburg was the muzzle-loading rifle musket, the Springfield and the English-made Enfield the most common. A modern account that gives no source for the statement; inferred, and the same words stand for the Union infantry. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. The passage gives no day beyond \"In Pennsylvania\"; the line carries no as_of by design (a statement of the army's arms in the campaign, dated by no sentence).",
+"conflict": {
+"key": "default.confederate.infantry|arms|weapon|sources",
+"alt": "C"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0121",
+"line": {
+"type": "evidence",
+"id": "army-hq:0121",
+"unit_id": "default.union.infantry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Sharps rifles, in a few infantry units",
+"weapon_id": null,
+"share": "rare"
+},
+{
+"printed": "Spencer repeating rifles, in limited quantity, by a few Union infantry",
+"weapon_id": "spencer_repeater",
+"share": "rare"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0080",
+"report_id": null,
+"offset": 72324,
+"quote": "There were also some breech-loading small arms at Gettysburg. Union cavalrymen carried Sharps and Burnside single-shot carbines and a few infantry units carried Sharps rifles. Spencer repeating rifles were used in limited quantity by Union cavalry on July 3 and by a few Union infantry.",
+"note": "National Park Service Historical Handbook No. 9 (1962): at Gettysburg a few Union infantry units carried Sharps rifles and a few used Spencer repeating rifles. The handbook calls the use of these arms 'actually quite small'. A modern account without a source cited; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.union.infantry|arms|weapon|sources",
+"alt": "B"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0122",
+"line": {
+"type": "evidence",
+"id": "army-hq:0122",
+"unit_id": "default.union.cavalry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Sharps and Burnside single-shot carbines",
+"weapon_id": null,
+"share": "most"
+},
+{
+"printed": "Spencer repeating rifles, in limited quantity, on July 3",
+"weapon_id": "spencer_repeater",
+"share": "few"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0080",
+"report_id": null,
+"offset": 72324,
+"quote": "There were also some breech-loading small arms at Gettysburg. Union cavalrymen carried Sharps and Burnside single-shot carbines and a few infantry units carried Sharps rifles. Spencer repeating rifles were used in limited quantity by Union cavalry on July 3 and by a few Union infantry.",
+"note": "National Park Service Historical Handbook No. 9 (1962): Union cavalrymen carried Sharps and Burnside single-shot carbines, and Spencer repeating rifles were used in limited quantity by Union cavalry on 3 July. A modern account without a source cited; inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0145",
+"line": {
+"type": "evidence",
+"id": "army-hq:0145",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "a large share of their clothing taken from captured Union goods, prisoners, and the dead and wounded left on the field",
+"item_id": null,
+"share": "some"
+}
+],
+"statement": "the rebel soldiers received a large share of their clothing from Union goods, prisoners and the dead"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0082",
+"report_id": null,
+"offset": 249962,
+"quote": "From this source, and from what was robbed from our men who were taken prisoners, and stripped from the dead and wounded left on the field, the rebel soldiers received a large share of their clothing.",
+"note": "History of the Twelfth Regiment, New Hampshire Volunteers, in the account of the march to Chancellorsville: the clothing the Union supply wagons lost to the country people, and what was taken from prisoners and from the dead and wounded left on the field, clothed 'the ill-clad soldiers of the rebel armies'. The passage speaks of the armies' clothing in general and gives no day. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|coat|sources",
+"alt": "D"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0202",
+"line": {
+"type": "evidence",
+"id": "army-hq:0202",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "detailed as musician in a brigade band; present at Gettysburg; wounded in the neck while carrying off the wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0082",
+"report_id": null,
+"offset": 1839801,
+"quote": "He carried a musket in the battle of Fredericksburg, but was soon after detailed as musician in a brigade band. He was present at the battles of Chancellorsville, Gettysburg, and Wapping Heights, and was slightly wounded in neck at Gettysburg while carrying off the wounded.",
+"note": "History of the Twelfth Regiment New Hampshire Volunteers, in the biography of a soldier of the regiment: after Fredericksburg he was detailed as musician in a brigade band, was present at Chancellorsville, Gettysburg and Wapping Heights, and was slightly wounded in the neck at Gettysburg 'while carrying off the wounded'. A musician of a brigade band of the Army of the Potomac at Gettysburg, carrying the wounded. Inferred. Scope of the passage: one soldier of the Twelfth New Hampshire, detailed in a brigade band."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0144",
+"line": {
+"type": "evidence",
+"id": "army-hq:0144",
+"unit_id": "default.confederate.officers",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "newly uniformed",
+"item_id": null,
+"share": "all",
+"note": "the garment is not named"
+}
+],
+"statement": "the officers newly uniformed"
+},
+"basis": "newspaper_1863",
+"tier": "inferred",
+"source_id": "army-hq:0083",
+"report_id": null,
+"offset": 19826,
+"quote": "And the relator further says that all the rebel officers have been newly uniformed and equipped, and their advance forces made to present",
+"note": "A newspaper of 26 June 1863 (a Chronicling America page; the title of the paper is not printed in the text read) prints a dispatch under the dateline Baltimore, June 23 (the text layer damages the dateline): the information came from 'a highly intelligent sympathizer just from Western Maryland', whose account was 'seriously related by the gentleman in question to a loyal gentleman'; 'the relator further says that all the rebel officers have been newly uniformed and equipped'. The same dispatch is printed on other pages of the same day. A single informant's report at second hand. The dateline gives the day of the dispatch, not the day of what the informant saw, and the page prints no day for it, so the line carries no as_of; inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0153",
+"line": {
+"type": "evidence",
+"id": "army-hq:0153",
+"unit_id": "cs-anv-hq",
+"field": "roster",
+"value": {
+"designation": "Company A, Thirty-ninth Battalion of Virginia Cavalry, generally known as General Lee's bodyguard",
+"kind": "company",
+"place": "attached to the army headquarters",
+"engaged": "not_stated"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0150",
+"report_id": null,
+"offset": 3669349,
+"quote": "Company A of the Thirty-ninth battalion of Virginia cavalry, generally known as General Lee's bodyguard. With this command, attached to the army headquarters",
+"note": "Confederate Military History, volume 3 (Virginia, 1899), in a biographical sketch of the captain of the company, commissioned captain of cavalry in August 1862 and in command of Company A, Thirty-ninth Battalion of Virginia Cavalry 'generally known as General Lee's bodyguard': with this command, attached to the army headquarters, he served until the close of the war. The sketch gives no day for July 1863; a sketch written in 1899. Inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0204",
+"line": {
+"type": "evidence",
+"id": "army-hq:0204",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "regimental band: their efforts as nurses"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-15",
+"source_id": "army-hq:0165",
+"report_id": null,
+"offset": 422510,
+"quote": "Our regimental band deserve credit for their efforts as nurses.",
+"note": "History of the Twenty-fourth Michigan (Curtis, 1891), in a letter headed 'Gettysburg, July 15, 1863' (a letter of the regiment's surgeon or chaplain), after the battle: 'Our regimental band deserve credit for their efforts as nurses.' The band of the 24th Michigan (Iron Brigade) nursed the wounded at Gettysburg; the musicians are named as the band. Inferred. Scope of the passage: one regiment, the Twenty-fourth Michigan (its regimental band).",
+"as_of_basis": [
+{
+"day": "1863-07-15",
+"offset": 422336,
+"text": "July 15, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0167",
+"line": {
+"type": "evidence",
+"id": "army-hq:0167",
+"unit_id": "US.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "sash",
+"value": {
+"items": [
+{
+"printed": "a green scarf (a surgeon's insignia)",
+"item_id": null,
+"share": null
+}
+],
+"statement": "a green scarf (a surgeon's insignia) tied about Colonel Morrow late on the Third day"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "army-hq:0165",
+"report_id": null,
+"offset": 445229,
+"quote": "Late on the Third day, Colonel Morrow allowed Mrs. Judge Wills, whose guest he was, to tie a green scarf (a surgeon's insignia) about him.",
+"note": "History of the Twenty-fourth Michigan (Curtis, 1891), in an extract from the Washington Herald of a conversation with Colonel Bachelder on the Gettysburg meeting of Colonel Morrow (24th Michigan, wounded and cut off in the town on the first day) with General Gordon: late on the third day Mrs. Judge Wills tied a green scarf, 'a surgeon's insignia', about him, so that he could pass as a surgeon among the Confederates and ask for the Union wounded to be attended to. The passage names the insignia of a surgeon in general; it gives no word on the garment's cut or whether it was a sash; the identification with the green sash of the Army's medical officers is an inference. Inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0216",
+"line": {
+"type": "evidence",
+"id": "army-hq:0216",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the Twenty-fourth's band still at Gettysburg, playing for the wounded at the different hospitals every evening"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-19",
+"source_id": "army-hq:0165",
+"report_id": null,
+"offset": 459672,
+"quote": "(The Twenty-fourth's band was still at Gettysburg, soothing the sufferings of wounded comrades, having been ordered by Colonel Morrow to play for the men at the different hospitals every evening).",
+"note": "History of the Twenty-fourth Michigan (Curtis, 1891), on the march of Sunday 19 July 1863: the regiment led the First Corps headed by a band made up of the fragments of several regimental drum corps, while the regiment's own band stayed at Gettysburg to play for the wounded in the hospitals (the regiment's musicians). Scope of the passage: one regiment, the Twenty-fourth Michigan (its band).",
+"as_of_basis": [
+{
+"day": "1863-07-19",
+"offset": 459341,
+"text": "Sunday, July 19",
+"context": {
+"offset": 459416,
+"text": "AFTER GETTYSBURG \u2014 1863"
+}
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0168",
+"line": {
+"type": "evidence",
+"id": "army-hq:0168",
+"unit_id": "US.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "sash",
+"value": {
+"items": [
+{
+"printed": "the green-sashed officers who minister to the sick and wounded",
+"item_id": null,
+"share": null
+}
+],
+"statement": "green-sashed officers ready to minister to the needs of the sick or wounded"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0166",
+"report_id": null,
+"offset": 106079,
+"quote": "no soldier was ever sick or wounded who did not, unless a prisoner of war, find some one of the greensashed officers ready to minister to his needs",
+"note": "Kidd, Personal Recollections of a Cavalryman (1908), in a passage on the army surgeon in the field: no soldier was ever sick or wounded who did not find 'some one of the green-sashed officers ready to minister to his needs'. A retrospective statement of 1908 that gives no day and names the surgeons by the green sash; it is not dated to July 1863. Inferred."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0191",
+"line": {
+"type": "evidence",
+"id": "army-hq:0191",
+"unit_id": "US.SUP.SUTLER",
+"field": "roster",
+"value": {
+"designation": "sutlers",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "The army sutlers tendered their services as a mounted patrol; the force to be commanded by Major William Graves, sutler of the 24th"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-29",
+"source_id": "army-hq:0170",
+"report_id": null,
+"offset": 38513,
+"quote": "tendered their services to Gen. Heintzleman",
+"note": "The Evening Star of Monday 29 June 1863, local news ('Sutlers' organization for patrol duty'): the army sutlers 'to the number of one hundred' tendered their services to General Heintzelman to act as a mounted patrol for the city and so release the cavalry doing duty there; the General accepted; many more sutlers were in the city; the force was to be commanded by Major William Graves, sutler of the 24th Michigan regiment, and the rolls lay at a store on Pennsylvania Avenue. The OCR prints 'one hun dred' and 'Heintzleman'. The paper is of the day after the order of the army's headquarters of 28 June and says 'this morning'. Inferred.",
+"anchor": [
+{
+"text": "The army sutlers, to the number of one hun dred, this morning",
+"offset": 38451
+},
+{
+"text": "The force thus organized is to be commanded by Major William Graves, sutler of the 24tli",
+"offset": 38870
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0194",
+"line": {
+"type": "evidence",
+"id": "army-hq:0194",
+"unit_id": "US.SUP.SUTLER",
+"field": "roster",
+"value": {
+"designation": "sutlers",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "a brigade of infantry which was rounding up the stragglers, and some demoralized sutlers"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-27",
+"source_id": "army-hq:0171",
+"report_id": null,
+"offset": 783096,
+"quote": "being the last troops to leave the southern bank, except a brigade of infantry which was rounding up the stragglers, and some demoralized sutlers",
+"note": "History of the Third Pennsylvania Cavalry (1905), under the heading June 26-28, 1863, where the passage dates the crossing: \"Early on the 27th Buford's and Gregg's divisions reached Edwards' Ferry; as part of the rear guard the regiment crossed last on the pontoon bridges, 'except a brigade of infantry which was rounding up the stragglers, and some demoralized sutlers'. Inferred.",
+"anchor": [
+{
+"text": "Early on the 27th Buford's and Gregg's Cavalry Divisions resumed their march",
+"offset": 782724
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0199",
+"line": {
+"type": "evidence",
+"id": "army-hq:0199",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "two musicians, one wagoner, two cooks and one bugler"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-25",
+"source_id": "army-hq:0172",
+"report_id": null,
+"offset": 369955,
+"quote": "number of Company K started on the march, June 25th, and in this estimate two musicians, one wagoner, two cooks and one bugler is included.",
+"note": "Pictorial History of the Thirteenth Vermont (1910), on the strength of the regiment on the march into Maryland: the morning report of Company K showed 3 officers and 70 of the rank and file present for duty, 'and not over that number of Company K started on the march, June 25th, and in this estimate two musicians, one wagoner, two cooks and one bugler is included'. Inferred. Scope of the passage: one company, Company K of the Thirteenth Vermont."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0228",
+"line": {
+"type": "evidence",
+"id": "army-hq:0228",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "a drummer of the drum corps who had no gun at Gettysburg"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0172",
+"report_id": null,
+"offset": 1106905,
+"quote": "As I belonged to the drum corps I had no gun, but was offered a pistol",
+"note": "Pictorial History of the Thirteenth Vermont (1910), in the account of a drummer of Company B: 'From his account of the battle of Gettysburg we select the following: As I belonged to the drum corps I had no gun'; he went to a spring to get water for Company B and could not resist the call of the wounded rebels. The drum corps is the regiment's musicians. Scope of the passage: one regiment, the Thirteenth Vermont (its drum corps).",
+"anchor": [
+{
+"text": "From his account of the battle of Gettysburg we select the following",
+"offset": 1106822
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0226",
+"line": {
+"type": "evidence",
+"id": "army-hq:0226",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the different bands of music came out and played patriotic airs to celebrate our victory; some of the bands had dwindled down to two or three men"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0172",
+"report_id": null,
+"offset": 1362957,
+"quote": "The fourth the different bands of music came out and played patriotic airs to celebrate our victory; some of the bands had dwindled down to two or three men.",
+"note": "Pictorial History of the Thirteenth Vermont (1910), in the reminiscence of a member of the regiment who helped carry a comrade shot through the head to the field hospital after Pickett's charge: on the fourth the different bands of music came out and played patriotic airs to celebrate the victory, some of them reduced to two or three men. The musicians are the bands of the army's regiments. Scope of the passage: the bands of the regiments of the army that the Thirteenth Vermont's member saw after Pickett's charge.",
+"anchor": [
+{
+"text": "when they made their desperate charge to break our lines",
+"offset": 1362544
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0207",
+"line": {
+"type": "evidence",
+"id": "army-hq:0207",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the drum and fife corps: removal of the wounded and burial of the dead at Gettysburg"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0172",
+"report_id": null,
+"offset": 1435452,
+"quote": "He did good work in assisting in the removal of the wounded, and burial of the dead at Gettysburg, that being a part of the drum and fife corps duty.",
+"note": "Pictorial History of the Thirteenth Vermont (1910), in the biography of a drummer of Company D who was 'in the drum corps': 'He did good work in assisting in the removal of the wounded, and burial of the dead at Gettysburg, that being a part of the drum and fife corps duty.' The musicians of the field music of the 13th Vermont (Stannard's brigade) served as stretcher bearers and burial party at Gettysburg. Inferred. Scope of the passage: one regiment, the Thirteenth Vermont (its drum and fife corps)."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0201",
+"line": {
+"type": "evidence",
+"id": "army-hq:0201",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "together with all surplus non-commissioned officers and musicians"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-27",
+"source_id": "army-hq:0173",
+"report_id": null,
+"offset": 186390,
+"quote": "together with all surplus non-commissioned officers and musicians",
+"note": "Seville, History of the First Regiment, Delaware Volunteers (1884): on 27 July 1863, at Warrenton Junction, an order was received to consolidate the regiment into a battalion of five companies and 'to muster out the colonel, major, five captains, and ten lieutenants, together with all surplus non-commissioned officers and musicians'; the order, which concerned one regiment, the First Delaware, was temporarily countermanded when the division and corps commanders showed the commander-in-chief the injustice of it. Inferred. Scope of the passage: one regiment, the First Delaware.",
+"anchor": [
+{
+"text": "On the 27th of July an order was received to consolidate the regiment into a battalion of five companies",
+"offset": 186118
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0208",
+"line": {
+"type": "evidence",
+"id": "army-hq:0208",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "detached in the Brigade band from 18 February to 25 June 1863; in the regimental drum corps from that date to 24 August 1863"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-25/1863-08-24",
+"source_id": "army-hq:0174",
+"report_id": null,
+"offset": 806498,
+"quote": "he was detached in the Brigade band from February 18th to June 25th, 1863, and served in Regimental Drum Corps from that date to August 24th, 1863",
+"note": "Willson, Disaster, Struggle, Triumph (126th New York, 1870), in the biography of a member of the regiment: 'he was detached in the Brigade band from February 18th to June 25th, 1863, and served in Regimental Drum Corps from that date to August 24th, 1863; he rejoined the Brigade band August 24th, 1863'. The passage is the entry of Charles H. Powers of the 126th New York and prints only 'the Brigade band', naming no brigade, division or corps; the regiment stood in the Third Brigade, Third Division, Second Corps (the organization table, OR27-1 p. 159). A musician of the brigade band served in the regimental drum corps for the whole of the Gettysburg campaign. The as_of covers the two printed days 25 June and 24 August; the campaign lies within it. Inferred. Scope of the passage: one regiment, the 126th New York (a musician of its brigade band, serving in its regimental drum corps)."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0230",
+"line": {
+"type": "evidence",
+"id": "army-hq:0230",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "detailed in the winter of 1863 to organize a Brigade band, and appointed leader of the band of the 3d Brigade, 1st Division, 2d Army Corps"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0174",
+"report_id": null,
+"offset": 883416,
+"quote": "in the winter of 1863 he was detailed to organize a Brigade band, and subsequently was appointed leader of the band, 3d Brigade, 1st Division, 2d Army Corps",
+"note": "Willson, Disaster, Struggle, Triumph (126th New York, 1870), in the roll of the regiment, the entry of a member of Company C who accompanied the regiment to the field: in the winter of 1863 he was detailed to organize a Brigade band and was appointed leader of the band of the 3d Brigade, 1st Division, 2d Army Corps, in which he served until the close of the war. The print (as the text layer gives it) puts the band in the '3d Brigade, 1st Division, 2d Army Corps', where the organization table puts the 126th New York in the Third Brigade, Third Division, Second Corps (OR27-1 p. 159); the line quotes the print. The band is the brigade's musicians. Scope of the passage: one soldier of the 126th New York, leader of a brigade band.",
+"anchor": [
+{
+"text": "participated in the battle of Harper's Ferry, Virginia, September 13th, 14th and 15th, 1862",
+"offset": 883308
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0213",
+"line": {
+"type": "evidence",
+"id": "army-hq:0213",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "on duty as musician at Gettysburg, July 2d, 3d and 4th, 1863"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-04",
+"source_id": "army-hq:0174",
+"report_id": null,
+"offset": 1198172,
+"quote": "on duty as musician, at Gettysburg, Pennsylvania, July 2d, 3d and 4th, 1863",
+"note": "Willson, Disaster, Struggle, Triumph (126th New York, 1870), in the roll of the regiment, the entry of a member of the regiment who enlisted at eighteen: he was in action at Harper's Ferry and 'on duty as musician, at Gettysburg, Pennsylvania, July 2d, 3d and 4th, 1863'. Scope of the passage: one soldier of the 126th New York, a musician."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0206",
+"line": {
+"type": "evidence",
+"id": "army-hq:0206",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the bands and regimental drum corps played through the streets of every town through which the corps passed"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0175",
+"report_id": null,
+"offset": 564265,
+"quote": "As the army moved forward the bands and regimental drum corps played through the streets of every town through which the corps passed to keep the men awake.",
+"note": "History of the Corn Exchange Regiment, 118th Pennsylvania (1888), on the night march of the Fifth Corps to Gettysburg at the opening of the battle: 'As the army moved forward the bands and regimental drum corps played through the streets of every town through which the corps passed to keep the men awake.' The musicians of the bands and of the regimental drum corps are with the corps on the march of the night of the first day. The passage prints no day. Inferred. Scope of the passage: the Fifth Corps on its march to Gettysburg (the bands and regimental drum corps), as the 118th Pennsylvania's history writes it."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0200",
+"line": {
+"type": "evidence",
+"id": "army-hq:0200",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "ordered to take command of the musicians of the several regiments in this Brigade for the purpose of drill and instruction"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-01-07",
+"source_id": "army-hq:0176",
+"report_id": null,
+"offset": 802931,
+"quote": "Drum Major R. A. Cassidy, 148th Pennsylvania Volunteers, is hereby ordered to take command of the musicians of the several regiments in this Brigade for the purpose of drill and instruction.",
+"note": "The Story of Our Regiment (148th Pennsylvania, 1904): Special Orders No. 1 of the First Brigade, Hancock's Division, near Falmouth, 7 January 1863 (Colonel G. Van Schaack): the drum major of the 148th Pennsylvania is to take command of the musicians of the several regiments of the brigade for drill and instruction, and 'the various drum corps will report to him accordingly'. The order is of the winter before the campaign; the writer says the field music of the 148th afterwards took precedence on all occasions of parade and ceremony in the brigade and division. Inferred. Scope of the passage: one brigade, the First Brigade of Hancock's Division, Second Corps.",
+"anchor": [
+{
+"text": "The various drum corps will report to him accordingly.",
+"offset": 803153
+}
+],
+"as_of_basis": [
+{
+"day": "1863-01-07",
+"offset": 802880,
+"text": "January 7th, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0229",
+"line": {
+"type": "evidence",
+"id": "army-hq:0229",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "in the remainder of the campaign of 1863, in the regiment's drum corps, the discipline was lax; being in the rear of the lines and left frequently to their own resources, their duties consisted principally in drawing rations and eating them"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0176",
+"report_id": null,
+"offset": 814819,
+"quote": "In the remainder of the campaign of 1863 during the manoeuv ring of the Army, the discipline of the drum corps was lax ; being in the rear of the lines and left frequently to their own resources, their duties consisted principally in drawing rations and eating them.",
+"note": "The Story of Our Regiment (148th Pennsylvania, 1904), in the account of the drum corps (part 2, by William P. Harpster, Principal Musician of the regiment, who begins at his promotion of 1 August 1863 and the regiment's camp near Bealton Station): during the remainder of the campaign of 1863, in the manoeuvring of the army, the regiment's drum corps, being in the rear of the lines and left to its own resources, was lax in discipline and its duties consisted principally in drawing rations and eating them. The period follows the battle (August 1863 onward); the passage prints no day. The field music are the regiment's musicians. Scope of the passage: one regiment, the 148th Pennsylvania (its drum corps)."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0203",
+"line": {
+"type": "evidence",
+"id": "army-hq:0203",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the members of the regimental band called to assist the Medical Department at Gettysburg, detailed for service at the 12th Corps Field Hospital"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0178",
+"report_id": null,
+"offset": 515959,
+"quote": "at Gettysburg he, like other members of the regimental band, was called to assist the Medical Department, and in that capacity was detailed for service at the 12th Corps Field Hospital.",
+"note": "The Dutchess County Regiment (150th New York, 1907), in the biography of a member of the regimental band: 'at Gettysburg he, like other members of the regimental band, was called to assist the Medical Department, and in that capacity was detailed for service at the 12th Corps Field Hospital'. The musicians of the regimental band of the 150th New York served as hospital hands at Gettysburg. Inferred. Scope of the passage: one regiment, the 150th New York (its regimental band)."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0210",
+"line": {
+"type": "evidence",
+"id": "army-hq:0210",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "present in line of battle with company, three officers and 55 men; on detached duty, 13 men; musicians, two"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "army-hq:0179",
+"report_id": null,
+"offset": 341457,
+"quote": "present in line of battle with company, three officers and 55 men; on detached duty, 13 men; musicians, two; absent sick, 15; killed July 2, 1863, three men",
+"note": "Stewart, History of the 140th Pennsylvania (1912), in the account of a company at Gettysburg: 'present in line of battle with company, three officers and 55 men; on detached duty, 13 men; musicians, two; absent sick, 15; killed July 2, 1863, three men'. Two musicians of the company are counted apart from the 55 men of the line and the 13 detached. Inferred. Scope of the passage: one company of the 140th Pennsylvania."
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0212",
+"line": {
+"type": "evidence",
+"id": "army-hq:0212",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "bands playing down in the field; the musicians utilized to bear away the wounded and to cover up the dead"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0180",
+"report_id": null,
+"offset": 252555,
+"quote": "The bands were playing down in the field. This was one of the very few times when any music was heard on battle-field, save that of cannon and rifle, of shot and shell. In time of action men were needed for other purposes than to make pleasing music ; and the musicians were utilized \" to bear away the wounded, and to cover up the dead.\"",
+"note": "Simons, History of the 125th New York (1888), on the regiment's position at Gettysburg on the left of Cemetery Hill with the Bryan house and Ziegler's Grove to its right: the bands were playing down in the field, and the musicians were utilized to bear away the wounded and to cover up the dead. The passage as read carries no day. Scope of the passage: one regiment, the 125th New York (its bands and musicians).",
+"anchor": [
+{
+"text": "and placed on the left of Cemetery Hill, with the Bryan house and Ziegler",
+"offset": 252441
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0217",
+"line": {
+"type": "evidence",
+"id": "army-hq:0217",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the Brigade Band struck up a lively air when the regiment entered the grounds selected for its resting place"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-06",
+"source_id": "army-hq:0181",
+"report_id": null,
+"offset": 206043,
+"quote": "erick City, Md., on the 6th of July, 1863.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 193,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 193,
+"dpi": 300,
+"pdf": "tmp/kit-us-12c/lib/reminiscencesofw00toom.pdf",
+"pdf_sha256": "f9058f1de33e99ecc03595c08c0ab094fd1f70c677dfcd0c282aa4b1d357d427",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/army-hq-0217.png",
+"sha256": "71f47b270f30325c7a0927d4aa1c2b3db29e4c724c9470c9829a23a4d47051c0",
+"box": [
+170,
+628,
+1270,
+692
+]
+},
+"ocr_reading": "erick City, Md., on the Gth of July, 1SG3-",
+"printed_reading": "erick City, Md., on the 6th of July, 1863.",
+"changes": [
+{
+"ocr": "Gth",
+"printed": "6th"
+},
+{
+"ocr": "1SG3-",
+"printed": "1863."
+}
+]
+},
+"note": "Toombs, Reminiscences of the War (13th New Jersey, 1876), on the march back to Frederick City: the paragraph dates the march of thirty-two miles from Littlestown to Frederick City 'on the 6th of July, 1863' (the quote: the text layer prints the day as Gth and the year as 1SG3-, and the scan of p. 87 reads 6th and 1863), and at about eight o'clock at night the regiment neared Frederick City and the Brigade Band struck up a lively air (anchor); the next sentence of the page dates the following march through Frederick as 7 July, which confirms the day. as_of is the day of the march. The Brigade Band is the brigade's musicians. Scope of the passage: one brigade, the brigade of the Thirteenth New Jersey (its brigade band).",
+"anchor": [
+{
+"text": "every man was infused with new life as the Brigade Band struck up a lively air when we entered the grounds selected for our resting place.",
+"offset": 206651
+}
+],
+"waive_rules": {
+"CROP_TOKEN_MISSING": "The stored crop shows the line's own row ('erick City, Md., on the 6th of July, 1863. There was in-'), read by eye at 300 dpi; the print of the page is faint.",
+"CROP_TOKEN_ABSENT": "the crop was viewed at 300 dpi: it shows 'erick City, Md., on the 6th of July, 1863.' (the left edge is clipped at 'Fred'); the corrected tokens 6th and 1863 are legible and neither engine reads them on the worn print"
+}
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0215",
+"line": {
+"type": "evidence",
+"id": "army-hq:0215",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the brigade was composed of the 60th, 71st, 72d and 106th regiments and a Brigade Band"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-28",
+"source_id": "army-hq:0182",
+"report_id": null,
+"offset": 312923,
+"quote": "the brigade was composed of \u2014 1 Total Present ; and Absent. Present. Officers. Men. General Staff. 60th P. V. 71st P. Y. 72d P. Y. 106th P. Y. Brigade Band.",
+"note": "Banes, History of the Philadelphia Brigade (1876), at the change of command on 28 June 1863: 'At the time General Webb reported for duty, the brigade was composed of' the table of regiments, which lists a Brigade Band after the 60th, 71st, 72d and 106th Pennsylvania. The figures of the table are garbled in the printed text read and are not used. The Brigade Band is the brigade's musicians. Scope of the passage: one brigade, the Philadelphia Brigade (Webb's, Second Corps).",
+"anchor": [
+{
+"text": "At the time General Webb reported for duty",
+"offset": 312871
+}
+],
+"as_of_basis": [
+{
+"day": "1863-06-28",
+"offset": 313902,
+"text": "June 28th, 1863"
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0218",
+"line": {
+"type": "evidence",
+"id": "army-hq:0218",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the drum corps and the color guard of the Eighty-third sent for to come to the front of the brigade with their flag"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0183",
+"report_id": null,
+"offset": 615162,
+"quote": "Just before reaching Hanover Vincent sent back for the drum corps and the color guard of the Eighty-third to come to the front of the brigade with their flag.",
+"note": "Norton, The Attack and Defense of Little Round Top (1913), in the notice of Colonel Strong Vincent (Third Brigade, First Division, Fifth Corps): when after a long march the brigade bivouacked just before reaching Hanover and news came of the battle at Gettysburg, the brigade was formed and Vincent sent back for the drum corps and the color guard of the 83rd Pennsylvania. The passage prints the day as 'July i' (OCR of July 1). The drum corps is the regiment's musicians. Scope of the passage: one regiment, the 83rd Pennsylvania (its drum corps, Vincent's brigade, Fifth Corps).",
+"anchor": [
+{
+"text": "news came of the battle at Gettysburg, with the order to continue the march in that direction",
+"offset": 614993
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0219",
+"line": {
+"type": "evidence",
+"id": "army-hq:0219",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "bands of sixteen musicians known as Brigade Bands; the band attached to this brigade remained in service until the close of the war"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0184",
+"report_id": null,
+"offset": 185424,
+"quote": "authorized the raising of Hands of sixteen musicians",
+"note": "Record of Officers and Men of New Jersey in the Civil War, vol. 1, in the account of the First Brigade, New Jersey Volunteers: General Orders No. 91 (Adjutant General's Office, Washington, 1862) repealed the act authorizing bands of twenty-four musicians for each regiment, and the act of July 1862 authorized bands of sixteen musicians known as Brigade Bands; the band attached to the brigade remained in service until the close of the war. The OCR of the passage reads 'Hands' for bands. Scope of the passage: the First Brigade, New Jersey Volunteers (its brigade band), and the brigade bands in general.",
+"anchor": [
+{
+"text": "to be known as Brigade Bands.",
+"offset": 185518
+},
+{
+"text": "Under the provisions of said act, the Hand attached to this",
+"offset": 185554
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0220",
+"line": {
+"type": "evidence",
+"id": "army-hq:0220",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the First Vermont Brigade Band mustered into the United States service at Brattleboro on May 26, 1863 and joined the brigade at White Oak Church"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-05-26",
+"source_id": "army-hq:0185",
+"report_id": null,
+"offset": 4248078,
+"quote": "It was mustered into the United States service at Brattleboro, Vt., May 26, 1863. They immediately joined the brigade at White Oak Church",
+"note": "Revised Roster of Vermont Volunteers (1892), the article 'The First Brigade Band' by Nelson Adams, band master of the First Vermont Brigade: after the band of the Third Vermont was disbanded in August 1862 under General Orders of the War Department, the First Vermont Brigade Band was enlisted, mustered at Brattleboro on 26 May 1863 and joined the brigade at White Oak Church; it is the brigade's musicians. Scope of the passage: one brigade, the First Vermont Brigade (its brigade band).",
+"anchor": [
+{
+"text": "BAND MASTER FIRST VERMONT BRIGADE.",
+"offset": 4247533
+}
+]
+}
+},
+{
+"sample": "fp",
+"id": "army-hq:0221",
+"line": {
+"type": "evidence",
+"id": "army-hq:0221",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "brigade and division bands were all that were allowed after the first year"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0186",
+"report_id": null,
+"offset": 443297,
+"quote": "after the first year brigade and division bands were all that were allowed.",
+"note": "Parker, History of the Twenty-second Massachusetts (1887), on the discharge of the regimental band on 11 August 1862 by General Orders: the regiment's musicians had been of little service since Yorktown except as hospital attendants and in the ambulance and stretcher corps, and the author adds that after the first year brigade and division bands were all that were allowed. The musicians are the regiment's band. Scope of the passage: one regiment, the Twenty-second Massachusetts (its regimental band). The sentence is the author's remark after the discharge of the band (the anchor prints 'Aug. 11 the band was discharged by General Orders') and prints no day of its own, so the line carries no as_of.",
+"anchor": [
+{
+"text": "Aug. 11 the band was discharged by General Orders",
+"offset": 442866
+}
+]
+}
+}
+]

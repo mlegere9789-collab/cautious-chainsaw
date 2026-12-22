@@ -1,0 +1,130 @@
+{
+ "batch": "b00",
+ "reader": "first reader (qc28-b00)",
+ "snapshot": "d9a24301d27071efa439705d8b92a29dba99092a",
+ "lines": 68,
+ "counts_total": {
+  "ok": 53,
+  "defect": 7,
+  "borderline": 8
+ },
+ "counts_by_sample": {
+  "main": {
+   "ok": 36,
+   "defect": 3,
+   "borderline": 5
+  },
+  "s1": {
+   "ok": 9,
+   "defect": 3,
+   "borderline": 2
+  },
+  "s2": {
+   "defect": 1,
+   "ok": 8,
+   "borderline": 1
+  }
+ },
+ "defects": [
+  {
+   "id": "us-3c-1d:0151",
+   "sample": "main",
+   "class": "note",
+   "what": "Note puts in quotation marks, as Nelson's words (R136 p.497), 'in support of a battery' for the 3d; Nelson prints 'ordered forward with the brigade to support a"
+  },
+  {
+   "id": "us-3c-1d:0154",
+   "sample": "s1",
+   "class": "note",
+   "what": "Note quotes Tippin (R138 p.499) as 'Captain McLearn and Lieutenants Black and Reynolds all fell close to the enemy while cheering on their men'; the report prin"
+  },
+  {
+   "id": "cs-cav:0254",
+   "sample": "s2",
+   "class": "note",
+   "what": "Note cites 'the Cavalry Division's list of captures, OR27-2 p. 719'; report No. 566 (Cooke, arms captured at Brandy Station) is printed wholly on p. 720 (scan: "
+  },
+  {
+   "id": "cs-cav:0253",
+   "sample": "main",
+   "class": "note",
+   "what": "Same as cs-cav:0254: note cites the Cavalry Division's list of captures (Cooke, No. 566) as 'OR27-2 p. 719'; it is printed on p. 720. Value (Colt's army pistols"
+  },
+  {
+   "id": "us-1c:0692",
+   "sample": "main",
+   "class": "value.note",
+   "what": "value.note says the arms were received 'at Camp Moore near the Capitol, October 1861'. The 88th PA history (Vautier) has the regiment leave Camp Moore (Kendall "
+  },
+  {
+   "id": "us-2c-1d:0432",
+   "sample": "s1",
+   "class": "tier",
+   "what": "Quote 'in addition to their sixty rounds, etc., to carry a full uniform...' is the address's description of how 'the discipline of the Potomac army was very str"
+  },
+  {
+   "id": "us-3c-2d:0175",
+   "sample": "s1",
+   "class": "note",
+   "what": "Note says 'the 3 July of the heading is the date of the dedication address'. The address that holds the quote is Maj. Gen. George H. Sharpe's at the dedication "
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-3c-1d:0149",
+   "sample": "main",
+   "class": "as_of",
+   "what": "Quote is a moment sentence ('We went into action with about 450 rifles'); under DEC-QC23-MOMENT the strength at going into action takes the day of entry, which "
+  },
+  {
+   "id": "us-3c-1d:0115",
+   "sample": "main",
+   "class": "note",
+   "what": "Value/row/tier fine: scan p.177 'THIRD ARMY CORPS ... Staff' shows 2 in the wounded-officers column and aggregate 2. But the note's 'not engaged on 1 July' sent"
+  },
+  {
+   "id": "us-3c-1d:0344",
+   "sample": "main",
+   "class": "note",
+   "what": "Note says Trepp's report 'is of one day of loss' and in the same breath cites a 4 July loss ('we lost 3 men wounded', p.518); under DEC-QC23C-NOLOSSDAY the days"
+  },
+  {
+   "id": "us-2c-2d3d:0151",
+   "sample": "main",
+   "class": "basis",
+   "what": "Maine at Gettysburg p.290 prints only 'The regiment numbered four hundred and five, men and officers' in the introductory paragraph on Colonel Heath, with no da"
+  },
+  {
+   "id": "us-art-reserve-horse:0128",
+   "sample": "s2",
+   "class": "value",
+   "what": "Crop confirms the quote (1+6 killed, 2 officers + 6 NCOs + 9 men wounded, '2 taken prisoners'; 'C' = 6). missing.enlisted 2: the sentence prints '2 taken prison"
+  },
+  {
+   "id": "cs-heth:0129",
+   "sample": "s1",
+   "class": "note",
+   "what": "Facts check out on the scan/held text (Heth R549 p.638: 'Colonel Leventhorpe, of the Eleventh North Carolina Regiment, was wounded, and Major Ross killed'; repo"
+  },
+  {
+   "id": "cs-anderson:0160",
+   "sample": "s1",
+   "class": "as_of",
+   "what": "Wright's report (R539 p.622) says Gibson assumed command in Wright's absence and that Wright found the brigade 'on returning to the command at 7 a.m. on July 2'"
+  },
+  {
+   "id": "cs-mclaws:0130",
+   "sample": "main",
+   "class": "note",
+   "what": "Figure, scope, as_of (31 May) and tier are right: table p.368 McLaws 7,311 + Pickett 5,200 + Hood 7,720 + Arty. Battns. 1,000 = Totals 21,231; 11 brigades, 5 ba"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every Official Records scan needed (OR27-1/2/3), the held PA at Gettysburg vol. 2, NY at Gettysburg vol. 2 and Georg's NPS typescript were rendered and read by eye. Facts from held histories whose scan was not rendered (Willson 126th NY, Cook 12th Mass., 146th NY history, Owen Washington Artillery, Stevens USS, Early 1912, Weaver in CEM-REPORT-1867, MN-1ST-1916, Ward 106th PA) were read on the text layer only and none rests on a digit; they are not flagged unreadable.",
+ "method": "Each line read fully against the frozen snapshot text (batches/b00.json, source offsets); 300 dpi crops of the located row read by eye for every digit, ordinal, day and name letter that decides a claim; stored digit-reads crops viewed for every image_read line; notes' secondary citations (reports, pages, quotations) re-found in the held text.",
+ "side_findings": [
+  "qc25/FIGURETOKENS-HELD.json row for us-6c:0200 maps the quote to leaf 566 / p.1086 (the 71st PA letter); the quote is on leaf 573 / p.1093 (82nd PA letter): the line is right, the table row is misaligned.",
+  "us-3c-2d: the monument inscription of the 120th NY (NY at Gettysburg vol. 2 p.813: 'present for duty 30 officers, 397 men; total 427') is not carried as a strength line (see us-3c-2d:0175).",
+  "NY2-S025 (NY-GB-1900-v2) opens with the 119th NY heading 'July 3, 1888' but holds the 120th NY address headed 'June 25, 1889' (Sharpe)."
+ ]
+}

@@ -1,0 +1,12 @@
+Q04 dense over S* on this tree (tmp/r9mine), run through tools/horde/bench.sh under tools/horde/memcap.py:
+  verdict FAIL, 5,120 items: PASS 5,119, FAIL 1, NOT-RUN 0, BLOCKED-INPUT 0; 6,622 s; peak resident set 1,717 MB of the 9,500 MB cap (not stopped by the cap).
+  (Round 8: the dense run was killed by the container before it wrote anything; its coarse run had 185 NOT-RUN items.)
+The one FAIL is Q04/S*/factorisation: 10 scenarios of the gun conflicts (CF-GUN-1C-2JUL-DUEL=own, CF-GUN-6ME-2JUL=dow, CF-GUN-ANDREWS-2JUL=brown,
+  CF-GUN-PEACH-END=own and =mcgilvery, CF-GUN-RIGBY-3JUL=rigby, CF-GUN-XII-START=geary, candy, slocum, williams) change 14 gun batteries that the dependency map
+  does not list as depending on those conflicts. It is NOT new:
+  - round 8's coarse run of the clean round-8 HEAD (round8/gates/q04c-base/Q04.json.gz) has the same item FAIL with the same 10 scenarios;
+  - hash level, clean base worktree against this tree, for those 10 scenarios (run of q04_arrival.mjs --grid coarse --only <the 10> in both trees):
+    the sets of units whose behaviour differs from the default are identical in all 10 (2, 1, 1, 3, 2, 1, 4, 4, 4, 4 units), no unit differs only in one tree.
+  The dependency map and the factorisation rule were not touched in this round. It stays an open gate failure (a data question of the gun conflicts' dependencies), not lowered.
+cross_check_with_check_arrivals: 726 compared, 0 differences.
+Not done: the dense Q04 on the clean base tree for a line-by-line item diff (a second 110 minutes); the evidence above (round 8's coarse run, the hash-level sets) is what stands in for it.

@@ -1,0 +1,38 @@
+{
+ "batch": "b016",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 62,
+  "defect": 3,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-3c-2d:0049",
+  "us-3c-2d:0012",
+  "us-art-corps:0009"
+ ],
+ "borderline_ids": [
+  "us-3c-2d:0031",
+  "us-3c-2d:0034",
+  "us-3c-2d:0066"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: all 68 lines are rows of the organization table OR27-1-R009 pp. 160-161 (pdf 184-185 of the held scan cu31924077699761.pdf, leaf+1 rule); every name, initial and numeral was read by eye on the 300 dpi render; the 120th New York address was read on NY-GB-1900-v2 pdf 394 (printed p.819)",
+ "classes": {
+  "note_wrong_source_named": 1,
+  "designation_nickname_unsourced": 1,
+  "note_wrong_statement_tier": 1,
+  "note_silent_repeat": 1,
+  "value_detail_dangling_reference": 1,
+  "anchor_shows_second_asterisk": 1
+ },
+ "notes": [
+  "All 68 quotes found at their offsets (27 differ from the layer only by the declared name/figure corrections, whitespace or hyphenation); printed_page 160 (66 lines) and 161 (3 art-corps lines) confirmed on the scan; every surname, given name, initial and ordinal of the 68 rows matches the scan (Tappen R., Gilkyson R., Farnum, Burns, Francine, Langston, Sewell, Isaac Rogers, Carr, Brewster, Burling).",
+  "us-3c-2d:0049: the Tappen 'Rudolph' sentence is the 120th New York monument address (Sharpe), NY-GB-1900-v2 pp. 819-820, not an Excelsior address.",
+  "us-3c-2d:0012: 'Excelsior Brigade' is in the designation and detail but printed nowhere on the table pages; DEC-QC24C-TABLEHEADING removed it from the regiment rows only.",
+  "us-art-corps:0009: sibling of 0008/0010 without the heading anchor; note calls the unit a battery.",
+  "Out of batch, seen on the scan: the table prints 'New Jersey Light, 2d Battery' (text layer '3d'); sibling us-art-corps lines of that battery should be read by their own batch."
+ ]
+}

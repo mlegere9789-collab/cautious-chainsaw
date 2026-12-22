@@ -1,0 +1,76 @@
+{
+ "batch": "b03",
+ "lines": 68,
+ "counts_by_sample": {
+  "main": {
+   "ok": 28,
+   "defect": 1,
+   "borderline": 1
+  },
+  "s1": {
+   "defect": 3,
+   "ok": 25,
+   "borderline": 3
+  },
+  "s2": {
+   "ok": 7
+  }
+ },
+ "counts_total": {
+  "ok": 60,
+  "defect": 4,
+  "borderline": 4
+ },
+ "defects": [
+  {
+   "id": "us-2c-1d:0169",
+   "sample": "s1",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-3c-1d:0436",
+   "sample": "s1",
+   "class": "note_citation_and_unsupported_words"
+  },
+  {
+   "id": "us-12c:0292",
+   "sample": "main",
+   "class": "value_overstates_quote"
+  },
+  {
+   "id": "us-3c-2d:0190",
+   "sample": "s1",
+   "class": "day_too_wide"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-1c:0150",
+   "sample": "s1",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-1c:0273",
+   "sample": "s1",
+   "class": "day_span_wide_waiver_assumes"
+  },
+  {
+   "id": "us-art-corps:0260",
+   "sample": "main",
+   "class": "rank_not_as_fully_printed"
+  },
+  {
+   "id": "us-1c:0737",
+   "sample": "s1",
+   "class": "day_too_wide_arguable"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "None unreadable. Scans opened and read by eye for the digit/ordinal/name tokens that decide a claim: OR27-1 pp.116,152,160,178,243,282,384,788,889 and OR27-2 pp.329,333,340 (kit_evidence_lib image, 200-300 dpi); the stored 300 dpi crops under digit-reads/ for the 12 image_read lines; held PDFs for Fox pp.297,117,418, NY at Gettysburg v1 p.311, v2 pp.667,854, v3 p.987, Maine at Gettysburg p.42, McClellan p.319, Alexander p.435, Confederate Military History XI p.156. Checked in the text layer only (no decisive digit/ordinal, or no scan page located): the words of us-1c:0489 (Schell), us-1c:0689 (Bates; page headers 489/490 bracket the quote), us-1c:0216 (Curtis), us-3c-2d:0003 (Bartlett), cs-pender:0007, cs-heth:0098, us-5c:0214 (the 358 itself was read on its crop), PA-GB-1904 p.566, PA-GB-1914a p.543, BL-3 p.355, NJ-TOOMBS, MN-1ST-1916 p.345 (262 also spelled out on the same page), Kepler us-2c-2d3d:0449; none of their claims turns on a misreadable digit.",
+ "method": "Snapshot d9a24301 equals the working tree for kit/evidence/*.jsonl (git diff empty); read-only; renders deleted at the end.",
+ "borderline_declared_conventions_not_flagged": [
+  "rank_printed 'Maj. Gen.' beside an anchor printing 'Major General' (us-3c-1d:0324; DEC-QC22-RANKFORM left as cosmetic)",
+  "table-row span 1-3 July for organization-table lines (DEC-QC19-HEADING)",
+  "return-row span 1-4 July (DEC-QC19-HEADING / DEC-QC20-ROWDAY)"
+ ]
+}

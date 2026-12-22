@@ -1,0 +1,33 @@
+{
+ "batch": "b026",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 64,
+  "defect": 0,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [],
+ "borderline_ids": [
+  "us-1c:0187",
+  "us-1c:0203",
+  "us-1c:0214",
+  "us-1c:0380"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every digit-, ordinal- and name-bearing line was read by eye on the held scan OR27-1 (tmp/kit-plan/or27-pdf/cu31924077699761.pdf, pdf pages 192, 197, 198 at 300 dpi); all 68 quotes were found at their stored offsets in the held text layer (whitespace-normalised) and the printed pages 168, 173, 174 were confirmed on the scan. Every casualty row was re-added (all cells add; brigade, division and corps-level sums checked: Meredith 1,153; Cutler 1,002; First Division 2,155; Paul 1,041; Baxter 648; Second Division 1,690 = 1,041+648+1; Biddle 898; Stone 853; Stannard 351; Third Division 2,103 = 898+853+351+1).",
+ "classes": {
+  "anchor_wrong_unit": 1,
+  "scope_paraphrase": 1,
+  "note_citation_vague": 1,
+  "note_report_id": 1,
+  "tier_unit_not_named": 1
+ },
+ "notes": [
+  "No defect: all 41 us-1c casualty rows and 27 art-reserve rows agree with the scan in figures, names, ranks, initials and page.",
+  "Outside the batch (sibling, not judged here): us-1c:0283 (Wister p.334, 828) carries no conflict key while its twin us-1c:0452 (same quote) carries key us-1c-3d-stone|casualties|loss-at-gettysburg alt B.",
+  "us-1c:0187 and 0193 share the 11th Pennsylvania footnote (p.173 double-dagger, p.174 asterisk, same words); only 0187 states it in its scope; 0193 (Baxter total, which holds the 11th Pennsylvania's pre-transfer 117) has no scope string - left ok, a reader may want a scope there.",
+  "OR27-1-R378 as a citation of the Veazey report is an index-segment id used by the lines of us-cav and us-art-reserve-horse too (pp.1045-1059)."
+ ]
+}

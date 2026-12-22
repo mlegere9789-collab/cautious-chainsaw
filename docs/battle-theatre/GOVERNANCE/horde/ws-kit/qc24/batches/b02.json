@@ -1,0 +1,2847 @@
+[
+{
+"sample": "s1",
+"id": "us-5c:0195",
+"line": {
+"type": "evidence",
+"id": "us-5c:0195",
+"unit_id": "us-5c-2d-burbank-7us",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 10
+},
+"wounded": {
+"officers": 3,
+"enlisted": 43
+},
+"missing": {},
+"total": null,
+"period": "1863-07-02",
+"scope": "7th United States",
+"note": "Hancock; the footnote of the report points to the revised statement on p. 179."
+},
+"basis": "report_statement",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R213",
+"printed_page": 648,
+"offset": 2271461,
+"quote": "The loss was 1 officer (Lieutenant Miller) killed and 3 wounded; 10 enlisted men killed and 43 wounded;",
+"note": "Hancock; the footnote of the report points to the revised statement on p. 179; the return gives 1 + 11 killed, 3 + 42 wounded and 2 missing, 59 in all, for 1 to 4 July (the row of OR27-1-R013 p. 179, alternative A of the conflict set), and the two figures are carried side by side with neither chosen.",
+"anchor": [
+{
+"text": "Beport of Capt, David P. Hancock, Seventh U. S. Infantry. Camp NEAE Berlin, Md., July 17, 1863. Sir: In compliance with circular, I have the honor to make the following report relative to the late operations of this regiment : After leaving the Rappahannock and making the usual marches incident to following an advancing enemy, some of them being unusually severe, we arrived in front of the enemy on July 2,",
+"offset": 2268957
+}
+],
+"conflict": {
+"key": "us-5c-2d-burbank-7us|casualties|loss-at-gettysburg",
+"alt": "B"
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-cav:0143",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0143",
+"unit_id": "CS.CAV.11VA",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 1
+},
+"wounded": {
+"total": 49
+},
+"missing": {},
+"total": 50,
+"period": "1863-06-09/1863-08-01",
+"scope": "regiment",
+"row": [
+1,
+49,
+50
+],
+"row_columns": [
+"killed",
+"wounded",
+"aggregate"
+],
+"label_read": "11th Virginia"
+},
+"basis": "casualty_return",
+"tier": "inferred",
+"as_of": "1863-06-09/1863-08-01",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 335,
+"offset": 1259817,
+"quote": "11th Virginia",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 341,
+"dpi": 250
+},
+"note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The period covers the fights at Brandy Station, Aldie, Middleburg and Upperville before the march into Pennsylvania as well as Gettysburg."
+}
+},
+{
+"sample": "main",
+"id": "us-cav:0187",
+"line": {
+"type": "evidence",
+"id": "us-cav:0187",
+"unit_id": "us-cav-1d-merritt-6us",
+"field": "strength",
+"value": {
+"low": 254,
+"high": 254,
+"men": "officers_and_men",
+"officers": 12,
+"enlisted": 242,
+"scope": "regiment, marched out for the operations of 21 June (Upperville)"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-06-21",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R342",
+"printed_page": 947,
+"offset": 3334815,
+"quote": "The regiment marched out 12 commissioned officers and 242 enlisted men strong.",
+"note": "Captain Cram's report, dated 23 June (Camp near Aldie), of the operations of 21 June (Upperville): the OCR reads June 31 in the sentence naming the operations and the scan reads June 21. The text layer prints 13 officers and 343 enlisted men; the page prints 12 officers and 242 enlisted men.",
+"anchor": [
+{
+"text": "commanded by Captain Claflin, on more favorable",
+"offset": 3333944
+},
+{
+"text": "and went into bivouac on the hither side of the town of Upperville. The regiment marched out 13 commissioned",
+"offset": 3334733
+}
+],
+"waive_rules": {
+"ASOF_SRC_DAY": "Captain Cram's report names the operations as of 'June 21' on the scan (the OCR prints 'June 31', as the note says); the garbled day cannot be matched by the rule."
+},
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 971,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 971,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-cav-0187.png",
+"sha256": "458eb49b2bec855920bf859727f8014351842ecb65ed342fb3b786de26c360cb",
+"box": [
+149,
+2169,
+1519,
+2344
+]
+},
+"ocr_reading": "The regiment marched out 13 commissioned officers and 343 enlisted men strong.",
+"printed_reading": "The regiment marched out 12 commissioned officers and 242 enlisted men strong.",
+"changes": [
+{
+"ocr": "13",
+"printed": "12"
+},
+{
+"ocr": "343",
+"printed": "242"
+}
+]
+}
+}
+},
+{
+"sample": "s1",
+"id": "us-2c-2d3d:0112",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0112",
+"unit_id": null,
+"unit_name": "First Brigade staff (Second Division)",
+"parent_unit_id": "us-2c-2d-harrow",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"officers": 1
+},
+"missing": {},
+"total": 1,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade staff",
+"row": [
+null,
+null,
+1,
+null,
+null,
+null,
+1
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Staff (First Brigade)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 176,
+"offset": 585566,
+"quote": "Staff 1 11 8",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 200,
+"dpi": 300
+},
+"checks": [
+"the 1 figures add to the printed aggregate 1"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi). The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "main",
+"id": "us-3c-1d:0305",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0305",
+"unit_id": "us-3c-1d-trobriand-5mi",
+"field": "ammunition",
+"value": {
+"rounds_on_hand": 40,
+"note": "per man: \"The 40 rounds of ammunition are exhausted\" in the account of the fight at the wood west of the wheat field; the cartridge boxes of the dead were rifled"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S005",
+"printed_page": "99-104",
+"offset": 193404,
+"quote": "The 40 rounds of ammunition are exhausted",
+"note": "Matthews, memorial address at the 5th Michigan's monument (MI-GB-1889 pp. 99-104; the page model gives the range): the forty rounds a man carried were spent in the fight. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July 1863: the monument address is of the second day's fight; the same page prints \"July 2nd\" for that afternoon."
+}
+},
+{
+"sample": "main",
+"id": "us-art-reserve-horse:0090",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0090",
+"unit_id": "US.ART.9th_Mich",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"enlisted": 4
+},
+"missing": {},
+"total": 5,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+1,
+null,
+4,
+null,
+null,
+5
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "9th Michigan"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 186,
+"offset": 605695,
+"quote": "Capt. James M. Robertson.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 210,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 5"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 186); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR garbles the label of the row (a bullet and a letter before th Michigan); the quote is the commander line that heads the block. The row is named by its printed label, '9th Michigan' (read on the scan, p. 186), under the heading 'Horse Artillery. First Brigade. Capt. James M. Robertson.'. The unit was not engaged on 1 July: Robertson's report has his First Brigade, Horse Artillery, marching from its camp at Taneytown at 11.30 p. m. on 1 July and, on 2 July, having 'arrived near the battle-ground of Gettysburg at 6.30 a. m. on the 2d', where it held its batteries in reserve until nearly dark (OR27-1-R368 p. 1021); Daniels's own report has the battery ordered to General Newton at noon on 3 July, so that its first action is of that day (OR27-1-R369 p. 1022), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"waive_rules": {
+"TIER_UNIT": "The row is named by its printed label, '9th Michigan' (label_read, read on the scan); the rule's terms for a battery (its commander's surname) are not printed in the row, and the quote is the commander line of the block."
+}
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-1d:0204",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0204",
+"unit_id": "us-3c-1d-graham-68pa",
+"field": "officer",
+"value": {
+"name": "John J. Fenlin, Jr.",
+"rank": "Lieutenant",
+"role": "company",
+"event": "wounded"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R138",
+"printed_page": 499,
+"offset": 1740512,
+"quote": "Lieutenant-Colonel Reynolds, Major Winslow, Captains Funston, Young, and Fulmer, and Lieutenants [John J. ] Fenlin, jr. , Ealer, Guest, Porter, and Heston, all wounded",
+"note": "Tippin's report (OR27-1-R138 p. 499); the first name is given only for Fenlin (in brackets in the report). The regiment's address names Lieutenant-Colonel Reynolds and Major Winslow among the wounded (PA-GB-1914a p. 397). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July: Tippin's report (OR27-1-R138 pp. 498-500) begins its narrative 'On the morning of July 2' and prints the regiment's fight on that day (the position in which General Graham was wounded and 'directed me to take command and fight on', 'We held the position as long as it was possible to hold it', 'the ranks very much decimated by the fire of the enemy'), then 'bivouac for the night'; for the 3d it prints only that the regiment moved with the division, 'stack arms', formed line of battle 'supporting a part of the Fifth Army Corps' and stood 'in support of a battery' until evening, with no fight and no loss of the 3d, and it has no entry for 1 July. The closing paragraph names the wounded without a day, so the report does not name the man's day: the day is read from its narrative, in which every loss of the regiment is of the 2d."
+}
+},
+{
+"sample": "main",
+"id": "cs-anderson:0113",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0113",
+"unit_id": "cs-3c-anderson-perry-8fl",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 10
+},
+"wounded": {
+"total": 84
+},
+"missing": {},
+"total": 94,
+"period": "1863-07-01/1863-07-03",
+"scope": "regiment",
+"row": [
+10,
+84,
+null,
+94
+],
+"row_columns": [
+"killed",
+"wounded",
+"missing",
+"aggregate"
+],
+"label_read": "8th Florida"
+},
+"basis": "corrected_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 343,
+"offset": 1275478,
+"quote": "8th Florida",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 349,
+"dpi": 250
+},
+"note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"conflict": {
+"key": "cs-3c-anderson-perry-8fl|casualties|loss-1863-07-01_to_1863-07-03",
+"alt": "C"
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-cav:0044",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0044",
+"unit_id": "cs-cav-flee-3va",
+"field": "roster",
+"value": {
+"designation": "3rd Virginia Cavalry",
+"kind": "regiment",
+"place": "Fitz. Lee's Brigade",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 290,
+"offset": 1106985,
+"quote": "3d Virginia, Col. Thomas H. Owen.",
+"note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The text layer prints the colonel's name \"Thoiaas\"; the page prints \"Thomas H. Owen\".",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 296,
+"dpi": 300
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-johnson:0028",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0028",
+"unit_id": "cs-2c-johnson-stonewall-27va",
+"field": "commander",
+"value": {
+"name": "D. M. Shriver",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 286,
+"offset": 1095621,
+"quote": "27th Virginia. Lieut. Col. D. M. Shriver.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 292,
+"dpi": 130
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan."
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-2d:0038",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0038",
+"unit_id": "us-3c-2d-brewster-71ny",
+"field": "roster",
+"value": {
+"designation": "71st New York Infantry (2d Excelsior)",
+"kind": "regiment",
+"place": "Second Brigade",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 160,
+"offset": 549261,
+"quote": "71st New York, Col. Henry L. Potter.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg))."
+}
+},
+{
+"sample": "main",
+"id": "us-3c-2d:0075",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0075",
+"unit_id": "us-3c-2d-carr-11nj",
+"field": "commander",
+"value": {
+"name": "Robert McAllister",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "commanding the regiment",
+"change": {
+"event": "wounded",
+"detail": "twice wounded"
+}
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R160",
+"printed_page": 544,
+"offset": 1906497,
+"quote": "Col. Robert McAllister, commanding Eleventh New Jersey Volunteers, twice wounded",
+"supersedes": "us-3c-2d:0026",
+"note": "Carr's report (OR27-1-R160 p. 544); McAllister's own report (R164 p. 553) says he fell wounded after ordering \"Fire!\". The sentence names no day; as_of is 2 to 3 July 1863: Carr's report has the brigade reaching Gettysburg at 1.30 a.m. on 2 July."
+}
+},
+{
+"sample": "s1",
+"id": "us-12c:0146",
+"line": {
+"type": "evidence",
+"id": "us-12c:0146",
+"unit_id": "us-12c-1d-colgrove-13nj",
+"field": "strength",
+"value": {
+"low": 347,
+"high": 347,
+"men": "officers_and_men",
+"scope": "regiment"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R287",
+"printed_page": 815,
+"offset": 2864944,
+"quote": "Thirteenth New Jersey, 347, making a total of 1,571",
+"note": "Figure for the 13th New Jersey in Colgrove's footnote. Footnote at the foot of p. 815, to Colgrove's report of the Third Brigade: \"The number of officers and men carried into action by this brigade was as follows\". The scan reads the figures as quoted. The footnote prints no day; the day is read from the regiment's own report (Lieut. Col. Grimes, OR27-1-R289 pp. 818-819): on 1 July the regiment was 'held as a reserve' and supported a battery during the night, on 2 July it rested in double column and moved with the brigade to the left and back, and 'At 4 a. m. July 3, firing commenced by the enemy, and our regiment ... was soon engaged'. The brigade report (Colgrove, R286 pp. 812-814) has the brigade ordered to the left on the evening of 2 July, where 'the firing had entirely ceased', and its charge on the 3d, and Col. Cogswell of the Second Massachusetts reports 294 enlisted men 'taken into action by this regiment July 3' (R288 p. 818). The figure is that of the regiment as it went into action on 3 July."
+}
+},
+{
+"sample": "main",
+"id": "cs-mclaws:0078",
+"line": {
+"type": "evidence",
+"id": "cs-mclaws:0078",
+"unit_id": "cs-1c-mclaws-wofford-16ga",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 9
+},
+"wounded": {
+"total": 52
+},
+"missing": {},
+"total": 61,
+"period": "1863-07-01/1863-07-03",
+"scope": "regiment",
+"row": [
+9,
+52,
+61
+],
+"row_columns": [
+"killed",
+"wounded",
+"aggregate"
+],
+"label_read": "16th Georgia"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 329,
+"offset": 1249731,
+"quote": "16th Georgia",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 335,
+"dpi": 170
+},
+"note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The unit was not engaged on 1 July: McLaws's division reached Marsh Creek, 4 miles from Gettysburg, 'a little after dark' on 1 July and got into position opposite the enemy's left 'about 4 p. m.' on 2 July (Longstreet's report, OR27-2-R430 p. 358), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "s1",
+"id": "us-2c-2d3d:0045",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0045",
+"unit_id": "us-2c-2d-webb-106pa",
+"field": "commander",
+"value": {
+"name": "William L. Curry",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1,
+"role": "lieutenant colonel commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544295,
+"quote": "106th Pennsylvania, Lieut. Col. William L. Curry.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d')."
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-2d:0103",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0103",
+"unit_id": null,
+"unit_name": "Second Brigade staff",
+"parent_unit_id": "us-3c-2d-brewster",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"officers": 2
+},
+"missing": {},
+"total": 2,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade staff",
+"row": [
+null,
+null,
+2,
+null,
+null,
+null,
+2
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Staff"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590625,
+"quote": "Second Brigade. Staff 2 8 6 7 11 6 10",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the one figure equals the printed aggregate 2"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. The OCR lost the row label \"Staff\"; the quote is the heading of the brigade block. Two officers wounded (Brewster names Adjutant General Finkelmeier and Captain Le Fort wounded). as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Brewster, R169 pp. 558-559: ordered to the front 'about 1 o'clock on the afternoon of the 2d', and at about 5.30 p. m. 'Up to this time we had not been engaged at all'), a day that is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "main",
+"id": "us-art-corps:0034",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0034",
+"unit_id": "us-2c-art-1nyb",
+"field": "commander",
+"value": {
+"name": "Robert E. Rogers",
+"rank": "Lieutenant",
+"rank_printed": "Lieut.",
+"order": 3,
+"role": "commanding the battery"
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 159,
+"offset": 546298,
+"quote": "Lieut. Robert E. Rogers.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 183,
+"dpi": 150
+},
+"note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 159). The battery is marked with an asterisk; the footnote (p. 159) reads 'Transferred from Artillery Reserve, July 1; 14th New York Battery attached.' The quote names the man only: the battery is named by the heading of the entry above his name in the table, which neither the quote nor an anchor carries, so the unit is read from another passage and the line is inferred."
+}
+},
+{
+"sample": "main",
+"id": "us-6c:0020",
+"line": {
+"type": "evidence",
+"id": "us-6c:0020",
+"unit_id": "us-6c-3d",
+"field": "commander",
+"value": {
+"name": "Frank Wheaton",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 2,
+"role": "commanding the division after Newton"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 163,
+"offset": 556546,
+"quote": "THIRD DIVISION. Maj. Gen. John Newton, f Brig. Gen. Frank Wheaton.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.  The OCR prints a stray f for the dagger after Newton; the scan (p. 163) reads \"Maj. Gen. John Newton.\u2020\" with the footnote \"\u2020 See foot note (\u00a7), p. 155.\""
+}
+},
+{
+"sample": "main",
+"id": "us-1c:0508",
+"line": {
+"type": "evidence",
+"id": "us-1c:0508",
+"unit_id": "us-1c-2d-baxter-88pa",
+"field": "officer",
+"value": {
+"name": "Geo. W. Grant",
+"rank": "Lieutenant",
+"rank_printed": "Lieutenant",
+"role": "company",
+"company": null,
+"event": "captured",
+"note": "captured at the retreat through the town; the full name is that of the roster of the history (First Lieutenants)"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "us-1c:0489",
+"part": null,
+"printed_page": null,
+"offset": 253379,
+"quote": "among them Captain Mass, wounded and captured, Captain Schell and Lieutenants Boone and Grant, cap tured",
+"anchor": [
+{
+"text": "15. Principal Musician J. F. Keller ................. 38 16. Lieutenant Geo. W. Grant .................... 50 17. Corporal L. W. Bonnin .....................",
+"offset": 5431
+},
+{
+"text": "the Semi nary. EIGHTY-EIGHTH PENNA. VOLS. 109 While",
+"offset": 250445
+}
+],
+"note": "Day: the passage lies in the first-day narrative of the regiment's history (chapter XVI opens \"The first day of July, 1863, dawned clear and warm\"); the narrative runs on to 'The night of July 1 was an anxious one' a few hundred characters after the quote (a digression on Lieutenant Beath, about 1,700 characters before it, names 'the 2d' for his visit to the field). The unit is named by an anchor, not by the quote, so the line is inferred."
+}
+},
+{
+"sample": "main",
+"id": "cs-hood:0077",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0077",
+"unit_id": "cs-1c-hood-anderson",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 103
+},
+"wounded": {
+"total": 498
+},
+"missing": {},
+"total": 601,
+"period": "1863-07-01/1863-07-03",
+"scope": "brigade",
+"row": [
+103,
+498,
+601
+],
+"row_columns": [
+"killed",
+"wounded",
+"aggregate"
+],
+"label_read": "Total (Anderson)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 330,
+"offset": 1251432,
+"quote": "Anderson's Brigade.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 336,
+"dpi": 250
+},
+"note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The five regiments add to the brigade total: 25+28+32+18=103 killed; 15+114+115+162+92=498 wounded; 15+139+143+194+110=601. The unit was not engaged on 1 July: Hood's division got within nearly the same distance of the town (4 miles from Gettysburg) 'about 12 o'clock at night' on 1 July and 'was moved on farther to our right, and got into position' on 2 July (Longstreet's report, OR27-2-R430 p. 358), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"conflict": {
+"key": "cs-1c-hood-anderson|casualties|loss-1863-07-01_to_1863-07-03",
+"alt": "A"
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-hood:0137",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0137",
+"unit_id": "cs-1c-hood-law-47al",
+"field": "commander",
+"value": {
+"name": "James M. Campbell",
+"rank": "Major",
+"rank_printed": "Maj.",
+"order": 3,
+"change": {
+"event": "assumed_command",
+"date": "1863-07-02"
+}
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R446",
+"printed_page": 395,
+"offset": 1461340,
+"quote": "The colonel having been left behind, and the lieutenant-colonel (fighting most nobly) killed,* I took command of the regiment",
+"supersedes": "cs-hood:0017",
+"note": "The quoted sentence prints neither the name nor the regiment: the heading of the report on p. 395 reads Maj. James M. Campbell, Forty-seventh Alabama Infantry, July 2-4. The asterisk after 'killed' carries the editor's footnote: Lieut. Col. Bulger was not killed. The quote does not print J. M. Campbell; it is read from the report heading or the surrounding passage. The anchor carries that heading. The line is inferred because the quote states no day, so as_of is taken from the report of the brigade's commander.",
+"anchor": [
+{
+"text": "Report   of  Maj.  James   M.    Caminhell,  Forty-seventh  Alabama",
+"offset": 1460369
+}
+],
+"derived_from": [
+"cs-hood:0017"
+]
+}
+},
+{
+"sample": "s2",
+"id": "cs-art-3c:0107",
+"line": {
+"type": "evidence",
+"id": "cs-art-3c:0107",
+"unit_id": "cs-3c-res-art-pegram",
+"field": "commander",
+"value": {
+"name": "Pegram",
+"rank": "Major",
+"rank_printed": "Major",
+"order": 1,
+"change": {
+"event": "assumed_command",
+"date": "1863-06-30"
+}
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R535",
+"printed_page": 610,
+"offset": 2266100,
+"quote": "until I was joined by Major Pegram, who assumed command on June 30, at Cashtown",
+"note": "Walker's report: Pegram's battalion was under Captain Brunson until Major Pegram, who joined it, assumed command on 30 June at Cashtown (the text layer prints 3U; the page prints 30). The quote prints the surname only, so the line carries the surname; the full name W. J. Pegram is that of the organization table (OR27-2 p. 290: \"Maj. W. J. Pegram\"), which lists him for 1-3 July.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 616,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 616,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+"pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0107.png",
+"sha256": "44d7c6a210f80c46385a8cf6e5a8420c50a63c93485d9071b65bccb7027d6abf",
+"box": [
+30,
+390,
+1478,
+561
+]
+},
+"ocr_reading": "until I was joined by Major Pegram, who assumed command on June 3U, at Cashtown",
+"printed_reading": "until I was joined by Major Pegram, who assumed command on June 30, at Cashtown",
+"changes": [
+{
+"ocr": "3U,",
+"printed": "30,"
+}
+]
+},
+"derived_from": [
+"cs-art-3c:0027"
+]
+}
+},
+{
+"sample": "s1",
+"id": "cs-rodes:0245",
+"line": {
+"type": "evidence",
+"id": "cs-rodes:0245",
+"unit_id": "cs-2c-rodes-iverson-23nc",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "barefooted",
+"item_id": null,
+"share": "minority",
+"note": "nearly one-half of the men and many officers"
+}
+],
+"statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-06-12/1863-07-22",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R506",
+"printed_page": 561,
+"offset": 2092749,
+"quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+"note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-cav:0050",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0050",
+"unit_id": "cs-cav-jenkins",
+"field": "roster",
+"value": {
+"designation": "Jenkins' Brigade",
+"kind": "brigade",
+"place": "Stuart's Division (Cavalry)",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 290,
+"offset": 1107115,
+"quote": "Jenkins' Brigade. Brig. Gen. A. G. JENKINS. Col.\" M. J. Ferguson.",
+"note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints a quotation mark after Col."
+}
+},
+{
+"sample": "main",
+"id": "us-1c:0627",
+"line": {
+"type": "evidence",
+"id": "us-1c:0627",
+"unit_id": "us-1c-1d",
+"field": "officer",
+"value": {
+"name": "Charles H. Ford",
+"rank": "Captain",
+"rank_printed": "Captain",
+"role": "aide",
+"company": null,
+"event": "other",
+"note": "acting aide-de-camp; the given names are in brackets in the print"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R029",
+"printed_page": 256,
+"offset": 867946,
+"quote": "General Wadsworth has furnished me the following list of his staff, all of whom were distinguished for intrepidity and intelligent action : Lieutenant-Colonel [John A.] Kress, assistant inspectorgeneral ; Major [Clinton H.J Meneely, aide-de-camp \u2022 Lieutenant [Earl M.] Rogers, provost-marshal; Lieutenant [Edward] Carrington, aide-de-camp; Captain [Charles H.] Ford, acting aide-de-camp; Captain [Timothy E. ] Ellsworth, aide-de-camp, and Captain [Charles] McClure, commissary of subsistence.",
+"note": "The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863."
+}
+},
+{
+"sample": "main",
+"id": "us-2c-2d3d:0045",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0045",
+"unit_id": "us-2c-2d-webb-106pa",
+"field": "commander",
+"value": {
+"name": "William L. Curry",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1,
+"role": "lieutenant colonel commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544295,
+"quote": "106th Pennsylvania, Lieut. Col. William L. Curry.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d')."
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-2d:0111",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0111",
+"unit_id": "us-3c-2d-burling-2nh",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 3,
+"enlisted": 17
+},
+"wounded": {
+"officers": 18,
+"enlisted": 119
+},
+"missing": {
+"enlisted": 36
+},
+"total": 193,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+3,
+17,
+18,
+119,
+null,
+36,
+193
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "2d New Hampshire"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590966,
+"quote": "2d New Hampshire",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 5 figures add to the printed aggregate 193"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the unit's brigade, the Third, was not with the division's march of 1 July: Humphreys (OR27-1-R158 p. 531) has 'A brigade (the Third) and a battery (Smith's)' left 'in position on the Waynesborough pike' when the division moved up to Gettysburg at 3 p. m., and 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Carr (R160 p. 543) has the division march 'leaving one battery and the Third Brigade (commanded by Col. George C. Burling) at Emmitsburg'; Burling (R174 p. 570) has the brigade at Emmitsburg 'at 12 m.' on 1 July, the order to rejoin at 1.30 a. m. on 2 July and 'We joined the corps and division at 9 a. m., July 2' (the hours of 1 a. m. and 1.30 a. m. that Humphreys and Carr print for the bivouac near Gettysburg are those of the head of the division, the First and Second Brigades), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Burling, R174 p. 570: the brigade massed in column until nearly 12 m., then sent to report to General Birney, where 'the enemy opened with a terrific artillery fire on our left flank'), a day that is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "main",
+"id": "us-art-corps:0174",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0174",
+"unit_id": "us-3c-art-1njb",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"enlisted": 16
+},
+"missing": {
+"enlisted": 3
+},
+"total": 20,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+1,
+null,
+16,
+null,
+3,
+20
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "New Jersey Light, 2d Battery"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 591384,
+"quote": "New Jersey Light, 2d Battery",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 20"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 178); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: Randolph's report has Randolph's, Clark's and Seeley's batteries march to Gettysburg 'In the afternoon of July 1' and encamp on the left of the town near the Taneytown road, the first two placed in position 'Early on the morning of July 2', and Smith's and Winslow's batteries parked 'on their arrival from Emmitsburg' (OR27-1-R181 p. 581), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "4th United States, Battery B 3 Total Art'Uery",
+"offset": 583123
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "us-3c-1d:0187",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0187",
+"unit_id": "us-3c-1d-ward",
+"field": "officer",
+"value": {
+"name": "Raphall",
+"rank": "Lieutenant",
+"role": "other",
+"rank_printed": "Lieut.",
+"event": "wounded"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R135",
+"printed_page": 495,
+"offset": 1725630,
+"quote": "I also regret to say that Lieutenant Raphall was so severely wounded as to require the amputation of his right arm.",
+"note": "Ward's report (OR27-1-R135 p. 495): aide-de-camp, who lost his right arm. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 to 3 July: Raphall's wound is told in the closing acknowledgments without a day; the brigade was not engaged on 1 July (arrived about dark), so the wound is of 2 or 3 July."
+}
+},
+{
+"sample": "main",
+"id": "cs-cav:0190",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0190",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 10292,
+"high": 10292,
+"men": "officers_and_men",
+"scope": "cavalry of the army, return of 31 May 1863",
+"officers": 756,
+"enlisted": 9536,
+"text_figure": "Cavalry 9,536 756 10,292"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-05-31",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 739854,
+"quote": "Cavalry 9,536 756 10,292",
+"note": "Same line of Taylor's table: total 10,292 (756 officers and 9,536 men).",
+"anchor": [
+{
+"text": "Strength of the Army of Northern Virginia, May 31st, 1863.",
+"offset": 739230
+}
+],
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is the row 'Cavalry 9,536 756 10,292' of Taylor's table, whose label names the cavalry of the army, which is the unit; the plan's name 'Cavalry Division' shares no token with the single label beyond the arm"
+}
+}
+},
+{
+"sample": "main",
+"id": "us-art-reserve-horse:0266",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0266",
+"unit_id": "US.ART.6th_NY",
+"field": "horses",
+"value": {
+"present": null,
+"serviceable": null,
+"unserviceable": null,
+"lost": 20,
+"killed": null,
+"note": "artillery horses lost with the three guns"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R370",
+"printed_page": 1026,
+"offset": 3615760,
+"quote": "and 20 artillery horses",
+"conflict": {
+"key": "us.art.6th_ny|horses|1863-06-09",
+"alt": "A"
+},
+"note": "Brandy Station, 9 June 1863, three weeks before the battle: the only figures the record gives for this battery in the campaign. The battery was with the Cavalry Corps at Gettysburg (organization table, First Brigade, Horse Artillery; the monument of the Sixth New York Battery stands on the Taneytown road: occupied this position July 3, 1863) but no report of it for 1-3 July is printed. Martin's list of the loss in materiel: 20 artillery horses. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+}
+},
+{
+"sample": "main",
+"id": "us-art-reserve-horse:0126",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0126",
+"unit_id": "us-art-reserve-ransom-3usk",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 8
+},
+"wounded": {
+"enlisted": 14
+},
+"missing": {},
+"total": null,
+"period": "1863-07-02",
+"scope": "battery"
+},
+"basis": "report_statement",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R315",
+"printed_page": 873,
+"offset": 3077353,
+"quote": "with the loss of 1 officer and 8 men killed, 14 men wounded, and 45 horses killed",
+"note": "Tyler on Turnbull's battery (F and K, 3d US) on 2 July; the return gives 24 for the same two batteries (one more missing).",
+"anchor": [
+{
+"text": "(F and K, Third U. S. Artillery) was compelled",
+"offset": 3077284
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 3073027,
+"text": "July 2. \u2014 In the morning I moved from camp with my brigades, and placed them",
+"context": {
+"offset": 3071551,
+"text": "Junction, Va., August 30, 1863. General: I have"
+}
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "cs-pickett:0092",
+"line": {
+"type": "evidence",
+"id": "cs-pickett:0092",
+"unit_id": "cs-1c-pickett-armistead",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 83
+},
+"wounded": {
+"total": 492
+},
+"missing": {},
+"total": 575,
+"period": "1863-07-01/1863-07-03",
+"scope": "brigade",
+"row": [
+83,
+492,
+575
+],
+"row_columns": [
+"killed",
+"wounded",
+"aggregate"
+],
+"label_read": "Total (Armistead)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 329,
+"offset": 1250054,
+"quote": "Armistead's Brigade.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 335,
+"dpi": 170
+},
+"note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. A second footnote: casualties in Dearing's artillery battalion are not reported in the original. The brigade total includes a staff row (wounded 1, total 1): 17+23+17+26=83 killed; 1+71+91+147+87+95=492 wounded; 1+71+108+170+104+121=575. The OCR prints this brigade's total row without its label: the numbers after \"Total\" in the text layer (68 and 126) are those of other rows (Garnett's total and the 2d South Carolina). The quote is the heading of the brigade and the row is read from the scan. The unit was not engaged on 1 July: Pickett's division was 'not yet relieved from duty at Chambersburg' on 1 July (Longstreet's report, OR27-2-R430 p. 358), and Lee's report has 'Pickett's three brigades, which arrived' near the battle-field 'during the afternoon of the 2d' (OR27-2-R426 p. 320), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"conflict": {
+"key": "cs-1c-pickett-armistead|casualties|loss-1863-07-01_to_1863-07-03",
+"alt": "A"
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-anderson:0042",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0042",
+"unit_id": "cs-3c-anderson-wright-48ga",
+"field": "commander",
+"value": {
+"name": "William Gibson",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 288,
+"offset": 1101281,
+"quote": "Col. William Gibson.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.",
+"anchor": [
+{
+"text": "48th Georgia: Col. William Gibson.",
+"offset": 1101264
+}
+]
+}
+},
+{
+"sample": "s1",
+"id": "us-2c-2d3d:0057",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0057",
+"unit_id": "us-2c-2d-hall-42ny",
+"field": "roster",
+"value": {
+"designation": "42d New York",
+"kind": "regiment",
+"place": "Third Brigade, Second Division, Second Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544648,
+"quote": "42d New York, Col. James E. Mallon.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 150
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"43d New York, Col. James E. MaUon\"; the scan (p. 158) reads \"42d New York, Col. James E. Mallon\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d')."
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-2d:0210",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0210",
+"unit_id": "us-3c-2d-carr-11nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "(Kearny's) Diamond, First Division: Red",
+"item_id": "badge_III_red",
+"share": "all",
+"note": "the Third Corps diamond, red; Toombs files these regiments under \"First Division: Red\" although they stood in the Second Division in July 1863 (the Second Division's colour was white on the corps system)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111680,
+"quote": "Third Army Corps Badge - (Kearny's) Diamond, First Division: Red. Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the corps badges. The text lists the five regiments under the First Division's red; Toombs does not state the colour of the Second Division for them; the parenthetical of the value note, that the Second Division's colour was white on the corps system, is Hooker's circular of Headquarters Army of the Potomac, 21 March 1863: 'Third Corps, lozenge - First Division, red; Second, white; Third, blue' (Official Records, series I, volume 25, printed p. 152, held as OR-25-1). The quote names the Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry. as_of is 2 to 3 July 1863: the account gives no day, and the head of the division, with which the unit's brigade stood, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred."
+}
+},
+{
+"sample": "s1",
+"id": "us-5c:0129",
+"line": {
+"type": "evidence",
+"id": "us-5c:0129",
+"unit_id": "us-5c-2d-burbank-7us",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 11
+},
+"wounded": {
+"officers": 3,
+"enlisted": 42
+},
+"missing": {
+"enlisted": 2
+},
+"total": 59,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+11,
+3,
+42,
+null,
+2,
+59
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "7th United States"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 179,
+"offset": 593575,
+"quote": "7th TTnited States",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 203,
+"dpi": 400
+},
+"checks": [
+"the figures add to the printed aggregate 59"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The OCR prints the label as \"7th TTnited States\". The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"conflict": {
+"key": "us-5c-2d-burbank-7us|casualties|loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "s1",
+"id": "us-11c:0294",
+"line": {
+"type": "evidence",
+"id": "us-11c:0294",
+"unit_id": "us-11c-1d-ames-75oh",
+"field": "officer",
+"value": {
+"name": "Benj. Morgan",
+"rank": "Major",
+"rank_printed": "Major",
+"role": "field",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "OH-DED-1887",
+"report_id": null,
+"offset": 6896,
+"quote": "Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.",
+"note": "Dedication of the Ohio memorials (1887), the footnotes of the list of the Ohio commands in the Eleventh Corps: footnote 8 reads 'Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.' It is Major Benj. Morgan's of the 75th Infantry by the sequence of the marks of the list, not by the character the text layer prints: the marks of the whole list run once each from 1 to 10 and the text layer prints them as 'i', 2, 3, 4, 5, 'e', 7, 'a', 9, 10, so the three letters are the missing 1, 6 and 8 in order and the mark after Morgan is the 8 (the volume has no page model and no scan of it is held). The footnote prints no year: the Gettysburg of 1 July is the battle of 1863, which the footnote does not say itself, so the line is inferred.",
+"anchor": [
+{
+"text": "75th Infantry, Colonel Andrew L. Harris, e Capt. George B. Fox, 7 Major Benj. Morgan, a",
+"offset": 5994
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "cs-early:0099",
+"line": {
+"type": "evidence",
+"id": "cs-early:0099",
+"unit_id": "cs-2c-early",
+"field": "strength",
+"value": {
+"low": 4223,
+"high": 4223,
+"men": "not_stated",
+"scope": "division",
+"row": [
+458,
+4223,
+4223,
+5477,
+13025,
+13063
+],
+"row_columns": [
+"present_officers",
+"present_men",
+"effective_total_present",
+"aggregate_present",
+"aggregate_present_and_absent",
+"aggregate_last_return"
+],
+"label_read": "Early's division"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-07-31",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R425",
+"printed_page": 292,
+"offset": 1110939,
+"quote": "Second Army Corps, Ewell :",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 298,
+"dpi": 250
+},
+"note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. This row is of the monthly return for July (31 July, p. 292), which prints the columns present for duty (officers, men), effective total present, aggregate present, aggregate present and absent, aggregate at the last return, and pieces of field artillery; the field return for 20 July (pp. 291-292) has no effective-total column. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan."
+}
+},
+{
+"sample": "main",
+"id": "us-2c-1d:0175",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0175",
+"unit_id": "us-2c-1d-brooke-53pa",
+"field": "strength",
+"value": {
+"low": 135,
+"high": 135,
+"men": "officers_and_men",
+"officers": 15,
+"enlisted": 120
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R095",
+"printed_page": 410,
+"offset": 1439049,
+"quote": "My command went into action with 15 officers and 120 enlisted men.",
+"note": "Lieut. Col. McMichael's report of 3 August (OR27-1-R095 p. 411). The quote does not state the day; the report's own sentence 1,651 characters before it (anchor: \"I arrived on the field with my command about 8 a. m. on July 2\") puts the regiment on the field on the morning of 2 July, and the sentences after the quote put the night and the 3d behind the action, so as_of is 2 July 1863.",
+"anchor": [
+{
+"text": "Brigade. Hdqes. Fifty-third Pennsylvania VoLtrNTEERS, August 3,",
+"offset": 1437103
+},
+{
+"text": "I arrived on the field with my command about 8 a. m. on July 2",
+"offset": 1437398
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "us-art-corps:0304",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0304",
+"unit_id": "us-6c-art",
+"field": "strength",
+"value": {
+"low": 1007,
+"high": 1007,
+"men": "officers_and_men",
+"scope": "artillery brigade",
+"row": [
+null,
+null,
+29,
+978,
+1007
+],
+"row_columns": [
+"infantry_officers",
+"infantry_men",
+"artillery_officers",
+"artillery_men",
+"aggregate"
+],
+"identity": {
+"sum": [
+2,
+3
+],
+"equals": 4
+},
+"label_read": "Artillery Brigade",
+"officers": 29,
+"enlisted": 978
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 153,
+"offset": 531583,
+"quote": "Artillery Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 177,
+"dpi": 300
+},
+"note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote says the First, Second, Fifth and Eleventh Corps reported present for duty, the Third effective strength and the Twelfth for duty equipped. The OCR detaches the figures from the rows, so they were read from the scan at 300 dpi and added up. Sixth Corps; the footnote does not name the Sixth Corps among those that reported present for duty, and the figure is entered under that kind. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is 'Artillery Brigade' (a row of the consolidated field return); the report OR27-1-R008 prints no undamaged name of the unit (Tompkins's) in the 8,791 characters from its start to the quotation; and none in the 3,427 characters after it"
+},
+"as_of_basis": [
+{
+"day": "1863-07-04",
+"offset": 530466,
+"text": "JULY 4, 1863. 153 Strength.* Command."
+}
+]
+}
+},
+{
+"sample": "s1",
+"id": "cs-rodes:0231",
+"line": {
+"type": "evidence",
+"id": "cs-rodes:0231",
+"unit_id": "cs-2c-rodes-doles-4ga",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "barefooted",
+"item_id": null,
+"share": "minority",
+"note": "nearly one-half of the men and many officers"
+}
+],
+"statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-06-12/1863-07-22",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R506",
+"printed_page": 561,
+"offset": 2092749,
+"quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+"note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+}
+}
+},
+{
+"sample": "s1",
+"id": "cs-johnson:0116",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0116",
+"unit_id": "cs-2c-johnson-jones-21va",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {},
+"total": 50,
+"period": "1863-07-02",
+"scope": "regiment"
+},
+"basis": "report_statement",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 341,
+"offset": 1271404,
+"quote": "Twenty-first Virginia, 50",
+"note": "Footnote of the Addenda return (p. 341): 'According to regimental reports, the total loss was' (killed, wounded and missing together; no division by kind). The footnote prints no day; the day is read from the held texts of the regiment and its brigade. Capt. Moseley (OR27-2-R498 p. 535) has the regiment form line 'on the evening of July 1' and stay there 'until about 6 p. m. of the 2d, when it advanced against the enemy', fall back about 8 o'clock, reform, and remain in position 'until 8 p. m. of the 3d', when it withdrew, and prints no fight and no loss for the 3d; Brig. Gen. Jones (R495 pp. 531-533) has the brigade form line about dark on 1 July with 'Nothing of importance so far as my brigade was concerned' occurring that night, and the assault in the evening of 2 July, and Lieut. Col. Dungan's report of the 48th Virginia (R496 p. 533) has the brigade's front line, which the 21st formed on its left, advance 'late in the evening of the 2d instant' (as the scan prints it; the text layer reads 3d).",
+"conflict": {
+"key": "cs-2c-johnson-jones-21va|casualties|total-loss-at-gettysburg",
+"alt": "B"
+}
+}
+},
+{
+"sample": "main",
+"id": "us-art-reserve-horse:0021",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0021",
+"unit_id": "us-art-reserve",
+"field": "roster",
+"value": {
+"designation": "Artillery Reserve",
+"kind": "corps",
+"place": "Army of the Potomac",
+"engaged": "not_stated",
+"detail": "The table heads the Artillery Reserve with Brigadier General Tyler and Captain Robertson, then the guard of the headquarters and the brigades; it gives no footnote on the engagement of the Reserve as a whole"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 167,
+"offset": 568673,
+"quote": "ARTILLERY RESERVE. Brig. Gen. Robert O. Tyler. Capt. James M. Robertson.",
+"note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 167). The designation is as the table prints it."
+}
+},
+{
+"sample": "main",
+"id": "us-art-corps:0172",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0172",
+"unit_id": "us-2c-art-4usa",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 5
+},
+"wounded": {
+"officers": 1,
+"enlisted": 31
+},
+"missing": {},
+"total": 38,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+1,
+5,
+1,
+31,
+null,
+null,
+38
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "4th United States, Battery A"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 588029,
+"quote": "4th United States Batterv A",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 38"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 177); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: the Second Corps artillery brigade 'went into position 3 miles southeast of Gettysburg, on the Taneytown road' at 11 p. m. on 1 July and 'moved with the corps at daylight on July 2 toward Gettysburg' (Hazard, OR27-1-R132 p. 478), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "main",
+"id": "us-5c:0205",
+"line": {
+"type": "evidence",
+"id": "us-5c:0205",
+"unit_id": "us-5c-3d-fisher-10pareserves",
+"field": "strength",
+"value": {
+"low": 420,
+"high": 420,
+"men": "officers_and_men",
+"officers": 28,
+"enlisted": 392,
+"scope": "regiment"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1067,
+"offset": 1575978,
+"quote": "to the Tenth Penn sylvania Reserves, viz: Mustered in, June 3 to July 3, 1861. Mustered out, June 11, 1864. Strength at Gettysburg. Not shown by the records. Present for duty June 30, 28 officers and 392 men.",
+"note": "Letter of the Adjutant General's Office, War Department, of 21 June 1888 to Major Samuel Harper, Pittsburgh, Pa., printed in Pennsylvania at Gettysburg (1914) vol. 2, in the section of the regiment. The paragraph that holds the figure reads: \"Strength at Gettysburg. Not shown by the records. Present for duty June 30, 28 officers and 392 men.\" The letter gives no figure for the men carried into action; none is entered."
+}
+},
+{
+"sample": "s1",
+"id": "cs-pickett:0077",
+"line": {
+"type": "evidence",
+"id": "cs-pickett:0077",
+"unit_id": "cs-1c-pickett",
+"field": "strength",
+"value": {
+"low": 4700,
+"high": 4700,
+"men": "not_stated",
+"scope": "division, the fresh troops of the assault of Pickett, Pettigrew and Trimble",
+"text_figure": "four thousand seven hundred"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "LONGSTREET-1896",
+"report_id": null,
+"offset": 723519,
+"quote": "Of the assaulting columns of Pickett, Pettigrew, and Trimble, only four thousand seven hundred under Pickett were fresh",
+"conflict": {
+"key": "cs-1c-pickett|strength|estimate_in_report|1863-07-03",
+"alt": "A"
+},
+"note": "Longstreet's memoir (1896), in the chapter comparing the assaults of Fredericksburg and Gettysburg. The passage names the assaulting columns of Pickett, Pettigrew and Trimble but no day; the day of that assault is dated in other lines of this group (Peyton's report, Hunton's account, Pickett's correction, Heth: 3 July) and not here, so as_of is the span of the battle."
+}
+},
+{
+"sample": "main",
+"id": "us-2c-2d3d:0329",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0329",
+"unit_id": "US.MN_CO_L",
+"field": "commander",
+"value": {
+"name": "W. F. Russell",
+"rank": "Captain",
+"order": 1,
+"rank_printed": "Capt.",
+"change": {
+"event": "other",
+"date": null
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1862-09-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 354210,
+"quote": "Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota - had been attached to the Regiment since Fair Oaks",
+"note": "History of the First Minnesota (1916); 1862. The organization table names no officer of the company. The quote names the company ('Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota'). The line is inferred because its day comes from other passages of the same chapter. The chapter ('Vienna and Flint Hill') opens with the retreat of Monday, September 1, but the quoted sentence says that the company 'was present at Flint Hill', and the book dates Flint Hill itself to Tuesday, Sept. 2 ('The regiment spent Tuesday, Sept. 2 ... in camp near Chantilly'; Stuart's report, which the book prints just before the quote: 'The next day, (Sept. 2) ... I sent Hampton's Brigade to attack the enemy at Flint Hill'). as_of is that day; the year 1862 is not printed in those sentences."
+}
+},
+{
+"sample": "main",
+"id": "cs-pender:0114",
+"line": {
+"type": "evidence",
+"id": "cs-pender:0114",
+"unit_id": "cs-3c-pender-scales",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 48
+},
+"wounded": {
+"total": 381
+},
+"missing": {
+"total": 116
+},
+"total": 545,
+"period": "1863-07-01",
+"scope": "brigade",
+"row": [
+48,
+381,
+116,
+545
+],
+"row_columns": [
+"killed",
+"wounded",
+"missing",
+"aggregate"
+],
+"label_read": "Total (Scales, own report)"
+},
+"basis": "report_statement",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R560",
+"printed_page": 670,
+"offset": 2497365,
+"quote": "Total*",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 676,
+"dpi": 200
+},
+"note": "Scales' own report lists the casualties of the brigade (rows Officers and Enlisted men, and the total): officers 9 killed, 45 wounded, 1 missing, 55; enlisted men 39 killed, 336 wounded, 115 missing, 490; total 48, 381, 116, 545. The OCR scrambles the columns; the figures are read from the scan and the total row adds (48+381+116=545). The footnote refers to the return on p. 344 for July 1-3.",
+"conflict": {
+"key": "cs-3c-pender-scales|casualties|loss-at-gettysburg",
+"alt": "C"
+},
+"anchor": [
+{
+"text": "Major : I have the honor to submit the following reporu of the operations of this brigade on Wednesday, July. 1, at the battle of Gettysburg : In the first arrangement of the troops of Pender's light division.",
+"offset": 2493610
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "cs-art-1c:0026",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0026",
+"unit_id": "CS.ART.Hampden",
+"field": "commander",
+"value": {
+"name": "W. H. Caskie",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 284,
+"offset": 1090446,
+"quote": "Hampden ((Virginia) Artillery, Capt. W. H. Caskie.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.  The OCR of this line is garbled; the names are read from the scan. The OCR reads \"W. H. Caakie\"; the scan (p. 284) reads \"W. H. Caskie\".",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 290,
+"dpi": 130
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-johnson:0106",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0106",
+"unit_id": "cs-2c-johnson-stonewall-33va",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 11
+},
+"wounded": {
+"total": 37
+},
+"missing": {},
+"total": 48,
+"period": "1863-07-01/1863-07-03",
+"scope": "regiment",
+"row": [
+11,
+37,
+null,
+48
+],
+"row_columns": [
+"killed",
+"wounded",
+"missing",
+"aggregate"
+],
+"label_read": "33d Virginia"
+},
+"basis": "corrected_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 341,
+"offset": 1270664,
+"quote": "33d Virginia",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 347,
+"dpi": 250
+},
+"note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The quote is this row's own printed label, as the text layer reads it; the row's figures were read from the scan. The unit was not engaged on 1 July: Johnson's report has the division march to Gettysburg, 'not arriving in time, however, to participate in the action of the 1st instant', and 'Late on the night of July 1' form line of battle in a ravine northeast of the town (OR27-2-R481 pp. 503-504), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "main",
+"id": "us-art-reserve-horse:0094",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0094",
+"unit_id": "US.ART.1st_US_K",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"enlisted": 1
+},
+"missing": {},
+"total": 3,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+2,
+null,
+1,
+null,
+null,
+3
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st United States, Battery K"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 186,
+"offset": 605910,
+"quote": "Ist United States, Batteiy K",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 210,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 3"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 186); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: Battery K, First U. S. Artillery, is named in the report of Merritt's Reserve Brigade of the cavalry ('did excellent service during all this season', OR27-1-R340 p. 944), which says 'On the 2d instant, we marched to Emmitsburg' and puts the engagement of the brigade on 3 July, about 4 miles out on the Gettysburg road (Merritt, OR27-1-R340 p. 943); the itinerary of the army has the brigade moving 'from Emmitsburg to the field of Gettysburg' on 3 July (OR27-1-R007 p. 145), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-1d:0099",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0099",
+"unit_id": "us-3c-1d-ward-4me",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 2,
+"enlisted": 9
+},
+"wounded": {
+"officers": 3,
+"enlisted": 56
+},
+"missing": {
+"officers": 4,
+"enlisted": 70
+},
+"total": 144,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+2,
+9,
+3,
+56,
+4,
+70,
+144
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "4th Maine"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 588847,
+"quote": "Second Brigade. Brig. Gen. J. H. Hobabt Wabd. Col. HiBAU Bebdan.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 400
+},
+"checks": [
+"the six figures add to the printed aggregate 144"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"4th Maine\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-3c-1d-ward-4me|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "main",
+"id": "us-art-reserve-horse:0065",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0065",
+"unit_id": "us-art-reserve-huntington-1nh",
+"field": "roster",
+"value": {
+"designation": "New Hampshire Light, 1st Battery",
+"kind": "battery",
+"place": "Third Volunteer Brigade",
+"engaged": "not_stated",
+"detail": "Third Volunteer Brigade, Artillery Reserve"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 168,
+"offset": 570138,
+"quote": "New Hampshire Light, 1st Battery, Capt. Frederick M. Edgell.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 192,
+"dpi": 150
+},
+"note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 168). The designation is as the table prints it. The OCR misprints part of the line; the corrected quote was read from the scan (p. 168)."
+}
+},
+{
+"sample": "main",
+"id": "us-1c:0642",
+"line": {
+"type": "evidence",
+"id": "us-1c:0642",
+"unit_id": "us-1c-3d-stannard",
+"field": "officer",
+"value": {
+"name": "S. F. Prentiss",
+"rank": "Lieutenant",
+"rank_printed": "Lieut.",
+"role": "staff",
+"company": null,
+"event": "other",
+"note": "ordnance officer of Stannard's staff"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R069",
+"printed_page": 350,
+"offset": 1214975,
+"quote": "The members of my staff - Capt. William H. Hill, assistant adjutant-general; Lieuts. George W. Hooker and G. G. Benedict, aidesde-camp; Lieutenant [Francis G.] Clark, provost-marshal, and Lieut. S. F. Prentiss, ordnance officer - executed all my orders with the utmost promptness, and by their coolness under fire and good example contributed essentially to the success of the day.",
+"anchor": [
+{
+"text": "Gen. George J. Stannard, U. S. Army,",
+"offset": 1207210
+},
+{
+"text": "On the morning of the 2d instant, we were allowed to join the First Army Corps, and reported to Major-General Doubleday, agreeably to previous orders, and were placed in the rear of the left of Cemetery Hill.",
+"offset": 1209236
+},
+{
+"text": "At about 4 o'clock on the morning of the 3d, the enemy commenced a vigorous artillery attack, which continued for a short time upon my position.",
+"offset": 1211176
+}
+],
+"note": "The unit is named by an anchor, not by the quote, so the line is inferred."
+}
+},
+{
+"sample": "main",
+"id": "us-2c-2d3d:0470",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0470",
+"unit_id": "us-2c-2d-webb-106pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Corps trefoil, white for the Second Division, worn on the top of the cap",
+"item_id": "badge_II_white",
+"share": null
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-06-26/1863-07-16",
+"source_id": "us-2c-2d3d:0008",
+"report_id": null,
+"offset": 432100,
+"quote": "those adopted were as follows : That of the First Corps a disk, the Second a trefoil, the Third a diamond, the Fifth a Maltese cross, the Sixth a Greek cross, the Eleventh a crescent, and the Twelfth a star. The Divisions were designated by the color of the badge, the First Division wearing red, the Second white, the Third blue and the Fourth green. By this means the members of any division straggling could be readily identified, as they were compelled to wear them on the top of their caps.",
+"derived_from": [
+"us-2c-2d3d:0406"
+],
+"note": "Ward (1906) gives the colours of the divisions of the Second Corps in the system of 1863; the unit belonged to the Second Division on 1 to 3 July by the organization table, so its badge is inferred from the division's (Ward, History of the One Hundred and Sixth Regiment Pennsylvania Volunteers, p. 157). as_of is the span 26 June to 16 July 1863, the weeks of the march, the battle and the pursuit, not a date the book prints: Ward places the adoption of the corps badges in Hooker's reorganization of the army in the winter of 1863 (\"The rest of the winter was devoted to re-organizing\", p. 157) and says nothing of June or July 1863; the line applies the system to those weeks by inference (tier inferred).",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 26 June 1863 and the end 16 July 1863 are not days the book prints: Ward places the adoption of the badges in Hooker's reorganization of the winter of 1863 and says nothing of June or July; the span is the weeks of the march, the battle and the pursuit over which the line applies the system by inference (tier inferred)."
+}
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-2d:0008",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0008",
+"unit_id": "us-3c-2d",
+"field": "roster",
+"value": {
+"designation": "Second Division, Third Army Corps",
+"kind": "division",
+"place": "Third Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 160,
+"offset": 548486,
+"quote": "SECOND DIVISION. Brig. Gen. Andrew A. Humphreys.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)); the Third Brigade joined the division at 9 a. m. on 2 July (Humphreys, R158 p. 531)."
+}
+},
+{
+"sample": "s1",
+"id": "us-art-corps:0121",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0121",
+"unit_id": "us-1c-art-4usb",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "2 of his guns",
+"count": 2,
+"type_id": null,
+"type_candidates": [
+"napoleon_12pdr_m1857",
+"12pdr_howitzer"
+],
+"note": "two guns disabled by the breaking of their pointing rings"
+}
+],
+"total": 2,
+"state": "disabled",
+"scope": "battery"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R028",
+"printed_page": 231,
+"offset": 759469,
+"quote": "2 of his guns had been disabled by the breaking of their pointing rings",
+"note": "Hunt, on the retreat of 1 July. Wainwright says the same of the two guns.",
+"anchor": [
+{
+"text": "seminary, Lieutenant Davison, Fourth U. S. Artillery, commanding the",
+"offset": 757368
+},
+{
+"text": "and Reynolds' (L, First New York Artillery, five 3-inch), in all thirteen 3-inch guns, along the north front, some of them in such a position that they could be turned to bear upon the town and the field of battle of the 1st.",
+"offset": 761032
+},
+{
+"text": "Three of the caisson bodies of Stewart's battery were broken down, 1 of his caissons exploded,",
+"offset": 759358
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "cs-hood:0008",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0008",
+"unit_id": "cs-1c-hood-law-4al",
+"field": "commander",
+"value": {
+"name": "L. H. Scruggs",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 284,
+"offset": 1090756,
+"quote": "4th Alabama, Lieut. Col. L. H. Scruggs.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+}
+},
+{
+"sample": "s1",
+"id": "us-3c-1d:0115",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0115",
+"unit_id": null,
+"unit_name": "Third Army Corps staff",
+"parent_unit_id": "us-3c",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"officers": 2
+},
+"missing": {},
+"total": 2,
+"period": "1863-07-01/1863-07-04",
+"scope": "corps headquarters staff",
+"row": [
+null,
+null,
+2,
+null,
+null,
+null,
+2
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Staff"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 588212,
+"quote": "THIRD ARMY CORPS. Maj. Gen. Daniel E. Sickles. Maj. Gen. Datid B. Bibmbt. /Staff 2 2",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 400
+},
+"checks": [
+"the one figure equals the printed aggregate 2"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. Row \"Staff\" under the corps heading: two officers wounded (the row names nobody). as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "s2",
+"id": "cs-mclaws:0033",
+"line": {
+"type": "evidence",
+"id": "cs-mclaws:0033",
+"unit_id": "cs-1c-mclaws-wofford-cobbslegion",
+"field": "commander",
+"value": {
+"name": "Luther J. Glenn",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 283,
+"offset": 1088129,
+"quote": "Cobb's (Georgia) Legion. Lieut. Col. Luther J. Glenn.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The name is split across two lines of the print (Lu- ther). The quote is the entry as the scan prints it; the text layer prints it as 'Cobb's (Geoit;ia) Legion. Lieut. Col. Lu-ther J. Glenn'.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 289,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 289,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+"pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0033.png",
+"sha256": "350069ec7f5e21b708cecc24ec18c80eee7f5c4292174b87c87d35f67aef18dd",
+"box": [
+471,
+1502,
+1473,
+1587
+]
+},
+"ocr_reading": "Cobb's (Geoit;ia) Legion. Lieut. Col. Lu-ther J. Glenn.",
+"printed_reading": "Cobb's (Georgia) Legion. Lieut. Col. Luther J. Glenn.",
+"changes": [
+{
+"ocr": "(Geoit;ia)",
+"printed": "(Georgia)",
+"kind": "name"
+},
+{
+"ocr": "Lu-ther",
+"printed": "Luther"
+}
+]
+},
+"waive_rules": {
+"TIER_UNIT": "the quote prints the regiment's own designation, Cobb's (Georgia) Legion, which is the unit; the plan's short name has no state and does not match the printed words as a phrase"
+}
+}
+},
+{
+"sample": "main",
+"id": "us-2c-2d3d:0556",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0556",
+"unit_id": "us-2c-2d-harrow",
+"field": "commander",
+"value": {
+"name": "Francis E. Heath",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 2,
+"role": "colonel commanding the brigade in Harrow's place"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-05",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 748916,
+"quote": "The Second Corps started with the rest of the army in pursuit of Lee on the afternoon of July 5 while the trail was fresh, Brig. Gen. Wm. Hays, of the Third Division, in command of the Corps; he was senior to General Caldwell, whom Hancock had selected. General Harrow took command of the division. The only colonel in the Gorman Brigade was Colonel Francis E. Heath, of the Nineteenth Maine, and he assumed its command.",
+"note": "History of the First Minnesota (1916): the Second Corps started in pursuit of Lee on the afternoon of 5 July, Hays of the Third Division commanding the corps; 'General Harrow took command of the division. The only colonel in the Gorman Brigade was Colonel Francis E. Heath, of the Nineteenth Maine, and he assumed its command.' Captain Coates led the First Minnesota and Captain Darrow the Eighty-second New York. The year is not printed in the quote; the history is of the year of the campaign (the chapter follows the battle)."
+}
+},
+{
+"sample": "s2",
+"id": "cs-cav:0070",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0070",
+"unit_id": "cs-cav-chambliss-9va",
+"field": "roster",
+"value": {
+"designation": "9th Virginia Cavalry",
+"kind": "regiment",
+"place": "W. H. F. Lee's Brigade",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 291,
+"offset": 1107834,
+"quote": "9th Virginia, Col. R. L. T. Beale.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 297,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 297,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+"pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0070.png",
+"sha256": "d9269d4603ad6243893d18accd8867fd8d1b9045927fed11e42bba646c738ff3",
+"box": [
+795,
+268,
+1335,
+308
+]
+},
+"ocr_reading": "!)th Virginia, Col. R. L. T. Beale.",
+"printed_reading": "9th Virginia, Col. R. L. T. Beale.",
+"changes": [
+{
+"ocr": "!)th",
+"printed": "9th"
+}
+]
+},
+"note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The text layer prints !)th for 9th; the scan (p. 291) prints 9th Virginia, Col. R. L. T. Beale. among the regiments of W. H. F. Lee's Brigade."
+}
+},
+{
+"sample": "main",
+"id": "us-2c-1d:0083",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0083",
+"unit_id": "us-2c-1d-kelly-69ny",
+"field": "commander",
+"value": {
+"name": "Richard Moroney",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1,
+"role": "commanding the regiment",
+"change": {
+"event": "wounded",
+"date": "1863-07-02",
+"detail": "wounded in the action"
+}
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R085",
+"printed_page": 389,
+"offset": 1363173,
+"quote": "the wounding of Capt. Richard Moroney, who commanded the regiment on entering the field",
+"supersedes": "us-2c-1d:0031",
+"note": "Report of the 69th New York (OR27-1-R085). Rank and order as printed in the organization table. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "marched from Uniontown, Md. About 10 a. m. July 2 we were placed in position in line of",
+"offset": 1360138
+}
+]
+}
+},
+{
+"sample": "s2",
+"id": "cs-mclaws:0014",
+"line": {
+"type": "evidence",
+"id": "cs-mclaws:0014",
+"unit_id": "cs-1c-mclaws-kershaw-2sc",
+"field": "commander",
+"value": {
+"name": "John D. Kennedy",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 283,
+"offset": 1086940,
+"quote": "2d South Carolina : Col. J. D. Kennedy.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 289,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The label of the entry is 2d on the scan. The OCR of this page is corrected from the scan. The quote is the entry as the scan prints it; the text layer prints it as '\u00a3<1 South Carolina : Col. J. D. Kenned^-'. The quote prints the name without the given name John; the full name John D. Kennedy is printed in another passage of the same source.",
+"image_read": {
+"pdf_page": 289,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+"pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0014.png",
+"sha256": "09ac27da5e3d64877881743fec33da6f7ee536bd9e71a3233dd32db0a1de7851",
+"box": [
+0,
+741,
+628,
+839
+]
+},
+"ocr_reading": "\u00a3<1 South Carolina : Col. J. D. Kenned^-.",
+"printed_reading": "2d South Carolina : Col. J. D. Kennedy.",
+"changes": [
+{
+"ocr": "\u00a3<1",
+"printed": "2d"
+},
+{
+"ocr": "Kenned^-.",
+"printed": "Kennedy.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "main",
+"id": "cs-mclaws:0044",
+"line": {
+"type": "evidence",
+"id": "cs-mclaws:0044",
+"unit_id": "cs-1c-mclaws-kershaw-3scbn",
+"field": "roster",
+"value": {
+"designation": "3d South Carolina Battalion",
+"kind": "battalion",
+"place": "Kershaw's brigade",
+"engaged": "not_stated"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R431",
+"printed_page": 365,
+"offset": 1351563,
+"quote": "Third South Carolina Battahon 35",
+"note": "Surgeon Patterson lists the wounded of McLaws' division left at Gettysburg by brigade and regiment. The list names the unit as part of the brigade under whose heading it stands (first anchor), and the title of the list (second anchor) names the division and the place. The figure beside the name is wounded men left, not a strength. The list prints no day of its own (the footnote 'Funkstown, Md., July 10, 1863' on the page before belongs to an asterisk on 'Anderson's brigade' in the casualty table of Hood's division and is not the list's date): as_of is the span of the battle at Gettysburg, 1 to 3 July 1863, the default window for a statement of the battle that names no day; the wounded were left after the fighting, which for this division began on 2 July (Longstreet's report, OR27-2-R430 p. 358: McLaws' division reached Marsh Creek, 4 miles from Gettysburg, a little after dark on 1 July). The roster fact is that the unit belonged to that brigade, and the brigade to the division.",
+"anchor": [
+{
+"text": "KERSHAW'S BRIGADE.",
+"offset": 1351381
+},
+{
+"text": "Report of wounded of Major-General McLaws' division left at Oettysburg, Pa.,",
+"offset": 1351006
+}
+]
+}
+},
+{
+"sample": "main",
+"id": "us-1c:0799",
+"line": {
+"type": "evidence",
+"id": "us-1c:0799",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "James T. Chalfant",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lieut.",
+"role": "company",
+"company": "D",
+"event": "other",
+"note": "the roll prints James T. Chalfant as 1st Lieut. of company D; the remarks print how he came to the rank: \"to 1st Lieut. Nov. 1, '62\"; the remarks print how he left it or the regiment: \"to Capt. company F, Mar. 28, 1864\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 9146,
+"quote": "James T. Chalfant do. [1st Lt.] Nov. 1, '62, 3 Pr. from priv. company A, 38th reg. to 1st Lieut. Nov. 1, '62\u2014to Capt. company F, Mar. 28, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 279 (pdf page 307). THREE YEARS' SERVICE. [the roll of the Eleventh Pennsylvania Volunteers: the running head of the facing page prints ELEVENTH REGIMENT] ==",
+"offset": 8248
+},
+{
+"text": "COMPANY D. RECRUITED AT JERSEY SHORE, LYCOMING COUNTY.",
+"offset": 8462
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 279, company D: the remarks print how he came to the rank: \"to 1st Lieut. Nov. 1, '62\"; the remarks print how he left it or the regiment: \"to Capt. company F, Mar. 28, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "main",
+"id": "us-11c:0169",
+"line": {
+"type": "evidence",
+"id": "us-11c:0169",
+"unit_id": "us-11c-1d-ames-75oh",
+"field": "strength",
+"value": {
+"low": 91,
+"high": 91,
+"men": "officers_and_men",
+"scope": "regiment on the hill south of the town on the evening of 1 July after the return of a part of the scouting party",
+"text_figure": "91 officers and men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R246",
+"printed_page": 715,
+"offset": 2495897,
+"quote": "the number increased to 91 officers and men.",
+"note": "Col. Harris (75th Ohio): after the regiment fell back to the hill, a part of the scouting party returned and the number \"increased to 91 officers and men\". The report places the scouting party and the march on the morning of July 1 (anchor) and goes on with July 2 after the quote; as_of is 1 July 1863: the 91 are counted on the hill after the fall back of the first day, and the sentence 'July 2 was spent in skirmishing' follows the quote.",
+"anchor": [
+{
+"text": "by the Seventy -fifth Ohio Volunteer Infantry in",
+"offset": 2494831
+},
+{
+"text": ": Marched from Emmitsburg with about 160 ofiicers and men on the morning of July 1",
+"offset": 2494926
+}
+],
+"moment": "later in the day",
+"distinct_basis": "The 91 is the count on the hill after the regiment fell back from the engagement with heavy loss, the returned part of the scouting party included, later on 1 July; the 160 of the statement on OR27-1 p. 715 is the strength on the march out of Emmitsburg in the morning, before the fight and without the scouting party. The two figures are an order in time, not rival values."
+}
+}
+]

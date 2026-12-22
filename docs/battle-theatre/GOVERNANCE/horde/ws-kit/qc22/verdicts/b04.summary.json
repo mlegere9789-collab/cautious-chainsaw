@@ -1,0 +1,58 @@
+{
+ "batch": "b04",
+ "reader": "first reader (b04)",
+ "snapshot": "9339a29c2921e386a0fed0cd440cf6cbc2b64fea",
+ "lines": 68,
+ "counts": {
+  "all": {
+   "ok": 62,
+   "borderline": 3,
+   "defect": 3
+  },
+  "main": {
+   "lines": 45,
+   "ok": 40,
+   "defect": 2,
+   "borderline": 3,
+   "unreadable": 0
+  },
+  "s1": {
+   "lines": 16,
+   "ok": 15,
+   "defect": 1,
+   "borderline": 0,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 7,
+   "ok": 7,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  }
+ },
+ "unreadable": [],
+ "unreadable_note": "none: every scan page the lines rest on (OR27-1, OR27-2 volume PDFs, the Benedict Vermont in the Civil War v2 PDF, the Georg NPS PDF) was held and rendered at 300 dpi (130 dpi for the NPS PDF); no line was left unread, none guessed. Text-layer-only lines were read against the held source texts. The crops of digit-reads/ were not used; every crop was re-rendered from the PDFs and the renders were deleted after the read.",
+ "defects": [
+  "us-2c-1d:0384",
+  "us-3c-1d:0291",
+  "cs-heth:0194"
+ ],
+ "borderlines": [
+  "us-6c:0281",
+  "cs-pender:0017",
+  "us-1c:0619"
+ ],
+ "classes": {
+  "us-6c:0281": "asof_day_of_adjacent_event",
+  "cs-pender:0017": "tier_unit_name_unprinted",
+  "us-1c:0619": "note_span_misstated",
+  "us-2c-1d:0384": "note_fact_unattributed",
+  "us-3c-1d:0291": "asof_day_not_printed_tier",
+  "cs-heth:0194": "note_wrong_attribution_tier_reason"
+ },
+ "notes": [
+  "Sibling lines that carry the same wording as a flagged line (not read by this reader, outside the batch): us-6c:0282-0284 (as us-6c:0281), cs-pender:0015, 0019, 0021, 0023 (as cs-pender:0017).",
+  "us-1c:0471 / 0468: the aggregate printed beside the five figures is 'an effective aggregate of 3,901' (scan p.426); the lines call it 'the aggregate the text prints', which is correct."
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "batch": "b01",
+ "reader": "first reader, QC-26 b01",
+ "snapshot": "c08c92faca54b8c32b294f59d7a5935cb86cb213",
+ "lines": 68,
+ "counts_by_sample": {
+  "s2": {
+   "ok": 9
+  },
+  "main": {
+   "ok": 32,
+   "defect": 3,
+   "borderline": 3,
+   "unreadable": 1
+  },
+  "s1": {
+   "defect": 5,
+   "ok": 13,
+   "borderline": 2
+  }
+ },
+ "totals": {
+  "ok": 54,
+  "defect": 8,
+  "borderline": 5,
+  "unreadable": 1
+ },
+ "defects": [
+  {
+   "id": "us-3c-2d:0140",
+   "sample": "s1",
+   "class": "true_fact_dropped"
+  },
+  {
+   "id": "cs-heth:0156",
+   "sample": "main",
+   "class": "value_fact_not_in_quote"
+  },
+  {
+   "id": "us-3c-2d:0088",
+   "sample": "main",
+   "class": "value_fact_not_in_quote"
+  },
+  {
+   "id": "us-1c:0506",
+   "sample": "s1",
+   "class": "note_misstates_value"
+  },
+  {
+   "id": "us-2c-2d3d:0562",
+   "sample": "s1",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "cs-cav:0205",
+   "sample": "main",
+   "class": "day_too_wide_and_note_unprinted"
+  },
+  {
+   "id": "us-1c:0445",
+   "sample": "s1",
+   "class": "as_of_lower_bound_too_late"
+  },
+  {
+   "id": "us-1c:0146",
+   "sample": "s1",
+   "class": "note_states_unprinted_time"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-11c:0099",
+   "sample": "s1",
+   "class": "quote_layer_garbled_value_rests_on_scan"
+  },
+  {
+   "id": "us-3c-1d:0211",
+   "sample": "main",
+   "class": "as_of_report_date"
+  },
+  {
+   "id": "us-2c-2d3d:0254",
+   "sample": "s1",
+   "class": "event_vs_source_conflict"
+  },
+  {
+   "id": "us-11c:0198",
+   "sample": "main",
+   "class": "conflict_key_missing"
+  },
+  {
+   "id": "army-hq:0196",
+   "sample": "main",
+   "class": "as_of_dropped"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-2c-2d3d:0257",
+   "sample": "main",
+   "class": "scan_not_held",
+   "reason": "as_of day (3 July) rests on Willson's History of the 126th New York, held as a text file only (tmp/kit-us-2c-2d3d/lib/ny126_willson.txt, no scan in tmp/digits2/pdf or HELD-INVENTORY) and the note cites it without source_id or anchor; the digit '3d' cannot be read on a scan and no other held text prints Shimer's day. The list entry itself (126th, Capt. Isaac Shimer, OR27-1 p.189) was read on the scan."
+  }
+ ],
+ "method": "every line judged against the frozen snapshot lines of qc26/batches/b01.json; quotes found in the held text layers at the stated offsets; every digit, ordinal, day or name letter that decides a claim read on a 300 dpi render of the scan (OR27 PDFs in tmp/kit-plan/or27-pdf, state volumes and histories in tmp/digits2/pdf, NPS study PDF under tmp/library); renders deleted after use.",
+ "observations_not_flagged": [
+  "us-2c-1d:0181 and us-1c:0283 are superseded in the snapshot (by us-2c-1d:0319 and us-1c:0452); judged as written, no change needed to them.",
+  "cs-cav:0180: the scan of Clark vol.1 (cu31924092908536) is not held; the 9 June day is confirmed on the OR27-2 scan (Harman, 10 June, 'engagement of yesterday').",
+  "us-1c:0273 (147th NY monument) keeps the 1-3 July monument convention; the held OR27-1 p.282 line dates the same 380 to 1 July only."
+ ]
+}

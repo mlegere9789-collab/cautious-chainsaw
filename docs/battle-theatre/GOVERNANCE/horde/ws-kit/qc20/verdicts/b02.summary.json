@@ -1,0 +1,100 @@
+{
+  "batch": "b02",
+  "lines_read": 68,
+  "snapshot": "1c2f6295102baf8568f7ed35cf0c7e8a21f3430e",
+  "counts_total": {
+    "ok": 58,
+    "defect": 5,
+    "borderline": 5,
+    "unreadable": 0
+  },
+  "counts_by_sample": {
+    "main": {
+      "ok": 33,
+      "defect": 2,
+      "borderline": 4,
+      "unreadable": 0
+    },
+    "s1": {
+      "ok": 17,
+      "borderline": 1,
+      "defect": 3,
+      "unreadable": 0
+    },
+    "s2": {
+      "ok": 8,
+      "defect": 0,
+      "borderline": 0,
+      "unreadable": 0
+    }
+  },
+  "lines_by_sample": {
+    "main": 39,
+    "s1": 21,
+    "s2": 8
+  },
+  "defects": [
+    {
+      "id": "us-2c-1d:0195",
+      "sample": "main",
+      "class": "DAY_WIDER_THAN_UNIT_REPORT"
+    },
+    {
+      "id": "us-1c:0323",
+      "sample": "main",
+      "class": "DAY_WIDER_THAN_UNIT_RECORD"
+    },
+    {
+      "id": "cs-mclaws:0171",
+      "sample": "s1",
+      "class": "TIER_DAY_FROM_FOOTNOTE"
+    },
+    {
+      "id": "us-2c-1d:0086",
+      "sample": "s1",
+      "class": "TIER_NAME_FROM_OTHER_PASSAGE"
+    },
+    {
+      "id": "us-2c-1d:0347",
+      "sample": "s1",
+      "class": "TIER_NAME_FROM_OTHER_PASSAGE"
+    }
+  ],
+  "borderlines": [
+    {
+      "id": "us-11c:0245",
+      "sample": "main",
+      "class": "DIVISION_NOT_STATED_IN_NOTE"
+    },
+    {
+      "id": "cs-cav:0027",
+      "sample": "s1",
+      "class": "TIER_TOO_LOW_SCAN_PRINTS_UNIT"
+    },
+    {
+      "id": "us-3c-2d:0171",
+      "sample": "main",
+      "class": "UNIT_KEY_AND_DAY_NOT_STATED"
+    },
+    {
+      "id": "cs-cav:0054",
+      "sample": "main",
+      "class": "TIER_TOO_LOW_SCAN_PRINTS_UNIT"
+    },
+    {
+      "id": "army-hq:0140",
+      "sample": "main",
+      "class": "NOTE_FACT_FROM_NEIGHBOURING_SENTENCE"
+    }
+  ],
+  "unreadable": [],
+  "unreadable_reason": "none: every scan page needed was held (OR27-1 and OR27-2 PDFs under tmp/kit-plan/or27-pdf) and every text source was held; image_row, ocr_corrected and image_read lines were read by eye on 250-400 dpi crops or the stored digit-read crops.",
+  "method": "Each line read against the held source text at its offset (OR27 find tool for report ids and neighbouring passages), the scan page rendered for every image_row / ocr_corrected / image_read line and every list line (OR27-1 pp. 152, 158, 159, 162, 163, 164, 173, 174, 176-178, 181, 186, 190, 191; OR27-2 pp. 283, 287, 290-292, 339-342), row arithmetic re-added from the scan, derived_from and sibling lines read in the group file, decision_log DEC-QC18/QC19 read so declared conventions were not flagged.",
+  "observations_not_flagged": [
+    "Union return rows (us-3c-1d:0094, us-3c-2d:0107/0111, us-2c-2d3d:0114/0121/0128) carry the printed span plus a note on the unit arrival, as DEC-QC19-HEADING says; the Confederate return rows of units that reached the field after 1 July (cs-hood:0108, cs-pickett:0116) carry the printed span without an arrival note. Not a defect under the decision (span is the heading span); mentioned only for the second reader.",
+    "The 26 us-11c badge lines (0229-0254) share the pattern of us-11c:0245 (division membership not stated in the note); only the line in the sample was judged.",
+    "cs-mclaws:0026 (10th Georgia) is the same footnote-day case as cs-mclaws:0171 and is documented; not in this batch.",
+    "us-1c:0322 (Keeler) shares the day question of us-1c:0323; not in this batch.",
+    "The digit read of cs-art-3c:0088 (captured 16, text layer 10) rests on a crop where the 6 is slightly broken; read as 16 at 4x, agrees with the line."
+  ]
+}

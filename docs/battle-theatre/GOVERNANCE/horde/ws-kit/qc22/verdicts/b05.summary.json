@@ -1,0 +1,88 @@
+{
+ "batch": "b05",
+ "reader": "first reader (independent)",
+ "snapshot": "9339a29c2921e386a0fed0cd440cf6cbc2b64fea",
+ "lines": 68,
+ "counts": {
+  "main": {
+   "ok": 31,
+   "defect": 3,
+   "borderline": 3
+  },
+  "s1": {
+   "ok": 17,
+   "defect": 3,
+   "borderline": 2
+  },
+  "s2": {
+   "ok": 9
+  },
+  "all": {
+   "ok": 57,
+   "defect": 6,
+   "borderline": 5
+  }
+ },
+ "defect_ids": [
+  {
+   "id": "cs-cav:0167",
+   "sample": "main",
+   "class": "day too wide / tier"
+  },
+  {
+   "id": "us-2c-2d3d:0203",
+   "sample": "s1",
+   "class": "note states what the source does not say"
+  },
+  {
+   "id": "us-12c:0186",
+   "sample": "s1",
+   "class": "note states an arrival the source does not give"
+  },
+  {
+   "id": "cs-johnson:0141",
+   "sample": "main",
+   "class": "note contradicts the line (stale as_of sentence)"
+  },
+  {
+   "id": "cs-hood:0107",
+   "sample": "s1",
+   "class": "note states what the source does not say"
+  },
+  {
+   "id": "us-1c:0464",
+   "sample": "main",
+   "class": "day too wide / documented with an unprinted span"
+  }
+ ],
+ "borderline_ids": [
+  {
+   "id": "us-1c:0606",
+   "sample": "main",
+   "class": "day/unit attribution"
+  },
+  {
+   "id": "cs-pickett:0155",
+   "sample": "s1",
+   "class": "note silent on print that does not add"
+  },
+  {
+   "id": "us-art-corps:0171",
+   "sample": "main",
+   "class": "convention gap (late-arriving unit, no first-day sentence)"
+  },
+  {
+   "id": "cs-mclaws:0045",
+   "sample": "s1",
+   "class": "tier / day not printed"
+  },
+  {
+   "id": "us-3c-1d:0155",
+   "sample": "main",
+   "class": "day wider than the unit's own report"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page needed (OR27-1 pp.177,185,350,167; OR27-2 pp.283,290,329,331,332,338,340,341,342,345,714; OR27-3 p.1015; NPS Common Pride part III p.54; NY at Gettysburg vol.1 p.374 scan) was held and rendered; the stored digit-reads crops were viewed for all image_read lines",
+ "method": "each line read against the held text at its offset with 600-700 characters of context and the anchors; image_row, ocr_corrected, image_read and roll lines checked by eye on 200-300 dpi renders; sibling lines of the unit and field read for conflict/supersession; renders deleted after the run; evidence files, rules and tools not edited."
+}

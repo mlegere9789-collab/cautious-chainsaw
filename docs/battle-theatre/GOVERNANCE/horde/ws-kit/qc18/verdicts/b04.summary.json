@@ -1,0 +1,104 @@
+{
+ "batch": "b04",
+ "reader": "independent first reader (QC-18)",
+ "snapshot": "8bb1bf5113fb86254beb05f1de97efc74afcea64",
+ "lines": 68,
+ "counts": {
+  "main": {
+   "ok": 29,
+   "borderline": 3,
+   "defect": 2
+  },
+  "s1": {
+   "ok": 14,
+   "defect": 2,
+   "borderline": 2
+  },
+  "s2": {
+   "ok": 8,
+   "borderline": 2
+  },
+  "s3": {
+   "ok": 4,
+   "borderline": 2
+  }
+ },
+ "totals": {
+  "ok": 55,
+  "borderline": 9,
+  "defect": 4
+ },
+ "defects": [
+  {
+   "id": "army-hq:0194",
+   "sample": "s1",
+   "class": "asof_too_wide"
+  },
+  {
+   "id": "cs-cav:0251",
+   "sample": "main",
+   "class": "asof_report_date"
+  },
+  {
+   "id": "cs-heth:0181",
+   "sample": "main",
+   "class": "note_wrong_source_attribution"
+  },
+  {
+   "id": "us-art-reserve-horse:0267",
+   "sample": "s1",
+   "class": "value_note_wrong_attribution"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-3c-1d:0307",
+   "sample": "main",
+   "class": "conflict_alternative_missing"
+  },
+  {
+   "id": "cs-heth:0112",
+   "sample": "s2",
+   "class": "note_fact_not_printed"
+  },
+  {
+   "id": "us-art-reserve-horse:0128",
+   "sample": "s2",
+   "class": "value_beyond_quote"
+  },
+  {
+   "id": "us-1c:0530",
+   "sample": "s3",
+   "class": "value_note_beyond_quote"
+  },
+  {
+   "id": "us-1c:0352",
+   "sample": "main",
+   "class": "asof_too_wide"
+  },
+  {
+   "id": "us-2c-2d3d:0278",
+   "sample": "s3",
+   "class": "asof_too_wide"
+  },
+  {
+   "id": "cs-pender:0124",
+   "sample": "main",
+   "class": "note_says_no_day_printed"
+  },
+  {
+   "id": "us-6c:0284",
+   "sample": "s1",
+   "class": "asof_too_narrow"
+  },
+  {
+   "id": "us-3c-2d:0189",
+   "sample": "s1",
+   "class": "asof_day_not_in_quote"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every OR27 text layer, state-volume text, roll-read PDF (Wisconsin Roster, Bates) and scan page was held; scan pages rendered at 300 dpi (200 dpi for OR27-1 pdf pp.215/216) and read by eye for all image_read, ocr_corrected, image_row and roll-read lines; crops kept under digit-reads/ read for the lines that carry them.",
+ "method": "Each line judged against the held source text at its offset (neighbouring text, headings, report authors) and, where the line carries image_read, an agree record, ocr_corrected, image_row or roll row, against a fresh render of the scan page (private scratchpad). The frozen snapshot of the evidence lines is the batch file (drawn from the snapshot).",
+ "sibling_note": "cs-heth:0181 shares its wrong attribution with cs-heth:0179, 0180, 0182 (not in this batch); us-1c:0352 and us-2c-2d3d:0278 share the as_of-includes-1-July pattern with other list lines."
+}

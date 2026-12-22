@@ -1,0 +1,65 @@
+{
+ "batch": "b06",
+ "snapshot": "a617ba9d9336b6b796abe1a0e0531bf19e919892",
+ "lines": 68,
+ "counts_total": {
+  "ok": 62,
+  "defect": 2,
+  "borderline": 4
+ },
+ "counts_by_sample": {
+  "main": {
+   "ok": 40,
+   "defect": 1,
+   "borderline": 3
+  },
+  "s1": {
+   "ok": 16,
+   "defect": 1,
+   "borderline": 1
+  },
+  "s2": {
+   "ok": 6
+  }
+ },
+ "defects": [
+  {
+   "id": "us-1c:0505",
+   "sample": "main",
+   "class": "fact_in_value_note_not_in_quote_or_anchor"
+  },
+  {
+   "id": "army-hq:0089",
+   "sample": "s1",
+   "class": "share_too_low_for_printed_word"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-art-reserve-horse:0234",
+   "sample": "main",
+   "class": "as_of_wider_than_firing_days"
+  },
+  {
+   "id": "us-11c:0112",
+   "sample": "main",
+   "class": "true_fact_dropped_or_footnote_not_anchored"
+  },
+  {
+   "id": "us-6c:0106",
+   "sample": "s1",
+   "class": "value_fact_not_in_quote_or_note"
+  },
+  {
+   "id": "cs-anderson:0211",
+   "sample": "main",
+   "class": "as_of_inferred_span_and_item_in_wrong_field"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page of the image_read / image_row / ocr_corrected lines was held (tmp/kit-plan/or27-pdf, tmp/digits2/pdf for NY at Gettysburg vol.1) and rendered at 300-500 dpi; every text-layer quote was located in the held source",
+ "notes": [
+  "Printed totals of the casualty and strength rows were added where the scan allowed. One printed aggregate that does not add (OR27-2 p.338, 15th South Carolina: 187 against 21+98+18=137) belongs to a line outside this batch and is reported only here.",
+  "group-wide conventions respected, not flagged: DEC-QC18-LABEL (brigade-total/heading quotes), DEC-QC19-HEADING (printed return span), DEC-QC20-MUSPLACE, us-11c badge span 21 Mar-3 Jul, us-2c-2d3d badge span 26 Jun-16 Jul"
+ ]
+}

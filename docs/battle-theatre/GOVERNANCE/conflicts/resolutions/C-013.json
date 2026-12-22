@@ -1,0 +1,1343 @@
+{
+ "schema": "conflict-resolution-1",
+ "id": "C-013",
+ "topic": "Chamberlain’s charge",
+ "researched": "2026-11-24",
+ "researcher": "bt-conflicts C-013",
+ "event_date": "1863-07-02",
+ "pdf_row": {
+  "page": 62,
+  "text": "Chamberlain’s charge | 17:30; no clock time in the sources | 17:30 (labelled inferred) | none",
+  "values": [
+   "17:30",
+   "no clock time in the sources"
+  ],
+  "recommended_default": "17:30 (labelled inferred)",
+  "selectable_alternatives": [
+   "none"
+  ]
+ },
+ "first_delegated": {
+  "default_scenario_id": "C-013-DEFAULT",
+  "default_label": "about 17:30, labelled inferred, window 16:00 to dusk",
+  "tier": "inferred",
+  "basis": "inferred",
+  "scenario_ids": [
+   "C-013-S1",
+   "C-013-S2",
+   "C-013-S3",
+   "C-013-DEFAULT"
+  ]
+ },
+ "class": "weighted",
+ "tier": "inferred",
+ "basis": {
+  "kind": "reminiscence",
+  "text": "No writer of 1863 gives a clock time for the charge; the reports bound it from about 17:00 and before dusk. The two stated readings are later: Oates (15th Alabama, 1878) puts the retreat from the 20th Maine's front 'just about sunset' (about 19:30) and the Maine commission's volume (1898) 'about 6:30 p. m.' (no source named). The default is the window between them."
+ },
+ "default": {
+  "mode": "window",
+  "positions": [
+   "C-013-P3",
+   "C-013-P7"
+  ],
+  "label": "About 18:30 to 19:30: no report of 1863 gives a clock time; two later readings, reasoned within the reports",
+  "basis_text": "The two ends are the two stated readings, both of 1878 or later: about 6:30 p. m. (Maine volume of 1898, no source named) and just about sunset, about 19:30 (Oates, 1878, the officer opposite Chamberlain). The reports of 1863 do not contradict either: they allow the charge from about 17:00 and put 'nearly dark' and 'at dusk' after it. Every reading is an 'about'; the 20 minutes by which the two armies' clocks reportedly differed is not applied.",
+  "animation": {
+   "at": "1863-07-02T19:00",
+   "rule": "midpoint",
+   "note": "The charge is drawn at 19:00, the midpoint of the window; not a documented time. The early floor 17:30 (the plan's value) and the first delegated window 16:00 to dusk stay selectable. Dusk and the advance on Round Top (Chamberlain 9 p.m.) follow the charge in the reports, so nothing in them forbids 19:00."
+  },
+  "note": "A window between the two later readings. It sits an hour or more later than the plan's 17:30, which the reports allow only as the earliest possible hour."
+ },
+ "positions": [
+  {
+   "id": "C-013-P1",
+   "origin": "pdf_value",
+   "pdf_label": "17:30",
+   "scenario_ids": [
+    "C-013-S1"
+   ],
+   "label": "17:30: the earliest hour the reports allow, the plan's value; no writer gives it",
+   "kind": "time",
+   "value": {
+    "at": "1863-07-02T17:30",
+    "approx": true,
+    "tolerance_min": 30,
+    "note": "the early end of the window; no writer states it"
+   },
+   "approx": true,
+   "clock": "unspecified",
+   "tier": "inferred",
+   "stance": "selectable",
+   "derived": true,
+   "flags": [
+    "weak"
+   ],
+   "inference": {
+    "step": "No writer gives a clock reading for the charge. The order into position about 16:00 (Rice, Welch) and the Confederate attack on the brigade about 16:30 to 17:00 (Bane, Norton) start the fight; Rice has above half an hour of desperate struggle against the 20th Maine and Conner about one hour for the 44th, Chamberlain an hour of severe fighting. 16:30 plus half an hour is about 17:00, plus an hour about 17:30: the reports allow the charge from about 17:00 to 17:30 at the very earliest. 17:30 is the later of the two floors, not a reading.",
+    "from": [
+     "C-013-P1-c1",
+     "C-013-P1-c2",
+     "C-013-P1-c3",
+     "C-013-P1-c4",
+     "C-013-P1-c5",
+     "C-013-P1-c6",
+     "C-013-P1-c7"
+    ]
+   },
+   "support": [
+    {
+     "id": "C-013-P1-c1",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R195",
+     "page": "616",
+     "page_basis": "scan_leaf",
+     "text_offset": 2164781,
+     "quote": "was detached from the division and ordered into position at about 4 p. m. of the 2d instant",
+     "witness": {
+      "name": "James C. Rice",
+      "role": "Colonel, 44th New York Infantry; took command of Vincent's (Third) brigade when Vincent fell",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-31",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "about",
+     "group": "rice",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:00"
+      ],
+      "dates": [
+       "07-02"
+      ]
+     },
+     "note": "Rice, brigade report of 31 July 1863: Vincent's brigade ordered into position about 4 p.m. This dates the order, not the charge; it is the start of the reckoning."
+    },
+    {
+     "id": "C-013-P1-c2",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R196",
+     "page": "623",
+     "page_basis": "scan_leaf",
+     "text_offset": 2186419,
+     "quote": "my formation was scarcely complete when the artillery was replaced by a vigorous infantry assault upon the center of our brigade to my right",
+     "witness": {
+      "name": "Joshua L. Chamberlain",
+      "role": "Colonel, 20th Maine Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "chamberlain",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "formation was scarcely complete"
+      ]
+     },
+     "note": "Chamberlain, report of 6 July 1863: the first infantry attack on the brigade came as his line was formed. No clock reading."
+    },
+    {
+     "id": "C-013-P1-c3",
+     "source": "OR27-2",
+     "source_class": "primary",
+     "part": "OR27-2-R455",
+     "page": "410",
+     "page_basis": "scan_leaf",
+     "text_offset": 1518568,
+     "quote": "About 4.30 p. m. the 2d instant, we were ordered to advance on the enemy",
+     "witness": {
+      "name": "John P. Bane",
+      "role": "Major, commanding the 4th Texas Infantry (Robertson's brigade)",
+      "side": "confederate"
+     },
+     "written": {
+      "date": "1863-07-09",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "own_orders",
+     "clock": "confederate",
+     "hedge": "about",
+     "group": "bane",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:30"
+      ],
+      "dates": [
+       "07-02"
+      ]
+     },
+     "note": "Bane, report of 9 July 1863: the 4th Texas was ordered forward about 4.30 p.m., on the Confederate clock. The Texans were against the centre of Vincent's brigade, not the 20th Maine's ledge."
+    },
+    {
+     "id": "C-013-P1-c4",
+     "source": "NORTON-1913-C016",
+     "source_class": "book",
+     "page": "246",
+     "page_basis": "as_read",
+     "page_note": "printed page read from the running heads of the text (the head of page 246 stands before the paragraph on the 83rd Pennsylvania)",
+     "text_offset": 531807,
+     "quote": "The attack on Vincent's brigade must have commenced at some time between 4:30 and 5 p. M.",
+     "witness": {
+      "name": "Oliver Willcox Norton",
+      "role": "Private (bugler), 83rd Pennsylvania Infantry (Vincent's brigade), 1863; author of the book of 1913",
+      "side": "union"
+     },
+     "written": {
+      "date": "1913",
+      "kind": "postwar_narrative"
+     },
+     "vantage": "not_stated",
+     "knew_by": "computed",
+     "clock": "unspecified",
+     "hedge": "window",
+     "group": "norton",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:30",
+       "17:00"
+      ]
+     },
+     "note": "Norton, writing in 1913, reasons from the movements of the Fifth Corps and of the Confederate infantry that the attack on the brigade began between 4:30 and 5 p.m. His own inference, not a reading of a clock; he gives it to correct Woodward's earlier hours."
+    },
+    {
+     "id": "C-013-P1-c5",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R196",
+     "page": "624",
+     "page_basis": "scan_leaf",
+     "text_offset": 2188738,
+     "quote": "They renewed the assault on our whole front, and for an hour the fighting was severe",
+     "witness": {
+      "name": "Joshua L. Chamberlain",
+      "role": "Colonel, 20th Maine Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "chamberlain",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "for an hour the fighting was severe"
+      ]
+     },
+     "note": "Chamberlain, report of 6 July 1863: after the flanking column's first rush, an hour of severe fighting; the passage on the bayonet order follows a few lines later on the same page. A length of time, no clock reading."
+    },
+    {
+     "id": "C-013-P1-c6",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R195",
+     "page": "617",
+     "page_basis": "scan_leaf",
+     "text_offset": 2168311,
+     "quote": "Now occurred the most critical time of the action. For above half an hour the struggle was desperate.",
+     "witness": {
+      "name": "James C. Rice",
+      "role": "Colonel, 44th New York Infantry; took command of Vincent's (Third) brigade when Vincent fell",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-31",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "rice",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "For above half an hour the struggle was desperate"
+      ]
+     },
+     "note": "Rice, report of 31 July 1863, on the attack on the 20th Maine: above half an hour of desperate struggle before Chamberlain 'ordered a charge'. Shorter than Chamberlain's hour; both are lengths of time."
+    },
+    {
+     "id": "C-013-P1-c7",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R200",
+     "page": "630",
+     "page_basis": "scan_leaf",
+     "text_offset": 2213347,
+     "quote": "After we had been engaged about one hour, Colonel Vincent, commanding brigade, was wounded",
+     "witness": {
+      "name": "Freeman Conner (printed Cormer in the text)",
+      "role": "Lieutenant Colonel, 44th New York Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "about",
+     "group": "conner",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "engaged about one hour"
+      ]
+     },
+     "note": "Conner (printed 'Cormer'), report of 6 July 1863: the 44th New York had been engaged about an hour when Vincent fell; Rice's report puts the 20th Maine's desperate struggle after that. A length of time."
+    },
+    {
+     "id": "C-013-P1-c8",
+     "source": "OATES-1905-C016",
+     "source_class": "book",
+     "page": "207",
+     "page_basis": "as_read",
+     "page_note": "printed page read from the running heads of the text (the head of page 207 stands before the paragraph, the head of 208 after it)",
+     "text_offset": 559173,
+     "quote": "Thus formed, about 3.30 o'clock P M., both battalions of artillery opened fire",
+     "witness": {
+      "name": "William C. Oates",
+      "role": "Colonel, 15th Alabama Infantry (Law's brigade)",
+      "side": "confederate"
+     },
+     "written": {
+      "date": "1905",
+      "kind": "postwar_narrative"
+     },
+     "vantage": "present",
+     "knew_by": "not_stated",
+     "clock": "confederate",
+     "hedge": "about",
+     "group": "oates",
+     "exact": false,
+     "states": {
+      "times": [
+       "15:30"
+      ]
+     },
+     "note": "Oates, book of 1905: the Confederate guns opened about 3.30 p.m. and his line advanced 'within a few minutes'. His 15th Alabama then had the longest march, over Big Round Top, so this is the start of the whole attack, not of the fight at the 20th Maine's ledge. It is the earliest reading and is a memoir written 42 years later."
+    },
+    {
+     "id": "C-013-P1-c9",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R196",
+     "page": "624",
+     "page_basis": "scan_leaf",
+     "text_offset": 2191585,
+     "quote": "At that crisis, I ordered the bayonet",
+     "witness": {
+      "name": "Joshua L. Chamberlain",
+      "role": "Colonel, 20th Maine Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "own_orders",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "chamberlain",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "I ordered the bayonet"
+      ]
+     },
+     "note": "Chamberlain, report of 6 July 1863: the order itself, given when his ammunition was almost gone and a second attack was coming on. The sentence carries no clock reading."
+    },
+    {
+     "id": "C-013-P1-c10",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R195",
+     "page": "617",
+     "page_basis": "scan_leaf",
+     "text_offset": 2168694,
+     "quote": "He then ordered a charge, and repulsed the enemy at every point",
+     "witness": {
+      "name": "James C. Rice",
+      "role": "Colonel, 44th New York Infantry; took command of Vincent's (Third) brigade when Vincent fell",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-31",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "rice",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "ordered a charge"
+      ]
+     },
+     "note": "Rice, report of 31 July 1863: Chamberlain ordered a charge after the struggle of above half an hour. No clock reading."
+    }
+   ],
+   "note": "17:30 is a computation, not a statement. The earlier Confederate hour (Oates 3.30) is for the whole line's advance; the 15th Alabama still had to climb Big Round Top, so it does not move the charge earlier.",
+   "reason_not_chosen": {
+    "kind": "different_event",
+    "text": "Built from the start of the fight and its length, so it dates the earliest possible charge, not the charge. The two stated readings (Oates, about sunset; the Maine volume, about 18:30) put it an hour or more later."
+   }
+  },
+  {
+   "id": "C-013-P2",
+   "origin": "pdf_value",
+   "pdf_label": "no clock time in the sources",
+   "scenario_ids": [
+    "C-013-S2"
+   ],
+   "label": "No clock time in the sources of 1863 (true of every report read; a later volume gives about 18:30)",
+   "kind": "none",
+   "value": {
+    "text": "no clock time in the sources"
+   },
+   "clock": "not_applicable",
+   "tier": "open gap",
+   "stance": "selectable",
+   "flags": [
+    "unsourced"
+   ],
+   "reason_not_chosen": {
+    "kind": "unclear_expression",
+    "text": "A statement about the record, not a time. True of the writers of 1863, but their reports bound the charge and a later volume gives an hour, so a window is shown; this stays as the visible gap."
+   },
+   "failed_lookups": [
+    {
+     "where": "OR27-1 (R187 Sykes, R189 Barnes, R194-R202 Third Brigade, R203 Ayres, R218 Crawford, R220 Fisher)",
+     "query": "a clock reading, in digits or words, for the bayonet order or for the repulse of the 15th and 47th Alabama: only 'about 4 p. m.' (order into position), 'for an hour', 'nearly dark', 'at dusk', 8 and 9 p.m. for the later advance, 10 p.m. (Fisher)",
+     "outcome": "not_found",
+     "at": "2026-11-24"
+    },
+    {
+     "where": "OR27-2 (R443 Scruggs, R444 Oates, R445 Perry, R446 Campbell, R447 Sheffield, R452 Robertson, R455 Bane)",
+     "query": "the hour of the repulse in front of the 20th Maine: Bane has 4.30 p.m. for the advance; Perry's 'past 5 p. m.' is at Devil's Den; Oates's report has no hour",
+     "outcome": "not_found",
+     "at": "2026-11-24"
+    },
+    {
+     "where": "GERRISH-1882-C013 (a private of the 20th Maine, pp. 104-112)",
+     "query": "any hour for the charge: the chapter has only 'ten minutes have passed since we formed the line' and 'after dark an order came to advance'",
+     "outcome": "not_found",
+     "at": "2026-11-24"
+    }
+   ],
+   "note": "Kept as the plan prints it. It describes the record of 1863 correctly; it is not a time the animation can use."
+  },
+  {
+   "id": "C-013-P3",
+   "origin": "research",
+   "label": "About 18:30: the Maine volume of 1898, the early end of the window (its basis not named)",
+   "kind": "time",
+   "value": {
+    "at": "1863-07-02T18:30",
+    "approx": true,
+    "tolerance_min": 15,
+    "note": "'about 6:30 p. m.' for the moment the Alabamians were driven from the 20th Maine's front"
+   },
+   "approx": true,
+   "clock": "unspecified",
+   "tier": "inferred",
+   "stance": "default",
+   "derived": true,
+   "flags": [
+    "single_source",
+    "weak"
+   ],
+   "inference": {
+    "step": "The Maine commission's volume of 1898 states 'about 6:30 p. m.' for the moment the Confederates were driven from the south side of Little Round Top by the 20th Maine's charge; it gives no source for the hour, and its own account starts the action about 4 p.m. A state volume is a later narrative and documents only that its writer said so; read with the reports (an hour or more of fighting after the attack began between 4:30 and 5) it makes about 18:30 the late end of the window.",
+    "from": [
+     "C-013-P3-c1",
+     "C-013-P3-c2",
+     "C-013-P3-c3"
+    ]
+   },
+   "support": [
+    {
+     "id": "C-013-P3-c1",
+     "source": "ME-GB-1898",
+     "source_class": "book",
+     "page": "258",
+     "page_basis": "as_read",
+     "page_note": "printed page read from the running heads of the text (the head of page 258 stands before the passage, the head of 259 after it)",
+     "text_offset": 701856,
+     "quote": "At the hour when the Twentieth Maine dashed upon the 15th and 47th Ala. regiments. Little Round Top was saved, not to be attacked again. It was about 6 : 30 p. m. when the Confederates were driven",
+     "witness": {
+      "name": "Maine Gettysburg commission volume, chapter on the 20th Maine (the writer is not named in the text read)",
+      "role": "State commission volume, Maine at Gettysburg (1898)",
+      "side": "other"
+     },
+     "written": {
+      "date": "1898",
+      "kind": "proceedings_or_tablet"
+     },
+     "vantage": "not_stated",
+     "knew_by": "not_stated",
+     "clock": "unspecified",
+     "hedge": "about",
+     "group": "me1898",
+     "exact": true,
+     "states": {
+      "times": [
+       "18:30"
+      ]
+     },
+     "note": "The one clock reading that ties itself to the charge: 'about 6:30 p.m.' for the moment the 15th and 47th Alabama were driven from the front of the 20th Maine. The volume gives no source for the hour; the sentence reads as the writer's reckoning. Printed 35 years after the battle."
+    },
+    {
+     "id": "C-013-P3-c2",
+     "source": "ME-GB-1898",
+     "source_class": "book",
+     "page": "253",
+     "page_basis": "as_read",
+     "page_note": "printed page read from the running heads of the text (the head of page 253 stands before the passage, the head of 254 after it)",
+     "text_offset": 686737,
+     "quote": "Suddenly, at about 4 o'clock p. m. July 2d, an artillery fire opened on our extreme left",
+     "witness": {
+      "name": "Maine Gettysburg commission volume, chapter on the 20th Maine (the writer is not named in the text read)",
+      "role": "State commission volume, Maine at Gettysburg (1898)",
+      "side": "other"
+     },
+     "written": {
+      "date": "1898",
+      "kind": "proceedings_or_tablet"
+     },
+     "vantage": "not_stated",
+     "knew_by": "not_stated",
+     "clock": "unspecified",
+     "hedge": "about",
+     "group": "me1898",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:00"
+      ]
+     },
+     "note": "The same chapter dates the start of the afternoon's action about 4 p.m. Its 6:30 therefore follows from the same reading of the reports (an hour or two of fighting after 4); the chapter does not say how it was reckoned."
+    },
+    {
+     "id": "C-013-P3-c3",
+     "source": "PA-GB-1914-v2",
+     "source_class": "book",
+     "page": null,
+     "page_basis": "as_read",
+     "page_note": "the printed page cannot be read in the text layer: the running head before the inscription reads 'J022 Pennsylvania at Gettysburg', a damaged page number; the page image was not viewed",
+     "text_offset": 1494709,
+     "quote": "The Brigade was hurried to Little Round Top about 5 p. m. of July 2d",
+     "witness": {
+      "name": "Pennsylvania state commission volume (the inscription on the 83rd Pennsylvania monument)",
+      "role": "Inscription printed in Pennsylvania at Gettysburg (1914 ed.), vol. 2",
+      "side": "other"
+     },
+     "written": {
+      "date": "1914",
+      "kind": "proceedings_or_tablet"
+     },
+     "vantage": "not_stated",
+     "knew_by": "not_stated",
+     "clock": "unspecified",
+     "hedge": "about",
+     "group": "pa1914",
+     "exact": false,
+     "states": {
+      "times": [
+       "17:00"
+      ]
+     },
+     "note": "A monument inscription puts the arrival of the brigade about 5 p.m., an hour later than the reports of 1863 (about 4 p.m.). It dates the arrival, not the charge; it shows how far later writers' hours drift beyond the reports, and it fits a charge nearer 18:30 than 17:30."
+    }
+   ],
+   "note": "Only a state commission volume states a clock for the charge. A monument inscription of the same kind puts the brigade's arrival at 5 p.m. instead of 4, which suggests how later writers' hours run late."
+  },
+  {
+   "id": "C-013-P4",
+   "origin": "research",
+   "label": "About 18:00: the 83rd Pennsylvania's 'nearly 6 p. m.' for the enemy falling back from its front",
+   "kind": "time",
+   "value": {
+    "at": "1863-07-02T18:00",
+    "approx": true,
+    "tolerance_min": 15,
+    "note": "'nearly 6 p. m.'; at or a little before 18:00"
+   },
+   "approx": true,
+   "clock": "union",
+   "tier": "inferred",
+   "stance": "selectable",
+   "derived": true,
+   "flags": [
+    "single_source",
+    "unclear_clock",
+    "different_event"
+   ],
+   "inference": {
+    "step": "Woodward of the 83rd Pennsylvania, on the 20th Maine's right, wrote that the enemy fell back from his front 'nearly 6 p. m.'. That dates the end of the attack on his regiment, not the bayonet order. Norton says Woodward's starting hours (2.30 and 3.15 p.m.) were mistaken, by about an hour and a half if the attack began between 4:30 and 5; he does not correct 'nearly 6', and if the same error runs through the report that hour would be later than 18:00.",
+    "from": [
+     "C-013-P4-c1",
+     "C-013-P4-c2"
+    ]
+   },
+   "support": [
+    {
+     "id": "C-013-P4-c1",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R201",
+     "page": "632",
+     "page_basis": "scan_leaf",
+     "text_offset": 2217531,
+     "quote": "The contest continued lively until nearly 6 p. m.",
+     "witness": {
+      "name": "Orpheus S. Woodward",
+      "role": "Captain, commanding the 83rd Pennsylvania Infantry (Vincent's brigade, on the right of the 20th Maine)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "upper",
+     "group": "woodward",
+     "exact": false,
+     "states": {
+      "times": [
+       "18:00"
+      ]
+     },
+     "note": "Woodward, report of 6 July 1863 (the text prints 'p. m.j'): the enemy fell back from the front of the 83rd 'nearly 6 p. m.'. The same report has 2.30 p.m. and 3.15 p.m. for the order into position and first contact, hours that Norton says Woodward himself later admitted were mistaken."
+    },
+    {
+     "id": "C-013-P4-c2",
+     "source": "NORTON-1913-C016",
+     "source_class": "book",
+     "page": "246",
+     "page_basis": "as_read",
+     "page_note": "printed page read from the running heads of the text",
+     "text_offset": 531456,
+     "quote": "Captain Woodward is mistaken about the time of the engagement",
+     "witness": {
+      "name": "Oliver Willcox Norton",
+      "role": "Private (bugler), 83rd Pennsylvania Infantry (Vincent's brigade), 1863; author of the book of 1913",
+      "side": "union"
+     },
+     "written": {
+      "date": "1913",
+      "kind": "postwar_narrative"
+     },
+     "vantage": "present",
+     "knew_by": "computed",
+     "clock": "not_applicable",
+     "hedge": "exact",
+     "group": "norton",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "Woodward is mistaken about the time"
+      ]
+     },
+     "note": "Norton (1913) on Woodward's hours; he adds that Woodward in a letter of 12 January 1912 admitted the mistake about the time. Applies to the hours of the order and first contact; the 'nearly 6 p.m.' is on the same clock."
+    }
+   ],
+   "reason_not_chosen": {
+    "kind": "different_event",
+    "text": "It dates the enemy falling back from the 83rd's front, not Chamberlain's order. Norton corrected the same report's starting hours, so its clock is doubtful; the hour lies below the window."
+   },
+   "note": "Woodward is the only writer of 1863 who gives a clock reading near the end of the fight, and it falls inside the window."
+  },
+  {
+   "id": "C-013-P5",
+   "origin": "first_delegated",
+   "scenario_ids": [
+    "C-013-DEFAULT"
+   ],
+   "label": "About 17:30, labelled inferred, window 16:00 to dusk (the first delegated default)",
+   "kind": "time_window",
+   "value": {
+    "from": "1863-07-02T16:00",
+    "to": "1863-07-02T19:32",
+    "note": "the end is sunset (19:32); dusk follows"
+   },
+   "approx": true,
+   "clock": "unspecified",
+   "tier": "inferred",
+   "stance": "selectable",
+   "derived": true,
+   "flags": [
+    "weak"
+   ],
+   "inference": {
+    "step": "The brigade's order into position about 16:00 (Rice, Welch) is the earliest the fight can start; Chamberlain's report puts Vincent's fall being told to him 'at dusk', after the charge, and Barnes has 'nearly dark' after the charge. These are the widest bounds the reports give; the fight of an hour narrows them.",
+    "from": [
+     "C-013-P5-c1",
+     "C-013-P5-c2",
+     "C-013-P5-c3",
+     "C-013-P5-c4",
+     "C-013-P5-c5",
+     "C-013-P5-c6"
+    ]
+   },
+   "support": [
+    {
+     "id": "C-013-P5-c3",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R198",
+     "page": "628",
+     "page_basis": "scan_leaf",
+     "text_offset": 2203913,
+     "quote": "About 4 p. m. we moved rapidly to the extreme left of our line of battle",
+     "witness": {
+      "name": "Norval E. Welch",
+      "role": "Lieutenant Colonel, 16th Michigan Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "about",
+     "group": "welch",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:00"
+      ]
+     },
+     "note": "Welch, report of 6 July 1863: the brigade moved to the left about 4 p.m. With Rice's 4 p.m. and Chamberlain's 'somewhere near 4 p.m.' this is the lower end of the first delegated window."
+    },
+    {
+     "id": "C-013-P5-c1",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R196",
+     "page": "625",
+     "page_basis": "scan_leaf",
+     "text_offset": 2193639,
+     "quote": "At dusk. Colonel Rice informed me of the fall of Colonel Vincent",
+     "witness": {
+      "name": "Joshua L. Chamberlain",
+      "role": "Colonel, 20th Maine Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "chamberlain",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "At dusk"
+      ]
+     },
+     "note": "Chamberlain, report of 6 July 1863, after the charge and the return to the original position: at dusk Rice told him of Vincent's fall. Sunset was 19:32; dusk is the upper end of the window."
+    },
+    {
+     "id": "C-013-P5-c2",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R189",
+     "page": "604",
+     "page_basis": "scan_leaf",
+     "text_offset": 2118745,
+     "quote": "It was now nearly dark. A portion of the enemy appeared to have occupied the summit of the rocky hill to the left",
+     "witness": {
+      "name": "James Barnes",
+      "role": "Brigadier General, commanding the First Division, Fifth Corps (Vincent's brigade was in his division)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-08-24",
+      "kind": "official_report"
+     },
+     "vantage": "not_stated",
+     "knew_by": "relayed_report",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "barnes",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "nearly dark"
+      ]
+     },
+     "note": "Barnes, division report of 24 August 1863: the charge is told first (368 prisoners), then 'nearly dark', then Rice's order to take the hill (Chamberlain and Rice have that at 9 p.m. and 8 p.m.). The charge precedes 'nearly dark'. Barnes writes of the brigade's fight in the third person and does not say he stood at the ledge; he relays the reports of his brigades."
+    },
+    {
+     "id": "C-013-P5-c4",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R195",
+     "page": "616",
+     "page_basis": "scan_leaf",
+     "text_offset": 2164781,
+     "quote": "was detached from the division and ordered into position at about 4 p. m. of the 2d instant",
+     "witness": {
+      "name": "James C. Rice",
+      "role": "Colonel, 44th New York Infantry; took command of Vincent's (Third) brigade when Vincent fell",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-31",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "about",
+     "group": "rice",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:00"
+      ],
+      "dates": [
+       "07-02"
+      ]
+     },
+     "note": "Rice, brigade report of 31 July 1863: Vincent's brigade ordered into position about 4 p.m. This dates the order, not the charge; it is the start of the reckoning."
+    },
+    {
+     "id": "C-013-P5-c5",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R195",
+     "page": "618",
+     "page_basis": "scan_leaf",
+     "text_offset": 2171540,
+     "quote": "It was now 8 o'clock in the evening, and before 9 o'clock we had entire possession",
+     "witness": {
+      "name": "James C. Rice",
+      "role": "Colonel, 44th New York Infantry; took command of Vincent's (Third) brigade when Vincent fell",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-31",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "rice",
+     "exact": false,
+     "states": {
+      "times": [
+       "20:00",
+       "21:00"
+      ]
+     },
+     "note": "Rice, report of 31 July 1863: 8 o'clock in the evening, after the later advance on Round Top and the securing of the ground. A later act than the charge; an outer bound."
+    },
+    {
+     "id": "C-013-P5-c6",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R196",
+     "page": "625",
+     "page_basis": "scan_leaf",
+     "text_offset": 2194541,
+     "quote": "It was now 9 p. m. Without waiting to get ammunition",
+     "witness": {
+      "name": "Joshua L. Chamberlain",
+      "role": "Colonel, 20th Maine Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "chamberlain",
+     "exact": false,
+     "states": {
+      "times": [
+       "21:00"
+      ]
+     },
+     "note": "Chamberlain, report of 6 July 1863: the advance on Big Round Top began at 9 p.m. A later act than the charge, which came before dusk; an outer bound (Rice has 8 o'clock for the same evening)."
+    }
+   ],
+   "reason_not_chosen": {
+    "kind": "different_event",
+    "text": "Its ends date other acts: the brigade's order into position (about 4 p.m.) and the dusk that follows the charge. The hour of fighting between them narrows it to about 17:30 to 18:30."
+   },
+   "note": "Kept as the first pass's window. The default window is inside it."
+  },
+  {
+   "id": "C-013-P6",
+   "origin": "pdf_default",
+   "pdf_label": "17:30 (labelled inferred)",
+   "scenario_ids": [
+    "C-013-S3"
+   ],
+   "label": "17:30, labelled inferred (the plan's recommended default, drawn as a point)",
+   "kind": "time",
+   "value": {
+    "at": "1863-07-02T17:30",
+    "approx": true,
+    "tolerance_min": 30,
+    "note": "the plan's recommended default as a single time; the same moment as the early end of the window"
+   },
+   "approx": true,
+   "clock": "unspecified",
+   "tier": "inferred",
+   "stance": "selectable",
+   "derived": true,
+   "flags": [
+    "weak"
+   ],
+   "inference": {
+    "step": "The same reasoning as C-013-P1: the order into position about 16:00 and the Confederate attack about 16:30 to 17:00, plus an hour of severe fighting before the bayonet order, give about 17:30 at the earliest. No writer states it; the plan labels it inferred and so does this record.",
+    "from": [
+     "C-013-P6-c1",
+     "C-013-P6-c2",
+     "C-013-P6-c3"
+    ]
+   },
+   "support": [
+    {
+     "id": "C-013-P6-c1",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R195",
+     "page": "616",
+     "page_basis": "scan_leaf",
+     "text_offset": 2164781,
+     "quote": "was detached from the division and ordered into position at about 4 p. m. of the 2d instant",
+     "witness": {
+      "name": "James C. Rice",
+      "role": "Colonel, 44th New York Infantry; took command of Vincent's (Third) brigade when Vincent fell",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-31",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "about",
+     "group": "rice",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:00"
+      ],
+      "dates": [
+       "07-02"
+      ]
+     },
+     "note": "Rice, brigade report of 31 July 1863: Vincent's brigade ordered into position about 4 p.m. This dates the order, not the charge; it is the start of the reckoning."
+    },
+    {
+     "id": "C-013-P6-c2",
+     "source": "OR27-1",
+     "source_class": "primary",
+     "part": "OR27-1-R196",
+     "page": "624",
+     "page_basis": "scan_leaf",
+     "text_offset": 2188738,
+     "quote": "They renewed the assault on our whole front, and for an hour the fighting was severe",
+     "witness": {
+      "name": "Joshua L. Chamberlain",
+      "role": "Colonel, 20th Maine Infantry (Vincent's brigade)",
+      "side": "union"
+     },
+     "written": {
+      "date": "1863-07-06",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "union",
+     "hedge": "exact",
+     "group": "chamberlain",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "for an hour the fighting was severe"
+      ]
+     },
+     "note": "Chamberlain, report of 6 July 1863: after the flanking column's first rush, an hour of severe fighting; the passage on the bayonet order follows a few lines later on the same page. A length of time, no clock reading."
+    },
+    {
+     "id": "C-013-P6-c3",
+     "source": "OR27-2",
+     "source_class": "primary",
+     "part": "OR27-2-R455",
+     "page": "410",
+     "page_basis": "scan_leaf",
+     "text_offset": 1518568,
+     "quote": "About 4.30 p. m. the 2d instant, we were ordered to advance on the enemy",
+     "witness": {
+      "name": "John P. Bane",
+      "role": "Major, commanding the 4th Texas Infantry (Robertson's brigade)",
+      "side": "confederate"
+     },
+     "written": {
+      "date": "1863-07-09",
+      "kind": "official_report"
+     },
+     "vantage": "present",
+     "knew_by": "own_orders",
+     "clock": "confederate",
+     "hedge": "about",
+     "group": "bane",
+     "exact": false,
+     "states": {
+      "times": [
+       "16:30"
+      ],
+      "dates": [
+       "07-02"
+      ]
+     },
+     "note": "Bane, report of 9 July 1863: the 4th Texas was ordered forward about 4.30 p.m., on the Confederate clock. The Texans were against the centre of Vincent's brigade, not the 20th Maine's ledge."
+    }
+   ],
+   "reason_not_chosen": {
+    "kind": "different_event",
+    "text": "The same computed 17:30 as C-013-P1, drawn as a point: the earliest the reports allow, built from the start of the fight. Both stated readings put the charge an hour or more later."
+   },
+   "note": "Kept because the plan recommends it. It is not a different time from C-013-P1; it is the plan's wording of that time as a default point."
+  },
+  {
+   "id": "C-013-P7",
+   "origin": "research",
+   "label": "About 19:30, just about sunset: Oates's account of 1878 of the retreat after the charge",
+   "kind": "time",
+   "value": {
+    "at": "1863-07-02T19:30",
+    "approx": true,
+    "tolerance_min": 30,
+    "note": "'just about sunset'; sunset was 19:32"
+   },
+   "approx": true,
+   "clock": "confederate",
+   "tier": "inferred",
+   "stance": "default",
+   "derived": true,
+   "flags": [
+    "single_source",
+    "memoir_only"
+   ],
+   "inference": {
+    "step": "Oates, the officer opposite Chamberlain, wrote in 1878 that his regiment's retreat from the 20th Maine's front 'was just about sunset' and that the battle had begun 'four hours previously' (about 15:30 by his book of 1905). The retreat followed the charge and was the end of that fight, so the charge is read as at or a little before sunset (19:32); a memoir fifteen years after, hedged, and the retreat is the Confederate side's moment, not Chamberlain's order.",
+    "from": [
+     "C-013-P7-c1",
+     "C-013-P7-c2"
+    ]
+   },
+   "support": [
+    {
+     "id": "C-013-P7-c1",
+     "source": "SHSP-06",
+     "source_class": "book",
+     "page": "178",
+     "page_basis": "as_read",
+     "page_note": "printed page read from the running head 178 that stands about 1,700 characters before the passage; the next running head was not found within 5,000 characters, so the page is probably 178 (the reviewer reads 178-179)",
+     "text_offset": 538055,
+     "quote": "This was just about sunset, and the fighting all along our line had pretty well ceased",
+     "witness": {
+      "name": "William C. Oates",
+      "role": "Colonel, 15th Alabama Infantry (Law's brigade); the officer opposite Chamberlain",
+      "side": "confederate"
+     },
+     "written": {
+      "date": "1878",
+      "kind": "postwar_narrative"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "confederate",
+     "hedge": "about",
+     "group": "oates1878",
+     "exact": true,
+     "states": {
+      "phrases": [
+       "just about sunset"
+      ]
+     },
+     "note": "Oates, 'The Battle on the Right' (Southern Historical Society Papers, vol. 6, 1878): after the 20th Maine's charge he ordered a retreat and ran through the dismounted cavalry to the top of Round Top; 'This was just about sunset'. Sunset was 19:32. The words fix the retreat, which followed the charge, to the hour of sunset by a participant 15 years later; hedged. Confederate clock."
+    },
+    {
+     "id": "C-013-P7-c2",
+     "source": "SHSP-06",
+     "source_class": "book",
+     "page": "178",
+     "page_basis": "as_read",
+     "page_note": "same page as the previous citation",
+     "text_offset": 538689,
+     "quote": "When the battle commenced, four hours previously, I had the strongest and finest regiment in Hood's division",
+     "witness": {
+      "name": "William C. Oates",
+      "role": "Colonel, 15th Alabama Infantry (Law's brigade)",
+      "side": "confederate"
+     },
+     "written": {
+      "date": "1878",
+      "kind": "postwar_narrative"
+     },
+     "vantage": "present",
+     "knew_by": "eyewitness",
+     "clock": "confederate",
+     "hedge": "exact",
+     "group": "oates1878",
+     "exact": false,
+     "states": {
+      "phrases": [
+       "four hours previously"
+      ]
+     },
+     "note": "Same account, at the evening roll call after dark: the battle began 'four hours previously'. From the guns about 3.30 p.m. (his book of 1905) that is about 19:30; he does not say what he counts from."
+    }
+   ],
+   "note": "The one reading by a participant of the other side; it lies an hour after the Maine volume and is consistent with the Union reports ('nearly dark' and 'at dusk' after the charge)."
+  }
+ ],
+ "weighing": {
+  "summary": "No writer of 1863 gives a clock time for the charge. The reports bound it: the brigade was ordered into position about 4 p.m. (Rice, Welch), the Confederate attack on it began about 4:30 to 5 (Bane, Norton), Rice has above half an hour and Chamberlain an hour of struggle before the bayonet order, and 'nearly dark' (Barnes) and 'at dusk' (Chamberlain) come after it. That floor is about 17:00 to 17:30. Two later writers state an hour: the Maine volume of 1898, about 18:30 with no source named, and Oates (15th Alabama) in 1878, 'just about sunset' (19:32). Oates stood opposite Chamberlain, wrote 20 years earlier than the Maine volume and says how he counts (four hours after the battle began); the Maine volume names no basis. So the weight favours the later end, but a hedged memoir is not a clock reading: the window 18:30 to 19:30, class weighted (the evidence favours the later hours but does not settle them), tier inferred. The plan's 17:30 is the computed floor and is outweighed by both readings.",
+  "who": "Rice, Chamberlain, Conner, Welch and Woodward wrote as officers of Vincent's brigade on the hill; none gives an hour for the charge. Bane (4th Texas) wrote for the Confederates against the brigade's centre. Barnes, the division commander, does not say he was at the ledge and relays the brigade's reports. Oates commanded the regiment that Chamberlain charged and wrote in 1878 and 1905. Norton, a private of the brigade, computes in 1913. The Maine and Pennsylvania volumes are state commission books with no named writer for the passages.",
+  "when": "The reports are of 6 July to 24 August 1863, the best class of writing, but state lengths of time and starting hours, not an hour for the charge. Oates's 'just about sunset' is of 1878, 15 years after, a memoir of the second rank; the Maine volume is of 1898, 35 years after, also second rank, with no basis named. The earlier writing of a participant outranks the later unsourced narrative; the reports do not outrank either because they do not state the point. Woodward (6 July 1863) is the only writer of the time near an hour for the end of the fight ('nearly 6 p. m.'), but Norton shows his starting hours were wrong, so it is not used as a bound.",
+  "where": "Chamberlain and Rice stood at the 20th Maine's position; Bane's Texans attacked the brigade's centre and right, so his 4:30 dates the first attack, which came before the flanking column reached the 20th Maine. Oates stood at the point of contact, so he saw the charge's effect: the retreat, which he dates by the sun. Barnes's 'nearly dark' and Chamberlain's 'At dusk' come after the charge.",
+  "how_knew": "Oates dates by the sun ('just about sunset') and by four hours since the battle began; it is an estimate in a retrospective article. Chamberlain and Rice give lengths of time as estimates with the action in mind. The Maine volume and the monument inscription (brigade arrival about 5 p.m.) name no source. Norton computes.",
+  "clock": "The Union reports use the Union clock, Bane and Oates the Confederate; the sun is the same for both: sunset 19:32. The reported difference of about 20 minutes between the armies' clocks is not applied. It is smaller than the hour between the window's ends and is uncertainty on every reading.",
+  "independence": "Oates (1878), the Maine volume (1898) and the reports are three independent lines; the two stated hours are an hour apart and neither is a clock reading. The Maine volume's own account starts the action about 4 p.m. and does not say how its 6:30 was reckoned; if it counts a fight of two hours from the start, it would agree with a reading later than the computed floor. Oates 1905 is the same line as 1878 (his book repeats the account). The floor 17:30 rests on four lines (Rice, Chamberlain, Conner, Bane/Norton) but is a computation. Powell, Lossing and the Park Service texts follow the reports and give no hour."
+ },
+ "source_panel_text": "About 18:30 to 19:30 on Jul 2. No report of 1863 gives a clock time for the charge; they allow it from about 17:30. Two later writers do: a Maine volume of 1898 says about 6:30 p.m. (no source named), and Colonel Oates of the 15th Alabama wrote in 1878 that the retreat was just about sunset (19:32). The plan's 17:30 is the earliest possible hour. Five other values are listed.",
+ "holds": {
+  "pdf_default": {
+   "holds": "no",
+   "note": "17:30 is the earliest hour the reports allow, a computation no writer states; the two stated readings (the Maine volume, about 18:30; Oates, just about sunset) put the charge an hour or more later. It stays selectable as the floor, labelled inferred as the plan says. 'No clock time in the sources' is true of 1863 and of the Official Records, not of every source."
+  },
+  "first_delegated": {
+   "holds": "partly",
+   "note": "'About 17:30, labelled inferred' does not hold as the default; the window 16:00 to dusk contains the default window but is too wide (16:00 is the order into position, not the charge). The first pass read the Official Records only; the later readings (Oates 1878, the Maine volume) were not in its reach."
+  }
+ },
+ "readers": [
+  {
+   "kind": "timeline_row",
+   "ref": "T2-165",
+   "must_change": true,
+   "note": "Row 'Jul 2 ~17:30', Little Round Top crest, tier documented, note \"Clock time 17:30 is single-sourced (SS2); neither Chamberlain's report nor Wikipedia gives one (B.2.5 range 17:30-18:15)\". Under this resolution the hour is a window 18:30 to 19:30 at inferred (no source of the time gives it; Oates 1878 and the Maine volume of 1898), drawn at 19:00; the row's tier for the clock must follow (the strengths and the prisoners of the row are another workstream's). timeline_verified.jsonl and timeline_windows.jsonl (default_iso 17:30, point, tier documented) carry the same row."
+  },
+  {
+   "kind": "timeline_row",
+   "ref": "T2-136",
+   "must_change": false,
+   "note": "Row 'Jul 2 late afternoon, Plum Run to the Granite Spur, 20th Maine ordered to the left about 16:00, Chamberlain gives no clock time'. Another event (the movement). Chamberlain's 'Somewhere near 4 p. m.' is the start of this reckoning; no change."
+  },
+  {
+   "kind": "timeline_row",
+   "ref": "T2-215",
+   "must_change": false,
+   "note": "Row 'Jul 2 ~21:00, Round Top crest, 20th Maine's night advance'. A later event; Chamberlain has 9 p.m., Rice 8 o'clock, Fisher 10 p.m. (no change; belongs to another conflict). The charge precedes it by an hour or more."
+  },
+  {
+   "kind": "timeline_row",
+   "ref": "T2-223",
+   "must_change": false,
+   "note": "Row 'Jul 2 ~22:00, Round Top crest, 20th Maine holds the crest, night advance'. Same later event; no change."
+  },
+  {
+   "kind": "app_data",
+   "ref": "docs/battle-theatre/app/data/conflict-defaults.json (C-013)",
+   "must_change": false,
+   "note": "Integrated 2026-11-24: the file carries 'About 18:30 to 19:30: no report of 1863 gives a clock time; two later readings, reasoned within the reports' (class weighted, tier inferred, drawn at 19:00 on Jul 2); the first delegated default stays as previous_default and a selectable scenario; the plan's value and every position stay selectable."
+  },
+  {
+   "kind": "app_data",
+   "ref": "docs/battle-theatre/GOVERNANCE/decisions/conflict_defaults.json (C-013)",
+   "must_change": false,
+   "note": "Integrated 2026-11-24: the file carries 'About 18:30 to 19:30: no report of 1863 gives a clock time; two later readings, reasoned within the reports' (class weighted, tier inferred, drawn at 19:00 on Jul 2); the first delegated default stays as previous_default and a selectable scenario; the plan's value and every position stay selectable."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decisions/DELEGATED-DECISIONS-2026-11-11.md (C-013 row, line 23)",
+   "must_change": false,
+   "note": "Integrated 2026-11-24: the row of 2026-11-11 stays as history (the file is append-only); the block DEC-DELEG-J of the same file and of decision_log.md carries this resolution: 'About 18:30 to 19:30: no report of 1863 gives a clock time; two later readings, reasoned within the reports' (class weighted, tier inferred, drawn at 19:00 on Jul 2)."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md (DEC-C-013, line 41)",
+   "must_change": true,
+   "note": "Stays 'PENDING OWNER'. The integration step records that a delegated resolution (window 18:30 to 19:30, inferred, class weighted) exists; it never writes DECIDED."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/gate_results/GATE-SPEC.md line 785 and GATE-SPEC-A.md line 467",
+   "must_change": false,
+   "note": "Both list C-013 among the seven inferred defaults (C-006, C-008, C-011, C-013, C-024, C-041, C-044). C-013 stays inferred, so the count is unchanged."
+  },
+  {
+   "kind": "other",
+   "ref": "docs/battle-theatre/GOVERNANCE/register/EG-0108.md and register/proposed/r03-1/r03-1-EG-06.md",
+   "must_change": true,
+   "note": "Evidence-gap entry 'Clock time of Chamberlain's bayonet charge': substitute 'show the bounding window; if a point is drawn, 17:30 with the inferred tag', bounds 'about 16:00 to dusk', evidence searched OR27-1 R196 and R195 only. Under this resolution the window is 18:30 to 19:30 (inferred), the evidence searched includes Bane, Barnes, Woodward, Norton, the Maine volume of 1898 and Gerrish, and the owner question 'window or inferred point 17:30' is answered by the window; the entry's tier, marking and status follow the integration step."
+  },
+  {
+   "kind": "gate",
+   "ref": "Q02 and Q19 (gate_results/Q02.json lines 4693 and 8637; Q19.json lines 1101 and 4345), reading conflict-defaults.json $.conflicts.C-013",
+   "must_change": false,
+   "note": "Integrated 2026-11-24: the file carries 'About 18:30 to 19:30: no report of 1863 gives a clock time; two later readings, reasoned within the reports' (class weighted, tier inferred, drawn at 19:00 on Jul 2); the first delegated default stays as previous_default and a selectable scenario; the plan's value and every position stay selectable."
+  },
+  {
+   "kind": "gate",
+   "ref": "CF-1 to CF-8 (conflict gate, gate_results/GATE-SPEC-A.md)",
+   "must_change": false,
+   "note": "Every value stays selectable, the default is labelled and each value carries its flags; no gate value is lowered or skipped."
+  },
+  {
+   "kind": "app_code",
+   "ref": "tools/bt/build_arrivals.py line 730 (unit_conflicts C-013: us-5c-1d-vincent-20me)",
+   "must_change": false,
+   "note": "Only links the conflict to the 20th Maine unit (conflict_refs). The charge is not an arrival; the unit's arrival gate is the V Corps arrival (C-003) and reads nothing from this value. No change."
+  },
+  {
+   "kind": "app_code",
+   "ref": "tools/bt/or27_claims.py line 405 (claim check m, pdf('C-011', 'C-012', 'C-013'); check m2)",
+   "must_change": false,
+   "note": "Check m2 says 17:30 is an inference not found in the Official Records and is still true: the Official Records give no clock for the charge."
+  },
+  {
+   "kind": "app_data",
+   "ref": "docs/battle-theatre/history/positions/positions_C.jsonl (POS-C-0080, us-5c-1d-vincent-20me, 'for an hour the fighting was severe', t_iso null)",
+   "must_change": false,
+   "note": "The claim has no clock (t_iso null, description of a time in another sentence); it states a length of time that is one of the floors. No change."
+  },
+  {
+   "kind": "other",
+   "ref": "docs/battle-theatre/GOVERNANCE/horde/r03-1/results.jsonl (R03.C-013) and horde/OR-RECHECK/results.jsonl",
+   "must_change": false,
+   "note": "First research pass of 2026-11-04: 'no clock in OR; bounded between about 16:00 and dusk; position secure by about 20:00-21:00'. History of another workstream; superseded here, not edited."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/requirements.json (R03.C-013), subreq_links.json, conflicts_structured.json, tools/bt/conflicts_structured_data.py",
+   "must_change": false,
+   "note": "Copies of the PDF row and the requirement text ('default is an owner decision'); the row is quoted exactly here and no change is needed."
+  },
+  {
+   "kind": "test",
+   "ref": "docs/battle-theatre/app/tests/scenario-defaults.test.mjs, tests/governance/gates/test_q19.py, tests/bt-pack/pack.test.mjs (read conflict-defaults.json)",
+   "must_change": false,
+   "note": "Integrated 2026-11-24: the file carries 'About 18:30 to 19:30: no report of 1863 gives a clock time; two later readings, reasoned within the reports' (class weighted, tier inferred, drawn at 19:00 on Jul 2); the first delegated default stays as previous_default and a selectable scenario; the plan's value and every position stay selectable."
+  }
+ ],
+ "failed_searches": [
+  {
+   "where": "OR27-1 (R187 Sykes, R189 Barnes, R194-R202 Third Brigade, R203 Ayres, R217 Garrard, R218 Crawford, R220 Fisher, R221 Martin)",
+   "query": "a clock reading for the bayonet order or the repulse of the 15th and 47th Alabama, in digits and words, a. m./p. m./o'clock, dusk, dark: only 'about 4 p. m.' for the order into position (Rice, Welch), 'between 4 and 6 o'clock' (Barnes), 'for an hour', 'nearly dark', 'at dusk', 8 and 9 p.m. (Rice, Chamberlain) and 10 p.m. (Fisher) for the later advance; Martin's 'about 4.30 p. m.' dates Hazlett's battery, not the charge",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "OR27-2 (R443 Scruggs, R444 Oates, R445 Perry, R446 Campbell, R447 Sheffield, R452 Robertson, R455 Bane, R458 Benning)",
+   "query": "an hour for the repulse in front of the 20th Maine: Bane has about 4.30 p.m. for his advance, Perry 'past 5 p. m.' at Devil's Den (another event), Oates's report none; no Confederate report names an hour for the retreat from the ledge",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "OATES-1905-C016 and SHSP-06 (Oates, 1878)",
+   "query": "the hour of the repulse in Oates's book of 1905: only 'about 3.30 o'clock P M.' for the guns; his account of 1878 does give one ('just about sunset', position C-013-P7) and its delays of 'less than ten minutes' and 'five minutes' give none",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "GERRISH-1882-C013 (a private of the 20th Maine, pp. 104-112, fetched for this conflict)",
+   "query": "any hour for the charge or the fight: 'ten minutes have passed since we formed the line' and 'after dark an order came to advance' are the only time words",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "NORTON-1913-C016, POWELL-1896-C012, LOSSING-FIELDBOOK-V3",
+   "query": "an hour for the charge: Norton computes 4:30 to 5 for the first attack and says the hours of the 83rd Pennsylvania are mistaken; Powell follows Chamberlain's report; Lossing (1868) has only 'that hot July evening' and 'for half an hour'",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "CHAMBERLAIN-1915-C012 (The Passing of the Armies)",
+   "query": "Little Round Top, Oates, Vincent with any hour: the book is about the last campaign and mentions Gettysburg only in passing",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "NPS-CLI-LRT and NPS-CLR-LRT (Park Service cultural landscape texts on the Round Tops)",
+   "query": "bayonet charge with a clock: the texts give 'at twilight, the Confederates withdrew' and 'as night fell' for the advance on Big Round Top and no hour for the charge",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "ME-GB-1898 (Maine at Gettysburg), the chapter on the 20th Maine",
+   "query": "the source of 'about 6 : 30 p. m.' (footnotes (a) to (c) of the page cite the Official Records and Prince's address of 1889 only for other statements); the chapter names no basis for the hour",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "archive.org (advanced search)",
+   "query": "Chamberlain's article 'Through Blood and Fire at Gettysburg' (Hearst's Magazine, June 1913) and Spear's paper on the 20th Maine: only the issue of July 1913 of the magazine is listed, not June; no text found",
+   "outcome": "not_found",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "Gettysburg National Military Park archive, the Bachelder papers, Spear's and Oates's letters to the battlefield commission",
+   "query": "letters that give an hour for the charge; not online on the reachable hosts",
+   "outcome": "not_read",
+   "at": "2026-11-24"
+  },
+  {
+   "where": "en.wikipedia.org and the plan's key SS2 for the 17:30 of T2-165",
+   "query": "the page and the source behind '17:30 ... single-sourced (SS2) ... range 17:30-18:15'; neither is among the hosts reachable for this research, and a web page is only a lead",
+   "outcome": "not_read",
+   "at": "2026-11-24"
+  }
+ ],
+ "what_would_change_it": "A report, letter or diary of 1863 to 1864 with a clock reading for the order or for the repulse in front of the 20th Maine (a 20th Maine officer such as Spear, Morrill or Prince; Oates's or Law's letters; the battlefield commission or Bachelder papers) would replace the window. So would the Maine commission's source for 'about 6:30 p. m.', or the plan's key SS2 for 17:30. A second independent writer of the time for the sunset hour would make it settled.",
+ "owner_note": "The first delegated default (about 17:30, window 16:00 to dusk) is replaced by a window 18:30 to 19:30 drawn at 19:00; nothing is deleted. 17:30 stays selectable as the floor the reports allow. If the owner wants a point instead, the candidates are 18:30 (Maine volume) and about 19:30 (Oates); neither is a clock reading of the day. The charge is not an arrival and is not read by the arrival gate."
+}

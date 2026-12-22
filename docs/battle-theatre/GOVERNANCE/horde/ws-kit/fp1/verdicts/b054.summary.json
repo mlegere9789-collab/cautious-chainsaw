@@ -1,0 +1,29 @@
+{
+ "batch": "b054",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 65,
+  "defect": 0,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "defect_ids": [],
+ "borderline_ids": [
+  "cs-art-2c:0013",
+  "cs-johnson:0057",
+  "cs-art-2c:0015"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every quote found in the held text layer of OR27-2 (tmp/library/or27/cu31924077728255_djvu.txt) at the stored offset; all 68 lines are rows of one scan page, OR27-2 printed p.286 (pdf 292 of tmp/kit-plan/or27-pdf/cu31924077728255.pdf), read by eye at 300 and 450 dpi for every ordinal, initial and name letter and for the footnote's 'June 14'",
+ "classes": {
+  "quote_ocr_misprint_unsaid": 2,
+  "digit_crop_truncated": 1
+ },
+ "notes": [
+  "All 68 lines equal the snapshot lines. Every value, rank, name, order, place, unit attribution, printed_page (286) and as_of/tier checked against the scan row; no value, tier, day or wrong-unit defect found.",
+  "Nicholls' Brigade footnote (* The regimental commanders are given as reported for June 14.) is printed on p.286; the 14 June commander lines (inferred) and the notes follow DEC-QC20-FOOTNOTE; the brigade commander row (0032, Col. J. M. Williams) is not a regimental commander and correctly keeps 1-3 July.",
+  "0019/0020: the scan prints the italic heading 'Stonewall Brigade.' but the layer damages it ('Stnijciran'); the stated waiver is true (no 'Stonewall' in R424 from its start to 13,178 characters after the quote); inferred tier left as declared convention, not flagged.",
+  "The table lines 0006, 0007, 0008, 0044, 0045, 0049, 0050, 0055, 0056 are superseded by cs-johnson:0138-0147 (wound and succession lines of Steuart's and Jones' reports); those superseding lines are other batches' lines and were only glanced at, not judged here."
+ ]
+}

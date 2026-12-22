@@ -1,0 +1,387 @@
+{
+ "schema": "gtbg/user-guide-manifest/1",
+ "status": "CANDIDATE: inert, not wired into any release",
+ "as_of": "2026-10-04",
+ "generator": "node tools/guide/build-guide.mjs",
+ "release": {
+  "train": "R1c",
+  "notes": "ops/release-notes/R1c.md",
+  "release_id_in_notes": "9feb2ee6",
+  "status": "built and tested locally, not deployed (ops/release-notes/R1c.md)",
+  "baseline": "baseline/dist: the site as served on 2026-09-30 (live deploy 6abd6d62)",
+  "tested_in": "headless Chrome 153 on Windows against localhost; touch is emulated (ops/release-notes/R1c.md, Not verified)"
+ },
+ "parity": {
+  "mismatches": 0,
+  "counts": {
+   "hotkeys": 23,
+   "gestures": 10,
+   "tools": 19,
+   "helpDesktopRows": 22,
+   "helpPhoneRows": 10,
+   "menuItems": 19,
+   "helpPatchesApplied": 10,
+   "jsPatchesApplied": 225
+  },
+  "help_wording_findings": {
+   "TICK": [
+    "tick",
+    "tick",
+    "ticks",
+    "tick",
+    "tick",
+    "tick"
+   ],
+   "EMOJI": [
+    "▶"
+   ]
+  }
+ },
+ "sections": [
+  "about-guide",
+  "start",
+  "time",
+  "explore",
+  "more",
+  "share",
+  "clock",
+  "reference",
+  "limits",
+  "access",
+  "help",
+  "glossary",
+  "sources"
+ ],
+ "files": {
+  "index.html": {
+   "bytes": 60809,
+   "sha256": "3afb1222d185c29740e7ca0f41c605758039f1ec88ce7c079f6db97af1b05903"
+  },
+  "print.html": {
+   "bytes": 60694,
+   "sha256": "14388c3c4ec49465a6ed38495a42b1b0df88023e8b62b750708bf2936d409978"
+  },
+  "gettysburg-user-guide.pdf": {
+   "bytes": 421003,
+   "sha256": "2c618518e1faef92db04fda040b21497d35e738cb47888dacc6305a7bf6911c7"
+  },
+  "print-a4.html": {
+   "bytes": 60690,
+   "sha256": "947cd5cdc1d7626e1ea4f421c70dbcc095b77f64c92e890402b8df11debeb50b"
+  },
+  "gettysburg-user-guide-a4.pdf": {
+   "bytes": 418333,
+   "sha256": "29d91329a6dc5e82eaf7db7c557ddee694698cab9551c638f27ec76ad70da3f4"
+  }
+ },
+ "pdfs": {
+  "letter": {
+   "print_page": "print.html",
+   "headings_in_html": 26,
+   "metrics": {
+    "pages": 14,
+    "kilobytes": 421,
+    "tagged": true,
+    "structure_elements": 1349,
+    "structure_by_type": {
+     "Document": 1,
+     "NonStruct": 593,
+     "P": 29,
+     "H1": 1,
+     "Strong": 38,
+     "H2": 14,
+     "L": 7,
+     "LI": 41,
+     "Link": 17,
+     "H3": 12,
+     "Table": 18,
+     "Caption": 18,
+     "TR": 139,
+     "TH": 45,
+     "TD": 314,
+     "Lbl": 28,
+     "Code": 34
+    },
+    "language": "en-US",
+    "title": "Gettysburg Interactive Map: User Guide",
+    "author": "Mike Legere",
+    "bookmarks": 27,
+    "fonts": [
+     "AAAAAA+Georgia (embedded)",
+     "BAAAAA+SegoeUI-Semibold (embedded)",
+     "CAAAAA+Georgia-Bold (embedded)",
+     "DAAAAA+SegoeUI (embedded)",
+     "EAAAAA+SegoeUI-Bold (embedded)",
+     "FAAAAA+Consolas (embedded)"
+    ],
+    "fill_min_pct": 84.8,
+    "fill_median_pct": 95.3,
+    "fill_last_pct": 60.6,
+    "chars_ge_10pt_pct": 95.6,
+    "min_font_pt": 9,
+    "low_contrast_spans": 0,
+    "orphan_headings": 0,
+    "links": 18,
+    "links_external": 4,
+    "links_internal": 14
+   },
+   "gates": [
+    {
+     "id": "tagged",
+     "ok": true,
+     "value": "yes",
+     "need": "yes: MarkInfo Marked and a structure tree"
+    },
+    {
+     "id": "language",
+     "ok": true,
+     "value": "en-US",
+     "need": "en-US"
+    },
+    {
+     "id": "title",
+     "ok": true,
+     "value": "Gettysburg Interactive Map: User Guide",
+     "need": "a real title"
+    },
+    {
+     "id": "display_doc_title",
+     "ok": true,
+     "value": true,
+     "need": "true"
+    },
+    {
+     "id": "author_subject",
+     "ok": true,
+     "value": [
+      "Mike Legere",
+      "User guide for release R1c of the Gettysburg Interactive Map"
+     ],
+     "need": "author and subject set"
+    },
+    {
+     "id": "bookmarks",
+     "ok": true,
+     "value": 27,
+     "need": ">= 14 with valid pages"
+    },
+    {
+     "id": "fonts_embedded",
+     "ok": true,
+     "value": "6/6",
+     "need": "all embedded"
+    },
+    {
+     "id": "page_fill",
+     "ok": true,
+     "value": "min 84.8% (last 60.6%)",
+     "need": ">= 55% except the last page (>= 15%)"
+    },
+    {
+     "id": "orphan_headings",
+     "ok": true,
+     "value": 0,
+     "need": "0"
+    },
+    {
+     "id": "contrast",
+     "ok": true,
+     "value": 0,
+     "need": "0 spans below 4.5:1"
+    },
+    {
+     "id": "font_size",
+     "ok": true,
+     "value": "95.6% at 10 pt or more (smallest 9.0 pt)",
+     "need": ">= 90% of characters at 10 pt or more"
+    },
+    {
+     "id": "links_resolve",
+     "ok": true,
+     "value": "14 internal, 4 external",
+     "need": "every internal link has a target page"
+    },
+    {
+     "id": "internal_links",
+     "ok": true,
+     "value": 14,
+     "need": ">= 13"
+    },
+    {
+     "id": "external_links",
+     "ok": true,
+     "value": 4,
+     "need": ">= 3"
+    },
+    {
+     "id": "size",
+     "ok": true,
+     "value": "421 KB",
+     "need": "<= 500 KB"
+    },
+    {
+     "id": "no_javascript",
+     "ok": true,
+     "value": false,
+     "need": "none"
+    }
+   ],
+   "copy_lint_text_layer_findings": 0,
+   "copy_lint_text_layer_exempted_by_html": 15
+  },
+  "a4": {
+   "print_page": "print-a4.html",
+   "headings_in_html": 26,
+   "metrics": {
+    "pages": 13,
+    "kilobytes": 418.3,
+    "tagged": true,
+    "structure_elements": 1348,
+    "structure_by_type": {
+     "Document": 1,
+     "NonStruct": 592,
+     "P": 29,
+     "H1": 1,
+     "Strong": 38,
+     "H2": 14,
+     "L": 7,
+     "LI": 41,
+     "Link": 17,
+     "H3": 12,
+     "Table": 18,
+     "Caption": 18,
+     "TR": 139,
+     "TH": 45,
+     "TD": 314,
+     "Lbl": 28,
+     "Code": 34
+    },
+    "language": "en-US",
+    "title": "Gettysburg Interactive Map: User Guide",
+    "author": "Mike Legere",
+    "bookmarks": 27,
+    "fonts": [
+     "AAAAAA+Georgia (embedded)",
+     "BAAAAA+SegoeUI-Semibold (embedded)",
+     "CAAAAA+Georgia-Bold (embedded)",
+     "DAAAAA+SegoeUI (embedded)",
+     "EAAAAA+SegoeUI-Bold (embedded)",
+     "FAAAAA+Consolas (embedded)"
+    ],
+    "fill_min_pct": 80.9,
+    "fill_median_pct": 91,
+    "fill_last_pct": 87.3,
+    "chars_ge_10pt_pct": 95.9,
+    "min_font_pt": 9,
+    "low_contrast_spans": 0,
+    "orphan_headings": 0,
+    "links": 18,
+    "links_external": 4,
+    "links_internal": 14
+   },
+   "gates": [
+    {
+     "id": "tagged",
+     "ok": true,
+     "value": "yes",
+     "need": "yes: MarkInfo Marked and a structure tree"
+    },
+    {
+     "id": "language",
+     "ok": true,
+     "value": "en-US",
+     "need": "en-US"
+    },
+    {
+     "id": "title",
+     "ok": true,
+     "value": "Gettysburg Interactive Map: User Guide",
+     "need": "a real title"
+    },
+    {
+     "id": "display_doc_title",
+     "ok": true,
+     "value": true,
+     "need": "true"
+    },
+    {
+     "id": "author_subject",
+     "ok": true,
+     "value": [
+      "Mike Legere",
+      "User guide for release R1c of the Gettysburg Interactive Map"
+     ],
+     "need": "author and subject set"
+    },
+    {
+     "id": "bookmarks",
+     "ok": true,
+     "value": 27,
+     "need": ">= 14 with valid pages"
+    },
+    {
+     "id": "fonts_embedded",
+     "ok": true,
+     "value": "6/6",
+     "need": "all embedded"
+    },
+    {
+     "id": "page_fill",
+     "ok": true,
+     "value": "min 80.9% (last 87.3%)",
+     "need": ">= 55% except the last page (>= 15%)"
+    },
+    {
+     "id": "orphan_headings",
+     "ok": true,
+     "value": 0,
+     "need": "0"
+    },
+    {
+     "id": "contrast",
+     "ok": true,
+     "value": 0,
+     "need": "0 spans below 4.5:1"
+    },
+    {
+     "id": "font_size",
+     "ok": true,
+     "value": "95.9% at 10 pt or more (smallest 9.0 pt)",
+     "need": ">= 90% of characters at 10 pt or more"
+    },
+    {
+     "id": "links_resolve",
+     "ok": true,
+     "value": "14 internal, 4 external",
+     "need": "every internal link has a target page"
+    },
+    {
+     "id": "internal_links",
+     "ok": true,
+     "value": 14,
+     "need": ">= 13"
+    },
+    {
+     "id": "external_links",
+     "ok": true,
+     "value": 4,
+     "need": ">= 3"
+    },
+    {
+     "id": "size",
+     "ok": true,
+     "value": "418 KB",
+     "need": "<= 500 KB"
+    },
+    {
+     "id": "no_javascript",
+     "ok": true,
+     "value": false,
+     "need": "none"
+    }
+   ],
+   "copy_lint_text_layer_findings": 0,
+   "copy_lint_text_layer_exempted_by_html": 16
+  }
+ }
+}

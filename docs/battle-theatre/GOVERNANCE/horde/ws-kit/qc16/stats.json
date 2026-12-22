@@ -1,0 +1,181 @@
+{
+ "main": {
+  "n": 300,
+  "defects": 5,
+  "rate_pct": 1.67,
+  "wilson95": [
+   0.7,
+   3.8
+  ],
+  "borderline": 3,
+  "with_borderline": 8,
+  "rate_with_borderline_pct": 2.67,
+  "wilson95_with_borderline": [
+   1.4,
+   5.2
+  ],
+  "defect_ids": [
+   "us-art-reserve-horse:0175",
+   "us-3c-1d:0286",
+   "army-hq:0043",
+   "us-1c:0471",
+   "us-art-corps:0045"
+  ],
+  "borderline_ids": [
+   "cs-pickett:0086",
+   "cs-hood:0072",
+   "cs-rodes:0116"
+  ]
+ },
+ "a": {
+  "n": 150,
+  "defects": 2,
+  "rate_pct": 1.33,
+  "wilson95": [
+   0.4,
+   4.7
+  ],
+  "borderline": 1,
+  "with_borderline": 3,
+  "rate_with_borderline_pct": 2.0,
+  "wilson95_with_borderline": [
+   0.7,
+   5.7
+  ],
+  "defect_ids": [
+   "army-hq:0222",
+   "us-2c-1d:0471"
+  ],
+  "borderline_ids": [
+   "cs-art-2c:0108"
+  ]
+ },
+ "a_literal_all": {
+  "n": 23,
+  "defects": 0,
+  "rate_pct": 0.0,
+  "wilson95": [
+   0,
+   14.3
+  ],
+  "borderline": 0,
+  "with_borderline": 0,
+  "rate_with_borderline_pct": 0.0,
+  "wilson95_with_borderline": [
+   0,
+   14.3
+  ],
+  "defect_ids": [],
+  "borderline_ids": []
+ },
+ "b": {
+  "n": 47,
+  "defects": 4,
+  "rate_pct": 8.51,
+  "wilson95": [
+   3.4,
+   19.9
+  ],
+  "borderline": 0,
+  "with_borderline": 4,
+  "rate_with_borderline_pct": 8.51,
+  "wilson95_with_borderline": [
+   3.4,
+   19.9
+  ],
+  "defect_ids": [
+   "cs-cav:0253",
+   "cs-cav:0254",
+   "us-1c:0471",
+   "us-1c:0472"
+  ],
+  "borderline_ids": []
+ },
+ "c_free": {
+  "n": 100,
+  "defects": 3,
+  "rate_pct": 3.0,
+  "wilson95": [
+   1.0,
+   8.5
+  ],
+  "borderline": 0,
+  "with_borderline": 3,
+  "rate_with_borderline_pct": 3.0,
+  "wilson95_with_borderline": [
+   1.0,
+   8.5
+  ],
+  "defect_ids": [
+   "us-2c-2d3d:0469",
+   "us-2c-2d3d:0485",
+   "us-2c-2d3d:0482"
+  ],
+  "borderline_ids": []
+ },
+ "c_struct": {
+  "n": 50,
+  "defects": 1,
+  "rate_pct": 2.0,
+  "wilson95": [
+   0.4,
+   10.5
+  ],
+  "borderline": 0,
+  "with_borderline": 1,
+  "rate_with_borderline_pct": 2.0,
+  "wilson95_with_borderline": [
+   0.4,
+   10.5
+  ],
+  "defect_ids": [
+   "army-hq:0222"
+  ],
+  "borderline_ids": []
+ },
+ "d": {
+  "n": 100,
+  "defects": 2,
+  "rate_pct": 2.0,
+  "wilson95": [
+   0.6,
+   7.0
+  ],
+  "borderline": 0,
+  "with_borderline": 2,
+  "rate_with_borderline_pct": 2.0,
+  "wilson95_with_borderline": [
+   0.6,
+   7.0
+  ],
+  "defect_ids": [
+   "us-3c-1d:0286",
+   "cs-art-1c:0100"
+  ],
+  "borderline_ids": []
+ },
+ "all_distinct_lines": {
+  "n": 711,
+  "defects": 14,
+  "borderline": 4
+ },
+ "snapshot_commit": "df74851865fc1bbe6fa7f87ac11ca3d30c2eebc0",
+ "seed": 20261221,
+ "readers": "one reader (the lane agent) for all 711 distinct lines, second adversarial pass by the same agent on the 14 defects and 4 borderline lines; no sub-agents (no Agent tool in this lane)",
+ "by_class_defects": {
+  "fact in value not in quote or anchor": 4,
+  "wrong as_of (report date for the event day)": 3,
+  "process word in a note": 3,
+  "tier too high": 3,
+  "tier too high (as_of bounds from other sources)": 1
+ },
+ "qc15_main_classes": {
+  "corrupted name / given names": 6,
+  "cut or garbled note": 4,
+  "note wrong or stale": 3,
+  "process word / revision trace": 3,
+  "fact in value not in quote or anchor": 1,
+  "anchor not supporting (OCR ordinal)": 1,
+  "wrong as_of / false day sentence": 1
+ }
+}

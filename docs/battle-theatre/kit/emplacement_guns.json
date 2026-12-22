@@ -1,0 +1,1194 @@
+{
+ "schema": "kit-emplacement-guns-1",
+ "_doc": "Machine record of the gun emplacements G-01..G-18 of the plan (B.7.5, pp. 93-94): what each row PRINTS about the batteries, gun types, counts and days, as fields. It holds no identity of a battery with a unit of the product: the gate derives that from the printed designation and commander against history/units.json (names, and the Official Records commanders with evidence ids) and states the result with its tier (inferred) in each item. Built by tools/bt/kit_emplacements.py; every printed string is checked against structures/structures.json. `not_compared` lists printed facts the gate does not compare, each with the reason.",
+ "type_classes": {
+  "rifled": [
+   "10pdr_parrott",
+   "14pdr_james_rifle",
+   "20pdr_parrott",
+   "3inch_navy_rifle",
+   "3inch_ordnance_rifle",
+   "12pdr_whitworth",
+   "blakely_12pdr",
+   "ames_rifled_bronze_napoleon"
+  ]
+ },
+ "day_zero": "1863-06-01",
+ "emplacements": [
+  {
+   "id": "G-01",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Calef, Battery A, 2nd US (six 3-inch rifles)",
+    "position": "McPherson Ridge",
+    "time": "Night of June 30 in a hollow; right and center sections about 600 yd forward on morning of Jul 1; fired first Union gun; relieved about 10:00 by Hall's 2nd Maine",
+    "evidence": "Left section pulled back because woods came within 200 yd; the \"first shot\" marker location is unverified",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-01.1",
+     "printed": "Calef, Battery A, 2nd US",
+     "level": "battery",
+     "designation": {
+      "regiment": "2nd US",
+      "battery": "A",
+      "printed": "Calef, Battery A, 2nd US"
+     },
+     "commanders": [
+      "Calef"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": {
+      "printed": "six 3-inch rifles",
+      "count": 6,
+      "count_range": null,
+      "types": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ],
+      "type_class": null
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [
+    {
+     "day": 29,
+     "date": "1863-06-30",
+     "printed": "Night of June 30"
+    },
+    {
+     "day": 30,
+     "date": "1863-07-01",
+     "printed": "morning of Jul 1"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "right and center sections about 600 yd forward on morning of Jul 1",
+     "why": "a place and a section split: the record holds no coordinates for the emplacement (the structures record has dimensions null)"
+    }
+   ],
+   "source_keys": [
+    "CWT-Calef",
+    "SS-7820"
+   ],
+   "tier_row": "inferred"
+  },
+  {
+   "id": "G-02",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "I Corps batteries (Wainwright, 20-22 guns; four batteries)",
+    "position": "Seminary Ridge, behind the E-01 rail barricade",
+    "time": "Jul 1 afternoon to about 16:30",
+    "evidence": "Artillery withdrew down Chambersburg Street after the line collapsed",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-02.1",
+     "printed": "I Corps batteries",
+     "level": "brigade",
+     "designation": null,
+     "commanders": [
+      "Wainwright"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": {
+    "printed": "20-22 guns",
+    "lo": 20,
+    "hi": 22,
+    "approx": false
+   },
+   "n_batteries": {
+    "printed": "four batteries",
+    "n": 4
+   },
+   "pool": "children",
+   "side": "US",
+   "days": [
+    {
+     "day": 30,
+     "date": "1863-07-01",
+     "printed": "Jul 1 afternoon"
+    }
+   ],
+   "not_compared": [],
+   "source_keys": [
+    "Wiki-D1",
+    "HN-Pender"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-03",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Wiedrich (1st NY I), Ricketts (Pa. F&G); Stewart (Battery B, 4th US) in a lunette; Battery L, 1st NY",
+    "position": "East Cemetery Hill, lunettes near gatehouse",
+    "time": "Lunettes by about 16:00 Jul 2; fighting about 19:30-21:00",
+    "evidence": "Slope limited gun depression, so canister; gunners fought hand to hand when Hays's Louisianans reached the guns",
+    "tier_printed": "documented (existence); builder unknown"
+   },
+   "refs": [
+    {
+     "ref_id": "G-03.1",
+     "printed": "Wiedrich (1st NY I)",
+     "level": "battery",
+     "designation": {
+      "regiment": "1st NY",
+      "battery": "I",
+      "printed": "Wiedrich (1st NY I)"
+     },
+     "commanders": [
+      "Wiedrich"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-03.2",
+     "printed": "Ricketts (Pa. F&G)",
+     "level": "battery",
+     "designation": {
+      "names": [
+       "1st PA F",
+       "1st PA G"
+      ],
+      "printed": "Pa. F&G",
+      "kit_id": "US.ART.1st_Pennsylvania_F_G"
+     },
+     "commanders": [
+      "Ricketts"
+     ],
+     "container": null,
+     "expect_units": 2,
+     "guns": null
+    },
+    {
+     "ref_id": "G-03.3",
+     "printed": "Stewart (Battery B, 4th US)",
+     "level": "battery",
+     "designation": {
+      "regiment": "4th US",
+      "battery": "B",
+      "printed": "Stewart (Battery B, 4th US)"
+     },
+     "commanders": [
+      "Stewart"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-03.4",
+     "printed": "Battery L, 1st NY",
+     "level": "battery",
+     "designation": {
+      "regiment": "1st NY",
+      "battery": "L",
+      "printed": "Battery L, 1st NY"
+     },
+     "commanders": [],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [
+    {
+     "day": 31,
+     "date": "1863-07-02",
+     "printed": "Jul 2"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "Lunettes by about 16:00 Jul 2",
+     "why": "the lunettes are structures (Q08), not guns"
+    }
+   ],
+   "source_keys": [
+    "Wiki-ECH",
+    "GD-Housch"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-04",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Latimer's battalion, about 20 guns in five batteries (Chesapeake, Alleghany, 1st Md, Lee, Rockbridge loaned from Dance)",
+    "position": "Benner's Hill",
+    "time": "About 16:00 Jul 2",
+    "evidence": "Outgunned by 37 Union guns from Culp's Hill to East Cemetery Hill; by dusk only four guns remained",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-04.1",
+     "printed": "Latimer's battalion",
+     "level": "battalion",
+     "designation": null,
+     "commanders": [
+      "Latimer"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-04.2",
+     "printed": "Chesapeake",
+     "level": "battery",
+     "designation": {
+      "regiment": "Chesapeake",
+      "battery": null,
+      "printed": "Chesapeake"
+     },
+     "commanders": [],
+     "container": "G-04.1",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-04.3",
+     "printed": "Alleghany",
+     "level": "battery",
+     "designation": {
+      "regiment": "Alleghany",
+      "battery": null,
+      "printed": "Alleghany"
+     },
+     "commanders": [],
+     "container": "G-04.1",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-04.4",
+     "printed": "1st Md",
+     "level": "battery",
+     "designation": {
+      "regiment": "1st Md",
+      "battery": null,
+      "printed": "1st Md"
+     },
+     "commanders": [],
+     "container": "G-04.1",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-04.5",
+     "printed": "Lee",
+     "level": "battery",
+     "designation": {
+      "regiment": "Lee",
+      "battery": null,
+      "printed": "Lee"
+     },
+     "commanders": [],
+     "container": "G-04.1",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-04.6",
+     "printed": "Rockbridge",
+     "level": "battery",
+     "designation": {
+      "regiment": "Rockbridge",
+      "battery": null,
+      "printed": "Rockbridge"
+     },
+     "commanders": [],
+     "container": "G-04.1",
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": {
+    "printed": "about 20 guns",
+    "lo": 20,
+    "hi": 20,
+    "approx": true
+   },
+   "n_batteries": {
+    "printed": "five batteries",
+    "n": 5
+   },
+   "pool": "refs",
+   "side": "CS",
+   "days": [
+    {
+     "day": 31,
+     "date": "1863-07-02",
+     "printed": "About 16:00 Jul 2"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "by dusk only four guns remained",
+     "why": "a dated loss (the evidence column carries it without a time): the layer carries losses as `disabled` or `lost` transitions, not as a gun count at an emplacement"
+    }
+   ],
+   "source_keys": [
+    "ECW-Benner",
+    "Wiki-ECH"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-05",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Smith's 4th NY (six 10-pdr Parrotts)",
+    "position": "Devil's Den / Houck's Ridge",
+    "time": "Arrived 09:00; four guns above Devil's Den at 14:00; one section shifted right about 18:00",
+    "evidence": "Two guns in the Plum Run valley fired canister at Benning's brigade; three ridge guns captured by the 1st Texas and later given to Henry's battalion",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-05.1",
+     "printed": "Smith's 4th NY (six 10-pdr Parrotts)",
+     "level": "battery",
+     "designation": {
+      "regiment": "4th NY",
+      "battery": null,
+      "printed": "Smith's 4th NY (six 10-pdr Parrotts)"
+     },
+     "commanders": [
+      "Smith"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": {
+      "printed": "six 10-pdr Parrotts",
+      "count": 6,
+      "count_range": null,
+      "types": [
+       "10pdr_parrott"
+      ],
+      "type_class": null
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [],
+   "not_compared": [
+    {
+     "printed": "Arrived 09:00",
+     "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+    },
+    {
+     "printed": "four guns above Devil's Den at 14:00",
+     "why": "a section split of one battery (place and time of a section; no coordinates)"
+    },
+    {
+     "printed": "three ridge guns captured by the 1st Texas",
+     "why": "a capture without a day in the row"
+    }
+   ],
+   "source_keys": [
+    "SS-NY1958",
+    "GD-Smith",
+    "NPS-HB9"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-06",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Hazlett's Battery D, 5th US",
+    "position": "Little Round Top summit",
+    "time": "March 16:30; first fire 17:45; fired until after dark",
+    "evidence": "See E-15",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-06.1",
+     "printed": "Hazlett's Battery D, 5th US",
+     "level": "battery",
+     "designation": {
+      "regiment": "5th US",
+      "battery": "D",
+      "printed": "Hazlett's Battery D, 5th US"
+     },
+     "commanders": [
+      "Hazlett"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [],
+   "not_compared": [
+    {
+     "printed": "first fire 17:45",
+     "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+    }
+   ],
+   "source_keys": [
+    "NPS-Hazlett",
+    "SS-8009"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-07",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Hart's 15th NY (four Napoleons)",
+    "position": "Peach Orchard, on the Wheatfield Road facing south",
+    "time": "Ordered forward 16:00; placed about 16:30; canister at about 17:30",
+    "evidence": "Lieutenant Knox pulled a gun off by hand",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-07.1",
+     "printed": "Hart's 15th NY (four Napoleons)",
+     "level": "battery",
+     "designation": {
+      "regiment": "15th NY",
+      "battery": null,
+      "printed": "Hart's 15th NY (four Napoleons)"
+     },
+     "commanders": [
+      "Hart"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": {
+      "printed": "four Napoleons",
+      "count": 4,
+      "count_range": null,
+      "types": [
+       "napoleon_12pdr_m1857"
+      ],
+      "type_class": null
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [],
+   "not_compared": [
+    {
+     "printed": "Ordered forward 16:00",
+     "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+    }
+   ],
+   "source_keys": [
+    "Wiki-15NY"
+   ],
+   "tier_row": "inferred"
+  },
+  {
+   "id": "G-08",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Huger's four batteries (Moody, Parker, Taylor, Rhett/Gilbert) of Alexander's battalion",
+    "position": "Peach Orchard region, about 500 yd from the enemy",
+    "time": "About 16:00 Jul 2",
+    "evidence": "Silenced Union guns in half an hour; 36 Confederate guns fired for 30 minutes at the Peach Orchard around 16:00 (Wikipedia)",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-08.0",
+     "printed": "Alexander's battalion",
+     "level": "battalion",
+     "designation": null,
+     "commanders": [
+      "Alexander"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-08.1",
+     "printed": "Moody",
+     "level": "battery",
+     "designation": null,
+     "commanders": [
+      "Moody"
+     ],
+     "container": "G-08.0",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-08.2",
+     "printed": "Parker",
+     "level": "battery",
+     "designation": null,
+     "commanders": [
+      "Parker"
+     ],
+     "container": "G-08.0",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-08.3",
+     "printed": "Taylor",
+     "level": "battery",
+     "designation": null,
+     "commanders": [
+      "Taylor"
+     ],
+     "container": "G-08.0",
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-08.4",
+     "printed": "Rhett/Gilbert",
+     "level": "battery",
+     "designation": null,
+     "commanders": [
+      "Rhett",
+      "Gilbert"
+     ],
+     "container": "G-08.0",
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": null,
+   "n_batteries": {
+    "printed": "Huger's four batteries",
+    "n": 4
+   },
+   "pool": "refs",
+   "side": "CS",
+   "days": [
+    {
+     "day": 31,
+     "date": "1863-07-02",
+     "printed": "About 16:00 Jul 2"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "36 Confederate guns fired for 30 minutes at the Peach Orchard around 16:00 (Wikipedia)",
+     "why": "a figure the row itself marks as Wikipedia (a lead): never a bound (Law 4)"
+    }
+   ],
+   "source_keys": [
+    "Alexander-OR",
+    "Wiki-D2"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-09",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Cabell's battalion",
+    "position": "Edge of woods by the Emmitsburg Road",
+    "time": "First to open Jul 2",
+    "evidence": "July 3 guns several hundred yd in front of the infantry near a small brick house, firing about 13:00 for over two hours",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-09.1",
+     "printed": "Cabell's battalion",
+     "level": "battalion",
+     "designation": {
+      "regiment": "Cabell's battalion",
+      "battery": null,
+      "printed": "Cabell's battalion"
+     },
+     "commanders": [
+      "Cabell"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "CS",
+   "days": [
+    {
+     "day": 31,
+     "date": "1863-07-02",
+     "printed": "First to open Jul 2"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "July 3 guns several hundred yd in front of the infantry near a small brick house, firing about 13:00",
+     "why": "a second position on another day, no count"
+    }
+   ],
+   "source_keys": [
+    "Cabell-OR"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-10",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Bigelow's 9th Mass. (six Napoleons)",
+    "position": "Wheatfield Road, then by prolonge about 400 yd to the stone wall near Trostle's house",
+    "time": "16:30-18:00; second position 18:00-18:30; overrun 21st Mississippi, about 18:30",
+    "evidence": "Hand-to-hand fighting; two serviceable guns under Milton in Ziegler's Grove on Jul 3. Losses conflict (65 horses lost vs 80 of 88)",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-10.1",
+     "printed": "Bigelow's 9th Mass. (six Napoleons)",
+     "level": "battery",
+     "designation": {
+      "regiment": "9th Mass",
+      "battery": null,
+      "printed": "Bigelow's 9th Mass. (six Napoleons)"
+     },
+     "commanders": [
+      "Bigelow"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": {
+      "printed": "six Napoleons",
+      "count": 6,
+      "count_range": null,
+      "types": [
+       "napoleon_12pdr_m1857"
+      ],
+      "type_class": null
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [],
+   "not_compared": [
+    {
+     "printed": "16:30-18:00",
+     "why": "the row prints a time of day and no day; the entry minute of the unit is Q04's and its place Q06's, so no printed clock time is compared here"
+    },
+    {
+     "printed": "two serviceable guns under Milton in Ziegler's Grove on Jul 3",
+     "why": "a count after the loss of the battery on a later day: the layer holds the loss as a transition"
+    },
+    {
+     "printed": "Losses conflict (65 horses lost vs 80 of 88)",
+     "why": "horses (Q20, the casualty layer), not guns"
+    }
+   ],
+   "source_keys": [
+    "CWE-9Mass",
+    "CWN-2025"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-11",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "McGilvery's Plum Run line",
+    "position": "South of Cemetery Ridge, along Plum Run",
+    "time": "Assembled Jul 2 evening from various commands",
+    "evidence": "Varied from 6 to 23 guns as batteries arrived and left",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-11.1",
+     "printed": "McGilvery's Plum Run line",
+     "level": "brigade",
+     "designation": null,
+     "commanders": [
+      "McGilvery"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": {
+    "printed": "6 to 23 guns",
+    "lo": 6,
+    "hi": 23,
+    "approx": false
+   },
+   "n_batteries": null,
+   "pool": "side",
+   "side": "US",
+   "days": [
+    {
+     "day": 31,
+     "date": "1863-07-02",
+     "printed": "Jul 2 evening"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "Assembled Jul 2 evening from various commands",
+     "why": "the row says the line was assembled from various commands: its members are not named, so no unit is claimed to belong to it"
+    }
+   ],
+   "source_keys": [
+    "CWN-2025"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-12",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Cushing's Battery A, 4th US (six 3-inch rifles)",
+    "position": "Angle, below the crest between the 71st and 72nd PA; two guns run to the wall",
+    "time": "Jul 2 late afternoon (attached to Webb); Jul 3 about 13:00-15:30",
+    "evidence": "Four of six knocked out in the bombardment; three limbers exploded in the morning of Jul 3 per Hazard; double canister at about 100 yd; Cushing killed at the last shot",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-12.1",
+     "printed": "Cushing's Battery A, 4th US (six 3-inch rifles)",
+     "level": "battery",
+     "designation": {
+      "regiment": "4th US",
+      "battery": "A",
+      "printed": "Cushing's Battery A, 4th US (six 3-inch rifles)"
+     },
+     "commanders": [
+      "Cushing"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": {
+      "printed": "six 3-inch rifles",
+      "count": 6,
+      "count_range": null,
+      "types": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ],
+      "type_class": null
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [
+    {
+     "day": 31,
+     "date": "1863-07-02",
+     "printed": "Jul 2 late afternoon"
+    },
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "Jul 3 about 13:00-15:30"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "Four of six knocked out in the bombardment",
+     "why": "disabled guns stay at the emplacement: the layer holds a knocked-out gun as a `disabled` transition, not as fewer guns present"
+    },
+    {
+     "printed": "two guns run to the wall",
+     "why": "a section move (place)"
+    }
+   ],
+   "source_keys": [
+    "WHN-Cushing",
+    "Iron-9699",
+    "SS-7888"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-13",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Union ridge line Jul 3 (Hunt)",
+    "position": "Cemetery Hill to Little Round Top",
+    "time": "By 13:00 Jul 3",
+    "evidence": "About 80 (Wikipedia) to as many as 120 (ABT) guns for counterbattery; 34 Union cannon disabled in the bombardment; Hunt's slowdown and Hancock's countermand carried as a conflict",
+    "tier_printed": "documented, with count range"
+   },
+   "refs": [],
+   "total": {
+    "printed": "About 80 (Wikipedia) to as many as 120 (ABT) guns",
+    "lo": 80,
+    "hi": 120,
+    "approx": false
+   },
+   "n_batteries": null,
+   "pool": "side",
+   "side": "US",
+   "days": [
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "By 13:00 Jul 3"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "34 Union cannon disabled in the bombardment",
+     "why": "a loss count: the layer holds losses as transitions"
+    }
+   ],
+   "source_keys": [
+    "Wiki-PC",
+    "ABT-Art",
+    "Wiki-CR"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-14",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Confederate line Jul 3",
+    "position": "More than 2 miles from the Peach Orchard along the Emmitsburg Road",
+    "time": "Placed from dawn Jul 3; fire from about 13:00",
+    "evidence": "138-179 estimates (see B.2.5 conflict register); reasoned range 142-155",
+    "tier_printed": "documented, with count range"
+   },
+   "refs": [],
+   "total": {
+    "printed": "138-179 estimates",
+    "lo": 138,
+    "hi": 179,
+    "approx": false,
+    "reasoned": [
+     142,
+     155
+    ],
+    "reasoned_printed": "reasoned range 142-155"
+   },
+   "n_batteries": null,
+   "pool": "side",
+   "side": "CS",
+   "days": [
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "Placed from dawn Jul 3"
+    }
+   ],
+   "not_compared": [],
+   "source_keys": [
+    "Wiki-PC",
+    "SP-Guns"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-15",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Carter's rifles",
+    "position": "Both sides of the railroad cut, Oak Hill region",
+    "time": "Jul 3",
+    "evidence": "Ten rifled guns on high ground firing at Cemetery Hill; smoothbores behind the college",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-15.1",
+     "printed": "Carter's rifles",
+     "level": "battalion",
+     "designation": null,
+     "commanders": [
+      "Carter"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": {
+      "printed": "Ten rifled guns",
+      "count": 10,
+      "count_range": null,
+      "types": null,
+      "type_class": "rifled"
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "CS",
+   "days": [
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "Jul 3"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "smoothbores behind the college",
+     "why": "a second group of the battalion with no count"
+    }
+   ],
+   "source_keys": [
+    "Carter-OR"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-16",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Hurt's guns (McIntosh's battalion)",
+    "position": "Oak Hill/Oak Ridge: two Whitworths plus two 3-inch rifles per the Oak Hill marker",
+    "time": "Jul 3",
+    "evidence": "One account says Whitworths on Oak Ridge fired the signal; NPS handbook says two guns near the Peach Orchard (Miller's battery) fired at about 13:00",
+    "tier_printed": "documented, with conflict"
+   },
+   "refs": [
+    {
+     "ref_id": "G-16.0",
+     "printed": "McIntosh's battalion",
+     "level": "battalion",
+     "designation": null,
+     "commanders": [
+      "McIntosh"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    },
+    {
+     "ref_id": "G-16.1",
+     "printed": "Hurt's guns",
+     "level": "battery",
+     "designation": null,
+     "commanders": [
+      "Hurt"
+     ],
+     "container": "G-16.0",
+     "expect_units": 1,
+     "guns": {
+      "printed": "two Whitworths plus two 3-inch rifles",
+      "count": null,
+      "count_range": [
+       2,
+       4
+      ],
+      "types": null,
+      "type_class": null
+     }
+    }
+   ],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "CS",
+   "days": [
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "Jul 3"
+    }
+   ],
+   "not_compared": [
+    {
+     "printed": "NPS handbook says two guns near the Peach Orchard (Miller's battery) fired at about 13:00",
+     "why": "the row carries a conflict (two accounts): the count is carried as the range 2 to 4 (the NPS account two, the marker four), no default"
+    }
+   ],
+   "source_keys": [
+    "CWT-Whit",
+    "HN-Thunder",
+    "NPS-HB9"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-17",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Powers Hill guns",
+    "position": "Powers Hill",
+    "time": "Morning Jul 3",
+    "evidence": "Fired at Culp's Hill; Meade moved to Powers Hill after the Leister house became untenable",
+    "tier_printed": "documented"
+   },
+   "refs": [],
+   "total": null,
+   "n_batteries": null,
+   "pool": "refs",
+   "side": "US",
+   "days": [
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "Morning Jul 3"
+    }
+   ],
+   "not_compared": [],
+   "source_keys": [
+    "HN-Thunder"
+   ],
+   "tier_row": "documented"
+  },
+  {
+   "id": "G-18",
+   "section": "B.7.5",
+   "plan_pages": [
+    93,
+    94
+   ],
+   "printed": {
+    "name": "Union Culp's Hill batteries",
+    "position": "Stevens' Knoll and around",
+    "time": "About 04:00 Jul 3",
+    "evidence": "Five batteries on one account; Wainwright commanded the guns on East Cemetery Hill and Stevens Knoll",
+    "tier_printed": "documented"
+   },
+   "refs": [
+    {
+     "ref_id": "G-18.1",
+     "printed": "Wainwright commanded the guns",
+     "level": "brigade",
+     "designation": null,
+     "commanders": [
+      "Wainwright"
+     ],
+     "container": null,
+     "expect_units": 1,
+     "guns": null
+    }
+   ],
+   "total": null,
+   "n_batteries": {
+    "printed": "Five batteries on one account",
+    "n": 5
+   },
+   "pool": "children",
+   "side": "US",
+   "days": [
+    {
+     "day": 32,
+     "date": "1863-07-03",
+     "printed": "About 04:00 Jul 3"
+    }
+   ],
+   "not_compared": [],
+   "source_keys": [
+    "Wiki-Culp",
+    "Wiki-ECH"
+   ],
+   "tier_row": "inferred"
+  }
+ ]
+}

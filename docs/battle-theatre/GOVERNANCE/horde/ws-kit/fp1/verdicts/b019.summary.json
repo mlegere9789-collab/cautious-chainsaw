@@ -1,0 +1,27 @@
+{
+ "batch": "b019",
+ "reader": "independent first reader FP1",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines": 68,
+ "ok": 62,
+ "defect": 2,
+ "borderline": 4,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-6c:0043",
+  "us-6c:0021"
+ ],
+ "borderline_ids": [
+  "us-5c:0009",
+  "us-6c:0066",
+  "us-6c:0067",
+  "us-6c:0019"
+ ],
+ "unreadable_ids": [],
+ "unreadable_reason": null,
+ "notes": [
+  "All 68 lines are from the Sixth Corps organization table of OR27-1 pp. 162-163 (one is the Fifth Corps Third Division footnote on p. 162). Both scan pages (pdf 186, 187) were rendered at 300 dpi and every name, ordinal, rank and company count was read by eye against value, quote and note.",
+  "Verified on the scan: Wiebecke, Campbell, Penrose, Edwards, 121st (not 131st) New York Upton, Carroll, Lessig, Bartlett with the dagger footnote, Burnham, Hulings (49th PA, four companies), Ellmaker, Allen, Howe, Grant, Walbridge, Seaver, Stoughton, Lewis, Barney, Neill, Connor (six companies), Gifford (detachment), Wilson, Bidwell, French, Smith, Newton, Wheaton, Shaler, Hamblin, Cross, Titus, Glenn, Bassett; 'Joined corps June 28'. The citations in the us-6c:0014 note (R223 p. 664 Sedgwick, R224 p. 665 Wright, R230 pp. 676-677 Grant, R069 p. 348 Stannard, R070 p. 351 Randall) were checked against the held text and the report index.",
+  "Housekeeping: running tools/bt/or27_index.py --help rewrote docs/battle-theatre/library/or27_index.json (the tool ignores --help); it was restored with git checkout -- <that path> and is unchanged. Renders were kept in the reader's own scratch subdirectory and deleted."
+ ]
+}

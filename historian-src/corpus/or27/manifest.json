@@ -1,0 +1,529 @@
+{
+ "corpus_version": "1.0.0",
+ "built_with": {
+  "node": "v24.19.0",
+  "ingest_sha": "15c09f427de3ec70"
+ },
+ "linker_registry_sha": "0a02e6c75fe4",
+ "sources": [
+  {
+   "source": "or27-1",
+   "role": "ocr-text",
+   "url": "https://archive.org/download/warofrebellion271unit/warofrebellion271unit_djvu.txt",
+   "fetched_at": "2026-10-01T01:06:22.644Z",
+   "sha256": "4a388b6291bb972d2c8c0086d3d29973b288e0008408f6ef869a75ac6f25ff63",
+   "bytes": 3970479,
+   "content_type": "text/plain; charset=utf-8",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077699761.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-1",
+   "role": "page-numbers",
+   "url": "https://archive.org/download/warofrebellion271unit/warofrebellion271unit_page_numbers.json",
+   "fetched_at": "2026-10-01T01:10:53.231Z",
+   "sha256": "1c466ef45dc5a26870d10110c6ca86ce59ba7bfaa515d05d77bdc1cddf1ee6f1",
+   "bytes": 200256,
+   "content_type": "application/json",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077699761.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-1",
+   "role": "scandata",
+   "url": "https://archive.org/download/warofrebellion271unit/warofrebellion271unit_scandata.xml",
+   "fetched_at": "2026-10-01T01:11:13.841Z",
+   "sha256": "1f1f193e3b45b19ca5d751c0f92e7c9bd5a8b6c22442f704b32c282dedb5c5b3",
+   "bytes": 1563011,
+   "content_type": "text/xml; charset=utf-8",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077699761.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-1",
+   "role": "leaf-index",
+   "url": "https://archive.org/download/warofrebellion271unit/warofrebellion271unit_hocr_pageindex.json.gz",
+   "fetched_at": "2026-10-01T09:30:15.849Z",
+   "sha256": "db69be11143219905897bddf3945cb4404ab8b308747fa4dd1723df41b6a52ee",
+   "bytes": 14981,
+   "content_type": "application/octet-stream",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077699761.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-1",
+   "role": "leaf-text",
+   "url": "https://archive.org/download/warofrebellion271unit/warofrebellion271unit_hocr_searchtext.txt.gz",
+   "fetched_at": "2026-10-01T09:30:17.919Z",
+   "sha256": "bedb0635ebb64d224229db86a16d9e972b6f07f069509e0963f78af682edb572",
+   "bytes": 1122832,
+   "content_type": "application/octet-stream",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077699761.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-1",
+   "role": "run-report",
+   "leaves": {
+    "leaves": 1194,
+    "leaves_with_text": 1176,
+    "folios_read": 1163,
+    "folios_inferred": [
+     {
+      "leaf": 19,
+      "page": 1
+     }
+    ],
+    "folio_chain_breaks": [
+     {
+      "from": 469,
+      "to": 472,
+      "folio_from": 451,
+      "folio_to": 452
+     },
+     {
+      "from": 885,
+      "to": 888,
+      "folio_from": 865,
+      "folio_to": 866
+     }
+    ],
+    "unread_with_text": [
+     {
+      "leaf": 3,
+      "chars": 348
+     },
+     {
+      "leaf": 4,
+      "chars": 135
+     },
+     {
+      "leaf": 7,
+      "chars": 287
+     },
+     {
+      "leaf": 9,
+      "chars": 2594
+     },
+     {
+      "leaf": 10,
+      "chars": 1634
+     },
+     {
+      "leaf": 11,
+      "chars": 148
+     },
+     {
+      "leaf": 13,
+      "chars": 1570
+     },
+     {
+      "leaf": 14,
+      "chars": 1508
+     },
+     {
+      "leaf": 15,
+      "chars": 1265
+     },
+     {
+      "leaf": 16,
+      "chars": 976
+     },
+     {
+      "leaf": 17,
+      "chars": 815
+     }
+    ],
+    "mid_line_starts": 0
+   },
+   "tables_without_text": [],
+   "docs": 377,
+   "passages": 2668,
+   "missing_numbers": [
+    161
+   ],
+   "tail": {
+    "back_matter_at": 3089977,
+    "back_matter_chars": 239641,
+    "addenda_at": null,
+    "addenda_chars": 0
+   },
+   "page_marks": 1176,
+   "page_marks_inferred": 0,
+   "running_heads_left": 1,
+   "dispatch": null,
+   "edits": 8171,
+   "edit_kinds": {
+    "footnote": 257,
+    "compiler-note": 12,
+    "head-line": 1253,
+    "inline-head": 54,
+    "dehyphenate": 6206,
+    "hyphen-kept": 247,
+    "ocr-dict": 142
+   },
+   "table_chunks_cleaned": 100,
+   "table_paragraphs_removed": 3953,
+   "table_chunks_dropped": 25,
+   "notes_removed": {
+    "footnote": 257,
+    "compiler-note": 12,
+    "head-line": 1253,
+    "inline-head": 54
+   }
+  },
+  {
+   "source": "or27-2",
+   "role": "ocr-text",
+   "url": "https://archive.org/download/warofrebellion272unit/warofrebellion272unit_djvu.txt",
+   "fetched_at": "2026-10-01T01:06:24.713Z",
+   "sha256": "144f88d2399c99feecccba69b42128f9ae1c3b5ab1eef965904f2e1ba04a1e02",
+   "bytes": 3880513,
+   "content_type": "text/plain; charset=utf-8",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077728255.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-2",
+   "role": "page-numbers",
+   "url": "https://archive.org/download/warofrebellion272unit/warofrebellion272unit_page_numbers.json",
+   "fetched_at": "2026-10-01T01:10:54.829Z",
+   "sha256": "26a63d95bb3efbbe27d39511695de1205c659bf73d92f6afc976101cab1d23a4",
+   "bytes": 190222,
+   "content_type": "application/json",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077728255.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-2",
+   "role": "scandata",
+   "url": "https://archive.org/download/warofrebellion272unit/warofrebellion272unit_scandata.xml",
+   "fetched_at": "2026-10-01T01:53:55.331Z",
+   "sha256": "f930f670f3b40af3ee3167824f48f2fd66abfbc183081daf489504e8251ccb85",
+   "bytes": 1479014,
+   "content_type": "text/xml; charset=utf-8",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077728255.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-2",
+   "role": "leaf-index",
+   "url": "https://archive.org/download/warofrebellion272unit/warofrebellion272unit_hocr_pageindex.json.gz",
+   "fetched_at": "2026-10-01T09:30:19.486Z",
+   "sha256": "94681afd6b823a6c006e76e667794d18d55026952a8d417e04391198834c1e57",
+   "bytes": 14254,
+   "content_type": "application/octet-stream",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077728255.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-2",
+   "role": "leaf-text",
+   "url": "https://archive.org/download/warofrebellion272unit/warofrebellion272unit_hocr_searchtext.txt.gz",
+   "fetched_at": "2026-10-01T09:30:21.772Z",
+   "sha256": "c4d375a6b764e1639aac3dcd18c71ca3651f125fb9832db1ff04ac7420a17e23",
+   "bytes": 1151283,
+   "content_type": "application/octet-stream",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077728255.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-2",
+   "role": "run-report",
+   "leaves": {
+    "leaves": 1132,
+    "leaves_with_text": 1121,
+    "folios_read": 1115,
+    "folios_inferred": [
+     {
+      "leaf": 9,
+      "page": 3
+     }
+    ],
+    "folio_chain_breaks": [],
+    "unread_with_text": [
+     {
+      "leaf": 3,
+      "chars": 294
+     },
+     {
+      "leaf": 4,
+      "chars": 135
+     },
+     {
+      "leaf": 7,
+      "chars": 299
+     }
+    ],
+    "mid_line_starts": 0
+   },
+   "tables_without_text": [],
+   "docs": 211,
+   "passages": 2073,
+   "missing_numbers": [],
+   "tail": {
+    "back_matter_at": 3007347,
+    "back_matter_chars": 255908,
+    "addenda_at": 2399085,
+    "addenda_chars": 608262
+   },
+   "page_marks": 1121,
+   "page_marks_inferred": 0,
+   "running_heads_left": 4,
+   "dispatch": null,
+   "edits": 6458,
+   "edit_kinds": {
+    "footnote": 146,
+    "cross-reference": 1,
+    "compiler-note": 4,
+    "head-line": 1001,
+    "inline-head": 87,
+    "dehyphenate": 4727,
+    "hyphen-kept": 225,
+    "ocr-dict": 267
+   },
+   "table_chunks_cleaned": 40,
+   "table_paragraphs_removed": 2210,
+   "table_chunks_dropped": 24,
+   "notes_removed": {
+    "footnote": 146,
+    "cross-reference": 1,
+    "compiler-note": 4,
+    "head-line": 1001,
+    "inline-head": 87
+   }
+  },
+  {
+   "source": "or27-3",
+   "role": "ocr-text",
+   "url": "https://archive.org/download/warofrebellion273unit/warofrebellion273unit_djvu.txt",
+   "fetched_at": "2026-10-01T01:06:26.615Z",
+   "sha256": "5bd2aed13a5ef69c353bc8b5a488276aaf0e606ee247d2068a45fbc807959d31",
+   "bytes": 3406041,
+   "content_type": "text/plain; charset=utf-8",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077700262.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-3",
+   "role": "page-numbers",
+   "url": "https://archive.org/download/warofrebellion273unit/warofrebellion273unit_page_numbers.json",
+   "fetched_at": "2026-10-01T01:10:55.571Z",
+   "sha256": "80f8088eb68c7eee3121e9db963d7f03fa651b6f4d02ec375cba8fee304db75e",
+   "bytes": 211296,
+   "content_type": "application/json",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077700262.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-3",
+   "role": "scandata",
+   "url": "https://archive.org/download/warofrebellion273unit/warofrebellion273unit_scandata.xml",
+   "fetched_at": "2026-10-01T01:54:07.444Z",
+   "sha256": "544fa8a9a7b5814db023b3c375d2bceec0fc4b2d9c15482608e55f9601b43f7b",
+   "bytes": 1642470,
+   "content_type": "text/xml; charset=utf-8",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077700262.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-3",
+   "role": "leaf-index",
+   "url": "https://archive.org/download/warofrebellion273unit/warofrebellion273unit_hocr_pageindex.json.gz",
+   "fetched_at": "2026-10-01T09:30:23.445Z",
+   "sha256": "436e8c1ad90be8ec8c0dff22b028fc9833a3ad60d98b53b99261b2318a649e33",
+   "bytes": 15622,
+   "content_type": "application/octet-stream",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077700262.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-3",
+   "role": "leaf-text",
+   "url": "https://archive.org/download/warofrebellion273unit/warofrebellion273unit_hocr_searchtext.txt.gz",
+   "fetched_at": "2026-10-01T09:30:24.505Z",
+   "sha256": "61f63f4e66f853e8be71a89605dd57a01e11438e5f935b5dbae018e5d03e5089",
+   "bytes": 983526,
+   "content_type": "application/octet-stream",
+   "rights_statement_url": "https://catalog.hathitrust.org/api/volumes/brief/htid/coo.31924077700262.json",
+   "rights_tier": "A",
+   "license_id": "PD-US-Gov"
+  },
+  {
+   "source": "or27-3",
+   "role": "run-report",
+   "leaves": {
+    "leaves": 1256,
+    "leaves_with_text": 1244,
+    "folios_read": 1238,
+    "folios_inferred": [
+     {
+      "leaf": 9,
+      "page": 3
+     }
+    ],
+    "folio_chain_breaks": [],
+    "unread_with_text": [
+     {
+      "leaf": 2,
+      "chars": 152
+     },
+     {
+      "leaf": 7,
+      "chars": 307
+     },
+     {
+      "leaf": 1248,
+      "chars": 210
+     }
+    ],
+    "mid_line_starts": 0
+   },
+   "tables_without_text": [
+    "or27-3:p0242.2",
+    "or27-3:p0440.1",
+    "or27-3:p0444.1",
+    "or27-3:p0444.2",
+    "or27-3:p0448.1",
+    "or27-3:p0453.1",
+    "or27-3:p0639.1",
+    "or27-3:p0644.1",
+    "or27-3:p0733.1",
+    "or27-3:p0809.1",
+    "or27-3:p0811.2",
+    "or27-3:p0816.1",
+    "or27-3:p0819.1",
+    "or27-3:p0909.2",
+    "or27-3:p0994.1"
+   ],
+   "docs": 3237,
+   "passages": 3673,
+   "missing_numbers": [],
+   "tail": null,
+   "page_marks": 1244,
+   "page_marks_inferred": 0,
+   "running_heads_left": 4,
+   "dispatch": {
+    "dispatches": 3237,
+    "index_starts_at": 2498242,
+    "confederate_section_starts_at": 1921049,
+    "by_side": {
+     "union": 2739,
+     "confederate": 498
+    },
+    "by_kind": {
+     "dispatch": 3000,
+     "order": 187,
+     "return": 49,
+     "itinerary": 1
+    },
+    "dated_1863": 3176,
+    "with_clock": 1388,
+    "in_battle_window": 641,
+    "july_1_3": 232,
+    "july_1_3_with_clock": 103,
+    "pages_missing": 0,
+    "with_signer": 3123,
+    "with_addressee": 2853,
+    "quotations_kept_in_their_cover": 7,
+    "covers_moved_closing": 2,
+    "years_repaired": 10
+   },
+   "edits": 6364,
+   "edit_kinds": {
+    "footnote": 155,
+    "cross-reference": 2,
+    "inline-head": 93,
+    "head-line": 1429,
+    "hyphen-kept": 223,
+    "dehyphenate": 4394,
+    "ocr-dict": 68
+   },
+   "table_chunks_cleaned": 18,
+   "table_paragraphs_removed": 1015,
+   "table_chunks_dropped": 29,
+   "notes_removed": {
+    "footnote": 155,
+    "cross-reference": 2,
+    "inline-head": 93,
+    "head-line": 1429
+   }
+  }
+ ],
+ "totals": {
+  "documents": 3810,
+  "passages": 8414,
+  "words": 1321161,
+  "reports_found": 588,
+  "dispatches": 3222,
+  "tables_without_text": 15
+ },
+ "link_stats": {
+  "A": 6989,
+  "B": 6880,
+  "C": 6154,
+  "passages_with_ents": 5680,
+  "ents": 15439,
+  "registry_side_disagree": 0,
+  "registry_missing": 0,
+  "authors": {
+   "reports": 573,
+   "person": 270,
+   "unit": 300,
+   "none": 157
+  },
+  "signers": {
+   "dispatches": 3221,
+   "one_signature": 3048,
+   "person": 583
+  }
+ },
+ "time": {
+  "claims": 5572,
+  "with_minute": 5307,
+  "ambiguous_meridiem": 265,
+  "with_day": 5171,
+  "by_kind": {
+   "clock": 4116,
+   "sun": 459,
+   "midnight": 79,
+   "oclock": 596,
+   "noon": 275,
+   "range": 44,
+   "spelled": 3
+  },
+  "by_evidence": {
+   "report": 3522,
+   "dispatch-header": 1387,
+   "dispatch-body": 663
+  },
+  "by_day_basis": {
+   "carried": 1931,
+   "same": 1680,
+   "scope-other": 351,
+   "rel": 170,
+   "none": 50,
+   "later": 3,
+   "dateline": 1387
+  },
+  "by_side": {
+   "union": 4966,
+   "confederate": 606
+  },
+  "battle_days": 1547
+ }
+}

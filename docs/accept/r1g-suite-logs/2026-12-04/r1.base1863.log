@@ -1,0 +1,8 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 5.39, 4 CPUs
+FAIL    r1.base1863            11/12 1 failed   191.7 s  load 5.39>3.62  tiles 60/300  BASE1863: the 1863 reconstruction as the map base (B63-*) on the Release 1 candidate
+        FAIL  T0-B63-11    static: the group's anchors matched once each, the Walkthrough span is byte-identical to the control, its own map still names the Mapbox style (untouched), nothing else names a satellite style, the til
+
+run_suites: load average (1 min) 5.39>3.62 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 11/12; red-first proofs 0/0 (0 legacy tests red as required); 192s -> release/test-summary.json

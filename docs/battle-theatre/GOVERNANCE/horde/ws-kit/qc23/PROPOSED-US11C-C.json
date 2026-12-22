@@ -1,0 +1,15 @@
+{
+ "lane": "QC-23 fixes, part C",
+ "status": "decided, not applied: us-11c.jsonl was held by the gap lane while part C ran",
+ "apply": "set on the line us-11c:0199 the members below (value.period too), then delete 'us-11c:0199' from KNOWN_PENDING in tools/bt/kit_evidence_qc23c.py; checked on a scratch copy of the file as committed (plain and --strict --coverage --require-complete exit 0)",
+ "line": {
+  "id": "us-11c:0199",
+  "as_of": "1863-07-01",
+  "value.period": "1863-07-01",
+  "tier": "inferred",
+  "note": "Col. Jacobs, report of 28 July (26th Wisconsin), written from what the officers told him; the return (OR27-1-R013 p. 183) gives 202 enlisted men (24 + 118 + 60). Source conflict (it was only a note): Jacobs's 200 is his own count of the enlisted men lost, written from what the officers told him; the return counts 24 killed, 118 wounded and 60 missing, 202 (alternative B, derived from the return row on OR27-1 p. 183); no default is picked. The sentence prints no day; the day is read from the report (OR27-1-R263 pp. 746-747): the regiment arrived 'About 3 p. m. on July 1', was 'furiously attacked' and retreated, 'suffered very severely in this engagement', rallied on Cemetery Hill about 4 o'clock, and the report says that in the artillery fire which followed 'the regiment suffered no loss'; the 200 are the loss of 1 July.",
+  "waive_rules": {
+   "CONFLICT_MEMBER": "The report prints no loss of the regiment on 2 July or 3 July ('the regiment suffered no loss' in the artillery fire), so Jacobs's 200 of 1 July and the return row's 202 of the whole span (us-11c:0269) are two statements of one loss, the enlisted men lost at Gettysburg, and not a day's figure beside a total."
+  }
+ }
+}

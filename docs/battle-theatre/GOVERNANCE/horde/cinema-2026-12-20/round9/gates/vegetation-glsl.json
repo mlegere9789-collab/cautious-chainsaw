@@ -1,0 +1,313 @@
+{
+ "implementation": "Mesa (system) over GLX on Xvfb",
+ "software": true,
+ "errors": [],
+ "programs": {
+  "veg-decal": {
+   "ok": true,
+   "vs_log": "",
+   "fs_log": "",
+   "link_log": "",
+   "active": {
+    "cam": "vec4",
+    "fwdv": "vec4",
+    "invVp": "mat4",
+    "lod": "vec4",
+    "misc": "vec4",
+    "misc2": "vec4",
+    "pal": "vec4",
+    "prevVp": "mat4",
+    "rightv": "vec4",
+    "scr": "vec4",
+    "sm0": "mat4",
+    "sm1": "mat4",
+    "sun": "vec4",
+    "terr": "vec4",
+    "terr2": "vec4",
+    "uGrid": "vec4",
+    "uHeight": "sampler2D",
+    "uOverlay": "float",
+    "uSh0": "sampler2DShadow",
+    "uSh1": "sampler2DShadow",
+    "uT": "float",
+    "uTierCol": "vec3",
+    "uVegState": "sampler2D",
+    "uVisit": "sampler2D",
+    "uVisitOn": "float",
+    "upv": "vec4",
+    "vp": "mat4"
+   }
+  },
+  "veg-tree": {
+   "ok": true,
+   "vs_log": "",
+   "fs_log": "",
+   "link_log": "",
+   "active": {
+    "cam": "vec4",
+    "fwdv": "vec4",
+    "invVp": "mat4",
+    "lod": "vec4",
+    "misc": "vec4",
+    "misc2": "vec4",
+    "pal": "vec4",
+    "prevVp": "mat4",
+    "rightv": "vec4",
+    "scr": "vec4",
+    "sm0": "mat4",
+    "sm1": "mat4",
+    "sun": "vec4",
+    "terr": "vec4",
+    "terr2": "vec4",
+    "uFar": "float",
+    "uHeight": "sampler2D",
+    "uNearBranch": "float",
+    "uReveal": "vec4",
+    "uSh0": "sampler2DShadow",
+    "uSh1": "sampler2DShadow",
+    "uSpA": "vec3",
+    "uSpB": "vec3",
+    "uSpC": "vec3",
+    "uSway": "float",
+    "uTrunk": "float",
+    "uVegState": "sampler2D",
+    "uWind": "vec4",
+    "upv": "vec4",
+    "vp": "mat4"
+   }
+  },
+  "veg-tree-shadow": {
+   "ok": true,
+   "vs_log": "",
+   "fs_log": "",
+   "link_log": "",
+   "active": {
+    "cam": "vec4",
+    "fwdv": "vec4",
+    "invVp": "mat4",
+    "lod": "vec4",
+    "misc": "vec4",
+    "misc2": "vec4",
+    "pal": "vec4",
+    "prevVp": "mat4",
+    "rightv": "vec4",
+    "scr": "vec4",
+    "sm0": "mat4",
+    "sm1": "mat4",
+    "sun": "vec4",
+    "terr": "vec4",
+    "terr2": "vec4",
+    "uFar": "float",
+    "uHeight": "sampler2D",
+    "uNearBranch": "float",
+    "uSpC": "vec3",
+    "uSway": "float",
+    "uVegState": "sampler2D",
+    "uWind": "vec4",
+    "upv": "vec4",
+    "vp": "mat4"
+   }
+  },
+  "veg-shell": {
+   "ok": true,
+   "vs_log": "",
+   "fs_log": "",
+   "link_log": "",
+   "active": {
+    "cam": "vec4",
+    "fwdv": "vec4",
+    "invVp": "mat4",
+    "lod": "vec4",
+    "misc": "vec4",
+    "misc2": "vec4",
+    "pal": "vec4",
+    "prevVp": "mat4",
+    "rightv": "vec4",
+    "scr": "vec4",
+    "sm0": "mat4",
+    "sm1": "mat4",
+    "sun": "vec4",
+    "terr": "vec4",
+    "terr2": "vec4",
+    "uGrid": "vec4",
+    "uHeight": "sampler2D",
+    "uLayers": "float",
+    "uRange": "float",
+    "uSh0": "sampler2DShadow",
+    "uSh1": "sampler2DShadow",
+    "uSway": "float",
+    "uT": "float",
+    "uVegState": "sampler2D",
+    "uVisit": "sampler2D",
+    "uVisitOn": "float",
+    "uWind": "vec4",
+    "upv": "vec4",
+    "vp": "mat4"
+   }
+  }
+ },
+ "controls": {
+  "a type error in the trees' vertex text is refused": {
+   "ok": true,
+   "detail": "0:165(15): error: initializer of type vec2 cannot be assigned to variable of type float"
+  },
+  "a varying the vertex text does not write is refused at link": {
+   "ok": true,
+   "detail": "error: fragment shader input `vNoSuchVarying' has no matching output in the previous stage"
+  },
+  "an unused uniform is shown as inactive (so the check of section 3 can fail)": {
+   "ok": true,
+   "detail": "ok=True"
+  }
+ },
+ "uniforms": {
+  "veg-decal": {
+   "uVegState": {
+    "expected": "sampler2D",
+    "active": "sampler2D"
+   },
+   "uVisit": {
+    "expected": "sampler2D",
+    "active": "sampler2D"
+   },
+   "uT": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uGrid": {
+    "expected": "vec4",
+    "active": "vec4"
+   },
+   "uOverlay": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uVisitOn": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uTierCol": {
+    "expected": "vec3",
+    "active": "vec3"
+   }
+  },
+  "veg-tree": {
+   "uVegState": {
+    "expected": "sampler2D",
+    "active": "sampler2D"
+   },
+   "uFar": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uTrunk": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uSpA": {
+    "expected": "vec3",
+    "active": "vec3"
+   },
+   "uSpB": {
+    "expected": "vec3",
+    "active": "vec3"
+   },
+   "uSpC": {
+    "expected": "vec3",
+    "active": "vec3"
+   },
+   "uWind": {
+    "expected": "vec4",
+    "active": "vec4"
+   },
+   "uSway": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uReveal": {
+    "expected": "vec4",
+    "active": "vec4"
+   },
+   "uNearBranch": {
+    "expected": "float",
+    "active": "float"
+   }
+  },
+  "veg-tree-shadow": {
+   "uTrunk": {
+    "expected": "inactive by design",
+    "why": "the text discards the trunk part itself",
+    "ok": true
+   },
+   "uVegState": {
+    "expected": "sampler2D",
+    "active": "sampler2D"
+   },
+   "uFar": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uSpC": {
+    "expected": "vec3",
+    "active": "vec3"
+   },
+   "uWind": {
+    "expected": "vec4",
+    "active": "vec4"
+   },
+   "uSway": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uNearBranch": {
+    "expected": "float",
+    "active": "float"
+   }
+  },
+  "veg-shell": {
+   "uVegState": {
+    "expected": "sampler2D",
+    "active": "sampler2D"
+   },
+   "uVisit": {
+    "expected": "sampler2D",
+    "active": "sampler2D"
+   },
+   "uT": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uGrid": {
+    "expected": "vec4",
+    "active": "vec4"
+   },
+   "uVisitOn": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uRange": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uLayers": {
+    "expected": "float",
+    "active": "float"
+   },
+   "uWind": {
+    "expected": "vec4",
+    "active": "vec4"
+   },
+   "uSway": {
+    "expected": "float",
+    "active": "float"
+   }
+  }
+ },
+ "context": {
+  "vendor": "Mesa",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5",
+  "glsl": "OpenGL ES GLSL ES 3.20"
+ },
+ "ok": true
+}

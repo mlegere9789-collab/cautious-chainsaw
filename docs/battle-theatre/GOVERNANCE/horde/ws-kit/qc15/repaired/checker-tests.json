@@ -1,0 +1,60 @@
+{
+ "_doc": "Hypothetical edits tried on a scratch copy of the 6127ccbf evidence files with the 6127ccbf checker (kit_evidence_check.py --file, --strict), never on the repository. A line is 'tier wrong' only where the edit passes.",
+ "tests": [
+  {
+   "id": "cs-anderson:0124",
+   "change": "tier documented + anchor 'for July 20 and 31, 1863'",
+   "result": "ERROR ASOF_NARROW (list of two days in a single-day line): inferred stands"
+  },
+  {
+   "id": "us-1c:0472",
+   "change": "quote extended 38 chars back to 'the morning reports of February 15th ...', tier documented",
+   "result": "no error (OFF_FIELD, PAGE_UNCHECKED warnings as before): tier wrong"
+  },
+  {
+   "id": "us-1c:0471",
+   "change": "same extension (unit_id None)",
+   "result": "no error: tier wrong"
+  },
+  {
+   "id": "us-1c:0468",
+   "change": "same extension (unit 13th VT)",
+   "result": "ERROR TIER_UNIT: inferred stands"
+  },
+  {
+   "id": "us-2c-2d3d:0350",
+   "change": "quote extended 81 chars back to 'In December, 1864, ...', tier documented",
+   "result": "no error (OFF_FIELD warning): tier wrong"
+  },
+  {
+   "id": "us-3c-2d:0140",
+   "change": "quote extended to 'On tfir aptrrnoon op the 2d of July 1863 ...' (309 chars), 'give no day' sentence removed, tier documented",
+   "result": "no message: tier wrong"
+  },
+  {
+   "id": "us-3c-2d:0142",
+   "change": "same pattern (301 chars) ; anchors alternative refused (ANCHOR year check)",
+   "result": "no message with the longer quote: tier wrong"
+  },
+  {
+   "id": "us-3c-2d:0145",
+   "change": "same pattern (301 chars)",
+   "result": "no message: tier wrong"
+  },
+  {
+   "id": "us-art-reserve-horse:0179",
+   "change": "quote extended 287 chars forward to '... July 2d' (381 chars), tier documented",
+   "result": "no message: tier wrong"
+  },
+  {
+   "id": "us-3c-1d:0142",
+   "change": "quote extended 35 chars back to 'On the afternoon of the 1st instant, ...', tier documented",
+   "result": "no message: tier wrong"
+  },
+  {
+   "id": "us-11c:0109",
+   "change": "quote extended 80 chars back, tier documented",
+   "result": "ERROR ANCHOR (no anchor holds the name and the unit): inferred stands"
+  }
+ ]
+}

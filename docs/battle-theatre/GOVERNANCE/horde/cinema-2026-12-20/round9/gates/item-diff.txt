@@ -1,0 +1,22 @@
+# item-by-item comparison of each gate on the base tree (round-8 HEAD with the arrival memo patch) and this tree
+Q23: items base 108 mine 108; only base 0; only mine 0; verdict differences 0; reason differences 3; counts base {'PASS': 81, 'N/A': 6, 'FAIL': 19, 'NOT-RUN': 2} mine {'PASS': 81, 'N/A': 6, 'FAIL': 19, 'NOT-RUN': 2}; gate verdict base FAIL mine FAIL
+    Q23/Q23.2/data.site_bookmarks FAIL FAIL
+    Q23/Q23.2/layer.events PASS PASS
+    Q23/Q23.2/data.site_memorials FAIL FAIL
+Q03: items base 1408 mine 1408; only base 0; only mine 0; verdict differences 0; reason differences 1; counts base {'PASS': 950, 'NOT-RUN': 1, 'BLOCKED-INPUT': 3, 'FAIL': 453, 'N/A': 1} mine {'PASS': 950, 'NOT-RUN': 1, 'BLOCKED-INPUT': 3, 'FAIL': 453, 'N/A': 1}; gate verdict base FAIL mine FAIL
+    Q03/Q03.2/validity-census FAIL FAIL
+Q06: items base 5949 mine 5934; only base 15; only mine 0; verdict differences 0; reason differences 5691; counts base {'PASS': 5805, 'N/A': 14, 'FAIL': 130} mine {'PASS': 5790, 'N/A': 14, 'FAIL': 130}; gate verdict base FAIL mine FAIL
+    Q06/Q06.5/us-5c-art-1nyc/C-003=x:C-003-S4 PASS PASS
+    Q06/Q06.1/us-6c-1d-russell-119pa/pdf PASS PASS
+    Q06/Q06.5/us-6c-1d-bartlett-95pa/pdf PASS PASS
+    Q06/Q06.1/us-5c-2d-day-14us/delegated PASS PASS
+    Q06/Q06.1/us-5c-2d-weed-140ny/C-003=x:C-003-DEFAULT PASS PASS
+    Q06/Q06.1/us-5c-1d-sweitzer-9ma/C-003=x:C-003-P10 PASS PASS
+Q04: base result not present
+Q05: items base 7025 mine 6995; only base 30; only mine 0; verdict differences 0; reason differences 6148; counts base {'PASS': 6509, 'BLOCKED-INPUT': 512, 'FAIL': 4} mine {'PASS': 6494, 'BLOCKED-INPUT': 497, 'FAIL': 4}; gate verdict base FAIL mine FAIL
+    Q05/Q05.4/cs-1c-mclaws-barksdale-18ms/C-007=x:C-007-P6/offsets/ledger_vs_edge/PO-47 BLOCKED-INPUT BLOCKED-INPUT
+    Q05/Q05.2/cs-1c-mclaws-kershaw-3scbn/C-007=x:C-007-P7 PASS PASS
+    Q05/Q05.3/cs-3c-anderson-mahone-61va/delegated PASS PASS
+    Q05/Q05.4/us-5c-2d-weed-146ny/latest/offsets/ledger_vs_edge/PO-32 BLOCKED-INPUT BLOCKED-INPUT
+    Q05/Q05.3/us-6c-1d-russell-5wi/pdf PASS PASS
+    Q05/Q05.3/us-2c-1d-brooke-64ny/C-004=x:C-004-S6 PASS PASS

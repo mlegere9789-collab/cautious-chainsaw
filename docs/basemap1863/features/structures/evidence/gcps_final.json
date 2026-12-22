@@ -1,0 +1,1090 @@
+{
+ "accuracy": {
+  "n_gcps": 88,
+  "n_curated": 19,
+  "n_icp": 46,
+  "n_sibling": 23,
+  "smoothing": 10000.0,
+  "loo_by_kind": {
+   "curated": {
+    "n": 19,
+    "median_m": 11.6,
+    "max_m": 32.0
+   },
+   "icp": {
+    "n": 46,
+    "median_m": 9.3,
+    "max_m": 24.4
+   },
+   "sib_summit": {
+    "n": 4,
+    "median_m": 15.8,
+    "max_m": 22.9
+   },
+   "sib_road-junction": {
+    "n": 7,
+    "median_m": 9.9,
+    "max_m": 12.9
+   },
+   "sib_bridge": {
+    "n": 2,
+    "median_m": 26.4,
+    "max_m": 35.0
+   },
+   "sib_farm-building": {
+    "n": 10,
+    "median_m": 5.4,
+    "max_m": 25.4
+   }
+  },
+  "excluded_outliers": [
+   [
+    "icp:cty375",
+    56.7
+   ],
+   [
+    "icp:cty6133",
+    88.9
+   ],
+   [
+    "icp:cty11175",
+    36.2
+   ],
+   [
+    "icp:cty12018",
+    57.4
+   ],
+   [
+    "SIB:Hill summit W of Plum Run (DEM S160)",
+    43.1
+   ],
+   [
+    "SIB:Big Round Top summit",
+    49.0
+   ],
+   [
+    "icp:cty5561",
+    42.0
+   ],
+   [
+    "icp:cty9170",
+    50.6
+   ],
+   [
+    "icp:cty9445",
+    82.5
+   ]
+  ],
+  "outlier_note": "Control points whose leave-one-out error exceeded max(35 m, 3 x median) were left out of the fit (local distortion of the plate or a mismatched pair); features placed with a local anchor are unaffected; features placed through the global model carry an error of 25 m, and up to 60 m in the north-west (First Day) corner where control is sparse.",
+  "loo_median_m": 10.013007159926886,
+  "loo_mean_m": 11.44019240350002,
+  "loo_p90_m": 22.36092581406053,
+  "loo_max_m": 35.03288890124636,
+  "note": "Leave-one-out error of the thin-plate-spline georeference of the Bachelder/Warren plate (pixel frame of LoC cw0325000a, about 1.0 m per pixel). Control: surviving-building outlines of the 2023 Adams County dataset (curated farm buildings and a robust-ICP set) and the independent road-junction, bridge and summit points of docs/basemap1863/maps/gcps/warren.json (sibling task). Pixel units are metres to within 3 percent."
+ },
+ "gcps": [
+  {
+   "name": "sherfy:house:10287",
+   "px": [
+    3532.6403508771928,
+    6904.315789473684
+   ],
+   "lon": -77.24913434814988,
+   "lat": 39.8037848362669,
+   "src": "county outline 10287 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "sherfy:barn:4665",
+   "px": [
+    3534.3509316770187,
+    6975.369565217391
+   ],
+   "lon": -77.24914096535339,
+   "lat": 39.80318208710384,
+   "src": "county outline 4665 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "klingel:house:6979",
+   "px": [
+    3756.072,
+    6661.72
+   ],
+   "lon": -77.24623130230886,
+   "lat": 39.80622898073515,
+   "src": "county outline 6979 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "codori:house:9137",
+   "px": [
+    4323.016806722689,
+    6012.193277310925
+   ],
+   "lon": -77.24000930759652,
+   "lat": 39.81131476911668,
+   "src": "county outline 9137 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "codori:barn:10863",
+   "px": [
+    4275.823232323232,
+    6063.636363636364
+   ],
+   "lon": -77.24036829254611,
+   "lat": 39.81086415949115,
+   "src": "county outline 10863 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "trostle:barn:14014",
+   "px": [
+    4097.658008658009,
+    7072.108225108225
+   ],
+   "lon": -77.24257682391202,
+   "lat": 39.80217819879723,
+   "src": "county outline 14014 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "trostle:house:10049",
+   "px": [
+    4129.3456790123455,
+    7110.506172839506
+   ],
+   "lon": -77.24216649193404,
+   "lat": 39.80168513380905,
+   "src": "county outline 10049 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "slyder:house:12158",
+   "px": [
+    3796.897435897436,
+    8520.697435897437
+   ],
+   "lon": -77.24681286043112,
+   "lat": 39.78880301690161,
+   "src": "county outline 12158 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "slyder:barn:6452",
+   "px": [
+    3789.1159420289855,
+    8557.492753623188
+   ],
+   "lon": -77.24701828985971,
+   "lat": 39.78842805317628,
+   "src": "county outline 6452 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "bushman:house:4852",
+   "px": [
+    3367.423728813559,
+    8401.689265536723
+   ],
+   "lon": -77.25157927714827,
+   "lat": 39.789679240361075,
+   "src": "county outline 4852 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "bushman:barn:701",
+   "px": [
+    3347.0,
+    8448.0
+   ],
+   "lon": -77.25160729505626,
+   "lat": 39.78912899033572,
+   "src": "county outline 701 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "rose:house:4419",
+   "px": [
+    3535.2979797979797,
+    7628.762626262626
+   ],
+   "lon": -77.2492175190595,
+   "lat": 39.796934236434915,
+   "src": "county outline 4419 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "warfield:house:9546",
+   "px": [
+    3015.5537190082646,
+    7121.454545454545
+   ],
+   "lon": -77.25526999842677,
+   "lat": 39.80175287496472,
+   "src": "county outline 9546 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "gweikert:house:8549",
+   "px": [
+    4742.076086956522,
+    7026.445652173913
+   ],
+   "lon": -77.23501672713168,
+   "lat": 39.80185843313096,
+   "src": "county outline 8549 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "gweikert:barn:2870",
+   "px": [
+    4691.5344827586205,
+    7053.6551724137935
+   ],
+   "lon": -77.23547065671147,
+   "lat": 39.801678580616084,
+   "src": "county outline 2870 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "leister:house:13528",
+   "px": [
+    4967.258064516129,
+    5693.741935483871
+   ],
+   "lon": -77.23210418795098,
+   "lat": 39.81444852096437,
+   "src": "county outline 13528 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "leister:barn:7153",
+   "px": [
+    4923.983333333334,
+    5696.5
+   ],
+   "lon": -77.23278211652516,
+   "lat": 39.814393924095455,
+   "src": "county outline 7153 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "mclean:house:5437",
+   "px": [
+    4168.973333333333,
+    2210.9466666666667
+   ],
+   "lon": -77.24052552528727,
+   "lat": 39.846043149421575,
+   "src": "county outline 5437 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "mclean:barn:7678",
+   "px": [
+    4159.8046875,
+    2271.0078125
+   ],
+   "lon": -77.2407523377818,
+   "lat": 39.845545734170514,
+   "src": "county outline 7678 <-> plate symbol (curated)",
+   "kind": "curated"
+  },
+  {
+   "name": "icp:cty883",
+   "px": [
+    8119.863636363636,
+    3448.2272727272725
+   ],
+   "lon": -77.1943010060832,
+   "lat": 39.832428126972175,
+   "src": "county outline 883 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty957",
+   "px": [
+    4064.722222222222,
+    3958.277777777778
+   ],
+   "lon": -77.24244946568061,
+   "lat": 39.83014635680834,
+   "src": "county outline 957 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty1977",
+   "px": [
+    3431.711111111111,
+    6403.1611111111115
+   ],
+   "lon": -77.25015880650656,
+   "lat": 39.80849053052162,
+   "src": "county outline 1977 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty2189",
+   "px": [
+    8121.975609756098,
+    3426.243902439024
+   ],
+   "lon": -77.19421190388941,
+   "lat": 39.83254191138843,
+   "src": "county outline 2189 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty2488",
+   "px": [
+    603.0,
+    4875.233333333334
+   ],
+   "lon": -77.28138160723694,
+   "lat": 39.824079268911035,
+   "src": "county outline 2488 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty2556",
+   "px": [
+    8003.514705882353,
+    4020.220588235294
+   ],
+   "lon": -77.19564810249186,
+   "lat": 39.82745735299478,
+   "src": "county outline 2556 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty3275",
+   "px": [
+    3884.223602484472,
+    3736.1428571428573
+   ],
+   "lon": -77.24413246972115,
+   "lat": 39.83167095124453,
+   "src": "county outline 3275 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty3781",
+   "px": [
+    8045.986486486487,
+    3690.4594594594596
+   ],
+   "lon": -77.1951561804048,
+   "lat": 39.83040708109856,
+   "src": "county outline 3781 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty4151",
+   "px": [
+    4115.762711864407,
+    3988.6525423728813
+   ],
+   "lon": -77.24174479278678,
+   "lat": 39.82997333523109,
+   "src": "county outline 4151 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty4214",
+   "px": [
+    2326.1923076923076,
+    4329.3317307692305
+   ],
+   "lon": -77.2617304340857,
+   "lat": 39.828258842054446,
+   "src": "county outline 4214 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty5364",
+   "px": [
+    2178.830188679245,
+    4619.11320754717
+   ],
+   "lon": -77.26388810410313,
+   "lat": 39.82574747902561,
+   "src": "county outline 5364 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty5820",
+   "px": [
+    1267.842105263158,
+    3869.8552631578946
+   ],
+   "lon": -77.27320478729882,
+   "lat": 39.83296875007302,
+   "src": "county outline 5820 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty6274",
+   "px": [
+    8000.313725490196,
+    4419.294117647059
+   ],
+   "lon": -77.19594030858649,
+   "lat": 39.82373272874251,
+   "src": "county outline 6274 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty6294",
+   "px": [
+    1806.90625,
+    4445.96875
+   ],
+   "lon": -77.26788517481599,
+   "lat": 39.82760242061863,
+   "src": "county outline 6294 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty6319",
+   "px": [
+    2456.086956521739,
+    3149.5434782608695
+   ],
+   "lon": -77.25959245179988,
+   "lat": 39.83876696334593,
+   "src": "county outline 6319 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty6323",
+   "px": [
+    3861.095238095238,
+    3901.126984126984
+   ],
+   "lon": -77.24457021524307,
+   "lat": 39.830728121071566,
+   "src": "county outline 6323 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty6505",
+   "px": [
+    8089.934782608696,
+    3890.0434782608695
+   ],
+   "lon": -77.19470692329335,
+   "lat": 39.828488121934605,
+   "src": "county outline 6505 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty7310",
+   "px": [
+    8119.629032258064,
+    4380.790322580645
+   ],
+   "lon": -77.19446550718315,
+   "lat": 39.82417858570061,
+   "src": "county outline 7310 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty7525",
+   "px": [
+    1717.0845070422536,
+    3785.4084507042253
+   ],
+   "lon": -77.26831449736913,
+   "lat": 39.83357674445467,
+   "src": "county outline 7525 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty7606",
+   "px": [
+    1278.3614457831325,
+    2523.421686746988
+   ],
+   "lon": -77.27257129885474,
+   "lat": 39.84553329271581,
+   "src": "county outline 7606 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty7839",
+   "px": [
+    8088.5,
+    3844.925
+   ],
+   "lon": -77.19477131492955,
+   "lat": 39.82887621710617,
+   "src": "county outline 7839 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty8065",
+   "px": [
+    2387.8045977011493,
+    3126.229885057471
+   ],
+   "lon": -77.2603131648883,
+   "lat": 39.839091384041794,
+   "src": "county outline 8065 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty8158",
+   "px": [
+    8112.763888888889,
+    4015.4583333333335
+   ],
+   "lon": -77.19439253609977,
+   "lat": 39.82735252024959,
+   "src": "county outline 8158 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty8634",
+   "px": [
+    8106.027397260274,
+    4380.465753424657
+   ],
+   "lon": -77.1947753348245,
+   "lat": 39.82422236825766,
+   "src": "county outline 8634 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty8975",
+   "px": [
+    8128.967741935484,
+    3306.048387096774
+   ],
+   "lon": -77.19428084410686,
+   "lat": 39.8338062971567,
+   "src": "county outline 8975 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty9022",
+   "px": [
+    3785.777777777778,
+    3745.9206349206347
+   ],
+   "lon": -77.24521059015825,
+   "lat": 39.83173623417479,
+   "src": "county outline 9022 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty9548",
+   "px": [
+    8109.1125,
+    3686.65
+   ],
+   "lon": -77.19450993507986,
+   "lat": 39.83033215602562,
+   "src": "county outline 9548 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty9880",
+   "px": [
+    1647.212962962963,
+    3926.6481481481483
+   ],
+   "lon": -77.26913584240755,
+   "lat": 39.832279492988896,
+   "src": "county outline 9880 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty10266",
+   "px": [
+    2286.044117647059,
+    3751.544117647059
+   ],
+   "lon": -77.2618813508525,
+   "lat": 39.833546619753854,
+   "src": "county outline 10266 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty10321",
+   "px": [
+    5161.580645161291,
+    3125.6021505376343
+   ],
+   "lon": -77.22919251810004,
+   "lat": 39.836600028060865,
+   "src": "county outline 10321 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty10790",
+   "px": [
+    4245.269461077844,
+    3890.5808383233534
+   ],
+   "lon": -77.24002798720193,
+   "lat": 39.830592361723625,
+   "src": "county outline 10790 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty10980",
+   "px": [
+    1309.9473684210527,
+    4712.1578947368425
+   ],
+   "lon": -77.27347267248528,
+   "lat": 39.82529909516084,
+   "src": "county outline 10980 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty11174",
+   "px": [
+    2136.030303030303,
+    4433.742424242424
+   ],
+   "lon": -77.26398533710693,
+   "lat": 39.827490356430744,
+   "src": "county outline 11174 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty11372",
+   "px": [
+    696.6666666666666,
+    4897.5
+   ],
+   "lon": -77.28029418901768,
+   "lat": 39.8237916502822,
+   "src": "county outline 11372 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty11416",
+   "px": [
+    952.1818181818181,
+    2592.0
+   ],
+   "lon": -77.27615297891651,
+   "lat": 39.84517689651883,
+   "src": "county outline 11416 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty11543",
+   "px": [
+    4963.321428571428,
+    3206.1479591836733
+   ],
+   "lon": -77.23173502356968,
+   "lat": 39.835922781996466,
+   "src": "county outline 11543 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty11857",
+   "px": [
+    3643.4615384615386,
+    4069.1923076923076
+   ],
+   "lon": -77.24720537241018,
+   "lat": 39.8296359599625,
+   "src": "county outline 11857 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty12325",
+   "px": [
+    7637.380952380952,
+    4244.880952380952
+   ],
+   "lon": -77.20019460513792,
+   "lat": 39.82560427971806,
+   "src": "county outline 12325 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty14231",
+   "px": [
+    8065.041666666667,
+    3643.7708333333335
+   ],
+   "lon": -77.19493774729406,
+   "lat": 39.83075544138476,
+   "src": "county outline 14231 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty14430",
+   "px": [
+    1155.9305555555557,
+    2530.4166666666665
+   ],
+   "lon": -77.2739692039708,
+   "lat": 39.84570091719088,
+   "src": "county outline 14430 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty14705",
+   "px": [
+    1618.6734693877552,
+    3963.204081632653
+   ],
+   "lon": -77.26940831968662,
+   "lat": 39.831997716889916,
+   "src": "county outline 14705 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty14796",
+   "px": [
+    4189.455882352941,
+    3985.764705882353
+   ],
+   "lon": -77.24075636963182,
+   "lat": 39.82995496570272,
+   "src": "county outline 14796 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty14900",
+   "px": [
+    5179.8387096774195,
+    3024.064516129032
+   ],
+   "lon": -77.22894000022534,
+   "lat": 39.837484779762384,
+   "src": "county outline 14900 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty15382",
+   "px": [
+    1744.159090909091,
+    3335.6022727272725
+   ],
+   "lon": -77.26753885356477,
+   "lat": 39.837730467950195,
+   "src": "county outline 15382 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty15429",
+   "px": [
+    1452.8387096774193,
+    4302.629032258064
+   ],
+   "lon": -77.27166790173361,
+   "lat": 39.82896102029831,
+   "src": "county outline 15429 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "icp:cty15478",
+   "px": [
+    1055.7736842105264,
+    4853.873684210526
+   ],
+   "lon": -77.2762171295958,
+   "lat": 39.82409746450288,
+   "src": "county outline 15478 <-> plate symbol (robust ICP, rural only)",
+   "kind": "icp"
+  },
+  {
+   "name": "SIB:Culp's Hill summit",
+   "px": [
+    5953.54316407273,
+    5042.619336667611
+   ],
+   "lon": -77.22049770951212,
+   "lat": 39.82015126081648,
+   "src": "sibling maps GCP W001 (summit)",
+   "kind": "sib_summit"
+  },
+  {
+   "name": "SIB:Peach Orchard crossroads (Emmitsburg Rd x Millerstown/Wheatfield Rd)",
+   "px": [
+    3474.0987690273773,
+    7128.2490210670585
+   ],
+   "lon": -77.25004497576704,
+   "lat": 39.801744262688366,
+   "src": "sibling maps GCP W010 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Baltimore St x South St",
+   "px": [
+    5023.823233984465,
+    4474.366800844766
+   ],
+   "lon": -77.23107664022992,
+   "lat": 39.825749013167865,
+   "src": "sibling maps GCP W011 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Baltimore St / Steinwehr Ave fork (Cemetery Hill foot)",
+   "px": [
+    5032.350658671256,
+    4621.178314199796
+   ],
+   "lon": -77.23102789655368,
+   "lat": 39.82427880822102,
+   "src": "sibling maps GCP W012 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Taneytown Rd x Wheatfield Rd",
+   "px": [
+    5099.663899313326,
+    7874.705717244249
+   ],
+   "lon": -77.23111616597787,
+   "lat": 39.794357800285255,
+   "src": "sibling maps GCP W013 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Hanover Rd bridge over Rock Creek",
+   "px": [
+    6158.287876577111,
+    3838.4244911849937
+   ],
+   "lon": -77.21793160179664,
+   "lat": 39.830957831811766,
+   "src": "sibling maps GCP W014 (bridge)",
+   "kind": "sib_bridge"
+  },
+  {
+   "name": "SIB:York Pike bridge over Rock Creek",
+   "px": [
+    5989.2624373094,
+    3434.076825083061
+   ],
+   "lon": -77.21972018672759,
+   "lat": 39.834647862405255,
+   "src": "sibling maps GCP W015 (bridge)",
+   "kind": "sib_bridge"
+  },
+  {
+   "name": "SIB:Hill summit E of Devil's Den (DEM S149)",
+   "px": [
+    4261.812945690766,
+    8454.57993688446
+   ],
+   "lon": -77.24117075078496,
+   "lat": 39.78919466703738,
+   "src": "sibling maps GCP W017 (summit)",
+   "kind": "sib_summit"
+  },
+  {
+   "name": "SIB:Sherfy house",
+   "px": [
+    3528.869663172969,
+    6907.040586756335
+   ],
+   "lon": -77.2491320436491,
+   "lat": 39.803799770327664,
+   "src": "sibling maps GCP F001 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Sherfy barn",
+   "px": [
+    3535.6037012689926,
+    6973.753323670569
+   ],
+   "lon": -77.24918133074122,
+   "lat": 39.80316188933696,
+   "src": "sibling maps GCP F002 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Trostle barn",
+   "px": [
+    4100.262708470696,
+    7069.382694565031
+   ],
+   "lon": -77.24256469517867,
+   "lat": 39.802194537703855,
+   "src": "sibling maps GCP F003 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Trostle house",
+   "px": [
+    4130.4070180779145,
+    7108.71661006142
+   ],
+   "lon": -77.24214385774751,
+   "lat": 39.80168016051159,
+   "src": "sibling maps GCP F004 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Rose house",
+   "px": [
+    3533.4657677593764,
+    7630.854684266887
+   ],
+   "lon": -77.24919055668606,
+   "lat": 39.79695911897987,
+   "src": "sibling maps GCP F005 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:J. Weikert house A",
+   "px": [
+    4486.328290328833,
+    7462.939518730896
+   ],
+   "lon": -77.23748760294927,
+   "lat": 39.79802059221544,
+   "src": "sibling maps GCP F006 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:J. Weikert house B",
+   "px": [
+    4534.399483142043,
+    7479.461447845817
+   ],
+   "lon": -77.23711894650155,
+   "lat": 39.79792500234115,
+   "src": "sibling maps GCP F007 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Hummelbaugh farm building",
+   "px": [
+    4990.949569230164,
+    6384.398989421974
+   ],
+   "lon": -77.23201921239442,
+   "lat": 39.80801588347005,
+   "src": "sibling maps GCP F008 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:S. Patterson house",
+   "px": [
+    5385.767674644066,
+    7236.0979803522805
+   ],
+   "lon": -77.22780878318153,
+   "lat": 39.800037505269955,
+   "src": "sibling maps GCP F009 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Baltimore St x 1st E-W alley N of Middle St",
+   "px": [
+    5001.934082048381,
+    3977.6398756719586
+   ],
+   "lon": -77.2311096428638,
+   "lat": 39.83030684655647,
+   "src": "sibling maps GCP T101 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Baltimore St x Middle St",
+   "px": [
+    5005.304111136986,
+    4038.6235884197927
+   ],
+   "lon": -77.23108427834339,
+   "lat": 39.82973977839437,
+   "src": "sibling maps GCP T102 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Baltimore St x Legion Alley",
+   "px": [
+    5006.883510638368,
+    4103.467792903287
+   ],
+   "lon": -77.23111260250724,
+   "lat": 39.829134741031346,
+   "src": "sibling maps GCP T103 (road-junction)",
+   "kind": "sib_road-junction"
+  },
+  {
+   "name": "SIB:Leister house",
+   "px": [
+    4968.096304043791,
+    5692.530977545884
+   ],
+   "lon": -77.23210318526435,
+   "lat": 39.81443757871169,
+   "src": "sibling maps GCP F010 (farm-building)",
+   "kind": "sib_farm-building"
+  },
+  {
+   "name": "SIB:Little Round Top summit",
+   "px": [
+    4632.962811699036,
+    8132.831941276697
+   ],
+   "lon": -77.23663341342306,
+   "lat": 39.79209661963683,
+   "src": "sibling maps GCP W003 (summit)",
+   "kind": "sib_summit"
+  },
+  {
+   "name": "SIB:Stevens Knoll summit",
+   "px": [
+    5603.375838864226,
+    5152.22201617677
+   ],
+   "lon": -77.22454436206621,
+   "lat": 39.819199850350614,
+   "src": "sibling maps GCP W002 (summit)",
+   "kind": "sib_summit"
+  }
+ ],
+ "plate_cw0353500_to_cw0325000a_homography": [
+  [
+   0.9947524718939671,
+   -0.001342026563954274,
+   -282.9340700260668
+  ],
+  [
+   -0.0014521043929895776,
+   0.9872901023595929,
+   165.0466713392306
+  ],
+  [
+   1.1799388242964076e-07,
+   -2.3238349666818607e-07,
+   1.0
+  ]
+ ],
+ "sheet_cw0325000c_to_cw0325000a_homography": [
+  [
+   0.9951634312134596,
+   -0.0005460454047470905,
+   24.251373794250302
+  ],
+  [
+   0.00021103144147384227,
+   1.003413986110117,
+   -316.1513761977702
+  ],
+  [
+   4.209252617693094e-08,
+   4.3014016786520386e-08,
+   1.0
+  ]
+ ],
+ "frame_note": "px coordinates are in the pixel frame of LoC scan cw0325000a (8292x10756 JP2); plate cw0353500 and sheet cw0325000c are warped into it by the homographies given (SIFT+RANSAC, median residual 2-3 px)."
+}

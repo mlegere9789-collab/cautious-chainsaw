@@ -1,0 +1,90 @@
+{
+ "errors": [],
+ "unit": "us-3c-1d-trobriand-5mi",
+ "frames": {
+  "manm3_00": {
+   "off": -3,
+   "tSec": 2739898.385613347,
+   "act": "fire"
+  },
+  "manm1_00": {
+   "off": -1,
+   "tSec": 2739900.385613347,
+   "act": "fire"
+  },
+  "manm0_40": {
+   "off": -0.4,
+   "tSec": 2739900.985613347,
+   "act": "fire"
+  },
+  "manm0_12": {
+   "off": -0.12,
+   "tSec": 2739901.265613347,
+   "act": "fire"
+  },
+  "manp0_00": {
+   "off": 0,
+   "tSec": 2739901.385613347,
+   "act": "fire"
+  },
+  "manp0_12": {
+   "off": 0.12,
+   "tSec": 2739901.505613347,
+   "act": "fire"
+  },
+  "manp0_30": {
+   "off": 0.3,
+   "tSec": 2739901.6856133468,
+   "act": "fire"
+  },
+  "manp0_60": {
+   "off": 0.6,
+   "tSec": 2739901.985613347,
+   "act": "fire"
+  },
+  "manp1_20": {
+   "off": 1.2,
+   "tSec": 2739902.585613347,
+   "act": "fire"
+  },
+  "manp3_00": {
+   "off": 3,
+   "tSec": 2739904.385613347,
+   "act": "fire"
+  }
+ },
+ "window": {
+  "from": 45630,
+  "to": 45750,
+  "id": "IW-3C-1D-TROBRIAND-5MI-D2-1630",
+  "tier": "documented"
+ },
+ "pick": {
+  "ui": 138,
+  "n": 283,
+  "i": 111,
+  "k": 10,
+  "ts": 2739901.385613347,
+  "b": 2739899.998613347,
+  "yawMan": -6.5916394519805905,
+  "cycleS": 201.79923818984872,
+  "describe": {
+   "mode": "at_will",
+   "n": 283,
+   "cycleS": [
+    157.72109795543366,
+    236.58164693315047
+   ],
+   "floor": 11.433333333333334,
+   "tier": "plausible-procedural",
+   "basis": "plausible-procedural: a man loads and fires once in 20 to 30 s (2 to 3 rounds a minute), inside the training standard of three a minute printed by the manuals held (Casey 1862, drill_infantry.json INF-RATE-01; Hardee 1855, drill_hardee.json: the nine times of loading, load in four times and at will). The product never fires faster than three a minute (gate Q14.4); the tempo of any unit at any minute is not documented (G-ANIM-01). Spread: the stock of 40 rounds lasts the window, so each cycle is 7.89 times the manuals' pace (plausible-procedural: where the stock would be spent before the documented window ends (the 5th Michigan: 40 rounds at 3 a minute last 13 to 20 minutes, the report has the fire go on for two hours), the pace is slowed so that the stock lasts the window: every cycle is multiplied by f = (playable seconds of the window) / (stock x 20 s), never below 1. The pace is never faster than the manuals' three a minute; the report prints the fire as continuing, not at what rate; the fire is not shown as stopping while the report has it go on.)",
+   "endS": 2740508.8439182173
+  },
+  "shotsOfMan": [
+   2739901.385613347,
+   2740092.0948339133,
+   2740330.4874003287
+  ]
+ },
+ "console": []
+}

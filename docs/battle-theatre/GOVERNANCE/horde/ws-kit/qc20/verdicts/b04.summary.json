@@ -1,0 +1,78 @@
+{
+ "batch": "b04",
+ "snapshot": "1c2f6295102baf8568f7ed35cf0c7e8a21f3430e",
+ "lines": 68,
+ "counts_total": {
+  "ok": 60,
+  "defect": 3,
+  "borderline": 5
+ },
+ "counts_per_sample": {
+  "s1": {
+   "ok": 23,
+   "defect": 1,
+   "borderline": 3
+  },
+  "main": {
+   "ok": 28,
+   "borderline": 2,
+   "defect": 2
+  },
+  "s2": {
+   "ok": 9
+  }
+ },
+ "lines_per_sample": {
+  "s1": 27,
+  "main": 32,
+  "s2": 9
+ },
+ "defects": [
+  {
+   "id": "army-hq:0229",
+   "sample": "s1",
+   "class": "unit/scope attribution; fact outside quote"
+  },
+  {
+   "id": "us-3c-1d:0351",
+   "sample": "main",
+   "class": "fact outside quote; true fact dropped; wrong statement in note"
+  },
+  {
+   "id": "cs-cav:0255",
+   "sample": "main",
+   "class": "value.note states what the source does not say / fact outside quote"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-11c:0112",
+   "sample": "main",
+   "class": "true fact dropped / order of succession"
+  },
+  {
+   "id": "us-2c-1d:0078",
+   "sample": "s1",
+   "class": "tier / superseding line loses printed name"
+  },
+  {
+   "id": "us-2c-1d:0322",
+   "sample": "main",
+   "class": "fact in value.note outside quote/anchors"
+  },
+  {
+   "id": "cs-early:0121",
+   "sample": "s1",
+   "class": "tier / name not printed in quote or anchor; fact in note outside quote"
+  },
+  {
+   "id": "us-3c-1d:0096",
+   "sample": "s1",
+   "class": "note states what the source does not say"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page was held (OR27 volumes under tmp/kit-plan/or27-pdf, Pennsylvania at Gettysburg 1914 pdf under tmp/digits2/pdf) and every text source was held; image lines were read by eye on 300 dpi renders (or the kit crops where the line has one); page numbers checked against or27_leaf_pages.json.",
+ "method": "Text-layer context read at the stated offset for every line; scan pages rendered at 300 dpi and read by eye for the image_row, ocr_corrected and image_read lines; conventions of DEC-QC18-LABEL/-SUPERSEDE, DEC-QC19-HEADING/-SUPERSEDE/-TIER/-LISTDAY/-A-IMGNAME not flagged as such.",
+ "renders": "deleted after reading"
+}

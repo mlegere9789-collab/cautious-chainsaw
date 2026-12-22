@@ -1,0 +1,73 @@
+{
+ "batch": "b07",
+ "reader": "first reader (independent)",
+ "snapshot": "a617ba9d9336b6b796abe1a0e0531bf19e919892",
+ "lines": 34,
+ "lines_per_sample": {
+  "s1": 9,
+  "s2": 4,
+  "main": 21
+ },
+ "counts_by_sample": {
+  "s1": {
+   "ok": 8,
+   "borderline": 1
+  },
+  "all": {
+   "ok": 27,
+   "borderline": 4,
+   "defect": 3
+  },
+  "s2": {
+   "borderline": 2,
+   "ok": 2
+  },
+  "main": {
+   "ok": 17,
+   "defect": 3,
+   "borderline": 1
+  }
+ },
+ "defects": [
+  {
+   "id": "us-3c-1d:0208",
+   "sample": "main",
+   "class": "day_too_wide"
+  },
+  {
+   "id": "us-1c:0247",
+   "sample": "main",
+   "class": "day_too_wide_and_note_misstates"
+  },
+  {
+   "id": "army-hq:0001",
+   "sample": "main",
+   "class": "note_misstates_source"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "cs-cav:0254",
+   "sample": "s2",
+   "class": "note_states_unprinted"
+  },
+  {
+   "id": "us-3c-1d:0235",
+   "sample": "main",
+   "class": "tier_documented_year_not_printed"
+  },
+  {
+   "id": "cs-heth:0112",
+   "sample": "s2",
+   "class": "as_of_day_not_printed"
+  },
+  {
+   "id": "us-art-corps:0271",
+   "sample": "s1",
+   "class": "day_too_wide"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page needed (OR27-1 pp.152,164,166,167,179,181,184,450; OR27-2 pp.283,290,291,339,342,343,645,766) is held and was rendered and read; text sources held for all others",
+ "notes": "Batch holds 34 lines, not ~68. Renders were made in a private scratchpad subdirectory and deleted."
+}

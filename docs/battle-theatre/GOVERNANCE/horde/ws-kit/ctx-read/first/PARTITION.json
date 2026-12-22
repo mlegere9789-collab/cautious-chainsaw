@@ -1,0 +1,38 @@
+{
+ "_doc": "Partition of ctx-unread-art-cav.json.gz taken by the lane of the first third, on the definition the last-third lane used (and the coordinator confirmed): the 18,718 queued cards are grouped by (lowest gap id of the card, card key) with card key = kit_gap_search2.card_key(text, s, e) of the card's own start and end; the groups are sorted by that pair; N = 10,932 groups; the first third is the indices 0 to floor(N/3)-1 = 3,643 (the second third 3,644 to 7,287, the last third 7,288 to 10,931). The first third holds every unread card of the gaps us-art-corps 0308-0316 and the cards of us-art-corps 0355 (and so of 0356-0363) up to the card key ad545c9f6eeccd. No card of a us-cav gap lies in it.",
+ "cards_in_queue": 18718,
+ "groups_N": 10932,
+ "first_third_groups": 3644,
+ "first_third_cards": 8388,
+ "last_group": [
+  "us-art-corps:0355",
+  "ad545c9f6eeccd"
+ ],
+ "first_group_of_second_third": [
+  "us-art-corps:0355",
+  "ad99593b4351bc"
+ ],
+ "how_read": {
+  "groups_read_in_the_first_pass": 2991,
+  "groups_read_in_the_second_pass_sup": 497,
+  "groups_reread_sup2_(also_in_the_range_of_the_middle_third_lane)": 156,
+  "note": "The first pass grouped the cards by the key of the first ten characters of the hit (card_key(text, s, s+10)), a different grouping (9,537 groups, 3,179 of them taken as the third); 6,503 of the third's 8,388 cards were read in it (verdicts-NNNNN-MMMMM.jsonl, field gi = index in the key order of that pass) and 1,859 cards beyond the third were read as well. The 1,885 cards of the third not read in that pass (653 groups of us-art-corps:0355 with keys up to ad545c9f6eeccd) were read afterwards: verdicts-sup-*.jsonl (497 groups, field j = index in remaining list) and verdicts-sup2-*.jsonl (156 groups also read by the middle-third lane). Rows: v N not a statement, U other unit, F other field, P other period, L lead only, S statement, C candidate (resolved)."
+ },
+ "verdict_groups": {
+  "U": 1760,
+  "N": 1169,
+  "F": 363,
+  "P": 341,
+  "L": 7,
+  "S": 4
+ },
+ "verdict_cards": {
+  "U": 4067,
+  "N": 2903,
+  "F": 706,
+  "P": 699,
+  "L": 8,
+  "S": 5
+ },
+ "counts_per_gap": "counts_per_gap.json (cards, groups, verdicts of the cards of the third that carry the gap)"
+}

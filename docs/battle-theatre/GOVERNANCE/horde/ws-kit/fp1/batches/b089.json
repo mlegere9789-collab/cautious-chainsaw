@@ -1,0 +1,2755 @@
+[
+{
+"sample": "fp",
+"id": "us-1c:0801",
+"line": {
+"type": "evidence",
+"id": "us-1c:0801",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Samuel J. Hamill",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "E",
+"event": "other",
+"note": "the rank column prints a ditto ([1st Lt.], the rank he left the roll with); the rank at the battle, 2d Lt. of company E, is read from the remarks; the remarks print how he came to the rank: \"to 2d Lt. Aug 30, '62\"; the remarks print how he left it or the regiment: \"to 1st Lt. Mar. 28, 1864\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 10929,
+"quote": "Samuel J. Hamill do. [1st Lt.] Oct. 4, '61, 3 Pr. to 1st Sgt. Oct. 18, '61\u2014to 2d Lt. Aug 30, '62\u2014to 1st Lt. Mar. 28, 1864\u2014disch. Sept. 7, 1864, for wds. rec. at Wilderness.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 283 (pdf page 311). THREE YEARS' SERVICE. [the roll of the Eleventh Pennsylvania Volunteers: the running head of the facing page prints ELEVENTH REGIMENT] ==",
+"offset": 10117
+},
+{
+"text": "COMPANY E. RECRUITED AT LATROBE AND LIGONIER, WESTMORELAND COUNTY.",
+"offset": 10331
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 283, company E: the rank column prints a ditto ([1st Lt.]), the rank he left the roll with; the rank he held on 1 to 3 July 1863 (2d Lt.) is read from the remarks. The remarks print how he came to the rank: \"to 2d Lt. Aug 30, '62\"; the remarks print how he left it or the regiment: \"to 1st Lt. Mar. 28, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0802",
+"line": {
+"type": "evidence",
+"id": "us-1c:0802",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Edward H. Gay",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "F",
+"event": "wounded",
+"note": "the roll prints Edward H. Gay as Capt. of company F; the remarks print how he came to the rank: \"to Capt., Oct. 13, 1862\"; the remarks print how he left it or the regiment: \"died March 12, 1864\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 11787,
+"quote": "Edward H. Gay do. [Captain] Nov. 27, '61, 3 Pr. from Serg't Major 11th reg., to 2d Lt., Mar. 10, 1862\u2014to Capt., Oct. 13, 1862\u2014wd. at Antietam and Gettysburg\u2014died March 12, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 287 (pdf page 315). THREE YEARS' SERVICE. [the roll of the Eleventh Pennsylvania Volunteers: the running head of the facing page prints ELEVENTH REGIMENT] ==",
+"offset": 11456
+},
+{
+"text": "COMPANY F. RECRUITED AT SALEM, WESTMORELAND COUNTY.",
+"offset": 11670
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 287, company F: the remarks print how he came to the rank: \"to Capt., Oct. 13, 1862\"; the remarks print how he left it or the regiment: \"died March 12, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"wd. at Antietam and Gettysburg\". The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0803",
+"line": {
+"type": "evidence",
+"id": "us-1c:0803",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "John B. M'Grew",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "G",
+"event": "other",
+"note": "the roll prints John B. M'Grew as Capt. of company G; the roll prints him as Capt. with a date of muster into service of Aug. 28, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"discharged on Surgeon's certificate, March 15, 1865\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 13245,
+"quote": "John B. M'Grew Capt. Aug. 28, '62, 3 Wounded at Fredericksburg\u2014discharged on Surgeon's certificate, March 15, 1865.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 290 (pdf page 318). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 13070
+},
+{
+"text": "COMPANY G. RECRUITED IN ALLEGHENY COUNTY.",
+"offset": 13203
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 290, company G: the roll prints him as Capt. with a date of muster into service of Aug. 28, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"discharged on Surgeon's certificate, March 15, 1865\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0804",
+"line": {
+"type": "evidence",
+"id": "us-1c:0804",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "And'w G. Happer",
+"rank": "Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "G",
+"event": "other",
+"note": "the roll prints And'w G. Happer as 1st Lt. of company G; the roll prints him as 1st Lt. with a date of muster into service of July 16, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"promoted to Capt. company I, 11th regiment, March 28, 1864\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 13496,
+"quote": "And'w G. Happer 1st Lt. July 16, '62, 3 Wounded at Antietam\u2014promoted to Capt. company I, 11th regiment, March 28, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 290 (pdf page 318). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 13070
+},
+{
+"text": "COMPANY G. RECRUITED IN ALLEGHENY COUNTY.",
+"offset": 13203
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 290, company G: the roll prints him as 1st Lt. with a date of muster into service of July 16, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"promoted to Capt. company I, 11th regiment, March 28, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0805",
+"line": {
+"type": "evidence",
+"id": "us-1c:0805",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Fred'k W. Leidtke",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "G",
+"event": "wounded",
+"note": "the roll prints Fred'k W. Leidtke as 2d Lt. of company G; the roll prints him as 2d Lt. with a date of muster into service of Aug. 28, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Discharged November 6, 1863\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 14127,
+"quote": "Fred'k W. Leidtke 2d Lt. Aug. 28, '62, 3 Discharged November 6, 1863, for wounds received at Gettysburg.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 291 (pdf page 319). THREE YEARS' SERVICE. [the roll of the Eleventh Pennsylvania Volunteers: the running head of the facing page prints ELEVENTH REGIMENT] ==",
+"offset": 13616
+},
+{
+"text": "[company G, continued]",
+"offset": 13830
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 291, company G: the roll prints him as 2d Lt. with a date of muster into service of Aug. 28, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Discharged November 6, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"for wounds received at Gettysburg\". The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0806",
+"line": {
+"type": "evidence",
+"id": "us-1c:0806",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Daniel C. Tubbs",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "H",
+"event": "other",
+"note": "the rank column prints a ditto ([Capt.], the rank he left the roll with); the rank at the battle, 2d Lt. of company H, is read from the remarks; the remarks print how he came to the rank: \"to 2d Lt. Aug. 30, 1862\"; the remarks print how he left it or the regiment: \"to Capt. Nov. 7, 1863\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 14531,
+"quote": "Daniel C. Tubbs do. [Capt.] Nov. 8, '61, 3 Pr. from 1st Sgt. to 2d Lt. Aug. 30, 1862\u2014to Capt. Nov. 7, 1863\u2014mustered out with company, July 1, 1865.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 294 (pdf page 322). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 14232
+},
+{
+"text": "COMPANY H. RECRUITED AT MAUCH CHUNK, CARBON COUNTY.",
+"offset": 14365
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 294, company H: the rank column prints a ditto ([Capt.]), the rank he left the roll with; the rank he held on 1 to 3 July 1863 (2d Lt.) is read from the remarks. The remarks print how he came to the rank: \"to 2d Lt. Aug. 30, 1862\"; the remarks print how he left it or the regiment: \"to Capt. Nov. 7, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0807",
+"line": {
+"type": "evidence",
+"id": "us-1c:0807",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Richard W. Davis",
+"rank": "Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "H",
+"event": "other",
+"note": "the roll prints Richard W. Davis as 1st Lt. of company H by a ditto, with the remark \"Discharged March 7, 1865\"; the date of muster, Mar. 7, '62, is that of his muster into the Ninetieth"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1865-03-07",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 14808,
+"quote": "Richard W. Davis do. [1st Lt.] Mar. 7, '62, 3 Discharged March 7, 1865.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 294 (pdf page 322). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 14232
+},
+{
+"text": "COMPANY H. RECRUITED AT MAUCH CHUNK, CARBON COUNTY.",
+"offset": 14365
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 294, company H: the roll prints him as 1st Lt. by a ditto, with a date of muster of Mar. 7, '62 and the remark \"Discharged March 7, 1865\", and no remark of a promotion or of a transfer. The row does not place him in the regiment in July 1863: the date of muster is the date of his muster into the Ninetieth Pennsylvania, in whose roll (Bates vol. 3, companies D and F) the same man is 2d Lt., then 1st Lt. of company F from March 9, 1863, until \"tr. to Co. H, 11th regiment P. V., Nov. 26, 1864\"; so on 1 to 3 July 1863 he was an officer of the Ninetieth and the Eleventh's row holds him in the rank on its last printed day, the discharge of 7 March 1865.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0808",
+"line": {
+"type": "evidence",
+"id": "us-1c:0808",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Tobias G. Painter",
+"rank": "Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "I",
+"event": "other",
+"note": "the roll prints Tobias G. Painter as 1st Lt. of company I; the remarks print how he came to the rank: \"to 1st Lt. Mar. 11, 1863\"; the remarks print how he left it or the regiment: \"disch. on Surg. cert., Jan. 25, 1864\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 16004,
+"quote": "Tobias G. Painter do. [1st Lt.] Sept. 20, '61, 3 Wd. at 2d Bull Run and Fredericksburg\u2014pr. from Cor. to Sgt., June 6, 1862\u2014to 1st Lt. Mar. 11, 1863\u2014disch. on Surg. cert., Jan. 25, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 298 (pdf page 326). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 15293
+},
+{
+"text": "COMPANY I. RECRUITED AT GREENSBURG, WESTMORELAND COUNTY.",
+"offset": 15426
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 298, company I: the remarks print how he came to the rank: \"to 1st Lt. Mar. 11, 1863\"; the remarks print how he left it or the regiment: \"disch. on Surg. cert., Jan. 25, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"ASOF_REPORT_DAY": "the 1 July that the text before the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound",
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0809",
+"line": {
+"type": "evidence",
+"id": "us-1c:0809",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Wm. A. Shrum",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "I",
+"event": "other",
+"note": "the rank column prints a ditto ([1st Lt.], the rank he left the roll with); the rank at the battle, 2d Lt. of company I, is read from the remarks; the remarks print how he came to the rank: \"to 2d Lt. March 1, 1863\"; the remarks print how he left it or the regiment: \"to 1st Lt. March 28, 1864\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 16190,
+"quote": "Wm. A. Shrum do. [1st Lt.] Oct. 1, '61, 3 Pr. from Sgt. Co. K, to 2d Lt. March 1, 1863\u2014to to 1st Lt. March 28, 1864\u2014wd. at Tolopotomy and Norfolk railroad\u2014discharged for wounds, by Special Order, October 20, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 298 (pdf page 326). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 15293
+},
+{
+"text": "COMPANY I. RECRUITED AT GREENSBURG, WESTMORELAND COUNTY.",
+"offset": 15426
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 298, company I: the rank column prints a ditto ([1st Lt.]), the rank he left the roll with; the rank he held on 1 to 3 July 1863 (2d Lt.) is read from the remarks. The remarks print how he came to the rank: \"to 2d Lt. March 1, 1863\"; the remarks print how he left it or the regiment: \"to 1st Lt. March 28, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0810",
+"line": {
+"type": "evidence",
+"id": "us-1c:0810",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "William A. Kuhns",
+"rank": "Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "K",
+"event": "other",
+"note": "the roll prints William A. Kuhns as 1st Lt. of company K; the remarks print how he came to the rank: \"to 1st Lt. Nov. 1, '62\"; the remarks print how he left it or the regiment: \"mus. out with Co., July 1, '65\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 17445,
+"quote": "William A. Kuhns do. [1st Lt.] Oct. 1, '61, 3 Wounded at Antietam and Wilderness\u2014pr. to Cor. Dec. 20, '61\u2014to 2d Lt. Aug. 30, '62\u2014to 1st Lt. Nov. 1, '62\u2014mus. out with Co., July 1, '65.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 302 (pdf page 330). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 16832
+},
+{
+"text": "COMPANY K. RECRUITED AT YOUNGSTOWN, WESTMORELAND COUNTY.",
+"offset": 16965
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 302, company K: the remarks print how he came to the rank: \"to 1st Lt. Nov. 1, '62\"; the remarks print how he left it or the regiment: \"mus. out with Co., July 1, '65\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0811",
+"line": {
+"type": "evidence",
+"id": "us-1c:0811",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "officer",
+"value": {
+"name": "Freeman C. Gay",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "K",
+"event": "captured",
+"note": "the roll prints Freeman C. Gay as 2d Lt. of company K; the remarks print how he came to the rank: \"to 2d Lt. Nov. 1, 1862\"; the remarks print how he left it or the regiment: \"discharged by Special Order, April 28, 1865\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "us-1c:0783",
+"part": null,
+"printed_page": null,
+"offset": 17629,
+"quote": "Freeman C. Gay 2d Lt. Oct. 1, '61, 3 Pr. from Cor. to 2d Lt. Nov. 1, 1862\u2014wounded at Antietam and Fredericksburg\u2014captured at Gettysburg, July 1, 1863\u2014discharged by Special Order, April 28, 1865.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 1 p. 302 (pdf page 330). ELEVENTH REGIMENT, [Eleventh Pennsylvania Volunteers] ==",
+"offset": 16832
+},
+{
+"text": "COMPANY K. RECRUITED AT YOUNGSTOWN, WESTMORELAND COUNTY.",
+"offset": 16965
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 1, the Eleventh Regiment (three years' service), printed page 302, company K: the remarks print how he came to the rank: \"to 2d Lt. Nov. 1, 1862\"; the remarks print how he left it or the regiment: \"discharged by Special Order, April 28, 1865\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"captured at Gettysburg, July 1, 1863\". The roll prints the day of the event, and the rank is the one it prints for him on that day.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0813",
+"line": {
+"type": "evidence",
+"id": "us-1c:0813",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Peter Lyle",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"role": "field",
+"company": null,
+"event": "other",
+"note": "the roll prints Peter Lyle as Col. of the field and staff officers; the dates of the row put him in this rank from 1862-03-10 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 775,
+"quote": "Peter Lyle Col. Mar. 10, '62, 3 Wounded at Antietam, Md., Sept. 17, 1862\u2014pr. to brevet Brig. Gen., March 13, 1865\u2014mustered out with regiment, November 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Col. with a date of muster into service of Mar. 10, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"mustered out with regiment, November 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0814",
+"line": {
+"type": "evidence",
+"id": "us-1c:0814",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "William A. Leech",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lt. Col.",
+"role": "field",
+"company": null,
+"event": "other",
+"note": "the roll prints William A. Leech as Lt. Col. of the field and staff officers; the dates of the row put him in this rank from 1862-02-19 to 1865-02-21"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 936,
+"quote": "William A. Leech Lt. Col. Feb. 19, '62, 3 Captured at Weldon Railroad, Va., Aug. 19,'64\u2014promoted to brevet Col. and Brig. Gen., March 13, 1865\u2014discharged February 21, 1865.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Lt. Col. with a date of muster into service of Feb. 19, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"discharged February 21, 1865\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0815",
+"line": {
+"type": "evidence",
+"id": "us-1c:0815",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Alfred J. Sellers",
+"rank": "Major",
+"rank_printed": "Major",
+"role": "field",
+"company": null,
+"event": "other",
+"note": "the roll prints Alfred J. Sellers as Major of the field and staff officers; the dates of the row put him in this rank from 1862-02-26 to 1864-02-29"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 1109,
+"quote": "Alfred J. Sellers Major. Feb. 26, '62, 3 Wounded at Fredericksburg, Va., Dec. 13, '62\u2014promoted to brevet Lt. Col. and Col., Mar. 13, 1865\u2014discharged February 29, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Major with a date of muster into service of Feb. 26, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"discharged February 29, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound",
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0816",
+"line": {
+"type": "evidence",
+"id": "us-1c:0816",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "David P. Weaver",
+"rank": "Adjutant",
+"rank_printed": "Adjt.",
+"role": "staff",
+"company": null,
+"event": "wounded",
+"note": "the roll prints David P. Weaver as Adjt. of the field and staff officers; the dates of the row put him in this rank from 1861-10-01 to 1863-11-23"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 1439,
+"quote": "David P. Weaver Adjt. Oct. 1, '61, 3 Wounded at Gettysburg, Pa., July 1, 1863\u2014discharged November 23, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Adjt. with a date of muster into service of Oct. 1, '61 and no remark of a promotion; the remarks print how he left it or the regiment: \"discharged November 23, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"Wounded at Gettysburg, Pa., July 1, 1863\". The roll prints the day of the event, and the rank is the one it prints for him on that day.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0817",
+"line": {
+"type": "evidence",
+"id": "us-1c:0817",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Samuel B. Roney",
+"rank": "Quartermaster",
+"rank_printed": "Q. M.",
+"role": "staff",
+"company": null,
+"event": "other",
+"note": "the roll prints Samuel B. Roney as Q. M. of the field and staff officers; the dates of the row put him in this rank from 1862-09-06 to 1863-07-18"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 1766,
+"quote": "Samuel B. Roney do. [Q. M.] Mar. 12, '62, 3 Promoted from 1st Lieut. Co. B, Sept. 6, 1862\u2014to Capt. and Assistant Q. M., July 18, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Q. M. by a ditto, with the date of muster into service Mar. 12, '62; the remarks print how he came to the rank: \"Promoted from 1st Lieut. Co. B, Sept. 6, 1862\"; the remarks print how he left it or the regiment: \"to Capt. and Assistant Q. M., July 18, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0819",
+"line": {
+"type": "evidence",
+"id": "us-1c:0819",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "George P. Tracy",
+"rank": "Assistant Surgeon",
+"rank_printed": "As. Sur.",
+"role": "surgeon",
+"company": null,
+"event": "other",
+"note": "the roll prints George P. Tracy as As. Sur. of the field and staff officers; the dates of the row put him in this rank from 1862-11-15 to 1863-07-04"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 2480,
+"quote": "George P. Tracy do. [As. Sur.] Nov. 15, '62, 3 Promoted to Surg. 46th reg. P. V., July 4, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as As. Sur. with a date of muster into service of Nov. 15, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Promoted to Surg. 46th reg. P. V., July 4, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound",
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0820",
+"line": {
+"type": "evidence",
+"id": "us-1c:0820",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "David S. Griffith",
+"rank": "Assistant Surgeon",
+"rank_printed": "As. Sur.",
+"role": "surgeon",
+"company": null,
+"event": "other",
+"note": "the roll prints David S. Griffith as As. Sur. of the field and staff officers; the dates of the row put him in this rank from 1863-03-19 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 2576,
+"quote": "David S. Griffith do. [As. Sur.] Mar. 19, '63, 3 Mustered out with regiment, November 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as As. Sur. with a date of muster into service of Mar. 19, '63 and no remark of a promotion; the remarks print how he left it or the regiment: \"Mustered out with regiment, November 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound",
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0821",
+"line": {
+"type": "evidence",
+"id": "us-1c:0821",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Horatio S. Howell",
+"rank": "Chaplain",
+"rank_printed": "Chap'n.",
+"role": "staff",
+"event": "killed",
+"note": "the roll prints Horatio S. Howell as Chap'n. of the field and staff officers; the dates of the row put him in this rank from 1862-03-13 to 1863-07-01"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 2672,
+"quote": "Horatio S. Howell Chap'n. Mar. 13, '62, 3 Killed at Gettysburg, Pa., July 1, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 158 (pdf page 176). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] 1865 FIELD AND STAFF OFFICERS. ==",
+"offset": 609
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 158, the field and staff officers: the roll prints him as Chap'n. with a date of muster into service of Mar. 13, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Killed at Gettysburg, Pa., July 1, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"Killed at Gettysburg, Pa., July 1, 1863\". The roll prints the day of the event, and the rank is the one it prints for him on that day.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0822",
+"line": {
+"type": "evidence",
+"id": "us-1c:0822",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "John T. Durang",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "A",
+"event": "wounded",
+"note": "the roll prints John T. Durang as Capt. of company A; the dates of the row put him in this rank from 1862-02-21 to 1864-02-24"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 3359,
+"quote": "John T. Durang Capt. Feb. 21, '62, 3 Wounded at Gettysburg, Pa., July 1, '63\u2014transferred to Veteran Reserve Corps, as Captain, February 24, 1864\u2014discharged April 23, 1866.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 159 (pdf page 177). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 3105
+},
+{
+"text": "COMPANY A. RECRUITED AT PHILADELPHIA.",
+"offset": 3321
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 159, company A: the roll prints him as Capt. with a date of muster into service of Feb. 21, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"transferred to Veteran Reserve Corps, as Captain, February 24, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"Wounded at Gettysburg, Pa., July 1, '63\". The roll prints the day of the event, and the rank is the one it prints for him on that day.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0823",
+"line": {
+"type": "evidence",
+"id": "us-1c:0823",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Jacob M. Davis",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "B",
+"event": "other",
+"note": "the roll prints Jacob M. Davis as Capt. of company B; the dates of the row put him in this rank from 1862-02-18 to 1864-02-29"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 4176,
+"quote": "Jacob M. Davis Capt. Feb. 18, '62, 3 Promoted to Major, February 29, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 162 (pdf page 180). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 4003
+},
+{
+"text": "COMPANY B. RECRUITED AT PHILADELPHIA.",
+"offset": 4138
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 162, company B: the roll prints him as Capt. with a date of muster into service of Feb. 18, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Promoted to Major, February 29, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound",
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0824",
+"line": {
+"type": "evidence",
+"id": "us-1c:0824",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Samuel W. Moore",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "B",
+"event": "other",
+"note": "the roll prints Samuel W. Moore as 1st Lt. of company B; the dates of the row put him in this rank from 1862-09-06 to 1863-11-23"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 4333,
+"quote": "Samuel W. Moore do. [1st Lt.] Jan. 18, '62, 3 Promoted from 2d Lieutenant, Sept. 6, 1862\u2014to Adjutant, November 23, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 162 (pdf page 180). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 4003
+},
+{
+"text": "COMPANY B. RECRUITED AT PHILADELPHIA.",
+"offset": 4138
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 162, company B: the remarks print how he came to the rank: \"Promoted from 2d Lieutenant, Sept. 6, 1862\"; the remarks print how he left it or the regiment: \"to Adjutant, November 23, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0825",
+"line": {
+"type": "evidence",
+"id": "us-1c:0825",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Charles Ricketts",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "B",
+"event": "other",
+"note": "the rank column prints a ditto ([1st Lt.], the rank he left the roll with); the rank at the battle, 2d Lt. of company B, is read from the remarks; the dates of the row put him in this rank from 1862-09-06 to 1863-11-23"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 4454,
+"quote": "Charles Ricketts do. [1st Lt.] Mar. 10, '62, 3 Promoted from Sgt. Maj. to 2d Lt., Sept. 6, '62\u2014to 1st Lt., Nov. 23,'63\u2014com. Capt., Feb. 28,'64\u2014not mus.\u2014mus. out with Co., Nov. 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 162 (pdf page 180). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 4003
+},
+{
+"text": "COMPANY B. RECRUITED AT PHILADELPHIA.",
+"offset": 4138
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 162, company B: the rank column prints a ditto ([1st Lt.]), the rank he left the roll with; the rank he held on 1 to 3 July 1863 (2d Lt.) is read from the remarks. The remarks print how he came to the rank: \"Promoted from Sgt. Maj. to 2d Lt., Sept. 6, '62\"; the remarks print how he left it or the regiment: \"to 1st Lt., Nov. 23,'63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0826",
+"line": {
+"type": "evidence",
+"id": "us-1c:0826",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "John S. Davis",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "C",
+"event": "other",
+"note": "the roll prints John S. Davis as Capt. of company C; the dates of the row put him in this rank from 1862-01-28 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 4984,
+"quote": "John S. Davis Capt. Jan. 28, '62, 3 Tr. to Co. B, 11th regiment P. V., Nov. 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 164 (pdf page 182). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 4811
+},
+{
+"text": "COMPANY C. RECRUITED AT PHILADELPHIA.",
+"offset": 4946
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 164, company C: the roll prints him as Capt. with a date of muster into service of Jan. 28, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Tr. to Co. B, 11th regiment P. V., Nov. 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0827",
+"line": {
+"type": "evidence",
+"id": "us-1c:0827",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Jesse W. Super",
+"rank": "Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "C",
+"event": "other",
+"note": "the roll prints Jesse W. Super as 1st Lt. of company C; the dates of the row put him in this rank from 1863-04-25 to 1864-05-10"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 5156,
+"quote": "Jesse W. Super do. [1st Lt.] Sept. 19, '61, Promoted from Sergeant Major to 2d Lt., Jan. 3, 1863\u2014to 1st Lt., April 25, 1863\u2014killed at Spottsylvania C. H., Va., May 10, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 164 (pdf page 182). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 4811
+},
+{
+"text": "COMPANY C. RECRUITED AT PHILADELPHIA.",
+"offset": 4946
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 164, company C: the remarks print how he came to the rank: \"to 1st Lt., April 25, 1863\"; the remarks print how he left it or the regiment: \"killed at Spottsylvania C. H., Va., May 10, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0828",
+"line": {
+"type": "evidence",
+"id": "us-1c:0828",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "George W. Faylor",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "C",
+"event": "other",
+"note": "the roll prints George W. Faylor as 2d Lt. of company C; the dates of the row put him in this rank from 1863-04-26 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 5417,
+"quote": "George W. Faylor do. [2d Lt.] Sept. 17, '64, 3 Promoted from 1st Sergeant, April 26, 1863\u2014discharged November 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 164 (pdf page 182). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 4811
+},
+{
+"text": "COMPANY C. RECRUITED AT PHILADELPHIA.",
+"offset": 4946
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 164, company C: the remarks print how he came to the rank: \"Promoted from 1st Sergeant, April 26, 1863\"; the remarks print how he left it or the regiment: \"discharged November 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The row's printed date of muster (Sept. 17, '64) is later than the promotion it prints; the line rests on the promotion and the discharge only. The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0829",
+"line": {
+"type": "evidence",
+"id": "us-1c:0829",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Nathan Raymond",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "D",
+"event": "other",
+"note": "the roll prints Nathan Raymond as Capt. of company D; the dates of the row put him in this rank from 1863-03-08 to 1863-11-01"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 5771,
+"quote": "Nathan Raymond do. [Capt.] Jan. 10, '62, 3 Promoted from 1st Lieut. company F, March 8, 1863\u2014resigned November 1, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 166 (pdf page 184). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 5537
+},
+{
+"text": "COMPANY D. RECRUITED AT PHILADELPHIA.",
+"offset": 5672
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 166, company D: the remarks print how he came to the rank: \"Promoted from 1st Lieut. company F, March 8, 1863\"; the remarks print how he left it or the regiment: \"resigned November 1, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0830",
+"line": {
+"type": "evidence",
+"id": "us-1c:0830",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Henry J. Bockius",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "D",
+"event": "other",
+"note": "the roll prints Henry J. Bockius as 2d Lt. of company D; the dates of the row put him in this rank from 1863-03-10 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 6555,
+"quote": "Henry J. Bockius do. [2d Lt.] Sept. 23, '61, 3 Promoted from 1st Sgt., March 10, 1863\u2014com. 1st Lt., May 26, 1864\u2014not mus\u2014disch. Nov. 26, '64.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 167 (pdf page 185). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 6073
+},
+{
+"text": "[company D, continued]",
+"offset": 6289
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 167, company D: the remarks print how he came to the rank: \"Promoted from 1st Sgt., March 10, 1863\"; the remarks print how he left it or the regiment: \"disch. Nov. 26, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0831",
+"line": {
+"type": "evidence",
+"id": "us-1c:0831",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "John W. Barnes",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "E",
+"event": "other",
+"note": "the roll prints John W. Barnes as Capt. of company E; the dates of the row put him in this rank from 1862-03-19 to 1863-09-22"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 6951,
+"quote": "John W. Barnes Capt. Mar. 19, '62, 3 Resigned September 22, 1863\u2014app. Capt. in Vet. Reserve Corps, 1863\u2014discharged 1867.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 169 (pdf page 187). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 6697
+},
+{
+"text": "COMPANY E. RECRUITED AT PHILADELPHIA.",
+"offset": 6913
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 169, company E: the roll prints him as Capt. with a date of muster into service of Mar. 19, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"Resigned September 22, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0832",
+"line": {
+"type": "evidence",
+"id": "us-1c:0832",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Wm. H. Hewlings",
+"rank": "Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "E",
+"event": "other",
+"note": "the roll prints Wm. H. Hewlings as 1st Lt. of company E; the dates of the row put him in this rank from 1863-01-03 to 1863-07-19"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 7138,
+"quote": "Wm. H. Hewlings do. [1st Lt.] Jan. 28, '62, 3 Promoted from 2d Lt. company C, Jan. 3, 1863\u2014to Quartermaster, July 19, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 169 (pdf page 187). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 6697
+},
+{
+"text": "COMPANY E. RECRUITED AT PHILADELPHIA.",
+"offset": 6913
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 169, company E: the remarks print how he came to the rank: \"Promoted from 2d Lt. company C, Jan. 3, 1863\"; the remarks print how he left it or the regiment: \"to Quartermaster, July 19, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0833",
+"line": {
+"type": "evidence",
+"id": "us-1c:0833",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "John A. Griffin",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "E",
+"event": "other",
+"note": "the roll prints John A. Griffin as 2d Lt. of company E; the dates of the row put him in this rank from 1863-01-01 to 1863-11-03"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 7451,
+"quote": "John A. Griffin do. [2d Lt.] Sept. 17, '61, 3 Promoted from 1st Sgt., Jan. 1, 1863\u2014to 1st Lt. company D, November 3, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 169 (pdf page 187). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 6697
+},
+{
+"text": "COMPANY E. RECRUITED AT PHILADELPHIA.",
+"offset": 6913
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 169, company E: the remarks print how he came to the rank: \"Promoted from 1st Sgt., Jan. 1, 1863\"; the remarks print how he left it or the regiment: \"to 1st Lt. company D, November 3, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0834",
+"line": {
+"type": "evidence",
+"id": "us-1c:0834",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Wilbur F. Myers",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "F",
+"event": "other",
+"note": "the roll prints Wilbur F. Myers as Capt. of company F; the dates of the row put him in this rank from 1863-04-23 to 1864-08-24"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 8043,
+"quote": "Wilbur F. Myers do. [Capt.] Mar. 7, '62, 3 Promoted from 1st Lieut. company C, April 23, 1863\u2014died at Philadelphia, August 24, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 171 (pdf page 189). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 7687
+},
+{
+"text": "COMPANY F. RECRUITED AT PHILADELPHIA.",
+"offset": 7903
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 171, company F: the remarks print how he came to the rank: \"Promoted from 1st Lieut. company C, April 23, 1863\"; the remarks print how he left it or the regiment: \"died at Philadelphia, August 24, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The row of company C prints the same promotion as of April 24, 1863. The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0835",
+"line": {
+"type": "evidence",
+"id": "us-1c:0835",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Richard W. Davis",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "F",
+"event": "other",
+"note": "the roll prints Richard W. Davis as 1st Lt. of company F; the dates of the row put him in this rank from 1863-03-09 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 8457,
+"quote": "Richard W. Davis do. [1st Lt.] Mar. 7, '62, 3 Promoted from 2d Lieut. company D, March 9, 1863\u2014wd. at Wilderness, Va., May 5, 1864\u2014tr. to Co. H, 11th regiment P. V., Nov. 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 172 (pdf page 190). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 8176
+},
+{
+"text": "[company F, continued]",
+"offset": 8311
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 172, company F: the remarks print how he came to the rank: \"Promoted from 2d Lieut. company D, March 9, 1863\"; the remarks print how he left it or the regiment: \"tr. to Co. H, 11th regiment P. V., Nov. 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0836",
+"line": {
+"type": "evidence",
+"id": "us-1c:0836",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "James S. Bonsall",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "F",
+"event": "other",
+"note": "the roll prints James S. Bonsall as 2d Lt. of company F; the dates of the row put him in this rank from 1863-01-19 to 1864-08-19"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 8826,
+"quote": "James S. Bonsall do. [2d Lt.] Sept. 17, '61, 3 Promoted from Sgt. Major, Jan. 19, 1863\u2014killed at Weldon R. R., Va., August 19, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 172 (pdf page 190). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 8176
+},
+{
+"text": "[company F, continued]",
+"offset": 8311
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 172, company F: the remarks print how he came to the rank: \"Promoted from Sgt. Major, Jan. 19, 1863\"; the remarks print how he left it or the regiment: \"killed at Weldon R. R., Va., August 19, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0837",
+"line": {
+"type": "evidence",
+"id": "us-1c:0837",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Benj. F. Bond, Jr.",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "G",
+"event": "other",
+"note": "the roll prints Benj. F. Bond, Jr. as 2d Lt. of company G; the dates of the row put him in this rank from 1863-01-04 to 1863-07-20"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 9593,
+"quote": "Benj. F. Bond, Jr. do. [2d Lt.] Sept. 17, '61, 3 Promoted from 1st Sgt. Co. K, Jan. 4, 1863\u2014to 1st Lt. company E, July 20, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 174 (pdf page 192). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 8959
+},
+{
+"text": "COMPANY G. RECRUITED AT PHILADELPHIA.",
+"offset": 9094
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 174, company G: the remarks print how he came to the rank: \"Promoted from 1st Sgt. Co. K, Jan. 4, 1863\"; the remarks print how he left it or the regiment: \"to 1st Lt. company E, July 20, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0838",
+"line": {
+"type": "evidence",
+"id": "us-1c:0838",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "William S. Ellis",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "H",
+"event": "other",
+"note": "the roll prints William S. Ellis as 1st Lt. of company H; the dates of the row put him in this rank from 1862-09-01 to 1863-11-24"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 10374,
+"quote": "William S. Ellis do. [1st Lt.] Dec. 26, '61, 3 Promoted from 2d Lieut., Sept. 1, 1862\u2014to Capt. company K, Nov. 24, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 177 (pdf page 195). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 9879
+},
+{
+"text": "COMPANY H. RECRUITED AT PHILADELPHIA.",
+"offset": 10095
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 177, company H: the remarks print how he came to the rank: \"Promoted from 2d Lieut., Sept. 1, 1862\"; the remarks print how he left it or the regiment: \"to Capt. company K, Nov. 24, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0839",
+"line": {
+"type": "evidence",
+"id": "us-1c:0839",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Hillary Beyer",
+"rank": "Second Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "H",
+"event": "other",
+"note": "the roll prints Hillary Beyer as 2d Lt. of company H; the dates of the row put him in this rank from 1862-09-01 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 10495,
+"quote": "Hillary Beyer 2d Lt. Sept. 17, '61, 3 Promoted to 2d Lieut., September 1, 1862\u2014com. 1st Lt., Nov. 24, 1863\u2014not mustered\u2014disch. November 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 177 (pdf page 195). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 9879
+},
+{
+"text": "COMPANY H. RECRUITED AT PHILADELPHIA.",
+"offset": 10095
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 177, company H: the remarks print how he came to the rank: \"Promoted to 2d Lieut., September 1, 1862\"; the remarks print how he left it or the regiment: \"disch. November 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0840",
+"line": {
+"type": "evidence",
+"id": "us-1c:0840",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Chas. F. Maguire",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "I",
+"event": "other",
+"note": "the roll prints Chas. F. Maguire as Capt. of company I; the dates of the row put him in this rank from 1861-10-31 to 1864-05-25"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 10895,
+"quote": "Chas. F. Maguire Capt. Oct. 31, '61, 3 Wounded at Antietam, Md., September 17, '62\u2014tr. to Co. F, 186th reg. P. V., May 25, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 179 (pdf page 197). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 10641
+},
+{
+"text": "COMPANY I. RECRUITED AT PHILADELPHIA.",
+"offset": 10857
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 179, company I: the roll prints him as Capt. with a date of muster into service of Oct. 31, '61 and no remark of a promotion; the remarks print how he left it or the regiment: \"tr. to Co. F, 186th reg. P. V., May 25, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0841",
+"line": {
+"type": "evidence",
+"id": "us-1c:0841",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "James P. Mead",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "I",
+"event": "other",
+"note": "the roll prints James P. Mead as 1st Lt. of company I; the dates of the row put him in this rank from 1862-08-01 to 1864-11-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 11105,
+"quote": "James P. Mead do. [1st Lt.] Feb. 8, '62, 3 Promoted from 2d Lieut. Co. G, August 1, '62\u2014discharged November 26, 1864.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 179 (pdf page 197). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 10641
+},
+{
+"text": "COMPANY I. RECRUITED AT PHILADELPHIA.",
+"offset": 10857
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 179, company I: the remarks print how he came to the rank: \"Promoted from 2d Lieut. Co. G, August 1, '62\"; the remarks print how he left it or the regiment: \"discharged November 26, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0842",
+"line": {
+"type": "evidence",
+"id": "us-1c:0842",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "Alfred Ballinger",
+"rank": "Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "I",
+"event": "other",
+"note": "the roll prints Alfred Ballinger as 2d Lt. of company I; the dates of the row put him in this rank from 1863-01-04 to 1864-11-20"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 11287,
+"quote": "Alfred Ballinger do. [2d Lt.] Sept. 18, '61, 3 Promoted from 1st Sgt., Jan. 4, 1863\u2014discharged November 20, 1864\u2014expiration of term.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 179 (pdf page 197). THREE YEARS' SERVICE. [the roll of the Ninetieth Pennsylvania Volunteers: the running head of the facing page prints NINETIETH REGIMENT] ==",
+"offset": 10641
+},
+{
+"text": "COMPANY I. RECRUITED AT PHILADELPHIA.",
+"offset": 10857
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 179, company I: the remarks print how he came to the rank: \"Promoted from 1st Sgt., Jan. 4, 1863\"; the remarks print how he left it or the regiment: \"discharged November 20, 1864\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0843",
+"line": {
+"type": "evidence",
+"id": "us-1c:0843",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "F. A. Chadwick",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"role": "company",
+"company": "K",
+"event": "other",
+"note": "the roll prints F. A. Chadwick as Capt. of company K; the dates of the row put him in this rank from 1862-08-01 to 1863-11-19"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 11707,
+"quote": "F. A. Chadwick do. [Capt.] Sept. 27, '61, 3 Promoted from 1st Lieut. campany I, August 1, 1862\u2014discharged November 19, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 182 (pdf page 200). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 11420
+},
+{
+"text": "COMPANY K. RECRUITED AT PHILADELPHIA.",
+"offset": 11555
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 182, company K: the remarks print how he came to the rank: \"Promoted from 1st Lieut. campany I, August 1, 1862\"; the remarks print how he left it or the regiment: \"discharged November 19, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0844",
+"line": {
+"type": "evidence",
+"id": "us-1c:0844",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "John T. Reilly",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lt.",
+"role": "company",
+"company": "K",
+"event": "other",
+"note": "the roll prints John T. Reilly as 1st Lt. of company K; the dates of the row put him in this rank from 1862-12-14 to 1865-03-09"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 12048,
+"quote": "John T. Reilly do. [1st Lt.] Feb. 26, '62, 3 Promoted from 2d Lieut. Co. F, Dec. 14, 1862\u2014capt'd August 18, 1864\u2014disch. March 9, 1865.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 182 (pdf page 200). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 11420
+},
+{
+"text": "COMPANY K. RECRUITED AT PHILADELPHIA.",
+"offset": 11555
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 182, company K: the remarks print how he came to the rank: \"Promoted from 2d Lieut. Co. F, Dec. 14, 1862\"; the remarks print how he left it or the regiment: \"disch. March 9, 1865\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0845",
+"line": {
+"type": "evidence",
+"id": "us-1c:0845",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "officer",
+"value": {
+"name": "John A. Harris",
+"rank": "Second Lieutenant",
+"rank_printed": "2d Lt.",
+"role": "company",
+"company": "K",
+"event": "other",
+"note": "the roll prints John A. Harris as 2d Lt. of company K; the dates of the row put him in this rank from 1862-02-27 to 1863-08-08"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0812",
+"part": null,
+"printed_page": null,
+"offset": 12183,
+"quote": "John A. Harris 2d Lt. Feb. 27, '62, 3 Wd. at Bull Run, Va., Aug. 30, 1862\u2014promoted to 1st Lieut. company G, August 8, 1863.",
+"anchor": [
+{
+"text": "== Bates, History of Pennsylvania Volunteers, vol. 3 p. 182 (pdf page 200). NINETIETH REGIMENT, [Ninetieth Pennsylvania Volunteers] ==",
+"offset": 11420
+},
+{
+"text": "COMPANY K. RECRUITED AT PHILADELPHIA.",
+"offset": 11555
+}
+],
+"note": "Bates, History of Pennsylvania Volunteers (1869-71), vol. 3, the Ninetieth Regiment (three years' service), printed page 182, company K: the roll prints him as 2d Lt. with a date of muster into service of Feb. 27, '62 and no remark of a promotion; the remarks print how he left it or the regiment: \"promoted to 1st Lieut. company G, August 8, 1863\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The row of company G prints the same promotion as from second lieutenant of company M. The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0847",
+"line": {
+"type": "evidence",
+"id": "us-1c:0847",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "William W. Robinson",
+"rank": "Colonel",
+"rank_printed": "Colonels.",
+"role": "field",
+"company": null,
+"event": "other",
+"note": "the roll lists William W. Robinson under the heading Colonels. (the field and staff officers); the dates of the row put him in this rank from 1862-01-30 to 1864-07-09"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 1077,
+"quote": "William W. Robinson [Colonels.] Sparta Jan. 30, '62. Lt. Col., Aug. 15, '61; wnd. Gainesville; res. July 9, '64.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the roll prints the date from which he held this rank, Jan. 30, '62; the remarks print how he left it or the regiment: \"res. July 9, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0848",
+"line": {
+"type": "evidence",
+"id": "us-1c:0848",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "John B. Callis",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieutenant Colonels.",
+"role": "field",
+"event": "wounded",
+"note": "the roll lists John B. Callis under the heading Lieutenant Colonels. (the field and staff officers); the dates of the row put him in this rank from 1863-03-03 to 1863-12-09"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 1313,
+"quote": "John B. Callis [Lieutenant Colonels.] Lancaster Mar. 3, '63. From Capt. Co. F; Maj., Jan. 5, '63; wnd. Gettysburg; res. Dec. 9, '63 disability",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the roll prints the date from which he held this rank, Mar. 3, '63; the remarks print how he left it or the regiment: \"res. Dec. 9, '63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"wnd. Gettysburg\". The remarks print \"wnd. Gettysburg\" and no day. The day is read from Robinson's report of the regiment (OR27-1-R036), which is written for 'the engagement at Gettysburg on July 1' (p. 278) and says 'Lieutenant-Colonel Callis was severely wounded late in the day' (p. 281), and from Quiner (Military History of Wisconsin, p. 460), who names him wounded in the fight of 1 July.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0849",
+"line": {
+"type": "evidence",
+"id": "us-1c:0849",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Mark Finnicum",
+"rank": "Major",
+"rank_printed": "Maj.",
+"role": "field",
+"company": null,
+"event": "other",
+"note": "the roll lists Mark Finnicum under the heading Lieutenant Colonels. (the rank of the date column); the rank at the battle, Maj. of the field and staff officers, is read from the remarks; the dates of the row put him in this rank from 1863-03-03 to 1864-01-13"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 1501,
+"quote": "Mark Finnicum [Lieutenant Colonels.] Fennimore Jan. 13, '64. From Capt. Co. H; Maj., Mar. 3, '63; wnd. Laurel Hill; Col., Aug. 3, '64, not mustered; M. O. Dec. 17, '64, term exp.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the remarks print how he came to the rank: \"Maj., Mar. 3, '63\"; the date column prints the day from which he held the next rank, lieutenant colonel: \"Jan. 13, '64.\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0850",
+"line": {
+"type": "evidence",
+"id": "us-1c:0850",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Robert Montieth",
+"rank": "Adjutant",
+"rank_printed": "Adjutants.",
+"role": "staff",
+"company": null,
+"event": "other",
+"note": "the roll lists Robert Montieth under the heading Adjutants. (the field and staff officers); the dates of the row put him in this rank from 1862-12-29 to 1863-10-13"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 2232,
+"quote": "Robert Montieth [Adjutants.] Liberty Dec. 29, '62. From 2d Lieut. Co. H; prom. Capt. Co. H, Oct. 13, '63.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the roll prints the date from which he held this rank, Dec. 29, '62; the remarks print how he left it or the regiment: \"prom. Capt. Co. H, Oct. 13, '63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0851",
+"line": {
+"type": "evidence",
+"id": "us-1c:0851",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "David Shirrell",
+"rank": "Quartermaster",
+"rank_printed": "Quartermasters.",
+"role": "staff",
+"company": null,
+"event": "other",
+"note": "the roll lists David Shirrell under the heading Quartermasters. (the field and staff officers); the dates of the row put him in this rank from 1862-11-02 to 1864-09-26"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 2787,
+"quote": "David Shirrell [Quartermasters.] Beloit Nov. 2, '62. From 1st Lieut. Co. E; M. O. Sept. 26, '64, term exp.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the roll prints the date from which he held this rank, Nov. 2, '62; the remarks print how he left it or the regiment: \"M. O. Sept. 26, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0852",
+"line": {
+"type": "evidence",
+"id": "us-1c:0852",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "D. Cooper Ayres",
+"rank": "Surgeon",
+"rank_printed": "Surgeons.",
+"role": "surgeon",
+"company": null,
+"event": "other",
+"note": "the roll lists D. Cooper Ayres under the heading Surgeons. (the field and staff officers); the dates of the row put him in this rank from 1862-04-29 to 1865-07-03"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 3258,
+"quote": "D. Cooper Ayres [Surgeons.] Green Bay Apr. 29, '62. Asst. Surg., Aug. 23, '61; M. O. July 3, '65.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the roll prints the date from which he held this rank, Apr. 29, '62; the remarks print how he left it or the regiment: \"M. O. July 3, '65\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0853",
+"line": {
+"type": "evidence",
+"id": "us-1c:0853",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Ebenezer F. Spaulding",
+"rank": "Assistant Surgeon",
+"rank_printed": "Asst. Surgeons.",
+"role": "surgeon",
+"company": null,
+"event": "other",
+"note": "the roll lists Ebenezer F. Spaulding under the heading Asst. Surgeons. (the field and staff officers); the dates of the row put him in this rank from 1862-04-29 to 1863-10-10"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 3450,
+"quote": "Ebenezer F. Spaulding [Asst. Surgeons.] Janesville Apr. 29, '62. Res Oct. 10, '63; re-com. Mar. 29, '65; M. O. July 3, '65.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 538 (pdf page 556). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] SEVENTH REGIMENT INFANTRY. FIELD AND STAFF. ==",
+"offset": 828
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 538, the field and staff officers: the roll prints the date from which he held this rank, Apr. 29, '62; the remarks print how he left it or the regiment: \"Res Oct. 10, '63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0854",
+"line": {
+"type": "evidence",
+"id": "us-1c:0854",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Linus B. Brainard",
+"rank": "Assistant Surgeon",
+"rank_printed": "Asst. Surgeons.",
+"role": "surgeon",
+"company": null,
+"event": "other",
+"note": "the roll lists Linus B. Brainard under the heading Asst. Surgeons. (the field and staff officers); the dates of the row put him in this rank from 1862-06-21 to 1864-04-16"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 3736,
+"quote": "Linus B. Brainard [Asst. Surgeons.] Waupaca June 21, '62. Res. Apr. 16, '64.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 539 (pdf page 557). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 3574
+},
+{
+"text": "[field and staff, continued]",
+"offset": 3707
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 539, the field and staff officers: the roll prints the date from which he held this rank, June 21, '62; the remarks print how he left it or the regiment: \"Res. Apr. 16, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0855",
+"line": {
+"type": "evidence",
+"id": "us-1c:0855",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Samuel W. Eaton",
+"rank": "Chaplain",
+"rank_printed": "Chaplains.",
+"role": "staff",
+"company": null,
+"event": "other",
+"note": "the roll lists Samuel W. Eaton under the heading Chaplains. (the field and staff officers); the dates of the row put him in this rank from 1862-07-02 to 1865-07-03"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 4000,
+"quote": "Samuel W. Eaton [Chaplains.] July 2, '62. M. O. July 3, '65.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 539 (pdf page 557). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 3574
+},
+{
+"text": "[field and staff, continued]",
+"offset": 3707
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 539, the field and staff officers: the roll prints the date from which he held this rank, July 2, '62; the remarks print how he left it or the regiment: \"M. O. July 3, '65\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0856",
+"line": {
+"type": "evidence",
+"id": "us-1c:0856",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Hollon Richardson",
+"rank": "Captain",
+"rank_printed": "Captains.",
+"role": "company",
+"company": "A",
+"event": "other",
+"note": "the roll lists Hollon Richardson under the heading Captains. (company A); the dates of the row put him in this rank from 1862-02-17 to 1864-01-13"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 4288,
+"quote": "Hollon Richardson [Captains.] Chippewa Falls Feb. 17, '62. Enl. July 10,'61; 1st Lieut., July 26, '62; prom. Major, Jan. 13, '64.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 540 (pdf page 558). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 4061
+},
+{
+"text": "ROSTER OF COMPANY \"A.\"",
+"offset": 4196
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 540, company A: the roll prints the date from which he held this rank, Feb. 17, '62; the remarks print how he left it or the regiment: \"prom. Major, Jan. 13, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0857",
+"line": {
+"type": "evidence",
+"id": "us-1c:0857",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "James Johnson",
+"rank": "Second Lieutenant",
+"rank_printed": "2d Lieut.",
+"role": "company",
+"company": "A",
+"event": "wounded",
+"note": "the roll lists James Johnson under the heading Captains. (the rank of the date column); the rank at the battle, 2d Lieut. of company A, is read from the remarks; the dates of the row put him in this rank from 1862-07-03 to 1863-11-09"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 4418,
+"quote": "James Johnson [Captains.] Columbus Feb. 20, '64. Enl. July 15, '61; Sergt.; 2d Lieut., July 3, '62; 1st Lieut., Nov. 9, '63; wnd. Gettysburg and Wilderness; M. O. Dec. 3, '64, term exp.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 540 (pdf page 558). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 4061
+},
+{
+"text": "ROSTER OF COMPANY \"A.\"",
+"offset": 4196
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 540, company A: the remarks print how he came to the rank: \"2d Lieut., July 3, '62\"; the remarks print how he left it or the regiment: \"1st Lieut., Nov. 9, '63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"wnd. Gettysburg\". The roll does not say on which of the days of 1 to 3 July 1863 he was present. The regiment's own report (OR27-1-R036) is of 'the engagement at Gettysburg on July 1' and totals 178 casualties, the figure of the return for the whole battle, so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0858",
+"line": {
+"type": "evidence",
+"id": "us-1c:0858",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Willam W. Ryan",
+"rank": "First Lieutenant",
+"rank_printed": "First Lieutenants.",
+"role": "company",
+"company": "A",
+"event": "other",
+"note": "the roll lists Willam W. Ryan under the heading First Lieutenants. (company A); the dates of the row put him in this rank from 1862-07-03 to 1863-11-09"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 4911,
+"quote": "Willam W. Ryan [First Lieutenants.] Decorah, Iowa July 3, '62. Enl. June 12, '61; 1st Sergt.; 2d Lieut., Feb. 18, '62; wnd. Fitzhugh's Crossing; d'sch. Nov. 9, '63, d'sability.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 540 (pdf page 558). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 4061
+},
+{
+"text": "ROSTER OF COMPANY \"A.\"",
+"offset": 4196
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 540, company A: the roll prints the date from which he held this rank, July 3, '62; the remarks print how he left it or the regiment: \"d'sch. Nov. 9, '63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0859",
+"line": {
+"type": "evidence",
+"id": "us-1c:0859",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Martin C. Hobart",
+"rank": "Captain",
+"rank_printed": "Captains.",
+"role": "company",
+"company": "B",
+"event": "other",
+"note": "the roll lists Martin C. Hobart under the heading Captains. (company B), with the date Aug. 29, '62; the roll prints the Major's commission of Sept. 2, '64 and the Lt. Col.'s of Dec. 29, '64 ('not mustered') and the muster out of July 3, '65, and does not say when he left the rank of Captain"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 5902,
+"quote": "Martin C. Hobart [Captains.] Fall River Aug. 29, '62. Enl. May 11, '61; Sergt., 1st Sergt.; 1st Lieut., July 3, '62; wnd. Gainesville, wnd. and pris. Wilderness; Major Sept. 2, '64, and Lt. Col., Dec. 29, '64, not mustered; M. O. July 3, '65.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 544 (pdf page 562). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 5496
+},
+{
+"text": "ROSTER OF COMPANY \"B.\"",
+"offset": 5631
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 544, company B: the roll prints the date from which he held this rank, Aug. 29, '62; the remarks print \"Major Sept. 2, '64, and Lt. Col., Dec. 29, '64, not mustered; M. O. July 3, '65\": the roll does not say that he left the rank of Captain on 2 Sept. 1864, and the muster out of 3 July 1865 shows that he was in the service after 3 July 1863. The date and the remarks put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0860",
+"line": {
+"type": "evidence",
+"id": "us-1c:0860",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Charles E. Weeks",
+"rank": "First Lieutenant",
+"rank_printed": "First Lieutenants.",
+"role": "company",
+"company": "B",
+"event": "other",
+"note": "the roll lists Charles E. Weeks under the heading First Lieutenants. (company B); the dates of the row put him in this rank from 1862-08-29 to 1864-12-03"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 6257,
+"quote": "Charles E. Weeks [First Lieutenants.] York Aug. 29, '62. Enl. May 11,'61; Sergt.; wnd. Bethesda Church; Capt. Sept. 2, '64, not mustered; M. O. Dec. 3, '64, term exp.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 544 (pdf page 562). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 5496
+},
+{
+"text": "ROSTER OF COMPANY \"B.\"",
+"offset": 5631
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 544, company B: the roll prints the date from which he held this rank, Aug. 29, '62; the remarks print how he left it or the regiment: \"M. O. Dec. 3, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0861",
+"line": {
+"type": "evidence",
+"id": "us-1c:0861",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "E. Andre Campbell",
+"rank": "Second Lieutenant",
+"rank_printed": "Second Lieutenants.",
+"role": "company",
+"company": "B",
+"event": "other",
+"note": "the roll lists E. Andre Campbell under the heading Second Lieutenants. (company B); the dates of the row put him in this rank from 1862-08-29 to 1864-07-05"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 6795,
+"quote": "E. Andre Campbell [Second Lieutenants.] Utica Aug. 29, '62. From Sergt. Major; prom. Adjt., July 5,'64.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 544 (pdf page 562). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 5496
+},
+{
+"text": "ROSTER OF COMPANY \"B.\"",
+"offset": 5631
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 544, company B: the roll prints the date from which he held this rank, Aug. 29, '62; the remarks print how he left it or the regiment: \"prom. Adjt., July 5,'64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0862",
+"line": {
+"type": "evidence",
+"id": "us-1c:0862",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Jefferson Newman",
+"rank": "Captain",
+"rank_printed": "Captains.",
+"role": "company",
+"company": "C",
+"event": "other",
+"note": "the roll lists Jefferson Newman under the heading Captains. (company C); the dates of the row put him in this rank from 1863-03-08 to 1864-05-05"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 7254,
+"quote": "Jefferson Newman [Captains.] Washburn Mar. 8, '63. Enl. Aug. 13, '61; 1st Sergt.; 1st Lieut., Aug. 13, '62; killed in action, May 5, '64, Wilderness, Va.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 547 (pdf page 565). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 6899
+},
+{
+"text": "ROSTER OF COMPANY \"C.\"",
+"offset": 7032
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 547, company C: the roll prints the date from which he held this rank, Mar. 8, '63; the remarks print how he left it or the regiment: \"killed in action, May 5, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0863",
+"line": {
+"type": "evidence",
+"id": "us-1c:0863",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Ethan A. Andrews",
+"rank": "First Lieutenant",
+"rank_printed": "1st Lieut.",
+"role": "company",
+"company": "C",
+"event": "other",
+"note": "the roll lists Ethan A. Andrews under the heading Captains. (the rank of the date column); the rank at the battle, 1st Lieut. of company C, is read from the remarks; the dates of the row put him in this rank from 1863-03-08 to 1864-06-27"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 7408,
+"quote": "Ethan A. Andrews [Captains.] Platteville June 27, '64. Enl. June 1, '61; 2nd Lieut., Aug. 23, '61; 1st Lieut., Mar. 8, '63; Bvt. Maj., U. S. Vols., Mar. 13, '65; M. O. Aug. 7, '65.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 547 (pdf page 565). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 6899
+},
+{
+"text": "ROSTER OF COMPANY \"C.\"",
+"offset": 7032
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 547, company C: the remarks print how he came to the rank: \"1st Lieut., Mar. 8, '63\"; the date column prints the day from which he held the next rank, captain: \"June 27, '64.\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present. The regiment's own report (OR27-1-R036) is of 'the engagement at Gettysburg on July 1' and totals 178 casualties, the figure of the return for the whole battle, so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0864",
+"line": {
+"type": "evidence",
+"id": "us-1c:0864",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Judson H. Holcomb",
+"rank": "Second Lieutenant",
+"rank_printed": "Second Lieutenants.",
+"role": "company",
+"company": "C",
+"event": "other",
+"note": "the roll lists Judson H. Holcomb under the heading Second Lieutenants. (company C); the dates of the row put him in this rank from 1863-04-30 to 1864-11-04"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 7950,
+"quote": "Judson H. Holcomb [Second Lieutenants.] Platteville Apr. 30, '63. Enl. July 10, '61; Sergt., 1st Sergt.; wnd. Laurel Hill; 1st Lieut. June 27, '64, not mustered; res. Nov. 4, '64, wnds.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 547 (pdf page 565). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 6899
+},
+{
+"text": "ROSTER OF COMPANY \"C.\"",
+"offset": 7032
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 547, company C: the roll prints the date from which he held this rank, Apr. 30, '63; the remarks print how he left it or the regiment: \"res. Nov. 4, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0865",
+"line": {
+"type": "evidence",
+"id": "us-1c:0865",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Alexander W. Bean",
+"rank": "Captain",
+"rank_printed": "Captains.",
+"role": "company",
+"company": "D",
+"event": "wounded",
+"note": "the roll lists Alexander W. Bean under the heading Captains. (company D); the dates of the row put him in this rank from 1863-02-09 to 1864-09-30"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 8398,
+"quote": "Alexander W. Bean [Captains.] McFarland Feb. 9, '63. Enl. Aug. 10,'61; Sergt.; Q. M. Sergt., June 26,'62; 2nd Lieut., Oct. 5,'62; wnd. Gettysburg; M. O. Sept. 30, '64, term exp.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 551 (pdf page 569). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 8136
+},
+{
+"text": "ROSTER OF COMPANY \"D.\"",
+"offset": 8269
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 551, company D: the roll prints the date from which he held this rank, Feb. 9, '63; the remarks print how he left it or the regiment: \"M. O. Sept. 30, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"wnd. Gettysburg\". The roll does not say on which of the days of 1 to 3 July 1863 he was present. The regiment's own report (OR27-1-R036) is of 'the engagement at Gettysburg on July 1' and totals 178 casualties, the figure of the return for the whole battle, so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0866",
+"line": {
+"type": "evidence",
+"id": "us-1c:0866",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Ren L. Estes",
+"rank": "Second Lieutenant",
+"rank_printed": "Second Lieutenants.",
+"role": "company",
+"company": "D",
+"event": "wounded",
+"note": "the roll lists Ren L. Estes under the heading Second Lieutenants. (company D); the dates of the row put him in this rank from 1863-02-09 to 1863-11-13"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 9407,
+"quote": "Ren L. Estes [Second Lieutenants.] Stoughton Feb. 9, '63. Enl. Feb. 16,'61; Corp.; wnd. Gettysburg; res. Nov. 13,'63, disability.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 551 (pdf page 569). SEVENTH REGIMENT INFANTRY. [Seventh Wisconsin Volunteers] ==",
+"offset": 8136
+},
+{
+"text": "ROSTER OF COMPANY \"D.\"",
+"offset": 8269
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 551, company D: the roll prints the date from which he held this rank, Feb. 9, '63; the remarks print how he left it or the regiment: \"res. Nov. 13,'63\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"wnd. Gettysburg\". The roll does not say on which of the days of 1 to 3 July 1863 he was present. The regiment's own report (OR27-1-R036) is of 'the engagement at Gettysburg on July 1' and totals 178 casualties, the figure of the return for the whole battle, so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0867",
+"line": {
+"type": "evidence",
+"id": "us-1c:0867",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Levi E. Pond",
+"rank": "Captain",
+"rank_printed": "Captains.",
+"role": "company",
+"company": "E",
+"event": "wounded",
+"note": "the roll lists Levi E. Pond under the heading Captains. (company E); the dates of the row put him in this rank from 1862-12-22 to 1864-12-30"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 9790,
+"quote": "Levi E. Pond [Captains.] Westfield Dec. 22, '62. Enl. May 22, '61; 1st Sergt.; 2nd Lieut. Jan. 20,'62; wnd. Gettysburg and Petersburg; disch. Dec. 30,'64, disability,",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 554 (pdf page 572). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 9537
+},
+{
+"text": "ROSTER OF COMPANY \"E.\"",
+"offset": 9672
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 554, company E: the roll prints the date from which he held this rank, Dec. 22, '62; the remarks print how he left it or the regiment: \"disch. Dec. 30,'64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The remarks also print \"wnd. Gettysburg\". The roll does not say on which of the days of 1 to 3 July 1863 he was present. The regiment's own report (OR27-1-R036) is of 'the engagement at Gettysburg on July 1' and totals 178 casualties, the figure of the return for the whole battle, so the wound is probably of 1 July; the roll does not name the day and the line keeps the span.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0868",
+"line": {
+"type": "evidence",
+"id": "us-1c:0868",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Wm H. Gildersleeve",
+"rank": "Second Lieutenant",
+"rank_printed": "2nd Lieut.",
+"role": "company",
+"company": "E",
+"event": "other",
+"note": "the roll lists Wm H. Gildersleeve under the heading Captains. (the rank of the date column); the rank at the battle, 2nd Lieut. of company E, is read from the remarks; the dates of the row put him in this rank from 1862-12-22 to 1864-05-24"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 9957,
+"quote": "Wm H. Gildersleeve [Captains.] Hancock Dec. 23, '64. Enl. July 15, '61; Corp., Sergt.; wnd. Gainesville and 2nd Hatcher's Run; 2nd Lieut. Dec. 22, '62; 1st. Lieut. May 24, '64; M. O. July 3, '65.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 554 (pdf page 572). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 9537
+},
+{
+"text": "ROSTER OF COMPANY \"E.\"",
+"offset": 9672
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 554, company E: the remarks print how he came to the rank: \"2nd Lieut. Dec. 22, '62\"; the remarks print how he left it or the regiment: \"1st. Lieut. May 24, '64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0869",
+"line": {
+"type": "evidence",
+"id": "us-1c:0869",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Henry Gibson",
+"rank": "First Lieutenant",
+"rank_printed": "First Lieutenants.",
+"role": "company",
+"company": "E",
+"event": "other",
+"note": "the roll lists Henry Gibson under the heading First Lieutenants. (company E); the dates of the row put him in this rank from 1862-12-22 to 1864-03-30"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 10451,
+"quote": "Henry Gibson [First Lieutenants.] Harrisville Dec. 22, '62. Enl. June 15,'61; Corp., Sergt., 1st Sergt.; wnd. 2nd Bull Run and Gainesville; resigned Mar. 30,'64, disability.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 554 (pdf page 572). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 9537
+},
+{
+"text": "ROSTER OF COMPANY \"E.\"",
+"offset": 9672
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 554, company E: the roll prints the date from which he held this rank, Dec. 22, '62; the remarks print how he left it or the regiment: \"resigned Mar. 30,'64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0870",
+"line": {
+"type": "evidence",
+"id": "us-1c:0870",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "Henry F. Young",
+"rank": "Captain",
+"rank_printed": "Captains.",
+"role": "company",
+"company": "F",
+"event": "other",
+"note": "the roll lists Henry F. Young under the heading Captains. (company F); the dates of the row put him in this rank from 1863-01-05 to 1864-12-03"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 11065,
+"quote": "Henry F. Young [Captains.] Cassville Jan. 5, '63. Enl. June 27,'61; 2nd Lieut., Aug. 30,'61; 1st Lieut., Apr. 1, '62; wnd. Wilderness; M. O. Dec. 3,'64, term exp.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 558 (pdf page 576). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 10795
+},
+{
+"text": "ROSTER OF COMPANY \"F.\"",
+"offset": 10930
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 558, company F: the roll prints the date from which he held this rank, Jan. 5, '63; the remarks print how he left it or the regiment: \"M. O. Dec. 3,'64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+},
+{
+"sample": "fp",
+"id": "us-1c:0871",
+"line": {
+"type": "evidence",
+"id": "us-1c:0871",
+"unit_id": "us-1c-1d-meredith-7wi",
+"field": "officer",
+"value": {
+"name": "William E. Sloat",
+"rank": "First Lieutenant",
+"rank_printed": "First Lieutenants.",
+"role": "company",
+"company": "F",
+"event": "other",
+"note": "the roll lists William E. Sloat under the heading First Lieutenants. (company F); the dates of the row put him in this rank from 1863-01-05 to 1864-09-13"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0846",
+"part": null,
+"printed_page": null,
+"offset": 11492,
+"quote": "William E. Sloat [First Lieutenants.] Lancaster Jan. 5, '63. Enl. June 27,'61; Sergt.; prom. Sergt. Major, Aug. 29,'62; 2nd Lieut., Dec. 27,'62; wnd. Bethesda Church; res. Sept. 13,'64, wnds.",
+"anchor": [
+{
+"text": "== Roster of Wisconsin Volunteers (1886), vol. 1 p. 558 (pdf page 576). ROSTER WISCONSIN VOLUNTEERS. [Seventh Wisconsin Volunteers] ==",
+"offset": 10795
+},
+{
+"text": "ROSTER OF COMPANY \"F.\"",
+"offset": 10930
+}
+],
+"note": "Roster of Wisconsin Volunteers, War of the Rebellion, 1861-1865 (Adjutant General, 1886), vol. 1, the Seventh Regiment Infantry, printed page 558, company F: the roll prints the date from which he held this rank, Jan. 5, '63; the remarks print how he left it or the regiment: \"res. Sept. 13,'64\". The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row). The roll does not say on which of the days of 1 to 3 July 1863 he was present.",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the quote is one row of a printed roll whose columns run name, rank, date, remarks: the rank is printed in the rank column right after the name on the same line, which the rule does not read as the rank of that name (it reads a rank before the name)",
+"ASOF_WIDE": "the 1 July that the text around the quote names belongs to other rows of the roll (the date of a muster out in 1865, or another man's wound) and not to this row, which prints no day of the battle: as_of is the span of 1 to 3 July 1863 that the two dates of the row bound"
+}
+}
+}
+]

@@ -1,0 +1,84 @@
+{
+ "batch": "b07",
+ "reader": "first reader (QC-25)",
+ "snapshot": "75feef2d3ad50326ac3538eccc1730d3c244a23b",
+ "lines": 34,
+ "counts_by_sample": {
+  "s1": {
+   "ok": 6,
+   "defect": 2,
+   "borderline": 1,
+   "total": 9
+  },
+  "s2": {
+   "ok": 7,
+   "total": 7
+  },
+  "main": {
+   "ok": 12,
+   "borderline": 4,
+   "unreadable": 1,
+   "defect": 1,
+   "total": 18
+  }
+ },
+ "counts_total": {
+  "ok": 25,
+  "borderline": 5,
+  "defect": 3,
+  "unreadable": 1
+ },
+ "defects": [
+  {
+   "id": "us-6c:0207",
+   "sample": "s1",
+   "class": "true-fact-dropped"
+  },
+  {
+   "id": "us-2c-2d3d:0246",
+   "sample": "s1",
+   "class": "wrong-page-cited"
+  },
+  {
+   "id": "us-12c:0280",
+   "sample": "main",
+   "class": "wrong-unit-attribution"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-1c:0618",
+   "sample": "main",
+   "class": "unit-attribution-arguable"
+  },
+  {
+   "id": "us-1c:0029",
+   "sample": "main",
+   "class": "note-inaccurate"
+  },
+  {
+   "id": "us-2c-2d3d:0308",
+   "sample": "main",
+   "class": "note-inaccurate"
+  },
+  {
+   "id": "us-1c:0758",
+   "sample": "main",
+   "class": "value-not-as-printed"
+  },
+  {
+   "id": "us-3c-2d:0076",
+   "sample": "s1",
+   "class": "day-too-wide-or-continuity"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-1c:0396",
+   "sample": "main",
+   "reason": "the decisive figures (19 officers, 365 men) rest on the text layer of Pennsylvania at Gettysburg vol. 2 (1914) pp.1131-1132, of which no scan is held (SCANLESS-FIGURES.json); every other field was read against the text and is consistent"
+  }
+ ],
+ "method": "every line read in full against the snapshot copy of the line (batch lines equal the snapshot jsonl); quotes found in the held text layers (OR27 via leaf map, state volumes, Early, Maryland report); every line whose quote, value or note carries a digit/ordinal/day that decides a claim and whose volume has a held scan (OR27-1/2) rendered at 300 dpi and read by eye; lines whose source volume has no held scan were read against the text layer only (lines us-6c:0207, us-1c:0396, us-1c:0506, us-1c:0758, us-12c:0280, cs-pender:0154, cs-pickett:0129); render files deleted.",
+ "notes": "No evidence, rule or tool file was edited. One accidental regeneration of docs/battle-theatre/library/or27_index.json by running or27_index.py was reverted with git checkout before any commit."
+}

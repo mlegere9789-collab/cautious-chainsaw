@@ -1,0 +1,66 @@
+{
+ "batch": "b07",
+ "snapshot": "422ca880f69b5c6624a38822d62d7794c515db5f",
+ "lines": 34,
+ "counts_all": {
+  "ok": 27,
+  "borderline": 5,
+  "defect": 2
+ },
+ "by_sample": {
+  "main": {
+   "ok": 13,
+   "borderline": 5,
+   "defect": 1
+  },
+  "s1": {
+   "defect": 1,
+   "ok": 7
+  },
+  "s2": {
+   "ok": 7
+  }
+ },
+ "defects": [
+  {
+   "id": "us-11c:0199",
+   "sample": "s1",
+   "class": "note_misread_digit"
+  },
+  {
+   "id": "cs-hood:0148",
+   "sample": "main",
+   "class": "asof_narrow"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-11c:0189",
+   "sample": "main",
+   "class": "note"
+  },
+  {
+   "id": "us-3c-1d:0465",
+   "sample": "main",
+   "class": "note_day_basis"
+  },
+  {
+   "id": "cs-cav:0233",
+   "sample": "main",
+   "class": "tier"
+  },
+  {
+   "id": "us-3c-1d:0369",
+   "sample": "main",
+   "class": "note_asof_basis"
+  },
+  {
+   "id": "us-3c-1d:0233",
+   "sample": "main",
+   "class": "note_wording"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan needed was held (OR27-1/2/3 PDFs, Vermont, Ohio dedication; crops in digit-reads/ and roll-reads/) and was read by eye; for the 8 image_read lines the stored crops were read, for return rows the scan pages were rendered at 130-300 dpi.",
+ "method": "frozen lines from qc24/batches/b07.json (snapshot 422ca880); source texts held under tmp/; rules and DEC-QC18..QC23C/GAP23 read first; no evidence, rule or tool file edited."
+}
