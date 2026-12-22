@@ -836,6 +836,25 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+def fp1h_tests():
+    import kit_evidence_fp1h as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane H: the seven rules are in the contract and the rule codes; the three that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP1H_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-heth:0900', 'source_id': 'OR27-2', 'quote': "Pender's division", 'note': 'x', 'value': {'label_read': "Pender's division"}}
+    ok('FP1H_ORDINAL_LABEL_ND: 42nd is a hit, 42d is not, a state volume is not read',
+       [c for c, _m in Q.line_findings(dict(base, value={'label_read': '42nd Mississippi'}))] == ['FP1H_ORDINAL_LABEL_ND'] and not Q.line_findings(dict(base, value={'label_read': '42d Mississippi'})) and not Q.line_findings(dict(base, source_id='ME-GB-1898', value={'label_read': '42nd Mississippi'})))
+    ok('FP1H_ROW_LABEL_CALLED_HEADING: the heading sentence on an own-label quote is a hit; on a neighbour label it is not',
+       [c for c, _m in Q.line_findings(dict(base, note='The quote is a heading and the row is read from the scan.'.replace('The quote', 'the quote')))] == ['FP1H_ROW_LABEL_CALLED_HEADING'] and not Q.line_findings(dict(base, note='the quote is a heading and the row is read from the scan.', quote='Third Army Corps')))
+    ok('FP1H_PLACE_NOT_PRINTED / FP1H_BENNING_ORDER / FP1H_NOTE_QUOTATION_INSIDE_REPORT / FP1H_ALEXANDER_PAGE_ADDS / FP1H_EARLY_WAIVER_ONLY_DAY fire on their sentence only',
+       [c for c, _m in Q.line_findings(dict(base, note='the advance across Willoughby Run on the morning of 1 July'))] == ['FP1H_PLACE_NOT_PRINTED']
+       and [c for c, _m in Q.line_findings(dict(base, note="Benning's report puts the order to attack, which he received from Hood, at about 2 or 3 p. m."))] == ['FP1H_BENNING_ORDER']
+       and [c for c, _m in Q.line_findings(dict(base, note="the account is a quotation inside another officer's report"))] == ['FP1H_NOTE_QUOTATION_INSIDE_REPORT']
+       and [c for c, _m in Q.line_findings(dict(base, note='Alexander, Military Memoirs of a Confederate: the page adds that the figures are the returns'))] == ['FP1H_ALEXANDER_PAGE_ADDS']
+       and [c for c, _m in Q.line_findings(dict(base, waive_rules={'ASOF_WIDE': 'the only day near it is 11 June, when the march resumed'}))] == ['FP1H_EARLY_WAIVER_ONLY_DAY']
+       and not Q.line_findings(base) and not Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': 'Willoughby Run'}))
+
+
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -1019,6 +1038,7 @@ def main():
     qc26a_tests()
     qc27a_tests()
     qc27c_tests()
+    fp1h_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()

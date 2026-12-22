@@ -344,6 +344,15 @@ ERRORS.update([
     ('NOTE_NAME_UNPRINTED', 'a place or a name that a note says the passage, the report or the page names or prints, when neither the quote, the anchors nor the window of the quote in the source prints it (DEC-QC24A-NOTECLAIMS; waive_rules)'),
     ('NOTE_DISTANCE_OF_CLAIM', 'a note that says how far a quoted passage stands from the quote of the line (\'about 5,300 characters before the quote\', \'two pages before\', \'the 6,000 characters before the quote name only 2 July\') when the source prints the words on the other side of the quote, or at another distance than the one said (a page is 1,500 to 4,500 characters), or prints other days in that window (DEC-QC24A-NOTECLAIMS; waive_rules)'),
 ])
+ERRORS.update([
+    ('FP1H_ORDINAL_LABEL_ND', 'value.label_read of an Official Records line that reads an ordinal as 2nd, 3rd, 22nd or 42nd: the volume prints 2d, 3d, 22d, 42d and label_read carries what the scan prints (FP1 lane H; warning while cs-anderson, cs-early and us-1c hold hits)'),
+    ('FP1H_ROW_LABEL_CALLED_HEADING', 'a note that says "the quote is a heading and the row is read from the scan" where the quote is the row\'s own label (label_read): use the own-label sentence (FP1 lane H, DEC-QC21-ROWLABEL)'),
+    ('FP1H_PLACE_NOT_PRINTED', 'an Official Records note that names Willoughby Run: no report of vol. 27 prints the name (FP1 lane H)'),
+    ('FP1H_EARLY_WAIVER_ONLY_DAY', 'a waiver that says 11 June is the only day near Early\'s shoe or arms sentence: the page prints 10 June before it and 11 June after it (FP1 lane H; warning while cs-early holds hits)'),
+    ('FP1H_NOTE_QUOTATION_INSIDE_REPORT', 'a note that calls Shepard\'s flag paragraph (R552 p. 647) a quotation inside another officer\'s report or quoted as written by the brigade\'s regimental commander: it is Shepard\'s own account (FP1 lane H)'),
+    ('FP1H_ALEXANDER_PAGE_ADDS', 'a note on Alexander\'s table of the reorganized army that says the page adds that the figures are the returns of May 31: the sentence is the first of the next page, p. 369 (FP1 lane H; warning while cs-anderson and cs-early hold hits)'),
+    ('FP1H_BENNING_ORDER', 'a note that says Benning\'s report puts the order to attack, which he received from Hood, at 2 or 3 p. m.: the report prints that Hood informed him that the division was about to attack (FP1 lane H)'),
+])
 WARNINGS = collections.OrderedDict([
     ('CONTEXT_DAYTOKEN_MISREAD', 'an as_of_basis context that quotes a dateline whose day the text layer misprints (qc24/DAYTOKENS.json marks it misread): the context is there for the month and the year of a bare day, the day of the dateline is not used; a context cannot be corrected with image_read, so the line carries the warning (DEC-QC24B-CONTEXTQUOTE)'),
     ('CONTEXT_FIGURE_MISREAD', 'an as_of_basis context that holds a figure of the text layer that qc25/FIGURETOKENS.json marks misread (a dateline whose day or year the layer misprints): the context is there for the month and the year of a bare day, the figure of the dateline is not used; a context cannot be corrected with image_read, so the line carries the warning (DEC-QC25A-FIGURETOKENS)'),
