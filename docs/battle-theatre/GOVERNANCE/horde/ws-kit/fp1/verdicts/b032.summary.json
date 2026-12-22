@@ -1,0 +1,40 @@
+{
+ "batch": "b032",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 59,
+  "defect": 7,
+  "borderline": 2,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-1c:0317",
+  "us-2c-2d3d:0232",
+  "us-2c-2d3d:0233",
+  "us-2c-2d3d:0234",
+  "us-2c-2d3d:0237",
+  "us-1c:0324",
+  "us-1c:0325"
+ ],
+ "borderline_ids": [
+  "us-1c:0295",
+  "us-1c:0302"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every line was read; OR27-1 pp.187-189 (pdf 211-213) were rendered at 300 dpi from tmp/kit-plan/or27-pdf/cu31924077699761.pdf and read by eye (casualty rows added column by column; every officer name, rank and regiment number read on the scan); the pages of the cited Artillery Reserve reports (pdf 896, 905, 915-919, 924) were read by eye for every hour and digit the notes quote.",
+ "classes": {
+  "day_span_arguable": 2,
+  "day_too_wide_vs_held_history": 3,
+  "day_too_wide_vs_held_roll": 4
+ },
+ "notes": [
+  "15 casualty lines (us-art-reserve-horse:0108-0122): every figure, label, footnote and aggregate agrees with the scan of p.187; all report quotations of the notes (Tyler p.872, McGilvery p.881, Taft p.891, Edgell p.892, Norton p.893, Ricketts p.894, Hill and Fitzhugh p.895, Ames p.900) were found in the text layer and the digits read on the scan (1½ miles, 10.30 a. m., 3.30 p. m., 10 a. m., 4 p. m., 4.30 p. m., 8 a. m., 11 o'clock).",
+  "Defect family 1 (us-2c-2d3d:0232, 0233, 0234, 0237): list lines of Donath and Robinson (19th Mass), Paine (20th Mass) and Slafter (7th Mich) stay on 2-3 July although a held roll of the same regiment prints one day: Bruce's roster (declared source us-2c-2d3d:0001, p.449) 'K. July 3, '63' for Sumner Paine; MA-SSM-1931 vol.2 (tmp/library/rosters/MA-SSM-1931, listed in PLAN.md as on-disk text; the us-2c-2d3d REPORT says these rosters were not read) 'killed July 3, 1863' for Donath, Robinson and Paine; the Official Army Register (Michigan, tmp/library/rosters/MW/cu31924092911118) 'killed in action at Gettysburg, Pa., July 2, 1863' for Slafter. DEC-QC24C-PERSONDAY kept Donath and Robinson on the span because 'held texts give no day'; the MA-SSM roll was not among the texts it read. Second reader: decide whether MA-SSM counts as a held text (the Law does not forbid it: a printed state compilation, not a lead source).",
+  "Defect family 2 (us-1c:0317): Cook (1882, declared source us-1c:0217) p.155 prints 'killed July 1, 1863, at Gettysburg' for Charles G. Russell; sibling Thomas already 1 July.",
+  "Defect family 3 (us-1c:0324, 0325): Gates, The 'Ulster Guard' (1879, declared source us-1c:0490): Baldwin 'killed two days later' than the 1 July action at the Harman house; the address names 'the loss of Corbin and Baldwin, and Brankstone' in resisting Pickett's attack. Corbin rests on the address only (confidence lower).",
+  "Borderline: us-1c:0295 (East: sibling Jones narrowed to 1 July from the Army Register; East shares Doubleday's sentence but no roll prints him), us-1c:0302 (Grace: wound 1 July, death 3 July; DEC-QC20-LISTDAY keeps the span, DEC-QC26B-LISTDAY's wound-day convention and the Army Register 'July 1, 1863' point to 1 July).",
+  "Nits left as ok: us-1c:0314 quotes Small's 'Mummasburgh road' as 'Mummasburg Road'; us-2c-2d3d:0230 (Jorgenson) keeps 2-3 July on conflicting held texts (Ford list/narrative 3 July, Ford roster command end 2 July, MA-SSM 'killed July 2, 1863').",
+  "Scan observations that need no change: the scan of the Artillery Reserve footnote reads '10th New York Battery attached, whose loss, here included, was 2 men killed and 3 men wounded' (the text layer has 3 killed); the 5th Massachusetts row is not among this batch. Fitzhugh's report (R330) scan prints 'July 1 to 5' where the layer has 'July 1 to 6'."
+ ]
+}
