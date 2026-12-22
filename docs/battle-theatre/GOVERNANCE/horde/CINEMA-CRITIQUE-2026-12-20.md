@@ -848,3 +848,59 @@ Five flag sets (the product's own; `--in-process-gpu --disable-gpu-sandbox`; `--
 - **Node suite** (110 files, one process each): 2,139 tests, 2,136 pass, 3 skipped, 0 fail; the three red tests of the round-12 report are green by repair at their cause. **Mutation:** 11 of 11 killed.
 - **Night:** 283 minutes measured at full resolution, lowest 29.35 (margin 5.35), none under a margin of 5; 836 minutes measured in all, 4,081 not (lowest estimate 31.29; 1,395 predicted under 33.75 stay open).
 - **Far crowns** (measured, not changed): 6,821 to 29,018 trees and 1.2 to 7.8 million tree triangles per frame, 85 to 99 percent of the trees far crowns.
+
+
+# Round 14 (2026-12-22, seventh pass): the pale patches of the fields found and fixed, stars of one pixel, the per-man mark inside 100 m, army-coloured plates, the factorisation fail corrected at its cause, WebGPU found out, the night re-measured
+
+## 1. What was done
+
+- **The gates of round 13 finished** (on the tree HEAD 91cb9491): Q05 over the whole of S* FAIL 10,845 items (PASS 10,344, FAIL 4, BLOCKED-INPUT 497), 7,646 s, 2.1 GB, 0 verdict differences among the items it has in common with round 11; dense Q04 FAIL 6,270 (PASS 6,269, FAIL 1), 11,567 s, 2.2 GB. The FAILs are the three speed classes (Q05.5) and the factorisation item, as in round 11. Nothing was run on the old tree again.
+- **The factorisation fail was the dependency list's, not the check's** (DEC-CIN14-1): the fire windows of the gun record and the infantry record are per unit and per conflict; `unitDeps` now lists them. S* grows from 15,515 to 46,342 scenarios (the step-off group joins the signal guns' conflict); the cache design carries it (181 blocks); the check and S* are not reduced (`tests/q456-deps14.test.mjs`).
+- **The pale grey blotches on the fields and the "road slab" had one cause, and it was not a colour** (DEC-CIN14-3): the ground cover is planes of 40 m squares lifted a few centimetres over the height field at their corners; a swell inside a square pushed the terrain through the cover (5 percent of the ground more than 0.6 m above the plane of its square, 1 percent more than 1.3 m), and the pale modern aerial under the cover showed in patches with the outline of the swell. Found by drawing the frame with parts off, with the decal's output replaced by its masks, and with the lift raised (`round14/blotch*`); fixed by 12 m squares and a lift by the curvature of the ground (`critique-c/mass-cemetery-ridge.jpg`, `pk-1520-wall.jpg`, `day-close-front.jpg`: the patches and the slab are gone; the "road" of `day-close-front` is the narrow grey ribbon at the left, 6.5 m wide, as the data has it). Two colour changes made on the earlier hypothesis (a darker rock, a warmer trampled ground) were measured not to be the cause and were reverted.
+- **Stars are one pixel** (DEC-CIN14-4): their width follows the angle a pixel spans (screen derivatives, GLSL and WGSL), by magnitude as before; the 12 darkest night minutes measured again: -0.03 at most (`night-stars-after.jsonl`).
+- **The per-man mark is drawn inside 100 m in the film view** (DEC-CIN14-5), fading out from 80 m; the unit's plate, glyph and label carry the tier beyond; the analysis view and key M keep 160 m.
+- **The plate of a unit becomes its army's colour from 300 to 600 m** (DEC-CIN14-6), the outline keeping the tier's colour and pattern.
+- **The scripted dusk shot is aimed at units that are drawn** (`tests/cinema14-shots.mjs`: a brigade or division id with no placement is framed on the centroid of its drawn regiments; a shot with nothing drawn is refused and says so): `dusk-early-film.jpg` frames Hays's five regiments and the 61st Georgia.
+- **WebGPU found out** (DEC-CIN14-7): not our fault; section 3.
+- **Smoke shading** widened (DEC-CIN14-2); the volume is not done.
+- **Tests:** `q456-deps14` (3), `weather3d-stars14` (3), round 14 tests in `overlay-marks` (3 new), `vegetation-shell` (1 new), two tests of the cover mesh updated for the 12 m squares (`vegetation`, `vegetation-shell`); node suite 111 files, 2,145 tests, 2,142 pass, 3 skipped, 0 fail; mutation 9 of 9 killed (`round14/mutation14.log`).
+
+## 2. The ten worst things in the frames of this round (`round14/critique*`, 22 frames looked at; round 13's list is in section 2 above)
+
+1. **The smoke is still one flat grey smear** from afar and from above (`critique-c/mass-cemetery-ridge.jpg`: the cannonade of 12:50 is a soft grey disc on the field; `smoke-cannonade-film.jpg`: a column with no billow). Shading widened (DEC-CIN14-2), the volume NOT done: it needs a measured cost per frame on a real GPU.
+2. **Where the cover has no polygon the base terrain is a smeared modern photograph** (`dusk-early-film.jpg`: the town's ground in the foreground; `webgpu/t7/day-close-front.jpg`: the whole ground). Not an 1863 depiction and not marked as a gap on the picture. OPEN (DEC-CIN14-3).
+3. **Hard seams between parcels of different crop** (G6; `pk-1512-from-angle.jpg`, `mass-cemetery-ridge.jpg`): straight edges between yellow and green. NOT DONE.
+4. **The army-coloured plates are heavy at 600 m** (`mass-cemetery-ridge.jpg`: dark blue-grey slabs over the lines): the colour reads, the slab hides the ground between the ranks. Alpha 0.26 to tune (DEC-CIN14-6).
+5. **The horizon is a field of tiny violet triangles** (`pk-1520-wall.jpg`, `wide-angle-film.jpg`): the unit glyph of every far unit. Not changed (the unit-level marker is the tier mark of those units).
+6. **Dark flat woodlot floors seen from above** where the crowns are thinned (`pk-1512-from-angle.jpg`, lower left): a large dark polygon with a ragged edge. By design (the reveal), but it reads as a hole.
+7. **Men are lines at 600 m and beyond** (`mass-charge.jpg`): the plate colour is all there is; no group billboard and no glints (DEC-CIN14-6).
+8. **Hands at the head in the volley** (`day-close-front.jpg`): the documented volley makes the whole front rank load in step; from behind it reads as surrender. Not a pose defect (DEC-CIN14-9).
+9. **WebGPU draws no vegetation, and its chip says "Vegetation of 1863 shown"** (`webgpu/t7`): a concealed gap on that path; the fix is `round14/chip-webgpu.diff`, applied after the gates (it changes a source file, and the cache of S* is keyed by every source file).
+10. **Night: the cleared slope of Little Round Top is one flat blue-grey slab** (`night-lrt-film.jpg`); the stars are points now (`night-9jul.jpg`, `night-lrt-film.jpg`).
+
+Fixed this round: the pale patches and the road slab (the greatest single fault of rounds 11 to 13), the star blobs, the violet band of marks, the empty dusk shot, the factorisation fail. Registered, not fixed: 1 to 10 above except the stars.
+
+## 3. WebGPU (DEC-CIN14-7)
+
+The earlier lane's finding holds and is completed: the device loss "A valid external Instance reference no longer exists" comes from presenting into a canvas in this browser's software path, not from the product. A page with no product code draws a clear pass into an off-screen texture and reads it back correctly, and loses the device within 20 to 70 ms of the first draw into a configured canvas (`webgpu/t5`). The product, given an ordinary texture in place of the canvas texture, draws its scene (terrain, men, units, structures, smoke, distant fires and flags: `t6/webgpu-readback.jpg`); with headed Chrome under Xvfb and `--use-vulkan=swiftshader --disable-vulkan-surface` it shows its real canvas (`t7`). The long synchronous set-up (about 20 s) is not the cause (`t4`). What WebGPU does not draw: the vegetation (WebGL2 only). OWED on a real GPU: frame time and the look of the WebGPU weather and effects.
+
+## 4. Gates, node suite, night, mutation (details: `round14/README.md`)
+
+- **Round 13's Q05 and dense Q04, finished (tree 91cb9491, S\* 15,515):** Q05 FAIL 10,845 (PASS 10,344, FAIL 4, BLOCKED-INPUT 497), 7,646 s, 0 verdict differences against round 11 among the common items; dense Q04 FAIL 6,270 (PASS 6,269, FAIL 1), 11,567 s.
+- **Final tree (S\* = 46,331 scenarios, 16 interaction groups):** Q03 FAIL 1,423 (965 PASS, 453 FAIL, 1 NOT-RUN, 3 BLOCKED-INPUT, 1 N/A: the same as round 13); Q23 FAIL 108 (81 / 19 / 2 / 0 / 6: the same); **Q06 FAIL 9,708 items (PASS 9,580, FAIL 114, N/A 14; round 13: 9,699 / 9,570 / 115): `S*/factorisation` is PASS ("every scenario changes only the units that depend on a conflict it varies and the joint scenarios equal the product of the groups")**, 150 s, peak 3.7 GB; the 114 FAILs are the Q06.3 items of round 13 (the 93 unplaced units and 21 that leave the loaded ground); Q10 spec PASS on the tree of this round (10 of 10 night frames, lowest mean 31.94, floor 24; run 09:30 on the tree that is also the final one for every source file but the chip line below), and again at the end of the gate run (see the README).
+- **Q05 and the dense Q04 on the final tree's S\*:** started after the gate run (`run-gates14-slow.sh`); each took 2 to 3 hours on 15,515 scenarios, so about three times that now; they run beside each other and `finish14.sh --slow` commits their outputs and item differences when `pipeline-slow.log` ends with `done`. Nothing is claimed for them here.
+- **Node suite:** 111 files, 2,145 tests, 2,142 pass, 3 skipped, 0 fail (round 13: 2,139 / 2,136). **Mutation:** 9 of 9 mutants of the round's code killed (`mutate14.py`, `mutation14.log`, run on a frozen copy).
+- **Night:** the 12 darkest measured minutes re-measured on the final tree: 0.00 to -0.03; darkest 56392 = 29.35 (margin 5.35). The scan of the 1,395 minutes predicted under 33.75 runs resumably (`round14/night/`); the count of minutes measured is in the README at the time of the last commit. The model's bound and the 1,395 stay open until the table says otherwise. No minute is claimed that is not in a table.
+- **Copy audit** `tools/bt/copy_audit.py --pack`: 0 blocking hits. `check_governance.py`: ok.
+
+## 5. Law check (round 14)
+
+Nothing was lowered: Q10 floor 24 and margin 5 kept (darkest 29.35); S* was grown, not cut, and the factorisation check was not weakened; no unit, soldier or tree was dropped or capped (the per-man mark is a presentation, thinned by distance only in the film view and recorded; every man is drawn); no number, quote or time was invented (the fence delay was not given a duration; bayonet glints were not added). Tier marking stays on every unit.
+
+## What is left, ranked (after round 14)
+
+1. Q05 and the dense Q04 on the 46,331-scenario S* (running; hours).
+2. The chip text of the WebGPU path (`chip-webgpu.diff`) and the base terrain where the cover has no polygon (marked gap).
+3. The smoke volume, G6 seams, far crowns and group billboards: a real GPU for the cost and the look.
+4. The Q05.5 speed classes of limbers, caissons and gun pieces: a source for the march rates of field artillery (not searched this round).
+5. The night scan of 1,395 and the refit; the fence delay if a report is found that prints one.
