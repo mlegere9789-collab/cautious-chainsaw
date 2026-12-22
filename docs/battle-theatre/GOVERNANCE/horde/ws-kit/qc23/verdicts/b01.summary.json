@@ -1,0 +1,64 @@
+{
+ "batch": "b01",
+ "snapshot": "7717f7824fb3dace9d167bc4485bd682f22b6a86",
+ "lines": 68,
+ "counts": {
+  "main": {
+   "ok": 30,
+   "borderline": 2,
+   "defect": 1
+  },
+  "all": {
+   "ok": 62,
+   "defect": 3,
+   "borderline": 3
+  },
+  "s2": {
+   "ok": 12
+  },
+  "s1": {
+   "ok": 20,
+   "defect": 2,
+   "borderline": 1
+  }
+ },
+ "defects": [
+  {
+   "id": "us-3c-2d:0114",
+   "sample": "s1",
+   "class": "note: arrival of the unit"
+  },
+  {
+   "id": "us-3c-2d:0111",
+   "sample": "s1",
+   "class": "note: arrival of the unit"
+  },
+  {
+   "id": "us-12c:0192",
+   "sample": "main",
+   "class": "day/note: muster day not declared as a choice (DEC-QC22-MUSTERDAY)"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-art-reserve-horse:0193",
+   "sample": "s1",
+   "class": "note: asterisk position / distance"
+  },
+  {
+   "id": "us-art-reserve-horse:0222",
+   "sample": "main",
+   "class": "note: arrival not printed in the quoted report"
+  },
+  {
+   "id": "us-1c:0377",
+   "sample": "main",
+   "class": "note: day of the order stated two ways; as_of point"
+  }
+ ],
+ "unreadable": [],
+ "notes": [
+  "All scans read from the held OR27 PDFs (tmp/kit-plan/or27-pdf), the digit-read crops, and the NPS Georg PDF; the book scan of Curtis (24th Michigan) is not held, so the garbled day digit of us-1c:0238 was settled from the dated entries before and after (ok, not unreadable).",
+  "us-3c-2d:0133 corrects 113 to 112 on an ocr_corrected line without image_read; the scan (pdf p.603) reads 112, so the value is right; flagged only as a mechanical observation, not a defect."
+ ]
+}

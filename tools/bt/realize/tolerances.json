@@ -1,0 +1,183 @@
+{
+  "_doc": "The stated tolerances and conventions of the realization harness (gate Q17). These are rules of the CHECK, not historical claims. A record may ask for a tighter tolerance than these; it can never ask for a wider one (check.mjs refuses it). Changing a value here changes what counts as realized, so it is a recorded decision (GOVERNANCE/decisions/DELEGATED-DECISIONS-2026-11-11.md, DD-RZ-01 to DD-RZ-04) and it changes the harness digest printed in RESULTS.json.",
+  "version": "bt-realize-1",
+  "distance": {
+    "_doc": "How far a unit (the centre of its block, as the stage places it) may be from a named place and still be 'at' it. The place's own radius is the tolerance: sigma_m of the entry. For entries of the product gazetteer (app/data/gazetteer.json) sigma_m is the value that file states; its builder (app/tools/build-gazetteer.mjs) derives it per kind as max(floor of the kind, 90th percentile distance of the name-bearing features from their centre). For places this harness adds from the structures, base-map and terrain data the same rule is applied with the floors below.",
+    "measure": {
+      "point": "distance from the unit's centre to the centre of the place",
+      "line": "distance from the unit's centre to the nearest point of the mapped line (road, lane, railway, stream)",
+      "footprint": "distance from the unit's centre to the centre of the mapped footprint(s) of the structure"
+    },
+    "floor_m_by_kind": {
+      "ridge": 350,
+      "hill": 250,
+      "knoll": 200,
+      "woods": 150,
+      "field": 150,
+      "orchard": 150,
+      "farm": 80,
+      "building": 40,
+      "spring": 50,
+      "area": 300,
+      "town": 350,
+      "bridge": 40,
+      "work": 150,
+      "wall": 150
+    },
+    "floor_basis": "ridge, hill, knoll, woods, field, orchard, farm, building, spring, area, town: the FLOOR table of app/tools/build-gazetteer.mjs (the product's own gazetteer rule; tests/governance/realize.test.mjs fails if that table changes). bridge: a point feature, the building floor. work, wall: no line of any work or wall is mapped in the repository, so the place its record names stands for it and the woods/field floor is the minimum.",
+    "line_extra_m": 20,
+    "line_basis": "a mapped line: the positional error its record states plus 20 m for the width of the way (the rule of app/tools/build-gazetteer.mjs for roads); streams use the same rule on the waterway lines of the base map (their product-gazetteer entries are centre-and-spread and are not used for distance)",
+    "default_positional_error_m": 40,
+    "off_ground_note": "A place outside the loaded ground (render/prototype/data/terrain.json: lng -77.272..-77.200, lat 39.783..39.838) can be resolved but no unit can be drawn there; a check against it reports place_off_ground."
+  },
+  "time": {
+    "_doc": "The allowed window of a timeline row: every time a check uses must lie inside it. It is derived from the printed time cell of the row (the whole cell, see timeline.mjs parseTimeCell), or from the corrected claim when GOVERNANCE/timeline_corrections carries a machine-readable window.",
+    "clock_tolerance_min": 20,
+    "clock_basis": "PDF p.9 (B.2 column 2): Union and Confederate clocks 'differed by about 20 minutes ... that offset is not applied to any row, it is carried as uncertainty'. A printed clock time or clock range is widened by 20 minutes at each end; a phrase without a clock gets no extra margin.",
+    "sun_table_lmt": {
+      "civil_dawn": "04:03",
+      "sunrise": "04:35",
+      "sunset": "19:32",
+      "civil_dusk": "20:04"
+    },
+    "sun_basis": "PDF p.9 (sunrise 04:35, sunset 19:32 on July 1, local mean time) and the PDF B.2.2 / B.10.2 sun table as tools/bt/timewindows.py uses it for the [DAWN], [DUSK] and [NIGHT] markers; one table for every date of the window (the same simplification as GOVERNANCE/timeline_windows.jsonl)",
+    "day_parts": {
+      "_doc": "A phrase without a clock time. [from, to] in minutes after midnight of the printed date (to > 1440 runs into the next date). Qualifiers early, mid, late and shortly are not given numbers: the phrase keeps the window of its base word.",
+      "pre-dawn": [
+        0,
+        275
+      ],
+      "dawn": [
+        243,
+        275
+      ],
+      "morning": [
+        0,
+        720
+      ],
+      "noon": [
+        720,
+        720
+      ],
+      "afternoon": [
+        720,
+        1204
+      ],
+      "evening": [
+        1080,
+        1440
+      ],
+      "dusk": [
+        1172,
+        1204
+      ],
+      "after-dark": [
+        1172,
+        1683
+      ],
+      "night-late": [
+        1204,
+        1683
+      ],
+      "night-early": [
+        0,
+        243
+      ],
+      "midnight": [
+        0,
+        0
+      ],
+      "day": [
+        0,
+        1440
+      ]
+    },
+    "day_part_basis": {
+      "pre-dawn": "before sunrise (04:35)",
+      "dawn": "the PDF [DAWN] band, civil dawn 04:03 to sunrise 04:35, widened by the clock tolerance",
+      "morning": "before noon",
+      "noon": "12:00, widened by the clock tolerance (noon and midday)",
+      "afternoon": "noon to the start of the PDF [NIGHT] band (civil dusk 20:04)",
+      "evening": "from 18:00 (PDF row T2-008 glosses 'evening' as 'about 18:00-21:00'), widened by the clock tolerance at its start, to the end of the printed date",
+      "dusk": "the PDF [DUSK] band, sunset 19:32 to civil dusk 20:04, widened by the clock tolerance",
+      "after-dark": "sunset to the next civil dawn",
+      "night": "the PDF [NIGHT] band, civil dusk 20:04 to civil dawn 04:03 (PDF p.9: NIGHT marks rows between civil dusk and civil dawn). A printed date with 'night' and no clock names either the early hours of that date or the night that follows it: both are allowed (flag night_ambiguous) unless the cell says which (after midnight, before dawn, until dawn: the early hours; evening into night, after dark: the night that follows) or prints two dates (the night between them)",
+      "midnight": "00:00 widened by the clock tolerance, at the start or the end of the printed date; between the two dates when two are printed",
+      "day": "the whole printed date: 'all day', no phrase, or a phrase tied to another event (cannonade, mid-advance, after the assault, totals)"
+    },
+    "clock_range": {
+      "battle": [
+        "1863-06-26T00:00",
+        "1863-07-15T00:00"
+      ],
+      "epilogue": [
+        "1863-11-18T00:00",
+        "1863-11-20T00:00"
+      ]
+    },
+    "clock_range_basis": "app/src/clock.mjs BATTLE and EPILOGUE: the minutes the theatre can show. A row whose allowed window has no minute inside these ranges cannot be shown at its time (missing code time_outside_clock)."
+  },
+  "sampling": {
+    "step_min": 1,
+    "basis": "every whole minute of a check window is evaluated (the product is a function of time: app/src/stage.mjs); nothing is sampled sparsely",
+    "scenes_cached": 8,
+    "scenes_cached_doc": "the number of scenes (the stage under one set of conflict choices, about 30 MB each, 50 to 75 MB with its structures bundle) the query library keeps; the least recently used are dropped and built again when asked for. A harness limit of memory, not a limit of what a record may ask: a record may run any number of scenarios."
+  },
+  "units": {
+    "aggregate_rule": "A formation above the regiments (corps, division, brigade, battalion of artillery) is realized by its leaf units. Every leaf unit the layer lists on the field under it must be drawn and must satisfy the check; a leaf unit that is not drawn fails the check and is named in the result.",
+    "moves_rule": "A unit moves in a window when the picture shows it marching (the activity timeline the figures are animated from: march, double_quick or gallop) at some minute of the window and its centre is in a different place at the end of the window than at its start. Where the move goes is proven by the place relations of the check (from, to, toward, along), each with the tolerance of its place; the floors below are the least a check may ask for.",
+    "floors_rule": "A record may ask for MORE than a floor and never for less (the same rule as the distance tolerance: a record may tighten, never loosen). A value below a floor is refused with the code tolerance_wider_than_stated: a march of 0 minutes, a displacement of 0 m, a closing of 0 m, an activity for 0 minutes or a count of figures within 1000 per cent would be satisfied by a product that shows nothing of it.",
+    "moves_floor": { "min_minutes": 1, "min_displacement_m": 10, "min_closing_m": 50 },
+    "activity_floor": { "min_minutes": 1 },
+    "figures": { "tol_pct": 10, "_doc": "the figures a unit is drawn with are within this share of the strength a row prints (the layer draws one figure per man up to the strength figure, so a larger share would make the number of the row mean nothing); a record may ask for a smaller share" },
+    "casualties": { "tol_pct": 10, "_doc": "the men the picture shows leaving the line (one stage event per man down: killed, wounded, missing) are within this share of the number a row prints (killed_approx, wounded_approx, missing_approx, events_approx; the number must be printed in the check's own quote). A row that prints a count is not realized by a minimum of one man (events_min is the floor of what a check may ask, and says nothing about a number); a record may ask for a smaller share, never a larger" }
+  },
+  "weather": {
+    "_doc": "How far the picture's weather may be from a number a row prints. These are rules of the CHECK, not historical claims. A record may ask for a tighter tolerance, never a wider one.",
+    "temp_f_tolerance": 1.0,
+    "temp_f_basis": "the environment layer interpolates linearly between the thermometer readings (08:00, 14:00, 21:00 and the printed 07:00 and 21:00 readings of Jacobs via the PDF, secondary source): at the minute of a reading the picture shows that reading, so a row that prints '60 F at 07:00' is matched to 1 F; between readings the interpolation is the product's own and a row that prints a reading is checked at the minute it prints.",
+    "cloud_fraction_note": "cloud cover is checked by thresholds the record states (cloud_min, cloud_max); the record's words ('overcast', 'clear') are not given numbers here",
+    "wind_from_rule": "The direction a wind blows FROM, as the 16-point compass names it (N, NNE, NE ... NNW). A point stands for the 22.5 degrees around it, the arc closed at both ends (a wind from 191.25 degrees is 'from S' and 'from SSW'); wind_from_in lists the points the row's words name ('S to SSW' lists both) and holds when the drawn direction lies in the arc of one of them. The drawn direction counts only where the environment layer RECORDS a direction for the minute (wind.directionRecorded): elsewhere the picture draws a default that no source gave, and the check refuses it (weather_mismatch)."
+  },
+  "sky": {
+    "_doc": "How far the picture's sun and moon may be from an angle a row prints (altitude above the horizon and azimuth, degrees, north 0 clockwise). These are rules of the CHECK, not historical claims. A record may ask for a tighter tolerance (tol_deg), never a wider one.",
+    "angle_rule": "half a unit of the last digit the row prints, never less than angle_floor_deg: 'altitude 37.9 deg' is matched to 0.05, 'altitude 10 deg' and 'azimuth 125' to 0.5. The number must be printed in the check's own quote (number_not_in_quote), and the digits it is printed with are read from that quote (lib.mjs angleTolerance); an azimuth is compared the short way round (359 and 1 are 2 degrees apart).",
+    "angle_floor_deg": 0.05,
+    "angle_floor_basis": "the sky is a table of sun and moon positions interpolated between its rows (app/src/environment.mjs, source 'table'); a row that prints 37.9 degrees for 16:00 is matched by the picture to 0.03 degrees, so a floor of 0.05 keeps the half unit of one decimal and does not ask for the table's own interpolation error to vanish."
+  },
+  "vegetation": {
+    "_doc": "How the picture's crops, woods and orchards (app/src/ext/vegetation, data/vegetation.json: a plot is a unit of the layer, V-nnnn, stable name `lc`) may differ from what a row says (gate Q17, assertion vegetation_state). These are rules of the CHECK, not historical claims (decisions DD-RZ-18 to DD-RZ-21). A record may ask for a tighter tolerance, never a wider one.",
+    "height_tol_pct": 10,
+    "height_tol_basis": "a height a row prints ('about 3.5-4.5 ft') is matched to the whole range of heights the picture draws for the plot at that minute (state.ground.h, metres: the layer draws every cell of the plot at a height inside that range): the range must lie inside the row's range widened by this share at each end, the same 10 per cent as the figures of a unit (units.figures). The number must be printed in the check's own quote (number_not_in_quote); feet are turned into metres with ft_to_m.",
+    "ft_to_m": 0.3048,
+    "reach_stride_min": 10,
+    "reach_stride_basis": "the probe that finds which conflicts of the layer reach a check (query.mjs vegetationReach) compares the state under each value of a conflict with the opening scenario's at the first minute, the last and every 10 minutes between: two readings of one of the layer's conflicts differ for as long as an event of the layer (90 minutes or more) or a day of its calendar, never for minutes; the check itself evaluates every whole minute.",
+    "min_plots": 1,
+    "min_plots_basis": "a check on a class of plots ('woodlots', 'oats') holds for the plots the selector finds; a selector that finds none holds for every product that draws no such plot, so it is refused (vegetation_plot_none): the floor is one plot, a record may ask for more.",
+    "control_basis": "a vegetation_state check that no plot of the layer violates at any of the layer's own sample minutes (every day of 26 Jun - 15 Jul at 06:00, 12:00 and 18:00, every event boundary, 19 Nov noon: model.mjs sampleTimes) in the scenario it holds in cannot tell the plot and minute the row is about from any other and is refused with assert_vacuous (the same rule as the control minutes of the weather and sky checks).",
+    "words": {
+      "_doc": "The words of a row that name a class of plots or a crop (the selector `where` of a check must be named by the check's own quote, as a unit is named by its designator or a structure by a distinctive word); one word of the quote in the list names it. The classes and crops are those of data/vegetation.json (units[].cls, calendar.crops).",
+      "cls": {
+        "woods": ["wood", "woods", "woodlot", "woodlots", "woodland", "woodlands", "timber", "forest"],
+        "orchard": ["orchard", "orchards"],
+        "field": ["field", "fields", "crop", "crops", "meadow", "meadows", "pasture", "pastures"],
+        "wheatfield": ["wheatfield", "wheat"],
+        "cleared": ["cleared", "clearing", "bare"],
+        "marsh": ["marsh", "marshy", "swamp", "bog"],
+        "boulder": ["boulder", "boulders", "rocky", "rock", "rocks"],
+        "scatter": ["tree", "trees", "grove", "groves", "copse", "thicket", "scattered"]
+      },
+      "crop": {
+        "wheat": ["wheat", "wheatfield", "wheatfields"],
+        "rye": ["rye"],
+        "barley": ["barley"],
+        "oats": ["oats", "oat"],
+        "corn": ["corn", "maize"],
+        "hay": ["hay", "meadow", "meadows", "timothy", "clover"],
+        "pasture": ["pasture", "pastures", "grazing", "grass"],
+        "open_rock": ["rocky", "rock", "boulder", "boulders", "grass"],
+        "marsh": ["marsh", "marshy", "swamp"]
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+ "batch": "b01",
+ "reader": "first reader (qc24-b01)",
+ "snapshot": "422ca880f69b5c6624a38822d62d7794c515db5f",
+ "lines": 68,
+ "counts": {
+  "ok": 57,
+  "defect": 1,
+  "borderline": 9,
+  "unreadable": 1
+ },
+ "by_sample": {
+  "main": {
+   "lines": 43,
+   "ok": 36,
+   "defect": 1,
+   "borderline": 5,
+   "unreadable": 1
+  },
+  "s1": {
+   "lines": 20,
+   "ok": 19,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 5,
+   "ok": 2,
+   "defect": 0,
+   "borderline": 3,
+   "unreadable": 0
+  }
+ },
+ "defects": [
+  {
+   "id": "us-3c-2d:0163",
+   "sample": "main",
+   "class": "value.men"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-3c-1d:0350",
+   "sample": "main",
+   "class": "rank"
+  },
+  {
+   "id": "us-1c:0506",
+   "sample": "main",
+   "class": "value.note"
+  },
+  {
+   "id": "us-1c:0260",
+   "sample": "main",
+   "class": "note"
+  },
+  {
+   "id": "us-2c-1d:0346",
+   "sample": "main",
+   "class": "value.combined / note"
+  },
+  {
+   "id": "us-1c:0706",
+   "sample": "main",
+   "class": "value.note"
+  },
+  {
+   "id": "us-3c-2d:0206",
+   "sample": "s1",
+   "class": "value / tier"
+  },
+  {
+   "id": "cs-art-3c:0097",
+   "sample": "s2",
+   "class": "tier (unit named by unanchored heading)"
+  },
+  {
+   "id": "cs-art-3c:0093",
+   "sample": "s2",
+   "class": "tier (unit named by unanchored heading)"
+  },
+  {
+   "id": "cs-art-3c:0094",
+   "sample": "s2",
+   "class": "tier (unit named by unanchored heading)"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-1c:0742",
+   "sample": "main",
+   "reason": "Vautier, History of the 88th Pennsylvania (1894): no scan PDF is held (only the archive.org djvu text); the text layer damages both neighbouring cells (J37O / 139&) and the table total fixes only their sum, so the digits cannot be settled here"
+  }
+ ],
+ "notes": [
+  "One scan-less line judged ok on arithmetic (us-1c:0285: NY vol.3 scan not held; 76+146+79=301 printed total settles the corrected digit).",
+  "us-1c:0134 is superseded in the snapshot (us-1c:0446 -> us-1c:0494); verdict is on the line as it stands.",
+  "All OR27 image lines were re-read on the held scan PDFs (tmp/kit-plan/or27-pdf) rendered at 300 dpi; every row figure agreed. Renders deleted."
+ ]
+}

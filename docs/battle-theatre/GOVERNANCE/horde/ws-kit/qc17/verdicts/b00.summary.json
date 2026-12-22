@@ -1,0 +1,88 @@
+{
+ "batch": "b00",
+ "snapshot": "60adb4806760906e2a20b2ad29678c20b754ccf5",
+ "lines": 68,
+ "counts_by_sample": {
+  "s1": {
+   "ok": 14,
+   "defect": 1,
+   "borderline": 3
+  },
+  "main": {
+   "ok": 36,
+   "defect": 2,
+   "borderline": 2
+  },
+  "s2": {
+   "ok": 9,
+   "borderline": 1
+  }
+ },
+ "counts_total": {
+  "ok": 59,
+  "defect": 3,
+  "borderline": 6
+ },
+ "flagged": [
+  {
+   "id": "us-2c-1d:0183",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "as_of / dropped fact"
+  },
+  {
+   "id": "us-2c-1d:0182",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "as_of / dropped fact"
+  },
+  {
+   "id": "us-6c:0163",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "as_of / period not in quote"
+  },
+  {
+   "id": "us-6c:0228",
+   "sample": "s1",
+   "verdict": "defect",
+   "class": "fact in value not in quote; tier"
+  },
+  {
+   "id": "us-1c:0059",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "fact in value not in quote"
+  },
+  {
+   "id": "us-3c-1d:0352",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "fact in value from other time"
+  },
+  {
+   "id": "cs-early:0174",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "note states what source does not"
+  },
+  {
+   "id": "us-1c:0796",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "note states what source does not (minor)"
+  },
+  {
+   "id": "us-3c-1d:0040",
+   "sample": "s2",
+   "verdict": "borderline",
+   "class": "tier too low"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every line was read against the text layer of its held source; every ocr_corrected / image_read / image_row line and the table rows read from scans (cs-heth:0106, cs-art-3c:0092/0107, cs-pickett:0090, cs-art-1c:0014, us-2c-2d3d:0321, us-1c:0462, cs-art-2c:0126, us-art-corps:0236, cs-pender:0045, us-art-reserve-horse:0195, us-cav... via OR27 renders, us-1c:0742, us-2c-1d:0183, us-2c-1d:0118, us-3c-1d:0112, cs-hood:0205, cs-mclaws:0081) was checked on a rendered scan page or crop.",
+ "notes": [
+  "Work read from the frozen snapshot 60adb480 (evidence jsonl, sources.json, digit-scan-record.json); source text files and PDFs are the held tmp/ copies named by sources.json.",
+  "A first verdict written for index 4 in error (from another reader batch shown by a shared scratch script) was removed and redone on the true line us-6c:0163 before commit."
+ ]
+}

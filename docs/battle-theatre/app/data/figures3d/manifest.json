@@ -1,0 +1,168 @@
+{
+ "schema": "figures3d-manifest-1",
+ "version": "figures3d-1",
+ "root_sha256": "521be8c9b02639c9e0894b94d535c901641050f1a9ab6df2d064689e36f28d84",
+ "catalog_size": 293,
+ "human_triangles_per_figure": {
+  "lod0_close": {
+   "min": 33014,
+   "median": 43346,
+   "max": 51760,
+   "units_sampled": 327
+  },
+  "lod1_parts_sum": {
+   "min": 1606,
+   "median": 2090,
+   "max": 2510,
+   "units_sampled": 327
+  },
+  "lod2_parts_sum": {
+   "min": 368,
+   "median": 644,
+   "max": 806,
+   "units_sampled": 327
+  },
+  "note": "sum of the parts a figure draws, one sample man per kit unit at the date 1863-07-02; the merged mid/low meshes are in classes.json"
+ },
+ "population": {
+  "manifests": 23544,
+  "outfit_variants": 7824,
+  "silhouette_classes": 295,
+  "accessory_classes": 22,
+  "impostor_classes": 167
+ },
+ "files": {
+  "skeleton.json": {
+   "bytes": 64814,
+   "sha256": "11ca1fa8d0e447e4efab8132b5d515a8f22f93b108d8eb922a918aa7d1ba191b"
+  },
+  "parts.bin": {
+   "bytes": 46238764,
+   "sha256": "f101546d3f81e3b30dd899a68bca44e7aa0585aaf7b3721c9ea6d5c34d1e9610"
+  },
+  "parts.json": {
+   "bytes": 554452,
+   "sha256": "78933cc018b6bc2b6784ffe952684a59fac886e110a1765facdecd6b47c51514"
+  },
+  "materials.json": {
+   "bytes": 8919,
+   "sha256": "feaa31b2ce6bd08383fe3b1cb3056e6ef630be2fa8ceb95848d78e80026bcb37"
+  },
+  "textures/flag_us_national_intact.png": {
+   "bytes": 1001,
+   "sha256": "3dac5dce4f665ce7ca8bebaa9a4aff068da4377bd3a3fa35e8baf82c8ae990e8"
+  },
+  "textures/flag_us_regimental_gap_intact.png": {
+   "bytes": 952,
+   "sha256": "a55ead8d28ff987c8fa0867a9f9452e608aa9e8854887a1d7939137b0232c647"
+  },
+  "textures/flag_irish_green_gap_intact.png": {
+   "bytes": 860,
+   "sha256": "ba08a8c0a108598f2a19ed492399c7d71899b25f81d6af7e399b03608900fd07"
+  },
+  "textures/flag_anv_battle_intact.png": {
+   "bytes": 2039,
+   "sha256": "c1097ed14f9250919b54cc03bce68f53bc44ff542a7d09c7261e923f13c43db7"
+  },
+  "textures/flag_anv_battle_torn.png": {
+   "bytes": 3585,
+   "sha256": "a36fd1c5cca5a30f9a560c26ae032e467a8210b1032a6a968edf5f1193f50a4e"
+  },
+  "textures/flag_cav_guidon_intact.png": {
+   "bytes": 1001,
+   "sha256": "3dac5dce4f665ce7ca8bebaa9a4aff068da4377bd3a3fa35e8baf82c8ae990e8"
+  },
+  "textures/flag_ambulance_gap_intact.png": {
+   "bytes": 952,
+   "sha256": "a55ead8d28ff987c8fa0867a9f9452e608aa9e8854887a1d7939137b0232c647"
+  },
+  "textures/flag_anv_battle_13stars_intact.png": {
+   "bytes": 2039,
+   "sha256": "c1097ed14f9250919b54cc03bce68f53bc44ff542a7d09c7261e923f13c43db7"
+  },
+  "texmaps-preview.png": {
+   "bytes": 477187,
+   "sha256": "665710e3c14ea813760509e0d40c14b662eef5afc410ed00e277823b43ca1bba"
+  },
+  "texmaps.json": {
+   "bytes": 13562,
+   "sha256": "d2a25dcc132f2a9584f60a653a755831aadb3c9d4f6bda176a5dc258c8f7a7d4"
+  },
+  "flag-mean-colours.json": {
+   "bytes": 503,
+   "sha256": "7c2e4777929cb5313f3dfce9afb6ae407feaa0e9ef3cf9d848f8013b8f28bd42"
+  },
+  "TIERS.json": {
+   "bytes": 29954,
+   "sha256": "0ebdabca0a282d6023c87e55193ad957e6f75da2aef625c8ec9406f6a090909c"
+  },
+  "evidence.json": {
+   "bytes": 16695,
+   "sha256": "bcaa765631d56c766efa26e9c6452103ee45b3d74c312d9527c25ff13ed0b058"
+  },
+  "classes.json": {
+   "bytes": 91787,
+   "sha256": "f7d8af8ea6586b6b15785340e6782020cdc43ae0464e978eb8e79915b54b95f9"
+  },
+  "impostor-atlas.png": {
+   "bytes": 2380299,
+   "sha256": "0a7dd9c45b67d6c15a6f5c141f8551f62c1b20ed14e5b4d629a779ddd801b1bb"
+  },
+  "impostor-atlas.json": {
+   "bytes": 18882,
+   "sha256": "35a3082c5cd52296077ce55be6ff4782fc7a57e3b12baefa25af8d2b69ca9511"
+  },
+  "gltf/iron_brigade_private.glb": {
+   "bytes": 2768648,
+   "sha256": "3afabdb0e2d37bcdcb6704fb74ec79a58b4c32dc15ad790a19df5090850d06f0"
+  },
+  "gltf/zouave_114pa_flagbearer.glb": {
+   "bytes": 2727484,
+   "sha256": "e5a5fa7ac3a10b3521ac5a938d220df606c5a9a3d55cd5499c51e3c392f4891a"
+  },
+  "gltf/confederate_default_private.glb": {
+   "bytes": 2639892,
+   "sha256": "4443bbd6cb8ed571fbe3d6c41abbded12a4d5fb04c92b1fe8a80ab439edf7bba"
+  },
+  "gltf/union_cavalry_officer.glb": {
+   "bytes": 2548056,
+   "sha256": "dbd7c99165544c9fb6060d184b7c087519754997edaf95fdb395cecf6c831c85"
+  },
+  "gltf/union_musician.glb": {
+   "bytes": 2444204,
+   "sha256": "92a30a0b28b952a74594cce4a1f1f22a76259e5faa602cabf73573097001279e"
+  },
+  "gltf/horse_riding.glb": {
+   "bytes": 1131128,
+   "sha256": "5b86d2bb384dcfe6c5dc8a2093b858f56e50ea88be4c32fd3969d01e7fbee80f"
+  },
+  "gltf/napoleon_12pdr_gun.glb": {
+   "bytes": 1026124,
+   "sha256": "1fc62c8fd30c7a92ed5b168ea60157837164301796e4af1602ac34bd40161d41"
+  },
+  "rifle-sockets.json": {
+   "bytes": 11023,
+   "sha256": "7d8ef56c046ea4117c30b1acce0ecda7caa5e4652c85b6514f0c6608f6903232"
+  },
+  "textures/hair_cards.png": {
+   "bytes": 784414,
+   "sha256": "95a111f30a1b717eac65bf38214182f04d5f6348d1177d3cc9444d083ee79cbc"
+  },
+  "hair-cards.json": {
+   "bytes": 2308,
+   "sha256": "99028e9df68aa93282e9b4a4ba91265c6da3d171cc46d0d1ee436ca4b164ecd7"
+  },
+  "head-maps-preview.png": {
+   "bytes": 203340,
+   "sha256": "3d6307f142104362120429a2e9a1e40b5005829f7891431552e5b80583547250"
+  },
+  "head-maps.json": {
+   "bytes": 3758,
+   "sha256": "56cace95c6e5679e4853497b95be694ed6fde4acd4db157d3f4d5c42a8349a25"
+  },
+  "hashes.json": {
+   "bytes": 168344,
+   "sha256": "a248cbf37b96bce2f7aa24010ae9779d4bd68f8bb647ae3394d4150cd07d4407"
+  }
+ }
+}

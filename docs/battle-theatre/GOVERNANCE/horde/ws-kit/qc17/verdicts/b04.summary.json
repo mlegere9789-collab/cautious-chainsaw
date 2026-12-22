@@ -1,0 +1,88 @@
+{
+ "batch": "b04",
+ "lines_read": 68,
+ "by_sample": {
+  "main": {
+   "ok": 39,
+   "defect": 1,
+   "borderline": 5,
+   "unreadable": 0
+  },
+  "s1": {
+   "ok": 15,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0
+  },
+  "s2": {
+   "ok": 5,
+   "defect": 1,
+   "borderline": 1,
+   "unreadable": 0
+  }
+ },
+ "totals": {
+  "ok": 59,
+  "defect": 2,
+  "borderline": 7,
+  "unreadable": 0
+ },
+ "flagged": [
+  {
+   "id": "us-2c-2d3d:0167",
+   "sample": "s2",
+   "verdict": "borderline",
+   "class": "basis_token"
+  },
+  {
+   "id": "us-2c-2d3d:0297",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "value_note_beyond_quote"
+  },
+  {
+   "id": "us-1c:0287",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "conflict_member"
+  },
+  {
+   "id": "us-1c:0244",
+   "sample": "main",
+   "verdict": "defect",
+   "class": "note_false_statement"
+  },
+  {
+   "id": "us-11c:0205",
+   "sample": "s2",
+   "verdict": "defect",
+   "class": "conflict_member"
+  },
+  {
+   "id": "us-3c-2d:0189",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "value_note_beyond_quote"
+  },
+  {
+   "id": "cs-early:0156",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "note_unsupported_number"
+  },
+  {
+   "id": "army-hq:0189",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "value_overreach"
+  },
+  {
+   "id": "us-art-corps:0294",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "note_unsupported_phrase"
+  }
+ ],
+ "unreadable": [],
+ "notes": "All 68 lines read against the held text layers (tmp/library/or27, tmp/library/ws9, tmp/kit-*/lib, roll-reads) and, for every casualty row (image_row) and image_read/ocr_corrected line, the held 300-dpi scan page or the saved digit-read crop; no scan was missing. Working tree evidence files were diff-clean against the frozen snapshot 60adb480 (git diff HEAD on docs/battle-theatre/kit/evidence was empty), so source reads used the working copies. Offsets were checked by whitespace/hyphen-tolerant comparison: every exact-mode mismatch is end-of-line hyphenation only. Two ok-verdict lines carry small remarks (us-3c-1d:0467 value.printed longer than the quote)."
+}

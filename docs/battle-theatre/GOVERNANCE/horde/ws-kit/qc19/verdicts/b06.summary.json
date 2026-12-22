@@ -1,0 +1,85 @@
+{
+ "batch": "b06",
+ "lines": 68,
+ "by_sample": {
+  "main": {
+   "ok": 36,
+   "defect": 1,
+   "borderline": 4,
+   "unreadable": 0
+  },
+  "s1": {
+   "ok": 13,
+   "defect": 4,
+   "borderline": 1,
+   "unreadable": 0
+  },
+  "s2": {
+   "ok": 8,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0
+  }
+ },
+ "totals": {
+  "ok": 57,
+  "defect": 5,
+  "borderline": 6,
+  "unreadable": 0
+ },
+ "defect": [
+  {
+   "id": "us-art-reserve-horse:0103",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "us-1c:0475",
+   "class": "fact_not_in_quote"
+  },
+  {
+   "id": "cs-cav:0296",
+   "class": "value_contradicts_note"
+  },
+  {
+   "id": "us-2c-2d3d:0282",
+   "class": "as_of_too_wide"
+  },
+  {
+   "id": "us-2c-2d3d:0281",
+   "class": "as_of_too_wide"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-2d3d:0040",
+   "class": "as_of_vs_arrival"
+  },
+  {
+   "id": "us-2c-2d3d:0535",
+   "class": "note_overstates"
+  },
+  {
+   "id": "us-art-corps:0293",
+   "class": "tier_too_high"
+  },
+  {
+   "id": "us-3c-1d:0238",
+   "class": "asof_point_for_month"
+  },
+  {
+   "id": "us-art-corps:0295",
+   "class": "note_misstates_quote"
+  },
+  {
+   "id": "us-5c:0193",
+   "class": "as_of_wide"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none unreadable: every scan page needed was held and read by eye (OR27-1 pdf 176,179,180,182,200,202,211,212,213,215,259,262,315; OR27-2 pdf 294,295,296,298,340,344,346,464), plus the roll-read crops (wis1886-7wi, bates3-90pa) and the digit-read crops; lines on the text layer only were compared with the held source text. Not re-read by eye (arithmetic and sibling text confirm): us-2c-2d3d:0301 pdf 474 (9+12=21 killed, 10+34=44 wounded in Curtis's report).",
+ "family_observations": [
+  "Organization-table commander/roster lines (and Confederate Addenda casualty lines) carry the table/return span 1-3 July as as_of for units whose own sources show a later first day (Second Corps 2 July; McLaws division 2 July). Only us-2c-2d3d:0040 is flagged because its own note cites the 2 July arrival; the Union casualty lines (us-2c-2d3d:0114, us-3c-2d:0113) already start at 2 July for that reason. A policy decision (table span vs first day) would settle the rest.",
+  "The \"The quoted sentence does not print the name\" boilerplate in notes appears on lines whose quote does print the name (us-2c-2d3d:0282 flagged); other lines carrying it were not individually false.",
+  "us-2c-2d3d:0281 and 0282 (Thoman, Pohlman) both carry 2-3 July although Hall's report R109 p.436 dates both losses to the 2d."
+ ]
+}

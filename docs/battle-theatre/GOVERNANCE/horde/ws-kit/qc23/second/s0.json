@@ -1,0 +1,580 @@
+[
+{
+"id": "army-hq:0039",
+"line": {
+"type": "evidence",
+"id": "army-hq:0039",
+"unit_id": "default.union.cavalry",
+"field": "dress",
+"kit_field": "trousers",
+"value": {
+"items": [
+{
+"printed": "light blue trousers",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "regulation uniform simplified to a four-button dark blue blouse, light blue trousers and a cloth fatigue cap; boots bought by the men"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 688391,
+"quote": "the uniform was curtailed to a fourbutton, dark blue blouse, light blue trousers, and a cloth fatigue cap. Boots of various kinds were bought by the men, into which the trousers were tucked.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "share word not in source",
+"what_is_wrong": "value.items[0].share is 'all' (same on the sibling lines army-hq:0038, 0040, 0041) but the passage gives no share word: Crowninshield says the regulation uniform was 'discarded and simplified' ('most of this') and 'very soon ... curtailed to a four-button, dark blue blouse, light blue trousers, and a cloth fatigue cap', then adds that 'many troopers of the regular United States cavalry used to cut open the trouser legs, Mexican fashion' and have them re-cut with wide spring bottoms. PLAN contract: a share word only when the passage gives one. The statement is one officer's general description of the United States cavalry soldier (1891), not of every trooper.",
+"proposed_correction": "share: null for the four items (or most, with a value note that the passage is a general description with named exceptions) and a value note naming the variation of the trouser legs.",
+"source_passage_evidence": "Crowninshield p.296: 'But utility and common sense discarded and simplified most of this, and very soon the uniform was curtailed to a four-button, dark blue blouse, light blue trousers, and a cloth fatigue cap ... Many troopers of the regular United States cavalry used to cut open the trouser legs, Mexican fashion'"
+}
+]
+},
+{
+"id": "cs-anderson:0008",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0008",
+"unit_id": "cs-3c-anderson-wilcox-8al",
+"field": "commander",
+"value": {
+"name": "Hilary A. Herbert",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R424",
+"printed_page": 288,
+"offset": 1100468,
+"quote": "Lieut. Col. Hilary A. Herbert.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The unit's designation (8th Alabama) is printed in the row just before the quote; the quote begins at the person, so the line is inferred from the table position.",
+"anchor": [
+{
+"text": "Brig. Gen. Cadmus M. Wilcox. 8th Alabama, Lieut. Col. Hilary A. Herbert. 9th Alabama, Capt. J. H. King. 10th Alabama:",
+"offset": 1100418
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "tier_too_low_inconsistent",
+"what_is_wrong": "Tier inferred though the scan p.288 prints '8th Alabama, Lieut. Col. Hilary A. Her-/bert.' as one row, and the line's own anchor holds '8th Alabama, Lieut. Col. Hilary A. Herbert.' Value (name, rank as printed, order 1) is right. The sibling with the identical structure, cs-anderson:0010 (anchor '9th Alabama, Capt. J. H. King.', quote 'Capt. J. H. King.'), is documented. Conservative error, not a false fact.",
+"proposed_correction": "Make it documented like cs-anderson:0010 (anchor names unit and man on one printed row), or extend the quote to the whole row as cs-anderson:0007 does, and drop 'so the line is inferred' from the note.",
+"source_passage_evidence": "scan OR27-2 p.288 (pdf 294): 8th Alabama, Lieut. Col. Hilary A. Her-bert."
+}
+]
+},
+{
+"id": "cs-anderson:0100",
+"line": {
+"type": "evidence",
+"id": "cs-anderson:0100",
+"unit_id": "cs-3c-anderson-mahone-6va",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"total": 3
+},
+"missing": {},
+"total": 3,
+"period": "1863-07-01/1863-07-03",
+"scope": "regiment",
+"row": [
+null,
+3,
+null,
+3
+],
+"row_columns": [
+"killed",
+"wounded",
+"missing",
+"aggregate"
+],
+"label_read": "6th Virginia"
+},
+"basis": "corrected_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 343,
+"offset": 1274934,
+"quote": "Mahone's Brigade.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 349,
+"dpi": 250
+},
+"note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The OCR of this page lacks this row label; the quote is the heading of the brigade and the row is read from the scan. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "borderline",
+"class": "unread_cell_unmarked (DEC-QC22-UNREADCELL)",
+"what_is_wrong": "scan pdf p349 (native 300 ppi, Addenda return, Mahone's Brigade): 6th Virginia row prints wounded 3 and nothing in killed/missing; its aggregate cell is a grey blot (as is the 16th Virginia aggregate) so the aggregate 3 is the sum of the legible cell, not a read figure, yet the line carries total 3 and row [null,3,null,3] as printed with no marked unreadable-cell sentence in note. The brigade total row (8/55/39/102) does not tally with the five regiments (the preface point the note already makes).",
+"proposed_correction": "Add to note/checks that the aggregate cell of the 6th Virginia is blotted and 3 is the wounded figure (aggregate = sum of the legible cells); kill/wound figure 3 itself is legible.",
+"source_passage_evidence": "scan pdf p349 300dpi: 6th Virginia wounded 3, aggregate cell illegible blot"
+}
+]
+},
+{
+"id": "cs-cav:0119",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0119",
+"unit_id": "cs-cav-jones",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 12
+},
+"wounded": {
+"total": 40
+},
+"missing": {
+"total": 6
+},
+"total": null,
+"period": "1863-07-01/1863-07-03",
+"scope": "brigade",
+"row": [
+12,
+40,
+6,
+null
+],
+"row_columns": [
+"killed",
+"wounded",
+"missing",
+"aggregate"
+],
+"label_read": "Total (Jones' Brigade)"
+},
+"basis": "corrected_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R427",
+"printed_page": 346,
+"offset": 1279813,
+"quote": "Jones' Brigade.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 352,
+"dpi": 250
+},
+"note": "The Addenda compilation, Return of Casualties in the Army of Northern Virginia at the battle of Gettysburg, July 1-3 (columns killed, wounded, captured or missing, aggregate; no split by rank). Its preface says the compilation is approximate. The OCR of the cavalry page lacks most row labels; the quote is the nearest printed label (the heading of the brigade) and the row was read from the scan. The aggregate column is cut off at the edge of the scanned page, so the aggregate is not printed legibly and is left null (killed + wounded + missing is 58). The 11th Virginia row is blank with a footnote sign (loss, if any, not of record). The unit was not on the field on 1 July: Stuart's report has the army at Gettysburg 'engaged on this day (July 1)' while his command was still on the march, and 'My advance reached Gettysburg July 2' (OR27-2-R565 p. 697), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "borderline",
+"class": "note_unsupported",
+"what_is_wrong": "Note grounds \"unit not on the field on 1 July\" on Stuart p.697 (his own column: \"My advance reached Gettysburg July 2\"; \"his command still on the march\"). Jones' brigade was not in that column: Stuart p.692 says \"Robertson's and Jones' brigades, under command of the former, were left in observation of the enemy on the usual front\", and p.701 has \"Jones' brigade had now arrived by the route from Fairfield\" (after the battle). Conclusion (no 1 July loss) stands; the cited ground is another body. Row digits 4/19/5, 8/21/1, total 12/40/6 agree with scan p.346; aggregate cut off at edge (null right).",
+"proposed_correction": "Replace the Stuart p.697 sentence by the p.692 passage (Jones' brigade left in observation on the usual front in Virginia, under Robertson) and say p.701 puts it back with the army only after the battle; keep as_of/period.",
+"source_passage_evidence": "OR27-2 p.692 (offset 2577944) and p.701 (2615943); scan p.346 pdf 352 read by eye"
+}
+]
+},
+{
+"id": "cs-early:0130",
+"line": {
+"type": "evidence",
+"id": "cs-early:0130",
+"unit_id": "cs-58va-winchester",
+"field": "roster",
+"value": {
+"designation": "58th Virginia",
+"kind": "regiment",
+"place": "Smith's brigade",
+"engaged": "no",
+"detail": "left near Winchester; did not march with the brigade to Gettysburg"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R476",
+"printed_page": 489,
+"offset": 1820522,
+"quote": "Having left the Thirteenth and Fifty-eighth Virginia Regiments near Winchester, only the three others constituting the brigade, on July 1 it formed on the northward of the town of Gettysburg",
+"note": "Colonel Hoffman's report. The Thirteenth was provost guard at Winchester until 23 July; the Fifty-eighth took prisoners to Staunton (22 June) and rejoined the brigade near Hagerstown. The brigade, Smith's, is named by the heading of the report (the anchor).",
+"anchor": [
+{
+"text": "Headquarters Smith's Brigade,",
+"offset": 1818004
+}
+]
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "defect",
+"class": "note-unprinted",
+"what_is_wrong": "Note says the 58th Virginia \"rejoined the brigade near Hagerstown\". Hoffman's report prints no place: after the 5-6 July Williamsport affair it says \"on July 11 it again crossed and joined the brigade\". (Also omits that the 58th fought at Williamsport on 6 July.) The 13th's \"provost guard until 23 July\" and the 58th's Staunton delivery on 22 June are printed correctly; value (engaged no at Gettysburg, left near Winchester), quote, as_of 1 July and tier are supported.",
+"proposed_correction": "Replace \"and rejoined the brigade near Hagerstown\" by \"and joined the brigade on 11 July after recrossing the Potomac (it had fought at Williamsport on 6 July)\".",
+"source_passage_evidence": "OR27-2 R476 Hoffman p. 490: \"Under an order from General Pickett, the regiment recrossed the Potomac, and remained till, on July 11, it again crossed and joined the brigade.\""
+}
+]
+},
+{
+"id": "cs-hood:0224",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0224",
+"unit_id": "cs-1c-hood-robertson-1tx",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"item_id": null,
+"printed": "two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted",
+"share": "majority"
+}
+],
+"statement": "two-thirds of the three Texas regiments badly clothed and shod, 180 barefooted"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1862-11-14",
+"source_id": "cs-hood:0155",
+"part": null,
+"offset": 436658,
+"quote": "On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.",
+"note": "Confederate Military History (Texas) of the Texas Brigade: on 14 November 1862 the report of the adjutant-general of the army showed two-thirds of the three Texas regiments badly clothed and shod and 180 of them barefooted (the report itself is in the Official Records, series I, vol. 19, part 2, not held here). The figure is of the three regiments together; it is eight months before Gettysburg, and the brigade's requisitions of February 1863 follow it."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note-unsupported",
+"what_is_wrong": "Note states two facts that neither the quote nor its source (Confederate Military History, Texas) prints: that the adjutant-general's report of 14 Nov 1862 \"is in the Official Records, series I, vol. 19, part 2\" (no such location is printed in the passage) and that \"the brigade's requisitions of February 1863 follow it\" (that is Polley, a different source, cs-hood:0216; no \"requisition\" appears within 40,000 characters of the quote in CMH). Value, tier and as_of 1862-11-14 are supported.",
+"proposed_correction": "Remove the OR location claim (or cite it from a held source) and the Polley cross-reference from the note; say only what CMH prints.",
+"source_passage_evidence": "CMH Texas p. (offset 436658): \"On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted. At the battle of Fredericksburg the brigade was not engaged\"."
+}
+]
+},
+{
+"id": "cs-mclaws:0060",
+"line": {
+"type": "evidence",
+"id": "cs-mclaws:0060",
+"unit_id": "cs-1c-mclaws-wofford-3gasharpshooters",
+"field": "commander",
+"value": {
+"name": "L. N. Hutchins",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut.-Col.",
+"order": 1,
+"role": "field officers at organization"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "cs-mclaws:0002",
+"report_id": null,
+"offset": 308703,
+"quote": "The Third battalion Georgia infantry, sharpshooters, was organized with the following field officers: Lieut. - Col. L. N. Hutchins, Maj. H. H. Smith",
+"note": "The volume names the battalion's field officers at organization (1862); it does not say who commanded in July 1863."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note_unprinted_fact",
+"what_is_wrong": "The note says \"The volume names the battalion's field officers at organization (1862)\". The Confederate Military History passage (pp.134-135) prints no year for the organization of the Third Battalion Georgia Sharpshooters (\"was organized with the following field officers: Lieut.-Col. L. N. Hutchins, Maj. H. H. Smith ...\"); nothing in the passage or an anchor gives 1862. Value (Hutchins, Lieut. Col., order 1), tier inferred and the absence of as_of are otherwise fine; \"assigned to Wofford's brigade\" is printed a few lines after the quote, not in it.",
+"proposed_correction": "Drop \"(1862)\" from the note (or support it with a source that prints the year of organization).",
+"source_passage_evidence": "CMH Georgia (cs-mclaws:0002) offset ~308703 and the pages 134-135: no year near \"The Third battalion Georgia infantry, sharpshooters, was organized with ...\"; text only says \"This battalion after being sent to Virginia was assigned to Wofford's brigade. After Gettysburg it accompanied Longstreet to Georgia\"."
+}
+]
+},
+{
+"id": "cs-pickett:0077",
+"line": {
+"type": "evidence",
+"id": "cs-pickett:0077",
+"unit_id": "cs-1c-pickett",
+"field": "strength",
+"value": {
+"low": 4700,
+"high": 4700,
+"men": "not_stated",
+"scope": "division, the fresh troops of the assault of Pickett, Pettigrew and Trimble",
+"text_figure": "four thousand seven hundred"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "LONGSTREET-1896",
+"report_id": null,
+"offset": 723519,
+"quote": "Of the assaulting columns of Pickett, Pettigrew, and Trimble, only four thousand seven hundred under Pickett were fresh",
+"conflict": {
+"key": "cs-1c-pickett|strength|estimate_in_report|1863-07-03",
+"alt": "A"
+},
+"note": "Longstreet's memoir (1896), in the chapter comparing the assaults of Fredericksburg and Gettysburg. The passage names the assaulting columns of Pickett, Pettigrew and Trimble but no day; the day of that assault is dated in other lines of this group (Peyton's report, Hunton's account, Pickett's correction, Heth: 3 July) and not here, so as_of is the span of the battle and the earlier statement that a report in this passage names 3 July is withdrawn (the quote cited belonged to Peyton's report)."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note-process",
+"what_is_wrong": "Note carries editing history, not source content: \"the earlier statement that a report in this passage names 3 July is withdrawn (the quote cited belonged to Peyton's report)\". It also says the day is dated in \"other lines of this group\" (Heth is another group). Value (4,700, Pickett's fresh men), quote support, tier and the 1-3 July default window are fine.",
+"proposed_correction": "Delete the clause \"and the earlier statement ... is withdrawn (the quote cited belonged to Peyton's report)\"; say only that the passage names the three assaulting columns and prints no day, so as_of is the span of the battle.",
+"source_passage_evidence": "Longstreet 1896 p. 314: \"Of the assaulting columns of Pickett, Pettigrew, and Trimble, only four thousand seven hundred under Pickett were fresh; the entire force of these divisions was only fifteen thousand strong.\""
+}
+]
+},
+{
+"id": "cs-rodes:0231",
+"line": {
+"type": "evidence",
+"id": "cs-rodes:0231",
+"unit_id": "cs-2c-rodes-doles-4ga",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "barefooted",
+"item_id": null,
+"share": "minority",
+"note": "nearly one-half of the men and many officers"
+}
+],
+"statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-06-12/1863-07-22",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R506",
+"printed_page": 561,
+"offset": 2092749,
+"quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+"note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863; the earlier bounds 4 June and 19 July came from no sentence of this report.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+}
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "process trace in note",
+"what_is_wrong": "Value, tier and days check against Rodes' report (R506 p.561: crossed the Blue Ridge through Chester Gap on June 12; 'remained quietly in camp near Darkesville ... until July 22'; 'When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge'; no arrival day printed for Darkesville). Only the last sentence of the note, 'the earlier bounds 4 June and 19 July came from no sentence of this report', states a history of the line (an earlier reading) rather than what the source says; it would ship in the note.",
+"proposed_correction": "Delete the sentence 'the earlier bounds 4 June and 19 July came from no sentence of this report'.",
+"source_passage_evidence": "R506 p.561 as quoted; 'On June 12 ... my command crossed the Blue Ridge through Chester Gap'; 'remained quietly in camp near Darkesville, Berkeley County, until July 22'"
+}
+]
+},
+{
+"id": "us-12c:0192",
+"line": {
+"type": "evidence",
+"id": "us-12c:0192",
+"unit_id": "us-12c-1d-colgrove-2ma",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "rifled muskets: the Enfield, then the Springfield",
+"note": "the Enfield first; the Springfield took its place gradually"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1861-05-25",
+"source_id": "us-12c:0168",
+"report_id": null,
+"offset": 46966,
+"quote": "rifled muskets were secured; but they were obtained, \u2014 the Enfield, when the Enfield imported was a good piece. Gradu ally it was superseded by the Springfield",
+"note": "Quint (1867) on the equipment of the regiment at its organization in 1861; the history says the Springfield superseded the Enfield gradually and gives no date for the change, so the weapon of July 1863 is not stated here. The year is not printed in the quote or in an anchor; it is read from the General Orders No. 1 of the regiment dated 'May 27, 1861', printed about 5,700 characters before the quote, so the line is inferred.",
+"anchor": [
+{
+"text": "as to 24 SECOND MASSACHUSETTS INFANTRY. authority. But",
+"offset": 46785
+},
+{
+"text": "priority is settled, as the Department decided on May 25 as the date of the Second. It is",
+"offset": 42616
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "day/note: muster day not declared as a choice (DEC-QC22-MUSTERDAY)",
+"what_is_wrong": "as_of is the point 1861-05-25, the Department's date of the regiment ('the Department decided on May 25 as the date of the Second', Quint p.21), used as the day of an arms statement whose passage (p.24: 'rifled muskets were secured ... the Enfield ... Gradually it was superseded by the Springfield') prints no day at all. DEC-QC22-MUSTERDAY says such a muster/organization day is a declared choice of the day from which the state is stated and that the note must say so and say that the passage prints no day; this note explains only the year (General Orders of May 27, 1861) and not why 25 May.",
+"proposed_correction": "Add to the note: 'as_of is a declared choice of the day from which the state is stated, the date of the regiment (25 May 1861, which the history gives on p. 21 as the Department's date of the Second); the passage on p. 24 prints no day for the arms and no date for the change from Enfield to Springfield.'",
+"source_passage_evidence": "Quint p.21: 'the Department decided on May 25 as the date of the Second'; p.24: 'It was with considerable effort that rifled muskets were secured; but they were obtained, \u2014 the Enfield, when the Enfield imported was a good piece. Gradually it was superseded by the Springfield'; no day in the sentence. Sibling decision DEC-QC22-MUSTERDAY (us-12c:0239/0241/0243)."
+}
+]
+},
+{
+"id": "us-12c:0279",
+"line": {
+"type": "evidence",
+"id": "us-12c:0279",
+"unit_id": "us-12c-1d-lockwood-1mdphb",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "ordered to form line, fix bayonets and charge at double-quick with the brigade",
+"weapon_id": "socket_bayonet",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "us-12c:0267",
+"report_id": null,
+"printed_page": null,
+"offset": 111188,
+"quote": "it was ordered to form line, fix ba3^onets and charge at double-quick on the enemy",
+"note": "Report of the State of Maryland on the Gettysburg monuments: the brigade of General H. H. Lockwood, the Independent Brigade of the Twelfth Corps (which held the First Maryland Potomac Home Brigade, the First Maryland Eastern Shore and the 150th New York), was sent in the afternoon of 2 July to the left of the line and 'ordered to form line, fix bayonets and charge at double-quick on the enemy'. The sentence names the brigade and the passage before it does not list its regiments by name; the line is the regiment's through the brigade.",
+"anchor": [
+{
+"text": "the brigade commanded by General H. H. Lockwood as the Independent Brigade, Twelfth Corps",
+"offset": 110734
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note states what the source does not say",
+"what_is_wrong": "Quote and day are right (State of Maryland report 1891 p56: 'it was ordered to form line, fix bayonets and charge at double-quick on the enemy', afternoon of 2 July, Lockwood's Independent Brigade). The note, however, says the brigade 'held the First Maryland Potomac Home Brigade, the First Maryland Eastern Shore and the 150th New York' and that 'the passage before it does not list its regiments by name'. The held passage never names the First Maryland Eastern Shore, and it does name the Potomac Home Brigade (Colonel Maulsby's address, p.54) and 'the One Hundred and Fiftieth New York, Colonel Ketcham' ('These regiments were marched to Monocacy Junction... attached to the Twelfth Corps').",
+"proposed_correction": "Reword the note to what the passage prints: the address is Maulsby's for the First Regiment Potomac Home Brigade, which was joined by the 150th New York and formed Lockwood's Independent Brigade; drop the Eastern Shore composition or source it.",
+"source_passage_evidence": "us-12c:0267 offset 111188 and the preceding 6,000 characters: no 'Eastern Shore' within 9,000 characters before the quote; 'Here it was joined by the One Hundred and Fiftieth New York, Colonel Ketcham'; 'the brigade commanded by General H. H. Lockwood as the Independent Brigade, Twelfth Corps'"
+}
+]
+},
+{
+"id": "us-1c:0254",
+"line": {
+"type": "evidence",
+"id": "us-1c:0254",
+"unit_id": "us-1c-1d-cutler-76ny",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "barefoot, ragged and dirty",
+"item_id": null,
+"share": "some",
+"note": "many of the men"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-14/1863-07-20",
+"source_id": "us-1c:0220",
+"part": null,
+"printed_page": null,
+"offset": 513725,
+"quote": "hundreds of miles had been traveled, and many of the men were barefoot, ragged and dirty",
+"note": "A. P. Smith on the march to Berlin after the pursuit; the sentence says \"many of the men\" of the army, in a history of the regiment, which \"had received no clothing since leaving the camp in Virginia\". The page places the march to Berlin after the morning of 14 July and before the regiment's arrival at Middleburg on 20 July; the crossing itself is not dated.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 14 July 1863 is 'the fourteenth' of the page (Meade 'intended to attack Lee on the fourteenth', the crossing in the night of the thirteenth), about 900 characters before the quote, with the month named earlier in the chapter and not beside it; the end 20 July is the arrival at Middleburg the note names."
+}
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "tier/value: shoes item carries non-footwear words",
+"what_is_wrong": "kit_field shoes item printed is 'barefoot, ragged and dirty' (share some for 'many of the men'); DEC-QC21-SHOES treats 'ragged' as clothing that stays out of shoes; day span 14-20 July and inferred tier otherwise supported (A. P. Smith p.254 text, 13 July night crossing, 14th advance, Middleburg 20 July)",
+"proposed_correction": "item printed: 'barefoot' only (ragged and dirty to the statement/note); share maybe 'some' arguable",
+"source_passage_evidence": "us-1c:0220 offset 513725: many of the men were barefoot, ragged and dirty"
+}
+]
+},
+{
+"id": "us-1c:0282",
+"line": {
+"type": "evidence",
+"id": "us-1c:0282",
+"unit_id": "us-1c-3d-biddle",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {
+"total": 457
+},
+"total": 897,
+"period": "1863-07-01",
+"scope": "Biddle's brigade",
+"combined": [
+{
+"kinds": [
+"killed",
+"wounded"
+],
+"total": 440
+}
+],
+"note": "Col. Biddle, 3 July 1863 (p. 315): 440 'either killed or wounded' (a combined figure of the two kinds) and 457 missing; the footnote says 'but see revised statement' (898)."
+},
+"basis": "report_statement",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R056",
+"printed_page": 315,
+"offset": 1083318,
+"quote": "out of this, 440 were either killed or wounded, and 457 are missing",
+"anchor": [
+{
+"text": "Gettysburg, Pa. : Early in the morning of the 1st, I was directed to move with the brigade",
+"offset": 1079760
+}
+],
+"note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "conflict-key-missing",
+"what_is_wrong": "Value.note states that the footnote of the page (\"But see revised statement, p. 174\") points to a revised figure (898, the brigade row of the return, us-1c:0202), and Biddle's own count here is 897 (440 killed or wounded + 457 missing), yet the line carries no conflict key. DEC-QC22-REVISED makes a report figure and the revised return alternatives of one conflict set, whatever the footnote says; the two figures for the one brigade on 1 July differ (897 vs 898) and are carried as unrelated lines.",
+"proposed_correction": "Give this line and the return row us-1c:0202 a shared conflict key (alternatives A and B of one set for the loss of Biddle's brigade), or state in distinct_basis why they are not rivals.",
+"source_passage_evidence": "OR27-1 R056 Biddle p. 315: \"out of this, 440 were either killed or wounded, and 457 are missing,*\" with footnote \"*But see revised statement, p. 174.\"; return row us-1c:0202 total 898 (8+103, 41+516, 8+222)."
+}
+]
+}
+]

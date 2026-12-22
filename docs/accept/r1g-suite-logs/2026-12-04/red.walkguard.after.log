@@ -1,0 +1,7 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 3.91, 4 CPUs
+PASS    red.walkguard          exit 0           269.3 s  load 3.91>3.6  walkthrough guard mutants: deliberately broken copies of baseline/dist (and of R1c for the R1c-only features); the guard must fail on every one (exit 0 = every mutant turned it red)
+
+run_suites: load average (1 min) 3.91>3.6 from the start to the end of this run, 4 CPUs
+
+run_suites: 1/1 suites OK; green tests 0/0; red-first proofs 0/0 (0 legacy tests red as required); 269s -> release/test-summary.json

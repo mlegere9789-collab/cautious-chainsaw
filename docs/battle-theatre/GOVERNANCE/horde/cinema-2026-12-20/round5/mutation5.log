@@ -1,0 +1,35 @@
+key ramp too short (keyTo 12 -> 1.5) | KILLED | 8
+key ramp starts above the horizon (keyFrom -0.833 -> 3) | KILLED | 3
+key blended by the moon-up FLAG, not the altitude | KILLED | 3
+lift key-shift follows the flag | KILLED | 6
+lift key-shift removed | KILLED | 3
+key-shift never relaxes (moonless reduction always on) | KILLED | 3
+sun/night blend by arc (twilight frames change) | KILLED | 1
+moon/fixed blend by chord | KILLED | 1
+blendDir weights swapped | KILLED | 4
+blendDir not exact at 0 | KILLED | 1
+blendDir not exact at 1 | KILLED | 1
+key weight linear (kinks at both ends) | KILLED | 4
+moon key altitude clamp dropped (moon below 22 degrees used as is) | KILLED | 4
+fixed key changed (55 -> 40 degrees) | KILLED | 3
+shadow weight missing | KILLED | 3
+shadow weight unbounded | KILLED | 3
+shadow weight on at all times (floor 0.2) | KILLED | 5
+key blend keyed to the adaptation switch off too (adapt off freezes keyMoon) | KILLED | 1
+dawn floor too low (0.54 -> 0.45) | KILLED | 3
+dawn floor too high (0.54 -> 0.70) | KILLED | 2
+dawn floor also in the evening | KILLED | 4
+dawn window runs into daylight | KILLED | 2
+dawn floor a hard max (kink) | SURVIVED | 0
+dawn switch ignored | KILLED | 3
+shadow weight ignores the dawn floor | KILLED | 1
+dawn window starts too late (-17 -> -11) | KILLED | 3
+shadow lift 12 -> 30 (a wash) | KILLED | 1
+shadow lift off | KILLED | 2
+shadow lift in the wrong hue (warm) | KILLED | 3
+shadow lift grey (no hue) | KILLED | 1
+shadow weight not clamped | KILLED | 1
+shadow lift adds a constant even at weight 0 | KILLED | 3
+shadow lift also changes the multiply | KILLED | 2
+shadow lift negative (darkens) | KILLED | 3
+killed 33 of 34

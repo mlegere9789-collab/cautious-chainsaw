@@ -1,0 +1,549 @@
+{
+"us-2c-2d3d:0379": {
+"type": "evidence",
+"id": "us-2c-2d3d:0379",
+"unit_id": "us-2c-2d-hall-20ma",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "gray Massachusetts overcoats with brilliant red lining",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "documented",
+"as_of": "1861-10-21",
+"source_id": "us-2c-2d3d:0001",
+"report_id": null,
+"offset": 107540,
+"quote": "red lining of our gray Massachusetts overcoats, which had been hung in the trees near the edge of the bluff when we first landed",
+"note": "Bruce (1906): Ball's Bluff, October 1861 (the OCR reads \"brilHant\" for \"brilliant\"). Nothing for 1863.",
+"anchor": [
+{
+"text": "(I). 48 THE TWENTIETH MASSACHUSETTS After the line",
+"offset": 105275
+},
+{
+"text": "the First California to Edwards Ferry early on the 21st, and now held the remainder of his brigade",
+"offset": 80488
+}
+]
+},
+"us-2c-2d3d:0469": {
+"type": "evidence",
+"id": "us-2c-2d3d:0469",
+"unit_id": "us-2c-2d-webb-72pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Corps trefoil, white for the Second Division, worn on the top of the cap",
+"item_id": "badge_II_white",
+"share": null
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-06-26/1863-07-16",
+"source_id": "us-2c-2d3d:0008",
+"report_id": null,
+"offset": 432347,
+"quote": "The Divisions were designated by the color of the badge, the First Division wearing red, the Second white, the Third blue and the Fourth green.",
+"derived_from": [
+"us-2c-2d3d:0406"
+],
+"note": "Ward (1906) gives the colours of the divisions of the Second Corps in the system of 1863; the unit belonged to the Second Division on 1 to 3 July by the organization table, so its badge is inferred from the division's (Ward, History of the One Hundred and Sixth Regiment Pennsylv). as_of is the campaign window the Battle Theatre models (26 June to 16 July 1863), not a date the book prints: Ward dates the adoption of the corps badges to Hooker's command of January to April 1863 (Ward, History of the One Hundred and Sixth Regiment Pennsylv, 0408) and says nothing of June or July 1863; the line applies the system to the campaign by inference (tier inferred).",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 26 June 1863 and the end 16 July 1863 are the campaign window the Battle Theatre models, declared in the note, not days the book prints (Ward dates the badge system to Hooker's command of January to April 1863 and says nothing of June or July); the line is tier inferred."
+}
+},
+"us-3c-1d:0286": {
+"type": "evidence",
+"id": "us-3c-1d:0286",
+"unit_id": "us-3c-1d-ward-20in",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {},
+"total": null,
+"period": "1863-07-02/1863-07-04",
+"scope": "regiment",
+"combined": [
+{
+"kinds": [
+"killed",
+"wounded"
+],
+"total": 152
+}
+]
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-02/1863-07-04",
+"source_id": "IN-1913",
+"report_id": null,
+"offset": 169187,
+"quote": "At Gettysburg it lost 152 officers and men killed and wounded.",
+"note": "Indiana at the fiftieth anniversary (1913), p. 100: 152 killed and wounded; the return has 32 killed (2 + 30) and 114 wounded (9 + 105), 146 killed and wounded, and 10 missing. as_of is 2 to 4 July: the unit's first engagement is 2 July (its own report or Birney's start the fighting 'on the morning of the 2d'; two brigades of the division only marched in and bivouacked on the evening of 1 July, the Third Brigade came up on 2 July), and no source read reports a loss or action of 1 July; the source of this line counts the whole stay (the return it agrees with adds the skirmishes of 4 July).",
+"anchor": [
+{
+"text": "15, 1865. The Twentieth Indiana went to the",
+"offset": 168581
+},
+{
+"text": "It was mustered out at Louisville, Kentucky, on the 1 2th of July, 1865, with 390 men, and 23 officers present for duty.",
+"offset": 169044
+},
+{
+"text": "On the 4th of November.",
+"offset": 172056
+}
+],
+"conflict": {
+"key": "us-3c-1d-ward-20in|casualties|total-loss-at-gettysburg",
+"alt": "C"
+}
+},
+"us-1c:0377": {
+"type": "evidence",
+"id": "us-1c:0377",
+"unit_id": null,
+"unit_name": "12th Vermont",
+"parent_unit_id": "us-1c-3d-stannard",
+"field": "detachment",
+"value": {
+"companies_absent": [],
+"attached": "detailed by order of General Reynolds as guard to the wagon train of the corps in the rear, before the brigade reached the ground",
+"strength_includes_detachment": null,
+"detail": "the regiment under Col. Blunt guarded the corps wagon train"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R069",
+"printed_page": 349,
+"offset": 1208591,
+"quote": "Before reaching the ground, the Twelfth Regiment, under command of Colonel Blunt, and Fifteenth Regiment, under command of Colonel Proctor, were detailed, by order of General Reynolds, as guard to the wagon train of the corps in the rear.",
+"note": "Stannard, 4 July 1863 (p. 349). The table marks the regiment \"Guarding trains, and not engaged in the battle\" (roster line). The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863."
+},
+"us-1c:0439": {
+"type": "evidence",
+"id": "us-1c:0439",
+"unit_id": "us-1c-3d-stannard",
+"field": "strength",
+"value": {
+"low": 2500,
+"high": 2500,
+"men": "not_stated",
+"scope": "Stannard's brigade, reenforcement of the army",
+"text_figure": "2,500",
+"note": "Editors of Battles and Leaders: an estimate of the reenforcement, not a return."
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-30/1863-07-03",
+"source_id": "BL-3",
+"part": null,
+"report_id": "BL3-S043",
+"printed_page": 439,
+"offset": 1889406,
+"quote": "Stannard's brigade to First Corps 2,500",
+"conflict": {
+"key": "us-1c-3d-stannard|strength|estimate",
+"alt": "B"
+},
+"note": "Battles and Leaders vol. 3, \"The Opposing Forces at Gettysburg\", relative strength of the armies: the editors' estimate of the reenforcements that joined between 30 June and 3 July.",
+"anchor": [
+{
+"text": "After making a liberal allowance for losses by sickness, straggling, guards to prisoners and casualties in the various encounters between June ist and June 30th inclusive, it seems reasonable to conclude that General Lee Itml at his eoinmand on the field of battle, from first to last, an army numberiny at least 70,000 men of all arms.",
+"offset": 1892975
+},
+{
+"text": "Curtis meanwhile moved without opposition from Elkhorn into northeastern Arkansas, and on the 3d of May occupied Batesville, a small town on White River within ninety miles of Little Rock.",
+"offset": 1894887
+}
+]
+},
+"us-1c:0465": {
+"type": "evidence",
+"id": "us-1c:0465",
+"unit_id": "us-1c-2d-paul-16me",
+"field": "strength",
+"value": {
+"low": 292,
+"high": 292,
+"men": "officers_and_men",
+"officers": 25,
+"enlisted": 267,
+"text_figure": "guns 230, men 267, officers 25",
+"note": "Small, The Sixteenth Maine Regiment (1886), the march log of 28 to 29 June: the regiment had marched 38 miles in 25 hours; 230 guns (muskets) are counted apart from the men."
+},
+"basis": "estimate_in_report",
+"basis_note": "figures of the regimental history's march log, which names no return",
+"tier": "documented",
+"as_of": "1863-06-29",
+"source_id": "us-1c:0219",
+"part": null,
+"printed_page": null,
+"offset": 209666,
+"quote": "Number of guns, two hundred and thirty; men, two hundred and sixty-seven; officers, twenty-five.",
+"anchor": [
+{
+"text": "with a bless- SIXTEENTH MAINE REGIMENT. \\\\§ 1863",
+"offset": 206866
+},
+{
+"text": "It is written that as early as the 29th of June General Pleasanton directed General",
+"offset": 240826
+}
+]
+},
+"us-3c-2d:0188": {
+"type": "evidence",
+"id": "us-3c-2d:0188",
+"unit_id": "us-3c-2d-carr-11ma",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "smooth-bore Springfield musket, with a cartridge of three buckshot and a large musket ball",
+"weapon_id": "m1842_smoothbore",
+"share": "all",
+"note": "the regiment at First Bull Run, 21 July 1861 (\"the old mortar fleet\"); the pattern is not named, the kit item is the nearest smooth-bore of Springfield make"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "documented",
+"as_of": "1861-07-21",
+"source_id": "us-3c-2d:0001",
+"report_id": null,
+"offset": 59785,
+"quote": "the old mortar fleet,\" a name given the Eleventh on account of their using a smoothbore Springfield musket, with a cartridge of three buckshot, and a large musket ball",
+"note": "Hutchinson, A Narrative of the Formation and Services of the Eleventh Massachusetts Volunteers (1893), the account of Bull Run. The arms of July 1863 are not stated.",
+"anchor": [
+{
+"text": "other officers. 32 ELEVENTH MASSACHUSETTS VOLUNTEERS. The constant",
+"offset": 58360
+},
+{
+"text": "lieutenant, July 21, 1861. Company B, Paul Revere Guard, Boston, was",
+"offset": 11772
+}
+]
+},
+"cs-cav:0192": {
+"type": "evidence",
+"id": "cs-cav:0192",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 8500,
+"high": 8500,
+"men": "not_stated",
+"scope": "Confederate cavalry including the horse artillery, 9 June",
+"text_figure": "the effective total numbered about 8,500 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0016",
+"report_id": null,
+"offset": 1137200,
+"quote": "on the Confederate side, including the horse artillery, the effective total numbered about 8,500 men",
+"note": "Clark vol. 3, Lieutenant Shaw on the Fifty-ninth North Carolina (Fourth Cavalry) at Brandy Station.",
+"anchor": [
+{
+"text": "5 June General Stuart, surrounded by a",
+"offset": 1134958
+},
+{
+"text": "Sheridan's cavalry at daylight on the 9th. The charge was made, Cox's ISTorth Carolina Brigade",
+"offset": 995569
+}
+],
+"hedge": {
+"word": "about",
+"bound": "approx"
+}
+},
+"cs-cav:0209": {
+"type": "evidence",
+"id": "cs-cav:0209",
+"unit_id": "CS.CAV.6VA",
+"field": "strength",
+"value": {
+"low": 150,
+"high": 150,
+"men": "not_stated",
+"scope": "men got together by the major to meet the attack of 9 June",
+"text_figure": "about 150 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-06-09",
+"source_id": "cs-cav:0003",
+"report_id": null,
+"offset": 255121,
+"quote": "Maj. C. E. Flournoy, hastily getting together about 150 men, came rapidly to the rescue.",
+"note": "History of the Laurel Brigade on the Sixth Virginia at Brandy Station (the passage on Colonel Davis of the 8th New York falling).",
+"hedge": {
+"word": "about",
+"bound": "approx"
+},
+"anchor": [
+{
+"text": "White's cavalry. In a skirmish at Philamount, on the 9th of November, four men of White's Battalion -",
+"offset": 199669
+}
+]
+},
+"army-hq:0022": {
+"type": "evidence",
+"id": "army-hq:0022",
+"unit_id": null,
+"unit_name": "15th New York Engineers (three companies)",
+"parent_unit_id": "us-aop-hq",
+"field": "commander",
+"value": {
+"name": "Walter L. Cassin",
+"rank": "Major",
+"rank_printed": "Maj.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 535863,
+"quote": "15th New York (three companies), Maj. Walter L. Cassin.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.'"
+},
+"army-hq:0043": {
+"type": "evidence",
+"id": "army-hq:0043",
+"unit_id": "default.union.cavalry",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "sabres, originally the regular United States weapon made at the Ames Works; in 1863 a lighter weapon of English make took their place",
+"weapon_id": null,
+"share": null
+},
+{
+"printed": "the Colt's large holster pistol",
+"weapon_id": null,
+"share": null,
+"note": "model not stated"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-01-01/1863-12-31",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 686258,
+"quote": "In 1863, a hghter weapon, of EngHsh make, took their place.",
+"note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891. The quote is the OCR text exactly (hghter is lighter, EngHsh is English); the preceding words read: The sabres were originally the regular United States weapon, made at the Ames Works, Springfield, Mass.; the revolvers are described a few lines below as the Colt's large holster pistol. The quoted passage and its anchors give no day; the quotation names the year 1863 (\"In 1863\") and no month or day; as_of takes the whole year."
+},
+"army-hq:0044": {
+"type": "evidence",
+"id": "army-hq:0044",
+"unit_id": "default.confederate.cavalry",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "English Enfield carbines",
+"weapon_id": null,
+"share": "some",
+"note": "carbine, not the Enfield musketoon"
+},
+{
+"printed": "a carbine made in Richmond, like a short Springfield rifle, made to sling",
+"weapon_id": "richmond_carbine",
+"share": "some"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-01-01/1863-12-31",
+"source_id": "army-hq:0006",
+"report_id": null,
+"offset": 687492,
+"quote": "Some of their regiments had English Enfield carbines, and some were'' armed with a carbine made in Richmond",
+"note": "Crowninshield, a Union officer, describes the Confederate cavalry's arms in general in a chapter of 1891 recollections; it is not dated to July 1863 and is a northern observer's statement, so the line is inferred. No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+},
+"army-hq:0140": {
+"type": "evidence",
+"id": "army-hq:0140",
+"unit_id": "CS.SUP.MEDICAL",
+"field": "dress",
+"kit_field": "accoutrements",
+"value": {
+"items": [
+{
+"printed": "a hospital knapsack framed like the ordinary knapsack, sixteen inches long, fourteen inches wide and six inches deep, with four compartments",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "hospital knapsack issued to the Confederate army"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "army-hq:0077",
+"report_id": null,
+"offset": 307963,
+"quote": "The hospital knapsack which has been issued to tin* Confederate army is framed similarly to the ordinary knapsack, but larger, being sixteen inches long, fourteen inches wide, and six inches deep.",
+"note": "Chisolm, Manual of Military Surgery for the Use of Surgeons in the Confederate States Army, third edition (1864): the hospital knapsack issued to the Confederate army, carried by the surgeon's orderly; the OCR prints 'tin*' for the. A manual of 1864, not a report of the surgeons at Gettysburg; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "cs.sup.medical|dress|accoutrements|sources",
+"alt": "A"
+}
+},
+"cs-art-3c:0059": {
+"type": "evidence",
+"id": "cs-art-3c:0059",
+"unit_id": null,
+"unit_name": "Company B (Patterson), Sumter Battalion",
+"parent_unit_id": "cs-3c-anderson-cutts",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "two Napoleon guns",
+"count": 2,
+"type_id": "napoleon_12pdr_m1857"
+},
+{
+"printed": "four 12-pounder howitzers",
+"count": 4,
+"type_id": "12pdr_howitzer"
+}
+],
+"total": 6,
+"state": "present",
+"scope": "battery"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "OR27-2",
+"part": 2,
+"report_id": "OR27-2-R548",
+"printed_page": 635,
+"offset": 2360982,
+"quote": "at that time of two Napoleon guns and four 12-pounder howitzers",
+"note": "Lane's report: Patterson's battery, consisting at that time of two Napoleon guns and four 12-pounder howitzers, with one 12-pounder howitzer of Ross' battery, was sent on the morning of 2 July to General Wilcox.",
+"anchor": [
+{
+"text": "With these guns immediately under my command, I took part in the actions of the 2d and ;3d instant, being at all times during the engagement siibjectcd to a very heavy fire, chiefly from Napoleon guns.",
+"offset": 2361691
+}
+]
+},
+"us-2c-1d:0118": {
+"type": "evidence",
+"id": "us-2c-1d:0118",
+"unit_id": null,
+"unit_name": "Second Army Corps general headquarters (staff)",
+"parent_unit_id": "us-2c",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"officers": 3
+},
+"missing": {},
+"total": 3,
+"period": "1863-07-01/1863-07-04",
+"scope": "corps headquarters staff",
+"row": [
+null,
+null,
+3,
+null,
+null,
+null,
+3
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Staff"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 175,
+"offset": 583767,
+"quote": "GENERAL HEADQUAKTERS. Staff 3 a",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 199,
+"dpi": 300
+},
+"checks": [
+"the one figure equals the printed aggregate 3"
+],
+"note": "Row \"Staff\" under General Headquarters of the Second Army Corps (OR27-1-R013 p. 175): three officers wounded."
+},
+"us-5c:0213": {
+"type": "evidence",
+"id": "us-5c:0213",
+"unit_id": "us-5c-1d-sweitzer-62pa",
+"field": "strength",
+"value": {
+"low": 426,
+"high": 426,
+"men": "officers_and_men",
+"officers": 26,
+"enlisted": 400,
+"scope": "regiment"
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1080,
+"offset": 1606314,
+"quote": "Sixty-second Pennsylvania Infantry: This regi ment was mustered in July 4, 1861, and mustered out July 13, 1864. It carried into action at Gettysburg 26 officers and 400 men.",
+"note": "Letter of the Adjutant General's Office of 17 May 1888 (Pennsylvania at Gettysburg): the regiment carried into action 26 officers and 400 men. The same figures stand in the inclosure of Sweitzer's report (before the action of 2 July: 26 officers, 400 enlisted, 426).",
+"anchor": [
+{
+"text": "Pa.: SIR: In reply to your letter of the 2d inst., by the hands of Colonel L.",
+"offset": 1598917
+}
+]
+}
+}

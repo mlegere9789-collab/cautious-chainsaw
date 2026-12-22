@@ -1,0 +1,290 @@
+{
+ "f": "roster-qa-verdict/1",
+ "page": "supplementtoannu00main/681",
+ "levels": "NR",
+ "stratum": "ME-IDX-other",
+ "family": "ME-IDX",
+ "layout": "cols",
+ "kind": "other",
+ "draw_position": 3,
+ "in_lowest_decile": false,
+ "printed_page": 669,
+ "rows_stored": 17,
+ "rows_checked": 17,
+ "rows_in_error": 2,
+ "rows_ok": 15,
+ "rows_flagged_ocr_uncertain": 1,
+ "errors": [
+  {
+   "i": 10,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'Britto William II' printed 'Britto William H' (2d Battery, 1 Mounted Artillery)",
+   "rid": "2nd-maine-battery-b#313",
+   "flagged_ocr_uncertain": false,
+   "flag_codes": [],
+   "gates": [
+    "R-G1"
+   ]
+  },
+  {
+   "i": 11,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'Briue William' printed 'Brine William' (3rd Infantry)",
+   "rid": "3rd-maine-infantry#2377",
+   "flagged_ocr_uncertain": false,
+   "flag_codes": [],
+   "gates": [
+    "R-G1"
+   ]
+  }
+ ],
+ "form_only": [],
+ "unverifiable": [],
+ "missed_lines": [
+  "one printed line of the 1st Maine Cavalry has no stored row: the 'Same | do | C | 1 | Cavalry.' line under 'Briggs Elijah H' (the man above stands in 'D. C. Cavalry', the Same line in '1 Cavalry')"
+ ],
+ "notes": [
+  "the three 'Same' rows (3, 7, 8, 15) carry the printed word 'Same'; to which man they belong is read from the line above in print and is not in the stored row (flag S of the file)"
+ ],
+ "reader": "full level without dates; full page at 200 dpi (1 Read); all 17 stored rows (all filed to units) compared with the printed index lines (name, rank, company, regiment, corps); all printed lines whose regiment cell is one of the 14 units were looked for in the stored rows",
+ "tesseract_prescreen": {
+  "agree": 4,
+  "near": 0,
+  "suspect": 13,
+  "unstored_lines": 39
+ },
+ "read": {
+  "pdf_sha256": "cc4dd37fa553565deee261772b9c78c94d1191bb7ca5ea75caa8f913b3150ae7",
+  "pdf_page": 677,
+  "view_png_sha256": "d64a43bb09bbfb8248d1d24e09c9b93a30a3c7d837e699811421c4c835e208bc",
+  "render300_sha256": "d21727fe151bf7ff382d6122749299cb73f4dcd295501e00f8b40b884319f956",
+  "tess_sha256": "284bab968320afb827838bdf902107e000485ed3bd26edb783b444400bd1c261",
+  "right_page": true,
+  "share_in_pinned_leaf": 0.963
+ },
+ "rows_listed": [
+  {
+   "i": 0,
+   "rid": "16th-maine-infantry#2202",
+   "name": "Briggs Edward",
+   "off": 1553951,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "48a5404cf0e9d574d3e249af583ab179f0ca6cd9e09a0471a6c314c9740ef4c3"
+  },
+  {
+   "i": 1,
+   "rid": "16th-maine-infantry#2203",
+   "name": "Same",
+   "off": 1553977,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [
+    "S"
+   ],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "f9e4dd29753f08cdda316b1aa94b472ac5a2fd36431a472e21bc09aed29191eb"
+  },
+  {
+   "i": 2,
+   "rid": "17th-maine-infantry#1919",
+   "name": "Brine John",
+   "off": 1554812,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "6dea5a22791e40903612fb2b8a362cd7228ffdacfbed516c14c623b1b5142a8f"
+  },
+  {
+   "i": 3,
+   "rid": "17th-maine-infantry#1920",
+   "name": "Same",
+   "off": 1555303,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [
+    "S"
+   ],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "aeb7f646231bf459e9bd90ee0c6f71d8dc46452f8a7a571e0d9b370d10ffd432"
+  },
+  {
+   "i": 4,
+   "rid": "19th-maine-infantry#1997",
+   "name": "Briggs Justus C",
+   "off": 1554420,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "dabfa94d04708ff79e1cfdbb5ce130f8fbe77911e981df7987ebc45423e69a99"
+  },
+  {
+   "i": 5,
+   "rid": "1st-maine-cavalry#2703",
+   "name": "Brier Francis",
+   "off": 1553541,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "4db7cdbbc69a19dd2a1a941407781b0e14ea310366f37c7daf51663f9db725b4"
+  },
+  {
+   "i": 6,
+   "rid": "20th-maine-infantry#2027",
+   "name": "Briggs Albion D",
+   "off": 1553696,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "Private",
+   "co": "",
+   "remarks_sha256": "c037709d4636b3a64c9bc9bd33a6a9d3bba42a3c8575ea42a1430d57b6b71d5f"
+  },
+  {
+   "i": 7,
+   "rid": "20th-maine-infantry#2028",
+   "name": "Same",
+   "off": 1553737,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [
+    "S"
+   ],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "4d79a5ad376691784725657bac6b96a4d8dfdfd71a5fb7e125b879c1bab9b858"
+  },
+  {
+   "i": 8,
+   "rid": "20th-maine-infantry#2029",
+   "name": "Same",
+   "off": 1553993,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [
+    "R",
+    "S"
+   ],
+   "rank": "do ^",
+   "co": "",
+   "remarks_sha256": "206bfa88059d8cf8547f4396ce2718396bdd20266e066bcd4d8e4c37154e768f"
+  },
+  {
+   "i": 9,
+   "rid": "20th-maine-infantry#2030",
+   "name": "Briggs John P",
+   "off": 1554386,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "c2513f6d0209f9b31e144640bc6042790bef89feceaee69b15a2ff3e0472b521"
+  },
+  {
+   "i": 10,
+   "rid": "2nd-maine-battery-b#313",
+   "name": "Britto William II",
+   "off": 1555349,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "58c30d1bcc1096d75425603b5ae10802cf8fcc70bf1ed26a17ea023af3783507"
+  },
+  {
+   "i": 11,
+   "rid": "3rd-maine-infantry#2377",
+   "name": "Briue William",
+   "off": 1554904,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "3b64f4e79b939eae001240862926e92d06e4398cff47d8ba2e2ffd80c8a629e0"
+  },
+  {
+   "i": 12,
+   "rid": "3rd-maine-infantry#2378",
+   "name": "Britten James",
+   "off": 1555271,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "3b64f4e79b939eae001240862926e92d06e4398cff47d8ba2e2ffd80c8a629e0"
+  },
+  {
+   "i": 13,
+   "rid": "4th-maine-infantry#2084",
+   "name": "Broadway Joseph",
+   "off": 1555540,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "d7e71875775a917694a9f8543c378f9b5c7423380400f904cdd239f0226b7059"
+  },
+  {
+   "i": 14,
+   "rid": "7th-maine-infantry#2120",
+   "name": "Briggs Duncan",
+   "off": 1553836,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "8af559877674aeb497e6e53ef9aeeb38ca9329deadd77e05eacaecdcfbf25182"
+  },
+  {
+   "i": 15,
+   "rid": "7th-maine-infantry#2121",
+   "name": "Same",
+   "off": 1553861,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [
+    "S"
+   ],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "103f1efa1a52386bab7e9237cb5923e3d2e902bbd0b7ab698cf5871d74480ff8"
+  },
+  {
+   "i": 16,
+   "rid": "7th-maine-infantry#2122",
+   "name": "Broad Augustus",
+   "off": 1555441,
+   "text_id": "ME-SUPP-1867.1867",
+   "flag_codes": [],
+   "rank": "do",
+   "co": "",
+   "remarks_sha256": "aaf9cdd96f4eff86e50725350d8c887f2dc1905e67fe52a0d0fb80a14a062340"
+  }
+ ],
+ "verdict_utc": "2026-11-14T01:02:03Z",
+ "tesseract_status": {
+  "0": "AGREE",
+  "1": "AGREE",
+  "2": "SUSPECT",
+  "3": "SUSPECT",
+  "4": "AGREE",
+  "5": "SUSPECT",
+  "6": "SUSPECT",
+  "7": "SUSPECT",
+  "8": "SUSPECT",
+  "9": "SUSPECT",
+  "10": "SUSPECT",
+  "11": "SUSPECT",
+  "12": "SUSPECT",
+  "13": "SUSPECT",
+  "14": "SUSPECT",
+  "15": "SUSPECT",
+  "16": "AGREE"
+ },
+ "snapshot": "hashes of the remarks added afterwards from the current files; the unit files of this item are unchanged since the frame was built (sha256 of the raw lines equal to data2/qa/frame.json)"
+}

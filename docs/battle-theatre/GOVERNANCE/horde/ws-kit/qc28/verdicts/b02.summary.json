@@ -1,0 +1,105 @@
+{
+ "batch": "b02",
+ "lines": 68,
+ "by_sample": {
+  "main": {
+   "ok": 33,
+   "borderline": 6
+  },
+  "s1": {
+   "ok": 17,
+   "borderline": 3,
+   "unreadable": 2,
+   "defect": 1
+  },
+  "s2": {
+   "ok": 5,
+   "borderline": 1
+  }
+ },
+ "by_verdict": {
+  "ok": 55,
+  "borderline": 10,
+  "unreadable": 2,
+  "defect": 1
+ },
+ "defects": [
+  {
+   "id": "us-3c-1d:0242",
+   "sample": "s1",
+   "class": "note states what the source does not say (cannonade for skirmishing)"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "army-hq:0151",
+   "sample": "main",
+   "class": "as_of null though note dates the passage"
+  },
+  {
+   "id": "us-2c-2d3d:0515",
+   "sample": "s1",
+   "class": "note carries edit history"
+  },
+  {
+   "id": "army-hq:0223",
+   "sample": "main",
+   "class": "as_of too wide / same fact as army-hq:0196"
+  },
+  {
+   "id": "us-1c:0292",
+   "sample": "main",
+   "class": "value.note mis-describes the rows"
+  },
+  {
+   "id": "cs-hood:0149",
+   "sample": "s2",
+   "class": "as_of too wide for a strength at entry"
+  },
+  {
+   "id": "army-hq:0193",
+   "sample": "s1",
+   "class": "as_of null / printed hour dropped from note"
+  },
+  {
+   "id": "us-6c:0249",
+   "sample": "s1",
+   "class": "anchor does not support the claim"
+  },
+  {
+   "id": "us-3c-1d:0265",
+   "sample": "main",
+   "class": "value drops printed datum (absent sick)"
+  },
+  {
+   "id": "us-2c-1d:0077",
+   "sample": "main",
+   "class": "order asserted though note says order unknown"
+  },
+  {
+   "id": "us-3c-2d:0091",
+   "sample": "main",
+   "class": "value drops printed datum (wounded, slight, in the arm)"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-1c:0401",
+   "sample": "s1",
+   "reason": "scan not held (day digits)",
+   "why": "Small, Sixteenth Maine (1886) is not held as a scan (qc25/SCANLESS-FIGURES lists us-1c:0401: anchors 1863 and 12 are text-layer only). Text layer is consistent: margin date \"June 12.\" before \"The regiment began its march with two hundred eighty-one men, thirty-two officers, and two hundred sixty-thr"
+  },
+  {
+   "id": "us-3c-1d:0388",
+   "sample": "s1",
+   "reason": "scan not held (day digits)",
+   "why": "Craft, History of the 141st Pennsylvania (1885) is not held as a scan (qc25/SCANLESS-FIGURES lists us-3c-1d:0388). Text layer is consistent with the value, tier and as_of: head \"53\" precedes; \"At dress parade in the evening of Saturday, March 7th, the Colonel of the regiment informed the men that he"
+  }
+ ],
+ "notes": [
+  "cs-art-1c:0130 is drawn twice (main and s1): same line, two verdict rows.",
+  "All scan readings made from the held OR27-1/2 PDFs and the held state-volume PDFs (Alexander, Fox, Bates v3, PA at Gettysburg v1 and v2, NY at Gettysburg v1 and v3, Weygant, Under the Red Patch, Roster of Wisconsin) at 200-300 dpi renders in a private scratch directory; renders deleted.",
+  "Not held as scans (qc25/SCANLESS-FIGURES): Small 16th Maine (us-1c:0401), Craft 141st PA (us-3c-1d:0388), Cudworth 1st Mass (us-3c-2d:0091, read on the text layer: running heads 392-402 give p.396).",
+  "Stored crops under digit-reads/ viewed for cs-pickett-0015, us-1c-0344, cs-hood-0149, cs-mclaws-0014, cs-mclaws-0167, cs-heth-0025, cs-anderson-0055, army-hq-0016: each shows the located row and the corrected token."
+ ]
+}

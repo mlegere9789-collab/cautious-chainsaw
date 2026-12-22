@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-20",
+ "cards_in_queue": 18718,
+ "cards_read_by_first_third_files": 10247,
+ "cards_read_by_second_third_files": 5395,
+ "cards_read_by_last_third_files": 5038,
+ "sum_of_the_three": 20680,
+ "cards_covered_by_at_least_one_reading": 18329,
+ "cards_counted_twice_or_more_in_the_sum": 2351,
+ "cards_read_by_one_reading": 15977,
+ "cards_read_by_two_or_three_readings": 2352,
+ "cards_in_no_verdict_file": 389,
+ "groups_in_no_verdict_file": 331,
+ "uncovered_by_lowest_gap": {
+  "us-cav:0214": 1,
+  "us-cav:0215": 1,
+  "us-cav:0218": 387
+ },
+ "closing_verdict_groups": {
+  "N": 93,
+  "U": 178,
+  "P": 49,
+  "S": 11
+ },
+ "closing_verdict_cards": {
+  "N": 124,
+  "U": 197,
+  "P": 50,
+  "S": 18
+ },
+ "statements_entered": {
+  "us-cav": 4,
+  "us-art-corps": 1
+ },
+ "reading_quality": {
+  "first": {
+   "n": 200,
+   "misses": 1,
+   "upper95": 0.0275
+  },
+  "second": {
+   "n": 200,
+   "misses": 1,
+   "upper95": 0.0275
+  },
+  "third": {
+   "n": 200,
+   "misses": 0,
+   "upper95": 0.0183
+  },
+  "all": {
+   "n": 600,
+   "misses": 2,
+   "upper95": 0.012
+  }
+ },
+ "recall_of_the_context_search": {
+  "recall": 0.6633,
+  "interval95": [
+   0.6068,
+   0.7166
+  ],
+  "status": "provisional (the recall measurement of another reading is pending)"
+ },
+ "doc": "ctx-read/closing: reconcile.py (coverage by text segment, unit and gap), uncovered.json, verdicts-closing.jsonl (the closing reading), gap_counts.py/gap_counts.json (per-gap counts derived from the union), sample.py/quality_sample.json/quality_result.json (reading-quality check), apply_closing.py"
+}

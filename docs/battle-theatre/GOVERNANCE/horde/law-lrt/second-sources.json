@@ -1,0 +1,723 @@
+{
+ "_doc": "Second sources for the clocks and places of Law's brigade on 2 July 1863 (DEC-LAW3): for each moment, the witness groups (Oates's report, article and book are ONE witness; Longstreet's report, paper and book ONE; Hood's letter and its reprint ONE), what each prints (a clock, a gazetteer place, whether the quote puts the unit AT the place), and whether two INDEPENDENT witnesses print the same clock (within 15 minutes) with the same non-road gazetteer place at which the unit stands. A stop needs that pair (plan: two independent sources, or one Tier 1; the builder: a printed clock, a place that is not a road, the name in the quote). None of the moments has it. Nothing here writes the placement chain.",
+ "agree_minutes": 15,
+ "fixture": {
+  "admissible": true,
+  "clock_agreeing_pairs_of_independent_witnesses": [
+   [
+    "fixture-a",
+    "fixture-b",
+    "16:00",
+    "16:05"
+   ]
+  ],
+  "id": "FIXTURE",
+  "independent_witnesses": 2,
+  "pairs_agreeing_on_clock_and_place_at": [
+   [
+    "fixture-a",
+    "fixture-b",
+    "16:00",
+    "16:05",
+    "GZ-009"
+   ]
+  ],
+  "unit": "fixture",
+  "what": "constructed: two independent witnesses print the same clock with the same non-road gazetteer place, the unit at it (not a source)",
+  "witnesses": [
+   {
+    "citations": [],
+    "clock_hhmm": "16:00",
+    "clock_is_of_this_moment": true,
+    "clock_printed": "about 4 p. m.",
+    "gazetteer_kind": "hill",
+    "gazetteer_name": "Little Round Top",
+    "gazetteer_ref": "GZ-009",
+    "group": "fixture-a",
+    "note": "constructed",
+    "place_is_a_road": false,
+    "place_printed": "Little Round Top",
+    "place_too_broad": false,
+    "prints_a_clock": true,
+    "prints_a_gazetteer_place": true,
+    "qualifies": true,
+    "unit_at_place": true,
+    "who": "constructed witness A"
+   },
+   {
+    "citations": [],
+    "clock_hhmm": "16:05",
+    "clock_is_of_this_moment": true,
+    "clock_printed": "4 o'clock",
+    "gazetteer_kind": "hill",
+    "gazetteer_name": "Little Round Top",
+    "gazetteer_ref": "GZ-009",
+    "group": "fixture-b",
+    "note": "constructed",
+    "place_is_a_road": false,
+    "place_printed": "Little Round Top",
+    "place_too_broad": false,
+    "prints_a_clock": true,
+    "prints_a_gazetteer_place": true,
+    "qualifies": true,
+    "unit_at_place": true,
+    "who": "constructed witness B"
+   }
+  ],
+  "witnesses_printing_a_clock": [
+   "fixture-a",
+   "fixture-b"
+  ],
+  "witnesses_printing_a_gazetteer_place": [
+   "fixture-a",
+   "fixture-b"
+  ],
+  "witnesses_with_clock_and_place_at": [
+   "fixture-a",
+   "fixture-b"
+  ]
+ },
+ "moments": [
+  {
+   "admissible": false,
+   "clock_agreeing_pairs_of_independent_witnesses": [],
+   "id": "M1",
+   "independent_witnesses": 4,
+   "pairs_agreeing_on_clock_and_place_at": [],
+   "unit": "cs-1c-hood-law",
+   "what": "Law's brigade reaches the field (2 July): the hour and the place of its arrival",
+   "witnesses": [
+    {
+     "citations": [
+      "lo_noon",
+      "ls78_eleven",
+      "ls78_forty",
+      "lg96_eleven"
+     ],
+     "clock_hhmm": "12:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "about noon",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "longstreet",
+     "note": "'joined about noon on the 2d' (1863); in 1878 and 1896 an order at about 11 o'clock and a wait of 40 or 30 minutes; no place for the brigade",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Longstreet (report 1863 R430; paper 1878; book 1896: one witness)"
+    },
+    {
+     "citations": [
+      "bl_span_noon"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": "shortly before noon",
+     "gazetteer_kind": "line",
+     "gazetteer_name": "Chambersburg Pike",
+     "gazetteer_ref": "GZ-040",
+     "group": "law",
+     "note": "'shortly before noon'; the other brigades were resting 'about a mile from the town, on the Chambersburg road' when he arrived, a road, and the brigade is not said to stand there",
+     "place_is_a_road": true,
+     "place_printed": "on the Chambersburg road",
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Law (B&L-3, 1886)"
+    },
+    {
+     "citations": [
+      "o78_span_arr",
+      "o05_span_arr"
+     ],
+     "clock_hhmm": "14:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "about 2 o'clock",
+     "gazetteer_kind": "ridge",
+     "gazetteer_name": "Seminary Ridge",
+     "gazetteer_ref": "GZ-073",
+     "group": "oates",
+     "note": "'within sight of Gettysburg at about 2 o'clock'; 'on Seminary Ridge' is where Lee and Longstreet stood, in front of the brigade",
+     "place_is_a_road": false,
+     "place_printed": "Seminary Ridge",
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Oates (SHSP-6 1878; book 1905: one witness)"
+    },
+    {
+     "citations": [
+      "sc_330"
+     ],
+     "clock_hhmm": "15:30",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "3.30 p. m.",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "scruggs",
+     "note": "'arrived at the scene of action at 3.30 p. m.': the field of the fight, no place name",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Scruggs (4th Alabama, report 1863 R443)"
+    }
+   ],
+   "witnesses_printing_a_clock": [
+    "longstreet",
+    "oates",
+    "scruggs"
+   ],
+   "witnesses_printing_a_gazetteer_place": [
+    "oates"
+   ],
+   "witnesses_with_clock_and_place_at": []
+  },
+  {
+   "admissible": false,
+   "clock_agreeing_pairs_of_independent_witnesses": [
+    [
+     "law",
+     "bryan",
+     "16:00",
+     "16:00"
+    ]
+   ],
+   "id": "M2",
+   "independent_witnesses": 5,
+   "pairs_agreeing_on_clock_and_place_at": [],
+   "unit": "cs-1c-hood-law",
+   "what": "Hood's line stands formed for the attack (the right of the line is Law's brigade): the hour and the place",
+   "witnesses": [
+    {
+     "citations": [
+      "bl_span_past4"
+     ],
+     "clock_hhmm": "16:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "past 4 o'clock",
+     "gazetteer_kind": "hill",
+     "gazetteer_name": "Big Round Top",
+     "gazetteer_ref": "GZ-010",
+     "group": "law",
+     "note": "'the Emmitsburg road in front of Round Top' (the road is a gazetteer line; 'in front of' the hill is across the valley)",
+     "place_is_a_road": false,
+     "place_printed": "in front of Round Top",
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Law (B&L-3, 1886)"
+    },
+    {
+     "citations": [
+      "o05_span_formed",
+      "o78_span_34"
+     ],
+     "clock_hhmm": "15:30",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "about 3.30 o'clock",
+     "gazetteer_kind": "hill",
+     "gazetteer_name": "Big Round Top",
+     "gazetteer_ref": "GZ-010",
+     "group": "oates",
+     "note": "1905: about 3.30; 1878: 'between three and four o'clock'; the right of the line 'directly opposite' the mountain, 'considerably in advance and north of' the Emmitsburg road",
+     "place_is_a_road": false,
+     "place_printed": "directly opposite to the center of the Great Round Top Mountain",
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Oates (SHSP-6 1878; book 1905: one witness)"
+    },
+    {
+     "citations": [
+      "br_4"
+     ],
+     "clock_hhmm": "16:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "About 4 p. m.",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "bryan",
+     "note": "'General Hood's division was drawn up in line of battle, fronting the heights occupied by the enemy': no place name",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Bryan (5th Texas, report 1863 R456)"
+    },
+    {
+     "citations": [
+      "lo_4pm"
+     ],
+     "clock_hhmm": "16:00",
+     "clock_is_of_this_moment": false,
+     "clock_printed": "about 4 p. m.",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "longstreet",
+     "note": "the 'about 4 p. m.' is McLaws's division in position; Hood's division 'was moved on farther to our right' with no hour",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Longstreet (report 1863 R430)"
+    },
+    {
+     "citations": [
+      "ho_three"
+     ],
+     "clock_hhmm": "15:00",
+     "clock_is_of_this_moment": false,
+     "clock_printed": "about three o'clock",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "hood",
+     "note": "the clock of the decision to move to the extreme right and of the start of the march, not of the line; the letter names no place for the line and never names Law",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Hood (letter of 1875)"
+    }
+   ],
+   "witnesses_printing_a_clock": [
+    "bryan",
+    "law",
+    "oates"
+   ],
+   "witnesses_printing_a_gazetteer_place": [
+    "law",
+    "oates"
+   ],
+   "witnesses_with_clock_and_place_at": []
+  },
+  {
+   "admissible": false,
+   "clock_agreeing_pairs_of_independent_witnesses": [
+    [
+     "oates",
+     "longstreet",
+     "15:30",
+     "15:30"
+    ]
+   ],
+   "id": "M3",
+   "independent_witnesses": 6,
+   "pairs_agreeing_on_clock_and_place_at": [],
+   "unit": "cs-1c-hood-law",
+   "what": "The attack steps off: the hour and the place the regiments leave",
+   "witnesses": [
+    {
+     "citations": [
+      "bl_near5",
+      "bl_span_near5"
+     ],
+     "clock_hhmm": "17:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "near 5 o'clock",
+     "gazetteer_kind": "hill",
+     "gazetteer_name": "Big Round Top",
+     "gazetteer_ref": "GZ-010",
+     "group": "law",
+     "note": "'It was near 5 o'clock p. m. when we advanced to the attack'; the base of Round Top is where the troops were 'then' in the woods after the advance",
+     "place_is_a_road": false,
+     "place_printed": "the base of Round Top",
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Law (B&L-3, 1886)"
+    },
+    {
+     "citations": [
+      "wo_4"
+     ],
+     "clock_hhmm": "16:00",
+     "clock_is_of_this_moment": false,
+     "clock_printed": "about 4 p. m.",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "work",
+     "note": "the Texas Brigade's order to advance",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Work (1st Texas, report 1863)"
+    },
+    {
+     "citations": [
+      "ma_4"
+     ],
+     "clock_hhmm": "16:00",
+     "clock_is_of_this_moment": false,
+     "clock_printed": "about 4 o'clock",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "manning",
+     "note": "the Texas Brigade's order to move",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Manning (3rd Arkansas, report 1863)"
+    },
+    {
+     "citations": [
+      "ba_430"
+     ],
+     "clock_hhmm": "16:30",
+     "clock_is_of_this_moment": false,
+     "clock_printed": "about 4.30 p. m.",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "bane",
+     "note": "the 4th Texas ordered to advance",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Bane (4th Texas, report 1863)"
+    },
+    {
+     "citations": [
+      "o05_span_330",
+      "o05_plum"
+     ],
+     "clock_hhmm": "15:30",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "about 3.30 o'clock",
+     "gazetteer_kind": "area",
+     "gazetteer_name": "Plum Run",
+     "gazetteer_ref": "GZ-065",
+     "group": "oates",
+     "note": "'about 3.30 o'clock P M., both battalions of artillery opened fire', 'within a few minutes' the line advanced (1878: 'between three and four'); the valley of Plum Run is crossed, not stood in",
+     "place_is_a_road": false,
+     "place_printed": "the open valley of Plum Run",
+     "place_too_broad": true,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Oates (book 1905; article 1878)"
+    },
+    {
+     "citations": [
+      "lg_bl3_330"
+     ],
+     "clock_hhmm": "15:30",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "half-past 3 o",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "longstreet",
+     "note": "'the advance was ordered at half-past 3 o'clock in the afternoon' (the First Corps' two divisions); no gazetteer place for Law's brigade",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Longstreet (B&L-3, 1886; report 1863; paper 1878; book 1896: one witness)"
+    }
+   ],
+   "witnesses_printing_a_clock": [
+    "law",
+    "longstreet",
+    "oates"
+   ],
+   "witnesses_printing_a_gazetteer_place": [
+    "law",
+    "oates"
+   ],
+   "witnesses_with_clock_and_place_at": []
+  },
+  {
+   "admissible": false,
+   "clock_agreeing_pairs_of_independent_witnesses": [],
+   "id": "M4",
+   "independent_witnesses": 2,
+   "pairs_agreeing_on_clock_and_place_at": [],
+   "unit": "cs-1c-hood-law-15al",
+   "what": "The 15th and 47th Alabama on the summit of Big Round Top",
+   "witnesses": [
+    {
+     "citations": [
+      "oa_top",
+      "o78_top",
+      "o05_obs"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": null,
+     "gazetteer_kind": "hill",
+     "gazetteer_name": "Big Round Top",
+     "gazetteer_ref": "GZ-010",
+     "group": "oates",
+     "note": "the regiment is at the place, in three texts of one witness; no clock is printed with it",
+     "place_is_a_road": false,
+     "place_printed": "the top and the highest point on top of Round Top",
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": true,
+     "who": "Oates (report 1863 R444; article 1878; book 1905: one witness)"
+    },
+    {
+     "citations": [
+      "ch_slope"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": null,
+     "gazetteer_kind": "hill",
+     "gazetteer_name": "Big Round Top",
+     "gazetteer_ref": "GZ-010",
+     "group": "chamberlain",
+     "note": "the enemy, not named, is driven up the western slope after the charge; prisoners were 'mainly from the Fifteenth and Forty-seventh Alabama'; no clock",
+     "place_is_a_road": false,
+     "place_printed": "slope of the Great Round Top",
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Chamberlain (20th Maine, report 1863 R196)"
+    }
+   ],
+   "witnesses_printing_a_clock": [],
+   "witnesses_printing_a_gazetteer_place": [
+    "chamberlain",
+    "oates"
+   ],
+   "witnesses_with_clock_and_place_at": []
+  },
+  {
+   "admissible": false,
+   "clock_agreeing_pairs_of_independent_witnesses": [
+    [
+     "perry",
+     "maine1898",
+     "17:00",
+     "17:00"
+    ]
+   ],
+   "id": "M5",
+   "independent_witnesses": 3,
+   "pairs_agreeing_on_clock_and_place_at": [],
+   "unit": "cs-1c-hood-law-44al",
+   "what": "The 44th Alabama at Devil's Den or on the heights beyond Plum Run",
+   "witnesses": [
+    {
+     "citations": [
+      "pe_5"
+     ],
+     "clock_hhmm": "17:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "past .5 p. m.",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "perry",
+     "note": "the OCR prints '.5 p. m.'; 'the heights' are not named; Benning's right laps the regiment's left",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Perry (44th Alabama, report 1863 R445)"
+    },
+    {
+     "citations": [
+      "mn_span_44"
+     ],
+     "clock_hhmm": "17:00",
+     "clock_is_of_this_moment": true,
+     "clock_printed": "nearly 5 o'clock",
+     "gazetteer_kind": "area",
+     "gazetteer_name": "Devil's Den",
+     "gazetteer_ref": "GZ-011",
+     "group": "maine1898",
+     "note": "the regiment appeared in the edge of the wood about two hundred yards from Devil's Den, in the growth fringing Plum Run",
+     "place_is_a_road": false,
+     "place_printed": "Devil's Den",
+     "place_too_broad": false,
+     "prints_a_clock": true,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Maine at Gettysburg (1898, compiler)"
+    },
+    {
+     "citations": [
+      "o05_den"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": null,
+     "gazetteer_kind": "area",
+     "gazetteer_name": "Devil's Den",
+     "gazetteer_ref": "GZ-011",
+     "group": "oates",
+     "note": "the 44th 'was directed to the left to attack the Devil's Den'; no clock",
+     "place_is_a_road": false,
+     "place_printed": "the Devil's Den",
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Oates (book 1905)"
+    }
+   ],
+   "witnesses_printing_a_clock": [
+    "maine1898",
+    "perry"
+   ],
+   "witnesses_printing_a_gazetteer_place": [
+    "maine1898",
+    "oates"
+   ],
+   "witnesses_with_clock_and_place_at": []
+  },
+  {
+   "admissible": false,
+   "clock_agreeing_pairs_of_independent_witnesses": [],
+   "id": "M6",
+   "independent_witnesses": 3,
+   "pairs_agreeing_on_clock_and_place_at": [],
+   "unit": "cs-1c-hood-law",
+   "what": "The night of 2 July: where the regiments lay",
+   "witnesses": [
+    {
+     "citations": [
+      "sc_night"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": "about dark",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "scruggs",
+     "note": "'remained in the enemy's front, some 200 yards distant, during the night': no place name",
+     "place_is_a_road": false,
+     "place_printed": null,
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Scruggs (4th Alabama, report 1863 R443)"
+    },
+    {
+     "citations": [
+      "bl_span_night"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": "At the close of the engagement",
+     "gazetteer_kind": "area",
+     "gazetteer_name": "Devil's Den",
+     "gazetteer_ref": "GZ-011",
+     "group": "law",
+     "note": "the division's right 'extending across Devil's Den and well up on the north-western slope of Round Top'; no clock, and the division, not a regiment",
+     "place_is_a_road": false,
+     "place_printed": "Devil's Den",
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": true,
+     "qualifies": false,
+     "unit_at_place": true,
+     "who": "Law (B&L-3, 1886)"
+    },
+    {
+     "citations": [
+      "o78_span_night",
+      "o05_retire",
+      "o05_bivouac"
+     ],
+     "clock_hhmm": null,
+     "clock_is_of_this_moment": true,
+     "clock_printed": "dark",
+     "gazetteer_kind": null,
+     "gazetteer_name": null,
+     "gazetteer_ref": null,
+     "group": "oates",
+     "note": "1878: 'near to the point from which our advance commenced'; 1905: 'the open field at the foot of the mountain on the line of our advance', 'the valley'; 'dark' is no clock of the builder and no place name is a gazetteer place",
+     "place_is_a_road": false,
+     "place_printed": "the open field at the foot of the mountain",
+     "place_too_broad": false,
+     "prints_a_clock": false,
+     "prints_a_gazetteer_place": false,
+     "qualifies": false,
+     "unit_at_place": false,
+     "who": "Oates (article 1878; book 1905: one witness)"
+    }
+   ],
+   "witnesses_printing_a_clock": [],
+   "witnesses_printing_a_gazetteer_place": [
+    "law"
+   ],
+   "witnesses_with_clock_and_place_at": []
+  }
+ ],
+ "summary": {
+  "admissible": 0,
+  "fixture_is_admissible": true,
+  "moments": 6,
+  "moments_where_a_witness_puts_a_unit_at_a_gazetteer_place_with_a_clock": [],
+  "moments_with_two_independent_clocks_that_agree": [
+   "M2",
+   "M3",
+   "M5"
+  ]
+ }
+}

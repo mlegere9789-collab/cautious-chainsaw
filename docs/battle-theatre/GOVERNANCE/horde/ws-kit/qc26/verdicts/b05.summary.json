@@ -1,0 +1,82 @@
+{
+ "batch": "b05",
+ "reader": "first reader, QC-26",
+ "snapshot": "c08c92faca54b8c32b294f59d7a5935cb86cb213",
+ "lines": 68,
+ "counts": {
+  "ok": 60,
+  "defect": 3,
+  "borderline": 5,
+  "unreadable": 0
+ },
+ "per_sample": {
+  "main": {
+   "ok": 37,
+   "defect": 2,
+   "borderline": 3,
+   "unreadable": 0,
+   "n": 42
+  },
+  "s1": {
+   "ok": 17,
+   "defect": 1,
+   "borderline": 2,
+   "unreadable": 0,
+   "n": 20
+  },
+  "s2": {
+   "ok": 6,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0,
+   "n": 6
+  }
+ },
+ "defects": [
+  {
+   "id": "us-2c-2d3d:0559",
+   "sample": "s1",
+   "class": "note_wrong_page"
+  },
+  {
+   "id": "us-art-reserve-horse:0274",
+   "sample": "main",
+   "class": "day_and_note_wrong"
+  },
+  {
+   "id": "us-cav:0081",
+   "sample": "main",
+   "class": "anchor_wrong_footnote"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-12c:0141",
+   "sample": "main",
+   "class": "as_of_wide_and_report_id"
+  },
+  {
+   "id": "cs-art-1c:0127",
+   "sample": "main",
+   "class": "true_fact_dropped"
+  },
+  {
+   "id": "us-2c-1d:0254",
+   "sample": "s1",
+   "class": "unit_name_word_unprinted"
+  },
+  {
+   "id": "cs-hood:0010",
+   "sample": "s1",
+   "class": "tier_inconsistent"
+  },
+  {
+   "id": "cs-johnson:0154",
+   "sample": "main",
+   "class": "tier_unit_unnamed"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: no line is unreadable. Digit-, ordinal-, day- and name-bearing quotes were read on 300 dpi renders of the scan (OR27-1/2/3 from tmp/kit-plan/or27-pdf; held volumes from tmp/digits2/pdf: Maine at Gettysburg, Pennsylvania at Gettysburg 1914 vols. 2 and 4, Fox, Vermont in the Civil War, History of the First Minnesota, Alexander, SHSP vol. 5). Read on the text layer only (no scan rendered, said in each verdict's evidence): the figures 1,830/1,571 of us-12c:0141 (the sum 320+246+339+319+347 of the sibling footnote on p.815 equals 1,571), OR-25-1 for us-11c:0245 (no scan of that volume is held; the 21 March 1863 circular is confirmed by DEC-QC23-BADGE against the Davis text), Early's Autobiographical Sketch for cs-pender:0154 (no digit decides the claim), the June 12 / July 1 / August 5 tokens of us-11c:0220, the 1 July diary day of us-1c:0068, the dates and quotes of note-only passages (Longstreet/Kershaw for cs-mclaws:0061, Andrews for cs-art-2c:0113, Stannard p.349, Hancock p.368-369, Sawyer p.462).",
+ "method": "quote found at its offset in the held text layer; fields judged against the source and sibling lines of the same unit in the snapshot; scan crops of the quoted passage and, for return rows, column sums checked; DEC-QC18-* to DEC-QC25C-* and DEC-GAP23-* read first (declared conventions not flagged: table-span rows, badge as_of choice, heading-quote image_row lines, Early army-wide arms)."
+}

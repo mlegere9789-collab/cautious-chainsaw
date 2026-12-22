@@ -1,0 +1,110 @@
+{
+ "rows_cut": 180,
+ "elements": 1031,
+ "by_status": {
+  "conflict": 137,
+  "contradicted": 8,
+  "gap": 280,
+  "partial": 313,
+  "plausible_procedural": 84,
+  "verified": 209
+ },
+ "rows_verified_by_rule_v4": [
+  "T2-066",
+  "T2-112",
+  "T2-164",
+  "T2-206",
+  "T2-236",
+  "T2-237"
+ ],
+ "newly_verified_rows": [],
+ "rows_all_elements_verified_but_record_open": [
+  "T2-235"
+ ],
+ "rows_seed_fully_covered": 180,
+ "per_file": {
+  "tlv-t2-1": {
+   "rows": 26,
+   "elements": 160,
+   "by_status": {
+    "conflict": 18,
+    "contradicted": 2,
+    "gap": 46,
+    "partial": 39,
+    "plausible_procedural": 15,
+    "verified": 40
+   }
+  },
+  "tlv-t2-2": {
+   "rows": 24,
+   "elements": 142,
+   "by_status": {
+    "conflict": 28,
+    "contradicted": 1,
+    "gap": 28,
+    "partial": 45,
+    "plausible_procedural": 18,
+    "verified": 22
+   }
+  },
+  "tlv-t2-3": {
+   "rows": 24,
+   "elements": 141,
+   "by_status": {
+    "conflict": 20,
+    "gap": 35,
+    "partial": 58,
+    "plausible_procedural": 5,
+    "verified": 23
+   }
+  },
+  "tlv-t2-4": {
+   "rows": 24,
+   "elements": 134,
+   "by_status": {
+    "conflict": 10,
+    "gap": 44,
+    "partial": 44,
+    "plausible_procedural": 5,
+    "verified": 31
+   }
+  },
+  "tlv-t2-5": {
+   "rows": 24,
+   "elements": 143,
+   "by_status": {
+    "conflict": 21,
+    "contradicted": 1,
+    "gap": 36,
+    "partial": 47,
+    "plausible_procedural": 5,
+    "verified": 33
+   }
+  },
+  "tlv-t2-6": {
+   "rows": 24,
+   "elements": 139,
+   "by_status": {
+    "conflict": 18,
+    "contradicted": 3,
+    "gap": 30,
+    "partial": 47,
+    "plausible_procedural": 19,
+    "verified": 22
+   }
+  },
+  "tlv-t2-7": {
+   "rows": 34,
+   "elements": 172,
+   "by_status": {
+    "conflict": 22,
+    "contradicted": 1,
+    "gap": 61,
+    "partial": 33,
+    "plausible_procedural": 17,
+    "verified": 38
+   }
+  }
+ },
+ "note": "rows_verified_by_rule_v4: rows of the series that the unchanged rule makes verified (they were verified before the cut and stay verified; none is new). rows_all_elements_verified_but_record_open: every element verified, the record itself carries scenarios or a partial verdict, so rule v4 keeps the row open; no record was edited."
+}

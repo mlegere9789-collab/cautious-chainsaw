@@ -1,0 +1,9 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 2.06, 4 CPUs
+FAIL    baseline.walkguard     10/18 (+6 skipped) 2 failed  143.7 s  load 2.06>3.93  tiles 106/300  walkthrough guard T0-WG-01..17 on baseline/dist (what production serves): 16 tour stops, 512 monuments, Monuments tab, Back without leaks, keyboard, phone, layouts, the real Street View embed
+        FAIL  T0-WG-11     layout: at 320, 375, 768 and 1440 wide the Walkthrough has no horizontal scroll, no text outside the window, no truncated control, and Back, tabs and the 16 stops are reachable
+        FAIL  T0-WG-12     one run with real Mapbox tiles and the REAL Google Street View embed: the first-party console stays clean (known third-party Google noise is listed, not ignored silently)
+
+run_suites: load average (1 min) 2.06>3.93 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 10/18; red-first proofs 0/0 (0 legacy tests red as required); 144s -> release/test-summary.json

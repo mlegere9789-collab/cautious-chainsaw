@@ -1,0 +1,57 @@
+{
+ "batch": "b00",
+ "reader": "first reader",
+ "snapshot": "7717f7824fb3dace9d167bc4485bd682f22b6a86",
+ "lines_read": 68,
+ "counts_total": {
+  "ok": 64,
+  "borderline": 3,
+  "defect": 1
+ },
+ "counts_by_sample": {
+  "main": {
+   "lines": 39,
+   "ok": 36,
+   "borderline": 3
+  },
+  "s1": {
+   "lines": 22,
+   "ok": 21,
+   "defect": 1
+  },
+  "s2": {
+   "lines": 7,
+   "ok": 7
+  }
+ },
+ "defects": [
+  {
+   "id": "us-3c-2d:0158",
+   "sample": "s1",
+   "class": "day_too_wide"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-1c:0310",
+   "sample": "main",
+   "class": "note_unprinted_fact"
+  },
+  {
+   "id": "cs-mclaws:0060",
+   "sample": "main",
+   "class": "note_unprinted_fact"
+  },
+  {
+   "id": "us-2c-2d3d:0393",
+   "sample": "main",
+   "class": "day_span_unprinted_end"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "None. Every image_row, ocr_corrected, image_read and 'scan' claim was re-rendered from the held OR27 PDFs (tmp/kit-plan/or27-pdf) at 300-400 dpi and read by eye; the PA-GB-1914a page for us-3c-1d:0150 was read from tmp/digits2/pdf/pennsylvaniaatge04penn.pdf. No roll-read line in this batch. The duplicate id cs-anderson:0095 appears in samples main and s1 (same line, same verdict).",
+ "notes": [
+  "Not flagged because a declared convention covers them: DEC-QC18-ROLE (role glosses on table names), DEC-QC19-HEADING (return rows carry the printed span), DEC-QC22-HUMPHREYS (Brewster 'reaching there about midnight' is kept although its antecedent could be Emmitsburg), DEC-QC22-LISTHEADING (default window 1-3 July), DEC-QC22-MUSTERDAY.",
+  "us-1c:0347: the held Chamberlin history prints 'Elias B. Weidensaul' where the OR list prints 'Elias D.'; not a defect (value follows the quote), mentioned in the verdict evidence."
+ ]
+}

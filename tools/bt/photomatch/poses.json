@@ -1,0 +1,932 @@
+{
+ "_doc": "Registered camera poses for gate Q16 (schema 2). Nothing here is a measured 1863 camera position. Per pose: statement_ids point into position_statements.json (what the sources literally say); position.tier is inferred (a statement plus mapped objects fix it to about the sigma_m given) or plausible-procedural (an assumption); there is no documented-position tier in use because no source gives a coordinate, a lens and a plate (decision DD-PM-01). position.place_documented = true (poses P27, P28, P29, third pass) marks a camera place that a source other than a lead names as a building of known outline, with a cardinal word for the direction (decision DD-PM-06): the position is still inferred, its sigma is the outline, the camera height is an assumption. fitted_to_photograph = a number (the distance) was taken from the photograph itself, so a match there is not an independent test. superseded_by / supersedes link a pose to the better-sourced pose that replaced it for the same record (its verdict is kept); also_loc_ids lists other prints of the same exposure. The DEM is modern bare ground (no 1863 trees, rocks, crops); heights are the model's, 1.6 m above ground unless agl_m says otherwise. A person's verdict per pose is in verdicts.json.",
+ "schema": 2,
+ "defaults": {
+  "fov_h_deg": 40,
+  "agl_m": 1.6,
+  "pitch_deg": 0
+ },
+ "poses": [
+  {
+   "id": "P01",
+   "loc_id": "2018666303",
+   "photo": {
+    "file": "tmp/photomatch/img/LOC2018666303-L_3200.jpg",
+    "resource": "cwpb.01631 (left half; 3200-px working copy of the archive.org scan of the same negative)",
+    "crop": [
+     0.028,
+     0.081,
+     0.975,
+     0.9
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-NPS-CLRLRT-405",
+    "PS-NPS-CP3-29",
+    "PS-TN-LRT2-DIR",
+    "PS-TN-LRT2-NOW",
+    "PS-LOC-2018666303-T"
+   ],
+   "position": {
+    "anchor": "MON-101",
+    "snap": "summit",
+    "snap_r_m": 25,
+    "tier": "inferred",
+    "sigma_m": 40,
+    "basis": "The NPS places the camera on the summit / crest of Little Round Top (Little Round Top CLR Fig. 4.05; Common Pride vol. 3 p. 452; Then-And-Now). The summit is a rock outcrop about 100 m long; the statue of Warren (monument list no. 101, on the summit boulder) stands on it. Coordinates = highest DEM cell within 25 m of the statue; the exact tripod spot on the outcrop is not published."
+   },
+   "heading": {
+    "toward": "GZ-008",
+    "offset_deg": 4,
+    "tier": "inferred",
+    "basis": "NPS: looking northward; Ziegler's Grove dominates the horizon at the left centre (Common Pride p. 452). Heading = bearing to the gazetteer centre of Ziegler's Grove plus 4 degrees (one tenth of the assumed 40-degree field) so that the grove falls left of centre; the gazetteer centre carries sigma 221 m."
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018666303): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "STR-CODORI-HOUSE1",
+    "MON-505",
+    "GZ-008",
+    "GZ-003",
+    "STR-PATTERSON-HOUSE1",
+    "MON-46",
+    "STR-GWEIKERT-HOUSE1",
+    "STR-TROSTLE-HOUSE1"
+   ],
+   "note": "The NPS names Codori Grove, the Copse of Trees, the tree at the head of Brien Lane, Ziegler's Grove, Cemetery Hill and Patterson on its annotated plate (Common Pride vol. 3, printed p. 453, read from the page image); the model stand-ins are the Codori house, the High Water Mark monument (the Copse), the Ziegler's Grove gazetteer centre, the Cemetery Hill gazetteer centre and the Patterson farmstead symbols."
+  },
+  {
+   "id": "P03",
+   "loc_id": "2018670702",
+   "photo": {
+    "file": "tmp/photomatch/img/LOC2018670702-L_3200.jpg",
+    "resource": "cwpb.01642 (left half; working copy of the archive.org scan)",
+    "crop": [
+     0.059,
+     0.057,
+     0.978,
+     0.973
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2018670702-T",
+    "PS-TN-BF3"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-GATEHOUSE",
+    "relative": {
+     "bearing_deg": 58,
+     "width_fraction": 0.6
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 40,
+    "basis": "No source gives the side or distance. The gatehouse facade (long axis bearing 148 degrees) faces the Baltimore Pike, so the camera is taken in front of it at bearing 58 degrees from the building; the distance is derived from the apparent width of the facade in the photograph (0.60 of the frame, read by eye): the distance is therefore FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-TOWN-GATEHOUSE",
+    "tier": "inferred",
+    "basis": "the subject is the gatehouse itself"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018670702): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true
+  },
+  {
+   "id": "P04",
+   "loc_id": null,
+   "photo": {
+    "file": "tmp/photomatch/img/MET268204_1600.jpg",
+    "resource": "MET268204 (Metropolitan Museum programme item, archive.org copy; not a Library of Congress record)",
+    "crop": [
+     0.0156,
+     0.0162,
+     0.9844,
+     0.987
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [],
+   "position": {
+    "anchor": "GZ-073",
+    "offset_m": [
+     0,
+     0
+    ],
+    "snap": "summit",
+    "snap_r_m": 200,
+    "tier": "plausible-procedural",
+    "basis": "'from the West' fixes a general side of the town only; Seminary Ridge is a guess for the standpoint",
+    "sigma_m": 500
+   },
+   "heading": {
+    "toward": "GZ-072",
+    "tier": "inferred",
+    "basis": "toward the borough, from the caption"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "note": "carried over unchanged from the first run (2026-11-11): the pose and the render are unchanged. Third pass (2026-11-14): the photograph is one of the two plates of the Library of Congress panorama 2014646002 (View of Gettysburg from the Northwest; the standpoint of the pose, Seminary Ridge, is still an assumption: the Library caption says only \"from the Northwest\")",
+   "also_loc_ids": [
+    "2014646002"
+   ],
+   "same_plate_as_loc": {
+    "loc_id": "2014646002",
+    "resource": "ppmsca.35052",
+    "relation": "the left plate of the two-plate panorama that the Library print joins",
+    "evidence": "tie_geometry.py (met_ties_confirmed.json): MET268204 matches ppmsca.35052 with 209 inliers, same-plate geometry, footprint on the left half (0.00 to 0.53 of the width) part of the print; looked at side by side"
+   }
+  },
+  {
+   "id": "P05",
+   "loc_id": null,
+   "photo": {
+    "file": "tmp/photomatch/img/MET268205_1600.jpg",
+    "resource": "MET268205 (Metropolitan Museum programme item, archive.org copy; not a Library of Congress record)",
+    "crop": [
+     0.0156,
+     0.0125,
+     0.9844,
+     0.9917
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [],
+   "position": {
+    "anchor": "GZ-073",
+    "offset_m": [
+     0,
+     0
+    ],
+    "snap": "summit",
+    "snap_r_m": 200,
+    "tier": "plausible-procedural",
+    "basis": "as P04",
+    "sigma_m": 500
+   },
+   "heading": {
+    "toward": "GZ-072",
+    "tier": "inferred",
+    "basis": "toward the borough, from the caption"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "note": "carried over unchanged from the first run (2026-11-11): the pose and the render are unchanged. Third pass (2026-11-14): the photograph is one of the two plates of the Library of Congress panorama 2014646002 (View of Gettysburg from the Northwest; the standpoint of the pose, Seminary Ridge, is still an assumption: the Library caption says only \"from the Northwest\")",
+   "also_loc_ids": [
+    "2014646002"
+   ],
+   "same_plate_as_loc": {
+    "loc_id": "2014646002",
+    "resource": "ppmsca.35052",
+    "relation": "the right plate of the two-plate panorama that the Library print joins",
+    "evidence": "tie_geometry.py (met_ties_confirmed.json): MET268205 matches ppmsca.35052 with 213 inliers, same-plate geometry, footprint on the right part (0.45 to 0.96 of the width) part of the print; looked at side by side"
+   }
+  },
+  {
+   "id": "P06",
+   "loc_id": "2014646001",
+   "photo": {
+    "file": "tmp/photomatch/loc/ppmsca.35051_u4096.jpg",
+    "resource": "ppmsca.35051 (master TIFF, 4096-px working copy)",
+    "crop": [
+     0.02,
+     0.03,
+     0.985,
+     0.97
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2014646001-N"
+   ],
+   "position": {
+    "anchor": "MON-247",
+    "offset_m": [
+     25,
+     0
+    ],
+    "tier": "plausible-procedural",
+    "sigma_m": 150,
+    "basis": "Title: from Cemetery Hill; Gardner's caption: the road on the left is the Baltimore Pike. Camera taken on East Cemetery Hill at the Wiedrich battery monument plus 25 m east so that the pike lies to the left when looking toward the town; no source gives the spot."
+   },
+   "heading": {
+    "toward": "GZ-072",
+    "tier": "inferred",
+    "basis": "toward the borough (caption: Gettysburg from Cemetery Hill); gazetteer sigma 544 m"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-072",
+    "GZ-002",
+    "GZ-003",
+    "GZ-073"
+   ],
+   "superseded_by": "P28"
+  },
+  {
+   "id": "P07",
+   "loc_id": "2018671576",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.00084_u4096.jpg",
+    "resource": "cwpb.00084 (master TIFF, 4096-px working copy; the frame holds a stereo pair: left view used)",
+    "crop": [
+     0.04,
+     0.08,
+     0.49,
+     0.92
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2018671576-N"
+   ],
+   "position": {
+    "anchor": "GZ-003",
+    "snap": "summit",
+    "snap_r_m": 100,
+    "tier": "plausible-procedural",
+    "sigma_m": 250,
+    "basis": "Negative sleeve: Gettysburg from the Cemetery, July 1863; which cemetery is not stated; highest DEM cell within 100 m of the Cemetery Hill gazetteer centre."
+   },
+   "heading": {
+    "toward": "GZ-072",
+    "tier": "inferred",
+    "basis": "toward the borough (title)"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018671576): '1 negative : glass, stereograph, wet collodion ; 4 x 10 in' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-072",
+    "GZ-002",
+    "GZ-003",
+    "GZ-073"
+   ],
+   "superseded_by": "P27"
+  },
+  {
+   "id": "P08",
+   "loc_id": "2012647712",
+   "photo": {
+    "file": "tmp/photomatch/loc/ppmsca.32846_v.jpg",
+    "resource": "ppmsca.32846",
+    "crop": [
+     0.03,
+     0.04,
+     0.97,
+     0.96
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2012647712-T"
+   ],
+   "position": {
+    "anchor": "MON-247",
+    "tier": "inferred",
+    "sigma_m": 40,
+    "basis": "Title: View taken from Cemetery Hill at about position of right gun of Wiedrich's Battery. The camera is placed at the Wiedrich battery monument on East Cemetery Hill (monument list no. 247); the right gun's own position is not published."
+   },
+   "heading": {
+    "fixed_deg": 45,
+    "tier": "plausible-procedural",
+    "basis": "the title gives no direction; 45 degrees (north-east, toward the ground the Louisiana brigade crossed) is a placeholder assumption (the record's summary mentions a church, citing Frassanito: lead only, not used)"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-072",
+    "GZ-002",
+    "GZ-003"
+   ]
+  },
+  {
+   "id": "P09",
+   "loc_id": "2018666302",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.04001_v.jpg",
+    "resource": "cwpb.04001",
+    "crop": [
+     0.02,
+     0.03,
+     0.98,
+     0.97
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2018666302-T"
+   ],
+   "position": {
+    "anchor": "MON-101",
+    "snap": "summit",
+    "snap_r_m": 25,
+    "offset_m": [
+     0,
+     -35
+    ],
+    "tier": "plausible-procedural",
+    "sigma_m": 60,
+    "basis": "Title: breastworks on Little Round Top; Round Top in distance. The NPS puts the 1863 fortifications on the southern slope (Then-And-Now, Little Round Top no. 3). Camera at the summit statue point moved 35 m south (assumption)."
+   },
+   "heading": {
+    "toward": "GZ-010",
+    "tier": "inferred",
+    "basis": "toward Big Round Top (title: Round Top in distance); gazetteer sigma 692 m"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018666302): '1 negative : glass, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-010"
+   ]
+  },
+  {
+   "id": "P11",
+   "loc_id": "2018670708",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.01654_v.jpg",
+    "resource": "cwpb.01654 (left half)",
+    "crop": [
+     0.03,
+     0.05,
+     0.97,
+     0.95
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2018670708-N"
+   ],
+   "position": {
+    "anchor": "MON-101",
+    "snap": "summit",
+    "snap_r_m": 25,
+    "offset_m": [
+     0,
+     -35
+    ],
+    "tier": "plausible-procedural",
+    "sigma_m": 60,
+    "basis": "Negative sleeve: Big Round Top from entrenchments on Little Round Top. Same assumed spot as P09 (the entrenchments are on the southern slope: NPS)."
+   },
+   "heading": {
+    "toward": "GZ-010",
+    "tier": "inferred",
+    "basis": "toward Big Round Top (caption)"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018670708): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-010"
+   ]
+  },
+  {
+   "id": "P12",
+   "loc_id": "2012647707",
+   "photo": {
+    "file": "tmp/photomatch/loc/ppmsca.32841_v.jpg",
+    "resource": "ppmsca.32841",
+    "crop": [
+     0.03,
+     0.03,
+     0.97,
+     0.97
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-LOC-2012647707-T"
+   ],
+   "position": {
+    "anchor": "MON-101",
+    "snap": "summit",
+    "snap_r_m": 25,
+    "offset_m": [
+     0,
+     -35
+    ],
+    "tier": "plausible-procedural",
+    "sigma_m": 60,
+    "basis": "Title: temporary entrenchments on Little Round Top, Big Round Top in the background. Same assumed spot as P09."
+   },
+   "heading": {
+    "toward": "GZ-010",
+    "tier": "inferred",
+    "basis": "toward Big Round Top (title)"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-010"
+   ]
+  },
+  {
+   "id": "P13",
+   "loc_id": "2012647708",
+   "photo": {
+    "file": "tmp/photomatch/loc/ppmsca.32842_v.jpg",
+    "resource": "ppmsca.32842",
+    "crop": [
+     0.03,
+     0.04,
+     0.97,
+     0.96
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file)"
+   },
+   "statement_ids": [
+    "PS-TN-LRT1-DIR",
+    "PS-NPS-VISTA-10",
+    "PS-LOC-2012647708-T"
+   ],
+   "position": {
+    "anchor": "GZ-052",
+    "offset_m": [
+     -250,
+     -20
+    ],
+    "tier": "plausible-procedural",
+    "sigma_m": 200,
+    "basis": "NPS Then-And-Now: Little and Big Round Top from the Valley of Death, facing southeast (image match with this record, 1046 inliers); NPS vista-cutting report: a Brady view of Little Round Top from the northwest at a point near the present intersection of Wheatfield Road and Crawford Avenue (which of the two Brady views this record is is not stated, but the direction and content agree). The intersection is not in the model: the camera is taken on the Wheatfield Road line 250 m west of its gazetteer centre (assumption)."
+   },
+   "heading": {
+    "fixed_deg": 150,
+    "tier": "plausible-procedural",
+    "basis": "NPS: facing southeast (135 degrees plus or minus 22); 150 degrees is chosen so that both named hills, Little Round Top (bearing 138) and Big Round Top (bearing 170), lie inside a 40-degree field: it uses the title's content, not pixel positions"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "MON-101",
+    "GZ-010"
+   ],
+   "registered_note": "Registered 2026-11-13 after the NPS image match identified the record; first rendered 2026-11-13 (continuation run) after the machine lock queue had not granted a slot in the earlier session."
+  },
+  {
+   "id": "P17",
+   "loc_id": "2018666297",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.01652_v.jpg",
+    "resource": "cwpb.01652 (left half)",
+    "crop": [
+     0.03,
+     0.05,
+     0.97,
+     0.95
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-NPS-CLR1D-151",
+    "PS-LOC-2018666297-T"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-THOMPSON_HOUSE",
+    "relative": {
+     "bearing_deg": 200,
+     "width_fraction": 0.6
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 50,
+    "basis": "NPS: looking north across the turnpike from the James Thompson house (south of the pike). Camera south-south-west of the Thompson house (bearing 200 degrees from the house, perpendicular to its long axis 110 degrees). The distance is derived from the apparent width of the building in the photograph (0.60 of the frame, read by eye): FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-TOWN-THOMPSON_HOUSE",
+    "tier": "inferred",
+    "basis": "NPS: looking north at the house"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018666297): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true
+  },
+  {
+   "id": "P18",
+   "loc_id": "2018666296",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.00887_v.jpg",
+    "resource": "cwpb.00887",
+    "crop": [
+     0.03,
+     0.04,
+     0.97,
+     0.94
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-TN-BF5",
+    "PS-LOC-2018666296-T"
+   ],
+   "position": {
+    "anchor": "STR-LEISTER-HOUSE1",
+    "relative": {
+     "bearing_deg": 200,
+     "width_fraction": 0.12
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 50,
+    "basis": "NPS Then-And-Now (Meade's headquarters): the picture looks north along the Taneytown Road toward the Leister house. Camera south-south-west of the house along the road line. The distance is derived from the apparent width of the building in the photograph (0.12 of the frame, read by eye): FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-LEISTER-HOUSE1",
+    "tier": "inferred",
+    "basis": "NPS: looks north along the Taneytown Road to the house"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018666296): '1 negative : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true
+  },
+  {
+   "id": "P19",
+   "loc_id": "2018666298",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.01860_v.jpg",
+    "resource": "cwpb.01860 (left half)",
+    "crop": [
+     0.02,
+     0.03,
+     0.97,
+     0.97
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-NPS-BRIEN-9",
+    "PS-LOC-2018666298-T"
+   ],
+   "position": {
+    "anchor": "STR-BRYAN-HOUSE1",
+    "relative": {
+     "bearing_deg": 110,
+     "width_fraction": 0.5
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 50,
+    "basis": "NPS Brien Farm report: one Brady-staff photograph was taken east of the Brien house looking west and shows the east side and most of the south front: camera east-south-east of the house (bearing 110 degrees). Whether record 2018666298 is that photograph is NOT established (caption only). The distance is derived from the apparent width of the building in the photograph (0.50 of the frame, read by eye): FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-BRYAN-HOUSE1",
+    "tier": "inferred",
+    "basis": "NPS: looking west at the house"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018666298): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true
+  },
+  {
+   "id": "P20",
+   "loc_id": "2018670707",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.01649_v.jpg",
+    "resource": "cwpb.01649 (left half)",
+    "crop": [
+     0.03,
+     0.03,
+     0.97,
+     0.97
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-NPS-CLRROTV2-149",
+    "PS-TN-BF2"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-SCHMUCKER_HALL",
+    "relative": {
+     "bearing_deg": 270,
+     "width_fraction": 0.33
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 50,
+    "basis": "NPS CLR Record of Treatment II: fence west of the Seminary viewed from the Foulk Farm, so the camera is west of the building (bearing 270 degrees); the footprint is the 2023 outline of Schmucker Hall. The distance is derived from the apparent width of the building in the photograph (0.33 of the frame, read by eye): FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-TOWN-SCHMUCKER_HALL",
+    "tier": "inferred",
+    "basis": "looking east at the Seminary (the fence lies between camera and building)"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018670707): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true
+  },
+  {
+   "id": "P24",
+   "loc_id": "2013645105",
+   "photo": {
+    "file": "tmp/photomatch/loc/ppmsca.32844_v.jpg",
+    "resource": "ppmsca.32844",
+    "crop": [
+     0.04,
+     0.04,
+     0.97,
+     0.96
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-TN-TR1",
+    "PS-LOC-2018670894-T"
+   ],
+   "position": {
+    "anchor": "STR-TROSTLE-HOUSE1",
+    "relative": {
+     "bearing_deg": 237,
+     "width_fraction": 0.13
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 50,
+    "basis": "The Trostle barn appears left of the house, so the camera sees barn-to-house left-to-right: south-west of the pair (bearing 237 degrees from the house). No source states the side; NPS Then-And-Now: the modern view shows the Bigelow monument on a rock between the house and the road. The distance is derived from the apparent width of the building in the photograph (0.13 of the frame, read by eye): FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-TROSTLE-HOUSE1",
+    "tier": "inferred",
+    "basis": "looking at the house; barn to its left"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true,
+   "landmarks": [
+    "STR-TROSTLE-BARN1",
+    "MON-185"
+   ]
+  },
+  {
+   "id": "P26",
+   "loc_id": "2018666300",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.01640_v.jpg",
+    "resource": "cwpb.01640 (left half)",
+    "crop": [
+     0.03,
+     0.03,
+     0.97,
+     0.96
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); the first run did the same for P01, P03, P04, P05"
+   },
+   "statement_ids": [
+    "PS-TN-BF3",
+    "PS-LOC-2018666300-T"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-GATEHOUSE",
+    "relative": {
+     "bearing_deg": 58,
+     "width_fraction": 0.46
+    },
+    "tier": "plausible-procedural",
+    "sigma_m": 50,
+    "basis": "NPS: Brady photographed the gatehouse about two weeks after the battle; the facade faces the Baltimore Pike, camera in front of it (bearing 58 degrees from the building). The distance is derived from the apparent width of the building in the photograph (0.46 of the frame, read by eye): FITTED to this photograph."
+   },
+   "heading": {
+    "toward": "STR-TOWN-GATEHOUSE",
+    "tier": "inferred",
+    "basis": "the subject is the gatehouse itself"
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read (the plate is described by the Library: see the end of this text); 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018666300): '1 negative (2 plates) : glass, stereograph, wet collodion' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": true
+  },
+  {
+   "id": "P27",
+   "loc_id": "2018671576",
+   "photo": {
+    "file": "tmp/photomatch/loc/cwpb.00084_u4096.jpg",
+    "resource": "cwpb.00084 (master TIFF, 4096-px working copy; the frame holds a stereo pair: left view used)",
+    "crop": [
+     0.04,
+     0.08,
+     0.49,
+     0.92
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); same crop as P07"
+   },
+   "statement_ids": [
+    "PS-NPS-CLRCEM-126",
+    "PS-NPS-CLRCEM-126b",
+    "PS-LOC-2018671576-N",
+    "PS-GARDNER-SB1-P77",
+    "PS-GARDNER-CAT-273",
+    "PS-NPS-CLRCEM-LODGE-FORM",
+    "PS-NPS-CLRCEM-LODGE-ADDITION",
+    "PS-LOC-2018671576-PLATE"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-GATEHOUSE",
+    "tier": "inferred",
+    "sigma_m": 20,
+    "place_documented": true,
+    "basis": "NPS: the exposure with the negative number LC-B815-273 looks north from the roof of the Evergreen Cemetery lodge (Cultural Landscape Report for Gettysburg National Cemetery, Fig. 1.26, printed p. 23, pdf page marker 42); the LOC record 2018671576 carries that call number (statement PS-NPS-CLRCEM-126). The coordinates are the centroid of the 2023 outline of the gatehouse (STR-TOWN-GATEHOUSE, err 4 m; the outline includes the right-hand addition, the 1863 form may have been smaller), so the horizontal position is known to about the size of the building (sigma 20 m); no source gives the roof height or the spot on the roof. Feature matching (SIFT, RANSAC homography, 2026-11-14) of the print against the two frames of the stereo negative: 204 and 170 inliers, median residual 1.0 px, no growth of the residual from the far town (rows 0.4 to 0.6) to the near road (rows 0.8 to 1.0: 1.7 and 1.3 px): one homography explains every depth, so the prints and the frames show the same view from the same station to within the pixel noise (the shared negative or a stereo camera beside the large one); no source states it."
+   },
+   "agl_m": 8.0,
+   "agl_basis": "ASSUMPTION: camera on the roof of a two-storey brick building: 8 m above the DEM ground (eaves about 7 to 8 m); no source gives it; the effect on the far field is below one degree, on the road and the walls 10 to 30 m away it is large",
+   "heading": {
+    "fixed_deg": 0,
+    "tier": "inferred",
+    "basis": "NPS (Cultural Landscape Report for Gettysburg National Cemetery, Fig. 1.26): 'looking north'; north = 0 degrees, a cardinal word (about 22 degrees either way); not adjusted to the photograph. Two other NPS texts (Record of Treatment, volumes I and II) call the same exposure, as LOC ppmsca 35051, a view northwest (scenario carried as pose P28); the Baltimore Pike runs from the lodge toward bearing 326 degrees and the borough lies at about 352 degrees."
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens of the exposure is not documented in any source read; the Library describes the negative as a glass stereograph plate of 4 x 10 in. (wet collodion), which documents the plate and not the field of view; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose. The Library's physical description of the negative (record 2018671576): '1 negative : glass, stereograph, wet collodion ; 4 x 10 in' (this documents the plate type, not the lens or the field of view)."
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-072",
+    "GZ-003",
+    "GZ-073",
+    "GZ-002",
+    "STR-TOWN-SCHMUCKER_HALL"
+   ],
+   "supersedes": "P07",
+   "registered_note": "Registered 2026-11-13 (third pass): P07 was posed at an assumed spot on Cemetery Hill (the CLR statement had not been matched to the record); P07 and its verdict (does not, conditional on that assumed pose) are kept."
+  },
+  {
+   "id": "P28",
+   "loc_id": "2014646001",
+   "photo": {
+    "file": "tmp/photomatch/loc/ppmsca.35051_u4096.jpg",
+    "resource": "ppmsca.35051 (master TIFF, 4096-px working copy)",
+    "crop": [
+     0.02,
+     0.03,
+     0.985,
+     0.97
+    ],
+    "crop_basis": "print area read by eye from the image (fractions of the file); same crop as P06"
+   },
+   "statement_ids": [
+    "PS-NPS-ROTV1-75",
+    "PS-NPS-ROTV2-131",
+    "PS-LOC-2014646001-N",
+    "PS-NPS-CLRCEM-126",
+    "PS-GARDNER-SB1-P77",
+    "PS-NPS-CLRCEM-LODGE-FORM",
+    "PS-NPS-CLRCEM-LODGE-ADDITION"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-GATEHOUSE",
+    "tier": "inferred",
+    "sigma_m": 20,
+    "place_documented": true,
+    "basis": "Same exposure as P27 (Gardner Sketch Book plate 35 = the left half of the stereo negative LC-B815-273, identified by looking at both images: same road, wall, fence posts, small tree, two figures, tents and tall tree at the right; no source states it). Station as P27: roof of the Evergreen Cemetery lodge (NPS Cultural Landscape Report for Gettysburg National Cemetery, Fig. 1.26, printed p. 23), coordinates = centroid of the 2023 outline of the gatehouse, sigma 20 m. Feature matching (SIFT, RANSAC homography, 2026-11-14) of the print against the two frames of the stereo negative: 204 and 170 inliers, median residual 1.0 px, no growth of the residual from the far town (rows 0.4 to 0.6) to the near road (rows 0.8 to 1.0: 1.7 and 1.3 px): one homography explains every depth, so the prints and the frames show the same view from the same station to within the pixel noise (the shared negative or a stereo camera beside the large one); no source states it."
+   },
+   "agl_m": 8.0,
+   "agl_basis": "ASSUMPTION: as P27 (roof of the lodge, 8 m above the DEM ground)",
+   "heading": {
+    "fixed_deg": 315,
+    "tier": "inferred",
+    "basis": "NPS (Cultural Landscape Report for Gettysburg National Military Park, Record of Treatment, volume I Fig. 75 and volume II Fig. 131): the photograph (LOC ppmsca 35051) is a 'view northwest from Cemetery Hill'; northwest = 315 degrees, a cardinal word (about 22 degrees either way); not adjusted to the photograph. The NPS Cultural Landscape Report for Gettysburg National Cemetery calls the same exposure (as the negative LC-B815-273) a view north (scenario carried as pose P27)."
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic view-camera assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-072",
+    "GZ-003",
+    "GZ-073",
+    "GZ-002",
+    "STR-TOWN-SCHMUCKER_HALL"
+   ],
+   "supersedes": "P06",
+   "registered_note": "Registered 2026-11-13 (third pass); P06 (assumed spot at the Wiedrich monument plus 25 m, verdict does not) is kept.",
+   "also_loc_ids": [
+    "2006685383"
+   ],
+   "also_loc_note": "2006685383 is the same plate (Gardner's Sketch Book plate 35, a second LOC print of the view: road at the left, stone walls, the tent camp and the large tree at the right); looked at on the contact sheet of the wide search"
+  },
+  {
+   "id": "P29",
+   "loc_id": "2012647704",
+   "photo": {
+    "file": "tmp/photomatch/nps_pdf/pos/v1_p307-000_pos.png",
+    "resource": "NPS figure 213 (Cultural Landscape Report, Record of Treatment, volume I, pdf page 307): the park's print GETT 41135 OS2B-2037, extracted from the PDF and inverted to positive; it is the same photograph as the Library of Congress print ppmsca.32838 (record 2012647704: 661 matching features, both images looked at); the figure is used because its print area is clean and the skyline rule was frozen on it",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "crop_basis": "the whole NPS figure image; the plate area is not known"
+   },
+   "statement_ids": [
+    "PS-NPS-ROTV1-F213",
+    "PS-LOC-2012647704-N",
+    "PS-NPS-CLRCEM-LODGE-FORM",
+    "PS-NPS-CLRCEM-LODGE-ADDITION"
+   ],
+   "position": {
+    "anchor": "STR-TOWN-GATEHOUSE",
+    "tier": "inferred",
+    "sigma_m": 20,
+    "place_documented": true,
+    "basis": "NPS (Cultural Landscape Report for Gettysburg National Military Park, Record of Treatment, volume I, Figure 213): 'View east from Evergreen Cemetery Gatehouse, 1863 (GETT 41135, Historic Photograph Collection, OS2B-2037)'. The coordinates are the centroid of the 2023 outline of the gatehouse (STR-TOWN-GATEHOUSE, err 4 m; the outline includes the right-hand addition), the same station as P27 and P28; no source gives the spot on or in the building or the height."
+   },
+   "agl_m": 8.0,
+   "agl_basis": "ASSUMPTION: as P27 and P28 (an elevated spot on the building, 8 m above the DEM ground; the photograph looks down on its foreground); 5 m and 11 m are the sensitivity of the skyline test",
+   "heading": {
+    "fixed_deg": 90,
+    "tier": "inferred",
+    "basis": "NPS (Record of Treatment, Figure 213): 'View east'; east = 90 degrees, a cardinal word (the sector is 67.5 to 112.5 degrees); not adjusted to the photograph. Culp's Hill (gazetteer centre bearing 111 degrees from the gatehouse) lies at the right edge of a 40-degree field at this heading."
+   },
+   "fov": {
+    "h_deg": 40,
+    "tier": "plausible-procedural",
+    "basis": "the lens and plate of the exposure are not documented in any source read; 40 degrees horizontal is a generic assumption; renders at 30 and 50 degrees are made for every pose"
+   },
+   "staged_flag": false,
+   "fitted_to_photograph": false,
+   "landmarks": [
+    "GZ-002",
+    "GZ-003"
+   ],
+   "registered_note": "Registered 2026-11-14 (third pass) from the NPS figure captions; its criterion C-P29-1 was written (2026-11-14T00:44:11Z) before its render and before any model skyline of it was computed. The render only shows the pose; the test is the skyline test."
+  }
+ ],
+ "deferred_poses": []
+}

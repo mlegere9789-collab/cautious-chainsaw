@@ -1,0 +1,113 @@
+{
+ "batch": "b06",
+ "snapshot": "1c2f6295102baf8568f7ed35cf0c7e8a21f3430e",
+ "lines": 68,
+ "counts_total": {
+  "borderline": 12,
+  "ok": 53,
+  "defect": 3
+ },
+ "counts_per_sample": {
+  "main": {
+   "borderline": 4,
+   "ok": 31,
+   "defect": 1
+  },
+  "s1": {
+   "ok": 19,
+   "borderline": 8,
+   "defect": 2
+  },
+  "s2": {
+   "ok": 3
+  }
+ },
+ "lines_per_sample": {
+  "main": 36,
+  "s1": 29,
+  "s2": 3
+ },
+ "defects": [
+  {
+   "id": "army-hq:0217",
+   "sample": "s1",
+   "class": "as_of_missing_and_note_misstates_source"
+  },
+  {
+   "id": "us-art-corps:0122",
+   "sample": "s1",
+   "class": "note_states_unprinted_moment"
+  },
+  {
+   "id": "us-2c-2d3d:0577",
+   "sample": "main",
+   "class": "as_of_missing_and_note_unsupported"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-2d3d:0367",
+   "sample": "main",
+   "class": "note_wrong_source_statement"
+  },
+  {
+   "id": "us-art-corps:0120",
+   "sample": "s1",
+   "class": "note_states_unprinted_moment"
+  },
+  {
+   "id": "cs-art-3c:0030",
+   "sample": "main",
+   "class": "quote_punctuation"
+  },
+  {
+   "id": "army-hq:0200",
+   "sample": "s1",
+   "class": "value_place_unsupported"
+  },
+  {
+   "id": "us-2c-2d3d:0224",
+   "sample": "s1",
+   "class": "tier_too_high"
+  },
+  {
+   "id": "army-hq:0209",
+   "sample": "s1",
+   "class": "value_place_unsupported"
+  },
+  {
+   "id": "us-3c-1d:0188",
+   "sample": "main",
+   "class": "true_fact_dropped"
+  },
+  {
+   "id": "us-3c-1d:0056",
+   "sample": "main",
+   "class": "anchor_irrelevant_cosmetic"
+  },
+  {
+   "id": "us-1c:0705",
+   "sample": "s1",
+   "class": "day_too_narrow"
+  },
+  {
+   "id": "army-hq:0225",
+   "sample": "s1",
+   "class": "as_of_missing_place_unsupported"
+  },
+  {
+   "id": "us-art-corps:0113",
+   "sample": "s1",
+   "class": "note_states_unprinted_moment"
+  },
+  {
+   "id": "us-2c-1d:0394",
+   "sample": "s1",
+   "class": "as_of_missing"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "None: every scan page of an image_row / ocr_corrected / image_read line was held (tmp/kit-plan/or27-pdf/*.pdf and digit-reads crops) and read by eye at 300 dpi; the smeared cells (us-3c-1d:0114 killed enlisted 5?3, cs-anderson:0100 aggregate of the 6th Virginia) were read from the sums of the printed parts/text layer and are said so in source_passage_evidence.",
+ "method": "Each line judged against the held source text at the offset (whitespace-collapsed quote found; context read) and, for image_row, ocr_corrected, image_read lines, against the rendered scan page; day/tier/note judged against decision_log DEC-QC18-* and DEC-QC19-* conventions so declared conventions are not flagged.",
+ "read_by": "first reader b06 (QC-20)"
+}

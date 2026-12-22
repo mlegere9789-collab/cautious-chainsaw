@@ -1,0 +1,154 @@
+{
+ "batch": "b05",
+ "reader": "first reader (independent)",
+ "snapshot": "fdd4f346df900104554408cd6c3f010f3f25720b",
+ "lines": 68,
+ "counts_total": {
+  "ok": 47,
+  "defect": 6,
+  "borderline": 13,
+  "unreadable": 2
+ },
+ "counts_by_sample": {
+  "main": {
+   "ok": 27,
+   "defect": 3,
+   "borderline": 7,
+   "unreadable": 2,
+   "n": 39
+  },
+  "s1": {
+   "ok": 13,
+   "defect": 1,
+   "borderline": 5,
+   "unreadable": 0,
+   "n": 19
+  },
+  "s2": {
+   "ok": 7,
+   "defect": 2,
+   "borderline": 1,
+   "unreadable": 0,
+   "n": 10
+  }
+ },
+ "defects": [
+  {
+   "id": "cs-hood:0168",
+   "sample": "s1",
+   "class": "note: page citation"
+  },
+  {
+   "id": "us-2c-2d3d:0277",
+   "sample": "main",
+   "class": "note: page citation"
+  },
+  {
+   "id": "cs-cav:0069",
+   "sample": "s2",
+   "class": "anchor does not support the claim"
+  },
+  {
+   "id": "us-art-reserve-horse:0192",
+   "sample": "main",
+   "class": "quote/offset belongs to another table; note silent"
+  },
+  {
+   "id": "cs-heth:0115",
+   "sample": "s2",
+   "class": "note: role/rank not as printed"
+  },
+  {
+   "id": "us-12c:0095",
+   "sample": "main",
+   "class": "note false; rank_printed dropped"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-2d3d:0177",
+   "sample": "main",
+   "class": "as_of too wide / page"
+  },
+  {
+   "id": "cs-anderson:0208",
+   "sample": "main",
+   "class": "as_of window choice"
+  },
+  {
+   "id": "us-2c-2d3d:0466",
+   "sample": "main",
+   "class": "as_of too wide"
+  },
+  {
+   "id": "cs-cav:0263",
+   "sample": "s2",
+   "class": "as_of = report day / note thin"
+  },
+  {
+   "id": "army-hq:0152",
+   "sample": "s1",
+   "class": "as_of / time reference missing"
+  },
+  {
+   "id": "us-1c:0147",
+   "sample": "main",
+   "class": "value.note not in quote"
+  },
+  {
+   "id": "us-6c:0208",
+   "sample": "s1",
+   "class": "page citation in note"
+  },
+  {
+   "id": "cs-rodes:0191",
+   "sample": "main",
+   "class": "value drops printed datum (split line)"
+  },
+  {
+   "id": "cs-heth:0129",
+   "sample": "s1",
+   "class": "note thin / imprecise"
+  },
+  {
+   "id": "army-hq:0100",
+   "sample": "main",
+   "class": "as_of / 'no day' in note"
+  },
+  {
+   "id": "cs-cav:0235",
+   "sample": "s1",
+   "class": "reading of ambiguous clause"
+  },
+  {
+   "id": "us-5c:0252",
+   "sample": "s1",
+   "class": "role not printed"
+  },
+  {
+   "id": "us-12c:0279",
+   "sample": "main",
+   "class": "value.printed not as printed; scan not held"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "cs-hood:0220",
+   "sample": "main",
+   "reason": "scan not held (days)",
+   "detail": "no scan of the volume is held (qc25/SCANLESS-FIGURES.json): the digits that decide as_of/value rest on the text layer only; every other field was judged and found consistent"
+  },
+  {
+   "id": "cs-hood:0189",
+   "sample": "main",
+   "reason": "scan not held",
+   "detail": "no scan of the volume is held (qc25/SCANLESS-FIGURES.json): the digits that decide as_of/value rest on the text layer only; every other field was judged and found consistent"
+  }
+ ],
+ "notes": [
+  "Read from the frozen snapshot batch (qc27/batches/b05.json); sources read from the held texts and the held scans (own 300 dpi renders, deleted after use) or the stored digit-reads crops.",
+  "us-12c:0279 (borderline) also rests on a volume with no held scan: its day token (2nd of July) and the OCR ba3^onets are text-layer only; the line is not marked unreadable because the day is corroborated by the same sentence (disaster to Sickles Corps).",
+  "army-hq:0100 is from a volume with no held scan (SCANLESS-FIGURES) but its quote and note carry no digit, so it was judged on the text layer.",
+  "No evidence, rule or tool file was edited."
+ ]
+}

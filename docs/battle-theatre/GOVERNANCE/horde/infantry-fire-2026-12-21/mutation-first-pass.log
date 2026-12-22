@@ -1,0 +1,40 @@
+1 killed a window before the unit enters is played | node: fail | 10 s
+2 SURVIVED a window after the unit has left is played | node: pass | 22 s
+3 killed the activity of an infantry window is serve_guns | node: fail | 31 s
+4 killed the unit marches at the end of the window instead of standing | node: fail | 41 s
+5 SURVIVED a window inside a march is not moved to its end | node: pass | 51 s
+6 killed every infantry window is shown documented | node: fail | 63 s
+7 killed the source of an infantry window is the guns | node: fail | 73 s
+8 killed every unit plays every window | node: fail | 83 s
+9 killed the fire resumes after the end of the window | node: fail | 94 s
+10 killed the fire is not resumed after a march | node: fail | 104 s
+11 SURVIVED a clause activity inside a window is played over the fire | node: pass | 114 s
+12 killed no infantry window is read | node: fail | 121 s
+13 killed a dawn window loses its printed end | node: fail | 130 s
+14 killed no stock cap on the plan | node: fail | 138 s
+15 killed the Confederate box is the upper figure | node: fail | 147 s
+16 killed the sides of the box are swapped | node: fail | 158 s
+17 killed the documented expenditure is not the cap | node: fail | 167 s
+18 killed a printed volley is not a volley | node: fail | 177 s
+19 killed the rounds fired in a stretch are forgotten | node: fail | 187 s
+20 killed a segment is never in its window | node: fail | 195 s
+21 killed the plan is read for the wrong arm | node: fail | 203 s
+22 SURVIVED a spent stock keeps a plan | node: pass | 212 s
+23 NOT-APPLIED the cycle is slower than the record says
+24 NOT-APPLIED the cycle is faster than the manuals allow
+25 killed no spread: the stock is spent in the first minutes of a long window | node: fail | 222 s
+26 killed a short window quickens the pace above the manuals' limit | node: fail | 231 s
+27 killed the playable seconds of a window are not counted | node: fail | 241 s
+28 killed the dusk convention moves | generator --check: infantry-fire-record.json differs from the build | 250 s
+29 killed a bound end is shown inferred | generator --check: infantry-fire-record.json differs from the build | 259 s
+30 killed the weakest tier becomes the strongest | generator --check: infantry-fire-record.json differs from the build | 268 s
+31 killed an "engaged" start is documented | generator --check: infantry-fire-record.json differs from the build | 278 s
+32 SURVIVED two starts of the same clock are not one | node: pass | 296 s
+33 SURVIVED an end before the start closes a window | node: pass | 318 s
+34 SURVIVED a start takes an end of its own report twice | node: pass | 337 s
+35 SURVIVED a brigade window reaches a unit that was never on the field | node: pass | 356 s
+36 killed a clock is taken from anywhere | generator --check: infantry-fire-record.json differs from the build | 367 s
+37 killed the enemy is a possible subject | generator --check: infantry-fire-record.json differs from the build | 376 s
+38 killed every July day is a day of the battle | generator --check: infantry-fire-record.json differs from the build | 386 s
+39 NOT-APPLIED a unit that relieves another is relieved
+mutants 39, killed 28, survived 8, not applied 3

@@ -1,0 +1,28 @@
+{
+  "_doc": "Which register entries the Q03 runner accepts as the registration of each validator flag class (GATE-SPEC Q03.1: a flag is acceptable only when every variant passes and the flag is marked and registered). An entry is listed only when its own title or description names the subject of the flag; nothing is guessed. The runner then asks of each entry: open or awaiting owner, every field of the record present and not a placeholder, and an owner question (link level L1 of GATE-SPEC 1.4). An empty list means that no register entry names the flag class, which the runner reports as a failure of the flag. Written 2026-11-16 from GOVERNANCE/register_index.json (487 entries searched for: 140th, Berdan, badge, kepi, private purchase, Spencer, Whitworth, Zouave, dress, uniform).",
+  "flags": {
+    "DISPUTED_FLAGGED": {
+      "by_dispute": {
+        "DISP-140NY-DRESS": ["EG-0951"],
+        "DISP-BERDAN-GREEN-BLUE": ["EG-0952"]
+      },
+      "basis": "EG-0951 (140th New York dress) and EG-0952 (Berdan green or blue uniform), proposed by tools/bt/propose_q03_gaps.py and integrated 2026-12-04, name the two disputes and carry an owner question. EG-0009 also names the 140th NY dress but its owner question is 'none', so it is not listed (a listed entry must be complete at L1). EG-0301 is about rounds fired."
+    },
+    "FLAG_BADGE_UNRESOLVED": {
+      "register_ids": ["EG-0954"],
+      "basis": "EG-0954 is titled 'Corps badge colour unresolved where the division is not printed' and carries the substitute and an owner question. EG-0015 (corps badge status per regiment) is the earlier, thinner entry (no substitute, no owner question) and is not listed."
+    },
+    "FLAG_KEPI_PRIVATE_PURCHASE": {
+      "register_ids": ["EG-0955"],
+      "basis": "EG-0955 (proposed by tools/bt/propose_q03_gaps.py, integrated 2026-12-04) names the kepi worn as a private purchase by Confederate cavalrymen (B.6.15.4, a plausible-procedural exception flagged by the validator) and carries an owner question. EG-0016 is the general entry for Confederate dress below brigade and does not name it."
+    },
+    "FLAG_WHITWORTH_EXCEPTION": {
+      "register_ids": [],
+      "basis": "No register entry names the Whitworth rifle as a flagged exception for a Confederate sharpshooter. EG-0164 is about Hurt's Whitworth guns."
+    },
+    "FLAG_SPENCER_DISPUTED_WINDOW": {
+      "register_ids": ["EG-0268"],
+      "basis": "EG-0268 is titled 'Spencer arms of the Michigan Brigade at Hunterstown (T2-148)': the Spencer window of 30 June to 2 July on the 5th and 6th Michigan is that question."
+    }
+  }
+}

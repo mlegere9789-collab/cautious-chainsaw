@@ -1,0 +1,228 @@
+[
+{
+"id": "us-art-corps:0142",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0142",
+"unit_id": "us-5c-art-5usi",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "four 3-inch",
+"count": 4,
+"type_id": null,
+"type_candidates": [
+"3inch_ordnance_rifle",
+"3inch_navy_rifle"
+]
+}
+],
+"total": 4,
+"state": "present",
+"scope": "battery"
+},
+"basis": "report_text",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R028",
+"printed_page": 236,
+"offset": 782472,
+"quote": "Watson's (I, Fifth United States, four 3-inch)",
+"note": "Hunt, on the arrival of the Fifth Corps batteries on 2 July. The quote prints no day: the day is that of Hunt's account in which it stands, whose anchor, the sentence before, dates the posting of the Second Corps batteries to 'the morning of the 2d'; the arrival of the Fifth Corps batteries is told in the same account of 2 July.",
+"anchor": [
+{
+"text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+"offset": 780948
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "borderline",
+"class": "note_wording_distance",
+"what_is_wrong": "Note says the anchor is 'the sentence before' the quote and dates the arrival of the Fifth Corps batteries by it. The anchor ('The batteries of the Second Corps were posted on the morning of the 2d', offset 780948) is about 1,500 characters and several sentences before the quote (offset 782472); the sentence immediately before the quote ('The artillery of the Fifth Corps arrived on the field between 4 and 5 p. m.') carries the hour, not the day. The day 2 July itself is right.",
+"proposed_correction": "Reword: the anchor opens the account of the day's artillery posting a page earlier; the sentence before the quote prints 'between 4 and 5 p. m.' (and could itself be an anchor for the hour).",
+"source_passage_evidence": "OR27-1 p.236 offsets 780948 and 782300-782500: 'The artillery of the Fifth Corps arrived on the field between 4 and 5 p. m. Hazlett's (D, Fifth United States, six 10-pounders), Walcott's ..., and Watson's (I, Fifth United States, four 3-inch) batteries'."
+}
+]
+},
+{
+"id": "us-art-corps:0204",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0204",
+"unit_id": "us-3c-art-1rie",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 3
+},
+"wounded": {
+"officers": 2,
+"enlisted": 24
+},
+"missing": {},
+"total": null,
+"period": "1863-07-02",
+"scope": "battery"
+},
+"basis": "report_statement",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R185",
+"printed_page": 590,
+"offset": 2069664,
+"quote": "The casualties were as follows: 2 officers wounded, 3 enlisted men kiUed, and 24 wounded;",
+"note": "Lieutenant Freeborn's report; the return gives 30 (3 killed, 2 + 24 wounded, 1 missing).",
+"anchor": [
+{
+"text": "the ground. Lieutenant Bucklyn being wounded in",
+"offset": 2069401
+},
+{
+"text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+"offset": 2067462
+}
+],
+"distinct_basis": "The report counts 3 killed and 2 officers and 24 men wounded (29) and prints no missing; the return's 30 adds 1 missing. The two agree on the killed and on the wounded, so they are not rival values of one quantity: the extra figure is a kind the report does not count."
+},
+"first_readings": [
+{
+"sample": "s1",
+"verdict": "borderline",
+"class": "TIER_TOO_HIGH",
+"what_is_wrong": "tier documented but neither the quote nor the two anchors print the battery (Battery E, First Rhode Island): the heading \"Report of Lieut. Benjamin Freeborn, Battery E, First Rhode Island Light Artillery\" (No. 185) lies ~2,200 chars before the quote and is not anchored (anchors are \"Lieutenant Bucklyn being wounded in\" and \"Gettysburg by this command: On the morning of July 2...\"); DEC-QC19-TIER makes a unit read from another passage inferred. Figures 3/2/24 and day 2 July agree with the report (\"did not participate in any of the subsequent fighting\") and return.",
+"proposed_correction": "add an anchor on the report heading (offset ~2066870) or set tier inferred",
+"source_passage_evidence": "OR27-1 p.590 No.185 \"Report of Lieut. Benjamin Freeborn, Battery E, First Rhode Island Light Artillery ... The casualties were as follows: 2 officers wounded, 3 enlisted men killed, and 24 wounded\""
+}
+]
+},
+{
+"id": "us-art-reserve-horse:0274",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0274",
+"unit_id": "US.ART.9th_Mich",
+"field": "detachment",
+"value": {
+"companies_absent": [],
+"companies_present": null,
+"strength_includes_detachment": null,
+"attached": "the brigade of the reporting officer, by order of the general commanding the Cavalry Corps",
+"detail": "Captain Daniels, commanding the Ninth Michigan Battery, reported to the reporting officer and was assigned to his brigade by order of the general commanding the Cavalry Corps"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-06-28/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R368",
+"printed_page": 1021,
+"offset": 3596779,
+"quote": "who reported to me, and was assigned to my brigade by order of the general commanding Cavalry Corps",
+"note": "Robertson: the battery was assigned to his brigade on the march of 28 June by order of the general commanding the Cavalry Corps. The quoted passage and its anchors give no day; 3 July 1863 is the span the statement describes, not a day the report prints near the quotation.",
+"anchor": [
+{
+"text": "joined by Captain Daniels, commanding Ninth Michigan",
+"offset": 3596709
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "day_and_note_wrong",
+"what_is_wrong": "Note says the Ninth Michigan Battery was assigned on 'the march of 28 June' and as_of begins 1863-06-28. Robertson's report (scan p.1021) prints 'On June 28, I reported with my brigade ... to General Pleasonton' and then 'two batteries (Pennington's and Elder's) were detailed, and left camp at daylight on the 29th ... At 8 a. m. I was ready to move with the remaining two batteries ... unable to move until 4 p. m. After marching about 2 miles, was joined by Captain Daniels ... assigned to my brigade'; the joining is on the afternoon march of 29 June (arrived Middleburg 2 a. m. the 30th), not 28 June. The 28th is only the day the brigade reported to Pleasonton.",
+"proposed_correction": "as_of 1863-06-29/1863-07-03; note: 'on the march of 29 June (afternoon; the report prints the 8 a.m. start after the other batteries left at daylight on the 29th, the 28th is the day the brigade reported to the Cavalry Corps)'.",
+"source_passage_evidence": "OR27-1 p.1021 scan 300 dpi read by eye (report heading p.1020 No.368 Robertson; the text layer prints the date of the report August 23, the scan prints August 22, not in the line)."
+}
+]
+},
+{
+"id": "us-cav:0040",
+"line": {
+"type": "evidence",
+"id": "us-cav:0040",
+"unit_id": "US.CAV.3WV",
+"field": "roster",
+"value": {
+"designation": "3d West Virginia Cavalry (two companies)",
+"kind": "regiment",
+"place": "Second Brigade (Devin), First Division",
+"engaged": "not_stated",
+"detail": "Two companies (A and C in the kit record)."
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 166,
+"offset": 565400,
+"quote": "3d West Virginia (two companies), Capt. Seymour B. Conger.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "value_detail_not_in_source",
+"what_is_wrong": "value.detail \"Two companies (A and C in the kit record).\": the quote prints only \"3d West Virginia (two companies), Capt. Seymour B. Conger.\"; the company letters A and C are not printed in the quote or any anchor and are attributed to the kit record, not a source (same text on us-cav:0037); a record-keeping reference reaches shipped data.",
+"proposed_correction": "value.detail: \"Two companies.\" (or move the company letters to a line quoting a source that prints them).",
+"source_passage_evidence": "OR27-1 p.166 organization table: Second Brigade, Col. Thomas C. Devin ... 3d West Virginia (two companies), Capt. Seymour B. Conger. No company letters printed."
+}
+]
+},
+{
+"id": "us-cav:0081",
+"line": {
+"type": "evidence",
+"id": "us-cav:0081",
+"unit_id": null,
+"unit_name": "2d New York Cavalry",
+"parent_unit_id": "us-cav-2d-huey",
+"field": "roster",
+"value": {
+"designation": "2d New York Cavalry",
+"kind": "regiment",
+"place": "Second Brigade (Huey), Second Division",
+"engaged": "no",
+"detail": "Brigade footnoted: at Westminster, etc., not engaged in the battle."
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 166,
+"offset": 566498,
+"quote": "2d New York, Lieut. Col. Otto Harhaus.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.",
+"anchor": [
+{
+"text": "t See foot note (g), p. 155. ^ Guiding wagon train at Westminster, and not engaged in tb9 bs^t^9i 164 K.",
+"offset": 558196
+}
+]
+},
+"first_readings": [
+{
+"sample": "main",
+"verdict": "defect",
+"class": "anchor_wrong_footnote",
+"what_is_wrong": "The anchor (offset 558196) is the footnote of p.163 'Guiding wagon train at Westminster, and not engaged in the battle' (leaf 186, p.163), which belongs to another unit of that page; the 2d New York's own brigade is footnoted on p.166 with the double dagger at 'Second Brigade.' (Col. Pennock Huey): 'At Westminster, etc., and not engaged in the battle.' (text layer: '4 At WeBumiaster, etc.,'). value.engaged 'no' and detail are right (they follow the p.166 footnote) but the anchor offered as their support is a foreign footnote and the note does not say where the footnote is.",
+"proposed_correction": "Replace the anchor by the p.166 footnote (ocr_corrected from the scan: 'At Westminster, etc., and not engaged in the battle.') or drop the anchor and say in the note that the \u2021 footnote of p.166 marks the Second Brigade; value unchanged.",
+"source_passage_evidence": "OR27-1 p.166 scan 300 dpi read by eye: SECOND DIVISION Gregg, 'Second Brigade.\u2021 Col. Pennock Huey. 2d New York, Lieut. Col. Otto Harhaus.' and footnote '\u2021 At Westminster, etc., and not engaged in the battle.'; text offset 558196 is on p.163."
+}
+]
+}
+]

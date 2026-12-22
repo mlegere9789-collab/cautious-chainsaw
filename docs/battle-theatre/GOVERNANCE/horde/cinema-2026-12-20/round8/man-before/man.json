@@ -1,0 +1,111 @@
+{
+ "errors": [
+  "page.waitForTimeout: Target page, context or browser has been closed\n    at wait (/home/user/cautious-chainsaw/docs/battle-theatre/app/tests/lib.mjs:87:119)\n    at async file:///home/user/cautious-chainsaw/docs/battle-theatre/app/tests/cinema8-man.mjs:30:53"
+ ],
+ "unit": "us-3c-1d-trobriand-5mi",
+ "frames": {
+  "manm5_00": {
+   "off": -5,
+   "tSec": 2739910.1558128768,
+   "man": [
+    -683.7,
+    2042.58
+   ],
+   "eye": [
+    -688.1,
+    9.3,
+    2045
+   ],
+   "act": "fire"
+  },
+  "manm2_50": {
+   "off": -2.5,
+   "tSec": 2739912.6558128768,
+   "man": [
+    -683.7,
+    2042.58
+   ],
+   "eye": [
+    -688.1,
+    9.3,
+    2045
+   ],
+   "act": "fire"
+  },
+  "manm1_00": {
+   "off": -1,
+   "tSec": 2739914.1558128768,
+   "man": [
+    -683.7,
+    2042.58
+   ],
+   "eye": [
+    -688.1,
+    9.3,
+    2045
+   ],
+   "act": "fire"
+  },
+  "manm0_40": {
+   "off": -0.4,
+   "tSec": 2739914.755812877,
+   "man": [
+    -683.7,
+    2042.58
+   ],
+   "eye": [
+    -688.1,
+    9.3,
+    2045
+   ],
+   "act": "fire"
+  },
+  "manm0_12": {
+   "off": -0.12,
+   "tSec": 2739915.0358128767,
+   "man": [
+    -683.7,
+    2042.58
+   ],
+   "eye": [
+    -688.1,
+    9.3,
+    2045
+   ],
+   "act": "fire"
+  }
+ },
+ "window": {
+  "from": 45630,
+  "to": 45750,
+  "id": "IW-3C-1D-TROBRIAND-5MI-D2-1630",
+  "tier": "documented"
+ },
+ "pick": {
+  "ui": 138,
+  "n": 283,
+  "i": 113,
+  "k": 9,
+  "ts": 2739915.1558128768,
+  "b": 2739913.7688128767,
+  "cycleS": 218.5989540472884,
+  "describe": {
+   "mode": "at_will",
+   "n": 283,
+   "cycleS": [
+    157.72109795543366,
+    236.58164693315047
+   ],
+   "floor": 11.433333333333334,
+   "tier": "plausible-procedural",
+   "basis": "plausible-procedural: a man loads and fires once in 20 to 30 s (2 to 3 rounds a minute), inside the training standard of three a minute printed by the manuals held (Casey 1862, drill_infantry.json INF-RATE-01; Hardee 1855, drill_hardee.json: the nine times of loading, load in four times and at will). The product never fires faster than three a minute (gate Q14.4); the tempo of any unit at any minute is not documented (G-ANIM-01). Spread: the stock of 40 rounds lasts the window, so each cycle is 7.89 times the manuals' pace (plausible-procedural: where the stock would be spent before the documented window ends (the 5th Michigan: 40 rounds at 3 a minute last 13 to 20 minutes, the report has the fire go on for two hours), the pace is slowed so that the stock lasts the window: every cycle is multiplied by f = (playable seconds of the window) / (stock x 20 s), never below 1. The pace is never faster than the manuals' three a minute; the report prints the fire as continuing, not at what rate; the fire is not shown as stopping while the report has it go on.)",
+   "endS": 2740508.8439182173
+  },
+  "shotsOfMan": [
+   2739915.1558128768,
+   2740107.093642958,
+   2740317.7937453827
+  ]
+ },
+ "console": []
+}

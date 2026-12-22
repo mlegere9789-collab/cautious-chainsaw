@@ -1,0 +1,490 @@
+{
+ "label": "Epilogue chapter, 18 and 19 November 1863: rows E-001 to E-014 of PDF B.12.2 with the gaps of B.12.4 and B.12.5. Every field of a row is the plan's own wording split into its columns; tests/epilogue.test.mjs checks that no word was added. No speech text, crowd count or Lincoln detail is stated here that the plan does not state.",
+ "version": 1,
+ "source_file": "docs/battle-theatre/GOVERNANCE/epilogue_seed.jsonl",
+ "register": {
+  "gaps": "EG-0022",
+  "conflicts": "EG-0120"
+ },
+ "sources": {
+  "W-CONS": {
+   "title": "Consecration of the National Cemetery at Gettysburg (Wikipedia; several claims flagged by the page itself)",
+   "strength": "lead only",
+   "why": "a Wikipedia page is a lead, never a source (Law cl. 4; GATE-SPEC EP)"
+  },
+  "GC-COMP": {
+   "title": "Gettysburg Compiler, \"Something Must Be Done\" (student blog post citing Klement 1993)",
+   "strength": "lead only",
+   "why": "a student blog post is a lead, never a source (Law cl. 4; GATE-SPEC EP)"
+  },
+  "EWH": {
+   "title": "Eyewitness to History, Lincoln's Gettysburg Address",
+   "strength": "lead only",
+   "why": "a popular compilation page is a lead, never a source (Law cl. 4; GATE-SPEC EP)"
+  }
+ },
+ "rows": [
+  {
+   "id": "E-001",
+   "seq": 1,
+   "when": "Nov 18, about 18:00",
+   "date": "1863-11-18",
+   "from": "18:00",
+   "to": null,
+   "place": "Gettysburg railroad station, then up to the town square",
+   "who": "Lincoln, William McDougall (Canadian politician); crowd",
+   "what": "Lincoln arrives by train and walks uphill to David Wills's house on the square. Seward addresses a crowd there.",
+   "tier": "documented",
+   "notes": "The Wikipedia page marks the Wills-house claim as failing verification; the lodging house is a lead to verify.",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022",
+    "EG-0120"
+   ]
+  },
+  {
+   "id": "E-002",
+   "seq": 2,
+   "when": "Nov 18, about 23:00",
+   "date": "1863-11-18",
+   "from": "23:00",
+   "to": null,
+   "place": "Robert Goodloe Harper house, near the square",
+   "who": "Lincoln, Seward; Baltimore Glee Club; two Bigham brothers as guards",
+   "what": "Lincoln goes to Seward, and the Glee Club serenades.",
+   "tier": "documented",
+   "notes": "Single secondary source.",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022"
+   ]
+  },
+  {
+   "id": "E-003",
+   "seq": 3,
+   "when": "Nov 19, about 09:00",
+   "date": "1863-11-19",
+   "from": "09:00",
+   "to": null,
+   "place": "Lodging",
+   "who": "Lincoln, Nicolay",
+   "what": "Nicolay finds Lincoln still writing the address; Lincoln keeps writing between interruptions.",
+   "tier": "documented",
+   "notes": "Single secondary source.",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022"
+   ]
+  },
+  {
+   "id": "E-004",
+   "seq": 4,
+   "when": "Nov 19, about 09:30 to 11:00",
+   "date": "1863-11-19",
+   "from": "09:30",
+   "to": "11:00",
+   "place": "Baltimore Street, Emmitsburg Road, Taneytown Road to the cemetery",
+   "who": "Lincoln on a chestnut bay horse; dignitaries, townspeople, widows; military; minute guns",
+   "what": "The procession forms and moves out; minute guns fire along the Emmitsburg Road.",
+   "tier": "documented",
+   "tier_basis": "event",
+   "notes": "Start time conflict: 09:30 (W-CONS) vs planned 10:00 and started nearly an hour late, about 11:00 (GC-COMP). Crowds made forming hard (GC-COMP).",
+   "sources": [
+    "W-CONS",
+    "GC-COMP"
+   ],
+   "register": [
+    "EG-0022",
+    "EG-0120"
+   ],
+   "values": [
+    {
+     "topic": "procession start",
+     "value": "09:30",
+     "source": "W-CONS"
+    },
+    {
+     "topic": "procession start",
+     "value": "planned 10:00, started nearly an hour late, about 11:00",
+     "source": "GC-COMP"
+    }
+   ]
+  },
+  {
+   "id": "E-005",
+   "seq": 5,
+   "when": "Nov 19, about 11:00 to noon",
+   "date": "1863-11-19",
+   "from": "11:00",
+   "to": "12:00",
+   "place": "The cemetery",
+   "who": "Troops",
+   "what": "Troops form a line to salute the President at the cemetery.",
+   "tier": "documented",
+   "notes": "W-CONS photo caption says Lincoln arrived about noon. Riding order (Seward and Blair on Lincoln's right, Usher and Lamon on his left) rests on a 1907 recollection only.",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022"
+   ]
+  },
+  {
+   "id": "E-006",
+   "seq": 6,
+   "when": "Nov 19, start time not established",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform, Evergreen Cemetery side of the dividing fence",
+   "who": "Birgfeld's Band",
+   "what": "Opening music.",
+   "tier": "documented",
+   "tier_basis": "program",
+   "notes": "Start time not found. Photo caption says about 15:00 for the ceremony; the program ended about 16:00, and Everett alone spoke about two hours, so the start was well before 15:00. Default: derive times backward from the 16:00 end, flag the range.",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022"
+   ],
+   "time_gap": true
+  },
+  {
+   "id": "E-007",
+   "seq": 7,
+   "when": "Nov 19, after the music",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform",
+   "who": "Rev. T. H. Stockton",
+   "what": "Prayer.",
+   "tier": "documented",
+   "notes": "NYT, as reported by W-CONS: the day turned sunny during the prayer. GC-COMP says the morning was \"perfect\"; W-CONS says the day was cloudy. Weather conflict carried: cloudy, clearing during the prayer is the default.",
+   "sources": [
+    "W-CONS",
+    "GC-COMP"
+   ],
+   "register": [
+    "EG-0022",
+    "EG-0120"
+   ],
+   "time_gap": true,
+   "values": [
+    {
+     "topic": "weather",
+     "value": "the day turned sunny during the prayer (NYT, as reported by W-CONS)",
+     "source": "W-CONS"
+    },
+    {
+     "topic": "weather",
+     "value": "the day was cloudy",
+     "source": "W-CONS"
+    },
+    {
+     "topic": "weather",
+     "value": "the morning was \"perfect\"",
+     "source": "GC-COMP"
+    }
+   ]
+  },
+  {
+   "id": "E-008",
+   "seq": 8,
+   "when": "Nov 19",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform",
+   "who": "U.S. Marine Band",
+   "what": "Music.",
+   "tier": "documented",
+   "tier_basis": "program",
+   "notes": "",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022"
+   ],
+   "time_gap": true
+  },
+  {
+   "id": "E-009",
+   "seq": 9,
+   "when": "Nov 19, about two hours",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform, speaking stand",
+   "who": "Edward Everett; Ward Hill Lamon introduces (GC-COMP)",
+   "what": "Everett's oration, about two hours; the text is counted at 13,607 words and recounts the battle and links the war to earlier wars.",
+   "tier": "documented",
+   "notes": "Lamon's role comes from GC-COMP only. The film shows this segment compressed with a visible time-skip; the full speech is not performed.",
+   "sources": [
+    "W-CONS",
+    "GC-COMP"
+   ],
+   "register": [
+    "EG-0022"
+   ],
+   "time_gap": true
+  },
+  {
+   "id": "E-010",
+   "seq": 10,
+   "when": "Nov 19, after Everett",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform",
+   "who": "Choir; Benjamin Brown French's hymn or ode",
+   "what": "A hymn or ode.",
+   "tier": "documented",
+   "tier_basis": "program",
+   "notes": "The printed order puts the hymn after Everett; one account has the Baltimore Glee Club sing French's ode after Everett and before Lincoln. Both are kept as selectable.",
+   "sources": [
+    "W-CONS",
+    "GC-COMP"
+   ],
+   "register": [
+    "EG-0022",
+    "EG-0120"
+   ],
+   "time_gap": true,
+   "values": [
+    {
+     "topic": "who sings after Everett",
+     "value": "the printed order puts the hymn after Everett",
+     "source": "W-CONS"
+    },
+    {
+     "topic": "who sings after Everett",
+     "value": "the Baltimore Glee Club sing French's ode after Everett and before Lincoln",
+     "source": "GC-COMP"
+    }
+   ]
+  },
+  {
+   "id": "E-011",
+   "seq": 11,
+   "when": "Nov 19, afternoon",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform",
+   "who": "Lincoln (introduced); six governors present (Curtin of Pennsylvania, Bradford of Maryland, Morton of Indiana, Seymour of New York, Parker of New Jersey, Tod of Ohio); reporters (Gilbert of the Associated Press, Hale of the Boston Advertiser, Young of the Philadelphia Press, plus Cincinnati Commercial, New York Tribune and New York Times men)",
+   "what": "Lincoln gives the dedicatory remarks, a few minutes at most (under two minutes in EWH). Hale takes it down as Lincoln speaks slowly.",
+   "tier": "documented",
+   "notes": "Reaction conflict: applause during and after (GC-COMP) vs a muted response (EWH); the film defaults to the muted reading and offers the other as an alternative. Delivered wording is a gap (see B.12.4).",
+   "sources": [
+    "W-CONS",
+    "GC-COMP",
+    "EWH"
+   ],
+   "register": [
+    "EG-0022",
+    "EG-0120"
+   ],
+   "time_gap": true,
+   "values": [
+    {
+     "topic": "reaction to the remarks",
+     "value": "applause during and after",
+     "source": "GC-COMP"
+    },
+    {
+     "topic": "reaction to the remarks",
+     "value": "a muted response",
+     "source": "EWH"
+    }
+   ]
+  },
+  {
+   "id": "E-012",
+   "seq": 12,
+   "when": "Nov 19, after Lincoln",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Platform",
+   "who": "Gettysburg choir",
+   "what": "Dirge.",
+   "tier": "documented",
+   "tier_basis": "program",
+   "notes": "",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022",
+    "EG-0120"
+   ],
+   "time_gap": true
+  },
+  {
+   "id": "E-013",
+   "seq": 13,
+   "when": "Nov 19, about 16:00",
+   "date": "1863-11-19",
+   "from": "16:00",
+   "to": null,
+   "place": "Platform",
+   "who": "Rev. H. L. Baugher",
+   "what": "Benediction; program ends about 16:00.",
+   "tier": "documented",
+   "notes": "GC-COMP adds an eight-shot salute by a 5th New York battery; one source only.",
+   "sources": [
+    "W-CONS",
+    "GC-COMP"
+   ],
+   "register": [
+    "EG-0022"
+   ]
+  },
+  {
+   "id": "E-014",
+   "seq": 14,
+   "when": "Nov 19, evening",
+   "date": "1863-11-19",
+   "from": null,
+   "to": null,
+   "place": "Presbyterian church; railroad station",
+   "who": "Lincoln, John L. Burns (veteran)",
+   "what": "Lincoln attends most of a church service with Burns and leaves by train about 18:00.",
+   "tier": "documented",
+   "notes": "Single secondary source.",
+   "sources": [
+    "W-CONS"
+   ],
+   "register": [
+    "EG-0022"
+   ],
+   "time_gap": true
+  }
+ ],
+ "gaps": [
+  {
+   "id": "EPG-01",
+   "subject": "The words Lincoln spoke",
+   "what": "The delivered wording is not established: the text as delivered, as printed by reporters and as later revised are not the same, and the manuscripts differ. No speech text is shown in the chapter.",
+   "basis": "PDF B.12.4 (The words he spoke); E-011",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-011"
+   ]
+  },
+  {
+   "id": "EPG-02",
+   "subject": "What Lincoln wore: hat, gloves, mourning band, boots",
+   "what": "Not stated in any source the plan fetched. Common accounts exist but were not retrieved, so the chapter shows no clothing for Lincoln.",
+   "basis": "PDF B.12.4; B.12.5",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-004",
+    "E-011"
+   ]
+  },
+  {
+   "id": "EPG-03",
+   "subject": "Lincoln's height, face, posture and gait",
+   "what": "Not stated in the fetched sources. The plan names the 1863 photographs as the reference; no likeness is drawn in this chapter.",
+   "basis": "PDF B.12.4; B.12.5",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-004",
+    "E-011"
+   ]
+  },
+  {
+   "id": "EPG-04",
+   "subject": "Lincoln's voice",
+   "what": "No recording of Lincoln exists. One source says he had a pronounced Kentucky accent. Any voice would be a synthesized reconstruction, never a recording; none is played.",
+   "basis": "PDF B.12.4 (His voice and accent)",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-011"
+   ]
+  },
+  {
+   "id": "EPG-05",
+   "subject": "Where Lincoln sat on the platform and who sat beside him",
+   "what": "One photo analysis reportedly shows him seated to the left of several men wearing sashes (EWH). The exact seat and his neighbours are not established.",
+   "basis": "PDF B.12.4 (Where Lincoln sat)",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-011"
+   ]
+  },
+  {
+   "id": "EPG-06",
+   "subject": "Size of the crowd",
+   "what": "No crowd count is shown. The register carries the competing figures of its sources without a default.",
+   "basis": "EG-0120",
+   "register": "EG-0120",
+   "tier": "open gap",
+   "rows": [
+    "E-001",
+    "E-004",
+    "E-011"
+   ]
+  },
+  {
+   "id": "EPG-07",
+   "subject": "Start time of the ceremony",
+   "what": "The start time was not found; the program ended about 16:00 and Everett alone spoke about two hours, so the start was well before 15:00.",
+   "basis": "PDF B.12.2 row E-006; B.12.5",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-006"
+   ]
+  },
+  {
+   "id": "EPG-08",
+   "subject": "Weather and foliage on 19 November",
+   "what": "The sources disagree on cloud and sun. Foliage is a lead to verify from newspaper pages and diaries.",
+   "basis": "PDF B.12.2 row E-007; B.12.5",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-004",
+    "E-007"
+   ]
+  },
+  {
+   "id": "EPG-09",
+   "subject": "Platform position and the identity of the photographers",
+   "what": "The position of the platform is disputed, and the photographers on 19 November are not named in the fetched sources.",
+   "basis": "PDF B.12.5",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-006"
+   ]
+  },
+  {
+   "id": "EPG-10",
+   "subject": "The front row",
+   "what": "The front row is unidentified: the viewpoint is a generic period audience member, not a named person.",
+   "basis": "PDF B.12.4 (What the people near the front looked like and did)",
+   "register": "EG-0022",
+   "tier": "open gap",
+   "rows": [
+    "E-011"
+   ]
+  }
+ ]
+}

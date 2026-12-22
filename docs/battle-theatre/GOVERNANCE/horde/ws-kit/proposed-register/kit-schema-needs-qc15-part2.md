@@ -1,0 +1,18 @@
+# kit-schema-needs-qc15-part2: Facts the evidence schema has no field for (named enlisted men, the money value of an arm, an officer who stayed on the field, the first-day state of a succession)
+
+| Field | Content |
+|---|---|
+| ID | kit-schema-needs-qc15-part2 |
+| Requirement IDs | R04, R10; gate Q01; evidence groups us-2c-1d, us-2c-2d3d, us-1c |
+| Category | schema need (a statement of the record that the line schema cannot hold as a structured value) |
+| Description | (1) **The money value of an issued arm.** us-2c-2d3d:0432 quotes the company roll of the 19th Maine (Smith 1909), which records of a deserter on 25 July 1863 that he "Took one Springfield rifle and set of equipments with him, value I22.60" (the text layer prints I22.60; no scan of this volume is held, so the figure is not read as 22.60 or 122.60). The `arms` value holds the weapon, its calibre and its share, and has no field for a price or an accounting value of the arm; the figure stands in the note of the line and is not a structured value. (2) **Named enlisted men of a unit.** Hancock's report names his personal orderlies, Sergeant [Owen] McKenzie, Private James Wells (color-bearer of the Sixth New York Cavalry) and Privates [Alvin] Stearns and [David] Smith (Company D), as having "behaved with their usual bravery" and "always faithfully remained at their posts"; the `officer` field takes officers (rank, role, event), and the `roster` field takes bodies; the men stand in the `detail` of the roster line us-2c-1d:0471 (the escort of the Second Corps headquarters), not as persons with an event. (3) **An officer who stayed on the field after a wound.** Lindley's report (OR27-1 p. 254) says of Lieutenants Gisse and Nash of the 19th Indiana, wounded, that they "refused to leave the field"; the `officer.event` vocabulary (killed, mortally wounded, wounded, captured, missing, other) has no member for it and the fact stands in value.note of us-1c:0564 and us-1c:0565 (with the anchor), which is a structured text but not an event. (4) **A commander who resumes command.** A commander line carries one `change` (event, date); a succession that goes back to the first holder (Stevens, Hayes, Stevens of the 29th Ohio on 3 July) is carried by the `order` of three lines (us-12c:0061, 0062 and 0297), and no field says that order 3 is the return of order 1. |
+| Why literal 100% is not possible or blocked | The facts are printed and quoted; the schema has no structured field for them, so they are carried in the detail or the note of a line, not as a value a reader can compute on. |
+| Evidence searched | The held texts at the passages named (OR27-1 pp. 254, 376-377, 842; Smith, The Nineteenth Maine Regiment, 1909). |
+| Autonomous substitute applied | Each fact is a line or a value.note of its own unit; nothing is dropped. |
+| Strongest evidence-based reconstruction | The lines named above (documented or inferred as marked). |
+| Confidence tier | documented for the passages; the schema is the open question |
+| Product marking | Not shown separately: the lines are read for the facts they carry. |
+| Review status | internal review only (DEC-006: no public review label) |
+| Owner decision requested | Whether the line schema gains (a) a money value on `arms`/`dress`, (b) a person field for enlisted men named in a report, (c) the event "remained on the field after a wound", (d) a `change.event` "resumed_command". Absent a decision the facts stay in the lines named. |
+| Status | open (proposed by the QC-15 fixes lane; not yet in register/) |
+| Owner decision and date | (filled only from the Decision Log) |

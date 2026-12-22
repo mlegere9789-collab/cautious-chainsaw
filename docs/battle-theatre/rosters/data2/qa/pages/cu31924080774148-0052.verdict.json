@@ -1,0 +1,875 @@
+{
+ "f": "roster-qa-verdict/1",
+ "page": "cu31924080774148/52",
+ "levels": "N",
+ "stratum": "VT-REV-other",
+ "family": "VT-REV",
+ "layout": "cols",
+ "kind": "other",
+ "draw_position": 5,
+ "in_lowest_decile": false,
+ "printed_page": 37,
+ "rows_stored": 50,
+ "rows_checked": 50,
+ "rows_in_error": 6,
+ "rows_ok": 44,
+ "rows_flagged_ocr_uncertain": 47,
+ "errors": [
+  {
+   "i": 0,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'iMarquis E. Tenney,' printed 'Marquis E. Tenney,' (stray i)",
+   "rid": "2nd-vermont-infantry#315",
+   "flagged_ocr_uncertain": true,
+   "flag_codes": [
+    "K",
+    "N"
+   ],
+   "gates": [
+    "R-G1"
+   ]
+  },
+  {
+   "i": 2,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'Asa A. l'otter.' printed 'Asa A. Potter.'",
+   "rid": "2nd-vermont-infantry#317",
+   "flagged_ocr_uncertain": true,
+   "flag_codes": [
+    "E",
+    "K",
+    "N"
+   ],
+   "gates": [
+    "R-G1"
+   ]
+  },
+  {
+   "i": 3,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'Francis M. Eclgerton,' printed 'Francis M. Edgerton,'",
+   "rid": "2nd-vermont-infantry#318",
+   "flagged_ocr_uncertain": true,
+   "flag_codes": [
+    "M"
+   ],
+   "gates": [
+    "R-G1"
+   ]
+  },
+  {
+   "i": 6,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'George Eddlv,' printed 'George Eddly,'",
+   "rid": "2nd-vermont-infantry#321",
+   "flagged_ocr_uncertain": true,
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "gates": [
+    "R-G1"
+   ]
+  },
+  {
+   "i": 38,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'Bush. Franqis A.' printed 'Bush, Francis A.'",
+   "rid": "2nd-vermont-infantry#353",
+   "flagged_ocr_uncertain": true,
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "gates": [
+    "R-G1"
+   ]
+  },
+  {
+   "i": 47,
+   "kinds": [
+    "name-char"
+   ],
+   "note": "stored 'Carrigan. James Ii.' printed 'Carrigan, James B.'",
+   "rid": "2nd-vermont-infantry#362",
+   "flagged_ocr_uncertain": true,
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "gates": [
+    "R-G1"
+   ]
+  }
+ ],
+ "form_only": [],
+ "unverifiable": [],
+ "missed_lines": [],
+ "notes": [
+  "50 stored lines = 50 printed lines in the cropped part; headings Sergeants., Corporals., Musicians., Wagoner., Privates. match"
+ ],
+ "reader": "names level; crop of the heading, name and residence columns at 200 dpi (1 Read) compared with all 50 stored names, headings and the order of the lines; dates and remarks not compared (stratum already failed R-G2 and R-G3 decisively); company B not visible on the cropped region",
+ "tesseract_prescreen": {
+  "agree": 3,
+  "near": 0,
+  "suspect": 47,
+  "unstored_lines": 11
+ },
+ "read": {
+  "pdf_sha256": "df49af98ce9bde1ab90241a6a281064d7bda9b64b8ed49675df58cf70bb600a4",
+  "pdf_page": 53,
+  "view_png_sha256": "24e04e86617f5928604fd487a0d71a354e8770092ad3caf1cae1d9fefe8e5143",
+  "render300_sha256": "b6c53911799df93362a83505f968493b3e3ea41a6ba027fdd8dbdd025567a400",
+  "tess_sha256": "c6298931ddc1c0d8fa88b144215becba4db77f1dc6d7083db591ec84d83a0e24",
+  "right_page": true,
+  "share_in_pinned_leaf": 0.923
+ },
+ "rows_listed": [
+  {
+   "i": 0,
+   "rid": "2nd-vermont-infantry#315",
+   "name": "iMarquis E. Tenney,",
+   "off": 169982,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "K",
+    "N"
+   ],
+   "rank": "^2d Lieutenants.",
+   "co": "B",
+   "remarks_sha256": "83a8a3e6685c7c1356f8f0fc4e7b2d898dda82607cac00fdb9470826a553d3d0"
+  },
+  {
+   "i": 1,
+   "rid": "2nd-vermont-infantry#316",
+   "name": "Abial G. Howard,",
+   "off": 170051,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Sergeants.",
+   "co": "B",
+   "remarks_sha256": "d95b3a0f2eb064fa50cef989002796af8830a655aab85e226791538446c073d4"
+  },
+  {
+   "i": 2,
+   "rid": "2nd-vermont-infantry#317",
+   "name": "Asa A. l'otter.",
+   "off": 170081,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "K",
+    "N"
+   ],
+   "rank": "^Sergeants.",
+   "co": "B",
+   "remarks_sha256": "51e9ac39088685164b28d2ac9a6d75f9db5f5ba8515d58fc87a9b4e0bff88fbf"
+  },
+  {
+   "i": 3,
+   "rid": "2nd-vermont-infantry#318",
+   "name": "Francis M. Eclgerton,",
+   "off": 170110,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Sergeants.",
+   "co": "B",
+   "remarks_sha256": "9acf710e8b2e30799e3626cf269442217c3bc1a88627c61a3a784c8411e31074"
+  },
+  {
+   "i": 4,
+   "rid": "2nd-vermont-infantry#319",
+   "name": "John A. Freelove,",
+   "off": 170144,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Sergeants.",
+   "co": "B",
+   "remarks_sha256": "9effdce1611603d25e1123b5efc8c7b37191d8b46d3195e088a7e121af23d3a8"
+  },
+  {
+   "i": 5,
+   "rid": "2nd-vermont-infantry#320",
+   "name": "Rollin C. Ward,",
+   "off": 170175,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Sergeants.",
+   "co": "B",
+   "remarks_sha256": "f99999c06440230d6e190f95f733a471b0e439ad09fb4ad278131db76cf6d7ea"
+  },
+  {
+   "i": 6,
+   "rid": "2nd-vermont-infantry#321",
+   "name": "George Eddlv,",
+   "off": 170215,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "8db83bc898fb22c59818a2c0de9b0fc8d1437266fc0889dfde7f8e617614b700"
+  },
+  {
+   "i": 7,
+   "rid": "2nd-vermont-infantry#322",
+   "name": "George W. Potter,",
+   "off": 170239,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "K"
+   ],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "b6cc626c6e4c8b9a0fb2ee3a82ba139169cfa5e7acd3163898a914c2dbcbbe9a"
+  },
+  {
+   "i": 8,
+   "rid": "2nd-vermont-infantry#323",
+   "name": "Edson H. Fifield,",
+   "off": 170270,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "04fb71abc221ff77ca27ce6e6c77a089bd1abccb277f33db5595848796d33add"
+  },
+  {
+   "i": 9,
+   "rid": "2nd-vermont-infantry#324",
+   "name": "Joseph A. Clifton,",
+   "off": 170300,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "f6d8d38ce145512844007eae31991a7122830818cd30fea2c8302b565a82a72c"
+  },
+  {
+   "i": 10,
+   "rid": "2nd-vermont-infantry#325",
+   "name": "Jasper A. Benedict.",
+   "off": 170330,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "5cbc53476f1a2755e686a1446d6b84847c365d4cec4b7e0aa9fdbc56e49164b8"
+  },
+  {
+   "i": 11,
+   "rid": "2nd-vermont-infantry#326",
+   "name": "William Parkhurst,",
+   "off": 170363,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "0f46a1d96171a97ea43bba226c71afc07003ca35ec6bbd5622acacbf22c4d169"
+  },
+  {
+   "i": 12,
+   "rid": "2nd-vermont-infantry#327",
+   "name": "Hiram Bailey,",
+   "off": 170394,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "5d07df63f53dfb46d39d987aaa0dcf11a431fb7514892d6edf10c19e2bd2a9b2"
+  },
+  {
+   "i": 13,
+   "rid": "2nd-vermont-infantry#328",
+   "name": "Leonard R. Parkhurst.",
+   "off": 170418,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Corporals.",
+   "co": "B",
+   "remarks_sha256": "f444b51f825e3f8f538f07c1f7942309bff908ef4e87fceb82fa157dbb78e40d"
+  },
+  {
+   "i": 14,
+   "rid": "2nd-vermont-infantry#329",
+   "name": "James E. Hart,",
+   "off": 170464,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "K"
+   ],
+   "rank": "^Musicians.",
+   "co": "B",
+   "remarks_sha256": "f040642d10873520915cf98544db7cdf1824343bfffb13120a8ba6b8ab62bfae"
+  },
+  {
+   "i": 15,
+   "rid": "2nd-vermont-infantry#330",
+   "name": "James R. Wilson,",
+   "off": 170493,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Musicians.",
+   "co": "B",
+   "remarks_sha256": "f691afb3a2c6a49add3c345c1741775f8473ad2fc0e09b84e6bf26fd644e65ef"
+  },
+  {
+   "i": 16,
+   "rid": "2nd-vermont-infantry#331",
+   "name": "John M. Shaw,",
+   "off": 170533,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E"
+   ],
+   "rank": "^Wagoner.",
+   "co": "B",
+   "remarks_sha256": "74628792f2bfde1f8d4aa2785060114a7310a2542dac3076c19dd067dd46a7d6"
+  },
+  {
+   "i": 17,
+   "rid": "2nd-vermont-infantry#332",
+   "name": "Andrus, Joseph",
+   "off": 170570,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "8f0e6ee6c7e33743f83bffd62c77abdce8c98c2b83d9bd6883bb117c3441ad02"
+  },
+  {
+   "i": 18,
+   "rid": "2nd-vermont-infantry#333",
+   "name": "Arbitraca, Giovanni",
+   "off": 170597,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "K",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "b03beac986fc9983ee4b0fbbab95e703fde8fd214e8b87c91a734d7e4630b5db"
+  },
+  {
+   "i": 19,
+   "rid": "2nd-vermont-infantry#334",
+   "name": "Bailey, Alvin C.",
+   "off": 170630,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "1423ff3668e9d9b750d6e3b21a05e846d33ca589e9a59de7906f75df98c02058"
+  },
+  {
+   "i": 20,
+   "rid": "2nd-vermont-infantry#335",
+   "name": "Bailey. Charles",
+   "off": 170658,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "1f50cbe30243f74c1319d1402f10cac6749eebcd9ae2133fd56d3b2d1c3f5b09"
+  },
+  {
+   "i": 21,
+   "rid": "2nd-vermont-infantry#336",
+   "name": "Ballard, George,",
+   "off": 170684,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "73267753fe0cdfb5d1f991c2192799b032f0a5887d25e30a08bc771b9cbe8cdf"
+  },
+  {
+   "i": 22,
+   "rid": "2nd-vermont-infantry#337",
+   "name": "Ballard, George W.",
+   "off": 170713,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "37d301b729a77818572cb3f34b85a12d1ffbf9dc06947f351bc3afae9f61337d"
+  },
+  {
+   "i": 23,
+   "rid": "2nd-vermont-infantry#338",
+   "name": "Barber, Charles S.",
+   "off": 170744,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "c4f06371bdf6a1a921259e75b65d92297eaaa83d3c4ea45c5962ddf38d3c12b5"
+  },
+  {
+   "i": 24,
+   "rid": "2nd-vermont-infantry#339",
+   "name": "Barber, W. Alanson,",
+   "off": 170775,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "317334b2a42a0c761b7f47b662c1eedd05abdcdfd0a1d0b66bbab4f9f6769098"
+  },
+  {
+   "i": 25,
+   "rid": "2nd-vermont-infantry#340",
+   "name": "Barry, Francis",
+   "off": 170807,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "0afb2463e84c8f1713c79fb0f66346f91fa784d5268d33bcf4e7e73e397be9e4"
+  },
+  {
+   "i": 26,
+   "rid": "2nd-vermont-infantry#341",
+   "name": "Bateman, David P.",
+   "off": 170835,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "bd9e1191abf660cad7fbc074de8305a3cd027e107c99a9b53c6ebcf05d86906b"
+  },
+  {
+   "i": 27,
+   "rid": "2nd-vermont-infantry#342",
+   "name": "Bateman, John S.",
+   "off": 170865,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "147bd16e8acc71dc4c6062cad62c5c749b8da825ad4d65fe77f26169d093d996"
+  },
+  {
+   "i": 28,
+   "rid": "2nd-vermont-infantry#343",
+   "name": "Bateman, Lewis L.",
+   "off": 170895,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "45e7fec268ab717dcd71bc587c3127fe2a7277f81a32b7bbb41f9a85604eb522"
+  },
+  {
+   "i": 29,
+   "rid": "2nd-vermont-infantry#344",
+   "name": "Bates, George,",
+   "off": 170925,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "ea5d95665c10aed29385317103831b6c0636a48961af194097e2579f24c3e52a"
+  },
+  {
+   "i": 30,
+   "rid": "2nd-vermont-infantry#345",
+   "name": "Bean. Joseph",
+   "off": 170948,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "6d213d5f759b0aae42f1026eeeea8ae2996c8a0dff654588dcbcda5f1e820073"
+  },
+  {
+   "i": 31,
+   "rid": "2nd-vermont-infantry#346",
+   "name": "Blair, James W.",
+   "off": 170972,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "1d91c46ad1bd2eb6e072a0f4f377df62814e7fe7ce51027d87df19c096bdc311"
+  },
+  {
+   "i": 32,
+   "rid": "2nd-vermont-infantry#347",
+   "name": "Bolton. Jeremiah",
+   "off": 171001,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "K",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "6b1d9350ae2036dc5a42354747629cfa53edc4520e39fd91e3c3331fe69cfc5b"
+  },
+  {
+   "i": 33,
+   "rid": "2nd-vermont-infantry#348",
+   "name": "Bover, David",
+   "off": 171030,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "61c254ac4ec185377e70ad6bb575776ea072aca737fce72679f53159fe5d0fb8"
+  },
+  {
+   "i": 34,
+   "rid": "2nd-vermont-infantry#349",
+   "name": "Brainard, Samuel",
+   "off": 171054,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "10314bbd5e10e9da924590688578938128284f4408ae2a9d405abd84122b08c2"
+  },
+  {
+   "i": 35,
+   "rid": "2nd-vermont-infantry#350",
+   "name": "Brockenraid, H. L.",
+   "off": 171083,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "11e0197507217d015e82c506b0bf0be1b6a4bd84db17b9da655e0b8cb4c86ef0"
+  },
+  {
+   "i": 36,
+   "rid": "2nd-vermont-infantry#351",
+   "name": "Bromley, James W.",
+   "off": 171113,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "d2fc5c62ced4de8dcb362c8e542ad078a7652f3ddf27e12c5448de473549ca51"
+  },
+  {
+   "i": 37,
+   "rid": "2nd-vermont-infantry#352",
+   "name": "Brown, Chauncey W.",
+   "off": 171140,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "K",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "69c7d8d19402269fcce5106811a64f9e0ebaec3a692587575a20c9633c9d6729"
+  },
+  {
+   "i": 38,
+   "rid": "2nd-vermont-infantry#353",
+   "name": "Bush. Franqis A.",
+   "off": 171171,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "5798b337237ba5e21f398aa38f7f2c13421468a4145eba6fdba85c5ea8ee4506"
+  },
+  {
+   "i": 39,
+   "rid": "2nd-vermont-infantry#354",
+   "name": "Bryant, James G.",
+   "off": 171200,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "1549dc01b6db0a0084cdb8ab8330d3199b257341e356936282d50544298f6237"
+  },
+  {
+   "i": 40,
+   "rid": "2nd-vermont-infantry#355",
+   "name": "Bryant, Jonathan",
+   "off": 171231,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "9c7816fa14952b0c09479b2b0cd23a4f502c4b4c4b1d15b8aa96fce2f2b30cca"
+  },
+  {
+   "i": 41,
+   "rid": "2nd-vermont-infantry#356",
+   "name": "Butler, Eben",
+   "off": 171258,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "5a717867daa6d33c918fd66d17b7df7834cf34667ce4e27a5ddc34f7075cf39e"
+  },
+  {
+   "i": 42,
+   "rid": "2nd-vermont-infantry#357",
+   "name": "Butterfly, George",
+   "off": 171282,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "F",
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "8c04969b308c9738c15cd960d2756ee1e6fffe8d542b715e11c101c206e6239f"
+  },
+  {
+   "i": 43,
+   "rid": "2nd-vermont-infantry#358",
+   "name": "Butterfly, James",
+   "off": 171312,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "1035e642c449ec77754e79cd961b9e09a8be1be5317264d79e9add8056623bc8"
+  },
+  {
+   "i": 44,
+   "rid": "2nd-vermont-infantry#359",
+   "name": "Caldwell, Robert",
+   "off": 171339,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "2689fbd8ee4194e2bd42c80c71d4a3cf6728faa09aa1e2c546dc84bcd3cbec5d"
+  },
+  {
+   "i": 45,
+   "rid": "2nd-vermont-infantry#360",
+   "name": "Cargill, Benjamin",
+   "off": 171367,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M",
+    "O"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "f9aa2f88eb35d63564ffd1b4340508cb27095257fd8ecc99925f18304b571213"
+  },
+  {
+   "i": 46,
+   "rid": "2nd-vermont-infantry#361",
+   "name": "Carrigan, Frank H.",
+   "off": 171398,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "K",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "4541228dd28dc860bac6950476f3b08634c7aec57210fb6f2764d08653fa28db"
+  },
+  {
+   "i": 47,
+   "rid": "2nd-vermont-infantry#362",
+   "name": "Carrigan. James Ii.",
+   "off": 171429,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "E",
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "0faaeedcdbecfb8344bc5b1a021cb9ee80ccaed4b33771d6b5db38cd3c909908"
+  },
+  {
+   "i": 48,
+   "rid": "2nd-vermont-infantry#363",
+   "name": "Castle, Charles D.",
+   "off": 171461,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "34354f1c58056f4bdf30c37a3fa19d8fd7436a39531a4f83360655e247c1f2ff"
+  },
+  {
+   "i": 49,
+   "rid": "2nd-vermont-infantry#364",
+   "name": "Clair, John",
+   "off": 171489,
+   "text_id": "VT-ROSTER-1892.1",
+   "flag_codes": [
+    "M"
+   ],
+   "rank": "^Privates.",
+   "co": "B",
+   "remarks_sha256": "9a744ae43c53056b9beec2ab79ba394ef4ad6ee832b25bbd70fded69e853eae6"
+  }
+ ],
+ "verdict_utc": "2026-11-14T00:44:22Z",
+ "tesseract_status": {
+  "0": "SUSPECT",
+  "1": "SUSPECT",
+  "2": "SUSPECT",
+  "3": "SUSPECT",
+  "4": "SUSPECT",
+  "5": "SUSPECT",
+  "6": "SUSPECT",
+  "7": "AGREE",
+  "8": "SUSPECT",
+  "9": "SUSPECT",
+  "10": "AGREE",
+  "11": "SUSPECT",
+  "12": "SUSPECT",
+  "13": "SUSPECT",
+  "14": "SUSPECT",
+  "15": "SUSPECT",
+  "16": "SUSPECT",
+  "17": "AGREE",
+  "18": "SUSPECT",
+  "19": "SUSPECT",
+  "20": "SUSPECT",
+  "21": "SUSPECT",
+  "22": "SUSPECT",
+  "23": "SUSPECT",
+  "24": "SUSPECT",
+  "25": "SUSPECT",
+  "26": "SUSPECT",
+  "27": "SUSPECT",
+  "28": "SUSPECT",
+  "29": "SUSPECT",
+  "30": "SUSPECT",
+  "31": "SUSPECT",
+  "32": "SUSPECT",
+  "33": "SUSPECT",
+  "34": "SUSPECT",
+  "35": "SUSPECT",
+  "36": "SUSPECT",
+  "37": "SUSPECT",
+  "38": "SUSPECT",
+  "39": "SUSPECT",
+  "40": "SUSPECT",
+  "41": "SUSPECT",
+  "42": "SUSPECT",
+  "43": "SUSPECT",
+  "44": "SUSPECT",
+  "45": "SUSPECT",
+  "46": "SUSPECT",
+  "47": "SUSPECT",
+  "48": "SUSPECT",
+  "49": "SUSPECT"
+ },
+ "snapshot": "hashes of the remarks added afterwards from the current files; the unit files of this item are unchanged since the frame was built (sha256 of the raw lines equal to data2/qa/frame.json)"
+}

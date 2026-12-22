@@ -1,0 +1,2482 @@
+{
+ "scanned": 276,
+ "blocking": 0,
+ "allowed": 230,
+ "rules": [
+  "claude-md",
+  "session-id",
+  "claude",
+  "anthropic",
+  "claude-product",
+  "subagent",
+  "horde",
+  "shard",
+  "workstream",
+  "task-brief",
+  "qc-sweep",
+  "day-read",
+  "process-word",
+  "llm",
+  "gpt",
+  "ai-product",
+  "language-model",
+  "ai",
+  "machine-generated",
+  "how-built",
+  "owner-marker",
+  "tmp-path",
+  "tool-path",
+  "script-name",
+  "tool-name",
+  "ai-model",
+  "generated-by",
+  "production-statement",
+  "agent",
+  "model",
+  "prompt",
+  "automated",
+  "engineer",
+  "internal-file",
+  "zip-comment",
+  "scan-error",
+  "pdf-tool",
+  "maker-key"
+ ],
+ "strict_rules": [
+  "ai",
+  "ai-model",
+  "ai-product",
+  "anthropic",
+  "claude",
+  "claude-md",
+  "claude-product",
+  "day-read",
+  "gpt",
+  "horde",
+  "how-built",
+  "internal-file",
+  "language-model",
+  "llm",
+  "machine-generated",
+  "maker-key",
+  "owner-marker",
+  "pdf-tool",
+  "process-word",
+  "qc-sweep",
+  "scan-error",
+  "script-name",
+  "session-id",
+  "shard",
+  "subagent",
+  "task-brief",
+  "tmp-path",
+  "tool-name",
+  "tool-path",
+  "workstream",
+  "zip-comment"
+ ],
+ "allow_entries": [
+  {
+   "id": "model-ordnance",
+   "rules": [
+    "model"
+   ],
+   "files": ".*",
+   "why": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "id": "model-file-name",
+   "rules": [
+    "model"
+   ],
+   "files": ".*",
+   "why": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "id": "model-program-vocabulary",
+   "rules": [
+    "model"
+   ],
+   "files": "\\.(?:mjs|js|cjs)$",
+   "why": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "id": "model-simulation",
+   "rules": [
+    "model"
+   ],
+   "files": "\\.jsonl?$",
+   "why": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "id": "model-printed-plan-text",
+   "rules": [
+    "model"
+   ],
+   "files": "(?:timeline_seed|timeline_elements|ephemeris_1863|weapons)\\.jsonl?$",
+   "why": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "id": "agent-person-1863",
+   "rules": [
+    "agent"
+   ],
+   "files": "\\.jsonl?$",
+   "why": "a person of 1863 or of the period (the purchasing agent Huse, an Indian agent, an express or railroad agent): history, not a way the site was made"
+  },
+  {
+   "id": "agent-user-agent",
+   "rules": [
+    "agent"
+   ],
+   "files": "\\.(?:mjs|js|cjs)$",
+   "why": "the HTTP header name User-Agent (a code comment or string about a request): a protocol term"
+  },
+  {
+   "id": "agent-simulation-figure",
+   "rules": [
+    "agent"
+   ],
+   "files": "\\.(?:mjs|js|cjs)$",
+   "why": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "id": "prompt-adjective",
+   "rules": [
+    "prompt"
+   ],
+   "files": ".*",
+   "why": "the plain adjective or adverb of ordinary English (\"prompt action\", \"promptly\"), not an instruction given to a program"
+  },
+  {
+   "id": "generated-generic",
+   "rules": [
+    "generated-by"
+   ],
+   "files": "\\.(?:mjs|js|cjs)$|\\.jsonl?$",
+   "why": "a statement that a drawn thing is made procedurally BY THE PRODUCT from its seed, tables or rules (the tier plausible-procedural): content of the product, not how the site was written"
+  },
+  {
+   "id": "automated-audio-param",
+   "rules": [
+    "automated"
+   ],
+   "files": "audio3d/.*\\.(?:mjs|js|cjs)$",
+   "why": "WebAudio terminology: an AudioParam is \"automated\" over time (a gain envelope); a technical term of the audio engine"
+  },
+  {
+   "id": "engineer-1863",
+   "rules": [
+    "engineer"
+   ],
+   "files": "\\.jsonl?$",
+   "why": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  }
+ ],
+ "by_file": {},
+ "by_class": {},
+ "by_rule": {},
+ "hits": [],
+ "allowed_hits": [
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 3,
+   "context": "elements.note: values of the weather model; the readings the plan attributes to Jacobs are in no held",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 19,
+   "context": "elements.note: values of the weather model; no held text gives a reading for Jun 27",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 23,
+   "context": "elements.note: values of the weather model; no held text gives a reading for Jun 28",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 26,
+   "context": "elements.claim: More than 125 best-model United States wagons with teams were secured at Rockville o",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 26,
+   "context": "elements.claim: More than 125 best-model United States wagons with teams were secured at Rockville o",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 30,
+   "context": "elements.note: values of the weather model; no held text gives a reading for Jun 29",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 41,
+   "context": "elements.note: values of the weather model; no held text gives a reading for Jun 30",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 80,
+   "context": "elements.note: a value of the weather model; no held text gives a reading for Jul 1",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 132,
+   "context": "elements.note: a value of the weather model; no held text gives a reading for Jul 1",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 284,
+   "context": "elements.claim: Greene was a former civil engineer",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 284,
+   "context": "elements.seed_span: Greene, a former civil engineer,",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 284,
+   "context": "elements.search.what: Greene as a former civil engineer directing the felling of trees",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 284,
+   "context": "elements.search.result: no hit: two hits for 'civil engineer' in the whole held text elsewhere (a captain of the Eightee",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 285,
+   "context": "elements.seed_span: Confederate scouts (Capt. Johnston, Lee’s engineer)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 331,
+   "context": "elements.claim: McLaws with Kershaw leading, Hood, and Johnston as Lee's engineer guide",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 331,
+   "context": "elements.seed_span: McLaws (Kershaw leading), Hood, Johnson (Lee’s engineer guide)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 351,
+   "context": "elements.claim: the staff of General Meade (Barnes); General Warren, chief engineer, directing a regiment (Weed)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 358,
+   "context": "elements.seed_span: Warren (chief engineer)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 373,
+   "context": "elements.claim: The Spencer was a rifle or a carbine model and the production date was October 1863",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 373,
+   "context": "elements.seed_span: Spencer rifle vs carbine model and the October 1863 production date is flagged for verific",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 379,
+   "context": "elements.search.result: ding regiment, under the direction of General Warren, chief engineer, was led to the left, up on what is known as Round Top ridg",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 379,
+   "context": "elements.search.result: ding regiment, under the direction of General Warren, chief engineer, was led to the left, up on what is known as Round Top ridg",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "prompt",
+   "match": "promptly",
+   "line": 479,
+   "context": "elements.claim: Greene: they promptly responded, by sending to my support regiments from the Firs",
+   "allowed_by": "prompt-adjective",
+   "reason": "the plain adjective or adverb of ordinary English (\"prompt action\", \"promptly\"), not an instruction given to a program"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 546,
+   "context": "record_caveat.remains_unsupported: Audibility distances remain an open gap (B.10 model).",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 546,
+   "context": "elements.seed_span: Distances for audibility: gap (B.10 will use ray/occlusion model). Symonds: possibly loudest man-made sound on the continent",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 559,
+   "context": "elements.seed_span: xplosion Mar 1863 (CWN- FUZE) vs Apr 1863 (History Is Now). Model burst error biased +150- 200 yd with some duds (inferred).",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 559,
+   "context": "elements.note: the plan's own note; the bias is an inferred model parameter",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 604,
+   "context": "elements.claim: Model a flagged uncertainty window from Jul 2 evening to Jul 3 af",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 604,
+   "context": "elements.seed_span: Model a flagged uncertainty window Jul 2 evening to Jul 3 afterno",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 673,
+   "context": "record_caveat.remains_unsupported: e existing EG-TL-T3-201 for the existence of a replacement; engineer names/dates remain unsourced.",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 673,
+   "context": "elements.seed_span: Confederate engineers",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 673,
+   "context": "elements.seed_span: open gap | Source: Lee’s report, engineer reports, Heth. | (none: gap)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_elements.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 680,
+   "context": "elements.seed_span: Warren’s | engineers;",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 284,
+   "context": "text_raw: (Geary’s | division); XII Corps | Greene, a former civil | engineer, directs felling | trees and building | breastworks; the co",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 285,
+   "context": "text_raw: tsburg Road | Confederate scouts | (Capt. Johnston, Lee’s | engineer) | Report one Union | regiment and a battery on | the Emmit",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 331,
+   "context": "text_raw: | Run | McLaws (Kershaw | leading), Hood, Johnson | (Lee’s engineer guide) | Column halts on high | ground visible to the | sig",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 358,
+   "context": "text_raw: Jul 2 afternoon | Little Round Top | Warren (chief engineer) | Finds only the signal | station, sees Confederate | bayo",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 373,
+   "context": "text_raw: ot have Spencers. | documented | Spencer rifle vs carbine | model and the October | 1863 production date is | flagged for ver",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 546,
+   "context": "text_raw: tances for audibility: | gap (B.10 will use | ray/occlusion model). | Symonds: possibly loudest | man-made sound on the | con",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 559,
+   "context": "text_raw: sion Mar 1863 (CWN- | FUZE) vs Apr 1863 | (History Is Now). Model | burst error biased +150- | 200 yd with some duds | (infer",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 604,
+   "context": "text_raw: one blog says | Confederates set it alight | (unreliable). Model a | flagged uncertainty | window Jul 2 evening to | Jul 3 a",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 673,
+   "context": "text_raw: eather and | pontoon bridge) | Falling Waters | Confederate engineers | The pontoon bridge | destroyed Jul 4 must have | been rep",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 673,
+   "context": "text_raw: g: not in the | notes. | open gap | Source: Lee’s report, | engineer reports, Heth. | (none: gap)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 680,
+   "context": "text_raw: orks on Cemetery Ridge; Powers Hill emplacement; Warren’s | engineers; Bachelder maps of works | Bachelder maps; Geary, Greene, H",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "GOVERNANCE/timeline_seed.jsonl",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 680,
+   "context": "text_raw: oden in Battles and Leaders; Hill, Heth, Longstreet, Ewell, engineer | reports; Meade’s corps-by-corps pursuit reports | Medical",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "MANIFEST.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 627,
+   "context": "files.path: app/src/ext/vegetation/model.mjs",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "MANIFEST.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 1067,
+   "context": "files.path: app/src/structures/model.mjs",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 2,
+   "context": "_doc: type' = real recording of the right TYPE of weapon or call (model not identified), 'related' = related sound used as a stand-",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 15,
+   "context": "sources.howRecorded: e: \"The ignition and fire of a single musket rifle\"; no gun model, load, distance or microphone given",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 16,
+   "context": "sources.caveats: model, ignition type and load unknown; not shown to be a .58 perc",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 45,
+   "context": "sources.howRecorded: page: a friend fired a musket during a performance; no model/distance/mic",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 46,
+   "context": "sources.caveats: model unknown; indoor/performance context unknown",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 76,
+   "context": "sources.caveats: best-documented rifle recording in the pilot; model unknown (French event, likely not a US .58)",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/audio3d/sources.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 106,
+   "context": "sources.caveats: model, distance, mic unknown",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/fx3d/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 251,
+   "context": "weapons.springfield_model_unspecified.label: Springfield, model unspecified",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/fx3d/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 622,
+   "context": "weapons.revolver_unspecified.label: Revolver / personal handgun (model not stated)",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/data/site-bookmarks.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 1,
+   "context": "monuments.name: 15th & 50th New York Engineers Monument",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "app/data/site-memorials.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 1,
+   "context": "monuments.name: 15th & 50th New York Engineers Monument",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "app/data/site-memorials.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 1,
+   "context": "monuments.honors: 15th & 50th New York Engineers",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "app/data/structures3d.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 1,
+   "context": "srcTable.WARREN-PLATE.cite: U.S. Army Office of the Chief of Engineers, Battle field of Gettysburg (Warren survey 1868-69, reduced",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "app/src/anim3d/bake.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 7,
+   "context": "the bones texture of quaternions: see POSE layout 3); cost model in ANIM3D-NOTES. // 2. VERTEX-ANIMATION TEXTURE (VAT) for t",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/anim3d/bake.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 56,
+   "context": "}; } // a synthetic mesh used by the tests and by the cost model: one tapered capsule ring set per bone segment, rigidly ski",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/anim3d/bake.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 99,
+   "context": "erp core quats, FK, write 3x vec4 per bone */ } `; // cost model (bytes) for a library bake: used by the notes and the BROWS",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/anim3d/drill-tables.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 105,
+   "context": "', 'ART-GB-23'], gap: 'G-ANIM-04', note: 'rig note: FIGURES models a 0.5-0.6 m run-out (modelled); this table keeps the wider",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/anim3d/springs.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "Model",
+   "line": 3,
+   "context": "at skirts, hat plume, sash tail (11 bones in the file). // Model: each gear item hangs from its parent bone like a short pen",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/anim3d/variants.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 20,
+   "context": "(the shoulders of a marching man turn less or more than the model's) armScale: [0.0, 0.7], // factor on the clip's ow",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/catalog.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 19,
+   "context": "Casey), the sounds are synthesis.', basis: 'Short resonant models per drill step; events come from the animation reload steps",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/catalog.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 21,
+   "context": "l knowledge, to be sourced).', basis: 'Per-surface resonant models.' }, { id: 'voices_commands', name: 'Drill commands (docu",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/catalog.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 35,
+   "context": "oliage attenuation is modelled (no source).', basis: 'audio/model/acoustics.mjs numbers; terrain from the modern DEM; woods m",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/audio3d/far.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 3,
+   "context": "ata/audio3d/documented-reports.json); where the homogeneous model cannot reproduce a report (Pittsburgh, 'about 150 miles'),",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/far.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 24,
+   "context": "downwind / inversion ducting beyond 20 km (the only way the model reaches the Pittsburgh report)' }, }); // ---- constant-dr",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/far.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 27,
+   "context": "}); // ---- constant-drag flight (the arithmetic of audio/model/numbers.mjs): v(x) = v0 exp(-x/L), L = 2m / (rho Cd A), t(x",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/audio3d/physics.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 5,
+   "context": "(1 + T/273.15) (ideal gas, dry air; same formula as audio/model/acoustics.mjs, tested for equality) // - ISO 9613-1 pure-",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/audio3d/physics.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 6,
+   "context": "n, ISO 9613-2 Table 3 ground effect: the same code as audio/model/acoustics.mjs (a drift test compares the two) // - spread",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/audio3d/physics.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 10,
+   "context": "o/PLAN.md section 4) is the reference for every number; the model is checked against analytic values in tests/audio3d.test.mj",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/physics.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 48,
+   "context": "(order of magnitude; see PLAN.md 4.6). Same table as audio/model/acoustics.mjs. */ export const SOURCE_PEAK_DB_1M = Object.",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/audio3d/planner.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 5,
+   "context": "Physics per event (all from physics.mjs, numbers from audio/model/acoustics.mjs, ISO 9613): // delay exact moving-air",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/audio3d/provenance.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 29,
+   "context": "for. * real_exact real recording of the same weapon model (none exists in the ledger) * real_type real record",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "app/src/audio3d/provenance.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 37,
+   "context": "weapon', pdfTag: 'Modern recording (same type, not this model)' }, real_standin: { rank: 2, label: 'Real recording of",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/audio3d/webaudio.mjs",
+   "where": "js-comment",
+   "rule": "automated",
+   "match": "automated",
+   "line": 7,
+   "context": "bed of folded shots (looped noise through a band-pass, gain automated per 100 ms) // master: dryBus + wetBus -> trim -> Dynami",
+   "allowed_by": "automated-audio-param",
+   "reason": "WebAudio terminology: an AudioParam is \"automated\" over time (a gain envelope); a technical term of the audio engine"
+  },
+  {
+   "file": "app/src/crowd/crowd.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "THE CROWD: every drawn figure, one-to-one, with the FIGURES models, the ANIMATION state machine and the level of detail of the",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/crowd/crowd.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "film-grade plan. It replaces the prototype's single soldier model in the shell // (the prototype's own near / mid / far flags",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/crowd/crowd.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 55,
+   "context": "> 25) { progress(0.7 + 0.15 * c / nC, 'Building the figure models'); await tick(); s0 = performance.now(); if (this.dead) ret",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/environment.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 17,
+   "context": "p.dom).padStart(2, '0')}`; }; // ---- night illuminance. A model of the light that reaches level ground, in lux, from three",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/environment.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 42,
+   "context": "take more light out of a dark scene the darker it is. This models that as a gain on the exposure, a power law of the illumina",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/gl.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 3,
+   "context": "the per-unit state is written to a small float texture from model.stateAt at a quantised minute, the trample table // is a te",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/gl.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 6,
+   "context": "from './mesh.mjs'; import { stateAt, sceneMinute } from './model.mjs'; import { SHELL, SHELL_VS, SHELL_FS, buildShellChunks,",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/gl.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 24,
+   "context": "a house and barn burned), then two zeros * Pure: the same (model, unit, minute, choices) always writes the same numbers. */",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/index.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 3,
+   "context": "is data/vegetation.json; the state is the pure function of model.mjs; the drawing is gl.mjs (WebGL2 only: on WebGPU the // p",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/index.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 6,
+   "context": "nToIso, TIERS, weakest, SEASON_SPLIT, sceneMinute } from './model.mjs'; import { buildDecals, buildTrees, LAYER } from './mes",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/mesh.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 5,
+   "context": "'../../structures/geom.mjs'; import { placeTrees } from './model.mjs'; export const LAYER = { field: 0, wheatfield: 0, clea",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 4,
+   "context": "Tested in node (tests/vegetation.test.mjs). // // stateAt(model, unit, tMin, choices) the state of one unit (a field cel",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 7,
+   "context": "y part with the claims that bear on it // checkVegetation(model, opts) the check of gate Q21: every unit at every",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 27,
+   "context": ">= 1 && dd <= 31)) throw new RangeError('not a date of this model: ' + s); const [hh = 0, mm = 0] = t ? t.split(':').map(Nu",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 52,
+   "context": "------------------------------------------------------- the model export class VegModel { constructor(data) { const bad",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 186,
+   "context": "nit /** * The state of a unit at a minute. Pure: the same (model, unit, tMin, choices) always gives the same record. * gr",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 421,
+   "context": "st GATE_HOOKS = [{ gate: 'Q21', module: 'src/ext/vegetation/model.mjs', fn: 'checkVegetation(model, opts)', inputs: 'model =",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 421,
+   "context": "odule: 'src/ext/vegetation/model.mjs', fn: 'checkVegetation(model, opts)', inputs: 'model = new VegModel(JSON of data/vegetat",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/model.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 421,
+   "context": "on/model.mjs', fn: 'checkVegetation(model, opts)', inputs: 'model = new VegModel(JSON of data/vegetation.json); opts.times (m",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/plan.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 9,
+   "context": "c). Returns the number of entries. import { clamp } from './model.mjs'; export const NEVER = 1e9; export function makeGrid(W",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/scene-check.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 2,
+   "context": "edule of // the data. The schedule is the state function of model.mjs (checkVegetation looks at that); the scene is the 20 fl",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/scene-check.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 5,
+   "context": "te, TIERS, minToIso, scenarioOption, understoryOf } from './model.mjs'; import { packUnitState, STATE_K, CROPCODE, STAGECODE",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ext/vegetation/scene-check.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 13,
+   "context": "(b); const mid = h => (h[0] + h[1]) / 2; /** * checkScene(model, { project, ground, times, choicesList, trees, decals }) ->",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/scene-check.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 98,
+   "context": "dule: 'src/ext/vegetation/scene-check.mjs', fn: 'checkScene(model, { project, ground, times, choicesList })', inputs: 'model",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/scene-check.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 98,
+   "context": "(model, { project, ground, times, choicesList })', inputs: 'model = new VegModel(JSON of data/vegetation.json); project(lng,",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ext/vegetation/shell.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 5,
+   "context": "he trampling and the laying flat are the state of the data (model.mjs stateAt). // // This file holds the pure parts (no GPU)",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/figures3d/acw.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 22,
+   "context": ", flag: 'the mod ships only HUD flag icons and no cloth model or flag texture of a regiment (the flag-bearer logic file i",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/acw.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 23,
+   "context": "flag-bearer logic file is base-game style)', gun: 'gun models share carriage geometry and base-game texture names (field_",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/acw.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 23,
+   "context": "*); the SVN-recorded limber is a four-fold byte copy; rigid-model geometry is not decoded (EG-FIG-0012)', horse: 'the mod",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/acw.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 41,
+   "context": "'EG-FIG-0012', reason: noMeshReason[c] })); }, // cost model: textures only, nothing per figure costModel() {",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/commanders.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 4,
+   "context": "nd `gap: true` so that the product card says \"no individual model\" (Law cl.7); nothing here is documented unless a non-lead s",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/commanders.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 9,
+   "context": "'EG-FIG-0004'; export const COMMANDER_CARD = 'no individual model: generic officer figure of the unit at this rank; the dress",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/evidence.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "// Evidence ledger of the figure models (2026-11-04): the primary-source passages that were READ an",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/evidence.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 4,
+   "context": "f the visual choice keeps its own (lower) tier where the // model goes beyond the passage. Quotations are from public-domain",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/evidence.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 43,
+   "context": "0 prints 12 stars (source cited there: FOTW, not read); the model shows 13 first under delegated decision DD-01 (reversible b",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/evidence.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 54,
+   "context": "on the three named occasions, not about fighting order. The model currently hangs the haversack on the RIGHT hip: it deviates",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/guns.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "// Field artillery models: the tube (12-pdr Napoleon, 3-inch Ordnance rifle, 10-/20-p",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/horse.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "// Horse model with tack (cavalry McClellan saddle set from the kit catalo",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/horse.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 4,
+   "context": "index space). // Film-grade round 2 (2026-10-31): the old model was a tube barrel, a boxy neck and head and tube legs. Now:",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/index.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "// Battle Theatre figure models: public API (module of the \"FIGURES\" part of the BT visuals",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/palette.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "// Material slots and colour palette for the figure models. // TIER OF THE NUMBERS: the colour WORDS come from the ki",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/skeleton.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "// Skeleton definitions for the Battle Theatre figure models: human (foot soldier, officer, musician, cavalryman, gun cr",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/tiers.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 1,
+   "context": "// Every visual choice of the figure models that no record supports, with its tier (the project Law: do",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/tiers.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 9,
+   "context": "he scan); the head breadth, length and circumference of the model are plausible-procedural: the head chapter of the book was",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/tiers.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "MODEL",
+   "line": 33,
+   "context": "aversack (evidence FIG-EV-CARRY-SIDE-1861, documented). THE MODEL DEVIATES: the haversack hangs on the right hip. Practice in",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/tiers.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 54,
+   "context": "ps, division, brigade) have no individual head, face or kit model; they use the generic officer figure with the manifest offi",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/tiers.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 54,
+   "context": "ividuals records was used here', mark: 'card: no individual model', register: 'EG-FIG-0004' }, // ---- levels of detail and",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/variants.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 32,
+   "context": "eral']; // ---- the variant: everything that changes the model or its colours, nothing per-man (head, skin, stature, wear",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/figures3d/variants.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 124,
+   "context": "mpostor a variant uses (cheap, bounded; counted in the cost model) export function midClassKey(V, mask) { const bit = c =",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/budget.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "// Level of detail, particle budget and cost model for the effect layer. The soldiers are NEVER touched by any",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/budget.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 8,
+   "context": "st asserts no budget path mentions soldiers // ---- cost model: milliseconds of GPU time for n sprites. ns per sprite from",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/budget.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 42,
+   "context": "measured GPU or frame cost of the effect pass in ms (or the model's), output scale in [floor, 1]. export class Governor {",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/core.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "re: constants, deterministic hashing, and the analytic puff model. Pure functions of (event, time, wind history): no state, n",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/emit.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "// The deterministic CPU spawn model: a shot, burst, impact or march tick becomes effect events",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/env.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 19,
+   "context": "e weather file's schedule where it has one, else the drying model after the documented rains (flag says which) wetness(tSec",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/env.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 24,
+   "context": "eturn { v: Math.exp(-(min - ends[i]) / tau), basis: 'drying model after the documented rain (open gap: the weather file gives",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/env.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 53,
+   "context": "is }; } // one call for the frame: everything the spawn model and the lighting need at(tSec, out = {}) { const min",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/fx3d/index.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "no GPU calls: it owns the data and the deterministic spawn model, and hands the // renderer packed buffers (frame.events, f",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/casualties.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 49,
+   "context": "anges of a unit whose total is L (an integer), on an army's model; `point` is the split that drives the picture export functi",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/casualties.mjs",
+   "where": "js-comment",
+   "rule": "agent",
+   "match": "agent",
+   "line": 92,
+   "context": "// the sim solver, on minute windows -> events in minutes {agent, fate, t}; the weights are all 1 (no printed intensity), so",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "app/src/history/cavalry.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 12,
+   "context": "ANIM-08). How far behind the line the led horses stand is a model parameter with no source (plausible-procedural). // * GAIT",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/cavalry.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 49,
+   "context": "ck_m: 12, led_s: 7, tier: TIER, gap: 'EG-CAV-03', basis: 'a model parameter with no source: the led horses stand 12 m behind",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/cavalry.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 104,
+   "context": "-ANIM-08); the 12 m back and the 7 s to lead them there are model parameters. The sources acquired give no distance.' }, {",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/contract.mjs",
+   "where": "js-comment",
+   "rule": "agent",
+   "match": "agent",
+   "line": 143,
+   "context": "contract 1.3: a state event is one figure leaving the line (agent = the figure's index inside the unit, 0 .. drawn - 1) and t",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "app/src/history/contract.mjs",
+   "where": "js-template",
+   "rule": "agent",
+   "match": "agent",
+   "line": 145,
+   "context": "r.push(`${at}: state needs the integer index of the figure (agent)`); if (!FATES.includes(e.fate)) err.push(`${at}: st",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "app/src/history/daypos.mjs",
+   "where": "js-comment",
+   "rule": "production-statement",
+   "match": "made per scenario by real.mjs",
+   "line": 17,
+   "context": "ps). // * STATE WINDOWS (DEC-018; the times themselves are made per scenario by real.mjs, this module only says the rule for each state): // al",
+   "allowed_by": "shipped-program",
+   "reason": "a statement that names a program that ships in this build describes the product (the times are made per scenario by real.mjs); in a program's own comments and strings only"
+  },
+  {
+   "file": "app/src/history/figures.mjs",
+   "where": "js-comment",
+   "rule": "production-statement",
+   "match": "made by manifest.mjs",
+   "line": 1,
+   "context": "ontract 1.3, PDF B.6.12). Every drawn figure has a manifest made by manifest.mjs (the bit-identical port of check_kit.manifest_for) from //",
+   "allowed_by": "shipped-program",
+   "reason": "a statement that names a program that ships in this build describes the product (the times are made per scenario by real.mjs); in a program's own comments and strings only"
+  },
+  {
+   "file": "app/src/history/figures.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 13,
+   "context": "m its own manifest by the figure pass (src/crowd, figures3d models): headgear, coat cut and colour, shirt, trousers, shoes, ac",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/figures.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "models",
+   "line": 15,
+   "context": "e readings chosen'], note: 'Drawn by src/crowd (figures3d models, anim3d poses); the prototype soldier is used only by ?hist",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/placement.mjs",
+   "where": "js-comment",
+   "rule": "production-statement",
+   "match": "made per scenario by real.mjs",
+   "line": 281,
+   "context": "try of the plan with the rule for its window; the times are made per scenario by real.mjs. const dgroups = new Map(), retarget = new Map();",
+   "allowed_by": "shipped-program",
+   "reason": "a statement that names a program that ships in this build describes the product (the times are made per scenario by real.mjs); in a program's own comments and strings only"
+  },
+  {
+   "file": "app/src/history/placement.mjs",
+   "where": "js-comment",
+   "rule": "production-statement",
+   "match": "made per scenario by real.mjs",
+   "line": 355,
+   "context": "the day entries of this unit (geometry only; the times are made per scenario by real.mjs): one per claim and state item (contract 1.7) for (cons",
+   "allowed_by": "shipped-program",
+   "reason": "a statement that names a program that ships in this build describes the product (the times are made per scenario by real.mjs); in a program's own comments and strings only"
+  },
+  {
+   "file": "app/src/history/real.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 29,
+   "context": "s no rate in the repository: it uses the march rate here (a model parameter, not a claim). export const REG_GAIT_SPLIT = 'EG-",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/real.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 145,
+   "context": "rs: 'not drawn: the renderer has no limber, caisson or team model; the kit data gives two six-horse teams per gun and the lim",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/history/real.mjs",
+   "where": "js-comment",
+   "rule": "agent",
+   "match": "agent",
+   "line": 347,
+   "context": "imes from the printed windows and the counter-based RNG): [{agent, fate, t}] in minutes, or [] where there is no window con",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "app/src/render-host.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 34,
+   "context": "// the figures (src/crowd): the prototype's single soldier model is switched off and every figure is drawn with the figures3",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/render-host.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 34,
+   "context": "s switched off and every figure is drawn with the figures3d models and the anim3d state machine. `o.progress(frac, text)` repo",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/stage.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 13,
+   "context": ") follow their battery; limbers, caissons and teams have no model in the renderer and are not drawn. import { EventCache, has",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/stage.mjs",
+   "where": "js-comment",
+   "rule": "agent",
+   "match": "agent",
+   "line": 204,
+   "context": "= out); } // the men who fall in unit i: { t (seconds), agent, fate (0 killed, 1 wounded), anim } sorted by time; missing",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "app/src/stage.mjs",
+   "where": "js-comment",
+   "rule": "agent",
+   "match": "agent",
+   "line": 205,
+   "context": "f battery i is made of the battery's last 9 x guns figures (agent >= its own count): { ui: the crew group's world index, k: t",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "app/src/structures/gpu.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "// Draws the structures model into the prototype renderer's scene (WebGPU and WebGL2), th",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/structures/index.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "es layer of one theatre visit: loads its inputs, builds the model, attaches the GPU part to the renderer, and follows the clo",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/structures/index.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 4,
+   "context": "from './state.mjs'; import { buildModel, CLASSES } from './model.mjs'; import { StructuresGPU } from './gpu.mjs'; import { p",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/structures/overlay.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 2,
+   "context": "ect. Drawn on the overlay canvas after the units; reads the model, draws nothing else. import { TIER_STYLE } from '../config",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/structures/works3d.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 19,
+   "context": "Iso, isoOf } from './state.mjs'; import { msOfMin } from './model.mjs'; const MIN = 60000, TIER_CODE = { documented: 0, infe",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/theatre.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "models",
+   "line": 104,
+   "context": "// the figures: every drawn figure with the figures3d models and the anim3d state machine (the placeholder layer has no",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/card-sections.mjs",
+   "where": "js-template",
+   "rule": "model",
+   "match": "model",
+   "line": 45,
+   "context": "ak_source ? ', weak source' : ''}. The renderer has one gun model: the type is named here, not shown.</span></dd></div><div c",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/card-sections.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 174,
+   "context": "by their place in the day, not by a clock: the window is a model of that definition unless a complete clock is printed besid",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/object-card.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 5,
+   "context": "k.mjs'; import { CLASS_LABEL, msOfMin } from '../structures/model.mjs'; import { esc, ic, pill } from './util.mjs'; const WH",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/ui/panels.mjs",
+   "where": "js-template",
+   "rule": "model",
+   "match": "model",
+   "line": 232,
+   "context": "); body.innerHTML = `<div class=\"prose\"> <p>A model of the ground around Gettysburg, Pennsylvania. Figures stan",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/panels.mjs",
+   "where": "js-template",
+   "rule": "model",
+   "match": "model",
+   "line": 258,
+   "context": "{k.guns} guns and ${k.units} units are on the field in this model. All are ${LABEL_PLACEHOLDER}s.` : `${fmtN(k.soldiers)} fig",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/panels.mjs",
+   "where": "js-template",
+   "rule": "model",
+   "match": "model",
+   "line": 258,
+   "context": "figures in ${k.units} placed units are on the field in this model.`) : (th.layer.meta.stub ? 'no unit is on the field in this",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/panels.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 258,
+   "context": "`) : (th.layer.meta.stub ? 'no unit is on the field in this model at this time.' : 'no unit the record can place is on the fi",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/ui/structures-ui.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 3,
+   "context": "scope. import { CLASSES, CLASS_LABEL } from '../structures/model.mjs'; import { esc } from './util.mjs'; const pl = (n, on",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/weather3d/params.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 28,
+   "context": "thin this (plus 0.012 per metre of distance) of the terrain model; men and structures are left dry.'), }, sky: { day_",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/weather3d/params.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 62,
+   "context": "eather file gives no wetness there and no decay; the drying model of fx3d/env.mjs (21 h) is inferred.' }, { id: 'W3D-G05',",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/weather3d/timeline.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 16,
+   "context": "Math.sqrt(1 + tC / 273.15); // same formula as audio/model/acoustics.mjs and audio3d/physics.mjs export const LAT_DEG",
+   "allowed_by": "model-file-name",
+   "reason": "the name of a shipped file or folder (./model.mjs, audio/model/acoustics.mjs): a path, not prose"
+  },
+  {
+   "file": "app/src/weather3d/timeline.mjs",
+   "where": "js-string",
+   "rule": "model",
+   "match": "model",
+   "line": 62,
+   "context": "is minute: cover ' + cover + ' assumed (the value the light model uses)', 'W3D-G01'); } else mark('cloud', 'inferred', 'J",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "app/src/world-from-units.mjs",
+   "where": "js-comment",
+   "rule": "model",
+   "match": "model",
+   "line": 8,
+   "context": "r says so on its card). Limbers, caissons and teams have no model. // * the per-figure variation scalar (sold1.w) comes from",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "environment/ephemeris_1863.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 1,
+   "context": "horizon_label: he Round Tops) is NOT modelled. PDF B.10.2 says the terrain model must supply it; the PDF's estimate that South Mountain adva",
+   "allowed_by": "model-simulation",
+   "reason": "a model in the sense of a drawn or computed representation named for its subject (the weather model, the terrain model, the cost model), or the quartermaster's \"best-model wagons\" of the record: the product describing its own computation; the AI senses are separate strict rules"
+  },
+  {
+   "file": "history/arrivals.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 114,
+   "context": "rows.raw.commanders: chief of staff Butterfield; chief of artillery Hunt; chief engineer Warren",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "history/units.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 160,
+   "context": "units.staff_printed: Chief of Engineers Warren",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "history/units.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineer",
+   "line": 164,
+   "context": "units.staff_printed: Engineer Brigade Benham",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "history/units.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 36908,
+   "context": "units.commanders_ledger_cell: chief of staff Butterfield; chief of artillery Hunt; chief engineer Warren",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/artillery_batteries.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "models",
+   "line": 13869,
+   "context": "gaps_B6_14_10.gap: Chest rounds per limber and caisson; fuze models; Bormann, Schenkl and Hotchkiss specifics",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/artillery_batteries.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "models",
+   "line": 13871,
+   "context": "gaps_B6_14_10.status: 0, Bormann fuze (drill files); Schenkl/Hotchkiss/percussion models open",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/cavalry_units.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 1404,
+   "context": "units.CS.34VACAVBN.fields.sidearm_sword.note: revolver model not stated",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/cavalry_units.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "models",
+   "line": 5048,
+   "context": "carbines.other: use on July 3: inferred explanation is rifle versus carbine models, to be verified. Henry rifles are not documented at Gettysb",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/cavalry_units.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 5264,
+   "context": "conflicts_register.handling: Rifle/carbine model question; verify",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 576,
+   "context": "sources.RockIsland-42PA.url: m/detail/4099/90/42nd-pa-bucktails-issued-berdan-sharps-new-model-1859-rifle",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 1888,
+   "context": "items.tools_pioneer.label: Tools (pioneers/engineers)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 3583,
+   "context": "defaults.default.union.infantry.fields.weapon.allowed.weight.derived_from: Barry 1864 chart: US Model (1861) 23% of regiments, normalised (23/(39+23)) then scale",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 3903,
+   "context": "defaults.default.union.officers.fields.sidearm_sword.allowed.detail: l handguns (Capt. Nowlen, 116th PA; Col. Gaillard, 2nd SC): model not stated",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 5762,
+   "context": "defaults.default.confederate.cavalry.fields.sidearm_sword.allowed.detail: captured Federal pistols (inferred); model not stated",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "ENGINEER",
+   "line": 17953,
+   "context": "units.US.SUP.ENGINEER.id: US.SUP.ENGINEER",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 17954,
+   "context": "units.US.SUP.ENGINEER.name: Pioneers and engineers",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 18006,
+   "context": "units.US.SUP.ENGINEER.printed.documented: Engineers: yellow chevrons and trouser stripes (Wikipedia). Engineer",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineer",
+   "line": 18006,
+   "context": "units.US.SUP.ENGINEER.printed.documented: Engineers: yellow chevrons and trouser stripes (Wikipedia). Engineer Brigade under Benham; Warren as Chief of Engineers",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 18006,
+   "context": "units.US.SUP.ENGINEER.printed.documented: kipedia). Engineer Brigade under Benham; Warren as Chief of Engineers",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 18007,
+   "context": "units.US.SUP.ENGINEER.printed.open: Pioneer dress; 15th/50th NY Engineers and the US Engineer Battalion (memory only)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineer",
+   "line": 18007,
+   "context": "units.US.SUP.ENGINEER.printed.open: Pioneer dress; 15th/50th NY Engineers and the US Engineer Battalion (memory only)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 18014,
+   "context": "units.US.SUP.ENGINEER.conditional_items.status: engineer yellow chevrons/trouser stripes (Wikipedia) are printed but",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 18840,
+   "context": "open_items.text: Pioneers and engineers: pioneer dress; 15th/50th NY Engineers and the US Engineer",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineers",
+   "line": 18840,
+   "context": "open_items.text: Pioneers and engineers: pioneer dress; 15th/50th NY Engineers and the US Engineer Battalion (memory only)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "Engineer",
+   "line": 18840,
+   "context": "open_items.text: engineers: pioneer dress; 15th/50th NY Engineers and the US Engineer Battalion (memory only)",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 19280,
+   "context": "reference_tables.union_clothing_B62.printed: pes): infantry sky blue; artillery scarlet; cavalry yellow; engineers yellow chevrons; medical and ordnance dark blue boards with",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineers",
+   "line": 20443,
+   "context": "pdf_open_items_G1_G21.open_item_printed: Support troops: Signal insignia, provost, pioneers, engineers, teamsters, sutlers, musicians, stretcher bearer methods",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/kit_specs.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "ENGINEER",
+   "line": 20464,
+   "context": "pdf_open_items_G1_G21.affected.units: US.SUP.ENGINEER",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "agent",
+   "match": "agent",
+   "line": 419,
+   "context": "weapons.lorenz_m1854.printed: angular socket bayonet; Union imported 226,924, Confederate agent Huse about 100,000. Barry's count of Lorenz in 1864 Union r",
+   "allowed_by": "agent-person-1863",
+   "reason": "a person of 1863 or of the period (the purchasing agent Huse, an Indian agent, an express or railroad agent): history, not a way the site was made"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 419,
+   "context": "weapons.lorenz_m1854.printed: n rebores .55/.57/.577/.59; 37.25 in barrel; 52 in overall; Model I block sight, Model II folding leaf to 750 m; quadrangular",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 419,
+   "context": "weapons.lorenz_m1854.printed: 7/.59; 37.25 in barrel; 52 in overall; Model I block sight, Model II folding leaf to 750 m; quadrangular socket bayonet; Unio",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 432,
+   "context": "weapons.lorenz_m1854.specs.sight: Model I block sight, Model II folding leaf to 750 m",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 432,
+   "context": "weapons.lorenz_m1854.specs.sight: Model I block sight, Model II folding leaf to 750 m",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 703,
+   "context": "weapons.springfield_model_unspecified.label: Springfield, model unspecified",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "models",
+   "line": 1128,
+   "context": "weapons.spencer_repeater.printed: t use on July 3; the likely resolution is early rifle/short models, inferred. Wikipedia's rate of 14-20 a minute is a secondar",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 1128,
+   "context": "weapons.spencer_repeater.printed: ndary figure and its production totals conflict internally. Model the early pattern, not late carbine details",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 1159,
+   "context": "weapons.spencer_repeater.conflicts.pdf_handling: Rifle/carbine model question; verify. Likely resolution: early rifle/short mode",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "models",
+   "line": 1159,
+   "context": "weapons.spencer_repeater.conflicts.pdf_handling: odel question; verify. Likely resolution: early rifle/short models, inferred. Model the early pattern, not late carbine detail",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 1159,
+   "context": "weapons.spencer_repeater.conflicts.pdf_handling: ify. Likely resolution: early rifle/short models, inferred. Model the early pattern, not late carbine details",
+   "allowed_by": "model-printed-plan-text",
+   "reason": "the printed words of the plan or of a source (\"Model burst error biased +150-200 yd\": the verb): quoted row text, carried as printed"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 1479,
+   "context": "weapons.revolver_unspecified.label: Revolver / personal handgun (model not stated)",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 1482,
+   "context": "weapons.revolver_unspecified.printed: Capt. Nowlen, 116th PA; Col. Gaillard, 2nd SC) ([AR-Guns]). Model not stated.",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "Model",
+   "line": 2472,
+   "context": "barry_chart.printed: h acknowledged errors): Enfield P53 in 39% of regiments, US Model (1861) 23%, M1842 7%, mixed P53 and US 1861 6%, US 1841 3%,",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 3378,
+   "context": "artillery.pieces.10pdr_parrott.extra_detail.printed: reinforcing band at the breech; 2.9 in bore on the 1861-62 model; Confederates copied it (Tredegar made 80 of 2.9 in). Hazle",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 3428,
+   "context": "artillery.pieces.10pdr_parrott.conflicts.status: printed as '2.9 or 3.0' in the table; 2.9 on the 1861-62 model",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "models",
+   "line": 4163,
+   "context": "artillery.fuzes.printed: uze, Schenkl and Hotchkiss specifics; which percussion fuze models each side used at Gettysburg (open gap).",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 4933,
+   "context": "artillery.conflicts.status: printed as '2.9 or 3.0' in the table; 2.9 on the 1861-62 model",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "kit/weapons.json",
+   "where": "json-value",
+   "rule": "model",
+   "match": "model",
+   "line": 5244,
+   "context": "sources.RockIsland-42PA.url: m/detail/4099/90/42nd-pa-bucktails-issued-berdan-sharps-new-model-1859-rifle",
+   "allowed_by": "model-ordnance",
+   "reason": "the model of a weapon of the period or of a recorded gun (\"Napoleon model 1857\", \"Model 1841\", \"US Model (1861)\", \"Model II folding leaf\", \"the 1861-62 model\", \"fuze models\", \"model not stated\"): a term of 1863 ordnance, not a statement about the site"
+  },
+  {
+   "file": "render/prototype/src/shaders.mjs",
+   "where": "js-template",
+   "rule": "model",
+   "match": "model",
+   "line": 202,
+   "context": "* 0.5 + 0.5, cy); // view selection: camera direction in model space let dxw = -d3.x; let dzw = -d3.z; let cs = cos(p.h",
+   "allowed_by": "model-program-vocabulary",
+   "reason": "in the shipped PROGRAMS (their comments and strings) the word is the vocabulary of the simulation: cost model, light model, drying model, figure model, a model parameter. The AI senses (\"the model wrote\", \"AI model\", \"model-generated\") are strict rules of their own (ai-model) and win the span first; a program is not where a note about how the site was written belongs, and the maker rules still apply to it"
+  },
+  {
+   "file": "sim/rng.mjs",
+   "where": "js-comment",
+   "rule": "agent",
+   "match": "agent",
+   "line": 2,
+   "context": "ressed by (runSeed, agentId, timeBucket, stream), // so any agent's state at any time is computable and repeatable without re",
+   "allowed_by": "agent-simulation-figure",
+   "reason": "the simulation field \"agent\" is the index of one drawn figure inside its unit (history/contract.mjs contract 1.3; sim/rng.mjs addresses every draw by agentId): a figure of the simulation, not a maker of the site"
+  },
+  {
+   "file": "structures/structures.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 208,
+   "context": "structures.notes_printed: Geary thought works unnecessary; Greene, a former railroad engineer, ordered them",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  },
+  {
+   "file": "structures/structures.json",
+   "where": "json-value",
+   "rule": "engineer",
+   "match": "engineer",
+   "line": 226,
+   "context": "structures.conflicts: Geary thought works unnecessary; Greene, a former railroad engineer, ordered them",
+   "allowed_by": "engineer-1863",
+   "reason": "an engineer of the army of 1863 (Lee's or Warren's engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site"
+  }
+ ]
+}

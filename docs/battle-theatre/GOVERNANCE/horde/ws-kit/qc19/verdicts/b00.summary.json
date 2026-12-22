@@ -1,0 +1,105 @@
+{
+ "batch": "b00",
+ "reader": "first reader",
+ "snapshot": "40468274c59c1244bb8347e1c37dc5ccee9cd2cb",
+ "lines": 68,
+ "by_sample": {
+  "main": {
+   "ok": 20,
+   "borderline": 8,
+   "unreadable": 1
+  },
+  "s1": {
+   "ok": 21,
+   "defect": 2,
+   "borderline": 1
+  },
+  "s2": {
+   "ok": 14,
+   "borderline": 1
+  }
+ },
+ "totals": {
+  "ok": 55,
+  "borderline": 10,
+  "unreadable": 1,
+  "defect": 2
+ },
+ "defects": [
+  {
+   "sample": "s1",
+   "id": "cs-art-3c:0013",
+   "class": "quote_not_as_printed"
+  },
+  {
+   "sample": "s1",
+   "id": "us-1c:0531",
+   "class": "asof_too_narrow"
+  }
+ ],
+ "borderline": [
+  {
+   "sample": "main",
+   "id": "us-2c-2d3d:0182",
+   "class": "note_misquote"
+  },
+  {
+   "sample": "main",
+   "id": "us-3c-1d:0418",
+   "class": "note_unsupported_date"
+  },
+  {
+   "sample": "main",
+   "id": "us-2c-1d:0396",
+   "class": "note_process_pointer"
+  },
+  {
+   "sample": "s2",
+   "id": "us-2c-2d3d:0039",
+   "class": "asof_wide_vs_arrival"
+  },
+  {
+   "sample": "main",
+   "id": "us-2c-1d:0346",
+   "class": "note_name_spelling"
+  },
+  {
+   "sample": "main",
+   "id": "us-11c:0211",
+   "class": "figure_dropped"
+  },
+  {
+   "sample": "s1",
+   "id": "us-3c-1d:0090",
+   "class": "documented_with_inferred_period_start"
+  },
+  {
+   "sample": "main",
+   "id": "cs-cav:0091",
+   "class": "note_no_date_vs_heading"
+  },
+  {
+   "sample": "main",
+   "id": "cs-cav:0051",
+   "class": "note_no_date_vs_heading"
+  },
+  {
+   "sample": "main",
+   "id": "us-3c-1d:0135",
+   "class": "note_footnote_misattributed"
+  }
+ ],
+ "unreadable": [
+  {
+   "sample": "main",
+   "id": "us-3c-1d:0392",
+   "reason": "scan of Craft (1885) History of the 141st Pennsylvania p.112 not held (only the djvu text layer is under tmp/kit-us-3c-1d/lib; archive.org download refused by the agent proxy), so the figures 13/270/3/273 of the image_row line could not be read by eye"
+  }
+ ],
+ "notes": [
+  "Evidence read from the working tree, which equals the snapshot for kit/evidence and tools/bt (git diff snapshot..HEAD empty for those paths).",
+  "us-1c:0876 appears in both main and s1 (the same line); both carry the same verdict.",
+  "Scans rendered at 300 dpi for OR27-1 pp.151,175,177,181,183,189,191, OR27-2 pp.288,333,339 and read by eye; held digit-read crops viewed for the ocr_corrected lines with image_read (all agreed with the scan readings).",
+  "Systemic remarks for the integrator: (1) organization-table roster/commander lines of corps that arrived 2 July carry as_of 1-3 July (table heading convention); (2) us-3c-1d casualty_return rows are narrowed to 2-4 July while documented."
+ ]
+}

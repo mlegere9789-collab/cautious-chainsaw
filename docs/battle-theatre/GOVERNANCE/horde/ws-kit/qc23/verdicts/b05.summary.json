@@ -1,0 +1,78 @@
+{
+ "batch": "b05",
+ "reader": "first reader (independent)",
+ "snapshot": "7717f7824fb3dace9d167bc4485bd682f22b6a86",
+ "lines": 68,
+ "counts_by_sample": {
+  "main": {
+   "ok": 29,
+   "defect": 1,
+   "borderline": 4,
+   "unreadable": 0,
+   "n": 34
+  },
+  "s1": {
+   "ok": 24,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0,
+   "n": 25
+  },
+  "s2": {
+   "ok": 8,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0,
+   "n": 9
+  }
+ },
+ "counts_total": {
+  "ok": 61,
+  "defect": 1,
+  "borderline": 6,
+  "unreadable": 0
+ },
+ "defects": [
+  {
+   "id": "us-3c-1d:0203",
+   "sample": "main",
+   "class": "day too wide"
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "us-3c-1d:0354",
+   "sample": "main",
+   "class": "as_of basis unstated"
+  },
+  {
+   "id": "army-hq:0039",
+   "sample": "main",
+   "class": "share word not in source"
+  },
+  {
+   "id": "us-5c:0225",
+   "sample": "s2",
+   "class": "note states a fact of another source not found"
+  },
+  {
+   "id": "us-2c-1d:0229",
+   "sample": "s1",
+   "class": "note wording"
+  },
+  {
+   "id": "us-5c:0007",
+   "sample": "main",
+   "class": "designation gloss / anchor of another unit"
+  },
+  {
+   "id": "cs-rodes:0231",
+   "sample": "main",
+   "class": "process trace in note"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none. Every scan needed for an image_row, ocr_corrected, image_read or digit line was held (OR27 parts 1-2 PDFs, Vautier, Judson, Benedict vol. 2, New York at Gettysburg vol. 3) and was rendered at 300 dpi and read by eye. Lines whose quote is exact text with no scan flag and whose source volume has no scan held (PA-GB-1914 v2 for us-5c:0202; Polley, Stevens, Fox, Conyngham, Crowninshield, Battles and Leaders 3, Benedict p. 592) were read against the held text layer only; that is stated in the verdict and is not a defect of the line.",
+ "cross_line_note": "us-3c-1d:0203 is one of nine lines (us-3c-1d:0199-0207) that quote one passage of Tippin R138 with the same 2-3 July span; the second reader should check the siblings with the same correction.",
+ "method": "values, rows and quotes re-read against the source text at the offset and, for tables and digit corrections, against the 300 dpi scan; notes checked against the cited reports (page and wording); conventions DEC-QC18..22 applied (return rows carry the printed span; note carries first day)"
+}

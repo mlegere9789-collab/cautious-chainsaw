@@ -1,0 +1,46 @@
+{
+ "batch": "b07",
+ "snapshot": "d9a24301d27071efa439705d8b92a29dba99092a",
+ "lines": 34,
+ "counts": {
+  "main": {
+   "ok": 20,
+   "defect": 2
+  },
+  "s1": {
+   "ok": 7,
+   "borderline": 2
+  },
+  "s2": {
+   "ok": 3
+  }
+ },
+ "totals": {
+  "ok": 30,
+  "defect": 2,
+  "borderline": 2
+ },
+ "defects": [
+  {
+   "id": "army-hq:0142",
+   "class": "day dropped / as_of null"
+  },
+  {
+   "id": "us-12c:0209",
+   "class": "note time of day not as printed"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-1c:0466",
+   "class": "value.note fact outside quote/anchor"
+  },
+  {
+   "id": "us-12c:0266",
+   "class": "waiver states a false fact (scan not held); numberword misprint kept in quote"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan needed was held (OR27-1/2 PDFs under tmp/kit-plan/or27-pdf; state volumes and histories under tmp/digits2/pdf; roll-reads and digit-reads crops under GOVERNANCE/horde/ws-kit)",
+ "method": "frozen snapshot d9a24301 (batch lines identical to snapshot lines); quote located in held text layer; every digit/ordinal/day/name decisive for a claim read by eye on 100-300 dpi renders or the stored 300 dpi crops (renders kept in a private scratch subdirectory and deleted); notes checked against the report passages they cite"
+}

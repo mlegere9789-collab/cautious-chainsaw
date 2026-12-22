@@ -1,0 +1,8 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 2.79, 4 CPUs
+FAIL    journeys.R1c           40/41 1 failed   231.5 s  load 2.79>3.7  tiles 17/300  desktop journeys J1-J8, inputs, group A, group B on R1c
+        FAIL  T0-J7        J7 day 2/3 jump by tab and by keys 2/3: data loads within 2 s, minimap follows, dates stay July 1-3 (X6)
+
+run_suites: load average (1 min) 2.79>3.7 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 40/41; red-first proofs 0/0 (0 legacy tests red as required); 232s -> release/test-summary.json

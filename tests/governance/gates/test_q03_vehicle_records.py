@@ -1,0 +1,111 @@
+"""Q03.7 on the REAL type records of app/data/artillery-train.json (DEC-DELEG-K K6, EG-0966).
+
+The gate's own fixtures (test_q03.py) prove the rule; this file proves what the shipped data says. A vehicle type passes only with a valid_from, a valid_to and the army it
+served; K6 allows (a) a type documented for the Union only to be drawn for the Confederate army MARKED INFERRED and never documented, and (b) an open end that no source gives
+MARKED plausible-procedural. The limber and the caisson are in the printed Union manual (FIELDART-1863, approved 6 March 1860, printed 1863: ART-FA-07, 09, 55, 71, 72, 80); the
+battery wagon and the forge rest only on forum quotes, so no window is written for them (Law cl.4) and they stay FAIL.
+
+    python3 -m unittest discover -s tests/governance/gates -p 'test_q03_vehicle_records.py' -v"""
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+BT = os.path.join(ROOT, 'docs', 'battle-theatre')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt', 'gates'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt', 'gates', 'lib'))
+import q03_structures as S  # noqa: E402
+
+TRAIN = json.load(open(os.path.join(BT, 'app', 'data', 'artillery-train.json'), encoding='utf-8'))
+MANUAL = {i['id']: i for i in json.load(open(os.path.join(BT, 'drill', 'drill_artillery.json'), encoding='utf-8'))['items']}
+
+
+class Rec:
+    def __init__(self):
+        self.items = {}
+
+    def item(self, iid, result, reason, ev=None, **kw):
+        self.items[iid] = (result, reason, ev or {})
+
+
+class Env:
+    @staticmethod
+    def btp(p):
+        return os.path.join(BT, p)
+
+
+class R:
+    @staticmethod
+    def struct():
+        return []
+
+
+class Inp:
+    train = TRAIN
+
+
+def run(train=None):
+    inp = Inp()
+    inp.train = train if train is not None else TRAIN
+    dump = {'train': {'by_army': {a: {k: 3 for k in S.KIND_OF_VEHICLE} for a in ('union', 'confederate')}, 'times': []}}
+    rec = Rec()
+    S.q037(Env, rec, inp, dump, R)
+    return rec.items
+
+
+class VehicleRecords(unittest.TestCase):
+    def test_the_limber_and_the_caisson_pass_for_both_armies(self):
+        out = run()
+        for kind in ('limber', 'caisson'):
+            for army in ('union', 'confederate'):
+                self.assertEqual(out['Q03/Q03.7/%s/%s' % (kind, army)][0], 'PASS', (kind, army, out['Q03/Q03.7/%s/%s' % (kind, army)][1]))
+
+    def test_the_battery_wagon_and_the_forge_stay_open_no_window_without_a_non_lead_source(self):
+        out = run()
+        for kind in ('wagon', 'forge'):
+            for army in ('union', 'confederate'):
+                self.assertEqual(out['Q03/Q03.7/%s/%s' % (kind, army)][0], 'FAIL', (kind, army))
+        for k in ('battery_wagon', 'forge'):
+            v = TRAIN['vehicles'][k]
+            self.assertFalse(v.get('valid_from') or v.get('valid_to'), k)
+
+    def test_the_window_is_the_manual_date_the_open_end_is_marked_and_the_confederate_use_is_inferred(self):
+        for k in ('limber', 'caisson'):
+            v = TRAIN['vehicles'][k]
+            self.assertEqual(v['valid_from'], '1860-03-06', k)
+            self.assertIn('approved 6 March 1860', v['valid_from_basis'], k)
+            self.assertEqual(v['valid_from_tier'], 'documented', k)
+            self.assertEqual(v['valid_to'], 'open', k)
+            self.assertEqual(v['valid_to_tier'], 'plausible-procedural', k)
+            self.assertEqual(sorted(v['army']), ['confederate', 'union'], k)
+            ab = v['army_basis']
+            self.assertEqual(ab['union']['tier'], 'documented', k)
+            self.assertEqual(ab['confederate']['tier'], 'inferred', k)
+            self.assertNotEqual(ab['confederate'].get('manual_item_ids'), None)
+            self.assertEqual(v['tier'], 'inferred', k)          # the record tier is never promoted
+
+    def test_every_manual_item_cited_exists_is_documented_and_is_of_the_union_manual(self):
+        for k in ('limber', 'caisson'):
+            ids = TRAIN['vehicles'][k]['army_basis']['union']['manual_item_ids']
+            self.assertTrue(ids, k)
+            for i in ids:
+                self.assertIn(i, MANUAL, i)
+                self.assertEqual(MANUAL[i]['manual'], 'FIELDART-1863', i)
+                self.assertEqual(MANUAL[i]['tier'], 'documented', i)
+
+    def test_the_cited_items_actually_name_the_vehicle(self):
+        word = {'limber': 'limber', 'caisson': 'caisson'}
+        for k, w in word.items():
+            ids = TRAIN['vehicles'][k]['army_basis']['union']['manual_item_ids']
+            self.assertTrue(any(w in MANUAL[i]['paraphrase'].lower() for i in ids), k)
+
+    def test_the_gate_still_fails_a_window_that_starts_after_the_first_scene_day(self):
+        t = json.loads(json.dumps(TRAIN))
+        t['vehicles']['limber']['valid_from'] = '1864-01-01'
+        self.assertEqual(run(t)['Q03/Q03.7/limber/union'][0], 'FAIL')
+
+
+if __name__ == '__main__':
+    unittest.main()

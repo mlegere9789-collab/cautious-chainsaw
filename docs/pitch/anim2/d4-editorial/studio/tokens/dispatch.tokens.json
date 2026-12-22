@@ -1,0 +1,612 @@
+{
+ "format": "dispatch-tokens/1",
+ "note": "Lengths are CSS px at 1x, colours #rrggbb. paper = dark ink on the survey print; aerial = white ink on the dimmed photograph. A variant lists only the tokens it changes.",
+ "tokens": [
+  {
+   "name": "color.union",
+   "default": "#1C57A6",
+   "doc": "Union: the fill of a unit mark and of a formation standard.  Documented side.  White glyph on it is 7.0:1 (tested)."
+  },
+  {
+   "name": "color.confederate",
+   "default": "#C2441B",
+   "doc": "Confederate: the fill of a unit mark and of a formation standard.  Documented side.  White glyph on it is 4.9:1 (tested)."
+  },
+  {
+   "name": "color.unknown",
+   "default": "#D9A21B",
+   "doc": "Contested side (10 ids whose state code contradicts the prefix): amber with a diagonal hatch, never a side colour."
+  },
+  {
+   "name": "color.unknownInk",
+   "default": "#1B1405",
+   "doc": "Ink of the glyph and of the count on the contested amber."
+  },
+  {
+   "name": "color.glyph",
+   "default": "#ffffff",
+   "doc": "Ink of the arm glyph, the bars and the count inside a fresh mark."
+  },
+  {
+   "name": "color.ringLight",
+   "default": "#ffffff",
+   "doc": "The light ring that separates a mark from any ground."
+  },
+  {
+   "name": "color.ringDark",
+   "default": "#0a1018",
+   "doc": "The dark ring: on the light ground it is the outermost ring (the silhouette), on the dark ground it lies inside the light one."
+  },
+  {
+   "name": "ring.outer",
+   "default": "dark",
+   "doc": "Which ring is outermost: dark on the light ground, light on the dark ground, so the silhouette of every mark is at least 4.5:1 against what it stands on."
+  },
+  {
+   "name": "color.accent",
+   "default": "#ffc21a",
+   "doc": "Selection, focus and the interface highlight (amber)."
+  },
+  {
+   "name": "text.ink",
+   "default": "#17202b",
+   "doc": "Colour of the code and name beside a mark (dark ink on the light ground, white on the dark one)."
+  },
+  {
+   "name": "text.halo",
+   "default": "#f4f6f2",
+   "doc": "Colour of the halo that keeps the text legible on any ground."
+  },
+  {
+   "name": "text.haloAlpha",
+   "default": 0.94,
+   "doc": "Opacity of the solid inner halo.",
+   "min": 0.5,
+   "max": 1
+  },
+  {
+   "name": "text.haloWidth",
+   "default": 3.8,
+   "doc": "Width of the halo stroke (it extends half of this around each letter).",
+   "min": 0,
+   "max": 8,
+   "unit": "u"
+  },
+  {
+   "name": "text.formUnion",
+   "default": "#123f7a",
+   "doc": "Ink of the name of a Union formation (brigade, division, corps): the side in deep ink, so the formation tier is set apart from the units by colour and weight, not only by size."
+  },
+  {
+   "name": "text.formConfederate",
+   "default": "#8e2c0e",
+   "doc": "Ink of the name of a Confederate formation."
+  },
+  {
+   "name": "mark.r",
+   "default": 7.5,
+   "doc": "Radius of the disc of a regiment or a battery (the fill).",
+   "min": 5,
+   "max": 12,
+   "unit": "u"
+  },
+  {
+   "name": "mark.rBattalion",
+   "default": 8.5,
+   "doc": "Radius of the disc of a battalion (echelon 1): a little larger.",
+   "min": 5,
+   "max": 14,
+   "unit": "u"
+  },
+  {
+   "name": "ring.light",
+   "default": 1.5,
+   "doc": "Width of the light ring around a disc or a standard.",
+   "min": 0.5,
+   "max": 3,
+   "unit": "u"
+  },
+  {
+   "name": "ring.dark",
+   "default": 1.25,
+   "doc": "Width of the dark ring around a disc or a standard (opaque).",
+   "min": 0.5,
+   "max": 2,
+   "unit": "u"
+  },
+  {
+   "name": "glyph.size",
+   "default": 3.6,
+   "doc": "Half-size of the arm glyph (cavalry slash, artillery dot); infantry, the plain disc, has none.",
+   "min": 2,
+   "max": 6,
+   "unit": "u"
+  },
+  {
+   "name": "glyph.stroke",
+   "default": 2.1,
+   "doc": "Stroke width of the arm glyph.",
+   "min": 1,
+   "max": 3.2,
+   "unit": "u"
+  },
+  {
+   "name": "unit.shape.confederate",
+   "default": "square",
+   "doc": "Silhouette of a Confederate unit mark (the side is redundant in colour and shape): square or circle."
+  },
+  {
+   "name": "flag.w.brigade",
+   "default": 32,
+   "doc": "Width of a brigade standard.",
+   "min": 14,
+   "max": 56,
+   "unit": "u"
+  },
+  {
+   "name": "flag.h.brigade",
+   "default": 20,
+   "doc": "Height of a brigade standard.",
+   "min": 10,
+   "max": 40,
+   "unit": "u"
+  },
+  {
+   "name": "flag.w.division",
+   "default": 40,
+   "doc": "Width of a division standard.",
+   "min": 14,
+   "max": 64,
+   "unit": "u"
+  },
+  {
+   "name": "flag.h.division",
+   "default": 25,
+   "doc": "Height of a division standard.",
+   "min": 10,
+   "max": 44,
+   "unit": "u"
+  },
+  {
+   "name": "flag.w.corps",
+   "default": 48,
+   "doc": "Width of a corps standard.",
+   "min": 14,
+   "max": 72,
+   "unit": "u"
+  },
+  {
+   "name": "flag.h.corps",
+   "default": 30,
+   "doc": "Height of a corps standard.",
+   "min": 10,
+   "max": 48,
+   "unit": "u"
+  },
+  {
+   "name": "flag.w.crowd",
+   "default": 25,
+   "doc": "Width of the crowd mark (a tab that stands for several records).",
+   "min": 14,
+   "max": 48,
+   "unit": "u"
+  },
+  {
+   "name": "flag.h.crowd",
+   "default": 17,
+   "doc": "Height of the crowd mark.",
+   "min": 10,
+   "max": 36,
+   "unit": "u"
+  },
+  {
+   "name": "flag.notch",
+   "default": 5,
+   "doc": "Depth of the swallow-tail (Union) or of the point (Confederate) at the fly end of a standard.",
+   "min": 0,
+   "max": 10,
+   "unit": "u"
+  },
+  {
+   "name": "flag.radius",
+   "default": 2.5,
+   "doc": "Corner radius of a standard.",
+   "min": 0,
+   "max": 8,
+   "unit": "u"
+  },
+  {
+   "name": "flag.stack",
+   "default": 3,
+   "doc": "Offset of the tab behind the crowd mark: \"this stands for several records\".",
+   "min": 0,
+   "max": 8,
+   "unit": "u"
+  },
+  {
+   "name": "crowd.lineDy",
+   "default": 7,
+   "doc": "Half the distance between the two lines of a crowd name: who on the first, what on the second.",
+   "min": 5,
+   "max": 10,
+   "unit": "u"
+  },
+  {
+   "name": "bar.len",
+   "default": 11,
+   "doc": "Width of a chevron of a formation standard (one chevron a brigade, two a division, three a corps).",
+   "min": 6,
+   "max": 20,
+   "unit": "u"
+  },
+  {
+   "name": "bar.h",
+   "default": 2.1,
+   "doc": "Stroke of a chevron.",
+   "min": 1,
+   "max": 4,
+   "unit": "u"
+  },
+  {
+   "name": "bar.pitch",
+   "default": 4.4,
+   "doc": "Distance between two chevrons.",
+   "min": 3,
+   "max": 8,
+   "unit": "u"
+  },
+  {
+   "name": "gap.text",
+   "default": 3,
+   "doc": "Space between the mark and its text.",
+   "min": 0,
+   "max": 8,
+   "unit": "u"
+  },
+  {
+   "name": "pad.left",
+   "default": 2,
+   "doc": "Space left of the mark inside the footprint (the selection ring lives here).",
+   "min": 0,
+   "max": 6,
+   "unit": "u"
+  },
+  {
+   "name": "pad.right",
+   "default": 2,
+   "doc": "Space right of the text inside the footprint (half of the halo).",
+   "min": 0,
+   "max": 6,
+   "unit": "u"
+  },
+  {
+   "name": "pad.band",
+   "default": 2,
+   "doc": "Reserved band around the mark for the hover and selection rings.",
+   "min": 1,
+   "max": 4,
+   "unit": "u"
+  },
+  {
+   "name": "color.fade",
+   "default": "#f7f9f6",
+   "doc": "The ground colour the fill of an old mark is tinted toward (paper on the light ground, near-black on the dark one)."
+  },
+  {
+   "name": "fade.fill",
+   "default": 0.75,
+   "doc": "How far the fill of a mark at least a battle day old is mixed toward the ground colour: a pale tint of its own hue.",
+   "min": 0.3,
+   "max": 0.92
+  },
+  {
+   "name": "age.outline",
+   "default": 2.2,
+   "doc": "Width of the outline, in the side colour, of a mark at least a battle day old.",
+   "min": 1,
+   "max": 3.5,
+   "unit": "u"
+  },
+  {
+   "name": "age.union",
+   "default": "#1b539e",
+   "doc": "Ink of the outline, the glyph and the count of an aged Union mark."
+  },
+  {
+   "name": "age.confederate",
+   "default": "#963515",
+   "doc": "Ink of the outline, the glyph and the count of an aged Confederate mark."
+  },
+  {
+   "name": "hull.alpha",
+   "default": 0.62,
+   "doc": "Opacity of the hairlines that join the true positions of a formation (a spanning tree: no outline, no taper, no wedge).",
+   "min": 0.1,
+   "max": 1
+  },
+  {
+   "name": "hull.dot",
+   "default": 2.6,
+   "doc": "Radius of the dot at the true position of each record.",
+   "min": 1,
+   "max": 5,
+   "unit": "u"
+  },
+  {
+   "name": "leader.width",
+   "default": 1,
+   "doc": "Width of the leader line.",
+   "min": 0.5,
+   "max": 3,
+   "unit": "u"
+  },
+  {
+   "name": "leader.alpha",
+   "default": 0.85,
+   "doc": "Opacity of the leader line.",
+   "min": 0.2,
+   "max": 1
+  },
+  {
+   "name": "leader.minGap",
+   "default": 14,
+   "doc": "A leader and a pin are drawn only when the true position is at least this far outside the mark (the selected and hovered mark always).",
+   "min": 0,
+   "max": 40,
+   "unit": "u"
+  },
+  {
+   "name": "pin.r",
+   "default": 2,
+   "doc": "Radius of the dot at a true position (white ring and dark hairline are added).",
+   "min": 1,
+   "max": 4,
+   "unit": "u"
+  },
+  {
+   "name": "place.fromZoom",
+   "default": 13.2,
+   "doc": "Zoom from which place names appear.",
+   "min": 10,
+   "max": 18,
+   "unit": "zoom"
+  },
+  {
+   "name": "place.dot",
+   "default": 2.2,
+   "doc": "Radius of the dot of a place (a ring when the position is in doubt).",
+   "min": 1,
+   "max": 5,
+   "unit": "u"
+  },
+  {
+   "name": "edge.fadePx",
+   "default": 14,
+   "doc": "Width of the band at every edge of the map in which a whole mark fades in or out (it is never cut in two).",
+   "min": 0,
+   "max": 80,
+   "unit": "u"
+  },
+  {
+   "name": "motion.selectMs",
+   "default": 240,
+   "doc": "Time constant of the selection ring (it draws itself around the mark).",
+   "min": 0,
+   "max": 800,
+   "unit": "ms"
+  },
+  {
+   "name": "motion.hoverMs",
+   "default": 130,
+   "doc": "Time constant of the hover ring and of the lift.",
+   "min": 0,
+   "max": 800,
+   "unit": "ms"
+  },
+  {
+   "name": "motion.rippleMs",
+   "default": 520,
+   "doc": "Duration of the ring that leaves a mark when it arrives.",
+   "min": 0,
+   "max": 1500,
+   "unit": "ms"
+  }
+ ],
+ "families": {
+  "dispatch-paper": {
+   "set": {},
+   "variants": {
+    "cvd": {
+     "label": "colour-blind safe",
+     "set": {
+      "color.union": "#0b5cad",
+      "color.confederate": "#b84f06",
+      "color.unknown": "#c9b037",
+      "age.union": "#094c8f",
+      "age.confederate": "#853904",
+      "fade.fill": 0.68
+     }
+    },
+    "contrast": {
+     "label": "high contrast",
+     "set": {
+      "color.union": "#0a3d86",
+      "color.confederate": "#a8300c",
+      "ring.light": 2,
+      "text.haloAlpha": 1,
+      "fade.fill": 0.73,
+      "age.union": "#0a3d86",
+      "age.confederate": "#932a0b",
+      "age.outline": 2.6,
+      "hull.alpha": 0.8
+     }
+    }
+   }
+  },
+  "dispatch-aerial": {
+   "set": {
+    "ring.outer": "light",
+    "text.ink": "#ffffff",
+    "text.halo": "#08111a",
+    "text.haloAlpha": 0.9,
+    "hull.alpha": 0.8,
+    "color.fade": "#0b1119",
+    "fade.fill": 0.78,
+    "text.formUnion": "#a9cbf7",
+    "text.formConfederate": "#ffb59b",
+    "age.union": "#8fbcf6",
+    "age.confederate": "#ffa383"
+   },
+   "variants": {
+    "cvd": {
+     "label": "colour-blind safe",
+     "set": {
+      "color.union": "#1a5aab",
+      "color.confederate": "#bd5209",
+      "color.unknown": "#d8c24a",
+      "age.union": "#8cbcf8",
+      "age.confederate": "#ffb06a"
+     }
+    },
+    "contrast": {
+     "label": "high contrast",
+     "set": {
+      "color.union": "#1d5fb0",
+      "color.confederate": "#c8481a",
+      "ring.light": 2,
+      "text.haloAlpha": 1,
+      "fade.fill": 0.7,
+      "age.outline": 2.6,
+      "hull.alpha": 0.9,
+      "age.union": "#a9cbf7",
+      "age.confederate": "#ffb59b"
+     }
+    }
+   }
+  }
+ },
+ "resolved": {
+  "dispatch-paper": {
+   "color.union": "#1C57A6",
+   "color.confederate": "#C2441B",
+   "color.unknown": "#D9A21B",
+   "color.unknownInk": "#1B1405",
+   "color.glyph": "#ffffff",
+   "color.ringLight": "#ffffff",
+   "color.ringDark": "#0a1018",
+   "ring.outer": "dark",
+   "color.accent": "#ffc21a",
+   "text.ink": "#17202b",
+   "text.halo": "#f4f6f2",
+   "text.haloAlpha": 0.94,
+   "text.haloWidth": 3.8,
+   "text.formUnion": "#123f7a",
+   "text.formConfederate": "#8e2c0e",
+   "mark.r": 7.5,
+   "mark.rBattalion": 8.5,
+   "ring.light": 1.5,
+   "ring.dark": 1.25,
+   "glyph.size": 3.6,
+   "glyph.stroke": 2.1,
+   "unit.shape.confederate": "square",
+   "flag.w.brigade": 32,
+   "flag.h.brigade": 20,
+   "flag.w.division": 40,
+   "flag.h.division": 25,
+   "flag.w.corps": 48,
+   "flag.h.corps": 30,
+   "flag.w.crowd": 25,
+   "flag.h.crowd": 17,
+   "flag.notch": 5,
+   "flag.radius": 2.5,
+   "flag.stack": 3,
+   "crowd.lineDy": 7,
+   "bar.len": 11,
+   "bar.h": 2.1,
+   "bar.pitch": 4.4,
+   "gap.text": 3,
+   "pad.left": 2,
+   "pad.right": 2,
+   "pad.band": 2,
+   "color.fade": "#f7f9f6",
+   "fade.fill": 0.75,
+   "age.outline": 2.2,
+   "age.union": "#1b539e",
+   "age.confederate": "#963515",
+   "hull.alpha": 0.62,
+   "hull.dot": 2.6,
+   "leader.width": 1,
+   "leader.alpha": 0.85,
+   "leader.minGap": 14,
+   "pin.r": 2,
+   "place.fromZoom": 13.2,
+   "place.dot": 2.2,
+   "edge.fadePx": 14,
+   "motion.selectMs": 240,
+   "motion.hoverMs": 130,
+   "motion.rippleMs": 520,
+   "text.dy": 0.6
+  },
+  "dispatch-aerial": {
+   "color.union": "#1C57A6",
+   "color.confederate": "#C2441B",
+   "color.unknown": "#D9A21B",
+   "color.unknownInk": "#1B1405",
+   "color.glyph": "#ffffff",
+   "color.ringLight": "#ffffff",
+   "color.ringDark": "#0a1018",
+   "ring.outer": "light",
+   "color.accent": "#ffc21a",
+   "text.ink": "#ffffff",
+   "text.halo": "#08111a",
+   "text.haloAlpha": 0.9,
+   "text.haloWidth": 3.8,
+   "text.formUnion": "#a9cbf7",
+   "text.formConfederate": "#ffb59b",
+   "mark.r": 7.5,
+   "mark.rBattalion": 8.5,
+   "ring.light": 1.5,
+   "ring.dark": 1.25,
+   "glyph.size": 3.6,
+   "glyph.stroke": 2.1,
+   "unit.shape.confederate": "square",
+   "flag.w.brigade": 32,
+   "flag.h.brigade": 20,
+   "flag.w.division": 40,
+   "flag.h.division": 25,
+   "flag.w.corps": 48,
+   "flag.h.corps": 30,
+   "flag.w.crowd": 25,
+   "flag.h.crowd": 17,
+   "flag.notch": 5,
+   "flag.radius": 2.5,
+   "flag.stack": 3,
+   "crowd.lineDy": 7,
+   "bar.len": 11,
+   "bar.h": 2.1,
+   "bar.pitch": 4.4,
+   "gap.text": 3,
+   "pad.left": 2,
+   "pad.right": 2,
+   "pad.band": 2,
+   "color.fade": "#0b1119",
+   "fade.fill": 0.78,
+   "age.outline": 2.2,
+   "age.union": "#8fbcf6",
+   "age.confederate": "#ffa383",
+   "hull.alpha": 0.8,
+   "hull.dot": 2.6,
+   "leader.width": 1,
+   "leader.alpha": 0.85,
+   "leader.minGap": 14,
+   "pin.r": 2,
+   "place.fromZoom": 13.2,
+   "place.dot": 2.2,
+   "edge.fadePx": 14,
+   "motion.selectMs": 240,
+   "motion.hoverMs": 130,
+   "motion.rippleMs": 520,
+   "text.dy": 0.6
+  }
+ }
+}

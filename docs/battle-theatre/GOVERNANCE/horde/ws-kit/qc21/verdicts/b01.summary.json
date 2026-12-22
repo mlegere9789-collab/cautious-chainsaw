@@ -1,0 +1,87 @@
+{
+ "batch": "b01",
+ "reader": "first reader (QC-21)",
+ "snapshot": "a617ba9d9336b6b796abe1a0e0531bf19e919892",
+ "lines": 68,
+ "counts": {
+  "ok": 61,
+  "defect": 1,
+  "borderline": 6,
+  "unreadable": 0
+ },
+ "per_sample": {
+  "main": {
+   "ok": 27,
+   "defect": 0,
+   "borderline": 5,
+   "unreadable": 0,
+   "n": 32
+  },
+  "s1": {
+   "ok": 21,
+   "defect": 1,
+   "borderline": 1,
+   "unreadable": 0,
+   "n": 23
+  },
+  "s2": {
+   "ok": 13,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0,
+   "n": 13
+  }
+ },
+ "flagged": [
+  {
+   "id": "cs-cav:0142",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "conflict_membership"
+  },
+  {
+   "id": "cs-pickett:0154",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "note_misstates"
+  },
+  {
+   "id": "us-3c-1d:0182",
+   "sample": "s1",
+   "verdict": "defect",
+   "class": "note_misstates"
+  },
+  {
+   "id": "us-1c:0426",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "as_of_convention_inconsistent"
+  },
+  {
+   "id": "us-3c-2d:0197",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "note_attribution"
+  },
+  {
+   "id": "cs-anderson:0137",
+   "sample": "main",
+   "verdict": "borderline",
+   "class": "note_incomplete"
+  },
+  {
+   "id": "us-1c:0286",
+   "sample": "s1",
+   "verdict": "borderline",
+   "class": "as_of_too_wide"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page needed was held (OR27 pdfs under tmp/kit-plan/or27-pdf, NPS Georg part III pdf, tmp/digits2/pdf Judson and NY-at-Gettysburg vol.2) and was rendered at 300 dpi and read by eye for every image_read, ocr_corrected, image_row line",
+ "observations_not_flagged": [
+  "us-2c-2d3d:0258 (136th->126th), us-2c-1d:0186 (53d->52d), cs-anderson:0052 (garbled 5th) and cs-rodes:0013 (Callaway->Gallaway) correct a digit, ordinal or name to the scan in plain ocr_corrected mode with no image_read and no digit-scan-record entry (checker warns OCR_CORRECTED only; DEC-OCR-DIGIT makes image_read optional). The scan reads as the quote says in all four, so content is right.",
+  "cs-pickett declared source lines 0139-0141 are all titled Georg Part I although the files are Parts III, II, I (title only; not a line field).",
+  "cs-art-2c:0013 designation \"Jones's battalion\": the table prints only \"Artillery. Lieut. Col. H. P. Jones.\"; left ok as the group convention (sibling 0015 carries a detail sentence, 0018 does not).",
+  "The Longstreet/Benning/Lockwood/Maulsby/Meade passages quoted in the return-row first-day sentences (DEC-QC20-ROWDAY) were checked on the OR27 text for cs-hood:0084, cs-mclaws:0093, us-12c:0105, us-art-reserve-horse:0089 and us-6c:0138 and match."
+ ]
+}

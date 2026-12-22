@@ -1,0 +1,8 @@
+run_suites: 1 suite(s), port base 8480, agent integrator
+run_suites: child environment + NODE_USE_ENV_PROXY, NODE_OPTIONS (extended) (an HTTPS proxy is set); load average (1 min) 3.68, 4 CPUs
+FAIL    mobilefix.R1c          28/29 1 failed  1289.3000000000002 s  load 3.68>6.12  tiles 60/300  mobile + shell fixes T0-MFIX-01..12 on R1c: three viewport slices and the desktop-shell slice
+        FAIL  T0-MFIX-11   desktop shell: the Ask the Historian / Extra Features pills sit below modal layers, hide while a modal is open (Help, Bookmarks, onboarding, Walkthrough) and never overlap panels or cards
+
+run_suites: load average (1 min) 3.68>6.12 from the start to the end of this run, 4 CPUs
+
+run_suites: 0/1 suites OK; green tests 28/29; red-first proofs 0/0 (0 legacy tests red as required); 1289s -> release/test-summary.json

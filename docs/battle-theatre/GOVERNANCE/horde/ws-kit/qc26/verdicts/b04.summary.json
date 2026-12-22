@@ -1,0 +1,76 @@
+{
+ "batch": "b04",
+ "snapshot": "c08c92faca54b8c32b294f59d7a5935cb86cb213",
+ "lines": 68,
+ "counts": {
+  "s1": {
+   "ok": 22,
+   "defect": 2
+  },
+  "all": {
+   "ok": 63,
+   "defect": 4,
+   "borderline": 1
+  },
+  "main": {
+   "defect": 2,
+   "ok": 36,
+   "borderline": 1
+  },
+  "s2": {
+   "ok": 5
+  }
+ },
+ "defects": [
+  {
+   "id": "us-1c:0694",
+   "sample": "main",
+   "class": "citation_locator"
+  },
+  {
+   "id": "us-3c-1d:0246",
+   "sample": "s1",
+   "class": "note_misattribution"
+  },
+  {
+   "id": "us-2c-2d3d:0456",
+   "sample": "main",
+   "class": "true_fact_dropped"
+  },
+  {
+   "id": "us-2c-2d3d:0242",
+   "sample": "s1",
+   "class": "day_too_wide"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-2c-1d:0067",
+   "sample": "main",
+   "class": "value_fact_unanchored"
+  }
+ ],
+ "unreadable": [],
+ "partial_reads": [
+  {
+   "id": "us-1c:0772",
+   "sample": "main",
+   "reason": "Official Army Register of the Volunteer Force pt VI: no scan held (qc25/SCANLESS-FIGURES.json); name and the date 30 Apr 62 read from the text layer only; the value carries no figure"
+  },
+  {
+   "id": "cs-art-1c:0122",
+   "sample": "main",
+   "reason": "OR vol. 25 pt 2 p.635: no scan held; digits 2 officers / 82 men from the text layer only"
+  },
+  {
+   "id": "us-2c-2d3d:0428",
+   "sample": "main",
+   "reason": "Cowtan's Services of the Tenth New York: the held PDF pages render blank, so 'the 3d of June' (text layer 'od') is read from the sequence (next day Yorktown, White House Landing on the 5th), not by eye"
+  }
+ ],
+ "notes": [
+  "Duplicate ids: us-2c-2d3d:0292 is in the batch twice (main and s1), same verdict for both.",
+  "Side observations outside the batch: us-1c:0697 and us-1c:0704 (Bates vol. 4, 143d Pennsylvania) probably carry the same wrong leaf locator as us-1c:0694 (leaf 525; the 143d chapter is on leaves 511-516, roster from leaf 517).",
+  "Text layer of FOX-1889 in tools/bt lacks the First Minnesota header (\"(6) Col. Charles P. Adams\"); the scan p.402 prints it."
+ ]
+}
