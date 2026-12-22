@@ -1,0 +1,105 @@
+{
+ "batch": "b05",
+ "reader": "first reader, QC-28",
+ "snapshot": "d9a24301d27071efa439705d8b92a29dba99092a",
+ "lines_read": 68,
+ "counts": {
+  "main": {
+   "n": 40,
+   "ok": 34,
+   "defect": 3,
+   "borderline": 2,
+   "unreadable": 1
+  },
+  "s1": {
+   "n": 21,
+   "ok": 18,
+   "defect": 2,
+   "borderline": 1,
+   "unreadable": 0
+  },
+  "s2": {
+   "n": 7,
+   "ok": 7,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  },
+  "all": {
+   "n": 68,
+   "ok": 59,
+   "defect": 5,
+   "borderline": 3,
+   "unreadable": 1
+  }
+ },
+ "defects": [
+  {
+   "id": "us-5c:0252",
+   "sample": "s1",
+   "class": "note",
+   "what": "note cites the 146th NY sketch 'in New York at Gettysburg vol. 2' for 'Colonel Winslow (Duryea's Zouaves)'; the held passage is vol. 3 p.969 (Lieut. A. P. Case, in the 146th NY section)"
+  },
+  {
+   "id": "cs-pender:0093",
+   "sample": "main",
+   "class": "note",
+   "what": "note says the quote '12th South Carolina' is the 13th SC row's own label; it is the 12th row's label (layer lost the 13th's label); figures 31/99/130 right"
+  },
+  {
+   "id": "us-2c-2d3d:0363",
+   "sample": "main",
+   "class": "note",
+   "what": "note says the 39th NY 'was sent on its own errand to retake the guns'; Bull's second report says detached by Willard, its commander 'claims' he charged skirmishers and retook four guns, others dispute; the first report lists the 39th among the advancing line"
+  },
+  {
+   "id": "us-cav:0198",
+   "sample": "main",
+   "class": "note",
+   "what": "note and ASOF_SRC_DAY waiver claim the address opens 'on the morning of July 1st' 22,400 characters before the quote; the sketch's own token is 'About 7 o'clock on the next morning, July 1st' (layer 'ist') 2,246 characters before, p.1145"
+  },
+  {
+   "id": "us-6c:0120",
+   "sample": "s1",
+   "class": "note",
+   "what": "2d NJ wounded cell is a blot on the scan; note does not say so (DEC-QC23-BLOTCELL); figure 6 supported by the legible aggregate 6 and brigade total 11"
+  }
+ ],
+ "borderline": [
+  {
+   "id": "us-1c:0103",
+   "sample": "main",
+   "class": "value",
+   "what": "rank_printed 'Col.' but the quote prints 'Colonel'; death carried over the battle window although us-1c:0339 dates it 1 July"
+  },
+  {
+   "id": "us-1c:0400",
+   "sample": "s1",
+   "class": "note",
+   "what": "275-with-the-colors statement cited as p. 37-38; it is on p.38 only"
+  },
+  {
+   "id": "us-3c-2d:0147",
+   "sample": "main",
+   "class": "note",
+   "what": "days 2-3 July attributed to 'the span the statement describes'; they come from Baldwin's own report (R161 pp.547-548), not named"
+  }
+ ],
+ "unreadable": [
+  {
+   "id": "us-11c:0276",
+   "reason": "decisive figure 'not over 800 men' rests on the text layer of Howard's Autobiography vol.1 (1907); no scan of that volume is held (qc25/SCANLESS-FIGURES.json); every other claim of the line checks against the text layer"
+  }
+ ],
+ "scanless_caveats_kept_ok": [
+  "us-1c:0229 (Curtis)",
+  "cs-hood:0216 (Polley)",
+  "us-cav:0298 (Lang)"
+ ],
+ "method": "each quote located at its offset in the held text; every line whose quote/value/note carries a digit, ordinal, day or name rendered from the held scan PDF at 300 dpi (500-600 dpi for blotted or small cells) and read by eye; stored digit-reads crops viewed for all image_read lines (us-5c:0046, us-3c-1d:0311, cs-heth:0116, us-1c:0099 [crop cut off after the first of three names], us-2c-1d:0475, us-3c-2d:0133, us-5c:0199, us-11c:0204, us-2c-2d3d:0039, cs-pender:0137, us-1c:0468); notes' cited reports, pages and quotations checked against the held texts; renders deleted at the end.",
+ "minor_remarks_not_flagged": [
+  "us-art-corps:0084, army-hq:0026, us-2c-2d3d:0240: name/ordinal corrections carried by plain ocr_corrected at 150 dpi with no image_read",
+  "us-1c:0099: stored crop stops after the first of the three quoted name lines",
+  "us-12c:0277: value.printed paraphrases the quote"
+ ]
+}
