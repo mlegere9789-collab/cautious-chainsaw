@@ -9785,9 +9785,9 @@
      "printed": "12"
     }
    ],
-   "crop_sha256": "62b839201a11f55e1080926785a7270a839f2742a0de9f70a1183663ecc12591",
+   "crop_sha256": "35af6a300096f6269df065f5f6e22a9f6530aa20a298a62657e4efb8d4d19b51",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0236.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 775 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '12' where the text layer prints '13'; DEC-OCR-DIGIT; the second engine (tesseract 5.3.4) read '2' for the figure and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 775 of cu31924077699761.pdf; crop kept in digit-reads, cut from the left margin to the figure so that the label of the row shows): the page prints '12' where the text layer prints '13'; FP1 fix lane E"
   },
   "us-art-reserve-horse:0237": {
    "sha": "ab85ac3b24c4a639",
@@ -14321,6 +14321,122 @@
    "crop_sha256": "5df26151f4c7099726e9c9e7b4cc165872568e4eb5883a61edddef399867a838",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0281.png",
    "method": "QC-27 part A: read by eye on a 300 dpi render of the scanned page (pdf page 773 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '2d' and 'fifty-two' where the text layer prints '3d' and 'flfty-two'; DEC-OCR-DIGIT"
+  },
+  "us-art-corps:0053": {
+   "sha": "4e14a0073ce37b7e",
+   "page": 161,
+   "source_id": "OR27-1",
+   "pdf_page": 185,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ist",
+     "printed": "1st"
+    },
+    {
+     "ocr": "E;",
+     "printed": "E:"
+    }
+   ],
+   "crop_sha256": "51a91880ee787ff8784a0773b364da3048fdbbb2a6177fed53ca62a4b765a52a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0053.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 185 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '1st' (digit one) and a colon where the text layer prints 'Ist' and a semicolon; FP1 fix lane E"
+  },
+  "us-art-corps:0227": {
+   "sha": "92f8bc1e262b9efc",
+   "page": 591,
+   "source_id": "OR27-1",
+   "pdf_page": 615,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "9",
+    "19",
+    "16"
+   ],
+   "corrections": [
+    {
+     "ocr": "10",
+     "printed": "16"
+    }
+   ],
+   "crop_sha256": "e61c36d260774763501b7edb233eb32c83f348c5c31e92984a89ab284898b8e6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0227.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 615 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '16 of which' where the text layer prints '10 of which'; FP1 fix lane E"
+  },
+  "us-art-corps:0061": {
+   "sha": "cec1720d477f85d9",
+   "page": 162,
+   "source_id": "OR27-1",
+   "pdf_page": 186,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Liglit,",
+     "printed": "Light,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "1526672d3a2d7df8edaa3a0f9b7b30937183037e3f9798e05a800b3ab600a39d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0061.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 186 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Light' where the text layer prints 'Liglit'; FP1 fix lane E"
+  },
+  "us-art-corps:0073": {
+   "sha": "76937b7761730abc",
+   "page": 163,
+   "source_id": "OR27-1",
+   "pdf_page": 187,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "NeAv",
+     "printed": "New",
+     "kind": "name"
+    },
+    {
+     "ocr": "Ist",
+     "printed": "1st"
+    }
+   ],
+   "crop_sha256": "fdd066f00ec98c91485324319cde8e0297df885a0efcdde9a3f787a2e94555bb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0073.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 187 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'New' and '1st' where the text layer prints 'NeAv' and 'Ist'; FP1 fix lane E"
+  },
+  "army-hq:0215": {
+   "sha": "b55aa3d8a1dc4b0e",
+   "page": 174,
+   "source_id": "army-hq:0182",
+   "pdf_page": 180,
+   "dpi": 300,
+   "numbers": [
+    "1",
+    "60",
+    "71",
+    "72",
+    "106"
+   ],
+   "reading": "visual",
+   "verdict": "differs",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of historyofphilade01bane.pdf; crop kept in digit-reads): every number of the quote was compared; see note",
+   "note": "the table prints 69th P. V. where the text layer prints 60th P. V., and P. V. where it prints P. Y.; 71st, 72d and 106th agree",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/army-hq-0215.png",
+   "crop_sha256": "66d9405a380d44ed28175d4611c41c1cd34666fca42421b8f66b15030e663ab8"
   }
  },
  "note_readings": {
@@ -15745,6 +15861,177 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc27b-or27p1-p876-july4-2pm.png",
    "crop_sha256": "60075a0c7686437bebda998fcb221d4c4a803b6ccb1374b18066f8df3b47a9f6",
    "about": "QC-27 part B: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "or27p1-p159-footnote-artillery": {
+   "source": "OR27-1",
+   "page": 159,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 183,
+   "dpi": 300,
+   "box": [
+    97,
+    2432,
+    1684,
+    2520
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0276"
+   ],
+   "what_the_scan_prints": "the footnote of the Battery B row prints '*Transferred from Artillery Reserve, July 1; 14th New York Battery attached.' (the text layer prints 'ArtiQery')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-or27p1-p159-footnote-artillery.png",
+   "crop_sha256": "fba3b54b4cfa00453434361213263a08893fe7a585a4f74f7382f43facf79648",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "or27p1-p755-no268": {
+   "source": "OR27-1",
+   "page": 755,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 779,
+   "dpi": 300,
+   "box": [
+    30,
+    1152,
+    1689,
+    1463
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0234"
+   ],
+   "what_the_scan_prints": "Report of Capt. Lewis Heckman, Battery K, First Ohio Light Artillery, is headed 'No. 268.' (the text layer prints 'No. 368')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-or27p1-p755-no268.png",
+   "crop_sha256": "996013d04b9ea2829958cf278c4fb28adac52fa50f0e960667012dd516e57171",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "me-gb-p82-commissioned": {
+   "source": "ME-GB-1898",
+   "page": 82,
+   "pdf": "tmp/digits2/pdf/maineatgettysbu01commgoog.pdf",
+   "pdf_page": 123,
+   "dpi": 300,
+   "box": [
+    370,
+    1640,
+    1660,
+    1890
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0249"
+   ],
+   "what_the_scan_prints": "Maine at Gettysburg, printed p. 82 (chapter 'Stevens' Fifth Maine Battery'), prints 'This detachment, with the eighty men belonging to the battery proper, with three commissioned officers, present for duty, made the battery at Gettysburg on the morning of July 1st, one hundred and thirty-six strong.' (the text layer prints 'conmiissioned')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-me-gb-p82-commissioned.png",
+   "crop_sha256": "ceb27fed9cbf0fef7be262f0e1829370d804378b225dd263ed734874d3d3815e",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "or27p1-p187-blot-pa-cf": {
+   "source": "OR27-1",
+   "page": 187,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 211,
+   "dpi": 300,
+   "box": [
+    200,
+    1040,
+    1560,
+    1215
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0106",
+    "us-art-reserve-horse:0107"
+   ],
+   "what_the_scan_prints": "the missing-enlisted cell of 'Pennsylvania Light, Batteries C and F' is a halftone blot; the other cells of the First Volunteer Brigade rows are legible (missing: 9th Massachusetts 2, the others blank) and the total of the brigade prints 5, so the cell is 3 (the row's aggregate 28 = 2 + 5 + 18 + 3)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-or27p1-p187-blot-pa-cf.png",
+   "crop_sha256": "adc9c5df4712f60272f42fbb44f6047026ba1cb3873b9a2f8e9e83ab14334011",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "or27p2-p326-guild-july29": {
+   "source": "OR27-2",
+   "page": 326,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 332,
+   "dpi": 300,
+   "box": [
+    0,
+    1736,
+    1500,
+    1937
+   ],
+   "reading": "visual",
+   "lines": [
+    "army-hq:0034"
+   ],
+   "what_the_scan_prints": "Guild's report is dated 'Camp near Culpeper Court-House, July 29, 1863' (the second digit of the day is damaged on the scan; the text layer prints 'July 2U, 186.3')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-or27p2-p326-guild-july29.png",
+   "crop_sha256": "6e483c89db2cf743b88ea9f27a0146b60e7bba1c59b4701162e65814169b1b23",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "hist5ma-p629-scott-july2d": {
+   "source": "us-art-reserve-horse:0001",
+   "page": 629,
+   "pdf": "tmp/digits2/pdf/historyoffifthma00massrich.pdf",
+   "pdf_page": 683,
+   "dpi": 300,
+   "box": [
+    100,
+    425,
+    1350,
+    665
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0277",
+    "us-art-reserve-horse:0279"
+   ],
+   "what_the_scan_prints": "the section heading on p. 629 reads 'SCOTT ON THE FIGHT OF JULY 2d.' (the text layer prints 'JULY 20'), and the first entry beneath it is headed 'Camp of the Artillery Reserve July 2, 1863'",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-hist5ma-p629-scott-july2d.png",
+   "crop_sha256": "e0d2bed37d3fd37e4c31cee09059fe00ccdf2974bf1eb14d4a4829533dd25072",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "or27p1-p897-dow-july2-and-3": {
+   "source": "OR27-1",
+   "page": 897,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 921,
+   "dpi": 300,
+   "box": [
+    180,
+    660,
+    1560,
+    1050
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0136",
+    "us-art-reserve-horse:0235"
+   ],
+   "what_the_scan_prints": "Dow's report (dated Camp near Berlin, Md., July 17, 1863) is of 'the battle of July 2 and 3' (the text layer prints 'July 3 and 3') and says 'to report to General Sickles' (Third) corps, on the left center, about 6 p. m. 2d instant'",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-or27p1-p897-dow-july2-and-3.png",
+   "crop_sha256": "d588bcf6300b1d6118d2e1492ed653f7d0e8e469e630bb6b5280b6375fa29ef8",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "hist5ma-p5-amory-above-journal": {
+   "source": "us-art-reserve-horse:0001",
+   "page": 5,
+   "pdf": "tmp/digits2/pdf/historyoffifthma00massrich.pdf",
+   "pdf_page": 27,
+   "dpi": 300,
+   "box": [
+    0,
+    250,
+    1450,
+    1150
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0289"
+   ],
+   "what_the_scan_prints": "p. 5 prints Colonel Amory's issue of 1861 (1 silk guidon with staff and socket, 1 national flag, silk, with staff and socket, 4 camp colors with staves, 2 bugles) above the heading 'THE FLAGS UNFURLED. Journal of D. Henry Grows.' and the journal entry of Dec. 29, 1861, on the same page",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1e-hist5ma-p5-amory-above-journal.png",
+   "crop_sha256": "3b615a8d21d5553984411bc5d7afd3240e99a06d27c0c29e119da12683ea69c7",
+   "about": "FP1 fix lane E: a scan reading that a note states; read on the crop at 300 dpi"
   }
  }
 }

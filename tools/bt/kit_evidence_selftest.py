@@ -836,6 +836,25 @@ def qc27a_tests():
     cx = {'type': 'evidence', 'id': 'cs-heth:0900', 'as_of_basis': [{'day': '1863-07-01', 'offset': 2367968, 'text': 'x', 'context': {'offset': 2377622, 'text': 'October 3, 1863'}}]}
     ok('QC-27 AS_OF_CONTEXT_AFTER: a context that follows the text by pages is a hit in an Official Records line only',
        [c for c, _m in Q.context_findings(cx, types.SimpleNamespace(kind='or27'))] == ['AS_OF_CONTEXT_AFTER'] and not Q.context_findings(cx, types.SimpleNamespace(kind='statevol')))
+def fp1e_tests():
+    import kit_evidence_fp1e as Q
+    import kit_evidence_rules as RU
+    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; four are errors, four advisory',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 4)
+    b = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-1c-art-2me', 'field': 'dress', 'kit_field': 'badge', 'as_of': '1863-03-21/1863-07-03',
+         'value': {'items': [{'printed': 'sphere badge', 'note': "the color is the division's by the circular; no passage names the color of this battery"}]}}
+    ok('FP1E BADGE_COLOUR_BY_DIVISION: the division colour of a battery is a hit, the corrected note is not',
+       [c for c, _m in Q.badge_findings(b)] == ['BADGE_COLOUR_BY_DIVISION'] and not Q.badge_findings(dict(b, value={'items': [{'printed': 'sphere badge', 'note': 'no passage names the color of this battery'}]})))
+    ok('FP1E BADGE_START_UNPLACED: a start on 21 March for a battery not bracketed by both tables is a hit',
+       [c for c, _m in Q.badge_findings(dict(b, unit_id='us-2c-art-1usi', value={'items': [{'printed': 'x', 'note': 'n'}]}))] == ['BADGE_START_UNPLACED'])
+    p = {'type': 'evidence', 'id': 'us-art-reserve-horse:0900', 'field': 'casualties', 'value': {'label_read': '3d United States, Batteries F and K', 'scope': 'battery'}}
+    ok('FP1E ROW_PAIR_SCOPE: a pair row scoped battery is a hit, consolidated is not',
+       [c for c, _m in Q.pair_scope_findings(p)] == ['ROW_PAIR_SCOPE'] and not Q.pair_scope_findings(dict(p, value={'label_read': '3d United States, Batteries F and K', 'scope': 'consolidated Batteries F and K'})))
+    ok('FP1E NOTE_PAGE_END_NO_FIELD: a note that names the end page without the field is a hit',
+       [c for c, _m in Q.page_end_findings({'type': 'evidence', 'id': 'g:1', 'note': 'x (p. 234 for the end)'})] == ['NOTE_PAGE_END_NO_FIELD'] and not Q.page_end_findings({'type': 'evidence', 'id': 'g:1', 'note': 'x (p. 234 for the end)', 'printed_page_end': 234}))
+    ok('FP1E NOTE_HEADING_OF_PART: the false sentence is a hit', [c for c, _m in Q.heading_findings({'type': 'evidence', 'id': 'g:1', 'note': 'the battery is named by the heading of its part of the report'})] == ['NOTE_HEADING_OF_PART'])
+
+
 def qc27c_tests():
     import kit_evidence_qc27c as Q
     import kit_evidence_rules as RU
@@ -1018,6 +1037,7 @@ def main():
     qc25b_tests()
     qc26a_tests()
     qc27a_tests()
+    fp1e_tests()
     qc27c_tests()
     qc24c_tests()
     qc25c_tests()
