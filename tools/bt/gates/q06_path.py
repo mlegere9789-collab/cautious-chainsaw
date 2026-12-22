@@ -293,7 +293,7 @@ def evaluate(rec, env, D, K):
 def run(env, dump=None, inputs=None, write=True, mutate=None, argv=None, extra=(), check_undrawn=True):
     rec = Record(GATE, env, renderer_class='node', argv=argv)
     rec.tool_versions['node'] = node_version()
-    D = dump if dump is not None else layer_dump(env, 'q06_path.mjs', list(extra), mutate=mutate, timeout=6 * 3600)
+    D = dump if dump is not None else layer_dump(env, 'q06_path.mjs', list(extra), mutate=mutate, timeout=int(float(os.environ.get('BT_GATES_NODE_HOURS', '6')) * 3600))      # round 15: the limit of ONE node child (a chunk of a chunked scan), hours; the default is the old 6 (round 14's whole-S* children were killed at it with no result)
     K = inputs if inputs is not None else load_inputs(rec, env, run_checker=check_undrawn)
     rec.extra['scenario_set'] = {'id': D['scenario_set']['id'], 'count': D['scenario_set']['count'], 'groups': D['scenario_set']['groups']}
     register_inputs(rec, env, D, node_files=('tools/bt/gates/q06_path.mjs',))
