@@ -2232,6 +2232,25 @@ Authority: the task of 2026-12-22 (QC-27 confirmed: main 7.0%, changed lines 9.9
 - Context: QC-26 found 10% of freshly fixed lines wrong again; the second reader's family probe (161 pages 'determinable by the text layer') disagrees with the scan on three lines.
 - Position taken under the delegation: qc27/APPLIED-C-VERIFY.jsonl has one row per changed line (id, old, new, the scan page read, the head or folio seen, result) written from the edited files after 195 page blocks (294 lines; 7 crossing quotes read on both pages) were viewed at 300 dpi, the 8 chapter-opening pages with their neighbours and the foot folios on separate crops: 294 confirmed. The probe's army-hq:0193 (943), us-cav:0297 (1174) and us-1c:0685 (10) are p. 942, 1176 and 12 on the scan (the first quote is the opening of p. 942; us-cav:0297's note already said p. 1176 'checked against the page'). Reversible: yes. Basis: Law cl. 4.
 
+### DEC-FP1E-BADGE. A badge line of a battery begins on the day the held organization tables place the battery in the corps; the colour of a division is not a battery's
+- Context: the 36 badge lines of us-art-corps (0319-0354) carried 'the color is the division's by the circular' in value.note (the circular gives colours by First, Second and Third Division; a battery stands in the corps Artillery Brigade, in no division) and began on 21 March 1863, the day of the circular, for every battery. FP1 second readers found that 4th United States, Battery G stands in the Artillery Reserve on both held tables (31 January and 31 May 1863 of OR-25-1), 5th United States, Battery K in the Reserve on 31 January, and 1st New York, Battery E was transferred to Battery L on 20 June 1863 (New York at Gettysburg).
+- Position taken under the delegation: all 36 value notes say that the circular gives colours by division, that the battery stands in no division and that no passage names its colour. The 27 batteries that both tables list in the same corps keep 21 March and say that the two tables bracket it; the others begin on the day the held table first places them in the corps: 31 May (1st US I, 4th US A, 1st NY D, 5th US K), 1 July (1st NY B, transferred from the Reserve on 1 July, and 4th US G, which neither table lists in its corps), 2 July (1st RI C and 1st RI G, which neither table lists in the Sixth Corps: the day the Sixth Corps reached the field, the gate day of the arrival ledger) and 20 June (1st NY E). The shape gloss '(circle)' that no word of the circular prints is dropped from the First Corps lines (the scan of OR-25-1 is not held, so the drawing could not be read). Rules BADGE_COLOUR_BY_DIVISION and BADGE_START_UNPLACED (tools/bt/kit_evidence_fp1e.py; the 27 bracketed units in fp1/fix/BADGE-BRACKET.json). Reversible: yes.
+- Basis: Law cl. 4, 7.
+
+### DEC-FP1E-PAIRS. One count for two batteries that the print gives together says so on the line of each battery
+- Context: casualty-return rows of Batteries F and K (3d United States), C and F (Pennsylvania) and F and G (1st Pennsylvania), and the report figures of the same pairs (casualties, horses, ammunition), stood on the lines of both batteries with scope 'battery' and notes that did not say that the figure is one count.
+- Position taken under the delegation: the return rows are scoped 'consolidated Batteries F and K' (as the strength lines of the pairs are); every report figure that stands on two lines says in its note that it is one count for the two batteries together and not additive. The missing-enlisted cell of the Pennsylvania C and F row is a halftone blot on the scan of p. 187 and says so (3 = the aggregate 28 less 2 + 5 + 18, and the brigade total 5 less the 9th Massachusetts 2; DEC-QC23-BLOTCELL). Rules ROW_PAIR_SCOPE (error) and SAME_FIGURE_TWO_UNITS (advisory: it also fires in cs-cav, us-2c-2d3d, us-6c and us-cav). Reversible: yes.
+- Basis: Law cl. 4, 7.
+
+### DEC-FP1E-UNDATED. A passage whose day is printed in words or by the sequence of its own report is dated, with the basis that the checker can read or a waiver that says what is printed; a day that only the weekday fixes stays undated and says so
+- Context: army-hq:0142 (Friday, June 26th, no year), 0151, 0205, 0212, 0218, 0225 and 0226 carried a null as_of although their notes or passages print the day (DEC-QC26B-NULLASOF).
+- Position taken under the delegation: 0151 (1863-07-02), 0205 (1863-07-01), 0212 (1863-07-02), 0218 (1863-07-01), 0225 (1862-07-17: the act's approval) and 0226 (1863-07-04) are dated; 0218 and 0226 print the day in words or in an OCR form ('July i', 'The fourth') that no basis item can carry, 0151 prints 'The next day' and the 3d, so each carries a waiver (ASOF_SRC_DAY) or the note that says what is printed. army-hq:0142 and 0138 stay undated and say why (the year of 0142 is read from the weekday only; 0138 is a report of Morris Island). army-hq:0146 is the Wilderness of May 1864 and leaves the July conflict set. Reversible: yes.
+- Basis: Law cl. 4, 7.
+
+### DEC-FP1E-MEN. 'N men' without a rank word stays {enlisted: N} where the same report contrasts the men with officers; the 26 lines of the three groups are listed and not changed
+- Context: the second reader of us-art-corps:0207 asked for {total: 6} for 'lost 6 men' under DEC-QC27B-VALUES; the probe finds 26 lines of the three groups (98 in the 26 groups) whose quote prints 'N men' and whose value carries {enlisted: N}.
+- Position taken under the delegation: us-art-corps:0207 and 0209 carry {total: n} as ruled; the other lines keep {enlisted: n} because 'men' contrasts with 'officers' in the same sentence or report, the convention of the kit; the owner decides whether DEC-QC27B-VALUES is read for a sentence of men only. The ids are in fp1/fix/FAMILIES-OTHER-E.json (informational). Reversible: yes.
+- Basis: Law cl. 6 (the owner decides a default reading).
 ### DEC-FP1C-NOTES. A note says what the print says and what the text layer misprints, and no more
 - Context: FP1 lane C (us-12c, us-11c) found false sentences about the text layer (the words 'out of order' on five lines whose layer runs in the printed order), a layer misprint quoted as printed (Lockwood's 'July 3' on five lines, Thomson's 234, Creighton's 365/347, Hawley's 339, Schenck's 'received 3 p. m.', Greene's 'night of the 3d'), wrong addressee, office, page and distance (Howard to Butterfield, not Meade; Assistant Adjutant-General Greene; the footnote on p. 1055; 'about 700' for about 970 and 930 characters), a camp and a flannel star that the page does not print for the regiment, and 'no scan is held' on volumes whose scan is held.
 - Position taken under the delegation: every such sentence is rewritten to the print, the layer's reading is named as the layer's, and the scan reading is recorded (note_readings). Rules NOTE_LAYER_ORDER_FALSE, NOTE_LAYER_MISQUOTE (table MISQUOTES) and SCAN_HELD_WAIVER_FALSE (advisory) find the family. Reversible: yes. Basis: Law cl. 4.
@@ -2315,6 +2334,48 @@ Authority: the task of 2026-12-22 (QC-27 confirmed: main 7.0%, changed lines 9.9
 ### DEC-FP1D-HQROW. A return row of a headquarters unit does not say the unit was off the field on 1 July where no held report says so
 - Context: us-2c-1d:0118 (corps staff) and 0119 (the escort) carried 'The unit was not on the field on 1 July', supported by the First Division's whereabouts; Hancock's report (p. 368) has him and part of his staff at Gettysburg from 3 p. m. on 1 July.
 - Position taken under the delegation: the sentence is cut and replaced by what the report prints; RETURN_ROW_FIRST_DAY is waived on both rows with that reason (the rule asks for the sentence). The corps and division rows (us-2c-1d:0116, 0117) carry the same sentence and were not ruled on; they are named in `fp1/fix/FAMILIES-OTHER-D.json`. Reversible: yes. Basis: Law cl. 4, 7.
+
+## FP1 fixes, lane B (us-2c-2d3d)
+
+### DEC-FP1B-OTHERUNIT. A sentence that the source prints of another regiment does not date this regiment
+- Context: Banes (History of the Philadelphia Brigade, p. 15) prints 'The regiment was organized, with the exception of Company K, between the 14th of August and the 31st of September, 1861' of Colonel Morehead's regiment, the 106th Pennsylvania (p. 16: 'known at first as the Fifth California Regiment'). Ten lines of the 72d, 71st and 69th (us-2c-2d3d:0392-0401) used it as the start or end of their windows, in notes, waivers and anchors; the earlier DEC-QC23-DECLAREDBOUND and DEC-QC24C-WINDOWBOUNDS repeated it.
+- Position taken under the delegation: the windows are rebuilt from the days the book prints of each regiment (the 72d: recruiting began 3 August 1861, left Camp Lyon on Sunday 15 September; the 71st: ordered to Fortress Monroe on 1 July 1861 'in spite of the rebel gray uniform', Lingenfelter 'shot September 21st'; the chapter on Chain Bridge runs 'until the end of September', the brigade recrossed on 30 September); the regulation-dress line of the 72d starts at a declared 1 December 1861 ('after a few months') and the days between are left open; rule NOTE_OTHER_UNIT_SENTENCE. Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP1B-FOXLABEL. Fox is cited as Fox, never as 'the <State> volume'
+- Context: three notes called FOX-1889 'the Ohio volume', 'the Delaware volume', 'the New Jersey volume' and cited the section span (pp. 304-307, 312-313).
+- Position taken under the delegation: 'Fox, Regimental Losses (FOX-1889 p. N)' with the page of the passage; the section spans of the Harrow brigade table (pp. 120-123, 132-134) become p. 121 and the four regiments' pages. Rule NOTE_FOX_STATE_VOLUME. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1B-ANCHORMISPRINT. An anchor stops short of a word that the text layer damages
+- Context: the anchors of us-2c-2d3d:0183 and 0318 copied WILLAKD'S for WILLARD'S (the scan of Fox p. 223).
+- Position taken under the delegation: the anchor is cut after 'INFANTRY.'; rule ANCHOR_LAYER_MISPRINT with a table of tokens. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1B-DIVCLAUSE. The arrival clause of the table lines is the division's own
+- Context: 0065 (a company of the Second Division) and 0015 (the Second Division heading) cited Hays's report of the Third Division for the arrival.
+- Position taken under the delegation: Harrow's report (R099 p. 419) as on the sibling lines; rule ORGTABLE_DIVISION_CLAUSE. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1B-KINDS. A casualty aggregate carries the kinds the print gives, and no others
+- Context: us-2c-2d3d:0511 (Darrow, 'with a loss of 4 officers and 65 men') carried combined kinds [killed, wounded] at tier documented.
+- Position taken under the delegation: total 69 with no kinds (the contract requires two or three kinds in a combined entry), 4 officers and 65 men in value.note, a digit record of the scan reading; 0513 keeps its kinds at inferred with the note saying they rest on the word 'But'; rule COMBINED_KINDS_UNPRINTED stands as a warning because it fires on six lines of other groups (FAMILIES-OTHER-B.json). Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP1B-TIERUNIT. A damaged commander's name is corrected from the scan before a line is documented; a unit named only by a heading is inferred
+- Context: 0094 and 0097 (the Third Brigade row, tier inferred 'because the division and corps are named by the headings') were ruled documented under DEC-QC24C-TABLEHEADING; the checker's TIER_UNIT finds no Willard in a quote that prints 'Willaed'. 0336 (the provost guard of the First Brigade, filed under the 8th Ohio) is a brigade detail whose anchor names the brigade and not its colonel.
+- Position taken under the delegation: 0094 and 0097 take the corrected quote of 0095 and 0096 (ocr_corrected, the scan of p. 159 read) and are documented; 0336 moves to the brigade unit and is inferred; 0063 carries the captain's given name by an image_read of the row (name change 'CaptTwiUiam' to 'Capt. William'). Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP1B-ROLLDAY. A held roll that prints the day of a death gives it
+- Context: six lines (0232-0234, 0262, 0269, 0273) kept 2-3 July with the note 'held texts give no day'; the held rolls (Massachusetts Soldiers, Sailors and Marines, vol. 2; the Official Roster of Ohio; Maine at Gettysburg p. 307; Bates and Banes for the 72d) print 3 July (2 July for Lieutenant Scott, wounded).
+- Position taken under the delegation (DEC-QC20-LISTDAY, DEC-QC23C-OFFICERDAY): as_of is that day at inferred, and the note names the passage and says where it is held as a text layer only; 0237 (Slafter: July 2 in the Army Register, July 3 in Michigan in the War) keeps its span and names both. Reversible: yes. Basis: Law cl. 4, 6.
+
+### DEC-FP1B-DIVCOMMAND. Who commanded the Second Division in the assault of 3 July is a source conflict, carried with no default
+- Context: Gibbon's and Harrow's reports have Gibbon commanding the division until wounded; the history of the First Minnesota has Harrow commanding it until 1 o'clock; Hussey and Todd have Harrow at the head of the division at the formation of the assault.
+- Position taken under the delegation: conflict key `us-2c-2d|commander|division-command-on-3-july`, alternatives A (0187), B (0554), C (0576); the owner decides the default view (Law cl. 6). Reversible: yes. Basis: Law cl. 6.
+
+### DEC-FP1B-SCANGAP. A day or name read on a text layer whose volume is not held stays marked, never guessed
+- Context: us-2c-2d3d:0259 (Willson), 0405 (Ward) and 0575 (Scharf) rest on one digit of a volume that is not held as a scan; the archive.org data hosts are refused by the proxy.
+- Position taken under the delegation: the lines are unchanged except for a second place where the layer prints the digit (0259); they are listed as unreadable; 0565 (Seville) says that the damaged day 'i8th' is an open gap in the reading. Reversible: yes. Basis: Law cl. 3, 4, 7.
+
+### DEC-FP1B-VERIFY. Every changed line was re-read; the strict checker was the second reading
+- Context: about 10% of freshly edited lines were wrong again in every round.
+- Position taken under the delegation: `fp1/fix/APPLIED-B-VERIFY.jsonl` has one row per changed line (126); the strict run found 49 errors in the first draft (21 notes that cited line ids, 6 value details beyond the quote, a stale waiver, four day-token rules, among them), all repaired and read again before the commit; five rulings of the second readers were adjusted (APPLIED-B.md, 'Method'). Reversible: yes. Basis: Law cl. 4.
 ## FP1 fixes, lane H (cs-heth, cs-hood, cs-johnson, cs-mclaws, cs-pender, cs-pickett, cs-rodes)
 
 ### DEC-FP1H-EARLYSPAN. The 101 lines that cite Early's account of 4 to 11 June 1863 keep their span and state the 10 June day that the page prints
