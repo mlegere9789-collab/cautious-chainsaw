@@ -140,7 +140,11 @@ def page_anchors_raw(text, style):
                 continue
             n = ocr_int(g[0])
             if n:
-                out.append((off, n))
+                if style == 'mi':
+                    # Michigan at Gettysburg prints its folio '(NN)' at the FOOT of page NN: the text after the line is page NN+1 (DEC-QC27C-MIFOLIO)
+                    out.append((off + len(ln) + 1, n + 1))
+                else:
+                    out.append((off, n))
     elif style == 'ny_google':
         # Google OCR: 'New York at Gettysburg.' running head with the number on the same line ('8o6 New York at Gettysburg.')
         # or on the nearest non-empty line before/after.
