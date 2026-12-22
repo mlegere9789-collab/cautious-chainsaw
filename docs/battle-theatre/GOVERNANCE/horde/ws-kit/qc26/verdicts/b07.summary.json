@@ -1,0 +1,61 @@
+{
+ "batch": "b07",
+ "reader": "first reader (independent), QC-26",
+ "snapshot": "c08c92faca54b8c32b294f59d7a5935cb86cb213",
+ "lines": 34,
+ "by_sample": {
+  "main": {
+   "lines": 22,
+   "ok": 19,
+   "defect": 0,
+   "borderline": 3,
+   "unreadable": 0
+  },
+  "s1": {
+   "lines": 9,
+   "ok": 9,
+   "defect": 0,
+   "borderline": 0,
+   "unreadable": 0
+  },
+  "s2": {
+   "lines": 3,
+   "ok": 2,
+   "defect": 0,
+   "borderline": 1,
+   "unreadable": 0
+  }
+ },
+ "totals": {
+  "ok": 30,
+  "defect": 0,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defects": [],
+ "borderlines": [
+  {
+   "id": "cs-heth:0146",
+   "sample": "main",
+   "class": "tier_day_support"
+  },
+  {
+   "id": "cs-rodes:0128",
+   "sample": "main",
+   "class": "tier_days_footnote"
+  },
+  {
+   "id": "us-3c-1d:0382",
+   "sample": "s2",
+   "class": "note_source_kind"
+  },
+  {
+   "id": "us-2c-1d:0200",
+   "sample": "main",
+   "class": "note_unit_naming"
+  }
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page needed was held (OR27-1/2 page images at 300 dpi; the 140th Pennsylvania roster from the held PDF cu31924030914984 at 150 dpi, which was enough to read the absence of a mark before Darragh). Text-only sources without a held scan were read from the text layer and the digits they carry were not decisive: PA-GB-1914-v2 (printed page of the quote, no digit decides a claim), MI-GB-1889 (ordinal Fifth spelled; day from the narrative), NJ-TOOMBS-1888 (held PDF leaf 94 cited by the line), Ross 1865 and Early 1912 (no digit decides), 27th Connecticut dedication 1885 and Weygant 1877 (held PDFs; the digits on the line are covered by image_read or FIGURETOKENS-HELD agree).",
+ "method": "each quote located at its offset in the snapshot text layer with context; every digit/ordinal/name letter that decides a claim read by eye on the 300 dpi scan page (OR27) and the figures of table rows re-added; notes checked against the held passages they cite (Humphreys/Carr/Brewster/R006, Dungan, McFarland, Goodgame, Cutler, Doubleday, Bull); renders deleted after use."
+}
