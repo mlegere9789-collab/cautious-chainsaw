@@ -1,0 +1,44 @@
+{
+ "batch": "b061",
+ "snapshot": "c0ccf778a3a7c0a1e96e5da563e6f8c075ede672",
+ "lines_read": 68,
+ "counts": {
+  "ok": 47,
+  "defect": 6,
+  "borderline": 15,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-pickett:0069",
+  "cs-pickett:0070",
+  "cs-pender:0115",
+  "cs-pender:0116",
+  "cs-pender:0117",
+  "cs-pender:0118"
+ ],
+ "borderline_ids": [
+  "cs-early:0093",
+  "cs-early:0094",
+  "cs-early:0096",
+  "cs-early:0102",
+  "cs-early:0103",
+  "cs-early:0104",
+  "cs-early:0105",
+  "cs-johnson:0126",
+  "cs-johnson:0127",
+  "cs-johnson:0128",
+  "cs-johnson:0129",
+  "cs-rodes:0143",
+  "cs-rodes:0144",
+  "cs-rodes:0145",
+  "cs-rodes:0146"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: all 68 lines are rows of OR27-2 No. 425 pp. 291-292 (pdf pages 297-298 of tmp/kit-plan/or27-pdf/cu31924077728255.pdf, held); every figure was read by eye on 300 dpi 2x crops and checked against the printed row/column sums; every quote found at its offset in the text layer.",
+ "notes": [
+  "All 68 values, columns, units, bases, page numbers and as_of days agree with the scan (no digit misread; 20 July rows = field return pp.291-292, 31 July rows = monthly return p.292).",
+  "6 defects are note wording only (own-label quote called a heading, DEC-QC21-ROWLABEL; Pickett also the printed (*) cell and the printed 'FIELD RETURN FOR JULY 20').",
+  "15 borderlines: the other p.291 rows share the Pickett note sentence that gives the text-layer heading as damaged and does not state that the scan prints 'FIELD RETURN FOR JULY 20'.",
+  "Not flagged: label_read 'Total <corps>' on corps-total rows (scan prints 'Total' under the corps heading)."
+ ]
+}
