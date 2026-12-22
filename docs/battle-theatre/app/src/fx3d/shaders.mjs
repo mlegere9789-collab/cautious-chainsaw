@@ -139,8 +139,8 @@ void main(){
     float a = 1.0 - exp(-vOD * er * (1.0 - r2) * (1.0 - r2));
     float scene = texelFetch(uDepth, ivec2(gl_FragCoord.xy), 0).r; float soft = clamp((scene - vViewZ) / (vRs * uExtra.y + 1e-3), 0.0, 1.0);
     // look only: the puff is shaded as a ball lit from the light's side (its normal bent by the noise), denser middles a little greyer; the colour never falls below the night floor of the vertex stage
-    vec3 nrm = normalize(vec3(vUV, sqrt(max(1.0 - r2, 0.0))) + vec3(0.45 * (n2 - 0.5), 0.45 * (n3 - 0.5), 0.0));
-    float shade = (0.80 + 0.42 * smoothstep(-0.55, 0.9, dot(nrm, normalize(vSunV)))) * mix(1.0, 0.84, clamp(0.22 * vOD * (1.0 - r2), 0.0, 1.0));
+    vec3 nrm = normalize(vec3(vUV, sqrt(max(1.0 - r2, 0.0))) + vec3(0.8 * (n2 - 0.5), 0.8 * (n3 - 0.5), 0.0));      // round 14 (DEC-CIN14-2): the normal is bent twice as far and the lit/shadow range is wider (0.66 to 1.28 from 0.80 to 1.22): seen from above or from afar a plume read as one flat grey smear
+    float shade = (0.66 + 0.62 * smoothstep(-0.55, 0.9, dot(nrm, normalize(vSunV)))) * mix(1.0, 0.84, clamp(0.22 * vOD * (1.0 - r2), 0.0, 1.0));
     float lightSide = smoothstep(-0.4, 0.8, dot(nrm, normalize(vSunV))), sil = smoothstep(0.45, 1.0, sqrt(r2)) * clamp(-vSunV.z, 0.0, 1.0) * 0.55;      // round 11: the shadow side of a puff is cool, the lit side warm, and its rim is silver when the light is behind it
     vec3 body = mix(vec3(0.84, 0.88, 0.97), vec3(1.05, 1.0, 0.93), lightSide);
     a *= soft; outColor = vec4(max(vCol.rgb * body * shade * (1.0 + sil), vFloor) * a, a);
@@ -262,8 +262,8 @@ fn vnoise(p: vec2<f32>, seed: f32) -> f32 { let i = floor(p); var f = fract(p); 
     let er = 0.55 + 0.9 * (0.5 * n1 + 0.3 * n2 * (0.6 + 0.8 * crease) + 0.2 * n3);
     var a = 1.0 - exp(-fin.od * er * (1.0 - r2) * (1.0 - r2));
     let scene = textureLoad(sceneDepth, vec2<i32>(fin.pos.xy), 0).r; let soft = clamp((scene - fin.viewz) / (fin.rs * u.extra.y + 1e-3), 0.0, 1.0);
-    let nrm = normalize(vec3<f32>(fin.uv, sqrt(max(1.0 - r2, 0.0))) + vec3<f32>(0.45 * (n2 - 0.5), 0.45 * (n3 - 0.5), 0.0));
-    let shade = (0.80 + 0.42 * smoothstep(-0.55, 0.9, dot(nrm, normalize(fin.sunv)))) * mix(1.0, 0.84, clamp(0.22 * fin.od * (1.0 - r2), 0.0, 1.0));
+    let nrm = normalize(vec3<f32>(fin.uv, sqrt(max(1.0 - r2, 0.0))) + vec3<f32>(0.8 * (n2 - 0.5), 0.8 * (n3 - 0.5), 0.0));      // round 14 (DEC-CIN14-2): as the GLSL
+    let shade = (0.66 + 0.62 * smoothstep(-0.55, 0.9, dot(nrm, normalize(fin.sunv)))) * mix(1.0, 0.84, clamp(0.22 * fin.od * (1.0 - r2), 0.0, 1.0));
     let lightSide = smoothstep(-0.4, 0.8, dot(nrm, normalize(fin.sunv))); let sil = smoothstep(0.45, 1.0, sqrt(r2)) * clamp(-fin.sunv.z, 0.0, 1.0) * 0.55;
     let body = mix(vec3<f32>(0.84, 0.88, 0.97), vec3<f32>(1.05, 1.0, 0.93), lightSide);
     a = a * soft; return vec4<f32>(max(fin.col.rgb * body * shade * (1.0 + sil), fin.flr) * a, a);

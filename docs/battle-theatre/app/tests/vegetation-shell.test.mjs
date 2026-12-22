@@ -22,7 +22,8 @@ test('the chunks hold exactly the triangles of the crop-bearing units, each once
   let pos = 0; for (const c of S.chunks) { assert.equal(c.first, pos, 'chunks follow one another'); assert.ok(c.n > 0); pos += c.n; } assert.equal(pos, want);
   for (const c of S.chunks) for (let i = c.first; i < c.first + c.n; i += 53) {
     const o = S.order[i] * 12, cx = (D.verts[o] + D.verts[o + 4] + D.verts[o + 8]) / 3, cz = (D.verts[o + 1] + D.verts[o + 5] + D.verts[o + 9]) / 3, cls = M.units[D.verts[o + 2]].cls;
-    assert.ok(SHELL_CLASSES.has(cls), 'a ' + cls + ' is not crop ground'); assert.ok(Math.abs(cx - c.cx) <= S.C / 2 + 1e-3 && Math.abs(cz - c.cz) <= S.C / 2 + 1e-3, 'the triangle lies in its chunk');
+    assert.ok(SHELL_CLASSES.has(cls), 'a ' + cls + ' is not crop ground'); const border = c.ix === 0 || c.iz === 0 || c.ix === S.nx - 1 || c.iz === S.nz - 1;      // a triangle beyond the loaded ground is put in the chunk at its edge (clamp, by design): only the chunks on the border may hold one
+    assert.ok(border || (Math.abs(cx - c.cx) <= S.C / 2 + 1e-3 && Math.abs(cz - c.cz) <= S.C / 2 + 1e-3), 'the triangle lies in its chunk');
   }
   for (let i = 1; i < S.chunks.length; i++) assert.ok(S.chunks[i].iz * S.nx + S.chunks[i].ix > S.chunks[i - 1].iz * S.nx + S.chunks[i - 1].ix, 'chunks are in ground order');
   assert.ok(!SHELL_CLASSES.has('woods') && !SHELL_CLASSES.has('marsh') && !SHELL_CLASSES.has('boulder') && !SHELL_CLASSES.has('scatter'), 'no wood, marsh, boulder ground or tree cluster is a crop');
@@ -97,4 +98,13 @@ test('the readings of Little Round Top reach the scene: the hill\'s east slope k
   for (const u of M.units.filter(x => (x.woods || x.orchard) && !M.lrtUnits.has(x.id)).slice(0, 60)) for (const ch of [{ 'CF-VEG-LRT': 'wiki_unwooded' }, { 'CF-VEG-LRT': 'wiki_light_summit' }]) assert.equal(run(u, ch).out[16], 1, u.id + ' is not on the hill: its trees stay');
   // the unit the scenario names are on the hill and nowhere else
   const lrt = [...M.lrtUnits].map(id => M.byId.get(id)); for (const u of lrt) assert.ok(u.cls === 'woods' || u.cls === 'scatter', u.id);
+});
+
+// Round 14 (DEC-CIN14-3): the plane of a ground-cover triangle lies close to the ground it covers. The squares are 12 m; with the 40 m squares of rounds 1 to 13 the ground rose through the cover over 5 percent of its area by more than 0.6 m (the pale patches)
+test('round 14: a ground-cover triangle is within 0.2 m of the height field for 95 percent of the sampled ground (12 m squares); the 40 m squares were not', () => {
+  const dev = (Dm) => { const e = []; for (let t = 0; t < Dm.triangles; t += 211) { const o = t * 12, V = [[Dm.verts[o], Dm.verts[o + 1]], [Dm.verts[o + 4], Dm.verts[o + 5]], [Dm.verts[o + 8], Dm.verts[o + 9]]].map(([x, z]) => [x, z, TER.h(x, z)]);
+      const [A, B, Cc] = V, nu = (B[1] - A[1]) * (Cc[2] - A[2]) - (B[2] - A[2]) * (Cc[1] - A[1]), nv = (B[2] - A[2]) * (Cc[0] - A[0]) - (B[0] - A[0]) * (Cc[2] - A[2]), nw = (B[0] - A[0]) * (Cc[1] - A[1]) - (B[1] - A[1]) * (Cc[0] - A[0]);      // the plane through the three (x, z, height) points
+      if (Math.abs(nw) < 1e-9) continue; const cx = (A[0] + B[0] + Cc[0]) / 3, cz = (A[1] + B[1] + Cc[1]) / 3, py = A[2] - (nu * (cx - A[0]) + nv * (cz - A[1])) / nw; e.push(TER.h(cx, cz) - py); }
+    e.sort((a, b) => a - b); return e[Math.floor(e.length * 0.95)]; };
+  const p12 = dev(D), p40 = dev(buildDecals(M, FLAT, { cell: 40 })); assert.ok(p12 < 0.2, '12 m squares, 95th percentile above the plane: ' + p12.toFixed(3)); assert.ok(p40 > p12 * 1.5, '40 m squares: ' + p40.toFixed(3));
 });

@@ -225,8 +225,8 @@ test('the ground-cover mesh covers every unit, in short triangles, and stays on 
   const D = buildDecals(M, FLAT, { maxEdge: 34 });
   assert.equal(D.perUnit.length, M.units.length); assert.ok(D.perUnit.every(n => n > 0), 'every unit has triangles'); assert.equal(D.verts.length, D.triangles * 3 * 4);
   
-  assert.ok(D.triangles > 20000 && D.triangles < 400000, 'triangles: ' + D.triangles);
-  for (let k = 0; k < D.verts.length; k += 12) for (const [a, b] of [[0, 4], [4, 8], [8, 0]]) assert.ok(Math.hypot(D.verts[k + a] - D.verts[k + b], D.verts[k + a + 1] - D.verts[k + b + 1]) <= 40 * Math.SQRT2 + 1e-3, 'no triangle longer than the diagonal of a lattice square');
+  assert.ok(D.triangles > 20000 && D.triangles < 900000, 'triangles: ' + D.triangles);      // round 14: 12 m squares (694,000 triangles; 147,000 with 40 m squares)
+  for (let k = 0; k < D.verts.length; k += 12) for (const [a, b] of [[0, 4], [4, 8], [8, 0]]) assert.ok(Math.hypot(D.verts[k + a] - D.verts[k + b], D.verts[k + a + 1] - D.verts[k + b + 1]) <= 12 * Math.SQRT2 + 1e-3, 'no triangle longer than the diagonal of a lattice square (12 m, round 14)');
   // the triangles of EVERY unit add up to the area of its outline as projected (a piece the ear clipping cannot do is made again from the whole outline's triangles: nothing is painted outside the outline)
   let o = 0; const off = []; for (let i = 0; i < M.units.length; i++) { off.push(o); o += D.perUnit[i] * 12; }
   const shoelace = u => { const r = u.rings[0]; let s = 0; const n = r.length / 2; const P = []; for (let k = 0; k < r.length; k += 2) P.push(FLAT(r[k], r[k + 1])); for (let k = 0; k < n; k++) { const j = (k + 1) % n; s += P[k][0] * P[j][1] - P[j][0] * P[k][1]; } return Math.abs(s / 2); };

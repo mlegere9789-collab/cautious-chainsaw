@@ -43,8 +43,11 @@ const area2 = pts => { let a = 0; const n = pts.length / 2; for (let i = 0; i < 
  * each clipped to the square (every part convex, fanned without any guess). So no triangle is longer than a square, what is covered is the outline and nothing else, and the shader lays each
  * vertex on the terrain. `project(lng, lat) -> [x, z]`. notClean counts the squares made by the second way.
  */
+// Round 14 (DEC-CIN14-3): the squares are 12 m (they were 40 m). A decal is a plane between its vertices, lifted over the height field there; the terrain the renderer draws is the height field itself, so a ridge or a swell inside a 40 m square rose through the cover
+// (measured over the central 3.6 km: 5 percent of the ground more than 0.6 m above the plane of its square, 1 percent more than 1.3 m, against a lift of 0.03 m + 0.0011 m per metre of distance) and showed the pale base of the terrain in patches with the outline of the swell: the pale blotches of rounds 11 to 13.
+// At 12 m the plane is within 0.14 m of the ground for 95 percent of it (0.32 m for 99 percent); the rest is lifted by the curvature of the ground in the vertex shader (gl.mjs DECAL_VS).
 export function buildDecals(model, project, opts = {}) {
-  const C = opts.cell || 40, tri = [], units = model.units, per = new Int32Array(units.length); let bad = 0, n = 0;
+  const C = opts.cell || 12, tri = [], units = model.units, per = new Int32Array(units.length); let bad = 0, n = 0;
   const triAreaOf = (p, tr) => { let s = 0; for (let k = 0; k < tr.length; k += 3) { const A = p[tr[k]], B = p[tr[k + 1]], D = p[tr[k + 2]]; s += Math.abs((B[0] - A[0]) * (D[1] - A[1]) - (D[0] - A[0]) * (B[1] - A[1])) / 2; } return s; };
   for (let u = 0; u < units.length; u++) {
     const r = units[u].rings[0], pts = new Float64Array(r.length); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
