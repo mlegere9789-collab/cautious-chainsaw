@@ -1,0 +1,458 @@
+[
+ {
+  "id": "us-art-corps:0149",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0149",
+   "unit_id": "us-11c-art-1ohi",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 12-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 229,
+   "offset": 752631,
+   "quote": "Dilger's battery (I, First Ohio, six 12-pounders)",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 253,
+    "dpi": 150
+   },
+   "note": "Hunt on 1 July. The OCR prints six 13-pounders; the scanned page (p. 229) reads six 12-pounders. Osborn (OR27-1 p. 747) prints the same six guns as light 12-pounders.",
+   "conflict": {
+    "key": "us-11c-art-1ohi|guns|battery-type-as-printed",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0149",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "ocr_corrected_digit_without_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected corrects a digit of the layer (13-pounders -> 12-pounders) but the line carries only image {pdf_page 253, dpi 150} and no image_read block with a 300 dpi crop and no digit-scan-record entry (DEC-OCR-DIGIT, DEC-QC25A-FORMALISE).",
+    "proposed_correction": "Add image_read (300 dpi crop of p. 229, ocr_reading six 13-pounders, printed_reading six 12-pounders, change 13->12) as the contract asks; value, tier, day and note are right.",
+    "source_passage_evidence": "Scan p. 229 (pdf 253) 300 dpi: 'Dilger's battery (I, First Ohio, six 12-pounders), attached to Schurz's division'; layer prints 13-pounders; Osborn p. 747 'six light 12-poiinders'."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0126",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0126",
+   "unit_id": "us-2c-art-1ria",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 3-incli",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ],
+      "note": "the OCR prints 3-incli"
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 236,
+   "offset": 781444,
+   "quote": "Arnold's (A, First Rhode Island, six 3-incli)",
+   "note": "Hunt, the Second Corps line on 2 July. The OCR prints the calibre as 3-incli.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0126",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "layer_misprint_kept_in_value_printed",
+    "what_is_wrong": "quote and value.printed carry the layer's misprint 'six 3-incli'; the scan prints 'six 3-inch'. The note names the OCR reading, so it is not silent, but value.printed is not what the page prints (the same battery on 3 July, us-art-corps:0127, carries 'six 3-inch').",
+    "proposed_correction": "Either keep as an openly declared layer reading or set printed to 'six 3-inch' with an ocr_corrected/image_read quote.",
+    "source_passage_evidence": "Scan p. 236 (pdf 260): \"Arnold's (A, First Rhode Island, six 3-inch)\"; layer 'six 3-incli'."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0112",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0112",
+   "unit_id": "us-1c-art-5me",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 12-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 238,
+   "offset": 788037,
+   "quote": "Stevens' (Fifth Maine, six 12-pounders)",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 262,
+    "dpi": 150
+   },
+   "note": "Hunt's list of the batteries north of the Baltimore pike on 3 July (Hunt prints no hour for the list). The OCR prints six 13-pounders; the scanned page (p. 238) reads six 12-pounders.",
+   "anchor": [
+    {
+     "text": "of the 3d, Muhlenberg's (F, Fourth United States, six 12-poun(iers) and Kinzie's (K, Fifth United States, four 12-pounders) batteries were posted opposite the center of the line of the Twelfth Corps, so as to command the ravine formed by Rock Creek.",
+     "offset": 786780
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0112",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "ocr_corrected_digit_without_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected corrects 13 -> 12 (Stevens' six 12-pounders) with image dpi 150 only; no image_read block and no 300 dpi crop (DEC-OCR-DIGIT, DEC-QC25A-FORMALISE).",
+    "proposed_correction": "Add image_read with the 300 dpi crop of p. 238 and the declared change 13->12; value and note otherwise right.",
+    "source_passage_evidence": "Scan p. 238 (pdf 262): 'from right to left: Stevens' (Fifth Maine, six 12-pounders), Reynolds' (L, First New York, four 3-inch)'; layer prints six 13-pounders."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0075",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0075",
+   "unit_id": "us-1c-2d-paul-107pa",
+   "field": "commander",
+   "value": {
+    "name": "James MacThomson",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment",
+    "to": "1863-07-01"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R051",
+   "printed_page": 305,
+   "offset": 1043638,
+   "quote": "the One hundred and seventh Pennsylvania Volunteers, during the action of July 1, at Gettysburg, he being in command up to that time",
+   "note": "Capt. Roath, who signs as commanding, reproduces the Lieut. Col.'s report of 10 July; the first name of the organization table. The line is inferred: the given name James is read from another passage, not from the quote or an anchor.",
+   "anchor": [
+    {
+     "text": "The following is the report of Lieut. Col. J. MacThomson, of the One hundred and seventh Pennsylvania",
+     "offset": 1043566
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0075",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_states_more_than_printed",
+    "what_is_wrong": "The note says Capt. Roath 'reproduces the Lieut. Col.'s report of 10 July'. R051 prints only 'The following is the report of Lieut. Col. J. MacThomson ... viz:*' with the footnote '* See preceding report', followed by Roath's own day-by-day text; the date 10 July is printed in the heading of the preceding report (R050, p. 304), not in R051, and R051 does not reproduce R050.",
+    "proposed_correction": "Say that R051 refers to the preceding report of Lieut. Col. MacThomson (R050, headed July 10, 1863) and that the following entries are Roath's own.",
+    "source_passage_evidence": "R051 p. 305 text and footnote '* See preceding report'; R050 p. 304 heading 'July 10, 1863'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0064",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0064",
+   "unit_id": "us-2c",
+   "field": "commander",
+   "value": {
+    "name": "Winfield S. Hancock",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1,
+    "role": "commanding the corps",
+    "to": "1863-07-03",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-03",
+     "detail": "wounded toward the close of the action of the 3d; stayed on the field until it was over, then handed the corps to Brig. Gen. Caldwell"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R076",
+   "printed_page": 375,
+   "offset": 1314241,
+   "quote": "A short time afterward I was myself wounded, but was enabled to remain on the field until the action was entirely over, when I transferred the command to Brigadier-General Caldwell.",
+   "supersedes": "us-2c-1d:0002",
+   "note": "Hancock's own report. Rank and order as printed in the organization table (OR27-1-R009 p. 157). He left the corps on 1 July about 1.10 p.m. to take command at the front and had it again from the morning of the 2d (his report, p. 367-369); on the afternoon of the 2d he was also given the Third Corps and the Second Corps devolved again on Gibbon (p. 370). The quote does not print Winfield S. Hancock; it is read from the report heading or the surrounding passage. The quote does not state the day. as_of is 3 July: Hancock's own dispatch of that date, printed in this report and anchored here, says that he is badly wounded and that Caldwell is in command of the corps; the closing sentence quoted does not itself name the day.",
+   "anchor": [
+    {
+     "text": "Brig. Gen. John Gibbon, commanding Second Division,",
+     "offset": 1314150
+    },
+    {
+     "text": "Headquarters Second Corps, July 3, 1863. Although I repulsed a tremendous attack",
+     "offset": 1277749
+    },
+    {
+     "text": "I am badly wounded, though I trust not seriously.",
+     "offset": 1278644
+    }
+   ],
+   "derived_from": [
+    "us-2c-1d:0002"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0064",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "time_printed_as_oclock_noted_as_pm",
+    "what_is_wrong": "The note says he left the corps 'about 1.10 p.m.'; the scan prints 'at 1.10 o'clock' (no a.m./p.m., no 'about'). The afternoon is inferable from 'At 3 p. m. I arrived' but is not printed.",
+    "proposed_correction": "Write 'at 1.10 o'clock' (p. 368).",
+    "source_passage_evidence": "Scan p. 368 (pdf 392): 'under instructions from General Meade, at 1.10 o'clock I was on the road to Gettysburg'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0082",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0082",
+   "unit_id": "us-2c-1d-kelly-63ny",
+   "field": "commander",
+   "value": {
+    "name": "Richard C. Bentley",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02",
+     "detail": "hit in the left leg by a piece of shell"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R084",
+   "printed_page": 388,
+   "offset": 1358823,
+   "quote": "Among the wounded was Lieut. Col. R. C. Bentley, who was struck in the left leg with a piece of shell.",
+   "supersedes": "us-2c-1d:0028",
+   "note": "Report of the 63d New York (OR27-1-R084); the OCR reads \"E. C. Bentley\", the scan (p. 388) reads \"R. C. Bentley\". Rank and order as printed in the organization table. The unit is named by an anchor ('the part the Sixty-third Battalion New York Volunteers took in the bat...', 1560 characters before the quote), the man by the quote: two passages, so the line is inferred. The quote prints the surname; the full name Richard C. Bentley is that of the organization table (OR27-1 p. 157: \"Lieut. Col. Richard C. Bentley\").",
+   "anchor": [
+    {
+     "text": "the part the Sixty-third Battalion New York Volunteers took in the battle of Gettysburg, July 2",
+     "offset": 1357263
+    },
+    {
+     "text": "C. Bentley, of the Sixty-third, forming a part of the Second Brigade, First Division, Second Corps",
+     "offset": 1357719
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 412,
+    "dpi": 130
+   },
+   "derived_from": [
+    "us-2c-1d:0028"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0082",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "ocr_corrected_name_initial_without_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected corrects the initial of the layer ('E. C. Bentley' -> 'R. C. Bentley', a name letter that the value states: Richard C. Bentley) with image dpi 130 and no image_read block (kind name) and no 300 dpi crop. The note names both readings correctly.",
+    "proposed_correction": "Add image_read (300 dpi crop p. 388, change E.->R. kind name) as DEC-OCR-NAME asks; the correction itself is right.",
+    "source_passage_evidence": "Scan p. 388 (pdf 412): 'Among the wounded was Lieut. Col. R. C. Bentley, who was struck in the left leg with a piece of shell'; layer prints 'E. C. Bentley'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0518",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0518",
+   "unit_id": "us-2c-2d",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "division, killed and wounded",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 1600
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R098",
+   "printed_page": 418,
+   "offset": 1467226,
+   "quote": "lost in killed and wounded over 1,600",
+   "conflict": {
+    "key": "us-2c-2d|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "note": "Gibbon's report of 7 August (OR27-1-R098): the division \"went into action about 3,800 strong; lost in killed and wounded over 1,600\". 1,600 is the printed figure (\"over\"). The revised statement (OR27-1 p. 176) has 1,546 killed and wounded (344 and 1,202) and 1,647 with the 101 missing. Carried against Harrow's statement of the same loss (alternative B). Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default.",
+   "anchor": [
+    {
+     "text": "two regiments of Harrow s brigade, to",
+     "offset": 1458251
+    },
+    {
+     "text": "Major Baird, Eighty-second New York, my division inspector-general, received a severe wound in the foot while gallantly carrying an order for me on the 2d.",
+     "offset": 1465144
+    },
+    {
+     "text": "Captain [John P.] Wood, assistant adjutant-general, was injured by his horse being shot and falling wpon him early on the 3d.",
+     "offset": 1465640
+    }
+   ],
+   "hedge": {
+    "word": "over",
+    "bound": "lower"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0518",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "conflict_alternative_letter_wrong",
+    "what_is_wrong": "The note says 'Carried against Harrow's statement of the same loss (alternative B)'. In the conflict set us-2c-2d|casualties|total-loss-at-gettysburg this line is alternative B (Gibbon, over 1,600) and Harrow's 1,657 (us-2c-2d3d:0519) is alternative C; A is the revised return row (1,647), D is Walker (1,634). The letter named for Harrow's statement is false.",
+    "proposed_correction": "Say 'Carried against the revised return (alternative A), Harrow's statement (alternative C) and Walker (alternative D)' or drop the letter.",
+    "source_passage_evidence": "Conflict keys read from us-2c-2d3d.jsonl: 0109 A, 0518 B, 0519 C, 0450 D. Scan p. 418 (pdf 442): 'about 3,800 strong; lost in killed and wounded over 1,600' confirmed."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0519",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0519",
+   "unit_id": "us-2c-2d",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 1657,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "division"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R099",
+   "printed_page": 421,
+   "offset": 1478213,
+   "quote": "The division took into action 3,773 men, and lost 1,657.",
+   "conflict": {
+    "key": "us-2c-2d|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "note": "Harrow's report of 16 July (OR27-1-R099 p. 421); a footnote refers to the revised statement, which prints 1,647 for the division (OR27-1 p. 176); Walker has 1,634 (History of the Second Army Corps in the Army of the Potomac). The report does not say which kinds the 1,657 counts. Carried against Gibbon's \"over 1,600 killed and wounded\" (alternative A). Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default.",
+   "anchor": [
+    {
+     "text": "Gibbon commanded the division,",
+     "offset": 1476634
+    },
+    {
+     "text": "He fell, mortally wounded,, on the 3d, while gallantly cheering on the men of the command to which he was attached.",
+     "offset": 1477682
+    },
+    {
+     "text": "The following is a mimerical list of killed, wounded, and missing in the Second Division, Second Corps, during the engagement near Gettysburg, Pa., July 2 and 3.* The First Brigade estimates that 1,740 guns were picked up by the Fifteenth Massachusetts, Nineteenth Maine, and First Minnesota Volunteers, of that command.",
+     "offset": 1478960
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0519",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "conflict_alternative_letter_wrong",
+    "what_is_wrong": "The note says 'Carried against Gibbon's \"over 1,600 killed and wounded\" (alternative A)'. Gibbon's figure is alternative B (us-2c-2d3d:0518); alternative A is the revised return row of p. 176 (us-2c-2d3d:0109, 1,647). This line is C.",
+    "proposed_correction": "Replace '(alternative A)' by '(alternative B)' and name the revised return as alternative A.",
+    "source_passage_evidence": "Conflict keys: 0109 A, 0518 B, 0519 C, 0450 D. Scan p. 421 (pdf 445): 'The division took into action 3,773 men, and lost 1,657.*' confirmed."
+   }
+  ]
+ }
+]
