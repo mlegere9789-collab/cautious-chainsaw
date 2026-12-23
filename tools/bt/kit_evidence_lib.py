@@ -359,6 +359,12 @@ ERRORS.update([
     ('NOTE_FIRST_NAMED_AFTER', 'a note that says that a day is first named after the quote when the passage names it before the quote (waive_rules)'),
 ])
 ERRORS.update([
+    ('CITATION_YEAR_MISMATCH', "a note that cites the line's source as 'Surname, YYYY' where the title of the source prints the same surname with another year (FP2 lane P: 'Warren, 1889' for the book printed 1890; waive_rules)"),
+    ('SUPERSEDES_OTHER_FACT', 'a line that supersedes a line of another unit or field, or an officer or commander line that supersedes a line that states another event of the man: two printed facts stay two live lines (DEC-FP1A-SUPERSEDE; waive_rules)'),
+    ('SPAN_SENTENCE_DAYS_PRINTED', "the template sentence 'N and M are the span the statement describes' on a line whose as_of_basis prints both ends of the span: the days come from the unit's own report (waive_rules)"),
+    ('BASIS_KIND_NOT_NAMED', 'a strength line of the basis taken_into_action or present_for_duty whose quote says only that the men numbered or marched and names no kind of figure: such a statement is estimate_in_report (DEC-QC27B-BASISKIND; advisory)'),
+])
+ERRORS.update([
     ('NOTE_HUMPHREYS_MIDNIGHT', 'a note that gives Humphreys\' report (OR27-1-R158) as the source of "about midnight" or of the division reaching the field at midnight: R158 prints "bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg"; "about midnight" is Brewster\'s (R169), Carr\'s report (R160) has 1.30 a. m. (DEC-QC22-HUMPHREYS; waive_rules)'),
     ('NOTE_ORGTABLE_PAGE', 'a note that cites the organization table (OR27-1-R009 or OR27-2-R424) at a page that is none of the pages of the unit\'s own table lines of the group (a footnote of the table is not read): cite the page of the unit\'s row (DEC-QC22-TABLEPAGE; waive_rules)'),
     ('RETURN_ROW_FIRST_DAY_LATE', 'a return row (or a table line of the First Virginia Artillery\'s batteries) of a unit that was not on the field or not engaged on 1 July that RETURN_ROW_FIRST_DAY does not read (the artillery brigades of the Second, Third, Fifth, Sixth and Twelfth Corps, the Cavalry Reserve Brigade, the Second and Third Cavalry Divisions, Johnson\'s and Anderson\'s divisions and their artillery, the First Corps artillery, Stuart\'s brigades), whose note does not say when the unit reached the field and that no loss of it is dated 1 July (DEC-QC20-ROWDAY, DEC-QC22-ROWDAY2; waive_rules)'),

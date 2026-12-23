@@ -2500,6 +2500,41 @@ Authority: the owner order of the FP1 fix prompt (full-population read of 7,032 
 ### DEC-FP1G-UNREADABLE. Six lines whose decisive digits rest on a scan that is not held stay open
 - cs-art-1c:0152, 0153, 0155, 0156 (Owen p. 262: the inspection day and 170 pairs), cs-early:0216 (SHSP vol. 6 p. 18) are untouched; cs-anderson:0229 (Confederate Military History, Alabama volume: 1,932 and 613) had its note corrected (a compilers' sketch, not a recollection) and its figures stay unread. No reading is claimed. Basis: Law cl. 4; DEC-QC23-SCANGAP.
 
+### DEC-FP2P-VERIFY. Every changed line of lane P was read again after the write, as a first reader would
+- Context: FP2 fix lane P (us-1c, us-12c, us-11c): 69 lines changed and one source line added; the earlier rounds found about 10 per cent of freshly edited lines wrong.
+- Position taken under the delegation: after each edit the changed line was set beside the source (the held text, and the scan at 130 to 300 dpi where a digit, a day, an ordinal or a name letter decides), and one row per id is written to fp2/fix/APPLIED-P-VERIFY.jsonl (70 rows). Two edits of the first pass were corrected by the re-read (us-12c:0167 said the Redington clause twice; us-1c:0065 had said 'during the battle' beside a single-day as_of). Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP2P-KIND. A strength that says only 'numbered' or 'marched' is estimate_in_report and says so
+- Context: us-12c:0167 (Godard 'My men numbered 255', carried as taken_into_action), us-1c:0272 ('marched to Gettysburg in the morning'), 0454 ('marched in the ranks of the regiment'), 0459 ('numbering only 346 men').
+- Position taken under the delegation: the four are estimate_in_report with a value.note that says the kind is not named (DEC-QC27B-BASISKIND applied to the three groups); the rule BASIS_KIND_NOT_NAMED (kit_evidence_fp2p.py) finds the shape and stands at warning because five lines of us-2c-1d and us-2c-2d3d carry it (fp2/fix/FAMILIES-OTHER-P.json). Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP2P-SPAN. The template 'N and M are the span the statement describes' is kept where a statement describes a span and replaced where the days come from the unit's own report or are declared endpoints
+- Context: lane D listed the sentence on 14 lines of these groups. Read against the sources: true on us-1c:0406 (the section says the regiment was organized in August and September 1862), 0408 (after Antietam until the knapsacks came) and us-11c:0216 ('the summer of 1861'); false on us-1c:0638 to 0640 and us-12c:0162 (both days are printed by the report), us-1c:0694 (the 7th of November is printed 52 characters before the quote), 0258 (the passage prints no month of 1862), us-12c:0181 (the heading and the narrative of the report), 0210 (month edges of a list that prints no day) and us-11c:0207 (the aggregate of the return whose heading prints July 1-3 and whose footnote adds 4 July).
+- Position taken under the delegation: each false sentence is replaced by the true source of the days; rule SPAN_SENTENCE_DAYS_PRINTED (error) finds the shape in which the as_of_basis prints both days (0 hits in the 26 groups after the fixes). The 69 lines of other groups that carry the sentence are listed, not read (FAMILIES-OTHER-P.json). Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP2P-SUPERSEDE. A wound and a commendation of the same man are two printed facts: the supersession is removed
+- Context: us-1c:0648 (Captain Dillon wounded, p. 270) superseded us-1c:0572 (his conduct, p. 271) although DEC-FP1A-SUPERSEDE had removed the same supersession for Dempsey (0655, 0573).
+- Position taken under the delegation: 'supersedes' removed; rule SUPERSEDES_OTHER_FACT (error: a supersession across units, fields or events of the man) has no hit in the 26 groups. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP2P-WEAPON. A joke about 'a military man' carries no catalog weapon for the regiment
+- Context: us-12c:0199 (5th Connecticut): the only arms line of the regiment is a sentence about dogs snapping at the heels of a soldier with a Springfield, which says nothing of the regiment's arms; the second reader found withdrawal, plausible-procedural or dropping the weapon_id reasonable.
+- Position taken under the delegation: the line stays inferred with weapon_id null and an item note that no pattern is entered for the regiment. PENDING OWNER: withdraw the line and record the regiment among the units of the arms gap us-12c:0249, or keep it as it stands. Reversible: yes. Basis: Law cl. 3, 4, 6.
+
+### DEC-FP2P-RIVAL. Patrick's letter groups Corbin, Baldwin and Brankstone with Pickett's attack: carried in the note, not as a third line
+- Context: us-1c:0325 and 0326 carry 1 July from the Adjutant-General's report; Patrick's letter (Gates, p. 194) names the three losses in the sentence on resisting Pickett's attack (3 July) and prints no day for any man; Gates dates only Baldwin (3 July) and prints 'Joseph F. Corbin' where the return and the Adjutant-General print 'Joseph S.'.
+- Position taken under the delegation: both notes say that the letter is a rival reading of the day that prints none, and the value follows the return. No 3 July line is made, because the letter prints no day (a day read from a rhetorical grouping would be a day no source prints). PENDING OWNER: whether the letter is to be carried as alternative B of a conflict set with no default. Reversible: yes. Basis: Law cl. 4, 6.
+
+### DEC-FP2P-SOURCE. The volume that the NPS typescript quotes is declared as a source, so that notes can cite it
+- Context: us-1c:0761 to 0763 quote the NPS 'A Common Pride and Fame' (p. 16), whose block quotation is of Minnesota in the Civil and Indian Wars vol. 1 (1890, p. 37); the volume is held as a text layer (tmp/library/rosters/MW/minnesotacivil01minnrich_djvu.txt) and was no source of the group.
+- Position taken under the delegation: source line us-1c:0887 (no url, none is held; no scan is held); the notes cite the volume and its page, the quotation of the line stays the NPS typescript's. Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP2P-DIGITS. The regiment number of Irvin's signature enters us-1c:0603 through the scan reading
+- Context: the layer prints 'Comdg. 14:9th Regt.' (OR27-1 p. 346); the scan prints '149th'.
+- Position taken under the delegation: quote_mode ocr_corrected with image_read (crop digit-reads/us-1c-0603.png, 300 dpi, tesseract reads '149th' on the crop), the scan-record entry and the two crop tables. Reversible: yes. Basis: DEC-OCR-DIGIT; Law cl. 4.
+
+### DEC-FP2P-UNREADABLE. Four lines of us-1c rest on scans that are not held and stay as they are
+- us-1c:0386 (Revised Roster of Vermont Volunteers, 1892: hOCR text only) and us-1c:0771, 0773, 0774 (Official Army Register part VI p. 38, text layer only). No reading is claimed (fp2/fix/UNREADABLE-P.json). Basis: Law cl. 4; DEC-FP1C-SCANLESS.
+
 
 ### DEC-FP2Q-WITHDRAW. us-2c-1d:0071 is withdrawn
 - Context: Hancock's sentence 'I transferred the command to Brigadier-General Caldwell' (OR27-1-R076 p. 375) is the transfer of the corps (carried by us-2c-1d:0064 and 0067); the line stated Caldwell as commanding the division and superseded the documented table row us-2c-1d:0005, although its own change.detail said the report does not say who took the division.

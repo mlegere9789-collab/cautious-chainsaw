@@ -1,0 +1,144 @@
+{
+ "lane": "P",
+ "_doc": "Ids of groups that lane P does not own that carry a fault of a family found in us-1c, us-12c or us-11c. Found by the rules of tools/bt/kit_evidence_fp2p.py and by probes over the lines of the 26 groups at origin/main-2hmypf 50236b68 (the FP2 snapshot); not edited by lane P. \"read\" says whether lane P read the line.",
+ "families": {
+  "BASIS_KIND_NOT_NAMED (advisory rule of lane P: a strength line of the basis taken_into_action / present_for_duty / muster_or_roll whose quote says only that the men numbered or marched and no quote, anchor or note names the kind of figure; DEC-QC27B-BASISKIND says such a statement is estimate_in_report with a value.note)": {
+   "ids": [
+    "us-2c-1d:0170",
+    "us-2c-1d:0171",
+    "us-2c-1d:0172",
+    "us-2c-1d:0176",
+    "us-2c-2d3d:0151"
+   ],
+   "read": "found by the rule on the snapshot; the quotes were read (Bingham: numbering 185 enlisted men; Colonel Heath, numbering exactly 135; The regiment numbered four hundred and five), the sources were not re-read; us-2c-2d3d:0151 was also named by the second reader (basis muster_or_roll with no note that the kind is not named)"
+  },
+  "same wording, not caught by the rule (quote or anchor holds an action word but not as the kind of the figure): candidates": {
+   "ids": [
+    "us-2c-2d3d:0155",
+    "us-2c-2d3d:0167",
+    "us-2c-2d3d:0547",
+    "us-5c:0177",
+    "us-5c:0189",
+    "us-5c:0191"
+   ],
+   "read": "not read: the quote says \"strength of the regiment\", \"numbered\", \"numbering\" under taken_into_action or muster_or_roll"
+  },
+  "addressee lines dated to the report date, no note that no held text prints the man's post on 1-3 July (compare us-1c:0632, 0644)": {
+   "ids": [
+    "us-2c-1d:0278",
+    "us-2c-1d:0282",
+    "us-2c-1d:0284",
+    "us-2c-1d:0285"
+   ],
+   "read": "found by a probe (quote \"Assistant Adjutant-General\", as_of after 31 July 1863, field officer); not read against the reports"
+  },
+  "template sentence 'N and M are the span the statement describes, not a day the report prints near the quotation' (lane D family): in us-1c, us-12c and us-11c 6 of 12 lines were false (the days come from the unit's own report or the endpoints are declared: us-1c:0258, 0638-0640, 0694, us-12c:0162, 0181, 0210, us-11c:0207; the sentence stood true on us-1c:0406, 0408, us-11c:0216). The same sentence stands on 69 lines of other groups; the rule SPAN_SENTENCE_DAYS_PRINTED finds none of them (no as_of_basis that prints both days)": {
+   "ids_by_group": {
+    "cs-art-2c": [
+     "cs-art-2c:0081"
+    ],
+    "cs-art-3c": [
+     "cs-art-3c:0087",
+     "cs-art-3c:0109"
+    ],
+    "cs-cav": [
+     "cs-cav:0255",
+     "cs-cav:0256"
+    ],
+    "cs-heth": [
+     "cs-heth:0112"
+    ],
+    "cs-hood": [
+     "cs-hood:0150"
+    ],
+    "cs-johnson": [
+     "cs-johnson:0156",
+     "cs-johnson:0158",
+     "cs-johnson:0159",
+     "cs-johnson:0160"
+    ],
+    "us-2c-1d": [
+     "us-2c-1d:0283",
+     "us-2c-1d:0328",
+     "us-2c-1d:0331",
+     "us-2c-1d:0338",
+     "us-2c-1d:0339"
+    ],
+    "us-2c-2d3d": [
+     "us-2c-2d3d:0152",
+     "us-2c-2d3d:0153",
+     "us-2c-2d3d:0154",
+     "us-2c-2d3d:0168",
+     "us-2c-2d3d:0179",
+     "us-2c-2d3d:0182",
+     "us-2c-2d3d:0303",
+     "us-2c-2d3d:0310",
+     "us-2c-2d3d:0311",
+     "us-2c-2d3d:0313",
+     "us-2c-2d3d:0314",
+     "us-2c-2d3d:0315",
+     "us-2c-2d3d:0319",
+     "us-2c-2d3d:0320",
+     "us-2c-2d3d:0322",
+     "us-2c-2d3d:0349",
+     "us-2c-2d3d:0354",
+     "us-2c-2d3d:0357",
+     "us-2c-2d3d:0404",
+     "us-2c-2d3d:0426",
+     "us-2c-2d3d:0433",
+     "us-2c-2d3d:0435",
+     "us-2c-2d3d:0438",
+     "us-2c-2d3d:0488",
+     "us-2c-2d3d:0492",
+     "us-2c-2d3d:0515",
+     "us-2c-2d3d:0536",
+     "us-2c-2d3d:0537",
+     "us-2c-2d3d:0539"
+    ],
+    "us-3c-1d": [
+     "us-3c-1d:0383",
+     "us-3c-1d:0393",
+     "us-3c-1d:0398",
+     "us-3c-1d:0399",
+     "us-3c-1d:0400",
+     "us-3c-1d:0401",
+     "us-3c-1d:0402",
+     "us-3c-1d:0427",
+     "us-3c-1d:0428",
+     "us-3c-1d:0429",
+     "us-3c-1d:0430",
+     "us-3c-1d:0431"
+    ],
+    "us-3c-2d": [
+     "us-3c-2d:0122",
+     "us-3c-2d:0148",
+     "us-3c-2d:0149",
+     "us-3c-2d:0151",
+     "us-3c-2d:0183",
+     "us-3c-2d:0186",
+     "us-3c-2d:0187"
+    ],
+    "us-5c": [
+     "us-5c:0238"
+    ],
+    "us-6c": [
+     "us-6c:0211",
+     "us-6c:0247",
+     "us-6c:0255"
+    ],
+    "us-art-reserve-horse": [
+     "us-art-reserve-horse:0274"
+    ]
+   },
+   "read": "not read; each needs the test applied here: does the statement itself describe the span (e.g. \"organized in August and September 1862\"), or do the days come from the unit's own report or declared endpoints?"
+  },
+  "second readers' siblings of lines of lane P that stand in other groups": {
+   "ids": [],
+   "read": "the second readers named no sibling of the 38 ids outside us-1c, us-12c and us-11c; the FP1 FAMILIES-OTHER ids of lanes A to H that belong to the three groups were all verified and fixed (APPLIED-P.md)"
+  },
+  "circular of 21 March 1863 (lane C: the badge lines of the other groups carry the division of a held table of 31 January or 31 May 1863)": {
+   "ids": [],
+   "read": "in us-1c the 24 regiment lines (us-1c:0414-0437) are derived from the circular line us-1c:0412 and carry as_of 1 July 1863 and the division of the July organization table, not 21 March: no hit; the other groups (us-2c-2d3d 3, us-3c-2d 5, us-art-corps 9, us-cav 1, lane C) are not read by lane P"
+  }
+ }
+}
