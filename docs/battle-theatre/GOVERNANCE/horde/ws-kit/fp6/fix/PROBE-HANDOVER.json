@@ -1,0 +1,76 @@
+{
+ "lane": "FP6 probe lane (G1-G6)",
+ "hits_on_ids_of_lanes_E1_E3_not_touched": {
+  "G1_misprint_token_silent (rule FP6P_MISPRINT_TOKEN_SILENT at warning)": [
+   "cs-anderson:0132",
+   "cs-anderson:0133",
+   "cs-art-3c:0071",
+   "cs-art-3c:0089",
+   "us-11c:0200",
+   "us-1c:0012",
+   "us-1c:0021",
+   "us-1c:0181",
+   "us-2c-1d:0096",
+   "us-2c-1d:0445",
+   "us-2c-1d:0448",
+   "us-2c-2d3d:0304",
+   "us-art-corps:0091",
+   "us-art-corps:0164",
+   "us-art-corps:0279"
+  ],
+  "G1_ordinal_damaged_silent (FP6P_ORDINAL_DAMAGED_SILENT)": [
+   "cs-hood:0075 (llth Georgia)",
+   "us-5c:0143 (]3th Pennsylvania Reserves: the layer prints it in the 12th row of Fisher block)"
+  ],
+  "G2_total_row_label_printed (FP6P_TOTAL_LABEL_PRINTED / FP2D3_TOTAL_LABEL_PRINTED)": [
+   "cs-anderson:0077",
+   "cs-anderson:0082",
+   "cs-anderson:0086",
+   "cs-early:0060",
+   "cs-heth:0061",
+   "cs-heth:0072",
+   "cs-johnson:0068"
+  ],
+  "G2_damaged_row_label_printed": [
+   "cs-heth:0075 (the layer prints Stith North Carohua = 26th)",
+   "us-5c:0149 (the layer prints ]3th Pennsylvania Reserves = 12th)"
+  ],
+  "G2_most_labels_printed (FP6P_MOST_LABELS_PRINTED)": [
+   "cs-cav:0152",
+   "cs-cav:0292",
+   "cs-cav:0293"
+  ],
+  "G3_correction_unnamed (FP6P_CORRECTION_UNNAMED)": [
+   "cs-art-3c:0019 (WiLLIAlI, Charlottf, Joyeph, Jlississippi Liglit)",
+   "cs-art-3c:0061 (Ca]tain [J(_)hn)",
+   "cs-art-3c:0073 (Whitw(n'th)",
+   "cs-heth:0034 (5tli)",
+   "cs-heth:0152 (cajitured)",
+   "cs-rodes:0043 (the note names Cliristie only as a heading misprint)"
+  ],
+  "G4_wrong_row": [
+   "cs-johnson:0063 (offset in the 21st North Carolina of Hoke; the row is Steuart 1st North Carolina, offset 1253206)",
+   "us-5c:0143",
+   "us-art-reserve-horse:0119 (anchor of another unit)",
+   "cs-art-2c:0103 (quote starts with the aggregate 476 of the row above)"
+  ],
+  "G5_printed_total_not_sum": [
+   "cs-mclaws:0097",
+   "cs-mclaws:0102",
+   "cs-mclaws:0108",
+   "cs-hood:0100 (Staff row, 499 vs 498)"
+  ],
+  "G6_time_of_day_not_printed": [
+   "cs-rodes:0198 (evening of 1 July)",
+   "us-art-corps:0129 (evening for about 6 p. m.)",
+   "cs-cav:0262",
+   "cs-heth:0152 (evening of July 1 attributed to the report)"
+  ]
+ },
+ "left_by_the_probe_lane (not on an E id; recorded, not fixed)": {
+  "G1 near_frequent / unknown_rare candidates not read on the scan": "about 420 token groups of the scripted list (tools/bt/fp6_probe_g1.py: 854 lines, 720 line-token pairs outside the E ids): the 112 + 25 lines with a clear misprint were fixed; the rest are real names and period words (Berdan, Stahel, Wilkeson, Schlagle, Witemyre ...) or singletons not read on the scan (list: probe g1.json in the scratchpad, rerun the script)",
+  "G1 stray marks (caret, angle bracket inside a word: Barksdale^s, Cai>t, Geori^ia)": "41 tokens of 37 lines, not read on the scan",
+  "cs-cav:0181": "quote keeps Lieutenant-Colmiel (Lieutenant-Colonel on the scan: viewed at 300 dpi); image_read cannot carry a hyphenated rank word (IMAGE_READ: change not made of name tokens) and a note naming the layer word trips FP3W_NAME_QUOTE_LAYER: needs the checker to accept hyphenated rank words",
+  "G6 near-quote time words": "181 claims of 63 distinct sentences (tools/bt/fp6_probe_g6.py) attribute times to named reports (Hunt, Barnes, Hancock ...); each needs that report; one sentence found false and fixed (us-2c-1d:0265)"
+ }
+}
