@@ -890,6 +890,37 @@ def fp1b_tests():
        and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
 
 
+def fp2v_tests():
+    import kit_evidence_fp2v as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane V: the seven rules are in the contract and the rule codes; the four that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2V_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'source_id': 'OR27-1', 'field': 'officer', 'basis': 'casualty_list', 'quote': 'Capt. A. B., 1st Infantry.', 'note': 'x', 'value': {'company': None, 'rank_printed': 'Capt.'}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2V_COMPANY_UNDECLARED: a company named beside company null is a hit; the declaring sentence, a printed company or a carried company is not',
+       cs(note='Coates names Company E.') == ['FP2V_COMPANY_UNDECLARED'] and not cs(note='Coates names Company E. Company E stays out of value.company because neither the quote nor an anchor of this line prints it.')
+       and not cs(note='Coates names Company E.', quote='Capt. A. B., Company E.') and not cs(note='Coates names Company E.', value={'company': 'E', 'rank_printed': 'Capt.'}))
+    ok('FP2V_NOTE_NEXT_LINE_POINTER fires on (next lines) and (line below) only',
+       cs(note='prints 331 as Present (next lines): x') == ['FP2V_NOTE_NEXT_LINE_POINTER'] and cs(note='the footnote (line below; the layer prints 3)') == ['FP2V_NOTE_NEXT_LINE_POINTER'] and not cs(note='the heading line above the row names the battalion'))
+    dress = dict(field='dress', basis='regimental_history')
+    ok('FP2V_SHARE_MAJORITY_NOT_PRINTED: share majority on a quote of no quantity word is a hit, null or a printed word is not',
+       cs(quote='the men carried heavy knapsacks', value={'items': [{'printed': 'knapsacks', 'share': 'majority'}]}, **dress) == ['FP2V_SHARE_MAJORITY_NOT_PRINTED']
+       and not cs(quote='the men carried heavy knapsacks', value={'items': [{'printed': 'knapsacks', 'share': None}]}, **dress)
+       and not cs(quote='the fatigue dress had been generally worn', value={'items': [{'printed': 'blouse', 'share': 'most'}]}, **dress))
+    two = 'James Huston, 82d Infantry. Capt. Jonah C. Hoyt, 82d Infantry.'
+    ok('FP2V_QUOTE_OTHER_ENTRY: a quote without the man\'s rank that carries a second entry is a hit, the one entry with its rank is not',
+       cs(quote=two, value={'rank_printed': 'Lieut. Col.', 'company': None}) == ['FP2V_QUOTE_OTHER_ENTRY'] and not cs(quote='Lieut. Col. James Huston, 82d Infantry.', value={'rank_printed': 'Lieut. Col.', 'company': None}))
+    ok('FP2V_NOTE_INTACT_DAMAGED_QUOTE: the intact sentence on a quote that holds < is a hit, on a clean quote it is not',
+       cs(note='the passage is partly damaged; the words quoted are intact', quote='uniform, lia<l been worn') == ['FP2V_NOTE_INTACT_DAMAGED_QUOTE'] and not cs(note='the words quoted are intact', quote='uniform, had been worn'))
+    fox = dict(report_id='FOX-S002', unit_id='us-2c-2d-harrow', field='casualties', value={'wounded': {'total': 568}})
+    ok('FP2V_FOX_TABLE_CAVEAT: the wounded figure of Fox\'s table without the footnote is a hit, with it not',
+       cs(**fox) == ['FP2V_FOX_TABLE_CAVEAT'] and not cs(note='the wounded column includes the mortally wounded', **fox))
+    ok('FP2V_FALSE_SENTENCE fires on the rewritten sentences only',
+       cs(note='The full name is printed by the same book where it first names the colonel of the 19th Maine (anchor).') == ['FP2V_FALSE_SENTENCE']
+       and cs(note='Darrow (OR27-1-R103 pp. 425-426) prints x') == ['FP2V_FALSE_SENTENCE'] and not cs(note='Darrow (OR27-1-R103 p. 426) prints x'))
+
+
 def fp2s_tests():
     import kit_evidence_fp2s as Q
     import kit_evidence_rules as RU
@@ -1263,6 +1294,7 @@ def main():
     fp1a_tests()
     fp1h_tests()
     fp2s_tests()
+    fp2v_tests()
     fp2q_tests()
     fp2r_tests()
     fp1b_tests()
