@@ -1,0 +1,27 @@
+{
+ "lane": "T",
+ "group": "us-1c ids 0000-0399 (lane U owns ids 0400 and above of the same file; no id below is edited by lane T)",
+ "note": "Hits of lane T's rules and families in lines that lane T does not own. Probed over all 26 groups with tools/bt/kit_evidence_fp2t.py (sweep per group, original lines before the lane's fixes).",
+ "scope_names_day": {
+  "what": "note that gives 'the scope of this line names the day' as the reason of as_of (the scope is the line's own wording, not a printing; FP3 second reader s10 on us-1c:0361). Rule FP3T_SCOPE_NAMES_DAY at warning until these are reworded.",
+  "us-1c": ["us-1c:0402", "us-1c:0447", "us-1c:0450", "us-1c:0459", "us-1c:0494", "us-1c:0495", "us-1c:0497", "us-1c:0499", "us-1c:0713"],
+  "other_groups": ["us-2c-2d3d:0155 (documented, the note of us-1c:0153 word for word: the sentence prints no day, the day rests on the narrative; same fix as us-1c:0153)"],
+  "fix_hint": "name the passage that fixes the day (a printed day in an as_of_basis, or the narrative the passage belongs to); us-1c:0450 supersedes us-1c:0275, whose note lane T rewrote on the basis of the margin date 'July 1.' at the head of Cook's page"
+ },
+ "marker_not_monument": {
+  "what": "the 16th Maine inscription '... CAPTURED 159 OUT OF 275 ENGAGED' is on the position marker near the Mummasburg Road (ME-GB-1898 p. 42, heading 'MARKER OF SIXTEENTH MAINE REGIMENT'); the regiment's monument stands elsewhere. Rule FP3T_MARKER_NOT_MONUMENT at warning.",
+  "us-1c": ["us-1c:0410 (note and value.note say 'the monument' / 'Monument inscription')"],
+  "other_groups": []
+ },
+ "dateline_layer_13": {
+  "what": "as_of_basis context that stores the text layer's 'September 13, 1863': the scans of the reports of Wister (R062, p. 331) and Dwight (R065, p. 341) print 'September 12, 1863' (scan pdf pp. 355 and 365 read by eye). Replace the context by '1863. Colonel: Relative to the part enacted ...' (year only). Rule FP3T_DATELINE_LAYER_13 at warning.",
+  "us-1c": ["us-1c:0591", "us-1c:0592", "us-1c:0593", "us-1c:0670", "us-1c:0671"],
+  "other_groups": []
+ },
+ "negative_day_claims": {
+  "what": "'the report names no later / other day' where the held report prints another day: lane T found four in its own range (0028, 0113, 0349, 0350, all fixed); rule FP3T_NEG_DAY_CLAIM (an other-day token is a day that is not inside the line's own as_of) finds no further hit in the 26 groups.",
+  "us-1c": [], "other_groups": []
+ },
+ "fox_engaged_from_rolls": {"what": "strength lines of Fox that call the engaged figure 'a compilation from the rolls'", "us-1c": [], "other_groups": [], "note": "us-2c-2d3d:0314-0322 are Fox casualty lines about killed and wounded counts and stand (second reader s00)"},
+ "or27_p450_killed_21_vs_31": {"what": "lines of us-1c whose quote or figure comes from OR27-1 p. 450 (reader b008: scan 21 killed, layer 31)", "us-1c": [], "other_groups": [], "note": "no line of us-1c cites OR27-1 p. 450 (printed_page, printed_page_end, note or anchor); 'p. 450' in one note of us-1c is a page head of another volume (Gates 1879)"}
+}
