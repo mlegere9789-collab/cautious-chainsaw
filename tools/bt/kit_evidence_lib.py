@@ -1129,3 +1129,9 @@ ERRORS.update([
     ('FP2C4_FALSE_SENTENCE', "a note, value note, waiver or distinct basis that holds a sentence that the second readers of FP4 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2c4.py names each and what the source prints; FP4 fix lane C4)"),
     ('FP2C4_LEGIBLE_HEADING_DAMAGED', "a note that calls the quote 'the nearest legible heading of the block' where the quote keeps the layer's damaged words of the heading (the table DAMAGED_HEADING_WORDS of tools/bt/kit_evidence_fp2c4.py; FP4 fix lane C4)"),
 ])
+ERRORS.update([
+    ('FP2C2_OCR_NO_IMAGE_READ', "an officer line of the list of casualties (OR27-1-R013) whose quote corrects the text layer (a rank word, a name letter, the regiment's ordinal) and carries no image_read: the row is read on the 300 dpi scan and the crop is kept (FP4 fix lane C2; warning while the lines of other lanes hold hits)"),
+    ('FP2C2_PAGE_NULL_HELD', "a line of a source of the groups us-2c-2d3d and us-2c-1d whose scan is held under tmp/ (the table HELD_PAGE_SOURCES of tools/bt/kit_evidence_fp2c2.py) with printed_page null: the running heads of the scan give the page (FP4 fix lane C2)"),
+    ('FP2C2_LAYER_LETTER_SILENT', "a quote that keeps a letter error of the text layer ('Begiment', 'witli', 'tlie', '1 had' or 'T now' for I) where no note, value note or waiver names the layer's word (FP4 fix lane C2; warning while the lines of other groups hold hits)"),
+    ('FP2C2_FALSE_SENTENCE', 'a note, value note, value.detail or waiver that holds a sentence that the second readers of FP4 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2c2.py names each and what the source prints; FP4 fix lane C2)'),
+])

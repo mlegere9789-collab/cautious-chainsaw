@@ -81,6 +81,7 @@ RULE_CODES = RULE_CODES + ('DERIVED_BADGE_NO_ASOF', 'RETURN_ROW_FIRST_DAY', 'FOO
 RULE_CODES = RULE_CODES + ('NOTE_LETTER_ADDRESSEE', 'NOTE_LETTER_UNPRINTED', 'NOTE_UNIT_ONLY_HEADING', 'NOTE_NEAREST_LABEL_OWN', 'NOTE_RETURN_COLUMNS', 'NOTE_SCOPE_ARMY_WIDE', 'PRINTED_SUM_NOT_SAID',
                            'TOTAL_ROW_OTHER_BRIGADE', 'SHOES_ITEM_NOT_FOOTWEAR', 'VALUE_NOTE_TRUNCATED', 'SHARE_BELOW_PRINTED_WORD', 'STATEMENT_QUANTIFIER', 'NOTE_FIRST_NAMED_AFTER')          # QC 21, part A (kit_evidence_qc21a.py)
 RULE_CODES = RULE_CODES + ('NOTE_HUMPHREYS_MIDNIGHT', 'NOTE_ORGTABLE_PAGE', 'RETURN_ROW_FIRST_DAY_LATE', 'BRIGADE_NAME_NOT_PRINTED')          # QC 22, part A (kit_evidence_qc22a.py)
+RULE_CODES = RULE_CODES + ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_PAGE_NULL_HELD', 'FP2C2_LAYER_LETTER_SILENT', 'FP2C2_FALSE_SENTENCE')          # FP4 fix lane C2 (kit_evidence_fp2c2.py)
 GROUP_CODES = GROUP_CODES + ('NOTE_ORGTABLE_PAGE',)          # judged over the lines of a group (its waivers cannot be stale-checked line by line)
 RULE_CODES = RULE_CODES + ('BADGE_DAY_CHOICE', 'CONFLICT_PERIOD_KEY', 'DOC_YEAR_UNPRINTED', 'DOC_RANK_OUTSIDE')          # QC 21, part B (kit_evidence_qc21b.py)
 RULE_CODES = RULE_CODES + ('DOC_DAY_SEPARATED', 'DERIVED_ON_ALTERNATIVE', 'DAY_FROM_MUSTER', 'DOC_PLACE_UNANCHORED')          # QC 22, part B (kit_evidence_qc22b.py)
@@ -143,6 +144,7 @@ ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')    
 ADVISORY = ADVISORY + ('SHARE_NOT_PRINTED',)     # FP2 fix lane R: three share lines (cs-hood:0211, us-2c-2d3d:0367, 0562) still hit (DEC-PROMOTE-FP2); NOTE_LINE_ID_POINTER is an error
 ADVISORY = ADVISORY + ('FP2X2_SHARE_MOST_UNPRINTED',)     # FP3 fix lane X2: us-5c:0242 to 0244 and us-6c:0254 (groups of other lanes) still hit (fp3/fix/FAMILIES-OTHER-X2.json); the coordinator promotes it by emptying FP2X2_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('FP3T_SCOPE_NAMES_DAY', 'FP3T_MARKER_NOT_MONUMENT', 'FP3T_DATELINE_LAYER_13')     # FP3 fix lane T: lines of us-1c ids 0400 and above (lane U) and us-2c-2d3d:0155 still hit (fp3/fix/FAMILIES-OTHER-T.json); the coordinator promotes them once those lines are fixed
+ADVISORY = ADVISORY + ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_LAYER_LETTER_SILENT')     # FP4 fix lane C2: lines of other groups hold hits (fp4/fix/FAMILIES-OTHER-C2.json); the coordinator promotes them by emptying FP2C2_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('FP4C3_NOTE_OCR_MISPRINTS_UNNAMED', 'FP4C3_UNIT_ONLY_HEADING_FALSE', 'FP4C3_NAME_QUOTE_NO_IMAGE_READ', 'FP4C3_PAGE_NULL_HELD')     # FP4 fix lane C3: lines of groups of other lanes still hit (fp4/fix/FAMILIES-OTHER-C3.json); the coordinator promotes them by emptying FP4C3_WARNING_CODES and this entry
 
 
