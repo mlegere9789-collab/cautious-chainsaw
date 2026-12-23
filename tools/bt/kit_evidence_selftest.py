@@ -1314,6 +1314,31 @@ def fp2e3_tests():
        and Q.total_in_block('Mahone\'s Brigade. 6th Virginia 3 12 11 Wright\'s Brigade. Total', 0, "Mahone's Brigade.", 'Total (Mahone)') is None)
 
 
+def fp2e1_tests():
+    import kit_evidence_fp2e1 as Q
+    import kit_evidence_rules as RU
+    ok('FP6 lane E1: the four rules are in the contract and the rule codes, at error level',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2E1_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2E1_LAYER_WORD_SILENT fires on a quote that keeps the layer\'s CoL while no note names it, not on a note that names it, a corrected quote, or the scan\'s word',
+       cs(quote='15th Massachusetts: CoL George H. Ward.') == ['FP2E1_LAYER_WORD_SILENT']
+       and not cs(quote='15th Massachusetts: CoL George H. Ward.', note='The OCR reads "CoL" for "Col."')
+       and not cs(quote='15th Massachusetts: Col. George H. Ward.', quote_mode='ocr_corrected') and not cs(quote="Knap's Independent Pennsylvania"))
+    ok('FP2E1_FALSE_SENTENCE: a cut citation, the order-table template on an undated change, the 69th Pennsylvania sentence on another row',
+       cs(note="Kepler 32 (Kepler, History of the Three Months' and Three Years' Servic).") == ['FP2E1_FALSE_SENTENCE']
+       and cs(note='this line dates the change from the report.', value={'change': {'date': None}}) == ['FP2E1_FALSE_SENTENCE']
+       and not cs(note='this line dates the change from the report.', value={'change': {'date': '1863-07-02'}})
+       and cs(quote='Seventy-first', note="(the OCR text prints the 69th Pennsylvania's present as 328; the scan reads 329)") == ['FP2E1_FALSE_SENTENCE'])
+    ok('FP2E1_NOTE_READING_KEY: a note reading that the record does not hold for the line is a hit',
+       cs(note='see note reading fp6e1-no-such-key') == ['FP2E1_NOTE_READING_KEY'])
+    ok('FP2E1_HUNT_DAY_AFTER: a documented line of Hunt p. 235 whose day anchor stands after the quote is a hit, an inferred one is not',
+       cs(report_id='OR27-1-R028', tier='documented', printed_page=235, offset=776690, anchor=[{'text': 'The batteries', 'offset': 780948}]) == ['FP2E1_HUNT_DAY_AFTER']
+       and not cs(report_id='OR27-1-R028', tier='inferred', printed_page=235, offset=776690, anchor=[{'text': 'The batteries', 'offset': 780948}]))
+
+
 def fp2c4_tests():
     import kit_evidence_fp2c4 as Q
     import kit_evidence_rules as RU
@@ -1741,6 +1766,7 @@ def main():
     fp2d1_tests()
     fp2aa_tests()
     fp2d3_tests()
+    fp2e1_tests()
     fp2e3_tests()
     fp2c2_tests()
     fp2c4_tests()
