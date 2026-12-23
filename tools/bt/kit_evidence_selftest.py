@@ -890,6 +890,36 @@ def fp1b_tests():
        and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
 
 
+def fp2x2_tests():
+    import kit_evidence_fp2x2 as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane X2: the five rules are in the contract and the rule codes; the one that still has hits in another group is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2X2_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'army-hq:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2X2_FALSE_SENTENCE: a rewritten sentence is a hit, the rations sentence is a hit on a clothing line only',
+       cs(note="the 9th entry; the reason 'fell out later' than 3 p. m.") == ['FP2X2_FALSE_SENTENCE'] and cs(note='x') == []
+       and cs(note='the inclosure prints no day on which the rations were carried.', value={'items': [{'printed': 'one great-coat'}]}) == ['FP2X2_FALSE_SENTENCE']
+       and cs(note='the inclosure prints no day on which the rations were carried.', value={'items': [{'printed': 'eight days marching rations'}]}) == [])
+    ok('FP2X2_MARCH_WAIVER_AFTER_BATTLE: the march sentence on an as_of after the battle is a hit, before it is not',
+       cs(as_of='1863-07-09', waive_rules={'ASOF_SRC_DAY': 'the entry is of the march into Pennsylvania'}) == ['FP2X2_MARCH_WAIVER_AFTER_BATTLE']
+       and cs(as_of='1863-06-25', waive_rules={'ASOF_SRC_DAY': 'the entry is of the march into Pennsylvania'}) == [])
+    ok('FP2X2_SHARE_MOST_UNPRINTED: most without a word of quantity is a hit, with a count of companies it is not',
+       cs(quote='The clothing of the men is of cotton.', value={'items': [{'printed': 'cotton', 'share': 'most'}]}) == ['FP2X2_SHARE_MOST_UNPRINTED']
+       and cs(quote='Nine companies were armed with muskets.', value={'weapons': [{'printed': 'muskets', 'share': 'most'}]}) == []
+       and cs(quote='The clothing of the men is of cotton.', value={'items': [{'printed': 'cotton', 'share': None}]}) == [])
+    ok('FP2X2_NAME_INITIAL_FOR_FULL: an initial for a printed middle name is a hit, the printed form is not',
+       cs(field='commander', quote='succeeded by John Rudolph Tappen', value={'name': 'John R. Tappen'}) == ['FP2X2_NAME_INITIAL_FOR_FULL']
+       and cs(field='commander', quote='succeeded by John Rudolph Tappen', value={'name': 'John Rudolph Tappen'}) == []
+       and cs(field='commander', quote='Maj. John R. Tappen', value={'name': 'John R. Tappen'}) == [])
+    ok('FP2X2_POINT_VALUE_OPEN_NOTE: a point value whose note says no upper bound is printed is a hit, an open range is not',
+       cs(field='strength', note='188 or slightly more; no upper bound is printed', value={'low': 188, 'high': 188}) == ['FP2X2_POINT_VALUE_OPEN_NOTE']
+       and cs(field='strength', note='188 or slightly more; no upper bound is printed', value={'low': 188, 'high': None}) == [])
+    ok('FP3 lane X2: gap and source lines are not read',
+       Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': 'fell out later'}) == [] and Q.line_findings({'type': 'source', 'id': 'x:2', 'note': 'fell out later'}) == [])
+
+
 def fp2s_tests():
     import kit_evidence_fp2s as Q
     import kit_evidence_rules as RU
@@ -1263,6 +1293,7 @@ def main():
     fp1a_tests()
     fp1h_tests()
     fp2s_tests()
+    fp2x2_tests()
     fp2q_tests()
     fp2r_tests()
     fp1b_tests()
