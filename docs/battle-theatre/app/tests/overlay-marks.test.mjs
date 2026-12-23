@@ -106,6 +106,28 @@ test('film view: the gap tray says the same first sentence in one short box, kee
   assert.match(texts(norm.log).join(' '), /Views, Units lists each one as “position not documented”/); assert.ok(!norm.ov.gapTrayCompact);
   const one = run(true, { units: 1, works: 0 }); assert.match(texts(one.log).join(' ').replace(/\s+/g, ' '), /Open gap: 1 unit on the record has no place, so it is not drawn\./);
 });
+test('film view: the gap banner is opaque enough that a map line behind it cannot strike through its words (software-GL review 2026-12-24: effective fill alpha was .64)', () => {
+  const a = mk({ present: 0, withPlace: false }); a.ov.cinema = true; a.ov.dockExtra = 0; a.ov.draw(0, { objects: false, gaps: { units: 93, works: 1 } });
+  let ga = 1, fill = null, eff = null; for (const e of a.log) { if (e[0] === 'set:globalAlpha') ga = e[1]; else if (e[0] === 'set:fillStyle') fill = e[1]; else if (e[0] === 'fillRect' && eff == null) { const m = /rgba\(\s*\d+,\s*\d+,\s*\d+,\s*([\d.]+)\)/.exec(String(fill)); eff = ga * (m ? +m[1] : 1); } }
+  assert.ok(eff != null, 'the banner fill was drawn'); assert.ok(eff >= 0.85, 'effective fill alpha of the film banner ' + eff.toFixed(2) + ' >= 0.85');
+  assert.ok(texts(a.log).join(' ').includes('Open gap: 93 units and 1 work'), 'and the words, the glyph and the outline are unchanged'); assert.equal(a.ov.gapTrayCompact, true);
+});
+test('the gap tray is painted last: repaintGapTray() covers whatever was drawn on the canvas after draw() (the structure marks), makes no second claim, and does nothing without a tray', () => {
+  for (const cinema of [false, true]) {
+    const a = mk({ present: 0, withPlace: false }); a.ov.cinema = cinema; a.ov.dockExtra = 0; a.ov.draw(0, { objects: false, gaps: { units: 93, works: 1 } });
+    const boxes = a.ov.placer.boxes.length, before = a.log.length; a.log.push(['stroke-after-draw', []]);                          // (stands for a structure outline painted by drawStructureMarks)
+    assert.equal(a.ov.repaintGapTray(), true); assert.equal(a.ov.placer.boxes.length, boxes, 'the box is claimed once');
+    const after = a.log.slice(before + 1), words = texts(after).join(' ');
+    assert.match(words, /Open gap: 93 units and 1 work/, 'the tray words come after the structure mark, so they are on top'); assert.ok(after.some(e => e[0] === 'fillRect'), 'with its own fill, painted again');
+    assert.deepEqual(after.filter(e => e[0] === 'save').length, after.filter(e => e[0] === 'restore').length, 'canvas state is saved and restored');
+  }
+  const none = mk({ present: 0, withPlace: false }); none.ov.draw(0, { objects: false, gaps: { units: 0, works: 0 } }); assert.equal(none.ov.repaintGapTray(), false, 'no open gap, no tray, nothing repainted');
+  const off = mk({ present: 0, withPlace: false }); off.ov.show = false; off.ov.draw(0, { objects: false, gaps: { units: 3, works: 0 } }); assert.equal(off.ov.repaintGapTray(), false, 'overlay off: nothing');
+});
+test('theatre.mjs paints the gap tray after the structure marks (source order)', async () => {
+  const fs = await import('node:fs'), src = fs.readFileSync(new URL('../src/theatre.mjs', import.meta.url), 'utf8'), a = src.indexOf('drawStructureMarks(this, this.overlay)'), b = src.indexOf('this.overlay.repaintGapTray()');
+  assert.ok(a > 0 && b > a, 'repaintGapTray() is called after drawStructureMarks()');
+});
 test('film view (DEC-CIN7-1): the per-man mark is on every man exactly as in the normal view (one triangle per man, the tier colour, the tier outline pattern, none thinned) and only its weight is lighter; the normal view and the M key give the full mark', () => {
   const P = TIER_STYLE['plausible-procedural'], run = (cinema, filmMark) => { const a = mk({ n: 3, men: 120 }); a.ov.cinema = cinema; a.ov.filmMarkStyle = FILM_MARK; if (filmMark !== undefined) a.ov.filmMark = filmMark; a.ov.draw(0, { objects: false }); return a; };
   const norm = run(false), film = run(true), full = run(true, false);

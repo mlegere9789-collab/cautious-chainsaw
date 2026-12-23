@@ -95,6 +95,8 @@ export function paintMark(c, F, halo) {
   c.fillStyle = S.color + '66'; c.fill(); halo(c, 2.4); c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
 }
 
+// the film view's gap banner is opaque enough that a line of the map behind it never runs through its words (software-GL review 2026-12-24: the fill was .78 under a global alpha of .82, 64 percent, and a route line struck through the sentence)
+export const FILM_GAP_FILL = 'rgba(14,14,25,.9)';
 export class Overlay {
   constructor({ canvas, stage, layer, cam, T, scope }) {
     this.cv = canvas; this.c = canvas.getContext('2d'); this.stage = stage; this.layer = layer; this.cam = cam; this.T = T; this.show = false; this.selected = -1; this.hover = -1; this.dpr = 1; this.w = 0; this.h = 0;
@@ -136,7 +138,7 @@ export class Overlay {
     }
     if (this.show && this.cueQueue.length) this.flushCues(c, tMin);          // round 10 (DEC-CIN10-5): the words of the cues, planned, nearest first
     if (opts.objects) this.drawObjects(c, opts);
-    if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);
+    this._trayGaps = null; if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) { this.drawGapTray(c, opts.gaps); this._trayGaps = opts.gaps; }
     if (this.hover >= 0 && this.hover !== this.selected && st.present[this.hover]) this.ring(c, this.hover, '#ffffff', 1.4, false);
     if (this.selected >= 0 && st.present[this.selected]) this.ring(c, this.selected, '#e8d5a3', 2.2, true);
   }
@@ -196,6 +198,12 @@ export class Overlay {
     for (let k = 0; k <= 32; k++) { const a = k * Math.PI / 16, X = cx + Math.cos(a) * r, Z = cz + Math.sin(a) * r; if (!this.project(X, this.T.h(X, Z) + 0.3, Z, pp)) { first = true; continue; } if (first) { c.moveTo(pp[0], pp[1]); first = false; } else c.lineTo(pp[0], pp[1]); n++; }
     c.setLineDash([2, 5]); c.strokeStyle = 'rgba(8,10,18,.6)'; c.lineWidth = 3; c.stroke(); c.strokeStyle = S.color; c.lineWidth = 1.2; c.globalAlpha = 0.8; c.stroke(); c.restore(); c.lineWidth = 1.4; this.reportFronts++; return n;
   }
+  // The structure marks (outlines, hospital badges, labels) are drawn on this canvas after draw(), so they would run through the gap tray's words (software-GL review 2026-12-24: dashed outlines and "H" badges across the sentence in the normal view).
+  // The tray is therefore painted once in draw() (it claims its box, so every label keeps off it) and once more, last, by the caller after the structure marks. The claim is not made twice.
+  repaintGapTray() {
+    const c = this.c, g = this._trayGaps; if (!c || !g || !this.show) return false;
+    const keep = this.placer && this.placer.boxes ? this.placer.boxes.length : 0; c.save(); this.drawGapTray(c, g); c.restore(); if (this.placer && this.placer.boxes) this.placer.boxes.length = keep; return true;
+  }
   // what has no place cannot be drawn on the map without inventing one: the open gap is shown as a tray (square glyph, gap outline pattern) with the counts, and the Units list names each one
   drawGapTray(c, g) {
     const S = TIER_STYLE['open gap'], parts = [], x = 16, W = this.w, H = this.h; if (g.units > 0) parts.push(`${g.units} ${g.units === 1 ? 'unit' : 'units'}`); if (g.works > 0) parts.push(`${g.works} ${g.works === 1 ? 'work' : 'works'}`);
@@ -204,7 +212,7 @@ export class Overlay {
     const wrap2 = (t, mw) => { const out = []; let cur = ''; for (const w of t.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (cur && c.measureText(tr).width > mw) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; }, wrap = t => wrap2(t, bw - 40);
     if (this.cinema) {                  // film view: the same statement in one quiet line (the first sentence in full, then where each one is listed); the mark, its outline pattern and the counts are the same
       const t3 = t1 + ' ' + (this.dockExtra > 0 ? 'Marked in the strip above the time controls and listed in Views, Units.' : 'Listed in Views, Units.'); c.font = '11.5px system-ui, sans-serif'; const w3 = Math.min(W - 2 * x, c.measureText(t3).width + 44), L = wrap2(t3, w3 - 44), h3 = 10 + 15 * L.length, bx3 = Math.max(x, W - w3 - x), by3 = by;
-      c.globalAlpha = .82; c.fillStyle = 'rgba(14,14,25,.78)'; c.fillRect(bx3, by3, w3, h3); c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.strokeRect(bx3, by3, w3, h3); c.setLineDash([]); c.globalAlpha = 1;
+      c.globalAlpha = 1; c.fillStyle = FILM_GAP_FILL; c.fillRect(bx3, by3, w3, h3); c.globalAlpha = .82; c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.strokeRect(bx3, by3, w3, h3); c.setLineDash([]); c.globalAlpha = 1;
       GLYPH.square(c, bx3 + 15, by3 + h3 / 2, 6); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
       c.fillStyle = '#ecebe6'; L.forEach((l, q) => c.fillText(l, bx3 + 30, by3 + 15 + 15 * q)); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works }; this.gapTrayCompact = true; if (this.placer) this.placer.boxes.push([bx3, by3, w3, h3]); return;
     }
