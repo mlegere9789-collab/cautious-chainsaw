@@ -1,0 +1,509 @@
+{
+ "_doc": "lines of us-2c-1d and us-3c-1d as origin/main-2hmypf (bce5329c) held them before the FP3 lane W fixes; each is a hit of the rule it is filed under",
+ "lines": {
+  "FP3W_NAME_QUOTE_LAYER": {
+   "type": "evidence",
+   "id": "us-2c-1d:0188",
+   "unit_id": "us-2c-1d-brooke-64ny",
+   "field": "officer",
+   "value": {
+    "name": "Henry V. Fuller",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 189,
+   "offset": 612674,
+   "quote": "Capt. Hem-y V. Fuller, 64th Infantry.",
+   "note": "List of officers killed (OR27-1-R013 p. 189), under New York (the OCR reads \"Hem-y\", \"WiUis\"); the report of the regiment names the same four (OR27-1-R094 p. 407). as_of is 2 July: the list gives no day for the officer; the report of the 64th New York (OR27-1) opens its account of the battle with the march of 1 July and the advance of 'July 2', gives 'our loss this day', and prints that 'Capt. Henry V. Fuller' was lost in the killed and that 'Lieutenants Babcock and Thurber' fell at the same time; the next paragraph begins 'On the morning of the 3d'. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "FP3W_SPLIT_DIGIT_TOKEN": {
+   "type": "evidence",
+   "id": "us-2c-1d:0336",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "new Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": null,
+      "share": null,
+      "note": "a supply of new Springfield rifles; no model year or calibre named; the quote gives no share word"
+     }
+    ],
+    "exchange": "received in exchange for the old Vincennes muskets on 18 January, two days before the beginning of the movement the history is describing (the quote prints neither the year, 1863, which is read from the context, nor the name of the movement)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-18",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 31,
+   "offset": 78068,
+   "quote": "On the 1 8th of January, two days before the beginning of this movement, the Regiment received a supply of new 32 THE ONE HUNDRED AND FORTIETH REGIMENT Springfield rifles in exchange for the old Vincennes muskets.",
+   "printed_page_end": 32,
+   "note": "Stewart: \"the \"shoulder cannon,\" as they were termed, had become a reproach as well as a burden\"; the quotation runs across the page break (the running head of p. 32 stands in it). The quote names the regiment by number in the running head of the book ('THE ONE HUNDRED AND FORTIETH REGIMENT') without its state; the book is the history of the 140th Pennsylvania, so the line is inferred. The quoted passage and its anchors give no day; the quotation prints \"On the 1 8th of January\" (the OCR splits the figure of 18th) and no year."
+  }
+ },
+ "supersede": {
+  "old": {
+   "type": "evidence",
+   "id": "us-2c-1d:0081",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "commander",
+   "value": {
+    "name": "H. Boyd McKeen",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "commanding the regiment when the brigade went in",
+    "change": {
+     "event": "other",
+     "date": "1863-07-02",
+     "detail": "in command of the 148th when the brigade went into the wheat-field, before he took the brigade"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R078",
+   "printed_page": 381,
+   "offset": 1336429,
+   "quote": "At this time I was in command of the One hundred and forty-eighth Pennsylvania Volunteers.",
+   "note": "McKeen's report of the brigade (OR27-1-R078). The organization table lists Lieut. Col. Robert McFarlane for the 148th and McKeen for the 81st; the two statements are carried as two commander lines of the 148th and neither is chosen (no recorded decision). Tier inferred: the quote says \"I\"; the person (Col. H. Boyd McKeen) is named by the report heading (anchor), which does not name the 148th Pennsylvania, and the unit by the quote. The day is read from the report, whose account of the brigade opens with the morning of the 2d.",
+   "anchor": [
+    {
+     "text": "Col. H. Boyd McKeen, Eighty-first Pennsylvania Infantry,",
+     "offset": 1335352
+    }
+   ]
+  },
+  "new": {
+   "type": "evidence",
+   "id": "us-2c-1d:0386",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "commander",
+   "value": {
+    "name": "H. Boyd McKeen",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "from": "1863-06-30",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-06-30",
+     "detail": "informed the company commanders at Uniontown, Maryland, on the evening of 30 June that he had come \"by order of Colonel Cross to assume command of it\""
+    },
+    "role": "colonel of the 81st Pennsylvania, assigned to the regiment by Colonel Cross"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 883,
+   "offset": 2284778,
+   "quote": "on the evening of the 30th of June, 1863, while in bivouac at Uniontown, Maryland, the company commanders were called together to meet Colonel McKeen, and were by him informed that he had come to the Regiment by order of Colonel Cross to assume command of it.",
+   "supersedes": "us-2c-1d:0081",
+   "note": "Major R. H. Forster's address at the dedication of the regiment's monument, printed in Muffly (p. 883); it dates what McKeen's own report (\"at this time I was in command of the One hundred and forty-eighth Pennsylvania Volunteers\") says without a date. The quoted passage prints the evening of 30 June; the end of his command of the regiment is not dated by it. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The first anchor, from another chapter of the volume, prints that Colonel Cross assigned Col. H. B. McKeen of the 81st Pennsylvania.",
+   "anchor": [
+    {
+     "text": "Cross, of the 5 ill New Hampshire, commanding the Brigade, assigned Col. H. B. McKeen, of the 81st Pennsylvania, to command our Regiment, relieving",
+     "offset": 614895
+    }
+   ]
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0154",
+   "unit_id": "us-2c-1d-cross-61ny",
+   "field": "strength",
+   "value": {
+    "low": 97,
+    "high": 97,
+    "men": "not_stated",
+    "scope": "regiment, in the brigade column before the advance",
+    "text_figure": "97 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S002",
+   "printed_page": 460,
+   "offset": 21154,
+   "quote": "The brigade was closed in mass, the Sixty-first with 97 men",
+   "conflict": {
+    "key": "us-2c-1d-cross-61ny|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "Address at the dedication of the monument of the 61st New York (a 1900 volume): the speaker also says \"less than 100 muskets\" and, further on, \"Of the 93 men who came upon this field in its ranks\". The quote names the regiment by number ('the Sixty-first') without its state; the address is that of the monument of the 61st New York, in New York at Gettysburg, so the line is inferred. The quote does not state the day; the address has the brigade reach the field on the evening of 1 July, be called at an early hour the next morning and move to the meadow between the town and the wheatfield, so as_of is 2 July 1863."
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0451",
+   "unit_id": "us-2c-1d-brooke-2de",
+   "field": "strength",
+   "value": {
+    "low": 250,
+    "high": 250,
+    "men": "not_stated",
+    "scope": "regiment, January 1863",
+    "text_figure": "about two hundred and fifty effective men",
+    "note": "a contemporary newspaper's figure for the regiment before Chancellorsville; no figure of men taken into action on 2 July was found for this regiment"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-01-13",
+   "source_id": "us-2c-1d:0268",
+   "offset": 22390,
+   "quote": "this gallant regiment, now reduced to about two hundred and fifty effective men",
+   "note": "Smith (1909) quotes the New York Times of 13 January 1863 on the regiment and Colonel Baily; the OCR of the history runs the words together after \"regiment,\". as_of is the date of the New York Times that Smith quotes (13 January 1863), not a day of count: the figure is as of the writing, after Fredericksburg (13 December 1862) and on or before that date.",
+   "anchor": [
+    {
+     "text": "register as the 'Second Delaware,' but more familiarly",
+     "offset": 21730
+    },
+    {
+     "text": "It was the last to leave the field at the Bloody Fight at Gaines' Mill, and at Fredericksburg, it led the charge of Zook's Brigade and laid its dead nearer the rebel works than any other regiment.\" - New York Times y January 13th, 1863.",
+     "offset": 22590
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0158",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "strength",
+   "value": {
+    "low": 400,
+    "high": 400,
+    "men": "not_stated",
+    "scope": "regiment",
+    "text_figure": "four hundred of actual strength"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S015",
+   "printed_page": 738,
+   "offset": 504573,
+   "quote": "Out of four hundred of actual strength carried into the action on this field nearly one-third were killed or wounded",
+   "conflict": {
+    "key": "us-2c-1d-cross-148pa|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "Address at the dedication of the regiment's monument (Pennsylvania at Gettysburg, vol. 2); the casualty table that follows gives the return's 125. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote does not state the day; as_of is 2 to 3 July 1863: the address has the regiment halted two miles from Gettysburg on the evening of 1 July and advanced to the field after daylight of the 2d; the 1st, 2d and 3d in the preceding sentence is the battle.",
+   "waive_rules": {
+    "ASOF_NOTE_DAY_UNPROVEN": "the day 2 July is printed only in the sentence that names the three days of the battle together (the 1st, 2d and 3d day of July, 1863), which the narrowness rule refuses as the support of a line with a narrower as_of; the day stays with the note"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0329",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the \"old pattern musket\", loaded with a ball (calibre 69) and three buckshot",
+      "weapon_id": "smoothbore_69_musket_unspecified",
+      "caliber_in": 0.69,
+      "share": "all",
+      "note": "the arm 'furnished to the command', calibre 69 as printed"
+     },
+     {
+      "printed": "a ball (calibre 69) and three buckshot",
+      "weapon_id": "buck_and_ball_load",
+      "caliber_in": 0.69,
+      "share": "all"
+     }
+    ],
+    "note": "the passage dates the drawing of ammunition and camp equipage to 6 September 1862; the arm 'furnished' is undated and was in the regiment's hands on or before that day"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-09-06",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 8,
+   "offset": 53948,
+   "quote": "September 6th, returned to Washington and drew ammunition and camp equipage. The arm furnished to the command was the \"old pattern musket\", that was loaded with a ball (calibre 69) and three buckshot.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The sentence before the quote dates only the drawing of ammunition and camp equipage to 6 September; the 'old pattern musket' is the arm furnished to the command and is entered on or before that day."
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0298",
+   "unit_id": "us-3c-1d-trobriand-17me",
+   "field": "strength",
+   "value": {
+    "low": 350,
+    "high": 350,
+    "men": "not_stated",
+    "scope": "regiment, engaged on 2 July",
+    "text_figure": "350 Engaged"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "ME-GB-1898",
+   "report_id": "ME-S008",
+   "printed_page": 190,
+   "offset": 515199,
+   "quote": "130 Ejlled and Woxjnded, 350 Engaged. July 2, 1863. 17th Maine Infantry. Lt. Col. Chas. B. Merrill, Commanding.",
+   "note": "Maine at Gettysburg (1898), p. 190, the front of the regiment's monument: \"130 Killed and Wounded, 350 Engaged. July 2, 1863. 17th Maine Infantry. Lt. Col. Chas. B. Merrill, Commanding\" (the OCR reads \"Ejlled and Woxjnded\")."
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0158",
+   "unit_id": "us-3c-1d-graham-105pa",
+   "field": "officer",
+   "value": {
+    "name": "George W. Crossley",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "event": "killed"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 190,
+   "offset": 618170,
+   "quote": "Lieut. Greorge W.Crossley, 105th Infantry.",
+   "note": "The list of officers killed of the return (OR27-1-R013 p. 190, by state and regiment) The OCR of the list has \"Greorge\"; the scan reads \"George\". The 57th Pennsylvania's address names a Lieutenant Crossley who escaped from Columbia in December 1864 (a different man or the same cannot be settled from the lists). The quote prints the regiment's number and arm ('105th Infantry') but not its state, which the heading of the list above the entries gives; the line is inferred. as_of is 2 July: the list gives no day for the officer, but the regiment's own report is of one day of fight (Craig, OR27-1-R139 pp. 500-502: the advance to the brick house on the Emmitsburg road on the 2d, the loss under the enemy's artillery and the recovery of the ground; on 3 July the regiment 'occupied a position in the third line of battle' and then formed 'in the rear of the batteries' at the center, and the report prints no fight and no loss of the 3d), and no held text puts his death on another day. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July."
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0227",
+   "unit_id": "us-3c-1d-trobriand-5mi",
+   "field": "officer",
+   "value": {
+    "name": "John Pulford",
+    "rank": "Lieutenant Colonel",
+    "role": "field",
+    "rank_printed": "Lieut. Col.",
+    "event": "wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R152",
+   "printed_page": 521,
+   "offset": 1817948,
+   "quote": "Lieut. Col. John Pulf ord, Fifth Michigan, was slightly wounded in the hand.",
+   "note": "De Trobriand's report (OR27-1-R152 p. 521); Pulford signs the regiment's report as commanding (OR27-1-R155). as_of is 2 July: De Trobriand's report (OR27-1-R152) names the wounded in its closing paragraph without a day, and the regiment's own report (Pulford, OR27-1-R155) prints its fight on the 2d (the enemy 'attacked in force', 'I opened fire ... about 4.30 p. m. We continued firing until 6.30 p. m.') and for the 3d only that it advanced with the brigade, held a position and stood 'under nearly a continuous artillery fire, but without any occurrences worthy of special mention', so no loss of the 3d; the report does not name the man's day. The brigade was left at Emmitsburg on 1 July and started at daybreak of the 2d (R152). The text prints \"Pulf ord\" (OCR) for Pulford."
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0177",
+   "unit_id": "us-2c-1d-brooke-145pa",
+   "field": "strength",
+   "value": {
+    "low": 228,
+    "high": 228,
+    "men": "officers_and_men",
+    "scope": "regiment"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S013",
+   "printed_page": 708,
+   "offset": 387259,
+   "quote": "The One hundred and forty-fifth Regiment went into the battle witli two hundred and twenty-eight officers and men.",
+   "conflict": {
+    "key": "us-2c-1d-brooke-145pa|strength|taken_into_action",
+    "alt": "A"
+   },
+   "note": "Address at the dedication of the monument (Pennsylvania at Gettysburg vol. 2); the casualties that follow (killed and mortally wounded 3 officers and 21 men, wounded 6 and 50, missing 10) add to the return's 90. The quote names the regiment by number ('The One hundred and forty-fifth Regiment') without its state; the volume is Pennsylvania at Gettysburg, so the line is inferred. The quote does not state the day; as_of is 2 July 1863, the day the regiment went into the battle: the regiment's own report (Reynolds, OR27-1-R096 pp. 413-415) has it on the march on 1 July, moving forward into the wheat-field and commencing fire in the evening of 2 July, and for 3 July only intrenching under artillery fire and a picket detail with one man wounded; the address (p. 708) dates the regiment's fight to the second day and has it, on 'the third day's fight', with the brigade 'preparing to resist the greatest charge'."
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0433",
+   "unit_id": "us-3c-1d-graham-57pa",
+   "field": "strength",
+   "value": {
+    "low": 205,
+    "high": 205,
+    "men": "officers_and_men",
+    "officers": 18,
+    "enlisted": 187,
+    "scope": "regiment, \"entered the battle\" of 2 July"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-3c-1d:0381",
+   "report_id": null,
+   "offset": 157029,
+   "quote": "The 57th entered the battle with 18 officers and 187 enlisted men.",
+   "conflict": {
+    "key": "us-3c-1d-graham-57pa|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "History of the Fifty-seventh Regiment (1900) p. 90 (chapter VIII by E. C. Strouss, who also gave the address of 1904 that prints \"two hundred and nine officers and men\"); the two accounts differ by four men and the book does not say why. The quote prints the regiment's number ('The 57th') but not its state, which is that of the regimental history of the 57th Pennsylvania in which it stands; the line is inferred. The quote does not state the day; the sentences before it ('the position we had occupied in the morning', 'when darkness put an end to the conflict') and after it (Graham wounded and taken in the peach orchard, Sickles losing a leg about 6 p. m.) are of the afternoon and evening of 2 July, in which the Third Corps, not engaged on 1 July, fought, and the scope is 2 July; so as_of is 2 July 1863, inferred. The other alternative of the set (PA-GB-1904 p. 356-357) is 2 July.",
+   "waive_numbers": "[205]: 18 + 187 = 205"
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0435",
+   "unit_id": "us-3c-1d-graham-57pa",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "a red diamond (the 57th belonged to the first division of the 3d corps)",
+      "item_id": "badge_III_red",
+      "note": "the book says the badge was sewed on the top of the cap"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-01/1863-04-30",
+   "source_id": "us-3c-1d:0381",
+   "report_id": null,
+   "offset": 126426,
+   "quote": "The 57th belonged to the first division of the 3d corps, wore a red diamond",
+   "note": "History of the Fifty-seventh Regiment (1900) p. 73, the chapter on the adoption of corps badges, which stands between the abandonment of Camp Pitcher on 4 March and the movement at the close of April; the month April 1863 is that of Strouss's address of the 57th (PA-GB-1914a p. 350: 'In April, 1863, when \"Corps Badges\" were adopted by that army'), not a month this page prints. The quote prints the regiment's number with its division and corps ('The 57th belonged to the first division of the 3d corps') but not its state, which is that of the regimental history of the 57th Pennsylvania in which it stands; the line is inferred.",
+   "anchor": [
+    {
+     "text": "The badge was made of cloth and was sewed on the top of the cap.",
+     "offset": 126042
+    },
+    {
+     "text": "The three corps then marched towards Chancellorsville, where they arrived on the afternoon of the 30th.",
+     "offset": 127563
+    },
+    {
+     "text": "In the same vicinity were the 1st and 6th corps.",
+     "offset": 127851
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0466",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the color guard under Sergt. Andrew J. Wadleigh, which raised the noble ensign",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R156",
+   "printed_page": 528,
+   "offset": 1839937,
+   "quote": "They were foremost in th« advance, and raised the noble ensign defiantly.",
+   "note": "Report of Col. Thomas W. Egan, Fortieth New York Infantry, written on 1 August 1863. The two sentences end the report: 'The color guard, under Sergt. Andrew J. Wadleigh, well sustained the former reputation of that corps. They were foremost in th« advance, and raised the noble ensign defiantly.' A page break stands between the two (the quote is the second sentence, the first is the anchor). The text layer misprints \"the\" as \"th«\" in the second sentence (the quote keeps the layer's words); the scan of p. 528 prints \"They were foremost in the advance\" (\"ad-vance\" divided at the line end). The report does not date the sentence; it describes the regiment's part in the action at Gettysburg (2 July), so as_of is that day, and the 'ensign' is the colors of the color guard by the sense of the sentence, not by its words: inferred.",
+   "anchor": [
+    {
+     "text": "The color guard, under Sergt. Andrew J. Wadleigh, well sustained",
+     "offset": 1839746
+    },
+    {
+     "text": "Report of Col. Thomas W. Egan, Fortieth New York Infantry",
+     "offset": 1832130
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1832295,
+     "text": "following acconnt of the part taken by the Fortieth Regiment New York Volunteers in the battle of Gettysburg, Pa. : On the morning of July 2, after a prolonged and tedious march of many days, my command, following",
+     "context": {
+      "offset": 1832210,
+      "text": "Springs, Va., August 1, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0379",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a full supply of new .58 caliber Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": 0.58,
+      "share": "all",
+      "note": "no model year named; Beaver: \"the Regiment is supplied with the best arms in the world\""
+     }
+    ],
+    "exchange": "the Vincennes rifles of .69 caliber were replaced before 9 February 1863"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-02-09",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 74,
+   "offset": 167570,
+   "quote": "we were fortunate, prior to the 9th of February, in securing a full supply of new .58 caliber Springfield rifles, and 1 had the satisfaction of writing, on the 9th of February, 1863 : \"We have received new arms during the past week and T now have the satisfaction of knowing that the Regiment is supplied with the best arms in the world",
+   "note": "Beaver's own account; the date is the date of his letter. A comrade says the exchange was on 8 February (p. 627), the book's itinerary lists it under February 1863 (p. 16) and a Company I account puts it about the middle of April (p. 760): the dates are of one exchange of one arm (the .58 Springfield for the Vincennes), all before 2 July 1863, so no conflict key is carried. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0331",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the Springfield, calibre 58, with a rifle barrel",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": 0.58,
+      "share": "all"
+     }
+    ],
+    "exchange": "withdrew the old pattern smooth-bore musket, ball and three buck shot, calibre 69",
+    "note": "at the transfer of the regiment from the Irish Brigade to the Fourth Brigade, after Cold Harbor (June 1864)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1864-06-01/1864-06-30",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 280,
+   "offset": 623958,
+   "quote": "The old pattern smooth-bore musket, with ball and three buck shot, calibre 69, was withdrawn, and the Springfield, calibre 58, with a rifle barrel, substituted.",
+   "note": "The chapter \"The Regiment Leaves the Irish Brigade\": the transfer follows Cold Harbor (Beaver \"absent, suffering from a wound received at Cold Harbor\"). Until then the regiment carried the smooth-bore musket. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage prints no day; the transfer follows Cold Harbor (the note) and the next passage opens 'Towards the end of June and during July the siege of Petersburg was pressed', so 1 June 1864 and 30 June 1864 are endpoints read from the sequence, not days printed beside the quotation."
+  }
+ ]
+}
