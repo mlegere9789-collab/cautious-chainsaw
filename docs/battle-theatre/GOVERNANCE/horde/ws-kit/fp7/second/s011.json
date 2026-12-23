@@ -1,0 +1,158 @@
+[
+ {
+  "id": "cs-hood:0165",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0165",
+   "unit_id": "cs-1c-hood-law-48al",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 102,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 339,
+   "offset": 1267693,
+   "quote": "Forty-eiglitli Alabama, 102",
+   "note": "Footnote of the Addenda return (p. 339): 'According to regimental reports, the total loss was' (killed, wounded and missing together; no division by kind). The list names the Forty-eighth Alabama with 102. The OCR prints Forty-eiglitli for Forty-eighth. The footnote prints no day; the span is read from the regiment's own report (Col. Sheffield, OR27-2-R447 pp. 395-396), written for 'the battle of Gettysburg, on July 2 and 3': the regiment marched from New Guilford on the morning of the 2d and fought that afternoon ('In this battle the regiment had 275 men engaged. There were 102 killed, wounded, and missing'), and on the 3d it was 'withdrawn a short distance' and 'engaged in a short fight with cavalry'. The report prints no action of 1 July.",
+   "conflict": {
+    "key": "cs-1c-hood-law-48al|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "anchor": [
+    {
+     "text": "Alabama 47th Alabama 48th Alabama +88 40 +75",
+     "offset": 1267006
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0165",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "note_unprinted_time_of_day",
+    "what_is_wrong": "Note says the 48th Alabama 'fought that afternoon' of 2 July; Sheffield's report (OR27-2-R447 pp. 395-396) prints only 'On the morning of the 2d ultimo' the march from New Guilford, then 'ordered forward' after a half hour in line; no afternoon or any hour of the fight is printed. (The loss sentence 'In this battle ... 102 killed, wounded, and missing' also sits in the 2 July paragraph before 'On the 3d ultimo', so the 2-3 July span of as_of/period is wider than the paragraph that states the figure; defensible only because the heading says 'July 2 and 3' and the 3d has a short cavalry fight.)",
+    "proposed_correction": "Replace 'fought that afternoon' by 'fought that day (the report prints no hour)'; state in the note that the 102 is given for 'this battle' in the 2 July narrative, the 3 July paragraph printing no loss, so the span 2-3 July rests on the heading only.",
+    "source_passage_evidence": "Scan pdf p.401-402 (printed 395-396, 250 dpi): 'On the morning of the 2d ultimo, this regiment, with the brigade, marched from New Guilford to the field ... After lying in line of battle a half hour, we were ordered forward'; 'In this battle the regiment had 275 men engaged. There were 102 killed, wounded, and missing. On the 3d ultimo, the regiment was withdrawn a short distance'. Footnote of OR27-2 p.339 scan: 'Forty-eighth Alabama, 102'."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0115",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0115",
+   "unit_id": "cs-2c-johnson",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 229
+    },
+    "wounded": {
+     "total": 1269
+    },
+    "missing": {
+     "total": 375
+    },
+    "total": 1873,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "division",
+    "row": [
+     229,
+     1269,
+     375,
+     1873
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total Johnson's division"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 341,
+   "offset": 1271288,
+   "quote": "Total 10 40 50 229 1.269 375",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 347,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. Total as printed 229, 1,269, 375 (1,873); it includes Andrews' artillery battalion (10, 40, 50) and the staff row (wounded 1, missing 1, 2). The quote is this row's own printed label, as the text layer reads it; the row's figures were read from the scan. The unit was not engaged on 1 July: Johnson's report has the division march to Gettysburg, 'not arriving in time, however, to participate in the action of the 1st instant', and 'Late on the night of July 1' form line of battle in a ravine northeast of the town (OR27-2-R481 pp. 503-504), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-2c-johnson|casualties|loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0115",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "note_false_label_claim",
+    "what_is_wrong": "Note says 'The quote is this row's own printed label, as the text layer reads it'. The quote is 'Total 10 40 50 229 1.269 375', a run of figures (the artillery battalion Total and the division total), not a label; the text layer of p. 341 has dropped the label 'Total Johnson's division' (layer: 'Artillery Battalion. Staff 1 12 19 ... Total 10 40 50 229 1.269 375'). The aggregate 1,873 is not in the quote.",
+    "proposed_correction": "Replace the sentence by: 'The OCR lost the label of this row (Total Johnson's division); the quote is the OCR text of the artillery Total and the division figures; the row's figures, including the aggregate 1,873, were read from the scan.'",
+    "source_passage_evidence": "Scan pdf p.347 (printed 341, 300 dpi): 'Total Johnson's division 229 | 1,269 | 375 | 1,873' (83+43+35+58+10=229 killed; 409+309+208+302+40+1=1,269 wounded; 190+36+87+61+1=375 missing; 682+388+330+421+50+2=1,873). Text layer: 'Total 10 40 50 229 1.269 375' with no label."
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0116",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0116",
+   "unit_id": "cs-2c-johnson-jones-21va",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 50,
+    "period": "1863-07-02",
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 341,
+   "offset": 1271404,
+   "quote": "Twenty-first Virginia, 50",
+   "note": "Footnote of the Addenda return (p. 341): 'According to regimental reports, the total loss was' (killed, wounded and missing together; no division by kind). The footnote prints no day; the day is read from the held texts of the regiment and its brigade. Capt. Moseley (OR27-2-R498 p. 535) has the regiment form line 'on the evening of July 1' and stay there 'until about 6 p. m. of the 2d, when it advanced against the enemy', fall back about 8 o'clock, reform, and remain in position 'until 8 p. m. of the 3d', when it withdrew, and prints no fight and no loss for the 3d; Brig. Gen. Jones (R495 pp. 531-532) has the brigade form line about dark on 1 July with 'Nothing of importance so far as my brigade was concerned' occurring that night, and the assault in the evening of 2 July, and Lieut. Col. Dungan's report of the 48th Virginia (R496 p. 533) has the brigade's front line, which the 21st formed on its left, advance 'late in the evening of the 2d instant' (as the scan prints it; the text layer reads 3d).",
+   "conflict": {
+    "key": "cs-2c-johnson-jones-21va|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0116",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_time_of_day_attribution",
+    "what_is_wrong": "Note attributes to Brig. Gen. Jones (R495 pp. 531-532) 'the assault in the evening of 2 July'. Jones prints 'until about 4 p. m.' (scan: '4 p. m.'; layer '-1'), then the advance with 'the lateness of the hour at which the advance was made, the darkness in the woods'; the word evening is not printed by him (Moseley prints 'about 6 p. m. of the 2d', Dungan 'Late in the evening of the 2d instant').",
+    "proposed_correction": "Say 'the assault late on 2 July (lateness of the hour, darkness in the woods)' for Jones, or move 'evening' to Dungan/Moseley.",
+    "source_passage_evidence": "Scan pdf p.537 (printed 531): 'remained in the position ... until about 4 p. m., when ... it moved to the front to support Andrews' battalion'; R495 text 'the lateness of the hour at which the advance was made, the darkness in the woods'. Moseley p.535 and Dungan p.533 verified on scan (2d; 6 p. m.; 8 p. m. of the 3d)."
+   }
+  ]
+ }
+]

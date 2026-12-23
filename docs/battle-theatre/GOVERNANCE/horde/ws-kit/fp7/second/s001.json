@@ -1,0 +1,74 @@
+[
+ {
+  "id": "us-1c:0289",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0289",
+   "unit_id": "us-1c-1d-cutler-56pa",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "companies_present": 9,
+    "strength_includes_detachment": null,
+    "detail": "the organization table prints the regiment as nine companies"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 155,
+   "offset": 537062,
+   "quote": "56th Pennsylvania (nine companies), Col. J. William Hof mann.",
+   "note": "Which company or companies were absent is not stated in the table."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0289",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "layer_misprint_kept_in_quote",
+    "what_is_wrong": "The quote keeps the text layer split surname \"Hof mann\"; the scan (p. 155, 300 dpi crop) prints \"Hofmann\". The note is silent about it, and the two sibling lines of the same row (us-1c:0061, us-1c:0062) carry the corrected quote as ocr_corrected with a note naming layer and scan.",
+    "proposed_correction": "Quote \"56th Pennsylvania (nine companies), Col. J. William Hofmann.\" with quote_mode ocr_corrected (and image crop) and a note sentence: the layer prints \"Hof  mann\" where the scan prints \"Hofmann\".",
+    "source_passage_evidence": "Scan p. 155, Second Brigade column, last entry: \"56th Pennsylvania (nine companies), Col. J. William Hofmann.\"; layer at offset 537062: \"Col.  J.  William  Hof  mann.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0054",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0054",
+   "unit_id": "us-2c-2d-hall-7mi",
+   "field": "roster",
+   "value": {
+    "designation": "7th Michigan",
+    "kind": "regiment",
+    "place": "Third Brigade, Second Division, Second Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 544563,
+   "quote": "7th Michigan: Lieut. Col. Amos E. Steele, jr. Maj. Sylyanus W. Curtis.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d')."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0054",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "layer_misprint_kept_in_quote_silent_note",
+    "what_is_wrong": "The quote keeps the layer misprint \"Sylyanus\"; the scan (p. 158, 300 dpi) prints \"Maj. Sylvanus W. Curtis.\" The note does not mention the misprint (it names no layer/scan difference), so a name inside quotation marks is not as printed and the discrepancy is concealed.",
+    "proposed_correction": "Quote \"7th Michigan: Lieut. Col. Amos E. Steele, jr. Maj. Sylvanus W. Curtis.\" with quote_mode ocr_corrected, or keep the layer text and add the note sentence: the OCR reads \"Sylyanus\", the scan reads \"Sylvanus\".",
+    "source_passage_evidence": "Scan p. 158, Third Brigade column: \"7th Michigan: Lieut. Col. Amos E. Steele, jr. Maj. Sylvanus W. Curtis.\"; layer offset 544563: \"Maj.  Sylyanus  W.  Curtis.\""
+   }
+  ]
+ }
+]

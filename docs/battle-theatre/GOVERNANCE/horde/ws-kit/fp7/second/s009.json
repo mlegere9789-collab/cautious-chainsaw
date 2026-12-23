@@ -1,0 +1,104 @@
+[
+ {
+  "id": "cs-rodes:0047",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0047",
+   "unit_id": "cs-2c-rodes-ramseur-2nc",
+   "field": "roster",
+   "value": {
+    "designation": "2nd North Carolina",
+    "kind": "regiment",
+    "place": "Ramseur's brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098118,
+   "quote": "2d North Carolina ; Maj, D. W, Hurtt,",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0047",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "quote_layer_misprint",
+    "what_is_wrong": "Quote '2d North Carolina ; Maj, D. W, Hurtt,' keeps the text layer's misprinted punctuation (semicolon for the printed colon, commas for the printed full stops after 'Maj' and 'W') with a silent note; no token that decides the value is wrong (2d, Hurtt, D. W. read on the scan p. 287).",
+    "proposed_correction": "Quote '2d North Carolina : Maj. D. W. Hurtt.' (as the scan prints) or cut to '2d North Carolina'; or add the layer-vs-scan reading to the note.",
+    "source_passage_evidence": "Scan p. 287 (pdf 293) Ramseur's Brigade: '2d North Carolina :' / 'Maj. D. W. Hurtt.' / 'Capt. James T. Scales.'; layer offset 1098118 prints '2d North Carolina ; Maj, D. W, Hurtt,'."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0024",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0024",
+   "unit_id": "cs-2c-res-art-nelson",
+   "field": "roster",
+   "value": {
+    "designation": "Nelson's battalion",
+    "kind": "artillery_battalion",
+    "place": "Reserve Artillery, Second Corps (Brown)",
+    "engaged": "not_stated",
+    "detail": "Three batteries: Amherst, Fluvanna, Georgia (Milledge)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099734,
+   "quote": "Nelson's Battalion. Lieut. Col. William Nelson. 2d Riclimond (Virginia) Howitzers, Capt, David Watson. 3d Richmond (Virginia) Howitzers. Capt. B. H. Smith, jr. Powhatan (Virginia) Artillery. Lieut. John M. Cunningham. Rockbridge (Virginia) Artillery. Capt. A. Graham. Salem (Virginia) Artillery, Lieut. C. B. Griffin. Amherst (Virginia) Artillery. Capt. T. J. Kirkpatrick. Fluvanna (Virginia) Artillery, Capt. J. L. M>issie. Georgia Battery, Capt. John Milledge, jr.",
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the unit with its commander. The table prints the Reserve in two columns (First Virginia Artillery left, Nelson's Battalion right); the OCR lists the five batteries of the left column before the three of Nelson's (Amherst, Fluvanna, Georgia), and the quote keeps that order. The label of the second battery is '2d' on the scan; the text layer prints it '2(1'.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 294,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0024.png",
+     "sha256": "76ab3ccf2722c23451696562d21d115f1e6ebe0215bce6d6c88f1375d5146537",
+     "box": [
+      97,
+      240,
+      1417,
+      793
+     ]
+    },
+    "ocr_reading": "Nelson's Battalion. Lieut. Col. William Nelson. 2(1 Riclimond (Virginia) Howitzers, Capt, David Watson. 3d Richmond (Virginia) Howitzers. Capt. B. H. Smith, jr. Powhatan (Virginia) Artillery. Lieut. John M. Cunningham. Rockbridge (Virginia) Artillery. Capt. A. Graham. Salem (Virginia) Artillery, Lieut. C. B. Griffin. Amherst (Virginia) Artillery. Capt. T. J. Kirkpatrick. Fluvanna (Virginia) Artillery, Capt. J. L. M>issie. Georgia Battery, Capt. John Milledge, jr.",
+    "printed_reading": "Nelson's Battalion. Lieut. Col. William Nelson. 2d Riclimond (Virginia) Howitzers, Capt, David Watson. 3d Richmond (Virginia) Howitzers. Capt. B. H. Smith, jr. Powhatan (Virginia) Artillery. Lieut. John M. Cunningham. Rockbridge (Virginia) Artillery. Capt. A. Graham. Salem (Virginia) Artillery, Lieut. C. B. Griffin. Amherst (Virginia) Artillery. Capt. T. J. Kirkpatrick. Fluvanna (Virginia) Artillery, Capt. J. L. M>issie. Georgia Battery, Capt. John Milledge, jr.",
+    "changes": [
+     {
+      "ocr": "2(1",
+      "printed": "2d"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0024",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "quote_layer_misprint",
+    "what_is_wrong": "ocr_corrected quote corrects only '2(1' to '2d'; it keeps other layer misprints ('Riclimond', 'Capt,' with a comma, 'M>issie' for the printed 'Massie') and the note names only the '2d' correction, so the quote is not what the scan prints and the note is silent on the rest.",
+    "proposed_correction": "Either print the scan's reading ('2d Richmond ... Capt. David Watson ... Capt. J. L. Massie ...') or state in the note that the other layer misprints are kept; the value (Amherst, Fluvanna, Georgia (Milledge)) is right.",
+    "source_passage_evidence": "Scan p. 288 (pdf 294) crop digit-reads/cs-art-2c-0024.png: 'Richmond', 'Fluvanna (Virginia) Artillery, Capt. J. L. Massie.'; layer prints 'Riclimond' and 'M>issie'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,230 @@
+[
+{
+"sample": "unr",
+"id": "army-hq:0213",
+"line": {
+"type": "evidence",
+"id": "army-hq:0213",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "on duty as musician at Gettysburg, July 2d, 3d and 4th, 1863"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-04",
+"source_id": "army-hq:0174",
+"report_id": null,
+"offset": 1198172,
+"quote": "on duty as musician, at Gettysburg, Pennsylvania, July 2d, 3d and 4th, 1863",
+"note": "Willson, Disaster, Struggle, Triumph (126th New York, 1870), in the roll of the regiment, the entry of a member of the regiment who enlisted at eighteen: he was in action at Harper's Ferry and 'on duty as musician, at Gettysburg, Pennsylvania, July 2d, 3d and 4th, 1863'. Scope of the passage: one soldier of the 126th New York, a musician."
+}
+},
+{
+"sample": "unr",
+"id": "army-hq:0203",
+"line": {
+"type": "evidence",
+"id": "army-hq:0203",
+"unit_id": "US.SUP.MUSICIAN",
+"field": "roster",
+"value": {
+"designation": "musicians",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "the members of the regimental band called to assist the Medical Department at Gettysburg, detailed for service at the 12th Corps Field Hospital"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"source_id": "army-hq:0178",
+"report_id": null,
+"offset": 515959,
+"quote": "at Gettysburg he, like other members of the regimental band, was called to assist the Medical Department, and in that capacity was detailed for service at the 12th Corps Field Hospital.",
+"note": "The Dutchess County Regiment (150th New York, 1907), in the biography of a member of the regimental band: 'at Gettysburg he, like other members of the regimental band, was called to assist the Medical Department, and in that capacity was detailed for service at the 12th Corps Field Hospital'. The musicians of the regimental band of the 150th New York served as hospital hands at Gettysburg. Inferred. Scope of the passage: one regiment, the 150th New York (its regimental band)."
+}
+},
+{
+"sample": "unr",
+"id": "cs-hood:0204",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0204",
+"unit_id": "cs-1c-hood-robertson-3ar",
+"field": "strength",
+"value": {
+"high": 479,
+"label_read": "3rd Arkansas",
+"low": 479,
+"men": "not_stated",
+"row": [
+479,
+13,
+73,
+17
+],
+"row_columns": [
+"engaged",
+"killed",
+"wounded",
+"missing"
+],
+"scope": "regiment, engaged on 2 July",
+"text_figure": "479"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "cs-hood:0200",
+"part": null,
+"offset": 93812,
+"quote": "3rd Arkansas",
+"image": {
+"dpi": 110,
+"pdf_page": 50
+},
+"quote_mode": "image_row",
+"note": "Appendix A of the study, headed 'Strengths and casualties -- 2 July 1863', column 'engaged', which cites Busey and Martin, Simpson's Hood's Texas Brigade and the Official Records; the figure is the study's, not a report's. The scan was read for the row (the text layer prints the casualty cells out of order). Printed 479 for the regiment on 2 July.",
+"anchor": [
+{
+"text": "STRENGTHS AND CASUAL TI ES -- 2 JULY. J863",
+"offset": 93063
+}
+]
+}
+},
+{
+"sample": "unr",
+"id": "us-2c-1d:0312",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0312",
+"unit_id": "us-2c-1d-cross-5nh",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 34
+},
+"wounded": {
+"total": 60
+},
+"missing": {},
+"total": null,
+"period": "1863-07-02/1863-07-04",
+"scope": "regiment",
+"note": "Lieut. Col. Hapgood's report of 6 July 1863: \"Officers and enlisted men killed, 34; ... wounded, 60\" (Child adds: \"killed and mortally wounded\")."
+},
+"basis": "report_statement",
+"basis_note": "report of 6 July 1863 as printed in the regimental history; not in the Official Records",
+"tier": "documented",
+"as_of": "1863-07-02/1863-07-04",
+"source_id": "us-2c-1d:0266",
+"printed_page": 207,
+"offset": 487787,
+"quote": "The losses are : - \" Officers and enlisted men killed, 34 \" Officers and enlisted men wounded, 60",
+"conflict": {
+"key": "us-2c-1d-cross-5nh|casualties|report_statement_1863_07_02_04",
+"alt": "B"
+},
+"note": "Hapgood commanded the regiment on 2 July; his report of 6 July (Two Taverns) is not in the Official Records. Major Cross's report of 16 July (R079) gives 79 (1+4 officers, 25+49 men); the return gives 80.",
+"anchor": [
+{
+"text": "following the regiment through this campaign. The number of killed and mortally wounded was thirtyfour; and sixty less seriously",
+"offset": 481753
+},
+{
+"text": "at midnight. 206 FIFTH NEW HAMPSHIRE.",
+"offset": 484919
+},
+{
+"text": "After the command was relieved and had gotten its supper, we were ordered into the front line where we remained duiing the night of the 2nd, and on the morning of the 3rd threw up a line of works and lay there during the day with a strong picket in front.",
+"offset": 486529
+},
+{
+"text": "of the 4th went on picket on the Emmittsburg road, where we remained all day and all the next night.",
+"offset": 487189
+}
+]
+}
+},
+{
+"sample": "unr",
+"id": "us-2c-1d:0344",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0344",
+"unit_id": "us-2c-1d-zook-140pa",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 3,
+"enlisted": 50
+},
+"wounded": {
+"officers": 8,
+"enlisted": 120
+},
+"missing": {
+"officers": 3,
+"enlisted": 59
+},
+"total": null,
+"period": "1863-07-02",
+"scope": "regiment",
+"note": "the kinds as printed add to 243 (14 officers, 229 men); the same print says \"Total of losses, 241\" (the return's figure: 57 men missing against 59 here). \"Killed and died of wounds\" is 50 against the return's 34 killed. A footnote: all after 6 p.m."
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "us-2c-1d:0272",
+"printed_page": 117,
+"offset": 290436,
+"quote": "Present at Gettysburg, July 2d, 588 officers and men. Killed and died of wounds, 3 officers and 50 men. Wounded, 8 officers and 120 men. Captured or missing, 3 officers and 59 men.",
+"conflict": {
+"key": "us-2c-1d-zook-140pa|casualties|monument_inscription",
+"alt": "A"
+},
+"note": "The scan of Stewart p. 117 prints these figures. The printed total and the sum of the printed parts differ by two, so parts and total are carried as two alternatives and neither is chosen; the return gives 34 enlisted men killed, 136 wounded and 57 missing, and 3, 8 and 3 officers (OR27-1 p. 175; 241 in all). The quoted passage does not name the unit by itself; the unit is named by the sentence before the inscription (the monument 'marks the farthest advance of the One Hundred and Fortieth Regiment'; 'It bears on its face this official record'), so the line is inferred.",
+"anchor": [
+{
+"text": "and 120 men. Captured or missing, 3 officers and 59 men. Total of losses, 241.! About an hour after the noise of battle",
+"offset": 290584
+}
+]
+}
+},
+{
+"sample": "unr",
+"id": "us-5c:0227",
+"line": {
+"type": "evidence",
+"id": "us-5c:0227",
+"unit_id": "us-5c-1d-vincent-44ny",
+"field": "strength",
+"value": {
+"low": 321,
+"high": 321,
+"men": "officers_and_men",
+"scope": "44th New York"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "us-5c:0215",
+"report_id": null,
+"offset": 451549,
+"quote": "Three hundred twenty-one officers and men of the Forty-Fourth N. Y. were reported for duty that day.",
+"note": "Nash (1911): 321 reported for duty on 2 July; he adds that not all of those reported for duty entered the engagement. The same number as Judson's count of muskets.",
+"anchor": [
+{
+"text": "July 2, 1863) eluding 2 Colonels and 15 commissioned oificers, together with over 1,000 stand of arms.",
+"offset": 449642
+}
+]
+}
+}
+]

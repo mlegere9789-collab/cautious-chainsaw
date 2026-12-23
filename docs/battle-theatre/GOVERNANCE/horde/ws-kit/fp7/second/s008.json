@@ -1,0 +1,162 @@
+[
+ {
+  "id": "cs-art-1c:0026",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0026",
+   "unit_id": "CS.ART.Hampden",
+   "field": "commander",
+   "value": {
+    "name": "W. H. Caskie",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 284,
+   "offset": 1090446,
+   "quote": "Hampden ((Virginia) Artillery, Capt. W. H. Caskie.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.  The OCR of this line is garbled; the names are read from the scan. The OCR reads \"W. H. Caakie\"; the scan (p. 284) reads \"W. H. Caskie\".",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 290,
+    "dpi": 130
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0026",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "ocr_corrected_name_no_image_read",
+    "what_is_wrong": "The quote corrects the layer's 'Caakie' to 'Caskie' (a name the value states) with an image block at 130 dpi and no image_read crop; the note names both readings (so FP6P is met) but DEC-OCR-NAME asks for a 300 dpi crop for a name the line states. The reading itself is right.",
+    "proposed_correction": "Add image_read (kind name, 300 dpi crop, digit-scan-record entry) or raise the image block to 300 dpi.",
+    "source_passage_evidence": "Read at 300 dpi (pdf page 290): 'Hampden ((Virginia) Artillery,Capt. W. H. Caskie.' Layer: 'W. H. Caakie.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0040",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0040",
+   "unit_id": "CS.ART.Squires",
+   "field": "commander",
+   "value": {
+    "name": "C. W. Squires",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1092646,
+   "quote": "First Company, Capt. C. W. Squires.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this line is garbled; the names are read from the scan. The quote is the entry as the scan prints it; the text layer prints it as 'First Company, Capt. C. W. Squii eh'. The anchor carries the heading of the battalion, Washington (Louisiana) Artillery.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 291,
+    "dpi": 300
+   },
+   "anchor": [
+    {
+     "text": "J. B. Walton. Washington {Louisiana) Artillery. Maj.",
+     "offset": 1092563
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0040",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "ocr_corrected_name_no_image_read",
+    "what_is_wrong": "The quote corrects the layer's 'Squii eh' to 'Squires' (a name the value states) without image_read (image block 300 dpi, no crop); the note names both readings. The reading is right (the final s is faint on the scan).",
+    "proposed_correction": "Add image_read (kind name) with a crop and a scan-record entry. cs-art-1c:0039 (roster, value does not state the name) is fine with the note alone.",
+    "source_passage_evidence": "Read at 300 dpi (pdf page 291): 'First Company, Capt. C. W. Squires.' under 'Washington (Louisiana) Artillery. Maj. B. F. Eshleman.'; layer 'Squii eh'."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0001",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0001",
+   "unit_id": "cs-2c-rodes",
+   "field": "roster",
+   "value": {
+    "designation": "Rodes' division",
+    "kind": "division",
+    "place": "Second Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1096899,
+   "quote": "RODES' DIVISION. 287 Maj. Gen. R, E. Rodes.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0001",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "layer_misprint_silent",
+    "what_is_wrong": "The quote 'RODES' DIVISION. 287 Maj. Gen. R, E. Rodes.' keeps two layer artefacts in an exact-mode quote with a silent note: the folio '287' (the running head at the top of the page, spliced between the division heading and the commander row) and the comma in 'R, E.' (the scan prints 'R. E.'). The same family DEC-FP3Y-OCRPUNCT corrected on cs-rodes:0049/0062/0063.",
+    "proposed_correction": "Quote the printed text only: ocr_corrected 'RODES' DIVISION. Maj. Gen. R. E. Rodes.' with an image_read crop, or cut the quote to 'Maj. Gen. R. E. Rodes.' with the heading as anchor; or add a note sentence naming the layer's 'R,' and the folio.",
+    "source_passage_evidence": "Read at 300 dpi (pdf page 293): 'RODES' DIVISION.' then 'Maj. Gen. R. E. RODES.' with a period; folio 287 is at the top right, apart from the heading. Layer at offset 1096899: \"RODES'  DIVISION. \\n\\n\\n287 \\n\\n\\nMaj.  Gen.  R,  E.  Rodes.\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0002",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0002",
+   "unit_id": "cs-2c-rodes",
+   "field": "commander",
+   "value": {
+    "name": "Robert E. Rodes",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1096899,
+   "quote": "RODES' DIVISION. 287 Maj. Gen. R, E. Rodes.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote prints the name without the given name Robert; the full name Robert E. Rodes is printed in another passage of the same source."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0002",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "layer_misprint_silent",
+    "what_is_wrong": "Same quote as cs-rodes:0001: 'RODES' DIVISION. 287 Maj. Gen. R, E. Rodes.' keeps the folio and the layer's 'R,' (scan prints 'R. E.'); the note speaks of the missing given name only and is silent on both artefacts.",
+    "proposed_correction": "As for cs-rodes:0001: quote 'Maj. Gen. R. E. Rodes.' (heading as anchor) or an ocr_corrected quote with image_read; keep the Robert E. Rodes sentence (supported: OR27-2 prints 'Maj. Gen. Robert E. Rodes' elsewhere, offset 1628857).",
+    "source_passage_evidence": "Read at 300 dpi (pdf page 293): 'Maj. Gen. R. E. RODES.' with period; folio 287 at top right. Layer shows 'R,  E.' and a separate '287' line between heading and name."
+   }
+  ]
+ }
+]

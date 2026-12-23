@@ -1,0 +1,74 @@
+[
+ {
+  "id": "us-12c:0016",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0016",
+   "unit_id": "us-12c-1d-lockwood",
+   "field": "commander",
+   "value": {
+    "name": "Henry H. Lockwood",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 562745,
+   "quote": "Second Brigade.] Brig. Gen. Henry H. Lockwood,",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The brigade is marked with a dagger; the footnote (p. 165) reads: 'Unassigned during progress of battle; afterward attached to First Division, as Second Brigade. The command theretofore known as the Second (or Jackson's) Brigade had previously been consolidated with the First Brigade.'"
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0016",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "layer_misprint_kept_in_quote_partial_note",
+    "what_is_wrong": "The quote keeps the layer reading \"Second Brigade.] Brig. Gen. Henry H. Lockwood,\" where the scan prints the dagger mark (a footnote sign) after \"Second Brigade.\" and a full stop after LOCKWOOD. The note says the brigade is marked with a dagger but does not say that the quote prints the dagger as \"]\" or that the layer has a comma. Value, tier, page and the footnote text itself are correct.",
+    "proposed_correction": "Add to the note that the layer prints the dagger as \"]\" (scan p. 165: dagger) and a comma for the scan full stop; or set quote_mode ocr_corrected.",
+    "source_passage_evidence": "p. 165 scan, First Division, Second Brigade heading: \"Second Brigade.\u2020 Brig. Gen. HENRY H. LOCKWOOD.\" Footnote: \"\u2020 Unassigned during progress of battle; afterward attached to First Division, as Second Brigade. ...\" matches the note."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0063",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0063",
+   "unit_id": "us-12c-2d-candy-66oh",
+   "field": "roster",
+   "value": {
+    "designation": "66th Ohio Infantry",
+    "kind": "regiment",
+    "place": "First Brigade, Second Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 563160,
+   "quote": "66th Ohio, Lieut. Cpl. Eugene Powell.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0063",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "layer_misprint_kept_in_quote",
+    "what_is_wrong": "The quote keeps the text layer misprint \"Lieut. Cpl. Eugene Powell.\" (layer offset 563160). The scan (OR27-1 p. 165, pdf page 189, 300 dpi) prints \"66th Ohio, Lieut. Col. Eugene Powell.\" The line is not ocr_corrected, carries no image and its note is silent about the layer misprint.",
+    "proposed_correction": "Quote \"66th Ohio, Lieut. Col. Eugene Powell.\" with quote_mode ocr_corrected and a 300 dpi image (pdf_page 189), or keep the layer quote and add a note naming both readings (layer \"Cpl.\", scan \"Col.\"). Value unchanged.",
+    "source_passage_evidence": "300 dpi crop of p. 165, First Brigade (Candy), Second Division, Twelfth Corps: \"66th Ohio, Lieut. Col. Eugene Powell.\" Layer: \"66th Ohio, Lieut. Cpl. Eugene Powell.\""
+   }
+  ]
+ }
+]
