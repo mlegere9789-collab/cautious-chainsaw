@@ -1,0 +1,76 @@
+[
+ {
+  "id": "us-cav:0080",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0080",
+   "unit_id": "us-cav-2d-huey",
+   "field": "commander",
+   "value": {
+    "name": "Pennock Huey",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 166,
+   "offset": 566455,
+   "quote": "Second Brigade.X Col. Pennock Huey.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The brigade is footnoted \"At Westminster, etc., and not engaged in the battle.\""
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0080",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_fact_unanchored",
+    "what_is_wrong": "The note states the brigade footnote text 'At Westminster, etc., and not engaged in the battle.' (printed on p. 166, layer 'WeBumiaster') but the line has no anchor for the footnote, while us-cav:0083 and 0085 anchor it and say what the layer prints.",
+    "proposed_correction": "Anchor the footnote line (offset 566820) and say that the layer prints 'WeBumiaster' where the scan prints Westminster; value and tier are right.",
+    "source_passage_evidence": "Scan OR27-1 p. 166 (pdf 190): 'Second Brigade.\u2021 Col. Pennock Huey.' and the foot of the page '\u2021 At Westminster, etc., and not engaged in the battle.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0054",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0054",
+   "unit_id": "us-art-reserve-taft-1ctheavy",
+   "field": "commander",
+   "value": {
+    "name": "Franklin A. Pratt",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "commanding Battery M (concurrent, not a successor)"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 168,
+   "offset": 569880,
+   "quote": "1st Connecticut Heavy, Battery M,* Capt. Franklin A. Pratt.",
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 168). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle. The battery is marked with an asterisk; the footnote (p. 168) reads 'Not engaged.'"
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0054",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_fact_unanchored",
+    "what_is_wrong": "The note states that the footnote on p. 168 reads 'Not engaged.' but neither the quote nor any anchor carries the footnote (the line has no anchor); sibling lines that rest on a footnote (us-cav:0083, 0085) anchor it.",
+    "proposed_correction": "Add an anchor to the footnote line '*Not engaged.' (layer offset 571824, same report) or drop the sentence; the statement itself is true (scan p. 168 prints '* Not engaged.' beside Battery B,* and Battery M,*).",
+    "source_passage_evidence": "Scan OR27-1 p. 168 (pdf 192): '1st Connecticut Heavy, Battery M,* Capt. Franklin A. Pratt.' and foot of the page '* Not engaged.'"
+   }
+  ]
+ }
+]
