@@ -1,0 +1,38 @@
+{
+ "batch": "b013",
+ "lines": 29,
+ "counts": {
+  "ok": 15,
+  "defect": 7,
+  "borderline": 6,
+  "unreadable": 1
+ },
+ "defect_ids": [
+  "cs-johnson:0230",
+  "cs-johnson:0157",
+  "army-hq:0229",
+  "cs-anderson:0194",
+  "cs-early:0156",
+  "cs-early:0174",
+  "us-2c-2d3d:0386"
+ ],
+ "borderline_ids": [
+  "us-12c:0188",
+  "army-hq:0230",
+  "cs-cav:0267",
+  "us-1c:0791",
+  "us-1c:0792",
+  "us-1c:0805"
+ ],
+ "unreadable": [
+  {
+   "id": "us-3c-1d:0390",
+   "reason": "scan of Craft (141st Pennsylvania, 1885) not held, no stored crop; row digits and column cannot be re-read"
+  }
+ ],
+ "notes": [
+  "All 29 lines are ctl (untouched control lines). Every quote located by offset in the held text (OR27-3, PA-GB-1914-v2, SHSP-05, CMH XI, Early, Muffly, McDermott, Bates roll-read, Goldsborough, Willson, Curtis, Ward, Page, ORSER3). Scan pages rendered at 300 dpi and read by eye: OR27-3 pdf 803, 925, 926, 1021; OR27-2 pdf 289; PA-GB-1914-v2 pdf 536, 544, 545, 547, 551, 552, 580, 600; SHSP-05 pdf 310; Muffly pdf 350; CMH XI pdf 451; Early pdf 310; McDermott pdf 49; Bates pdf 295, 319. Renders deleted.",
+  "Scan not held (text layer only): ORSER3-v2 (army-hq:0211), Curtis 24th Michigan (army-hq:0216), Willson 126th NY (army-hq:0208, 0230), Ward 106th Pa (army-hq:0227), Goldsborough (cs-cav:0267), Craft 141st Pa (us-3c-1d:0390, unreadable). Those lines were judged on the layer with cross-checks (weekday of 19 July, repeated tokens, sums) and the limit is said in each verdict.",
+  "Families seen: printed_page null where the scan is held (cs-johnson:0157, army-hq:0229, cs-anderson:0194, cs-early:0156/0174, us-2c-2d3d:0386; borderline for the 28-line us-1c:0783 roll-read source whose notes state the page); damaged quote with a silent note (cs-johnson:0227-0241 share the 'Ool.' heading quote); a day basis that the quote and anchors do not print (cs-anderson:0194)."
+ ]
+}
