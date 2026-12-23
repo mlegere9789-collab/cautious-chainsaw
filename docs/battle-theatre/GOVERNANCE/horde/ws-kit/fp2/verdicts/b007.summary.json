@@ -1,0 +1,47 @@
+{
+ "batch": "b007",
+ "reader": "first reader FP2",
+ "lines": 68,
+ "sample_all": "chg",
+ "counts": {
+  "ok": 58,
+  "defect": 1,
+  "borderline": 8,
+  "unreadable": 1
+ },
+ "defect": [
+  "us-art-corps:0142"
+ ],
+ "borderline": [
+  "us-2c-1d:0203",
+  "us-3c-1d:0176",
+  "us-6c:0114",
+  "us-1c:0630",
+  "us-1c:0648",
+  "us-1c:0534",
+  "us-1c:0632",
+  "us-1c:0766"
+ ],
+ "unreadable": [
+  {
+   "id": "us-1c:0386",
+   "reason": "as_of day rests on the Revised Roster of Vermont Volunteers (1892) text layer only; no PDF/image of cu31924080774148 is held (qc25/HELD-INVENTORY.json), so 'died July 3' cannot be read by eye; the rest of the line was checked on the scan of OR27-1 p.190 and on Stannard R069."
+  }
+ ],
+ "text_layer_only_caveats": [
+  "us-1c:0352 (Lawton): roster digits 'died July 11' / '[reed. July 3' are the layer's; the line stands on Veazey OR27-1 p.1042 ('fell mortally wounded near the close of the battle', 3 July narrative) which does not depend on them"
+ ],
+ "scan_reads_done_300dpi": "OR27-1 pp.190-192 (casualty lists), 233-237 (Hunt), 244-246, 249, 251, 254, 256, 258, 265, 267-278, 281, 284, 288, 291, 294-295, 298, 307-308, 315, 323, 328, 334, 337-338, 340-342; decisive digits re-read at 600 dpi: p.298 '260 muskets', p.342 '20 paces'; stored crops digit-reads/us-1c-0446, -0527, -0733 show the located row and the corrected token",
+ "families_to_check": {
+  "us-art-corps:0142": [
+   "us-art-corps:0140",
+   "us-art-corps:0141",
+   "us-art-corps:0143",
+   "us-art-corps:0144"
+  ]
+ },
+ "notes": [
+  "Lines us-1c:0446 and us-1c:0135 are themselves superseded (by 0494, 0495); judged as stored.",
+  "No defect found in any value, name, rank, number or day of the 68 lines other than the tier of us-art-corps:0142; the eight borderlines are note wording, as_of-at-report-date, and one supersedes."
+ ]
+}
