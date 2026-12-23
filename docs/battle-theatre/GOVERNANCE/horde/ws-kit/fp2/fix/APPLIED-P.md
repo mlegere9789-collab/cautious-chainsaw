@@ -1,6 +1,6 @@
 # FP2 fixes, lane P (groups us-1c, us-12c, us-11c): applied
 
-Ids: 38 of `fp2/confirmed.json` for the three groups (13 confirmed_defect, 21 confirmed_borderline, 4 unreadable) plus the ids of the FP1 FAMILIES-OTHER files that belong to the groups (30 ids of lanes A to H, verified one by one) plus the lines that the family probes found. Record: this file, `APPLIED-P-VERIFY.jsonl` (70 re-read rows), `CHANGED-IDS-P.json` (69 changed lines, 1 source line added), `FAMILIES-OTHER-P.json`, `UNREADABLE-P.json`, the rules of `tools/bt/kit_evidence_fp2p.py`, the fixture `tests/governance/fixtures/fp2p_defect_lines.json` (14 lines as the snapshot held them), `tests/governance/test_kit_evidence_fp2p.py` (10 tests), 5 selftest checks. Decisions: DEC-FP2P-VERIFY, -KIND, -SPAN, -SUPERSEDE, -WEAPON, -RIVAL, -SOURCE, -DIGITS, -UNREADABLE (`decision_log.md`).
+Ids: 38 of `fp2/confirmed.json` for the three groups (13 confirmed_defect, 21 confirmed_borderline, 4 unreadable) plus the ids of the FP1 FAMILIES-OTHER files that belong to the groups (30 ids of lanes A to H, verified one by one) plus the lines that the family probes found. Record: this file, `APPLIED-P-VERIFY.jsonl` (72 re-read rows), `CHANGED-IDS-P.json` (71 changed lines, 1 source line added), `FAMILIES-OTHER-P.json`, `UNREADABLE-P.json`, the rules of `tools/bt/kit_evidence_fp2p.py`, the fixture `tests/governance/fixtures/fp2p_defect_lines.json` (14 lines as the snapshot held them), `tests/governance/test_kit_evidence_fp2p.py` (10 tests), 5 selftest checks. Decisions: DEC-FP2P-VERIFY, -KIND, -SPAN, -SUPERSEDE, -WEAPON, -RIVAL, -SOURCE, -DIGITS, -UNREADABLE (`decision_log.md`).
 
 ## Result by class (the 38 confirmed ids)
 | class of the ruling | ids | fixed | kept | unreadable |
@@ -30,7 +30,7 @@ us-12c:0266 (SCAN_HELD claim: the note now says what the scan prints, no false '
 | note that says 'no day' where an anchor prints one | 15 probe hits | 0 | all read: the anchor's day belongs to another statement, the notes are true |
 | 'evening' for 'afternoon' | 4 hits of 'evening of 2 July' | 0 | read: true (Greene's brigade ordered to the left in the evening; Alexander; Barlow) |
 | Lockwood's 'July 3' for 'July 2' | 0 | 0 | the five lines fixed by lane C hold |
-| false 'scan not held' | 8 lines say 'not held' | 0 | all true (Small 1886, Vermont roster 1892, Bates vol. 2, Register part VI, AG report of New York: no PDF in HELD-INVENTORY) |
+| false 'scan not held' | 8 lines say 'not held' | 0 false; 3 reworded (us-1c:0326, 0352, 0386: 'no PDF of that volume is held') | all true statements (Small 1886, Vermont roster 1892, Bates vol. 2, Register part VI, AG report of New York: no PDF in HELD-INVENTORY); lane F's rule WAIVER_SCAN_HELD, read with ENFORCE_ALL, fires on the phrase 'scan ... not held' on a line whose own source (OR27-1) is held, so the three notes name the missing PDF instead |
 | name-letter misprints I./J. | 3 probe hits | 0 | initials, not I/J |
 | 'no held text prints his post' (addressee lines dated 4 months after the battle) | 2 (us-1c:0632, 0644) | 2 | four lines of us-2c-1d listed |
 | line pointers, damaged-quote notes, ocr_corrected with no correction, ordinals | see above | all | the advisory rules of lanes A to H have 0 hits in the three groups |
