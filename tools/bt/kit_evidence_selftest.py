@@ -1086,6 +1086,25 @@ def fp2c3_tests():
        cs(note='The last digit of this aggregate (15,513) is read on the scan at 600 dpi (open 3)') == ['FP4C3_FALSE_SENTENCE'] and not cs(note='the last digit reads 3 or 8 on the 302 ppi scan'))
 
 
+def fp2d1_tests():
+    import kit_evidence_fp2d1 as Q
+    import kit_evidence_rules as RU
+    ok('FP5 lane D1: the five rules are in the contract and the rule codes, at the level of FP5D1_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP5D1_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-cav:9000', 'source_id': 'OR27-1', 'printed_page': 185, 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP5D1_CHECK_SUM_FALSE: an addition that does not match the cell or the stated result is a hit, a partial sum and a right sum are not',
+       cs(checks=['1+1+1+0 killed officers'], value={'killed': {'officers': 1}}) == ['FP5D1_CHECK_SUM_FALSE'] and not cs(checks=['0+0+1+0 = 1 killed officers'], value={'killed': {'officers': 1}})
+       and cs(checks=['99 = 7+20+32+41']) == ['FP5D1_CHECK_SUM_FALSE'] and not cs(note='1 of the Staff row + 133 + 28 + 19 + 19 = 200'))
+    org = dict(basis='organization_table', quote='39th New York (four companies), Maj. Hugo Hildebrandt.')
+    ok('FP5D1_ROLE_BATTALION_UNPRINTED: a battalion role on a quote that prints companies is a hit, a printed battalion is not',
+       cs(value={'role': 'major commanding the battalion'}, **org) == ['FP5D1_ROLE_BATTALION_UNPRINTED'] and not cs(value={'role': 'major commanding the regiment (four companies)'}, **org)
+       and not cs(value={'role': 'major commanding the battalion'}, basis='organization_table', quote='10th New York (battailion), Maj. George F. Hopper.'))
+    ok('FP5D1_FALSE_SENTENCE: the sentence about the Reserve batteries on the morning of 2 July is a hit',
+       cs(note='Hunt describes the batteries of the Artillery Reserve sent to the Eleventh Corps on the morning of 2 July.') == ['FP5D1_FALSE_SENTENCE'] and not cs(note='the report prints no hour for the placing of these batteries'))
+
+
 def fp2z_tests():
     import kit_evidence_fp2z as Q
     import kit_evidence_rules as RU
@@ -1622,6 +1641,7 @@ def main():
     fp2v_tests()
     fp2z_tests()
     fp2c3_tests()
+    fp2d1_tests()
     fp2aa_tests()
     fp2c2_tests()
     fp2c4_tests()

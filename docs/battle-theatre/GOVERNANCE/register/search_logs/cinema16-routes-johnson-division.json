@@ -1,0 +1,58 @@
+[
+ {
+  "source_id": "OR-27-1, OR-27-2, OR-27-3",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; regex /road from Scotland|Scotland road|from Scotland/",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in the three parts: the phrase \"the road from Scotland\" is printed nowhere in OR27. It is the ledger row's own wording (PD-2c-johnson-jones-42va-01)."
+ },
+ {
+  "source_id": "OR-27-1, OR-27-2, OR-27-3",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; regex /Scotland/",
+  "date_searched": "2026-12-23",
+  "result": "negative (for a road name)",
+  "note": "6 hits: R467 Ewell p. 444 (Johnson between Green Village and Scotland, 30 June), R481 Johnson p. 503 (\"via Scotland, to Gettysburg\"), R501 Richardson p. 537 (camp near Scotland, 1 July), and three of July 1863 dispatches about the Cumberland Valley Railroad (D1142 p. 548, D1249 p. 594, D1291 p. 613). Every hit names a place; none names a road."
+ },
+ {
+  "source_id": "NY-GB-1900 and the other state volumes",
+  "locator": "local OCR texts of the state volumes (PA1, PA1B, PA2, NY1, NY2, NY3, ME, MI, FOX, BL3) searched with tools/bt/statevol_find.py (same normalisation); regex /road from Scotland|Scotland road|from Scotland/ and /Scotland/",
+  "date_searched": "2026-12-23",
+  "result": "negative (for a road name)",
+  "note": "1 hit for the first: NY1 p. 163 (commission narrative) \"Johnson's Division marched from Scotland to Gettysburg\": a place and a destination, no road. 7 hits for Scotland: the others are a sermon and an orphan school band (PA volumes), not the march."
+ },
+ {
+  "source_id": "HOKE-1887",
+  "locator": "local OCR text tmp/library/town/HOKE-1887/greatinvasionof102hoke_djvu.txt (J. Hoke, The Great Invasion, 1887), whitespace-normalised substring search for \"Scotland\"",
+  "date_searched": "2026-12-23",
+  "result": "negative (for a road name)",
+  "note": "Scotland is \"a station on the Cumberland Valley Railroad about four miles north-east of Chambersburg\"; a chapter heading has Johnson's division passing \"directly across to Greenwood by way of Scotland\": a contents-line, ambiguous about where it halted; no road name. A later secondary account, read as a reading only, never as a source of the road."
+ },
+ {
+  "source_id": "OR-27-2",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; reports OR27-2-R481 to R505 (Johnson, Steuart, Nicholls, Stonewall and Jones brigades, their regiments, Andrews' battalion) read with a regex /Cashtown|Chambersburg|pike|turnpike|Scotland|Fayetteville|Greenwood|railroad|road /",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "Two reports name the road of the column on 1 July: R483 Williams (Nicholls' brigade, p. 513) \"marching on the Cashtown road and toward Gettysburg, the brigade, being in front\", and R505 Andrews (battalion, p. 543) \"moving along the Chambersburg road, appeared in front of Gettysburg just before dark\". Both are already approach records AP-19 and AP-20. Steuart, Walker, Jones and the regiments print the camp, the hour and the railroad, not a road name."
+ },
+ {
+  "source_id": "OR-27-2",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; regex /Gettysburg and York Railroad|York railroad|railroad depot/ in R481, R482, R495",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "The railroad is named by Johnson (p. 504), Steuart (p. 509) and Jones (p. 531) only for moves after the division was at Gettysburg: inside the field; concordance RC-06 agrees."
+ },
+ {
+  "source_id": "OR-27-2",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; R430 Longstreet p. 358 and R470 Early p. 464 read for \"Shippensburg\" and \"Greenwood\"",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "Longstreet: Johnson's division \"came into the road from Shippensburg\" and delayed his march from Greenwood on 1 July; Early: Greenwood is \"on the turnpike from Chambersburg to Gettysburg\". The two give the column's road by Greenwood; the name Shippensburg is the town it came from, no road."
+ },
+ {
+  "source_id": "all held texts of tmp/library except tmp/library/medical",
+  "locator": "python scan, whitespace-collapsed: Johnson's division near Cashtown, Chambersburg pike/road, Fayetteville, Greenwood, pike (49 hits in 21 files)",
+  "date_searched": "2026-12-23",
+  "result": "found (corroboration of the pike)",
+  "note": "Early, Autobiographical Sketch (1912) p. 269: Johnson's division \"had moved from Shippensburg, by the way of Greenwood Gap\"; J. S. D. Cullen's letter in Longstreet, From Manassas to Appomattox (1896) p. 383: Ewell's wagon-trains and Johnson's division turned into the road in front of the First Corps, \"making their way from some point north to Cashtown or Gettysburg\" (same text in Southern Historical Society Papers vol. 5); Doubleday, Chancellorsville and Gettysburg (1882) p. 119: Johnson \"by way of Greenwood\"; Minnigh (1892) p. 11/15: Johnson's division from Shippensburg \"to the left to Fayetteville, on the Chambersburg Pike\"; Pierce (1914): Johnson at Fayetteville; Hoke (1887) and Scott (1927 p. 100): by way of Scotland to Greenwood on the Chambersburg-Gettysburg pike. None prints \"the road from Scotland\"."
+ }
+]

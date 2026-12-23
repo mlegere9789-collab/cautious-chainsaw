@@ -1,0 +1,59 @@
+{
+ "result": "inferred",
+ "summary": "The NPS Record of Treatment describes Henry Spangler Fields 2 and 3 (whose fences it documents from the 1863 Bachelder map and a battle-time account) as \"bounded ... on the south by Henry Spangler Farm Lane\"; the NPS CLI prints the lane as giving access from the Emmitsburg Road to the farm buildings. No held source prints the lane on a date in July 1863.",
+ "records": [
+  {
+   "source_id": "NPS-CLR-ROT-V1",
+   "locator": "pdf p. 357 (Henry Spangler Fields 2 and 3 Worm Fence Installation)",
+   "quote": [
+    "Henry Spangler Fields 2 and 3 are generally bounded on the north by Codori Field 2, on the east by Codori Field 4, Rogers Field, and Emmitsburg Road, on the south by Henry Spangler Farm Lane"
+   ],
+   "event_or_date": "the field layout of the battle (the section documents the 1863 fence of these fields from the 1863 Bachelder map and General Alexander's account of 3 July 1863)",
+   "supports": "the lane is the south boundary of the 1863 fields",
+   "tier": "inferred",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (NPS)",
+   "source_kind": "secondary (NPS cultural landscape report)"
+  },
+  {
+   "source_id": "NPS-CLI-PCB",
+   "locator": "pdf p. 90",
+   "quote": [
+    "This lane provided access to the H. Spangler farm buildings from the Emmitsburg Road."
+   ],
+   "event_or_date": "undated (\"Contributing\" to the battlefield NR 2004 listing)",
+   "supports": "the lane gave access from the Emmitsburg Road to the Henry Spangler buildings",
+   "tier": "inferred",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Cultural Landscapes Inventory: Pickett's Charge Battlefield, Gettysburg NMP (NPS, 2024); cites NR 2004, which is not held",
+   "source_kind": "secondary (NPS cultural landscapes inventory)"
+  }
+ ],
+ "inference": "Basis: the ROT names the lane as the south boundary of Spangler Fields 2 and 3 in a section whose fence evidence is the 1863 Bachelder map and a July 1863 account (the field layout is the 1863 one), and the CLI lists it as a contributing feature giving access from the Emmitsburg Road. Neither passage says in words that the lane stood on a date in July 1863. The Warren plate (1868-69) draws it (registry).",
+ "negative": {
+  "searched": "OR27 (every \"Spangler\" hit: George Spangler's farm on 1 July; Lt. J. W. Spangler of Pleasonton's staff; no lane), the state volumes (\"lane at Spangler's house\" in Pennsylvania at Gettysburg is the George Spangler farm on the Baltimore pike, not this farm), NPS-HS-SPANGLER-HENRY (text too damaged to read a lane), NPS-CLI-PCB, NPS-CLR-ROT-V1",
+  "found": "no first-hand statement of the lane in July 1863",
+  "not_read": "NR 2004 section 7 (cited by the CLI, not held); the Warren plate was not re-read."
+ },
+ "scope_note": "Kept at tier inferred.",
+ "id": "LN-010",
+ "klass": "lane",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/LN-010",
+ "name": "H. Spangler Farm Lane (Emmitsburg Road to the Spangler buildings)",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/lanes.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "gate_check_after": null,
+ "patch_note": "No clearing text proposed: the evidence is tier inferred (Law cl. 8: the gate asks for a dated statement; whether an inferred, marked statement suffices is the coordinator's or owner's decision). Suggested product marking is in proposed_marking or inference."
+}

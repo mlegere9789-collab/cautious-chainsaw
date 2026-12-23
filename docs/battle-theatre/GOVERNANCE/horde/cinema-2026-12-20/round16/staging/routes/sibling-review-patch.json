@@ -1,0 +1,30 @@
+{
+ "_doc": "Claim classes to MERGE into app/data/sibling-review.json \"claims\" (R16-6, 2026-12-23). Five rows; classes in_field, gloss, earlier already exist in that file. Every quotation is at most 15 words and was found again by tools/bt/or27_find.py --verify or tools/bt/statevol_find.py --verify on 2026-12-23. Not applied: sibling-review.json is keyed.",
+ "claims": {
+  "PD-2c-johnson-07": {
+   "class": "in_field",
+   "audit_code": "movement_in_field",
+   "note": "Read in full (round 16, R16-6): Johnson, OR27-2-R481 p. 504: \"Late on the night of July 1, I moved along the Gettysburg and York Railroad\" to the northeast of the town and formed line. A move made after the division was at Gettysburg (Jones, R495 p. 531: on reaching Gettysburg the brigade \"passed by the railroad depot to the left of the town\"), inside the field; the concordance RC-06 says the same (resolved name, no approach)."
+  },
+  "PD-2c-johnson-steuart-01": {
+   "class": "in_field",
+   "audit_code": "movement_in_field",
+   "note": "Read in full (round 16, R16-6): Steuart, OR27-2-R482 p. 509: \"marching through a part of the town and along the Gettysburg and York Railroad\" the brigade formed line to the northeast: the railroad is where the brigade moved after it had reached the field, not the road it came onto the field by."
+  },
+  "PD-2c-johnson-jones-01": {
+   "class": "in_field",
+   "audit_code": "movement_in_field",
+   "note": "Read in full (round 16, R16-6): Jones, OR27-2-R495 p. 531: the brigade left camp at 7 a. m. as \"the second brigade in the division column\" and, on reaching Gettysburg, \"passed by the railroad depot to the left of the town\": the depot is inside the field; the road to Gettysburg is not named."
+  },
+  "PD-2c-johnson-jones-42va-01": {
+   "class": "gloss",
+   "audit_code": "road_not_printed",
+   "note": "Read in full (round 16, R16-6): the ledger row's road words \"the road from Scotland to Gettysburg\" are not printed in OR27-2-R501 p. 537, which prints \"It left camp near Scotland, Pa., on the morning of July 1\"; the phrase \"road from Scotland\" occurs in no held OR27 or state-volume text (search of 2026-12-23, register/search_logs/cinema16-routes-johnson-division.json). Johnson prints \"via Scotland\" (R481 p. 503), a place on the march 25 miles from Gettysburg: not a road that crosses the loaded ground."
+  },
+  "POS-E-US-CAV-1D-003": {
+   "class": "earlier",
+   "audit_code": "earlier_march",
+   "note": "Read in full (round 16, R16-6): Hunt (Battles and Leaders vol. 3 p. 272) has Gamble's and Devin's brigades \"moved up the Cumberland valley via Boonsboro' and Fairfield\" on the morning of 29 June; the same sentence goes on to their entering Gettysburg on 30 June without a road. The Itinerary (OR27-1-R007 p. 144), Buford (R337 p. 926) and Devin (R339 p. 938) put 30 June as near Fairfield, via Emmitsburg, to Gettysburg: the same march, not a second road. The 29 June route is outside the loaded ground, an earlier march, not the approach to the field."
+  }
+ }
+}

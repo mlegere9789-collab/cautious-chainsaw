@@ -1,0 +1,55 @@
+{
+ "result": "inferred",
+ "summary": "The Black Horse Tavern stood on the road from Fairfield to Gettysburg on the night of 1-2 July 1863 (documented); the NPS CLI prints the \"Black Horse Tavern Road\" as the western end of an earlier settlement road. That the road of that name stood in July 1863 is an inference.",
+ "records": [
+  {
+   "source_id": "OR27-1-R158",
+   "locator": "printed p. 531",
+   "quote": [
+    "by way of the Black Horse Tavern, on the road from Fairfield to Gettysburg"
+   ],
+   "event_or_date": "night of 1863-07-01/02 (the division bivouacked at 1 a. m. on 2 July after turning back)",
+   "supports": "the tavern stood on the Fairfield-Gettysburg road on that night (documented for the tavern and that road, not for the side road that carries the name today)",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R158",
+    "page": 531
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R158: Brig. Gen. Andrew A. Humphreys",
+   "source_kind": "primary (participant report)"
+  },
+  {
+   "source_id": "NPS-CLI-ERR",
+   "locator": "pdf p. 40",
+   "quote": [
+    "The Trostle Farm Lane was part of a yet earlier settlement road, connecting the Taneytown Road on the east with the Black Horse Tavern Road on the west."
+   ],
+   "event_or_date": "settlement period (before the battle)",
+   "supports": "a road called the Black Horse Tavern Road existed as the western end of a settlement road older than the farm lanes of 1863 (NPS inventory citing CLR 2002 p. 10, not held)",
+   "tier": "inferred",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Cultural Landscapes Inventory: Emmitsburg Road Ridge Battlefield, Gettysburg NMP (NPS, 2024); cites CLR 2002 and CLR draft 2000, which are not held",
+   "source_kind": "secondary (NPS cultural landscapes inventory)"
+  }
+ ],
+ "inference": "Basis: (1) OR27-1-R158 p. 531 documents the tavern on the night of 1-2 July; (2) NPS-CLI-ERR p. 40 names the \"Black Horse Tavern Road\" as the western end of an earlier settlement road and describes the 1863 circulation of the Trostle-Klingel-Codori farms in the same section. Reading: the road bearing the tavern's name was the road that reached the tavern and existed in July 1863. Not stated by either source in so many words; no source names the modern Black Horse Tavern Rd alignment.",
+ "scope_note": "Kept at tier inferred. The registry geometry is the TIGER edge of Black Horse Tavern Rd (6.1 km).",
+ "id": "RD-013",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-013",
+ "name": "Black Horse Tavern Road",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "gate_check_after": null,
+ "patch_note": "No clearing text proposed: the evidence is tier inferred (Law cl. 8: the gate asks for a dated statement; whether an inferred, marked statement suffices is the coordinator's or owner's decision). Suggested product marking is in proposed_marking or inference."
+}
