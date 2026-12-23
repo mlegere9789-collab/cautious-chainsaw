@@ -1,0 +1,72 @@
+[
+ {
+  "source_id": "CAVTACT-1855b",
+  "locator": "tmp/tl-02/acq/CAVTACT-1855b/cavalrytactics00deptgoog_djvu.txt; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /at the walk, from \\d+ to \\d+ paces/",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "1 hit(s) in 1 record(s)/section(s). FILLS PART OF THE GAP (proposal register/proposed/cinema16-logs/EG-ANIM-07-proposed.md): the United States Cavalry Tactics (Cooke system; this volume is the second part, school of the trooper, platoon and squadron, Google scan held under tmp/tl-02/acq) prints the paces of a squadron: at the walk 100 to 110 paces a minute; the trot and gallop figures are damaged in the OCR (\":^00 to 2:^0\" and \"about 300\") and are NOT read here; the printed page is about 196 to 197 (the page head \"SQUADRON, MOUNTED. 197\" follows the sentence). The length of the pace is not in this sentence. Quoted verbatim (checked against the text, OCR errors kept): [tmp/tl-02/acq/CAVTACT-1855b/cavalrytactics00deptgoog_djvu.txt offset 188658 (sha256 728c3c676a99)] \"at the walk, from 100 to 110 paces is passed over per minute, at tht ttot, from :^00 to 2:^0 per minute, and -U the gallop, about 300\"."
+ },
+ {
+  "source_id": "CAVTACT-COOPER-1861",
+  "locator": "tmp/tl-02/acq/CAVTACT-COOPER-1861/cooperscavalryta01coop_djvu.txt; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /miles an,? hour/",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "2 hit(s) in 1 record(s)/section(s). FILLS PART OF THE GAP: Cooper's Cavalry Tactics (New Orleans and Jackson 1861, a Confederate publication of the Cooke system), the Definitions of the paces, prints speeds in miles an hour for the three paces (the OCR damages \"three and a half\" as \"throe and a h ilf\"); the same page says the gallop is not applicable to general manoeuvre. Printed page 7 per the register of sources in app/data/anim3d/gait-sources.json (GS-COOPER-1861), not re-derived here. Quoted verbatim (checked against the text, OCR errors kept): [tmp/tl-02/acq/CAVTACT-COOPER-1861/cooperscavalryta01coop_djvu.txt offset 8853 (sha256 2f9d4a6fa36d)] \"The walk at the rate of throe and a h ilf to four miles an hour. The trot at eight miles and a half an, hour. The gallop at eleven miles an hour.\"."
+ },
+ {
+  "source_id": "CAVTACT-1841+1855+1861",
+  "locator": "tmp/tl-02/acq/CAVTACT-1841b/cavalrytactics02deptgoog_djvu.txt, tmp/tl-02/acq/CAVTACT-1841c/cavalrytactics03deptgoog_djvu.txt, tmp/tl-02/acq/CAVTACT-1855/cavalrytactics01deptgoog_djvu.txt, tmp/tl-02/acq/CAVTACT-1855b/cavalrytactics00deptgoog_djvu.txt, tmp/tl-02/acq/CAVTACT-1861a/cavalrytacticso00deptgoog_djvu.txt, tmp/tl-02/acq/CAVTACT-1861b/cavalrytactics04deptgoog_djvu.txt; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /miles\\s+(an|per|in an)\\s+hour|(yards|paces?)\\b.{0,30}\\b(in a|a|per)\\s+minute|per\\s+minute|(rate|speed)\\s+of\\s+the\\s+(walk|trot|gallop)/",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "5 hit(s) in 3 record(s)/section(s). Read: of the six Google scans of the United States Cavalry Tactics editions (1841 parts 2 and 3, 1855 parts 1 and 2, 1861 two volumes) the 5 hits are the dismounted quick-step cadence \"120 per minute\" (two hits, first part, 1855), the squadron paces of the second part (two hits, quoted in the first row) and \"the speed of the gallop\" of the 1861 charge paragraph 566 (no number). No other scan states a rate for a gait; the paces in miles an hour that Cooper's edition prints in its Definitions were not found by this pattern in any of the six scans (OCR of the first part of the 1855 edition is poor), so a reading of those Definitions in the United States text is NOT claimed."
+ },
+ {
+  "source_id": "FIELD-ART-1863",
+  "locator": "tmp/library/misc/cu31924030759330_djvu.txt; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /(walk|trot|gallop)[^.]{0,160}(yards|minutes?)/",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "8 hit(s) in 1 record(s)/section(s). The Instruction for Field Artillery 1863 (the Light Artillery Board, War Department order of 1 March 1863; app/data/anim3d/gait-sources.json GS-FA-1863 records pp. 42 and 47) prints the time of a horse over 400 yards at the walk, trot and gallop and the charge of cavalry against a battery in three phases; the 4 1/2 of the first passage is damaged in the OCR of the second (\"4^\") and is read from the first. Quoted verbatim (checked against the text, OCR errors kept): [tmp/library/misc/cu31924030759330_djvu.txt offset 86699 (sha256 0972bf8d2012)] \"it will move over the first 400 yards at a walk, approaching to a gentle trot, in about four and a half minutes ; it passes over the next 400 yards at a round trot, in a little more than two minutes; and over the last 200 yards at a gallop, in about half a minute\"; [tmp/library/misc/cu31924030759330_djvu.txt offset 93468 (sha256 0972bf8d2012)] \"yards at a walk, in 4^ minutes; at u trot, in 2 minutes; at a gallop, in 1 minnte\"."
+ },
+ {
+  "source_id": "ORDNANCE-1861",
+  "locator": "tmp/library/misc/ordnancemanualfo00unit_djvu.txt; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /\\b(trot|gallop)\\b.{0,100}(yards|miles|minute|hour)|(yards|miles|minute|hour).{0,100}\\b(trot|gallop)\\b/",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "1 hit(s) in 1 record(s)/section(s). The Ordnance Manual 1861 repeats the horse passage (the walk figure damaged in the OCR: \"4J\"): \"A horse travel.- the distance of 400 yards, at a walk, in 4J minutes; at a trot, in 2 minutes; at a gallop, in 1 minute\". Quoted verbatim (checked against the text, OCR errors kept): [tmp/library/misc/ordnancemanualfo00unit_djvu.txt offset 752709 (sha256 254660f50252)] \"at a trot, in 2 minutes; at a gallop, in 1 minute\"."
+ },
+ {
+  "source_id": "GIBBON-1860",
+  "locator": "tmp/library/misc/bub_gb_8FEkwTZd9FMC_djvu.txt; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /\\btrot\\b|\\bgallop\\b/",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "16 hit(s) in 1 record(s)/section(s). Of the 16 hits Gibbon's Artillerist's Manual gives the gallop of cavalry over 200 yards (one half minute) and, for a convoy, a trot rate in miles an hour (the figure damaged in the OCR as \"5 mile*\"; the convoy is a vehicle rate and is the subject of the proposed entry of round 15, register/proposed/cinema15, not of this gap); a figure \"0.66 yards per second\" for a gallop is damaged (a digit lost) and is not read. Quoted verbatim (checked against the text, OCR errors kept): [tmp/library/misc/bub_gb_8FEkwTZd9FMC_djvu.txt offset 855439 (sha256 da0b459001a0)] \"and cavalry at a gallop passes over the same space in £ minute.\"."
+ },
+ {
+  "source_id": "OR-27-1",
+  "locator": "OR Ser.I vol.27 pt.1 (tmp/library/or27/cu31924077699761_djvu.txt), pt.2 (tmp/library/or27/cu31924077728255_djvu.txt), limited to record(s) OR27-1-R336, OR27-1-R337, OR27-1-R338, OR27-1-R339, OR27-1-R340, OR27-1-R341, OR27-1-R342, OR27-1-R343, OR27-1-R344, OR27-1-R345, OR27-1-R346, OR27-1-R347, OR27-1-R348, OR27-1-R349, OR27-1-R350, OR27-1-R351, OR27-1-R352, OR27-1-R353, OR27-1-R354, OR27-1-R355, OR27-1-R356, OR27-1-R357, OR27-1-R358, OR27-1-R359, OR27-1-R360, OR27-1-R361, OR27-1-R362, OR27-1-R363, OR27-1-R364, OR27-1-R365, OR27-1-R366, OR27-1-R367, OR27-1-R368, OR27-1-R369, OR27-1-R370, OR27-1-R371, OR27-1-R372, OR27-1-R373, OR27-1-R374, OR27-1-R375, OR27-2-R565, OR27-2-R566, OR27-2-R567, OR27-2-R568, OR27-2-R569, OR27-2-R570, OR27-2-R571, OR27-2-R572, OR27-2-R573, OR27-2-R574, OR27-2-R575, OR27-2-R576, OR27-2-R577, OR27-2-R578; tools/bt/or27_find.py search (normalised view, running heads removed, page recovered); case-insensitive regex /at a (walk|trot|gallop)|miles an hour|miles per hour|rate of (march|speed)/",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "12 hit(s) in 10 record(s)/section(s). Read: of the 12 hits in the cavalry reports (R336 to R375 of part 1, R565 to R578 of part 2) all are charges \"at a gallop\" or \"at a trot\" or a column moving at a trot; none states a speed or a rate of march in miles an hour or yards a minute."
+ },
+ {
+  "source_id": "WHEELER-1863",
+  "locator": "archive.org/details/revisedsystemofc00whee (Wheeler, A Revised System of Cavalry Tactics, Mobile 1863), as cited in docs/battle-theatre/app/data/anim3d/gait-sources.json GS-WHEELER-1863; no file of it under tmp/ on this machine",
+  "date_searched": "2026-12-23",
+  "result": "unreachable",
+  "note": "not read: the text of Wheeler 1863 is not held on this machine (no OCR text or scan under tmp/); the passage recorded in app/data/anim3d/gait-sources.json (walk 3 3/4, trot 7 1/2, gallop 10 miles an hour; a half mile walked in 8 minutes) was NOT re-verified for this log; archive.org data hosts are refused by the proxy."
+ },
+ {
+  "source_id": "DIGITS2-KIT-DIGIT-SCAN",
+  "locator": "tmp/digits2/read/*.json, tmp/digits2/summary.json, tmp/digits2/worklist.json, tmp/digits2/pagemap.json; whitespace-normalised, hyphenation-joined plain-text search; case-insensitive regex /cavalry tactics|at a trot|at a gallop/",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hit(s). Read: no hit."
+ },
+ {
+  "source_id": "OR-27-1+OR-27-2+OR-27-3",
+  "locator": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf, cu31924077700262.pdf, cu31924077728255.pdf (the page images of the three parts)",
+  "date_searched": "2026-12-23",
+  "result": "unreachable",
+  "note": "not read as images: the three parts were searched through their OCR text (the rows above, the same volumes); the page images were not opened for this log, so every digit this log marks as damaged in the OCR (\"2^\", \"2i\", \"13.30\", \"July 9\") was NOT checked against the page image and no number was taken from a damaged digit."
+ }
+]
