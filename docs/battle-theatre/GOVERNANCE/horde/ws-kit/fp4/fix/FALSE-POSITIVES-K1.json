@@ -1,0 +1,9 @@
+[
+ {
+  "id": "us-1c:0626",
+  "rule": "FP3W_NAME_QUOTE_LAYER",
+  "reason": "The line is right as it stands. The note says the text layer prints \"[Clinton H.J Meneely\" where the scan prints \"[Clinton H.] Meneely\": the word 'Clinton' is printed correctly in the layer and on the scan (it is Major Clinton H. Meneely's given name, a man of another line), and only the bracket mark after 'H.' is misread. The rule compares every token of the layer string with the words that the line states and pairs 'Clinton' with 'Carrington' (value.name 'Edward Carrington') at a similarity of 0.71, a misprint of a word the line does not misprint: the quote's own entry for Carrington ('Lieutenant [Edward] Carrington, aide-de-camp') is clean. Narrowing: skip a token that the scan side of the same note sentence repeats unchanged, or a token that is not at the position of a change between the two readings.",
+  "where": "us-1c",
+  "line_checked": "difflib.SequenceMatcher ratio of 'clinton' and 'carrington' reproduced at 0.71 (the rule's threshold is 0.62); the quote holds 'Major [Clinton H.J Meneely' (the layer's misprint is the bracket) and 'Lieutenant [Edward] Carrington, aide-de-camp' (clean)"
+ }
+]
