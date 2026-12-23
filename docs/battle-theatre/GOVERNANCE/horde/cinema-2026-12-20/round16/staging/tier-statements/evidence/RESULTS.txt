@@ -1,0 +1,43 @@
+Runs of 2026-12-23 on the sparse worktree (origin/main-2hmypf at 1c0fcf2c) BEFORE and on a copy of it with the staged patch applied AFTER (apply_tier_statements.py --apply, all 10 edits).
+Gates: python3 -I tools/bt/gates/<gate>.py --root <root> --out <scratch>, through tools/horde/bench.sh. Records are in tmp/r16-4-tier (scratch, not committed).
+
+== Q23 (all of the gate, with the history layer and the app child): before 108 items, after 108 items
+   before: BLOCKED-INPUT 0, COVERED 0, FAIL 19, N/A 6, NOT-RUN 2, PASS 81
+   after:  BLOCKED-INPUT 0, COVERED 0, FAIL 12, N/A 8, NOT-RUN 2, PASS 86
+   Q23/Q23.2/data.site_bookmarks                FAIL   -> N/A   
+   Q23/Q23.2/data.site_memorials                FAIL   -> PASS  
+   Q23/Q23.2/data.site_tour_stops               FAIL   -> N/A   
+   Q23/Q23.2/env.ephemeris                      FAIL   -> PASS  
+   Q23/Q23.2/env.weather                        FAIL   -> PASS  
+   Q23/Q23.2/structures.state_schedule          FAIL   -> PASS  
+   Q23/Q23.2/terrain.ground                     FAIL   -> PASS  
+   items that did not change: 101 (the 12 FAIL left are all Q23.8: R16-2)
+   FAIL after: Q23.8/data.conflict_defaults, Q23.8/data.structures3d, Q23.8/data.vegetation, Q23.8/env.weather, Q23.8/kit.kit_specs, Q23.8/layer.kit_items, Q23.8/layer.unit.guns, Q23.8/layer.unit.strength, Q23.8/ledger.positions, Q23.8/structures.hospitals, Q23.8/structures.structures, Q23.8/units-map-marker
+
+== Q02 restricted to the seven classes (--classes): before 45 items, after 37 items
+   Q02.2/data.site_bookmarks                    FAIL     -> N/A      
+   Q02.2/data.site_tour_stops                   FAIL     -> N/A      
+   Q02.2/terrain.ground                         FAIL     -> PASS     
+   Q02.3/data.site_bookmarks                    N/A      -> None     
+   Q02.3/data.site_tour_stops                   N/A      -> None     
+   Q02.4/data.site_bookmarks                    N/A      -> None     
+   Q02.4/data.site_memorials                    N/A      -> FAIL     521 of 521 members fail: no premise claim ids (the reasoning names no documented claim) (521); no reasoning (521)
+   Q02.4/data.site_tour_stops                   N/A      -> None     
+   Q02.4/env.ephemeris                          N/A      -> FAIL     1 of 1 members fail: no premise claim ids (the reasoning names no documented claim) (1); no reasoning (1)
+   Q02.5/data.site_bookmarks                    N/A      -> None     
+   Q02.5/data.site_tour_stops                   N/A      -> None     
+   Q02.5/terrain.ground                         N/A      -> FAIL     1 of 1 members fail: no procedural block (1)
+   Q02.8/data.site_bookmarks                    N/A      -> None     
+   Q02.8/data.site_tour_stops                   N/A      -> None     
+   FAIL before 20, after 20 (the same classes still fail Q02 for other reasons; see README)
+
+== Q19: before 216 items (FAIL 129), after 208 items (FAIL 124)
+   Q19.2/data.site_bookmarks                    FAIL   -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.2/data.site_tour_stops                   FAIL   -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.3/data.site_bookmarks                    N/A    -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.3/data.site_tour_stops                   N/A    -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.4/data.site_bookmarks                    FAIL   -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.4/data.site_tour_stops                   FAIL   -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.5/data.site_bookmarks                    N/A    -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.5/data.site_tour_stops                   N/A    -> (not an item: the class is exempt, q19_claims.py l.173)
+   Q19.4/terrain.ground                         FAIL   -> COVERED  1 members are flagged with the flag shown and an entry for the second source; 0 have two independent sources

@@ -1,0 +1,138 @@
+{
+ "subject": "emmitsburg-road",
+ "row": {
+  "id": "S-110",
+  "object_printed": "Emmitsburg Road (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "RD-emmitsburg-road"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "OR27-1",
+   "NPS-CLR-CEMETERY"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-EMMITSBURG-R006 [official, stood_during]; DOBBIN-CLR-CEM [nps, built_before]. Meade (R006 p. 131): Third Corps videttes \"thrown forward on the Emmitsburg road\" on 2 July; the Cemetery CLR: the Dobbin house of 1776 stood \"on Emmitsburg Road\". Covers (own evidence): RD-003. Not scheduled here (damage and use are not a change of existence): the post-and-rail and worm fences beside it are FEN-emmitsburg-road (S-062).",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps, official)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "R-EMMITSBURG-R006",
+   "DOBBIN-CLR-CEM"
+  ],
+  "covers": [
+   "RD-003"
+  ],
+  "shares_id_only": [],
+  "unscheduled": "the post-and-rail and worm fences beside it are FEN-emmitsburg-road (S-062)"
+ },
+ "record_added": {
+  "id": "RD-emmitsburg-road",
+  "section": "CIN16-R16-3",
+  "kind": "road",
+  "name": "Emmitsburg Road",
+  "location": null,
+  "preexisting": true,
+  "exists_in_1863": true,
+  "description": "County road from Gettysburg to Emmitsburg (named in OR27-1-R006 p. 131; the Dobbin house of 1776 stood on it, NPS CLR Gettysburg National Cemetery)",
+  "role_in_battle": null,
+  "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-110",
+  "what_survives": null,
+  "dimensions": null,
+  "parse_status": "parsed",
+  "parts": [],
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred: new record written from the quoted sources of schedule row S-110",
+  "claim_support_verified": false,
+  "source_keys": [
+   "OR27-1",
+   "NPS-CLR-CEMETERY"
+  ],
+  "conflicts": [],
+  "gaps": [
+   "surface, width and grade not stated"
+  ],
+  "schedule_rows": [
+   "S-110"
+  ],
+  "evidence_ids": [
+   "R-EMMITSBURG-R006",
+   "DOBBIN-CLR-CEM"
+  ]
+ },
+ "record_schedule_rows": {},
+ "d3_links": {
+  "RD-003": {
+   "rec": "RD-emmitsburg-road",
+   "part": null,
+   "state_id": "RD-emmitsburg-road"
+  }
+ },
+ "evidence": [
+  {
+   "id": "R-EMMITSBURG-R006",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Meade, report (OR27-1-R006), 2 July (Third Corps front)",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R006, printed p. 131",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R006",
+   "page": 131,
+   "quote": [
+    "videttes were thrown forward on the Emmitsburg road"
+   ],
+   "file": null
+  },
+  {
+   "id": "DOBBIN-CLR-CEM",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg National Cemetery (Olmsted Center for Landscape Preservation), site history before 1863 (footnote 18: the Penn deed of 1793)",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan [held scan page marker(s): 34]",
+   "note": "The same report grants Dobbin \"a deed for the property by an agent for the Penn family\" in 1793.",
+   "source_key": "NPS-CLR-CEMETERY",
+   "file": "web/nps/NPS-CLR-CEMETERY/NPS-CLR-CEMETERY.txt",
+   "quote": [
+    "In 1774, Reverend Alexander Dobbin settled on the property and two years later built a substantial stone house on Emmitsburg Road (Steinwehr Avenue) at the foot of Cemetery Hill."
+   ],
+   "pdf_page_markers": [
+    34
+   ]
+  }
+ ]
+}

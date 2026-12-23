@@ -106,7 +106,7 @@ Official Records Part 1: reports R008, R009, R013, R129 to R157 (R149 Berdan, R1
 ## Not done
 
 1. The gaps above; for nine regiments no history was found by title (searches of 2026-11-16); the 20th Indiana has no report of its own.
-2. The absent and aggregate cells of the enlisted table of Craft's return of 30 June (printed in worn type: absent 263 or 287, aggregate 560 or 536) are not entered; the figures for duty (270) and present (273) add and are entered.
+2. The absent and aggregate cells of the enlisted table of Craft's return of 30 June (printed in worn type: on the scan, read at 300 dpi, April reads :06 and 74!, June reads 263 and 560, which do not add to the printed present total of 273; no figure is chosen) are not entered; the figures for duty (270) and present (273) add and are entered.
 3. No company-level strength or casualty list was entered; Stevens's list of the 1st Regiment's casualties by company is used for its officers (0338 and the officer lines) and not line by line.
 4. The 114th Pennsylvania's "about sixty muskets" after the battle (Rauscher) and the 124th's "150 men with muskets" after Chancellorsville-to-Williamsport (Weygant) are not entered: they are not of the days of the battle.
 5. The Confederate reports (OR27-2, OR27-3) were searched by the units' names and a few dress words only.

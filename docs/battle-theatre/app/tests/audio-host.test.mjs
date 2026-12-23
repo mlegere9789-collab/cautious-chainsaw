@@ -16,7 +16,7 @@ function mockContext() {
   const param = (v = 0) => ({ value: v, target: undefined, setValueAtTime() { }, linearRampToValueAtTime() { }, setTargetAtTime(x) { this.target = x; }, cancelScheduledValues() { } });
   const node = (extra = {}) => { const n = { listeners: [], connect(d) { log.conn.push([n, d]); return d; }, disconnect() { n.disconnected = true; }, addEventListener(t, f) { if (t === 'ended') n.listeners.push(f); }, ...extra }; log.nodes.push(n); return n; };
   const ctx = { sampleRate: 44100, currentTime: 100, state: 'running', outputLatency: 0.04, baseLatency: 0.01, destination: node({ isDest: true }),
-    createGain() { return node({ gain: param(1) }); }, createConvolver() { return node({ buffer: null }); }, createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); },
+    createGain() { return node({ gain: param(1) }); }, createConvolver() { return node({ buffer: null }); }, createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); }, createWaveShaper() { return node({ curve: null, oversample: 'none' }); },
     createBuffer(ch, n, sr) { const d = new Float32Array(n); return { numberOfChannels: ch, length: n, sampleRate: sr, duration: n / sr, getChannelData: () => d, copyToChannel(a) { d.set(a); } }; },
     createBufferSource() { const s = node({ buffer: null, loop: false, playbackRate: param(1), isSrc: true, start(t, o) { log.started.push({ t, o }); s.didStart = true; }, stop() { log.stopped++; s.didStop = true; }, onended: null }); log.sources.push(s); return s; },
     createBiquadFilter() { return node({ type: '', frequency: param(), Q: param() }); }, createPanner() { return node({ positionX: param(), positionY: param(), positionZ: param(), panningModel: '' }); }, createStereoPanner() { return node({ pan: param() }); },
@@ -70,7 +70,7 @@ test('stop frees everything too and the host can start again (one context at a t
 test('mixer: master, music, effects, voices and mute are real gain nodes between the engine and the destination; levels apply to the right channel only', async () => {
   const { A, ctx, log } = await mk(); await A.start(); const M = A.mixer;
   const to = (a, b) => log.conn.some(([x, y]) => x === a && y === b);
-  assert.ok(to(M.master, M.mute) && to(M.mute, ctx.destination), 'master -> mute -> destination'); assert.ok(to(A.audio.engine.limiter, M.master), 'the engine output ends in the master');
+  assert.ok(to(M.master, M.mute) && to(M.mute, ctx.destination), 'master -> mute -> destination'); assert.ok(to(A.audio.engine.limiter, A.audio.engine.ceilPre) && to(A.audio.engine.ceilPre, A.audio.engine.ceiling), 'limiter -> ceiling stage'); assert.ok(to(A.audio.engine.ceiling, M.master), 'the engine output (after the ceiling stage) ends in the master');
   for (const c of H.CHANNELS) assert.ok(to(M.chan[c], A.audio.engine.dryBus), `${c} bus feeds the engine dry bus`);
   assert.equal(M.master.gain.value, H.taper(0.8)); assert.equal(M.mute.gain.value, 1);
   A.setLevel('master', 0.5); assert.equal(M.master.gain.target, 0.25); A.setLevel('music', 0.3); assert.equal(M.chan.music.gain.target, H.taper(0.3)); assert.equal(M.chan.effects.gain.target, 1);
