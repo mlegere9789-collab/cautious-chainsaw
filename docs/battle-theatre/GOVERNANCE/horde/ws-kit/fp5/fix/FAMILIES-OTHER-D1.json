@@ -1,0 +1,39 @@
+{
+ "_doc": "FP5 fix lane D1: hits of the families of lane D1 in groups that other lanes own (probe of the 26 groups with tools/bt/kit_evidence_fp2d1.py at the snapshot 48b1fc57 + the lane's own fixes). The rules that fire here (FP5D1_ROLE_BATTALION_UNPRINTED, FP5D1_OCR_CORRECTION_UNNAMED) stand at warning in kit_evidence_rules.ADVISORY until the owners of these groups have read the lines; the coordinator promotes them.",
+ "FP5D1_ROLE_BATTALION_UNPRINTED": {
+  "lines": [
+   "us-2c-1d:0029",
+   "us-2c-1d:0032",
+   "cs-art-2c:0016"
+  ],
+  "why": "value.role says the unit is a battalion where the quote of the organization table prints no 'battalion' (second reader of us-2c-2d3d:0099 named us-2c-1d:0029 and 0032 as siblings; cs-art-2c:0016 'listed as the commander of the battalion in the table' found by the probe: read the table on the scan before changing it)"
+ },
+ "FP5D1_OCR_CORRECTION_UNNAMED": {
+  "lines": [
+   "army-hq:0009"
+  ],
+  "why": "ocr_corrected quote ('PEOVOST-MARSHAL-QENEEAL.' to 'PROVOST-MARSHAL-GENERAL.') whose note names no token of the correction"
+ },
+ "FP5D1_CHECK_SUM_FALSE": {
+  "lines": [],
+  "why": "0 hits outside lane D1 (us-5c:0138 '1 of the Staff row + 133 + 28 + 19 + 19 = 200' adds up; the rule does not read partial sums)"
+ },
+ "FP5D1_SCAN_NOT_HELD_VOLUME": {
+  "lines": [],
+  "why": "0 hits outside lane D1 (the other 'no scan of the volume is held' sentences name volumes whose scan is not held)"
+ },
+ "FP5D1_FALSE_SENTENCE": {
+  "lines": [],
+  "why": "0 hits outside lane D1"
+ },
+ "row_label_sentence": {
+  "lines": [
+   "us-3c-1d:0104 (damaged label 'Sharoahooters' of the 2d United States Sharpshooters: the layer prints it; seen by lane C3 of FP4 for the other rows, read this one)"
+  ],
+  "why": "88 lines of the other 21 groups carry 'the OCR lost / lacks the row label'; their label words (state, arm and place words, fuzzy 0.75) were searched in the layer window of the block: 0 hits except the damaged 'Sharoahooters' of us-3c-1d:0104. The variant of us-cav:0147 (the layer prints the label with another ordinal: '6th United States' for the 5th) is not visible to a check, because the layer's label is the label of the neighbouring row: the lines whose label is an ordinal with a state or an arm (us-5c:0122-0126, 0130, 0131, us-6c:0120-0147, us-11c, us-2c-1d, us-3c-2d) were not re-read against the scan by lane D1"
+ },
+ "p450_killed_21_vs_layer_31": {
+  "lines": [],
+  "why": "lines whose offset, anchor or as_of_basis lies on OR27-1 p. 450: us-2c-2d3d:0206, 0207, 0301, 0361 (all D1) and cs-hood:0153, 0172 (OR27-2 offsets, not p. 450 of part 1); the only figure of the page that the layer misprints is 31 killed in us-2c-2d3d:0301, which carries 21 with image_read (crop viewed: 'making the loss in both actions 21 killed and 44 wounded')"
+ }
+}
