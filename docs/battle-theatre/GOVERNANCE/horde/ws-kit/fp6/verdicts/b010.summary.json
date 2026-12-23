@@ -1,0 +1,26 @@
+{
+ "batch": "b010",
+ "lines": 68,
+ "ok": 61,
+ "defect": 3,
+ "borderline": 4,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-5c:0149",
+  "us-5c:0143",
+  "us-art-reserve-horse:0119"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0141",
+  "us-12c:0103",
+  "us-12c:0121",
+  "us-cav:0170"
+ ],
+ "unreadable_detail": "none: all 68 lines are rows of the Return of Casualties OR27-1-R013 (printed pp. 176-187 = pdf pages 200-211 of tmp/kit-plan/or27-pdf/cu31924077699761.pdf); each page was rendered at 300 dpi and read by eye; p. 175 (division staff row), Meade p. 116 and Geary p. 825 were read on the scan too; the other cross-pages cited by notes (OR27-1 pp. 478, 531, 543, 558-559, 581, 659, 690, 741, 758-759, 773, 872, 885, 892-895, 943, 956, 992) were checked in the held text layer only.",
+ "method": "every value cell checked against the scan row and against the printed aggregate, the printed brigade/division total and the column sums of the block; every quote located in the text layer (labels, lost labels, misreads); every note and waiver sentence (page, unit, lost-label claims, citations, character counts of waivers) checked against the layer and the cited reports; tier read against DEC-QC19-TIER and the label_read convention of names_findings.",
+ "families": {
+  "scan_values": "all 68 rows read correctly (no misread digit in a value; the smeared cells fixed by printed aggregates/totals)",
+  "layer_label_swap": "us-5c:0143 and us-5c:0149 (the layer's ]3th label is the 12th PR row of Fisher's block, not the 13th of McCandless's)",
+  "wrong_unit_anchor": "us-art-reserve-horse:0119 (cavalry 1st New Jersey row as anchor of a battery)"
+ }
+}
