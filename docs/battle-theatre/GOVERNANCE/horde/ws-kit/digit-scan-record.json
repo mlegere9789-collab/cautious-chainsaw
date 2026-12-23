@@ -22017,6 +22017,46 @@
    "crop_sha256": "e264b30e496775f1298c2eb5b29ecf97793cb1df11b6080c74adb71850ad8924",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0301.png",
    "method": "300 dpi render of the volume page viewed by the probe lane (FP6 G1) against the layer line; tesseract on the crop for the second engine"
+  },
+  "us-3c-1d:0388": {
+   "sha": "7399a88ce40585d4",
+   "page": 53,
+   "source_id": "us-3c-1d:0375",
+   "pdf_page": 71,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "seventy- five",
+     "printed": "seventy-five",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "a1cb671bf5484056c5eb4c18eceb16b7639aa3afa64b115fd85d99183621bc6e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0388.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 71 of historyofonehund00craf.pdf, printed page 53; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'seventy-five' (hyphen, one line) where the text layer prints 'seventy- five'; DEC-OCR-NAME (spelled number); DEC-CRAFT-APPLY-READ"
+  },
+  "us-3c-1d:0393": {
+   "sha": "58c4ff0310f9ed2f",
+   "page": 127,
+   "source_id": "us-3c-1d:0375",
+   "pdf_page": 145,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "o",
+     "printed": "sixteen",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "18838a1f79747ceec895696a921013cf519e891d71cef7dcceddd24d669e9b62",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0393.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 145 of historyofonehund00craf.pdf, printed page 127; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'two hundred and sixteen men with guns for duty' where the text layer prints 'two hundred and o men with cjms lor duty'; DEC-OCR-NAME (spelled number); DEC-CRAFT-APPLY-READ"
   }
  },
  "note_readings": {
@@ -26505,6 +26545,52 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp6e1-or27p1-p469-harris.png",
    "crop_sha256": "744bf4e1b8361ec656aad55f217c71e639d9c912a38038e1df218c98acefe2a9",
    "about": "FP6 lane E1: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "craft-p112-enlisted": {
+   "source": "us-3c-1d:0375",
+   "page": 112,
+   "pdf": "tmp/digits2/pdf/historyofonehund00craf.pdf",
+   "pdf_page": 130,
+   "dpi": 300,
+   "box": [
+    1900,
+    480,
+    3800,
+    1430
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0390",
+    "us-3c-1d:0391",
+    "us-3c-1d:0392"
+   ],
+   "what_the_scan_prints": "the enlisted table of the return, columns Apr. 30 and June 30: For duty 477 and 270, Extra duty 7 and 3, Sick 19 and none, In arrest 3 and none, Total 506 and 273, Absent :06 (a blotted digit) and 263, Aggregate 74! (a blotted digit) and 560; 270 + 3 = 273, and 273 + 263 is not 560",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/craft-p112-enlisted.png",
+   "crop_sha256": "064934e51c78ffd78afc142896cc7af6cdee022ba96310b8671e90fdc1a61039",
+   "about": "DEC-CRAFT-APPLY-READ: the Craft scan (acquired 2026-12-24) read for the notes of the lines that stood on the text layer alone; read on the crop at 300 dpi"
+  },
+  "craft-p112-officers": {
+   "source": "us-3c-1d:0375",
+   "page": 112,
+   "pdf": "tmp/digits2/pdf/historyofonehund00craf.pdf",
+   "pdf_page": 130,
+   "dpi": 300,
+   "box": [
+    500,
+    5250,
+    1950,
+    6000
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0390",
+    "us-3c-1d:0391",
+    "us-3c-1d:0392"
+   ],
+   "what_the_scan_prints": "the officers' table of the return, columns Apr. 30 and June 30: For duty 25 and 13, Extra duty 1 and none, Sick none, Absent 3 and 11, Total 29 and 24",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/craft-p112-officers.png",
+   "crop_sha256": "b597e7e90ba1b29166dd66f891950581055087280742bd0c8d918c2177a9881c",
+   "about": "DEC-CRAFT-APPLY-READ: the Craft scan (acquired 2026-12-24) read for the notes of the lines that stood on the text layer alone; read on the crop at 300 dpi"
   }
  }
 }
