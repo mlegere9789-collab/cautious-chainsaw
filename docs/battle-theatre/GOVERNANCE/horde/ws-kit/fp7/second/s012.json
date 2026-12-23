@@ -1,0 +1,329 @@
+[
+ {
+  "id": "cs-art-2c:0106",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0106",
+   "unit_id": "cs-2c-res-art",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "total": 19
+    },
+    "missing": {},
+    "total": 22,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     3,
+     19,
+     null,
+     22
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total Reserve Artillery"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 343,
+   "offset": 1274390,
+   "quote": "Total* 3 19 22",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 349,
+    "dpi": 170
+   },
+   "note": "The Addenda return of casualties in the Army of Northern Virginia at the battle of Gettysburg, July 1-3 (four columns: killed, wounded, captured or missing, aggregate) as printed on p. 343; the figures were read from the scan. The row follows Nelson's Battalion, whose rows and total are blank (footnote: loss, if any, not of record); the Reserve Artillery total equals Brown's Battalion. The unit was not engaged on 1 July: Dance's report has the First Virginia Artillery 'arrived on the ground on the evening of July 1, too late to participate in the engagement of that day' (OR27-2-R532 p. 604); Nelson's report has his battalion of the Reserve Artillery 'reached Gettysburg with my command Wednesday evening, July 1' (R533 p. 605), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "anchor": [
+    {
+     "text": "3,853 RESERVE ARTILLERT. Brown's Battalion. Hupp^s (Virginia)",
+     "offset": 1273735
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0106",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "quote_label_vs_row",
+    "what_is_wrong": "Quote \"Total* 3 19 22\" is the text layer's order: the figures follow the label of Nelson's Battalion Total*, whose cells are blank on the scan; the figures belong to the row Total Reserve Artillery printed below it. The note says the row follows Nelson's Battalion but, unlike cs-early:0092, does not say the layer puts the figures after Nelson's Total* label.",
+    "proposed_correction": "Add to the note that the layer prints the figures 3 19 22 after the label Total* of Nelson's Battalion (blank on the scan) and that the row label Total Reserve Artillery is lost to the layer; or quote the heading Nelson's Battalion as line 0092 does.",
+    "source_passage_evidence": "p. 343 scan (pdf 349): Nelson's Battalion Total* cells are blank; Total Reserve Artillery 3 | 19 | . | 22 on its own row."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0054",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0054",
+   "unit_id": "cs-corse-hanover-junction",
+   "field": "commander",
+   "value": {
+    "name": "Corse",
+    "rank": "Brigadier General",
+    "rank_printed": "Brigadier- General",
+    "order": 1
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-21",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R430",
+   "printed_page": 362,
+   "offset": 1342853,
+   "quote": "General Corse, who had been hurried forward with his brigade to secure the Gaps",
+   "note": "Longstreet's report of the march to the Gaps after the battle (about 21 July 1863) names Brigadier-General Corse with his brigade; it says nothing of the brigade or its commander on 1 to 3 July, when it stayed at Hanover Junction.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Longstreet's passage on the march to the Gaps names no day: about 21 July 1863 is the reading of that narrative that the note gives (the line is tier inferred), and the tokens the rule found belong to returns printed after it."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0054",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_fact_not_in_quote_or_anchor",
+    "what_is_wrong": "Note states that the brigade \"stayed at Hanover Junction\" on 1 to 3 July; neither the quote nor an anchor of this line prints that (Longstreet p. 362 names Corse only on the march to the Gaps). The fact is documented on the sibling line cs-pickett:0053 (SHSP-04 p. 85) but not cited here.",
+    "proposed_correction": "Cite the sibling line / Taylor's statement in the note, or drop \"when it stayed at Hanover Junction\".",
+    "source_passage_evidence": "OR27-2 p. 362: \"Brigadier- General Corse, who had been hurried forward with his brigade to secure the Gaps\" (no word on Hanover Junction)."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0066",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0066",
+   "unit_id": "cs-1c-pickett-garnett",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03T13:30/1863-07-03T14:30",
+    "scope": "brigade, during the cannonade before the advance",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 20
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R441",
+   "printed_page": 385,
+   "offset": 1424716,
+   "quote": "During the shelling, we lost about 20 killed and wounded.",
+   "note": "Peyton's report; 'about 20'. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "anchor": [
+    {
+     "text": "Pa., July 3. Notwithstanding the long and severe marches made by",
+     "offset": 1424180
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0066",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "fact_in_value_not_in_quote_or_anchor",
+    "what_is_wrong": "value.period 1863-07-03T13:30/14:30 and the scope \"during the cannonade\" rest on the sentence before the quote (\"a most terrific cannonading, which opened at 1.30 p. m., and was kept up without intermission for one hour\"); neither the quote nor the one anchor (the report heading \"Pa., July 3. Notwithstanding the long and severe marches\") nor the note carries it.",
+    "proposed_correction": "Add an anchor on \"cannonading, which opened at 1.30 p. m., and was kept up without intermission for one hour\" and say in the note that the period is read from that sentence (13.30 to 14.30).",
+    "source_passage_evidence": "OR27-2 p. 385, Peyton: \"...a most terrific cannonading, which opened at 1.30 p. m., and was kept up without intermission for one hour. During the shelling, we lost about 20 killed and wounded.\""
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0065",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0065",
+   "unit_id": "CS.ART.Morris",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "light 12-pounders",
+      "count": 4,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 4,
+    "state": "engaged",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R469",
+   "printed_page": 458,
+   "offset": 1701371,
+   "quote": "Page Fry Carter Reese Dance Watson . . . Smith . . . Hupp Graham . . Garber . . . Tanner . . Green Milledge . Carpenter. Raine Brown Dement",
+   "image": {
+    "pdf_page": 464,
+    "dpi": 260
+   },
+   "note": "Gregory's table of guns engaged and ammunition expended at Gettysburg (p. 458) lists the battery under its captain, Page (Morris Artillery: Carter p. 603, casualty table p. 342); the kind of guns and the total are read from the scan. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_numbers": "the table of guns engaged is scrambled in the OCR (the columns of the kinds of guns are detached from the battery names); the counts were read from the scanned page 458"
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0065",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_citation_not_printed",
+    "what_is_wrong": "Note cites \"Morris Artillery: Carter p. 603\"; Carter's report on p. 603 names Captain [R. C. M.] Page and \"Page's battery\" but does not print the name Morris Artillery (that is printed on p. 342 and in the organization table p. 288).",
+    "proposed_correction": "Cite p. 342 and the organization table for the name Morris Artillery, and Carter p. 603 only for Page's battery in the battalion.",
+    "source_passage_evidence": "OR27-2 p. 603: \"Captains [R. C. M.] Page and [W. J.] Reese\"; p. 342: \"Page's (Virginia) battery (Morris Artillery)\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0081",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0081",
+   "unit_id": "CS.ART.Louisiana_Guard",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two 10-pounder Parrotts",
+      "count": 2,
+      "type_id": "10pdr_parrott"
+     },
+     {
+      "printed": "two 3-inch Yankee rifles",
+      "count": 2,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ],
+      "note": "printed as 3-inch Yankee rifles"
+     }
+    ],
+    "total": 4,
+    "state": "engaged",
+    "scope": "battery",
+    "note": "one Parrott was disabled early in the action by a shot lodged half way down the bore"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R479",
+   "printed_page": 497,
+   "offset": 1850728,
+   "quote": "I liad four guns in the engagement (two 10-pounder Parrotts and two 3-inch Yankee rifles).",
+   "note": "Green's own report; the OCR prints 'liad' for 'had'. It agrees with Gregory's table (OR27-2 p. 458). The quoted passage and its anchors give no day; 1 July 1863 is the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "A. Green, Louisiana Guard Artillery. Camp near",
+     "offset": 1849811
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0081",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "note_says_no_day_printed",
+    "what_is_wrong": "Note says the quote and anchors give no day and that 1 July is \"not a day the report prints near the quotation\"; Green's report prints \"we arrived before the town of Gettysburg ... on Wednesday afternoon\" (1 July) and \"My loss that day\" in the same account, and the sibling line cs-art-2c:0126 (same report) carries that as an as_of_basis. This line has no as_of_basis. Also value.note \"disabled early in the action ...\" is from the sentence after the quote and is in no anchor.",
+    "proposed_correction": "Replace the note sentence by the report's own reckoning (Wednesday afternoon = 1 July, next sentence \"Thursday evening, July 2\"), add as_of_basis as on cs-art-2c:0126, and anchor the sentence \"Early in the action, one of the Parrott guns was disabled by a shot too large lodging half way down the bore\".",
+    "source_passage_evidence": "OR27-2 p. 497, Green: \"Leaving York on Tuesday morning [June 30], we arrived before the town of Gettysburg with General Early's division on Wednesday afternoon\"; \"Early in the action, one of the Parrott guns was disabled\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0214",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0214",
+   "unit_id": "cs-2c-rodes-ramseur-14nc",
+   "field": "commander",
+   "value": {
+    "name": "Joseph H. Lambeth",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03",
+     "detail": "the command devolved upon him"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R521",
+   "printed_page": 591,
+   "offset": 2198979,
+   "quote": "Col. R. T. Bennett, commanding, and Bvt. Second Lieut. J. D. McLester, wounded on July 3, at which time the command devolved upon myself.",
+   "supersedes": "cs-rodes:0054",
+   "anchor": [
+    {
+     "text": "action of the Fourteenth North Carolina troops in the",
+     "offset": 2196891
+    },
+    {
+     "text": "Maj. J. H. Lambeth, Fourteenth North Carolina",
+     "offset": 2196732
+    }
+   ],
+   "note": "The quote prints the name without the given name Joseph; the full name Joseph H. Lambeth is printed in another passage of the same source. The line is inferred: the given name Joseph is read from another passage, not from the quote or an anchor.",
+   "derived_from": [
+    "cs-rodes:0054"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0214",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "false_note_sentence",
+    "what_is_wrong": "Note says \"The quote prints the name without the given name Joseph\"; the quote prints no name at all (the writer is \"myself\"). The surname form J. H. Lambeth is in the anchor (report heading \"Maj. J. H. Lambeth\"); the given name Joseph is printed in the organization table (OR27-2 p. 287, \"Maj. Joseph H. Lambeth\").",
+    "proposed_correction": "Rewrite: the quote names no one (\"myself\"); the report heading (anchor) prints Maj. J. H. Lambeth and the organization table p. 287 prints Maj. Joseph H. Lambeth.",
+    "source_passage_evidence": "OR27-2 p. 591: \"...wounded on July 3, at which time the command devolved upon myself.\" signed \"J. H. LAMBETH, Major, Commanding Fourteenth North Carolina Troops.\""
+   }
+  ]
+ }
+]
