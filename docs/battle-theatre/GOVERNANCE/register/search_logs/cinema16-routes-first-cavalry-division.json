@@ -1,0 +1,37 @@
+[
+ {
+  "source_id": "OR-27-1",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; regex /Buford.{0,300}(Emmitsburg|Fairfield)|(Emmitsburg|Fairfield).{0,200}Buford/ and the reports OR27-1-R007, R336, R337, R338, R339, R340",
+  "date_searched": "2026-12-23",
+  "result": "found (town named), negative (for a road name)",
+  "note": "The Itinerary (R007 p. 144), Buford (R337 p. 926) and Devin (R339 p. 938) put the brigades \"via Emmitsburg\" to Gettysburg on 30 June; Buford \"turned my column toward Emmitsburg\" and \"was soon on my proper road\". No report prints a road name for 30 June (the earlier recheck of POS-A-CV1-003 removed the name for that reason)."
+ },
+ {
+  "source_id": "OR-27-1",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; R337 p. 922 dispatch and R340 Merritt p. 943",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "Buford's dispatch names \"the Emmitsburg road this side of Marsh Creek\"; Merritt, from Emmitsburg on 2 July, \"the Gettysburg road\". The road from Emmitsburg to Gettysburg is the gazetteer's Emmitsburg Road by the concordance's name form (inferred)."
+ },
+ {
+  "source_id": "BL-3",
+  "locator": "local OCR text of Battles and Leaders vol. 3, section BL3-S028 (Hunt, \"The First Day at Gettysburg\"), p. 272, regex /Boonsboro.{0,400}Fairfield/",
+  "date_searched": "2026-12-23",
+  "result": "found (read in full)",
+  "note": "\"had early on the morning of the 29th crossed into and moved up the Cumberland valley via Boonsboro' and Fairfield with those of Gamble and Devin, and on the afternoon of Tuesday, June 30th, ... entered Gettysburg\": the road via Fairfield is the 29 June leg; no road is printed for 30 June. The ledger's reading as a conflicting road of approach is not borne out."
+ },
+ {
+  "source_id": "NY-GB-1902-v3, NY-GB-1900",
+  "locator": "local OCR texts of the state volumes (PA1, PA1B, PA2, NY1, NY2, NY3, ME, MI, FOX, BL3) searched with tools/bt/statevol_find.py (same normalisation); NY3-S019 (6th NY Cavalry), NY3-S020 (8th NY Cavalry), NY3-S021 (9th NY Cavalry), PA2-S028 (17th Pa Cavalry)",
+  "date_searched": "2026-12-23",
+  "result": "found (town named), negative (for a road name)",
+  "note": "6th NY: \"Frederick and Emmitsburg to Gettysburg, which we reached on June 30th\"; 8th NY: entered Gettysburg leading the First Brigade, bivouac near the Seminary on the left of the Cashtown Pike (a position in the field); no arrival road named."
+ },
+ {
+  "source_id": "all held texts of tmp/library except tmp/library/medical",
+  "locator": "python scan, whitespace-collapsed: Buford near June 30 / Tuesday (34 hits), Buford near Emmitsburg road/pike (14 hits)",
+  "date_searched": "2026-12-23",
+  "result": "found (road for the division)",
+  "note": "Bachelder, The Story of the Battle of Gettysburg (1904): \"Up from the south, at break of day, on June 30th, Buford's cavalry advanced by the Emmettsburg road\"; Maine at Gettysburg (1898), commission narrative, p. 5~6: Buford's division \"approaching Gettysburg June 30th, on the\" Emmitsburg Road (OCR Enunitsburg). Conflicting: Bachelder, Gettysburg: What to See (1889) p. 30: \"moved out from Emmitsburg to go to Gettysburg via Fairfield\" and \"seen coming in from the south\". Others (Pierce 1914, Duncan, Annals of the War, the History of Adams County 1886, Hoke) print arrival hours and the move out on the Chambersburg road, no approach road."
+ }
+]
