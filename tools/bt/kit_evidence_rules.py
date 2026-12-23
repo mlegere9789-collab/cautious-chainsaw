@@ -122,6 +122,7 @@ GROUP_CODES = GROUP_CODES + ('DERIVED_ON_ALTERNATIVE',)          # judged over t
 # Day-read rules (QC sweep 4, day re-read): the level at which each new rule reports under --strict. An 'error' rejects the line; a 'warning' is listed (code of the rule) and the line is kept.
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
 # Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
+RULE_CODES = RULE_CODES + ('FP4C3_NOTE_OCR_MISPRINTS_UNNAMED', 'FP4C3_ROW_LABEL_LOST_FALSE', 'FP4C3_HEADING_NAMES_SILENT', 'FP4C3_UNIT_ONLY_HEADING_FALSE', 'FP4C3_NOTE_EDIT_HISTORY', 'FP4C3_PAGE_END_MISSING', 'FP4C3_NAME_QUOTE_NO_IMAGE_READ', 'FP4C3_PAGE_NULL_HELD', 'FP4C3_FALSE_SENTENCE')          # FP4 fix lane C3 (kit_evidence_fp2c3.py)
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
@@ -138,6 +139,7 @@ ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')    
 ADVISORY = ADVISORY + ('SHARE_NOT_PRINTED',)     # FP2 fix lane R: three share lines (cs-hood:0211, us-2c-2d3d:0367, 0562) still hit (DEC-PROMOTE-FP2); NOTE_LINE_ID_POINTER is an error
 ADVISORY = ADVISORY + ('FP2X2_SHARE_MOST_UNPRINTED',)     # FP3 fix lane X2: us-5c:0242 to 0244 and us-6c:0254 (groups of other lanes) still hit (fp3/fix/FAMILIES-OTHER-X2.json); the coordinator promotes it by emptying FP2X2_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('FP3T_SCOPE_NAMES_DAY', 'FP3T_MARKER_NOT_MONUMENT', 'FP3T_DATELINE_LAYER_13')     # FP3 fix lane T: lines of us-1c ids 0400 and above (lane U) and us-2c-2d3d:0155 still hit (fp3/fix/FAMILIES-OTHER-T.json); the coordinator promotes them once those lines are fixed
+ADVISORY = ADVISORY + ('FP4C3_NOTE_OCR_MISPRINTS_UNNAMED', 'FP4C3_UNIT_ONLY_HEADING_FALSE', 'FP4C3_NAME_QUOTE_NO_IMAGE_READ', 'FP4C3_PAGE_NULL_HELD')     # FP4 fix lane C3: lines of groups of other lanes still hit (fp4/fix/FAMILIES-OTHER-C3.json); the coordinator promotes them by emptying FP4C3_WARNING_CODES and this entry
 
 
 def level(code):
