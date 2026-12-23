@@ -890,6 +890,31 @@ def fp1b_tests():
        and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
 
 
+def fp2s_tests():
+    import kit_evidence_fp2s as Q
+    import kit_evidence_rules as RU
+    ok('FP2 lane S: the nine rules are in the contract and the rule codes; the one that still has hits in another group is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2S_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-early:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2S_EARLY_PAGE_SPAN / FP2S_NOTE_GAP_LINE_POINTER / FP2S_PAGE_NOT_GIVEN / FP2S_FALSE_SENTENCE fire on their sentence only',
+       cs(waive_rules={'ASOF_WIDE': 'so the declared span 4 to 11 June (p. 236 to p. 238) is kept'}) == ['FP2S_EARLY_PAGE_SPAN'] and not cs(waive_rules={'ASOF_WIDE': 'so the declared span 4 to 11 June (p. 237 to p. 238) is kept'})
+       and cs(note='No statement was found (see the gap line).') == ['FP2S_NOTE_GAP_LINE_POINTER'] and not cs(note='No statement was found in the held texts searched.')
+       and cs(note='the page is not given by the text file') == ['FP2S_PAGE_NOT_GIVEN']
+       and cs(note="the rest of the army's arms were still the old calibre .69 smooth-bore") == ['FP2S_FALSE_SENTENCE'] and not cs(note="most of the army's arms were still the old calibre .69 smooth-bore"))
+    ok('FP2S_COLONEL_RANK_WORD: the colonel sentence on a lieutenant colonel is a hit, on a colonel it is not',
+       cs(note='the Eighteenth Georgia prints the colonel here', value={'rank': 'Lieutenant Colonel'}) == ['FP2S_COLONEL_RANK_WORD'] and not cs(note='the Sixteenth Georgia prints the colonel here', value={'rank': 'Colonel'}))
+    ok('FP2S_TABLE_CLAUSE_OFF_TABLE: the table clause on a report line is a hit, on a table row it is not',
+       cs(basis='report_text', value={'detail': Q.TABLE_CLAUSE + ' (x): y'}) == ['FP2S_TABLE_CLAUSE_OFF_TABLE'] and not cs(basis='organization_table', value={'detail': Q.TABLE_CLAUSE + ' (x): y'}))
+    ok('FP2S_SURNAME_NOT_IN_QUOTE: the surname sentence with the surname outside the quote is a hit, inside it is not',
+       cs(note='The quote prints the surname; x', quote='that officer', value={'name': 'A. G. Jenkins'}) == ['FP2S_SURNAME_NOT_IN_QUOTE'] and not cs(note='The quote prints the surname; x', quote="Jenkins' men", value={'name': 'A. G. Jenkins'}))
+    ok('FP2S_FIELD_RETURN_HEADING: the damaged-heading sentence without the scan reading is a hit',
+       cs(note='row of the field return, whose own heading the text layer prints damaged ("JLT.Y 20")') == ['FP2S_FIELD_RETURN_HEADING'] and not cs(note="whose own heading the text layer prints damaged; the scan prints 'FIELD RETURN FOR JULY 20.'"))
+    ok('FP2S_EARLY_SPAN_10_JUNE: an Early sentence of the span without the 10 June anchor is a hit, with it not',
+       cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms') == ['FP2S_EARLY_SPAN_10_JUNE'] and not cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms', anchor=[{'text': 'The official tri-monthly report of my division of the 10th of June, made at this place,', 'offset': 586631}]))
+
+
 def fp1h_tests():
     import kit_evidence_fp1h as Q
     import kit_evidence_rules as RU
@@ -1151,6 +1176,7 @@ def main():
     fp1g_tests()
     fp1a_tests()
     fp1h_tests()
+    fp2s_tests()
     fp1b_tests()
     fp1d_tests()
     fp1f_tests()

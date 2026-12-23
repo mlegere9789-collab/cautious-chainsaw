@@ -387,6 +387,15 @@ ERRORS.update([
     ('FP1H_NOTE_QUOTATION_INSIDE_REPORT', 'a note that calls Shepard\'s flag paragraph (R552 p. 647) a quotation inside another officer\'s report or quoted as written by the brigade\'s regimental commander: it is Shepard\'s own account (FP1 lane H)'),
     ('FP1H_ALEXANDER_PAGE_ADDS', 'a note on Alexander\'s table of the reorganized army that says the page adds that the figures are the returns of May 31: the sentence is the first of the next page, p. 369 (FP1 lane H; warning while cs-anderson and cs-early hold hits)'),
     ('FP1H_BENNING_ORDER', 'a note that says Benning\'s report puts the order to attack, which he received from Hood, at 2 or 3 p. m.: the report prints that Hood informed him that the division was about to attack (FP1 lane H)'),
+    ('FP2S_EARLY_PAGE_SPAN', "a waiver or note that puts Early's 4 June to 11 June account at 'p. 236 to p. 238': the sentence of 4 June is on p. 237, p. 236 opens the chapter (FP2 lane S, DEC-FP2S-EARLYPAGES)"),
+    ('FP2S_NOTE_GAP_LINE_POINTER', "a note, value note or waiver that sends the reader to 'the gap line': a pointer at another line reads as nothing in the shipped text; say what the searches found (FP2 lane S, DEC-FP1D-NOTEPOINTER)"),
+    ('FP2S_COLONEL_RANK_WORD', "a note that says the table 'prints the colonel here' on a line whose value.rank is not Colonel (FP2 lane S)"),
+    ('FP2S_TABLE_CLAUSE_OFF_TABLE', "a value.detail that opens with the organization-table clause 'Read from the table entries that follow the heading' on a line that is not an organization-table row (FP2 lane S)"),
+    ('FP2S_SURNAME_NOT_IN_QUOTE', "a note that says 'The quote prints the surname' where no word of the quote is the surname of value.name (FP2 lane S; warning while us-2c-2d3d holds hits)"),
+    ('FP2S_PAGE_NOT_GIVEN', "a note that says the text file gives no page ('the page is not given by the text file') where the running heads of the held text give it (FP2 lane S)"),
+    ('FP2S_FIELD_RETURN_HEADING', "a note of a row of the field return of 20 July 1863 (OR27-2 p. 291) that says the heading is damaged in the text layer without saying that the scan prints 'FIELD RETURN FOR JULY 20.' (FP2 lane S)"),
+    ('FP2S_EARLY_SPAN_10_JUNE', "a line that quotes one of Early's three sentences of the Culpeper stay with the span 4 to 11 June and no anchor on the division's report 'of the 10th of June' (FP2 lane S, DEC-FP1H-EARLYSPAN)"),
+    ('FP2S_FALSE_SENTENCE', 'a note, value note or waiver that holds a sentence that the second readers of FP2 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2s.py names each and what the source prints) (FP2 lane S)'),
 ])
 WARNINGS = collections.OrderedDict([
     ('CONTEXT_DAYTOKEN_MISREAD', 'an as_of_basis context that quotes a dateline whose day the text layer misprints (qc24/DAYTOKENS.json marks it misread): the context is there for the month and the year of a bare day, the day of the dateline is not used; a context cannot be corrected with image_read, so the line carries the warning (DEC-QC24B-CONTEXTQUOTE)'),
