@@ -1,0 +1,537 @@
+{
+ "snapshot": "origin/main-2hmypf bce5329c (FP3 fix lane X2, before the fixes)",
+ "lines": {
+  "FP2X2_MARCH_WAIVER_AFTER_BATTLE": {
+   "type": "evidence",
+   "id": "army-hq:0108",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "bare feet",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "the Confederate has no ambition to imitate the regular soldier; in spite of his bare feet, his ragged clothes, his old rug and tooth-brush in his button-hole he looks self-confident"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472595,
+   "quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+   "note": "Fremantle, entry headed 9th July (Thursday), at Hancock on the Potomac after the retreat: he sets the Confederate against the Northern troops he saw there; bare feet, ragged clothes, an old rug and a tooth-brush in the button-hole. The entry is headed 9th July (Thursday) and prints no year; 1863 is the year of the journey the diary records and 9 July 1863 was a Thursday, so as_of is that day. The speaker names 'the Confederate' as a type, not a body; inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title; the entry is of the march into Pennsylvania). 9 July 1863 was a Thursday."
+   }
+  },
+  "FP2X2_SHARE_MOST_UNPRINTED": {
+   "type": "evidence",
+   "id": "us-3c-2d:0184",
+   "unit_id": "us-3c-2d-burling-2nh",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Springfield rifled muskets",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "most",
+      "note": "the model (1855 or 1861) is not stated"
+     }
+    ],
+    "exchange": "smoothbore muskets for Springfield rifled muskets, soon after the first Bull Run battle (p. 8); on about the same date as 5 September 1861 (p. 43)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-22/1861-09-05",
+   "source_id": "us-3c-2d:0004",
+   "report_id": null,
+   "offset": 110156,
+   "quote": "the smoothbore muskets being exchanged for Springfield rifled muskets",
+   "note": "Haynes (1896): \"On about the same date\" as the arrival of recruits on 5 September 1861. The history's account of the muster-in (p. 8) says the exchange came \"soon after the first Bull Run battle\". The sentence dates the exchange of muskets only as 'on about the same date' as the arrival of recruits on 5 September, printed before the quote: a hedged date, so the line stays inferred. as_of runs from 22 July 1861, the day after the first Bull Run battle (21 July 1861, the day the roster of the same book prints for the wounds of the battle) after which the book dates the exchange (p. 8, 'soon after the first Bull Run battle'), to 5 September 1861, the day of the recruits' arrival to which the sentence hedges ('On about the same date', p. 43): both ends are declared bounds of the hedged statements, not days the book prints for the exchange.",
+   "anchor": [
+    {
+     "text": "Twenty-sixth Pennsylvania and Second New Hampshire regiments. The Second",
+     "offset": 108260
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-09-05",
+     "offset": 109685,
+     "text": "September 5th the regiment received its first installment of recruits, a",
+     "context": {
+      "offset": 112423,
+      "text": "Bladensburg, October 25, 1861, having been taken"
+     }
+    }
+   ],
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start, 22 July 1861, is the day after the first Bull Run battle (21 July 1861), after which the book says the exchange came (p. 8); the end, 5 September 1861, is the day of the recruits' arrival to which 'On about the same date' refers (p. 43); both are declared bounds of hedged statements, not day tokens of the quote."
+   }
+  },
+  "FP2X2_NAME_INITIAL_FOR_FULL": {
+   "type": "evidence",
+   "id": "us-3c-2d:0083",
+   "unit_id": "us-3c-2d-brewster-120ny",
+   "field": "commander",
+   "value": {
+    "name": "John R. Tappen",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "change": {
+     "event": "assumed_command"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S025",
+   "printed_page": 819,
+   "offset": 1087144,
+   "quote": "He was succeeded in command by that fearless soldier, John Rudolph Tappen",
+   "supersedes": "us-3c-2d:0049",
+   "note": "Address on the 120th New York in New York at Gettysburg (vol. 2), p. 819. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July 1863: the address narrates the advance of the Third Corps at 4 o'clock in the afternoon, the breaking of Graham's angle about 6 o'clock and the regiment holding 'until after 7 o'clock', when Colonel Westbrook received his second wound and Major Tappen succeeded him; the Third Corps was not engaged on 1 July.",
+   "anchor": [
+    {
+     "text": "mitted by  Major  Tappen  to  the  hands  of  Sergt.",
+     "offset": 1093188
+    }
+   ],
+   "derived_from": [
+    "us-3c-2d:0049"
+   ]
+  },
+  "FP2X2_POINT_VALUE_OPEN_NOTE": {
+   "type": "evidence",
+   "id": "us-3c-2d:0179",
+   "unit_id": "us-3c-2d-burling-5nj",
+   "field": "strength",
+   "value": {
+    "low": 188,
+    "high": 188,
+    "men": "not_stated",
+    "scope": "regiment"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-3c-2d:0134",
+    "us-3c-2d:0131"
+   ],
+   "note": "Monument inscription of the 5th New Jersey (NJ-FINAL-1891): \"total, 94 — being one-half the number engaged\"; twice 94 is 188. An inference from the inscription, not a printed figure. The 94 is the total of the inscription, alternative C of its conflict set; the other two alternatives (the return of casualties and Woolsey's report) print the same total 94 with another split of killed and wounded, so the figure 188 does not depend on the alternative. Woolsey's report prints that the loss 'was very nearly 50 per cent. of the whole number engaged', so the number engaged is 188 or slightly more; no upper bound is printed and none is carried."
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "army-hq:0032",
+   "unit_id": "US.SUP.TEAMSTER",
+   "field": "roster",
+   "value": {
+    "designation": "Wagon trains of the Army of the Potomac (teamsters and wagoners)",
+    "kind": "group",
+    "place": "trains assembled at Westminster, Md.",
+    "engaged": "no"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R024",
+   "printed_page": 221,
+   "offset": 725492,
+   "quote": "The wagon trains and all im,pedimenta had been assembled at Westminster",
+   "note": "Ingalls's report on the trains: they were parked at Westminster during the battle; it names no teamsters as such. The quote prints 'The wagon trains' but not 'of the Army of the Potomac' nor 'teamsters and wagoners'; the army is the one whose quartermaster's department the report (headed 'Headquarters Army of the Potomac' and signed by its chief quartermaster) describes. The quote names the wagon trains; the line is inferred because the sentence states no day and the trains 'had been assembled' at Westminster by an unstated time. The quote prints the wagon trains of the army, not the men who drove them: the unit, the teamsters and wagoners, is read from Ingalls's report on the trains (OR27-1-R024 p. 221), which names the trains and no man.",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote states no day; the July 1 of the preceding sentences dates the headquarters and the opening of the battle, while the trains \"had been assembled\" at Westminster by an unstated time and stayed there, so as_of stays the span of the battle."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0123",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "accoutrements",
+   "value": {
+    "items": [
+     {
+      "printed": "40 rounds of ammunition in their boxes and 20 about their persons",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "40 rounds in the boxes, 20 about the person, by order of the headquarters of the army"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 1428971,
+   "quote": "In accordance with orders from headquarters Army of the Potomac, the troops carried 40 rounds of ammunition in their boxes and 20 about their persons. In addition to this, they carried an eight days’ supply ‘of marching rations, three of cooked in their haversacks, and five of hard bread, coffee, and sugar in their knapsacks—fresh beef being supplied on the hoof as it was required.",
+   "note": "Report of the chief quartermaster of the Third Corps, 24 May 1863, on the Chancellorsville marches: by orders from the headquarters of the Army of the Potomac the troops carried 40 rounds in their boxes and 20 about their persons. The order is the army's; the report speaks of the Third Corps. Inferred; the campaign is that of late April and early May 1863, not that of July. as_of runs from 29 April 1863, the first day the report prints for the corps' movement ('Wednesday, the 29th ultimo', the report being dated 24 May), to 24 May 1863, the date of the report, a bound that the line declares; the volume is held as a text layer only (no scan), so the day tokens are the layer's reading.",
+   "as_of": "1863-04-29/1863-05-24",
+   "as_of_basis": [
+    {
+     "day": "1863-05-24",
+     "offset": 1426593,
+     "text": "May 24, 1863"
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0125",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "one great-coat, one extra shirt, one extra pair of drawers and one extra pair of stockings; some regiments in part retained their blankets; average weight about 30 pounds besides arms and accouterments",
+      "item_id": null,
+      "share": "most",
+      "note": "the sentence says that 'few carried more than this' and that some regiments in part retained their blankets"
+     }
+    ],
+    "statement": "clothing limited to one great-coat, one extra shirt, one pair of drawers and one pair of stockings"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 1429514,
+   "quote": "They were limited to one great-coat, one extra shirt, one extra pair of drawers, and one extra pair of stockings, and few carried more than this, though some regiments in part retained their blankets. Therefore the average weight carried by the men, independent of their arms and accouterments, I judge to be about 30 pounds.",
+   "note": "Report of the chief quartermaster of the Third Corps, 24 May 1863: for the Chancellorsville marches the men were limited to one great-coat, one extra shirt, one extra pair of drawers and one extra pair of stockings, 'few carried more than this'; the principal stock of clothing had been stored at Potomac Creek by order before the movement. Third Corps; inferred; the campaign is that of April and May 1863. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. as_of runs from 29 April 1863 to 24 May 1863, two bounds that the line declares and that are not days of the carrying: the inclosure prints no day on which the rations were carried. 29 April is the day on which the corps' trains moved to Franklin's crossing ('on Wednesday, 29th'); the corps itself was ordered to move on the Thursday afternoon that follows (30 April), and 24 May is the date of the report, not the end of the carrying. The volume is held as a text layer only (no scan), so the day tokens are the layer's reading.",
+   "conflict": {
+    "key": "default.union.infantry|dress|pack-state|sources",
+    "alt": "B"
+   },
+   "as_of": "1863-04-29/1863-05-24",
+   "as_of_basis": [
+    {
+     "day": "1863-05-24",
+     "offset": 1426593,
+     "text": "May 24, 1863"
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "The statement is of the corps' marches of the Chancellorsville operations: the report prints 'Wednesday, the 29th ultimo' (29 April, the day the corps' trains moved to Franklin's crossing; the corps was ordered to move on the Thursday afternoon after it, 30 April) before the quote and is dated May 24; the span is from that 29 April to the date of the report."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0198",
+   "unit_id": "us-12c-2d-greene-60ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Enfield rifles",
+      "weapon_id": "p1853_enfield",
+      "share": null,
+      "note": "a wounded Confederate's words to the regiment's lieutenant colonel"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-09-18",
+   "source_id": "us-12c:0171",
+   "report_id": null,
+   "offset": 399288,
+   "quote": "The Sixtieth New York.\" \" Damn your Enfield Rifles ! See there,\" pointing to a frightful wound in his arm.",
+   "note": "Eddy (1864) on the field of Antietam: a wounded Confederate addressed Lieutenant Colonel Brundage of the Sixtieth New York; Eddy then speaks of the Enfield as the regiment's rifle. the passage begins 'On the 18th, I visited several of the hospitals' (the day after the battle), so 18 September 1862, not the 17th. Tier inferred and no share stated: the quote is a wounded Confederate's remark about the Enfield and the author's comment on its effect; it does not say what arms the regiment carried.",
+   "anchor": [
+    {
+     "text": "On the 18th, I visited several of the hospitals",
+     "offset": 399012
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-2d:0177",
+   "unit_id": "us-3c-2d-burling-2nh",
+   "field": "strength",
+   "value": {
+    "low": 354,
+    "high": 354,
+    "men": "officers_and_men",
+    "scope": "regiment",
+    "officers": 24,
+    "enlisted": 330,
+    "text_figure": "24 commissioned officers and 330 rifles"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R175",
+   "printed_page": 573,
+   "offset": 2008849,
+   "quote": "with 24 commissioned officers and 330 rifles.",
+   "note": "Bailey's report (OR27-1-R175 p. 573): reporting to Graham at 3 p.m. with 24 commissioned officers and 330 rifles; \"8 of the total number equipped absent\" fell out later. 354 is the sum; the 330 are called rifles.",
+   "anchor": [
+    {
+     "text": "Edward L. Bailey, Second New Hampshire Infantry. Near Gettysburg,",
+     "offset": 2008195
+    },
+    {
+     "text": "of the part taken by my regiment on the 2d instant in the battle at this place, commencing",
+     "offset": 2008364
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-2d:0119",
+   "unit_id": "us-3c-2d",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {
+     "officers": 3,
+     "enlisted": 263
+    },
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "division",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded",
+       "missing"
+      ],
+      "total": 2088,
+      "officers": 171,
+      "enlisted": 1917
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R158",
+   "printed_page": 534,
+   "offset": 1862025,
+   "quote": "was 2,088, of wliom 171 ■were officers and 1,917 enlisted men. The missing numbered 3 officers and 263 enlisted men",
+   "note": "Humphreys's report (OR27-1-R158 pp. 533-534) of the loss of the division in the action of 2 July; \"I append a tabular list of the loss\", with a footnote \"See revised statement, p. 178\" (the return: 2,092 for 1 to 4 July, with 11 on the staff). The quote prints the loss of the division as \"was 2,088, of whom 171 were officers and 1,917 enlisted men\" and the missing separately, without naming killed or wounded: killed, wounded and missing are the carried reading of \"loss\"; the kinds are not printed. The OCR prints \"wliom\" and a stray square before \"were\". Source conflict: other statements of the same losses give a different figure (alternatives of one conflict set); no default.",
+   "anchor": [
+    {
+     "text": "of my division (Second Division, Third Corps) during",
+     "offset": 1844314
+    }
+   ],
+   "conflict": {
+    "key": "us-3c-2d|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1851754,
+     "text": "I accordingly retraced my steps, and marched by the route I have heretofore indicated, bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg and eastward of the Ernmitsburg road.",
+     "context": {
+      "offset": 1844134,
+      "text": "the Potomac, August 16, 1863. Colonel: I submit"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-2d:0189",
+   "unit_id": "us-3c-2d-carr-11ma",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new gray uniforms sent by the State committee",
+      "item_id": null,
+      "share": "all",
+      "note": "First Bull Run, 21 July 1861"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-17/1861-07-21",
+   "source_id": "us-3c-2d:0001",
+   "report_id": null,
+   "offset": 38186,
+   "quote": "We were dressed in our new gray uniforms, which had been sent us by the State committee",
+   "note": "Hutchinson (1893), on the march to the first battle of Bull Run: after 'On July 16, orders were received to leave camp next day' the regiment 'took up the line of march in the afternoon' of the next day and 'did not reach the brigade until three o'clock in the morning, and, after a brief bivouac of one hour, was again upon the march. We were dressed in our new gray uniforms'; the page after it says 'July 20 found our regiment bivouacked near the village of Centreville'. The passage names no day for the dress; it is read as worn from the march of the 17th and 18th to the battle of 21 July 1861 that the book's next sentence gives ('at the first battle of Bull Run, one of our own regiments opened fire upon us'), so the line is inferred. The dress of July 1863 is not stated.",
+   "anchor": [
+    {
+     "text": "moved out 22 ELEVENTH MASSACHUSETTS VOLUiNTEERS. in the",
+     "offset": 36891
+    }
+   ],
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the start 17 July 1861 is the 'next day' after 'On July 16, orders were received to leave camp next day' (the day the march began in the afternoon); the book prints no '17th'; the end 21 July is the day of the first battle of Bull Run named by the following sentence"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-2d:0041",
+   "unit_id": "us-3c-2d-brewster-72ny",
+   "field": "commander",
+   "value": {
+    "name": "John S. Austin",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549305,
+   "quote": "72d New York: Col. John S. Austin. Lieut. Col. John Leonard.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR text of the row is garbled (read from the scan, p. 160): '7Sd New York: Col. John S. Austin. Lieut. Col. John Leonard.'."
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-2d:0072",
+   "unit_id": "us-3c-2d-brewster",
+   "field": "commander",
+   "value": {
+    "name": "J. Egbert Farnum",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 3,
+    "from": "1863-07-23",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-23"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-23",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R169",
+   "printed_page": 561,
+   "offset": 1966014,
+   "quote": "At this time General Spinola fell, seriously wounded, and the command of the brigade devolved upon me by seniority.",
+   "note": "Farnum's report of 27 July, inclosed in Brewster's (OR27-1-R169 p. 561); the quoted sentence does not print the name; the person is identified by the report's heading and by Brewster's lead-in, which prints \"The operations of the brigade on July 23, 24, and 25, including the action at Wapping Heights, are detailed in the following report of Col. J. Egbert Farnum, then commanding the brigade\" (p. 561, 2,453 characters before the quotation). The quoted sentence itself names no day and no place; as_of is 23 July 1863, the first of the days that the lead-in prints, and the sentence is the wounding of Spinola in the advance on that day.",
+   "anchor": [
+    {
+     "text": "report of Col. J. Egbert Farnum, then commanding the brigade : Hdqrs. Excelsior (Second) Brig.",
+     "offset": 1963669
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0181",
+   "unit_id": "us-12c-2d-greene-78ny",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 200,
+    "men": "not_stated",
+    "scope": "regiment"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R310",
+   "printed_page": 864,
+   "offset": 3042850,
+   "quote": "Having commanded this regiment the first time in action (its strength being not more than 200)",
+   "note": "Hammerstein's report: the strength of the regiment \"not more than 200\", an upper bound; the low figure 0 only holds the range open and is not a statement. The quoted passage and its anchors give no day; the report is headed 'the engagement on July 2, 3, and 4' and narrates the morning of the 2d (about 6 o'clock) and the night of the 2d to the 3d ('From 9 p. m. till 1 a. m.') before the quote, so as_of is those two days; the figure is that of the regiment in the whole engagement.",
+   "anchor": [
+    {
+     "text": "Herbert von Hammerstein, Seventy-eighth New York Infantry. LiTTLESTOWN, Pa.,",
+     "offset": 3038497
+    }
+   ],
+   "hedge": {
+    "word": "not more than",
+    "bound": "upper"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0193",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "sutlers, hostlers, visitors, etc., were scurrying to the rear"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 942,
+   "offset": 29892,
+   "quote": "All the loose elements of the army, sutlers, hostlers, visitors, etc., were scurrying to the rear as fast as their legs or horses could carry them.",
+   "note": "New York at Gettysburg (1902), vol. 3 (p. 942), in the narrative of a New York regiment of the Twelfth Corps on Culp's Hill: the breastworks were completed 'about noon of the 2d of July' and 'From that time until 4 p. m.' the troops were resting quietly 'when suddenly an artillery duel ... burst upon us' ('nearly 100 cannon'); the writer saw 'all the loose elements of the army, sutlers, hostlers, visitors, etc.' scurrying to the rear. The writer's own sentences put the duel at about 4 p. m. on the 2d ('The breastworks were completed about noon of the 2d of July. From that time until 4 p. m. ... when suddenly an artillery duel ... burst upon us'), but the duel of nearly a hundred guns that he describes does not agree with the record of the cannonades of 2 and 3 July, and the passage prints no year, so the line carries no day. Inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0181",
+   "unit_id": "us-12c-2d-greene-78ny",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 200,
+    "men": "not_stated",
+    "scope": "regiment"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R310",
+   "printed_page": 864,
+   "offset": 3042850,
+   "quote": "Having commanded this regiment the first time in action (its strength being not more than 200)",
+   "note": "Hammerstein's report: the strength of the regiment \"not more than 200\", an upper bound; the low figure 0 only holds the range open and is not a statement. The quoted passage and its anchors give no day; the report is headed 'the engagement on July 2, 3, and 4' and narrates the morning of the 2d (about 6 o'clock) and the night of the 2d to the 3d ('From 9 p. m. till 1 a. m.') before the quote, so as_of is those two days; the figure is that of the regiment in the whole engagement.",
+   "anchor": [
+    {
+     "text": "Herbert von Hammerstein, Seventy-eighth New York Infantry. LiTTLESTOWN, Pa.,",
+     "offset": 3038497
+    }
+   ],
+   "hedge": {
+    "word": "not more than",
+    "bound": "upper"
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "lane": "W",
+ "probe_over": "all 26 groups (7,047 evidence lines)",
+ "families": {
+  "FP3W_NAME_QUOTE_LAYER (a note says the text layer reads a word that is a misprint of a name or rank word the line states, and the quote keeps it without image_read)": {
+   "hits_in_other_groups": [
+    "us-12c:0012",
+    "us-2c-2d3d:0023",
+    "us-2c-2d3d:0028",
+    "us-2c-2d3d:0035",
+    "us-2c-2d3d:0056",
+    "us-2c-2d3d:0067",
+    "us-2c-2d3d:0082",
+    "us-2c-2d3d:0197",
+    "us-3c-2d:0053",
+    "us-6c:0077",
+    "us-6c:0115"
+   ],
+   "status": "probe hits, not read against the scans; some are false positives (us-2c-2d3d:0035 \"Brigcule\", us-6c:0077 \"Col.-Nelson\"); the rule is a warning in lane W (FP3W_WARNING_CODES) until the owners of those groups correct or waive them"
+  },
+  "FP3W_SUPERSEDE_OTHER_EVENT (a commander line supersedes a line of another non-null change.event)": {
+   "hits_in_other_groups": [
+    "cs-anderson:0230 (supersedes cs-anderson:0161, event other -> wounded, same day 1863-07-23; the second reader marked it \"not read\")"
+   ],
+   "status": "warning in lane W"
+  },
+  "FP3W_SPLIT_DIGIT_TOKEN (a figure split by the layer in a text quote)": {
+   "hits_in_other_groups": [
+    "cs-hood:0072 (\"15 9th\", quote_mode image_row: a table row; the rule exempts image rows; not read)"
+   ],
+   "status": "no hit outside image rows; error"
+  },
+  "FP3W_FALSE_SENTENCE (13 sentences rewritten in lane W)": {
+   "hits_in_other_groups": [],
+   "status": "no line outside us-2c-1d and us-3c-1d holds one of the 13 sentences"
+  },
+  "taken_into_action / went into the engagement with an ASOF_REPORT_DAY waiver and a span (read against DEC-QC23-MOMENT)": {
+   "hits_in_other_groups": [
+    "us-1c:0273 (inscription: total loss, number engaged)",
+    "us-2c-2d3d:0165 (entered that fight, the sentence names both days)",
+    "us-2c-2d3d:0182 (took into battle 350, the whole part of the unit)",
+    "us-3c-2d:0162 (went into the engagement with 255 muskets, whole battle)"
+   ],
+   "status": "read: whole-battle counts of an address or inscription, not a count at the moment of going in on a day the report prints (unlike us-2c-1d:0149, Kelly, changed to 2 July); kept, not changed (not my groups)"
+  },
+  "return-of-casualties rows with a smeared cell not named in the note (DEC-QC23-BLOTCELL)": {
+   "hits_in_other_groups": [],
+   "status": "in lane W the rows of pp. 175, 177 and 178 (pdf 199, 201, 202) were read against the scan and 20 lines now name their cells (two more already did); the rows of the same return in other groups (OR27-1 pp. 173-183: us-1c, us-2c-2d3d, us-3c-2d, us-5c, us-6c, us-12c) were NOT probed: a smeared cell needs the scan"
+  },
+  "source record NY-GB-1900-v2 (kit/evidence/sources.json) titled \"New York at Gettysburg (1900) vol. 2\"": {
+   "hits_in_other_groups": [
+    "sources.json NY-GB-1900-v2 title and cite say (1900); the title page of the held volume prints \"Final Report on the Battlefield of Gettysburg, Vol. II, Albany: J. B. Lyon Company, Printers, 1902\" (the id stays; the year in the title and cite should read 1902)"
+   ],
+   "status": "shared file, not edited by lane W"
+  }
+ },
+ "probed_without_hit_in_lane_W_groups": [
+  "false \"scan not held\" waivers (SCAN_HELD_* rules: 0)",
+  "\"July 3\" for Lockwood's \"July 2\" (no Lockwood line in the two groups)",
+  "\"evening\" for \"afternoon\" (read in FP2 lane Q: none false)",
+  "notes that say no day is printed where the quote prints one (12 hits in 26 groups; in the two groups only us-2c-1d:0336/0337, fixed; us-2c-1d:0377 and us-3c-1d:0304 speak of the count, not the quote: true)",
+  "documented tier without a unit name (TIER_UNIT: 0)",
+  "as_of wider than the unit's own report (ONEDAY_REPORT_WIDE: 0 after the fixes)",
+  "I./J. name-letter misprints (no line where the quote's initial differs from the value's)",
+  "OR27-1 p. 450 killed count 21 against the layer's 31 (b008): no line of the two groups has printed_page 450, report R112 or an offset within 9,000 characters of the Curtis report (probe: 0 hits)"
+ ]
+}

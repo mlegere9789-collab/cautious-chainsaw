@@ -1,0 +1,26 @@
+# FP3 fixes, lane X2 (army-hq, us-3c-2d, us-12c)
+
+Scope: the 38 ids of `fp3/fix/IDS-X2.json` (17 confirmed defects, 19 confirmed borderline lines, 2 unreadable lines) and the families that the second readers named as siblings, probed over every line of the three groups. Record: this file, `APPLIED-X2-VERIFY.jsonl` (57 rows, one per changed id, each re-read against its source after the write), `APPLIED-X2-KEPT.jsonl` (10 rows: what was kept and why), `CHANGED-IDS-X2.json`, `UNREADABLE-X2.json`, `FAMILIES-OTHER-X2.json`, decisions DEC-FP3X2-*, QC-SWEEP-4-LOG.md ('FP3 fixes, lane X2'), three new lines of us-12c (0299, 0300, 0301), one withdrawn line (us-12c:0263), five 300 dpi crops `digit-reads/us-3c-2d-0036/0037/0040/0041/0042.png` with their `digit-scan-record.json` entries, rules `tools/bt/kit_evidence_fp2x2.py` (tests `tests/governance/test_kit_evidence_fp2x2.py`, fixture `tests/governance/fixtures/fp2x2_defect_lines.json`).
+
+Every edit was made on a scratch copy of the evidence file; both checkers (plain and `--strict`, `--coverage --require-complete`) exited 0 on the copy (army-hq 229 lines, 49 of 49 pairs; us-3c-2d 226 lines, 130 of 130; us-12c 296 lines, 204 of 204) before the file was replaced.
+
+| what | found | fixed | kept | unreadable | ids |
+|---|---|---|---|---|---|
+| confirmed defects of the id list | 17 | 17 | 0 | 0 | army-hq:0032, 0099, 0100, 0102, 0125, 0193; us-12c:0181, 0263 (withdrawn, replaced by us-12c:0299), 0283 (+0300), 0284 (+0301); us-3c-2d:0119, 0177, 0179, 0183, 0186, 0187, 0194 |
+| confirmed borderline lines of the id list | 19 | 19 | 0 (five parts kept, see APPLIED-X2-KEPT.jsonl) | 0 | army-hq:0069, 0087, 0108, 0109, 0110, 0114, 0123; us-12c:0140, 0163, 0198, 0210, 0264, 0265; us-3c-2d:0041, 0072, 0083, 0159, 0162, 0189 (as_of or weapon_id of 0087, 0140, 0162, 0198, 0264, 0265 kept as declared conventions; the notes were fixed) |
+| unreadable | 2 | 0 | 2 | 2 | us-12c:0268 (583), 0269 (739): the Maryland Monument Commission report is not held as a scan; layer reading kept and not claimed (DEC-FP3X2-SCANLESS). army-hq:0125's 30 pounds (OR-25-1) is also the layer's reading and the note says so |
+| FAMILY: 'the entry is of the march into Pennsylvania' waiver on the entries of 9 July | 4 | 4 | 2 (the 25 June entries army-hq:0111, 0112 are true) | 0 | army-hq:0108, 0109, 0110, 0149 |
+| FAMILY: a layer reading put in the scan's mouth ('The OCR text of the row is garbled (read from the scan, p. 160)') | 16 | 16 | 0 | 0 | us-3c-2d:0032 to 0037, 0040 to 0044, 0056 to 0060; five carry a digit that the scan corrects (7Sd 72d, 7Qth 70th): image_read added to 0037, 0040, 0041, 0042, and 0036 cut to its label with image_read |
+| FAMILY: share most/majority/minority with no word of quantity | 2 | 2 | 4 (shares from a printed count of companies) | 0 | army-hq:0102 item 1, us-3c-2d:0184 (us-12c:0284 share null by its own ruling) |
+| FAMILY: window of a line read from a day that yields neither bound / a window that cuts the stay | 6 | 6 | 0 | 0 | us-3c-2d:0183, 0186, 0187; army-hq:0099, 0100; us-3c-2d:0159 |
+| FAMILY: 'no upper bound is printed' beside a point value | 1 | 1 | 0 | 0 | us-3c-2d:0179 |
+| FAMILY: an initial where the quote prints the whole name | 1 | 1 | 0 | 0 | us-3c-2d:0083 |
+| FAMILY: note sentence of a sibling line (rations) on a clothing line | 1 | 1 | 0 | 0 | army-hq:0125 (0124 is the rations line: true) |
+| FAMILY: OR27-1 p. 450 (killed 21 on the scan, 31 in the text layer) | 0 | 0 | 0 | 0 | no line of the three groups is on p. 450; the four lines of us-2c-2d3d on it are in FAMILIES-OTHER-X2.json |
+| FAMILY: 'no day printed' notes where a day is printed (16 candidate lines read) | 0 | 0 | 0 | 0 | the days printed near the quotes are those the notes name |
+| FAMILY: Lockwood's 'July 2' misprinted 'July 3' | 0 | 0 | 0 | 0 | every note that cites the day says that the layer misprints it |
+| FAMILY: 'July 3' / 'evening' for 'afternoon', name-letter misprints I./J., dpi errors, documented tier with no unit name, as_of wider than the unit's own report | 0 | 0 | 0 | 0 | probed with the tools' own rules (all error level, 0 hits at the snapshot) and by token probes over the three groups: no further line |
+
+Rules (tools/bt/kit_evidence_fp2x2.py, DEC-FP3X2-RULES): FP2X2_FALSE_SENTENCE (hits at the snapshot in the three groups: army-hq 4, us-12c 2, us-3c-2d 20; after: 0), FP2X2_MARCH_WAIVER_AFTER_BATTLE (4: 0), FP2X2_NAME_INITIAL_FOR_FULL (1: 0), FP2X2_POINT_VALUE_OPEN_NOTE (1: 0), FP2X2_SHARE_MOST_UNPRINTED (1: 0; hits in other groups: us-5c:0242, 0243, 0244, us-6c:0254, so it stands at warning in this lane and the coordinator promotes it). Selftest checks and the pytest file with a fixture of the pre-fix lines.
+
+Ids left open: none of the 38. Remaining facts for the coordinator: (1) the (137th New York, flag_or_instrument) kit-field pair holds no line and no stamped gap after us-12c:0263 was withdrawn (the gap tool was not run; the (unit, field) coverage is unchanged); (2) `GOVERNANCE/claim_ledger.json` still lists CL-KIT-us-12c:0263 and has no row for us-12c:0299 to 0301 (it is rebuilt by `tools/bt/build_claim_ledger.py`, as for every lane since QC-27); (3) the REPORT.md of the three groups carry the line counts of earlier rounds.
