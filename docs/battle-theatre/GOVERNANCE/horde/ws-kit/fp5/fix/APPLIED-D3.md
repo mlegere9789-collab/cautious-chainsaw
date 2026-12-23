@@ -22,6 +22,6 @@ All 57 were changed. Defects: cs-art-3c:0068, cs-cav:0161, 0175, 0233, cs-early:
 
 ## Not done / limits
 - Kept: see APPLIED-D3-KEPT.jsonl (cs-art-2c:0022, whose stray marks its note declares).
-- The crop-token tables were not rebuilt for the 20 new crops; the checker reads them with the engines.
+- The crop-token tables (qc26/CROPTOKENS.json, qc27/CROPTOKENS2.json) were extended by the 20 new crops (by key, nothing else touched).
 - cs-pender:0145: the page walk of the second reader (Clark vol. 2 pdf 85 to 98) was not re-rendered; the wording follows it.
 - The heading clean readings of OR27-2 pp. 330-345 were read on 0.45-scale page views of the 300 dpi render (the headings are large print); the quotes of the 114 table lines on 0.6-scale views plus a second engine; punctuation differences that the engine flagged were read at 300 dpi.
