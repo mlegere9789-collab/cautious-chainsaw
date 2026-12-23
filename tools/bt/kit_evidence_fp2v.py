@@ -19,7 +19,7 @@ import re
 CODES = ('FP2V_COMPANY_UNDECLARED', 'FP2V_NOTE_NEXT_LINE_POINTER', 'FP2V_SHARE_MAJORITY_NOT_PRINTED', 'FP2V_QUOTE_OTHER_ENTRY', 'FP2V_NOTE_INTACT_DAMAGED_QUOTE', 'FP2V_FOX_TABLE_CAVEAT', 'FP2V_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2V_WARNING_CODES = ('FP2V_COMPANY_UNDECLARED', 'FP2V_NOTE_NEXT_LINE_POINTER', 'FP2V_SHARE_MAJORITY_NOT_PRINTED', 'FP2V_QUOTE_OTHER_ENTRY')
+FP2V_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 COMPANY = re.compile(r'\b(?:Company|Co\.) ([A-K])\b')
 COMPANY_DECLARED = re.compile(r'stays out of value\.company|value\.company (?:stays|is|remains) (?:null|empty)|company stays (?:null|out)|value\.company stays out')

@@ -17,7 +17,7 @@ import re
 CODES = ('FP2U_SCOPE_NAMES_DAY', 'FP2U_NOTE_LINE_ORDER', 'FP2U_NAME_WAIVER_JOHN', 'FP2U_MARKER_CALLED_MONUMENT', 'FP2U_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2U_WARNING_CODES = ('FP2U_SCOPE_NAMES_DAY',)
+FP2U_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 SCOPE_RX = re.compile(r'the scope of this line names the day')
 LINE_ORDER_RX = re.compile(r'\b(?:the )?(?:line|lines) (?:before|after|above|below) in the file\b|\bthe next line in the file\b|\bthe line before in the file\b')

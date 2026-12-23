@@ -22,7 +22,7 @@ CODES = ('FP2S_EARLY_PAGE_SPAN', 'FP2S_NOTE_GAP_LINE_POINTER', 'FP2S_COLONEL_RAN
          'FP2S_EARLY_SPAN_10_JUNE', 'FP2S_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2S_WARNING_CODES = ('FP2S_SURNAME_NOT_IN_QUOTE',)
+FP2S_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 SUFFIXES = ('jr', 'sr', 'ii', 'iii', 'iv')
 TABLE_CLAUSE = 'Read from the table entries that follow the heading'

@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 CODES = ('FP3T_FALSE_SENTENCE', 'FP3T_NEG_DAY_CLAIM', 'FP3T_NO_DAY_BUT_PRINTED', 'FP3T_ENGAGED_FROM_ROLLS', 'FP3T_SCOPE_NAMES_DAY', 'FP3T_MARKER_NOT_MONUMENT', 'FP3T_DATELINE_LAYER_13')
 LINE_CODES = CODES
 GROUP_CODES = ()
-ADVISORY_CODES = ('FP3T_SCOPE_NAMES_DAY', 'FP3T_MARKER_NOT_MONUMENT', 'FP3T_DATELINE_LAYER_13')
+ADVISORY_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 # (pattern, what is false, what the source prints): sentences that the second readers of FP3 found false in lane T's lines and that were rewritten
 FALSE_SENTENCES = [

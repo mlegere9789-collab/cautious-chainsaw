@@ -22,7 +22,7 @@ import re
 CODES = ('FP4C1_PAGE_NULL_SCAN_HELD', 'FP4C1_BRACKET_MISREAD_SILENT', 'FP4C1_RANK_ABBR_LAYER_SILENT', 'FP4C1_DITTO_PRINTED_AS_RANK', 'FP4C1_LABEL_OF_OTHER_ROW', 'FP4C1_SHARE_ALL_BAYONET_CHARGE', 'FP4C1_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP4C1_WARNING_CODES = ('FP4C1_BRACKET_MISREAD_SILENT',)
+FP4C1_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 # the sources of us-1c whose volume is held as a scan (qc25/HELD-INVENTORY.json): Bates vols 1, 3 and 4 and the rolls read from them, the roster of Wisconsin volunteers, Chamberlin, Vautier, Dawes, Benedict,
 # Cook, the 142d reunions, the 13th Vermont, the 20th New York State Militia, the 9th New York State Militia, the 14th Brooklyn souvenir and the two parts of A Common Pride and Fame

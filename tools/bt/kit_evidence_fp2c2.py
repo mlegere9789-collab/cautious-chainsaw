@@ -20,7 +20,7 @@ import re
 CODES = ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_PAGE_NULL_HELD', 'FP2C2_LAYER_LETTER_SILENT', 'FP2C2_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2C2_WARNING_CODES = ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_LAYER_LETTER_SILENT')
+FP2C2_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 # (group, source id) of the sources of the two groups whose volume is held under tmp/ (tmp/digits2/pdf, HELD-INVENTORY.json) and whose running heads give the printed page
 HELD_PAGE_SOURCES = {('us-2c-2d3d', s) for s in ('MN-1ST-1916', 'NJ-TOOMBS-1888', 'us-2c-2d3d:0004', 'us-2c-2d3d:0005', 'us-2c-2d3d:0007', 'us-2c-2d3d:0009', 'us-2c-2d3d:0010', 'us-2c-2d3d:0011',

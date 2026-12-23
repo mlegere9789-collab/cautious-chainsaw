@@ -22,7 +22,7 @@ import re
 CODES = ('FP3W_NAME_QUOTE_LAYER', 'FP3W_SPLIT_DIGIT_TOKEN', 'FP3W_FALSE_SENTENCE', 'FP3W_SUPERSEDE_OTHER_EVENT')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP3W_WARNING_CODES = ('FP3W_NAME_QUOTE_LAYER', 'FP3W_SUPERSEDE_OTHER_EVENT')
+FP3W_WARNING_CODES = ()
 
 NOTE_LAYER_RE = re.compile(r'(?:OCR|text layer|layer)[^."]{0,40}?(?:reads|prints|has|spells|misprints)\s+(?:\u201c|")([^"\u201d]{2,40})(?:"|\u201d)')
 SPLIT_RE = re.compile(r'(?<![\d,.])\d \d{1,2}(?:st|nd|rd|th|d)\b|(?<![\d,.])\d{1,2} \d(?:st|nd|rd|th|d)\b')
@@ -90,6 +90,10 @@ def line_findings(o, lines=None):
                 wl = re.sub(r'[^A-Za-z]', '', w).lower()
                 if len(wl) < 4 or w not in quote or w in stated:
                     continue
+                if w.isupper():
+                    continue        # image_read cannot carry an all-capital name (its token needs a lower-case letter): the line keeps the layer's word and the note names both readings (FP4 lane K2, DEC-FP4-RULENARROW)
+                if re.search(r'\bscan\b[^.;]{0,160}' + re.escape(w), note[m.end():m.end() + 260]):
+                    continue        # the scan side of the same note sentence repeats the word unchanged: it is not a misprint (FP4 lane K1, DEC-FP4-RULENARROW)
                 best = max(stated, key=lambda s: difflib.SequenceMatcher(None, wl, s.lower()).ratio(), default=None)
                 if best and difflib.SequenceMatcher(None, wl, best.lower()).ratio() >= 0.62:
                     out.append(('FP3W_NAME_QUOTE_LAYER', "the note says the text layer reads %r and the quote keeps it, a misprint of %r that the line states: correct the quote on the scan with image_read (kind name; DEC-FP1A-NAMELETTER)" % (w, best)))

@@ -24,7 +24,7 @@ import re
 CODES = ('FP2C4_PAGE_NULL_SCAN_HELD', 'FP2C4_QUOTE_GLITCH_NOTE_SILENT', 'FP2C4_UNIT_ONLY_BY_HEADING', 'FP2C4_NOTE_FULLNAME_TWICE', 'FP2C4_NAME_MISREAD_NOTE_SILENT', 'FP2C4_FALSE_SENTENCE', 'FP2C4_LEGIBLE_HEADING_DAMAGED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2C4_WARNING_CODES = ("FP2C4_QUOTE_GLITCH_NOTE_SILENT", "FP2C4_UNIT_ONLY_BY_HEADING", "FP2C4_NAME_MISREAD_NOTE_SILENT")
+FP2C4_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 # (group, source id) of the lines whose scan is held (tmp/digits2/pdf, tmp/library) and whose printed page the running heads of the scan give; the six groups of lane C4
 HELD_PAGE_SOURCES = {('army-hq', s) for s in ('ALEXANDER-1907', 'FREMANTLE-1864', 'LETTERMAN-1866', 'MN-1ST-1916', 'NJ-TOOMBS-1888', 'army-hq:0006', 'army-hq:0074', 'army-hq:0075', 'army-hq:0080', 'army-hq:0082',

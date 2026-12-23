@@ -19,7 +19,7 @@ import re
 CODES = ('FP2Y_OCR_CORRECTED_GLITCH', 'FP2Y_NOTE_KIT_RECKONS', 'FP2Y_BASIS_KIND_LEFT_CAMP', 'FP2Y_QUOTE_CARRIES_UNQUOTED', 'FP2Y_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2Y_WARNING_CODES = ('FP2Y_BASIS_KIND_LEFT_CAMP',)
+FP2Y_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 _GLITCH = re.compile(r"\b[A-Z], [A-Z]\.|\b(?:Maj|Col|Capt|Lieut|Brig|Gen|Adjt|Surg)[,;] [A-Z]")
 _KIT = re.compile(r"as the kit reckon|the kit reckon", re.I)

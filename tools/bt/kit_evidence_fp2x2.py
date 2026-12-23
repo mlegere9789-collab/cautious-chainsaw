@@ -20,7 +20,7 @@ import re
 CODES = ('FP2X2_FALSE_SENTENCE', 'FP2X2_MARCH_WAIVER_AFTER_BATTLE', 'FP2X2_SHARE_MOST_UNPRINTED', 'FP2X2_NAME_INITIAL_FOR_FULL', 'FP2X2_POINT_VALUE_OPEN_NOTE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2X2_WARNING_CODES = ('FP2X2_SHARE_MOST_UNPRINTED',)
+FP2X2_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 # (pattern, what is false and what the source prints): sentences found false by the second readers of FP3 and rewritten
 FALSE_SENTENCES = [

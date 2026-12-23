@@ -19,7 +19,7 @@ import re
 CODES = ('FP2AA_FALSE_SENTENCE', 'FP2AA_DESIGNATION_ORDINAL', 'FP2AA_ANDREWS_LIST_DAY', 'FP2AA_FIGURE_DROPPED', 'FP2AA_ROW_ORDINAL_UNDISCLOSED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2AA_WARNING_CODES = ('FP2AA_FIGURE_DROPPED', 'FP2AA_ROW_ORDINAL_UNDISCLOSED')
+FP2AA_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 ORD = re.compile(r'^\s*(\d+(?:st|d|nd|rd|th))\b', re.I)
 ORD_BEFORE = re.compile(r'\b\d+(?:st|d|nd|rd|th)\s+$', re.I)

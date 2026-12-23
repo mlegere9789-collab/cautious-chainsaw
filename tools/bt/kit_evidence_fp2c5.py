@@ -18,7 +18,7 @@ import re
 CODES = ('FP2C5_PAGE_NULL_SCAN_HELD', 'FP2C5_QUOTE_DAMAGED_WORD_SILENT', 'FP2C5_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2C5_WARNING_CODES = ('FP2C5_QUOTE_DAMAGED_WORD_SILENT',)
+FP2C5_WARNING_CODES = ()          # promoted to error by the coordinator after the FP4 clean-up lanes (DEC-FP4-PROMOTE)
 
 # (group, source id) of the lines whose scan is held (the volume is under tmp/digits2/pdf or tmp/library/web/nps) and whose printed page the running heads of the scan give
 HELD_PAGE_SOURCES = {('cs-anderson', 'ALEXANDER-1907'), ('cs-anderson', 'cs-anderson:0143'), ('cs-art-1c', 'ALEXANDER-1907'),
