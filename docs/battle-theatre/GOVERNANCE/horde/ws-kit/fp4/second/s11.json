@@ -1,0 +1,382 @@
+[
+ {
+  "id": "us-5c:0287",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0287",
+   "unit_id": "us-5c-1d-tilton-22ma",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "knapsacks with their precious load of sustaining food, thrown off by many men in the wet march of the morning of 30 April",
+      "item_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-30",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 776541,
+   "quote": "Many who had clung to knapsacks with their precious load of sustaining food, now began to chafe and nurse in their distress and exhaustion incident to wet clothes and soaked blankets, threw them off",
+   "note": "History of the Twenty-second Massachusetts: in the rain-soaked march of 30 April (the start of the Chancellorsville campaign, 1863) many men who had clung to their knapsacks 'with their precious load of sustaining food' threw them off, 'and the hurrying column stumbling over them soon sunk them deep in the liquid wallow-holes.' The sentences go on from the account of the night's rain (ponchos not pitched, blankets soaked); the history is of the regiment, and the column in which it was mixed up with others is not named, so the share is 'some' and the line is inferred. The date is two months before the campaign of Gettysburg.",
+   "anchor": [
+    {
+     "text": "Early in the morning of the 30th of April we were astir",
+     "offset": 776331
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0287",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "printed_page_null",
+    "what_is_wrong": "printed_page is null although the running heads of the layer fix the page: the quote lies between the head '2SG [286] TWENTY-SECOND MASSACHUSETTS INFANTRY' (char 774775) and the head 'SECOND SHARPSHOOTERS AND THIRD BATTERY. 28[7]' (char 777462), i.e. on p. 286 (the sibling us-5c:0229 gives its pages from the same kind of heads although the scan is not held).",
+    "proposed_correction": "printed_page 286, with a note that the page is read from the running heads of the text layer (scan not held)",
+    "source_passage_evidence": "Layer: '2SG TWENTY-SECOND MASSACHUSETTS INFANTRY, ... Early in the morning of the 30th of April we were astir ... Many who had clung to knapsacks ... threw them off' then 'SECOND SHARPSHOOTERS AND THIRD BATTERY. 28' [287] The Ellis Ford road'; preceding heads 283, 285 and 2SG confirm the sequence. Scan of the volume not held."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0297",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0297",
+   "unit_id": "us-2c-art-1rib",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 3
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 17
+    },
+    "missing": {
+     "enlisted": 1
+    },
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery",
+    "note": "one officer wounded, three men killed, seventeen wounded and one taken prisoner"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-art-corps:0002",
+   "report_id": null,
+   "offset": 591274,
+   "quote": "Our casualties of July 2d were one ofllicer wounded, three men killed, seventeen wounded and one taken prisoner",
+   "note": "Battery B's history (1894), the casualties of 2 July. Hazard's report says 1 killed, 7 wounded and 2 missing for the same day (a separate line, basis report_statement); the return for 1 to 4 July gives 28. The quote prints no battery letter; the unit is Battery B because the book is the history of that battery (the running head of the page names the regiment, not the battery; the head of the next page prints 'HISTORY OF BATTERY B'), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "in number. 1863.] FIRST RHODE ISLAND LIGHT ARTILLERY. 203",
+     "offset": 588582
+    }
+   ],
+   "distinct_basis": "This line and the statement on OR27-1 p. 177 count different things (period 1863-07-02 against 1863-07-01/1863-07-04), so their figures are not rival values of one quantity.",
+   "conflict": {
+    "key": "us-2c-art-1rib|casualties|loss-1863-07-02",
+    "alt": "A"
+   },
+   "printed_page": 203
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0297",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote keeps the layer's 'ofllicer'; the scan prints 'officer' (Rhodes p. 203, 300 dpi). Neither the note nor the value says that the layer is damaged here, and the line has no quote_mode/image_read. Figures (1 officer wounded, 3 men killed, 17 wounded, 1 taken prisoner), day (July 2d read on the scan) and page 203 are right; the book then lists the names after 'viz.:'.",
+    "proposed_correction": "Add to the note: 'the text layer prints \"ofllicer\" for \"officer\"; the scan prints \"officer\"' (or mark the quote ocr_corrected with a crop).",
+    "source_passage_evidence": "Rhodes p. 203 scan (leaf 249): 'Our casualties of July 2d were one officer wounded, three men killed, seventeen wounded and one taken prisoner, viz.: First Lieut. T. Fred. Brown, commanding battery, wounded; Corp. Henry H.' Hazard OR27-1 R132 p. 478: 'Battery B ... lost 1 man killed, 7 men wounded, and 2 missing' (alt B of the set)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0279",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0279",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 7
+    },
+    "wounded": {
+     "total": 12
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-art-reserve-horse:0001",
+   "report_id": null,
+   "offset": 1372928,
+   "quote": "Seven men of the HISTORY OF THE Battery were killed or died from wounds on the field. Twelve were wounded",
+   "note": "History of the Fifth Massachusetts Battery (1902), Scott's notes under the heading SCOTT ON THE FIGHT OF JULY 2d (a retrospective summary that also mentions 3 July; the sentence runs over the page break between pp. 631 and 632): seven men killed or dead of wounds on the field, twelve wounded. Phillips's report (both days) gives 4 men killed, 1 officer and 16 men wounded; the return gives 4 killed, 1 officer and 16 men wounded for the battery with the 10th New York Battery attached.",
+   "anchor": [
+    {
+     "text": "SCOTT ON THE FIGHT OF JULY 20.",
+     "offset": 1366466
+    },
+    {
+     "text": "that Captain Phillips with his guns",
+     "offset": 1372582
+    },
+    {
+     "text": "633 the fight of the 2d, and was but a short distance from me, was shot through the head and instantly killed.",
+     "offset": 1375253
+    }
+   ],
+   "conflict": {
+    "key": "us-art-reserve-mcgilvery-5ma|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "printed_page": 632
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0279",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_and_period",
+    "what_is_wrong": "(1) printed_page is 632 but the quote begins on p. 631 ('Seven men of the' is the last line of p. 631 on the scan; 'Battery were killed or died from wounds on the field. Twelve were wounded' stands on p. 632 under the head '632 HISTORY OF THE'); no printed_page_end. (2) as_of/period is 2 July only (heading 'SCOTT ON THE FIGHT OF JULY 2d'), yet the line is alt C of the whole-battle key 'total-loss-at-gettysburg' whose other alts are 1-4 July (return) and 2-3 July (Phillips); the sentence prints no day and the note admits the passage also tells of 3 July, so whether 7 killed/12 wounded is a 2 July figure or the battery's Gettysburg total is not settled by the source.",
+    "proposed_correction": "printed_page 631, printed_page_end 632; either carry the period as the heading's 2 July with a distinct_basis, or date it 1863-07-02/1863-07-03 as the sibling alternatives are",
+    "source_passage_evidence": "Scan (300 dpi leaves 685-686): p. 631 foot: 'Corporal Graham hauled the limber ... during the night after the battle. Seven men of the'; p. 632: 'Battery were killed or died from wounds on the field. Twelve were wounded, and the loss of horses was about fifty. Had not the order to fix prolonge been given I am of the opinion that the Right section would have left the field without loss.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0277",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0277",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 50,
+    "killed": null,
+    "note": "about fifty"
+   },
+   "basis": "report_text",
+   "basis_note": "regimental history of 1902",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-art-reserve-horse:0001",
+   "report_id": null,
+   "offset": 1373039,
+   "quote": "Twelve were wounded, and the loss of horses was about fifty.",
+   "conflict": {
+    "key": "us-art-reserve-mcgilvery-5ma|horses|1863-07-01-1863-07-03",
+    "alt": "C"
+   },
+   "note": "History of the Fifth Massachusetts Battery (1902), Scott's retrospective notes under the heading SCOTT ON THE FIGHT OF JULY 2d (p. 629; the text layer prints 'JULY 20'; the opening entry is dated Camp of the Artillery Reserve, July 2, 1863; the passage also tells of the next day, 3 July): after the battery's retirement from its first position, 'Seven men of the Battery were killed or died from wounds on the field. Twelve were wounded, and the loss of horses was about fifty.' No position is named for the loss.",
+   "anchor": [
+    {
+     "text": "SCOTT ON THE FIGHT OF JULY 20.",
+     "offset": 1366466
+    },
+    {
+     "text": "afterwards that Captain Phillips with his guns",
+     "offset": 1372570
+    },
+    {
+     "text": "633 the fight of the 2d, and was but a short distance from me, was shot through the head and instantly killed.",
+     "offset": 1375253
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "printed_page": 632
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0277",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "period_vs_key",
+    "what_is_wrong": "as_of 2 July only, but the line is alt C of the key 'horses|1863-07-01-1863-07-03' whose other alts (Phillips 40 killed, Scott p. 644 '59 being killed') are dated 2-3 July; the quote prints no day, the note admits the passage also tells of 3 July, and 'loss of horses about fifty' is not given for a named day. Quote, page 632 (wholly on that page) and figure are right.",
+    "proposed_correction": "Date 1863-07-02/1863-07-03 (as the sibling alternatives) or give the key a distinct_basis; say that the heading names 2 July but the sentence names no day",
+    "source_passage_evidence": "Scan p. 632 (leaf 686): 'Twelve were wounded, and the loss of horses was about fifty.'"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0251",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0251",
+   "unit_id": "us-cav-2d-mcintosh-1ma",
+   "field": "strength",
+   "value": {
+    "low": 294,
+    "high": 294,
+    "men": "not_stated",
+    "scope": "eight companies of the regiment engaged in the action",
+    "text_figure": "294 comrades, representing eight companies, engaged in the action"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-06-17",
+   "source_id": "us-cav:0001",
+   "report_id": null,
+   "printed_page": 477,
+   "offset": 1216659,
+   "quote": "Of the 294 comrades, representing eight companies of the regiment engaged in the action",
+   "note": "Crowninshield, History of the First Regiment of Massachusetts Cavalry Volunteers (1891), an address at the field of Aldie (17 June 1863): of the 294 comrades, representing eight companies of the regiment, engaged in the action, the number lost is given next in the address. The regiment, in Huey's brigade (with the 8th and 4th Pennsylvania) since Aldie, reported at Boonsborough to McIntosh's brigade on 14 July: its history says that the regiment was reorganized after Aldie into two squadrons, was detailed to bring up the 6th army corps and reached the field with them 'the next morning' (the day after the second day's fight on the right), and on the third day served as provost guard at army headquarters (pp. 160-161); this is the only strength the history prints near the battle. Elsewhere the history says the regiment had at Aldie 'altogether a little more than three hundred men'. A date three weeks before the battle: the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0251",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "missing_conflict_alt",
+    "what_is_wrong": "The note states a second figure for the same quantity (strength at Aldie, 17 June 1863): 'Elsewhere the history says the regiment had at Aldie altogether a little more than three hundred men' (p. 164, 'Aldie ... four squadrons, - eight companies, - and altogether a little more than three hundred men'). That statement has no line and the 294 line carries no conflict key or distinct_basis, so the two figures of one history are not carried as alternatives. Quote, 294 (read on the scan), the day and p. 477 are right.",
+    "proposed_correction": "Add a second line for 'a little more than three hundred men' (strength, 17 June 1863) with a shared conflict key, or a distinct_basis that says why 294 'comrades representing eight companies' and 'more than three hundred men' are not rivals",
+    "source_passage_evidence": "Crowninshield p. 477 scan (300 dpi leaf 695): 'Of the 294 comrades, representing eight companies of the regiment engaged in the action, our loss was 198.'; narrative (layer): 'Number at Aldie the regiment had four squadrons, - eight companies, - and altogether a little more than three hundred men'; regiment reorganized into two squadrons (five companies and three) after the battle."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0278",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0278",
+   "unit_id": "us-cav-1d-merritt-2us",
+   "field": "strength",
+   "value": {
+    "low": 225,
+    "high": 225,
+    "men": "not_stated",
+    "scope": "regiment, the men engaged at Beverly Ford",
+    "text_figure": "Out of 225 men who were engaged"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "us-cav:0009",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 919949,
+   "quote": "Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.",
+   "note": "Rodenbough, From Everglade to Canon with the Second Dragoons (1875), the chapter of Merritt's recollections of Beverly Ford: the text says that of the men of the regiment about one-third of the total were killed or wounded in the battle and that in some squadrons nearly half the horses were killed or wounded; its footnote 6 gives the figures: 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and wounded.' The page prints the day of the battle in the dispatch of General Lee that the author quotes before the footnote ('CULPEPER, June 9, 1S63': the text layer prints 1S for 18). Inferred (a regimental history, ten years after the war and twelve after the battle). The scan of the book is not held, so the figures 225, 68 and 73 and the day rest on the text layer.",
+   "anchor": [
+    {
+     "text": "Of the men of the regiment, about one-third of the total were killed",
+     "offset": 918255
+    },
+    {
+     "text": "Recollections\u2014 Beverly Ford.",
+     "offset": 920072
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 918652,
+     "text": "CULPEPER, June 9, 1S63.",
+     "context": {
+      "offset": 916667,
+      "text": "Fifth Period [1863] War of"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0278",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "printed_page_null_and_silent_damage",
+    "what_is_wrong": "(1) printed_page is null although the quote is the footnote at the foot of the page that is followed in the layer by the head 'MERRITT'S RECOLLECTIONS - BEVERLY FORD. 291', i.e. p. 290 (the scan is not held, so the page rests on the running head, as in the sibling lines of other groups). (2) The quote keeps the layer's 'y/ounded' and the note quotes the sentence with 'wounded' without saying the layer prints 'y/ounded'. (3) 225, 68 and 73 and the day rest on the layer only (scan of Rodenbough not held; the note says so): not re-readable here.",
+    "proposed_correction": "printed_page 290 (read from the head of p. 291 in the layer, scan not held); add to the note 'the text layer prints \"y/ounded\" for \"wounded\"'",
+    "source_passage_evidence": "Rodenbough (layer): '6 Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.' followed by head 'Merritt's Recollections - Beverly Ford. 291'; dispatch 'CULPEPER, June 9, 1S63. To General S. Cooper ... R. E. LEE.' on the same page; text: 'Of the men of the regiment, about one-third of the total were killed or wounded during the battle'."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0279",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0279",
+   "unit_id": "us-cav-1d-merritt-2us",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 68,
+    "period": "1863-06-09",
+    "scope": "regiment at Beverly Ford",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 68
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "us-cav:0009",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 919949,
+   "quote": "Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.",
+   "note": "Rodenbough, From Everglade to Canon with the Second Dragoons (1875), the chapter of Merritt's recollections of Beverly Ford: the text says that of the men of the regiment about one-third of the total were killed or wounded in the battle and that in some squadrons nearly half the horses were killed or wounded; its footnote 6 gives the figures: 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and wounded.' The page prints the day of the battle in the dispatch of General Lee that the author quotes before the footnote ('CULPEPER, June 9, 1S63': the text layer prints 1S for 18). Inferred (a regimental history, ten years after the war and twelve after the battle). The scan of the book is not held, so the figures 225 and 68 and the day rest on the text layer. The footnote gives killed and wounded together.",
+   "anchor": [
+    {
+     "text": "Of the men of the regiment, about one-third of the total were killed",
+     "offset": 918255
+    },
+    {
+     "text": "Recollections\u2014 Beverly Ford.",
+     "offset": 920072
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 918652,
+     "text": "CULPEPER, June 9, 1S63.",
+     "context": {
+      "offset": 916667,
+      "text": "Fifth Period [1863] War of"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0279",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "printed_page_null_and_silent_damage",
+    "what_is_wrong": "(1) printed_page is null although the quote is the footnote at the foot of the page that is followed in the layer by the head 'MERRITT'S RECOLLECTIONS - BEVERLY FORD. 291', i.e. p. 290 (the scan is not held, so the page rests on the running head, as in the sibling lines of other groups). (2) The quote keeps the layer's 'y/ounded' and the note quotes the sentence with 'wounded' without saying the layer prints 'y/ounded'. (3) 225, 68 and 73 and the day rest on the layer only (scan of Rodenbough not held; the note says so): not re-readable here.",
+    "proposed_correction": "printed_page 290 (read from the head of p. 291 in the layer, scan not held); add to the note 'the text layer prints \"y/ounded\" for \"wounded\"'",
+    "source_passage_evidence": "Rodenbough (layer): '6 Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.' followed by head 'Merritt's Recollections - Beverly Ford. 291'; dispatch 'CULPEPER, June 9, 1S63. To General S. Cooper ... R. E. LEE.' on the same page; text: 'Of the men of the regiment, about one-third of the total were killed or wounded during the battle'."
+   }
+  ]
+ }
+]
