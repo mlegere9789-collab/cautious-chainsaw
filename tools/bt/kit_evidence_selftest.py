@@ -1106,6 +1106,25 @@ def fp5p_tests():
        and not Q.line_findings(dict(base, unit_ids=['us-2c-1d-zook'], note='the heading of the Third Brigade of the First Division')))
 
 
+def fp6p_tests():
+    import kit_evidence_fp6p as Q
+    import kit_evidence_rules as RU
+    ok('FP6 probe lane: the seven rules are in the contract and the rule codes, at the level of FP6P_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP6P_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-hood:0900', 'source_id': 'OR27-2', 'quote_mode': 'image_row', 'value': {}, 'note': 'x'}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP6P_MISPRINT_TOKEN_SILENT: a quote that keeps the layer misprint Lonffstreet is a hit unless a text of the line names it',
+       cs(quote='First Army Corps, Lonffstreet') == ['FP6P_MISPRINT_TOKEN_SILENT'] and not cs(quote='First Army Corps, Lonffstreet', note='The text layer prints "Lonffstreet" for "Longstreet"') and not cs(quote='First Army Corps, Longstreet'))
+    ok('FP6P_ORDINAL_DAMAGED_SILENT: a damaged ordinal at the head of the quote with an ordinal label_read is a hit, a clean ordinal and a named one are not',
+       cs(quote='(iOth Georgia', value={'label_read': '60th Georgia'}) == ['FP6P_ORDINAL_DAMAGED_SILENT'] and not cs(quote='60th Georgia', value={'label_read': '60th Georgia'})
+       and not cs(quote='(iOth Georgia', value={'label_read': '60th Georgia'}, note='the OCR prints (iOth'))
+    ok('FP6P_MOST_LABELS_PRINTED: lacks most row labels on a page that prints most of them is a hit, another page is not',
+       cs(printed_page=714, note='The OCR of this page lacks most row labels;') == ['FP6P_MOST_LABELS_PRINTED'] and not cs(printed_page=345, note='The OCR of this page lacks most row labels;'))
+    ok('FP6P_FALSE_SENTENCE: the sentence about the evening of the final assault is a hit',
+       cs(note='The succession is the evening of the final assault.') == ['FP6P_FALSE_SENTENCE'] and not cs(note='The succession is that of the final assault of 3 July.'))
+
+
 def fp2d1_tests():
     import kit_evidence_fp2d1 as Q
     import kit_evidence_rules as RU
@@ -1190,6 +1209,25 @@ def fp2d2_tests():
        cs(field='officer', source_id='us-2c-1d:0272', value={'event': 'wounded'}) == ['FP2D2_ROSTER_ROW_DAY_UNNAMED']
        and not cs(field='officer', source_id='us-2c-1d:0272', value={'event': 'wounded'}, note="Stewart's Roster of Company A (p. 458) prints 'Wounded July 2, 1863' in his row")
        and not cs(field='officer', source_id='us-2c-1d:0272', value={'event': None}))
+def fp2e2_tests():
+    import kit_evidence_fp2e2 as Q
+    import kit_evidence_rules as RU
+    ok('FP6 lane E2: the two rules are in the contract and the rule codes, all at error',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2E2_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-2c-1d:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}, 'printed_page': 5, 'field': 'strength'}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2E2_FALSE_SENTENCE: a rewritten false sentence is a hit, its true rewrite is not',
+       cs(note="the days of the engagement of the regiment's brigade (Cooper's report of the brigade, OR27-1 p. 579, covers 2 and 3 July)") == ['FP2E2_FALSE_SENTENCE']
+       and cs(checks=['the aggregate-present column adds to 100,202 against the printed 100,152 on the figures as read']) == ['FP2E2_FALSE_SENTENCE']
+       and cs(note="it stands in Chapter XLIV, headed 'THE THIRD DAY'S BATTLE' (the anchor), after the cannonade") == ['FP2E2_FALSE_SENTENCE']
+       and cs(offset=1693061, note='the sentence lies inside the narrative of 2 July') == ['FP2E2_FALSE_SENTENCE'] and not cs(offset=1691811, note='the sentence lies inside the narrative of 2 July')
+       and not cs(note="it stands in Chapter XLV, headed 'THE FIRST MINNESOTA ON THE THIRD DAY' (the anchor)")
+       and not cs(note="the heading of Maj. Frederick Cooper's report of the regiment prints them (OR27-1-R178 p. 578)"))
+    ok('FP2E2_QUOTE_LAYER_WORD_SILENT: an exact or image_row quote that keeps the layer word is a hit unless a note names it; a corrected mode is no hit',
+       cs(quote='Second Army Cforps (Hays)', quote_mode='image_row') == ['FP2E2_QUOTE_LAYER_WORD_SILENT'] and cs(quote='29th Pennsylvania, Col. William Rickards, .jr.') == ['FP2E2_QUOTE_LAYER_WORD_SILENT']
+       and not cs(quote='Second Army Cforps (Hays)', quote_mode='image_row', note="The text layer prints 'Cforps' for 'Corps' in the quote.")
+       and not cs(quote='First Brigade. Col. John B. McIntosh. Mrst', quote_mode='ocr_corrected') and not cs(quote='Mrstly', note='x'))
 def fp2c2_tests():
     import kit_evidence_fp2c2 as Q
     import kit_evidence_rules as RU
@@ -1742,6 +1780,7 @@ def main():
     fp2v_tests()
     fp2z_tests()
     fp5p_tests()
+    fp6p_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()
@@ -1753,6 +1792,7 @@ def main():
     fp2y_tests()
     fp2c5_tests()
     fp2d2_tests()
+    fp2e2_tests()
     fp2x2_tests()
     fp2u_tests()
     fp2c1_tests()

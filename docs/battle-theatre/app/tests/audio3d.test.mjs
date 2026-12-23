@@ -271,7 +271,7 @@ function mockContext() {
   const param = (v = 0) => ({ value: v, setValueAtTime() { }, linearRampToValueAtTime() { }, setTargetAtTime() { }, cancelScheduledValues() { } });
   const node = (extra = {}) => ({ connect() { log.nodes++; }, disconnect() { }, ...extra });
   const ctx = { sampleRate: 44100, currentTime: 100, state: 'running', outputLatency: 0.04, baseLatency: 0.01, destination: node(),
-    createGain() { return node({ gain: param(1) }); }, createConvolver() { return node({ buffer: null }); }, createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); },
+    createGain() { return node({ gain: param(1) }); }, createConvolver() { return node({ buffer: null }); }, createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); }, createWaveShaper() { return node({ curve: null, oversample: 'none' }); },
     createBuffer(ch, n, sr) { const d = new Float32Array(n); return { numberOfChannels: ch, length: n, sampleRate: sr, duration: n / sr, getChannelData: () => d, copyToChannel(a) { d.set(a); } }; },
     createBufferSource() { const s = node({ buffer: null, loop: false, playbackRate: param(1), start(t, o) { log.started.push({ t, o }); }, stop() { log.stopped++; }, onended: null }); log.sources.push(s); return s; },
     createBiquadFilter() { log.filters++; return node({ type: '', frequency: param(), Q: param() }); }, createPanner() { log.panners++; return node({ positionX: param(), positionY: param(), positionZ: param(), panningModel: '' }); }, createStereoPanner() { return node({ pan: param() }); },
@@ -332,4 +332,20 @@ test('update({warp}) warps time once: the planner stays in battle seconds (d / c
   const p1 = a1.planner.planEvent(ev), p8 = a8.planner.planEvent(ev);
   assert.ok(Math.abs((p8.tArrive - 36000) - (p1.tArrive - 36000)) < 1e-9, 'battle-second delay is identical at warp 1 and 8');
   assert.ok(Math.abs((p8.tArrive - 36000) / (2000 / a8.planner.atmosphere.c) - 1) < 0.03, 'and equals d / c');
+});
+
+// ------------------------------------------------------------------ output ceiling (audio audit 2026-12-24)
+test('output ceiling curve: identity below the knee, odd, monotonic, never above the -1.5 dBFS ceiling, and the engine puts it between the limiter and the destination', () => {
+  const C = We.makeCeilingCurve(We.CEILING), n = C.length, R = We.CEILING.range;
+  assert.ok(Math.abs(Math.max(...C) - We.CEILING.ceiling) < 5e-3 && Math.max(...C) <= We.CEILING.ceiling + 1e-6, 'ceiling is -1.5 dBFS');
+  for (let i = 0; i < n; i++) { assert.ok(Math.abs(C[i] + C[n - 1 - i]) < 1e-6, 'odd symmetry'); const x = (i / (n - 1) * 2 - 1) * R; if (Math.abs(x) <= We.CEILING.knee) assert.ok(Math.abs(C[i] - x) < 1e-6, 'identity below the knee'); if (i) assert.ok(C[i] >= C[i - 1] - 1e-9, 'monotonic'); }
+  const { ctx } = mockContext(), eng = new We.Audio3DEngine({ ctx, bank: Bank.createBank({ sr: 44100 }), planner: mkPlanner() });
+  assert.equal(eng.ceiling.oversample, 'none'); assert.equal(eng.ceiling.curve.length, n); assert.ok(Math.abs(eng.ceilPre.gain.value - 1 / R) < 1e-12);
+});
+
+test('makeLoop cross-fades with equal power: the loop has no level dip in the cross-fade and no click at the join (audio audit 2026-12-24)', () => {
+  const sr = 8000, n = sr * 6, rng = Dsp.makeRng(5), buf = new Float32Array(n + Math.round(0.4 * sr)); for (let i = 0; i < buf.length; i++) buf[i] = rng() * 2 - 1;
+  const lp = Dsp.makeLoop(buf, sr, 0.4), rms = (a, b) => Dsp.rmsOf(lp, Math.round(a * sr), Math.round(b * sr));
+  const xfMid = rms(0.15, 0.25), rest = rms(1, 5); assert.ok(Math.abs(20 * Math.log10(xfMid / rest)) < 1.0, `cross-fade centre ${(20 * Math.log10(xfMid / rest)).toFixed(2)} dB against the rest`);
+  assert.equal(lp.length, n); assert.equal(lp[0], buf[n]);          // the join: last sample of the loop is buf[n - 1], first is buf[n]: continuous
 });

@@ -1,7 +1,7 @@
 // Procedural voices: documented command words (reconstruction), crowd shouts (cheer, rebel yell), horses, hooves and wheels.
 // Command WORDS are only those printed in the drill manuals (data/audio3d/commands.json cites the drill item for each); no sentence is invented and no
 // utterance is presented as a quote. How a 1863 officer sounded is not recorded: pitch, accent and timing here are the builder's (tier plausible-procedural), the words themselves documented.
-import { makeRng, whiteNoise, filt, biquad, tunableBp, applyEnv, addInto, normalize, fadeOut, makeLoop, TAU, clamp, lerp } from './dsp.mjs';
+import { makeRng, whiteNoise, filt, biquad, tunableBp, applyEnv, addInto, normalize, fadeOut, makeLoop, dcBlock, TAU, clamp, lerp } from './dsp.mjs';
 
 // General acoustic-phonetics averages for adult male vowels (Peterson & Barney 1952 order of magnitude): the builder's constants, not read from a source.
 const V = { AH: [730, 1090, 2440], EH: [530, 1840, 2480], IH: [390, 1990, 2550], EE: [270, 2290, 3010], OH: [570, 840, 2410], OW: [450, 800, 2400], OO: [300, 870, 2240], AE: [660, 1720, 2410], ER: [490, 1350, 1690], UH: [640, 1190, 2390], AW: [590, 880, 2540], AY1: [730, 1090, 2440], AY2: [390, 1990, 2550] };
@@ -144,12 +144,13 @@ export function hoofTexture(sr, seed, { gait = 'trot', horses = 6, seconds = 4, 
   const strikes = [hoofStrike(sr, seed + 1, surface), hoofStrike(sr, seed + 2, surface), hoofStrike(sr, seed + 3, surface)];
   for (let h = 0; h < Math.min(horses, 40); h++) { const sp = G.stridePerS * (0.92 + rng() * 0.16), ph0 = rng();
     for (let s = -1; s * (1 / sp) < seconds; s++) for (const b of G.beats) { const t = (s + ph0 + b) / sp; if (t < 0 || t >= seconds) continue; addInto(o, strikes[Math.floor(rng() * 3)], Math.round(t * sr), (0.6 + 0.4 * rng()) / Math.sqrt(Math.min(horses, 40))); } }
-  normalize(o, 1); return { buf: o, mainAtSamples: 0 };
+  dcBlock(o, sr); fadeOut(o, sr, 60); normalize(o, 1); return { buf: o, mainAtSamples: 0 };   // audio audit 2026-12-24: the texture carried a DC offset (1.2 to 2.7 percent of full scale) and was cut off mid-texture at its end
 }
 /** Iron-tyred wheels, chains and harness of a limber / caisson / wagon moving on a stony road: loopable rumble, clanks and jingle. */
 export function wheelRumble(sr, seed, seconds = 6, { teams = 1 } = {}) {
   const rng = makeRng(seed ^ 0x7e11), n = Math.round(seconds * sr), o = new Float32Array(n);
-  const rum = filt(whiteNoise(n, rng), 'lp', 180, 0.7, sr); for (let i = 0; i < n; i++) o[i] = rum[i] * (0.7 + 0.3 * Math.sin(TAU * (2.2 + teams * 0.3) * i / sr));
+  const rum = filt(whiteNoise(n, rng), 'lp', 180, 0.7, sr), loopS = seconds - 0.4, lfo = Math.max(1, Math.round((2.2 + teams * 0.3) * loopS)) / loopS;   // whole cycles of the beat in the loop (0.4 s is the cross-fade makeLoop removes): the beat had a phase jump at every repeat (audio audit 2026-12-24: 3.3 dB level step at the seam)
+  for (let i = 0; i < n; i++) o[i] = rum[i] * (0.7 + 0.3 * Math.sin(TAU * lfo * i / sr));
   const clanks = Math.round(seconds * 3 * (0.6 + teams * 0.4));
   for (let k = 0; k < clanks; k++) { const f = 500 + rng() * 1300; addInto(o, applyEnv(filt(whiteNoise(Math.round(0.12 * sr), rng), 'bp', f, 6, sr), sr, 0.0003, 0.03 + rng() * 0.04, 0.5 + rng() * 0.6), Math.floor(rng() * (n - 0.12 * sr)), 0.35); }
   for (let k = 0; k < Math.round(seconds * 14); k++) addInto(o, applyEnv(filt(whiteNoise(Math.round(0.05 * sr), rng), 'hp', 3200 + rng() * 2500, 2, sr), sr, 0.0001, 0.006, 0.25), Math.floor(rng() * (n - 0.05 * sr)), 0.25);
@@ -160,5 +161,5 @@ export function marchingFeet(sr, seed, { men = 40, stepsPerMin = 110, seconds = 
   const rng = makeRng(seed ^ 0x3a2c), n = Math.round(seconds * sr), o = new Float32Array(n), step = new Float32Array(Math.round(0.12 * sr));
   { const r2 = makeRng(seed + 9); const b = applyEnv(filt(whiteNoise(step.length, r2), 'lp', 450, 0.7, sr), sr, 0.001, 0.025, 1); for (let i = 0; i < step.length; i++) step[i] = b[i]; }
   const per = 60 / stepsPerMin; for (let m = 0; m < Math.min(men, 120); m++) { const j = (rng() - 0.5) * 0.06, ph0 = rng() * per; for (let t = ph0; t < seconds; t += per * (1 + (rng() - 0.5) * 0.04)) addInto(o, step, Math.round((t + j) * sr), (0.5 + 0.5 * rng()) / Math.sqrt(Math.min(men, 120))); }
-  normalize(o, 1); return { buf: o, mainAtSamples: 0 };
+  dcBlock(o, sr); fadeOut(o, sr, 60); normalize(o, 1); return { buf: o, mainAtSamples: 0 };   // audio audit 2026-12-24: DC removed, end faded (it was cut off mid-step)
 }

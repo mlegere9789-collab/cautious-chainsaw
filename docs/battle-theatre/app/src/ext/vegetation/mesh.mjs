@@ -36,6 +36,10 @@ const clipPlane = (pts, axis, val, keepGreater) => {                            
 export const clipRect = (pts, x0, z0, x1, z1) => clipPlane(clipPlane(clipPlane(clipPlane(pts, 0, x0, true), 0, x1, false), 1, z0, true), 1, z1, false);
 const area2 = pts => { let a = 0; const n = pts.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n; a += pts[2 * i] * pts[2 * j + 1] - pts[2 * j] * pts[2 * i + 1]; } return a / 2; };
 
+// The shortest edge the cover refinement may split (an edge is split only when it is longer than twice this). Round 15 used 3 (nothing under 6 m was split): over a 6 m scarp the 6 m cover triangles stood up to 5 m under the ground
+// (software-GL review 2026-12-24, frames g6-steep-cover: wedges of terrain through the cover; measured over the 100 m round the two scarp places: ground above the cover plane up to 5.06 m and 2.93 m, 3.4 and 2.3 percent of the samples).
+// With 1.2 the third round may cut a 3 m edge: the same samples stand at most 0.94 m and 0.08 m above the plane (0.4 and 0.1 percent), for 8.3 percent more cover triangles (944,480 to 1,023,251; the trees draw 1.2 to 7.8 million a frame).
+export const REFINE_MIN_EDGE = 1.2;
 /**
  * Round 15 (DEC-CIN15-4): the cover follows the ground where the ground bends inside a square, WITHOUT cracks. `tri` is a flat list of triangles (x, z pairs) from index `from`; up to `rounds` times,
  * an EDGE is split at its middle when the ground height there departs from the straight line between its two ends by more than `tol` metres, or when a triangle that has it as its longest edge departs from
@@ -125,7 +129,7 @@ export function buildDecals(model, project, opts = {}) {
         for (let m = 1; m + 1 < cnt; m++) { const x1 = f[2 * m], z1 = f[2 * m + 1], x2 = f[2 * m + 2], z2 = f[2 * m + 3]; if (Math.abs((x1 - f[0]) * (z2 - f[1]) - (x2 - f[0]) * (z1 - f[1])) / 2 < 1e-6) continue; tri.push(f[0], f[1], x1, z1, x2, z2); }
       }
     }
-    if (opts.height) refineCover(tri, before, opts.height, opts.refineTol ?? 0.25, opts.refineMinEdge ?? 3);      // round 15 (DEC-CIN15-4): only when the caller gives the ground's height
+    if (opts.height) refineCover(tri, before, opts.height, opts.refineTol ?? 0.25, opts.refineMinEdge ?? REFINE_MIN_EDGE);      // round 15 (DEC-CIN15-4): only when the caller gives the ground's height
     per[u] = (tri.length - before) / 6; n += per[u];
   }
   const verts = new Float32Array(n * 3 * 4); let o = 0, k = 0;

@@ -23,6 +23,21 @@ node tools/accept/copy_audit.selftest.mjs                      # plants every ki
 node tools/t0/tests/runner_selftest.mjs                        # --online adds one real fetch through the harness (see "Behind a proxy" below)
 ```
 
+## Real-GPU kit (Battle Theatre): one command for a machine with a real graphics card
+
+`tools/accept/real_gpu_kit.mjs` (with `real_gpu_kit.ps1` for Windows PowerShell and `real_gpu_kit.sh` for Linux and macOS) runs the Battle Theatre checks that software GL cannot settle and prints one PASS or FAIL per check, then `OVERALL: PASS` or `OVERALL: FAIL`. The report is `docs/accept/REAL-GPU-RUN-<date>.json` and `.md`; the frames it measured are in `docs/accept/real-gpu-frames/<date>/` with `SHEET.html` (hardware frame next to the software-GL reference frame).
+
+```
+powershell -ExecutionPolicy Bypass -File .\tools\accept\real_gpu_kit.ps1        # Windows, Chrome installed, repository unpacked whole, Node 18+
+bash tools/accept/real_gpu_kit.sh                                                  # Linux / macOS
+node tools/accept/real_gpu_kit.mjs --dry                                           # the plan, nothing run;  --quick for shorter timing windows;  --help
+node tools/accept/real_gpu_kit.selftest.mjs                                        # the kit's own plumbing tests with negative controls (no GPU, no browser)
+```
+
+Scored checks (a number against a threshold that already exists; none is chosen or loosened by the kit): GPU-01 the renderer is hardware, never SwiftShader, llvmpipe or WARP; GPU-02 a real WebGPU adapter; GPU-10 to 16 and GPU-20 to 26 the same 14 shots on WebGL2 and on WebGPU (captured, not blank, the 3D canvas alone holds a picture, p95 frame time within `thresholds.json` `frames.p95FrameMsDesktop`, no stutter over `maxJankFrameMs`, night within the Q10 numbers of `sky.spec.mjs`, console clean, no shader or validation message); GPU-27 vegetation drawn on WebGPU as on WebGL2; GPU-28 WebGPU picture within 6 of 255 of WebGL2 (the repository limit of `weather3d-gpu-check.mjs`); GPU-60 to 65 the repository specs `perf.spec`, `sky.spec`, `webgl2.spec`, `structures3d.spec`, `leak.spec`, `casualties.spec` on the hardware with none skipped as NEEDS_GPU; GPU-70 the weather and effects layers, WebGL2 against WebGPU, adapters named (`weather3d-gpu-realrun.mjs`). A run with `--only`, `--skip`, `--shots`, `--skip-specs`, `--skip-weather` or `--allow-software` can never be OVERALL PASS.
+Seven rows need eyes (G6 seams, far crowns, marked smoke volume, WebGPU vegetation, group billboards, label legibility, day/dusk/night): they are listed as OWNER LOOK with the question and the frames, are never reported as passed, and are not part of the verdict. Not covered by any row: a phone (mobile mediump, thermal limits, touch), other GPU vendors than the machine it ran on, Safari and Firefox, a 10-minute soak on hardware, the listening review.
+Run under software GL (`--allow-software`, a plumbing test only) the performance rows FAIL by design: a frame takes 3 to 5 seconds there against the 20 ms threshold, which is the reason the checks need a GPU; the software-GL review is `SOFTWARE-GL-REVIEW-2026-12-24.md`.
+
 Useful `run_pass.mjs` options: `--only 2,8` (development; the pass is then INCOMPLETE and can never be clean), `--routes historian,index` (same), `--soak-seconds N`
 (default 120; acceptance needs 600), `--frame-seconds N` (animation sampling, default 12), `--tile-cap N` (Mapbox requests per pass, default 20000), `--port-base N` (default 8700),
 `--input-scope app|all`, `--input-parts sweep,keyboard,map,prefs`, `--cpu-throttle-phone 4` (Lighthouse-mobile-like CPU slowdown for the phone Web Vitals; `1` disables),

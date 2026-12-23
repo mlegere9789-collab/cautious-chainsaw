@@ -1,0 +1,97 @@
+{
+ "subject": "cemetery-ridge-walls",
+ "row": {
+  "id": "S-104",
+  "object_printed": "Cemetery Ridge stone walls (pre-existing, PDF B.7.3) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "FEN-cemetery-ridge-walls"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "NPS-CLR-ROT-V1"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: RIDGE-ROT1-A [nps, stood_during]; RIDGE-ROT1-B [nps, built_before]. The Record of Treatment names \"a low stone wall that divided the Leister and Frey properties that came to be known as The Angle\" and lists stone walls in \"the 1863 character\" of Cemetery Ridge. It gives no height; none is taken. Covers (own evidence): the record itself (no drawn object of its own). Not scheduled here (damage and use are not a change of existence): none scheduled; never given a construction animation; the NPS rebuilt walls (48-52 in) are modern and are not read for 1863.",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "RIDGE-ROT1-A",
+   "RIDGE-ROT1-B"
+  ],
+  "covers": [],
+  "shares_id_only": [],
+  "unscheduled": "none scheduled; never given a construction animation; the NPS rebuilt walls (48-52 in) are modern and are not read for 1863"
+ },
+ "record_added": null,
+ "record_schedule_rows": {
+  "FEN-cemetery-ridge-walls": [
+   "S-104"
+  ]
+ },
+ "d3_links": {},
+ "evidence": [
+  {
+   "id": "RIDGE-ROT1-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), Defense of Cemetery Ridge (Area 4)",
+   "locator": "Vol. I, Area 4 introduction, the artillery duel of 3 July [held scan page marker(s): 209]",
+   "note": "A wall of 1863 that divided two properties (the Angle wall is a pre-existing feature, PDF B.7.3).",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "including a low stone wall that divided the Leister and Frey properties that came to be known as The Angle."
+   ],
+   "pdf_page_markers": [
+    209
+   ]
+  },
+  {
+   "id": "RIDGE-ROT1-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), Defense of Cemetery Ridge (Area 4)",
+   "locator": "Vol. I, Area 4 introduction, \"The 1863 character\" [held scan page marker(s): 210]",
+   "note": "OCR as held (\"felds defned\"). The wall height and type of the record are the PDF's (about 24 in, critic); no height is taken from this passage.",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "The 1863 character of the Defense of Cemetery Ridge area included small to medium felds defned by a mixture of post and rail, worm, and stone and rider fencing, as well as stone walls."
+   ],
+   "pdf_page_markers": [
+    210
+   ]
+  }
+ ]
+}
