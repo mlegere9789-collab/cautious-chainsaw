@@ -1,0 +1,386 @@
+{
+ "date": "2026-12-23",
+ "note": "Proposal only. Every target file is KEYED (docs/basemap1863 registry): apply in the one frozen commit. Only items whose existence is documented carry a patch; inferred and negative items carry none.",
+ "patches": [
+  {
+   "feature_id": "LN-001e",
+   "file": "docs/basemap1863/features/roads-rail-water/lanes.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "From Emmitsburg Road past the Abraham Trostle farmstead into the Codori-Trostle woodlot (where it met a woodlot lane); north through the woodlot, then east through the George Weikert farmstead, north-east through the north end of the Swisher-Patterson woodlot to the Taneytown Road nearly opposite the M. Fry house. Western and eastern sections improved, the woodlot section a cart path. Status today: western half is United States Avenue (realigned 1935-43 in front of the Trostle barn); eastern half disused and mostly gone (an NPS horse trail follows its corridor) Stood in July 1863 (eastern section, woodlot to the Taneytown Road through the George Weikert farmstead): the NPS inventory prints that Trostle Lane passed Weikert's farm and connected to the Taneytown Road and was used on 1 and 2 July 1863 (NPS-CLI-ERR pdf p. 89); the NPS Record of Treatment prints the Wigert-Trostle Lane running west from the Taneytown Road in the 1863 landscape (NPS-CLR-ROT-V1).",
+    "geometry_note": "the woodlot section (2238,3646)-(2320,3520) is read along the edge of the wood and is uncertain",
+    "notes": ""
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "NPS-CLI-ERR",
+      "locator": "pdf p. 89 (CLI \"Historic Condition, Battle Period\")",
+      "quote": [
+       "Trostle Lane extended from Emmitsburg Road, passed Wiekert’s Farm, and connected to Taneytown Road on the east, following a circuitous route.",
+       "The troops also used Trostle Lane on July 2 as a major route for moving both their artillery and the artillery reserve to and from the battlefront."
+      ]
+     },
+     {
+      "source_id": "NPS-CLR-ROT-V1",
+      "locator": "pdf p. 210 (Defense of Cemetery Ridge area summary; file line 10787)",
+      "quote": [
+       "The Wigert-Trostle Lane, bordered by stone walls and stone and rider fencing, extended roughly west from Taneytown Road to the Wigert and Trostle farms."
+      ]
+     }
+    ],
+    "scope_note": "Alignment of the woodlot section stays uncertain (registry note, unchanged); existence of the lane there is the NPS statement above."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: From Emmitsburg Road past the Abraham Trostle farmstead into the Codori-Trostle ",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "LN-001w",
+   "file": "docs/basemap1863/features/roads-rail-water/lanes.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "From Emmitsburg Road past the Abraham Trostle farmstead into the Codori-Trostle woodlot (where it met a woodlot lane); north through the woodlot, then east through the George Weikert farmstead, north-east through the north end of the Swisher-Patterson woodlot to the Taneytown Road nearly opposite the M. Fry house. Western and eastern sections improved, the woodlot section a cart path. Status today: western half is United States Avenue (realigned 1935-43 in front of the Trostle barn); eastern half disused and mostly gone (an NPS horse trail follows its corridor) Stood in July 1863 (western section, Emmitsburg Road to the Codori-Trostle woodlot): Trostle's lane carried retiring artillery on 2 July 1863 (Toombs, New Jersey Troops in the Gettysburg Campaign, 1888, narrative of the 7th New Jersey) and the NPS inventory prints that Trostle Lane ran from the Emmitsburg Road past Weikert's farm to the Taneytown Road and was used by the Third Corps on 1 and 2 July (NPS-CLI-ERR pdf p. 89). The traced alignment is read on the plate; the two sources do not give vertices."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "TOOMBS-1888",
+      "locator": "printed p. 223, narrative of the 7th New Jersey on 2 July (file line 7031)",
+      "quote": [
+       "were forced across Trostle's lane. The artillery became temporarily blocked in the lane"
+      ]
+     },
+     {
+      "source_id": "NPS-CLI-ERR",
+      "locator": "pdf p. 89 (CLI \"Historic Condition, Battle Period\")",
+      "quote": [
+       "Trostle Lane extended from Emmitsburg Road, passed Wiekert’s Farm, and connected to Taneytown Road on the east, following a circuitous route.",
+       "On July 1, Trostle Lane was used by the U.S. Third Corps to reach bivouac positions on Cemetery Ridge",
+       "The troops also used Trostle Lane on July 2 as a major route for moving both their artillery and the artillery reserve to and from the battlefront."
+      ]
+     }
+    ],
+    "scope_note": "Existence is documented; the alignment of the traced line (positional_error_m 25) is not tested by these passages."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: From Emmitsburg Road past the Abraham Trostle farmstead into the Codori-Trostle ",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "LN-004",
+   "file": "docs/basemap1863/features/roads-rail-water/lanes.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "Access to the Codori fields east of Emmitsburg Road (especially 7 and 8) and the Codori Thicket; only wide enough for farm wagons; abandoned in the early 1910s; its western portion was slightly realigned. Status today: lane itself missing; route defined by reconstructed fences (1999-2000) Stood in July 1863: the NPS inventory prints that at the time of the battle the lane's fencing was more prominent in defining the route than the lane itself, and that it gave access to the Codori fields east of the Emmitsburg Road (NPS-CLI-ERR pdf p. 91)."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "NPS-CLI-ERR",
+      "locator": "pdf p. 91 (Landscape features)",
+      "quote": [
+       "Codori Field Access (East) [Trace]. (Contributing) This access lane provided access to Codori Farm’s fields east of the Emmitsburg Road, especially #s 7 and 8, as well as the Codori Thicket. Because of its limited use, at the time of the battle the lane’s fencing was more prominent in defining the route than the lane itself."
+      ]
+     }
+    ],
+    "scope_note": "The same text says the lane was only wide enough for farm wagons and was unlikely used by either army; it was abandoned in the early 1910s. The drawn lane is therefore a faint feature in 1863."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: Access to the Codori fields east of Emmitsburg Road (especially 7 and 8) and the",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-004",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "dirt county road along the rear of Cemetery Ridge; Meade's headquarters (Leister house) stood beside it Stood in July 1863: named by participants as the road along which a brigade was posted on the evening of 1 July (OR27-1-R057 p. 321) and as the road on which General Meade's headquarters stood on 3 July 1863 (OR27-1-R017 p. 203). Scope: the road south of the borough; the Washington Street part inside the borough is not addressed by these passages."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "OR27-1-R057",
+      "locator": "printed p. 321",
+      "quote": [
+       "Reaching Cemetery Hill, the brigade was posted in line along the Taneytown road"
+      ]
+     },
+     {
+      "source_id": "OR27-1-R017",
+      "locator": "printed p. 203",
+      "quote": [
+       "the commanding general removed his headquarters to a strip of woods on the Taneytown road"
+      ]
+     }
+    ],
+    "scope_note": "Covers the Taneytown road south of the borough. The borough part (Washington Street) is not covered: no held passage found for it under that name."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: dirt county road along the rear of Cemetery Ridge; Meade's headquarters (Leister",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-005",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "county road east of the borough crossing Rock Creek Stood in July 1863: named in a Confederate brigade report as the road near which the brigade took position on the night of 1 July (OR27-2-R488 p. 518) and in General Pleasonton's dispatch of 2 July 1863 placing General Gregg 3 miles from Gettysburg on the Hanover road (OR27-3-D1019 p. 489); a wooden bridge was built on it near Gettysburg in 1853 (History of Adams County, 1886)."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "OR27-2-R488",
+      "locator": "printed p. 518",
+      "quote": [
+       "took position on the southeast side of the town, near the Hanover road"
+      ]
+     },
+     {
+      "source_id": "OR27-3-D1019",
+      "locator": "printed p. 489",
+      "quote": [
+       "I understand your position to be 3 miles from Gettysburg, on the Hanover road"
+      ]
+     },
+     {
+      "source_id": "HISTORY-ADAMS-1886",
+      "locator": "file line ~60240 (township history; the running head \"238\" follows ~13 lines later, so printed p. 237)",
+      "quote": [
+       "In 1853 John Finley erected the Eock wooden bridge on the Hanover road, near Gettysburg, for $1,490."
+      ]
+     }
+    ],
+    "scope_note": null
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: county road east of the borough crossing Rock Creek Stood in July 1863: named in",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-008",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "county road north of the borough Stood in July 1863: named in the New York commission's history of the 13th New York Battery as the road out of the borough on which the battery took position on 1 July (New York Monuments Commission, Final Report vol. 3, 1900, p. 1320) and in Pennsylvania at Gettysburg vol. 2 p. 885 as the road a picket of the 17th Pennsylvania Cavalry covered at sunrise on 1 July 1863."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "NY-GETTYSBURG-V3",
+      "locator": "printed p. 1320, history of the 13th New York Independent Battery (file line 21833)",
+      "quote": [
+       "galloped all the way to and through the town of Gettysburg, and out on the Carlisle Road, to the left of which it took position"
+      ]
+     },
+     {
+      "source_id": "PA-GETTYSBURG-V2",
+      "locator": "printed p. 885",
+      "quote": [
+       "on picket covering the Carlisle road, were the first troops on the right of the divi sion line to receive and return the fire of General Ewell's troops"
+      ]
+     }
+    ],
+    "scope_note": "Both passages are published narratives of 1900 and 1914, not 1863 documents; they date the events to 1 July 1863. Calef (OR27-1-R374 pp. 1030-1032) prints \"Carlisle road\" and \"Carlisle pike\" for the road on which Hill's corps was reported advancing about 3 miles from town; it is not used because it is unclear which road he names (Hill's corps came from the west)."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: county road north of the borough Stood in July 1863: named in the New York commi",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-009",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "laid out 1769 and part of the Shippensburg-Baltimore Road; crosses Oak Ridge and McPherson Ridge north-west of the borough Stood in July 1863: named in the reports of Howard (OR27-1-R243 p. 703), Rodes (OR27-2-R506 p. 552) and Schurz (OR27-1-R253 p. 728) as the road near which the First and Eleventh Corps lines met and which crossed Oak Ridge on 1 July 1863. Laid out 1769 (NPS-CLI-FD p. 36, as already cited)."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "OR27-1-R243",
+      "locator": "printed p. 703",
+      "quote": [
+       "the vertex being near the Mummasburg road"
+      ]
+     },
+     {
+      "source_id": "OR27-2-R506",
+      "locator": "printed p. 552",
+      "quote": [
+       "Mummasburg road, which crossed the ridge at the base of the hill I held"
+      ]
+     },
+     {
+      "source_id": "OR27-1-R253",
+      "locator": "printed p. 728",
+      "quote": [
+       "returned to the Mummasburg road, where I discovered that General Barlow"
+      ]
+     }
+    ],
+    "scope_note": null
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: laid out 1769 and part of the Shippensburg-Baltimore Road; crosses Oak Ridge and",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-010",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "built 1749 as Nicholson's Gap Road; ran generally west from the centre of town, along the south edge of the Seminary grounds; the \"Fairfield Road\" of the NPS ten-road list and the \"Hagerstown Road\" of the 1st Corps texts are the same road (this note: the naming is not consistent across sources); the Bachelder/Warren sheet prints HAGERSTOWN ROAD along this road south-west of the Seminary (read in the crop evidence/roads-overlay-first-day.jpg) Stood in July 1863: named as the Hagerstown road, west of Gettysburg, on which Union brigades formed line of battle at 10-10.30 a. m. on 1 July 1863 (OR27-1-R057 p. 320; OR27-1-R060 pp. 326-327). The record's own note already states that the NPS Fairfield road of the ten-road list and the 1st Corps Hagerstown road are the same road."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "OR27-1-R057",
+      "locator": "printed p. 320",
+      "quote": [
+       "Line of battle by brigade -was immediately formed in the Hagerstown road"
+      ]
+     },
+     {
+      "source_id": "OR27-1-R060",
+      "locator": "printed pp. 326-327",
+      "quote": [
+       "debouching about a mile southwest of Gettysburg on the Hagerstown road, where it formed in line of battle, at 10.30 a. m."
+      ]
+     }
+    ],
+    "scope_note": "Covers the road west of the borough; West Middle Street inside the borough is not addressed."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: built 1749 as Nicholson's Gap Road; ran generally west from the centre of town, ",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-011",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "built": "pre-1863 (existed by the 1850s; NPS-CLR-1STDAY pdf p. 39)",
+    "period_note": "branches north-west from the Hagerstown Road to Knoxlyn Road / the First Shot site Stood in July 1863: existed by the 1850s (NPS-CLR-1STDAY pdf p. 39); named as the Hereter Mill road in a narrative of the 1 July 1863 fight (Scott 1927). The road is a township road branching north-west from the Hagerstown road."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "NPS-CLR-1STDAY",
+      "locator": "pdf p. 39 (printed p. 17); two columns: the first segment ends the left column, the second starts the right column",
+      "quote": [
+       "In addition to the three turnpikes, there were two other public roads that crossed the 1st Corps battlefield. Heading north off the Hagerstown Road was Hereter’s Mill Road (present Old Mill Road and",
+       "Knoxlyn Road), which crossed Willoughby Run by a ford, continued to a mill along Marsh Creek, and then turned north to end at Chambersburg Road opposite the Wisler House (present First Shot site)",
+       "These roads, which existed by the 1850s, probably originated early in the agricultural settlement of the region in the eighteenth century."
+      ]
+     }
+    ],
+    "scope_note": "The CLR text is a 2021 secondary source that does not name the document behind \"by the 1850s\". The Warren plate and Hopkins 1858 county map (scans, not read for this question) would be the primary witnesses."
+   },
+   "gate_start_check_after": {
+    "basis": "built pre-1863 (existed by the 1850s; NPS-CLR-1STDAY pdf p. 39)",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-012",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "built": "pre-1863 (existed by the 1850s as a farm lane; NPS-CLR-1STDAY pdf p. 39)",
+    "period_note": "crosses the Chambersburg Pike at Herr's Ridge; named in the 1895 ceded-road list Stood in July 1863 as a farm lane (the name Herr's Ridge Road is later): existed by the 1850s, running from the Hagerstown Road north across the Chambersburg Pike and the Mummasburg Road (NPS-CLR-1STDAY pdf p. 39). The 1895 cession of 2,000 feet of it to the park is already cited."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "NPS-CLR-1STDAY",
+      "locator": "pdf p. 39 (printed p. 17), right column",
+      "quote": [
+       "Along the second major ridge west of Gettysburg was a farm lane later known as Herr’s Ridge Road, which extended from Hagerstown Road north across Chambersburg Pike and Mummasburg Road. These roads, which existed by the 1850s, probably originated early in the agricultural settlement of the region in the eighteenth century."
+      ]
+     }
+    ],
+    "scope_note": "The CLR calls it a farm lane in the 1850s; \"road\" status in 1863 is not printed. No first-hand 1863 witness was found (OR27 has no \"Herr's Ridge Road\")."
+   },
+   "gate_start_check_after": {
+    "basis": "built pre-1863 (existed by the 1850s as a farm lane; NPS-CLR-1STDA",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-024",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "the borough square where the ten roads met; the modern ring and short connecting edges are used only to join the radial roads Stood in July 1863: the Diamond, or Centre Square, of Gettysburg is the place a resident reached on 26 June 1863 as Early's advance came up Chambersburg street (Fannie J. Buehler, Recollections of the Rebel Invasion, 1896/1900; held text BUEHLER-1900). Weekly advertisements in the Adams Sentinel of 9-30 June 1863 place shops \"in the Diamond\" (held scans, OCR too damaged to quote)."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "BUEHLER-1900",
+      "locator": "narrative of 26 June (file line 326)",
+      "quote": [
+       "He went as far as the Diamond, or Centre Square, when a friend (Dr. Stoever) called to him, \"David, flee for your life.\" The advance Division of Karly Corps (Infantry) was then marching up Chambersburg street."
+      ]
+     }
+    ],
+    "scope_note": "Dates the square to June 1863 (no later than the battle). The roundabout of 2013 is not drawn (registry note); the plain crossing is the 1863 form per the registry note, which this passage does not test."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: the borough square where the ten roads met; the modern ring and short connecting",
+    "problems": []
+   }
+  },
+  {
+   "feature_id": "RD-031",
+   "file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+   "keyed": true,
+   "set": {
+    "period_note": "A double dashed lane is drawn on the Warren plate (1868-69) running from the north-west to the J. Slyder farm buildings; the earlier registry sentence that standing in July 1863 was unconfirmed is replaced by the record below. Stood in July 1863: on the afternoon of 2 July 1863 Company D, 2nd U.S. Sharpshooters was stationed \"to the west along Slyder Lane\" (NPS-HSR-SLYDER pdf p. 9); the NPS Record of Treatment describes Slyder Farm Lane running southeast from the Emmitsburg Road to the Slyder farm (NPS-CLR-ROT-V2 pdf p. 90)."
+   },
+   "existence_1863": {
+    "tier": "documented",
+    "sources": [
+     {
+      "source_id": "NPS-HSR-SLYDER",
+      "locator": "pdf p. 9",
+      "quote": [
+       "advance Union positions were located in the vicinity of the Slyder buildings",
+       "to the west along Slyder Lane"
+      ]
+     },
+     {
+      "source_id": "NPS-CLR-ROT-V2",
+      "locator": "pdf p. 90",
+      "quote": [
+       "Rose Farm Lane and Slyder Farm Lane extending southeast from Emmitsburg Road to their respective farm complexes"
+      ]
+     }
+    ],
+    "scope_note": "The HSR is an NPS secondary report; the 2nd U.S. Sharpshooters' own reports (OR27-1) were not found to name the lane (no \"Slyder\" lane hit in OR27)."
+   },
+   "gate_start_check_after": {
+    "basis": "the registry note states it for 1863: A double dashed lane is drawn on the Warren plate (1868-69) running from the nor",
+    "problems": []
+   }
+  }
+ ]
+}

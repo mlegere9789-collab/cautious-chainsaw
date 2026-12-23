@@ -1,0 +1,51 @@
+[
+ {
+  "source_id": "OR-27-1, OR-27-2, OR-27-3",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; regex /Horner/ and the OCR variants /Homer'?s? ?Mill|Horners? Mill|Hornei/ (three parts)",
+  "date_searched": "2026-12-23",
+  "result": "found (a mill), negative (the roads of the route) in this text; the route's end is found by the whole-library scan below",
+  "note": "4 hits: R243 Howard p. 701 (\"taking the route by Horner's Mill\"), R253 Schurz p. 727 (\"by way of Horner's Mills\"; \"just passed the latter place\" at 10.30), D0959 Howard's dispatch of 1 July p. 457 (\"the road past Horner's Mills\"; \"J. Wintz's place, near the cross-roads, about 3 miles this side of Gettysburg\") and D1159 p. 556 (Eleventh Corps headquarters at Horner's on 6 July: another day). Each names a mill; none names a road, the roads' junction or the road by which the division reached the ground."
+ },
+ {
+  "source_id": "OR-27-1, OR-27-3",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; regex /Wintz/",
+  "date_searched": "2026-12-23",
+  "result": "negative (not placeable)",
+  "note": "1 hit, D0959 p. 457: \"J. Wintz's place, near the cross-roads, about 3 miles this side of Gettysburg\": a place of no held map and not in the gazetteer."
+ },
+ {
+  "source_id": "NY-GB-1900 and the other state volumes",
+  "locator": "local OCR texts of the state volumes (PA1, PA1B, PA2, NY1, NY2, NY3, ME, MI, FOX, BL3) searched with tools/bt/statevol_find.py (same normalisation); regex /Horner/, /Hornei|Homer'?s? ?Mill/",
+  "date_searched": "2026-12-23",
+  "result": "found (a mill), negative (the roads of the route) in this text; the route's end is found by the whole-library scan below",
+  "note": "NY1 p. 15 (commission narrative: \"the circuitous route by Horner's Mills\", 13 miles) and NY1 p. 378 (45th New York committee: \"At or near Horner's Mills ... directed by a shorter route to the town\"). The other hits are Dr. Charles Horner of the Memorial Association and a river steamer in Battles and Leaders."
+ },
+ {
+  "source_id": "all held texts of tmp/library except tmp/library/medical (2,131 .txt files scanned, whitespace-collapsed)",
+  "locator": "python scan, regex /Horner['’`]?s?\\s+Mills?|Homer['’`]s\\s+Mills?|Hornor['’`]?s?\\s+Mill/ over every .txt (the first, line-bound grep missed most OR hits because the phrase wraps across lines: the first search was repeated)",
+  "date_searched": "2026-12-23",
+  "result": "found (route end and place of the mill)",
+  "note": "20 files hit. New and decisive: (1) Howard, Autobiography vol. 1 (1907), tmp/library/conflicts/C-039/howard-1907_djvu.txt p. 407: Steinwehr's and Schurz's divisions followed \"a road, clearer and better, a little farther to the eastward, passing Horner's Mill and entering the route from Taneytown\"; and p. 412: Reynolds's call went \"back on the Emmittsburg and Taneytown roads, to Barlow, Schurz, and Steinwehr\"; (2) History of Cumberland and Adams Counties (1886), tmp/library/town/HISTORY-ADAMS-1886, Mountjoy Township chapter, p. 312: \"a covered wooden bridge across Rock Creek, at Horner's mill on the Taneytown road\" (1841). Corroboration only: Scott, The Story of the Battles at Gettysburg (1927) p. 186 (\"by way of Horner's Mill, thence by the Taneytown road\"); Hoke (1887) \"by Horner's Mills - a distance of thirteen miles\"; the Gettysburg Compiler of 1858 and 1860 (advertisements: a road from the White Church to Horner's Mill; land within one mile of Horner's Mill: a place in Mountjoy township, no route). The remaining hits are the OR and New York texts already read."
+ },
+ {
+  "source_id": "OR-27-1",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27, three parts), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex), hits cited by report id and printed page; OR27-1-R250 to R270 (Steinwehr, Schurz, the brigades and regiments of the Second and Third Divisions, Osborn and the batteries) with /Emmitsburg|Taneytown|Horner|cross-?roads|Marsh Creek|Rock Creek|Baltimore (pike|road)/",
+  "date_searched": "2026-12-23",
+  "result": "negative (for the road of arrival)",
+  "note": "They print Emmitsburg as the camp and the hour, then the field. Schurz (R253 p. 727) sets Barlow's First Division apart as arriving \"by the Emmitsburg road proper\": the Third Division did not (a reading). Dilger (R267 p. 754): \"between the Taneytown and Baltimore road\": a position inside the field. No arrival road for the Third Division or the artillery."
+ },
+ {
+  "source_id": "PA-GB-1914a, NY-GB-1900, NY-GB-1900-v2, NY-GB-1902-v3",
+  "locator": "local OCR texts of the state volumes (PA1, PA1B, PA2, NY1, NY2, NY3, ME, MI, FOX, BL3) searched with tools/bt/statevol_find.py (same normalisation); sections PA1B-S022 (74th Pa), PA1B-S023 (75th Pa), NY1-S080 (45th NY), NY1-S084 (58th NY), NY2-S025 (119th NY), NY3-S010 and S011 (157th NY), NY3-S106 (13th NY battery, OCR poor, 508 chars), sentence search /Emmitsburg|Horner|Taneytown|Marsh Creek|cross.?roads|pike|Gettysburg road/",
+  "date_searched": "2026-12-23",
+  "result": "negative (for the road of arrival)",
+  "note": "No section names a road by which the regiment came to the ground. The 75th Pennsylvania (p. 438): \"marched through the town\" and on to \"the west side of the Carlisle road\": inside the field."
+ },
+ {
+  "source_id": "hopkins_county.json (docs/basemap1863/maps/gcps/)",
+  "locator": "the ten control points of the Hopkins 1858 georeference (Cashtown, Arendtsville, Mummasburg, Bendersville, Hunterstown, Hampton, Abbottstown, New Oxford, Heidlersburg, Gettysburg)",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "Horner's Mill is not a control point. The gazetteer carries three of the ten (Cashtown, Hunterstown, Heidlersburg). The Hopkins sheet prints Horner's mill (RC-07) but its georeference is grade D (377 m leave-one-out) and used for topology only: no coordinate may be taken from it."
+ }
+]

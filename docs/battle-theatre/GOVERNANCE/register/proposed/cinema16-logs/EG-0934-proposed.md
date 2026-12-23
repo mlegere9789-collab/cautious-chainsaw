@@ -1,0 +1,9 @@
+# EG-0934: late stop of the First Corps units (PO-03, C-043): passages that bear on it
+
+| Field | Content |
+|---|---|
+| ID | EG-0934 (PROPOSAL for the existing open entry; nothing in `register/` is changed) |
+| What the held sources print (read, with record and printed page) | Same hours as EG-0933 for the First Division, Robinson's division and Baxter's brigade (OR27-1 R032 p. 266 3.45 order; R029 p. 249 and R043 p. 290 nearly 5 p. m.; R044 Coulter p. 293-294 division reformed at the cemetery about 5 p. m.; R075 Cooper p. 365 about 5 p. m. the battery retired through Gettysburg to Cemetery Hill; PA2 121st Pennsylvania, written later: compelled to retire towards 4 p. m. to the edge of the town). The reports of Meredith's own regiments (R033 to R036) give no hour for the retirement. |
+| What this fills and what it does not | Order and arrival hours for the units of the corps as a whole, as for EG-0933; not an hour for each regiment of the entry (none for Meredith's brigade). |
+| Proposed change to the entry | Same text as EG-0933 for the Evidence searched field, naming the First Division and Robinson's reports; keep the open status. Whether an hour for Meredith's brigade exists is not answered by the held text: the Bachelder day windows (troop-map scans) were not read. |
+| Status of this file | proposed by the Round 16 log lane (R16-1), 2026-12-23; This file is a PROPOSAL written by the Round 16 log lane (R16-1). It changes no register entry, no tier and no status (the coordinator's call); it is not integrated. The dated search log is `register/search_logs/EG-0934.json` (rows cited below as row 1, 2 ... in file order; quoted passages there are verified verbatim against the held text, OCR errors kept). Nothing here is a number or a place that a held text does not print; digits the OCR damages were not read. |

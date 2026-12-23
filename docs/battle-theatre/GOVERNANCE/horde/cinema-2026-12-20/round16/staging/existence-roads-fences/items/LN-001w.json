@@ -1,0 +1,60 @@
+{
+ "result": "documented",
+ "summary": "Participants' narratives (Toombs 1888) and the NPS CLI (battle-period section) print Trostle's lane on 2 July 1863; the CLI also prints that the lane ran from the Emmitsburg Road past the Weikert farm to the Taneytown Road.",
+ "records": [
+  {
+   "source_id": "TOOMBS-1888",
+   "locator": "printed p. 223, narrative of the 7th New Jersey on 2 July (file line 7031)",
+   "quote": [
+    "were forced across Trostle's lane. The artillery became temporarily blocked in the lane"
+   ],
+   "event_or_date": "1863-07-02 late afternoon",
+   "supports": "Trostle's lane existed on 2 July 1863 near the Emmitsburg road and was jammed by retiring artillery",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Samuel Toombs, New Jersey Troops in the Gettysburg Campaign (1888)",
+   "source_kind": "secondary (participant's regimental narrative, 1888)"
+  },
+  {
+   "source_id": "NPS-CLI-ERR",
+   "locator": "pdf p. 89 (CLI \"Historic Condition, Battle Period\")",
+   "quote": [
+    "Trostle Lane extended from Emmitsburg Road, passed Wiekert’s Farm, and connected to Taneytown Road on the east, following a circuitous route.",
+    "On July 1, Trostle Lane was used by the U.S. Third Corps to reach bivouac positions on Cemetery Ridge",
+    "The troops also used Trostle Lane on July 2 as a major route for moving both their artillery and the artillery reserve to and from the battlefront."
+   ],
+   "event_or_date": "1863-07-01 and 1863-07-02",
+   "supports": "Trostle Lane, Emmitsburg Road to the Taneytown Road, existed and was used on 1-2 July 1863 (NPS inventory, citing CLR draft 2000 pp. 67-68, not held)",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Cultural Landscapes Inventory: Emmitsburg Road Ridge Battlefield, Gettysburg NMP (NPS, 2024); cites CLR 2002 and CLR draft 2000, which are not held",
+   "source_kind": "secondary (NPS cultural landscapes inventory)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863 (western section, Emmitsburg Road to the Codori-Trostle woodlot): Trostle's lane carried retiring artillery on 2 July 1863 (Toombs, New Jersey Troops in the Gettysburg Campaign, 1888, narrative of the 7th New Jersey) and the NPS inventory prints that Trostle Lane ran from the Emmitsburg Road past Weikert's farm to the Taneytown Road and was used by the Third Corps on 1 and 2 July (NPS-CLI-ERR pdf p. 89). The traced alignment is read on the plate; the two sources do not give vertices.",
+ "scope_note": "Existence is documented; the alignment of the traced line (positional_error_m 25) is not tested by these passages.",
+ "id": "LN-001w",
+ "klass": "lane",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/LN-001w",
+ "name": "Trostle-Weikert-Swisher Lane, Emmitsburg Road to the Codori-Trostle woodlot (drawn as a double dashed lane)",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/lanes.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "published narrative of a participant or a state commission",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: From Emmitsburg Road past the Abraham Trostle farmstead into the Codori-Trostle ",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

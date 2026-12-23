@@ -1,0 +1,62 @@
+{
+ "result": "documented",
+ "summary": "NPS CLR (2021) prints that Hereter's Mill Road (present Old Mill Road and Knoxlyn Road) existed by the 1850s; Scott (1927) places it in the July 1 fight. The CLR passage dates existence before 1863 (the gate's \"pre-1863\" basis), it does not print the words \"July 1863\".",
+ "records": [
+  {
+   "source_id": "NPS-CLR-1STDAY",
+   "locator": "pdf p. 39 (printed p. 17); two columns: the first segment ends the left column, the second starts the right column",
+   "quote": [
+    "In addition to the three turnpikes, there were two other public roads that crossed the 1st Corps battlefield. Heading north off the Hagerstown Road was Hereter’s Mill Road (present Old Mill Road and",
+    "Knoxlyn Road), which crossed Willoughby Run by a ford, continued to a mill along Marsh Creek, and then turned north to end at Chambersburg Road opposite the Wisler House (present First Shot site)",
+    "These roads, which existed by the 1850s, probably originated early in the agricultural settlement of the region in the eighteenth century."
+   ],
+   "event_or_date": "pre-1863 (the 1850s at the latest)",
+   "supports": "Hereter's Mill Road existed by the 1850s, i.e. before the battle (documented for \"by the 1850s\"; July 1863 is read from that)",
+   "tier": "documented",
+   "verify": {
+    "mode": "pdfcols",
+    "pdf_page": 39
+   },
+   "source": "Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter, NPS Olmsted Center / SUNY ESF, 2021)",
+   "source_kind": "secondary (NPS cultural landscape report)"
+  },
+  {
+   "source_id": "SCOTT-1927",
+   "locator": "printed p. 163 (chapter XIII, file line 6008)",
+   "quote": [
+    "the remnants of Archer's regiments in the continuation of these same woods south of the Hereter Mill road"
+   ],
+   "event_or_date": "1863-07-01",
+   "supports": "a 1927 narrative places Archer's men south of the Hereter Mill road on 1 July 1863 (secondary, no source named in the passage; supports, does not carry the item)",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "weight": "supporting only",
+   "source": "James K. P. Scott (1st Pennsylvania Cavalry), The Story of the Battles at Gettysburg (Telegraph Press, 1927)",
+   "source_kind": "secondary (narrative history, 1927; no source named in the passage)"
+  }
+ ],
+ "built": "pre-1863 (existed by the 1850s; NPS-CLR-1STDAY pdf p. 39)",
+ "patch_period_note": "Stood in July 1863: existed by the 1850s (NPS-CLR-1STDAY pdf p. 39); named as the Hereter Mill road in a narrative of the 1 July 1863 fight (Scott 1927). The road is a township road branching north-west from the Hagerstown road.",
+ "scope_note": "The CLR text is a 2021 secondary source that does not name the document behind \"by the 1850s\". The Warren plate and Hopkins 1858 county map (scans, not read for this question) would be the primary witnesses.",
+ "id": "RD-011",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-011",
+ "name": "Hereter's Mill Road (Old Mill Road)",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "NPS secondary report only (cites sources that are not held)",
+ "gate_check_after": {
+  "basis": "built pre-1863 (existed by the 1850s; NPS-CLR-1STDAY pdf p. 39)",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

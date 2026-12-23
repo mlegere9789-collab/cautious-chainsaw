@@ -1,0 +1,61 @@
+{
+ "result": "documented",
+ "period_note_prefix": "A double dashed lane is drawn on the Warren plate (1868-69) running from the north-west to the J. Slyder farm buildings; the earlier registry sentence that standing in July 1863 was unconfirmed is replaced by the record below.",
+ "summary": "NPS HSR Slyder prints that on 2 July 1863 a company of U.S. Sharpshooters stood \"to the west along Slyder Lane\"; the NPS CLR Record of Treatment (Vol. II) prints the lane in its description of the 1863 landscape.",
+ "records": [
+  {
+   "source_id": "NPS-HSR-SLYDER",
+   "locator": "pdf p. 9",
+   "quote": [
+    "advance Union positions were located in the vicinity of the Slyder buildings",
+    "to the west along Slyder Lane"
+   ],
+   "event_or_date": "1863-07-02 early afternoon",
+   "supports": "Slyder Lane existed on 2 July 1863 (printed by an NPS historic structure report; the report does not name its source in the passage)",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Historic Structures Report, Part I, Slyder Farm Buildings, Gettysburg NMP (NPS memorandum of 8 May 1959)",
+   "source_kind": "secondary (NPS historic structure report)"
+  },
+  {
+   "source_id": "NPS-CLR-ROT-V2",
+   "locator": "pdf p. 90",
+   "quote": [
+    "Rose Farm Lane and Slyder Farm Lane extending southeast from Emmitsburg Road to their respective farm complexes"
+   ],
+   "event_or_date": "the 1863 landscape described in the Rose-Snyder-Warfield area summary",
+   "supports": "Slyder Farm Lane ran southeast from the Emmitsburg Road to the Slyder farm complex in that landscape",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "weight": "supporting",
+   "source": "Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume II (NPS)",
+   "source_kind": "secondary (NPS cultural landscape report)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: on the afternoon of 2 July 1863 Company D, 2nd U.S. Sharpshooters was stationed \"to the west along Slyder Lane\" (NPS-HSR-SLYDER pdf p. 9); the NPS Record of Treatment describes Slyder Farm Lane running southeast from the Emmitsburg Road to the Slyder farm (NPS-CLR-ROT-V2 pdf p. 90).",
+ "scope_note": "The HSR is an NPS secondary report; the 2nd U.S. Sharpshooters' own reports (OR27-1) were not found to name the lane (no \"Slyder\" lane hit in OR27).",
+ "id": "RD-031",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-031",
+ "name": "Slyder farm lane",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "existence in July 1863 is not established (present on the 1868-69 survey; standing in July 1863 is probable (farm lanes and the streets of the)"
+  ]
+ },
+ "evidence_class": "NPS secondary report only (cites sources that are not held)",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: A double dashed lane is drawn on the Warren plate (1868-69) running from the nor",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

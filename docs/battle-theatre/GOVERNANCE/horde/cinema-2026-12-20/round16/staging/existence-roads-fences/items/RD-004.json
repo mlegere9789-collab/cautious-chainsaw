@@ -1,0 +1,60 @@
+{
+ "result": "documented",
+ "summary": "The Taneytown road is named by participants as the road on which a brigade was posted on the evening of 1 July and on which Meade's headquarters stood on 3 July 1863.",
+ "records": [
+  {
+   "source_id": "OR27-1-R057",
+   "locator": "printed p. 321",
+   "quote": [
+    "Reaching Cemetery Hill, the brigade was posted in line along the Taneytown road"
+   ],
+   "event_or_date": "1863-07-01 evening (the brigade remained until 11 a. m. the next day)",
+   "supports": "the Taneytown road existed and was in use as a line of position on 1-2 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R057",
+    "page": 321
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R057: Col. Theodore B. Gates, 20th New York State Militia, Brandy Station, 30 Jan 1864",
+   "source_kind": "primary (participant report)"
+  },
+  {
+   "source_id": "OR27-1-R017",
+   "locator": "printed p. 203",
+   "quote": [
+    "the commanding general removed his headquarters to a strip of woods on the Taneytown road"
+   ],
+   "event_or_date": "1863-07-03 evening (the same paragraph follows the attack on the centre, then July 4)",
+   "supports": "the Taneytown road existed on 3 July 1863 and carried General Meade's headquarters",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R017",
+    "page": 203
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R017: Capt. Lemuel B. Norton, Signal Corps",
+   "source_kind": "primary (participant report)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: named by participants as the road along which a brigade was posted on the evening of 1 July (OR27-1-R057 p. 321) and as the road on which General Meade's headquarters stood on 3 July 1863 (OR27-1-R017 p. 203). Scope: the road south of the borough; the Washington Street part inside the borough is not addressed by these passages.",
+ "scope_note": "Covers the Taneytown road south of the borough. The borough part (Washington Street) is not covered: no held passage found for it under that name.",
+ "id": "RD-004",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-004",
+ "name": "Taneytown Road, with Washington Street in the borough",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "primary report or dispatch (Official Records)",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: dirt county road along the rear of Cemetery Ridge; Meade's headquarters (Leister",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

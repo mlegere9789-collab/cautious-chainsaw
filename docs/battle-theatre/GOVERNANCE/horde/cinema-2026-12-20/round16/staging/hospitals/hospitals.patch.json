@@ -1,0 +1,1546 @@
+{
+ "_doc": "Round 16 R16-8 staged patch for docs/battle-theatre/structures/hospitals.json (KEYED: not edited here). For each of the 14 sites whose Q03.3 hospital item fails (H-02, H-04, H-05, H-12, H-13, H-14, H-15, H-16, H-17, H-18, H-19, H-20, H-21, H-22): the window(s) the held texts support, with tier, basis and the evidence ids of the table below, or the gap that stays. To apply: for every site with a setup_window or closing_window whose apply is true, replace the record's setup_window / closing_window by the object under `set` (the schema of the file); nothing else in the record changes. `python3 -I build_patch.py check` shows the effect in memory.",
+ "date": "2026-12-23",
+ "round": 16,
+ "item": "R16-8",
+ "sources_dir": "tmp/library (held texts); no archive.org data host was used",
+ "window_semantics": "[earliest, latest, default] as in structures/hospitals.json meta.time_convention (naive local mean time as printed). A day printed without an hour is 00:00 to 23:59 of that day (granularity date). A closing window with only an earliest bound means: the site was in use on that day, the end is not printed (open_end true). app/src/structures/model.mjs hospitalState reads a closing window as phase \"closing\" from its earliest bound and \"closed\" only after its latest bound ends: an open end therefore shows the site as closing (uncertain) from that day on and never as closed.",
+ "tier_rule": "documented: an official report, the Medical and Surgical History (compiled from the surgeons' reports) or a participant's account of 1863-1870 prints the day; inferred: a reading is needed (a duration, a relative day, an elided noun, a patient's transfer), or the only source is a later book, article or Park Service text (precedent EG-0462); plausible-procedural: not used. The tier of a window is the weakest tier of its bounds.",
+ "conflict_rule": "Where held sources disagree about an end, the window holds only the bound on which they agree and each statement is a scenario beside it; no default is chosen (Law cl. 6; DEC-CIN16-HOSP-2).",
+ "checks": {
+  "gate": "tools/bt/gates/q03_structures.py l.336-353 (copied in build_patch.py check): a setup bound, a closing bound, setup end not after closing start"
+ },
+ "sites": {
+  "H-02": {
+   "id": "H-02",
+   "hospital": "St. Francis Xavier church",
+   "corps_or_side": "Both",
+   "status": "closing window found (open end); setup unchanged",
+   "source_keys_in_record": [
+    "Aleteia"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      null,
+      "1863-07-01T12:00",
+      null
+     ],
+     "time_parse": "clock",
+     "granularity": "clock"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "SMITH-168",
+    "REILY-164"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-05T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "inferred",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-05",
+      "tier": "inferred",
+      "evidence": [
+       "SMITH-168"
+      ],
+      "basis": "Prof. Stoever found a hospital \"in the Roman Catholic church of Gettys burg ... filled with wounded and dying\" on \"The Sabbath after the battle\". The battle ended on Friday 3 July 1863; the Sabbath after it is Sunday 5 July (a stated reading, inferred). The church was in use on that day, so it cannot have closed before it."
+     },
+     "latest": null
+    },
+    "basis": "In use on Sunday 5 July. No held text prints the day the church was cleared; Reily 1885 prints only a duration (\"severe) weeks\", OCR; read \"several weeks\"), from which no date is derived.",
+    "scenarios": [
+     {
+      "id": "S-DURATION",
+      "text": "used \"for several weeks\" from the opening before noon on 1 July (Reily 1885): a duration without a count; no date is computed",
+      "evidence": [
+       "REILY-164"
+      ]
+     }
+    ]
+   },
+   "gap": {
+    "what": "the day the church was cleared of patients",
+    "searches": [
+     "S01"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0197",
+     "EG-0462"
+    ],
+    "marking": "closing window earliest 5 July; open end shown"
+   },
+   "notes": "Setup (before noon of 1 July, existing window [null, 1863-07-01T12:00]) is corroborated by Reily 1885, a later source: REILY-164 prints \"before noon of July 1, 1863\". Barton 1898 and the USCC 1863 report put the Sisters and the delegates in the church without a day.",
+   "corroboration": {
+    "setup": [
+     "REILY-164"
+    ]
+   }
+  },
+  "H-04": {
+   "id": "H-04",
+   "hospital": "I Corps July 2 site",
+   "corps_or_side": "I Corps",
+   "status": "closing window found (open end); setup unchanged",
+   "source_keys_in_record": [
+    "HMDB-17936"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-02T00:00",
+      "1863-07-02T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "MSH-937",
+    "MSH-937B",
+    "BROCKETT-409",
+    "DOUGLAS-23-FIRST",
+    "ATK-102-NORRIS",
+    "MSH-1ST-13",
+    "MSH-633",
+    "MSH-1ST-AUG24"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-11T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "documented",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-11",
+      "tier": "documented",
+      "evidence": [
+       "MSH-937",
+       "MSH-937B",
+       "BROCKETT-409"
+      ],
+      "basis": "Case 937 of the Medical and Surgical History (from the reports of the surgeons): a man wounded 1 July \"was treated in White Church Hospital\"; haemorrhage \"on July 11th\"; \"the patient died on the following day\" (12 July). Brockett 1867 prints that on 5 July the White Church hospital held over six hundred Union troops and over one hundred wounded prisoners. The site was in use on 11 and 12 July."
+     },
+     "latest": null
+    },
+    "basis": "In use on 11 July (and 12 July). No site-specific text prints the closing; statements about \"a First Corps field hospital\" disagree and are kept as scenarios.",
+    "scenarios": [
+     {
+      "id": "S-NORRIS-23JUL",
+      "text": "the First Corps hospitals moved to the General Hospital on 23 July (order of 22 July, \"the next day\"): Atkinson 2010 after the Norris letters",
+      "evidence": [
+       "ATK-102-NORRIS"
+      ]
+     },
+     {
+      "id": "S-NORRIS-26JUL",
+      "text": "Norris's letter of 26 July 1863 describes the move of \"our Hospital\" that day; Atkinson prints both 23 and 26 July",
+      "evidence": [
+       "ATK-102-NORRIS"
+      ]
+     },
+     {
+      "id": "S-MSH-13JUL",
+      "text": "a patient treated \"in a field hospital of the First Corps until July 13th\" (a patient, not the hospital)",
+      "evidence": [
+       "MSH-1ST-13"
+      ]
+     },
+     {
+      "id": "S-MSH-2MONTHS",
+      "text": "\"remained for two months at the First Corps field hospital\" (about 1 September) and a transfer from \"the field hospital of the First Corps\" on 24 August",
+      "evidence": [
+       "MSH-633",
+       "MSH-1ST-AUG24"
+      ]
+     }
+    ]
+   },
+   "gap": {
+    "what": "the day the White Church site was closed (the First Corps statements name no site and disagree: 13 July, 23 or 26 July, 24 August, about 1 September)",
+    "searches": [
+     "S02",
+     "S03"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0270",
+     "EG-0480"
+    ],
+    "marking": "closing window earliest 11 July; open end shown; the four scenarios are listed, none is a default"
+   },
+   "notes": "The record dates the setup 2 July (HMDB-17936). Brockett prints the White Church hospital in use on 5 July and describes arrival \"after dark\" on a day it does not name; the setup window is not changed here."
+  },
+  "H-05": {
+   "id": "H-05",
+   "hospital": "McPherson farm",
+   "corps_or_side": "I Corps and Confederate",
+   "status": "closing window found (open end); setup unchanged",
+   "source_keys_in_record": [
+    "ECW-Hosp"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-01T00:00",
+      "1863-07-01T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "NPSHS-MCP-78",
+    "NPSHS-MCP-79",
+    "NPSHS-MCP-81"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-05T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "inferred",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-05",
+      "tier": "inferred",
+      "evidence": [
+       "NPSHS-MCP-78",
+       "NPSHS-MCP-79"
+      ],
+      "basis": "The Park Service Historic Structures Report prints that 5 July was the second day of the touring clergyman (L. M. Gardner) whose account follows: he finds the barn, wagon shed, tenant house and barnyard \"crowded with badly wounded soldiers\" and, \"In due time the ambulances came and all of these wounded men were removed to the hospital in the town.\" The removal is printed without a day: the barn held its wounded on 5 July and was cleared on or after it (inferred)."
+     },
+     "latest": null
+    },
+    "basis": "In use on Sunday 5 July. The clearing is printed only as \"in due time\" in that narrative; the Slentz claim says over 200 soldiers were cared for in the house and barn \"until they could be transported\" (no day).",
+    "scenarios": []
+   },
+   "gap": {
+    "what": "the day the McPherson barn was cleared",
+    "searches": [
+     "S04"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0514",
+     "EG-0273"
+    ],
+    "marking": "closing window earliest 5 July; open end shown"
+   },
+   "notes": "EG-0514 holds that the NPS report says no Confederate hospital was set up in the barn; this entry does not touch that: it only dates the Union wounded in the barn."
+  },
+  "H-12": {
+   "id": "H-12",
+   "hospital": "Hummelbaugh farm",
+   "corps_or_side": "II Corps",
+   "status": "gap: closing not printed",
+   "source_keys_in_record": [
+    "SS-157"
+   ],
+   "weak_source_in_record": true,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-02T00:00",
+      "1863-07-02T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "DUNCAN-26-HUMM"
+   ],
+   "gap": {
+    "what": "the day the Hummelbaugh house ceased to be a hospital",
+    "searches": [
+     "S05"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0273"
+    ],
+    "marking": "closing window stays empty; the hospital card marks the open end and the weak source (SS-157)"
+   },
+   "leads_not_applied": [
+    {
+     "text": "Duncan (1910-14) prints that Barksdale, \"mortally wounded late that evening\" (2 July), \"was taken to the house of J. Hummerbach, which was a hospital of the Second Corps\". That corroborates the setup (the evening of 2 July, part of the day only) with a source that is not on the weak list, and it names no closing. The paragraph then says the Second Corps hospitals of the Taneytown Road were \"hurriedly abandoned\" and \"all moved to the rear at evening\", without naming this house: not applied.",
+     "evidence": [
+      "DUNCAN-26-HUMM"
+     ]
+    }
+   ],
+   "notes": "Spellings searched: Hummerbach, Hummerbaugh, Hummelbaugh, Hummelbach, Humelbaugh. The NPS Cultural Landscape Report prints \"hospital use\" for the farm without a day."
+  },
+  "H-13": {
+   "id": "H-13",
+   "hospital": "Trostle farm",
+   "corps_or_side": "III and V Corps (VI Corps tablet: Trostle house east of Rock Creek)",
+   "status": "setup window found; closing unchanged (existing: by 6 July)",
+   "source_keys_in_record": [
+    "ECW-Hosp"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": null,
+     "time_parse": "phrase",
+     "granularity": "phrase"
+    },
+    "closing_window": {
+     "window": [
+      null,
+      "1863-07-06T23:59",
+      null
+     ],
+     "time_parse": "date"
+    }
+   },
+   "evidence_used": [
+    "CLIERR-CONTROL",
+    "CLIERR-ADD",
+    "CLIERR-CLOSE",
+    "DUNCAN-9-VI"
+   ],
+   "setup_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-03T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "tier": "inferred",
+    "open_end": false,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-03",
+      "tier": "inferred",
+      "evidence": [
+       "CLIERR-CONTROL",
+       "CLIERR-ADD",
+       "CLIERR-CLOSE"
+      ],
+      "basis": "The record prints \"After Jul 2\" (read as from 3 July 00:00). The Park Service inventory prints that Confederates controlled the Trostle farmstead \"through the evening of July 3\" and that the house was used for hospital purposes \"at the close of the battle\" and \"after the evacuation of the Confederate army on July 5\". No Union hospital can have opened there before the evening of 3 July; the three statements place the opening on 3 July or later."
+     },
+     "latest": null
+    },
+    "basis": "Earliest 3 July (the record's \"After Jul 2\"; no source read prints an earlier day). The statements about the opening are kept as scenarios, none is a default.",
+    "scenarios": [
+     {
+      "id": "S-CLOSE-OF-BATTLE",
+      "text": "\"at the close of the battle\" (Cultural Landscape Report draft 2000, via the inventory): no day",
+      "evidence": [
+       "CLIERR-CLOSE"
+      ]
+     },
+     {
+      "id": "S-AFTER-5JUL",
+      "text": "\"for temporary hospital purposes after the evacuation of the Confederate army on July 5\" (National Register nomination 2004, via the inventory)",
+      "evidence": [
+       "CLIERR-ADD"
+      ]
+     },
+     {
+      "id": "S-BRIEF",
+      "text": "\"the farmhouse was used briefly as a hospital\" (Cultural Landscape Report 2002): no day; it may refer to 2 July before the farmstead was overrun, which would put the opening before 3 July",
+      "evidence": [
+       "CLIERR-CONTROL"
+      ]
+     }
+    ]
+   },
+   "gap": {
+    "what": "the day of opening (3 July, 5 July or earlier), carried as scenarios; the closing \"by Jul 6\" is the existing record",
+    "searches": [
+     "S06"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0273",
+     "EG-0270"
+    ],
+    "marking": "setup window earliest 3 July with the scenarios listed"
+   },
+   "conflicts": [
+    {
+     "kind": "site identity",
+     "text": "The record's location note joins the Abraham Trostle farm on Plum Run (III and V Corps) with the Trostle house east of Rock Creek (VI Corps tablet). Duncan and Douglas place the VI Corps hospital at the house of John Trostle (\"Frastle\" in the OCR) east of Rock Creek: a different farm. Carried in EG-0270.",
+     "evidence": [
+      "DUNCAN-9-VI"
+     ]
+    }
+   ]
+  },
+  "H-14": {
+   "id": "H-14",
+   "hospital": "VI Corps",
+   "corps_or_side": "VI Corps",
+   "status": "setup and closing windows found (closing open end)",
+   "source_keys_in_record": [
+    "PARoots"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": null,
+    "closing_window": null
+   },
+   "evidence_used": [
+    "MSH-657",
+    "MSH-WRIGHT",
+    "DUNCAN-9-VI"
+   ],
+   "setup_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      null,
+      "1863-07-04T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "tier": "documented",
+    "open_end": false,
+    "bounds": {
+     "earliest": null,
+     "latest": {
+      "day": "1863-07-04",
+      "tier": "documented",
+      "evidence": [
+       "MSH-657",
+       "MSH-WRIGHT"
+      ],
+      "basis": "Medical and Surgical History Case 657: a man wounded at Gettysburg in July 1863 \"was admitted to a field hospital of the Sixth Corps on the 4th\"; Case 3: an officer wounded 3 July \"was received into the Sixth Army Corps hospital soon after he was wounded\". The hospital stood by 4 July."
+     }
+    },
+    "basis": "Set up by the end of 4 July; the earlier time is not printed (latest bound only).",
+    "scenarios": []
+   },
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-26T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "inferred",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-26",
+      "tier": "inferred",
+      "evidence": [
+       "MSH-657"
+      ],
+      "basis": "Case 657 prints that the patient admitted \"to a field hospital of the Sixth Corps on the 4th ... on the 26th was transferred to Baltimore\". Read as a patient leaving that hospital on 26 July (no other hospital is named between), so the hospital was in use on 26 July. Case 3 (MSH-WRIGHT) prints \"On August 5th, he was admitted to Camp Letterman Hospital\" without saying where he lay before; not used."
+     },
+     "latest": null
+    },
+    "basis": "In use on 26 July (reading of Case 657). No text read prints the day the VI Corps hospital closed.",
+    "scenarios": []
+   },
+   "gap": {
+    "what": "the day the VI Corps hospital closed",
+    "searches": [
+     "S07"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0270"
+    ],
+    "marking": "closing window earliest 26 July; open end shown"
+   },
+   "notes": "Duncan (about 300 wounded, \"near the house of John Trostle on the eastern side of Rock Creek, below the mouth of White's Run\") and Douglas (\"the house of John Frastle\", 300 inmates) place the site; neither prints a day."
+  },
+  "H-15": {
+   "id": "H-15",
+   "hospital": "Bushman farm",
+   "corps_or_side": "XII Corps",
+   "status": "closing window found (open end); setup unchanged",
+   "source_keys_in_record": [
+    "HMDB-13265"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-02T00:00",
+      "1863-07-03T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "MSH-970",
+    "MSH-37",
+    "DOUGLAS-24-XII",
+    "SOUDER-62",
+    "SOUDER-61-DATE",
+    "MSH-1901",
+    "BRAGDON-526",
+    "BRAGDON-527"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-18T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "documented",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-18",
+      "tier": "documented",
+      "evidence": [
+       "MSH-970",
+       "MSH-37",
+       "DOUGLAS-24-XII"
+      ],
+      "basis": "Medical and Surgical History Cases 970 and 37: two men \"placed in\" or \"sent to the Twelfth Corps Hospital\" died there on 18 July 1863 (Case 970: haemorrhage 17 July reported by Surgeon H. E. Goodman, \"died July 18\"). Douglas places the Twelfth Corps hospital, under Dr. Ernest Goodman, \"around the house of Geo. Bushman\". In use on 18 July."
+     },
+     "latest": null
+    },
+    "basis": "In use on 18 July. The sources disagree about the end (scenarios); the window holds only the day on which they agree the hospital still stood.",
+    "scenarios": [
+     {
+      "id": "S-SOUDER-27JUL",
+      "text": "\"The Twelfth Corps is entirely removed ; the Eleventh nearly so\" in Emily Souder's letter of Gettysburg, July 27, 1863 (the noun is elided): the Twelfth Corps hospital had gone by 27 July",
+      "evidence": [
+       "SOUDER-62",
+       "SOUDER-61-DATE"
+      ]
+     },
+     {
+      "id": "S-MSH-23JUL",
+      "text": "a patient admitted to \"a Twelfth Corps field hospital\" on 3 July was \"transferred to Letterman Hospital\" on 23 July (Case 1901)",
+      "evidence": [
+       "MSH-1901"
+      ]
+     },
+     {
+      "id": "S-BRAGDON-4WEEKS",
+      "text": "\"In about four weeks all our work was done and the Twelfth corps hospital was no more\": from the detail that reported on the morning of 4 July, about 1 August (a duration, \"about\")",
+      "evidence": [
+       "BRAGDON-526",
+       "BRAGDON-527"
+      ]
+     }
+    ]
+   },
+   "gap": {
+    "what": "the day the XII Corps hospital closed (27 July at the latest by Souder; about 1 August by Bragdon)",
+    "searches": [
+     "S08",
+     "S09"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0273",
+     "EG-0270"
+    ],
+    "marking": "closing window earliest 18 July; the scenarios are listed, none is a default"
+   },
+   "notes": "Setup (record: 2-3 July, inferred from the tablet) is corroborated by Bragdon (field hospital in use on the morning of 4 July) and Douglas."
+  },
+  "H-16": {
+   "id": "H-16",
+   "hospital": "Leister house/barn",
+   "corps_or_side": "Aid station",
+   "status": "gap: closing not printed",
+   "source_keys_in_record": [
+    "ECW-Hosp"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-03T00:00",
+      "1863-07-03T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [],
+   "gap": {
+    "what": "the day the Leister house or barn ceased to serve as a hospital",
+    "searches": [
+     "S10"
+    ],
+    "register": [
+     "EG-0957"
+    ],
+    "marking": "closing window stays empty; the hospital card marks the open end"
+   },
+   "notes": "The Park Service texts print \"used as a hospital after fighting ceased on July 3\" (Cultural Landscape Report, Record of Treatment) and \"temporary hospital\" (Historic Structures Report, Leister Barn): the setup the record already holds. The house was \"repaired within a few weeks\" (the HSR) is not a closing."
+  },
+  "H-17": {
+   "id": "H-17",
+   "hospital": "Rock Creek-White Run complex",
+   "corps_or_side": "I, II, III, V, VI, XII Corps",
+   "status": "closing window found (open end); setup unchanged",
+   "source_keys_in_record": [
+    "Wiki-RCWR"
+   ],
+   "weak_source_in_record": true,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-02T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "SOUDER-62",
+    "SOUDER-61-SECOND",
+    "SOUDER-61-DATE",
+    "DOUGLAS-23-III",
+    "DUNCAN-27-II",
+    "LET-197-SECOND",
+    "USCC-84-LAST",
+    "USCC-83-STOEVER",
+    "USCC-83-DATE",
+    "DUNCAN-8-V"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-27T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "inferred",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-27",
+      "tier": "inferred",
+      "evidence": [
+       "SOUDER-62",
+       "SOUDER-61-SECOND",
+       "SOUDER-61-DATE",
+       "DOUGLAS-23-III"
+      ],
+      "basis": "Souder, Gettysburg, July 27, 1863: \"the Second Corps is being moved to the General Hospital\", about a hundred men \"could not be moved for two weeks\", and \"The Third and Fifth Corps are being brought into the General Hospital\". The corps hospitals of the complex (Douglas: Rock Creek and White Run) still held patients on 27 July (reading of \"being moved\" and \"being brought\", inferred)."
+     },
+     "latest": null
+    },
+    "basis": "In use on 27 July. The sources disagree about the last day (scenarios); the window holds only the day on which the complex still stood.",
+    "scenarios": [
+     {
+      "id": "S-DUNCAN-7AUG",
+      "text": "the Second Corps hospital \"was closed on August Seventh\" (Duncan 1910-14, a later source; Letterman p. 197 prints \"in the Second Corps until July 7\" for the medical officers, a different claim)",
+      "evidence": [
+       "DUNCAN-27-II",
+       "LET-197-SECOND"
+      ]
+     },
+     {
+      "id": "S-USCC-1MONTH",
+      "text": "\"About one month after the battle, the last of the corps hospitals out over the fields was broken up\" (Christian Commission 1863): a duration, about 3 August",
+      "evidence": [
+       "USCC-84-LAST"
+      ]
+     },
+     {
+      "id": "S-STOEVER-10AUG",
+      "text": "\"Those in the country have all been consolidated\" (letter of 10 August 1863): the corps hospitals out over the fields had been consolidated by 10 August",
+      "evidence": [
+       "USCC-83-STOEVER",
+       "USCC-83-DATE"
+      ]
+     },
+     {
+      "id": "S-DUNCAN-2AUG",
+      "text": "the First Division hospital of the Fifth Corps \"continued in operation until Aug. 2nd\" (the record H-09 already carries it)",
+      "evidence": [
+       "DUNCAN-8-V"
+      ]
+     }
+    ]
+   },
+   "gap": {
+    "what": "the day the last hospital of the complex closed (3, 7 or 10 August by the three statements)",
+    "searches": [
+     "S11"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0270"
+    ],
+    "marking": "closing window earliest 27 July; scenarios listed, none is a default"
+   },
+   "notes": "The record rests on a Wikipedia entry (weak source); the dates here come from the Sanitary and Christian Commission accounts, Souder and Duncan."
+  },
+  "H-18": {
+   "id": "H-18",
+   "hospital": "Other minor sites",
+   "corps_or_side": "Union",
+   "status": "gap: no setup and no closing printed",
+   "source_keys_in_record": [
+    "PARoots"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": null,
+    "closing_window": null
+   },
+   "evidence_used": [
+    "NYGB-ALMS"
+   ],
+   "gap": {
+    "what": "setup and closing of the four named places",
+    "searches": [
+     "S12",
+     "S13"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0273",
+     "EG-TL-T1-208"
+    ],
+    "marking": "both windows stay empty; the hospital card marks both ends"
+   },
+   "leads_not_applied": [
+    {
+     "text": "The Adams County Almshouse held wounded on the night of 1 July (\"was carried to the Almshouse, where he died that night\", Wilkeson) and Dr. Goodman served \"at the Almshouse\" before Camp Letterman (Atkinson). Whether the record's \"Poorhouse Orchard\" is that hospital is not printed: a lead, not applied.",
+     "evidence": [
+      "NYGB-ALMS"
+     ]
+    }
+   ],
+   "notes": "No held text prints a hospital at Hankey's (Mummasburg Road) or Wolf's field."
+  },
+  "H-19": {
+   "id": "H-19",
+   "hospital": "Daniel Lady farm",
+   "corps_or_side": "Confederate",
+   "status": "gap: no setup and no closing printed",
+   "source_keys_in_record": [
+    "GBPA"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": null,
+    "closing_window": null
+   },
+   "evidence_used": [],
+   "gap": {
+    "what": "setup and closing of a Confederate hospital at the Daniel Lady farm",
+    "searches": [
+     "S13"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0541",
+     "EG-TL-T1-208"
+    ],
+    "marking": "both windows stay empty; the hospital card marks both ends"
+   },
+   "notes": "The only held text that names the farm (an NPS seminar essay) places Lee or Ewell there on 1-2 July. EG-0541 and EG-TL-T1-208 hold the earlier dated searches; this adds the Round 16 search S13 (2026-12-23)."
+  },
+  "H-20": {
+   "id": "H-20",
+   "hospital": "Seminary (Confederate use), McPherson barn",
+   "corps_or_side": "Confederate",
+   "status": "closing window found; setup unchanged",
+   "source_keys_in_record": [
+    "InTrust",
+    "CWN-Letterman"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-01T00:00",
+      "1863-07-01T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "LET-198"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-07-04T00:00",
+      "1863-07-04T23:59",
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "inferred",
+    "open_end": false,
+    "bounds": {
+     "earliest": {
+      "day": "1863-07-04",
+      "tier": "inferred",
+      "evidence": [
+       "LET-198"
+      ],
+      "basis": "Letterman, p. 198: \"The wounded of July 1 fell into the hands of the enemy, and came under our control on the 4th of that month.\" Read as the end of Confederate control of the wounded at the Seminary and the McPherson barn (stated reading, inferred); the sentence names no building."
+     },
+     "latest": {
+      "day": "1863-07-04",
+      "tier": "inferred",
+      "evidence": [
+       "LET-198"
+      ],
+      "basis": "the same sentence"
+     }
+    },
+    "basis": "Confederate control of the wounded of 1 July ended on 4 July. The record's printed \"held about two days\" from late afternoon on 1 July (about 3 July) is not computed and is not in conflict at day granularity within the printed \"about\".",
+    "scenarios": [
+     {
+      "id": "S-PDF-TWO-DAYS",
+      "text": "\"From late afternoon Jul 1; held about two days\" (the plan, B.8.5.2; row seeded_unverified)",
+      "evidence": []
+     }
+    ]
+   },
+   "gap": {
+    "what": "the hour, and which of the Seminary or the barn the sentence covers",
+    "searches": [
+     "S14",
+     "S04"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0513",
+     "EG-0273"
+    ],
+    "marking": "closing window the day of 4 July (date granularity)"
+   },
+   "notes": "The Seminary hospital itself went on as a Union hospital (about 200 men still there in the first week of August: Atkinson; Wentz: eight weeks); that is H-03, not changed."
+  },
+  "H-21": {
+   "id": "H-21",
+   "hospital": "Rose, Slyder, Bushman barns",
+   "corps_or_side": "Confederate",
+   "status": "gap: closing not printed for any of the three",
+   "source_keys_in_record": [
+    "SS-Rose",
+    "SS-Slyder",
+    "SS-Bushman"
+   ],
+   "weak_source_in_record": true,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      "1863-07-02T00:00",
+      "1863-07-02T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "BRAGDON-526"
+   ],
+   "gap": {
+    "what": "the closing of the three barns (the record is one row for three places)",
+    "searches": [
+     "S15",
+     "S09"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0273"
+    ],
+    "marking": "closing window stays empty; the hospital card marks the open end"
+   },
+   "leads_not_applied": [
+    {
+     "text": "Only the Bushman barn is printed: the barn of the XII Corps hospital was \"also crowded. Even the basement of the barn was packed with Confederate wounded\" on 4 July (Bragdon, 10th Maine Battalion). A bound for one of three barns would misstate the row, so it is not applied; it can be written when the row is split into parts.",
+     "evidence": [
+      "BRAGDON-526"
+     ]
+    }
+   ],
+   "notes": "Nothing held prints the Rose or Slyder farm as a hospital."
+  },
+  "H-22": {
+   "id": "H-22",
+   "hospital": "Town as \"one vast hospital\"",
+   "corps_or_side": "Both",
+   "status": "closing window found (open end); setup unchanged",
+   "source_keys_in_record": [
+    "HN-Storm"
+   ],
+   "weak_source_in_record": false,
+   "record_before": {
+    "setup_window": {
+     "window": [
+      null,
+      "1863-07-04T23:59",
+      null
+     ],
+     "time_parse": "date",
+     "granularity": "date"
+    },
+    "closing_window": null
+   },
+   "evidence_used": [
+    "WENTZ-203",
+    "ATK-105-TOWN",
+    "SOUDER-61-CHURCHES",
+    "SOUDER-61-DATE"
+   ],
+   "closing_window": {
+    "apply": true,
+    "set": {
+     "window": [
+      "1863-08-09T00:00",
+      null,
+      null
+     ],
+     "time_parse": "date"
+    },
+    "tier": "inferred",
+    "open_end": true,
+    "bounds": {
+     "earliest": {
+      "day": "1863-08-09",
+      "tier": "inferred",
+      "evidence": [
+       "WENTZ-203",
+       "ATK-105-TOWN"
+      ],
+      "basis": "Wentz 1926: \"On the 9th and 10th of August ... the hospital [the Seminary] was enlarged by the addition of all patients from the Court House and all from the Christ (College) Church hospital\": those two town hospitals held patients until 9 August. Atkinson (NPS 2010): in \"the first week of August\" the \"Express Office\" and \"School House\" hospitals still held wounded. The town hospitals were in use on 9 August (reading: the Court House and the church are part of the record's town hospital, inferred)."
+     },
+     "latest": null
+    },
+    "basis": "In use on 9 August. Souder (letter of 27 July) prints that \"The sick have been removed from several of the churches\" without naming them: the town emptied by parts, so the end of the whole is not printed.",
+    "scenarios": [
+     {
+      "id": "S-SOUDER-27JUL-CHURCHES",
+      "text": "\"The sick have been removed from several of the churches\" (27 July): some church hospitals closed by 27 July, unnamed",
+      "evidence": [
+       "SOUDER-61-CHURCHES",
+       "SOUDER-61-DATE"
+      ]
+     }
+    ]
+   },
+   "gap": {
+    "what": "the day the last hospital in the town closed (the Seminary, outside the town, held patients for about eight weeks: Wentz)",
+    "searches": [
+     "S16"
+    ],
+    "register": [
+     "EG-0957",
+     "EG-0202",
+     "EG-TL-T2-022"
+    ],
+    "marking": "closing window earliest 9 August; open end shown"
+   },
+   "notes": "H-03 (Seminary, College, Court House and churches) holds a closing of 29 July from one tablet text for Pennsylvania Hall; Wentz prints Court House and College church patients still there on 9-10 August. H-03 is not part of this item and is not changed: noted for the owner."
+  }
+ },
+ "evidence": {
+  "LET-198": {
+   "file": "or27/cu31924077699761_djvu.txt",
+   "kind": "txt",
+   "work": "Letterman, report of the medical director, Army of the Potomac, 3 Oct 1863 (OR Ser. I vol. 27 pt. 1, OR27-1-R016)",
+   "locator": "OR27-1-R016 Surg. Jonathan Letterman; tools/bt/or27_find.py --verify FOUND",
+   "page": "p. 198",
+   "quote": "The wounded of July 1 fell into the hands of the enemy, and came under our control on the 4th of that month.",
+   "quote_chars": 108,
+   "quote_sha256": "ed5ce807ecb86e51",
+   "offset_in_normalised_text": 541025,
+   "note": "Said of \"the wounded of July 1\" as a whole; it names no building. Reading it as the end of Confederate control of the Seminary and McPherson barn wounded is a stated reading (inferred).",
+   "class": "official"
+  },
+  "LET-197-SECOND": {
+   "file": "or27/cu31924077699761_djvu.txt",
+   "kind": "txt",
+   "work": "Letterman, report (OR27-1-R016)",
+   "locator": "OR27-1-R016",
+   "page": "p. 197",
+   "quote": "These officers were engaged assiduously, day and night, with little rest, until the 6th, and in the Second Corps until July 7, in attendance upon the wounded.",
+   "quote_chars": 158,
+   "quote_sha256": "dc39645dc82856b9",
+   "offset_in_normalised_text": 535721,
+   "note": "Medical officers at work; not a hospital closing. Context for H-11 only.",
+   "class": "official"
+  },
+  "REILY-164": {
+   "file": "town/CONEWAGO-REILY-1885/ConewagoACollection_djvu.txt",
+   "kind": "txt",
+   "work": "Reily, Conewago: a collection of historical sketches (1885), the Gettysburg church history credited to Mr. Wm. McSherry, Jr.",
+   "locator": "chapter on St. Francis Xavier Church, Gettysburg",
+   "page": "p. 164 (running head \"164 CONEWAGO\" precedes the passage)",
+   "quote": "In common with the other churches of the town, St. Francis Xavier’s was used as a hospital during the Battle of Gettysburg. It was first occupied as such before noon of July 1, 1863, and was used for this purpose for severe) weeks.",
+   "quote_chars": 231,
+   "quote_sha256": "c2e36b81ab17e08a",
+   "offset_in_normalised_text": 360851,
+   "note": "The OCR prints \"severe)\" for what the register reads as \"several\" (EG-0462); the scan was not read. A duration, not a date.",
+   "class": "later"
+  },
+  "SMITH-168": {
+   "file": "town/SMITH-INCIDENTS-USCC-1869/incidentsuscc00smitrich_djvu.txt",
+   "kind": "txt",
+   "work": "Smith, Incidents of the United States Christian Commission (1869), the narrative of Prof. M. L. Stoever of Pennsylvania College",
+   "locator": "ch. \"The Christian Peace\" (running head THE CHRISTIAN PEACE), before p. 169",
+   "page": "p. 168",
+   "quote": "The Sabbath after the battle my attention was directed to the destitution of a hospital in the Roman Catholic church of Gettys burg. On entering the building, filled with wounded and dying,",
+   "quote_chars": 189,
+   "quote_sha256": "a173630b0530ded6",
+   "offset_in_normalised_text": 310187,
+   "note": "\"The Sabbath after the battle\" read as Sunday 5 July 1863 (the battle ended Friday 3 July): a stated reading, tier inferred.",
+   "class": "participant"
+  },
+  "MSH-937": {
+   "file": "medical/MSHWR-P2V2-1876/medicalsurgical22barnrich_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History of the War of the Rebellion, Part II vol. II (Surgical), 1876 issue, Case 937",
+   "locator": "Case 937 (wounds of the blood-vessels, pelvis)",
+   "page": "p. 324 (the running head 325 follows the case)",
+   "quote": "Private W. S. Rouse, Co. E, 2d Wisconsin, was wounded at Gettysburg, July 1, 1863, and was treated in White Church Hospital. Surgeon G. M. Ramsay, 95th New York, reported : \"Gunshot wound of the left thigh and perineum. Haemorrhage occurred, on July llth, probably from the internal pudic artery. The location and condition of the wound forbidding the operation of ligation, it was treated by compression and styptics. The quantity of blood lost was sixteen ounces, and the patient died on the following day.",
+   "quote_chars": 508,
+   "quote_sha256": "1fc97327b17add77",
+   "offset_in_normalised_text": 2082924,
+   "note": "The 1876 issue prints the hospital name cleanly and \"July llth\" (OCR); the 1877 second issue (MSH-937B) prints \"July 11th\" and an OCR-damaged hospital name. The two together give the hospital and the day.",
+   "class": "official"
+  },
+  "MSH-937B": {
+   "file": "medical/MSHWR-P2V2-1877-2NDISSUE/medicalsurgicalh22unit_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1877 second issue, Case 937",
+   "locator": "Case 937",
+   "page": "p. 324",
+   "quote": "Haemorrhage occurred on July 11th, probably from the internal pudic artery. The location and condition of the wound forbidding the operation of ligation, it was treated by compression and styptics. The quantity of blood lost was sixteen ounces, and the patient died on the following day.",
+   "quote_chars": 287,
+   "quote_sha256": "5786bfc97651a36b",
+   "offset_in_normalised_text": 2093671,
+   "note": "OCR of the hospital name in this issue: \"V lute Church Hospital\".",
+   "class": "official"
+  },
+  "ATK-102-NORRIS": {
+   "file": "medical/NPS-SEM13-ESSAY5/essay5.original.pdf",
+   "kind": "pdf",
+   "work": "Atkinson, \"War is a hellish way of settling a dispute\": Dr. Jonathan Letterman and the Tortuous Path of Medical Care from Manassas to Camp Letterman, 2010 Gettysburg Seminar (NPS), citing the William F. Norris Letters, Gettysburg NMP vertical files",
+   "locator": "essay, section on the move to the general hospital; footnotes 62-64",
+   "page": "p. 102 (running head \"2010 Gettysburg Seminar Page 102\")",
+   "quote": "Dr. William F. Norris noted that the orders to move the patients in the 1st Corps hospitals were received on July 22. Preparations took time though, and the soldiers were not moved until the next day.63 On July 26, 1863, Norris wrote:",
+   "quote_chars": 234,
+   "quote_sha256": "8eca81814a6fbe2c",
+   "offset_in_normalised_text": 55521,
+   "note": "Atkinson dates the move of the 1st Corps patients 23 July (order of 22 July, \"the next day\") and quotes a letter of 26 July 1863; the two dates differ and both are kept. The essay reads Norris at the First Corps hospitals in general, not at one site.",
+   "class": "later"
+  },
+  "BROCKETT-409": {
+   "file": "town/BROCKETT-WOMANSWORK-1867/womansworkincivi5900broc_djvu.txt",
+   "kind": "txt",
+   "work": "Brockett and Vaughan, Woman's Work in the Civil War (1867), sketch of Mrs. E. H. Spencer (White Church)",
+   "locator": "sketch \"Mrs. E. H. Spencer\", p. 409",
+   "page": "p. 409",
+   "quote": "On the 5th of July, the buildings and tents which formed this hospital contained over six hundred Union troops, and more than one hundred wounded prisoners,",
+   "quote_chars": 156,
+   "quote_sha256": "aa5c77ae77d1789b",
+   "offset_in_normalised_text": 797413,
+   "note": "The hospital named in the sentence is the one at the White Church on the Baltimore turnpike, described in the preceding paragraph.",
+   "class": "participant"
+  },
+  "DOUGLAS-23-FIRST": {
+   "file": "medical/USSC-GETTYSBURG-1863/reportonoperatio00doug_djvu.txt",
+   "kind": "txt",
+   "work": "Douglas, Report on the operations of the Sanitary Commission during and after the battles at Gettysburg, 15 Aug 1863",
+   "locator": "footnote to the account of the corps hospitals",
+   "page": "pp. 23-24 (footnote)",
+   "quote": "The First Corps Hospital was divided. A portion was in the town, occupying several churches and the Court-House. These buildings contained the wounded of the battle of July 1st, The number estimated, including those in private houses, was 400 to 450. The second portion was about 2^ miles from the town on the Baltimore pike. The First Division was in and about the White Church and Lightner's house ; the Second Division in and about Peter Conover's house ; and the Third Division had Jonathan Young's house for its centre. There were in these divisions 2,379 wounded, of whom 260 were confederates. Dr. Ward was the Surgeon in charge.",
+   "quote_chars": 636,
+   "quote_sha256": "253a1bf26e73e96d",
+   "offset_in_normalised_text": 45163,
+   "note": "Identifies the First Corps hospital east of Rock Creek (White Church, Lightner house, Conover house, Young house) and its Dr. Ward. Prints no closing date.",
+   "class": "official"
+  },
+  "NPSHS-MCP-78": {
+   "file": "web/nps/NPS-HS-MCPHERSON/NPS-HS-MCPHERSON.txt",
+   "kind": "txt",
+   "work": "NPS, Historic Structures Report, McPherson Farm (ch. on the battle), quoting L. M. Gardner, \"The Carnage at Gettysburg - As Seen by a Minister\", Civil War Times III no. 1 (1961)",
+   "locator": "PDF page 80, printed p. 78 (\"=== PAGE 80 ===\")",
+   "page": "p. 78",
+   "quote": "July 5 was his second day o f \"to u rin g\". . . . I started out Chambers burg Street on a tour o f observation.",
+   "quote_chars": 111,
+   "quote_sha256": "dd54abd522b6adce",
+   "offset_in_normalised_text": 117363,
+   "note": "Dates the narrator's Sunday at the McPherson barn to 5 July. OCR spacing is as in the held text.",
+   "class": "later"
+  },
+  "NPSHS-MCP-79": {
+   "file": "web/nps/NPS-HS-MCPHERSON/NPS-HS-MCPHERSON.txt",
+   "kind": "txt",
+   "work": "NPS, Historic Structures Report, McPherson Farm, quoting Gardner (Civil War Times 1961)",
+   "locator": "PDF page 81, printed p. 79 (\"=== PAGE 81 ===\"); footnote 112 names Gardner",
+   "page": "p. 79",
+   "quote": "In due time the ambulances came and a l l o f these wounded men were removed to the h o sp ital in the town.",
+   "quote_chars": 108,
+   "quote_sha256": "c5f7b445459ea679",
+   "offset_in_normalised_text": 120008,
+   "note": "The removal is printed without a day or hour, in a narrative of the Sunday (5 July). OCR spacing is as in the held text.",
+   "class": "later"
+  },
+  "NPSHS-MCP-81": {
+   "file": "web/nps/NPS-HS-MCPHERSON/NPS-HS-MCPHERSON.txt",
+   "kind": "txt",
+   "work": "NPS, Historic Structures Report, McPherson Farm, ch. VII",
+   "locator": "PDF page 83, printed p. 81",
+   "page": "p. 81",
+   "quote": "According to Sarah Slentz, over 200 s o ld ie rs were cared f o r in the house and barn alone u n til they could be transported to other f i e l d h o sp itals.",
+   "quote_chars": 160,
+   "quote_sha256": "7adc332765ea0f21",
+   "offset_in_normalised_text": 123022,
+   "note": "No date. Context only.",
+   "class": "later"
+  },
+  "CLIERR-ADD": {
+   "file": "web/nps/NPS-CLI-ERR/NPS-CLI-ERR.txt",
+   "kind": "txt",
+   "work": "NPS, Cultural Landscapes Inventory, Emmitsburg Road Ridge Battlefield (quoting the National Register nomination, 2004, Sec. 7 p. 11): Abraham (Catherine) Trostle Farm House",
+   "locator": "Inventory page 76 of 117 (PDF page 82)",
+   "page": "CLI p. 76 of 117",
+   "quote": "It was used for temporary hospital purposes after the evacuation of the Confederate army on July 5. (NR 2004, Sec.7: 11)",
+   "quote_chars": 120,
+   "quote_sha256": "2787a9c194c167f4",
+   "offset_in_normalised_text": 159221,
+   "note": "Names the Abraham Trostle farmhouse, not the John Trostle house east of Rock Creek (VI Corps). A day printed without an hour.",
+   "class": "later"
+  },
+  "CLIERR-CLOSE": {
+   "file": "web/nps/NPS-CLI-ERR/NPS-CLI-ERR.txt",
+   "kind": "txt",
+   "work": "NPS, Cultural Landscapes Inventory, Emmitsburg Road Ridge Battlefield (quoting CLR draft 2000)",
+   "locator": "Inventory, Landscape and the Battle",
+   "page": "CLI (page not recovered)",
+   "quote": "Although the house was used for hospital purposes at the close of the battle, and an adjacent spring was used by Union soldiers prior to entering the fighting, neither of these features were affected the outcome of the battle. (CLR draft 2000: 68-69)",
+   "quote_chars": 250,
+   "quote_sha256": "3fdbc16cf9f84b4c",
+   "offset_in_normalised_text": 148467,
+   "note": "No day: \"at the close of the battle\". Kept as an alternative reading of the opening.",
+   "class": "later"
+  },
+  "CLIERR-CONTROL": {
+   "file": "web/nps/NPS-CLI-ERR/NPS-CLI-ERR.txt",
+   "kind": "txt",
+   "work": "NPS, Cultural Landscapes Inventory, Emmitsburg Road Ridge Battlefield (quoting the Record of Treatment 2018)",
+   "locator": "Inventory, Significance",
+   "page": "CLI (page not recovered)",
+   "quote": "Confederates controlled the Trostle farmstead through the evening of July 3. (RoT 2018: 363)",
+   "quote_chars": 92,
+   "quote_sha256": "d3d2a08af6936d5c",
+   "offset_in_normalised_text": 35132,
+   "note": "Bounds the Union opening of the farmstead from below.",
+   "class": "later"
+  },
+  "DUNCAN-9-VI": {
+   "file": "conflicts/C-044/duncan_cu31924030749588_djvu.txt",
+   "kind": "txt",
+   "work": "Duncan, The Medical Department of the United States Army in the Civil War (1910-1914), \"The Greatest Battle of the War - Gettysburg\", Sixth Corps",
+   "locator": "Sixth Corps paragraph",
+   "page": "p. 9 (running head)",
+   "quote": "The hospitals were established together near the house of John Trostle on the eastern side of Rock Creek, below the mouth of White's Run, and not far from the hospitals of the Third and Fifth Corps. They are said to have cared for about 300 wounded.",
+   "quote_chars": 249,
+   "quote_sha256": "7a41273bac2c2386",
+   "offset_in_normalised_text": 486440,
+   "note": "John Trostle east of Rock Creek is not the Abraham Trostle farm on Plum Run (H-13); the record H-13 conflates them in its location note (EG-0270: Trostle house identity).",
+   "class": "later"
+  },
+  "MSH-657": {
+   "file": "medical/MSHWR-P2V2-1876/medicalsurgical22barnrich_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1876 issue, Case 657 (Private C. Daly, Co. A, 62d New York)",
+   "locator": "Case 657 (wounds of the pelvis)",
+   "page": "page not recovered",
+   "quote": "received a shot fracture of the pelvis at Gettysburg, July, 1863. He was admitted to a field hospital of the Sixth Corps on the 4th, and on the 26th was transferred to Baltimore, to Patterson Park Hospital.",
+   "quote_chars": 206,
+   "quote_sha256": "9aef4cdd8a44b1a0",
+   "offset_in_normalised_text": 1452008,
+   "note": "The 1877 second issue prints the same case (\"July 3, 1833\", OCR for 1863). \"On the 4th\" is the 4th of the month of the wound (July).",
+   "class": "official"
+  },
+  "MSH-WRIGHT": {
+   "file": "medical/MSHWR-P1V2-1870-ALT/medicalsurgical12barnrich_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part I vol. II (Surgical), 1870, Case 3 (First Lieutenant William P. Wright, 1st New York Independent Battery, wounded 3 July 1863)",
+   "locator": "Case 3, chest wounds",
+   "page": "page not recovered",
+   "quote": "He was received into the Sixth Army Corps hospital soon after he was wounded. There was considerable haemorrhage, resulting in an unusual amount of prostration, especially after the removal of pieces of clothing, of which there were several ; he was placed in.a recumbent position, opium and cold drinks admin istered, and the wounds dressed. On August 5th, he was admitted to Camp Letterman Hospital, Gettysburg,",
+   "quote_chars": 413,
+   "quote_sha256": "81aa06f1e7cf45fe",
+   "offset_in_normalised_text": 3912900,
+   "note": "\"July 3d, 1863\" is the date of the wound; \"On August 5th\" (the clause before the end anchor) is the day of admission to Camp Letterman.",
+   "class": "official"
+  },
+  "MSH-970": {
+   "file": "medical/MSHWR-P2V2-1877-2NDISSUE/medicalsurgicalh22unit_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1877 second issue, Case 970 (Private E. Ryan, 137th New York, wounded 2 July 1863)",
+   "locator": "Case 970",
+   "page": "p. 331",
+   "quote": "The patient was placed in the Twelfth Corps Hospital. Surgeon H. E. Goodman, 28th Pennsylvania, reported that the “ball passed through the sacrum. On July 17th, haemorrhage to the amount of twelve ounces occurred from a branch of the internal iliac. This patient died July 18, 1863.",
+   "quote_chars": 282,
+   "quote_sha256": "462811cac4098ba3",
+   "offset_in_normalised_text": 2136126,
+   "note": "Surgeon Goodman is the Twelfth Corps hospital surgeon in charge (Douglas; Bragdon). The death place is implied by the report of the hospital surgeon.",
+   "class": "official"
+  },
+  "MSH-37": {
+   "file": "medical/MSHWR-P2V2-1877-2NDISSUE/medicalsurgicalh22unit_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1877 second issue, Case 37 (Sergeant W. Blunt, 3d Massachusetts, wounded 3 July 1863)",
+   "locator": "Case 37",
+   "page": "p. 10",
+   "quote": "and was sent to the Twelfth Corps Hospital. Gangrene supervened. On July 18th, intermediary haemorrhage occurred, and thirty ounces of blood were lost from the epigastric artery. The vessel was not tied, and the patient died on July 18, 1863.",
+   "quote_chars": 242,
+   "quote_sha256": "e821e98ec5c56df5",
+   "offset_in_normalised_text": 89501,
+   "note": "",
+   "class": "official"
+  },
+  "MSH-1901": {
+   "file": "medical/MSHWR-P2V2-1877-2NDISSUE/medicalsurgicalh22unit_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1877 second issue, Case 1901 (Private John Vandyke, 107th New York)",
+   "locator": "Case 1901",
+   "page": "pp. 951-952",
+   "quote": "was wounded at Gettys¬ burg, July 3, 1863, and admitted to a Twelfth Corps field hospital, where Surgeon II. E. Goodman, 28th Penn¬ sylvania, noted : \" Compound fracture of right radius and ulna by a minid ball. Resection of two and a half inches of ulna, middle third, by Surgeon W. II. Twiford, 27tli Indiana, J uly 4th.” On J uly 23d, the patient -was transferred to Letterman Hospital, Gettysburg,",
+   "quote_chars": 401,
+   "quote_sha256": "d6a541db5f44db11",
+   "offset_in_normalised_text": 6612910,
+   "note": "The day \"July 23d\" is printed in the clause before the end anchor. Reading the transfer as leaving the Twelfth Corps hospital is a stated reading.",
+   "class": "official"
+  },
+  "SOUDER-62": {
+   "file": "medical/SOUDER-LEAVES-1864/leavesfrombattle00soud_djvu.txt",
+   "kind": "txt",
+   "work": "Emily B. Souder, Leaves from the Battle-field of Gettysburg (1864), letter of Gettysburg, July 27, 1863, Wednesday evening",
+   "locator": "letter \"Gettysburg, July 27, 1863. Wednesday evening.\" (pp. 61-63)",
+   "page": "p. 62",
+   "quote": "The Third and Fifth Corps are being brought into the General Hospital, which is near the railroad. The Twelfth Corps is entirely removed ; the Eleventh nearly so.",
+   "quote_chars": 162,
+   "quote_sha256": "0adf1ed3b988954e",
+   "offset_in_normalised_text": 61477,
+   "note": "The noun is elided (\"The Twelfth Corps is entirely removed\"); the essay of Atkinson (NPS 2010) quotes it in the account of the hospitals moved to the General Hospital. Reading it as the Twelfth Corps hospital is a stated reading.",
+   "class": "participant"
+  },
+  "SOUDER-61-DATE": {
+   "file": "medical/SOUDER-LEAVES-1864/leavesfrombattle00soud_djvu.txt",
+   "kind": "txt",
+   "work": "Souder, Leaves from the Battle-field of Gettysburg (1864)",
+   "locator": "letter heading",
+   "page": "p. 61",
+   "quote": "Gettysburg, July 27, 1863. Wednesday evening.",
+   "quote_chars": 45,
+   "quote_sha256": "836f29accb73ce7a",
+   "offset_in_normalised_text": 60383,
+   "note": "The date line of the letter that holds SOUDER-62.",
+   "class": "participant"
+  },
+  "SOUDER-61-CHURCHES": {
+   "file": "medical/SOUDER-LEAVES-1864/leavesfrombattle00soud_djvu.txt",
+   "kind": "txt",
+   "work": "Souder, Leaves from the Battle-field of Gettysburg (1864), letter of 27 July 1863",
+   "locator": "letter of 27 July",
+   "page": "p. 61",
+   "quote": "The sick have been removed from several of the churches",
+   "quote_chars": 55,
+   "quote_sha256": "0d1832b5f42fa7e0",
+   "offset_in_normalised_text": 61338,
+   "note": "Churches are not named. Context for H-22.",
+   "class": "participant"
+  },
+  "SOUDER-61-SECOND": {
+   "file": "medical/SOUDER-LEAVES-1864/leavesfrombattle00soud_djvu.txt",
+   "kind": "txt",
+   "work": "Souder, Leaves from the Battle-field of Gettysburg (1864), letter of 27 July 1863",
+   "locator": "letter of 27 July",
+   "page": "p. 61",
+   "quote": "the Second Corps is being moved to the General Hospital with all convenient despatch. Dr. Duinelle said that the surgeons were wanted with their regiments, which made concentration necessary. One hundred men, he said, could not be moved for two weeks.",
+   "quote_chars": 251,
+   "quote_sha256": "85bf41d89513abf1",
+   "offset_in_normalised_text": 60862,
+   "note": "Context for H-17: the Second Corps hospital was still being emptied on 27 July, about a hundred men \"could not be moved for two weeks\".",
+   "class": "participant"
+  },
+  "BRAGDON-526": {
+   "file": "ws9/prior/ME-GB-1898__maineatgettysbu01commgoog_djvu.txt",
+   "kind": "txt",
+   "work": "Maine at Gettysburg (1898), Sergeant Edward P. M. Bragdon, 10th Maine Battalion, on the hospital detail",
+   "locator": "Tenth Maine Battalion chapter",
+   "page": "p. 526",
+   "quote": "On the morning of July 4th I reported with thirty-eight men, all glad for a change, at the field hospital of the Twelfth corps| Surgeon H. Ernest Goodman, 28th Penn., in charge.",
+   "quote_chars": 177,
+   "quote_sha256": "2debf1ab44b646e2",
+   "offset_in_normalised_text": 1206939,
+   "note": "Gives 4 July as a day on which the Twelfth Corps hospital was in use.",
+   "class": "participant"
+  },
+  "BRAGDON-527": {
+   "file": "ws9/prior/ME-GB-1898__maineatgettysbu01commgoog_djvu.txt",
+   "kind": "txt",
+   "work": "Maine at Gettysburg (1898), Bragdon",
+   "locator": "Tenth Maine Battalion chapter, running head \"TENTH MAINE BATTALION ENGAGED. 527\"",
+   "page": "p. 527",
+   "quote": "In about four weeks all our work was done and the Twelfth corps hospital was no more.",
+   "quote_chars": 85,
+   "quote_sha256": "6e6ec108a0bf91a4",
+   "offset_in_normalised_text": 1211734,
+   "note": "\"About four weeks\" from 4 July is a duration (28 days = 1 August) and is kept as a reading only; it differs from SOUDER-62 (removed by 27 July).",
+   "class": "participant"
+  },
+  "DOUGLAS-24-XII": {
+   "file": "medical/USSC-GETTYSBURG-1863/reportonoperatio00doug_djvu.txt",
+   "kind": "txt",
+   "work": "Douglas, Report on the operations of the Sanitary Commission at Gettysburg, 15 Aug 1863",
+   "locator": "footnote to the account of the corps hospitals",
+   "page": "p. 24",
+   "quote": "The Twelfth Corps Hospital was under the charge of Dr. Ernest Goodman. Its three divisions, under separate organizations, were together around the house of Geo. Bushman.",
+   "quote_chars": 169,
+   "quote_sha256": "be31145e33072d00",
+   "offset_in_normalised_text": 48165,
+   "note": "Site identity: the Twelfth Corps hospital is the Bushman house site (H-15).",
+   "class": "official"
+  },
+  "DUNCAN-26-HUMM": {
+   "file": "conflicts/C-044/duncan_cu31924030749588_djvu.txt",
+   "kind": "txt",
+   "work": "Duncan, The Medical Department of the United States Army in the Civil War, Second Corps",
+   "locator": "Second Corps paragraph",
+   "page": "p. 26 (running head 27 follows)",
+   "quote": "General Barksdale, of McLaw's Confederate Division, who was mortally wounded late that evening, was taken to the house of J. Hummerbach, which was a hospital of the Second Corps.",
+   "quote_chars": 178,
+   "quote_sha256": "ad4e1ff3e27b2d5f",
+   "offset_in_normalised_text": 464707,
+   "note": "\"Hummerbach\" is the Hummelbaugh house (H-12). Dates the opening to the evening of 2 July (part of day only). Prints no closing.",
+   "class": "later"
+  },
+  "DUNCAN-27-II": {
+   "file": "conflicts/C-044/duncan_cu31924030749588_djvu.txt",
+   "kind": "txt",
+   "work": "Duncan, The Medical Department of the United States Army in the Civil War, Second Corps hospital on the west side of Rock Creek",
+   "locator": "Second Corps paragraph",
+   "page": "p. 27 (running head 28 follows)",
+   "quote": "While the hospital remained in this low damp place in the woods there were many deaths daily, but when the patients were removed to Camp Letterman the death rate fell off rapidly. The hospital was closed on August Seventh.",
+   "quote_chars": 222,
+   "quote_sha256": "e2c2766bc06d8af6",
+   "offset_in_normalised_text": 467239,
+   "note": "A single later source; no other held text prints this closing. Letterman p. 197 prints \"in the Second Corps until July 7\" for the medical officers' attendance (a different claim, and the source of H-11's \"Jul 7\").",
+   "class": "later"
+  },
+  "DUNCAN-8-V": {
+   "file": "conflicts/C-044/duncan_cu31924030749588_djvu.txt",
+   "kind": "txt",
+   "work": "Duncan, The Medical Department of the United States Army in the Civil War, Fifth Corps First Division hospital",
+   "locator": "Fifth Corps paragraph, Billings' hospital",
+   "page": "p. 8",
+   "quote": "This hospital was continued in operation until Aug. 2nd.",
+   "quote_chars": 56,
+   "quote_sha256": "bbbb2b94ebe5da66",
+   "offset_in_normalised_text": 484337,
+   "note": "Context (H-09 already carries \"Operated to Aug 2\").",
+   "class": "later"
+  },
+  "USCC-84-LAST": {
+   "file": "town/USCC-1863/unitedstateschri00unit_djvu.txt",
+   "kind": "txt",
+   "work": "United States Christian Commission, Second Annual Report (1863), \"The Pennsylvania Invasion\"",
+   "locator": "chapter The Pennsylvania Invasion, after the letters of 8-10 Aug 1863",
+   "page": "p. 84",
+   "quote": "About one month after the battle, the last of the corps hospitals out over the fields was broken up, the last of the wounded gathered into one general field hospital, a short distance from the town, near the line of the Hanover Road.",
+   "quote_chars": 233,
+   "quote_sha256": "b8f8d80c393367d2",
+   "offset_in_normalised_text": 183378,
+   "note": "\"About one month after the battle\" is a duration, not a day.",
+   "class": "participant"
+  },
+  "USCC-83-STOEVER": {
+   "file": "town/USCC-1863/unitedstateschri00unit_djvu.txt",
+   "kind": "txt",
+   "work": "USCC Second Annual Report (1863), letter of M. L. Stoever, Pennsylvania College, Gettysburg, 10 Aug 1863",
+   "locator": "letter dated \"Pennsylvania Collecb, Gettysbueo, August 10, 1863.\"",
+   "page": "p. 83",
+   "quote": "The hospital arrangements are very much improved. Those in the country have all been consolidated, and the patients are much more comfortable.",
+   "quote_chars": 142,
+   "quote_sha256": "df6c1af2678f7106",
+   "offset_in_normalised_text": 181948,
+   "note": "\"Consolidated\" is read as ceasing to be separate hospital sites (a stated reading, inferred). The letter date is printed in the OCR as \"August 10, 1863\".",
+   "class": "participant"
+  },
+  "USCC-83-DATE": {
+   "file": "town/USCC-1863/unitedstateschri00unit_djvu.txt",
+   "kind": "txt",
+   "work": "USCC Second Annual Report (1863), letter of M. L. Stoever",
+   "locator": "letter heading",
+   "page": "p. 83",
+   "quote": "Pennsylvania Collecb, Gettysbueo, August 10, 1863.",
+   "quote_chars": 50,
+   "quote_sha256": "7be6d9d90e4fc437",
+   "offset_in_normalised_text": 181346,
+   "note": "The date line of the letter that holds USCC-83-STOEVER.",
+   "class": "participant"
+  },
+  "DOUGLAS-23-III": {
+   "file": "medical/USSC-GETTYSBURG-1863/reportonoperatio00doug_djvu.txt",
+   "kind": "txt",
+   "work": "Douglas, Report on the operations of the Sanitary Commission at Gettysburg, footnote",
+   "locator": "footnote (II and III Corps hospitals)",
+   "page": "p. 23",
+   "quote": "The Second Corps Hospital was situated on the banks of Rock Creek, in tents, about 80 rods north of the house indicated on the map as that of Isaac Schriever. It contained about 4,500 wounded, of whom 1,000 were rebels, Dr. Justin Dwindle was the Surgeon in charge. There were three divisions consolidated. The Third Corps Hospital was on high ground south of Schwartz's house, about 100 rods above the junction of White's Creek with Rock Creek, on Schwietzel's farm. It contained 2,550 wounded ; of these, 259 were rebels. Dr. Hildreth was Surgeon in charge.",
+   "quote_chars": 559,
+   "quote_sha256": "f6feda797af7ecbe",
+   "offset_in_normalised_text": 45800,
+   "note": "Site identity: the corps hospitals on Rock Creek and White Run (H-17).",
+   "class": "official"
+  },
+  "WENTZ-203": {
+   "file": "town/WENTZ-1926/historyofgettysb00went_djvu.txt",
+   "kind": "txt",
+   "work": "Wentz, History of the Gettysburg Theological Seminary (1926), ch. \"During the Battle\"",
+   "locator": "section \"The Seminary a Hospital\"",
+   "page": "p. 203",
+   "quote": "On the 9th and 10th of August, just as the Seminary authorities had begun to expect an early evacuation of the buildings and campus, the hospital was enlarged by the addition of all patients from the Court House and all from the Christ (College) Church hospital, including about a hundred of the men commanded by Reynolds.",
+   "quote_chars": 322,
+   "quote_sha256": "ecf64b66e8acbbdd",
+   "offset_in_normalised_text": 526106,
+   "note": "Says that on 9-10 August all patients of the Court House and of the Christ (College) Church hospital were added to the Seminary hospital: those two town hospitals held patients until then.",
+   "class": "later"
+  },
+  "ATK-105-TOWN": {
+   "file": "medical/NPS-SEM13-ESSAY5/essay5.original.pdf",
+   "kind": "pdf",
+   "work": "Atkinson, 2010 Gettysburg Seminar essay (NPS)",
+   "locator": "section \"Life at Camp Letterman\"",
+   "page": "p. 105",
+   "quote": "The first week of August found approximately 200 soldiers still held at the seminary, 30 more wounded at the “Express Office” hospital, and 40 Union and 30 Confederate wounded at the “School House” hospital.",
+   "quote_chars": 207,
+   "quote_sha256": "12f37c0761575c85",
+   "offset_in_normalised_text": 63875,
+   "note": "A week, not a day. Context.",
+   "class": "later"
+  },
+  "NYGB-ALMS": {
+   "file": "misc/newyorkatgettysb0001unse_djvu.txt",
+   "kind": "txt",
+   "work": "New York at Gettysburg (1900), the death of Lieut. Bayard Wilkeson, 1 July 1863",
+   "locator": "Eleventh Corps first day, Wilkeson",
+   "page": "page not recovered",
+   "quote": "was carried to the Almshouse, where he died that night within the Confederate lines.",
+   "quote_chars": 84,
+   "quote_sha256": "e60738b774772cdf",
+   "offset_in_normalised_text": 56119,
+   "note": "The Almshouse (Adams County Poor Farm) held a wounded man on the night of 1 July. Whether the record's \"Poorhouse Orchard\" is the Almshouse hospital is not stated: a lead, not applied.",
+   "class": "later"
+  },
+  "MSH-1ST-13": {
+   "file": "medical/MSHWR-P2V2-1877-2NDISSUE/medicalsurgicalh22unit_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1877 second issue (a case of the pelvis, wounded at Gettysburg)",
+   "locator": "case in the chapter on wounds of the pelvis",
+   "page": "page not recovered",
+   "quote": "treated in a field hospital of the First Corps until July 13th, when he was transferred to West’s Buildings Hospital, Baltimore",
+   "quote_chars": 127,
+   "quote_sha256": "d18001920a19b322",
+   "offset_in_normalised_text": 1583322,
+   "note": "A patient, not the hospital: the hospital may have stayed open after he left.",
+   "class": "official"
+  },
+  "MSH-633": {
+   "file": "medical/MSHWR-P3V2-1883/MSHWRSurgical3_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, Part III vol. II 1883, Case 633 (Private G. Lewis, 19th Indiana, wounded 1 July 1863)",
+   "locator": "Case 633 (excision at the knee)",
+   "page": "page not recovered",
+   "quote": "He remained for two months at the First Corps field hospital, was then admitted to Camp Letterman",
+   "quote_chars": 97,
+   "quote_sha256": "ea4fce07a02ef3fd",
+   "offset_in_normalised_text": 3036992,
+   "note": "A duration from 1 July (about 1 September); it conflicts with ATK-102-NORRIS and with MSH-1ST-13; kept as a scenario.",
+   "class": "official"
+  },
+  "MSH-1ST-AUG24": {
+   "file": "medical/MSHWR-P3V2-1883/MSHWRSurgical3_djvu.txt",
+   "kind": "txt",
+   "work": "Medical and Surgical History, Part II vol. II, 1883, a case of the 16th Maine (wounded 2 July 1863)",
+   "locator": "case in the chapter on injuries of the lower extremities",
+   "page": "page not recovered",
+   "quote": "and admitted to the field hospital of the First Corps. On August 24th he was transferred to Camp Letterman",
+   "quote_chars": 106,
+   "quote_sha256": "f19553b52084e186",
+   "offset_in_normalised_text": 164771,
+   "note": "The First Corps field hospital named here is not placed (the town hospitals held patients until 9-10 August, WENTZ-203).",
+   "class": "official"
+  }
+ },
+ "not_changed_but_noticed": [
+  "H-11 (II Corps) prints \"Medical work ended Jul 7\" (Letterman p. 197, the medical officers) as the closing; Duncan prints the Second Corps hospital \"closed on August Seventh\" and Souder (27 July) has it still being moved: a different thing from the work of the officers; H-11 is not part of this item and is not changed.",
+  "H-03 (Seminary, College, Court House, churches) closing \"about Jul 29\" (one tablet text for Pennsylvania Hall): Wentz prints Court House and College church patients still in town on 9-10 August; not changed.",
+  "H-13 location note joins two Trostle farms (Plum Run and east of Rock Creek); see sites.H-13.conflicts."
+ ]
+}

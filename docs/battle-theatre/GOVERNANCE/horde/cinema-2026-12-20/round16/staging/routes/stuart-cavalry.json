@@ -1,0 +1,460 @@
+{
+ "schema": "cinema16-routes/1",
+ "item": "R16-6",
+ "group": "stuart-cavalry",
+ "date": "2026-12-23",
+ "status": "NEGATIVE at brigade level for 15 of 16 units (no road printed for the brigade). Division-level candidates carried as selectable scenarios, none placed, default PENDING OWNER. One weak reading (17th Virginia) proposed, flagged.",
+ "q06_gate_group": "stuart-cavalry-no-own-road (16)",
+ "units": {
+  "cs-cav-chambliss (W. H. F. Lee's brigade)": [
+   "cs-cav-chambliss-10va",
+   "cs-cav-chambliss-13va",
+   "cs-cav-chambliss-2nc",
+   "cs-cav-chambliss-9va"
+  ],
+  "cs-cav-flee (Fitz Lee's brigade)": [
+   "cs-cav-flee-1mdbn",
+   "cs-cav-flee-1va",
+   "cs-cav-flee-2va",
+   "cs-cav-flee-3va",
+   "cs-cav-flee-4va",
+   "cs-cav-flee-5va"
+  ],
+  "cs-cav-horse-art": [
+   "cs-cav-horse-art"
+  ],
+  "cs-cav-jenkins": [
+   "cs-cav-jenkins-14va",
+   "cs-cav-jenkins-16va",
+   "cs-cav-jenkins-17va",
+   "cs-cav-jenkins-34vabn",
+   "cs-cav-jenkins-36vabn"
+  ]
+ },
+ "units_count": 16,
+ "blocked_today_by": "sibling-approach.json: cavalry_own_road_only (clause 2 of DEC-015: Stuart's cavalry is drawn only by a road documented for its own brigade or division; none of the 16 has a day position).",
+ "findings": [
+  "F1. No report of the Gettysburg battle exists in OR27 for Chambliss or W. H. F. Lee, Fitz Lee, Ferguson or Jenkins, or the horse artillery (Beckham, Breathed, McGregor): the reports of Fitz Lee's brigade (Munford, R574) and the horse artillery (Beckham, R588) are of Brandy Station and Aldie; Cooke (R566) is an ordnance return of Brandy Station. The only Stuart-cavalry reports of the battle are Stuart (R565) and Hampton (R567) and Lee's summary (R426).",
+  "F2. At division level the OR prints: the advance reached Gettysburg on 2 July (S2); the division took its position on \"the York and Heidlersburg roads\" (S1); Smith's brigade was left under Stuart to guard the York road (S3); the leading brigade (Hampton's) was at Hunterstown (S18, S7). These are positions of the division on arrival day, not a road of march for any named brigade, and they name TWO gazetteer roads (York Pike GZ-044; the Heidlersburg road = Harrisburg Road GZ-045, RC-01, inferred) plus a town (Hunterstown, GZ-076; Hunterstown Road GZ-058). claim-curation.json excluded PD-cav-div-06 for exactly this reason (\"two roads at once ... neither is chosen\"): that reading stands.",
+  "F3. The brigades' own roads are not printed (the whole library was scanned, McClellan's Life of Stuart (1885) included: MC1 to MC4 add the hour, afternoon of 2 July, for Fitz Lee's and Chambliss' commands and the York turnpike for 3 July, no road for 2 July). The one brigade-level road of the group is Kidd's (a Union witness, 1889, S4, S5): on 3 July Chambliss' and Jenkins' brigades went with Stuart out the York turnpike. It is a move out from the town to the position on Cress' ridge, made after the division was on the field (excluded as such in claim-curation, POS-E-CS-CAV-DIV-002): not an approach. Hampton's own road on 3 July (Hunterstown, S6) differs from Kidd's statement for Hampton and Fitz Lee (S12, \"were to follow\"): a conflict of two witnesses for Hampton's and Fitz Lee's brigades, carried.",
+  "F4. Jenkins' brigade was not in Stuart's command before 3 July (S10, S17); before that it was with Ewell's corps (R426 p. 316, as the ledger notes), at a place no report in the library prints. One regiment, the 17th Virginia (Col. French), reported to Early on 22 June and \"remained with me until the battle of Gettysburg\" (S13, S8); Early's division came to Gettysburg on 1 July on the direct road from Heidlersburg (S14). That is the only road in the library that can be attached to one of the 16 units, and the words \"until the battle\" leave 1 July itself open.",
+  "F5. The horse artillery: no road for 2 July; Kidd names Breathed's and McGregor's batteries as to follow (S12 context). The two guns of \"Captain Green's battery\" that went to Hunterstown (S11) are Jones' battalion's (Early's division), not the horse artillery: not used."
+ ],
+ "scenario_candidates_not_placed": [
+  {
+   "scenario_id": "SC-S-A",
+   "road_name": "York Pike",
+   "gazetteer_id": "GZ-044",
+   "endpoints": {
+    "from": "York (beyond the ground)",
+    "to": "Gettysburg (GZ-072)"
+   },
+   "day": "1863-07-02 (position) and 1863-07-03 (move out to Cress' ridge)",
+   "units": [
+    "cs-cav-chambliss-10va",
+    "cs-cav-chambliss-13va",
+    "cs-cav-chambliss-2nc",
+    "cs-cav-chambliss-9va",
+    "cs-cav-flee-1mdbn",
+    "cs-cav-flee-1va",
+    "cs-cav-flee-2va",
+    "cs-cav-flee-3va",
+    "cs-cav-flee-4va",
+    "cs-cav-flee-5va",
+    "cs-cav-horse-art"
+   ],
+   "tier": "inferred",
+   "evidence": [
+    "S1",
+    "S3",
+    "S4",
+    "S5",
+    "MC1"
+   ],
+   "note": "documented for the division's position on 2 July (Stuart, Early) and, as the witness's statement, for Chambliss and Jenkins on 3 July; for Fitz Lee and the horse artillery only \"were to follow\""
+  },
+  {
+   "scenario_id": "SC-S-B",
+   "road_name": "Harrisburg Road",
+   "gazetteer_id": "GZ-045",
+   "endpoints": {
+    "from": "Heidlersburg (GZ-077)",
+    "to": "Gettysburg (GZ-072)"
+   },
+   "day": "1863-07-02",
+   "units": [
+    "cs-cav-chambliss-10va",
+    "cs-cav-chambliss-13va",
+    "cs-cav-chambliss-2nc",
+    "cs-cav-chambliss-9va",
+    "cs-cav-flee-1mdbn",
+    "cs-cav-flee-1va",
+    "cs-cav-flee-2va",
+    "cs-cav-flee-3va",
+    "cs-cav-flee-4va",
+    "cs-cav-flee-5va",
+    "cs-cav-horse-art"
+   ],
+   "tier": "inferred",
+   "evidence": [
+    "S1",
+    "S14"
+   ],
+   "note": "\"the Heidlersburg road\" = the Harrisburg Road is the concordance's reading RC-01 (tier inferred, nothing printed on a sheet); Stuart prints it together with the York road"
+  },
+  {
+   "scenario_id": "SC-S-C",
+   "road_name": "Hunterstown Road",
+   "gazetteer_id": "GZ-058",
+   "endpoints": {
+    "from": "Hunterstown (GZ-076)",
+    "to": "Gettysburg (GZ-072)"
+   },
+   "day": "1863-07-02/03",
+   "units": [
+    "cs-cav-flee-1mdbn",
+    "cs-cav-flee-1va",
+    "cs-cav-flee-2va",
+    "cs-cav-flee-3va",
+    "cs-cav-flee-4va",
+    "cs-cav-flee-5va",
+    "cs-cav-horse-art"
+   ],
+   "tier": "inferred",
+   "evidence": [
+    "S18",
+    "S7",
+    "S6",
+    "S24",
+    "MC4",
+    "MC2"
+   ],
+   "note": "documented only for Hampton's brigade (not in this group); Fitz Lee \"came up\" to Hampton's left on 3 July: a road for Fitz Lee is a reading from that"
+  }
+ ],
+ "default": "PENDING OWNER (Law cl. 6; every source conflict is a selectable scenario and no default is picked here). Until the owner chooses, or accepts the scenarios as selectable ones, the units stay an open gap with their reason.",
+ "proposed_roads": [
+  {
+   "proposal_id": "PR-S1",
+   "road_name": "Harrisburg Road",
+   "gazetteer_id": "GZ-045",
+   "endpoints": {
+    "from": "Heidlersburg (GZ-077)",
+    "to": "Gettysburg (GZ-072)"
+   },
+   "day": "1863-07-01",
+   "units": [
+    "cs-cav-jenkins-17va"
+   ],
+   "tier": "inferred",
+   "strength": "WEAK",
+   "tier_basis": "DOCUMENTED: the regiment remained with Early's division until the battle (S8, S13); Early's division reached Gettysburg on the direct road from Heidlersburg (S14). INFERRED: that the regiment was with the division on 1 July itself and that the road is the Harrisburg Road (RC-01). The words \"until the battle\" may mean the regiment had left the division on 30 June or 1 July: the claim is not safe without the owner accepting the weak basis.",
+   "evidence": [
+    "S13",
+    "S8",
+    "S14"
+   ],
+   "effect_on_Q06": "none until the regiment has a place: it has no day position (day_position false); it would stand at the edge only."
+  }
+ ],
+ "negative_for": {
+  "units": [
+   "cs-cav-chambliss-10va",
+   "cs-cav-chambliss-13va",
+   "cs-cav-chambliss-2nc",
+   "cs-cav-chambliss-9va",
+   "cs-cav-flee-1mdbn",
+   "cs-cav-flee-1va",
+   "cs-cav-flee-2va",
+   "cs-cav-flee-3va",
+   "cs-cav-flee-4va",
+   "cs-cav-flee-5va",
+   "cs-cav-horse-art",
+   "cs-cav-jenkins-14va",
+   "cs-cav-jenkins-16va",
+   "cs-cav-jenkins-34vabn",
+   "cs-cav-jenkins-36vabn"
+  ],
+  "count": 15,
+  "why": "no road is printed for the brigade (F1), the division prints two roads and a town (F2), the brigade-level statement is a move after arrival (F3) or conflicts (F3)"
+ },
+ "road_off_ground": [
+  {
+   "name": "Carlisle - Dillsburg/Dover - Hunterstown/Heidlersburg (the marches of 1 and 2 July)",
+   "why": "beyond the loaded ground; Carlisle, Dover, Dillsburg are not in the gazetteer; Heidlersburg and Hunterstown are (GZ-077, GZ-076) but no road of the march between them and the ground edge is printed by a brigade; not extended",
+   "owner": "owner decision: pick a default among SC-S-A, B, C, or accept the three as selectable scenarios with the default PENDING OWNER"
+  }
+ ],
+ "places_for_R16_5": "July 3: Cress' ridge beyond Rummel's (POS-E-CS-CAV-CHAMBLISS-001, POS-E-CS-CAV-JENKINS-001, Kidd p. 147); East Cavalry Field, GZ-025, carries the Confederate cavalry tablets (Chambliss', Jenkins', Lee's, Hampton's brigades, Breathed's, McGregor's, Stuart's Horse Artillery): not used here, a place is R16-5's work and the tablets are 1900s monuments, not 1863 positions",
+ "evidence": [
+  {
+   "ev_id": "S1",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R565",
+   "author": "Maj. Gen. J. E. B. Stuart, division report",
+   "printed_page": "697",
+   "quote": "I took my position that day on the York and Heidlersburg roads",
+   "quote_words": 12,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 2 July Stuart took his position on \"the York and Heidlersburg roads\", on the left wing: TWO roads at once (the claim PD-cav-div-06; the ledger reads it as a position inside the field).",
+   "kind": "documented (division commander; a position, not a march)"
+  },
+  {
+   "ev_id": "S2",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R565",
+   "author": "Maj. Gen. J. E. B. Stuart",
+   "printed_page": "697",
+   "quote": "My advance reached Gettysburg July 2",
+   "quote_words": 6,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Stuart's advance reached Gettysburg on 2 July.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S21",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R565",
+   "author": "Maj. Gen. J. E. B. Stuart",
+   "printed_page": "697",
+   "quote": "the remaining brigades following at considerable intervals from Dover",
+   "quote_words": 9,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "At Carlisle (1 July) the remaining brigades were following Fitz Lee's at considerable intervals from Dover.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S20",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R565",
+   "author": "Maj. Gen. J. E. B. Stuart",
+   "printed_page": "697",
+   "quote": "with a view to reaching Gettysburg early the next day",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Stuart \"gave orders to the other brigades\" (the sentence ends) with a view to reaching Gettysburg early the next day: no road, no brigade named.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S3",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R470",
+   "author": "Maj. Gen. J. A. Early",
+   "printed_page": "470",
+   "quote": "Smith being left, under General J. E. B. Stuart, to guard the York road",
+   "quote_words": 14,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 2 July Smith's brigade (Early's division) was left under Stuart to guard the York road: the cavalry division is on the York road on 2 July.",
+   "kind": "documented (a second witness, infantry)"
+  },
+  {
+   "ev_id": "S18",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R426",
+   "author": "Gen. R. E. Lee, report",
+   "printed_page": "322",
+   "quote": "leading brigade, under General Hampton, encountered and repulsed a body of the enemy's cavalry",
+   "quote_words": 14,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Stuart's leading brigade, under Hampton, met the enemy's cavalry at Hunterstown on 2 July.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S7",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R567",
+   "author": "Brig. Gen. Wade Hampton",
+   "printed_page": "724",
+   "quote": "The brigade was stationed on July 2, at Hunterstown",
+   "quote_words": 9,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Hampton's brigade was at Hunterstown on 2 July (a road and place of the brigade of Hampton, which is not in this group).",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S6",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R567",
+   "author": "Brig. Gen. Wade Hampton",
+   "printed_page": "724",
+   "quote": "the brigade passed through the village just named, across the railroad, and thence south",
+   "quote_words": 14,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 3 July Hampton's brigade went through Hunterstown, across the railroad and south: Hampton's own road, not Chambliss' or Fitz Lee's.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S24",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R567",
+   "author": "Brig. Gen. Wade Hampton",
+   "printed_page": "724",
+   "quote": "General Fitz. Lee came up, and took position on my left",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Fitz Lee \"came up\" on 3 July to Hampton's left: no road for Fitz Lee's brigade.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S4",
+   "source_id": "MI-GB-1889",
+   "record": "MI-S011",
+   "author": "Gen. James H. Kidd, address on the operations of the Michigan Cavalry Brigade, Michigan at Gettysburg (1889)",
+   "printed_page": "147",
+   "quote": "Stuart moved two and a half miles out on the York turnpike",
+   "quote_words": 12,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 3 July Stuart moved two and a half miles out on the York turnpike and turned right by a country road past the Stallsmith farm to Cress' ridge (Union witness; the claim POS-E-CS-CAV-DIV-002, excluded in claim-curation as a move after arrival).",
+   "kind": "documented as the witness's statement; tier inferred (a Union witness)"
+  },
+  {
+   "ev_id": "S5",
+   "source_id": "MI-GB-1889",
+   "record": "MI-S011",
+   "author": "same address",
+   "printed_page": "147",
+   "quote": "he took with him Chambliss' and Jenkins' Brigades of cavalry and Griffin's Battery",
+   "quote_words": 13,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Stuart took with him Chambliss' and Jenkins' brigades and Griffin's battery on that move.",
+   "kind": "documented as the witness's statement (inferred)"
+  },
+  {
+   "ev_id": "S12",
+   "source_id": "MI-GB-1889",
+   "record": "MI-S011",
+   "author": "same address",
+   "printed_page": "147",
+   "quote": "Hampton and Fitzhugh Lee were to follow",
+   "quote_words": 7,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Hampton and Fitz Lee \"were to follow\" (a plan; Hampton's own report, S6, has Hampton by Hunterstown).",
+   "kind": "documented as the witness's statement (inferred); conflicts with S6 for Hampton"
+  },
+  {
+   "ev_id": "S10",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R565",
+   "author": "Maj. Gen. J. E. B. Stuart",
+   "printed_page": "697",
+   "quote": "My command was increased by the addition of Jenkins' brigade",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Jenkins' brigade was added to Stuart's command on 3 July.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S17",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R565",
+   "author": "Maj. Gen. J. E. B. Stuart",
+   "printed_page": "698",
+   "quote": "that officer was wounded the day previous, before reporting to me",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Jenkins was wounded on 2 July \"before reporting to me\": the brigade was not with Stuart before 3 July.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S13",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R470",
+   "author": "Maj. Gen. J. A. Early",
+   "printed_page": "464",
+   "quote": "The Seventeenth Virginia Cavalry, under Col. William H. French, of Jenkins' brigade, reported to me",
+   "quote_words": 15,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The 17th Virginia Cavalry (Col. French, Jenkins' brigade) reported to Early on 22 June by Ewell's order.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S8",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R470",
+   "author": "Maj. Gen. J. A. Early",
+   "printed_page": "464",
+   "quote": "remained with me until the battle of Gettysburg",
+   "quote_words": 8,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The same sentence continues: the regiment \"remained with me until the battle of Gettysburg\" (the day it left him is not printed).",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "S14",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R470",
+   "author": "Maj. Gen. J. A. Early",
+   "printed_page": "468",
+   "quote": "on arriving in sight of that place, on the direct road from Heidlersburg",
+   "quote_words": 13,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 1 July Early's division came to Gettysburg \"on the direct road from Heidlersburg\" (the gazetteer's Harrisburg Road by the concordance RC-01, inferred).",
+   "kind": "documented (the words); the road identity is the concordance's (inferred)"
+  },
+  {
+   "ev_id": "S11",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R478",
+   "author": "Lieut. Col. H. P. Jones, battalion report",
+   "printed_page": "495",
+   "quote": "two guns of Captain Green's battery, at the request of",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 2 July two guns of Captain Green's battery went to Hampton at Hunterstown: Green's is the Louisiana Guard battery of Jones' battalion (Early's division), NOT Stuart's horse artillery: not usable for cs-cav-horse-art.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "MC1",
+   "source_id": "MCCLELLAN-1885",
+   "record": "McClellan, Life and Campaigns of Stuart (1885)",
+   "author": "H. B. McClellan (Stuart's assistant adjutant-general), The Life and Campaigns of Major-General J. E. B. Stuart (1885)",
+   "printed_page": "337",
+   "quote": "moved out on the York turnpike, to take position on the left",
+   "quote_words": 12,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-023/mcclellan-1885_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "A participant: on 3 July, about noon, Stuart \"with Jenkins' and Chambliss' brigades, moved out on the York turnpike\" to take position on the left: the same move as Kidd's (S4, S5), from the other side; a move out from the town, after arrival.",
+   "kind": "documented (a staff officer present); a move after arrival, not an approach"
+  },
+  {
+   "ev_id": "MC2",
+   "source_id": "MCCLELLAN-1885",
+   "record": "McClellan, Life and Campaigns of Stuart (1885)",
+   "author": "H. B. McClellan",
+   "printed_page": "337",
+   "quote": "Hampton and Fitz Lee were directed to follow",
+   "quote_words": 8,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-023/mcclellan-1885_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "\"Hampton and Fitz Lee were directed to follow\": a direction (an order), not a road of march; Hampton's own report (S6) has Hampton by Hunterstown.",
+   "kind": "documented (the words); conflicts with S6 for Hampton"
+  },
+  {
+   "ev_id": "MC3",
+   "source_id": "MCCLELLAN-1885",
+   "record": "McClellan, Life and Campaigns of Stuart (1885)",
+   "author": "H. B. McClellan",
+   "printed_page": "332",
+   "quote": "afternoon of the 2d, and took position on the Confederate left",
+   "quote_words": 11,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-023/mcclellan-1885_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Stuart with Fitz Lee's and Chambliss' commands reached Gettysburg \"on the afternoon of the 2d\" and \"took position on the Confederate left\": the hour for Fitz Lee's and Chambliss' arrival (with Stuart), no road.",
+   "kind": "documented (a staff officer present)"
+  },
+  {
+   "ev_id": "MC4",
+   "source_id": "MCCLELLAN-1885",
+   "record": "McClellan, Life and Campaigns of Stuart (1885)",
+   "author": "H. B. McClellan",
+   "printed_page": "331",
+   "quote": "Hampton reached Hunterstown on the morning of the 2d of July",
+   "quote_words": 11,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-023/mcclellan-1885_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Hampton reached Hunterstown on the morning of 2 July (Hampton's own report: stationed there on 2 July): Hampton's brigade only.",
+   "kind": "documented"
+  }
+ ],
+ "limits": [
+  "No brigade-level source for 2 July exists in the library: Stuart's report and Hampton's are the only ones; Fitz Lee's, Chambliss' and Jenkins' own reports are not in OR27 (not in the OR index), and the Southern Historical Society Papers are not held.",
+  "Kidd's address is a Union witness (1889); the ledger rated it inferred.",
+  "The Q06 verdict was not run."
+ ]
+}

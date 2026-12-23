@@ -1,0 +1,379 @@
+{
+ "schema": "cinema16-routes/1",
+ "item": "R16-6",
+ "group": "johnson-division",
+ "date": "2026-12-23",
+ "status": "PROPOSED. Nothing keyed was edited (app/data, history, reconstructions.json, placement-claims.json, gazetteer.json untouched). Application: README.md of this folder.",
+ "q06_gate_group": "no-road-unplaceable (17 of the 39)",
+ "units": {
+  "cs-2c-johnson-jones": [
+   "cs-2c-johnson-jones-21va",
+   "cs-2c-johnson-jones-25va",
+   "cs-2c-johnson-jones-42va",
+   "cs-2c-johnson-jones-44va",
+   "cs-2c-johnson-jones-48va",
+   "cs-2c-johnson-jones-50va"
+  ],
+  "cs-2c-johnson-steuart": [
+   "cs-2c-johnson-steuart-10va",
+   "cs-2c-johnson-steuart-1mdbn",
+   "cs-2c-johnson-steuart-1nc",
+   "cs-2c-johnson-steuart-23va",
+   "cs-2c-johnson-steuart-37va",
+   "cs-2c-johnson-steuart-3nc"
+  ],
+  "cs-2c-johnson-stonewall": [
+   "cs-2c-johnson-stonewall-27va",
+   "cs-2c-johnson-stonewall-2va",
+   "cs-2c-johnson-stonewall-33va",
+   "cs-2c-johnson-stonewall-4va",
+   "cs-2c-johnson-stonewall-5va"
+  ]
+ },
+ "units_count": 17,
+ "blocked_today_by": "sibling-approach.json, leaves[...]: code road_not_resolvable, claim PD-2c-johnson-07 (the Gettysburg and York Railroad) on all 17, plus PD-2c-johnson-steuart-01 (Steuart, 6), PD-2c-johnson-jones-01 (Jones, 6) and PD-2c-johnson-jones-42va-01 (the 42d Virginia): all four are classed \"unplaceable\" in sibling-review.json by their audit code; the gate text calls it \"the road from Scotland, Horner's Mill, a railroad\".",
+ "findings": [
+  "F1. The phrase \"the road from Scotland\" is printed nowhere in the held OR27 (parts 1 to 3) or the held state volumes (search 2026-12-23: 0 hits; register/search_logs/cinema16-routes-johnson-division.json). It is the ledger's own words (PD-2c-johnson-jones-42va-01, road field). Johnson prints \"via Scotland\" (J6), a place 25 miles from Gettysburg (Johnson, OR27-2-R481 p. 504: \"last day's march was 25 miles\"), beyond the loaded ground. A place on the march is not a road that crosses the ground.",
+  "F2. The Gettysburg and York Railroad is named by Johnson, Steuart and Jones only for moves made AFTER the division was at Gettysburg (J4, J7, J8); it is not a road of approach (RC-06 said so, the sibling review did not apply it).",
+  "F3. Two formations of the same division print the road by which the column reached the field: Nicholls' brigade, in front, \"the Cashtown road\" (J1, AP-19 in placement-claims.json) and Andrews' battalion \"the Chambersburg road\" (J2, AP-20). Both resolve to the gazetteer's Chambersburg Pike (GZ-040; Cashtown GZ-075 lies on it, Gettysburg GZ-072 is its other end). Jones and Walker print that their brigades moved in the division column / with the rest of the division (J3, J5); Longstreet and Early put Johnson's column on the Greenwood turnpike (J11, J12); Early (1912), a letter in Longstreet's book (1896) and Doubleday (1882) say it came by Greenwood and turned into the road that leads to Cashtown or Gettysburg (EA1, CU1, CU2, DB1). The route \"via Scotland\" therefore joined the Chambersburg-Gettysburg pike at Greenwood: a leg beyond the ground.",
+  "F4. With F1 and F2 applied the existing sibling rule does NOT draw the 17: the siblings it counts are those of the whole Second Corps (Early: Harrisburg Road, Rodes: Carlisle Road, Johnson's own Nicholls and Andrews: Chambersburg Pike) and they disagree (checked 2026-12-23 in a scratch copy). The rule must take the nearest formation that has documented siblings first (patch in this folder)."
+ ],
+ "proposed_roads": [
+  {
+   "proposal_id": "PR-J1",
+   "road_name": "Chambersburg Pike",
+   "gazetteer_id": "GZ-040",
+   "endpoints": {
+    "from": "Cashtown (GZ-075; the Hopkins 1858 control point; village lies beyond the loaded ground on the same pike)",
+    "to": "Gettysburg (the borough, GZ-072)"
+   },
+   "beyond_the_ground_not_extended": "the pike west of Cashtown to Greenwood, Fayetteville and Scotland: no gazetteer place; reported as road-off-ground",
+   "day": "1863-07-01",
+   "arrival_window_printed": "about 7 o'clock (Williams, lead brigade) to a little before dark / about sunset / late in the afternoon (Shriver, Richardson, Buckner, Jones); the unit's gate is not moved",
+   "units": [
+    "cs-2c-johnson-jones-21va",
+    "cs-2c-johnson-jones-25va",
+    "cs-2c-johnson-jones-42va",
+    "cs-2c-johnson-jones-44va",
+    "cs-2c-johnson-jones-48va",
+    "cs-2c-johnson-jones-50va",
+    "cs-2c-johnson-steuart-10va",
+    "cs-2c-johnson-steuart-1mdbn",
+    "cs-2c-johnson-steuart-1nc",
+    "cs-2c-johnson-steuart-23va",
+    "cs-2c-johnson-steuart-37va",
+    "cs-2c-johnson-steuart-3nc",
+    "cs-2c-johnson-stonewall-27va",
+    "cs-2c-johnson-stonewall-2va",
+    "cs-2c-johnson-stonewall-33va",
+    "cs-2c-johnson-stonewall-4va",
+    "cs-2c-johnson-stonewall-5va"
+   ],
+   "tier": "inferred",
+   "record_tier": "plausible-procedural (a modelled sibling record, DEC-015, as AP-44 to AP-51; the card says MODELLED)",
+   "tier_basis": "DOCUMENTED (printed): Nicholls' brigade marched on the Cashtown road and Andrews' battalion on the Chambersburg road on 1 July (J1, J2); Jones' and the Stonewall brigades arrived in the division column / with the division (J3, J5). INFERRED (a reading): that Steuart', Jones' and the Stonewall brigade marched on the same road as the brigade in front of them and the divisional artillery, and that \"Cashtown road\" / \"Chambersburg road\" is the gazetteer's Chambersburg Pike (J14, existing concordance, tier inferred). Not documented for the three brigades by name.",
+   "evidence": [
+    "J1",
+    "J2",
+    "J3",
+    "J5",
+    "J6",
+    "J11",
+    "J12",
+    "J13",
+    "EA1",
+    "CU1",
+    "CU2",
+    "DB1",
+    "SC1",
+    "J14"
+   ],
+   "modelled_as": "a record of kind sibling (DEC-015) attached at brigade level under cs-2c-johnson, tier plausible-procedural exactly as AP-44 to AP-51 (EG-0070) and marked MODELLED on the card; its siblings are AP-19 (Nicholls) and AP-20 (Andrews)",
+   "effect_on_Q06": "the 17 units have a gate and a Bachelder single-label day position (sibling-approach.json day_position true): in the scratch run all 17 are drawn (moving). The Q06.3 items of these 17 are replaced by the unit's Q06.1, .2, .4, .5 items, which have NOT been run."
+  }
+ ],
+ "claim_reclassifications": "see sibling-review-patch.json (PD-2c-johnson-07, PD-2c-johnson-steuart-01, PD-2c-johnson-jones-01: in_field; PD-2c-johnson-jones-42va-01: gloss)",
+ "rule_change": "sibling-rule-nearest-formation.patch (app/tools/sibling-rule.mjs): when the siblings of the corps disagree, take the siblings of the nearest enclosing formation that has documented formations, if they agree; attach the record below that formation and name it as the record's formation. Existing records AP-44 to AP-51 do not change (checked: the rule gives byte-identical verdicts for the other 147 open leaves).",
+ "road_off_ground": [
+  {
+   "name": "the route \"via Scotland\" (Greenville - Scotland - the Chambersburg-Gettysburg pike)",
+   "why": "every place on it lies beyond the loaded ground (Johnson: the last day's march was 25 miles); the gazetteer holds none of Greenville, Scotland, Fayetteville, Greenwood; not extended",
+   "owner": "an owner act only if the ground is to be enlarged"
+  }
+ ],
+ "evidence": [
+  {
+   "ev_id": "J1",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R483",
+   "author": "Col. J. M. Williams, commanding Nicholls' (Louisiana) brigade, Johnson's division",
+   "printed_page": "513",
+   "quote": "marching on the Cashtown road and toward Gettysburg, the brigade, being in front",
+   "quote_words": 13,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 1 July, about 7 o'clock, the lead brigade of Johnson's division was marching on the Cashtown road toward Gettysburg (the printed words; the clock carries no a.m./p.m., the ledger reads 19:00).",
+   "kind": "documented (own report of the lead brigade of the division)"
+  },
+  {
+   "ev_id": "J2",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R505",
+   "author": "Lieut. Col. R. Snowden Andrews, Andrews' artillery battalion, Johnson's division",
+   "printed_page": "543",
+   "quote": "moving along the Chambersburg road, appeared in front of Gettysburg just before dark",
+   "quote_words": 13,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The division's artillery battalion moved along the Chambersburg road and appeared in front of Gettysburg just before dark on 1 July.",
+   "kind": "documented (own report of the divisional artillery)"
+  },
+  {
+   "ev_id": "J3",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R495",
+   "author": "Brig. Gen. J. M. Jones, Jones' brigade",
+   "printed_page": "531",
+   "quote": "on July 1, the second brigade in the division column",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Jones' brigade left camp at 7 a. m. on 1 July as the second brigade of the division column: one column, on one road, behind Nicholls' brigade.",
+   "kind": "documented (own report); the single road is a reading (inferred)"
+  },
+  {
+   "ev_id": "J4",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R495",
+   "author": "Brig. Gen. J. M. Jones, Jones' brigade",
+   "printed_page": "531",
+   "quote": "passed by the railroad depot to the left of the town",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The railroad depot is passed after the brigade reached Gettysburg: the railroad is a place inside the field, not a road of approach.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J5",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R488",
+   "author": "Brig. Gen. J. A. Walker, Stonewall Brigade",
+   "printed_page": "518",
+   "quote": "the brigade, with the rest of the division, arrived at Gettysburg",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The Stonewall Brigade arrived at Gettysburg on the evening of 1 July with the rest of the division.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J6",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R481",
+   "author": "Maj. Gen. Edward Johnson, commanding the division",
+   "printed_page": "503",
+   "quote": "countermarched my division to Greenville, thence eastwardly, via Scotland, to Gettysburg",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The division, as one body, went from Greenville eastward via Scotland to Gettysburg (Scotland is a place on the march; Johnson prints no road name).",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J7",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R481",
+   "author": "Maj. Gen. Edward Johnson",
+   "printed_page": "504",
+   "quote": "Late on the night of July 1, I moved along the Gettysburg and York Railroad",
+   "quote_words": 15,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "A move along the Gettysburg and York Railroad to the northeast of the town, late on the night of 1 July, to form line: inside the field, after arrival.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J8",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R482",
+   "author": "Brig. Gen. George H. Steuart, Steuart's brigade",
+   "printed_page": "509",
+   "quote": "marching through a part of the town and along the Gettysburg and York Railroad",
+   "quote_words": 14,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The railroad is where the brigade marched after passing through part of the town: inside the field.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J9",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R501",
+   "author": "Capt. Jesse M. Richardson, 42d Virginia (Jones' brigade)",
+   "printed_page": "537",
+   "quote": "It left camp near Scotland, Pa., on the morning of July 1",
+   "quote_words": 12,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Prints Scotland as the camp of departure on 1 July; prints no road. The words \"the road from Scotland to Gettysburg\" of the ledger row PD-2c-johnson-jones-42va-01 are not printed here.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J10",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R467",
+   "author": "Lieut. Gen. R. S. Ewell, corps report",
+   "printed_page": "443-444",
+   "quote": "Johnson, with Colonel Brown's reserve artillery, between Green Village and",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On the night of 30 June Johnson with Brown's reserve artillery was between Green Village and Scotland (places, no road).",
+   "kind": "documented (corps commander)"
+  },
+  {
+   "ev_id": "J11",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R430",
+   "author": "Lieut. Gen. James Longstreet",
+   "printed_page": "358",
+   "quote": "Johnson's division, of the Second Corps, which came into the road from Shippensburg",
+   "quote_words": 13,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 1 July Longstreet's march from Greenwood toward Gettysburg was delayed by Johnson's division coming into \"the road\" from Shippensburg: Johnson's column joined the road on which Longstreet's corps marched from Greenwood.",
+   "kind": "documented (Longstreet's words); that \"the road\" is the Chambersburg-Gettysburg pike is a reading (inferred) from the next item"
+  },
+  {
+   "ev_id": "J12",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R470",
+   "author": "Maj. Gen. J. A. Early",
+   "printed_page": "464",
+   "quote": "Greenwood, on the turnpike from Chambersburg to Gettysburg",
+   "quote_words": 8,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Greenwood (Longstreet's camp of 30 June, J11) is on the turnpike from Chambersburg to Gettysburg.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "J13",
+   "source_id": "OR-27-2",
+   "record": "OR27-2-R492",
+   "author": "Col. J. H. S. Funk, 5th Virginia (Stonewall Brigade)",
+   "printed_page": "526",
+   "quote": "left camp near Fayetteville with the brigade",
+   "quote_words": 7,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Camp of departure printed as near Fayetteville (the place Longstreet's and Kershaw's reports put on the Gettysburg road, R432 p. 366, RC-03); a different camp from Richardson's Scotland: carried, no effect on the road.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "EA1",
+   "source_id": "EARLY-1912",
+   "record": "Early, Autobiographical Sketch (1912)",
+   "author": "Lieut. Gen. Jubal A. Early, Autobiographical Sketch and Narrative of the War (1912), on 1 July",
+   "printed_page": "269 (the running head 270 follows)",
+   "quote": "by the way of Greenwood Gap, was coming up",
+   "quote_words": 9,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-041/lieutenantgeneraearl_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Ewell told Early on 1 July that Johnson's division, which had moved from Shippensburg \"by the way of Greenwood Gap\", was coming up: Johnson's column came by Greenwood.",
+   "kind": "documented (the corps division commander's own later account); the OCR reads \"Gap\""
+  },
+  {
+   "ev_id": "CU1",
+   "source_id": "LONGSTREET-1896",
+   "record": "Longstreet, From Manassas to Appomattox (1896)",
+   "author": "J. S. D. Cullen, letter of 1875 printed in Longstreet, From Manassas to Appomattox (1896), p. 383",
+   "printed_page": "383",
+   "quote": "stopped by Ewell's wagon-trains and Johnson's division turning into the road in front of them",
+   "quote_words": 15,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/ws9/LONGSTREET-1896__frommanassastoap00longuoft_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "On 1 July the First Corps was \"stopped by Ewell's wagon-trains and Johnson's division turning into the road in front of them\": Johnson's division turned into the road on which the corps had moved from Greenwood.",
+   "kind": "documented (a participant's letter)"
+  },
+  {
+   "ev_id": "CU2",
+   "source_id": "LONGSTREET-1896",
+   "record": "Longstreet, From Manassas to Appomattox (1896)",
+   "author": "same letter",
+   "printed_page": "383",
+   "quote": "making their way from some point north to Cashtown or Gettysburg",
+   "quote_words": 11,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/ws9/LONGSTREET-1896__frommanassastoap00longuoft_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Johnson's division was \"making their way from some point north to Cashtown or Gettysburg\": the road leads to Cashtown (GZ-075) and Gettysburg.",
+   "kind": "documented (a participant's letter)"
+  },
+  {
+   "ev_id": "DB1",
+   "source_id": "DOUBLEDAY-1882",
+   "record": "Doubleday, Chancellorsville and Gettysburg (1882)",
+   "author": "Abner Doubleday, Chancellorsville and Gettysburg (1882)",
+   "printed_page": "119",
+   "quote": "the latter by way of Greenwood, to convoy the trains full of stolen property",
+   "quote_words": 14,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-041/chancellorsville00doubuoft_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Rodes's and Johnson's divisions marched on Gettysburg, \"the latter by way of Greenwood\": a Union secondary account that agrees.",
+   "kind": "secondary (a Union general's history): corroboration only"
+  },
+  {
+   "ev_id": "SC1",
+   "source_id": "SCOTT-1927",
+   "record": "The Story of the Battles at Gettysburg (1927)",
+   "author": "J. K. P. Scott, The Story of the Battles at Gettysburg (1927)",
+   "printed_page": "100 (the running head 101 follows)",
+   "quote": "by way of Scotland to Greenwood on the Chambersburg-Gettysburg pike",
+   "quote_words": 10,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-038/story.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "A late compilation: Johnson's division went \"by way of Scotland to Greenwood on the Chambersburg-Gettysburg pike\" (the same reading as Hoke, 1887, whose chapter contents line has the division pass \"directly across to Greenwood by way of Scotland\").",
+   "kind": "secondary compilation: corroboration only, never the basis"
+  },
+  {
+   "ev_id": "J14",
+   "source_id": "ROAD-CONCORDANCE (library/ROAD-CONCORDANCE.md, \"Name forms of roads the gazetteer holds\")",
+   "record": "RC table row 1",
+   "author": "repository concordance (tier inferred)",
+   "printed_page": null,
+   "quote": null,
+   "quote_words": 0,
+   "verified": "read 2026-12-23",
+   "supports": "\"Cashtown road; Cashtown turnpike; Cashtown pike; Chambersburg-Gettysburg turnpike; the road from Chambersburg to Gettysburg; Chambersburg road\" = Chambersburg Pike (GZ-040), tier inferred (Warren prints CHAMBERSBURG TURNPIKE along it; Hill R534 p. 606).",
+   "kind": "inferred (existing concordance, not changed)"
+  },
+  {
+   "ev_id": "J15",
+   "source_id": "ROAD-CONCORDANCE RC-06",
+   "record": "RC-06",
+   "author": "repository concordance",
+   "printed_page": null,
+   "quote": null,
+   "quote_words": 0,
+   "verified": "read 2026-12-23",
+   "supports": "The Gettysburg and York Railroad is a resolved name with no approach (\"a move after arrival, inside the field\"); this research confirms it against Johnson, Steuart and Jones (J4, J7, J8).",
+   "kind": "inferred (existing concordance, confirmed)"
+  }
+ ],
+ "carried_conflicts": [
+  {
+   "what": "the camp of departure on 1 July",
+   "values": [
+    "near Scotland (Richardson, 42d Va, R501 p. 537; Johnson via Scotland)",
+    "near Fayetteville (Funk, 5th Va, R492 p. 526; Shriver, 27th Va, R493 p. 527)",
+    "near Chambersburg (Andrews' battalion R505 p. 543; Golladay, 33d Va, R494 p. 530)"
+   ],
+   "effect": "none on the road: all three lie beyond the ground and the reports agree that the division reached Gettysburg late on 1 July; the card keeps every value"
+  },
+  {
+   "what": "the hour of arrival",
+   "values": [
+    "about 7 o'clock (Williams)",
+    "late in the afternoon (Jones)",
+    "about sunset (Richardson, Buckner)",
+    "a little before dark (Shriver)",
+    "near dark (Funk)"
+   ],
+   "effect": "the gate is the register's; unchanged"
+  }
+ ],
+ "limits": [
+  "No report of Steuart's, Jones' or Walker's brigade prints a road name for 1 July; the road is the division's (inferred). The sibling rule marks it MODELLED.",
+  "The Warren sheet ends about 5 km west of the borough and the OR Atlas plates are not held: no period map in the repository shows the pike beyond Cashtown; nothing is traced.",
+  "The Q06 verdict of the 17 units was NOT run (the freeze has not happened)."
+ ],
+ "verification_run": {
+  "where": "a scratch copy outside the repository (copy of app/tools, symlinks to app/src and app/data, sibling-approach.json and sibling-review.json copied); the repository checkout stayed clean (git status checked)",
+  "date": "2026-12-23",
+  "with_only_the_four_reclassifications": "17 units: siblings_disagree (Early Harrisburg Road, Rodes Carlisle Road, Chambersburg Pike)",
+  "with_reclassifications_and_the_rule_change": "sibling records for cs-2c-johnson-steuart (6 leaves), cs-2c-johnson-stonewall (5), cs-2c-johnson-jones (6), road Chambersburg Pike, siblings AP-19 and AP-20, errors 0; the loader (placement.validate) accepts them with reconstructions off and on (ids renumbered AP-55 to AP-57 in the scratch copy: AP-52 to AP-54 are Pickett's records in reconstructions.json); drawn units 439 to 456 (v6 stage) and 454 to 471 (with reconstructions); the other 147 open leaves are byte-identical in verdict and road"
+ }
+}

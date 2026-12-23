@@ -1,0 +1,101 @@
+{
+ "id": "FN-0276",
+ "klass": "fence",
+ "register_entry": "EG-0961",
+ "gate_item": "Q03/Q03.3/object/FN-0276",
+ "name": "Fence line FN-0276",
+ "osm_way": 777380139,
+ "length_m": 207,
+ "length_ft": 679,
+ "registry_subtype": "post and rail or worm fence (NPS reconstruction mapped by OSM)",
+ "nearest_farmsteads": [
+  {
+   "farm": "David McMillan",
+   "distance_m": 87
+  },
+  {
+   "farm": "William Bliss",
+   "distance_m": 542
+  },
+  {
+   "farm": "Abraham Brien (Bryan)",
+   "distance_m": 941
+  }
+ ],
+ "rot_candidates_same_farm": [
+  {
+   "farm": "David McMillan",
+   "farm_distance_m": 87,
+   "title": "McMillan Woods South Boundary Worm Fence Installation",
+   "gis": "[GIS IDs 1066, 1314]",
+   "vol": "V1",
+   "pdf_page": 179,
+   "type": "worm",
+   "feet_installed": [
+    240
+   ],
+   "length_diff_pct": 64.7,
+   "documented": [
+    "32 Worm fencing along the south boundary of McMillan Woods is documented in the 1868 Warren Map (Figure 122)."
+   ]
+  },
+  {
+   "farm": "David McMillan",
+   "farm_distance_m": 87,
+   "title": "McMillan Orchard and Nursery Post and Rail Fence Installation",
+   "gis": "[GIS IDs 1353, 1354]",
+   "vol": "V1",
+   "pdf_page": 174,
+   "type": "post and rail",
+   "feet_installed": [
+    1699
+   ],
+   "length_diff_pct": 150.2,
+   "documented": [
+    "20 Post and rail fencing around the orchard is documented in the 1868 Warren Map and in photographs from the Tipton Collection and the park’s historical collection (see Figure 108)."
+   ]
+  },
+  {
+   "farm": "David McMillan",
+   "farm_distance_m": 87,
+   "title": "McMillan Farm Lane and Russell Corn Field Post and Rail Fence Installation",
+   "gis": "[GIS IDs 1348, 1349]",
+   "vol": "V1",
+   "pdf_page": 174,
+   "type": "post and rail",
+   "feet_installed": [
+    2176,
+    1455
+   ],
+   "length_diff_pct": 434.8,
+   "documented": [
+    "”21  The fences, fanking the farm lane and running in a general west-to-east direction, would have provided cover for Confederate troops and are documented in photographs from the Tipton Collection and the park’s historical collection (Figure 112)."
+   ]
+  }
+ ],
+ "farm_level_types": [
+  "post and rail",
+  "worm"
+ ],
+ "length_agreement_all_farms": {
+  "within_1pct": 0,
+  "within_3pct": 2,
+  "installations_with_a_stated_length": 87
+ },
+ "result": "negative",
+ "records": [],
+ "negative": {
+  "date_searched": "2026-12-23",
+  "searched": "NPS-CLR-ROT-V1 and V2 (215 fence/wall installation headings parsed with GIS IDs, pdf pages and the sentences that name the 1863 documentation), NPS-CLI-ERR, NPS-CLI-PCB, NPS-CLR-1STDAY, NPS-TPG-COMMEM; OR27 and the state volumes for fences at the nearby farms",
+  "found": "Nearest farmsteads: David McMillan 87 m, William Bliss 542 m, Abraham Brien (Bryan) 941 m. The ROT documents the 1863 fence types of the fields of those farms (types among nearby installations: post and rail, worm) but names installations by GIS ID and field, not by OSM way, so no passage can be tied to this line. The nearby installations are listed in rot_candidates_same_farm with their length difference; none is a unique match: of the 87 installations with a stated length, 2 agree with this line to 3 % and 0 to 1 % over all farms, so length alone does not identify a line.",
+  "not_read": "The OSM way to NPS GIS ID table is not held (the GIS files are not in the library); the ROT drawings 1A-25A/1B-25B (vector pages, pdf p. 438-471+ of NPS-CLR-ROT-V1, pdf of NPS-CLR-ROT-V2) show the rebuilt-fence symbology but were not georeferenced to the OSM lines in this pass (recorded as not read, not as searched); the Bachelder 1863 and Warren 1868-69 map scans were not re-read for fence types (the registry already says the sheet does not give the type); NPS-TREAT-2004 p. 69 (the registry's source) is not held."
+ },
+ "scope_note": "Stays open: the period fence type of this line is not determinable from the held sources.",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "existence in July 1863 is not established (ontrol 0.59); the fence type of 1863 is NOT read from the sheet. Geometry is the modern OSM line (NPS fence); the sheet confirms a dr)"
+  ]
+ },
+ "registry_file": "docs/basemap1863/features/roads-rail-water/fences.geojson"
+}
