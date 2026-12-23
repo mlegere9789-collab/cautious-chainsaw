@@ -1170,3 +1170,13 @@ ERRORS.update([
     ('FP2C2_LAYER_LETTER_SILENT', "a quote that keeps a letter error of the text layer ('Begiment', 'witli', 'tlie', '1 had' or 'T now' for I) where no note, value note or waiver names the layer's word (FP4 fix lane C2; warning while the lines of other groups hold hits)"),
     ('FP2C2_FALSE_SENTENCE', 'a note, value note, value.detail or waiver that holds a sentence that the second readers of FP4 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2c2.py names each and what the source prints; FP4 fix lane C2)'),
 ])
+ERRORS.update([
+    ('FP6E3_TOTAL_LABEL_IN_BLOCK', "an image_row line of a Total row whose note says that the text layer lacks the row label where the layer prints the label Total in the block of the brigade (between the heading that is the quote and the next heading, a battery or a battalion row): say that the layer prints the label and has the figures detached, scrambled or dropped (DEC-QC21-ROWLABEL; FP6 fix lane E3)"),
+    ('FP6E3_CORPS_TOTAL_LABEL', "an image_row line of the Total row of a corps in the abstract of the strength whose note gives 'lacks most division labels' as the reason for the heading quote: the layer prints Total with the figures of the row in order, and the quote is the corps heading because Total alone is not unique on the page (FP6 fix lane E3)"),
+    ('FP6E3_FALSE_SENTENCE', "a note, value note or waiver that holds a sentence that the second readers of FP6 found false or unsupported and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2e3.py names each and what the source prints; FP6 fix lane E3)"),
+    ('FP6E3_RANK_PRINTED_LT', "a value.rank_printed in the form 'Lt. Col.' on a line of OR27-2 or OR27-3: the volumes print Lieut. Col. and Lieutenant-Colonel (DEC-QC22-RANKFORM; FP6 fix lane E3)"),
+    ('FP6E3_PRINTED_NOT_IN_QUOTE', "a guns line of report_text whose value.pieces[].printed holds a word that neither the quote nor an anchor prints: the field is for the printed words, the gloss belongs to value.note (FP6 fix lane E3; warning while two lines of other groups hold a hit)"),
+    ('FP6E3_MISPRINT_QUOTE_SILENT', "a quote that keeps a misprint of the text layer found against the scan (the table MISPRINTS of tools/bt/kit_evidence_fp2e3.py: behwiging, woimded, {Louisiana), ...) where the line carries no image_read and the note does not give the layer's reading (DEC-QC24A-SCANNOTE; FP6 fix lane E3)"),
+    ('FP6E3_OFFSET_IN_WORD', "an image_row line whose offset is in the middle of a word of the text layer: the quote found there is the tail of the previous row's label (FP6 fix lane E3)"),
+])
+

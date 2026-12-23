@@ -1,0 +1,881 @@
+{
+ "_doc": "Lines of the 26 groups as origin/main-2hmypf (c024faa3) held them before the FP6 fixes of lane E3; every line is a hit of the rule named by its key (tests/governance/test_kit_evidence_fp2e3.py).",
+ "lines": {
+  "FP6E3_CORPS_TOTAL_LABEL": {
+   "type": "evidence",
+   "id": "cs-anderson:0132",
+   "unit_id": "cs-3c",
+   "field": "strength",
+   "value": {
+    "low": 8930,
+    "high": 8930,
+    "men": "enlisted_only",
+    "scope": "corps",
+    "row": [
+     1053,
+     8930,
+     12198,
+     25940,
+     11644
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present",
+     "aggregate_present_and_absent",
+     "aggregate_present_last_field_report"
+    ],
+    "label_read": "Total Third Army Corps",
+    "enlisted": 8930
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-20",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R425",
+   "printed_page": 292,
+   "offset": 1109881,
+   "quote": "Third Army Corps, A. P. HiU",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 298,
+    "dpi": 200
+   },
+   "note": "Abstract from returns of the Army of Northern Virginia for July 20 and 31, 1863. This row is of the field return for 20 July (p. 292), which prints the columns present for duty (officers, men), aggregate present, aggregate present and absent, and aggregate present at the last field report; it has no effective-total column, which only the monthly return for July prints. The OCR of these pages lacks most division labels: the quote is a heading and the row is read from the scan."
+  },
+  "FP6E3_RANK_PRINTED_LT": {
+   "type": "evidence",
+   "id": "cs-mclaws:0049",
+   "unit_id": "cs-1c-mclaws-kershaw-3scbn",
+   "field": "commander",
+   "value": {
+    "name": "W. G. Rice",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lt. Col.",
+    "order": 1
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R432",
+   "printed_page": 368,
+   "offset": 1361800,
+   "quote": "James' battalion (Lieutenant-Colonel [W. G.] Rice)",
+   "note": "Kershaw's report names the battalion by its original commander's name (James' battalion) and gives it as the Third Battalion South Carolina Infantry in the casualty paragraph; the table prints it as the 3d South Carolina battalion, Lieut. Col. W. G. Rice. The quote does not state the day; as_of is 2 July 1863: the report has the command ordered to move at 4 o'clock on the morning of the 2d, leaving camp about sunrise, and engaged that day, and this passage belongs to the account of that day's operations (the casualty list follows \"the operations of the day were over\", at nightfall). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "FP6E3_PRINTED_NOT_IN_QUOTE": {
+   "type": "evidence",
+   "id": "cs-art-3c:0068",
+   "unit_id": "CS.ART.Donaldsonville",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six of the battalion rifled pieces",
+      "count": 6,
+      "type_id": null
+     }
+    ],
+    "total": 6,
+    "state": "engaged",
+    "scope": "other",
+    "note": "six rifled pieces of the battalion under Captain Maurin; not stated to be all the battery's guns"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R554",
+   "printed_page": 652,
+   "offset": 2427503,
+   "quote": "Capt. V. ilaurin, of the Donaldsonville Battery, with six of my rifled pieces",
+   "note": "Garnett's report: Maurin of the Donaldsonville Battery relieved one of Pegram's batteries with six of Garnett's rifled pieces on 1 July. The report prints 'July 1' 578 characters before the quote (\"About 11 a. m. on the morning of July 1\"), more than a quotation of 600 characters can reach together with the quote itself; the sentence of the quote names no day, so the line stays inferred. The text layer prints \"V. ilaurin\" for \"V. Maurin\" in the quote; the scan (p. 652) prints \"Capt. V. Maurin, of the Donaldsonville Battery, with six of my rifled pieces\", and the organization table prints the name too (OR27-2 p. 289: \"Donaldsonville (Louisiana) Artillery, Capt. V. Maurin\").",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 2426883,
+     "text": "About 11 a. m. on the morniiig of July 1, 1 received orders to bring up my command to within supporting distance",
+     "context": {
+      "offset": 2425664,
+      "text": "Gordonsville, Va., Angust 2, 1863. Colonel : In"
+     }
+    }
+   ]
+  },
+  "FP6E3_MISPRINT_QUOTE_SILENT": {
+   "type": "evidence",
+   "id": "cs-art-3c:0071",
+   "unit_id": "CS.ART.Lewis",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two rifled pieces",
+      "count": 2,
+      "type_id": null
+     }
+    ],
+    "total": 2,
+    "state": "lost",
+    "scope": "section",
+    "note": "abandoned on the night of the retreat from Maryland"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-13/1863-07-14",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R554",
+   "printed_page": 653,
+   "offset": 2431632,
+   "quote": "to abandon two rifled pieces behwiging to Captain [J. W.] Lewis' battery",
+   "note": "Garnett's report: two rifled pieces of Captain Lewis' battery were abandoned on the night of the retreat from Maryland and taken by the enemy's cavalry. Garnett gives no day. Walker's report on the artillery of the Third Corps (p. 610) has the corps leave Hagerstown 'On the night of the 13th'; that night, 13 July into the early hours of 14 July, is read as the night of the retreat, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The bounds 13 and 14 July are the night of 13 July that Walker's report (a different report, p. 610) names, with the early hours of the 14th; Garnett's own report prints no day, so the range is a computed reading and the line is inferred."
+   }
+  },
+  "FP6E3_OFFSET_IN_WORD": {
+   "type": "evidence",
+   "id": "cs-johnson:0063",
+   "unit_id": "cs-2c-johnson-steuart-1nc",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 4
+    },
+    "wounded": {
+     "total": 48
+    },
+    "missing": {},
+    "total": 52,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     4,
+     48,
+     52
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "1st North Carolina"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 331,
+   "offset": 1252745,
+   "quote": "1st North Carolina",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 337,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The quote is this row's own printed label, as the text layer reads it; the row's figures were read from the scan. The unit was not engaged on 1 July: Johnson's report has the division march to Gettysburg, 'not arriving in time, however, to participate in the action of the 1st instant', and 'Late on the night of July 1' form line of battle in a ravine northeast of the town (OR27-2-R481 pp. 503-504), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "cs-cav:0262",
+   "unit_id": "CS.ART.Hart",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "a section of 12-pounder howitzers",
+      "count": null,
+      "type_id": "12pdr_howitzer",
+      "type_candidates": [
+       "12pdr_howitzer"
+      ],
+      "note": "a section; the number of pieces is not stated"
+     }
+    ],
+    "total": null,
+    "state": "engaged",
+    "scope": "section"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-06",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R466",
+   "printed_page": 437,
+   "offset": 1620702,
+   "quote": "Hart's battery a section of 12-pounder howitzer",
+   "note": "Eshleman's report on the battle of Williamsport, Md., 6 July (the OCR prints howitzer>s); Hart's battery was with Imboden's force that day.",
+   "anchor": [
+    {
+     "text": ", July 4, embracing the battle of Williamsport, Md., July 6 : I moved from my bivouac near the battle-field of Gettysburg, in obedience to your order, about 9 o'clock on the morning of the 4th, and reported to General Imboden, commanding the cavalry escort to the wagon train, at Cashtown, with seven Napoleons, one",
+     "offset": 1617743
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0019",
+   "unit_id": "cs-cav-div",
+   "field": "commander",
+   "value": {
+    "name": "J. E. B. Stuart",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106742,
+   "quote": "division. E. B. Stuart.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR misses the J. of the name and separates it from the heading; the scan reads Maj. Gen. J. E. B. Stuart. The text layer breaks the heading and the name; the scanned page (pdf page 296, p. 290) prints \"STUART'S DIVISION. Maj. Gen. J. E. B. Stuart.\"",
+   "anchor": [
+    {
+     "text": "STUARTS \n\nMaj.  Gen.  J.",
+     "offset": 1106324
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-hood:0122",
+   "unit_id": "cs-1c-hood",
+   "field": "commander",
+   "value": {
+    "name": "John B. Hood",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "severely wounded"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R430",
+   "printed_page": 362,
+   "offset": 1345457,
+   "quote": "Major-Generals Pickett, Hood, and Trimble, the two latter severely wounded",
+   "note": "Longstreet's report names Hood among the officers most distinguished and says he was severely wounded. The quoted list gives no day (it also names Trimble, wounded on 3 July), but the same report, in its account of the attack of 2 July, says 'General Hood received a severe wound soon after getting under fire, and was obliged to leave the field', so as_of is 2 July 1863; the change carries no date because the quote does not state it. The quote prints the name without the given name John; the full name John B. Hood is printed in another passage of the same source. The line is inferred: the given name John is read from another passage, not from the quote or an anchor.",
+   "supersedes": "cs-hood:0002",
+   "anchor": [
+    {
+     "text": ": First, Pickett's division ; second, the Reserve Artillery battalions ; third. Hood's division, and, fourth, McLaws' division. Pickett's division",
+     "offset": 1324830
+    },
+    {
+     "text": "Brigadier-General Barksdale was mortally wounded in the attack on the evening of the 2d, while bravely leading his brigade in the assault.",
+     "offset": 1345753
+    }
+   ],
+   "derived_from": [
+    "cs-hood:0002"
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-rodes:0198",
+   "unit_id": "cs-2c-rodes",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 2500,
+    "period": "1863-07-01",
+    "scope": "division, its loss up to the evening of 1 July"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 555,
+   "offset": 2066685,
+   "quote": "diminished as it had been by a loss of 2,500 men",
+   "note": "Rodes on the evening of 1 July (the sentence about attacking the Cemetery Hill line: \"by the time my line was in a condition to renew the attack\"). The text layer prints 3,600; the scan of p. 555 (read at 300 dpi) prints 2,500, and the paragraph that follows opens \"On July 2\". The figure is the loss of the division up to the evening of 1 July as Rodes states it, not a figure for the whole of the battle, so it is not carried in the conflict set of the division's loss at Gettysburg.",
+   "anchor": [
+    {
+     "text": "a portion of Rodes' (O'Neal's) brigades, but",
+     "offset": 2057131
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 561,
+    "dpi": 300
+   },
+   "distinct_basis": "This line is the loss of the division up to the evening of 1 July as Rodes states it, while the other casualty lines of the division count the three days of the battle: a different period, so the figures are not rival values of one quantity.",
+   "image_read": {
+    "pdf_page": 561,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0198.png",
+     "sha256": "d775aaf829209329f9940f0570c338663383802aeefdb07cb90ebb0e5231861c",
+     "box": [
+      98,
+      1150,
+      1423,
+      1252
+     ]
+    },
+    "ocr_reading": "diminished as it had been by a loss of 3,600 men",
+    "printed_reading": "diminished as it had been by a loss of 2,500 men",
+    "changes": [
+     {
+      "ocr": "3,600",
+      "printed": "2,500"
+     }
+    ]
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-anderson:0181",
+   "unit_id": "cs-3c-anderson-wilcox",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 204,
+    "period": "1863-07-03",
+    "scope": "brigade, 3 July"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R537",
+   "printed_page": 620,
+   "offset": 2306292,
+   "quote": "amounted to 204 killed, wounded, and missing",
+   "note": "Wilcox's report of the afternoon of 3 July (the sentence reads: The casualties of the brigade on this day amounted to 204 killed, wounded, and missing). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0120",
+   "unit_id": "CS.CAV.4NC",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 10
+    },
+    "wounded": {
+     "total": 61
+    },
+    "missing": {},
+    "total": 71,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment",
+    "row": [
+     10,
+     61,
+     71
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "4th North Carolina"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 334,
+   "offset": 1258863,
+   "quote": "4th North Carolina",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 340,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages)."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0117",
+   "unit_id": "CS.CAV.6VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 4
+    },
+    "wounded": {
+     "total": 19
+    },
+    "missing": {
+     "total": 5
+    },
+    "total": null,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     4,
+     19,
+     5,
+     null
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "6th Virginia"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 346,
+   "offset": 1279831,
+   "quote": "fith Virjnnia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 352,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation, Return of Casualties in the Army of Northern Virginia at the battle of Gettysburg, July 1-3 (columns killed, wounded, captured or missing, aggregate; no split by rank). Its preface says the compilation is approximate. The OCR of the cavalry page lacks most row labels; the quote is the OCR of this row's own label (the scan prints 6th Virginia) and the row was read from the scan. The aggregate column is cut off at the edge of the scanned page, so the aggregate is not printed legibly and is left null (killed + wounded + missing is 28). The unit was not on the field on 1 July: Jones' brigade was not in Stuart's column. Stuart's report has 'Robertson's and Jones' brigades, under command of the former, were left in observation of the enemy on the usual front' when the other brigades rendezvoused near Salem Depot (OR27-2-R565 p. 692), and 'Jones' brigade had now arrived by the route from Fairfield' only in his account of the march after the battle (p. 701); Lee's report has 'Robertson's and Jones' brigades arrived on July 3' (OR27-2-R426 p. 322); so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote is the OCR of the row's own label, 'fith Virjnnia', which the scan prints as 6th Virginia (label_read); the unit is that row"
+   },
+   "conflict": {
+    "key": "cs.cav.6va|casualties|fairfield-3-july",
+    "alt": "A"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0292",
+   "unit_id": "CS.ART.McGregor",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 1
+    },
+    "missing": {
+     "enlisted": 5
+    },
+    "total": 6,
+    "period": "1863-07-08/1863-07-10",
+    "scope": "battery",
+    "row": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     5,
+     6
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "McGregor's battery"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-07-08/1863-07-10",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 716,
+   "offset": 2664816,
+   "quote": "McOrpgor'.s battery",
+   "image": {
+    "pdf_page": 722,
+    "dpi": 300
+   },
+   "quote_mode": "image_row",
+   "note": "Inclosure No. 5 to Stuart's report (OR27-2 p. 716), Return of Casualties in the Cavalry Division 'in the engagement about Funkstown and Boonsborough': McGregor's battery 1 man wounded, 5 men missing, total 6 (the OCR prints the label McOrpgor'.s). The heading prints no day; Stuart's report (OR27-2-R565 pp. 703-704) dates the fight toward Boonsborough, in which the Napoleons of McGregor's battery are named, to the 8th and the engagement at Funkstown to the 10th, the position in front of Funkstown being kept on the 9th, so as_of runs from the 8th to the 10th. The columns are killed, wounded and missing, each split into officers and men, then the total (seven figures); the row was read from the scan of the page (the OCR text of the table lacks most row labels and scrambles the figures), and the figures of the Stuart Horse Artillery rows add to the printed total of the block.",
+   "anchor": [
+    {
+     "text": "in the engagement about Funkstoica and Boonsboruugh.",
+     "offset": 2663676
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0149",
+   "unit_id": "cs-cav-hampton-1sc",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 1
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 8
+    },
+    "missing": {
+     "enlisted": 4
+    },
+    "total": 14,
+    "period": "1863-07-03",
+    "scope": "regiment",
+    "row": [
+     null,
+     1,
+     1,
+     8,
+     null,
+     4,
+     14
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "1st South Carolina"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 714,
+   "offset": 2661018,
+   "quote": "at the battle of Gettysburg, Pa., July 3, 1863.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 720,
+    "dpi": 250
+   },
+   "note": "Inclosure No. 3 to Stuart's report, Return of Casualties in the Cavalry Division at the battle of Gettysburg, July 3, 1863 (seven figures: killed, wounded and missing, each split into officers and men, then the total). The OCR of this page lacks most row labels; the quote is the nearest printed label and the row was read from the scan."
+  }
+ ],
+ "total_label": [
+  {
+   "type": "evidence",
+   "id": "cs-anderson:0077",
+   "unit_id": "cs-3c-anderson-mahone",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 7
+    },
+    "wounded": {
+     "total": 43
+    },
+    "missing": {},
+    "total": 50,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     7,
+     43,
+     50
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Mahone)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1255805,
+   "quote": "Mahone'^s Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the heading of the brigade and the row is read from the scan. The quote is the text layer's reading of the heading of the table (\"Mahone'^s Brigade.\"); the scan prints \"Mahone's Brigade.\". The five regiments add to the brigade total: 0+2+2+1+2=7 killed; 3+12+7+11+10=43 wounded; 3+14+9+12+12=50. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-3c-anderson-mahone|casualties|total-loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-anderson:0082",
+   "unit_id": "cs-3c-anderson-wright",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 40
+    },
+    "wounded": {
+     "total": 295
+    },
+    "missing": {},
+    "total": 335,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     40,
+     295,
+     335
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Wright)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256278,
+   "quote": "Wright's Brigade,",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the text layer's reading of the heading of the brigade (\"Wright's Brigade,\"; the scan prints \"Wright's Brigade.\") and the row is read from the scan. The four rows add to the brigade total: 0+21+16+3=40 killed; 100+75+74+46=295 wounded; 100+96+90+49=335. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-3c-anderson-wright|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-heth:0061",
+   "unit_id": "cs-3c-heth-brockenbrough",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 25
+    },
+    "wounded": {
+     "total": 123
+    },
+    "missing": {},
+    "total": 148,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     25,
+     123,
+     148
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Brockenbrough)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256776,
+   "quote": "Broe'kenbrough^s Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the text layer's reading of the heading of the brigade (\"Broe'kenbrough^s Brigade.\"; the scan prints \"Brockenbrough's Brigade.\") and the row is read from the scan. The four rows add to the brigade total: 4+10+8+3=25 killed; 38+38+26+21=123 wounded; 42+48+34+24=148."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-johnson:0068",
+   "unit_id": "cs-2c-johnson-steuart",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 76
+    },
+    "wounded": {
+     "total": 369
+    },
+    "missing": {},
+    "total": 445,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     76,
+     369,
+     445
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Steuart)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 331,
+   "offset": 1253145,
+   "quote": "SteicarVs Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 337,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The six rows add to the brigade total: 25+4+29+4+4+10=76 killed; 119+48+127+17+14+44=369 wounded; 144+52+156+21+18+54=445. The OCR of this page lacks this row label or misreads it; the quote is the nearest printed label and the row is read from the scan. The quote is the text layer's reading of the heading of the table (\"SteicarVs Brigade.\"); the scan prints \"Steuart's Brigade.\". The unit was not engaged on 1 July: Johnson's report has the division march to Gettysburg, 'not arriving in time, however, to participate in the action of the 1st instant', and 'Late on the night of July 1' form line of battle in a ravine northeast of the town (OR27-2-R481 pp. 503-504), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-2c-johnson-steuart|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-early:0090",
+   "unit_id": "cs-2c-early-gordon",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 71
+    },
+    "wounded": {
+     "total": 270
+    },
+    "missing": {
+     "total": 39
+    },
+    "total": 380,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     71,
+     270,
+     39,
+     380
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Gordon)"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 341,
+   "offset": 1269552,
+   "quote": "Gordon's Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 347,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The OCR of this page lacks this row label; the quote is the heading of the brigade and the row is read from the scan. Total as printed 71, 270, 39 (380); the six regiment rows add to it.",
+   "conflict": {
+    "key": "cs-2c-early-gordon|casualties|loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-rodes:0086",
+   "unit_id": "cs-2c-rodes-doles",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 22
+    },
+    "wounded": {
+     "total": 135
+    },
+    "missing": {},
+    "total": 157,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     22,
+     135,
+     157
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Doles)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1254864,
+   "quote": "Doles' Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The four rows add to the brigade total: 9+4+9=22 killed; 34+34+12+55=135 wounded; 43+38+12+64=157. The OCR of this page lacks this row label or misreads it; the quote is the nearest printed label and the row is read from the scan. The killed cell of the total is smudged on the scan and reads like 23, as the text layer reads it; the value 22 is the sum of the column (9+4+9), which the printed total 157 (22+135) confirms.",
+   "conflict": {
+    "key": "cs-2c-rodes-doles|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  }
+ ]
+}
