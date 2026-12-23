@@ -1,0 +1,971 @@
+[
+ {
+  "id": "us-3c-1d:0084",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0084",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "commander",
+   "value": {
+    "name": "A. Van Horne Ellis",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel",
+    "change": {
+     "event": "killed",
+     "date": null,
+     "detail": "shot through the head while leading a charge"
+    }
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R135",
+   "printed_page": 494,
+   "offset": 1722451,
+   "quote": "The One hundred and Twenty-fourth New York lost its colonel and major (both shot through the head).",
+   "supersedes": "us-3c-1d:0042",
+   "note": "Ward's report (OR27-1-R135 p. 494); the list of officers killed prints \"Col. A. Van Horne Ellis, 124th Infantry\" and \"Maj. James Cromwell, 124th Infantry\" (OR27-1-R013 p. 189; the OCR reads 134th). The event \"killed\" is read from the list of officers killed, not from the sentence of the quote (which says the colonel was lost, shot through the head); that he fell leading a charge is the last anchor (Ward p. 494). as_of is 2 July: Ward's report (OR27-1-R135) narrates only the action of 2 July (arrival 'about dark' on 1 July, bivouac, then 'On the morning of the 2d'; 'the action of the brigade on the succeeding day will be included in the report of Colonel Berdan'); the sentence is inside that narrative.",
+   "anchor": [
+    {
+     "text": "On the morning of the 2d, by direction of Major-Genera,l Birney, the brigade took a temporary position about 1 mile in rear of the Emmitsburg road, which was subsequently changed to a position at right angles with the Emmitsburg road, the left resting on a rocky eminence near Round",
+     "offset": 1717004
+    },
+    {
+     "text": "hundred and Twenty-fourth New York lost its colonel and major (both shot through the head). Col. A. Van Home Ellis",
+     "offset": 1722461
+    },
+    {
+     "text": "A. Van Home Ellis was one of",
+     "offset": 1722574
+    },
+    {
+     "text": "He fell while gallantly leading his men in a charge.",
+     "offset": 1722726
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0084",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent",
+    "what_is_wrong": "tier documented, but the note itself says the event 'killed' is read from the list of officers killed (R013 p. 189), not from the quote or its anchors (quote: 'lost its colonel and major (both shot through the head)'), and the day comes from the narrative (anchor 5,400 chars before). The sibling line us-3c-1d:0080 (same paragraph, same day basis, same kind of sentence for the 20th Indiana) is inferred for exactly that reason.",
+    "proposed_correction": "Tier inferred (as 0080), or document 'killed' by carrying R013's printed list entry as an anchor.",
+    "source_passage_evidence": "R135 p. 494: 'The One hundred and Twenty-fourth New York lost its colonel and major (both shot through the head). Col. A. Van Horne Ellis ... He fell while gallantly leading his men in a charge.'; R013 p. 189: 'Col. A. Van Horne Ellis, 124th Infantry.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0226",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0226",
+   "unit_id": "us-3c-1d-ward-1ussharpshooters",
+   "field": "officer",
+   "value": {
+    "name": "Nash",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R149",
+   "printed_page": 516,
+   "offset": 1798812,
+   "quote": "I desire to make special mention also of Captain Nash, who rendered invaluable assistance in the reconnaissance referred to",
+   "note": "Berdan's report (OR27-1-R149 p. 516). The unit is named by an anchor ('S. Sharpshooters. Headquartebs First U. S. Sharpshooters, July 29,', 4995 characters before the quote), the man by the quote: two passages, so the line is inferred. as_of is 2 July: Berdan names Captain Nash for 'the reconnaissance referred to', which his report dates 2 July (7.30 and 11 a.m. detachments) and Lakeman, whom the same paragraph names, reports for 'the 2d instant'.",
+   "anchor": [
+    {
+     "text": "S. Sharpshooters. Headquartebs First U. S. Sharpshooters, July 29,",
+     "offset": 1793817
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0226",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "wrong_unit_unsupported",
+    "what_is_wrong": "Line is assigned to the First U. S. Sharpshooters on the strength of the report heading 'Headquarters First U. S. Sharpshooters', but Berdan commanded both regiments (report headed 'commanding First and Second U. S. Sharpshooters', DEC-QC24C-BERDANUNIT) and the sentence prints no regiment. Unlike lines 0338/0339 there is no second report that places Nash: the name occurs nowhere else in OR27-1 pp. 515-519 (Trepp's and Stoughton's reports, table p. 159-160). The note's claim that the unit 'is named by an anchor' does not hold for the man.",
+    "proposed_correction": "Withdraw from the First Regiment or attach to Berdan's two-regiment command (unit unresolved) with the gap registered; note to say that Berdan's report does not say which regiment Captain Nash belonged to and that no held report names him. Tier stays inferred at most.",
+    "source_passage_evidence": "p. 516 scan: 'I desire to make special mention also of Captain Nash, who rendered invaluable assistance in the reconnaissance referred to'. Berdan commands both regiments (heading 'First and Second U. S. Sharpshooters'; he writes 'Major Stoughton' (2d) and 'Captain Baker' (1st) in the same paragraph). 'Nash' is found only in this sentence in the whole of OR27-1 pp. 515-519 (not in the table p. 159-160, not in Trepp's or Stoughton's report)."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0227",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0227",
+   "unit_id": "us-3c-1d-trobriand-5mi",
+   "field": "officer",
+   "value": {
+    "name": "John Pulford",
+    "rank": "Lieutenant Colonel",
+    "role": "field",
+    "rank_printed": "Lieut. Col.",
+    "event": "wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R152",
+   "printed_page": 521,
+   "offset": 1817948,
+   "quote": "Lieut. Col. John Pulf ord, Fifth Michigan, was slightly wounded in the hand.",
+   "note": "De Trobriand's report (OR27-1-R152 p. 521); Pulford signs the regiment's report as commanding (OR27-1-R155). as_of is 2 July: De Trobriand's report (OR27-1-R152) names the wounded in its closing paragraph without a day, and the regiment's own report (Pulford, OR27-1-R155) prints its fight on the 2d (the enemy 'attacked in force', 'I opened fire ... about 4.30 p. m. We continued firing until 6.30 p. m.') and for the 3d only that it advanced with the brigade, held a position and stood 'under nearly a continuous artillery fire, but without any occurrences worthy of special mention', so no loss of the 3d; the report does not name the man's day. The brigade was left at Emmitsburg on 1 July and started at daybreak of the 2d (R152). The text prints \"Pulf ord\" (OCR) for Pulford."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0227",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "as_of_too_narrow",
+    "what_is_wrong": "as_of 2 July only, on the note's reading that the 5th Michigan 'had no loss of the 3d'. Neither report prints that: De Trobriand p. 521 prints that on 3 July 'several officers and men were wounded by the too well directed fire of the enemy's artillery', and Pulford's own report has the regiment on the 3d 'under nearly a continuous artillery fire'. The sentence on Pulford names no day (as the note itself says), so 2 July is not supported to the exclusion of 3 July; the sibling staff lines of the same paragraph (0193, 0194, 0196) carry 2 to 3 July.",
+    "proposed_correction": "as_of 1863-07-02/1863-07-03 with as_of_basis for both days (report 'the 2d and 3d instant', p. 519); rewrite the note: no day printed for the wound; both days are possible; drop 'so no loss of the 3d'.",
+    "source_passage_evidence": "p. 521 scan: 'Lieut. Col. John Pulford, Fifth Michigan, was slightly wounded in the hand.' (closing paragraph, no day). Same page, 5 paragraphs earlier: 'On July 3, when the last and furious attack of the enemy took place on our right, my brigade ... supporting our batteries, when, without being actually engaged, several officers and men were wounded by the too well directed fire of the enemy's artillery.' Pulford's own report (R155, p. 525) prints no wound for himself, and for 3 July 'under nearly a continuous artillery fire'; it does not print that the 5th Michigan lost no one on the 3d."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0332",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0332",
+   "unit_id": "us-3c-1d-trobriand-17me",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "many of the men were without shoes",
+      "item_id": null,
+      "note": "the only statement of the footwear; no share word beyond \"many\""
+     }
+    ],
+    "statement": "Many of the men were without shoes after the march from Camp Sickles."
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-05",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R153",
+   "printed_page": 523,
+   "offset": 1824378,
+   "quote": "Many of the men were without shoes; the whole command had been without rations for nearly twenty-four hours",
+   "note": "Merrill's report (OR27-1-R153 p. 523), on the regiment at Gettysburg, 2 to 5 July.",
+   "anchor": [
+    {
+     "text": "Battle-field op GETTYSBtJRG, Pa., July 5, 1863.",
+     "offset": 1819514
+    },
+    {
+     "text": "sustained by the Seventeenth Regiment Maine Volunteers under my",
+     "offset": 1819709
+    },
+    {
+     "text": "It is with sadness that I am compelled to report the loss of several valuable line officers: Lieutenant Dyer, commanding Company G, was instantly killed in the engagement on the 2d, while Captain Fogg, Company H, was carried from the field mortally wounded.",
+     "offset": 1823722
+    },
+    {
+     "text": "Many of the men were without shoes; the whole command had been without rations for nearly twenty-four hours, and, after a long and tedious march from Camp Sickles, were poorly fitted for the labors which they were called upon to perform.",
+     "offset": 1824378
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0332",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "value_statement_attachment",
+    "what_is_wrong": "value.statement 'Many of the men were without shoes after the march from Camp Sickles' attaches 'after a long and tedious march from Camp Sickles' to the shoes; in the sentence it modifies 'were poorly fitted for the labors'. The item and quote are right; the stored statement adds a link the source does not make.",
+    "proposed_correction": "value.statement: 'Many of the men were without shoes.' (the march is stated of the whole command's being poorly fitted).",
+    "source_passage_evidence": "p. 523 scan: 'Many of the men were without shoes; the whole command had been without rations for nearly twenty-four hours, and, after a long and tedious march from Camp Sickles, were poorly fitted for the labors which they were called upon to perform.' 'after ... march' modifies 'poorly fitted', not the shoes."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0466",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0466",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the color guard under Sergt. Andrew J. Wadleigh, which raised the noble ensign",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R156",
+   "printed_page": 528,
+   "offset": 1839937,
+   "quote": "They were foremost in th\u00ab advance, and raised the noble ensign defiantly.",
+   "note": "Report of Col. Thomas W. Egan, Fortieth New York Infantry, written on 1 August 1863. The two sentences end the report: 'The color guard, under Sergt. Andrew J. Wadleigh, well sustained the former reputation of that corps. They were foremost in th\u00ab advance, and raised the noble ensign defiantly.' A page break stands between the two (the quote is the second sentence, the first is the anchor). The text layer misprints \"the\" as \"th\u00ab\" in the second sentence (the quote keeps the layer's words); the scan of p. 528 prints \"They were foremost in the advance\" (\"ad-vance\" divided at the line end). The report does not date the sentence; it describes the regiment's part in the action at Gettysburg (2 July), so as_of is that day, and the 'ensign' is the colors of the color guard by the sense of the sentence, not by its words: inferred.",
+   "anchor": [
+    {
+     "text": "The color guard, under Sergt. Andrew J. Wadleigh, well sustained",
+     "offset": 1839746
+    },
+    {
+     "text": "Report of Col. Thomas W. Egan, Fortieth New York Infantry",
+     "offset": 1832130
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1832295,
+     "text": "following acconnt of the part taken by the Fortieth Regiment New York Volunteers in the battle of Gettysburg, Pa. : On the morning of July 2, after a prolonged and tedious march of many days, my command, following",
+     "context": {
+      "offset": 1832210,
+      "text": "Springs, Va., August 1, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0466",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_imprecise",
+    "what_is_wrong": "The note says 'A page break stands between the two (the quote is the second sentence, the first is the anchor)'. The break (p. 527/528) falls inside the first sentence ('well sustained | 528 ... the former reputation of that corps'); both the second sentence (the quote) and the end of the first stand on p. 528.",
+    "proposed_correction": "Say that the page break falls inside the anchor sentence ('well sustained' / 'the former reputation of that corps'); the quote lies wholly on p. 528.",
+    "source_passage_evidence": "Scan p. 528 (pdf 552) first line: 'the former reputation of that corps. They were foremost in the advance, and raised the noble ensign defiantly.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0119",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0119",
+   "unit_id": "us-3c-2d",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {
+     "officers": 3,
+     "enlisted": 263
+    },
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "division",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded",
+       "missing"
+      ],
+      "total": 2088,
+      "officers": 171,
+      "enlisted": 1917
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R158",
+   "printed_page": 534,
+   "offset": 1862025,
+   "quote": "was 2,088, of wliom 171 \u25a0were officers and 1,917 enlisted men. The missing numbered 3 officers and 263 enlisted men",
+   "note": "Humphreys's report (OR27-1-R158 pp. 533-534) of the loss of the division in the action of 2 July; \"I append a tabular list of the loss\", with a footnote \"See revised statement, p. 178\" (the return: 2,092 for 1 to 4 July, with 11 on the staff). The quote prints the loss of the division as \"was 2,088, of whom 171 were officers and 1,917 enlisted men\" and the missing separately, without naming killed or wounded: killed, wounded and missing are the carried reading of \"loss\"; the kinds are not printed. The OCR prints \"wliom\" and a stray square before \"were\". Source conflict: other statements of the same losses give a different figure (alternatives of one conflict set); no default.",
+   "anchor": [
+    {
+     "text": "of my division (Second Division, Third Corps) during",
+     "offset": 1844314
+    }
+   ],
+   "conflict": {
+    "key": "us-3c-2d|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1851754,
+     "text": "I accordingly retraced my steps, and marched by the route I have heretofore indicated, bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg and eastward of the Ernmitsburg road.",
+     "context": {
+      "offset": 1844134,
+      "text": "the Potomac, August 16, 1863. Colonel: I submit"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0119",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_states_what_source_does_not_say",
+    "what_is_wrong": "The note says the kinds are not printed ('The quote prints the loss ... without naming killed or wounded: killed, wounded and missing are the carried reading of loss; the kinds are not printed'). The same sentence prints them: 'the loss in killed, wounded, [p. 534] and missing of my division, 5,000 strong, was 2,088, of whom 171 were officers and 1,917 enlisted men'. The quote starts at 'was', cutting off the printed kinds. The words 'my division, 5,000 strong' (a printed strength) are also left out.",
+    "proposed_correction": "Start the quote at 'the loss in killed, wounded, and missing of my division, 5,000 strong, was 2,088, ...' (it runs over the p. 533/534 break: printed_page 533, printed_page_end 534) and say the kinds are printed; the combined killed+wounded+missing reading then stands as printed, not as a carried reading. The printed 5,000 strong may be carried as a strength line.",
+    "source_passage_evidence": "Scan p. 534 (pdf 558) first line: 'and missing of my division, 5,000 strong, was 2,088, of whom 171 were officers and 1,917 enlisted men. The missing numbered 3 officers and 263 enlisted men'; end of p. 533: 'Its severity may be judged by the fact that the loss in killed, wounded,'."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0072",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0072",
+   "unit_id": "us-3c-2d-brewster",
+   "field": "commander",
+   "value": {
+    "name": "J. Egbert Farnum",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 3,
+    "from": "1863-07-23",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-23"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-23",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R169",
+   "printed_page": 561,
+   "offset": 1966014,
+   "quote": "At this time General Spinola fell, seriously wounded, and the command of the brigade devolved upon me by seniority.",
+   "note": "Farnum's report of 27 July, inclosed in Brewster's (OR27-1-R169 p. 561); the quoted sentence does not print the name; the person is identified by the report's heading and by Brewster's lead-in, which prints \"The operations of the brigade on July 23, 24, and 25, including the action at Wapping Heights, are detailed in the following report of Col. J. Egbert Farnum, then commanding the brigade\" (p. 561, 2,453 characters before the quotation). The quoted sentence itself names no day and no place; as_of is 23 July 1863, the first of the days that the lead-in prints, and the sentence is the wounding of Spinola in the advance on that day.",
+   "anchor": [
+    {
+     "text": "report of Col. J. Egbert Farnum, then commanding the brigade : Hdqrs. Excelsior (Second) Brig.",
+     "offset": 1963669
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0072",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_basis_misstated",
+    "what_is_wrong": "as_of 23 July is right, but the note gives as its basis 'the first of the days that the lead-in prints'. That is no basis: the day is printed in Farnum's own report: 'Early on the morning of the 23d instant ... At about 5 p. m. ... charge ... At this time General Spinola fell' and 'the action of the 23d instant' (p. 561).",
+    "proposed_correction": "Give as_of_basis (23d instant, p. 561, Farnum's report) and rewrite the note on it; drop 'first of the days the lead-in prints'.",
+    "source_passage_evidence": "p. 561 scan: lead-in 'The operations of the brigade on July 23, 24, and 25, including the action at Wapping Heights, are detailed in the following report of Col. J. Egbert Farnum'; Farnum's own report 'Early on the morning of the 23d instant ... At about 5 p. m. ... charge ... At this time General Spinola fell, seriously wounded, and the command of the brigade devolved upon me by seniority'; closing 'casualties ... during the action of the 23d instant'."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0203",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0203",
+   "unit_id": "us-3c-art-4ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 2
+    },
+    "wounded": {
+     "enlisted": 10
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R184",
+   "printed_page": 589,
+   "offset": 2066319,
+   "quote": "I regret to report the loss of 2 brave men, viz, Corpl. John A. Thompson and Private Isaiah Smith, and the wounding of 10 privates, many severely.",
+   "note": "Captain Smith's report; the return gives 13 (2 killed, 10 wounded, 1 missing). The passage states no day for the loss. as_of is 2 July 1863: Captain Smith's report is headed 'the battle of Gettysburg, July 2' and names no other day of the battle. The quote prints a corporal and a private killed and 10 privates wounded, so the kinds are enlisted men.",
+   "anchor": [
+    {
+     "text": "Sir : I have the honor to report the participation of the Fourth New York Battery, under my command, during the battle of Gettysburg, July 2.",
+     "offset": 2061590
+    }
+   ],
+   "distinct_basis": "The report counts 2 killed and 10 wounded (12) and prints no missing; the return's 13 adds 1 missing. The two agree on the killed and on the wounded, so they are not rival values of one quantity: the extra figure is a kind the report does not count."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0203",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_too_high_kinds",
+    "what_is_wrong": "tier documented with value killed 2 enlisted. The quote prints 'the loss of 2 brave men, viz, Corpl. John A. Thompson and Private Isaiah Smith, and the wounding of 10 privates'; it does not print 'killed' and the note's 'the quote prints a corporal and a private killed' misstates it. The killed reading rests on the return (2 killed, 10 wounded, 1 missing), which is not an anchor of the line.",
+    "proposed_correction": "Tier inferred with the return as the support for 'killed', or keep documented but word the note as 'loss of 2 men (read as killed by the return)'.",
+    "source_passage_evidence": "Scan p. 589 (pdf 613): 'I regret to report the loss of 2 brave men, viz, Corpl. John A. Thompson and Private Isaiah Smith, and the wounding of 10 privates, many severely. Eleven horses were killed and disabled.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0243",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0243",
+   "unit_id": "cs-2c-rodes-iverson-20nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0243",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0245",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0245",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0245",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0247",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0247",
+   "unit_id": "cs-2c-rodes-ramseur-2nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0247",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0249",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0249",
+   "unit_id": "cs-2c-rodes-ramseur-4nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0249",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0251",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0251",
+   "unit_id": "cs-2c-rodes-ramseur-14nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0251",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0253",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0253",
+   "unit_id": "cs-2c-rodes-ramseur-30nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0253",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0255",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0255",
+   "unit_id": "cs-2c-rodes-oneal-3al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0255",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0257",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0257",
+   "unit_id": "cs-2c-rodes-oneal-5al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0257",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0259",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0259",
+   "unit_id": "cs-2c-rodes-oneal-6al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0259",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0261",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0261",
+   "unit_id": "cs-2c-rodes-oneal-12al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0261",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0263",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0263",
+   "unit_id": "cs-2c-rodes-oneal-26al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0263",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0265",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0265",
+   "unit_id": "CS.5ALBN",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863. The only Darkesville of the report is the camp after the recrossing of the Potomac on the night of 14 July (pp. 558, 560): the arrival is after 14 July and not later than the departure on 22 July, the report giving no arrival day; 12 June belongs to the clause on the fourth of the men who had been barefooted since the Blue Ridge; the statement is of the end of the campaign, not of 1 to 3 July.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0265",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of 1863-06-12/1863-07-22 dates the statement \"nearly one-half of the men and many officers were barefooted\" to a window that begins on the day the division crossed the Blue Ridge. The quote places that state only at the division's arrival at Darkesville, which Rodes' own pages put after the recrossing of the Potomac on the night of 14 July (p.558) and before the departure of 22 July (p.560); 12 June belongs only to the second clause (one-fourth barefooted since the Blue Ridge). The note itself says so. Arguable: the value.statement carries both clauses.",
+    "proposed_correction": "as_of 1863-07-15/1863-07-22 (arrival after 14 July, departure 22 July) for the one-half state, with the one-fourth-since-12-June clause stated in the note; or keep the span and say in the note that 12 June is the start of the one-fourth clause only (already said).",
+    "source_passage_evidence": "OR27-2 p.561 scan (viewed): \"When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.\" p.560: \"After recrossing the Potomac ... the division remained quietly in camp near Darkesville ... until July 22\"; p.546 (text): \"On June 12 ... my command crossed the Blue Ridge through Chester Gap\"."
+   }
+  ]
+ }
+]

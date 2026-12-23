@@ -1,0 +1,975 @@
+[
+ {
+  "id": "cs-heth:0197",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0197",
+   "unit_id": "cs-3c-heth-archer-7tn",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "3 color-bearers shot down, the last at the works, and the flag saved by Captain Norris tearing it from the staff",
+      "item_id": null
+     }
+    ],
+    "statement": "the regiment's color-bearers were shot down at the works in the charge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R552",
+   "printed_page": 647,
+   "offset": 2408648,
+   "quote": "The Seventh Tennessee lost 3 color-bearers, the last of whom was at the en(>my's works, and the flag was only saved by Gajjlain [A. D. ] ISTorris tearing it away from tlie staff",
+   "note": "Archer's brigade, charge of 3 July beside Pickett's division, in the report of Lieut. Col. S. G. Shepard, Seventh Tennessee (OR27-2-R552, p. 647; 10 August 1863), who was not in command of the brigade and writes 'upon my own observation and the testimony of the officers of each of the regiments': 'Every flag in the brigade excepting one was captured at or within the works of the enemy', with the colors of each regiment: the Seventh Tennessee 'The Seventh Tennessee lost 3 color-bearers, the last of whom was at the enemy's works, and the flag was only saved by Captain [A. D.] Norris tearing it away from the staff.' The line says that the regiment carried its colors in the charge; it describes no pattern. The passage names the regiment; the day is the 'engagement of the 3d' that the report prints in an anchor paragraph before the quote, so the line is inferred. The text layer of the quote is damaged: it prints en(>my's for enemy's, Gajjlain for Captain, ISTorris for Norris and tlie for the; the scan of p. 647 prints enemy's, Captain, Norris and the.",
+   "anchor": [
+    {
+     "text": "In tlie engagement of the 3d. the brigade was on the right of our division",
+     "offset": 2406033
+    },
+    {
+     "text": "The First Tennessee had 3 color-bearers shot down",
+     "offset": 2408307
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer of OR27-2 p. 647 prints the captain's name as 'ISTorris' (the capital N read as 'IST'; its title reads 'Gajjlain'); the scan of that page prints 'Captain [A. D.] Norris', viewed at 170 dpi, so the value's 'Captain Norris' is the printed name."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0197",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "value_overclaim",
+    "what_is_wrong": "value.items[0].printed and value.statement say the Seventh Tennessee color-bearers were \"shot down\" and \"shot down at the works\"; the scan prints only \"The Seventh Tennessee lost 3 color-bearers, the last of whom was at the enemy's works, and the flag was only saved by Captain [A. D.] Norris tearing it away from the staff and bringing it out beneath his coat\". \"shot down\" is printed for the First (3) and Fourteenth (4) Tennessee, not the Seventh; and only the last of the three was at the works.",
+    "proposed_correction": "printed: \"lost 3 color-bearers, the last of whom was at the enemy's works, and the flag was only saved by Captain [A. D.] Norris tearing it away from the staff\"; statement: \"the regiment lost 3 color-bearers in the charge, the last at the enemy's works; the flag was saved by Capt. Norris tearing it from the staff\"",
+    "source_passage_evidence": "OR27-2 p.647 scan 300dpi crop (viewed): \"Tennessee lost 3 color-bearers, the last of whom was at the enemy's works, and the flag was only saved by Captain [A. D.] Norris tearing it away from the staff and bringing it out beneath his coat.\""
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0168",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0168",
+   "unit_id": "cs-cav-jenkins",
+   "field": "commander",
+   "value": {
+    "name": "A. G. Jenkins",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 698,
+   "offset": 2602346,
+   "quote": "that officer was wounded the day previous, before reporting to me, and his brigade was now commanded by Colonel [M. J.] Ferguson, Sixteenth Virginia Cavalry",
+   "note": "Stuart's report of 3 July: that officer is Jenkins, named in the same sentence ('the falling back of Jenkins' men'). The sentence is in the account of the fight of 3 July and says 'wounded the day previous', so the wounding is 2 July 1863; as_of is that day. The quote speaks of 'that officer' and Jenkins' men without initials; the initials A. G. are not printed in this passage, so the identification rests on the surname and the brigade. The quote names him as 'that officer'; the anchor prints the surname ('Jenkins' men'); the full name A. G. Jenkins is that of the organization table (OR27-2 p. 290: \"Brig. Gen. A. G. JENKINS\").",
+   "supersedes": "cs-cav:0051",
+   "anchor": [
+    {
+     "text": "falling back of Jenkins' men (",
+     "offset": 2602311
+    },
+    {
+     "text": "brigades on tlie Cashtown road, under General Fitz. Lee, and tlie remainder (Jenkins' and Chambliss'), under my immediate command, was directed",
+     "offset": 2609175
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SIBLING": "One passage, two statements: 'that officer was wounded the day previous' dates the wounding of Jenkins to 2 July (line 0168, inferred from the sentence's own words), and 'his brigade was now commanded by Colonel Ferguson' states the command on 3 July (lines 0169 and 0170, the day of the action the report narrates). Each line carries its own part of the sentence, so the as_of days differ."
+   },
+   "derived_from": [
+    "cs-cav:0051"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0168",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong_report",
+    "what_is_wrong": "note opens \"Stuart's report of 3 July\": the report that holds the quote (OR27-2-R565 p.698) is Stuart's report headed \"Hdqrs. Cavalry Division, Army of Northern Virginia, August 20, 1863\"; 3 July is the day of the fight it narrates, not the report's date.",
+    "proposed_correction": "Replace by \"Stuart's report of 20 August 1863, in the account of the fight of 3 July:\".",
+    "source_passage_evidence": "OR27-2 offset 2556637-2556700 prints the dateline \"August 20, 1863\" at the start of the report that contains p.698; the quote sits in the narrative of the morning of July 3 on p.697-698."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0206",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0206",
+   "unit_id": "cs-cav-hampton-2sc",
+   "field": "strength",
+   "value": {
+    "low": 220,
+    "high": 220,
+    "men": "not_stated",
+    "scope": "regiment that left camp on 9 June",
+    "text_figure": "220 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R570",
+   "printed_page": 729,
+   "offset": 2705155,
+   "quote": "Second Reicinieiil South Carolina Cavalry, coinmanded by Col. M. C. Butler, left eami) on the morning of June U. with \"220 mea.",
+   "note": "Lipscomb's report: the regiment left camp on the morning of 9 June with 220 men; 30 of them were then sent to picket. The OCR of this line is garbled (Reicinieiil, coinmanded, eami), June U, mea); the scan reads: The Second Regiment South Carolina Cavalry, commanded by Col. M. C. Butler, left camp on the morning of June 9, with 220 men.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The report says 'left camp on the morning of June 9' on the scan; the OCR prints 'June U.' (garbled, as the note says), so the rule finds no token of 9 June.; the page prints 'June 9' (read on the scan at 300 dpi, p. 729, beside the blotted 'men.')"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0206",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "basis_kind",
+    "what_is_wrong": "basis is taken_into_action but the quote only says the 2nd South Carolina Cavalry \"left camp on the morning of June 9, with 220 men\" (30 of them then sent to picket); it names no kind of figure and not the men engaged. Same family as DEC-QC27B-BASISKIND/DEC-FP2P-KIND (began its march with / marched / numbered -> estimate_in_report).",
+    "proposed_correction": "basis estimate_in_report with value.note that the kind is not named (left camp with 220 men; 30 sent to picket at Carrico's Mills).",
+    "source_passage_evidence": "OR27-2 p.729 scan 300dpi crop: \"The Second Regiment South Carolina Cavalry, commanded by Col. M. C. Butler, left camp on the morning of June 9, with 220 men. After sending 30 men, commanded by Captain [L.] Williams, to picket at Carrico's Mills, he was to hold his command as a reserve...\""
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0247",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0247",
+   "unit_id": "us-6c-1d-russell-49pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifles of .54 caliber, using a minie ball cartridge",
+      "weapon_id": "lorenz_m1854",
+      "caliber_in": 0.54,
+      "share": "all",
+      "note": "the Austrian rifle of .54 caliber is the Lorenz pattern of the catalog"
+     }
+    ],
+    "exchange": "exchanged for the Harper's Ferry muskets during the winter of 1861-62"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-12-01/1862-02-28",
+   "source_id": "PA-GB-1904",
+   "report_id": "PA1-S016",
+   "printed_page": 312,
+   "offset": 976265,
+   "quote": "they were exchanged for Austrian rifles of .54 caliber, using a minie ball cartridge.",
+   "note": "The same history (PA1-S016): \"During the following winter, before the regiment had been engaged with the enemy\" (the winter of 1861-62). The date is the middle of that winter. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The history says 'During the following winter, before the regiment had been engaged with the enemy' and gives no day; as_of is the winter of 1861-62. The quoted passage and its anchors give no day; 1 December 1861 and 28 February 1862 are the line's boundaries of the winter that the history names, not days that the history prints.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The history says only 'During the following winter, before the regiment had been engaged with the enemy'; the range 1 December 1861 to 28 February 1862 is the winter, an inference (the note says so), not printed day tokens."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0247",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_value_wording",
+    "what_is_wrong": "(1) value.exchange says \"exchanged for the Harper's Ferry muskets\", which reads as the rifles having been given up for the muskets; the history prints the reverse (the Harper's Ferry muskets \"were exchanged for Austrian rifles of .54 caliber\"). (2) the note says \"The date is the middle of that winter\" while as_of is the whole winter 1 Dec 1861 - 28 Feb 1862 and the note itself says the history gives no day.",
+    "proposed_correction": "exchange: \"the Harper's Ferry muskets issued 19 September 1861 were exchanged for these rifles during the winter of 1861-62\"; delete \"The date is the middle of that winter.\"",
+    "source_passage_evidence": "PA-GB-1904 p.312: \"During the following winter, before the regiment had been engaged with the enemy, they were exchanged for Austrian rifles of .54 caliber, using a minie ball cartridge.\" (preceding page: Harper's Ferry muskets issued Sept 19, 1861)"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0272",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0272",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "strength",
+   "value": {
+    "low": 256,
+    "high": 256,
+    "men": "not_stated",
+    "scope": "121st Pennsylvania on 1 July",
+    "note": "Pennsylvania at Gettysburg (1914), vol. 2, account by Alexander Biddle: cartridges for 82 men were received after the battle. Fox prints 263. Biddle says that 256 'marched to Gettysburg in the morning' and does not name the kind of figure."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "PA-GB-1914-v2",
+   "part": null,
+   "report_id": "PA2-S007",
+   "printed_page": 666,
+   "offset": 224426,
+   "quote": "out of two hundred and fifty-six who marched to Gettysburg in the morning",
+   "conflict": {
+    "key": "us-1c-3d-biddle-121pa|strength|taken-into-action",
+    "alt": "A"
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 224923,
+     "text": "on that memorable 1st of July, 1863"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0272",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong",
+    "what_is_wrong": "value.note says \"cartridges for 82 men were received after the battle\". The history prints that on Cemetery Hill, after the retreat of 1 July, the men of the 121st received from an ordnance officer of the Eleventh Corps \"cartridges for eighty-two men, out of two hundred and fifty-six who marched to Gettysburg in the morning\"; this is the evening of 1 July, not after the battle (2 and 3 July followed).",
+    "proposed_correction": "value.note: \"...cartridges for 82 men were received on Cemetery Hill after the fight of 1 July\".",
+    "source_passage_evidence": "PA-GB-1914-v2 p.665-666: \"...retreating ... to Cemetery Hill, where the troops were reformed, the men of the One hundred and twenty-first receiving from an ordnance officer of the Eleventh Corps, cartridges for eighty-two men, out of two hundred and fifty-six who marched to Gettysburg in the morning.\""
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0099",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0099",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "butternut or grey clothes, generally well dressed so far as comfort was concerned",
+      "item_id": null,
+      "share": "most",
+      "note": "the sentence says 'generally well dressed', not all"
+     }
+    ],
+    "statement": "not a very military appearance"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0076",
+   "report_id": null,
+   "offset": 246301,
+   "quote": "They were clad in either butternut or grey clothes and were generally well dressed so far as comfort was concerned, but they did not present a very military appearance. Some wore hats of black, some of grey, and some wore caps which we recognized as having been intended originally for use in the Union army but which had been pressed into the service of the Confederacy by right of conquest.",
+   "note": "Campaigns of the 146th New York (regimental history): the Confederates on the far bank of the river at Richards's Ford, with whom the regiment's men talked across the water, were clad in butternut or grey clothes and were well dressed so far as comfort went, without a very military appearance. The passage prints no day: the window is the bounds that the chapter prints, 'June third' (Lee marched from Fredericksburg) and 'eight days after the Confederate forces had started' (Hooker's general advance northward), 3 to 11 June 1863 (declared bounds). Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|coat|sources",
+    "alt": "B"
+   },
+   "as_of": "1863-06-03/1863-06-11",
+   "as_of_basis": [
+    {
+     "day": "1863-06-03",
+     "offset": 248051,
+     "text": "General Lee had marched from Fredericksburg on June third",
+     "context": {
+      "offset": 229535,
+      "text": "the remainder of the month of May, 1863"
+     }
+    },
+    {
+     "day": "1863-06-11",
+     "how": "reckoned",
+     "from": "1863-06-03",
+     "days": 8,
+     "offset": 249588,
+     "text": "began a general advance northward eight days after the Confederate forces had started"
+    }
+   ],
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end bound 11 June is reckoned from the printed day: the chapter prints that Lee 'marched from Fredericksburg on June third' and that Hooker 'began a general advance northward eight days after the Confederate forces had started' (the second as_of_basis item); no token of 11 June stands in the text.",
+    "ASOF_WIDE": "The passage prints no day; the window takes the bounds that the chapter's own words give (Lee's march from Fredericksburg on June third and the general advance 'eight days after the Confederate forces had started'), declared in the note: the regiment watched the Confederate pickets at Richards's Ford between them."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0099",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "as_of_window_wrong",
+    "what_is_wrong": "as_of 1863-06-03/1863-06-11 does not fit what the chapter prints: the regiment received the zouave uniforms on June 3 and reached Richards's Ford the next day (orders after the evening of the very day, aroused at one o'clock the next morning, 'We reached Richards's Ford before noon'), so the talks across the river cannot be dated before 4 June; and it stayed there until the Fifth Corps got its orders on 'Saturday, the thirteenth' (pickets left in place until the corps was in motion), so 11 June cuts the stay short.",
+    "proposed_correction": "as_of 1863-06-04/1863-06-13 with as_of_basis the printed June 3 uniforms plus next morning (offset ~241200: 'On the evening of the very day our new uniforms arrived ... aroused at one o'clock the next morning') and 'march Saturday, the thirteenth' (offset ~250700); amend note and waiver.",
+    "source_passage_evidence": "146th NY text (campaignsonehun00braigoog): p.92 'On June third occurred an event of great importance in the history of our regiment. That day we received the new zouave uniforms'; p.93 'On the evening of the very day our new uniforms arrived, orders were received ... We were aroused at one o'clock the next morning ... We reached Richards's Ford before noon'; p.97 'when the orders were transmitted to march Saturday, the thirteenth ... The detachment of our regiment that was out on picket duty ... was instructed to remain in position along the river until the entire corps was in motion'. Quote at p.95. Scan not held; days are printed words, not misread digits."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0100",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0100",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "hats of black, some of grey, and caps intended originally for the Union army",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "some wore hats of black, some of grey, and some caps originally intended for the Union army"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0076",
+   "report_id": null,
+   "offset": 246301,
+   "quote": "They were clad in either butternut or grey clothes and were generally well dressed so far as comfort was concerned, but they did not present a very military appearance. Some wore hats of black, some of grey, and some wore caps which we recognized as having been intended originally for use in the Union army but which had been pressed into the service of the Confederacy by right of conquest.",
+   "note": "Campaigns of the 146th New York: the Confederates at Richards's Ford wore hats, some black, some grey, and caps of the pattern made for the Union army and 'pressed into the service of the Confederacy by right of conquest'. The passage prints no day: the window is the bounds that the chapter prints, 'June third' (Lee marched from Fredericksburg) and 'eight days after the Confederate forces had started' (Hooker's general advance northward), 3 to 11 June 1863 (declared bounds). Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|headgear|sources",
+    "alt": "A"
+   },
+   "as_of": "1863-06-03/1863-06-11",
+   "as_of_basis": [
+    {
+     "day": "1863-06-03",
+     "offset": 248051,
+     "text": "General Lee had marched from Fredericksburg on June third",
+     "context": {
+      "offset": 229535,
+      "text": "the remainder of the month of May, 1863"
+     }
+    },
+    {
+     "day": "1863-06-11",
+     "how": "reckoned",
+     "from": "1863-06-03",
+     "days": 8,
+     "offset": 249588,
+     "text": "began a general advance northward eight days after the Confederate forces had started"
+    }
+   ],
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end bound 11 June is reckoned from the printed day: the chapter prints that Lee 'marched from Fredericksburg on June third' and that Hooker 'began a general advance northward eight days after the Confederate forces had started' (the second as_of_basis item); no token of 11 June stands in the text.",
+    "ASOF_WIDE": "The passage prints no day; the window takes the bounds that the chapter's own words give (Lee's march from Fredericksburg on June third and the general advance 'eight days after the Confederate forces had started'), declared in the note: the regiment watched the Confederate pickets at Richards's Ford between them."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0100",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "as_of_window_wrong",
+    "what_is_wrong": "as_of 1863-06-03/1863-06-11 does not fit what the chapter prints: the regiment received the zouave uniforms on June 3 and reached Richards's Ford the next day (orders after the evening of the very day, aroused at one o'clock the next morning, 'We reached Richards's Ford before noon'), so the talks across the river cannot be dated before 4 June; and it stayed there until the Fifth Corps got its orders on 'Saturday, the thirteenth' (pickets left in place until the corps was in motion), so 11 June cuts the stay short.",
+    "proposed_correction": "as_of 1863-06-04/1863-06-13 with as_of_basis the printed June 3 uniforms plus next morning (offset ~241200: 'On the evening of the very day our new uniforms arrived ... aroused at one o'clock the next morning') and 'march Saturday, the thirteenth' (offset ~250700); amend note and waiver.",
+    "source_passage_evidence": "146th NY text (campaignsonehun00braigoog): p.92 'On June third occurred an event of great importance in the history of our regiment. That day we received the new zouave uniforms'; p.93 'On the evening of the very day our new uniforms arrived, orders were received ... We were aroused at one o'clock the next morning ... We reached Richards's Ford before noon'; p.97 'when the orders were transmitted to march Saturday, the thirteenth ... The detachment of our regiment that was out on picket duty ... was instructed to remain in position along the river until the entire corps was in motion'. Quote at p.95. Scan not held; days are printed words, not misread digits."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0202",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0202",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "detailed as musician in a brigade band; present at Gettysburg; wounded in the neck while carrying off the wounded"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "army-hq:0082",
+   "report_id": null,
+   "offset": 1839801,
+   "quote": "He carried a musket in the battle of Fredericksburg, but was soon after detailed as musician in a brigade band. He was present at the battles of Chancellorsville, Gettysburg, and Wapping Heights, and was slightly wounded in neck at Gettysburg while carrying off the wounded.",
+   "note": "History of the Twelfth Regiment New Hampshire Volunteers, in the biography of a soldier of the regiment: after Fredericksburg he was detailed as musician in a brigade band, was present at Chancellorsville, Gettysburg and Wapping Heights, and was slightly wounded in the neck at Gettysburg 'while carrying off the wounded'. A musician of a brigade band of the Army of the Potomac at Gettysburg, carrying the wounded. Inferred. Scope of the passage: one soldier of the Twelfth New Hampshire, detailed in a brigade band."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0202",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "fact_dropped",
+    "what_is_wrong": "Value and note do not carry the soldier named in the printed heading right above the quote ('CORP. OLIVER H. P. YOUNG'); the note says only 'a soldier of the regiment'. Printed name/rank (and initials H. P.) is a datum of the entry.",
+    "proposed_correction": "Add to detail/note: Corp. Oliver H. P. Young, Company not stated in the quote, 12th New Hampshire (heading on p.539 precedes the quote).",
+    "source_passage_evidence": "12th NH text: 'CORP. OLIVER H. P. YOUNG. Son of Jonathan and Susan P. (Pitman) Young ... He carried a musket in the battle of Fredericksburg, but was soon after detailed as musician in a brigade band. He was present at ... Gettysburg ... slightly wounded in neck at Gettysburg while carrying off the wounded.' Quote content and the note's wording agree."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0229",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0229",
+   "unit_id": "cs-3c-anderson-wright",
+   "field": "strength",
+   "value": {
+    "low": 1932,
+    "high": 1932,
+    "men": "not_stated",
+    "scope": "brigade, taken into the battle (the attack of 2 July)",
+    "text_figure": "1,932"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "cs-anderson:0144",
+   "part": null,
+   "offset": 1904748,
+   "quote": "Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.",
+   "conflict": {
+    "key": "cs-3c-anderson-wright|strength|taken-into-action-at-gettysburg",
+    "alt": "B"
+   },
+   "note": "Confederate Military History (Alabama volume, in the biography of D. D. Updegraff of the Second Georgia Battalion, Wright's brigade): 'At Gettysburg, on the second day of the great battle, Wright's brigade drove the enemy from a part of Cemetery Hill ... Next day Pickett and Pettigrew made their famous and unsuccessful attempt ... Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.' The compilers' third-person biographical sketch of Corporal D. D. Updegraff in the Alabama volume of 1899, which does not say that it is his recollection. The sketch dates only the brigade's own action, to the second day; its sentence on Pickett and Pettigrew is about those divisions, and the sentence of the figure says only 'this battle'. The held texts have the brigade quiet on 3 July (Confederate Military History vol. XI p. 155: 'On the 3d Wright was not engaged'; Wright's report, OR27-2-R539 p. 625: 'During the morning of Friday (the 3d), my brigade remained quietly in its original line of battle'), so as_of is 2 July, the day of the brigade's attack. The two figures of the brigade's strength (about 1800 in Alexander's narrative, 1,932 here) are alternatives of one conflict set; neither is preferred. The digits 1,932 and 613 are read on the text layer only: no scan of the Alabama volume is held.",
+   "anchor": [
+    {
+     "text": "At Gettysburg, on the second day of the great battle, Wright's brigade drove the enemy from a part of Cemetery Hill",
+     "offset": 1904428
+    },
+    {
+     "text": "Next day Pickett and Pettigrew made their famous and unsuccessful attempt to gain the same position.",
+     "offset": 1904645
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0229",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "The quote prints two figures: \"took into this battle 1,932 men and came out with 613 fit for duty\". The value carries only 1,932; the 613 fit for duty after the battle is neither in the value, a value.note nor another line of cs-anderson for this brigade (0228 is Alexander's 1800), and the note mentions the 613 only as a digit read on the text layer (DEC-QC27B-VALUES: a value carries every printed figure of its quote).",
+    "proposed_correction": "Carry the 613 \"fit for duty\" (end of the battle) in value.note, or as its own strength line of the same quote with kind present/fit for duty at the end of the battle and the as_of of the end of the battle.",
+    "source_passage_evidence": "CMH extended edition, Alabama, Updegraff sketch (offset 1904748): \"Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.\""
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0152",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0152",
+   "unit_id": "cs-1c-res-art-alexander-ashland",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "tolerably well shod up",
+      "item_id": null,
+      "share": null,
+      "note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+     }
+    ],
+    "statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-25",
+   "source_id": "cs-art-1c:0139",
+   "part": null,
+   "offset": 566035,
+   "quote": "Tolerably well shod up",
+   "note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+     "offset": 564960
+    },
+    {
+     "text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+     "offset": 565966
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0152",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "Digit-bearing as_of 1863-07-25 (heading 'July 25, 1863, at Culpeper Court-House') rests on the text layer only; Owen 1885 scan is not held (tmp/ has the djvu text only; archive.org download host is refused by the session proxy, so no fetch). Text is internally consistent: Owen p.262 prints 'Camp at Bunker Hill, Va., July 19, 1863' before and 'Head-quarters Artillery Corps, July 30, 1863' after, entry 'Colonel Alexander's Battalion. Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', report signed J. B. Walton and W. M. Owen; the wording, battery-vs-battalion note and Bath exclusion read correctly."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0153",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0153",
+   "unit_id": "cs-1c-res-art-alexander-bedford",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "tolerably well shod up",
+      "item_id": null,
+      "share": null,
+      "note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+     }
+    ],
+    "statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-25",
+   "source_id": "cs-art-1c:0139",
+   "part": null,
+   "offset": 566035,
+   "quote": "Tolerably well shod up",
+   "note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+     "offset": 564960
+    },
+    {
+     "text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+     "offset": 565966
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0153",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "Digit-bearing as_of 1863-07-25 (heading 'July 25, 1863, at Culpeper Court-House') rests on the text layer only; Owen 1885 scan is not held (tmp/ has the djvu text only; archive.org download host is refused by the session proxy, so no fetch). Text is internally consistent: Owen p.262 prints 'Camp at Bunker Hill, Va., July 19, 1863' before and 'Head-quarters Artillery Corps, July 30, 1863' after, entry 'Colonel Alexander's Battalion. Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', report signed J. B. Walton and W. M. Owen; the wording, battery-vs-battalion note and Bath exclusion read correctly."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0154",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0154",
+   "unit_id": "cs-1c-res-art-alexander-brookssc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "tolerably well shod up",
+      "item_id": null,
+      "share": null,
+      "note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+     }
+    ],
+    "statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-25",
+   "source_id": "cs-art-1c:0139",
+   "part": null,
+   "offset": 566035,
+   "quote": "Tolerably well shod up",
+   "note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+     "offset": 564960
+    },
+    {
+     "text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+     "offset": 565966
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0154",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "Digit-bearing as_of 1863-07-25 (heading 'July 25, 1863, at Culpeper Court-House') rests on the text layer only; Owen 1885 scan is not held (tmp/ has the djvu text only; archive.org download host is refused by the session proxy, so no fetch). Text is internally consistent: Owen p.262 prints 'Camp at Bunker Hill, Va., July 19, 1863' before and 'Head-quarters Artillery Corps, July 30, 1863' after, entry 'Colonel Alexander's Battalion. Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', report signed J. B. Walton and W. M. Owen; the wording, battery-vs-battalion note and Bath exclusion read correctly."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0155",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0155",
+   "unit_id": "cs-1c-res-art-alexander-madisonla",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "tolerably well shod up",
+      "item_id": null,
+      "share": null,
+      "note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+     }
+    ],
+    "statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-25",
+   "source_id": "cs-art-1c:0139",
+   "part": null,
+   "offset": 566035,
+   "quote": "Tolerably well shod up",
+   "note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+     "offset": 564960
+    },
+    {
+     "text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+     "offset": 565966
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0155",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "Digit-bearing as_of 1863-07-25 (heading 'July 25, 1863, at Culpeper Court-House') rests on the text layer only; Owen 1885 scan is not held (tmp/ has the djvu text only; archive.org download host is refused by the session proxy, so no fetch). Text is internally consistent: Owen p.262 prints 'Camp at Bunker Hill, Va., July 19, 1863' before and 'Head-quarters Artillery Corps, July 30, 1863' after, entry 'Colonel Alexander's Battalion. Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', report signed J. B. Walton and W. M. Owen; the wording, battery-vs-battalion note and Bath exclusion read correctly."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0156",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0156",
+   "unit_id": "cs-1c-res-art-alexander-richmond",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "tolerably well shod up",
+      "item_id": null,
+      "share": null,
+      "note": "the entry does not say whether the men or the horses are meant; the same entry needs 170 pairs of shoes for men"
+     }
+    ],
+    "statement": "Colonel Alexander's battalion was tolerably well shod up (the entry does not say whether the men or the horses)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-25",
+   "source_id": "cs-art-1c:0139",
+   "part": null,
+   "offset": 566035,
+   "quote": "Tolerably well shod up",
+   "note": "Owen, In Camp and Battle with the Washington Artillery (1885), p. 262: the 'Report of Inspection made of the Artillery of the First (Longstreet's) Army Corps, Army Northern Virginia, July 25, 1863, at Culpeper Court-House' (the text layer prints 'Oulpeper'), signed by J. B. Walton, Colonel and Chief of Artillery, and W. M. Owen, Adjutant. It reports by battalion, not by battery. The entry of Colonel Alexander's Battalion reads 'Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', and a note at the end of the report adds 'Shoes for the men greatly needed. Horse-shoes and nails are needed by the whole Artillery Corps'. The entry does not say whether the men or the horses are 'tolerably well shod up' (it stands between the horses needed and the shoes needed for men), so the line enters the words as printed and does not decide; the paragraph names no battery, so it is read of the five batteries of the battalion other than Bath (whose shoes are in the report of its own commander), and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Army Northern Virginia, July 25, 1863, at Oulpeper",
+     "offset": 564960
+    },
+    {
+     "text": "Colonel Alexander's Battalion. Eighty horses needed to fiU.",
+     "offset": 565966
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0156",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "Digit-bearing as_of 1863-07-25 (heading 'July 25, 1863, at Culpeper Court-House') rests on the text layer only; Owen 1885 scan is not held (tmp/ has the djvu text only; archive.org download host is refused by the session proxy, so no fetch). Text is internally consistent: Owen p.262 prints 'Camp at Bunker Hill, Va., July 19, 1863' before and 'Head-quarters Artillery Corps, July 30, 1863' after, entry 'Colonel Alexander's Battalion. Eighty horses needed to fill. Tolerably well shod up; 170 pairs of shoes needed for men', report signed J. B. Walton and W. M. Owen; the wording, battery-vs-battalion note and Bath exclusion read correctly."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0175",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0175",
+   "unit_id": "cs-cav-hampton-2sc",
+   "field": "commander",
+   "value": {
+    "name": "M. C. Butler",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": "1863-06-09",
+     "detail": "severely wounded at Brandy Station"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "cs-cav:0014",
+   "report_id": null,
+   "offset": 1040047,
+   "quote": "Brigadier-General W. H. F. Lee, Colonel M. C. Butler, Colonel A. W. Harmon and (acting) Major Rufus Barringer, with many others, were severely wounded",
+   "note": "Clark vol. 1 on the losses of Brandy Station (9 June); Lipscomb reports the regiment commanded by Butler on that day. The quote names Colonel M. C. Butler without his regiment; the Second South Carolina is named in the sentence before for Lieutenant-Colonel Hampton, not for Butler, so the unit is tied only by the unit assignment of the line and not by this passage.",
+   "anchor": [
+    {
+     "text": "oifensive movements. Stuart was in Culpeper county, around Brandy Station, one of the few large open plains admirably",
+     "offset": 1037174
+    },
+    {
+     "text": "Hampton, of the Second South Carolina, were killed;",
+     "offset": 1039987
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0175",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "rank_not_as_printed",
+    "what_is_wrong": "value.rank_printed is 'Col.' but the quote prints 'Colonel M. C. Butler' (the sibling lines cs-cav:0166/0167 keep 'Colonel' and 'Lieutenant-Colonel' as printed).",
+    "proposed_correction": "Set rank_printed to 'Colonel'.",
+    "source_passage_evidence": "Clark vol.1 (Ninth NC chapter) text p.424: 'Brigadier-General W. H. F. Lee, Colonel M. C. Butler, Colonel A. W. Harmon and (acting) Major Rufus Barringer, with many others, were severely wounded'; 'On the 8th of June General R. E. Lee had a grand review ... The next morning he was to cross' fixes 9 June. Scan not held; the name and initials 'M. C. Butler' read on the text layer only (no conflicting token)."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0167",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0167",
+   "unit_id": "cs-cav-hampton-1nc",
+   "field": "commander",
+   "value": {
+    "name": "J. B. Gordon",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant-Colonel",
+    "order": 2,
+    "role": "in charge of the regiment while Baker commanded the brigade",
+    "change": {
+     "event": "assumed_command",
+     "date": null,
+     "detail": "left in charge of the regiment"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-cav:0014",
+   "report_id": null,
+   "offset": 1043262,
+   "quote": "the command devolved on Colonel Baker, of the Ninth North Carolina (First Cav.), leaving Lieutenant-Colonel Gordon in charge of the latter",
+   "note": "Clark vol. 1: the second name of the table (Gordon) is the lieutenant colonel left in charge of the regiment when the command devolved on Baker; the text gives no first name. The quote prints no day for the change of command. as_of is 3 July 1863, the day Hampton was wounded: Lee's report (OR27-2-R426 p. 322) puts the engagement of the cavalry 'the day after its arrival at Gettysburg' ('In this action Brigadier-General Hampton was seriously wounded'), and Stuart's report (OR27-2-R565 p. 698) puts the fight in which Hampton 'was seriously wounded twice' on the morning of July 3. Clark's passage dates only Stuart's junction with Lee ('until the second day of the Gettysburg fight, July 2d') and the brigade's successful fight of the afternoon of the 2d, not the wound. The line is inferred: the day is read from those two reports and not from the quote or its anchor. The text around the quote states no day for the change of command, so change.date is null.",
+   "anchor": [
+    {
+     "text": "to special duty. This also caused the promotion of Lieutenant-Colonel J. B. Gordon to Brigadier-General, who was put in charge of a North Carolina",
+     "offset": 1045169
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0167",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_says_source_does_not_print",
+    "what_is_wrong": "The note says 'the text gives no first name', but the line's own anchor prints 'Lieutenant-Colonel J. B. Gordon' (p.426) and the chapter earlier prints 'James B. Gordon' as major; value name 'J. B. Gordon' is correct, the note sentence is misleading.",
+    "proposed_correction": "Reword: the quote prints only 'Lieutenant-Colonel Gordon'; the initials J. B. are printed in the anchor on p.426.",
+    "source_passage_evidence": "Clark vol.1 text p.426: 'the promotion of Lieutenant-Colonel J. B. Gordon to Brigadier-General'; offset ~1023500 'the two majors, James B. Gordon and Victor C. Barringer'. Day reasoning (Lee R426 p.322; Stuart R565 p.698) verified."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0224",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0224",
+   "unit_id": "cs-1c-hood-robertson-1tx",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted",
+      "share": "majority"
+     }
+    ],
+    "statement": "two-thirds of the three Texas regiments badly clothed and shod, 180 barefooted"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0155",
+   "part": null,
+   "offset": 436658,
+   "quote": "On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.",
+   "note": "Confederate Military History (Texas) of the Texas Brigade: on 14 November 1862 the report of the adjutant-general of the army showed two-thirds of the three Texas regiments badly clothed and shod and 180 of them barefooted (p. 215; the passage does not say where that report is printed). The figure is of the three regiments together and is eight months before Gettysburg."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0224",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "CMH Texas (extended ed.) p.215 text: 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.' The digits 180 and the date rest on the text layer only: the scan of confederatemilit0000unse is not held (and the archive.org download host is refused by the session proxy). The date agrees with the Chilton inspection of 14 November 1862 printed in the Alabama CMH (cs-hood:0188), but nothing independent confirms 180."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0226",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0226",
+   "unit_id": "cs-1c-hood-robertson-5tx",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "item_id": null,
+      "printed": "two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted",
+      "share": "majority"
+     }
+    ],
+    "statement": "two-thirds of the three Texas regiments badly clothed and shod, 180 barefooted"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0155",
+   "part": null,
+   "offset": 436658,
+   "quote": "On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.",
+   "note": "Confederate Military History (Texas) of the Texas Brigade: on 14 November 1862 the report of the adjutant-general of the army showed two-thirds of the three Texas regiments badly clothed and shod and 180 of them barefooted (p. 215; the passage does not say where that report is printed). The figure is of the three regiments together and is eight months before Gettysburg."
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0226",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "CMH Texas (extended ed.) p.215 text: 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.' The digits 180 and the date rest on the text layer only: the scan of confederatemilit0000unse is not held (and the archive.org download host is refused by the session proxy). The date agrees with the Chilton inspection of 14 November 1862 printed in the Alabama CMH (cs-hood:0188), but nothing independent confirms 180."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0188",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0188",
+   "unit_id": "cs-1c-hood-law-4al",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Arms mixed, in tolerable order, 12 wanting",
+      "weapon_id": null,
+      "share": null,
+      "note": "twelve arms wanting; the patterns are mixed and not named"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0184",
+   "report_id": null,
+   "offset": 132198,
+   "quote": "Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.",
+   "note": "Chilton's inspection of the Fourth Alabama on 14 November 1862, quoted by Confederate Military History from the Official Records (Vol. XIX, Part 2, p. 719): arms mixed, in tolerable order, twelve wanting. The date is eight months before Gettysburg.",
+   "anchor": [
+    {
+     "text": "Inspection report of Gen. R. H. Chilton, November 14, 1862:",
+     "offset": 132135
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0188",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "CMH Alabama extended ed. p.64 text: 'Vol. XIX, Part 2 -(719) Inspection report of Gen. R. H. Chilton, November 14, 1862: Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.' The figures 12, 50, 2 and the date rest on the text layer only: scan of confederatemilit0003vari not held and OR vol.19 part 2 is not held; names, structure and note wording match."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0189",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0189",
+   "unit_id": "cs-1c-hood-law-4al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "50 men needing clothes and shoes; 2 barefooted",
+      "item_id": null,
+      "share": "few",
+      "note": "fifty of the regiment needed clothes and shoes; two were barefooted"
+     }
+    ],
+    "statement": "Chilton, 14 November 1862: 50 men needing clothes and shoes, 2 barefooted"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1862-11-14",
+   "source_id": "cs-hood:0184",
+   "report_id": null,
+   "offset": 132198,
+   "quote": "Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.",
+   "note": "Chilton's inspection of the Fourth Alabama on 14 November 1862, quoted by Confederate Military History from the Official Records (Vol. XIX, Part 2, p. 719): 50 men needing clothes and shoes, 2 barefooted. The date is eight months before Gettysburg.",
+   "anchor": [
+    {
+     "text": "Inspection report of Gen. R. H. Chilton, November 14, 1862:",
+     "offset": 132135
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0189",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "CMH Alabama extended ed. p.64 text: 'Vol. XIX, Part 2 -(719) Inspection report of Gen. R. H. Chilton, November 14, 1862: Fourth Alabama, Col. P. D. Bowles: Arms mixed, in tolerable order, 12 wanting; 50 men needing clothes and shoes; 2 barefooted; camp in tolerable order.' The figures 12, 50, 2 and the date rest on the text layer only: scan of confederatemilit0003vari not held and OR vol.19 part 2 is not held; names, structure and note wording match."
+   }
+  ]
+ }
+]

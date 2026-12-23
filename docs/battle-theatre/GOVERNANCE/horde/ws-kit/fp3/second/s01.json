@@ -1,0 +1,924 @@
+[
+ {
+  "id": "us-12c:0210",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0210",
+   "unit_id": "us-12c-1d-colgrove-13nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "five-pointed star, red (First Division)",
+      "item_id": "badge_XII_div1st",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-01/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 112096,
+   "quote": "Twelfth Army Corps Badge - Five Pointed Star. First Division: Red. Thirteenth New Jersey Regiment.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of the corps badges of the New Jersey regiments of the campaign; the volume has no page model (the list is on p. 72). The list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is June and July 1863. The quoted passage and its anchors give no day; 1 June 1863 and 31 July 1863 are the first and last days of June and July 1863, the months of the campaign of the book's title; they are declared endpoints, not days the volume prints beside the list."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0210",
+    "sample": "chg",
+    "verdict": "borderline",
+    "what_is_wrong": "Same as us-6c:0211: the title prints 'FROM JUNE 5 TO JULY 31, 1863'; the line's start 1 June is a month edge.",
+    "proposed_correction": "as_of 1863-06-05/1863-07-31.",
+    "source_passage_evidence": "Toombs title page: 'FROM JUNE 5 TO JULY 31, 1863'.",
+    "class": "as_of_start_not_printed"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0289",
+  "line": {
+   "type": "evidence",
+   "field": "roster",
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 71,
+   "offset": 241133,
+   "quote": "The Forty-ninth and Thirty-third New York* were also engaged, but with comparatively slight loss.",
+   "anchor": [
+    {
+     "text": "during the morning of the 3d, Neill's Brigade, of the Sixth Corps, was ordered by General Slocum to cross Rock Creek",
+     "offset": 240662
+    },
+    {
+     "text": "The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863 \u2014 before the battle of Gettysburg.",
+     "offset": 241242
+    },
+    {
+     "text": "A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York, and on October 1,",
+     "offset": 241366
+    }
+   ],
+   "unit_id": "us-6c-2d-neill-33ny",
+   "value": {
+    "designation": "33d New York Infantry (detachment)",
+    "kind": "regiment",
+    "place": "Third Brigade, Second Division, Sixth Army Corps",
+    "engaged": "yes",
+    "detail": "engaged in the morning of the 3d, with comparatively slight loss; the star on the page hangs a footnote on the Thirty-third: the regiment was mustered out before the battle and a small detachment that remained in the field was attached to the Forty-ninth"
+   },
+   "note": "New York at Gettysburg vol. 1, p. 71: during the morning of the 3d, Neill's Brigade of the Sixth Corps crossed Rock Creek on General Slocum's order; 'The Forty-ninth and Thirty-third New York were also engaged, but with comparatively slight loss', the star hanging a footnote on the Thirty-third. The table (OR27-1-R009 p. 163) prints \"33d New York (detachment)\"; the page prints neither the strength of the detachment nor which men were engaged. The footnote of the star (the Thirty-third was mustered out on 2 June 1863 before the battle, and a small detachment of three-years' men attached to the Forty-ninth) is carried by the two anchors; the table of the order of battle prints '33d New York (detachment)', which the designation repeats.",
+   "id": "us-6c:0289"
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0289",
+    "sample": "chg",
+    "verdict": "borderline",
+    "what_is_wrong": "value says the '33d New York Infantry (detachment)' was engaged ('engaged': 'yes', tier documented). The printed sentence says 'The Forty-ninth and Thirty-third New York* were also engaged' and its own star footnote says the Thirty-third was mustered out on 2 June 1863 'before the battle of Gettysburg' and only a small detachment of three-years' men remained, attached to the 49th. The page does not say that the detachment was engaged apart from the 49th (the note itself says the page prints neither the detachment's strength nor which men were engaged); the sibling line us-6c:0260 for the same unit carries engaged 'not_stated'.",
+    "proposed_correction": "engaged 'not_stated' (or keep 'yes' with the tier inferred and the note saying the sentence names the regiment that its footnote says had been mustered out).",
+    "source_passage_evidence": "NY at Gettysburg vol. 1 p. 71 (leaf 109): 'The Forty-ninth and Thirty-third New York* were also engaged, but with comparatively slight loss.' with the footnote '* The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863 -- before the battle of Gettysburg. A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York'.",
+    "class": "engaged_yes_for_detachment; documented"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0179",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0179",
+   "unit_id": "us-2c-3d-willard-39ny",
+   "field": "strength",
+   "value": {
+    "low": 300,
+    "high": null,
+    "men": "not_stated",
+    "scope": "the four companies, the remnant of the regiment, taken into the battle",
+    "text_figure": "a fraction of over 300 men",
+    "note": "over 300: a lower bound only, no upper end; 'a fraction of over 300 men' is read as the number of the four companies, the regiment as it then stood; the sentence can also be read as a regiment of over 300 of whom four companies went in"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S075",
+   "printed_page": 279,
+   "offset": 826218,
+   "quote": "It took into the battle of Gettysburg four companies, the remnant of the regiment, consisting of a fraction of over 300 men, of whom 15 were killed and 80 wounded.",
+   "note": "'Over 300' is an open lower bound: low 300, high null (no upper end is stated); the wording is kept in text_figure. The sentence calls the four companies 'a fraction of over 300 men'; the line reads the over-300 as the number of the four companies, because the same chapter prints 'The regiment, which had been consolidated into four companies, numbered 322 present for duty' (p. 284), and the sentence can also be read as a regiment of over 300 of whom four companies went in; the line is inferred. The 322 present for duty (p. 284) is consistent with it. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are declared endpoints, the first and last days of the battle on which the unit was on the field, not days printed beside the quotation.",
+   "anchor": [
+    {
+     "text": "engagements than the Thirty-ninth Regiment, New York Volunteers, to whom",
+     "offset": 825422
+    }
+   ],
+   "hedge": {
+    "word": "over",
+    "bound": "lower"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0179",
+    "sample": "chg",
+    "verdict": "borderline",
+    "what_is_wrong": "value reads 'a fraction of over 300 men' as the number of the four companies (low 300, high null). The sentence can equally mean the four companies were a fraction of a body of over 300 (an upper bound of the four companies); the note concedes both readings, yet only the one that makes 300 a floor for the four companies is carried, and the held p. 284 sentence ('consolidated into four companies, numbered 322 present for duty') is a separate line.",
+    "proposed_correction": "carry the figure as text_figure with low null / high null (or low 300 with the alternative reading named in value.note as it is, tier inferred stays); prefer the p. 284 322 for the four companies.",
+    "source_passage_evidence": "NY vol. 1 p. 279 (leaf 333): 'It took into the battle of Gettysburg four companies, the remnant of the regiment, consisting of a fraction of over 300 men, of whom 15 were killed and 80 wounded.'",
+    "class": "value_bound_direction"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0111",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0111",
+   "unit_id": "us-11c-1d-gilsa",
+   "field": "commander",
+   "value": {
+    "name": "Bourry",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "note": "order 2 is the next index after the table's order 1 (the schema asks for one), not a succession that the passage describes; no change of command is described"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S077",
+   "printed_page": 308,
+   "offset": 911307,
+   "quote": "Colonel Bourry, commanding our brigade",
+   "note": "Lieut. Charles Bornemann, \"Historical Notes\" on the 41st New York (New York at Gettysburg, vol. 1, written for the monument dedication): on the morning of 1 July the regiment's brigade commander is named as Colonel Bourry. The organization table prints only Col. Leopold von Gilsa for the First Brigade and no day for any change of command; Einsiedel's report (OR27-1-R245 p. 713) names Col. Leopold von Gilsa as commanding the First Brigade at 2 p. m. on 2 July and prints that the 41st arrived at the cemetery from Emmitsburg \"at about 10 o'clock in the evening of July 1\"; no held text says who led the column on the morning of 1 July, and Bornemann's \"our brigade\" is his. Bourry is the colonel of the 68th New York. The sketch prints the surname only (\"Colonel Bourry\"); the given name is that of the table (Col. Gotthilf Bourry of the 68th New York), and the passage does not name the brigade itself, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "whereupon Colonel Von Gilsa, with 360 men",
+     "offset": 909302
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 911157,
+     "text": "About 7 o\u2019clock in the morning of July 1, 1863, the regiment was ordered to march to Gettysburg; but at this time the 200 men"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0111",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_unprinted_claim",
+    "what_is_wrong": "Note says the Historical Notes were \"written for the monument dedication\"; the held text prints the sketch under the heading HISTORICAL NOTES / FORTY-FIRST NEW YORK INFANTRY / By Lieut. CHARLES BORNEMANN (NY1 p. 308) with no dedication heading or occasion for it. All other facts check: quote at p. 308, 7 o'clock morning of July 1 in the same paragraph, Einsiedel OR27-1-R245 p. 713 prints \"at about 10 o'clock in the evening of July 1\" and \"At 2 p. m. ... by order of Col. Leopold von Gilsa, commanding Firs[t Brigade]\".",
+    "proposed_correction": "Drop \"written for the monument dedication\" from the note (say only that it is the Historical Notes by Lieut. Charles Bornemann).",
+    "source_passage_evidence": "NY1 p.308: \"308 New York AT GETTYSBURG. HISTORICAL NOTES FORTY-FIRST NEW YORK INFANTRY By Lieut. CHARLES BORNEMANN.\" No dedication heading before it in the held text."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0236",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0236",
+   "unit_id": "us-5c-1d-vincent-44ny",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "neat Zouave uniforms",
+      "item_id": null,
+      "share": "all",
+      "note": "the passage names the uniform as a whole, not a garment"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1861-10-24",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S079",
+   "printed_page": 368,
+   "offset": 1086876,
+   "quote": "On the 24th day of October, 1861, the regiment left the barracks for the front, 1,061 strong. The men were attired in neat Zouave uniforms",
+   "note": "New York at Gettysburg, the 44th Regiment oration of 3 July 1893. A statement of 1861; the passage does not say that the dress was worn in July 1863 (the 146th New York history says the 44th contributed men to the 146th).",
+   "anchor": [
+    {
+     "text": "Colonel of the Forty-fourth New York, as he lay",
+     "offset": 1086542
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0236",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_wrong_section",
+    "what_is_wrong": "Note says \"the 44th Regiment oration of 3 July 1893\". The quote (p. 368) is not in the oration: the oration by Capt. Eugene A. Nash ends at p. 367 (\"Turn me over and let me die with my face to the enemy\"), then the volume prints a separate heading HISTORICAL SKETCH (p. 367), and the quote stands in that sketch. Quote, page 368, year 1861, 24 October, 1,061 are as printed.",
+    "proposed_correction": "Name the passage as the Historical Sketch printed after the oration of 3 July 1893 at the dedication of the 44th Regiment monument.",
+    "source_passage_evidence": "NY1 offset ~1082900-1086876: oration ends \"...Turn me over and let me die with my face to the enemy.\" / \"HUSTORICAL SKETCH\" / \"One of the first heroes to fall ... Col. Elmer E. Ellsworth ...\" then p. 368 \"On the 24th day of October, 1861, the regiment left the barracks for the front, 1,061 strong. The men were attired in neat Zouave uniforms\"."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0215",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0215",
+   "unit_id": "us-11c-3d-schimmelfennig-45ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "long-range Remington rifles",
+      "weapon_id": null,
+      "share": null,
+      "note": "not in the weapon catalog (the catalog has the Remington revolver only)"
+     }
+    ],
+    "note": "used against Page's battery and the sharpshooters on 1 July"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S080",
+   "printed_page": 378,
+   "offset": 1118687,
+   "quote": "with our long-range Remington rifles effectively",
+   "note": "New York at Gettysburg, vol. 1, the account of the 45th New York read at the monument dedication: the four companies of skirmishers kept up the contest \"with our long-range Remington rifles\". The Remington rifle is not in the catalog (request note). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "July 1, 1863, at or near St. Joseph's College, Emmitsburg,",
+     "offset": 1116554
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0215",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_unprinted_claim",
+    "what_is_wrong": "Note calls the passage \"the account of the 45th New York read at the monument dedication\". The passage (p. 378) stands under HISTORICAL SKETCH BY REGIMENTAL COMMITTEE, inside the DEDICATION OF MONUMENT section of 10 October 1888, after the oration of Christian Bohm (German); the volume does not print that the sketch was read. Quote, page 378, \"four companies\" skirmishers and 1 July are as printed.",
+    "proposed_correction": "Say \"Historical Sketch by the Regimental Committee, printed in the dedication section of the 45th (10 October 1888)\" instead of \"read at the monument dedication\".",
+    "source_passage_evidence": "NY1 p.378: \"HISTORICAL SKETCH BY REGIMENTAL COMMITTEE. This regiment broke camp at 6 A. M., July 1, 1863 ... The four companies pushed forward ... with our long-range Remington rifles effectively.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0154",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0154",
+   "unit_id": "us-2c-1d-cross-61ny",
+   "field": "strength",
+   "value": {
+    "low": 97,
+    "high": 97,
+    "men": "not_stated",
+    "scope": "regiment, in the brigade column before the advance",
+    "text_figure": "97 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S002",
+   "printed_page": 460,
+   "offset": 21154,
+   "quote": "The brigade was closed in mass, the Sixty-first with 97 men",
+   "conflict": {
+    "key": "us-2c-1d-cross-61ny|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "Address at the dedication of the monument of the 61st New York (a 1900 volume): the speaker also says \"less than 100 muskets\" and, further on, \"Of the 93 men who came upon this field in its ranks\". The quote names the regiment by number ('the Sixty-first') without its state; the address is that of the monument of the 61st New York, in New York at Gettysburg, so the line is inferred. The quote does not state the day; the address has the brigade reach the field on the evening of 1 July, be called at an early hour the next morning and move to the meadow between the town and the wheatfield, so as_of is 2 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0154",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "note_wrong_year",
+    "what_is_wrong": "Note calls the source \"a 1900 volume\". The title page of the held volume (finalreportonba00chatgoog, leaf 10) prints \"Vol. II. Albany: J. B. Lyon Company, Printers, 1902.\" The figure 97 (p. 460), \"less than 100 muskets\" and \"Of the 93 men who came upon this field in its ranks\" are as printed; the 61st oration is dated July 1, 1889 in the heading.",
+    "proposed_correction": "Replace \"(a 1900 volume)\" by \"(vol. 2, printed 1902)\" or drop the parenthesis.",
+    "source_passage_evidence": "Scan leaf 10 of finalreportonba00chatgoog.pdf: \"FINAL REPORT ON THE BATTLEFIELD OF GETTYSBURG. VOL. II. ALBANY: J. B. LYON COMPANY, PRINTERS. 1902.\" (text layer \"IQ02\")."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0431",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0431",
+   "unit_id": "us-2c-1d-brooke-64ny",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "army shoes",
+      "item_id": null,
+      "share": null,
+      "note": "required to be carried on the march"
+     },
+     {
+      "printed": "boots",
+      "item_id": null,
+      "share": "some",
+      "note": "the other half of the men on arriving in camp"
+     }
+    ],
+    "statement": "the men were required to carry army shoes; about half came into camp with boots"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S005",
+   "printed_page": 519,
+   "offset": 206014,
+   "quote": "to carry a full uniform, regulation cap, and army shoes. They would march for a day through a sparsely-settled country^ pass but a few business places, and come into camp at night, about one-hall with slouch or straw hats, and the other half with boots",
+   "note": "A member's address on the regiment (vol. 2, p. 519), humorous and undated: it speaks of the strict discipline of the Army of the Potomac, white gloves and blackened shoes on review. Not a statement of what the men wore on 2 July. The text layer prints \"country^\" and \"one-hall\" in the quote (kept as the layer prints them; the sense is \"country,\" and \"one-half\"); no figure of the value rests on them. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0431",
+    "sample": "chg",
+    "verdict": "borderline",
+    "what_is_wrong": "The passage is a member's humorous address (the note says humorous, undated): 'I call this a high order of talent'. The men 'would march for a day ... and come into camp at night, about one-half with slouch or straw hats, and the other half with boots' is the joke that the strict order (full uniform, regulation cap, army shoes) is met by hats and boots instead; the value takes it literally ('about half came into camp with boots', share 'some') and enters 'army shoes' as required equipment. The note disclaims July 1863 but the value states a proportion.",
+    "proposed_correction": "tier stays inferred, share null on boots and the statement worded as the address's jest ('half with slouch or straw hats and the other half with boots'), or the line withdrawn as not a statement of dress.",
+    "source_passage_evidence": "NY vol. 2 p. 519 (leaf 79): 'the men were required, in addition to their sixty rounds, etc., to carry a full uniform, regulation cap, and army shoes. They would march for a day ... and come into camp at night, about one-half with slouch or straw hats, and the other half with boots. I call this a high order of talent.'",
+    "class": "literal_reading_of_joke"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0460",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0460",
+   "unit_id": "us-1c-1d-cutler-76ny",
+   "field": "strength",
+   "value": {
+    "low": 348,
+    "high": 348,
+    "men": "not_stated",
+    "scope": "76th New York at Gettysburg (monument)",
+    "text_figure": "Number engaged, 348",
+    "note": "Inscription of the monument as printed in New York at Gettysburg vol. 2 (p. 609); the dedication address of the same volume calls it the whole number engaged, 348, and takes the 234 lost from it, 114 left. Cutler's 348 men are without the 27 officers."
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S013",
+   "printed_page": 609,
+   "offset": 472988,
+   "quote": "Number engaged, 348 Casualties Killed 32, Wounded 132, Missing 70.",
+   "conflict": {
+    "key": "us-1c-1d-cutler-76ny|strength|taken-into-action",
+    "alt": "C"
+   },
+   "anchor": [
+    {
+     "text": "609 (INSCRIPTIONS.) (Front.) 76th NEW YORK INFANTRY, 2d brigade,",
+     "offset": 472706
+    },
+    {
+     "text": "Fire opened herb, July i, 1863, AT 10 A. M. Second stand at R. R. Cut.",
+     "offset": 472833
+    }
+   ],
+   "note": "The figures stand on the Left Side of the inscription; the days are printed on its Reverse (p. 609): 'Fire opened here, July 1, 1863, at 10 a. m.', second stand at the railroad cut, third at Culp's Hill 'July 2 and 3' (the text layer reads 'July i'). The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0460",
+    "sample": "chg",
+    "verdict": "defect",
+    "what_is_wrong": "Documented line with as_of 1863-07-01/1863-07-03. FP2 asked for the Reverse-face days as an anchor; the lane added an anchor that stops at 'Second stand at R. R. Cut.' (July 1 only). The end of the span, 'Third, AT Culp's Hill July 2 and 3', is printed 92 characters later and is in neither the quote nor an anchor (DEC-QC19-TIER / DEC-FP2Q-TIERDAY: a day read from a passage outside quote and anchors is inferred).",
+    "proposed_correction": "extend the anchor to '... Second stand at R. R. Cut. Third, AT Gulp's Hill July 2 and 3.' (offset 472,833, 'July 2 and 3' ends at about 472,951) or make the line inferred.",
+    "source_passage_evidence": "NY vol. 2 p. 609 (leaf 172, 100 dpi): Reverse: 'FIRE OPENED HERE, JULY 1, 1863, AT 10 A. M. SECOND STAND AT R. R. CUT. THIRD, AT CULP'S HILL JULY 2 AND 3.'; Left side 'NUMBER ENGAGED, 348; KILLED 32, WOUNDED 132, MISSING 70'.",
+    "class": "tier_documented; as_of_end_not_anchored"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0164",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0164",
+   "unit_id": "us-2c-2d-harrow-82ny",
+   "field": "strength",
+   "value": {
+    "low": 300,
+    "high": 300,
+    "men": "not_stated",
+    "text_figure": "300 men who had followed the colors"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S016",
+   "printed_page": 667,
+   "offset": 621996,
+   "quote": "Of the 300 men who had followed the colors of the Second New York the day before, 192 had fallen.",
+   "conflict": {
+    "key": "us-2c-2d-harrow-82ny|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "New York at Gettysburg, vol. 2, the regiment's account (a round figure, in the same section as the 305). The quote names the regiment by its militia number ('the Second New York'; the 82d New York was the 2d New York State Militia, as the heading of the section prints it), not by its number, 82d, so the line is inferred. as_of is 2 July: the sentence is about the men who 'had followed the colors... the day before' the cannonade and repulse the passage describes (the 3d); the same account gives the regiment's action as 'July 2d' (the arrival 'on the morning of July 2d, the second day of the battle', 'took only 305... into action July 2d').",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 611491,
+     "text": "Owing to the absence of detailed men, noncombatants and other causes the regiment took only 305 ofl&cers and men into action July 2d.",
+     "context": {
+      "offset": 610662,
+      "text": "Pennsylvania campaign. On June 15, 1863, the Second Corps"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0164",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "asof_ambiguous_relative_day",
+    "what_is_wrong": "as_of 1863-07-02 rests on reading \"the day before\" as the day before 3 July. The sentence (p. 667) follows the account of the 3 July repulse and the return to position (\"But the joy of triumph was saddened by the terrible cost. Of the 300 men who had followed the colors of the Second New York the day before, 192 had fallen\"); the passage gives no date for its own moment, so \"the day before\" could equally be 3 July (writing on 4 July), and the 192 is a two-day total (inscription: killed 45, wounded 132, missing 15). The day is not fixed by the passage.",
+    "proposed_correction": "Carry 1863-07-02/1863-07-03 (or state the reading as a declared choice) rather than the single day 2 July.",
+    "source_passage_evidence": "Scan leaf 228 (p. 667): \"Of the 300 men who had followed the colors of the Second New York the day before, 192 had fallen. Forty-five were killed outright ...\"; preceding page ends with the 3 July repulse."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0083",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0083",
+   "unit_id": "us-3c-2d-brewster-120ny",
+   "field": "commander",
+   "value": {
+    "name": "John R. Tappen",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "change": {
+     "event": "assumed_command"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S025",
+   "printed_page": 819,
+   "offset": 1087144,
+   "quote": "He was succeeded in command by that fearless soldier, John Rudolph Tappen",
+   "supersedes": "us-3c-2d:0049",
+   "note": "Address on the 120th New York in New York at Gettysburg (vol. 2), p. 819. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July 1863: the address narrates the advance of the Third Corps at 4 o'clock in the afternoon, the breaking of Graham's angle about 6 o'clock and the regiment holding 'until after 7 o'clock', when Colonel Westbrook received his second wound and Major Tappen succeeded him; the Third Corps was not engaged on 1 July.",
+   "anchor": [
+    {
+     "text": "mitted by  Major  Tappen  to  the  hands  of  Sergt.",
+     "offset": 1093188
+    }
+   ],
+   "derived_from": [
+    "us-3c-2d:0049"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0083",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "name_form",
+    "what_is_wrong": "Value name is \"John R. Tappen\" but the quote this line stands on prints \"John Rudolph Tappen\" (p. 819); the line supersedes the table line, which prints \"John R. Tappen\", so the rule is met, but the full name is printed in the line's own quote. Day, rank (anchor \"Major Tappen\"), second wound of Westbrook after 7 o'clock, p. 819-820 are as printed.",
+    "proposed_correction": "Carry name \"John Rudolph Tappen\" (printed) with the table's \"John R. Tappen\" mentioned in the note, or leave as a declared convention.",
+    "source_passage_evidence": "NY2 p.819: \"Colonel Westbrook received his second wound ... He was succeeded in command by that fearless soldier, John Rudolph Tappen\"."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0326",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0326",
+   "unit_id": "us-3c-1d-ward",
+   "field": "commander",
+   "value": {
+    "name": "Hiram Berdan",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "commanding the brigade after Ward took the division",
+    "from": "1863-07-02",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-02",
+     "detail": "a participant's account"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S027",
+   "printed_page": 870,
+   "offset": 1226984,
+   "quote": "Birney now commands our corps, Ward our division, P.crdan our brigade",
+   "note": "Weygant, \"What They Did Here\", New York at Gettysburg vol. 2 (1902), p. 870: \"General Sickles has been seriously wounded. Birney now commands our corps, Ward our division, Berdan our brigade\" (the OCR reads \"P.crdan\"), on 2 July, after General Sickles was wounded. The quote prints the surname only (the text layer's \"P.crdan\" is \"Berdan\"); the given name Hiram and the rank are those of the organization table row \"Col. Hiram Berdan.\" (OR27-1-R009 p. 159).",
+   "waive_rules": {
+    "GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the given names are those of line us-3c-1d:0075 of the same unit and order (a commander line the checker compares for one value), whose cited text prints them",
+    "CLAIM_TOKENS_IN_SUPPORT": "the address prints \"Berdan\" only; the rank Colonel is that of the organization table row \"Col. Hiram Berdan.\" (line us-3c-1d:0012, OR27-1-R009 p. 159)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0326",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "name-letter convention / day not printed",
+    "what_is_wrong": "Quote keeps the text layer's 'P.crdan' although value.name states the man (Hiram Berdan); DEC-FP1A-NAMELETTER says a misprinted name letter in a quote is corrected with image_read (kind name) where the value states the name, and the volume's scan is held (pdf 448 of finalreportonba00chatgoog). Also the note says 'on 2 July' as if the passage dated it: p.870 prints no day (the 2 July reckoning rests on Sickles's wounding, which the note does not source).",
+    "proposed_correction": "Add image_read (pdf 448, p.870, ocr 'P.crdan' -> printed 'Berdan') with the printed quote 'Birney now commands our corps, Ward our division, Berdan our brigade'; say in the note that the passage prints no day and that 2 July is reckoned from Sickles's wound.",
+    "source_passage_evidence": "Scan p.870 prints 'General Sickles has been seriously wounded. Birney now commands our corps, Ward our division, Berdan our brigade, and I find myself...'; no date within 14,000 characters before. Vol. II title page prints 'ALBANY: J. B. LYON COMPANY, PRINTERS. 1902' so '(1902)' is right."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0207",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0207",
+   "unit_id": "us-11c-2d-coster-134ny",
+   "field": "casualties",
+   "value": {
+    "period": "1863-07-01/1863-07-04",
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 252,
+    "scope": "regiment (dedication address of the monument)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S029",
+   "printed_page": 912,
+   "offset": 1368105,
+   "quote": "To the memory of the 252 members of the One himdred and thirty-fomth Regiment who laid down their lives here or were stricken with wounds or endured captivity in Rebel prisons",
+   "note": "New York at Gettysburg, vol. 2, the dedication address for the 134th New York: 252 members killed, wounded or captured, the aggregate of the return (OR27-1-R013 p. 183). The quote prints the regiment's number, spelled ('One himdred and thirty-fomth Regiment': the OCR damages two words), not its state: the state is that of the volume, New York at Gettysburg, so the line is inferred. The quoted passage and its anchors give no day; the 252 is the aggregate of the return of the battle (OR27-1-R013 p. 183), whose heading prints July 1-3, 1863 and whose footnote adds the skirmishes of 4 July, so as_of is 1 to 4 July 1863; the address names no day.",
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The quoted figure is the total for the whole part of the unit in the battle, not one day's; the sentence names no day, and the only day printed near it (2 July, in the opening of the report) dates other matter, so as_of stays the span 1 to 4 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0207",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note does not give the scan reading of the damaged regiment number",
+    "what_is_wrong": "The unit (134th) is read from 'thirty-fomth' of the quote; the note says only that 'the OCR damages two words' and does not say what the scan prints, though the scan is held and the printed word decides the unit.",
+    "proposed_correction": "Say in the note that the scan (p.912) prints 'One hundred and thirty-fourth Regiment' (layer: 'himdred', 'fomth'); optionally add image_read kind numberword.",
+    "source_passage_evidence": "Scan p.912 (pdf 496) 150dpi: 'To the memory of the 252 members of the One hundred and thirty-fourth Regiment who laid down their lives here or were stricken with wounds or endured captivity in Rebel prisons'. OR27-1 p.183 return row 134th NY: 1,41,4,147,2,57 = 252 (aggregate 252)."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0179",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0179",
+   "unit_id": "us-11c-2d-coster-134ny",
+   "field": "strength",
+   "value": {
+    "low": 430,
+    "high": 430,
+    "men": "officers_and_men",
+    "scope": "regiment on the right of the First Brigade when Coster advanced on 1 July",
+    "text_figure": "about 430, officers and men"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S029",
+   "printed_page": 918,
+   "offset": 1387609,
+   "quote": "It numbered about 430, officers and men.",
+   "note": "New York at Gettysburg, vol. 2, the sketch of the 134th New York (Lieut. Col. Allan H. Jackson held the right of the brigade). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The day: the sketch says the regiment was resting at Emmitsburg \"when, on the morning of Wednesday, July 1st, orders were received for the corps to march to Gettysburg\" (the sketch gives June 12, 1863 as the start of the march), and the passage describes the advance of Coster's brigade the same afternoon.",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "anchor": [
+    {
+     "text": "rapidly with the enemy in close pursuit. Tlie most that Coster's Brigade could do would be to cover the",
+     "offset": 1387143
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1384916,
+     "text": ", to Emmitsburg, arriving at the latter place June 29th, The regiment was resting at Emmitsburg, Md., when, on the morning of Wednesday, July 1st, orders were received for the corps to march to Gettysburg, Pcnn., ten",
+     "context": {
+      "offset": 1384119,
+      "text": "June. 1863. On June 12, 1863, the Eleventh Corps"
+     }
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the as_of_basis is the text layer's own: it prints \"Pcnn\" and the scan of the held volume (the PDF of NY-GB-1900-v2, leaf 500, printed page 915) prints \"Penn.\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0179",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "The waiver NAME_TOKEN_MISREAD_HELD says the scan of leaf 500 is \"printed page 915\". The scan of leaf 500 prints page 917 (and \"Penn.\" at the foot); leaf 501 prints 918. The line's own printed_page 918, \"about 430\" (p. 918), 1 July (afternoon arrival, Coster advance) and the June 12 / July 1st basis (p. 917) are correct.",
+    "proposed_correction": "Correct the waiver reason to \"leaf 500, printed page 917\".",
+    "source_passage_evidence": "Scan leaf 500: header \"917 NEW YORK AT GETTYSBURG\", last lines \"orders were received for the corps to march to Gettysburg, Penn., ten miles\"; leaf 501 header \"918\"."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0193",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0193",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "sutlers, hostlers, visitors, etc., were scurrying to the rear"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 942,
+   "offset": 29892,
+   "quote": "All the loose elements of the army, sutlers, hostlers, visitors, etc., were scurrying to the rear as fast as their legs or horses could carry them.",
+   "note": "New York at Gettysburg (1902), vol. 3 (p. 942), in the narrative of a New York regiment of the Twelfth Corps on Culp's Hill: the breastworks were completed 'about noon of the 2d of July' and 'From that time until 4 p. m.' the troops were resting quietly 'when suddenly an artillery duel ... burst upon us' ('nearly 100 cannon'); the writer saw 'all the loose elements of the army, sutlers, hostlers, visitors, etc.' scurrying to the rear. The writer's own sentences put the duel at about 4 p. m. on the 2d ('The breastworks were completed about noon of the 2d of July. From that time until 4 p. m. ... when suddenly an artillery duel ... burst upon us'), but the duel of nearly a hundred guns that he describes does not agree with the record of the cannonades of 2 and 3 July, and the passage prints no year, so the line carries no day. Inferred."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0193",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note reasoning / unsourced claim",
+    "what_is_wrong": "The passage prints 'The breastworks were completed about noon of the 2d of July. From that time until 4 p. m. ... suddenly an artillery duel ... burst upon us', yet the line carries no day. The stated reasons ('prints no year'; the duel 'does not agree with the record of the cannonades of 2 and 3 July') are the note's own judgement with no cited source, and a missing year is no reason to drop a printed day.",
+    "proposed_correction": "Either carry as_of 1863-07-02 (inferred, with the writer's '2d of July ... 4 p. m.' named and the doubt about the 100-gun duel stated and sourced) or keep it undated and drop the 'no year' reason; cite the record used to doubt the duel.",
+    "source_passage_evidence": "Scan p.942 (pdf 20 of cu31924052145475): 'The breastworks were completed about noon of the 2d of July. From that time until 4 p. m. the troops which had arrived were resting quietly ... when suddenly an artillery duel, the like of which this continent had never known, burst upon us. Probably nearly 100 cannon ... All the loose elements of the army, sutlers, hostlers, visitors, etc., were scurrying to the rear'."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0273",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0273",
+   "unit_id": "us-1c-1d-cutler-147ny",
+   "field": "strength",
+   "value": {
+    "low": 380,
+    "high": 380,
+    "men": "not_stated",
+    "scope": "147th New York, number engaged (monument inscription)",
+    "text_figure": "Number engaged 380",
+    "note": "Inscription of the regiment's monument, printed in New York at Gettysburg, vol. 3."
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1902-v3",
+   "part": null,
+   "report_id": "NY3-S006",
+   "printed_page": 987,
+   "offset": 181320,
+   "quote": "Total Loss 301 Number engaged 380",
+   "anchor": [
+    {
+     "text": "R. R. (Front.) 147th NEW YORK INFANTRY, 2d brigade.",
+     "offset": 181062
+    }
+   ],
+   "note": "The inscription on the reverse of the monument dates only the position ('Position 10 A. M. July 1, 1863'); 'Number engaged 380' carries no day, so as_of is 1 to 3 July 1863. Line OR27-1 p. 282 gives 380 for the first day from another passage.",
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "the inscription dates only the position ('Position 10 A. M. July 1, 1863', about 120 characters before the quote); the totals that follow (loss 301, number engaged 380) are the regiment's for the battle, so the span is 1 to 3 July and not the one day of the position"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0273",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "asof_wide",
+    "what_is_wrong": "Inscription (p. 987) dates the regiment's position \"10 A. M. July 1, 1863\" and prints \"Killed and wounded HERE, 212 ... Total Loss 301, Number engaged 380\". The held Cutler report (OR27-1-R037, printed p. 282, scan page 300 of the OR PDF) prints \"207 out of 380 men and officers within half an hour\" for 1 July. The note itself says OR gives 380 for the first day, yet as_of spans 1-3 July and the waiver asserts, without a printed basis, that the totals are for the battle.",
+    "proposed_correction": "Use 1863-07-01 (or give a printed basis for the 2-3 July part).",
+    "source_passage_evidence": "NY3 p.987 reverse: \"Position 10 A. M. July 1, 1863. Killed and wounded HERE, 212 ... Total Loss 301 Number engaged 380\"; OR27-1 p. 282: \"207 out of 380 men and officers within half an hour\"."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0179",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0179",
+   "unit_id": "us-3c-2d-burling-5nj",
+   "field": "strength",
+   "value": {
+    "low": 188,
+    "high": 188,
+    "men": "not_stated",
+    "scope": "regiment"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-3c-2d:0134",
+    "us-3c-2d:0131"
+   ],
+   "note": "Monument inscription of the 5th New Jersey (NJ-FINAL-1891): \"total, 94 \u2014 being one-half the number engaged\"; twice 94 is 188. An inference from the inscription, not a printed figure. The 94 is the total of the inscription, alternative C of its conflict set; the other two alternatives (the return of casualties and Woolsey's report) print the same total 94 with another split of killed and wounded, so the figure 188 does not depend on the alternative. Woolsey's report prints that the loss 'was very nearly 50 per cent. of the whole number engaged', so the number engaged is 188 or slightly more; no upper bound is printed and none is carried."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0179",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value range vs note",
+    "what_is_wrong": "value.low=high=188 states an exact strength, while the note says the number engaged is '188 or slightly more' (Woolsey: loss 'very nearly 50 per cent. of the whole number engaged') and that 'no upper bound is printed and none is carried'; a point value does carry an upper bound.",
+    "proposed_correction": "Carry the range open above (low 188, high null or 'not stated') or state in value that 188 is the inscription's exact half and Woolsey's 'very nearly' only says it is slightly more.",
+    "source_passage_evidence": "NJ inscription (us-3c-2d:0134): 'total, 94 - being one-half the number engaged'; Woolsey recapitulation total 94 (us-3c-2d:0131) and 'The loss on the 2d instant was very nearly 50 per cent. of the whole number engaged'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0123",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0123",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "accoutrements",
+   "value": {
+    "items": [
+     {
+      "printed": "40 rounds of ammunition in their boxes and 20 about their persons",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "40 rounds in the boxes, 20 about the person, by order of the headquarters of the army"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 1428971,
+   "quote": "In accordance with orders from headquarters Army of the Potomac, the troops carried 40 rounds of ammunition in their boxes and 20 about their persons. In addition to this, they carried an eight days\u2019 supply \u2018of marching rations, three of cooked in their haversacks, and five of hard bread, coffee, and sugar in their knapsacks\u2014fresh beef being supplied on the hoof as it was required.",
+   "note": "Report of the chief quartermaster of the Third Corps, 24 May 1863, on the Chancellorsville marches: by orders from the headquarters of the Army of the Potomac the troops carried 40 rounds in their boxes and 20 about their persons. The order is the army's; the report speaks of the Third Corps. Inferred; the campaign is that of late April and early May 1863, not that of July. as_of runs from 29 April 1863, the first day the report prints for the corps' movement ('Wednesday, the 29th ultimo', the report being dated 24 May), to 24 May 1863, the date of the report, a bound that the line declares; the volume is held as a text layer only (no scan), so the day tokens are the layer's reading.",
+   "as_of": "1863-04-29/1863-05-24",
+   "as_of_basis": [
+    {
+     "day": "1863-05-24",
+     "offset": 1426593,
+     "text": "May 24, 1863"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0123",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "NOTE_NOT_PRINTED",
+    "what_is_wrong": "note says 29 April is the first day the report prints for the corps' movement; the report prints 29 April (Wednesday) for the movement of the corps' trains and has the corps ordered to move 'Thursday afternoon following'",
+    "proposed_correction": "say 'the first day the report prints: the trains of the corps moved to Franklin's crossing on Wednesday, 29 April' (or start as_of on the first day the troops moved, 30 April, if that is the intent)",
+    "source_passage_evidence": "OR-25-1 layer: Inclosure C, 'OFFICE CHIEF QUARTERMASTER THIRD ARMY CORPS, May 24, 1863 ... Col. R. Ingalls'; the quote is exact (offset 1428971, 40/20 rounds; the same report says 'ammunition, 40 rounds per man' for the trains). WORDING: the note says 29 April is 'the first day the report prints for the corps' movement', but the report prints 'Wednesday, 29th' for the corps' TRAINS ('the trains of this corps were ... on Wednesday, 29th, moved to the vicinity of Franklin's crossing') and moves the corps itself 'Thursday afternoon following' (30 Apr). Scan not held (layer only, stated)."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0125",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0125",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "one great-coat, one extra shirt, one extra pair of drawers and one extra pair of stockings; some regiments in part retained their blankets; average weight about 30 pounds besides arms and accouterments",
+      "item_id": null,
+      "share": "most",
+      "note": "the sentence says that 'few carried more than this' and that some regiments in part retained their blankets"
+     }
+    ],
+    "statement": "clothing limited to one great-coat, one extra shirt, one pair of drawers and one pair of stockings"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 1429514,
+   "quote": "They were limited to one great-coat, one extra shirt, one extra pair of drawers, and one extra pair of stockings, and few carried more than this, though some regiments in part retained their blankets. Therefore the average weight carried by the men, independent of their arms and accouterments, I judge to be about 30 pounds.",
+   "note": "Report of the chief quartermaster of the Third Corps, 24 May 1863: for the Chancellorsville marches the men were limited to one great-coat, one extra shirt, one extra pair of drawers and one extra pair of stockings, 'few carried more than this'; the principal stock of clothing had been stored at Potomac Creek by order before the movement. Third Corps; inferred; the campaign is that of April and May 1863. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. as_of runs from 29 April 1863 to 24 May 1863, two bounds that the line declares and that are not days of the carrying: the inclosure prints no day on which the rations were carried. 29 April is the day on which the corps' trains moved to Franklin's crossing ('on Wednesday, 29th'); the corps itself was ordered to move on the Thursday afternoon that follows (30 April), and 24 May is the date of the report, not the end of the carrying. The volume is held as a text layer only (no scan), so the day tokens are the layer's reading.",
+   "conflict": {
+    "key": "default.union.infantry|dress|pack-state|sources",
+    "alt": "B"
+   },
+   "as_of": "1863-04-29/1863-05-24",
+   "as_of_basis": [
+    {
+     "day": "1863-05-24",
+     "offset": 1426593,
+     "text": "May 24, 1863"
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "The statement is of the corps' marches of the Chancellorsville operations: the report prints 'Wednesday, the 29th ultimo' (29 April, the day the corps' trains moved to Franklin's crossing; the corps was ordered to move on the Thursday afternoon after it, 30 April) before the quote and is dated May 24; the span is from that 29 April to the date of the report."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0125",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "stale sentence in note; estimate stated as fact",
+    "what_is_wrong": "The note's closing sentence ('the inclosure prints no day on which the rations were carried') is copied from the rations line and does not fit this clothing line; value.items.printed gives 'average weight about 30 pounds besides arms and accouterments' as a plain fact although the quartermaster writes 'I judge to be about 30 pounds'.",
+    "proposed_correction": "Replace 'rations' by 'the clothing' in the note and say in value/note that the 30 pounds is the quartermaster's own judgement ('I judge').",
+    "source_passage_evidence": "OR-25 text offset 1429514: 'They were limited to one great-coat, one extra shirt, one extra pair of drawers, and one extra pair of stockings, and few carried more than this, though some regiments in part retained their blankets. Therefore the average weight carried by the men, independent of their arms and accouterments, I judge to be about 30 pounds.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0124",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0124",
+   "unit_id": "CS.ART.Branch_NC",
+   "field": "strength",
+   "value": {
+    "low": 118,
+    "high": 118,
+    "men": "officers_and_men",
+    "officers": 4,
+    "enlisted": 114,
+    "scope": "battery, present at the inspection"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-02-20",
+   "source_id": "OR-25-1",
+   "part": null,
+   "offset": 1683293,
+   "quote": "4 officers and 114 men present",
+   "note": "Inspection report of the artillery of the Second Army Corps (Official Records vol. 25, part 2, p. 635), among the batteries of General A. P. Hill's division: 'Captain Latham's battery' has present two Napoleons, 71 serviceable horses, 4 officers and 114 men present, 2 men absent with and 1 without leave, 9 on detached service and 39 sick. The report names the battery by its captain only. The organization table of the army at Gettysburg (Official Records vol. 27, part 2, report R424, p. 285) prints 'Branch (North Carolina) Artillery, Capt. A. C. Latham' in Henry's battalion, no other Latham stands in that table, and the same volume prints 'Latham's (North Carolina) (Branch Artillery)' in the organization of the artillery of General Orders No. 20 of 15 February 1863 (pp. 625-626), 'Latham's battery, four guns' in General Pendleton's proposed organization (p. 618) and 'Latham's battery' in Henry's battalion in Special Orders No. 100 of 16 April 1863; the battery is read as the Branch Artillery and the line is inferred. The statement is of February 1863, 131 days before the first day of the battle, and says nothing of July 1863. as_of is the dateline 'February 20, 1863' that follows the inspector's signature, the report's own date (the report prints no day for its figures, which are of a tour of inspection on days it does not name, before that date).",
+   "anchor": [
+    {
+     "text": "Captain Latham's battery.-Has present two Napoleons in good order",
+     "offset": 1683122
+    },
+    {
+     "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+     "offset": 1694044
+    }
+   ],
+   "printed_page": 635
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0124",
+    "sample": "chg",
+    "verdict": "unreadable",
+    "class": "digit read: scan not held",
+    "what_is_wrong": "OR vol. 25 scan is not held (text layer only): the decisive digits cannot be checked by eye",
+    "proposed_correction": null,
+    "source_passage_evidence": "The figures '4 officers and 114 men present' (and 71 horses, 2 Napoleons) decide the line; OR vol. 25 (OR-25-1) is held as a text layer only (no PDF in HELD-INVENTORY). The layer reads them cleanly and nothing contradicts them; identity of the battery (Latham = Branch NC Artillery, Henry's battalion, Hood's division) checks out (OR-25 pp.618/625-626 text: 'Latham's, a North Carolina battery ... placed in the Battalion H, to operate with General Hood's division'); page 635 and dateline 'Hpqrs. Artillery Corps, February 20, 1863' signed by E. P. Dandridge confirmed in the layer; 131 days to 1 July checked."
+   }
+  ]
+ }
+]
