@@ -1,0 +1,36 @@
+{
+ "batch": "b009",
+ "reader": "FP5 independent first reader",
+ "lines": 68,
+ "counts": {
+  "ok": 59,
+  "defect": 5,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "samples": {
+  "chg": 68
+ },
+ "defect_ids": [
+  "us-2c-1d:0177",
+  "us-12c:0188",
+  "cs-cav:0175",
+  "us-2c-1d:0351",
+  "us-2c-1d:0352"
+ ],
+ "borderline_ids": [
+  "cs-johnson:0239",
+  "cs-johnson:0240",
+  "cs-johnson:0241",
+  "cs-cav:0176"
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan needed was held (OR27-1/2/3, Pennsylvania at Gettysburg vol. 2, CMH vol. XI and V, Vautier, Gates, Chamberlin, Mulholland, Stewart, Bates vol. 1 and 3, NPS Common Pride II). Scans not held and so read on the text layer only (true as the lines state): CMH Alabama (cs-anderson:0229), Clark vol. 1 (cs-cav:0175, 0194), Goldsborough (cs-cav:0267), SHSP vol. 5, 146th NY history, 1892 guide, Willson, Bates vol. 2 (us-1c:0700).",
+ "method": "Quotes found in the held text layers at the stated offsets; every digit, ordinal and name that decides a claim, and every roll row of the Bates vol. 1 (11th PA) and vol. 3 (90th PA) lines, read by eye on 130-300 dpi scan renders; OR27 citations of the notes re-found with tools/bt/or27_find.py and the leaf map; FP4 edits compared with the prior commit 9560c28.",
+ "families_noted": [
+  "note cites a wrong page of an Official Records report (us-2c-1d:0177 p. 415 for p. 414 and pp. 413-415 for 413-414; us-12c:0188 p. 802 for p. 803): both sentences were added by the FP4 fix",
+  "quotation inside quotation marks with words dropped (cs-cav:0175, the note sentence added by the fix)",
+  "as_of begins before the unit arrival when the roster heading span is carried (us-2c-1d:0351, 0352; the sibling lines of the 140th Pennsylvania with 07-01/07-03 in the same group, e.g. 0354, 0355, 0358-0359 and others, share it)",
+  "\"OCR lacks the row labels\" beside a layer that prints \"2(1 Louisiana\" (cs-johnson:0239-0241)"
+ ]
+}
