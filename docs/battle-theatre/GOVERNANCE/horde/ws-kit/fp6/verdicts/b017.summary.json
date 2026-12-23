@@ -1,0 +1,59 @@
+{
+ "batch": "b017",
+ "lines": 68,
+ "counts": {
+  "ok": 53,
+  "defect": 6,
+  "borderline": 6,
+  "unreadable": 3
+ },
+ "samples": {
+  "ctl": 68
+ },
+ "defect_ids": [
+  "cs-heth:0152",
+  "cs-art-3c:0071",
+  "cs-art-3c:0089",
+  "cs-cav:0152",
+  "cs-cav:0293",
+  "cs-cav:0292"
+ ],
+ "borderline_ids": [
+  "cs-anderson:0181",
+  "cs-heth:0116",
+  "cs-cav:0257",
+  "cs-cav:0256",
+  "us-2c-2d3d:0439",
+  "us-2c-2d3d:0440"
+ ],
+ "unreadable": [
+  {
+   "id": "cs-early:0216",
+   "reason": "SHSP vol. 6 is held only as a text layer (tmp/library/ws9/SHSP-06..._djvu.txt); no scan PDF of southernhistoricv6 is under tmp/digits2/pdf (only v4 and v5), so the digits 280 and the ordinal 20th that decide the claim cannot be read on a scan. The layer reads "
+  },
+  {
+   "id": "army-hq:0220",
+   "reason": "The Revised Roster of Vermont Volunteers (1892) is held only as an hOCR search text (tmp/kit-us-cav/lib/vt-roster-1892_cu31924080774148_hocr_searchtext.txt); no scan PDF is held under tmp/digits2/pdf, so the date digits of the quote (May 26, 1863; the as_of 18"
+  },
+  {
+   "id": "cs-cav:0191",
+   "reason": "Clark vol.1 (cu31924092908536) is held only as a text layer; no scan PDF is under tmp/digits2/pdf, so the ordinal '8th of June' (anchor) and 'eight thousand to ten thousand' cannot be read on a scan. Text reads 'On the 8th of June General R. E. Lee had a grand"
+  }
+ ],
+ "method": "every line read against the frozen snapshot text layer and, for each digit, ordinal, day or name that decides a claim, against a 300 dpi (400 dpi native for PA vol.1 p.173) render of the held scan: OR27-2 pp. 283,564-739 and OR27-3 pp. 920, 1062; Pennsylvania at Gettysburg vol.1 pp.173,434,595 and vol.2 pp.690-691,1065-1146; NPS Slaughter Pen typescript p.50; stored crops digit-reads/cs-heth-0116.png and cs-pender-0202.png viewed.",
+ "families": {
+  "false_note_sentence_row_labels": [
+   "cs-cav:0152",
+   "cs-cav:0293",
+   "cs-cav:0292"
+  ],
+  "layer_misprint_kept_silent_note": [
+   "cs-art-3c:0071",
+   "cs-art-3c:0089"
+  ],
+  "ocr_corrected_no_image_read": [
+   "cs-heth:0152"
+  ]
+ },
+ "unreadable_note": "SHSP vol.6, the Revised Roster of Vermont Volunteers (1892) and Clark vol.1 (cu31924092908536) are held as text only, no scan PDF under tmp/digits2/pdf"
+}
