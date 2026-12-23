@@ -1,0 +1,47 @@
+{
+ "batch": "b003",
+ "reader": "first reader FP4",
+ "snapshot": "9560c28757f8cb8708f25b5dd5e2cb5c3a1cbc4f",
+ "lines": 68,
+ "samples": {
+  "chg": 68
+ },
+ "counts": {
+  "ok": 59,
+  "defect": 6,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-2c-2d3d:0513",
+  "us-3c-1d:0227",
+  "us-3c-2d:0159",
+  "us-12c:0163",
+  "us-12c:0299",
+  "cs-hood:0172"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0291",
+  "us-3c-1d:0198",
+  "us-3c-2d:0072"
+ ],
+ "classes": {
+  "damaged_quote_silent_note": 3,
+  "single_layer_digit_day": 1,
+  "day_too_wide_held_source_dates": 1,
+  "tier_unit_not_printed_in_quote": 1,
+  "time_of_day_misattached": 1,
+  "day_scope_arithmetic": 1,
+  "tier_unit_not_printed": 1
+ },
+ "unreadable": [],
+ "method": "every quote located in the held text layer (OR27-1 cu31924077699761, OR27-2 cu31924077728255) and every line with a digit, day, name letter or figure read by eye on a 300 dpi render of the held scan page (pdftoppm of tmp/kit-plan/or27-pdf); casualty-return rows read on the scan (pp. 329-331, 338-340); notes' cross-citations (tables p.157/159/160, return pp.176-178, Geary p.833, McDougall p.788, Longstreet p.358, Lee p.320, Kershaw p.366, Rigby, Burling) checked against the layer and, where a digit decides, the scan; held regimental texts used: NY at Gettysburg 1900, PA at Gettysburg 1904/1914, Stevens (Berdan), Michigan in the War, Mass. Soldiers vol.2 searchtext.",
+ "not_readable_here": "Massachusetts Soldiers, Sailors and Marines vol. 2 (us-2c-2d3d:0291 day digit): only the searchtext is held, no scan; the day of the wound of Lt. Col. Wass stays a layer reading (flagged borderline, not guessed). No line was unreadable: every OR27 scan page needed is held.",
+ "families_looked_for": {
+  "or27_1_p450_21_vs_31": "us-2c-2d3d:0301 reads 21 killed / 44 wounded on the scan (crop shows it), consistent with 9+12 and 10+34",
+  "ocr_corrected_without_crop": "none: every ocr_corrected line has a crop that shows the located row and the corrected token (0217, 0157, 0225, 0198, 0298, 0301, cs-rodes 0049/0062/0063, cs-art-2c:0062)",
+  "damaged_quote_silent_note": "us-2c-2d3d:0513 (*\"), us-12c:0299 (Avithin), cs-hood:0172 (Avith)",
+  "held_source_gives_day": "us-3c-1d:0227 (Michigan in the War)",
+  "unit_not_printed_documented": "us-12c:0163 (defect), us-3c-1d:0198 (borderline)"
+ }
+}

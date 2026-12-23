@@ -1,0 +1,86 @@
+{
+ "batch": "b000",
+ "reader_note": "FP4 first reader, 68 lines, all sample 'chg'",
+ "lines": 68,
+ "counts": {
+  "ok": 43,
+  "defect": 2,
+  "borderline": 23,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "army-hq:0087",
+  "army-hq:0108"
+ ],
+ "borderline_ids": [
+  "us-5c:0278",
+  "us-2c-2d3d:0539",
+  "army-hq:0149",
+  "army-hq:0109",
+  "army-hq:0110",
+  "us-3c-1d:0285",
+  "army-hq:0069",
+  "us-2c-2d3d:0562",
+  "us-2c-2d3d:0564",
+  "us-2c-2d3d:0553",
+  "us-2c-2d3d:0555",
+  "us-2c-2d3d:0156",
+  "us-6c:0211",
+  "us-6c:0212",
+  "us-6c:0213",
+  "us-6c:0214",
+  "us-12c:0210",
+  "us-11c:0215",
+  "us-art-corps:0371",
+  "us-art-corps:0251",
+  "us-3c-1d:0391",
+  "army-hq:0123",
+  "army-hq:0125"
+ ],
+ "borderline_classes": {
+  "note_citation": 1,
+  "note_day": 1,
+  "asof_report_date": 3,
+  "page_null_scan_held": 12,
+  "value_beyond_quote": 1,
+  "note_text": 1,
+  "scope_companies": 1,
+  "asof_narrow": 2,
+  "note_scan_status": 1,
+  "asof_end": 2
+ },
+ "unreadable": [],
+ "scan_limits": [
+  "us-3c-1d:0391: the Craft (1885) PDF (historyofonehund00craf) is not on disk, only its text layer, so the figures 13 and 270 and the 30 June column date could not be read at the scan; the line is flagged on an internal contradiction with its parent us-3c-1d:0390 (which says the scan was read at pdf page 130).",
+  "BACH-REPULSE-1870, CEM-REPORT-1867, OH-8TH-1889 and OR-25-1: no scan held; no digit or letter decides the claim of us-5c:0278, army-hq:0102, us-2c-2d3d:0367, army-hq:0123, army-hq:0125 (the 30 pounds of army-hq:0125 stays the layer's reading, DEC-FP3X2-SCANLESS)."
+ ],
+ "families_seen": [
+  "printed_page null although the volume scan is held (FREMANTLE-1864 army-hq:0087,0108,0109,0110,0149; IN-1913 us-3c-1d:0285; LETTERMAN-1866 army-hq:0069; MN-1ST-1916 us-2c-2d3d:0156,0553,0555,0562,0564; NJ-TOOMBS-1888 us-6c:0211-0214, us-12c:0210); the pages were read at the scan and are in each verdict",
+  "as_of the date of the diary entry / report for a statement the passage dates otherwise or not at all (army-hq:0087 defect; 0109, 0110 borderline; army-hq:0123, 0125 window ends at the report date)",
+  "value beyond the quote (army-hq:0108 'looks self-confident')",
+  "note describes the source's paragraph structure wrongly (army-hq:0069)",
+  "campaign or next-sentence day used as a point/narrow as_of (us-art-corps:0251, us-art-corps:0371)",
+  "us-2c-2d3d:0539 note says no day is printed beside the quote although the sentence before prints 'the afternoon of the second day' and 'the following day'",
+  "sibling contradiction on scan status (us-3c-1d:0391 vs 0390)"
+ ],
+ "side_observations": [
+  "us-2c-2d3d:0515 repeats the Fox 71st Pennsylvania figure of us-2c-2d3d:0438 (duplicate).",
+  "us-11c:0131 (unit 55th Ohio) has quote text '65th Ohio' in the evidence file (not in this batch): a possible OCR/unit slip to be read by whoever owns that line."
+ ],
+ "scans_read_at_300dpi_or_400dpi_leaf": [
+  "FOX-1889 pdf 129,133,172,290,414",
+  "FREMANTLE pdf 298",
+  "IN-1913 pdf 116",
+  "LETTERMAN pdf 183",
+  "ME-GB-1898 leaf 77,247",
+  "MN-1ST-1916 pdf 64,400",
+  "NJ-TOOMBS pdf 94",
+  "NY-GB-1900 pdf 109,432",
+  "NY-GB-1900-v2 leaf 19,172,178,322,496,501",
+  "NY-GB-1902-v3 pdf 20,125,342,421",
+  "OH-DED-1887 pdf 27,31",
+  "NJ-FINAL-1891 pdf 158",
+  "OR27-1 pdf 175 (p.151)",
+  "digit-reads crops us-2c-2d3d-0539, us-3c-1d-0326"
+ ]
+}
