@@ -1024,6 +1024,24 @@ def fp1c_tests():
     ok('FP1 TIME_OF_DAY_NOTE_VS_BASIS: evening in the note against afternoon in the basis is a hit', [x for x, _m in Q.line_findings(t)] == ['TIME_OF_DAY_NOTE_VS_BASIS'])
 
 
+def fp2p_tests():
+    import kit_evidence_fp2p as Q
+    import kit_evidence_rules as RU
+    ok('FP2 lane P: the four rules are in the contract; three are errors that a waiver can excuse and one is advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning'])
+    src = {'us-1c:0900': {'type': 'source', 'id': 'us-1c:0900', 'title': 'Two Reunions of the 142d Regiment, Pa. Vols. (Warren, 1890)'}}
+    c = {'type': 'evidence', 'id': 'us-1c:0901', 'source_id': 'us-1c:0900', 'value': {'note': 'Warren, 1889, after the retreat'}}
+    ok('FP2 CITATION_YEAR_MISMATCH: a year that differs from the title of the line\'s source is a hit, the title year is not', [x for x, _m in Q.line_findings(c, lines=src)] == ['CITATION_YEAR_MISMATCH'] and not Q.line_findings(dict(c, value={'note': 'Warren, 1890, after the retreat'}), lines=src))
+    p = {'type': 'evidence', 'id': 'us-1c:0902', 'unit_id': 'u', 'field': 'officer', 'value': {'name': 'Dillon', 'event': 'other'}}
+    o = {'type': 'evidence', 'id': 'us-1c:0903', 'unit_id': 'u', 'field': 'officer', 'value': {'name': 'Dillon', 'event': 'wounded'}, 'supersedes': 'us-1c:0902'}
+    ls = {'us-1c:0902': p, 'us-1c:0903': o}
+    ok('FP2 SUPERSEDES_OTHER_FACT: a supersession across two events of the man is a hit, the same event is not', [x for x, _m in Q.line_findings(o, lines=ls)] == ['SUPERSEDES_OTHER_FACT'] and not Q.line_findings(dict(o, value={'name': 'Richard S. Dillon', 'event': 'other'}), lines=ls))
+    s = {'type': 'evidence', 'id': 'us-1c:0904', 'as_of': '1863-07-02/1863-07-03', 'note': 'The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the span the statement describes, not a day the report prints near the quotation.',
+         'as_of_basis': [{'day': '1863-07-02', 'offset': 1, 'text': 'a'}, {'day': '1863-07-03', 'offset': 2, 'text': 'b'}]}
+    ok('FP2 SPAN_SENTENCE_DAYS_PRINTED: the template sentence beside a basis that prints both days is a hit, beside one day it is not', [x for x, _m in Q.line_findings(s)] == ['SPAN_SENTENCE_DAYS_PRINTED'] and not Q.line_findings(dict(s, as_of_basis=s['as_of_basis'][:1])))
+    k = {'type': 'evidence', 'id': 'us-1c:0905', 'field': 'strength', 'basis': 'taken_into_action', 'quote': 'Three hundred and forty officers and enlisted men marched in the ranks of the regiment.'}
+    ok('FP2 BASIS_KIND_NOT_NAMED: marched in the ranks under taken_into_action is a hit, estimate_in_report or a named kind is not', [x for x, _m in Q.line_findings(k)] == ['BASIS_KIND_NOT_NAMED'] and not Q.line_findings(dict(k, basis='estimate_in_report')) and not Q.line_findings(dict(k, quote='it numbered 17 officers when it entered the engagement')))
+
+
 def qc25b_tests():
     import kit_evidence_qc25b as Q
     import kit_evidence_qc22a as Q22A
@@ -1203,6 +1221,7 @@ def main():
     fp1d_tests()
     fp1f_tests()
     fp1c_tests()
+    fp2p_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()
