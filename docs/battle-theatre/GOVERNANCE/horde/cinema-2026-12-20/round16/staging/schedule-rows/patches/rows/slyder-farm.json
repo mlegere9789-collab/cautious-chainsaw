@@ -1,0 +1,83 @@
+{
+ "subject": "slyder-farm",
+ "row": {
+  "id": "S-091",
+  "object_printed": "Slyder farm: house, barn, hog pen and the west section of the summer kitchen (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "bld-slyder-farm"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": "shares the id without a dating source: STR-SLYDER-OUTBUILDING1",
+  "source_keys": [
+   "NPS-HSR-SLYDER"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: SLYDER-HSR-A [nps, built_before]. The 1958 report: the house bears a date-stone of 1852; the log barn is \"believed\" to date from about the same time; the hog pen and the west section of the summer kitchen are \"pre-war\". The house is the part bld-slyder-farm#house (not drawn as a separate failing item). Covers (own evidence): STR-SLYDER-BARN1. Shares the id WITHOUT a dating source (open gaps, register proposal cinema16-q03-schedule-rows): STR-SLYDER-OUTBUILDING1. Not scheduled here (damage and use are not a change of existence): farm used by sharpshooters and by Hood's division on 2 July (use); no building is said to have been lost; the report is silent about damage.",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "SLYDER-HSR-A"
+  ],
+  "covers": [
+   "STR-SLYDER-BARN1"
+  ],
+  "shares_id_only": [
+   "STR-SLYDER-OUTBUILDING1"
+  ],
+  "unscheduled": "farm used by sharpshooters and by Hood's division on 2 July (use); no building is said to have been lost; the report is silent about damage"
+ },
+ "record_added": null,
+ "record_schedule_rows": {
+  "bld-slyder-farm": [
+   "S-091"
+  ]
+ },
+ "d3_links": {},
+ "evidence": [
+  {
+   "id": "SLYDER-HSR-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Historic Structures Report, Part I, Slyder Farm Buildings, Gettysburg NMP (historical data by Frederick Tilberg, 11 Dec 1958; approved memorandum of 8 May 1959)",
+   "locator": "PDF page 9 of the held scan, \"5. Administrative Data a. Historic structures\" [held scan page marker(s): 9]",
+   "note": "The barn is \"believed to have been built about the same time\" (1852): a belief, so the barn is inferred; the house rests on a date-stone. The hog pen and the west section of the summer kitchen are \"pre-war\". Nothing in the report says a building was lost in the battle.",
+   "source_key": "NPS-HSR-SLYDER",
+   "file": "web/nps/NPS-HSR-SLYDER/NPS-HSR-SLYDER.txt",
+   "quote": [
+    "The Slyder house bears a date-stone of 1852. The barn structure of heavy beams tied with wooden pegs is believed to have been built about the same time. The hog pen and the west section of the summer kitchen are also of pre-war construction,"
+   ],
+   "pdf_page_markers": [
+    9
+   ]
+  }
+ ]
+}

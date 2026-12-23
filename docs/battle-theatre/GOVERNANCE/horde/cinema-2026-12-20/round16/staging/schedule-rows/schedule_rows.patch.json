@@ -1,0 +1,2421 @@
+{
+ "meta": {
+  "round": 16,
+  "item": "R16-3",
+  "decision": "DEC-CIN16-SCHED-1",
+  "built": "2026-12-23",
+  "tool": "build_patch.py",
+  "applies_to": [
+   "docs/battle-theatre/structures/state_schedule.json (KEYED: rows appended)",
+   "docs/battle-theatre/structures/structures.json (KEYED: records added, schedule_rows of records extended)",
+   "docs/battle-theatre/app/data/structures3d.json (KEYED: rec/part/state_id of the linked drawn objects; regenerate with app/tools/build-structures3d.mjs after the two code diffs)",
+   "docs/battle-theatre/app/tools/build-structures3d.mjs and docs/battle-theatre/app/src/structures/model.mjs (KEYED code: app_links.diff)"
+  ],
+  "rows": 24,
+  "records_added": 7,
+  "records_extended": 17,
+  "links": 12
+ },
+ "rows": [
+  {
+   "id": "S-089",
+   "object_printed": "Brien (Bryan) farm: house and barn (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-brian-farm"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-BRIEN-FARM"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: BRIEN-1972-A [nps, stood_during]; BRIEN-1972-B [nps, stood_during]. The study says that on 1 July 1863 Brien \"maintained two houses and a set of farm buildings\" (the house and the barn of the record) and that Capt. Shields described \"the Brien House and barn\"; the barn is not dated apart from these. Covers (own evidence): STR-BRYAN-HOUSE1, STR-BRYAN-BARN1. Not scheduled here (damage and use are not a change of existence): the study: soldiers removed the fences (FEN-brian, S-063), ate the garden; the record: house ransacked, claim $1,028, paid $15 (damage, no building lost); the house was remodelled between 1863 and 1880 (after the window).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "BRIEN-1972-A",
+    "BRIEN-1972-B"
+   ],
+   "covers": [
+    "STR-BRYAN-HOUSE1",
+    "STR-BRYAN-BARN1"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "the study: soldiers removed the fences (FEN-brian, S-063), ate the garden; the record: house ransacked, claim $1,028, paid $15 (damage, no building lost); the house was remodelled between 1863 and 1880 (after the window)"
+  },
+  {
+   "id": "S-090",
+   "object_printed": "Codori farm: the house (1834 section) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-codori-farm"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": "shares the id without a dating source: STR-CODORI-OUTBUILDING1",
+   "source_keys": [
+    "NPS-CLI-PCB"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: CODORI-PCB-A [nps, built_before]. The inventory dates the house section to 1834 and places the house inside the Union skirmish line on 2-3 July with wounded in it \"until the conclusion of the battle\". Covers (own evidence): STR-CODORI-HOUSE1. Shares the id WITHOUT a dating source (open gaps, register proposal cinema16-q03-schedule-rows): STR-CODORI-OUTBUILDING1. Not scheduled here (damage and use are not a change of existence): wounded of both armies in the house; the barn of 1863 is another part (bld-codori-farm#barn, row S-079: torn down 1882); the additions of 1877 and 1941 do not belong to 1863.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "CODORI-PCB-A"
+   ],
+   "covers": [
+    "STR-CODORI-HOUSE1"
+   ],
+   "shares_id_only": [
+    "STR-CODORI-OUTBUILDING1"
+   ],
+   "unscheduled": "wounded of both armies in the house; the barn of 1863 is another part (bld-codori-farm#barn, row S-079: torn down 1882); the additions of 1877 and 1941 do not belong to 1863"
+  },
+  {
+   "id": "S-091",
+   "object_printed": "Slyder farm: house, barn, hog pen and the west section of the summer kitchen (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-slyder-farm"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": "shares the id without a dating source: STR-SLYDER-OUTBUILDING1",
+   "source_keys": [
+    "NPS-HSR-SLYDER"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: SLYDER-HSR-A [nps, built_before]. The 1958 report: the house bears a date-stone of 1852; the log barn is \"believed\" to date from about the same time; the hog pen and the west section of the summer kitchen are \"pre-war\". The house is the part bld-slyder-farm#house (not drawn as a separate failing item). Covers (own evidence): STR-SLYDER-BARN1. Shares the id WITHOUT a dating source (open gaps, register proposal cinema16-q03-schedule-rows): STR-SLYDER-OUTBUILDING1. Not scheduled here (damage and use are not a change of existence): farm used by sharpshooters and by Hood's division on 2 July (use); no building is said to have been lost; the report is silent about damage.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "SLYDER-HSR-A"
+   ],
+   "covers": [
+    "STR-SLYDER-BARN1"
+   ],
+   "shares_id_only": [
+    "STR-SLYDER-OUTBUILDING1"
+   ],
+   "unscheduled": "farm used by sharpshooters and by Hood's division on 2 July (use); no building is said to have been lost; the report is silent about damage"
+  },
+  {
+   "id": "S-092",
+   "object_printed": "Thompson house (Lee's headquarters, Chambersburg Pike) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-thompson-house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLR-1STDAY"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: THOMPSON-CLR-A [nps, built_before]; THOMPSON-CLR-B [nps, stood_during]. Clarkson built two stone houses on Seminary Ridge in the early 1830s (the Mary Thompson house and the James Thompson house); the Mary Thompson house was repaired after the battle. Covers (own evidence): STR-TOWN-THOMPSON_HOUSE. Not scheduled here (damage and use are not a change of existence): the fences burned for firewood (FEN-thompson, no date), windows smashed and the hog pen and stable damaged (the widow's claim); an interior fire of 1896 is after the window; the house was \"repaired\" after the battle.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "THOMPSON-CLR-A",
+    "THOMPSON-CLR-B"
+   ],
+   "covers": [
+    "STR-TOWN-THOMPSON_HOUSE"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "the fences burned for firewood (FEN-thompson, no date), windows smashed and the hog pen and stable damaged (the widow's claim); an interior fire of 1896 is after the window; the house was \"repaired\" after the battle"
+  },
+  {
+   "id": "S-093",
+   "object_printed": "Adams County Courthouse (Baltimore Street) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-courthouse"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "GBG-COMPILER-1859-04-04",
+    "GBG-COMPILER-1859-11-28"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: COURT-GC-1859-04-04 [period, built_before]; COURT-GC-1859-11-28 [period, built_before]. Two advertisements of 1859 in the Gettysburg Compiler place offices opposite \"the New Court House\" (the Compiler had reported the tower raised in November 1858 and completion by 1 July 1859). Covers (own evidence): STR-TOWN-COURTHOUSE. Not scheduled here (damage and use are not a change of existence): used as a command post and hospital (use); the record prints \"No damage recorded\".",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: period)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "COURT-GC-1859-04-04",
+    "COURT-GC-1859-11-28"
+   ],
+   "covers": [
+    "STR-TOWN-COURTHOUSE"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "used as a command post and hospital (use); the record prints \"No damage recorded\""
+  },
+  {
+   "id": "S-094",
+   "object_printed": "Christ Lutheran Church (Chambersburg Street) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-poorhouse-christ-lutheran-wills#christ_lutheran_church"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "GBG-COMPILER-1857-11-16",
+    "GBG-COMPILER-1860-02-27"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: LUTH-GC-1857-11-16 [period, built_before]; LUTH-GC-1860-02-27 [period, built_before]. An advertisement run in 1857 and again in 1860 puts a dentist's office \"one door west of the Lutheran church in Chambersburg street\". The row names the part, so the record's item clears through it; the poorhouse and the Wills house, the other two parts of the record, keep no row (no source read). Covers (own evidence): STR-TOWN-CHRIST_LUTHERAN. Not scheduled here (damage and use are not a change of existence): used as a hospital (use); the record has no state or damage printed.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: period)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "LUTH-GC-1857-11-16",
+    "LUTH-GC-1860-02-27"
+   ],
+   "covers": [
+    "STR-TOWN-CHRIST_LUTHERAN"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "used as a hospital (use); the record has no state or damage printed"
+  },
+  {
+   "id": "S-095",
+   "object_printed": "Rogers house (Emmitsburg Road) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-rogers-house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": "shares the id without a dating source: STR-ROGERS-OUTBUILDING1, STR-ROGERS-OUTBUILDING2",
+   "source_keys": [
+    "NY-GETTYSBURG-1900"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: ROGERS-NY-1900 [published, stood_during]. The commission's narrative of the third day names \"the Rogers House on the Emmitsburg Road\" as the place to which the Thirteenth Vermont charged on 3 July (and the first signal gun of the cannonade stood near it). Covers (own evidence): STR-ROGERS-HOUSE1. Shares the id WITHOUT a dating source (open gaps, register proposal cinema16-q03-schedule-rows): STR-ROGERS-OUTBUILDING1, STR-ROGERS-OUTBUILDING2. Not scheduled here (damage and use are not a change of existence): the record prints \"Shelled\" (damage); the house was torn down in the 1880s (after the window).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: published)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "ROGERS-NY-1900"
+   ],
+   "covers": [
+    "STR-ROGERS-HOUSE1"
+   ],
+   "shares_id_only": [
+    "STR-ROGERS-OUTBUILDING1",
+    "STR-ROGERS-OUTBUILDING2"
+   ],
+   "unscheduled": "the record prints \"Shelled\" (damage); the house was torn down in the 1880s (after the window)"
+  },
+  {
+   "id": "S-096",
+   "object_printed": "McMillan farm buildings (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-mcmillan-farm"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": "shares the id without a dating source: STR-MCMILLAN-BARN1, STR-MCMILLAN-OUTBUILDING1",
+   "source_keys": [
+    "NPS-COMMON-PRIDE-3",
+    "NPS-CLI-PCB"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: MCMILLAN-NPS-FORBES [nps, stood_during]; MCMILLAN-PCB-NURSERY [nps, stood_during]. The NPS note on the 1863 Forbes drawing places \"the McMillan Farm buildings and orchards\" in the view; it names buildings, not the house, so the house is covered by inference (a farm of that name had a house). Covers (own evidence): STR-MCMILLAN-HOUSE1. Shares the id WITHOUT a dating source (open gaps, register proposal cinema16-q03-schedule-rows): STR-MCMILLAN-BARN1, STR-MCMILLAN-OUTBUILDING1. Not scheduled here (damage and use are not a change of existence): the record: house shell-damaged and ransacked, trenches through the yard (damage, no building lost); the barn and the log building are \"lost later\" and are not covered.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "MCMILLAN-NPS-FORBES",
+    "MCMILLAN-PCB-NURSERY"
+   ],
+   "covers": [
+    "STR-MCMILLAN-HOUSE1"
+   ],
+   "shares_id_only": [
+    "STR-MCMILLAN-BARN1",
+    "STR-MCMILLAN-OUTBUILDING1"
+   ],
+   "unscheduled": "the record: house shell-damaged and ransacked, trenches through the yard (damage, no building lost); the barn and the log building are \"lost later\" and are not covered"
+  },
+  {
+   "id": "S-097",
+   "object_printed": "Warfield farmhouse (Warfield Ridge) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-warfield-house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": "shares the id without a dating source: STR-WARFIELD_SNYDER-OUTBUILDING1, STR-WARFIELD_SNYDER-OUTBUILDING2, STR-WARFIELD_SNYDER-OUTBUILDING3",
+   "source_keys": [
+    "NPSGOV-WARFIELD-HOUSE"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: WARFIELD-NPS-WEB [nps, stood_during]. The NPS page says that during the battle the 1.5-story two-room stone farmhouse belonged to James Warfield and that Confederate troops occupied the property on the afternoon of 2 July. Covers (own evidence): STR-WARFIELD_SNYDER-HOUSE1. Shares the id WITHOUT a dating source (open gaps, register proposal cinema16-q03-schedule-rows): STR-WARFIELD_SNYDER-OUTBUILDING1, STR-WARFIELD_SNYDER-OUTBUILDING2, STR-WARFIELD_SNYDER-OUTBUILDING3. Not scheduled here (damage and use are not a change of existence): the record: orchard, garden and buildings badly damaged, a claim of $516 (about $410 paid); the fences are FEN-warfield (\"claimed lost\", no date).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "WARFIELD-NPS-WEB"
+   ],
+   "covers": [
+    "STR-WARFIELD_SNYDER-HOUSE1"
+   ],
+   "shares_id_only": [
+    "STR-WARFIELD_SNYDER-OUTBUILDING1",
+    "STR-WARFIELD_SNYDER-OUTBUILDING2",
+    "STR-WARFIELD_SNYDER-OUTBUILDING3"
+   ],
+   "unscheduled": "the record: orchard, garden and buildings badly damaged, a claim of $516 (about $410 paid); the fences are FEN-warfield (\"claimed lost\", no date)"
+  },
+  {
+   "id": "S-098",
+   "object_printed": "Snyder farmstead buildings (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-snyder-farm"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLR-ROT-V2"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: SNYDER-ROT2 [nps, stood_during]. The Record of Treatment says Confederates \"used the buildings as emergency shelter\" on 2-4 July; the two Warren-plate symbols of the registry are taken to be among those buildings (their roles are unresolved). Covers (own evidence): STR-WARFIELD_SNYDER-OUTBUILDING4, STR-WARFIELD_SNYDER-OUTBUILDING5. Not scheduled here (damage and use are not a change of existence): \"Union counter fire damaged the farmstead\" (damage, no building lost).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "SNYDER-ROT2"
+   ],
+   "covers": [
+    "STR-WARFIELD_SNYDER-OUTBUILDING4",
+    "STR-WARFIELD_SNYDER-OUTBUILDING5"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "\"Union counter fire damaged the farmstead\" (damage, no building lost)"
+  },
+  {
+   "id": "S-099",
+   "object_printed": "Bushman farmhouse (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-bushman-farm#house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NORTON-1913"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: BUSHMAN-NORTON-1913 [published, stood_during]. Norton (83rd Pennsylvania) puts General Weed in \"the farmhouse of Louis A. Bushman, which, as well as his barns and outhouses, had been taken possession of\" as a hospital on 2 July. Covers (own evidence): STR-BUSHMAN-HOUSE1. Not scheduled here (damage and use are not a change of existence): used as the division hospital of the Fifth Corps on 2 July (use); the barn is bld-bushman-farm#barn (row S-032).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: published)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "BUSHMAN-NORTON-1913"
+   ],
+   "covers": [
+    "STR-BUSHMAN-HOUSE1"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "used as the division hospital of the Fifth Corps on 2 July (use); the barn is bld-bushman-farm#barn (row S-032)"
+  },
+  {
+   "id": "S-100",
+   "object_printed": "Dobbin House (89 Steinwehr Avenue) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-dobbin-house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLR-CEMETERY",
+    "NPS-DESIGN-GUIDE"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: DOBBIN-CLR-CEM [nps, built_before]; DOBBIN-DESIGN-GUIDE [nps, built_before]. The Cemetery CLR: Alexander Dobbin built \"a substantial stone house on Emmitsburg Road\" in 1776; the Design Guide gives \"the Alexander Dobbin house of 1776, located at 89 Steinwehr Avenue\". Covers (own evidence): STR-TOWN-DOBBIN_HOUSE. Not scheduled here (damage and use are not a change of existence): none printed in the passages read.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "DOBBIN-CLR-CEM",
+    "DOBBIN-DESIGN-GUIDE"
+   ],
+   "covers": [
+    "STR-TOWN-DOBBIN_HOUSE"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none printed in the passages read"
+  },
+  {
+   "id": "S-101",
+   "object_printed": "Garlach house (Baltimore Street) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-garlach-house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "MILLER-1909"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: GARLACH-MILLER-1909 [published, stood_during]. Miller (1909): General Schimmelpfennig hid at \"the old Garlach home at the foot of Baltimore hill\" (yard, culvert and woodshed) on 1-4 July. No built year is printed in the passage. Covers (own evidence): STR-TOWN-GARLACH_HOUSE. Not scheduled here (damage and use are not a change of existence): none printed.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: published)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "GARLACH-MILLER-1909"
+   ],
+   "covers": [
+    "STR-TOWN-GARLACH_HOUSE"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none printed"
+  },
+  {
+   "id": "S-102",
+   "object_printed": "Sheads house (Buford Avenue, near the Seminary) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-sheads-house"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLR-1STDAY"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: SHEADS-CLR-WAUD [nps, stood_during]. The NPS First Day CLR (figure 1.38, a drawing by Alfred Waud of the Seminary on 1 July): \"The building at left is the Sheads house.\" The registry's \"built 1862\" rests on Wikipedia (a lead) and is not used. Covers (own evidence): STR-TOWN-SHEADS_HOUSE. Not scheduled here (damage and use are not a change of existence): none printed.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "SHEADS-CLR-WAUD"
+   ],
+   "covers": [
+    "STR-TOWN-SHEADS_HOUSE"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none printed"
+  },
+  {
+   "id": "S-103",
+   "object_printed": "McAllister's Mill complex (Rock Creek) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "bld-mcallister-mill"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLR-ROT-V1",
+    "NPS-ROCK-CREEK"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: MCALLISTER-ROT1-A [nps, built_before]; MCALLISTER-ROT1-B [nps, stood_during]; MCALLISTER-TILBERG-1939 [nps, built_before]. The Record of Treatment: two dams for grist and saw mills on Rock Creek north of the Baltimore Pike \"part of the McAllister Mill complex\", which \"disrupted another Union battle line during the second day\"; Tilberg (1939): the mills on Rock Creek worked until 1865. Covers (own evidence): STR-SITE-MCALLISTER_MILL. Not scheduled here (damage and use are not a change of existence): none printed (the dam broke in 1877).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "MCALLISTER-ROT1-A",
+    "MCALLISTER-ROT1-B",
+    "MCALLISTER-TILBERG-1939"
+   ],
+   "covers": [
+    "STR-SITE-MCALLISTER_MILL"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none printed (the dam broke in 1877)"
+  },
+  {
+   "id": "S-104",
+   "object_printed": "Cemetery Ridge stone walls (pre-existing, PDF B.7.3) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "FEN-cemetery-ridge-walls"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLR-ROT-V1"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: RIDGE-ROT1-A [nps, stood_during]; RIDGE-ROT1-B [nps, built_before]. The Record of Treatment names \"a low stone wall that divided the Leister and Frey properties that came to be known as The Angle\" and lists stone walls in \"the 1863 character\" of Cemetery Ridge. It gives no height; none is taken. Covers (own evidence): the record itself (no drawn object of its own). Not scheduled here (damage and use are not a change of existence): none scheduled; never given a construction animation; the NPS rebuilt walls (48-52 in) are modern and are not read for 1863.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "RIDGE-ROT1-A",
+    "RIDGE-ROT1-B"
+   ],
+   "covers": [],
+   "shares_id_only": [],
+   "unscheduled": "none scheduled; never given a construction animation; the NPS rebuilt walls (48-52 in) are modern and are not read for 1863"
+  },
+  {
+   "id": "S-105",
+   "object_printed": "Baltimore Pike (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-baltimore-pike"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-BALTIMORE-R006 [official, stood_during]. Meade (OR27-1-R006 p. 116) places the right of the Twelfth Corps \"at a point where it crossed the Baltimore pike\". The record's \"chartered 1807 as the Gettysburg and Petersburg Turnpike\" is the PDF's and is NOT supported by any held text (the 1886 history charters that turnpike in 1807 but does not equate it with the Baltimore Pike): not used. Covers (own evidence): RD-001. Not scheduled here (damage and use are not a change of existence): none.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: official)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-BALTIMORE-R006"
+   ],
+   "covers": [
+    "RD-001"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none"
+  },
+  {
+   "id": "S-106",
+   "object_printed": "Chambersburg Pike (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-chambersburg-pike"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1",
+    "NPS-CLR-1STDAY"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-CHAMBERSBURG-R035 [official, stood_during]; R-CHAMBERSBURG-CLR1D [nps, built_before]. Dawes (OR27-1-R035 p. 276) has his line at a fence on the Chambersburg turnpike on 1 July; the First Day CLR dates the construction of the Chambersburg Pike to 1812. Covers (own evidence): RD-002. Not scheduled here (damage and use are not a change of existence): the post-and-rail fences beside it are FEN-chambersburg-pike (S-006).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps, official)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-CHAMBERSBURG-R035",
+    "R-CHAMBERSBURG-CLR1D"
+   ],
+   "covers": [
+    "RD-002"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "the post-and-rail fences beside it are FEN-chambersburg-pike (S-006)"
+  },
+  {
+   "id": "S-107",
+   "object_printed": "Taneytown Road (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-taneytown-road"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1",
+    "NPS-CLR-LRT"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-TANEYTOWN-R057 [official, stood_during]; R-TANEYTOWN-R017 [official, stood_during]; R-TANEYTOWN-CLR-LRT [nps, built_before]. The Taneytown road carries a brigade on the evening of 1 July (R057) and Meade's headquarters on 3 July (R017); a farm \"on Taneytown Road\" is named in 1840 (CLR Little Round Top). The record's 1841 covered bridge and its 1905 section are other parts. Covers (own evidence): RD-004. Not scheduled here (damage and use are not a change of existence): none.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps, official)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-TANEYTOWN-R057",
+    "R-TANEYTOWN-R017",
+    "R-TANEYTOWN-CLR-LRT"
+   ],
+   "covers": [
+    "RD-004"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none"
+  },
+  {
+   "id": "S-108",
+   "object_printed": "Wheatfield Road (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-wheatfield-road"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "NPS-CLI-LRT"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-WHEATFIELD-CLI-LRT [nps, built_before]. The Little Round Top inventory's chronology: \"CE 1829 Built Wheatfield Road is built.\" No Official Records passage names it as the Wheatfield road (0 hits in all three parts). Covers (own evidence): RD-014. Not scheduled here (damage and use are not a change of existence): none.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-WHEATFIELD-CLI-LRT"
+   ],
+   "covers": [
+    "RD-014"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none"
+  },
+  {
+   "id": "S-109",
+   "object_printed": "Turnpikes to Chambersburg, York and Baltimore (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-turnpikes"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1",
+    "NPS-CLR-1STDAY",
+    "HISTORY-ADAMS-1886"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-CHAMBERSBURG-R035 [official, stood_during]; R-CHAMBERSBURG-CLR1D [nps, built_before]; R-YORK-R264 [official, stood_during]; R-YORK-HIST-1886 [published, built_before]; R-BALTIMORE-R006 [official, stood_during]. All three roads of the record are covered: Chambersburg (R035, 1812), York (R264, the 1886 history: completed 15 Dec 1819) and Baltimore (R006). Covers (own evidence): the record itself (no drawn object of its own). Not scheduled here (damage and use are not a change of existence): none.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps, official, published)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-CHAMBERSBURG-R035",
+    "R-CHAMBERSBURG-CLR1D",
+    "R-YORK-R264",
+    "R-YORK-HIST-1886",
+    "R-BALTIMORE-R006"
+   ],
+   "covers": [],
+   "shares_id_only": [],
+   "unscheduled": "none"
+  },
+  {
+   "id": "S-110",
+   "object_printed": "Emmitsburg Road (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-emmitsburg-road"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1",
+    "NPS-CLR-CEMETERY"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-EMMITSBURG-R006 [official, stood_during]; DOBBIN-CLR-CEM [nps, built_before]. Meade (R006 p. 131): Third Corps videttes \"thrown forward on the Emmitsburg road\" on 2 July; the Cemetery CLR: the Dobbin house of 1776 stood \"on Emmitsburg Road\". Covers (own evidence): RD-003. Not scheduled here (damage and use are not a change of existence): the post-and-rail and worm fences beside it are FEN-emmitsburg-road (S-062).",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps, official)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-EMMITSBURG-R006",
+    "DOBBIN-CLR-CEM"
+   ],
+   "covers": [
+    "RD-003"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "the post-and-rail and worm fences beside it are FEN-emmitsburg-road (S-062)"
+  },
+  {
+   "id": "S-111",
+   "object_printed": "Harrisburg Road (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-harrisburg-road"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-HARRISBURG-R006 [official, stood_during]. Meade (OR27-1-R006 p. 115): Ewell's corps came \"on the York and Harrisburg roads\" between 1 and 2 p. m. on 1 July. Covers (own evidence): RD-007. Not scheduled here (damage and use are not a change of existence): none.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: official)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-HARRISBURG-R006"
+   ],
+   "covers": [
+    "RD-007"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none"
+  },
+  {
+   "id": "S-112",
+   "object_printed": "York Pike (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+   "object_ids": [
+    "RD-york-pike"
+   ],
+   "from_state": "Standing (inferred, no transition printed)",
+   "to_state": "Standing (inferred, no transition printed)",
+   "time": {
+    "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+    "time_parse": "clock",
+    "granularity": "clock",
+    "window": [
+     "1863-07-01T00:00",
+     "1863-07-01T00:00",
+     null
+    ],
+    "part_of_day": null,
+    "approx": false,
+    "begin": null,
+    "finish": null,
+    "sub_events": null,
+    "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+    "default_basis": "none"
+   },
+   "trigger": "n/a",
+   "flag": null,
+   "source_keys": [
+    "OR27-1",
+    "HISTORY-ADAMS-1886"
+   ],
+   "out_of_battle_scope": false,
+   "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-YORK-R264 [official, stood_during]; R-YORK-HIST-1886 [published, built_before]. Osborn (R264 p. 748): the First Division was engaged \"on the left of the York pike\" on 1 July; the 1886 history: the Gettysburg & York Pike road, organized 1804, completed 15 December 1819. Covers (own evidence): RD-006. Not scheduled here (damage and use are not a change of existence): none.",
+   "scenarios": {},
+   "phases": null,
+   "parse_status": "parsed",
+   "section": "CIN16-R16-3",
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: official, published)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+   "claim_support_verified": false,
+   "evidence_ids": [
+    "R-YORK-R264",
+    "R-YORK-HIST-1886"
+   ],
+   "covers": [
+    "RD-006"
+   ],
+   "shares_id_only": [],
+   "unscheduled": "none"
+  }
+ ],
+ "records_added": [
+  {
+   "id": "bld-dobbin-house",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "Dobbin House",
+   "location": "89 Steinwehr Avenue (Emmitsburg Road)",
+   "preexisting": true,
+   "description": "Stone house built 1776 by the Rev. Alexander Dobbin (NPS Cultural Landscape Report for Gettysburg National Cemetery; Gettysburg Design Guide)",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-100",
+   "what_survives": "Survives (altered: the drawn outline is the 2013 roof)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": "1776",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-100",
+   "claim_support_verified": false,
+   "source_keys": [
+    "NPS-CLR-CEMETERY",
+    "NPS-DESIGN-GUIDE"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface and width not stated"
+   ],
+   "schedule_rows": [
+    "S-100"
+   ],
+   "evidence_ids": [
+    "DOBBIN-CLR-CEM",
+    "DOBBIN-DESIGN-GUIDE"
+   ]
+  },
+  {
+   "id": "bld-garlach-house",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "Garlach house",
+   "location": "Baltimore Street, foot of Baltimore Hill",
+   "preexisting": true,
+   "description": "Home of Henry Garlach, cabinetmaker; General Schimmelpfennig hid in its yard on 1-4 July 1863 (Miller 1909). No built year found.",
+   "role_in_battle": "Hiding place of General Schimmelpfennig",
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-101",
+   "what_survives": "Survives (the drawn outline is the 2023 building outline)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": null,
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-101",
+   "claim_support_verified": false,
+   "source_keys": [
+    "MILLER-1909"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "no built year found"
+   ],
+   "schedule_rows": [
+    "S-101"
+   ],
+   "evidence_ids": [
+    "GARLACH-MILLER-1909"
+   ]
+  },
+  {
+   "id": "bld-sheads-house",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "Sheads house",
+   "location": "Buford Avenue (Chambersburg Pike), Seminary Ridge",
+   "preexisting": true,
+   "description": "House of the Sheads family beside the Lutheran Theological Seminary; shown in a Waud drawing of 1 July 1863 (NPS CLR First Day 2021, fig. 1.38). Built year not established (the registry's 1862 is from Wikipedia, not used).",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-102",
+   "what_survives": "Survives (altered: the drawn outline is the 2013 roof)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": null,
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-102",
+   "claim_support_verified": false,
+   "source_keys": [
+    "NPS-CLR-1STDAY"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "no built year found"
+   ],
+   "schedule_rows": [
+    "S-102"
+   ],
+   "evidence_ids": [
+    "SHEADS-CLR-WAUD"
+   ]
+  },
+  {
+   "id": "bld-mcallister-mill",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "McAllister's Mill complex",
+   "location": "Rock Creek, north of the Baltimore Pike",
+   "preexisting": true,
+   "description": "Grist and saw mills with two dams on Rock Creek (NPS Record of Treatment 2018, Ponds and Dams; Tilberg 1939). The individual buildings are not located.",
+   "role_in_battle": "Dams influenced the Union line on 2 July",
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-103",
+   "what_survives": "Not stated (the dam broke in 1877)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": null,
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-103",
+   "claim_support_verified": false,
+   "source_keys": [
+    "NPS-CLR-ROT-V1",
+    "NPS-ROCK-CREEK"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "no built year found"
+   ],
+   "schedule_rows": [
+    "S-103"
+   ],
+   "evidence_ids": [
+    "MCALLISTER-ROT1-A",
+    "MCALLISTER-ROT1-B",
+    "MCALLISTER-TILBERG-1939"
+   ]
+  },
+  {
+   "id": "RD-emmitsburg-road",
+   "section": "CIN16-R16-3",
+   "kind": "road",
+   "name": "Emmitsburg Road",
+   "location": null,
+   "preexisting": true,
+   "exists_in_1863": true,
+   "description": "County road from Gettysburg to Emmitsburg (named in OR27-1-R006 p. 131; the Dobbin house of 1776 stood on it, NPS CLR Gettysburg National Cemetery)",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-110",
+   "what_survives": null,
+   "dimensions": null,
+   "parse_status": "parsed",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-110",
+   "claim_support_verified": false,
+   "source_keys": [
+    "OR27-1",
+    "NPS-CLR-CEMETERY"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface, width and grade not stated"
+   ],
+   "schedule_rows": [
+    "S-110"
+   ],
+   "evidence_ids": [
+    "R-EMMITSBURG-R006",
+    "DOBBIN-CLR-CEM"
+   ]
+  },
+  {
+   "id": "RD-harrisburg-road",
+   "section": "CIN16-R16-3",
+   "kind": "road",
+   "name": "Harrisburg Road",
+   "location": null,
+   "preexisting": true,
+   "exists_in_1863": true,
+   "description": "County road north-east of the borough (named in OR27-1-R006 p. 115)",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-111",
+   "what_survives": null,
+   "dimensions": null,
+   "parse_status": "parsed",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-111",
+   "claim_support_verified": false,
+   "source_keys": [
+    "OR27-1"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface, width and grade not stated"
+   ],
+   "schedule_rows": [
+    "S-111"
+   ],
+   "evidence_ids": [
+    "R-HARRISBURG-R006"
+   ]
+  },
+  {
+   "id": "RD-york-pike",
+   "section": "CIN16-R16-3",
+   "kind": "road",
+   "name": "York Pike",
+   "location": null,
+   "preexisting": true,
+   "exists_in_1863": true,
+   "description": "Turnpike from Gettysburg to York: organized 1804, completed 15 December 1819 (History of Cumberland and Adams Counties 1886); named in OR27-1-R264 p. 748",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-112",
+   "what_survives": null,
+   "dimensions": null,
+   "parse_status": "parsed",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-112",
+   "claim_support_verified": false,
+   "source_keys": [
+    "OR27-1",
+    "HISTORY-ADAMS-1886"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface, width and grade not stated"
+   ],
+   "schedule_rows": [
+    "S-112"
+   ],
+   "evidence_ids": [
+    "R-YORK-R264",
+    "R-YORK-HIST-1886"
+   ]
+  }
+ ],
+ "records_schedule_rows": {
+  "bld-brian-farm": [
+   "S-089"
+  ],
+  "bld-codori-farm": [
+   "S-090"
+  ],
+  "bld-slyder-farm": [
+   "S-091"
+  ],
+  "bld-thompson-house": [
+   "S-092"
+  ],
+  "bld-courthouse": [
+   "S-093"
+  ],
+  "bld-poorhouse-christ-lutheran-wills": [
+   "S-094"
+  ],
+  "bld-rogers-house": [
+   "S-095"
+  ],
+  "bld-mcmillan-farm": [
+   "S-096"
+  ],
+  "bld-warfield-house": [
+   "S-097"
+  ],
+  "bld-snyder-farm": [
+   "S-098"
+  ],
+  "bld-bushman-farm": [
+   "S-099"
+  ],
+  "FEN-cemetery-ridge-walls": [
+   "S-104"
+  ],
+  "RD-baltimore-pike": [
+   "S-105"
+  ],
+  "RD-chambersburg-pike": [
+   "S-106"
+  ],
+  "RD-taneytown-road": [
+   "S-107"
+  ],
+  "RD-wheatfield-road": [
+   "S-108"
+  ],
+  "RD-turnpikes": [
+   "S-109"
+  ]
+ },
+ "d3_links": {
+  "STR-TOWN-DOBBIN_HOUSE": {
+   "rec": "bld-dobbin-house",
+   "part": null,
+   "state_id": "bld-dobbin-house"
+  },
+  "STR-TOWN-GARLACH_HOUSE": {
+   "rec": "bld-garlach-house",
+   "part": null,
+   "state_id": "bld-garlach-house"
+  },
+  "STR-TOWN-SHEADS_HOUSE": {
+   "rec": "bld-sheads-house",
+   "part": null,
+   "state_id": "bld-sheads-house"
+  },
+  "STR-SITE-MCALLISTER_MILL": {
+   "rec": "bld-mcallister-mill",
+   "part": null,
+   "state_id": "bld-mcallister-mill"
+  },
+  "RD-001": {
+   "rec": "RD-baltimore-pike",
+   "part": null,
+   "state_id": "RD-baltimore-pike"
+  },
+  "RD-002": {
+   "rec": "RD-chambersburg-pike",
+   "part": null,
+   "state_id": "RD-chambersburg-pike"
+  },
+  "RD-004": {
+   "rec": "RD-taneytown-road",
+   "part": null,
+   "state_id": "RD-taneytown-road"
+  },
+  "RD-003": {
+   "rec": "RD-emmitsburg-road",
+   "part": null,
+   "state_id": "RD-emmitsburg-road"
+  },
+  "RD-006": {
+   "rec": "RD-york-pike",
+   "part": null,
+   "state_id": "RD-york-pike"
+  },
+  "RD-007": {
+   "rec": "RD-harrisburg-road",
+   "part": null,
+   "state_id": "RD-harrisburg-road"
+  },
+  "RD-014": {
+   "rec": "RD-wheatfield-road",
+   "part": null,
+   "state_id": "RD-wheatfield-road"
+  },
+  "RL-006": {
+   "rec": "bld-rr-station",
+   "part": null,
+   "state_id": "bld-rr-station"
+  }
+ },
+ "evidence": {
+  "BRIEN-1972-A": {
+   "id": "BRIEN-1972-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "Sherfy, Marcella (NPS, Gettysburg NMP Resource Management Division), The Brien Farm and Family, historic structure study, June 1972",
+   "locator": "PDF page 5 of the held scan (report p. 3), \"The Brien Farm and Family\" [held scan page marker(s): 5]",
+   "note": "The study rests on tax records, the 1860 census, damage claims and photographs (named on its pp. 3-4); it does not print one of them for this sentence. The sentence goes on: Union soldiers removed his fences for firewood and fortifications within the next three days (the fences are FEN-brian, row S-063; no building is said to be lost).",
+   "source_key": "NPS-BRIEN-FARM",
+   "file": "web/nps/NPS-BRIEN-FARM/NPS-BRIEN-FARM.txt",
+   "quote": [
+    "On July 1, 1863, Abraham Brien owned a small farm on the southern outskirts of Gettysburg. On it, he raised-the locale's common crops and maintained two houses and a set of farm buildings,"
+   ],
+   "pdf_page_markers": [
+    5
+   ]
+  },
+  "BRIEN-1972-B": {
+   "id": "BRIEN-1972-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "Sherfy, Marcella (NPS, Gettysburg NMP Resource Management Division), The Brien Farm and Family, historic structure study, June 1972",
+   "locator": "PDF page 9 of the held scan (report p. 7) [held scan page marker(s): 9]",
+   "note": "Shields (111th New York) is quoted as describing \"the Brien House and barn\"; his report is \"written many years after the Battle\" (the study says so) and is not held. OCR as held (\"a,report\", \"Emmits-? burg\").",
+   "source_key": "NPS-BRIEN-FARM",
+   "file": "web/nps/NPS-BRIEN-FARM/NPS-BRIEN-FARM.txt",
+   "quote": [
+    "Captain David Shields, in a,report written many years after the Battle, describes the same lane, the one-story shack on the Emmits-? burg Road, the Brien House and barn, and the structural changes in the house itself."
+   ],
+   "pdf_page_markers": [
+    9
+   ]
+  },
+  "BUSHMAN-NORTON-1913": {
+   "id": "BUSHMAN-NORTON-1913",
+   "mode": "txt",
+   "class_": "published",
+   "basis": "stood_during",
+   "source": "Norton, Oliver W. (83rd Pennsylvania), The Attack and Defense of Little Round Top (New York, 1913), account of 2 July",
+   "locator": "the account of General Weed's wound, 2 July 1863",
+   "note": "A participant's book of 1913. The farmhouse, barns and outhouses are named as standing and in use on 2 July; use as a hospital is a use, not a change of the structure.",
+   "source_key": "NORTON-1913",
+   "file": "conflicts/C-016/norton-1913_djvu.txt",
+   "quote": [
+    "was soon taken in an ambulance to the farmhouse of Louis A. Bushman, which, as well as his barns and outhouses, had been taken possession of and was being used as our division hospital."
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "CODORI-PCB-A": {
+   "id": "CODORI-PCB-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscapes Inventory: Pickett's Charge Battlefield, Gettysburg NMP (2024), citing National Register documentation 2004 Sec.7 (NR 2004; not held)",
+   "locator": "PDF page 96 of the held scan (inventory page 91 of 131), \"Nicholas Codori Farm: House. (c.1834; 1877, Contributing)\" [held scan page marker(s): 96, 96]",
+   "note": "The passage is cited to NR 2004, Sec.7: 3 (printed after the next sentences). The 1877 and 1941 additions are later than 1863 (the record bld-codori-farm and the drawn footprint say so); the barn of 1863 was a separate, earlier building (row S-079).",
+   "source_key": "NPS-CLI-PCB",
+   "file": "web/nps/NPS-CLI-PCB/NPS-CLI-PCB.txt",
+   "quote": [
+    "The house at 802 Emmitsburg Road is a two-story brick L-shaped building on a granite foundation that measures 43x33 feet (see Figure 17). The 1834 section measures 18x33 feet.",
+    "Located along the Emmitsburg Road about 400 yards in front of the Union battle lines on Cemetery Ridge, the house spent most of the battle within the Union forward skirmish line. On July 2, two regiments of Harrow's Union brigade moved forward to the road astride the house to confront a major attack by Confederate infantry. Their position was overrun; wounded sought shelter within the house. On July 3, the house proved an obstacle to Garnett's Virginia brigade as it participated in the Pickett-Pettigrew Assault. Confederate wounded joined Union wounded in the house until the conclusion of the battle."
+   ],
+   "pdf_page_markers": [
+    96,
+    96
+   ]
+  },
+  "COURT-GC-1859-04-04": {
+   "id": "COURT-GC-1859-04-04",
+   "mode": "txt",
+   "class_": "period",
+   "basis": "built_before",
+   "source": "Gettysburg Compiler, issue of 4 April 1859 (advertisement of David A. Buehler, attorney, dated 28 March 1859)",
+   "locator": "issue of 1859-04-04 (held OCR)",
+   "note": "The \"New Court House\" of Baltimore Street is the building the Compiler had followed since the tower was raised (issue of 15 Nov 1858) and which its contractor \"feels confident\" to have \"entirely completed by the first of July\" 1859 (issue of 25 April 1859). The advertisement is one of several in 1859 that place an office \"opposite\" or \"one door west of\" it.",
+   "source_key": "GBG-COMPILER-1859-04-04",
+   "file": "town/GBG-COMPILER-OTHER/gettysburg-compiler-1859-04-04_djvu.txt",
+   "quote": [
+    "REMOVED his office to his Residence, on baltimorc street, opposite the New Court House. March 28, 1859."
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "COURT-GC-1859-11-28": {
+   "id": "COURT-GC-1859-11-28",
+   "mode": "txt",
+   "class_": "period",
+   "basis": "built_before",
+   "source": "Gettysburg Compiler, issue of 28 November 1859 (advertisement of Cannon & Adair, marble works)",
+   "locator": "issue of 1859-11-28 (held OCR)",
+   "note": "OCR as held (\"Ea.st\", \"(Jcttys-burg\").",
+   "source_key": "GBG-COMPILER-1859-11-28",
+   "file": "town/GBG-COMPILER-OTHER/gettysburg-compiler-1859-11-28_djvu.txt",
+   "quote": [
+    "corner of Baltimore and Ea.st Middle streets,directly opposite the new Court House, (Jcttys-burg."
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "DOBBIN-CLR-CEM": {
+   "id": "DOBBIN-CLR-CEM",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg National Cemetery (Olmsted Center for Landscape Preservation), site history before 1863 (footnote 18: the Penn deed of 1793)",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan [held scan page marker(s): 34]",
+   "note": "The same report grants Dobbin \"a deed for the property by an agent for the Penn family\" in 1793.",
+   "source_key": "NPS-CLR-CEMETERY",
+   "file": "web/nps/NPS-CLR-CEMETERY/NPS-CLR-CEMETERY.txt",
+   "quote": [
+    "In 1774, Reverend Alexander Dobbin settled on the property and two years later built a substantial stone house on Emmitsburg Road (Steinwehr Avenue) at the foot of Cemetery Hill."
+   ],
+   "pdf_page_markers": [
+    34
+   ]
+  },
+  "DOBBIN-DESIGN-GUIDE": {
+   "id": "DOBBIN-DESIGN-GUIDE",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "Gettysburg Design Guide (Borough of Gettysburg with the NPS Historic Preservation Training Center), chapter on architectural styles",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan [held scan page marker(s): 10]",
+   "note": "The address 89 Steinwehr Avenue fixes the house the registry draws (STR-TOWN-DOBBIN_HOUSE, 89 Steinwehr Avenue).",
+   "source_key": "NPS-DESIGN-GUIDE",
+   "file": "web/nps/NPS-DESIGN-GUIDE/NPS-DESIGN-GUIDE.txt",
+   "quote": [
+    "The Alexander Dobbin house of 1776, located at 89 Steinwehr Avenue,"
+   ],
+   "pdf_page_markers": [
+    10
+   ]
+  },
+  "GARLACH-MILLER-1909": {
+   "id": "GARLACH-MILLER-1909",
+   "mode": "txt",
+   "class_": "published",
+   "basis": "stood_during",
+   "source": "Miller, Robert C., Historic Views of Gettysburg (Gettysburg: J. I. Mumper and R. C. Miller, 1909)",
+   "locator": "text of the guide, the paragraph on the hiding place of General Schimmelpfennig",
+   "note": "The passage places Schimmelpfennig at the Garlach house and yard (a culvert, a woodshed) from the afternoon of 1 July to the morning of 4 July. The registry identifies the house as that of Henry Garlach on Baltimore Street (OSM description); the book says \"at the foot of Baltimore hill\" and does not give the street number.",
+   "source_key": "MILLER-1909",
+   "file": "conflicts/C-026/historicviewsofg00mill_0_djvu.txt",
+   "quote": [
+    "The hidingplace of General Schimmelpfennig was at the old Garlach home at the foot of Baltimore hill."
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "LUTH-GC-1857-11-16": {
+   "id": "LUTH-GC-1857-11-16",
+   "mode": "txt",
+   "class_": "period",
+   "basis": "built_before",
+   "source": "Gettysburg Compiler, issue of 16 November 1857 (advertisement of J. Lawrence Hill, M.D., dentist)",
+   "locator": "issue of 1857-11-16 (held OCR)",
+   "note": "The Lutheran church on Chambersburg Street is identified with the 1835-36 Christ Lutheran Church (44 Chambersburg Street) by its name and street; the other Lutheran church of the borough in the same papers is St. James' (York Street).",
+   "source_key": "GBG-COMPILER-1857-11-16",
+   "file": "town/GBG-COMPILER-OTHER/gettysburg-compiler-1857-11-16_djvu.txt",
+   "quote": [
+    "door west of the Lutheran church in Chambersburg street, and opposite Picking's store"
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "LUTH-GC-1860-02-27": {
+   "id": "LUTH-GC-1860-02-27",
+   "mode": "txt",
+   "class_": "period",
+   "basis": "built_before",
+   "source": "Gettysburg Compiler, issue of 27 February 1860 (the same advertisement)",
+   "locator": "issue of 1860-02-27 (held OCR)",
+   "note": "",
+   "source_key": "GBG-COMPILER-1860-02-27",
+   "file": "town/GBG-COMPILER-1860-62-PUB/gettysburg-compiler-1860-02-27_djvu.txt",
+   "quote": [
+    "door west of the Lutheran church in Chambersburg street, and opposite Picking's store"
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "MCALLISTER-ROT1-A": {
+   "id": "MCALLISTER-ROT1-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), Ponds and Dams",
+   "locator": "Vol. I, \"Ponds and Dams\" [held scan page marker(s): 77]",
+   "note": "",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "Only two known dams were constructed to provide water power for grist and saw mills in the area. Both were located on Rock Creek, north of the Baltimore Pike and part of the McAllister Mill complex."
+   ],
+   "pdf_page_markers": [
+    77
+   ]
+  },
+  "MCALLISTER-ROT1-B": {
+   "id": "MCALLISTER-ROT1-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), \"How Ponds and Dams Influenced the Battle\"",
+   "locator": "Vol. I, \"How Ponds and Dams Influenced the Battle\" [held scan page marker(s): 77]",
+   "note": "",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "The dams associated with the McAllister Mill complex on Rock Creek disrupted another Union battle line during the second day."
+   ],
+   "pdf_page_markers": [
+    77
+   ]
+  },
+  "MCALLISTER-TILBERG-1939": {
+   "id": "MCALLISTER-TILBERG-1939",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "Tilberg, Frederick (NPS), Historical Importance of Rock Creek, Gettysburg NMP, September 1939",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan (the sentence about the dam of McAllister's Mill breaking in 1877 precedes it) [held scan page marker(s): 13]",
+   "note": "OCR as held (\"Rook\"). The 1939 report says the mills of Rock Creek were still in use until 1865 and then fell into decay; the dam of McAllister's Mill first broke in 1877.",
+   "source_key": "NPS-ROCK-CREEK",
+   "file": "web/nps/NPS-ROCK-CREEK/NPS-ROCK-CREEK.txt",
+   "quote": [
+    "until 1865 Rook Creek was considered to be a fairly good mill stream, but due to the removal of timber along its course since that time it could not be depended upon for power, hence all the mills along its banks were allowed to fall into decay and ruin"
+   ],
+   "pdf_page_markers": [
+    13
+   ]
+  },
+  "MCMILLAN-NPS-FORBES": {
+   "id": "MCMILLAN-NPS-FORBES",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "Georg, Kathleen R. (NPS, GNMP), \"A Common Pride and Fame\": the Attack and Repulse of Pickett's Division, July 3, 1863, Part III (illustration notes: Edwin Forbes, \"The Battle of Gettysburg\", 1863)",
+   "locator": "Part III, illustration note on the Forbes drawing (PDF page 25 of the held scan) [held scan page marker(s): 25]",
+   "note": "The sentence is the NPS historian's description of an 1863 drawing by the artist Edwin Forbes; the drawing is not held. It names \"farm buildings\", not the house.",
+   "source_key": "NPS-COMMON-PRIDE-3",
+   "file": "web/nps/NPS-COMMON-PRIDE-3/NPS-COMMON-PRIDE-3.txt",
+   "quote": [
+    "This pen and ink drawing by Edwin Forbes depicts the field of Pickett's Charge, apparently from appoint near the McMillan Farm buildings and orchards (visible at the Left of the drawing)."
+   ],
+   "pdf_page_markers": [
+    25
+   ]
+  },
+  "MCMILLAN-PCB-NURSERY": {
+   "id": "MCMILLAN-PCB-NURSERY",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscapes Inventory: Pickett's Charge Battlefield, Gettysburg NMP (2024), \"The 1863 character of the Pitzer-McMillan-Bliss farms\"",
+   "locator": "narrative of the northern area (CLR RoT 2018: 137, 317) [held scan page marker(s): 49]",
+   "note": "Context only: a farm of the 1863 landscape; it does not name a building.",
+   "source_key": "NPS-CLI-PCB",
+   "file": "web/nps/NPS-CLI-PCB/NPS-CLI-PCB.txt",
+   "quote": [
+    "Large orchards, including a commercial orchard nursery at the McMillan Farm, and woodlots interrupted the open expanse of the fields."
+   ],
+   "pdf_page_markers": [
+    49
+   ]
+  },
+  "R-BALTIMORE-R006": {
+   "id": "R-BALTIMORE-R006",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Meade, report of 8 Oct 1863 (OR27-1-R006), the position of 1 July night",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R006, printed p. 116",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R006",
+   "page": 116,
+   "quote": [
+    "the right of the Twelfth Corps resting on a small stream at a point where it crossed the Baltimore pike"
+   ],
+   "file": null
+  },
+  "R-CHAMBERSBURG-CLR1D": {
+   "id": "R-CHAMBERSBURG-CLR1D",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021)",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan (Harman and Crist farm history) [held scan page marker(s): 51]",
+   "note": "The same report says the turnpike \"made\" the farms along it more valuable and that a toll gate and house stood on the Herbst farm by 1860.",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "was subdivided around the time of the construction of the Chambersburg Pike in 1812 during ownership by"
+   ],
+   "pdf_page_markers": [
+    51
+   ]
+  },
+  "R-CHAMBERSBURG-R035": {
+   "id": "R-CHAMBERSBURG-R035",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Lieut. Col. Rufus R. Dawes, 6th Wisconsin (OR27-1-R035), 1 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R035, printed p. 276",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R035",
+   "page": 276,
+   "quote": [
+    "When my line had reached a fence on the Chambersburg turnpike, about 40 rods from the line of the enemy, I ordered a fire by file."
+   ],
+   "file": null
+  },
+  "R-EMMITSBURG-R006": {
+   "id": "R-EMMITSBURG-R006",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Meade, report (OR27-1-R006), 2 July (Third Corps front)",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R006, printed p. 131",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R006",
+   "page": 131,
+   "quote": [
+    "videttes were thrown forward on the Emmitsburg road"
+   ],
+   "file": null
+  },
+  "R-HARRISBURG-R006": {
+   "id": "R-HARRISBURG-R006",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Meade, report (OR27-1-R006), 1 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R006, printed p. 115",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R006",
+   "page": 115,
+   "quote": [
+    "the junction of Ewell's corps, coming on the York and Harrisburg roads, which occurred between 1 and 2 p. m."
+   ],
+   "file": null
+  },
+  "R-TANEYTOWN-CLR-LRT": {
+   "id": "R-TANEYTOWN-CLR-LRT",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Little Round Top Cultural Landscape Report, Treatment & Management Plan, land history",
+   "locator": "land history of the Little Round Top tracts (OCR \"Li le Round Top\" elsewhere in the sentence) [held scan page marker(s): 19]",
+   "note": "A road named as a farm's address in 1840: the road existed then (the same sentence names George Bushman's purchase of 1861 \"on Taneytown Road\").",
+   "source_key": "NPS-CLR-LRT",
+   "file": "web/nps/NPS-CLR-LRT/NPS-CLR-LRT.txt",
+   "quote": [
+    "an 82-acre tract purchased by Jacob Weikert as part of his farm on Taneytown Road in 1840"
+   ],
+   "pdf_page_markers": [
+    19
+   ]
+  },
+  "R-TANEYTOWN-R017": {
+   "id": "R-TANEYTOWN-R017",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Capt. Lemuel B. Norton, Signal Corps (OR27-1-R017), evening of 3 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R017, printed p. 203",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R017",
+   "page": 203,
+   "quote": [
+    "the commanding general removed his headquarters to a strip of woods on the Taneytown road"
+   ],
+   "file": null
+  },
+  "R-TANEYTOWN-R057": {
+   "id": "R-TANEYTOWN-R057",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Col. Theodore B. Gates, 20th New York State Militia (OR27-1-R057), evening of 1 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R057, printed p. 321",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R057",
+   "page": 321,
+   "quote": [
+    "Reaching Cemetery Hill, the brigade was posted in line along the Taneytown road"
+   ],
+   "file": null
+  },
+  "R-WHEATFIELD-CLI-LRT": {
+   "id": "R-WHEATFIELD-CLI-LRT",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscapes Inventory: Little Round Top, Gettysburg NMP (2020), Chronology and Physical History",
+   "locator": "Chronology table, year 1829 [held scan page marker(s): 29]",
+   "note": "The inventory does not name the source of the date in this row (its chronology cites the CLR and the National Register documentation in general).",
+   "source_key": "NPS-CLI-LRT",
+   "file": "web/nps/NPS-CLI-LRT/NPS-CLI-LRT.txt",
+   "quote": [
+    "CE 1829 Built Wheatfield Road is built."
+   ],
+   "pdf_page_markers": [
+    29
+   ]
+  },
+  "R-YORK-HIST-1886": {
+   "id": "R-YORK-HIST-1886",
+   "mode": "txt",
+   "class_": "published",
+   "basis": "built_before",
+   "source": "History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886), Adams County part, \"Turnpikes\"",
+   "locator": "Adams County part, p. 49-50 (\"Turnpikes\")",
+   "note": "The text between the two anchors is the history's own paragraph (the York pike was organized in 1804, completed 15 Dec 1819, with two toll-gates in Adams County). The same paragraph charters the Gettysburg & Petersburg turnpike in 1807; the record RD-baltimore-pike equates that turnpike with the Baltimore Pike, a reading this table does NOT use (the 1886 text does not name the Baltimore Pike).",
+   "source_key": "HISTORY-ADAMS-1886",
+   "file": "town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt",
+   "quote": [
+    "The Gettysburg & York Pike road was organized 1804. At first it was the York & Susquehanna road, and in 1811 the provisions of the act were extended to the York & Gettysburg road. Jacob Cassat, Jacob Hahn and Jacob Metzger were the commissioners to report concerning the building of it. The road was only completed December 15, 1819."
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "R-YORK-R264": {
+   "id": "R-YORK-R264",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Maj. Thomas W. Osborn, Eleventh Corps artillery (OR27-1-R264), 1 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R264, printed p. 748",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R264",
+   "page": 748,
+   "quote": [
+    "which was engaged about three-fourths of a mile from the town and on the left of the York pike"
+   ],
+   "file": null
+  },
+  "RIDGE-ROT1-A": {
+   "id": "RIDGE-ROT1-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), Defense of Cemetery Ridge (Area 4)",
+   "locator": "Vol. I, Area 4 introduction, the artillery duel of 3 July [held scan page marker(s): 209]",
+   "note": "A wall of 1863 that divided two properties (the Angle wall is a pre-existing feature, PDF B.7.3).",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "including a low stone wall that divided the Leister and Frey properties that came to be known as The Angle."
+   ],
+   "pdf_page_markers": [
+    209
+   ]
+  },
+  "RIDGE-ROT1-B": {
+   "id": "RIDGE-ROT1-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), Defense of Cemetery Ridge (Area 4)",
+   "locator": "Vol. I, Area 4 introduction, \"The 1863 character\" [held scan page marker(s): 210]",
+   "note": "OCR as held (\"felds defned\"). The wall height and type of the record are the PDF's (about 24 in, critic); no height is taken from this passage.",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "The 1863 character of the Defense of Cemetery Ridge area included small to medium felds defned by a mixture of post and rail, worm, and stone and rider fencing, as well as stone walls."
+   ],
+   "pdf_page_markers": [
+    210
+   ]
+  },
+  "ROGERS-NY-1900": {
+   "id": "ROGERS-NY-1900",
+   "mode": "txt",
+   "class_": "published",
+   "basis": "stood_during",
+   "source": "New York Monuments Commission, Final Report on the Battlefield of Gettysburg (Albany, 1900), narrative of the third day",
+   "locator": "the narrative of 3 July (the held scan carries no page numbers in the text layer around it)",
+   "note": "The Thirteenth Vermont charged to \"the Rogers House on the Emmitsburg Road\" during the Confederate assault of 3 July. A second passage of the same book puts the first signal gun of the cannonade on \"the Emmitsburg Road near the Rogers House\" (printed p. 75).",
+   "source_key": "NY-GETTYSBURG-1900",
+   "file": "misc/finalreportonba01chatgoog_djvu.txt",
+   "quote": [
+    "About the same time a regiment in Doubleday's Division — the Thirteenth Vermont — charged forward to the Rogers House on the Emmitsburg Road, recapturing the guns of a Union battery"
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  },
+  "SHEADS-CLR-WAUD": {
+   "id": "SHEADS-CLR-WAUD",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021), caption of figure 1.38 (the sketch is by Alfred Waud, Library of Congress LC-DIG-ppmsca-21667)",
+   "locator": "PDF page 56 of the held scan, figure 1.38 caption (two columns interleaved by the text layer) [held scan page marker(s): 56]",
+   "note": "The caption describes a Waud drawing of the Seminary campus on and after 1 July 1863. The registry identifies the Sheads house of the 331 Buford Avenue footprint with the house named in the caption by name; the NPS Historic Study of the McPherson Farm also names \"the Robert Sheads house\" on the Chambersburg Pike on 1 July.",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "The building at left is the Sheads house. (Alfred Waud, \"Seminary nr. Gettysburg used as a"
+   ],
+   "pdf_page_markers": [
+    56
+   ]
+  },
+  "SLYDER-HSR-A": {
+   "id": "SLYDER-HSR-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Historic Structures Report, Part I, Slyder Farm Buildings, Gettysburg NMP (historical data by Frederick Tilberg, 11 Dec 1958; approved memorandum of 8 May 1959)",
+   "locator": "PDF page 9 of the held scan, \"5. Administrative Data a. Historic structures\" [held scan page marker(s): 9]",
+   "note": "The barn is \"believed to have been built about the same time\" (1852): a belief, so the barn is inferred; the house rests on a date-stone. The hog pen and the west section of the summer kitchen are \"pre-war\". Nothing in the report says a building was lost in the battle.",
+   "source_key": "NPS-HSR-SLYDER",
+   "file": "web/nps/NPS-HSR-SLYDER/NPS-HSR-SLYDER.txt",
+   "quote": [
+    "The Slyder house bears a date-stone of 1852. The barn structure of heavy beams tied with wooden pegs is believed to have been built about the same time. The hog pen and the west section of the summer kitchen are also of pre-war construction,"
+   ],
+   "pdf_page_markers": [
+    9
+   ]
+  },
+  "SNYDER-ROT2": {
+   "id": "SNYDER-ROT2",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume II (2018), Snyder Orchard Replanting",
+   "locator": "Vol. II, Area 11 (Rose-Snyder-Warfield), Snyder Orchard Replanting [held scan page marker(s): 100]",
+   "note": "The sentence is footnoted in the report (notes 20 and 21 follow in the same section; the report names the 1863 Bachelder, Cope and Elliott maps for the orchard). OCR \"fred\" for \"fired\" as held. Counter-fire \"damaged the farmstead\": damage, not a loss.",
+   "source_key": "NPS-CLR-ROT-V2",
+   "file": "web/nps/NPS-CLR-ROT-V2/NPS-CLR-ROT-V2.txt",
+   "quote": [
+    "The Snyder farmstead was incorporated into the Confederate battle line on Seminary Ridge and Confederate infantry and artillery occupied and fred from this site from July 2–4. Consequently, Union counter fre damaged the farmstead and Confederates used the buildings as emergency shelter."
+   ],
+   "pdf_page_markers": [
+    100
+   ]
+  },
+  "THOMPSON-CLR-A": {
+   "id": "THOMPSON-CLR-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021)",
+   "locator": "PDF page 45 of the held scan, \"Site History to 1863\" (Michael C. Clarkson, owner 1831/32-1846) [held scan page marker(s): 45]",
+   "note": "The two stone houses are the Mary Thompson house (Lee's headquarters) and the James Thompson house across the pike; the passage does not say which is which. The footnotes of the report cite the 1858 Hopkins map and the 1868-69 Warren map for the Thompson lots (note 37, held in the same file).",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "During the early 1830s, he erected two stone houses on Seminary Ridge at the east end of the farm (Thompson houses)."
+   ],
+   "pdf_page_markers": [
+    45
+   ]
+  },
+  "THOMPSON-CLR-B": {
+   "id": "THOMPSON-CLR-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021)",
+   "locator": "PDF page 90 of the held scan, \"Thompson and Dustman Lots\" (Site History 1863-1895) [held scan page marker(s): 90]",
+   "note": "The house was \"repaired\" after the battle, so it stood through it; the fence and the arbor are other objects (the record bld-thompson-house names the firewood fences, FEN-thompson, and an interior fire of 1896 which is not the battle).",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "After the battle, Mary Thompson's small stone house along Chambersburg Pike was repaired and the whitewashed picket fence was rebuilt, but the grape arbor facing the road was not (fig. 1.68)."
+   ],
+   "pdf_page_markers": [
+    90
+   ]
+  },
+  "WARFIELD-NPS-WEB": {
+   "id": "WARFIELD-NPS-WEB",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Warfield House, Gettysburg NMP (nps.gov page captured 2026-12-20), \"History of the Warfield Farm\"",
+   "locator": "nps.gov/gett Warfield House page [held scan page marker(s): 1, 1]",
+   "note": "The page also says the farm was \"purchased within a year of the battle\" (which of the dates it measures from is not clear: the sentence is not used) and that \"the 1868 Warren map depicts where the Warfield house is located\". Damage and theft are recorded (a claim of $516); no loss of the house.",
+   "source_key": "NPSGOV-WARFIELD-HOUSE",
+   "file": "web/nps/pages/NPSGOV-WARFIELD-HOUSE@2026-12-20/NPSGOV-WARFIELD-HOUSE@2026-12-20.txt",
+   "quote": [
+    "During the Battle of Gettysburg in July, 1863 the small 1 ½ story tall, two-room stone farmhouse belonged to James Warfield, his wife Eliza, and their family. Purchased within a year of the battle, Warfield operated a successful blacksmith shop in Adams County. The Warfields were members of Gettysburg's African American community. As the Confederate Army approached, they fled, fearful of capture. The Warfield family returned to find their property damaged and their belongings taken by the two armies",
+    "Confederate troops occupied the Warfield property on the afternoon of July 2, 1863"
+   ],
+   "pdf_page_markers": [
+    1,
+    1
+   ]
+  }
+ },
+ "open": [
+  {
+   "key": "culp-farm",
+   "ids": [
+    "bld-henry-culp-farm",
+    "STR-CULP-HOUSE1",
+    "STR-CULP-OUTBUILDING1",
+    "STR-CULP-OUTBUILDING2",
+    "STR-CULP-OUTBUILDING3",
+    "STR-CULP-OUTBUILDING4"
+   ],
+   "why": "No held non-lead source dates a building of the Henry (or William) Culp farm before 1 July 1863: the Record of Treatment says \"the Henry Culp Farm property bounded by the farm buildings complex\" (present tense) and that Colonel Avery slept under an apple tree at the farm on 1 July; the HABS records of the Culp house (built after 1800, before 1866) and the Culp barn are not held (the web/nps/NPS-HABS-pa1817..1820 folders are empty).",
+   "what": "the Culp farm house and its four Warren-plate buildings"
+  },
+  {
+   "key": "lady-farm",
+   "ids": [
+    "bld-daniel-lady-farm"
+   ],
+   "why": "The farm is named as Lee's night quarters (\"Lady's Farm on Hanover road\", C-042 essay) and in the field lists of the CLI; no held text describes or dates a building.",
+   "what": "the Daniel Lady farm"
+  },
+  {
+   "key": "biggs-house",
+   "ids": [
+    "bld-biggs-house"
+   ],
+   "why": "The Biggs house is named in the NPS Administrative History (a farm group of the 1930s repairs; \"the four room Biggs house\" of 1940) and the CLI-Landscape field list; nothing held dates it before 1863.",
+   "what": "the Biggs (Basil Biggs) house"
+  },
+  {
+   "key": "burns-house",
+   "ids": [
+    "bld-burns-house"
+   ],
+   "why": "John Burns's house is not described in any held text before the NPS McPherson study (which says he \"escaped ... by crawling to his own home\"); the record says it is gone.",
+   "what": "the John Burns house"
+  },
+  {
+   "key": "herbst-farm",
+   "ids": [
+    "bld-herbst"
+   ],
+   "why": "The First Day CLR says \"the battle-era Herbst and McPherson farms\" and describes a log house built about 1798 and a bank barn, but its text layer interleaves the two columns of that page, so no contiguous quote of the sentence can be cut (a two-column rebuild from the PDF, as the roads lane did, was not made); the Record of Treatment (Vol. I, Herbst Orchard Replanting) quotes an advertisement of 1857 for the sale of the 160-acre Jacob Herbst farm that names \"a fine apple orchard\" as an improvement (an orchard, not a building) and calls the standing building \"the Herbst Barn\" in the present tense; the record's own text is \"House/barn specifics: open gap\".",
+   "what": "the Herbst farm house and barn"
+  },
+  {
+   "key": "wentz-farm",
+   "ids": [
+    "bld-wentz-farm",
+    "STR-WENTZ-HOUSE1",
+    "STR-WENTZ-OUTBUILDING1",
+    "STR-WENTZ-OUTBUILDING2"
+   ],
+   "why": "The state of the farm's buildings is contested, so a \"stood unchanged\" row would contradict a source: the 2nd New Hampshire's history says the Wentz barn was \"consumed\" by flames on 2 July, the NPS historian (A Common Pride and Fame, Part II) finds no other verification and reads it as damaged but intact on 3 July; the NPS Administrative History (1940 memorandum) lists the present Wentz house among three houses of post-war construction (the 1863 log house is gone).",
+   "what": "the Wentz farm (record, log house site, two Warren-plate buildings)"
+  },
+  {
+   "key": "trostle-farm",
+   "ids": [
+    "STR-TROSTLE-SUMMER_KITCHEN1",
+    "STR-TROSTLE-HOG_PEN1"
+   ],
+   "why": "The summer kitchen was \"under construction during the battle\" (CLI Emmitsburg Road Ridge; a photograph): its state changes inside the window, so no \"stood unchanged\" row; the log hog pen is seen in a photograph taken after the battle (O'Sullivan, July 1863) and no held text dates it before 1 July (the CLI says a hog pen was added about 1910, another building).",
+   "what": "the Trostle summer kitchen and hog pen"
+  },
+  {
+   "key": "rose-sherfy-outbuildings",
+   "ids": [
+    "STR-ROSE-OUTBUILDING2",
+    "STR-SHERFY-OUTBUILDING1"
+   ],
+   "why": "Each is a single symbol of the 1868-69 Warren plate (a survey made five years after the battle, which cannot date a building before July 1863); no held text names or dates the building.",
+   "what": "the Rose and Sherfy Warren-plate buildings"
+  },
+  {
+   "key": "jweikert-schultz-houses",
+   "ids": [
+    "STR-JWEIKERT-HOUSE1",
+    "STR-TOWN-SCHULTZ_HOUSE"
+   ],
+   "why": "John Weikert: the CLI Little Round Top names the farm lane (1841) and the owner of the tracts, and the CLR LRT puts a soldier \"on the John Weikert property\"; no held text describes or dates the house. Schultz (Shultz) house: the held Pickett's Charge CLI (the file the registry cites as NPS-CLI-PICKETT) names Elizabeth Shultz among the owners \"on the eve of the battle\" and a site tablet, but prints no entry for the house: the registry's \"built 1837 (raised 1890s)\" is not in the held text (searched \"1837\", \"Schultz\", \"Shultz\").",
+   "what": "the John Weikert and Schultz houses (no record)"
+  },
+  {
+   "key": "fen-damage-records",
+   "ids": [
+    "FEN-mccreary-house",
+    "FEN-thompson",
+    "FEN-warfield"
+   ],
+   "why": "The records already carry a change of state in the window (FEN-thompson \"Burned for firewood\", FEN-warfield \"Claimed lost\", FEN-mccreary-house bullet holes seen in a photograph of about 1890) with the date open (register EG-0049): by DEC-CIN16-SCHED-1 an object whose state is said to have changed gets no \"stood unchanged\" row.",
+   "what": "the three fences with a recorded change"
+  },
+  {
+   "key": "other-roads",
+   "ids": [
+    "RD-other-roads",
+    "RD-015",
+    "RD-016",
+    "RD-022"
+   ],
+   "why": "RD-other-roads names ten roads, the Plum Run crossings and the other Rock Creek bridges in one record: no row can say all stood on the evidence of a few. RD-015 (Fairfield Road at the Peach Orchard, now Millerstown Road) is a section the Official Records passages (Dawes, Meade) do not locate; RD-016 (Granite Schoolhouse Lane): no held text; RD-022 (Hunterstown Road): 0 hits in the Official Records, existence \"to be confirmed on the period map\".",
+   "what": "the aggregate record and three road sections"
+  },
+  {
+   "key": "crossings",
+   "ids": [
+    "BR-002",
+    "BR-004",
+    "BR-006",
+    "BR-007",
+    "BR-009",
+    "BR-011",
+    "BR-013",
+    "BR-015",
+    "RL-002"
+   ],
+   "why": "A crossing marker is \"the crossing of the catalogued road centreline with the stream, not a structure outline\": a bridge or ford is a different object from its road. No held text dates the Rock Creek, Stevens Run or Willoughby Run crossings, and the unfinished railroad grade (RL-002) is not the operating railroad of the record RD-gettysburg-railroad (S-076). Proposal (c): a crossing should be judged through its road record.",
+   "what": "eight crossings and the unfinished railroad grade"
+  }
+ ]
+}

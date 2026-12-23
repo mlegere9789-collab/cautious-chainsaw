@@ -1,0 +1,99 @@
+{
+ "subject": "thompson-house",
+ "row": {
+  "id": "S-092",
+  "object_printed": "Thompson house (Lee's headquarters, Chambersburg Pike) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "bld-thompson-house"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "NPS-CLR-1STDAY"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: THOMPSON-CLR-A [nps, built_before]; THOMPSON-CLR-B [nps, stood_during]. Clarkson built two stone houses on Seminary Ridge in the early 1830s (the Mary Thompson house and the James Thompson house); the Mary Thompson house was repaired after the battle. Covers (own evidence): STR-TOWN-THOMPSON_HOUSE. Not scheduled here (damage and use are not a change of existence): the fences burned for firewood (FEN-thompson, no date), windows smashed and the hog pen and stable damaged (the widow's claim); an interior fire of 1896 is after the window; the house was \"repaired\" after the battle.",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "THOMPSON-CLR-A",
+   "THOMPSON-CLR-B"
+  ],
+  "covers": [
+   "STR-TOWN-THOMPSON_HOUSE"
+  ],
+  "shares_id_only": [],
+  "unscheduled": "the fences burned for firewood (FEN-thompson, no date), windows smashed and the hog pen and stable damaged (the widow's claim); an interior fire of 1896 is after the window; the house was \"repaired\" after the battle"
+ },
+ "record_added": null,
+ "record_schedule_rows": {
+  "bld-thompson-house": [
+   "S-092"
+  ]
+ },
+ "d3_links": {},
+ "evidence": [
+  {
+   "id": "THOMPSON-CLR-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021)",
+   "locator": "PDF page 45 of the held scan, \"Site History to 1863\" (Michael C. Clarkson, owner 1831/32-1846) [held scan page marker(s): 45]",
+   "note": "The two stone houses are the Mary Thompson house (Lee's headquarters) and the James Thompson house across the pike; the passage does not say which is which. The footnotes of the report cite the 1858 Hopkins map and the 1868-69 Warren map for the Thompson lots (note 37, held in the same file).",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "During the early 1830s, he erected two stone houses on Seminary Ridge at the east end of the farm (Thompson houses)."
+   ],
+   "pdf_page_markers": [
+    45
+   ]
+  },
+  {
+   "id": "THOMPSON-CLR-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021)",
+   "locator": "PDF page 90 of the held scan, \"Thompson and Dustman Lots\" (Site History 1863-1895) [held scan page marker(s): 90]",
+   "note": "The house was \"repaired\" after the battle, so it stood through it; the fence and the arbor are other objects (the record bld-thompson-house names the firewood fences, FEN-thompson, and an interior fire of 1896 which is not the battle).",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "After the battle, Mary Thompson's small stone house along Chambersburg Pike was repaired and the whitewashed picket fence was rebuilt, but the grape arbor facing the road was not (fig. 1.68)."
+   ],
+   "pdf_page_markers": [
+    90
+   ]
+  }
+ ]
+}
