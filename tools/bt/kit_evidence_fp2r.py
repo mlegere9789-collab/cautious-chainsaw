@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 CODES = ('NOTE_REPORT_TITLE_WRONG', 'NOTE_OR_PART_WRONG', 'SIDEARM_LONG_ARM', 'ANCHOR_OTHER_BATTERY', 'ASOF_END_CALENDAR', 'NOTE_LINE_ID_POINTER', 'DOC_NOTE_SEQUENCE_DAY', 'SHARE_NOT_PRINTED')
-ADVISORY_CODES = ('SHARE_NOT_PRINTED',)       # NOTE_LINE_ID_POINTER promoted to error (DEC-PROMOTE-FP2): the 26 groups hold no hit
+ADVISORY_CODES = ()          # SHARE_NOT_PRINTED promoted to error by the coordinator after the FP4 clean-up (DEC-FP4-PROMOTE)
 LINE_CODES = CODES
 GROUP_CODES = ()
 _STATE = {}
