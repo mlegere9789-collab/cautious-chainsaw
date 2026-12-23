@@ -50,7 +50,7 @@ def line_findings(o):
         out.append(('FP2Q_KEY_CAPTURED_OR_MISSING', "the note glosses the double dagger as 'captured or missing': the key printed under each page of the roster says only 'Captured at Gettysburg'"))
     if _DENIED.search(note) and _LAYER_READS.search(note):
         out.append(('FP2Q_NAME_PRINTED_AND_DENIED', "the note says the quote does not print the name and also that the text layer reads %r in the row: the row prints the name (damaged by the layer); say what the layer prints and what the scan prints" % _LAYER_READS.search(note).group(1)))
-    if 'The unit was not engaged on 1 July (below).' in note:
+    if re.search(r'the unit was not engaged on 1 July \(below\)\.', note, re.I):
         out.append(('FP2Q_STALE_UNIT_SENTENCE', "the note says 'The unit was not engaged on 1 July (below).' before the same sentence in full: say it once"))
     elif ' No loss of this unit is dated 1 July: as_of starts on 2 July' in note and '/' not in str(o.get('as_of') or ''):
         out.append(('FP2Q_STALE_UNIT_SENTENCE', "the note closes with 'No loss of this unit is dated 1 July: as_of starts on 2 July ...' on a line whose as_of is the single day: the sentence belongs to a span that starts on 1 July"))
