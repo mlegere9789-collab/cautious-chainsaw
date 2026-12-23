@@ -1,0 +1,60 @@
+{
+ "batch": "b007",
+ "reader": "first reader FP4",
+ "lines": 68,
+ "counts": {
+  "ok": 55,
+  "defect": 9,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-5c:0095",
+  "us-1c:0670",
+  "us-2c-2d3d:0207",
+  "us-2c-1d:0377",
+  "cs-art-1c:0131",
+  "us-2c-2d3d:0327",
+  "us-1c:0003",
+  "us-1c:0013",
+  "us-art-corps:0369"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0126",
+  "cs-anderson:0161",
+  "cs-anderson:0230",
+  "us-1c:0287"
+ ],
+ "unreadable": [],
+ "by_sample": {
+  "fam": {
+   "ok": 30,
+   "defect": 4,
+   "borderline": 3
+  },
+  "ctl": {
+   "defect": 5,
+   "borderline": 1,
+   "ok": 25
+  },
+  "chg": {}
+ },
+ "families_seen": {
+  "damaged_quote_silent_note": [
+   "us-1c:0670",
+   "us-2c-2d3d:0207",
+   "us-2c-1d:0377",
+   "us-1c:0003"
+  ],
+  "ocr_corrected_name_without_image_read_300dpi_crop": [
+   "us-5c:0095",
+   "us-1c:0013",
+   "us-art-corps:0369"
+  ],
+  "printed_page_null_scan_held": [
+   "cs-art-1c:0131",
+   "us-2c-2d3d:0327"
+  ]
+ },
+ "notes": "All 68 lines read against the text layer and, for every figure, name, ordinal or page claim, against a 300 dpi render of the held scan (OR27-1/2 PDFs and the held state-volume, Fox, Alexander and Minnesota PDFs). No scan was missing. OR27-1 p.450 21-vs-31 family: no line of this batch quotes the figure. Column sums were used to settle blotted cells (us-2c-2d3d:0126, abstract rows of p.152)."
+}
