@@ -1,0 +1,43 @@
+{
+ "batch": "b019",
+ "lines": 68,
+ "sample": "all chg (lines edited by the FP1 fix lanes)",
+ "counts": {
+  "ok": 54,
+  "defect": 6,
+  "borderline": 7,
+  "unreadable": 1
+ },
+ "defect_ids": {
+  "us-2c-1d:0408": "value.items[0].note says the brigade stood \"in column of regiments in close order with bared heads\" \"for the absolution\"; Stewart p.101 prints no \"absolution\": the sentence runs \"while their Chaplain-priest, Father Corby, stood up",
+  "us-2c-1d:0384": "note says the letter of 31 July 1863 was written by \"The regiment's adjutant (J. W. Muffly)\". The passage (p.96) stands in \"THE COLONEL'S STORY. By Gen. James A. Beaver\" (heading p.91): the writer of \"On the 31st of July, I wrote\"",
+  "us-2c-1d:0328": "note says the book prints \"712 on 6 February 1862 (p. 33)\". The sentence \"The strength of the regiment on February 6th, was 712, and there were twenty-one reported sick\" is the last text but one of p.32: scan leaf 52 prints it on ",
+  "us-2c-1d:0418": "printed_page 21 (and the note \"the page is read from the running head ... 21 stands in the officers' list just before\") is not the page the scan prints the quote on. The \"Regimental Engagements\" text is on an unnumbered chapter-op",
+  "us-2c-2d3d:0371": "The review of the Second Corps is dated 6 March 1863 in value.note (\"at the review of the Second Corps on 6 March 1863\"), in as_of 1863-03-06 and in the note. Sawyer p.104 prints \"On the 5th of March he reviewed the Second Corps\" ",
+  "us-2c-2d3d:0384": "the note dates the entry from McDermott \"(McDermott, p. 34)\": the sentence \"the aggregate strength of the regiment on entering the field the morning of July 2d was 258\" is printed on p.33 of the held scan (leaf 49, head \"33\"; p.34"
+ },
+ "borderline_ids": {
+  "us-2c-1d:0379": "missing_conflict_key",
+  "us-2c-1d:0380": "missing_conflict_key",
+  "us-2c-2d3d:0566": "value_items_outside_field",
+  "us-2c-2d3d:0326": "as_of_narrower_than_source",
+  "us-2c-2d3d:0516": "documented_tier_carries_other_source_fact",
+  "us-2c-2d3d:0432": "share_unsupported",
+  "us-3c-1d:0372": "share_not_printed"
+ },
+ "unreadable": {
+  "us-2c-2d3d:0565": "scan of Seville (historyoffirstre00sevi) not held; the day digit of 'i8th' cannot be checked"
+ },
+ "siblings_to_check": {
+  "us-2c-2d3d:0371": [
+   "us-2c-2d3d:0369",
+   "us-2c-2d3d:0370"
+  ],
+  "us-2c-1d:0379": [
+   "us-2c-1d:0380",
+   "us-2c-1d:0381"
+  ]
+ },
+ "method": "every quote located in the held text layer at its offset; every digit, ordinal, day and name that decides a claim read on a 100-330 dpi render of the held scan (Mulholland, Stewart, Muffly, Frederick, Hall, Sawyer, Banes, Cowtan, Ford, Smith, Page, Kepler, Walker, McDermott, Stevens); cross-citations checked in the held OR27-1 text and in PA at Gettysburg vol. 2. Scans NOT held: Bruce (20th Mass.), Seville (1st Del.), Murphy (1st Del.), Ward (106th Pa.): those lines read in the text layer only, said in each row.",
+ "note": "scan renders were kept in a private scratchpad subdirectory and deleted"
+}
