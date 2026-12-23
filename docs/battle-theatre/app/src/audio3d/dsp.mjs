@@ -52,10 +52,14 @@ export function rmsOf(buf, a = 0, b = buf.length) { let s = 0; for (let i = a; i
 export function normalize(buf, target = 1) { const p = peakOf(buf); if (p > 0) { const g = target / p; for (let i = 0; i < buf.length; i++) buf[i] *= g; } return buf; }
 /** Fade the last `ms` milliseconds to zero so a finished buffer never ends in a click. */
 export function fadeOut(buf, sr, ms = 20) { const n = Math.min(buf.length, Math.round(ms * sr / 1000)); for (let i = 0; i < n; i++) buf[buf.length - 1 - i] *= i / n; return buf; }
-/** Make a loop seamless by cross-fading the last `xf` seconds into the first `xf` seconds. Returns a buffer shortened by xf. */
+/** Remove the mean (DC offset) of a buffer in place. For loops (no start-from-zero requirement). */
+export function removeMean(buf) { let m = 0; for (let i = 0; i < buf.length; i++) m += buf[i]; m /= Math.max(1, buf.length); for (let i = 0; i < buf.length; i++) buf[i] -= m; return buf; }
+/** Remove DC with a 2nd-order high-pass (default 20 Hz) in place: for one-shots, which must still start from zero. */
+export function dcBlock(buf, sr, fc = 20) { const f = biquad('hp', fc, 0.7071, sr); for (let i = 0; i < buf.length; i++) buf[i] = f(buf[i]); return buf; }
+/** Make a loop seamless by cross-fading (equal power) the last `xf` seconds into the first `xf` seconds. Returns a buffer shortened by xf. */
 export function makeLoop(buf, sr, xf = 0.25) {
   const n = Math.round(xf * sr), L = buf.length - n, o = buf.slice(0, L);
-  for (let i = 0; i < n; i++) { const t = i / n; o[i] = o[i] * t + buf[L + i] * (1 - t); }
+  for (let i = 0; i < n; i++) { const t = i / n, a = Math.sin(t * Math.PI / 2), b = Math.cos(t * Math.PI / 2); o[i] = o[i] * a + buf[L + i] * b; }   // equal-power: a linear fade of two uncorrelated noises dips 3 dB in the middle (audio audit 2026-12-24 measured 2.7 to 6 dB dips at 0.2 s into every noise loop)
   return o;
 }
 /** Sum a list of [buffer, offsetSamples, gain]. */

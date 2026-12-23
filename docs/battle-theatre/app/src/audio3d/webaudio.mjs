@@ -5,7 +5,8 @@
 //   echo taps: extra delayed BufferSource copies (ridge reflections), low-passed, panned at the reflector's azimuth -> dryBus
 //   dryBus -> reverbSend -> ConvolverNode (procedural impulse response, RT60 from the terrain) -> wetBus
 //   beds: ambient loops (insects, birds, rain, wind) and the statistical bed of folded shots (looped noise through a band-pass, gain automated per 100 ms)
-//   master: dryBus + wetBus -> trim -> DynamicsCompressor used as a limiter -> destination
+//   master: dryBus + wetBus -> trim -> DynamicsCompressor (limiter) -> ceiling (WaveShaper soft clip, ceiling -1.5 dBFS) -> destination
+//   The DynamicsCompressor alone is not a limiter (ratio 12, automatic make-up gain): the audio audit of 2026-12-24 measured +0.9 dBFS for one Napoleon at 500 m and +4.8 dBFS for a battery at 30 m, i.e. digital overs; the ceiling stage removes them.
 //
 // Clock: plans carry battle seconds. wall = ctx.currentTime + (tArrive - battleNow) / warp. `outputLatency` is exposed so the animation can draw for the audio being heard (FIRE_EVENT.md).
 // The engine never creates more than budget.maxVoices sources at once; the plan's allocate() has already decided who is individually sounded, and the UI text says so honestly.
@@ -17,6 +18,14 @@ export function makeImpulseResponse(ctx, { seconds = 2.4, rt60 = 2.4, seed = 1, 
   return buf;
 }
 
+/** Soft-clip curve for the output ceiling: identity up to `knee`, then a tanh knee that approaches `ceiling` and never exceeds it. The curve covers inputs -range..+range (the WaveShaper sees input/range). Odd-symmetric, monotonic. */
+export function makeCeilingCurve({ ceiling = 0.841, knee = 0.56, range = 4, n = 8193 } = {}) {
+  const c = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const x = (i / (n - 1) * 2 - 1) * range, a = Math.abs(x), y = a <= knee ? a : knee + (ceiling - knee) * Math.tanh((a - knee) / (ceiling - knee)); c[i] = x < 0 ? -y : y; }
+  return c;
+}
+export const CEILING = Object.freeze({ ceiling: 0.841, knee: 0.56, range: 4 });     // 0.841 = -1.5 dBFS sample ceiling, so the true peak stays under the EBU R128 recommendation of -1 dBTP without oversampling
+
 export class Audio3DEngine {
   constructor({ ctx, bank, planner, labelMode = 'pdf', budget = {}, trimDb = 22, log = null }) {
     this.ctx = ctx; this.bank = bank; this.planner = planner; this.labelMode = labelMode; this.log = log;
@@ -26,7 +35,8 @@ export class Audio3DEngine {
     this.convolver = c.createConvolver(); this.convolver.buffer = makeImpulseResponse(c, {});
     this.trim = c.createGain(); this.trim.gain.value = 1; this.limiter = c.createDynamicsCompressor();
     Object.assign(this.limiter.threshold, { value: -10 }); Object.assign(this.limiter.knee, { value: 6 }); Object.assign(this.limiter.ratio, { value: 12 }); Object.assign(this.limiter.attack, { value: 0.003 }); Object.assign(this.limiter.release, { value: 0.25 });
-    this.dryBus.connect(this.trim); this.dryBus.connect(this.reverbIn); this.reverbIn.connect(this.convolver); this.convolver.connect(this.wetBus); this.wetBus.connect(this.trim); this.trim.connect(this.limiter); this.limiter.connect(c.destination);
+    this.ceilPre = c.createGain(); this.ceilPre.gain.value = 1 / CEILING.range; this.ceiling = c.createWaveShaper(); this.ceiling.curve = makeCeilingCurve(CEILING); this.ceiling.oversample = 'none';   // 'none': the 2x and 4x oversamplers add 2.7 and 4 ms of latency and, in Chromium, silenced a quiet pulse in the audit; below the knee the curve is the identity, so there is nothing to alias
+    this.dryBus.connect(this.trim); this.dryBus.connect(this.reverbIn); this.reverbIn.connect(this.convolver); this.convolver.connect(this.wetBus); this.wetBus.connect(this.trim); this.trim.connect(this.limiter); this.limiter.connect(this.ceilPre); this.ceilPre.connect(this.ceiling); this.ceiling.connect(c.destination);
     this.beds = new Map(); this.bedNoise = null; this.foldedBed = null;
   }
   async resume() { if (this.ctx.state === 'suspended') await this.ctx.resume(); }
@@ -92,7 +102,7 @@ export class Audio3DEngine {
   /** Statistical bed of folded shots: looped band-limited noise whose level / direction follow the 100 ms bed events of planner.allocate(). */
   scheduleFoldedBed(bed, trimDb = 22) {
     const c = this.ctx; if (!bed.length) return;
-    if (!this.foldedBed) { const n = Math.round(c.sampleRate * 2), ab = c.createBuffer(1, n, c.sampleRate), d = ab.getChannelData(0), rng = makeRng(77); for (let i = 0; i < n; i++) d[i] = rng() * 2 - 1;
+    if (!this.foldedBed) { const n = Math.round(c.sampleRate * 2), ab = c.createBuffer(1, n, c.sampleRate), d = ab.getChannelData(0), rng = makeRng(77); let mean = 0; for (let i = 0; i < n; i++) { d[i] = rng() * 2 - 1; mean += d[i]; } mean /= n; for (let i = 0; i < n; i++) d[i] -= mean;   // mean removed: the 2 s noise loop carried a DC offset of about 0.2 percent that the bed gain turned into a 0.3 to 0.8 percent offset on the output (audio audit 2026-12-24)
       const src = c.createBufferSource(); src.buffer = ab; src.loop = true; const bp = c.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 2000; const g = c.createGain(); g.gain.value = 0; const p = c.createStereoPanner(); src.connect(bp); bp.connect(g); g.connect(p); p.connect(this.dryBus); src.start(); this.foldedBed = { src, bp, g, p }; }
     const f = this.foldedBed;
     for (const b of bed) { const w = Math.max(c.currentTime, this.wallTime(b.t)); f.g.gain.linearRampToValueAtTime(Math.pow(10, (b.levelDb - 140 + trimDb) / 20) * 0.5, w); f.bp.frequency.setValueAtTime(Math.max(300, Math.min(9000, b.fc)), w); f.p.pan.linearRampToValueAtTime(Math.max(-1, Math.min(1, Math.sin(b.az) * (1 - b.spread))), w); }

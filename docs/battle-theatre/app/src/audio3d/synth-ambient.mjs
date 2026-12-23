@@ -1,7 +1,7 @@
 // Procedural ambience: night insects, dawn birds, rain, thunder, wind. All tier plausible-procedural unless a line says otherwise; they are the "woods without events are
 // silent except documented ambient sound (weather, insects, birds ...), otherwise procedural and tagged" rule of PDF Section S.4.
 // What is documented about the weather on 1-4 July is in environment/weather_timeline.json (Jacobs readings, secondary): thunderstorm about 18:00 on 3 July, showers on 4 July.
-import { makeRng, whiteNoise, pinkNoise, filt, applyEnv, addInto, normalize, fadeOut, makeLoop, TAU, clamp, lerp } from './dsp.mjs';
+import { makeRng, whiteNoise, pinkNoise, filt, applyEnv, addInto, normalize, fadeOut, makeLoop, removeMean, TAU, clamp, lerp } from './dsp.mjs';
 
 /** Snowy-tree-cricket chirp rate from temperature, Dolbear's law as usually quoted: T_F = 50 + (N14 - 40)/4, N14 = chirps in 14 s. Inferred (recalled, not sourced here); used only to make the texture faster in warm air. */
 export const chirpsPerSecond = (tF) => Math.max(0.5, (4 * (tF - 50) + 40) / 14);
@@ -21,10 +21,10 @@ export function birdsong(sr, seed, seconds = 14, { density = 0.5 } = {}) {
   const rng = makeRng(seed ^ 0xb12d), len = Math.round(seconds * sr), o = new Float32Array(len);
   const phrases = Math.round(seconds * (0.25 + 0.6 * density));
   for (let p = 0; p < phrases; p++) {
-    let t = rng() * (seconds - 2); const notes = 3 + Math.floor(rng() * 6), base = 2200 + rng() * 3200, swing = 0.7 + rng() * 1.2;
+    let t = rng() * seconds; const notes = 3 + Math.floor(rng() * 6), base = 2200 + rng() * 3200, swing = 0.7 + rng() * 1.2;
     for (let k = 0; k < notes; k++) {
       const dur = 0.05 + rng() * 0.12, f0 = base * (1 + (rng() - 0.5) * 0.5), f1 = f0 * (rng() < 0.5 ? swing : 1 / swing), m = Math.round(dur * sr), at = Math.round(t * sr); let ph = 0;
-      for (let i = 0; i < m && at + i < len; i++) { const u = i / m, f = lerp(f0, f1, u); ph += TAU * f / sr; const env = Math.sin(Math.PI * u) ** 1.5; o[at + i] += (Math.sin(ph) + 0.25 * Math.sin(2 * ph)) * env * 0.5; }
+      for (let i = 0; i < m; i++) { const u = i / m, f = lerp(f0, f1, u); ph += TAU * f / sr; const env = Math.sin(Math.PI * u) ** 1.5; o[(at + i) % len] += (Math.sin(ph) + 0.25 * Math.sin(2 * ph)) * env * 0.5; }   // wraps round the loop end (audit 2026-12-24: phrases started in the first seconds-2 only, which left a systematic 2 s gap at every repeat)
       t += dur + 0.03 + rng() * 0.07;
     }
   }
@@ -54,5 +54,5 @@ export function thunderRoll(sr, seed, seconds = 9, near = 0.5) {
 export function windBed(sr, seed, seconds = 12, ms = 2) {
   const rng = makeRng(seed ^ 0x11d5), n = Math.round(seconds * sr), x = filt(pinkNoise(n, rng), 'lp', 200 + 140 * ms, 0.7, sr), o = new Float32Array(n);
   for (let i = 0; i < n; i++) { const t = i / sr; o[i] = x[i] * (0.6 + 0.4 * Math.sin(TAU * 0.13 * t + 0.7) * Math.sin(TAU * 0.07 * t + 2)); }
-  const lp = makeLoop(o, sr, 0.5); normalize(lp, 1); return { buf: lp, loop: true, mainAtSamples: 0 };
+  removeMean(o); const lp = makeLoop(o, sr, 0.5); normalize(lp, 1); return { buf: lp, loop: true, mainAtSamples: 0 };   // audit 2026-12-24: DC removed (0.6 percent of full scale)
 }
