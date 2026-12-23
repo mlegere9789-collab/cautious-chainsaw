@@ -1,0 +1,30 @@
+{
+ "batch": "b013",
+ "lines": 68,
+ "ok": 52,
+ "defect": 6,
+ "borderline": 10,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-2c-2d3d:0251",
+  "us-2c-2d3d:0271",
+  "us-1c:0340",
+  "us-1c:0341",
+  "us-1c:0384",
+  "us-1c:0385"
+ ],
+ "borderline_ids": [
+  "us-2c-1d:0188",
+  "us-2c-2d3d:0244",
+  "us-2c-2d3d:0250",
+  "us-2c-2d3d:0267",
+  "us-2c-2d3d:0268",
+  "us-2c-2d3d:0270",
+  "us-3c-1d:0158",
+  "us-2c-2d3d:0275",
+  "us-2c-1d:0185",
+  "us-2c-2d3d:0282"
+ ],
+ "unreadable_notes": "none unreadable; Bates vol.2 (71st/72nd PA rolls) is held only as OCR text, the scan is not held, so the days read there (us-2c-2d3d:0267, 0268, 0270) are recorded as borderline, not defect",
+ "method": "all 68 lines are OR27-1 p.189-191 officer-list entries; pp.189, 190, 191 rendered at 300 dpi (pdf 213-215) and every name, rank, regiment number and state heading read by eye; day claims checked against the cited reports (tools/bt/or27_find.py --verify and raw text) and held regimental histories/rolls (Bates vol.3 and vol.4 scans, Banes, Ward, Kepler, Willson, NYG, Child, Chamberlin, Fox, Hussey, Quiner, MN-1ST-1916, ME-GB-1898)"
+}
