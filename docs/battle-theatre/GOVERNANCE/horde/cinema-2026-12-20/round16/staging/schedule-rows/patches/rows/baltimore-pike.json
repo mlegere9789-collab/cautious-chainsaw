@@ -1,0 +1,86 @@
+{
+ "subject": "baltimore-pike",
+ "row": {
+  "id": "S-105",
+  "object_printed": "Baltimore Pike (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "RD-baltimore-pike"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "OR27-1"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-BALTIMORE-R006 [official, stood_during]. Meade (OR27-1-R006 p. 116) places the right of the Twelfth Corps \"at a point where it crossed the Baltimore pike\". The record's \"chartered 1807 as the Gettysburg and Petersburg Turnpike\" is the PDF's and is NOT supported by any held text (the 1886 history charters that turnpike in 1807 but does not equate it with the Baltimore Pike): not used. Covers (own evidence): RD-001. Not scheduled here (damage and use are not a change of existence): none.",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: official)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "R-BALTIMORE-R006"
+  ],
+  "covers": [
+   "RD-001"
+  ],
+  "shares_id_only": [],
+  "unscheduled": "none"
+ },
+ "record_added": null,
+ "record_schedule_rows": {
+  "RD-baltimore-pike": [
+   "S-105"
+  ]
+ },
+ "d3_links": {
+  "RD-001": {
+   "rec": "RD-baltimore-pike",
+   "part": null,
+   "state_id": "RD-baltimore-pike"
+  }
+ },
+ "evidence": [
+  {
+   "id": "R-BALTIMORE-R006",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Meade, report of 8 Oct 1863 (OR27-1-R006), the position of 1 July night",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R006, printed p. 116",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R006",
+   "page": 116,
+   "quote": [
+    "the right of the Twelfth Corps resting on a small stream at a point where it crossed the Baltimore pike"
+   ],
+   "file": null
+  }
+ ]
+}

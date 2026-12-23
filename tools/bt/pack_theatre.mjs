@@ -399,6 +399,34 @@ export function scrubMakerMembers(text, name = 'a file') {
 }
 
 // ---- deterministic zip (stored order = sorted, fixed timestamp 1980-01-01, deflate level 9)
+// Names that break on Windows or in a case-insensitive extraction (the same rules as tools/release/windows_zip_audit.py name_findings and collision_findings): reserved device names with or
+// without an extension, a trailing dot or space, the characters < > : " | ? * \\ and control characters, an empty or dot component, a path over 240 UTF-16 units (260 minus a 20 character extraction
+// folder), a depth over 32, a file over 100 MB (decimal), names that differ only by case, Unicode normalisation or a trailing dot/space, a name that is both a file and a folder. Returns the problems (empty: portable).
+const WIN_RESERVED = new Set(['CON', 'PRN', 'AUX', 'NUL', ...Array.from({ length: 9 }, (_, i) => 'COM' + (i + 1)), ...Array.from({ length: 9 }, (_, i) => 'LPT' + (i + 1))]);
+export function portableNameProblems(entries) {   // entries: [[name, byteLength]]
+  const out = [], seen = new Map(), files = new Set(), dirs = new Set(), key = c => c.normalize('NFKC').toLowerCase().normalize('NFC').replace(/[. ]+$/, '');
+  for (const [name, len] of entries) {
+    const parts = name.split('/');
+    if (name === '' || name.startsWith('/') || /^[A-Za-z]:/.test(name)) out.push(`${name}: empty or absolute path`);
+    if (name.length > 240) out.push(`${name}: ${name.length} UTF-16 units is over 240`);
+    if (parts.length > 32) out.push(`${name}: depth ${parts.length} is over 32`);
+    if (len > 100e6) out.push(`${name}: ${len} bytes is over 100 MB`);
+    for (const c of parts) {
+      if (c === '' || c === '.' || c === '..') out.push(`${name}: empty or dot component`);
+      else {
+        if (WIN_RESERVED.has(c.split('.')[0].replace(/ +$/, '').toUpperCase())) out.push(`${name}: component "${c}" is a reserved device name`);
+        if (/[. ]$/.test(c)) out.push(`${name}: component "${c}" ends in a dot or a space`);
+        if (/[<>:"|?*\\\u0000-\u001f\u007f]/.test(c)) out.push(`${name}: component "${c}" has a character that Windows forbids`);
+      }
+    }
+    files.add(name); for (let i = 1; i < parts.length; i++) dirs.add(parts.slice(0, i).join('/'));
+    for (let i = 1; i <= parts.length; i++) { const pre = parts.slice(0, i).join('/'), k = parts.slice(0, i).map(key).join('/'); if (!seen.has(k)) seen.set(k, new Set()); seen.get(k).add(pre); }
+  }
+  for (const set of seen.values()) if (set.size > 1) out.push(`names that collide on a case-insensitive filesystem: ${[...set].sort().join(' | ')}`);
+  for (const f of files) if (dirs.has(f)) out.push(`${f}: is both a file and a folder`);
+  return out;
+}
+
 export function makeZip(entries) {   // entries: [{name, data}] sorted by caller
   const parts = [], central = []; let off = 0;
   for (const { name, data } of entries) {
@@ -722,6 +750,7 @@ export function pack({ root = BT, out = path.join(REPO, 'deliver/bt-staging/dist
     scrubbed: [...scrub].map(([r, x]) => ({ path: r, members: x.removed.length })), notLoadedByShell: NOT_LOADED, leftOut: t.leftOut.map(l => ({ path: l.path, files: l.files, why: l.why })), withheld: t.withheld.map(w => ({ pattern: w.pattern, files: w.files, why: w.why })), reduced: t.projected.map(p => ({ path: p.path, keeps: p.keeps, why: p.why })) };
   emitted.set('MANIFEST.json', Buffer.from(JSON.stringify(manifest, null, 1) + '\n'));
   const names = [...emitted.keys()].sort();
+  { const bad = portableNameProblems(names.map(n => [n, emitted.get(n).length])); if (bad.length) throw new Error(`${bad.length} name/size problem(s) that break on Windows or a drag-and-drop upload (tools/release/windows_zip_audit.py has the rules); first: ${bad[0]}`); }
   for (const n of names) { const p = path.join(out, n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, emitted.get(n)); }
   const count = re => files.filter(f => re.test(f)).length;
   const res = { version, out, files: names.length, bytes: names.reduce((a, n) => a + emitted.get(n).length, 0), traced: files,

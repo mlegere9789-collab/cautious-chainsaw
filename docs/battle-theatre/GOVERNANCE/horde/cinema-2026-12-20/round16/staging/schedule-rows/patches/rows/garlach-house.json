@@ -1,0 +1,118 @@
+{
+ "subject": "garlach-house",
+ "row": {
+  "id": "S-101",
+  "object_printed": "Garlach house (Baltimore Street) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "bld-garlach-house"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "MILLER-1909"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: GARLACH-MILLER-1909 [published, stood_during]. Miller (1909): General Schimmelpfennig hid at \"the old Garlach home at the foot of Baltimore hill\" (yard, culvert and woodshed) on 1-4 July. No built year is printed in the passage. Covers (own evidence): STR-TOWN-GARLACH_HOUSE. Not scheduled here (damage and use are not a change of existence): none printed.",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: published)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "GARLACH-MILLER-1909"
+  ],
+  "covers": [
+   "STR-TOWN-GARLACH_HOUSE"
+  ],
+  "shares_id_only": [],
+  "unscheduled": "none printed"
+ },
+ "record_added": {
+  "id": "bld-garlach-house",
+  "section": "CIN16-R16-3",
+  "kind": "building",
+  "name": "Garlach house",
+  "location": "Baltimore Street, foot of Baltimore Hill",
+  "preexisting": true,
+  "description": "Home of Henry Garlach, cabinetmaker; General Schimmelpfennig hid in its yard on 1-4 July 1863 (Miller 1909). No built year found.",
+  "role_in_battle": "Hiding place of General Schimmelpfennig",
+  "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-101",
+  "what_survives": "Survives (the drawn outline is the 2023 building outline)",
+  "dimensions": null,
+  "parse_status": "parsed",
+  "built": null,
+  "parts": [],
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred: new record written from the quoted sources of schedule row S-101",
+  "claim_support_verified": false,
+  "source_keys": [
+   "MILLER-1909"
+  ],
+  "conflicts": [],
+  "gaps": [
+   "no built year found"
+  ],
+  "schedule_rows": [
+   "S-101"
+  ],
+  "evidence_ids": [
+   "GARLACH-MILLER-1909"
+  ]
+ },
+ "record_schedule_rows": {},
+ "d3_links": {
+  "STR-TOWN-GARLACH_HOUSE": {
+   "rec": "bld-garlach-house",
+   "part": null,
+   "state_id": "bld-garlach-house"
+  }
+ },
+ "evidence": [
+  {
+   "id": "GARLACH-MILLER-1909",
+   "mode": "txt",
+   "class_": "published",
+   "basis": "stood_during",
+   "source": "Miller, Robert C., Historic Views of Gettysburg (Gettysburg: J. I. Mumper and R. C. Miller, 1909)",
+   "locator": "text of the guide, the paragraph on the hiding place of General Schimmelpfennig",
+   "note": "The passage places Schimmelpfennig at the Garlach house and yard (a culvert, a woodshed) from the afternoon of 1 July to the morning of 4 July. The registry identifies the house as that of Henry Garlach on Baltimore Street (OSM description); the book says \"at the foot of Baltimore hill\" and does not give the street number.",
+   "source_key": "MILLER-1909",
+   "file": "conflicts/C-026/historicviewsofg00mill_0_djvu.txt",
+   "quote": [
+    "The hidingplace of General Schimmelpfennig was at the old Garlach home at the foot of Baltimore hill."
+   ],
+   "pdf_page_markers": [
+    null
+   ]
+  }
+ ]
+}
