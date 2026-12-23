@@ -55,14 +55,11 @@ class Rules(unittest.TestCase):
             self.assertEqual(codes(Q.line_findings(o, src)), [EXP[i]], i)
         self.assertGreaterEqual(seen, 8)
 
-    def test_a_line_of_another_group_is_not_read_until_enforce_all(self):
+    def test_a_line_of_another_group_is_read_since_enforce_all(self):
+        # DEC-PROMOTE-FP2: ENFORCE_ALL is True (the 26 groups hold no hit), so a line of any group is read
+        self.assertTrue(Q.ENFORCE_ALL)
         o = copy.deepcopy(L['us-5c:0073']); o['id'] = 'us-12c:0900'
-        self.assertEqual(Q.line_findings(o), [])
-        Q.ENFORCE_ALL = True
-        try:
-            self.assertEqual(codes(Q.line_findings(o)), ['DETAIL_COMPANIES_PRESENT'])
-        finally:
-            Q.ENFORCE_ALL = False
+        self.assertEqual(codes(Q.line_findings(o)), ['DETAIL_COMPANIES_PRESENT'])
 
     def test_the_fixed_forms_are_no_hit(self):
         o = copy.deepcopy(L['us-5c:0073']); o['value']['detail'] = "Six companies, as the table prints the regiment ('six companies')."

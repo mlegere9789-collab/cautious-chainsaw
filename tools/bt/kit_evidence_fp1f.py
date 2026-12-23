@@ -29,7 +29,7 @@ CODES = ('WAIVER_SCAN_HELD', 'QUOTE_MODE_NO_CORRECTION', 'NOTE_BADGE_TEMPLATE_OF
 LINE_CODES = CODES
 GROUP_CODES = ()
 ENFORCED_GROUPS = ('us-5c', 'us-6c', 'us-cav')
-ENFORCE_ALL = False
+ENFORCE_ALL = True       # promoted by DEC-PROMOTE-FP2: the 26 groups hold no hit of the lane-F rules
 _STATE = {}
 
 

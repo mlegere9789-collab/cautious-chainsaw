@@ -851,8 +851,8 @@ def fp1a_tests():
 def fp1e_tests():
     import kit_evidence_fp1e as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; five are errors, three advisory (OCR_CORRECTED_IS_LAYER promoted by FP2 lane R)',
-       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 3)
+    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; all eight are errors (OCR_CORRECTED_IS_LAYER promoted by FP2 lane R, the other three by DEC-PROMOTE-FP2)',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 0 and all(RU.level(c) == 'error' for c in Q.CODES))
     b = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-1c-art-2me', 'field': 'dress', 'kit_field': 'badge', 'as_of': '1863-03-21/1863-07-03',
          'value': {'items': [{'printed': 'sphere badge', 'note': "the color is the division's by the circular; no passage names the color of this battery"}]}}
     ok('FP1E BADGE_COLOUR_BY_DIVISION: the division colour of a battery is a hit, the corrected note is not',
@@ -1051,9 +1051,9 @@ def fp1f_tests():
     ok('FP1 KIND_TOTAL_WITH_RANK: a printed rank with a bare total is a hit, an enlisted figure is not', [c for c, _m in Q.line_findings(cas)] == ['KIND_TOTAL_WITH_RANK'] and not Q.line_findings(dict(cas, value=dict(cas['value'], killed={'enlisted': 8}))))
     bad = {'type': 'evidence', 'id': 'us-6c:0902', 'kit_field': 'weapon', 'note': 'as_of is 2 July 1863: a declared choice, not a day any source gives for the badge.'}
     ok('FP1 NOTE_BADGE_TEMPLATE_OFF_FIELD: the badge sentence on an arms line is a hit, on a badge line it is not', [c for c, _m in Q.line_findings(bad)] == ['NOTE_BADGE_TEMPLATE_OFF_FIELD'] and not Q.line_findings(dict(bad, kit_field='badge')))
-    ok('FP1 rules: a line of a group that lane F does not own is not read, a gap line is not read', not Q.line_findings(dict(base, id='us-12c:0900')) and not Q.line_findings({'type': 'gap', 'id': 'us-5c:0903'}))
+    ok('FP1 rules: ENFORCE_ALL is True (DEC-PROMOTE-FP2): a line of a group that lane F does not own is read as an error, a gap line is not read', Q.ENFORCE_ALL is True and [c for c, _m in Q.line_findings(dict(base, id='us-12c:0900'))] == ['DETAIL_COMPANIES_PRESENT'] and RU.level('DETAIL_COMPANIES_PRESENT') == 'error' and not Q.line_findings({'type': 'gap', 'id': 'us-5c:0903'}))
     ci = {'type': 'evidence', 'id': 'us-1c:0904', 'as_of_basis': [{'day': '1863-07-01', 'offset': 10, 'text': 'July 1.', 'context': {'offset': 1, 'text': 'circular received August 18, 1863, I have the honor'}}]}
-    ok('FP1 AS_OF_CONTEXT_CIRCULAR: a circular date as context is a hit when the group is read, a dateline is not', not Q.line_findings(ci) and [c for c, _m in Q.line_findings(dict(ci, id='us-6c:0904'))] == ['AS_OF_CONTEXT_CIRCULAR'] and not Q.line_findings(dict(ci, id='us-6c:0904', as_of_basis=[dict(ci['as_of_basis'][0], context={'offset': 1, 'text': 'Headquarters Third Brigade, August 3, 1863.'})])))
+    ok('FP1 AS_OF_CONTEXT_CIRCULAR: a circular date as context is a hit in every group (ENFORCE_ALL), a dateline is not', [c for c, _m in Q.line_findings(ci)] == ['AS_OF_CONTEXT_CIRCULAR'] and [c for c, _m in Q.line_findings(dict(ci, id='us-6c:0904'))] == ['AS_OF_CONTEXT_CIRCULAR'] and not Q.line_findings(dict(ci, id='us-6c:0904', as_of_basis=[dict(ci['as_of_basis'][0], context={'offset': 1, 'text': 'Headquarters Third Brigade, August 3, 1863.'})])))
 def fp1c_tests():
     import kit_evidence_fp1c as Q
     import kit_evidence_rules as RU
@@ -1073,7 +1073,7 @@ def fp1c_tests():
 def fp2p_tests():
     import kit_evidence_fp2p as Q
     import kit_evidence_rules as RU
-    ok('FP2 lane P: the four rules are in the contract; three are errors that a waiver can excuse and one is advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning'])
+    ok('FP2 lane P: the four rules are in the contract; all four are errors that a waiver can excuse (BASIS_KIND_NOT_NAMED promoted by DEC-PROMOTE-FP2)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error'])
     src = {'us-1c:0900': {'type': 'source', 'id': 'us-1c:0900', 'title': 'Two Reunions of the 142d Regiment, Pa. Vols. (Warren, 1890)'}}
     c = {'type': 'evidence', 'id': 'us-1c:0901', 'source_id': 'us-1c:0900', 'value': {'note': 'Warren, 1889, after the retreat'}}
     ok('FP2 CITATION_YEAR_MISMATCH: a year that differs from the title of the line\'s source is a hit, the title year is not', [x for x, _m in Q.line_findings(c, lines=src)] == ['CITATION_YEAR_MISMATCH'] and not Q.line_findings(dict(c, value={'note': 'Warren, 1890, after the retreat'}), lines=src))
