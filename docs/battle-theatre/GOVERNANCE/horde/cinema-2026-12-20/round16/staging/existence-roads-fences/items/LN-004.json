@@ -1,0 +1,42 @@
+{
+ "result": "documented",
+ "summary": "The NPS CLI prints that \"at the time of the battle\" the Codori field access lane (east) existed, its fencing more prominent than the lane.",
+ "records": [
+  {
+   "source_id": "NPS-CLI-ERR",
+   "locator": "pdf p. 91 (Landscape features)",
+   "quote": [
+    "Codori Field Access (East) [Trace]. (Contributing) This access lane provided access to Codori Farm’s fields east of the Emmitsburg Road, especially #s 7 and 8, as well as the Codori Thicket. Because of its limited use, at the time of the battle the lane’s fencing was more prominent in defining the route than the lane itself."
+   ],
+   "event_or_date": "at the time of the battle (July 1863)",
+   "supports": "the lane existed at the time of the battle; the fences defined its route more than the lane did (NPS inventory, citing NR 2004 and HSI, not held)",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Cultural Landscapes Inventory: Emmitsburg Road Ridge Battlefield, Gettysburg NMP (NPS, 2024); cites CLR 2002 and CLR draft 2000, which are not held",
+   "source_kind": "secondary (NPS cultural landscapes inventory)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: the NPS inventory prints that at the time of the battle the lane's fencing was more prominent in defining the route than the lane itself, and that it gave access to the Codori fields east of the Emmitsburg Road (NPS-CLI-ERR pdf p. 91).",
+ "scope_note": "The same text says the lane was only wide enough for farm wagons and was unlikely used by either army; it was abandoned in the early 1910s. The drawn lane is therefore a faint feature in 1863.",
+ "id": "LN-004",
+ "klass": "lane",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/LN-004",
+ "name": "Codori Field Access (East), Emmitsburg Road eastward to the Codori fields 7 and 8",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/lanes.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "NPS secondary report only (cites sources that are not held)",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: Access to the Codori fields east of Emmitsburg Road (especially 7 and 8) and the",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

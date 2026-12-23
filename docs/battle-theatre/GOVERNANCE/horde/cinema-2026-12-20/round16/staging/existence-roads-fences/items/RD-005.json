@@ -1,0 +1,76 @@
+{
+ "result": "documented",
+ "summary": "The Hanover road east of the borough is named in a dispatch of 2 July and in a Confederate brigade report of 1 July 1863.",
+ "records": [
+  {
+   "source_id": "OR27-2-R488",
+   "locator": "printed p. 518",
+   "quote": [
+    "took position on the southeast side of the town, near the Hanover road"
+   ],
+   "event_or_date": "1863-07-01 night",
+   "supports": "the Hanover road existed east/south-east of the borough on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-2-R488",
+    "page": 518
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 2, report R488: Brig. Gen. James A. Walker",
+   "source_kind": "primary (participant report)"
+  },
+  {
+   "source_id": "OR27-3-D1019",
+   "locator": "printed p. 489",
+   "quote": [
+    "I understand your position to be 3 miles from Gettysburg, on the Hanover road"
+   ],
+   "event_or_date": "1863-07-02 10.40 (dispatch heading)",
+   "supports": "the Hanover road existed 3 miles from Gettysburg on 2 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-3-D1019",
+    "page": 489
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 3, document D1019: Pleasonton to Brig. Gen. Gregg, 2 July 1863, 10.40",
+   "source_kind": "primary (dated dispatch)"
+  },
+  {
+   "source_id": "HISTORY-ADAMS-1886",
+   "locator": "file line ~60240 (township history; the running head \"238\" follows ~13 lines later, so printed p. 237)",
+   "quote": [
+    "In 1853 John Finley erected the Eock wooden bridge on the Hanover road, near Gettysburg, for $1,490."
+   ],
+   "event_or_date": "1853",
+   "supports": "a wooden bridge was built on the Hanover road near Gettysburg in 1853 (pre-1863 dated record; \"Eock\" is the OCR of \"Rock\")",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "weight": "supporting",
+   "source": "History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886), Adams County part",
+   "source_kind": "secondary (county history, 1886)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: named in a Confederate brigade report as the road near which the brigade took position on the night of 1 July (OR27-2-R488 p. 518) and in General Pleasonton's dispatch of 2 July 1863 placing General Gregg 3 miles from Gettysburg on the Hanover road (OR27-3-D1019 p. 489); a wooden bridge was built on it near Gettysburg in 1853 (History of Adams County, 1886).",
+ "id": "RD-005",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-005",
+ "name": "Hanover Road",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "primary report or dispatch (Official Records)",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: county road east of the borough crossing Rock Creek Stood in July 1863: named in",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

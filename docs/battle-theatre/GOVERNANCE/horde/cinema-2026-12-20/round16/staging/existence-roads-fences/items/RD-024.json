@@ -1,0 +1,42 @@
+{
+ "result": "documented",
+ "summary": "A published recollection of 26 June 1863 prints the Diamond, or Centre Square, of Gettysburg and the Chambersburg street entering it.",
+ "records": [
+  {
+   "source_id": "BUEHLER-1900",
+   "locator": "narrative of 26 June (file line 326)",
+   "quote": [
+    "He went as far as the Diamond, or Centre Square, when a friend (Dr. Stoever) called to him, \"David, flee for your life.\" The advance Division of Karly Corps (Infantry) was then marching up Chambersburg street."
+   ],
+   "event_or_date": "1863-06-26",
+   "supports": "the Diamond (Centre Square) of Gettysburg existed on 26 June 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Fannie J. Buehler, Recollections of the Rebel Invasion and One Woman's Experience During the Battle of Gettysburg (written 1896; Gettysburg: Star and Sentinel, 1900)",
+   "source_kind": "secondary (recollection written 1900 of events of 26 June 1863)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: the Diamond, or Centre Square, of Gettysburg is the place a resident reached on 26 June 1863 as Early's advance came up Chambersburg street (Fannie J. Buehler, Recollections of the Rebel Invasion, 1896/1900; held text BUEHLER-1900). Weekly advertisements in the Adams Sentinel of 9-30 June 1863 place shops \"in the Diamond\" (held scans, OCR too damaged to quote).",
+ "scope_note": "Dates the square to June 1863 (no later than the battle). The roundabout of 2013 is not drawn (registry note); the plain crossing is the 1863 form per the registry note, which this passage does not test.",
+ "id": "RD-024",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-024",
+ "name": "The Diamond (town square of Gettysburg)",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "published narrative of a participant or a state commission",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: the borough square where the ten roads met; the modern ring and short connecting",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

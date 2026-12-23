@@ -1,0 +1,475 @@
+{
+ "schema": "cinema16-routes/1",
+ "item": "R16-6",
+ "group": "eleventh-corps-horner",
+ "date": "2026-12-23",
+ "status": "PLACED for 11 of 14 units (Taneytown Road, inferred); the other 3 (batteries) carry two readings, default PENDING OWNER.",
+ "q06_gate_group": "no-road-unplaceable (14 of the 39): the Third Division of the Eleventh Corps (10 regiments) and the corps artillery (4 batteries)",
+ "units": {
+  "us-11c-3d-krzyzanowski": [
+   "us-11c-3d-krzyzanowski-119ny",
+   "us-11c-3d-krzyzanowski-26wi",
+   "us-11c-3d-krzyzanowski-58ny",
+   "us-11c-3d-krzyzanowski-75pa",
+   "us-11c-3d-krzyzanowski-82oh"
+  ],
+  "us-11c-3d-schimmelfennig": [
+   "us-11c-3d-schimmelfennig-157ny",
+   "us-11c-3d-schimmelfennig-45ny",
+   "us-11c-3d-schimmelfennig-61oh",
+   "us-11c-3d-schimmelfennig-74pa",
+   "us-11c-3d-schimmelfennig-82il"
+  ],
+  "us-11c-art": [
+   "us-11c-art-13ny",
+   "us-11c-art-1ohi",
+   "us-11c-art-1ohk",
+   "us-11c-art-4usg"
+  ]
+ },
+ "units_count": 14,
+ "blocked_today_by": "sibling-approach.json: route_not_a_road, claim POS-A-CV1-038 (Howard, \"the balance of the corps on the road past Horner's Mills\") on all 14; POS-A-11A-007 and POS-E-US-11C-3D-001 on the brigade lines.",
+ "findings": [
+  "F1. The search of the whole held library (not only OR27 and the state volumes: all texts of tmp/library except the medical and roster collections, whitespace-normalised) found two non-lead sources that say where the Horner's Mill route ended: Howard's Autobiography (1907, p. 407): the route of Steinwehr and Schurz passed \"Horner's Mill\" and entered \"the route from Taneytown\"; and the History of Cumberland and Adams Counties (1886, p. 312): Horner's mill is on the Taneytown road, at the Rock Creek bridge. Howard's second passage (p. 412) pairs the Emmittsburg road with Barlow and the Taneytown road with Schurz and Steinwehr. The OR (R253) contrasts Barlow's \"Emmitsburg road proper\" with the Third Division's route: consistent, never contradicting.",
+  "F2. The route therefore ran Emmitsburg - (roads east of the direct road, not named) - Horner's Mill at Rock Creek on the Taneytown road - north on the Taneytown road to Gettysburg (13 miles, Howard; the 45th New York was \"directed by a shorter route to the town\" at Horner's Mills). The part inside the loaded ground is the Taneytown Road (GZ-042); Horner's mill itself lies about 8 km south of the borough (Hopkins 1858, concordance RC-07), beyond the ground: the earlier part of the route is road-off-ground and is not extended.",
+  "F3. Tier: the Taneytown Road for the Third Division is INFERRED. Documented (printed): the division went by Horner's Mill (Schurz, Howard); the route entered the Taneytown route (Howard 1907); the mill is on the Taneytown road (1886). Inferred: that \"the route from Taneytown\" and \"the Taneytown road\" are the gazetteer's one Taneytown Road, and that the division stayed on it into the ground. Nothing prints the name of the road for the division in 1863.",
+  "F4. The four batteries: Howard (R243) puts four of the five with the Second and Third Divisions (Horner's) and one with the First (the direct road); Osborn names Wheeler as the one with the First Division, Wheeler's own report puts the 13th New York with the Second Division, and Wilkeson was ordered to Barlow on the field. Dilger is with the Third Division in his own report and Osborn's order: Taneytown Road, inferred, with the regiments. For the other three the sources conflict about who marched with Barlow (Emmitsburg Road) and who with Schurz and Steinwehr (Taneytown Road): carried as two selectable readings, no default (Law cl. 6)."
+ ],
+ "proposed_roads": [
+  {
+   "proposal_id": "PR-H1",
+   "road_name": "Taneytown Road",
+   "gazetteer_id": "GZ-042",
+   "endpoints": {
+    "from": "Horner's mill on Rock Creek (not in the gazetteer; about 8 km south of the borough, beyond the loaded ground)",
+    "to": "Gettysburg (the borough, GZ-072); the road passes Rock Creek (GZ-066) and crosses the edge of the loaded ground at about 39.783 N (concordance, Taneytown Road crossing)"
+   },
+   "day": "1863-07-01",
+   "arrival_printed": "Schurz: left Emmitsburg 7 a. m., passed Horner's Mills about 10.30, reached Gettysburg about 11.30 (himself), the division by double-quick; 45th New York \"11:15 a. m. by the town clock\"; Dilger about 10 a. m. (Osborn); Howard: the columns started 8.30 a. m. (conflicts with Schurz's 7 a. m.: carried, the gate is the register's)",
+   "units": [
+    "us-11c-3d-krzyzanowski-119ny",
+    "us-11c-3d-krzyzanowski-26wi",
+    "us-11c-3d-krzyzanowski-58ny",
+    "us-11c-3d-krzyzanowski-75pa",
+    "us-11c-3d-krzyzanowski-82oh",
+    "us-11c-3d-schimmelfennig-157ny",
+    "us-11c-3d-schimmelfennig-45ny",
+    "us-11c-3d-schimmelfennig-61oh",
+    "us-11c-3d-schimmelfennig-74pa",
+    "us-11c-3d-schimmelfennig-82il",
+    "us-11c-art-1ohi"
+   ],
+   "tier": "inferred",
+   "tier_basis": "see F3",
+   "evidence": [
+    "H1",
+    "H2",
+    "H3",
+    "H7",
+    "HW3",
+    "HW1",
+    "HW2",
+    "HA1",
+    "A1",
+    "A4",
+    "SC2"
+   ],
+   "modelled_as": "a claim-based approach record: one new ledger claim per formation (us-11c-3d for the 10 regiments, us-11c-art-1ohi for Dilger) with the printed words \"passing Horner's Mill and entering the route from Taneytown\" (HW1) and a claim-curation row identifying \"the route from Taneytown\" with Taneytown Road; tier inferred, claim tier documented. The book is not yet a ledger source: it must be registered (see README).",
+   "effect_on_Q06": "11 units gain a road that crosses the ground; they have single-label day positions (sibling-approach.json day_position true for all 14), so they are drawn after the freeze. Not run."
+  }
+ ],
+ "scenario_readings_not_placed": [
+  {
+   "scenario_id": "SC-H-A",
+   "road_name": "Taneytown Road",
+   "gazetteer_id": "GZ-042",
+   "units": [
+    "us-11c-art-13ny",
+    "us-11c-art-1ohk",
+    "us-11c-art-4usg"
+   ],
+   "tier": "inferred",
+   "reading": "the battery marched with the Second and Third Divisions (Howard: four batteries; Wheeler's own report for 13th New York); Dilger's and Wheeler's arrival hours (10 a. m., 10.30) are those of the Schurz column",
+   "evidence": [
+    "A5",
+    "A6",
+    "A3",
+    "A7",
+    "A8"
+   ]
+  },
+  {
+   "scenario_id": "SC-H-B",
+   "road_name": "Emmitsburg Road",
+   "gazetteer_id": "GZ-041",
+   "units": [
+    "us-11c-art-13ny",
+    "us-11c-art-1ohk",
+    "us-11c-art-4usg"
+   ],
+   "tier": "inferred",
+   "reading": "the battery marched with the First Division (Howard: one battery; Osborn: Wheeler with the First Division; Wilkeson ordered to Barlow on the field)",
+   "evidence": [
+    "A5",
+    "A2",
+    "A8"
+   ]
+  }
+ ],
+ "default": "PENDING OWNER for the three batteries (13th New York, Battery K 1st Ohio, Battery G 4th US): a conflict of sources, none chosen here. The 10 regiments and Dilger are placed.",
+ "road_off_ground": [
+  {
+   "name": "the route Emmitsburg - (unnamed roads) - Horner's Mill",
+   "why": "Emmitsburg (Maryland) and Horner's Mill (about 8 km south of the borough) lie beyond the loaded ground; the roads between them are named by no source; not extended",
+   "owner": "no action unless the ground is enlarged"
+  }
+ ],
+ "evidence": [
+  {
+   "ev_id": "H1",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R243",
+   "author": "Maj. Gen. O. O. Howard, corps report",
+   "printed_page": "701",
+   "quote": "taking the route by Horner's Mill",
+   "quote_words": 6,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The Third (Schurz) and Second (Steinwehr) divisions took \"the route by Horner's Mill\" while the First went by the direct road; 13 miles against 10 to 11. Names a mill, not a road.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "H2",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R253",
+   "author": "Maj. Gen. Carl Schurz, Third Division",
+   "printed_page": "727",
+   "quote": "with orders to march to Gettysburg by way of Horner's Mill",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The Third Division left Emmitsburg at 7 a. m. on 1 July \"by way of Horner's Mills\" (a place); about 10.30, having \"just passed the latter place\", it was ordered forward.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "H3",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R253",
+   "author": "Maj. Gen. Carl Schurz",
+   "printed_page": "727",
+   "quote": "arrived by the Emmitsburg road proper",
+   "quote_words": 6,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Schurz sets the First Division apart as the one that came \"by the Emmitsburg road proper\": the Third Division did not.",
+   "kind": "documented (the contrast)"
+  },
+  {
+   "ev_id": "H4",
+   "source_id": "OR-27-3",
+   "record": "OR27-3-D0959",
+   "author": "Howard to Reynolds, 1 July, 6 a. m.",
+   "printed_page": "457",
+   "quote": "the balance of the corps on the road past Horner's Mills",
+   "quote_words": 11,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "\"The road past Horner's Mills\" again: a place. The corps would encamp near J. Wintz's place near the cross-roads about 3 miles this side of Gettysburg (neither in the gazetteer).",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "H7",
+   "source_id": "NY-GB-1900",
+   "record": "NY1-S080",
+   "author": "45th New York (Schimmelfennig's brigade), regimental committee",
+   "printed_page": "378",
+   "quote": "we were directed by a shorter route to the town of Gettysburg",
+   "quote_words": 12,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "At or near Horner's Mills the regiment was \"directed by a shorter route to the town\": a route, no road named.",
+   "kind": "documented (regimental sketch, late)"
+  },
+  {
+   "ev_id": "HW3",
+   "source_id": "HOWARD-1907",
+   "record": "Autobiography of Oliver Otis Howard, vol. 1 (1907)",
+   "author": "Maj. Gen. O. O. Howard, Autobiography vol. 1 (1907), account of 1 July",
+   "printed_page": "407 (between the running heads 407 and 408)",
+   "quote": "a road, clearer and better, a little farther to the eastward",
+   "quote_words": 11,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-039/howard-1907_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Howard: Steinwehr's and Schurz's divisions were to follow \"a road, clearer and better, a little farther to the eastward\" than Barlow's direct road.",
+   "kind": "documented (the commander's own later account, 1907)"
+  },
+  {
+   "ev_id": "HW1",
+   "source_id": "HOWARD-1907",
+   "record": "Autobiography of Oliver Otis Howard, vol. 1 (1907)",
+   "author": "Maj. Gen. O. O. Howard, Autobiography vol. 1 (1907)",
+   "printed_page": "407",
+   "quote": "passing Horner's Mill and entering the route from Taneytown",
+   "quote_words": 9,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-039/howard-1907_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "The route \"passing Horner's Mill and enter[ing] the route from Taneytown\": it ends in the Taneytown route. THE sentence that places the route's junction with the Gettysburg road layer.",
+   "kind": "documented (the commander's own later account); \"the route from Taneytown\" = the gazetteer's Taneytown Road is the reading (inferred: concordance name forms \"the road leading from Gettysburg to Taneytown\", \"the road between Taneytown and Gettysburg\")"
+  },
+  {
+   "ev_id": "HW2",
+   "source_id": "HOWARD-1907",
+   "record": "Autobiography of Oliver Otis Howard, vol. 1 (1907)",
+   "author": "Maj. Gen. O. O. Howard, Autobiography vol. 1 (1907)",
+   "printed_page": "412 (the running head 413 follows the passage)",
+   "quote": "back on the Emmittsburg and Taneytown roads, to Barlow, Schurz, and Steinwehr",
+   "quote_words": 12,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-039/howard-1907_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Reynolds's last call for help went \"back on the Emmittsburg and Taneytown roads, to Barlow, Schurz, and Steinwehr\": two roads, three divisions, in the order of the names (a reading: Barlow on the Emmitsburg road, Schurz and Steinwehr on the Taneytown road).",
+   "kind": "documented (the words); the pairing of names and roads is a reading (inferred)"
+  },
+  {
+   "ev_id": "HA1",
+   "source_id": "HIST-CUMBERLAND-ADAMS-1886",
+   "record": "History of Cumberland and Adams Counties (1886)",
+   "author": "History of Cumberland and Adams Counties, Pennsylvania (Warner, Beers & Co., 1886), chapter on Mountjoy Township",
+   "printed_page": "312 (the running head 313 follows the passage)",
+   "quote": "covered wooden bridge across Rock Creek, at Horner's mill on the Taneytown road",
+   "quote_words": 13,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Horner's mill stood on the Taneytown road, where a covered bridge crosses Rock Creek (built 1841): the mill is ON the Taneytown road, at Rock Creek. Rock Creek (GZ-066) and the Taneytown Road (GZ-042) are both in the gazetteer; the mill is not.",
+   "kind": "documented (a county history; local record of the bridge); non-lead published source"
+  },
+  {
+   "ev_id": "SC2",
+   "source_id": "SCOTT-1927",
+   "record": "The Story of the Battles at Gettysburg (1927)",
+   "author": "James K. P. Scott, The Story of the Battles at Gettysburg (1927)",
+   "printed_page": "186",
+   "quote": "by way of Horner's Mill, thence by the Taneytown road",
+   "quote_words": 10,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/conflicts/C-038/story.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "A late compilation says Schurz went \"by way of Horner's Mill, thence by the Taneytown road\": it agrees with Howard and the county history and adds nothing the primary texts do not hold.",
+   "kind": "secondary compilation: read as corroboration only, never as the basis"
+  },
+  {
+   "ev_id": "A5",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R243",
+   "author": "Maj. Gen. O. O. Howard, corps report",
+   "printed_page": "701",
+   "quote": "One battery accompanied the First Division",
+   "quote_words": 6,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "\"One battery accompanied the First Division\"; and \"the remainder of the artillery (four batteries)\" accompanied the other two divisions.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "A6",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R243",
+   "author": "Maj. Gen. O. O. Howard",
+   "printed_page": "701",
+   "quote": "the remainder of the artillery (four batteries)",
+   "quote_words": 7,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Four of the five batteries went with the Second and Third Divisions, that is by the Horner's Mill route (a reading).",
+   "kind": "documented (the words); the road is a reading"
+  },
+  {
+   "ev_id": "A1",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R264",
+   "author": "Maj. Thomas W. Osborn, chief of artillery",
+   "printed_page": "747",
+   "quote": "in advance with the Third Division",
+   "quote_words": 6,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The march order: Dilger \"in advance with the Third Division\".",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "A4",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R267",
+   "author": "Capt. Hubert Dilger, Battery I, 1st Ohio",
+   "printed_page": "754",
+   "quote": "attached to the division of Maj. Gen. C. Schurz",
+   "quote_words": 9,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Dilger's battery \"attached to the division of Maj. Gen. C. Schurz\" (own report): it took the Third Division's route.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "A2",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R264",
+   "author": "Maj. Thomas W. Osborn",
+   "printed_page": "747",
+   "quote": "Lieutenant Wheeler with the First Division and in the center",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Osborn: \"Lieutenant Wheeler with the First Division and in the center\": the 13th New York battery with the First Division (the direct road).",
+   "kind": "documented (the chief of artillery); CONFLICTS with Wheeler's own report (A3)"
+  },
+  {
+   "ev_id": "A3",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R266",
+   "author": "Lieut. William Wheeler, 13th New York Battery",
+   "printed_page": "752",
+   "quote": "I marched from Emmitsburg with the Second Division",
+   "quote_words": 8,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Wheeler: \"I marched from Emmitsburg with the Second Division\": the Horner's Mill route.",
+   "kind": "documented (own report); CONFLICTS with Osborn (A2)"
+  },
+  {
+   "ev_id": "A8",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R264",
+   "author": "Maj. Thomas W. Osborn",
+   "printed_page": "748",
+   "quote": "Wilkeson reached the field, and was ordered to report to General Barlow",
+   "quote_words": 12,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "About 11 a. m. Wilkeson (Battery G, 4th US) reached the field and was ordered to report to Barlow: where the battery was in the column is not printed.",
+   "kind": "documented"
+  },
+  {
+   "ev_id": "A7",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R269",
+   "author": "Lieut. Eugene A. Bancroft, Battery G, 4th US",
+   "printed_page": "756",
+   "quote": "the battery reached the town at 11 a. m.",
+   "quote_words": 9,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Wilkeson's battery left camp near Emmitsburg at 9 a. m. and \"reached the town at 11 a. m.\": no road printed. Heckman's report (R268) prints neither the march nor a road.",
+   "kind": "documented (own report)"
+  }
+ ],
+ "what_is_still_not_printed": [
+  "the roads between Emmitsburg and Horner's Mill",
+  "the name \"Taneytown road\" for the division's approach in 1863 (the 1907 and 1886 sources are late)",
+  "Wintz's place (Howard's planned camp near the cross-roads about 3 miles from Gettysburg: not placed)"
+ ],
+ "carried_conflicts": [
+  {
+   "what": "the hour the Third Division started",
+   "values": [
+    "7 a. m. (Schurz, R253 p. 727)",
+    "6.30 a. m. (45th New York, NY1 p. 378)",
+    "8.30 a. m. (Howard, Autobiography p. 407, \"the columns did not start till 8.30 A.M.\")"
+   ],
+   "effect": "none on the road"
+  },
+  {
+   "what": "which battery marched with the First Division",
+   "values": [
+    "Wheeler (Osborn)",
+    "not Wheeler: Wheeler marched with the Second Division (Wheeler)",
+    "not stated (Howard)"
+   ],
+   "effect": "the three batteries are carried as readings SC-H-A and SC-H-B"
+  }
+ ],
+ "limits": [
+  "The 1863 road name is not printed for the division; the Taneytown Road rests on a memoir of 1907, a county history of 1886 and the OR's contrast with the Emmitsburg road proper.",
+  "Howard's \"a road ... a little farther to the eastward\" between Emmitsburg and Horner's Mill is not placed (beyond the ground).",
+  "61st Ohio, 82d Ohio, 26th Wisconsin and 82d Illinois have no regimental volume in the library; their OR27 reports (R254 to R263) name no approach road.",
+  "Hopkins 1858 (georeference grade D, topology only) was not used for any coordinate."
+ ],
+ "sections_read": [
+  "OR27-1-R250 to R270 (Emmitsburg, Taneytown, Horner, cross-roads, Marsh Creek, Rock Creek, Baltimore pike)",
+  "PA1B-S022 and S023 (74th and 75th Pa), NY1-S080, S084, NY2-S025, NY3-S010, S011, S106",
+  "tmp/library/conflicts/C-039/howard-1907_djvu.txt (found by a whole-library scan; the earlier tool searches covered OR27 and the state volumes only)"
+ ],
+ "application": {
+  "kind": "DRAFT rows; nothing is written to history/ or app/data (keyed). Modelled on the E-ledger row POS-E-US-CAV-1D-DEVIN-6NY-001 and the rows of claim-curation.json \"approach\"; the builders (app/tools/build-claim-placement.mjs, tools/verify_claim_phrases.py) re-check every phrase, so run them and fix what they refuse.",
+  "prerequisite": "register the source: HOWARD-1907 (the text is held in tmp/library/conflicts/C-039; it is not yet a ledger source nor in GOVERNANCE/library/acquired*.json under that id) and, for the identification, nothing else: the History of Cumberland and Adams Counties (1886) is cited in the curation row only.",
+  "ledger_rows_draft": [
+   {
+    "claim_id": "POS-E-US-11C-3D-R16-001",
+    "unit_id": "us-11c-3d",
+    "kind": "arrival_road",
+    "when": {
+     "printed": "July 1 (the march from Emmitsburg)",
+     "date": "1863-07-01",
+     "t_iso": null,
+     "approx": false
+    },
+    "place": {
+     "printed": "Horner's Mill; the route from Taneytown (Eleventh Corps, Third Division)",
+     "gazetteer_ref": null,
+     "direction_or_road": "the route from Taneytown"
+    },
+    "activity": "Howard: Steinwehr's and Schurz's divisions followed a road a little east of the direct road, passing Horner's Mill and entering the route from Taneytown.",
+    "source": {
+     "source_kind": "book",
+     "source_id": "HOWARD-1907",
+     "work": "Autobiography of Oliver Otis Howard, Major General, United States Army, vol. 1 (1907)",
+     "local_text": "tmp/library/conflicts/C-039/howard-1907_djvu.txt",
+     "printed_page": "407",
+     "quote": "passing Horner's Mill and entering the route from Taneytown",
+     "quote_words": 9
+    },
+    "tier": "documented",
+    "render_flag": 0,
+    "weak_source": false,
+    "claim_support_verified": true,
+    "ocr_uncertain": false,
+    "conflicts_with": [],
+    "note": "Road of approach of the Third Division of the Eleventh Corps: Taneytown Road by inference (Horner's mill is on the Taneytown road at Rock Creek: HIST-CUMBERLAND-ADAMS-1886 p. 312). The 1863 reports print only \"the route by Horner's Mill\"."
+   },
+   {
+    "claim_id": "POS-E-US-11C-ART-1OHI-R16-001",
+    "unit_id": "us-11c-art-1ohi",
+    "kind": "arrival_road",
+    "when": {
+     "printed": "July 1 (the march from Emmitsburg)",
+     "date": "1863-07-01",
+     "t_iso": null,
+     "approx": false
+    },
+    "place": {
+     "printed": "Horner's Mill; the route from Taneytown (Dilger's battery, with the Third Division)",
+     "gazetteer_ref": null,
+     "direction_or_road": "the route from Taneytown"
+    },
+    "activity": "Dilger's battery was attached to the Third Division (OR27-1-R267 p. 754) and \"in advance with the Third Division\" (R264 p. 747): the same route.",
+    "source": {
+     "source_kind": "book",
+     "source_id": "HOWARD-1907",
+     "work": "Autobiography of Oliver Otis Howard, Major General, United States Army, vol. 1 (1907)",
+     "local_text": "tmp/library/conflicts/C-039/howard-1907_djvu.txt",
+     "printed_page": "407",
+     "quote": "passing Horner's Mill and entering the route from Taneytown",
+     "quote_words": 9
+    },
+    "tier": "documented",
+    "render_flag": 0,
+    "weak_source": false,
+    "claim_support_verified": true,
+    "ocr_uncertain": false,
+    "conflicts_with": [],
+    "note": "Read from the division's claim; the battery is not named by Howard on that page."
+   }
+  ],
+  "curation_rows_draft": [
+   {
+    "claim": "POS-E-US-11C-3D-R16-001",
+    "unit": "us-11c-3d",
+    "road": "Taneytown Road",
+    "phrase": "entering the route from Taneytown",
+    "phrase_in": "quote",
+    "identification": "printed as the route from Taneytown (Howard, 1907); the gazetteer road is Taneytown Road (concordance name forms: the road between Taneytown and Gettysburg); Horner's mill is on the Taneytown road (History of Cumberland and Adams Counties, 1886, p. 312). The road is not named in the 1863 reports (they print the route by Horner's Mill).",
+    "why": "The Third Division reached Gettysburg by the Taneytown road after passing Horner's Mill: a route, ending in a road the gazetteer holds. Tier inferred."
+   },
+   {
+    "claim": "POS-E-US-11C-ART-1OHI-R16-001",
+    "unit": "us-11c-art-1ohi",
+    "road": "Taneytown Road",
+    "phrase": "entering the route from Taneytown",
+    "phrase_in": "quote",
+    "identification": "as the division's row",
+    "why": "Dilger's battery marched with the Third Division."
+   }
+  ],
+  "claims_to_reclassify_in_sibling_review": "none needed: once us-11c-3d and us-11c-art-1ohi have their own road the sibling rule does not look at them. The three other batteries stay blocked by POS-A-CV1-038 until the owner picks (SC-H-A or SC-H-B).",
+  "expected_effect": "11 units gain an approach (AP, kind claim, tier inferred); the layer draws them (day positions exist); 3 batteries stay open."
+ }
+}

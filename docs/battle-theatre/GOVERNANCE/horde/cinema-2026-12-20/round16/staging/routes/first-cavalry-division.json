@@ -1,0 +1,366 @@
+{
+ "schema": "cinema16-routes/1",
+ "item": "R16-6",
+ "group": "first-cavalry-division",
+ "date": "2026-12-23",
+ "status": "PROPOSED road, NOT SUFFICIENT to draw the units (no single-label day position): see effect.",
+ "q06_gate_group": "no-road-unplaceable (8 of the 39): Devin's and Gamble's brigades of Buford's First Division",
+ "units": {
+  "us-cav-1d-devin": [
+   "us-cav-1d-devin-17pa",
+   "us-cav-1d-devin-3wvaandc",
+   "us-cav-1d-devin-6ny",
+   "us-cav-1d-devin-9ny"
+  ],
+  "us-cav-1d-gamble": [
+   "us-cav-1d-gamble-12il",
+   "us-cav-1d-gamble-3in",
+   "us-cav-1d-gamble-8il",
+   "us-cav-1d-gamble-8ny"
+  ]
+ },
+ "units_count": 8,
+ "blocked_today_by": "sibling-approach.json: road_not_resolvable, claim POS-E-US-CAV-1D-003 (ledger E, Hunt in Battles and Leaders: \"via Boonsboro and Fairfield (the Fairfield road)\"), read as a conflict with the regiments' Emmitsburg itinerary (claim-curation.json: \"the siblings disagree and none is chosen\"). The gate text names the road from Scotland, Horner's Mill and a railroad; none of them is on this line of command.",
+ "findings": [
+  "F1. POS-E-US-CAV-1D-003 is not a second road of approach. Hunt's sentence puts \"via Boonsboro and Fairfield\" on the march of the morning of 29 June, to Fairfield, where Buford encamped (OR27-1-R337 p. 926; Pleasonton, R336: \"encamped near Fairfield\"), and then says the brigades entered Gettysburg on the afternoon of 30 June; it does not say how (C5). The OR (Itinerary, Buford, Devin) say that on 30 June the brigades went from near Fairfield via Emmitsburg to Gettysburg (C4, C1, C3). The two do not conflict. The claim is an earlier march (class \"earlier\" in sibling-review.json), a march outside the loaded ground.",
+  "F2. Neither the OR nor the regiments print a road NAME for 30 June (the earlier recheck of POS-A-CV1-003 removed the name for that reason and was right). The road is the road from Emmitsburg to Gettysburg: the concordance holds that name form as the gazetteer's Emmitsburg Road (inferred), Buford's dispatch names the Emmitsburg road this side of Marsh Creek (C6) and Merritt, coming from Emmitsburg, \"the Gettysburg road\" (C10).",
+  "F3. With POS-E-US-CAV-1D-003 reclassified the sibling rule gives these 8 units the road Emmitsburg Road from the nearest formation with a documented sibling (AP-05, Merritt's reserve brigade); the corps-level siblings disagree (Merritt: Emmitsburg Road; Gregg: Hanover Road: AP-13, AP-35). The verdict is then sibling_road_no_day_position: the units have no single-label Bachelder day position, so they are NOT drawn. Bachelder's first-day sheet holds several labels for these brigades (TMJ1-064 and TMJ1-070 Devin morning and skirmishers, TMJ1-109 Devin 2d Brigade, TMJ1-026 and TMJ1-057 Gamble, TMJ1-025 and TMJ1-059 Buford): the same JOIN as Pickett's (DEC-CIN12-1): a place reconstruction (R16-5), not a road."
+ ],
+ "proposed_roads": [
+  {
+   "proposal_id": "PR-C1",
+   "road_name": "Emmitsburg Road",
+   "gazetteer_id": "GZ-041",
+   "endpoints": {
+    "from": "Emmitsburg (Maryland; not in the gazetteer; beyond the loaded ground)",
+    "to": "Gettysburg (the borough, GZ-072); the road passes Marsh Creek (GZ-068)"
+   },
+   "day": "1863-06-30",
+   "arrival_hour_printed": "11 a. m. (Buford's dispatch) / in the afternoon (Buford's report): carried",
+   "units": [
+    "us-cav-1d-devin-17pa",
+    "us-cav-1d-devin-3wvaandc",
+    "us-cav-1d-devin-6ny",
+    "us-cav-1d-devin-9ny",
+    "us-cav-1d-gamble-12il",
+    "us-cav-1d-gamble-3in",
+    "us-cav-1d-gamble-8il",
+    "us-cav-1d-gamble-8ny"
+   ],
+   "tier": "inferred",
+   "record_tier": "inferred as a claim-based record (route 1); plausible-procedural if built by the sibling rule (route 2)",
+   "tier_basis": "DOCUMENTED (printed): both brigades came \"via Emmitsburg\" to Gettysburg on 30 June (C3, C4, C1, C2); Bachelder (1904) and the Maine commission narrative (1898) print the ROAD for the division: the Emmitsburg road (BS1, ME1). INFERRED (a reading): that the two brigades, whose own reports name only the town, were on that road, and that the printed road is the gazetteer's Emmitsburg Road (name form of the concordance; C6; C10; AP-05). No OR report prints the road name for these brigades on 30 June; one 1889 wording conflicts (BS3, carried).",
+   "evidence": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "C10",
+    "BS1",
+    "ME1"
+   ],
+   "modelled_as": "a sibling record (DEC-015, plausible-procedural, MODELLED) from the nearest formation with a documented sibling (AP-05); NOT drawn until a place exists",
+   "effect_on_Q06": "the 8 units move from group no-road-unplaceable to group sibling-no-day-position (the Q06.3 FAIL stays: a unit with a road and no place); they clear only with the R16-5 reconstruction of Devin's and Gamble's places from the Bachelder labels above and the ledger claims (POS-A-CV1-017, -020, -023, -024, documented), and the register's conflict on Buford's hour of arrival (C8, C9)."
+  }
+ ],
+ "claim_reclassifications": "see sibling-review-patch.json (POS-E-US-CAV-1D-003: earlier)",
+ "road_off_ground": [
+  {
+   "name": "the route Boonsboro - Cavetown - Monterey Springs - Fairfield (29 June), Fairfield - Emmitsburg (30 June)",
+   "why": "beyond the loaded ground; no place of it is in the gazetteer (Fairfield and Emmitsburg are not carried); not extended",
+   "owner": "no action"
+  }
+ ],
+ "evidence": [
+  {
+   "ev_id": "C3",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R339",
+   "author": "Col. Thomas C. Devin, Second Brigade",
+   "printed_page": "938",
+   "quote": "marched by Emmitsburg to Gettysburg, Pa., and encamped",
+   "quote_words": 8,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Devin's brigade marched on 30 June \"by Emmitsburg to Gettysburg\" and encamped: the last place before Gettysburg is Emmitsburg; no road name is printed.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "C4",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R007",
+   "author": "Itinerary of the Army of the Potomac",
+   "printed_page": "144",
+   "quote": "from near Fairfield, via Emmitsburg, to Gettysburg",
+   "quote_words": 7,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Gamble's and Devin's brigades moved on 30 June from near Fairfield via Emmitsburg to Gettysburg (both brigades; the claim POS-A-1C0-057 reads it).",
+   "kind": "documented (headquarters itinerary)"
+  },
+  {
+   "ev_id": "C1",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R337",
+   "author": "Brig. Gen. John Buford, division report",
+   "printed_page": "926",
+   "quote": "I immediately turned my column toward Emmitsburg without serious molestation",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "On 30 June, at Fairfield, Buford turned his column toward Emmitsburg.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "C2",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R337",
+   "author": "Brig. Gen. John Buford",
+   "printed_page": "926",
+   "quote": "was soon on my proper road and moving on Gettysburg",
+   "quote_words": 10,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "After turning toward Emmitsburg he \"was soon on my proper road and moving on Gettysburg\": a road he calls his proper road; no name.",
+   "kind": "documented (own report)"
+  },
+  {
+   "ev_id": "C6",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R337",
+   "author": "Brig. Gen. John Buford, dispatch to Reynolds of 30 June (timed \"13.20 p. m.\" in the OCR text)",
+   "printed_page": "922",
+   "quote": "in a direction to strike the Emmitsburg road this side of Marsh Creek",
+   "quote_words": 13,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Buford's own dispatch names \"the Emmitsburg road this side of Marsh Creek\" as a road in his area on 30 June (both names are in the gazetteer: GZ-041, GZ-068).",
+   "kind": "documented (own dispatch)"
+  },
+  {
+   "ev_id": "C7",
+   "source_id": "NY-GB-1902-v3",
+   "record": "NY3-S019",
+   "author": "Col. W. L. Heermance, 6th New York Cavalry (Devin's brigade)",
+   "printed_page": "1137-1139",
+   "quote": "by Leesburg, Poolesville, Frederick and Emmitsburg to Gettysburg, which we reached on June 30th",
+   "quote_words": 14,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Itinerary of the regiment: Frederick, Emmitsburg, Gettysburg, reached 30 June.",
+   "kind": "documented (regimental address)"
+  },
+  {
+   "ev_id": "C10",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R340",
+   "author": "Brig. Gen. Wesley Merritt, Reserve Brigade (2 July)",
+   "printed_page": "943",
+   "quote": "I marched on the Gettysburg road about 4 miles",
+   "quote_words": 9,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Merritt, coming from Emmitsburg, marched \"on the Gettysburg road\": the road from Emmitsburg to Gettysburg is called the Gettysburg road by the division's own reserve brigade; AP-05 (the ledger row of the division) names it Emmitsburg Road.",
+   "kind": "documented (own report, 2 July); the identification is inferred"
+  },
+  {
+   "ev_id": "C8",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R337",
+   "author": "Brig. Gen. John Buford, dispatch of 30 June",
+   "printed_page": "923",
+   "quote": "I entered this place to-day at 11 a. m.",
+   "quote_words": 9,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Buford's hour at Gettysburg: 11 a. m. (dispatch).",
+   "kind": "documented (hour carried; conflicts with C9)"
+  },
+  {
+   "ev_id": "C9",
+   "source_id": "OR-27-1",
+   "record": "OR27-1-R337",
+   "author": "Brig. Gen. John Buford, report",
+   "printed_page": "926",
+   "quote": "we entered Gettysburg in the afternoon",
+   "quote_words": 6,
+   "verified": "tools/bt/or27_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Buford's hour at Gettysburg: the afternoon (report). Carried; the layer's gate is the register's.",
+   "kind": "documented (hour carried; conflicts with C8)"
+  },
+  {
+   "ev_id": "C5",
+   "source_id": "BL-3",
+   "record": "BL3-S028",
+   "author": "Gen. Henry J. Hunt, \"The First Day at Gettysburg\" (Battles and Leaders vol. 3)",
+   "printed_page": "272",
+   "quote": "moved up the Cumberland valley via Boonsboro' and Fairfield",
+   "quote_words": 9,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "Hunt writes that Gamble's and Devin's brigades \"moved up the Cumberland valley via Boonsboro' and Fairfield\" on the morning of the 29th, and (the next words) that on the afternoon of 30 June they entered Gettysburg. The \"via Boonsboro and Fairfield\" belongs to 29 June; the printed words do not say the brigades came into Gettysburg from Fairfield by a Fairfield road.",
+   "kind": "documented (late secondary account); the reading of the sentence is the point"
+  },
+  {
+   "ev_id": "BS1",
+   "source_id": "BACH-STORY-1904",
+   "record": "Bachelder, The Story of the Battle of Gettysburg",
+   "author": "John B. Bachelder, The Story of the Battle of Gettysburg (1904 edition; text in the library as BACH-STORY-1904), \"The First Day of the Battle\"",
+   "printed_page": "(page not recovered from the OCR)",
+   "quote": "Buford's cavalry advanced by the Emmettsburg road",
+   "quote_words": 7,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/ws9/BACH-STORY-1904__storybattlegett00bachgoog_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "Bachelder: on 30 June \"Buford's cavalry advanced by the Emmettsburg road\" (the key letter L marks the road on his painting), and passing through Gettysburg moved out on the Chambersburg turnpike: the division came up the Emmitsburg road. This is the one source that prints the ROAD name for the division on 30 June.",
+   "kind": "documented (a retrospective compiler, the project's allowed Bachelder); division level"
+  },
+  {
+   "ev_id": "ME1",
+   "source_id": "ME-GB-1898",
+   "record": "ME-S001",
+   "author": "Maine at Gettysburg (1898), commission narrative",
+   "printed_page": "5~6 (interpolated)",
+   "quote": "was approaching Gettysburg June 30th",
+   "quote_words": 5,
+   "verified": "tools/bt/statevol_find.py --verify, run 2026-12-23: FOUND",
+   "supports": "The commission narrative has Buford's cavalry division \"approaching Gettysburg June 30th, on the\" Emmitsburg Road (the OCR text reads Enunitsburg Road) and meeting Pettigrew's brigade: the same road, at division level.",
+   "kind": "documented (a state commission's narrative; the OCR damages the road name, read as Emmitsburg)"
+  },
+  {
+   "ev_id": "BS3",
+   "source_id": "BACH-WHATTOSEE-1889",
+   "record": "Bachelder, Gettysburg: What to See (1889)",
+   "author": "John B. Bachelder, Gettysburg: What to See, and How to See It (1889)",
+   "printed_page": "30",
+   "quote": "Buford's cavalry was seen coming in from the south",
+   "quote_words": 9,
+   "verified": "normalized-text substring check (whitespace collapsed, line-end hyphens joined) of tmp/library/ws9/BACH-WHATTOSEE-1889__gettysburgwhatt00bach_djvu.txt on 2026-12-23: FOUND (the OR27 tool does not cover this text)",
+   "supports": "A CONFLICTING statement: on 30 June Buford's cavalry \"moved out from Emmitsburg to go to Gettysburg via Fairfield\" (the printed words, OCR-split Em mitts- burg); in the next sentence the cavalry was \"seen coming in from the south\". Geography reversed (Fairfield lies west of the Emmitsburg road); contradicts Buford's own report (C1, C2) and Bachelder's own later book (BS1).",
+   "kind": "documented as Bachelder's 1889 wording; carried, not adopted (see carried_conflicts)",
+   "note": "The quotation checked is \"to go to Gettysburg via Fairfield\" (6 words); the rest is paraphrase."
+  }
+ ],
+ "carried_conflicts": [
+  {
+   "what": "Buford's hour of arrival at Gettysburg on 30 June",
+   "values": [
+    "11 a. m. (dispatch, R337 p. 923)",
+    "in the afternoon (report, R337 p. 926; Pleasonton R336; the Itinerary)"
+   ],
+   "effect": "none on the road; the gate is the register's"
+  },
+  {
+   "what": "the road by which Buford came to Gettysburg on 30 June",
+   "values": [
+    "by the Emmitsburg road (Bachelder 1904, Maine 1898); via Emmitsburg (OR, regiments)",
+    "\"moved out from Emmitsburg to go to Gettysburg via Fairfield\" (Bachelder 1889, p. 30; geography reversed, internally inconsistent with the next sentence)",
+    "\"via Boonsboro and Fairfield\" (Hunt, the 29 June leg)"
+   ],
+   "effect": "The Fairfield readings cannot be placed (the gazetteer holds two candidates for \"the Fairfield road\": RD-010 and RD-015, concordance RC-08) and the 1889 wording contradicts Buford's own report; the proposal keeps the Emmitsburg Road as the single road. If the owner wants the 1889 wording carried as a selectable scenario it needs a placeable road first: none is proposed. Default PENDING OWNER only for that scenario."
+  },
+  {
+   "what": "the itinerary before Fairfield",
+   "values": [
+    "Boonsborough, Cavetown, Monterey Springs, Fairfield (Itinerary R007 p. 144; Pleasonton R336)",
+    "Leesburg, Poolesville, Frederick, Emmitsburg (6th New York, NY3 p. 1137)"
+   ],
+   "effect": "none on the road: all end with Emmitsburg to Gettysburg on 30 June; beyond the ground"
+  }
+ ],
+ "limits": [
+  "The road NAME is not printed for these brigades on 30 June: the tier is inferred and the card must say so (modelled).",
+  "The Q06 verdict was not run.",
+  "Merritt (AP-05) is a thin sibling (one ledger-row cell, 3 July); the brigades' own reports are what makes the reading safe."
+ ],
+ "verification_run": {
+  "where": "scratch copy outside the repository, as in johnson-division.json",
+  "date": "2026-12-23",
+  "result": "with POS-E-US-CAV-1D-003 reclassified and the rule change: the 8 units get verdict sibling_road_no_day_position, road Emmitsburg Road, sibling AP-05; with the reclassification and the OLD rule: siblings_disagree (Merritt, Gregg x2)"
+ },
+ "application": {
+  "kind": "DRAFT rows, as in eleventh-corps-horner.json. Two ways, in order of preference: (1) the ledger rows + curation rows below (a printed road name, claim tier documented, approach tier inferred); (2) if the owner does not accept a late compiler as a ledger source, the sibling rule with the nearest-formation change (sibling-rule-nearest-formation.patch) and the POS-E-US-CAV-1D-003 reclassification in sibling-review-patch.json, which gives the same road at plausible-procedural.",
+  "prerequisite": "register BACH-STORY-1904 (held in tmp/library/ws9; GOVERNANCE/library/acquired_2.json lists a BACH-STORY entry) as a ledger source.",
+  "ledger_rows_draft": [
+   {
+    "claim_id": "POS-E-US-CAV-1D-DEVIN-R16-001",
+    "unit_id": "us-cav-1d-devin",
+    "kind": "arrival_road",
+    "when": {
+     "printed": "On June 30",
+     "date": "1863-06-30",
+     "t_iso": null,
+     "approx": false
+    },
+    "place": {
+     "printed": "Gettysburg, from the south (Devin's brigade, 30 June)",
+     "gazetteer_ref": null,
+     "direction_or_road": "the Emmettsburg road"
+    },
+    "activity": "Bachelder: on 30 June Buford's cavalry advanced by the Emmettsburg road and, passing through Gettysburg, moved out on the Chambersburg turnpike (division level; Devin's and Gamble's brigades).",
+    "source": {
+     "source_kind": "book",
+     "source_id": "BACH-STORY-1904",
+     "work": "J. B. Bachelder, The Story of the Battle of Gettysburg (text of the 1904 printing, scan bachgoog)",
+     "local_text": "tmp/library/ws9/BACH-STORY-1904__storybattlegett00bachgoog_djvu.txt",
+     "printed_page": "(not recovered)",
+     "quote": "Buford's cavalry advanced by the Emmettsburg road",
+     "quote_words": 7
+    },
+    "tier": "documented",
+    "render_flag": 0,
+    "weak_source": false,
+    "claim_support_verified": true,
+    "ocr_uncertain": false,
+    "conflicts_with": [],
+    "note": "Division-level statement applied to both brigades (Merritt's reserve brigade was at Mechanicstown on 30 June and has its own record AP-05). The OR print only \"via Emmitsburg\" (R007 p. 144, R339 p. 938)."
+   },
+   {
+    "claim_id": "POS-E-US-CAV-1D-GAMBLE-R16-001",
+    "unit_id": "us-cav-1d-gamble",
+    "kind": "arrival_road",
+    "when": {
+     "printed": "On June 30",
+     "date": "1863-06-30",
+     "t_iso": null,
+     "approx": false
+    },
+    "place": {
+     "printed": "Gettysburg, from the south (Gamble's brigade, 30 June)",
+     "gazetteer_ref": null,
+     "direction_or_road": "the Emmettsburg road"
+    },
+    "activity": "As the Devin row (the Itinerary R007 p. 144 names both brigades together).",
+    "source": {
+     "source_kind": "book",
+     "source_id": "BACH-STORY-1904",
+     "work": "J. B. Bachelder, The Story of the Battle of Gettysburg (text of the 1904 printing, scan bachgoog)",
+     "local_text": "tmp/library/ws9/BACH-STORY-1904__storybattlegett00bachgoog_djvu.txt",
+     "printed_page": "(not recovered)",
+     "quote": "Buford's cavalry advanced by the Emmettsburg road",
+     "quote_words": 7
+    },
+    "tier": "documented",
+    "render_flag": 0,
+    "weak_source": false,
+    "claim_support_verified": true,
+    "ocr_uncertain": false,
+    "conflicts_with": [],
+    "note": "As the Devin row."
+   }
+  ],
+  "curation_rows_draft": [
+   {
+    "claim": "POS-E-US-CAV-1D-DEVIN-R16-001",
+    "unit": "us-cav-1d-devin",
+    "road": "Emmitsburg Road",
+    "phrase": "Emmettsburg road",
+    "phrase_in": "quote",
+    "identification": "printed as the Emmettsburg road (Bachelder, 1904); the gazetteer road is Emmitsburg Road (GZ-041); the Maine commission narrative (1898) prints the same road for the division, and the OR print the route \"via Emmitsburg\" for both brigades.",
+    "why": "Buford's cavalry came up from the south by the Emmitsburg road on 30 June: both brigades, by the Itinerary and their own reports."
+   },
+   {
+    "claim": "POS-E-US-CAV-1D-GAMBLE-R16-001",
+    "unit": "us-cav-1d-gamble",
+    "road": "Emmitsburg Road",
+    "phrase": "Emmettsburg road",
+    "phrase_in": "quote",
+    "identification": "as the Devin row",
+    "why": "as the Devin row"
+   }
+  ],
+  "claims_to_reclassify_in_sibling_review": "POS-E-US-CAV-1D-003 -> class earlier (sibling-review-patch.json); and in claim-curation.json approach_exclude the reason of POS-E-US-CAV-1D-003 is to be rewritten from \"siblings disagree\" to \"an earlier march (29 June)\".",
+  "expected_effect": "the 8 units gain an own road (Emmitsburg Road); they are still not drawn (no single-label day position): after the freeze they sit in the gate group \"edge-only-no-place\"/\"sibling-no-day-position\" until R16-5 gives them places (Bachelder J1 labels TMJ1-064, TMJ1-070, TMJ1-109 Devin; TMJ1-026, TMJ1-057 Gamble)."
+ }
+}

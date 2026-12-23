@@ -1,0 +1,562 @@
+[
+ {
+  "source_id": "S01: Chronicling America newspaper pages (web/ca)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /St\\.? Francis Xavier|Roman Catholic church|Catholic church|Catholic chapel/ with all of: /hospital|wounded/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-02",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): seq-2.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S01: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /St\\.? Francis Xavier|Roman Catholic church|Catholic church|Catholic chapel/ with all of: /hospital|wounded/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-02",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "4 hit(s) in 3 file(s): NPS-EISE-HRS.txt (2), NPS-DESIGN-GUIDE.txt (1), NPSGOV-CIVILIANS@2026-12-20.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S01: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /St\\.? Francis Xavier|Roman Catholic church|Catholic church|Catholic chapel/ with all of: /hospital|wounded/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-02",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 1 file(s): duncan_cu31924030749588_djvu.txt (3). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S01: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /St\\.? Francis Xavier|Roman Catholic church|Catholic church|Catholic chapel/ with all of: /hospital|wounded/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-02",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "24 hit(s) in 8 file(s): angelsofbattlefi00bart_djvu.txt (15), ConewagoACollection_djvu.txt (2), listofwarclaimsc00unit_djvu.txt (2), onehundredsevent00unse_0_djvu.txt (1), womenofwartheirh6471moor_djvu.txt (1), incidentsuscc00smitrich_djvu.txt (1), unitedstateschri00unit_djvu.txt (1), annalsofunitedst00moss_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-02) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S01: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /St\\.? Francis Xavier|Roman Catholic church|Catholic church|Catholic chapel/ with all of: /hospital|wounded/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-02",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 175 file(s) of: Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); medical texts (tmp/library/medical); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Catholic church of Gettysburg as a hospital: every hit read (Barton, Reily/Conewago, USCC 1863, Smith 1869, Duncan, Moore, Moss, the Presbyterian 175th book, the war-claims list, the NPS pages); two print a date of use (Reily: opened before noon of 1 July, used \"several weeks\"; Smith: in use on the Sabbath after the battle); none prints the day the church was cleared"
+ },
+ {
+  "source_id": "S02: Chronicling America newspaper pages (web/ca)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /White Church|White.s Church|Peter Conover|Jonathan Young/ with all of: /hospital/ within 350 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): seq-1.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S02: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /White Church|White.s Church|Peter Conover|Jonathan Young/ with all of: /hospital/ within 350 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 2 file(s): NPS-MON-LOC-1932.txt (2), NPS-BOUNDARY-1988.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S02: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /White Church|White.s Church|Peter Conover|Jonathan Young/ with all of: /hospital/ within 350 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "7 hit(s) in 2 file(s): duncan_cu31924030749588_djvu.txt (4), story.txt (3). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S02: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /White Church|White.s Church|Peter Conover|Jonathan Young/ with all of: /hospital/ within 350 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "5 hit(s) in 3 file(s): reportonoperatio00doug_djvu.txt (3), medicalsurgical22barnrich_djvu.txt (1), MSHWRMedical1_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-04) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S02: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /White Church|White.s Church|Peter Conover|Jonathan Young/ with all of: /hospital/ within 350 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 1 file(s): womansworkincivi5900broc_djvu.txt (3). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S02: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /White Church|White.s Church|Peter Conover|Jonathan Young/ with all of: /hospital/ within 350 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 150 file(s) of: Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the I Corps hospital east of Rock Creek: hits read; Douglas (site), Brockett (5 July), Medical and Surgical History Case 937 (11-12 July), Duncan, USCC, the NPS tablet text; no closing day"
+ },
+ {
+  "source_id": "S03: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(First|1st) (Army )?Corps[’']?s? (field |division |general )?hospitals?|hospital of the First Corps/ with all of: /removed|broken up|closed|moved|General Hospital|until|weeks|July 2[0-9]|August|remained/ within 350 characters; /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "15 hit(s) in 7 file(s): MSHWRSurgical3_djvu.txt (5), medicalsurgical32barnrich_djvu.txt (5), medicalsurgical12barnrich_djvu.txt (1), medicalsurgicalh22unit_djvu.txt (1), MSHWRSurgical1_djvu.txt (1), medicalsurgical22barnrich_djvu.txt (1), essay5.original.pdf (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-04) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S03: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(First|1st) (Army )?Corps[’']?s? (field |division |general )?hospitals?|hospital of the First Corps/ with all of: /removed|broken up|closed|moved|General Hospital|until|weeks|July 2[0-9]|August|remained/ within 350 characters; /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "2 hit(s) in 2 file(s): incidentsuscc00smitrich_djvu.txt (1), womansworkincivi5900broc_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S03: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(First|1st) (Army )?Corps[’']?s? (field |division |general )?hospitals?|hospital of the First Corps/ with all of: /removed|broken up|closed|moved|General Hospital|until|weeks|July 2[0-9]|August|remained/ within 350 characters; /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-04",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1878 file(s) of: Chronicling America newspaper pages (web/ca); National Park Service texts (web/nps); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); conflict-set books (tmp/library/conflicts); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: First Corps hospitals after the battle: hits read; the Atkinson essay (Norris: order 22 July, move 23 July or letter of 26 July) and two Medical and Surgical History cases that put a First Corps field hospital in use for nearly two weeks and for two months (kept as conflicting scenarios)"
+ },
+ {
+  "source_id": "S04: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /McPherson['’]?s? (farm|barn|house|buildings)|McPherson (farm|barn)/ with all of: /hospital|aid station|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-05, H-20",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "42 hit(s) in 9 file(s): NPS-CLR-1STDAY.raw.txt (15), NPS-CLR-1STDAY.txt (13), NPS-HS-MCPHERSON.txt (8), NPS-CLR-ROT-V1.raw.txt (1), NPS-CLI-LANDSCAPE.txt (1), NPS-HARMON-FARM.txt (1), NPS-CLR-ROT-V2.raw.txt (1), NPS-FD-2016.raw.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S04: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /McPherson['’]?s? (farm|barn|house|buildings)|McPherson (farm|barn)/ with all of: /hospital|aid station|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-05, H-20",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): duncan_cu31924030749588_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S04: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /McPherson['’]?s? (farm|barn|house|buildings)|McPherson (farm|barn)/ with all of: /hospital|aid station|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-05, H-20",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1807 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); medical texts (tmp/library/medical); state volumes and other books (tmp/library/misc); town and Christian/Sanitary Commission books (tmp/library/town); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the McPherson farm as a hospital: hits read; the NPS Historic Structures Report (wounded in the barn until the ambulances came, narrative of Sunday 5 July), the NPS Cultural Landscape and Inventory texts (field hospital; no date); the Official Records hits are unit movements"
+ },
+ {
+  "source_id": "S05: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hummerb|Hummelb|Humelb|Hummelba|Hummel['’]?s? (house|farm)|Hummelbaugh/ with all of: /hospital|Barksdale|wounded|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-12",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "13 hit(s) in 3 file(s): NPS-CLR-ROT-V1.raw.txt (5), NPS-CLR-ROT-V1.txt (5), NPS-COMMON-PRIDE-1.txt (3). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S05: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hummerb|Hummelb|Humelb|Hummelba|Hummel['’]?s? (house|farm)|Hummelbaugh/ with all of: /hospital|Barksdale|wounded|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-12",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "1 hit(s) in 1 file(s): duncan_cu31924030749588_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-12) are a lead or a corroboration of a window the record already holds; no window is written from them; the others print no use window for the site."
+ },
+ {
+  "source_id": "S05: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hummerb|Hummelb|Humelb|Hummelba|Hummel['’]?s? (house|farm)|Hummelbaugh/ with all of: /hospital|Barksdale|wounded|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-12",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): cu31924028852619_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S05: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hummerb|Hummelb|Humelb|Hummelba|Hummel['’]?s? (house|farm)|Hummelbaugh/ with all of: /hospital|Barksdale|wounded|surgeon/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-12",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1721 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); medical texts (tmp/library/medical); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Hummelbaugh house as a hospital (spellings Hummerbach, Hummelbaugh): Duncan prints that Barksdale was taken there, late on 2 July, \"a hospital of the Second Corps\"; the NPS texts say hospital use without a day; nothing prints when it ceased"
+ },
+ {
+  "source_id": "S06: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Trostle|Trostel|Trossel|Frastle|Trosle/ with all of: /hospital/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-13",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "31 hit(s) in 10 file(s): NPS-CLI-ERR.txt (11), NPS-SLYDER-GUIDE.txt (5), NPS-CLR-ROT-V1.raw.txt (3), NPS-CLR-ROT-V1.txt (3), NPS-MON-LOC-1932.txt (3), NPS-SLYDER-GUIDE.raw.txt (2), NPS-CLI-LANDSCAPE.txt (1), NPS-MON-LOC-1993.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-13) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S06: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Trostle|Trostel|Trossel|Frastle|Trosle/ with all of: /hospital/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-13",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "3 hit(s) in 2 file(s): duncan_cu31924030749588_djvu.txt (2), story.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-13) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S06: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Trostle|Trostel|Trossel|Frastle|Trosle/ with all of: /hospital/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-13",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): reportonoperatio00doug_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S06: state volumes and other books (tmp/library/misc)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Trostle|Trostel|Trossel|Frastle|Trosle/ with all of: /hospital/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-13",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 3 file(s): finalreportonba01chatgoog_djvu.txt (1), newyorkatgettysb0001unse_djvu.txt (1), cu31924014569481_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S06: ws9 books (state volumes, histories)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Trostle|Trostel|Trossel|Frastle|Trosle/ with all of: /hospital/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-13",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): NY-GB-1900__newyorkatgettysb0001unse_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S06: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Trostle|Trostel|Trossel|Frastle|Trosle/ with all of: /hospital/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-13",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1709 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); town and Christian/Sanitary Commission books (tmp/library/town); web/retry; ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Trostle farm(s) as hospitals: hits read; the NPS Cultural Landscapes Inventory (house used as a hospital after the Confederate army left on 5 July, and \"at the close of the battle\"), Duncan and Douglas (the VI Corps hospital at the house of John Trostle east of Rock Creek: a different farm), the NPS tablet text"
+ },
+ {
+  "source_id": "S07: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Sixth|6th|VI\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Sixth|6th)/ with all of: /Gettysburg|July [1-9]|August/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-14",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "16 hit(s) in 6 file(s): medicalsurgicalh22unit_djvu.txt (5), medicalsurgical22barnrich_djvu.txt (4), medicalsurgical12barnrich_djvu.txt (3), MSHWRSurgical1_djvu.txt (2), MSHWRSurgical3_djvu.txt (1), medicalsurgical32barnrich_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-14) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S07: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Sixth|6th|VI\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Sixth|6th)/ with all of: /Gettysburg|July [1-9]|August/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-14",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1964 file(s) of: Chronicling America newspaper pages (web/ca); National Park Service texts (web/nps); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); conflict-set books (tmp/library/conflicts); state volumes and other books (tmp/library/misc); town and Christian/Sanitary Commission books (tmp/library/town); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the VI Corps hospital: hits read; Medical and Surgical History Case 657 (admitted on the 4th, transferred on the 26th) and Case 3 (received soon after the wound of 3 July); the other hits are the Wilderness and Petersburg"
+ },
+ {
+  "source_id": "S08: Chronicling America newspaper pages (web/ca)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "2 hit(s) in 2 file(s): seq-1.txt (1), seq-8.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S08: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): NPS-BOUNDARY-1988.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S08: Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "4 hit(s) in 2 file(s): warofrebellion271unit_djvu.txt (2), cu31924077699761_djvu.txt (2). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S08: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 2 file(s): warofrebellion271unit_djvu.txt (2), story.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S08: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "28 hit(s) in 9 file(s): medicalsurgicalh22unit_djvu.txt (6), medicalsurgical22barnrich_djvu.txt (6), MSHWRSurgical3_djvu.txt (4), medicalsurgical32barnrich_djvu.txt (4), reportonexcision00unituoft_djvu.txt (2), medicalsurgical12barnrich_djvu.txt (2), MSHWRSurgical1_djvu.txt (2), reportonoperatio00doug_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-15, H-21) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S08: state volumes and other books (tmp/library/misc)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "4 hit(s) in 2 file(s): cu31924077699761_djvu.txt (2), maineatgettysbu01commgoog_djvu.txt (2). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S08: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "4 hit(s) in 1 file(s): womansworkincivi5900broc_djvu.txt (4). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S08: ws9 books (state volumes, histories)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "6 hit(s) in 3 file(s): NJ-TOOMBS-1888__newjerseytroopsi00toom_djvu.txt (3), ME-GB-1898__maineatgettysbu01commgoog_djvu.txt (2), HASKELL-1908__battleofgettysbu00haskuoft_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-15, H-21) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S08: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Twelfth|12th|XII\\.?) (Army )?Corps[’']?s? (field |division )?hospital|hospital of the (Twelfth|12th)/ with all of: /Gettysburg/ within 2500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 65 file(s) of: web/retry; ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the XII Corps hospital at the Bushman house: hits read; Medical and Surgical History cases 37, 970, 1901 and 847, Douglas, Bragdon (Maine at Gettysburg), Souder (27 July), Atkinson"
+ },
+ {
+  "source_id": "S09: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "7 hit(s) in 4 file(s): NPS-MON-LOC-1993.txt (2), NPS-CLR-ROT-V2.txt (2), NPS-MON-LOC-1932.txt (2), NPS-CLR-ROT-V2.raw.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S09: Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "5 hit(s) in 1 file(s): littleroundtop00nortrich_djvu.txt (5). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S09: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "9 hit(s) in 4 file(s): norton-1913_djvu.txt (5), duncan_cu31924030749588_djvu.txt (2), story.txt (1), historicviewsofg00mill_0_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S09: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "3 hit(s) in 3 file(s): medicalsurgical12barnrich_djvu.txt (1), MSHWRSurgical1_djvu.txt (1), reportonoperatio00doug_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-15, H-21) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S09: state volumes and other books (tmp/library/misc)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 3 file(s): cu31924052145475_djvu.txt (1), finalreportonbat0003unse_djvu.txt (1), cu31924092924996_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S09: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "2 hit(s) in 1 file(s): cu31924028852619_djvu.txt (2). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S09: ws9 books (state volumes, histories)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "2 hit(s) in 2 file(s): NJ-TOOMBS-1888__newjerseytroopsi00toom_djvu.txt (1), NY-GB-1902-v3__cu31924052145475_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S09: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Bushman/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-15, H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1611 file(s) of: Chronicling America newspaper pages (web/ca); web/retry; ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Bushman farm: hits read; Douglas, Duncan, Maine at Gettysburg, the History of Adams County sketches; Duncan names Louis Bushman's house for Colonel Willard"
+ },
+ {
+  "source_id": "S10: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Leister/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-16",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "13 hit(s) in 4 file(s): NPS-HSR-LEISTER-BARN.txt (6), NPS-CLR-ROT-V1.raw.txt (3), NPS-CLR-ROT-V1.txt (3), NPS-MON-LOC-1993.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S10: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Leister/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-16",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): MSHWRSurgical1_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S10: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Leister/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-16",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1830 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); conflict-set books (tmp/library/conflicts); state volumes and other books (tmp/library/misc); town and Christian/Sanitary Commission books (tmp/library/town); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Leister house and barn: hits read; the NPS Cultural Landscape (hospital after the fighting ceased on 3 July) and the Historic Structures Report (temporary hospital); nothing about when it ceased; the one Medical and Surgical History hit is the surname Heister"
+ },
+ {
+  "source_id": "S11: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /hospitals?[^.]{0,160}(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)|(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)[^.]{0,160}hospitals?/ with all of: /Rock Creek|White Run|White.s Creek|Bushman|Schwartz|Schwietzel|Conover|Lightner|corps hospitals|Twelfth Corps|Fifth Corps|Third Corps|Second Corps|Eleventh Corps/ within 500 characters; /Gettysburg/ within 1500 characters; /July|August|1863/ within 600 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-17",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "2 hit(s) in 1 file(s): duncan_cu31924030749588_djvu.txt (2). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-17) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S11: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /hospitals?[^.]{0,160}(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)|(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)[^.]{0,160}hospitals?/ with all of: /Rock Creek|White Run|White.s Creek|Bushman|Schwartz|Schwietzel|Conover|Lightner|corps hospitals|Twelfth Corps|Fifth Corps|Third Corps|Second Corps|Eleventh Corps/ within 500 characters; /Gettysburg/ within 1500 characters; /July|August|1863/ within 600 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-17",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): essay5.original.pdf (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S11: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /hospitals?[^.]{0,160}(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)|(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)[^.]{0,160}hospitals?/ with all of: /Rock Creek|White Run|White.s Creek|Bushman|Schwartz|Schwietzel|Conover|Lightner|corps hospitals|Twelfth Corps|Fifth Corps|Third Corps|Second Corps|Eleventh Corps/ within 500 characters; /Gettysburg/ within 1500 characters; /July|August|1863/ within 600 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-17",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 2 file(s): womansworkincivi5900broc_djvu.txt (2), womenofwartheirh6471moor_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S11: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /hospitals?[^.]{0,160}(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)|(closed|broken up|abandoned|discontinued|consolidated|no more|entirely removed)[^.]{0,160}hospitals?/ with all of: /Rock Creek|White Run|White.s Creek|Bushman|Schwartz|Schwietzel|Conover|Lightner|corps hospitals|Twelfth Corps|Fifth Corps|Third Corps|Second Corps|Eleventh Corps/ within 500 characters; /Gettysburg/ within 1500 characters; /July|August|1863/ within 600 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-17",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1830 file(s) of: Chronicling America newspaper pages (web/ca); National Park Service texts (web/nps); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the corps hospitals on Rock Creek and White Run: all hits read; Duncan (Second Corps hospital closed 7 August), the Atkinson essay quoting Souder (27 July), Brockett and Moore (broken up, undated)"
+ },
+ {
+  "source_id": "S12: Chronicling America newspaper pages (web/ca)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 3 file(s): seq-4.txt (1), seq-2.txt (1), seq-2.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "2 hit(s) in 2 file(s): warofrebellion271unit_djvu.txt (1), cu31924077699761_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "5 hit(s) in 3 file(s): story.txt (2), historicviewsofg00mill_0_djvu.txt (2), warofrebellion271unit_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "6 hit(s) in 4 file(s): MSHWRSurgical3_djvu.txt (2), essay5.original.pdf (2), reportonamputati00unituoft_djvu.txt (1), medicalsurgical32barnrich_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: state volumes and other books (tmp/library/misc)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "8 hit(s) in 8 file(s): pennsylvaniaatge04penn_djvu.txt (1), cu31924077699761_djvu.txt (1), finalreportonba01chatgoog_djvu.txt (1), battlesleadersof03cent_djvu.txt (1), pennsylvaniaatge02lcpenn_djvu.txt (1), newyorkatgettysb0001unse_djvu.txt (1), cu31924014569481_djvu.txt (1), pennsylvania02penn_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-18) are a lead or a corroboration of a window the record already holds; no window is written from them; the others print no use window for the site."
+ },
+ {
+  "source_id": "S12: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "8 hit(s) in 7 file(s): historytopograph00rupp_1_djvu.txt (2), womenofwartheirh6471moor_djvu.txt (1), pennsylvaniacoll01gett_djvu.txt (1), incidentsuscc00smitrich_djvu.txt (1), adams-sentinel-1857-11-30_djvu.txt (1), adams-sentinel-1859-08-15_djvu.txt (1), adams-sentinel-1862-01-08_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: web/retry",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "3 hit(s) in 2 file(s): gettysburgwhatth1892minn_djvu.txt (2), gettysburgwhatth02minn_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: ws9 books (state volumes, histories)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "13 hit(s) in 9 file(s): BACH-WHATTOSEE-1889__gettysburgwhatt00bach_djvu.txt (3), BACH-WHATTOSEE-1873__gettysburgwhatto00bach_djvu.txt (3), SHSP-04__southernhistoricv4sout_djvu.txt (1), SHSP-11__southernhistoricv11sout_djvu.txt (1), MEADE-LL-v2__lifelettersofgeo02mead_djvu.txt (1), PIERCE-F-1914__battleofgettysbu00pier_djvu.txt (1), PA-GB-1904__pennsylvaniaatge02lcpenn_djvu.txt (1), NY-GB-1900__newyorkatgettysb0001unse_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S12: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Hankey|Poor ?house|Almshouse|alms-house|Alms House|Wolf['’]?s? (field|farm|house)|Daniel Lady/ with all of: /hospital|wounded/ within 300 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-18",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 195 file(s) of: National Park Service texts (web/nps); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: Hankey, the Poorhouse (Almshouse), Wolf and Lady as hospitals: all hits read; no text prints a Hankey, Wolf or Lady hospital; the Almshouse held wounded on 1 July (Wilkeson) and a Dr. Goodman served there (Atkinson), without a window"
+ },
+ {
+  "source_id": "S13: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Daniel Lady|Lady['’]?s? (farm|barn|house)|Lady farm/ (tools: build_patch.py searches, round16/staging/hospitals), for H-19",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): NPS-CLI-LANDSCAPE.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S13: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Daniel Lady|Lady['’]?s? (farm|barn|house)|Lady farm/ (tools: build_patch.py searches, round16/staging/hospitals), for H-19",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "5 hit(s) in 1 file(s): seminar16-essay6.txt (5). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S13: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Daniel Lady|Lady['’]?s? (farm|barn|house)|Lady farm/ (tools: build_patch.py searches, round16/staging/hospitals), for H-19",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): adams-sentinel-1858-08-02_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S13: ws9 books (state volumes, histories)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Daniel Lady|Lady['’]?s? (farm|barn|house)|Lady farm/ (tools: build_patch.py searches, round16/staging/hospitals), for H-19",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): SHSP-11__southernhistoricv11sout_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S13: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Daniel Lady|Lady['’]?s? (farm|barn|house)|Lady farm/ (tools: build_patch.py searches, round16/staging/hospitals), for H-19",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1674 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); medical texts (tmp/library/medical); state volumes and other books (tmp/library/misc); web/retry; ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Daniel Lady farm: all hits read; one NPS seminar essay places Lee or Ewell there on 1-2 July (O'Neal); the others are the word lady; no hospital use is printed"
+ },
+ {
+  "source_id": "S14: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Confederate|rebel)[^.]{0,150}(hospital|wounded)/ with all of: /Seminary|Schmucker|Pennsylvania College/ within 300 characters; /Gettysburg/ within 1500 characters; /July 4|4th of July|fourth of July|came under our control|under our control|August|weeks/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-20",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "2 hit(s) in 1 file(s): essay5.original.pdf (2). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S14: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Confederate|rebel)[^.]{0,150}(hospital|wounded)/ with all of: /Seminary|Schmucker|Pennsylvania College/ within 300 characters; /Gettysburg/ within 1500 characters; /July 4|4th of July|fourth of July|came under our control|under our control|August|weeks/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-20",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "5 hit(s) in 3 file(s): historyofgettysb00went_djvu.txt (2), United_States_Service_Magazine_vol1_djvu.txt (2), recollectionsofr00bueh_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S14: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(Confederate|rebel)[^.]{0,150}(hospital|wounded)/ with all of: /Seminary|Schmucker|Pennsylvania College/ within 300 characters; /Gettysburg/ within 1500 characters; /July 4|4th of July|fourth of July|came under our control|under our control|August|weeks/ within 500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-20",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1878 file(s) of: Chronicling America newspaper pages (web/ca); National Park Service texts (web/nps); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); conflict-set books (tmp/library/conflicts); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: Confederate wounded at the Seminary and the College: hits read; Wentz (over 400 Confederate wounded at once after the retreat; Court House and College church patients added on 9-10 August), the Atkinson essay (about 200 still at the Seminary in the first week of August), Buehler, the Service Magazine; Letterman p. 198 is found by the verified search of the Official Records text"
+ },
+ {
+  "source_id": "S15: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Rose['’]?s? (farm|barn)|George Rose|Slyder|Bushman['’]?s? barn/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "12 hit(s) in 7 file(s): NPS-SLYDER-GUIDE.txt (6), NPS-CLR-CEMETERY.raw.txt (1), NPS-CLR-ROT-V1.raw.txt (1), NPS-GMP-1999-V1.txt (1), NPS-CLR-ROT-V2.raw.txt (1), NPS-FD-2016.raw.txt (1), NPS-DCP-LRT.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S15: state volumes and other books (tmp/library/misc)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Rose['’]?s? (farm|barn)|George Rose|Slyder|Bushman['’]?s? barn/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "7 hit(s) in 7 file(s): pennsylvaniaatge04penn_djvu.txt (1), finalreportonba01chatgoog_djvu.txt (1), pennsylvaniaatge02lcpenn_djvu.txt (1), newyorkatgettysb0001unse_djvu.txt (1), cu31924030924736_djvu.txt (1), cu31924014569481_djvu.txt (1), pennsylvania02penn_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S15: web/retry",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Rose['’]?s? (farm|barn)|George Rose|Slyder|Bushman['’]?s? barn/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): gettysburgwhatth02minn_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S15: ws9 books (state volumes, histories)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Rose['’]?s? (farm|barn)|George Rose|Slyder|Bushman['’]?s? barn/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "4 hit(s) in 4 file(s): VT-MON-1890__vermontmonuments00verm_djvu.txt (1), PA-GB-1904__pennsylvaniaatge02lcpenn_djvu.txt (1), NY-GB-1900__newyorkatgettysb0001unse_djvu.txt (1), MI-GB-1889__cu31924030924736_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S15: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /Rose['’]?s? (farm|barn)|George Rose|Slyder|Bushman['’]?s? barn/ with all of: /hospital|wounded|surgeon/ within 400 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-21",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1778 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); conflict-set books (tmp/library/conflicts); medical texts (tmp/library/medical); town and Christian/Sanitary Commission books (tmp/library/town); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the Rose and Slyder farms as hospitals: all hits read; none says hospital use (they are the Union line of 2 July, a burial, maps, a ruin); only the barn of the XII Corps hospital at Bushman's is printed full of Confederate wounded (Bragdon)"
+ },
+ {
+  "source_id": "S16: National Park Service texts (web/nps)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(court.?house|churches|Express Office|School House|school-house)[^.]{0,200}hospital|hospital[^.]{0,200}(court.?house|churches|Express Office)/ with all of: /August|Aug\\.|vacated|cleared|removed|consolidated|until|weeks/ within 300 characters; /Gettysburg/ within 1500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-22",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): NPS-TOURIST-GUIDE.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S16: conflict-set books (tmp/library/conflicts)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(court.?house|churches|Express Office|School House|school-house)[^.]{0,200}hospital|hospital[^.]{0,200}(court.?house|churches|Express Office)/ with all of: /August|Aug\\.|vacated|cleared|removed|consolidated|until|weeks/ within 300 characters; /Gettysburg/ within 1500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-22",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "1 hit(s) in 1 file(s): duncan_cu31924030749588_djvu.txt (1). Read: none of these hits prints a setup or closing time for the site."
+ },
+ {
+  "source_id": "S16: medical texts (tmp/library/medical)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(court.?house|churches|Express Office|School House|school-house)[^.]{0,200}hospital|hospital[^.]{0,200}(court.?house|churches|Express Office)/ with all of: /August|Aug\\.|vacated|cleared|removed|consolidated|until|weeks/ within 300 characters; /Gettysburg/ within 1500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-22",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "2 hit(s) in 2 file(s): reportonoperatio00doug_djvu.txt (1), essay5.original.pdf (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-22) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S16: town and Christian/Sanitary Commission books (tmp/library/town)",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(court.?house|churches|Express Office|School House|school-house)[^.]{0,200}hospital|hospital[^.]{0,200}(court.?house|churches|Express Office)/ with all of: /August|Aug\\.|vacated|cleared|removed|consolidated|until|weeks/ within 300 characters; /Gettysburg/ within 1500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-22",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "note": "5 hit(s) in 5 file(s): cu31924028852619_djvu.txt (1), historyofgettysb00went_djvu.txt (1), womansworkincivi5900broc_djvu.txt (1), unitedstateschri00unit_djvu.txt (1), decennialreportm00unse_0_djvu.txt (1). Read: the hit(s) next to a quote of hospitals.patch.json (evidence of H-22) support a window; the others print no use window for the site."
+ },
+ {
+  "source_id": "S16: groups with no hit",
+  "locator": "local texts of tmp/library (whitespace-collapsed, end-of-line hyphenation joined, case-insensitive), regex /(court.?house|churches|Express Office|School House|school-house)[^.]{0,200}hospital|hospital[^.]{0,200}(court.?house|churches|Express Office)/ with all of: /August|Aug\\.|vacated|cleared|removed|consolidated|until|weeks/ within 300 characters; /Gettysburg/ within 1500 characters (tools: build_patch.py searches, round16/staging/hospitals), for H-22",
+  "date_searched": "2026-12-23",
+  "result": "negative",
+  "note": "0 hits in 1696 file(s) of: Chronicling America newspaper pages (web/ca); Official Records vol. 27 and the law texts (tmp/library/or27, law2, law3); state volumes and other books (tmp/library/misc); web/retry; ws9 books (state volumes, histories); ws9 newspapers (Adams Sentinel, Gettysburg Compiler 1863). Reading of the hits found in the other groups: the town hospitals: all hits read; Wentz (9-10 August, Court House and Christ church patients added to the Seminary), Atkinson (Express Office and School House hospitals in the first week of August), Douglas (the Sanitary Commission school-house, not a hospital)"
+ }
+]
