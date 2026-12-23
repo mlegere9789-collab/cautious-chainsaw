@@ -1,0 +1,127 @@
+[
+{
+"sample": "ctl",
+"id": "cs-pickett:0146",
+"line": {
+"type": "evidence",
+"id": "cs-pickett:0146",
+"unit_id": "cs-1c-pickett-armistead-38va",
+"field": "strength",
+"value": {
+"low": 440,
+"high": 440,
+"men": "not_stated",
+"scope": "regiment, engaged in the attack of 3 July",
+"text_figure": "c.440",
+"row": [
+440,
+23,
+147,
+191
+],
+"row_columns": [
+"engaged",
+"killed",
+"wounded",
+"missing"
+],
+"label_read": "38th Virginia",
+"note": "Column \"Engaged\" of the study's table. Printed with \"c.\" (about): an estimate from two companies that reported 88 men, the other eight averaged at 44 each (88 + 8 x 44); the study calls it possibly unrealistic."
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "cs-pickett:0139",
+"report_id": null,
+"offset": 61224,
+"quote": "38th Virginia",
+"note": "Georg's table of the strength engaged and the loss of each regiment of Pickett's division (column \"Engaged\"), from the Official Records and muster rolls of 28 June to 1 July 1863; for Armistead's and Kemper's regiments the figures are carried from the known company strengths by averaging for the companies that did not report. The day is that of the attack on which the table is drawn (3 July). Georg names the 38th Virginia as one of two instances where 'the extrapolation may be unrealistic because of the limited numbers of companies which reported' (the study, printed pp. 478-479): only two companies reported, 88 men, and the other eight are averaged at 44 men apiece (88 + 8 x 44 = 440); the one regiment with all ten companies reporting, the 53rd Virginia, comprised 452. The figure is the study's estimate from two companies, not a count.  Georg (printed pp. 478-479) names the 38th Virginia as one of two cases where the extrapolation 'may be unrealistic because of the limited numbers of companies which reported' (only two companies reporting 88 men, the other eight averaged at 44 men apiece: 88 + 8 x 44 = 440); the figure is Georg's estimate, not a count of the regiment.",
+"anchor": [
+{
+"text": "Division July 3, 1863 PART III Kathleen R. Georg Research Historian GNMP",
+"offset": 78
+}
+],
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 54,
+"dpi": 110
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-1c:0702",
+"line": {
+"type": "evidence",
+"id": "us-1c:0702",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {},
+"total": 100,
+"period": "1863-07-01/1863-07-03",
+"scope": "90th Pennsylvania",
+"note": "Bates: \"lost in killed, wounded, and missing one hundred\" out of 191 men (the return of casualties has 93: 1 and 7 killed, 3 and 42 wounded, 1 and 39 missing)."
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "us-1c:0688",
+"part": null,
+"printed_page": null,
+"offset": 828748,
+"quote": "The Ninetieth entered the battle with one hundred and ninety-one men, and lost in killed, wounded, and missing one hundred.",
+"note": "The quote prints no day; the loss is that of the whole battle, so as_of is the span of the battle, 1 to 3 July 1863, and the line is inferred. The same sentence of Bates (printed p. 155) gives the strength at entry, which the strength line of the 90th Pennsylvania carries for 1 July, the day the narrative puts the regiment's fighting; the loss sums up the regiment's narrative of 1 to 3 July (on the 2d the regiment strengthened the breast-works and furnished skirmish details, on the 3d it was 'frequently held under fire'), so it carries the span.",
+"conflict": {
+"key": "us-1c-2d-baxter-90pa|casualties|total-loss-at-gettysburg",
+"alt": "B"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-1d:0404",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0404",
+"unit_id": "us-2c",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {
+"total": 368
+},
+"total": 4350,
+"period": "1863-07-02/1863-07-03",
+"scope": "Second Corps",
+"note": "of whom 349 were commissioned officers; \"only 368 were among the missing\". The return gives 4,369 with 349 officers and 378 missing (OR27-1 p. 177), Hancock's report 4,323 (OR27-1 p. 375)."
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "us-2c-1d:0276",
+"printed_page": 301,
+"offset": 632002,
+"quote": "The corps had taken into fight fewer than ten thousand men. It had lost 4,350, of whom 349 were commissioned officers. Of the total loss only 368 were among the missing.",
+"note": "Walker (1886), the corps history; the same passage says \"the corps had taken into fight fewer than ten thousand men\" (Hancock's report: \"about 10,000\", the statement on OR27-1 p. 375). as_of is 2 to 3 July 1863: the same passage dates the corps's captures to \"the second and third days\" and Hancock's report has the corps at Taneytown on 1 July. Walker prints the loss (4,350, of whom 349 officers) and, of it, the 368 among the missing, and prints no killed and no wounded: the line carries the printed total and the one printed kind.",
+"anchor": [
+{
+"text": "Such, to the Second Corps, was the battle",
+"offset": 631933
+}
+],
+"waive_rules": {
+"ASOF_SRC_DAY": "The passage dates the corps' captures 'on the second and third days' (about 250 characters after the quote); the days are named in words with no month beside them, which the rule does not read as a token of 2 and 3 July."
+},
+"conflict": {
+"key": "us-2c|casualties|total-loss-at-gettysburg",
+"alt": "C"
+},
+"waive_numbers": "the print (Walker p. 301, scan read) gives the loss 4,350 and, of it, 368 among the missing; killed and wounded are not printed apart, so the one printed kind is carried against the printed total"
+}
+}
+]

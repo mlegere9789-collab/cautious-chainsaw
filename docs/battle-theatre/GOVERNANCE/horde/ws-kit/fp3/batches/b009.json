@@ -1,0 +1,2385 @@
+[
+{
+"sample": "rsk",
+"id": "us-3c-1d:0301",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0301",
+"unit_id": "us-3c-1d-trobriand-3mi",
+"field": "strength",
+"value": {
+"low": 286,
+"high": 286,
+"men": "officers_and_men",
+"officers": 19,
+"enlisted": 267,
+"scope": "regiment, in the action of 2 July"
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S003",
+"printed_page": 75,
+"offset": 138540,
+"quote": "Went into action with nineteen officers and 267 men - total 286. Seven men killed, three officers and twenty-eight men wounded, seven men missing - total forty-five.",
+"note": "Michigan at Gettysburg (1889), p. 75: the inscription on the 3d Michigan's monument, \"Went into action with nineteen officers and 267 men \u2014 total 286\".",
+"anchor": [
+{
+"text": "inscription : \" Third Michigan Infantry, Third Brigade,",
+"offset": 138209
+},
+{
+"text": "Infantry, Third Brigade, First Division, Third Corps, July 2, 1863. This regiment, deployed as skirmishers 150 yards",
+"offset": 138242
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0305",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0305",
+"unit_id": "us-3c-1d-trobriand-5mi",
+"field": "ammunition",
+"value": {
+"rounds_expended": 40,
+"note": "'The 40 rounds of ammunition are exhausted'; the sentence does not say per man, and the usual issue of a man is a reading; the same sentence goes on with the order 'rifle the cartridge boxes of the dead'"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S005",
+"printed_page": 102,
+"offset": 193404,
+"quote": "The 40 rounds of ammunition are exhausted",
+"note": "Matthews, memorial address at the 5th Michigan's monument (MI-GB-1889 p. 102): the forty rounds of ammunition are said to be exhausted; the sentence does not say that the 40 are a man's, and the line enters the 40 as rounds expended, a reading of the usual issue. The order 'rifle the cartridge boxes of the dead' follows in the same sentence; the passage prints the order, not that it was carried out. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July 1863: the monument address is of the second day's fight; the same page prints \"July 2nd\" for that afternoon."
+}
+},
+{
+"sample": "rsk",
+"id": "us-5c:0284",
+"line": {
+"type": "evidence",
+"id": "us-5c:0284",
+"unit_id": "us-5c-1d-vincent-16mi",
+"field": "strength",
+"value": {
+"low": 365,
+"high": 366,
+"men": "officers_and_men",
+"officers": 17,
+"enlisted": 349,
+"scope": "regiment, on the position of the afternoon and night of 2 July 1863",
+"text_figure": "Present for duty, 17 officers, 349 men - total, 365"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S007",
+"printed_page": 107,
+"offset": 201002,
+"quote": "Regiment held this position during the afternoon and night of July 2, 1863, and assisted in defeating the desperate attempts of the enemy to capture Little Round Top. Present for duty, 17 officers, 349 men - total, 365.",
+"note": "Inscription of the monument of the 16th Michigan Infantry (Third Brigade, First Division, Fifth Corps) on Little Round Top, as Michigan at Gettysburg (1889) prints it: the regiment held the position during the afternoon and night of 2 July 1863; present for duty 17 officers and 349 men, total 365; killed 3 officers and 20 men, wounded 2 officers and 32 men, missing 3 men, total 60 (the casualty figures add to the printed total). The printed total is one less than the sum of the printed parts (17 + 349 = 366), as the scan of the page reads it too; the range carries both. The figures of Welch (about 150 muskets) and of Judson (188 muskets) are of another kind (muskets in line).",
+"anchor": [
+{
+"text": "Sixteenth Michigan Infantry, Third Brigade, First division, Fifth corps, mustered in at Detroit",
+"offset": 200438
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0196",
+"line": {
+"type": "evidence",
+"id": "us-cav:0196",
+"unit_id": "us-cav-3d-custer-5mi",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Spencer repeating carbines",
+"weapon_id": "spencer_repeater",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S011",
+"printed_page": 140,
+"offset": 266242,
+"quote": "Col. Alger, with the Fifth and company \"A\" of the Sixth, also had a smart encounter with the same force, holding his own against much superior numbers, by the use of the Spencer repeating carbines,, with which his regiment was armed.",
+"note": "Michigan at Gettysburg, the Cavalry Brigade section (an address on the brigade at Hanover, 30 June); the passage ends \"with which his regiment was armed\". The double comma is the OCR's. The quote prints the regiment's number ('the Fifth') but not its state, which is that of the volume in which the sentence stands, Michigan at Gettysburg; the line is inferred.",
+"as_of_basis": [
+{
+"day": "1863-06-30",
+"offset": 262176,
+"text": "On the morning of June 30, Kilpatrick's command, which had been scouting through the entire country east and",
+"context": {
+"offset": 254707,
+"text": "on Thursday morning, June 25, 1863, the Brigade, with"
+}
+}
+],
+"waive_rules": {
+"WEAPONS_COMPANIES_UNCARRIED": "The company named ('company A of the Sixth') is not the unit of the line; the Spencer carbines are those of the Fifth Michigan, 'with which his regiment was armed'."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0204",
+"line": {
+"type": "evidence",
+"id": "us-cav:0204",
+"unit_id": "us-cav-3d-custer-7mi",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "sabres",
+"weapon_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S011",
+"printed_page": 151,
+"offset": 296315,
+"quote": "an entire regiment came into view, with sabres gleaming and colors gaily fluttering in the breeze. It was the Seventh Michigan, commanded by Col. Mann.",
+"note": "Michigan at Gettysburg, Cavalry Brigade section, the charge of the 7th Michigan on 3 July.",
+"as_of_basis": [
+{
+"day": "1863-07-03",
+"offset": 274374,
+"text": "(July 3) received orders from headquarters cavalry corps to move to the left of our line and",
+"context": {
+"offset": 272928,
+"text": "went on the night of July 2, 1863. From the time when"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0353",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0353",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Springfield rifled muskets",
+"weapon_id": "springfield_model_unspecified",
+"share": null,
+"note": "the new pattern of Springfield percussion rifled muskets, kept by those who had them"
+},
+{
+"printed": "Mississippi rifles, caliber 54, with sword bayonets",
+"weapon_id": "m1841_mississippi",
+"share": null,
+"caliber_in": 0.54
+},
+{
+"printed": "69-caliber musket",
+"weapon_id": "smoothbore_69_musket_unspecified",
+"share": null,
+"caliber_in": 0.69,
+"note": "issued to \"all others\""
+}
+],
+"exchange": "state arsenal pieces replaced by the .69-caliber musket for all who had no Springfield"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1861-04-29/1861-06-22",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 32317,
+"quote": "Others were Mississippi rifles, caliber 54, with sword bayonets. The irregularly armed were supplied with pieces of various patterns from the State's arsenal. Those who had Springfield rifled muskets were allowed to keep them, but all others were soon supplied with the 69-caliber musket",
+"note": "History of the First Minnesota (1916), quoting Lochren: the arms of 1861. Nothing in the book states the arms of July 1863. Tier inferred: the bounds 29 April and 22 June 1861 are dates of other passages of the book (the assembly at Fort Snelling some 13,000 characters before the quote, the formation on the parade some 23,000 characters after it); the sentence itself gives no date.",
+"anchor": [
+{
+"text": "them into the First Minnesota. Some of these",
+"offset": 31944
+}
+],
+"waive_rules": {
+"ASOF_ENDPOINT": "The bounds are dates the book prints: 29 April 1861 ('On Monday, April 29, the ten companies ... assembled at Fort Snelling') some 13,000 characters before the quote, and 22 June 1861 ('on the morning of Saturday, June 22, the regiment ... was formed on the parade') some 23,000 characters after it, beyond the 20,000 characters the rule reads."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0558",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0558",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "one dress coat, one blouse",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-07-29",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 119588,
+"quote": "We have been in service three months and our men have been supplied with three shirts, two pairs of pants, one dress coat, one blouse, one cap, one hat, three pairs of socks, two pairs of shoes, two pairs of drawers, two blankets and full army rations.",
+"note": "History of the First Minnesota (1916), the chapter on Bull Run: Colonel Gorman answered the complaints of the men's friends at home after General Sanborn reached the camp on 29 July 1861 and found coats, blouses and pants distributed two days before; the letter says 'our men have been supplied with three shirts, two pairs of pants, one dress coat, one blouse, one cap, one hat, three pairs of socks, two pairs of shoes ...'. The letter is quoted without its date; as_of is the day of Sanborn's visit (29 July), the date the paragraph gives and the day the letter's claim ('our men have been supplied') is read against. The statement is of 1861, two years before the campaign, and says nothing of 1863. The quote names the men as 'our men'; the regiment is read from the chapter, so the line is inferred. The letter is undated; the coat and blouse it lists are those issued on 27 July in the same paragraph, so it is of late July 1861 or later; 29 July is a declared choice of the day, the day of Sanborn's visit, not the letter's date.",
+"anchor": [
+{
+"text": "he \"found the regiment fully provided with all needed clothing.\"",
+"offset": 118179
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0559",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0559",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "two pairs of shoes",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-07-29",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 119588,
+"quote": "We have been in service three months and our men have been supplied with three shirts, two pairs of pants, one dress coat, one blouse, one cap, one hat, three pairs of socks, two pairs of shoes, two pairs of drawers, two blankets and full army rations.",
+"note": "History of the First Minnesota (1916), the chapter on Bull Run, pp. 56-57: in the paragraph on General Sanborn's visit (he reached the camp on July 29 and found coats, blouses and pants distributed two days before) the book prints Colonel Gorman's letter without a date: 'We have been in service three months and our men have been supplied with three shirts, two pairs of pants, one dress coat, one blouse, one cap, one hat, three pairs of socks, two pairs of shoes ...'. The letter is undated; the coat and blouse it lists are those issued on 27 July in the same paragraph, so it is of late July 1861 or later; 29 July is a declared choice of the day, the day of Sanborn's visit, not the letter's date. The statement is of 1861, two years before the campaign, and says nothing of 1863. The quote names the men as 'our men'; the regiment is read from the chapter, so the line is inferred.",
+"anchor": [
+{
+"text": "he \"found the regiment fully provided with all needed clothing.\"",
+"offset": 118179
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0560",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0560",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "two blankets",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-07-29",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 119588,
+"quote": "We have been in service three months and our men have been supplied with three shirts, two pairs of pants, one dress coat, one blouse, one cap, one hat, three pairs of socks, two pairs of shoes, two pairs of drawers, two blankets and full army rations.",
+"note": "History of the First Minnesota (1916), the chapter on Bull Run: Colonel Gorman answered the complaints of the men's friends at home after General Sanborn reached the camp on 29 July 1861 and found coats, blouses and pants distributed two days before; the letter says 'our men have been supplied with three shirts, two pairs of pants, one dress coat, one blouse, one cap, one hat, three pairs of socks, two pairs of shoes ...'. The letter is quoted without its date; as_of is the day of Sanborn's visit (29 July), the date the paragraph gives and the day the letter's claim ('our men have been supplied') is read against. The statement is of 1861, two years before the campaign, and says nothing of 1863. The quote names the men as 'our men'; the regiment is read from the chapter, so the line is inferred. The letter is undated; the coat and blouse it lists are those issued on 27 July in the same paragraph, so it is of late July 1861 or later; 29 July is a declared choice of the day, the day of Sanborn's visit, not the letter's date.",
+"anchor": [
+{
+"text": "he \"found the regiment fully provided with all needed clothing.\"",
+"offset": 118179
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0356",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0356",
+"unit_id": "us-2c-2d-hall-7mi",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "muskets (\"worthless\")",
+"weapon_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1861-10-21",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 157571,
+"quote": "The muskets of this regiment were worthless and it was made to dig rifle pits",
+"note": "History of the First Minnesota (1916): the 7th Michigan at Edwards Ferry, October 1861. Nothing for 1863. The day is from the passage \"only a mile from Leesburg. The next morning, October 21, at the 'unholy hour' of 1:30, raw and\" of the same source (the year is not printed there).",
+"anchor": [
+{
+"text": "Seneca Mills. The Seventh Michigan, of Lander's Brigade,",
+"offset": 157493
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0329",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0329",
+"unit_id": "US.MN_CO_L",
+"field": "commander",
+"value": {
+"name": "W. F. Russell",
+"rank": "Captain",
+"order": 1,
+"rank_printed": "Capt."
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1862-09-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 354210,
+"quote": "Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota - had been attached to the Regiment since Fair Oaks",
+"note": "History of the First Minnesota (1916); 1862. The organization table names no officer of the company. The quote names the company ('Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota'). The line is inferred because its day comes from other passages of the same chapter. The chapter ('Vienna and Flint Hill') opens with the retreat of Monday, September 1, but the quoted sentence says that the company 'was present at Flint Hill', and the book dates Flint Hill itself to Tuesday, Sept. 2 ('The regiment spent Tuesday, Sept. 2 ... in camp near Chantilly'; Stuart's report, which the book prints just before the quote: 'The next day, (Sept. 2) ... I sent Hampton's Brigade to attack the enemy at Flint Hill'). as_of is that day; the year 1862 is not printed in those sentences."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0564",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0564",
+"unit_id": "us-2c-2d-harrow-19me",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "knapsacks stuffed and tied with articles; the overcoats, the extra blankets and the trousers thrown away on the march",
+"item_id": null,
+"share": "majority"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1862-10-30",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 461040,
+"quote": "As the march progressed the burdens grew heavier, and finally, in order to lighten them so as to be able to march at all, the men began throwing their clothing away to the sides of the road. First the overcoats went, then the extra blankets, then trousers, etc., until finally the men were in good sensible marching order.",
+"note": "History of the First Minnesota (1916), the march of 30 October 1862 from Harper's Ferry: 'The Nineteenth Maine, inexperienced in campaigning ... Its men were newly recruited and had large outfits of clothing. Their knapsacks were stuffed on the inside and covered ... with articles strapped and tied on the outside'; as the burdens grew the men threw their clothing away: 'First the overcoats went, then the extra blankets, then trousers'. The sentences before the quote name the regiment (anchor: 'The Nineteenth Maine, inexperienced in campaigning, had an uncomfortable experience.'). The line is inferred because the day is not printed in the quote or the anchor: the history dates the march before it ('crossed the Shenandoah at Harper's Ferry, October 30'; 'This first day of the march was very hot'), and the year is that of the chapter, From Antietam to Loudoun Valley. 'The men' is of the whole regiment by the text; the share 'majority' is the text's 'the men'. The statement is of 1862.",
+"anchor": [
+{
+"text": "The Nineteenth Maine, inexperienced in campaigning, had an uncomfortable experience.",
+"offset": 460708
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0563",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0563",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "light knapsacks; the discarded new overcoats and other clothing of the Maine regiment picked up on the march",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1862-10-30",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 461616,
+"quote": "As our regiment marched next behind the Maine regiment, with light knapsacks, and were well seasoned to fatigue, the men picked up the discarded new overcoats and much other clothing",
+"note": "History of the First Minnesota (1916), the march of 30 October 1862 from Harper's Ferry: Lochren says the First Minnesota, marching behind the Nineteenth Maine, 'with light knapsacks', 'picked up the discarded new overcoats and much other clothing' and was 'fully supplied for the cold weather'. The first day of the march is 30 October by the text before (the Shenandoah crossed 'October 30'). The line says the knapsacks were light; it does not say how many men or what they held. The statement is of 1862 and says nothing of 1863; the line is inferred because the quote is Lochren's, quoted in the history.",
+"anchor": [
+{
+"text": "This first day of the march was very hot.",
+"offset": 460657
+}
+],
+"as_of_basis": [
+{
+"day": "1862-10-30",
+"offset": 460318,
+"text": "ch the First Minnesota belonged, and which formed the head of McClellan's great infantry column, crossed the Shenandoah at Harper's Ferry, October 30, and, passing around the base of Loudoun Heights in Loudoun Valley,",
+"context": {
+"offset": 467487,
+"text": "Loudoun County, and it too in 1862 had fine farms"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0552",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0552",
+"unit_id": "us-2c-2d",
+"field": "commander",
+"value": {
+"name": "Harrow",
+"rank": "Brigadier General",
+"rank_printed": "General",
+"order": 3,
+"role": "commanding the division while Gibbon commanded the corps"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 661943,
+"quote": "General Gibbon now directly commanded the Second Corps. General Harrow commanded the division and Colonel Heath, of the Nineteenth Maine, was temporarily in command of the old Gorman Brigade.",
+"note": "History of the First Minnesota (1916), the account of the second day: after Sickles was wounded the Third Corps was added to Hancock's command and Gibbon 'now directly commanded the Second Corps', Harrow the division and Colonel Heath the old Gorman brigade (the First Brigade). The page head before the passage is 'THE SECOND DAY'S BATTLE'. The organization table (OR27-1 p. 158) names Harrow second among the Second Division's commanders; this line states a stint of its own, the division while Gibbon had the corps, and takes order 3; the order 2 of the table is Harrow's command from Gibbon's wound on 3 July (the division report, OR27-1 no. 99, p. 421).",
+"anchor": [
+{
+"text": "THE SECOND DAY'S BATTLE",
+"offset": 661391
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0553",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0553",
+"unit_id": "us-2c-2d-harrow",
+"field": "commander",
+"value": {
+"name": "Francis E. Heath",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 2,
+"role": "colonel commanding the brigade in Harrow's place"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 661943,
+"quote": "General Gibbon now directly commanded the Second Corps. General Harrow commanded the division and Colonel Heath, of the Nineteenth Maine, was temporarily in command of the old Gorman Brigade.",
+"note": "History of the First Minnesota (1916), the account of the second day: Colonel Heath of the Nineteenth Maine 'was temporarily in command of the old Gorman Brigade' (the First Brigade of the Second Division) while Harrow commanded the division. The page head before the passage is 'THE SECOND DAY'S BATTLE' and the passage follows the wounding of Sickles, which the history places on the second day, so as_of is 2 July. The full name Francis E. Heath is printed by the same book where it first names the colonel of the 19th Maine (anchor). This line refines the table's order 2 (Heath named second in the brigade heading of the organization table, OR27-1 p. 158), which it supersedes.",
+"anchor": [
+{
+"text": "The Nineteenth Maine, Col. Francis E. Heath, went down to the left to support Brown's Rhode Island battery",
+"offset": 671095
+}
+],
+"supersedes": "us-2c-2d3d:0020"
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0330",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0330",
+"unit_id": "US.MN_CO_L",
+"field": "commander",
+"value": {
+"name": "Berger",
+"rank": "Captain",
+"order": 2,
+"rank_printed": "Captain"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 667078,
+"quote": "Captain Berger's (formerly Russell's) Second Minnesota Sharpshooters (attached to the First Minnesota and often called Company L)",
+"note": "History of the First Minnesota (1916). The same book prints \"Captain Berger's company of sharpshooters had 3 officers and 28 men\" on 31 May. The quote names the company ('Captain Berger's (formerly Russell's) Second Minnesota Sharpshooters (attached to the First Minnesota and often called Company L)'). The line is inferred because the quote prints no day (as_of below). as_of is 2 July: the History places Captain Berger's company 'In the afternoon' of the day the brigade 'got into position on Cemetery Ridge' (the second day; it names 'the third day' only for Woodruff's death), sent to support the battery; Coates (OR27-1-R102) has Company L detached as sharpshooters about 5 p.m. on 2 July."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0362",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0362",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "leveled bayonets",
+"weapon_id": "socket_bayonet",
+"share": null
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 677412,
+"quote": "with leveled bayonets at full speed rushed upon it",
+"note": "History of the First Minnesota (1916), Lochren's account of the charge on the evening of 2 July.",
+"anchor": [
+{
+"text": "regiment is this?\" \"First Minnesota,\" replied Colvill. \"Charge",
+"offset": 676226
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 673271,
+"text": "Company F was sent on skirmish duty in 342 POSITIONS OF FEDERAL AND CONFEDERATE FORCES, JULY 2, AT DUSK ^ 15 \u2022J / ''CHARGE\" THAT MADE MINNESOTA FAMOUS",
+"context": {
+"offset": 672269,
+"text": "Lochren says : \"On July 1st, 1863, our army was seek"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0155",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0155",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 262,
+"high": 262,
+"men": "officers_and_men",
+"scope": "the eight companies that made the charge on 2 July",
+"text_figure": "262 officers and men"
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 680514,
+"quote": "he gives the strength of the eight companies making the charge at 262 officers and men.",
+"conflict": {
+"key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+"alt": "A"
+},
+"note": "History of the First Minnesota (1916): Lieutenant Lochren, who acted as adjutant, gives the strength of the eight companies making the charge. Companies F (skirmishers) and L (the sharpshooters) were detached (OR27-1-R102) and Company C was at division headquarters (the same volume). as_of is 2 July 1863: the scope of this line names the day.",
+"anchor": [
+{
+"text": "flanks 345 THE FIRST MINNESOTA as they gradually",
+"offset": 679805
+},
+{
+"text": "Early the next morning Captain Ball brought Company F, the Red , Wing company, back from down Little Round Top way, where it had been on skirmish line nearly all day of the 2nd and had three men badly wounded.",
+"offset": 683039
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0159",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0159",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 342,
+"high": 342,
+"men": "officers_and_men",
+"officers": 24,
+"enlisted": 318,
+"scope": "regular organizations (without the sharpshooters)",
+"text_figure": "24 officers and 318 men"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-05-31",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 713025,
+"quote": "on May 31st the Regiment had \"present for duty\" 24 officers and 318 men in the regular organizations",
+"note": "History of the First Minnesota (1916), from the monthly report for May. The same sentence gives the sharpshooters 3 officers and 28 men.",
+"anchor": [
+{
+"text": "of the First Minnesota came out in",
+"offset": 712667
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0156",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0156",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 0,
+"high": 330,
+"men": "officers_and_men",
+"text_figure": "less than 330 men and officers engaged",
+"note": "an upper bound only"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 713587,
+"quote": "Captain Coates says the regiment had \"less than 330 men and officers engaged.\"",
+"conflict": {
+"key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+"alt": "B"
+},
+"note": "History of the First Minnesota (1916) quotes Coates's report of the battle; the sentence is not in the version printed in the Official Records (OR27-1-R102). \"Less than 330\" is an upper bound: high 330 is the printed figure and low 0 is the floor of the range (no lower end is stated); the wording is kept in text_figure. as_of is 2 to 3 July: the History quotes Coates's report 'of the battle' and the sentence that follows the quote says the loss was 'in the two days of battle'; the regiment reached the field on the morning of 2 July (Coates, OR27-1-R102) and the 'day before the battle began' of the same paragraph belongs to the muster figure of the passage on MN-1ST-1916, not to this one.",
+"anchor": [
+{
+"text": "remnants of the First Minnesota came out in",
+"offset": 712657
+}
+],
+"hedge": {
+"word": "less than",
+"bound": "upper"
+},
+"waive_numbers": "the printed figure is the bound ('less than 330 men and officers engaged'); low 0 is the floor of the range, the source gives no lower end"
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0161",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0161",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 144,
+"high": 144,
+"men": "officers_and_men",
+"officers": 14,
+"enlisted": 130,
+"scope": "regiment proper",
+"text_figure": "14 officers and 130 men, total 144"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-07-31",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 713679,
+"quote": "At the end of July there were present for duty 14 officers and 130 men, total 144 in the regiment proper.",
+"note": "History of the First Minnesota (1916), the return at the end of July. The quoted passage and its anchors give no day; the quotation reads \"At the end of July\"; as_of takes 31 July 1863.",
+"anchor": [
+{
+"text": "remnants of the First Minnesota came out in",
+"offset": 712657
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0160",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0160",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 140,
+"high": 140,
+"men": "officers_and_men",
+"text_figure": "about 140 officers and men"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 714695,
+"quote": "the once formidable First Minnesota now had but about 140 officers and men.",
+"note": "History of the First Minnesota (1916), the morning of 3 July, after Company F and the men on special duty had been called in and given muskets. The day (Friday, July 3rd) is printed 330 characters before the quote, in a passage that carries a second hedged figure ('about 400 feet'); a quotation reaching it would add that hedge, so the line stays inferred.",
+"hedge": {
+"word": "about",
+"bound": "approx"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "army-hq:0093",
+"line": {
+"type": "evidence",
+"id": "army-hq:0093",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "red flags emblazoned with blue crosses",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "red flags with blue crosses over Pickett's and Pettigrew's divisions as they formed for the charge"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 719770,
+"quote": "red flags emblazoned with blue crosses waving over them, as Pickett's and Pettigrew's divisions with their supports formed for the charge.",
+"note": "The history of the 1st Minnesota (1916), on the Confederate line forming for the charge of 3 July: red flags emblazoned with blue crosses over the divisions of Pickett and Pettigrew and their supports. The writer is a Union regiment's historian; the passage is a description of the whole line, not of one regiment, and carries the day only by its place in the chapter; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|flag-or-instrument|sources",
+"alt": "A"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0556",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0556",
+"unit_id": "us-2c-2d-harrow",
+"field": "commander",
+"value": {
+"name": "Francis E. Heath",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 2,
+"role": "colonel commanding the brigade in Harrow's place"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-05",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 748916,
+"quote": "The Second Corps started with the rest of the army in pursuit of Lee on the afternoon of July 5 while the trail was fresh, Brig. Gen. Wm. Hays, of the Third Division, in command of the Corps; he was senior to General Caldwell, whom Hancock had selected. General Harrow took command of the division. The only colonel in the Gorman Brigade was Colonel Francis E. Heath, of the Nineteenth Maine, and he assumed its command.",
+"note": "History of the First Minnesota (1916): the Second Corps started in pursuit of Lee on the afternoon of 5 July, Hays of the Third Division commanding the corps; 'General Harrow took command of the division. The only colonel in the Gorman Brigade was Colonel Francis E. Heath, of the Nineteenth Maine, and he assumed its command.' Captain Coates led the First Minnesota and Captain Darrow the Eighty-second New York. The year is not printed in the quote; the history is of the year of the campaign (the chapter follows the battle)."
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0216",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0216",
+"unit_id": "us-3c-2d-burling-6nj",
+"field": "strength",
+"value": {
+"low": 246,
+"high": 246,
+"men": "officers_and_men",
+"officers": 13,
+"enlisted": 233,
+"scope": "regiment, present for duty on 30 June 1863"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "NJ-FINAL-1891",
+"part": null,
+"offset": 33883,
+"quote": "First Cavalry , Battery A Battery B , First Infantry , Second Infantry Third Infantry Fourth Infantry , Fifth Infantry , Sixth Infantry , Seventh Infantry , Eighth Infantry , Twelfth Infantry , Thirteenth Infantry , Fifteenth Infantry Eleventh Infantry (as per report of the battle). 55 O 18 4 4 26 28 26 24 15 13 22 13 25 28 21 216 112 139 266 377 299 362 206 233 309 185 507 332 420 o H 234 116 143 292 405 325 386 221 246 331 198 532 360 441 275 4.505",
+"note": "Final report of the Gettysburg Battle-field Commission of New Jersey: the table of the strength of the New Jersey organizations on 30 June 1863, 'present for duty'. The OCR prints the organizations as one list and the officers, men and totals as three rows of numbers; the Sixth Infantry is the ninth organization of the list (First Cavalry, Batteries A and B, First to Fifth, Sixth, Seventh, Eighth, Twelfth, Thirteenth, Fifteenth Infantry, then the Eleventh), and for each of the fourteen organizations with officers and men the two add up to the total (here 13 and 233 make 246); the fifteen totals add up to the printed 4,505. The regiment is read from its place in the list, so the line is inferred.",
+"anchor": [
+{
+"text": "the strength of each being on June 30th, 1863, \"present for duty,\" as follows",
+"offset": 33717
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0217",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0217",
+"unit_id": "us-3c-2d-burling-7nj",
+"field": "strength",
+"value": {
+"low": 331,
+"high": 331,
+"men": "officers_and_men",
+"officers": 22,
+"enlisted": 309,
+"scope": "regiment, present for duty on 30 June 1863"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "NJ-FINAL-1891",
+"part": null,
+"offset": 33883,
+"quote": "First Cavalry , Battery A Battery B , First Infantry , Second Infantry Third Infantry Fourth Infantry , Fifth Infantry , Sixth Infantry , Seventh Infantry , Eighth Infantry , Twelfth Infantry , Thirteenth Infantry , Fifteenth Infantry Eleventh Infantry (as per report of the battle). 55 O 18 4 4 26 28 26 24 15 13 22 13 25 28 21 216 112 139 266 377 299 362 206 233 309 185 507 332 420 o H 234 116 143 292 405 325 386 221 246 331 198 532 360 441 275 4.505",
+"note": "Final report of the Gettysburg Battle-field Commission of New Jersey: the table of the strength of the New Jersey organizations on 30 June 1863, 'present for duty'. The OCR prints the organizations as one list and the officers, men and totals as three rows of numbers; the Seventh Infantry is the tenth organization of the list (First Cavalry, Batteries A and B, First to Fifth, Sixth, Seventh, Eighth, Twelfth, Thirteenth, Fifteenth Infantry, then the Eleventh), and for each of the fourteen organizations with officers and men the two add up to the total (here 22 and 309 make 331); the fifteen totals add up to the printed 4,505. The regiment is read from its place in the list, so the line is inferred.",
+"anchor": [
+{
+"text": "the strength of each being on June 30th, 1863, \"present for duty,\" as follows",
+"offset": 33717
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-12c:0286",
+"line": {
+"type": "evidence",
+"id": "us-12c:0286",
+"unit_id": "us-12c-1d-colgrove-13nj",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "the colors of the regiment stood at the line of the works on 3 July 1863 (where the monument stands)",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-03",
+"source_id": "NJ-FINAL-1891",
+"report_id": null,
+"printed_page": null,
+"offset": 71004,
+"quote": "it stands on the spot where the colors of that regiment stood on July 3d, 1863",
+"note": "Report of the New Jersey Gettysburg Battlefield Commission, the dedication of the 13th New Jersey monument (1 July 1887): the monument is in the line of the works occupied by the Thirteenth New Jersey Volunteer Infantry and stands on the spot where the colors of that regiment stood on 3 July 1863. The words say that the regiment had colors there; they do not describe them.",
+"anchor": [
+{
+"text": "the Thirteenth New Jersey Volunteer Infantry",
+"offset": 70948
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0163",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0163",
+"unit_id": "us-3c-2d-carr-11nj",
+"field": "strength",
+"value": {
+"low": 275,
+"high": 275,
+"men": "not_stated",
+"scope": "regiment"
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "NJ-FINAL-1891",
+"report_id": null,
+"offset": 315455,
+"quote": "Number engaged, 275 ;",
+"conflict": {
+"key": "us-3c-2d-carr-11nj|strength|taken_into_action",
+"alt": "C"
+},
+"note": "Monument inscription of the 11th New Jersey (Final Report of the New Jersey Gettysburg Battlefield Commission, 1891).",
+"anchor": [
+{
+"text": "- \" 11th New Jersey Volunteers, Col. Robert",
+"offset": 314931
+},
+{
+"text": "Robert McAllister, 1st Brig., 2d Div., 3d Corps, July 2, 1863. Mustered in August 18, 1862. Mustered out",
+"offset": 314974
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0292",
+"line": {
+"type": "evidence",
+"id": "us-cav:0292",
+"unit_id": "us-cav-2d-mcintosh-1nj",
+"field": "strength",
+"value": {
+"low": 259,
+"high": 259,
+"men": "enlisted_only",
+"scope": "the body of the regiment that made the first charge",
+"text_figure": "a body of only two hundred and fifty-nine enlisted men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "NJ-TOOMBS-1888",
+"part": null,
+"report_id": null,
+"printed_page": null,
+"offset": 72160,
+"quote": "With a hundred and fifty prisoners, taken by a body of only two hundred and fifty -nine enlisted men, the regiment then rallied and re-formed",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of Brandy Station: the book quotes Chaplain Pyne's History of the First New Jersey Cavalry on the first charge of the regiment, which Gregg's division reached on 9 June 1863 after it broke camp at Warrenton Junction on the 8th: with a hundred and fifty prisoners, 'taken by a body of only two hundred and fifty-nine enlisted men, the regiment then rallied and re-formed'. The figure is of the body that made the first charge, enlisted men only, as the chaplain's history gives it. Beaumont's 'about 250 strong' and Janeway's 4 field officers, 14 line officers and 281 enlisted men are other figures of the same regiment and day, carried with it as alternatives of one set with no default. The passage names the regiment by the history it quotes (the First New Jersey Cavalry); the quote itself says 'the regiment'.",
+"anchor": [
+{
+"text": "History of the First New Jersey Cavalry.",
+"offset": 70928
+}
+],
+"conflict": {
+"key": "us-cav-2d-mcintosh-1nj|strength|brandy_station_9_june",
+"alt": "C"
+},
+"waive_rules": {
+"ASOF_SRC_DAY": "The book prints the crossing and the charge as 'early on the ninth' and 'between five and six o'clock in the morning' without the month beside the day; the month and year are those of its title (the campaign of 5 June to 31 July 1863) and of the 'eighth of June' of the sentence that opens the quoted account."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0221",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0221",
+"unit_id": "us-3c-2d-burling-5nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Division white",
+"item_id": "badge_III_white",
+"share": "all",
+"note": "the Third Corps diamond, white, for the Second Division, in which the regiment stood in July 1863; the footnote gives the scheme (alternative B of this conflict set)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 109192,
+"quote": "the First Division color being red, the Second Division white, and the Third Division blue",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), footnote on p. 71: each corps badge was 'the First Division color being red, the Second Division white, and the Third Division blue'. The quote does not name the regiment; its division, the Second Division of the Third Corps, is read from the organization table (OR27-1-R009), and the scheme gives the Second Division white (Hooker's circular of 21 March 1863 prints 'Third Corps, lozenge - First Division, red; Second, white; Third, blue', Official Records, series I, volume 25, printed p. 152). Toombs's own list (p. 72) files the regiment under 'First Division: Red' (alternative A): the two are carried as alternatives of one conflict set, none chosen. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-5nj|dress|badge_colour",
+"alt": "B"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0222",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0222",
+"unit_id": "us-3c-2d-burling-6nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Division white",
+"item_id": "badge_III_white",
+"share": "all",
+"note": "the Third Corps diamond, white, for the Second Division, in which the regiment stood in July 1863; the footnote gives the scheme (alternative B of this conflict set)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 109192,
+"quote": "the First Division color being red, the Second Division white, and the Third Division blue",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), footnote on p. 71: each corps badge was 'the First Division color being red, the Second Division white, and the Third Division blue'. The quote does not name the regiment; its division, the Second Division of the Third Corps, is read from the organization table (OR27-1-R009), and the scheme gives the Second Division white (Hooker's circular of 21 March 1863 prints 'Third Corps, lozenge - First Division, red; Second, white; Third, blue', Official Records, series I, volume 25, printed p. 152). Toombs's own list (p. 72) files the regiment under 'First Division: Red' (alternative A): the two are carried as alternatives of one conflict set, none chosen. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-6nj|dress|badge_colour",
+"alt": "B"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0223",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0223",
+"unit_id": "us-3c-2d-burling-7nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Division white",
+"item_id": "badge_III_white",
+"share": "all",
+"note": "the Third Corps diamond, white, for the Second Division, in which the regiment stood in July 1863; the footnote gives the scheme (alternative B of this conflict set)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 109192,
+"quote": "the First Division color being red, the Second Division white, and the Third Division blue",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), footnote on p. 71: each corps badge was 'the First Division color being red, the Second Division white, and the Third Division blue'. The quote does not name the regiment; its division, the Second Division of the Third Corps, is read from the organization table (OR27-1-R009), and the scheme gives the Second Division white (Hooker's circular of 21 March 1863 prints 'Third Corps, lozenge - First Division, red; Second, white; Third, blue', Official Records, series I, volume 25, printed p. 152). Toombs's own list (p. 72) files the regiment under 'First Division: Red' (alternative A): the two are carried as alternatives of one conflict set, none chosen. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-7nj|dress|badge_colour",
+"alt": "B"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0224",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0224",
+"unit_id": "us-3c-2d-burling-8nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Division white",
+"item_id": "badge_III_white",
+"share": "all",
+"note": "the Third Corps diamond, white, for the Second Division, in which the regiment stood in July 1863; the footnote gives the scheme (alternative B of this conflict set)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 109192,
+"quote": "the First Division color being red, the Second Division white, and the Third Division blue",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), footnote on p. 71: each corps badge was 'the First Division color being red, the Second Division white, and the Third Division blue'. The quote does not name the regiment; its division, the Second Division of the Third Corps, is read from the organization table (OR27-1-R009), and the scheme gives the Second Division white (Hooker's circular of 21 March 1863 prints 'Third Corps, lozenge - First Division, red; Second, white; Third, blue', Official Records, series I, volume 25, printed p. 152). Toombs's own list (p. 72) files the regiment under 'First Division: Red' (alternative A): the two are carried as alternatives of one conflict set, none chosen. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-8nj|dress|badge_colour",
+"alt": "B"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0225",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0225",
+"unit_id": "us-3c-2d-carr-11nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Division white",
+"item_id": "badge_III_white",
+"share": "all",
+"note": "the Third Corps diamond, white, for the Second Division, in which the regiment stood in July 1863; the footnote gives the scheme (alternative B of this conflict set)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 109192,
+"quote": "the First Division color being red, the Second Division white, and the Third Division blue",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), footnote on p. 71: each corps badge was 'the First Division color being red, the Second Division white, and the Third Division blue'. The quote does not name the regiment; its division, the Second Division of the Third Corps, is read from the organization table (OR27-1-R009), and the scheme gives the Second Division white (Hooker's circular of 21 March 1863 prints 'Third Corps, lozenge - First Division, red; Second, white; Third, blue', Official Records, series I, volume 25, printed p. 152). Toombs's own list (p. 72) files the regiment under 'First Division: Red' (alternative A): the two are carried as alternatives of one conflict set, none chosen. as_of is 2 to 3 July 1863: the account gives no day, and the head of the division, with which the unit's brigade stood, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-carr-11nj|dress|badge_colour",
+"alt": "B"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0206",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0206",
+"unit_id": "us-3c-2d-burling-5nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "(Kearny's) Diamond, First Division: Red",
+"item_id": "badge_III_red",
+"share": "all",
+"note": "the Third Corps diamond, red; Toombs files these regiments under \"First Division: Red\" although they stood in the Second Division in July 1863 (the Second Division's colour was white on the corps system)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111680,
+"quote": "Third Army Corps Badge - (Kearny's) Diamond, First Division: Red. Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the corps badges. The text lists the five regiments under the First Division's red; Toombs states the scheme in a footnote on p. 71 ('the First Division color being red, the Second Division white, and the Third Division blue') and lists these regiments under 'First Division: Red', and the two are carried as alternatives of one conflict set (A: Toombs's list, red; B: the scheme of his footnote, white for the Second Division), none chosen (alternative B is the line that quotes Toombs's footnote); the parenthetical of the value note, that the Second Division's colour was white on the corps system, is Hooker's circular of Headquarters Army of the Potomac, 21 March 1863: 'Third Corps, lozenge - First Division, red; Second, white; Third, blue' (Official Records, series I, volume 25, printed p. 152, held as OR-25-1). The quote names the Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-5nj|dress|badge_colour",
+"alt": "A"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0207",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0207",
+"unit_id": "us-3c-2d-burling-6nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "(Kearny's) Diamond, First Division: Red",
+"item_id": "badge_III_red",
+"share": "all",
+"note": "the Third Corps diamond, red; Toombs files these regiments under \"First Division: Red\" although they stood in the Second Division in July 1863 (the Second Division's colour was white on the corps system)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111680,
+"quote": "Third Army Corps Badge - (Kearny's) Diamond, First Division: Red. Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the corps badges. The text lists the five regiments under the First Division's red; Toombs states the scheme in a footnote on p. 71 ('the First Division color being red, the Second Division white, and the Third Division blue') and lists these regiments under 'First Division: Red', and the two are carried as alternatives of one conflict set (A: Toombs's list, red; B: the scheme of his footnote, white for the Second Division), none chosen (alternative B is the line that quotes Toombs's footnote); the parenthetical of the value note, that the Second Division's colour was white on the corps system, is Hooker's circular of Headquarters Army of the Potomac, 21 March 1863: 'Third Corps, lozenge - First Division, red; Second, white; Third, blue' (Official Records, series I, volume 25, printed p. 152, held as OR-25-1). The quote names the Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-6nj|dress|badge_colour",
+"alt": "A"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0208",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0208",
+"unit_id": "us-3c-2d-burling-7nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "(Kearny's) Diamond, First Division: Red",
+"item_id": "badge_III_red",
+"share": "all",
+"note": "the Third Corps diamond, red; Toombs files these regiments under \"First Division: Red\" although they stood in the Second Division in July 1863 (the Second Division's colour was white on the corps system)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111680,
+"quote": "Third Army Corps Badge - (Kearny's) Diamond, First Division: Red. Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the corps badges. The text lists the five regiments under the First Division's red; Toombs states the scheme in a footnote on p. 71 ('the First Division color being red, the Second Division white, and the Third Division blue') and lists these regiments under 'First Division: Red', and the two are carried as alternatives of one conflict set (A: Toombs's list, red; B: the scheme of his footnote, white for the Second Division), none chosen (alternative B is the line that quotes Toombs's footnote); the parenthetical of the value note, that the Second Division's colour was white on the corps system, is Hooker's circular of Headquarters Army of the Potomac, 21 March 1863: 'Third Corps, lozenge - First Division, red; Second, white; Third, blue' (Official Records, series I, volume 25, printed p. 152, held as OR-25-1). The quote names the Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-7nj|dress|badge_colour",
+"alt": "A"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0209",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0209",
+"unit_id": "us-3c-2d-burling-8nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "(Kearny's) Diamond, First Division: Red",
+"item_id": "badge_III_red",
+"share": "all",
+"note": "the Third Corps diamond, red; Toombs files these regiments under \"First Division: Red\" although they stood in the Second Division in July 1863 (the Second Division's colour was white on the corps system)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111680,
+"quote": "Third Army Corps Badge - (Kearny's) Diamond, First Division: Red. Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the corps badges. The text lists the five regiments under the First Division's red; Toombs states the scheme in a footnote on p. 71 ('the First Division color being red, the Second Division white, and the Third Division blue') and lists these regiments under 'First Division: Red', and the two are carried as alternatives of one conflict set (A: Toombs's list, red; B: the scheme of his footnote, white for the Second Division), none chosen (alternative B is the line that quotes Toombs's footnote); the parenthetical of the value note, that the Second Division's colour was white on the corps system, is Hooker's circular of Headquarters Army of the Potomac, 21 March 1863: 'Third Corps, lozenge - First Division, red; Second, white; Third, blue' (Official Records, series I, volume 25, printed p. 152, held as OR-25-1). The quote names the Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry. as_of is 2 to 3 July 1863: the account gives no day, and the unit joined the division on the field at 9 a. m. on 2 July (Humphreys, OR27-1-R158 p. 531: 'At 9 a. m. the Third Brigade, with Smith's battery, joined the division'; Burling, R174 p. 570: 'We joined the corps and division at 9 a. m., July 2'; the hours of 1 a. m. and 1.30 a. m. in Humphreys' and Carr's reports are those of the head of the division, the First and Second Brigades). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-burling-8nj|dress|badge_colour",
+"alt": "A"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-2d:0210",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0210",
+"unit_id": "us-3c-2d-carr-11nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "(Kearny's) Diamond, First Division: Red",
+"item_id": "badge_III_red",
+"share": "all",
+"note": "the Third Corps diamond, red; Toombs files these regiments under \"First Division: Red\" although they stood in the Second Division in July 1863 (the Second Division's colour was white on the corps system)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111680,
+"quote": "Third Army Corps Badge - (Kearny's) Diamond, First Division: Red. Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the corps badges. The text lists the five regiments under the First Division's red; Toombs states the scheme in a footnote on p. 71 ('the First Division color being red, the Second Division white, and the Third Division blue') and lists these regiments under 'First Division: Red', and the two are carried as alternatives of one conflict set (A: Toombs's list, red; B: the scheme of his footnote, white for the Second Division), none chosen (alternative B is the line that quotes Toombs's footnote); the parenthetical of the value note, that the Second Division's colour was white on the corps system, is Hooker's circular of Headquarters Army of the Potomac, 21 March 1863: 'Third Corps, lozenge - First Division, red; Second, white; Third, blue' (Official Records, series I, volume 25, printed p. 152, held as OR-25-1). The quote names the Fifth, Sixth, Seventh, Eighth and Eleventh New Jersey Infantry. as_of is 2 to 3 July 1863: the account gives no day, and the head of the division, with which the unit's brigade stood, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)). The account is undated and the days of 2 and 3 July are read from the reports of the unit's arrival, so the line is inferred.",
+"conflict": {
+"key": "us-3c-2d-carr-11nj|dress|badge_colour",
+"alt": "A"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-6c:0214",
+"line": {
+"type": "evidence",
+"id": "us-6c:0214",
+"unit_id": "us-6c-1d-torbert-15nj",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "Greek cross, red for the First Division",
+"item_id": "badge_VI_red",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-01/1863-07-31",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 111906,
+"quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 1 June to 31 July 1863, the edges of the months that the book's title names ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+"waive_rules": {
+"NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "army-hq:0130",
+"line": {
+"type": "evidence",
+"id": "army-hq:0130",
+"unit_id": "default.union.xi_corps_german",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the crescent",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "Eleventh Army Corps: crescent"
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 112371,
+"quote": "Eleventh Army Corps \u2014 Crescent. In a short time the badge was universally adopted by the corps in all the armies of the Union",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), on the corps badges: 'Eleventh Army Corps -- Crescent', and the badges of the army were 'universally adopted' in a short time. Inferred as a default of the corps."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0443",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0443",
+"unit_id": "us-2c-3d-smyth-12nj",
+"field": "strength",
+"value": {
+"low": 532,
+"high": 532,
+"men": "officers_and_men",
+"officers": 25,
+"enlisted": 507,
+"text_figure": "For duty 25 officers, 507 men, total 532",
+"scope": "regiment, for duty"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 422299,
+"quote": "The following figures show the strength of the Twelfth New Jersey Infantry Volunteers on the dates named. June 30^ iSbj : Officers. Men. Total. For duty.. 25 507 532 Total present 27 569 596",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the Twelfth Regiment; the OCR prints the date of the first column as \"June 30^ iSbj\" (read as 30 June 1863: the second column is dated July 13, 1863)."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0444",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0444",
+"unit_id": "us-2c-3d-smyth-12nj",
+"field": "strength",
+"value": {
+"low": 596,
+"high": 596,
+"men": "officers_and_men",
+"officers": 27,
+"enlisted": 569,
+"text_figure": "Total present 27 officers, 569 men, total 596",
+"scope": "regiment, total present"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 422299,
+"quote": "The following figures show the strength of the Twelfth New Jersey Infantry Volunteers on the dates named. June 30^ iSbj : Officers. Men. Total. For duty.. 25 507 532 Total present 27 569 596",
+"note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the account of the Twelfth Regiment; the OCR prints the date of the first column as \"June 30^ iSbj\" (read as 30 June 1863: the second column is dated July 13, 1863)."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0445",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0445",
+"unit_id": "us-2c-3d-smyth-12nj",
+"field": "strength",
+"value": {
+"low": 401,
+"high": 401,
+"men": "officers_and_men",
+"officers": 18,
+"enlisted": 383,
+"text_figure": "July 13, 1863: For duty 18 officers, 383 men, total 401",
+"scope": "regiment, for duty"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-13",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 422525,
+"quote": "July 13, 1863: For duty 18 383 401 Total present... 22 441 463",
+"note": "Toombs (1888), the same table: the figures after the losses of the battle (the regiment lost 115 at Gettysburg).",
+"anchor": [
+{
+"text": "strength of the Twelfth New Jersey Infantry Volunteers on",
+"offset": 422335
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0446",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0446",
+"unit_id": "us-2c-3d-smyth-12nj",
+"field": "strength",
+"value": {
+"low": 463,
+"high": 463,
+"men": "officers_and_men",
+"officers": 22,
+"enlisted": 441,
+"text_figure": "July 13, 1863: Total present 22 officers, 441 men, total 463",
+"scope": "regiment, total present"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-07-13",
+"source_id": "NJ-TOOMBS-1888",
+"report_id": null,
+"offset": 422525,
+"quote": "July 13, 1863: For duty 18 383 401 Total present... 22 441 463",
+"note": "Toombs (1888), the same table.",
+"anchor": [
+{
+"text": "strength of the Twelfth New Jersey Infantry Volunteers on",
+"offset": 422335
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0310",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0310",
+"unit_id": "us-3c-1d-ward-86ny",
+"field": "strength",
+"value": {
+"low": 268,
+"high": 268,
+"men": "not_stated",
+"scope": "regiment, in the action of 2 July"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 45,
+"offset": 145686,
+"quote": "The Eighty-sixth carried 268 men into action, one-fourth of whom were killed or wounded.",
+"note": "New York at Gettysburg vol. 1 (1900), p. 45, the commission's account of the day: 268 men; Higgins's report prints 268 (OR27-1-R146 p. 511: the scan prints 268, the text layer 368), the figure of the commission's account. The quote prints the regiment's number ('The Eighty-sixth') but not its state, which is that of New York at Gettysburg, the commission's account in which it stands; the line is inferred. The paragraph before the quote, in the account of Ward's brigade at the Devil's Den, names this action as the first infantry attack in the battle of the second day: 2 July.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 129775,
+"text": "At 3 o\u2019clock, before the fighting commenced, General Meade sent the following despatch to Washington: HEADQUARTERS NEAR GETTYSBURG, PA., July 2, 1863 \u2014 3 P."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0312",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0312",
+"unit_id": "us-3c-1d-ward-86ny",
+"field": "commander",
+"value": {
+"name": "Jacob H. Lansing",
+"rank": "Major",
+"rank_printed": "Maj.",
+"order": 2,
+"role": "major; took charge of the regiment when Higgins was wounded",
+"change": {
+"event": "assumed_command",
+"date": "1863-07-02",
+"detail": "the major succeeded Higgins in command"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 45,
+"offset": 145777,
+"quote": "Lieut. Col. Benjamin L. Higgins, the commandant of the Eighty-sixth, was severely wounded, after which Maj. Jacob H, Lansing took charge of the regiment.",
+"note": "New York at Gettysburg vol. 1 (1900), p. 45; Higgins's report says \"the major succeeding me in command\" and Ward names \"Major Lansing, Eighty-sixth New York\" (OR27-1-R146, R135). The OCR has a comma after \"H\". The quote prints the regiment's number ('the Eighty-sixth') but not its state, which is that of New York at Gettysburg, the commission's account in which it stands; the line is inferred. The paragraph before the quote, in the account of Ward's brigade at the Devil's Den, names this action as the first infantry attack in the battle of the second day: 2 July.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 129775,
+"text": "At 3 o\u2019clock, before the fighting commenced, General Meade sent the following despatch to Washington: HEADQUARTERS NEAR GETTYSBURG, PA., July 2, 1863 \u2014 3 P."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0419",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0419",
+"unit_id": "us-2c-1d-kelly-69ny",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "the same old buck-and-ball muskets, calibre 69",
+"weapon_id": "smoothbore_69_musket_unspecified",
+"caliber_in": 0.69,
+"share": "all",
+"note": "the passage names the 63d, 69th and 88th New York of the Irish Brigade and says each regiment was a battalion of two companies; no make or model of the musket is named"
+},
+{
+"printed": "buck-and-ball",
+"weapon_id": "buck_and_ball_load",
+"caliber_in": 0.69,
+"share": "all",
+"note": "the muskets are called \"buck-and-ball muskets\""
+}
+],
+"note": "carried \"from the beginning of the war\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 51,
+"offset": 166829,
+"quote": "The men were armed with the same old buck-and-ball muskets, calibre 69, which they had carried from the beginning of the war.",
+"supersedes": "us-2c-1d:0242",
+"note": "New York at Gettysburg, vol. 1, the account of the second day (p. 51): the Commission's narrative of Caldwell's division entering the Wheatfield. It replaces the earlier inference for the 69th, which had only the 1862 statement and the 63d's report. The quote does not state the day, but the passage is the Commission's narrative of \"the second day\" (Caldwell's division ordered at 5:15 p. m. to Birney's support and entering the Wheatfield \"that day\"), so as_of is 2 July 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 129775,
+"text": "At 3 o\u2019clock, before the fighting commenced, General Meade sent the following despatch to Washington: HEADQUARTERS NEAR GETTYSBURG, PA., July 2, 1863 \u2014 3 P."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0420",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0420",
+"unit_id": "us-2c-1d-kelly-88ny",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "the same old buck-and-ball muskets, calibre 69",
+"weapon_id": "smoothbore_69_musket_unspecified",
+"caliber_in": 0.69,
+"share": "all",
+"note": "the passage names the 63d, 69th and 88th New York of the Irish Brigade and says each regiment was a battalion of two companies; no make or model of the musket is named"
+},
+{
+"printed": "buck-and-ball",
+"weapon_id": "buck_and_ball_load",
+"caliber_in": 0.69,
+"share": "all",
+"note": "the muskets are called \"buck-and-ball muskets\""
+}
+],
+"note": "carried \"from the beginning of the war\""
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 51,
+"offset": 166829,
+"quote": "The men were armed with the same old buck-and-ball muskets, calibre 69, which they had carried from the beginning of the war.",
+"supersedes": "us-2c-1d:0243",
+"note": "New York at Gettysburg, vol. 1, the account of the second day (p. 51): the Commission's narrative of Caldwell's division entering the Wheatfield. It replaces the earlier inference for the 88th, which had only the 1862 statement and the 63d's report. The quote does not state the day, but the passage is the Commission's narrative of \"the second day\" (Caldwell's division ordered at 5:15 p. m. to Birney's support and entering the Wheatfield \"that day\"), so as_of is 2 July 1863.",
+"anchor": [
+{
+"text": "Sixty-third, Sixty-ninth, and Eighty-eighth New York were in this",
+"offset": 166471
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 129775,
+"text": "At 3 o\u2019clock, before the fighting commenced, General Meade sent the following despatch to Washington: HEADQUARTERS NEAR GETTYSBURG, PA., July 2, 1863 \u2014 3 P."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0277",
+"line": {
+"type": "evidence",
+"id": "us-11c:0277",
+"unit_id": "us-11c-3d-schimmelfennig",
+"field": "strength",
+"value": {
+"low": 475,
+"high": 475,
+"men": "not_stated",
+"scope": "four regiments of von Amsberg's brigade (Eleventh Corps) sent in answer to the call for aid",
+"text_figure": "about 475 men"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 63,
+"offset": 210494,
+"quote": "In response to his call for aid three regiments from Cutler's Brigade, numbering in all about 350 men, and four from von Amsberg's Brigade (Eleventh Corps), about 475 men, reported and rendered good service in assisting his command.",
+"hedge": {
+"word": "about",
+"bound": "approx"
+},
+"note": "New York at Gettysburg vol. 1, the narrative of the Culp's Hill fighting: Greene's call for aid when Johnson's attack began at nightfall. The four regiments of von Amsberg's brigade include the Forty-fifth and One hundred and fifty-seventh New York; the figure is for the four regiments together, not for the whole brigade.",
+"anchor": [
+{
+"text": "the great battle of the second day was not yet over",
+"offset": 202842
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "cs-early:0217",
+"line": {
+"type": "evidence",
+"id": "cs-early:0217",
+"unit_id": "cs-2c-early-hays-5la",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "semi-zouave uniform",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the five Louisiana regiments of Hays' brigade wore a semi-zouave uniform"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 64,
+"offset": 214146,
+"quote": "Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform and flourished under the appalling synonym of the Louisiana Tigers.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 190264,
+"text": "Sunset, July 2, 1863, was at 7:23, almanac time."
+}
+],
+"note": "New York at Gettysburg (1900), the Final Report of the Gettysburg Monuments Commission's account of the Union Eleventh Corps' fight on East Cemetery Hill on the evening of 2 July: 'Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform'. A brigade statement of a Union state commission, written thirty-seven years after, about the five regiments together, and the regiment is inferred to share it; the semi-zouave uniform is not described garment by garment (the line is kept under the coat for its jacket, the zouave dress being a jacket and trousers; the trousers gap stays). The assault by Hays and Hoke was at dusk, about 8 o'clock, on 2 July, as the same page prints ('about 8 o'clock when these two brigades advanced'); the day is the second of the battle."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-early:0218",
+"line": {
+"type": "evidence",
+"id": "cs-early:0218",
+"unit_id": "cs-2c-early-hays-6la",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "semi-zouave uniform",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the five Louisiana regiments of Hays' brigade wore a semi-zouave uniform"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 64,
+"offset": 214146,
+"quote": "Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform and flourished under the appalling synonym of the Louisiana Tigers.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 190264,
+"text": "Sunset, July 2, 1863, was at 7:23, almanac time."
+}
+],
+"note": "New York at Gettysburg (1900), the Final Report of the Gettysburg Monuments Commission's account of the Union Eleventh Corps' fight on East Cemetery Hill on the evening of 2 July: 'Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform'. A brigade statement of a Union state commission, written thirty-seven years after, about the five regiments together, and the regiment is inferred to share it; the semi-zouave uniform is not described garment by garment (the line is kept under the coat for its jacket, the zouave dress being a jacket and trousers; the trousers gap stays). The assault by Hays and Hoke was at dusk, about 8 o'clock, on 2 July, as the same page prints ('about 8 o'clock when these two brigades advanced'); the day is the second of the battle."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-early:0219",
+"line": {
+"type": "evidence",
+"id": "cs-early:0219",
+"unit_id": "cs-2c-early-hays-7la",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "semi-zouave uniform",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the five Louisiana regiments of Hays' brigade wore a semi-zouave uniform"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 64,
+"offset": 214146,
+"quote": "Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform and flourished under the appalling synonym of the Louisiana Tigers.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 190264,
+"text": "Sunset, July 2, 1863, was at 7:23, almanac time."
+}
+],
+"note": "New York at Gettysburg (1900), the Final Report of the Gettysburg Monuments Commission's account of the Union Eleventh Corps' fight on East Cemetery Hill on the evening of 2 July: 'Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform'. A brigade statement of a Union state commission, written thirty-seven years after, about the five regiments together, and the regiment is inferred to share it; the semi-zouave uniform is not described garment by garment (the line is kept under the coat for its jacket, the zouave dress being a jacket and trousers; the trousers gap stays). The assault by Hays and Hoke was at dusk, about 8 o'clock, on 2 July, as the same page prints ('about 8 o'clock when these two brigades advanced'); the day is the second of the battle."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-early:0220",
+"line": {
+"type": "evidence",
+"id": "cs-early:0220",
+"unit_id": "cs-2c-early-hays-8la",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "semi-zouave uniform",
+"item_id": null,
+"share": "all"
+}
+],
+"statement": "the five Louisiana regiments of Hays' brigade wore a semi-zouave uniform"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 64,
+"offset": 214146,
+"quote": "Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform and flourished under the appalling synonym of the Louisiana Tigers.",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 190264,
+"text": "Sunset, July 2, 1863, was at 7:23, almanac time."
+}
+],
+"note": "New York at Gettysburg (1900), the Final Report of the Gettysburg Monuments Commission's account of the Union Eleventh Corps' fight on East Cemetery Hill on the evening of 2 July: 'Hays' Brigade was composed of five Louisiana regiments which wore a semi-zouave uniform'. A brigade statement of a Union state commission, written thirty-seven years after, about the five regiments together, and the regiment is inferred to share it; the semi-zouave uniform is not described garment by garment (the line is kept under the coat for its jacket, the zouave dress being a jacket and trousers; the trousers gap stays). The assault by Hays and Hoke was at dusk, about 8 o'clock, on 2 July, as the same page prints ('about 8 o'clock when these two brigades advanced'); the day is the second of the battle."
+}
+},
+{
+"sample": "rsk",
+"id": "us-12c:0293",
+"line": {
+"type": "evidence",
+"id": "us-12c:0293",
+"unit_id": "us-12c-1d",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "a flannel star worn on the cap, red for the First Division",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 70,
+"offset": 237557,
+"quote": "The badge of the Twelfth Corps was a flannel star worn on the men's caps - red for the First Division and white for the Second.",
+"note": "New York at Gettysburg, a note to the account of the fighting at Culp's Hill on the morning of 3 July ('The red stars of Ruger's Division swept forward at the same time, and McDougall's Brigade recovered the line of intrenchments in its front'): 'The badge of the Twelfth Corps was a flannel star worn on the men's caps \u2014 red for the First Division and white for the Second.' The note states the badge in the present tense of the book, not for the day alone.",
+"anchor": [
+{
+"text": "Division swept forward at the same time, and McDougall",
+"offset": 237437
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-03",
+"offset": 228661,
+"text": "Tie Pole DAY, FRIDAY, JULY 3, 1863."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-12c:0294",
+"line": {
+"type": "evidence",
+"id": "us-12c:0294",
+"unit_id": "us-12c-2d",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "a flannel star worn on the cap, white for the Second Division",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 70,
+"offset": 237557,
+"quote": "The badge of the Twelfth Corps was a flannel star worn on the men's caps - red for the First Division and white for the Second.",
+"note": "New York at Gettysburg, a note to the account of the fighting at Culp's Hill on the morning of 3 July ('The red stars of Ruger's Division swept forward at the same time, and McDougall's Brigade recovered the line of intrenchments in its front'): 'The badge of the Twelfth Corps was a flannel star worn on the men's caps \u2014 red for the First Division and white for the Second.' The note states the badge in the present tense of the book, not for the day alone.",
+"anchor": [
+{
+"text": "Division swept forward at the same time, and McDougall",
+"offset": 237437
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-03",
+"offset": 228661,
+"text": "Tie Pole DAY, FRIDAY, JULY 3, 1863."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0546",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0546",
+"unit_id": "us-2c-2d",
+"field": "strength",
+"value": {
+"low": 4331,
+"high": 4331,
+"men": "officers_and_men",
+"officers": 309,
+"enlisted": 4022,
+"scope": "Second Division, return of 30 June 1863"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"printed_page": 104,
+"offset": 355077,
+"quote": "309 4,022 3.773",
+"note": "New York at Gettysburg (1900) vol. 1, p. 104: the table of the commands that \"reported officially the number carried into action, but did not specify officers and men separately\": Gibbon's Division 309 officers and 4,022 men on 30 June, 3,773 carried into action (Harrow's figure, the statement on OR27-1 p. 421; the OCR prints 3.773). The OCR of the table garbles the names of its rows and keeps the figures; the page image (pdf page 154 of the scan of the volume) reads \"Gibbon's Division ... 309 4,022 3,773\".",
+"anchor": [
+{
+"text": "a The number belonging to each corps and to each arm of the service, officers included; was as follows: PRESENT FOR Duty EQUIPPED, JUNE 30, 1863.",
+"offset": 347942
+},
+{
+"text": "Officers. Men. Anincen Gibbon se ivisloneaaesiee sata",
+"offset": 354975
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0684",
+"line": {
+"type": "evidence",
+"id": "us-1c:0684",
+"unit_id": "us-1c",
+"field": "strength",
+"value": {
+"low": 10022,
+"high": 10022,
+"men": "officers_and_men",
+"scope": "First Corps on 30 June: present for duty equipped (infantry and artillery)",
+"text_figure": "10,022 officers and men present for duty equipped",
+"note": "New York at Gettysburg vol. 1, from the returns of the First Corps; 10,022 equals 687 officers and 8,716 men of the infantry (OR27-1 p. 151) plus 21 officers and 598 men of the artillery brigade, present for duty equipped."
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 104,
+"offset": 355408,
+"quote": "The returns for the First Corps, on June 30th, show 10,022 officers and men present for duty equipped. But General Doubleday, in his official report, states that the corps \"contained about 8,200\" at the beginning of the battle on the first day,"
+}
+},
+{
+"sample": "rsk",
+"id": "cs-heth:0190",
+"line": {
+"type": "evidence",
+"id": "cs-heth:0190",
+"unit_id": "cs-3c-heth-pettigrew",
+"field": "strength",
+"value": {
+"low": 2880,
+"high": 2880,
+"men": "not_stated",
+"scope": "brigade, joined after the return of 31 May 1863",
+"text_figure": "2,880"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S001",
+"offset": 358865,
+"quote": "After this return was made, and before the battle of Gettysburg, Lee's army was increased by accessions consisting of Pettigrew's Brigade (2,880),",
+"note": "The New York commission's final report, reckoning the strength of Lee's army at Gettysburg from the return of 31 May 1863: after that return was made and before the battle the army was increased by Pettigrew's Brigade (2,880), not including one regiment left in North Carolina. The figure is the compilers' figure of the brigade as it stood in the army at the battle; the day of its joining is not printed.",
+"anchor": [
+{
+"text": "In computing the strength of the Army of Northern Virginia at Gettysburg, recourse must be had to the return of May 31, 1863.",
+"offset": 358015
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "cs-cav:0295",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0295",
+"unit_id": "CS.CAV.12VA",
+"field": "strength",
+"value": {
+"low": 550,
+"high": 550,
+"men": "not_stated",
+"scope": "regiment"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-05-31",
+"source_id": "NY-GB-1900",
+"part": null,
+"report_id": "NY1-S001",
+"printed_page": 106,
+"offset": 360874,
+"quote": "and the Twelfth Virginia Cavalry (550) of Jones' Brigade; in all, 5,243.",
+"note": "New York Monuments Commission, 'New York at Gettysburg' vol. 1, p. 106 (the text of the commission's estimate of the strength of Lee's army at Gettysburg): deductions from the army of the return of 31 May 1863 for what the commission holds was not with it in Pennsylvania, among them 'the Twelfth Virginia Cavalry (550) of Jones' Brigade'. The figure is the commission's allowance for the regiment in that reckoning of the return of 31 May; the passage does not say whether officers are in it, nor from what return the 550 is taken. The quote names the regiment (the Twelfth Virginia Cavalry) and its brigade (Jones' Brigade). The 31 May of as_of is the date of the return from which the commission subtracts, not a date the commission attaches to the 550 itself; the figure carries no kind of count.",
+"as_of_basis": [
+{
+"day": "1863-05-31",
+"offset": 360989,
+"text": "return of May 31st (74,459)",
+"context": {
+"offset": 362666,
+"text": "On March 9, 1863, Corse's Brigade reported"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0335",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0335",
+"unit_id": "us-2c-3d-smyth-10nybn",
+"field": "detachment",
+"value": {
+"detail": "the battalion served as the division's provost guard"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S074",
+"printed_page": 271,
+"offset": 808930,
+"quote": "Designated by General French to perform the duty of provost guard for his division",
+"note": "New York at Gettysburg, vol. 1, the monument address of the 10th New York. Hopper's report (OR27-1-R127): deployed \"in the rear of the Third Division, for the purpose of arresting stragglers\", and later in charge of \"some 1,800 rebel prisoners\". The quoted sentence places the provost duty \"during the days of battle\" and the passage goes on that the battalion arrived \"on the night of the 1st of July\" (395 characters after the quote) and \"was posted, on the 3d,\" in rear of its division (447 characters after); the duty itself is undated, so as_of is the span 2 to 3 July 1863, from the day after the arrival to the 3d.",
+"anchor": [
+{
+"text": "rebellious Virginia. The Tenth New York Volunteers was one",
+"offset": 807505
+}
+],
+"waive_rules": {
+"ASOF_REPORT_DAY": "The quoted passage reports an item that covers more than one day of the span (a staff paragraph, a duty, an address or a letter over the days) and gives no one day for it; the day the probe found (3 July, in the 6,000 characters before the quote) dates other matter, so as_of stays the span 2 to 3 July."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0375",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0375",
+"unit_id": "us-2c-3d-willard-39ny",
+"field": "dress",
+"kit_field": "headgear",
+"value": {
+"items": [
+{
+"printed": "Garibaldi hat with black plume",
+"item_id": "black_plumed_hat_39ny",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-05-28",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S075",
+"printed_page": 283,
+"offset": 838080,
+"quote": "It was provided with a distinctive uniform, by the Union Defence Committee, of dark blue cloth, black leather leggings, and Garibaldi hat with black plume.",
+"note": "The same sentence. The passage gives no day for the issue of the uniform. It follows the sentence that the regiment was mustered into the United States service on 28 May 1861 and precedes the presentation of the flags 'before it left New York'; the same page prints that the regiment left New York on May 28th, so as_of is 28 May 1861 and the line is inferred. as_of 28 May 1861 is a declared choice of the day from which the uniform is stated: the day the regiment was mustered and left New York, the last day on which a uniform provided 'before it left New York' can have been issued; the passage gives no day for the issue.",
+"anchor": [
+{
+"text": "ITS SERVICES. The Thirty-ninth New York was the first",
+"offset": 836859
+},
+{
+"text": "at the first call to arms, and on May 28, 1861, the regiment was mustered into the United",
+"offset": 837703
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0376",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0376",
+"unit_id": "us-2c-3d-willard-39ny",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "distinctive uniform of dark blue cloth",
+"item_id": null,
+"share": "all",
+"note": "the cut is not described; the kit's red-trimmed Bersaglieri tunic is not in this passage"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-05-28",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S075",
+"printed_page": 283,
+"offset": 838080,
+"quote": "It was provided with a distinctive uniform, by the Union Defence Committee, of dark blue cloth, black leather leggings, and Garibaldi hat with black plume.",
+"note": "The same sentence. The passage gives no day for the issue of the uniform. It follows the sentence that the regiment was mustered into the United States service on 28 May 1861 and precedes the presentation of the flags 'before it left New York'; the same page prints that the regiment left New York on May 28th, so as_of is 28 May 1861 and the line is inferred. as_of 28 May 1861 is a declared choice of the day from which the uniform is stated: the day the regiment was mustered and left New York, the last day on which a uniform provided 'before it left New York' can have been issued; the passage gives no day for the issue.",
+"anchor": [
+{
+"text": "ITS SERVICES. The Thirty-ninth New York was the first",
+"offset": 836859
+},
+{
+"text": "at the first call to arms, and on May 28, 1861, the regiment was mustered into the United",
+"offset": 837703
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0377",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0377",
+"unit_id": "us-2c-3d-willard-39ny",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "black leather leggings",
+"item_id": null,
+"share": "all",
+"note": "the catalog's white gaiters (gaiters_white_39ny) are not this passage's; the passage says black leather"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-05-28",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S075",
+"printed_page": 283,
+"offset": 838080,
+"quote": "It was provided with a distinctive uniform, by the Union Defence Committee, of dark blue cloth, black leather leggings, and Garibaldi hat with black plume.",
+"note": "The same sentence. The passage gives no day for the issue of the uniform. It follows the sentence that the regiment was mustered into the United States service on 28 May 1861 and precedes the presentation of the flags 'before it left New York'; the same page prints that the regiment left New York on May 28th, so as_of is 28 May 1861 and the line is inferred. as_of 28 May 1861 is a declared choice of the day from which the uniform is stated: the day the regiment was mustered and left New York, the last day on which a uniform provided 'before it left New York' can have been issued; the passage gives no day for the issue.",
+"anchor": [
+{
+"text": "ITS SERVICES. The Thirty-ninth New York was the first",
+"offset": 836859
+},
+{
+"text": "at the first call to arms, and on May 28, 1861, the regiment was mustered into the United",
+"offset": 837703
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0178",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0178",
+"unit_id": "us-2c-3d-willard-39ny",
+"field": "strength",
+"value": {
+"low": 322,
+"high": 322,
+"men": "not_stated",
+"scope": "four companies",
+"text_figure": "322 present for duty"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S075",
+"printed_page": 284,
+"offset": 842394,
+"quote": "Breaking camp on the 25th of June, it overtook the Second Corps near Gettysburg by making a forced march of several days, and on the morning of July 2d, the second day of the battle, the brigade went into position on the right of the corps, on Cemetery Ridge, at a place near Cemetery Hill. The regiment, which had been consolidated into four companies, numbered 322 present for duty, and was under command of Maj. Hugo Hildebrandt.",
+"note": "New York at Gettysburg, vol. 1, the monument address of the 39th New York (morning of 2 July).",
+"anchor": [
+{
+"text": "ITS SERVICES. The Thirty-ninth New York was the first",
+"offset": 836859
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0174",
+"line": {
+"type": "evidence",
+"id": "us-11c:0174",
+"unit_id": "us-11c-1d-gilsa-41ny",
+"field": "strength",
+"value": {
+"low": 218,
+"high": 218,
+"men": "officers_and_men",
+"officers": 14,
+"enlisted": 204,
+"scope": "regiment, nine companies, on its arrival on the evening of 1 July",
+"text_figure": "14 commissioned officers, 187 enlisted men and 17 musicians"
+},
+"basis": "estimate_in_report",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S077",
+"printed_page": 307,
+"offset": 908460,
+"quote": "its nine companies now numbering 14 commissioned officers, 187 enlisted men and 17 musicians, did not arrive at Gettysburg until 10 o'clock in the evening of the first day.",
+"note": "New York at Gettysburg, vol. 1, the sketch of the 41st New York repeats the figures of Lieut. Col. von Einsiedel's report (OR27-1-R245), with the same 218 as the sum.",
+"waive_numbers": "204 and 218 are sums of the stated figures 187 + 17 and 14 + 204",
+"anchor": [
+{
+"text": "at Fairview. The Forty-first New York, on whom the",
+"offset": 907171
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0212",
+"line": {
+"type": "evidence",
+"id": "us-11c:0212",
+"unit_id": "us-11c-1d-gilsa-41ny",
+"field": "detachment",
+"value": {
+"companies_absent": [],
+"attached": null,
+"strength_includes_detachment": null,
+"detail": "200 men under Capt. Clemens Knipschild detailed at 2 o'clock in the morning of 1 July to arrest the farmers and civilians in the vicinity of Emmitsburg; they had not returned when the regiment was ordered to march at about 7 o'clock"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S077",
+"printed_page": 308,
+"offset": 910784,
+"quote": "t 2 o'clock in the morning of July Ist, we received an order to detail 200 men, fully equipped, under command of Capt. Clemens Knipschild, to arrest all the farmers and civilians in the vicinity of Emmitsburg.",
+"note": "Lieut. Charles Bornemann, \"Historical Notes\" on the 41st New York (New York at Gettysburg, vol. 1). Whether the figure of 14 officers, 187 file and 17 musicians that von Einsiedel gives on the regiment's arrival includes the 200 men is not stated.",
+"anchor": [
+{
+"text": "regiment - the Forty-first New York - encamped during",
+"offset": 910683
+},
+{
+"text": "About 7 o'clock in the morning of July 1, 1863, the regiment was ordered to march to Gettysburg; but at this time the 200 men had not returned. 4 Colonel Bourry, commanding our brigade, to whom the facts were reported about the absence of the 200 men, ordered the regiment to the rear guard to wait for them, and at the same time to",
+"offset": 911157
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0226",
+"line": {
+"type": "evidence",
+"id": "us-11c:0226",
+"unit_id": "us-11c-1d-gilsa-41ny",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "fully equipped, but without blankets and knapsacks",
+"item_id": null,
+"share": null,
+"note": "the detail of 200 men only"
+}
+]
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S077",
+"printed_page": 308,
+"offset": 911068,
+"quote": "By a mistake the 200 men were allowed to leave the camp without blankets and knapsacks.",
+"note": "Lieut. Bornemann, \"Historical Notes\" on the 41st New York: this is about the 200 men of the detail, not the whole regiment (the regiment marched to Gettysburg at about 7 a.m.). The day is that of the text before the quote: \"About 2 o'clock in the morning of July 1st (the OCR prints Ist), we received an order to detail 200 men ...\"; as_of is 1 July 1863.",
+"anchor": [
+{
+"text": "regiment - the Forty-first New York - encamped during",
+"offset": 910683
+},
+{
+"text": "About 7 o'clock in the morning of July 1, 1863, the regiment was ordered to march to Gettysburg; but at this time the 200 men had not returned.",
+"offset": 911157
+}
+]
+}
+}
+]

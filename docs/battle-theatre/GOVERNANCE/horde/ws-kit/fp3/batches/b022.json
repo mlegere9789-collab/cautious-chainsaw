@@ -1,0 +1,2352 @@
+[
+{
+"sample": "rsk",
+"id": "us-2c-1d:0252",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0252",
+"unit_id": "us-2c-1d-kelly-116pa",
+"field": "dress",
+"kit_field": "accoutrements",
+"value": {
+"items": [
+{
+"printed": "cartridge box",
+"item_id": null,
+"share": "all"
+},
+{
+"printed": "canteen",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-06-01/1863-07-01",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S004",
+"printed_page": 623,
+"offset": 57863,
+"quote": "the enlisted men, with their heavy load, musket and ammunition, knapsack and cartridge box, shelter tent and blanket, canteen and rations",
+"note": "The same passage; the patterns of cartridge box and canteen are not named. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 June to 1 July 1863: the address prints no start of the march (only June 29), so the start 1 June is the edge of the month, not a printed day, and the range is the month of the march and 1 July (the earlier 14 June had no source)."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0165",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0165",
+"unit_id": "us-2c-1d-kelly-116pa",
+"field": "strength",
+"value": {
+"low": 142,
+"high": 142,
+"men": "officers_and_men",
+"scope": "regiment"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S004",
+"printed_page": 636,
+"offset": 108073,
+"quote": "In the battle of Gettysburg we were but a small battalion of one hun dred and forty-two officers and men",
+"conflict": {
+"key": "us-2c-1d-kelly-116pa|strength|taken_into_action",
+"alt": "A"
+},
+"note": "Maj. Mulholland's address at the dedication of the monument (Pennsylvania at Gettysburg vol. 2); the same sentence says the regiment \"lost thirty-seven killed and wounded\", where the return gives 22 in all. The regiment's own report gives no figure. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote does not state the day; as_of is 2 to 3 July 1863: the regiment's own report (July 17) is headed \"the action at Gettysburg, July 2 and 3\" and has it three miles away on the evening of 1 July.",
+"waive_numbers": "the OCR splits \"hundred\" (\"one hun dred\"), so the figure 142 is not read from the quote by the number check",
+"waive_rules": {
+"ASOF_WIDE": "The sentence gives the strength of the regiment in the battle of Gettysburg as a whole (it was engaged on 2 and 3 July); the 2d named in the context is where most of the losses fell, not a limit of the strength, so as_of stays 2 to 3 July."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0392",
+"line": {
+"type": "evidence",
+"id": "us-1c:0392",
+"unit_id": "us-1c-3d-biddle-121pa",
+"field": "strength",
+"value": {
+"low": 258,
+"high": 258,
+"men": "enlisted_only",
+"scope": "121st Pennsylvania on the night of 30 June (muskets; seven line officers besides)",
+"officers": 7,
+"enlisted": 258,
+"note": "Biddle: muskets with the regiment; line officers only; reduced by details for artillery, ambulance and commissariat service and a company at corps headquarters."
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S007",
+"printed_page": 664,
+"offset": 218520,
+"quote": "on the night of June 30, it consisted of two hundred and fifty-eight muskets and seven line officers present for duty",
+"note": "Col. Alexander Biddle's narrative, quoted in the 121st's section of Pennsylvania at Gettysburg vol. 2: the strength was reduced by details and a full company at corps headquarters (detachment line). Field and staff officers are not counted. The unit is named by an anchor, not by the quote, so the line is inferred.",
+"anchor": [
+{
+"text": "DEDICATION  OF  MONUMENT \n\n121ST  REGIMENT   INFANTRY*",
+"offset": 212601
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0393",
+"line": {
+"type": "evidence",
+"id": "us-1c:0393",
+"unit_id": "us-1c-3d-biddle-121pa",
+"field": "detachment",
+"value": {
+"companies_absent": [],
+"attached": "details for artillery, ambulance and commissariat service, and a full company at corps headquarters",
+"strength_includes_detachment": false,
+"detail": "the company at corps headquarters is not named in the passage"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S007",
+"printed_page": 664,
+"offset": 218660,
+"quote": "its strength being thus reduced by details for artillery, ambulance and commissariat service, and a full company at corps headquarters.",
+"note": "Col. Alexander Biddle's narrative in the 121st's section of Pennsylvania at Gettysburg vol. 2: the night of 30 June. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"as_of_basis": [
+{
+"day": "1863-06-30",
+"offset": 218399,
+"text": "Colonel Alexander Biddle, who commanded the regiment on the 1st of July, in his narrative, states that \"on the night of June 30, it consisted of two hundred and fifty-eight muskets and seven line officers",
+"context": {
+"offset": 218359,
+"text": "that eventful day, July 1, 1863. Colonel Alexander"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-6c:0253",
+"line": {
+"type": "evidence",
+"id": "us-6c:0253",
+"unit_id": "us-6c-3d-wheaton-139pa",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "shoes worn out; feet tied up in cloths; one man with bare feet",
+"item_id": null,
+"share": "few",
+"note": "Company I, and Corporal Walker of Company C, on the march of June 1863; the catalog has no item for it"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-14/1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S008",
+"printed_page": 681,
+"offset": 288346,
+"quote": "I see the faces of Company I's boys before me, who, after their shoes were worn out, tied up their feet in cloths to protect them from the hot sand",
+"note": "Pennsylvania at Gettysburg (1914) vol. 2, the address for the 139th Pennsylvania (section PA2-S008): the march after the return across the Rappahannock on 13 June 1863. A second passage tells of Corporal Walker of Company C, whose shoes \"had given out\", stepping out \"with bare feet\". The address says the march began after a few hours' rest following the return over the pontoons about midnight on 13 June, and that 1 July found the corps at Manchester; it gives no day for the worn shoes, so as_of is 14 to 30 June. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. March through the Occoquan country, Dumfries, Fairfax, Dranesville, mid-June 1863.",
+"waive_rules": {
+"ASOF_ENDPOINT": "The start 14 June 1863 is the day after the return over the pontoons 'about midnight on 13 June' that the address names (the march began after a few hours' rest); the end 30 June is the month edge before 1 July. Neither is a day token beside the quote."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0280",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0280",
+"unit_id": "us-3c-1d-graham-141pa",
+"field": "strength",
+"value": {
+"low": 209,
+"high": 209,
+"men": "officers_and_men",
+"officers": 9,
+"enlisted": 200,
+"scope": "regiment, in the action of 2 July"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S010",
+"printed_page": 691,
+"offset": 322727,
+"quote": "Out of two hundred men and nine commissioned officers, the loss in killed, wounded and missing, was six officers and one hundred and forty -five men.",
+"conflict": {
+"key": "us-3c-1d-graham-141pa|strength|taken_into_action",
+"alt": "D"
+},
+"note": "Craft, address at the 141st's monument (PA-GB-1914-v2 p. 691): the same figures as Madill's report (\"200 men... with 9 officers\"). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted sentence states no day; the address dates the action by its sequence: the regiment reached Gettysburg about 10 in the evening of 1 July, bivouacked, and the action follows \"During the forenoon\" and \"Early in the afternoon\" of the next day, 2 July; the 3d is named only after it. as_of is 2 July.",
+"waive_numbers": "total 209 = 9 officers + 200 men"
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0177",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0177",
+"unit_id": "us-2c-1d-brooke-145pa",
+"field": "strength",
+"value": {
+"low": 228,
+"high": 228,
+"men": "officers_and_men",
+"scope": "regiment"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S013",
+"printed_page": 708,
+"offset": 387259,
+"quote": "The One hundred and forty-fifth Regiment went into the battle witli two hundred and twenty-eight officers and men.",
+"conflict": {
+"key": "us-2c-1d-brooke-145pa|strength|taken_into_action",
+"alt": "A"
+},
+"note": "Address at the dedication of the monument (Pennsylvania at Gettysburg vol. 2); the casualties that follow (killed and mortally wounded 3 officers and 21 men, wounded 6 and 50, missing 10) add to the return's 90. The quote names the regiment by number ('The One hundred and forty-fifth Regiment') without its state; the volume is Pennsylvania at Gettysburg, so the line is inferred. The quote does not state the day; as_of is 2 July 1863, the day the regiment went into the battle: the regiment's own report (Reynolds, OR27-1-R096 pp. 413-415) has it on the march on 1 July, moving forward into the wheat-field and commencing fire in the evening of 2 July, and for 3 July only intrenching under artillery fire and a picket detail with one man wounded; the address (p. 708) dates the regiment's fight to the second day and has it, on 'the third day's fight', with the brigade 'preparing to resist the greatest charge'."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0204",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0204",
+"unit_id": "us-2c-1d-kelly",
+"field": "officer",
+"value": {
+"name": "Kelly",
+"rank": "Colonel",
+"role": "field",
+"rank_printed": "Col.",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S013",
+"printed_page": 714,
+"offset": 410297,
+"quote": "Zook and Cross, two brigade commanders, were killed and Brooke and Kelly wounded.",
+"note": "Address at the dedication of the 145th Pennsylvania's monument (Pennsylvania at Gettysburg vol. 2), quoting an account of the charge of the division. Hancock's report says three of the four brigade commanders were disabled (Zook, Cross, Brooke) and does not name Kelly (OR27-1-R076 p. 369); Kelly signs his report of 9 August as commanding the brigade (OR27-1-R082). The two statements are not reconciled here. The dedication address (not Hancock) prints only 'Kelly' in a sentence it presents as Hancock's; the identity as Col. Patrick Kelly is an inference, and Hancock's report does not name him (see above). The day is read from the section: the address says \"Day was just dawning on July 2 when the Second Corps marched from behind Round Top\".",
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "the address prints \"Brooke and Kelly wounded\" without a rank; the organization table prints \"Second Brigade, Col. Patrick Kelly.\" (line us-2c-1d:0010, OR27-1-R009 p. 157) and the note records that the identification is an inference"
+},
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 407751,
+"text": "Day was just dawning on July 2 when the Second Corps marched from behind Round Top within hearing of",
+"context": {
+"offset": 414474,
+"text": "Antietam and Fredericksburg. 1863 opened with the"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0178",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0178",
+"unit_id": "us-2c-1d-brooke-145pa",
+"field": "strength",
+"value": {
+"low": 200,
+"high": 200,
+"men": "not_stated",
+"scope": "regiment",
+"text_figure": "two hundred strong"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S013",
+"printed_page": 714,
+"offset": 410727,
+"quote": "The regiment went into this battle two hundred strong",
+"conflict": {
+"key": "us-2c-1d-brooke-145pa|strength|taken_into_action",
+"alt": "B"
+},
+"note": "A second address in the same section of Pennsylvania at Gettysburg vol. 2; it gives the loss as 27 killed and mortally wounded, 66 wounded and 8 missing. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The day is read from the section: the address says \"Day was just dawning on July 2 when the Second Corps marched from behind Round Top\".",
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 407751,
+"text": "Day was just dawning on July 2 when the Second Corps marched from behind Round Top within hearing of",
+"context": {
+"offset": 414474,
+"text": "Antietam and Fredericksburg. 1863 opened with the"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-1d:0158",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0158",
+"unit_id": "us-2c-1d-cross-148pa",
+"field": "strength",
+"value": {
+"low": 400,
+"high": 400,
+"men": "not_stated",
+"scope": "regiment",
+"text_figure": "four hundred of actual strength"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S015",
+"printed_page": 738,
+"offset": 504573,
+"quote": "Out of four hundred of actual strength carried into the action on this field nearly one-third were killed or wounded",
+"conflict": {
+"key": "us-2c-1d-cross-148pa|strength|taken_into_action",
+"alt": "B"
+},
+"note": "Address at the dedication of the regiment's monument (Pennsylvania at Gettysburg, vol. 2); the casualty table that follows gives the return's 125. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote does not state the day; as_of is 2 to 3 July 1863: the address has the regiment halted two miles from Gettysburg on the evening of 1 July and advanced to the field after daylight of the 2d; the 1st, 2d and 3d in the preceding sentence is the battle.",
+"waive_rules": {
+"ASOF_NOTE_DAY_UNPROVEN": "the day 2 July is printed only in the sentence that names the three days of the battle together (the 1st, 2d and 3d day of July, 1863), which the narrowness rule refuses as the support of a line with a narrower as_of; the day stays with the note"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0397",
+"line": {
+"type": "evidence",
+"id": "us-1c:0397",
+"unit_id": "us-1c-3d-stone-150pa",
+"field": "strength",
+"value": {
+"low": 397,
+"high": 397,
+"men": "officers_and_men",
+"scope": "150th Pennsylvania, 1 July",
+"note": "Regimental address; the inscription of the monument prints 397 present at Gettysburg."
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S017",
+"printed_page": 763,
+"offset": 600942,
+"quote": "of the three hundred and ninety-seven officers and men who went into action on the morning of July 1",
+"conflict": {
+"key": "us-1c-3d-stone-150pa|strength|taken-into-action",
+"alt": "C"
+},
+"note": "Address at the dedication of the 150th Pennsylvania's monument, Pennsylvania at Gettysburg vol. 2; the monument inscription prints \"Present at Gettysburg 397\". A third figure beside Fox (417) and Huidekoper (nearly 400). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+}
+},
+{
+"sample": "rsk",
+"id": "us-5c:0240",
+"line": {
+"type": "evidence",
+"id": "us-5c:0240",
+"unit_id": "us-5c-2d-weed-155pa",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "the zouave uniform",
+"item_id": null,
+"share": "all",
+"note": "the garment is not named; the period is that of Grant's campaign of 1864"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1864-05-05/1864-06-01",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S020",
+"printed_page": 777,
+"offset": 656556,
+"quote": "During this time, the One hundred and fifty-fifth, under the command of Colonel A. -L. Pearson, was clothed in the zouave uniform and attached to General Ayres' Brigade of regular, Second Division, Fifth Corps.",
+"note": "Pennsylvania at Gettysburg, the 155th Regiment monument address: the sentence follows the account of the Wilderness to Cold Harbor (5 May to 1 June 1864) and does not date the adoption. The quote names the One hundred and fifty-fifth and its colonel, Pearson, not the state: the state is that of the volume; the sentence does not date the dress, so the line is inferred."
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0267",
+"line": {
+"type": "evidence",
+"id": "us-cav:0267",
+"unit_id": "us-cav-2d-mcintosh-1pa",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "drawn sabers",
+"weapon_id": null,
+"share": null
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S022",
+"printed_page": 796,
+"offset": 728388,
+"quote": "Here, you waited with drawn sabers under direct orders from General Meade",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the address of Chaplain J. H. Beale in the section of the First Pennsylvania Cavalry (First Brigade (McIntosh), Second Division, Cavalry Corps by the organization table, OR27-1 p. 166). It says 'Twenty-three years ago, on the 3d of July you were here, where now you stand' (p. 795), and then, of the cannonade 'from more than two hundred guns', 'Here, you waited with drawn sabers under direct orders from General Meade' (p. 796) to charge if the assaulting column should break the lines. The address speaks to the regiment; it gives no count of sabres: inferred.",
+"anchor": [
+{
+"text": "Here in that supreme moment, exposed to the crashing shells",
+"offset": 728144
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0301",
+"line": {
+"type": "evidence",
+"id": "us-cav:0301",
+"unit_id": "us-cav-2d-mcintosh-1pa",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "the saber",
+"weapon_id": null,
+"share": null,
+"note": "'our men' in the charge of the Second Brigade at Brandy Station; the Confederates used the pistol"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-09",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S022",
+"printed_page": 798,
+"printed_page_end": 799,
+"offset": 739259,
+"quote": "the Confederates using the pistol, and our men the saber",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the address printed in the section of the First Pennsylvania Cavalry, on the charge of the Second Brigade (First New Jersey, First Pennsylvania, First Maryland) at Brandy Station: the lines met 'with a heavy, dead shock', and for nearly half an hour the fight raged hand-to-hand, 'the Confederates using the pistol, and our men the saber'. The address speaks of the brigade's lines and of the First Pennsylvania in them; it says that the saber was the weapon of 'our men', not that every man had one: inferred. The page gives the day by count: 'June the 7th was spent in the hurry and bustle of preparation for the movement which, two days later, resulted in the battle of Brandy Station', that is 9 June.",
+"anchor": [
+{
+"text": "Colonel Taylor the remaining ten companies of the First Pennsylvania against the Barbour house",
+"offset": 737637
+},
+{
+"text": "two days later, resulted in the battle of Brandy Station",
+"offset": 735607
+}
+],
+"waive_rules": {
+"ASOF_SRC_DAY": "The address prints 'June the 7th' and, two days later, the battle of Brandy Station: the day is counted from the printed 7th; no page prints '9 June' for it."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0268",
+"line": {
+"type": "evidence",
+"id": "us-cav:0268",
+"unit_id": "us-cav-2d-mcintosh-1pa",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "drawn sabers",
+"weapon_id": null,
+"share": null,
+"companies": "A, B, E and F"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-16",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S022",
+"printed_page": 804,
+"offset": 760109,
+"quote": "the balance of the regiment present, consisting of company A, Lieutenant Kelly; B, Captain Litzenburg; E, Captain Newman, and F, Captain Davidson, remained mounted with drawn sabers",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the account of the First Pennsylvania Cavalry in its section, of the fight at Shepherdstown after the battle (the regiment's summary of its service ends 'resting at Shepherdstown, July 16'): companies A, B, E and F remained mounted with drawn sabers while companies I, K, C and D skirmished dismounted. The sentence says that four companies had their sabers drawn; it is not a count: inferred.",
+"anchor": [
+{
+"text": "seventy days of incessant march, scout, skirmish, battle",
+"offset": 761808
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0254",
+"line": {
+"type": "evidence",
+"id": "us-cav:0254",
+"unit_id": "us-cav-3d-custer-7mi",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Spencer repeating rifles",
+"weapon_id": "spencer_repeater",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S023",
+"printed_page": 820,
+"offset": 824170,
+"quote": "They advanced boldly, using their Spencer repeating rifles with deadly effect.",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the account of the cavalry fight east of Gettysburg on 3 July 1863 (address on the monument of the 3d Pennsylvania Cavalry): the Seventh Michigan, a new regiment, strong in numbers, was put forward to repulse the charge of the First Virginia Cavalry; 'they advanced boldly, using their Spencer repeating rifles with deadly effect'. The quoted sentence does not name the regiment; the sentence before names it; the day is that of the address's account: inferred.",
+"as_of_basis": [
+{
+"day": "1863-07-03",
+"offset": 817407,
+"text": "On the morning of the eventful 3d day of July, our division, under Gen eral D.",
+"context": {
+"offset": 811628,
+"text": "Brandy Station on June 9, 1863, we were just entering"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0258",
+"line": {
+"type": "evidence",
+"id": "us-cav:0258",
+"unit_id": "us-cav-2d-mcintosh-3pa",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "sabres",
+"weapon_id": null,
+"share": null
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S023",
+"printed_page": 832,
+"offset": 874493,
+"quote": "squadron of the Third Pennsylvania was already mounted, fired a volley from the woods on the right as the Confederate column passed parallel with his line, and then, with sabres drawn, charged",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the account of the cavalry fight east of Gettysburg on 3 July 1863: Miller's squadron of the Third Pennsylvania, already mounted, fired a volley from the woods and then, with sabres drawn, charged the masses of the First Virginia's column. The line says that a squadron of the regiment drew sabres in the charge; it does not say that every man had one: inferred.",
+"as_of_basis": [
+{
+"day": "1863-07-03",
+"offset": 850293,
+"text": "During the morning of July 3, Stuart moved forward to the left aud in advance of Swell's Corps, for",
+"context": {
+"offset": 833282,
+"text": "the spring of the year 1863, are well-known."
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0270",
+"line": {
+"type": "evidence",
+"id": "us-cav:0270",
+"unit_id": "us-cav-2d-gregg-4pa",
+"field": "horses",
+"value": {
+"present": 250,
+"note": "horses the regiment had when it left Gettysburg; sixty could keep up when it reached Marion"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-05/1863-07-06",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S024",
+"printed_page": 840,
+"offset": 903446,
+"quote": "two hundred and fifty horses which we had when we left Gettys burg, only sixty were able to keep up when we reached Marion",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the account of the Fourth Pennsylvania Cavalry in its section, of the pursuit after the battle: the movement was so rapid that of the two hundred and fifty horses the regiment had when it left Gettysburg only sixty could keep up when it reached Marion. as_of is 5 to 6 July 1863: the 250 are the horses 'when we left Gettysburg', and the account has the regiment enter Gettysburg on the morning of the 5th ('On the morning of the 5th we were ordered to advance to Gettysburg ... Now began the pursuit'; the text layer breaks the first sentence with an inset quotation and a page head) and move on that afternoon, while the 60 are those that kept up on reaching Marion on the 6th ('On the 6th, at Fayetteville, we were ordered to advance toward Greencastle', the anchored sentence); the figure is of the march of the pursuit; inferred. The figure is of horses that left Gettysburg, not of the horses present on the field.",
+"anchor": [
+{
+"text": "On the 6th, at Fayetteville, we were ordered to advance toward Greencastle",
+"offset": 902998
+}
+],
+"waive_rules": {
+"ASOF_WIDE": "the 250 are the horses with which the regiment left Gettysburg on the 5th and the 60 those at Marion on the 6th; the 5th is printed 2,600 characters before the quote, across a page of footnotes, in 'On the morning of the 5th we were ordered to advance to Gettysburg'",
+"ASOF_ENDPOINT": "the 5th and the 6th are printed as 'the 5th' and 'the 6th' of the July in which the account stands (the account opens at Gettysburg on 3 and 4 July); no token carries the month beside them"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0201",
+"line": {
+"type": "evidence",
+"id": "us-cav:0201",
+"unit_id": "us-cav-2d-gregg-16pa",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "sabres",
+"weapon_id": null,
+"share": "all"
+},
+{
+"printed": "revolvers",
+"weapon_id": "revolver_unspecified",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-01-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S027",
+"printed_page": 869,
+"offset": 1020313,
+"quote": "We had received an order to march sometime before, though only armed with sabres and revolvers, but our colonel, knowing that we were not properly armed, went to the authorities and we were held until all had revolvers, carbines and ammunition.",
+"note": "Pennsylvania at Gettysburg, section of the 16th Cavalry (a comrade's narrative of the departure from Camp Casey near Bladensburg on 3 January 1863): armed with sabres and revolvers only, the regiment was held until it also had carbines. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"as_of_basis": [
+{
+"day": "1863-01-03",
+"offset": 1020216,
+"text": "On the 3d of January, 1863, we started overland to join the Army of the Potomac."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0202",
+"line": {
+"type": "evidence",
+"id": "us-cav:0202",
+"unit_id": "us-cav-2d-gregg-16pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "carbines",
+"weapon_id": null,
+"share": "all",
+"note": "make not stated"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-01-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S027",
+"printed_page": 869,
+"offset": 1020313,
+"quote": "We had received an order to march sometime before, though only armed with sabres and revolvers, but our colonel, knowing that we were not properly armed, went to the authorities and we were held until all had revolvers, carbines and ammunition.",
+"note": "Pennsylvania at Gettysburg, section of the 16th Cavalry (a comrade's narrative of the departure from Camp Casey near Bladensburg on 3 January 1863): armed with sabres and revolvers only, the regiment was held until it also had carbines. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"as_of_basis": [
+{
+"day": "1863-01-03",
+"offset": 1020216,
+"text": "On the 3d of January, 1863, we started overland to join the Army of the Potomac."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0199",
+"line": {
+"type": "evidence",
+"id": "us-cav:0199",
+"unit_id": "us-cav-1d-devin-17pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "carbines",
+"weapon_id": null,
+"share": "all",
+"note": "first used at Gettysburg, obtained at Bull Run while on the march"
+}
+]
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S028",
+"printed_page": 885,
+"offset": 1084861,
+"quote": "it was at Gettysburg that we first used carbines, having obtained them at Bull Run while on the march to this field",
+"note": "Pennsylvania at Gettysburg, section of the 17th Cavalry: the regiment used carbines for the first time at Gettysburg, having obtained them on the march; this implies it had none before, which the passage does not otherwise state. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863.",
+"anchor": [
+{
+"text": "support (of the Seventeenth Pennsylvania Cavalry) and dismounting",
+"offset": 1084045
+}
+],
+"waive_rules": {
+"ASOF_REPORT_DAY": "The quoted sentence is the regiment's own statement of the arms it used at Gettysburg, made inside the account of 1 July but about the battle as a whole ('it was at Gettysburg that we first used carbines'); it gives no day, and an arms state holds through the three days, so as_of stays 1 to 3 July."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0302",
+"line": {
+"type": "evidence",
+"id": "us-cav:0302",
+"unit_id": "us-cav-3d-farnsworth-18pa",
+"field": "arms",
+"kit_field": "sidearm_sword",
+"value": {
+"weapons": [
+{
+"printed": "the sabre",
+"weapon_id": null,
+"share": null,
+"note": "hand-to-hand contests with the sabre in the street of Hanover when the regiment's rear guard was attacked"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S029",
+"printed_page": 895,
+"offset": 1123516,
+"quote": "hand-to-hand contests were had with the sabre. In a few moments the Eighteenth rallied and with the Fifth New York Cavalry drove the charging party back on their reserves",
+"note": "Pennsylvania at Gettysburg (1914), vol. 2, the recollection printed in the section of the Eighteenth Pennsylvania Cavalry, the attack on the regiment at Hanover 'on this 30th of June': the enemy's charge brought some of their troops into the midst of the regiment's men, and 'hand-to-hand contests were had with the sabre'. The writer speaks of the regiment's men and of the enemy together; he does not say that every man of the Eighteenth drew a sabre: inferred.",
+"anchor": [
+{
+"text": "We left Littlestown early in the morning and moved in the direction of Hanover",
+"offset": 1122519
+}
+],
+"as_of_basis": [
+{
+"day": "1863-06-30",
+"offset": 1122492,
+"text": "on this 30th of June",
+"context": {
+"offset": 1111967,
+"text": "thence January 8, 1863, to Germantown"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-art-corps:0250",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0250",
+"unit_id": "us-1c-art-1pab",
+"field": "strength",
+"value": {
+"low": 114,
+"high": 114,
+"men": "officers_and_men",
+"scope": "battery",
+"text_figure": "one hundred and fourteen officers and men"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S031",
+"printed_page": 913,
+"offset": 1193729,
+"quote": "At the beginning of this battle we had one hundred and fourteen officers and men \"present for duty,\"",
+"note": "Pennsylvania at Gettysburg, the battery's historical account (Captain Cooper's battery): of the 114 not over seventy-five to eighty were under fire at any one time.",
+"anchor": [
+{
+"text": "shots until Captain Cooper received the order",
+"offset": 1191967
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-01",
+"offset": 1168566,
+"text": ". On the morning of July 1",
+"context": {
+"offset": 1168207,
+"text": "June 29, 1863"
+}
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0744",
+"line": {
+"type": "evidence",
+"id": "us-1c:0744",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "strength",
+"value": {
+"low": 292,
+"high": 292,
+"men": "officers_and_men",
+"officers": 23,
+"enlisted": 269,
+"scope": "regiment, as the monument inscription prints it",
+"text_figure": "Present at Gettysburg 23 officers and 269 men"
+},
+"basis": "aggregate_present",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 999,
+"offset": 1463504,
+"quote": "Present at Gettysburg 23 officers and 269 men",
+"note": "Inscription of the monument of the 11th Pennsylvania Infantry (Second Brigade, Second Division, First Corps) as Pennsylvania at Gettysburg vol. 2 prints it: present at Gettysburg 23 officers and 269 men; killed and died of wounds 13 men, wounded 8 officers and 54 men, captured or missing 57 men, total 132. The OCR damages the heading ('HTH' for 11TH); the brigade, division and corps that follow it are the regiment's. The inscription does not say on what date or by what count the men were present; the return of 30 June 1863 prints the same 23 officers and 269 men (PA-GB-1914-v2 p. 1055). The heading is damaged, so the line is inferred.",
+"anchor": [
+{
+"text": "HTH PENNSYLVANIA INFANTRY 2d Brigade 2d Division 1st Corps",
+"offset": 1463128
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0279",
+"line": {
+"type": "evidence",
+"id": "us-11c:0279",
+"unit_id": "us-11c-2d-coster-27pa",
+"field": "strength",
+"value": {
+"low": 324,
+"high": 324,
+"men": "officers_and_men",
+"officers": 19,
+"enlisted": 305,
+"scope": "regiment, present at Gettysburg (monument inscription)",
+"text_figure": "19 officers and 305 men"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S036",
+"printed_page": 1000,
+"offset": 1465062,
+"quote": "27TH PENNSYLVANIA INFANTRY 1st Brigade 2nd Division llth Corps July 1 1863 The Regiment moved with the Brigade in the afternoon to N. E. side of Gettysburg where it became actively engaged covering the retreat of the Corps. It then withdrew to this position where after dark of the 2d it assisted in repulsing a desperate assault of the enemy. It subse quently moved into the Cemetery where it remained until the close of the battle Present at Gettysburg 19 officers and 305 men",
+"note": "Pennsylvania at Gettysburg vol. 2, the inscription of the regiment's monument; the same inscription prints the loss, 2 officers and 7 men killed or mortally wounded, 3 officers and 23 men wounded, 1 officer and 75 men captured, total 111."
+}
+},
+{
+"sample": "rsk",
+"id": "us-5c:0280",
+"line": {
+"type": "evidence",
+"id": "us-5c:0280",
+"unit_id": "us-5c-3d-fisher-9pareserves",
+"field": "strength",
+"value": {
+"low": 377,
+"high": 377,
+"men": "officers_and_men",
+"scope": "regiment, arrived on the field on 2 July and held its position to the close of the battle",
+"text_figure": "377 officers and men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"printed_page": 1006,
+"offset": 1473127,
+"quote": "The Regiment arrived on the field July 2d about 5 p. m. with 377 officers and men and soon after moved to this position and held it until the close of the battle with a loss of five wounded.",
+"note": "Inscription of the monument of the 9th Pennsylvania Reserves (38th Pennsylvania Infantry), Third Brigade, Third Division, Fifth Corps, as Pennsylvania at Gettysburg (1914) prints it. The heading is damaged in the OCR ('OTII PENNSYLVANIA RESERVES'); the line below it names the 38th Penna. Infantry, which is the regiment's number as a volunteer regiment, and the same figure is read by the two OCR texts held of the volume. The inscription says the regiment arrived with 377 officers and men and held its position to the close of the battle; it does not say that the men were in line of battle. The unit is named in the quoted words only by the line below the damaged heading, so the line is inferred.",
+"anchor": [
+{
+"text": "38th Penna. Infantry 3d Brig. 3d Div. 5th Corps",
+"offset": 1473066
+}
+],
+"report_id": "PA2-S036"
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0280",
+"line": {
+"type": "evidence",
+"id": "us-11c:0280",
+"unit_id": "us-11c-3d-krzyzanowski-75pa",
+"field": "strength",
+"value": {
+"low": 258,
+"high": 258,
+"men": "not_stated",
+"scope": "regiment, present at Gettysburg (monument inscription)",
+"text_figure": "Present at Gettysburg 258"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S036",
+"printed_page": 1020,
+"offset": 1492124,
+"quote": "75TH PENNSYLVANIA INFANTRY 2d Brigade 3d Division llth Corps July 1 Fought on this position from 2 p. m. until the Corps retired July 2 & 3 Held position at stone wall near the Cemetery as shown by monument there Present at Gettysburg 258",
+"note": "Pennsylvania at Gettysburg vol. 2, the inscription of the regiment's monument; the inscription of the preceding regiment (74th) prints 381 present, and this one begins at its own heading."
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0248",
+"line": {
+"type": "evidence",
+"id": "us-cav:0248",
+"unit_id": "us-cav-1d-merritt-6pa",
+"field": "strength",
+"value": {
+"low": 365,
+"high": 365,
+"men": "not_stated",
+"scope": "regiment, number engaged on 3 July 1863 as the monument inscription prints it",
+"text_figure": "Number engaged 365"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1044,
+"offset": 1533919,
+"quote": "Gettysburg July 3 1863 Number engaged 365 killed 3 wounded 7 missing 2",
+"note": "Inscription of the monument of the 6th Pennsylvania Cavalry (Lancers, Reserve Brigade, 1st Division) as Pennsylvania at Gettysburg vol. 2 prints it: Gettysburg, 3 July 1863, number engaged 365, killed 3, wounded 7, missing 2. The figure equals the 15 officers and 350 men of the return of 30 June; companies E and I were at Headquarters Army of the Potomac. The day is the one the inscription heads the figures with (Gettysburg, July 3, 1863), which the quoted words carry; the unit is read from the heading that precedes, so the line is inferred.",
+"anchor": [
+{
+"text": "6TH PENNSYLVANIA CAVALRY Lancers Reserve Brigade 1st Division Cavalry Corps Army of the Potomac",
+"offset": 1533756
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0387",
+"line": {
+"type": "evidence",
+"id": "us-1c:0387",
+"unit_id": "us-1c-2d-baxter-11pa",
+"field": "strength",
+"value": {
+"low": 292,
+"high": 292,
+"men": "officers_and_men",
+"scope": "Eleventh Pennsylvania, return of 30 June 1863",
+"officers": 23,
+"enlisted": 269,
+"note": "Adjutant General, 8 August 1888; the number carried into action is not stated."
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S036",
+"printed_page": 1055,
+"offset": 1551022,
+"quote": "On June 30, 1863, the \"present for duty\" numbered 23 officers and 269 men.",
+"note": "Letter of the Adjutant General's office of 8 August 1888 to Major Samuel Harper, Pittsburgh, Pa., printed in Pennsylvania at Gettysburg vol. 2 (the letters from the Adjutant General of the United States Army). The letter says: \"The number carried into action is not stated.\" The monument inscription prints \"Present at Gettysburg 23 officers and 269 men\".",
+"anchor": [
+{
+"text": "the Eleventh Pennsylvania Infantry, I have",
+"offset": 1550657
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-5c:0213",
+"line": {
+"type": "evidence",
+"id": "us-5c:0213",
+"unit_id": "us-5c-1d-sweitzer-62pa",
+"field": "strength",
+"value": {
+"low": 426,
+"high": 426,
+"men": "officers_and_men",
+"officers": 26,
+"enlisted": 400,
+"scope": "regiment"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1080,
+"offset": 1606314,
+"quote": "Sixty-second Pennsylvania Infantry: This regi ment was mustered in July 4, 1861, and mustered out July 13, 1864. It carried into action at Gettysburg 26 officers and 400 men.",
+"note": "Letter of the Adjutant General's Office of 17 May 1888 (Pennsylvania at Gettysburg): the regiment carried into action 26 officers and 400 men. The same figures stand in the inclosure of Sweitzer's report (before the action of 2 July: 26 officers, 400 enlisted, 426). The letter prints no day for the figures; 2 July is the day of the action in Sweitzer's report, so the line is inferred."
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0532",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0532",
+"unit_id": "us-2c-2d-webb-69pa",
+"field": "strength",
+"value": {
+"low": 329,
+"high": 329,
+"men": "officers_and_men",
+"officers": 30,
+"enlisted": 299,
+"scope": "regiment, return of 30 June 1863",
+"text_figure": "30 officers and 299 men present for duty"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1085,
+"offset": 1619252,
+"quote": "Return for June 30, 1863, reports 30 officers and 299 men present for duty.",
+"supersedes": "us-2c-2d3d:0439",
+"note": "Pennsylvania at Gettysburg (1914) vol. 2, the letter of the Adjutant General's Office of 4 December 1889: the return of 30 June 1863. The letter adds: \"The number taken into action is not of record.\" The sum 329 is the figure of the \"Present\" column of the table of vol. 1 (PA-GB-1914a p. 173, read from the scan; this line replaces it, with the kind and the date that the letter gives). The anchor ('relative to the Sixtyninth Pennsylvania Infantry', the letter's own words 227 characters before the quote) names the regiment.",
+"anchor": [
+{
+"text": "relative to the Sixtyninth Pennsylvania Infantry, viz: Mustered in, August",
+"offset": 1619025
+}
+],
+"waive_rules": {
+"TIER_UNIT": "the anchor prints 'relative to the Sixtyninth Pennsylvania Infantry', the letter's own words 227 characters before the quote; the text layer runs the ordinal together ('Sixtyninth')"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0534",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0534",
+"unit_id": "us-2c-2d-webb-72pa",
+"field": "strength",
+"value": {
+"low": 458,
+"high": 458,
+"men": "officers_and_men",
+"officers": 23,
+"enlisted": 435,
+"scope": "regiment, return of 30 June 1863",
+"text_figure": "23 officers and 435 men present for duty"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1087,
+"offset": 1622784,
+"quote": "It appears from the return for June 30, 1863, that the number \"present for duty\" was 23 officers and 435 men.",
+"supersedes": "us-2c-2d3d:0441",
+"note": "Pennsylvania at Gettysburg (1914) vol. 2, the letter of the Adjutant General's Office of 7 April 1888: the return of 30 June 1863. The letter adds: \"The effective force carried into action is not of record.\" The regiment's own address gives the same 23 officers and 435 men (PA-GB-1904 p. 415-416). The sum 458 is the figure of the \"Present\" column of the table of vol. 1 (PA-GB-1914a p. 173, read from the scan; this line replaces it, with the kind and the date that the letter gives). The anchor ('the following information relative to the Seventy-second') names the regiment by number without the state, which the volume (Pennsylvania at Gettysburg) gives, so the line is inferred.",
+"anchor": [
+{
+"text": "SAMUEL HARPER, Pittsburgh, Pa.: SIR: As requested in your letter",
+"offset": 1622560
+},
+{
+"text": "the  following  information  relative  to  the  Seventy-second",
+"offset": 1622692
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0388",
+"line": {
+"type": "evidence",
+"id": "us-1c:0388",
+"unit_id": "us-1c-2d-baxter-88pa",
+"field": "strength",
+"value": {
+"low": 296,
+"high": 296,
+"men": "officers_and_men",
+"officers": 28,
+"enlisted": 268,
+"note": "Adjutant General, 18 May 1888; the same total as the 296 of the regimental address (taken into action)."
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S036",
+"printed_page": 1096,
+"offset": 1643114,
+"quote": "Twenty-eight officers and 268 men \"for duty\" June 30, 1863.",
+"note": "Letter of the Adjutant General's office of 18 May 1888 to Major Samuel Harper, Pittsburgh, Pa., printed in Pennsylvania at Gettysburg vol. 2 (the letters from the Adjutant General of the United States Army). The figure stands in the letter under \"Number present at Gettysburg\". The monument inscription prints \"Number engaged 296\". The unit is named by the heading just above the quote (the Adjutant General's letter 'Information relative to the Eighty-eighth Pennsylvania Infantry') and by the anchor, not by the quote, so the line is inferred.",
+"anchor": [
+{
+"text": "at Gettysburg. 1023 88TH PENNA. INFANTRY 2d Brigade 2nd Division 1st Corps About noon July 1st 1863",
+"offset": 1497529
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-2c-2d3d:0535",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0535",
+"unit_id": "us-2c-2d-webb-106pa",
+"field": "strength",
+"value": {
+"low": 335,
+"high": 335,
+"men": "officers_and_men",
+"officers": 27,
+"enlisted": 308,
+"scope": "regiment, return of 30 June 1863",
+"text_figure": "27 officers and 308 men \"for duty\""
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1108,
+"offset": 1669722,
+"quote": "The return for June 30, reports 27 officers and 308 men \"for duty.\"",
+"supersedes": "us-2c-2d3d:0442",
+"note": "Pennsylvania at Gettysburg (1914) vol. 2, the letter of the Adjutant General's Office: the return of 30 June 1863. The letter adds: \"The number carried into action is not of record.\" Ward's History of the One Hundred and Sixth Regiment Pennsylvania Volunteers (1906) gives 30 officers and 313 men present for duty (its passage prints no day) and about 300 in the fight. The sum 335 is the figure of the \"Present\" column of the table of vol. 1 (PA-GB-1914a p. 173, read from the scan; this line replaces it, with the kind and the date that the letter gives).",
+"anchor": [
+{
+"text": "to the One hundred and sixth Pennsylvania Infantry, viz: Mustered",
+"offset": 1669491
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-12c:0187",
+"line": {
+"type": "evidence",
+"id": "us-12c:0187",
+"unit_id": "us-12c-2d-kane-111pa",
+"field": "strength",
+"value": {
+"low": 259,
+"high": 259,
+"men": "officers_and_men",
+"scope": "regiment",
+"officers": 20,
+"enlisted": 239
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1112,
+"offset": 1677897,
+"quote": "Mustered out, July 19, 1865. The present for duty on June 30, 1863, was 20 officers and 239 men.",
+"note": "Adjutant General's letter of 22 May 1888 on the One hundred and eleventh Pennsylvania Infantry: present for duty on 30 June 1863 20 officers and 239 men (259, derived sum); \"neither the number of these available for line of battle nor the number carried into action ... are shown by the records\". The letter is the Adjutant General's Office letter of 22 May 1888 to Major Samuel Harper, Pittsburgh, Pa., printed in the state volume; it is a compilation of the records, not a report of July 1863.",
+"waive_numbers": "259 is the sum of the printed 20 and 239",
+"anchor": [
+{
+"text": "to the One hundred and eleventh Pennsylvania Infantry, viz: Mustered",
+"offset": 1677723
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0394",
+"line": {
+"type": "evidence",
+"id": "us-1c:0394",
+"unit_id": "us-1c-3d-biddle-142pa",
+"field": "strength",
+"value": {
+"low": 362,
+"high": 362,
+"men": "officers_and_men",
+"scope": "142nd Pennsylvania, return of 30 June 1863",
+"officers": 26,
+"enlisted": 336,
+"note": "Adjutant General, 1 September 1888; the number carried into action is not of record."
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S036",
+"printed_page": 1123,
+"offset": 1704299,
+"quote": "The return for June 30, reports 26 officers and 336 men present for duty.",
+"conflict": {
+"key": "us-1c-3d-biddle-142pa|strength|present-at-gettysburg",
+"alt": "A"
+},
+"note": "Letter of the Adjutant General's office of 1 September 1888 to Major Samuel Harper, Pittsburgh, Pa., printed in Pennsylvania at Gettysburg vol. 2 (the letters from the Adjutant General of the United States Army). The letter says: \"The number carried into action is not of record.\" The monument inscription prints \"Present at Gettysburg 336 officers and men\": two statements of one quantity (conflict set).",
+"anchor": [
+{
+"text": "to the One hundred and forty-second Pennsylvania Infantry, I have",
+"offset": 1703979
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-12c:0184",
+"line": {
+"type": "evidence",
+"id": "us-12c:0184",
+"unit_id": "us-12c-2d-candy-147pa",
+"field": "strength",
+"value": {
+"low": 311,
+"high": 311,
+"men": "officers_and_men",
+"scope": "regiment",
+"officers": 14,
+"enlisted": 297
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1128,
+"printed_page_end": 1129,
+"offset": 1714674,
+"quote": "relative to the One hundred and forty-seventh Pennsylvania Infantry, viz: Pennsylvania at Gettysburg. 1129 Organized, October 28, 1862. Re-enlisted, December 29, 1863. Mustered out, July 15, 1865. Strength at Gettysburg. Return for June 30, reports 14 officers and 297 men present for duty.",
+"note": "Adjutant General, 13 December 1889: the return for 30 June reports 14 officers and 297 men present for duty (311, derived sum); the letter of 17 December 1889 asks that the strength at Gettysburg be amended to 12 officers and 286 men. The letter is the Adjutant General's Office letter of 13 December 1889 to Colonel John P. Nicholson, Secretary of the Pennsylvania Board of Commissioners, printed in the state volume; it is a compilation of the records, not a report of July 1863.",
+"waive_numbers": "311 is the sum of the printed 14 and 297"
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0396",
+"line": {
+"type": "evidence",
+"id": "us-1c:0396",
+"unit_id": "us-1c-3d-stone-150pa",
+"field": "strength",
+"value": {
+"low": 384,
+"high": 384,
+"men": "officers_and_men",
+"scope": "150th Pennsylvania, return of 30 June 1863",
+"officers": 19,
+"enlisted": 365,
+"note": "Adjutant General, 7 April 1888; whether Company K (at the Soldiers' Home) is included is not stated."
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"part": null,
+"report_id": "PA2-S036",
+"printed_page": 1131,
+"offset": 1721285,
+"quote": "The return for June 30, 1863, reports 19 officers and 365 men \"present for duty.\"",
+"note": "Letter of the Adjutant General's office of 7 April 1888 to Major Samuel Harper, Pittsburgh, Pa., printed in Pennsylvania at Gettysburg vol. 2 (the letters from the Adjutant General of the United States Army). The letter, which then quotes Huidekoper (\"nearly 400 at roll-call\", 17 officers). Fox: only nine companies (Company K at the Soldiers' Home); whether the return includes Company K is not stated.",
+"anchor": [
+{
+"text": "to the One hundred and fiftieth Pennsylvania Infantry, viz: Mustered",
+"offset": 1721060
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-cav:0245",
+"line": {
+"type": "evidence",
+"id": "us-cav:0245",
+"unit_id": "us-cav-1d-devin-17pa",
+"field": "strength",
+"value": {
+"low": 448,
+"high": 448,
+"men": "officers_and_men",
+"scope": "regiment, present for duty on the return of 30 June 1863",
+"text_figure": "22 officers and 426 men present for duty",
+"officers": 22,
+"enlisted": 426
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1148,
+"offset": 1758944,
+"quote": "Return for June 30, reports 22 officers and 426 men present for duty",
+"note": "Adjutant-General's letter of 28 January 1890 to Colonel John P. Nicholson, Secretary of the Pennsylvania Board of Commissioners, printed in Pennsylvania at Gettysburg (1914), vol. 2, in the section of the regiment: the return of 30 June 1863 reports 22 officers and 426 men present for duty (448; the Present column of the Commission's table agrees). The OCR prints the regiment's name in the heading of the letter as 'the Seventeeth Pennsylvania Cavalry' (the heading is damaged); the letter names the consolidation of the regiment with the First and Sixth Pennsylvania Cavalry, which fixes it; the line is inferred.",
+"anchor": [
+{
+"text": "\"the Seventeeth Pennsylvania Cavalry, viz",
+"offset": 1758641
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-art-reserve-horse:0201",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0201",
+"unit_id": "us-art-reserve-mcgilvery-paf",
+"field": "strength",
+"value": {
+"low": 105,
+"high": 105,
+"men": "officers_and_men",
+"officers": 5,
+"enlisted": 100,
+"scope": "consolidated Batteries C and F",
+"text_figure": "5 officers and 100 men"
+},
+"basis": "effective_total",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "PA-GB-1914-v2",
+"report_id": "PA2-S036",
+"printed_page": 1159,
+"offset": 1783187,
+"quote": "Effective strength at Gettysburg (consolidated Battery C and F). Five officers and 100 men",
+"note": "Pennsylvania at Gettysburg, the letter of the Adjutant General quoted for Battery F (the letter for Battery C gives the same figure in the same words); the figure is for the consolidated battery. The quote names Batteries C and F by letter, and the anchor Battery F, Pennsylvania Light Artillery (the arm and the state are those of the letter's heading), but the letter prints no day: as_of is the days of the battery's action in its own report (OR27-1-R323, pp. 889 to 890: 'in action of the 2d instant'; 'At about 5 a. m. July 3'), so the line is inferred.",
+"waive_numbers": "105 is 5 officers plus 100 men",
+"anchor": [
+{
+"text": "relative to Battery F, Pennsylvania Light Artillery",
+"offset": 1783015
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0235",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0235",
+"unit_id": "us-3c-1d-graham-57pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "the Belgian rifle",
+"weapon_id": null,
+"companies": "A and K",
+"note": "the pattern is not named"
+},
+{
+"printed": "the Harper's Ferry muskets",
+"weapon_id": null,
+"companies": "the other companies",
+"note": "pattern and calibre not named"
+}
+],
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348): about 1 December 1861 the regiment received its arms. The volume's OCR has a comma after \"Harper's\"."
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1861-12-01",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S014",
+"printed_page": 348,
+"offset": 1126749,
+"quote": "Companies A and K had the Belgian rifle, the other companies the Harper's, Ferry muskets.",
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348): about 1 December 1861 the regiment received its arms; the year is the one the sentence of the first anchor prints for the assembling of the regiment ('during the autumn months of 1861'), and the 1st of December follows in the same address. The volume's OCR has a comma after \"Harper's\".",
+"anchor": [
+{
+"text": "men composing the Fifty-seventh Regiment Pennsylvania Volunteers assembled in skeleton companies at Camp Curtin at Harrisburg, Pennsylvania, during the autumn months of 1861.",
+"offset": 1124728
+},
+{
+"text": "About the 1st of December, the regiment received its arms.",
+"offset": 1126680
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0236",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0236",
+"unit_id": "us-3c-1d-graham-57pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "the Austrian rifles",
+"weapon_id": null,
+"note": "the pattern is not named"
+}
+],
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348)."
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1862-01-01",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S014",
+"printed_page": 348,
+"offset": 1126853,
+"quote": "These were exchanged about the 1st of January, 1862, for the Austrian rifles.",
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348).",
+"anchor": [
+{
+"text": "men composing the Fifty-seventh Regiment Pennsylvania Volunteers assembled in",
+"offset": 1124728
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0237",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0237",
+"unit_id": "us-3c-1d-graham-57pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "the Austrian rifles",
+"weapon_id": null,
+"note": "the pattern is not named"
+}
+],
+"exchange": "Austrian rifles from about 1 January 1862 to August 1863; Springfield rifled muskets after that",
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348): the Austrian rifles were exchanged for the Springfield rifled muskets in August 1863, so on 2 July 1863 the regiment still carried them; the passage does not date July itself. Inferred from the dates of the exchange."
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S014",
+"printed_page": 348,
+"offset": 1126944,
+"quote": "The latter were discarded in August, 1863, for the Springfield rifled muskets, which remained the arm of the regiment until the close of the war.",
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348): the Austrian rifles were exchanged for the Springfield rifled muskets in August 1863, so on 2 July 1863 the regiment still carried them; the passage does not date July itself. Inferred from the dates of the exchange.",
+"anchor": [
+{
+"text": "These were exchanged about the 1st of January, 1862, for the Austrian rifles.",
+"offset": 1126853
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0238",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0238",
+"unit_id": "us-3c-1d-graham-57pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "the Springfield rifled muskets",
+"weapon_id": "springfield_model_unspecified",
+"note": "the pattern is not named"
+}
+],
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348): after the battle, in August 1863 (the passage prints the month, no day)."
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-08-01/1863-08-31",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S014",
+"printed_page": 348,
+"offset": 1126944,
+"quote": "The latter were discarded in August, 1863, for the Springfield rifled muskets, which remained the arm of the regiment until the close of the war.",
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 348): after the battle, in August 1863.",
+"anchor": [
+{
+"text": "men composing the Fifty-seventh Regiment Pennsylvania Volunteers assembled in",
+"offset": 1124728
+},
+{
+"text": "the Harper's, Ferry muskets. These were exchanged about the 1st of January, 1862, for the Austrian rifles.",
+"offset": 1126821
+}
+],
+"waive_rules": {
+"ASOF_WIDE": "the passage prints the month only ('discarded in August, 1863'): the first of the month the rule reads from it is not printed, so as_of is the whole month"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0239",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0239",
+"unit_id": "us-3c-1d-graham-57pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the \"Red Diamond\" of Kearny's Old Division (a diamond or lozenge, the badge of the Third Corps)",
+"item_id": "badge_III_red",
+"note": "the passage names the shape and the colour; the place on the dress is not stated here (the same address says the red patch of 1862 was worn on the cap)"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S014",
+"printed_page": 352,
+"offset": 1142329,
+"quote": "In April, 1863, when \"Corps Badges\" were adopted by that army, the badge assigned to the Third Corps was in the shape of a diamond or lozenge. \"Kearny's Old Division\" continued to wear its \"Red Diamond\" until the close of the war.",
+"note": "Strouss, address of the 57th (PA-GB-1914a p. 352): written of the division, which the 57th belonged to; the same address dates the first red patch to the retreat to the James of June 1862, when every officer and man was ordered \"to wear on his cap a red patch\". Division-wide statement (Kearny's Old Division); the passage does not name the regiment. as_of is 2 to 3 July: an undated state or tenure of the unit in the battle takes the days the unit was in action, 2 and 3 July (its own reports and Birney's begin the fighting on the morning of 2 July; the siblings of the same sentence, e.g. ME-GB-1898 pp. 151-152, are 2 to 3 July)."
+}
+},
+{
+"sample": "rsk",
+"id": "us-11c:0185",
+"line": {
+"type": "evidence",
+"id": "us-11c:0185",
+"unit_id": "us-11c-3d-schimmelfennig-74pa",
+"field": "strength",
+"value": {
+"low": 134,
+"high": 134,
+"men": "officers_and_men",
+"officers": 14,
+"enlisted": 120,
+"scope": "regiment advancing in the fighting of 1 July"
+},
+"basis": "taken_into_action",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S022",
+"printed_page": 434,
+"offset": 1455271,
+"quote": "Of the fourteen officers and one hundred and twenty men who advanced on the first day's battle",
+"note": "Oration at the dedication of the monument of the 74th Pennsylvania (Pennsylvania at Gettysburg, vol. 1, 1914 printing; the 1904 printing has the same passage): \"Of the fourteen officers and one hundred and twenty men who advanced on the first day's battle\". The sum 134 is derived. The quote names the first day's battle (1 July 1863), and as_of is that day.",
+"waive_numbers": "134 is the sum of fourteen and one hundred and twenty",
+"anchor": [
+{
+"text": "deeds of the Seventy-fourth Pennsylvania, on the lirst",
+"offset": 1455150
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0361",
+"line": {
+"type": "evidence",
+"id": "us-1c:0361",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "strength",
+"value": {
+"low": 208,
+"high": 208,
+"men": "officers_and_men",
+"scope": "90th Pennsylvania on 1 July",
+"text_figure": "two hundred and eight officers and men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "PA-GB-1914a",
+"part": null,
+"report_id": "PA1B-S029",
+"printed_page": 499,
+"offset": 1707590,
+"quote": "The statistics of the War Department show that you entered the fight with two hundred and eight officers and men, and after a contest of three hours, exhausted your cartridges.",
+"note": "Pennsylvania at Gettysburg (1914), vol. 1, address at the dedication of the 90th Pennsylvania monument, 3 September 1888; casualties \"ninety-four\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 July 1863: the scope of this line names the day."
+}
+},
+{
+"sample": "rsk",
+"id": "us-1c:0713",
+"line": {
+"type": "evidence",
+"id": "us-1c:0713",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "strength",
+"value": {
+"low": 208,
+"high": 208,
+"men": "officers_and_men",
+"scope": "90th Pennsylvania on 1 July",
+"text_figure": "two hundred and eight officers and men",
+"note": "The War Department statistics as quoted in the address at the dedication of the monument, 1888 (the Adjutant General computes 21 officers and 187 men); alternative B is Bates, who prints 191 men."
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "PA-GB-1914a",
+"part": null,
+"report_id": "PA1B-S029",
+"printed_page": 499,
+"offset": 1707590,
+"quote": "The statistics of the War Department show that you entered the fight with two hundred and eight officers and men, and after a contest of three hours, exhausted your cartridges.",
+"conflict": {
+"key": "us-1c-2d-baxter-90pa|strength|taken-into-action",
+"alt": "A"
+},
+"supersedes": "us-1c:0361",
+"note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 July 1863: the scope of this line names the day."
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0244",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0244",
+"unit_id": "us-3c-1d-ward-99pa",
+"field": "strength",
+"value": {
+"low": 339,
+"high": 339,
+"men": "officers_and_men",
+"officers": 21,
+"enlisted": 318,
+"scope": "regiment, morning report of 2 July"
+},
+"basis": "aggregate_present",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S034",
+"printed_page": 543,
+"offset": 1878691,
+"quote": "The morning report of the Ninety-ninth Regiment on the 2d of July, shows that there were three hundred and thirty-nine men present, including twentyone officers, of which there were about three hundred in line, all told.",
+"note": "Magnin, address at the 99th's monument (PA-GB-1914a p. 543): \"three hundred and thirty-nine men present, including twentyone officers\" on the morning report of 2 July (the OCR joins \"twentyone\"). The quote prints the regiment's number ('the Ninety-ninth Regiment') but not its state, which is that of the address at the 99th Pennsylvania's monument in which it stands; the line is inferred.",
+"waive_numbers": "enlisted 318 = 339 present less 21 officers; the OCR joins \"twentyone\""
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0250",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0250",
+"unit_id": "us-3c-1d-ward-99pa",
+"field": "officer",
+"value": {
+"name": "William J. Uhler",
+"rank": "Captain",
+"role": "field",
+"rank_printed": "Captain",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S034",
+"printed_page": 543,
+"offset": 1879638,
+"quote": "During the progress of the fight on the 2d of July, Major Moore and Captain Uhler both being wounded",
+"note": "Magnin (PA-GB-1914a p. 543): acting lieutenant-colonel. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "the fight, was under command of Major John W. Moore, with Captain William J. Uhler acting lieutenant-colonel and Captain Peter Fritz, Jr., acting",
+"offset": 1879461
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0252",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0252",
+"unit_id": "us-3c-1d-ward-99pa",
+"field": "officer",
+"value": {
+"name": "D. C. Winebrenner",
+"rank": "Lieutenant",
+"role": "company",
+"rank_printed": "Lieutenant",
+"company": "A",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S034",
+"printed_page": 543,
+"offset": 1880130,
+"quote": "The other officers wounded were Lieutenant D. C. Winebrenner of Company A and Lieutenant William W. Bales of Company K.",
+"note": "Magnin (PA-GB-1914a p. 543). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "During the progress of the fight on the 2d of July, Major Moore and Captain Uhler both being wounded,",
+"offset": 1879638
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0253",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0253",
+"unit_id": "us-3c-1d-ward-99pa",
+"field": "officer",
+"value": {
+"name": "William W. Bales",
+"rank": "Lieutenant",
+"role": "company",
+"rank_printed": "Lieutenant",
+"company": "K",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S034",
+"printed_page": 543,
+"offset": 1880130,
+"quote": "The other officers wounded were Lieutenant D. C. Winebrenner of Company A and Lieutenant William W. Bales of Company K.",
+"note": "Magnin (PA-GB-1914a p. 543). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "During the progress of the fight on the 2d of July, Major Moore and Captain Uhler both being wounded,",
+"offset": 1879638
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0260",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0260",
+"unit_id": "us-3c-1d-trobriand-110pa",
+"field": "officer",
+"value": {
+"name": "Charles Copelin",
+"rank": "Lieutenant",
+"role": "company",
+"rank_printed": "Lieutenant",
+"company": "C",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S040",
+"printed_page": 595,
+"offset": 2087999,
+"quote": "Company C, Lieutenant Charles Copelin",
+"note": "Shaw, list of the wounded (PA-GB-1914a pp. 595-596). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "of July 2, 1863, and, therefore, a description of the conflict",
+"offset": 2086776
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0258",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0258",
+"unit_id": "us-3c-1d-trobriand-110pa",
+"field": "officer",
+"value": {
+"name": "William H. Hill",
+"rank": "Captain",
+"role": "company",
+"rank_printed": "Captain",
+"company": "E",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S040",
+"printed_page": 595,
+"offset": 2088045,
+"quote": "Company E, Captain William H. Hill",
+"note": "Shaw, list of the wounded (PA-GB-1914a pp. 595-596). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "4 and 6 o'clock in the afternoon of July 2, 1863, and, therefore, a description of the conflict",
+"offset": 2086736
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0261",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0261",
+"unit_id": "us-3c-1d-trobriand-110pa",
+"field": "officer",
+"value": {
+"name": "Francis Hoquest",
+"rank": "Lieutenant",
+"role": "company",
+"rank_printed": "Lieutenant",
+"company": "E",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S040",
+"printed_page": 595,
+"offset": 2088087,
+"quote": "Company E, Lieutenant Francis Hoquest",
+"note": "Shaw, list of the wounded (PA-GB-1914a pp. 595-596). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "4 and 6 o'clock in the afternoon of July 2, 1863, and, therefore, a description of the conflict",
+"offset": 2086736
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0259",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0259",
+"unit_id": "us-3c-1d-trobriand-110pa",
+"field": "officer",
+"value": {
+"name": "Francis Cassidy",
+"rank": "Captain",
+"role": "company",
+"rank_printed": "Captain",
+"company": "H",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S040",
+"printed_page": 595,
+"offset": 2088132,
+"quote": "Company H, Captain Francis Ca.ssidy",
+"note": "Shaw, list of the wounded (PA-GB-1914a pp. 595-596); the OCR reads \"Ca.ssidy\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The text prints \"Ca.ssidy\" (OCR) for Cassidy.",
+"anchor": [
+{
+"text": "4 and 6 o'clock in the afternoon of July 2, 1863, and, therefore, a description of the conflict",
+"offset": 2086736
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "us-3c-1d:0262",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0262",
+"unit_id": "us-3c-1d-trobriand-110pa",
+"field": "officer",
+"value": {
+"name": "Frank B. Stewart",
+"rank": "Lieutenant",
+"role": "company",
+"rank_printed": "Lieutenant",
+"company": "H",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "PA-GB-1914a",
+"report_id": "PA1B-S040",
+"printed_page": 595,
+"offset": 2088175,
+"quote": "Company H, Lieutenant Frank B. Stewart",
+"note": "Shaw, list of the wounded (PA-GB-1914a pp. 595-596). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "of July 2, 1863, and, therefore, a description of the conflict",
+"offset": 2086776
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "cs-cav:0195",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0195",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 0,
+"high": 4000,
+"men": "not_stated",
+"text_figure": "less than 4,000",
+"note": "less than"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 494603,
+"quote": "the three brigades Stuart carried with him, which at Gettysburg numbered less than 4,000",
+"conflict": {
+"key": "cs-cav-div|strength|three-brigades-with-stuart",
+"alt": "B"
+},
+"note": "SHSP vol. 5 (an article answering the charge that Stuart left the army without cavalry). Another source gives less than three thousand for the same three brigades. The same article says these three brigades accompanied Stuart 'reaching Gettysburg on the 2nd of July'; 'at Gettysburg numbered' is therefore 2 to 3 July 1863.",
+"hedge": {
+"word": "less than",
+"bound": "upper"
+},
+"waive_rules": {
+"ASOF_REPORT_DAY": "The article names 2 July as the day the three brigades reached Gettysburg and no later day; the quoted figure is their strength 'at Gettysburg', a state that lasts through the stay of the three brigades on the field, 2 and 3 July, not an event of the one day they arrived."
+}
+}
+},
+{
+"sample": "rsk",
+"id": "cs-hood:0229",
+"line": {
+"type": "evidence",
+"id": "cs-hood:0229",
+"unit_id": "cs-1c-hood-benning",
+"field": "strength",
+"value": {
+"high": 1420,
+"low": 1420,
+"men": "not_stated",
+"scope": "brigade, four regiments, present a few days before the battle",
+"text_figure": "Present, 1,420"
+},
+"basis": "aggregate_present",
+"tier": "inferred",
+"as_of": "1863-06-24/1863-06-30",
+"source_id": "SHSP-05",
+"part": null,
+"offset": 622263,
+"quote": "Four regiments: Present, 1,420; average per regiment, 372; present for duty, - ; average per regiment, - . Benning's brigade.",
+"note": "The Comte de Paris's article on the strength of both armies (Southern Historical Society Papers, vol. V) gives, among the figures he says he picked out from statements of Confederate officers, Benning's brigade: four regiments, present 1,420, average per regiment 372, no figure for present for duty. The figure is the writer's, taken from authorities he does not name here, and is of 'a few days before the battle' (the text layer prints 'clays'; no day is printed, so as_of is the week before the battle, a reading of 'a few days' and not a printed date). The printed average (372) does not agree with the total (1,420 divided by four is 355; four times 372 is 1,488); the digits were read on the scan of p. 204 (the held volume, 300 dpi): 1,420 and 372 are as the text layer prints them, and the disagreement is carried in this note, not resolved.",
+"anchor": [
+{
+"text": "as stated by reliable authorities, and mostly by official reports",
+"offset": 622086
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "cs-cav:0188",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0188",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 9536,
+"high": 9536,
+"men": "enlisted_only",
+"scope": "cavalry of the army, return of 31 May 1863",
+"enlisted": 9536,
+"text_figure": "Cavalry 9,536 756 10,292"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-05-31",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 739854,
+"quote": "Cavalry 9,536 756 10,292",
+"note": "Colonel Taylor's table 'Strength of the Army of Northern Virginia, May 31st, 1863' (SHSP vol. 5 p. 241): the columns are Present for Duty (Enlisted men; Officers) and Effective Total; the Cavalry row reads enlisted men 9,536, officers 756, effective total 10,292.",
+"waive_rules": {
+"ENLISTED": "the quote is the row of the return 'Cavalry 9,536 756 10,292': the figure beside it, 756, is the officers, and 9,536 plus 756 is the aggregate 10,292 (the line cs-cav:0190 takes the aggregate from the same row)",
+"QUOTE_NAMES_UNIT": "the quote is the row 'Cavalry 9,536 756 10,292' of Taylor's table, whose label names the cavalry of the army, which is the unit; the plan's name 'Cavalry Division' shares no token with the single label beyond the arm"
+},
+"anchor": [
+{
+"text": "Strength of the Army of Northern Virginia, May 31st, 1863.",
+"offset": 739230
+}
+],
+"as_of_basis": [
+{
+"day": "1863-05-31",
+"offset": 739230,
+"text": "Strength of the Army of Northern Virginia, May 31st, 1863."
+}
+]
+}
+},
+{
+"sample": "rsk",
+"id": "cs-cav:0190",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0190",
+"unit_id": "cs-cav-div",
+"field": "strength",
+"value": {
+"low": 10292,
+"high": 10292,
+"men": "officers_and_men",
+"scope": "cavalry of the army, return of 31 May 1863",
+"officers": 756,
+"enlisted": 9536,
+"text_figure": "Cavalry 9,536 756 10,292"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-05-31",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 739854,
+"quote": "Cavalry 9,536 756 10,292",
+"note": "Same line of Taylor's table: total 10,292 (756 officers and 9,536 men).",
+"anchor": [
+{
+"text": "Strength of the Army of Northern Virginia, May 31st, 1863.",
+"offset": 739230
+}
+],
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is the row 'Cavalry 9,536 756 10,292' of Taylor's table, whose label names the cavalry of the army, which is the unit; the plan's name 'Cavalry Division' shares no token with the single label beyond the arm"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "cs-johnson:0220",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0220",
+"unit_id": "cs-2c-johnson-steuart-3nc",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "bayonets (\"Charge bayonets!\")",
+"weapon_id": null,
+"share": null,
+"note": "the order of Steuart to his brigade, the regiments named in the line of battle"
+}
+],
+"note": "Steuart ordered \"Charge bayonets!\" and led the brigade forward on foot over the breastworks; the regiment is named in the order of the line."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 937999,
+"quote": "Then drawing his sword, he gave the command, \"Charge bayonets ! \" and moved forward on foot with his men into the jaws of death. On swept the little gallant brigade, the Third North Carolina on the right of the line, next the Second Maryland, then the three Virginia regiments (Tenth, Twenty-third and Thirty-seventh), with the First North Carolina on the extreme left.",
+"note": "The Southern Historical Society Papers on the charge of Steuart's brigade over the breastworks on Culp's Hill after six hours of fighting that morning (3 July 1863): Steuart gave the command \"Charge bayonets!\" and the regiments, named in their order, moved forward on foot. The order is the brigade's; each named regiment is inferred to have carried bayonets. The day is that of the charge; it is not printed beside the passage."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-johnson:0221",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0221",
+"unit_id": "cs-2c-johnson-steuart-10va",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "bayonets (\"Charge bayonets!\")",
+"weapon_id": null,
+"share": null,
+"note": "the order of Steuart to his brigade, the regiments named in the line of battle"
+}
+],
+"note": "Steuart ordered \"Charge bayonets!\" and led the brigade forward on foot over the breastworks; the regiment is named in the order of the line."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 937999,
+"quote": "Then drawing his sword, he gave the command, \"Charge bayonets ! \" and moved forward on foot with his men into the jaws of death. On swept the little gallant brigade, the Third North Carolina on the right of the line, next the Second Maryland, then the three Virginia regiments (Tenth, Twenty-third and Thirty-seventh), with the First North Carolina on the extreme left.",
+"note": "The Southern Historical Society Papers on the charge of Steuart's brigade over the breastworks on Culp's Hill after six hours of fighting that morning (3 July 1863): Steuart gave the command \"Charge bayonets!\" and the regiments, named in their order, moved forward on foot. The order is the brigade's; each named regiment is inferred to have carried bayonets. The day is that of the charge; it is not printed beside the passage."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-johnson:0222",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0222",
+"unit_id": "cs-2c-johnson-steuart-23va",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "bayonets (\"Charge bayonets!\")",
+"weapon_id": null,
+"share": null,
+"note": "the order of Steuart to his brigade, the regiments named in the line of battle"
+}
+],
+"note": "Steuart ordered \"Charge bayonets!\" and led the brigade forward on foot over the breastworks; the regiment is named in the order of the line."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 937999,
+"quote": "Then drawing his sword, he gave the command, \"Charge bayonets ! \" and moved forward on foot with his men into the jaws of death. On swept the little gallant brigade, the Third North Carolina on the right of the line, next the Second Maryland, then the three Virginia regiments (Tenth, Twenty-third and Thirty-seventh), with the First North Carolina on the extreme left.",
+"note": "The Southern Historical Society Papers on the charge of Steuart's brigade over the breastworks on Culp's Hill after six hours of fighting that morning (3 July 1863): Steuart gave the command \"Charge bayonets!\" and the regiments, named in their order, moved forward on foot. The order is the brigade's; each named regiment is inferred to have carried bayonets. The day is that of the charge; it is not printed beside the passage."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-johnson:0223",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0223",
+"unit_id": "cs-2c-johnson-steuart-37va",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "bayonets (\"Charge bayonets!\")",
+"weapon_id": null,
+"share": null,
+"note": "the order of Steuart to his brigade, the regiments named in the line of battle"
+}
+],
+"note": "Steuart ordered \"Charge bayonets!\" and led the brigade forward on foot over the breastworks; the regiment is named in the order of the line."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 937999,
+"quote": "Then drawing his sword, he gave the command, \"Charge bayonets ! \" and moved forward on foot with his men into the jaws of death. On swept the little gallant brigade, the Third North Carolina on the right of the line, next the Second Maryland, then the three Virginia regiments (Tenth, Twenty-third and Thirty-seventh), with the First North Carolina on the extreme left.",
+"note": "The Southern Historical Society Papers on the charge of Steuart's brigade over the breastworks on Culp's Hill after six hours of fighting that morning (3 July 1863): Steuart gave the command \"Charge bayonets!\" and the regiments, named in their order, moved forward on foot. The order is the brigade's; each named regiment is inferred to have carried bayonets. The day is that of the charge; it is not printed beside the passage."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-johnson:0224",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0224",
+"unit_id": "cs-2c-johnson-steuart-1nc",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "bayonets (\"Charge bayonets!\")",
+"weapon_id": null,
+"share": null,
+"note": "the order of Steuart to his brigade, the regiments named in the line of battle"
+}
+],
+"note": "Steuart ordered \"Charge bayonets!\" and led the brigade forward on foot over the breastworks; the regiment is named in the order of the line."
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 937999,
+"quote": "Then drawing his sword, he gave the command, \"Charge bayonets ! \" and moved forward on foot with his men into the jaws of death. On swept the little gallant brigade, the Third North Carolina on the right of the line, next the Second Maryland, then the three Virginia regiments (Tenth, Twenty-third and Thirty-seventh), with the First North Carolina on the extreme left.",
+"note": "The Southern Historical Society Papers on the charge of Steuart's brigade over the breastworks on Culp's Hill after six hours of fighting that morning (3 July 1863): Steuart gave the command \"Charge bayonets!\" and the regiments, named in their order, moved forward on foot. The order is the brigade's; each named regiment is inferred to have carried bayonets. The day is that of the charge; it is not printed beside the passage."
+}
+},
+{
+"sample": "rsk",
+"id": "cs-johnson:0154",
+"line": {
+"type": "evidence",
+"id": "cs-johnson:0154",
+"unit_id": "cs-2c-johnson-steuart",
+"field": "strength",
+"value": {
+"low": 1200,
+"high": 1200,
+"men": "not_stated",
+"scope": "Steuart's brigade, reported for duty at Hagerstown",
+"text_figure": "about 1,200 men"
+},
+"basis": "present_for_duty",
+"tier": "inferred",
+"as_of": "1863-07-08",
+"source_id": "SHSP-05",
+"report_id": null,
+"offset": 946711,
+"quote": "At Hagerstown, on the 8th July, about 1,200 men reported for duty.",
+"note": "McKim, 'Steuart's Brigade at the Battle of Gettysburg', Southern Historical Society Papers vol. 5 (1878): a narrative by the brigade's aide-de-camp, written from pocket memoranda made on the field and letters of the time; the first lines of the article say so. The author adds that others probably came in later. The quote names no unit; the brigade is the subject of the sentence before it ('My diary states that the brigade mustered about 2,200 before the battle') and of the article, whose title is 'Steuart's Brigade at the Battle of Gettysburg', so the unit is read from the article and the line is inferred.",
+"anchor": [
+{
+"text": "pressed on. General Steuart, Captain Williamson, and",
+"offset": 944110
+}
+],
+"hedge": {
+"word": "about",
+"bound": "approx"
+}
+}
+},
+{
+"sample": "rsk",
+"id": "army-hq:0114",
+"line": {
+"type": "evidence",
+"id": "army-hq:0114",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "red or crimson field, blue bars forming a Greek cross, white or gold stars equal in number to the States; size four feet by four for infantry",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "SHSP-12",
+"report_id": null,
+"offset": 76672,
+"quote": "Its field was red or crimson, its bars blue with a narrow white fillet separating the red from the blue. On the bars, which formed a Greek cross, were stars, white or gold, equal in number to the States in the Confederacy. Its size was four feet by four for infantry, three feet by three for artillery, two feet and a half by two and a half for cavalry.",
+"note": "Southern Historical Society Papers, volume 12 (1884), in an account of the origin of the Confederate battle-flag, 'the rallying emblem of every Confederate soldier': red or crimson field, blue bars with a narrow white fillet forming a Greek cross, stars white or gold equal in number to the States, and sizes four feet square for infantry, three feet for artillery and two and a half feet for cavalry. The account is of the flag in general, from Manassas to Bentonville, not of the colors carried at Gettysburg; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+"conflict": {
+"key": "default.confederate.infantry|dress|flag-or-instrument|sources",
+"alt": "C"
+}
+}
+}
+]
