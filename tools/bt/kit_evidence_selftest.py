@@ -1092,6 +1092,35 @@ def fp2aa_tests():
        and not cs(quote_mode='image_row', quote='24th Georgia', value={'label_read': '24th Georgia'}))
 
 
+def fp2c4_tests():
+    import kit_evidence_fp2c4 as Q
+    import kit_evidence_rules as RU
+    ok('FP4 lane C4: the seven rules are in the contract and the rule codes; the three that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2C4_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'army-hq:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2C4_PAGE_NULL_SCAN_HELD: a null page on a line of a held source of the group is a hit, on another source or with a page it is not',
+       cs(source_id='FREMANTLE-1864', printed_page=None) == ['FP2C4_PAGE_NULL_SCAN_HELD'] and not cs(source_id='FREMANTLE-1864', printed_page=293) and not cs(source_id='SOME-OTHER', printed_page=None))
+    ok('FP2C4_QUOTE_GLITCH_NOTE_SILENT: a damaged word in an exact quote that no text names is a hit, named in the note or in ocr_corrected mode it is not',
+       cs(quote='3 enlisted men kiUed, and 24 wounded') == ['FP2C4_QUOTE_GLITCH_NOTE_SILENT'] and not cs(quote='3 enlisted men kiUed, and 24 wounded', note='the layer prints "kiUed" for killed')
+       and not cs(quote='3 enlisted men kiUed, and 24 wounded', quote_mode='ocr_corrected') and not cs(quote="Capt. McCartney and Lieut. McGilvery") and cs(quote='all im,pedimenta had been') == ['FP2C4_QUOTE_GLITCH_NOTE_SILENT'])
+    ok('FP2C4_UNIT_ONLY_BY_HEADING: the sentence on a line with an anchor is a hit unless the note says anchor',
+       cs(note='the unit is named only by the report heading (Twenty-sixth Wisconsin)', anchor=[{'text': 'x', 'offset': 1}]) == ['FP2C4_UNIT_ONLY_BY_HEADING']
+       and not cs(note='the unit is named only by the report heading (anchor)', anchor=[{'text': 'x', 'offset': 1}]) and not cs(note='the unit is named only by the report heading'))
+    ok('FP2C4_NOTE_FULLNAME_TWICE: two sentences are a hit, one is not',
+       cs(note='the full name is that of the organization table. The quote prints the surname; the full name Hans Boebel is that of the organization table (p. 164)') == ['FP2C4_NOTE_FULLNAME_TWICE']
+       and not cs(note='the full name Hans Boebel is that of the organization table (p. 164)'))
+    ok('FP2C4_NAME_MISREAD_NOTE_SILENT: a waiver naming the layer word beside a note that does not is a hit',
+       cs(note='x', waive_rules={'NAME_TOKEN_MISREAD': "the scan prints 'William' where the text layer prints 'WiUiam'."}) == ['FP2C4_NAME_MISREAD_NOTE_SILENT']
+       and not cs(note='The text layer prints "WiUiam" for William', waive_rules={'NAME_TOKEN_MISREAD': "the scan prints 'William' where the text layer prints 'WiUiam'."}))
+    ok('FP2C4_FALSE_SENTENCE fires on a rewritten false sentence and not on its true rewrite',
+       cs(note='the wagon trains were parked at Westminster during the battle') == ['FP2C4_FALSE_SENTENCE'] and cs(waive_rules={'ASOF_WIDE': 'the trains had been assembled by an unstated time and stayed there'}) == ['FP2C4_FALSE_SENTENCE']
+       and cs(note="the day of the figures themselves (Schenck's returns) is not printed") == ['FP2C4_FALSE_SENTENCE'] and not cs(note="the wagon trains 'had been assembled at Westminster' by an unstated time"))
+    ok('FP2C4_LEGIBLE_HEADING_DAMAGED: the sentence beside a damaged heading word is a hit, beside a clean heading it is not',
+       cs(quote='Col. WnMAM Gamble.', note='the quote is the nearest legible heading of the block') == ['FP2C4_LEGIBLE_HEADING_DAMAGED'] and not cs(quote='Capt. John C. Tidball.', note='the quote is the nearest legible heading of the block'))
+
+
 def fp2q_tests():
     import kit_evidence_fp2q as Q
     import kit_evidence_rules as RU
@@ -1485,6 +1514,7 @@ def main():
     fp2v_tests()
     fp2z_tests()
     fp2aa_tests()
+    fp2c4_tests()
     fp2y_tests()
     fp2x2_tests()
     fp2u_tests()
