@@ -93,6 +93,7 @@ RULE_CODES = RULE_CODES + ('CROP_TOKEN_MISSING', 'NOTE_LEAF_LOCATOR', 'SOURCE_BE
 RULE_CODES = RULE_CODES + ('NOTE_MEADE_MISQUOTE', 'NOTE_PAGE_BEYOND_REPORT', 'NOTE_DPI_RECORD', 'CROP_TOKEN_ABSENT', 'NOTE_SPAN_ONE_DATE', 'AS_OF_CONTEXT_AFTER')          # QC 27, part A (kit_evidence_qc27a.py)
 RULE_CODES = RULE_CODES + ('BADGE_COLOUR_BY_DIVISION', 'BADGE_START_UNPLACED', 'ROW_PAIR_SCOPE', 'SAME_FIGURE_TWO_UNITS', 'NOTE_PAGE_END_NO_FIELD', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')          # FP1 fix lane E (kit_evidence_fp1e.py)
 RULE_CODES = RULE_CODES + ('PAGE_RANGE_DETERMINABLE',)          # QC 27, part C (kit_evidence_qc27c.py)
+RULE_CODES = RULE_CODES + ('NOTE_REPORT_TITLE_WRONG', 'NOTE_OR_PART_WRONG', 'SIDEARM_LONG_ARM', 'ANCHOR_OTHER_BATTERY', 'ASOF_END_CALENDAR', 'NOTE_LINE_ID_POINTER', 'DOC_NOTE_SEQUENCE_DAY', 'SHARE_NOT_PRINTED')          # FP2 fix lane R (kit_evidence_fp2r.py)
 RULE_CODES = RULE_CODES + ('NOTE_FALSE_CORRECTION_CLAIM', 'LABEL_READ_ORDINAL', 'VALUE_PRINTED_LAYER_MISPRINT', 'DAMAGED_QUOTE_NOTE_SILENT')          # FP1, lane G (kit_evidence_fp1g.py)
 RULE_CODES = RULE_CODES + ('LABEL_READ_MULTI_ROW', 'VALUE_NOTE_FRAGMENT', 'KILLED_ROW_SERVICE_AFTER', 'SCAN_HELD_CLAIMED_UNHELD')          # FP1, lane A (kit_evidence_fp1a.py)
 RULE_CODES = RULE_CODES + ('FP1H_ORDINAL_LABEL_ND', 'FP1H_ROW_LABEL_CALLED_HEADING', 'FP1H_PLACE_NOT_PRINTED', 'FP1H_EARLY_WAIVER_ONLY_DAY', 'FP1H_NOTE_QUOTATION_INSIDE_REPORT', 'FP1H_ALEXANDER_PAGE_ADDS', 'FP1H_BENNING_ORDER')          # FP1 fix lane H (kit_evidence_fp1h.py)
@@ -123,6 +124,7 @@ ADVISORY = ADVISORY + ('COMBINED_KINDS_UNPRINTED',)     # FP1 lane B: fires on s
 ADVISORY = ADVISORY + ('SAME_FIGURE_TWO_UNITS', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')     # FP1 lane E: these four also fire in groups that lane E does not own (FAMILIES-OTHER-E.json): warnings until the owning lanes fix their hits; promote to errors afterwards
 ADVISORY = ADVISORY + ('NOTE_LINE_POINTER',)     # FP1 fix lane D: stands at warning in this lane because 7 lines of us-11c, us-1c and us-2c-2d3d (groups of other lanes) carry a pointer; the 3 groups of lane D hold none (promote to error when all lanes have landed)
 ADVISORY = ADVISORY + ('SCAN_HELD_WAIVER_FALSE', 'TIME_OF_DAY_NOTE_VS_BASIS')     # FP1 lane C: the hits that remain stand in groups of other lanes (us-1c:0407, us-2c-2d3d:0432, us-5c:0231; FAMILIES-OTHER-C.json); the coordinator promotes them to error when those lanes have landed
+ADVISORY = ADVISORY + ('NOTE_LINE_ID_POINTER', 'SHARE_NOT_PRINTED')     # FP2 fix lane R: us-1c:0276 and ten share lines of six groups (groups of other lanes) hit; fp2/fix/FAMILIES-OTHER-R.json; the coordinator promotes them to error once those are fixed
 
 
 def level(code):

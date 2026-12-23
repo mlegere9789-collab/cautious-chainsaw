@@ -2499,3 +2499,55 @@ Authority: the owner order of the FP1 fix prompt (full-population read of 7,032 
 
 ### DEC-FP1G-UNREADABLE. Six lines whose decisive digits rest on a scan that is not held stay open
 - cs-art-1c:0152, 0153, 0155, 0156 (Owen p. 262: the inspection day and 170 pairs), cs-early:0216 (SHSP vol. 6 p. 18) are untouched; cs-anderson:0229 (Confederate Military History, Alabama volume: 1,932 and 613) had its note corrected (a compilers' sketch, not a recollection) and its figures stay unread. No reading is claimed. Basis: Law cl. 4; DEC-QC23-SCANGAP.
+
+## DEC-FP2R (2026-12-23) FP2 fixes, lane R: the confirmed defects and borderline lines of us-art-corps, us-art-reserve-horse, army-hq, us-5c, us-6c and us-cav (delegated decisions under DEC-DELEG-K, reversible by the owner; NOT owner decisions)
+Authority: the task of 2026-12-23 (fp2/FIX-PROMPT.md, lane R). Evidence: horde/ws-kit/fp2/fix/APPLIED-R.md, CHANGED-IDS-R.json, APPLIED-R-VERIFY.jsonl (76 rows), APPLIED-R-KEPT.jsonl, FAMILIES-OTHER-R.json; horde/ws-kit/QC-SWEEP-4-LOG.md, section 'FP2 fixes, lane R'. No gate threshold changed, no requirement narrowed; tier marks were added (us-5c:0278, us-6c:0259, us-art-reserve-horse:0211 and 0212 move from documented to inferred), none removed; nothing deployed.
+
+### DEC-FP2R-REPORTNAME. The cemetery volume's report is Samuel Weaver's, and OR-25-1 is part 2
+- Context: army-hq:0101 and 0118 named 'the Revised Report of the Select Committee on the Soldiers' National Cemetery' and 'the superintendent of the removal of the dead'; 0102 to 0104 opened 'Same report of the superintendent'. us-5c:0251 named OR vol. 25 part 1 and the order of battle of the Fifth Corps at Chancellorsville for the held file OR-25-1.
+- Position taken under the delegation: the held book (CEM-REPORT-1867) prints no 'Select Committee'; its title page reads 'Revised report made to the Legislature of Pennsylvania, relative to the Soldiers' National Cemetery at Gettysburg' (1867), and the passage is Samuel Weaver's report as 'Superintendent of the exhuming of the bodies of the Union soldiers', 19 March 1864, p. 163 (running heads 163 and 164 at the offsets of the layer). The five lines name it so. The held OR-25-1 is the volume whose title block reads 'PART II-CORRESPONDENCE, ETC.': the line cites OR vol. 25 part 2, p. 22, the organization of the Army of the Potomac of 31 January 1863 (four months before the line's day). Rules NOTE_REPORT_TITLE_WRONG and NOTE_OR_PART_WRONG (errors; 0 hits in the 26 groups). Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP2R-KITFIELD. A shoulder arm is not a sidearm
+- Context: us-cav:0269 filed 'a condemned carbine' with the sabre and pistols under sidearm_sword.
+- Position taken under the delegation: the carbine is its own line us-cav:0308 (kit_field weapon, same quote, anchor and as_of 1863-01-08/1863-04-03); us-cav:0269 keeps the sabre and the pistols. Rule SIDEARM_LONG_ARM (error; 0 hits). Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP2R-ANCHOR. An anchor stands in the unit's own paragraphs
+- Context: us-art-corps:0208 and 0230 (Battery I, Fifth United States) carried, as anchor, a sentence of the paragraph of Battery L, First Ohio (OR27-1 p. 661: 'On the 3d instant, the section in reserve was posted ...'); the sentence of Battery I's own 3d instant (layer 'On tlieSd instant, the battery was reported unserviceable') is read on the scan (300 dpi crop recorded as a note_reading).
+- Position taken under the delegation: both lines anchor Battery I's sentence, cut short of the damaged words, and the note says what the layer prints. The new rule ANCHOR_OTHER_BATTERY (error; the nearest paragraph opening 'Battery X,' within 1,500 characters before the anchor must carry a letter of the unit; headings and signatures are not read) found a third line that no reader named, us-art-corps:0286 (Battery C, First New York, with Battery L's sentence), which lost the anchor. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP2R-ASOFEND. The end of a window is a printed day, or the reason is printed
+- Context: us-5c:0242 to 0244 (the uniform of McLane's Erie Regiment) ended on 30 April 1861 as 'the last day of April' and said that the OCR prints the day of the muster as '2Sth'. The scan (Judson p. 22, 300 dpi) prints 'On the 28th we were informally mustered in ... and on the next day ... we took the cars for Pittsburgh'; p. 21 says the uniform was made 'before the day of our departure'.
+- Position taken under the delegation: the window ends on 29 April 1861, the day of departure; the notes and the waiver say so on the printed days; rule ASOF_END_CALENDAR (error; 0 hits). The 'unread token' sentences of the other lines named by the probe (army-hq:0217, us-5c:0155) were read already. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP2R-SEQUENCE. A day read from the sequence of a report is inferred
+- Context: us-art-corps:0142 said, on a documented line, that the day 'is read from that sequence'; us-art-reserve-horse:0211 and 0212 (Thompson, No. 323) carry the 2 July of a casualty sentence that the report dates only by the opening 'about 5 p. m. on the 2d instant' and by the 3 July section that follows.
+- Position taken under the delegation: us-art-corps:0142 keeps tier and day with the wording of its four siblings (the day is that of Hunt's account, dated by the anchor of the same section, no other-day heading between: DEC-QC22-PRINTEDDAY); us-art-reserve-horse:0211 and 0212 are inferred and the note says the sequence (the scan reading 'the 2d instant', its crop recorded). Rule DOC_NOTE_SEQUENCE_DAY (error; 0 hits). Reversible: yes.
+- Basis: Law cl. 4; DEC-QC19-TIER.
+
+### DEC-FP2R-SHARE. A share the source does not print is null
+- Context: the second reader of army-hq:0105 ruled that share 'some' on Dickert's 'Hats and caps were made at home from the colored jeans' is the line's reading, not the source's; the same fault stood on nine more lines of the group.
+- Position taken under the delegation: share null on army-hq:0105, 0106, 0108 to 0111, 0141, 0142, 0145, 0146 (the statement field keeps the scope the source prints); rule SHARE_NOT_PRINTED (advisory: eight lines of six other groups hit, FAMILIES-OTHER-R.json). Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP2R-POINTER. A shipped note does not point at another line by id
+- Context: us-6c:0114 ('0113 and 0166'), us-art-reserve-horse:0243 (two full line ids) and a waiver of us-cav:0130 named other lines.
+- Position taken under the delegation: the notes name the report (OR27-1-R237 p. 688) or the alternative; rule NOTE_LINE_ID_POINTER (advisory: us-1c:0276 hits). Reversible: yes.
+- Basis: DEC-FP1D-NOTEPOINTER.
+
+### DEC-FP2R-WRONGUNIT. us-5c:0233 is withdrawn and the (91st Pennsylvania, arms) pair is a stamped gap
+- Context: DEC-FP1F-WRONGUNIT left the 93d Pennsylvania's sentence on the 91st until the pair could be stamped.
+- Position taken under the delegation: tools/bt/kit_gap_open.py over a rebuilt scan of the 2,399 held texts (scan of 412 s; search for the pair: 0 cards, 43 mentions set aside by X2_ITEM 25, X1_ARM 9, X5_CONTEXT 9, each rule measured under 0.92% at 95%; recall of recall-616161, arms 90.9%) opens us-5c:0291 (not_found) and removes us-5c:0233; the 91st's own address was read for arms words. us-5c:0273's note and proposed-register/us-5c-02-arms.md no longer count an arms statement for the 91st. The downstream tables that still name us-5c:0233 (kit/verified_oob.json, GOVERNANCE/claim_ledger.json, history/units.json) belong to the rebuild chain. Reversible: yes (a held text that states the 91st's arms replaces the gap).
+- Basis: Law cl. 3, 4, 7.
+
+### DEC-FP2R-SCANGAP. The day token of the Indiana telegram stays an open gap
+- Context: army-hq:0131 and 0132 rest on the day '18' of 'November 18, 1862' (ORSER3 vol. 2 p. 779), which the layer prints between items dated 14 and 13 in a volume that runs by date (the true November 18 items come about 18,000 characters later).
+- Position taken under the delegation: the scan is not held and the archive host is refused (nothing circumvented, no host probed): no reading is claimed; the note and `checks` carry the open gap and the order of the layer's tokens; value, tier and as_of stand. Reversible: yes (a reading on the scan replaces the gap).
+- Basis: Law cl. 3, 4, 7; DEC-QC23-SCANGAP.
+
+### DEC-FP2R-VERIFY. Every line that lane R changed was read again after the write
+- 76 rows (APPLIED-R-VERIFY.jsonl). The re-reads and the checker found 9 first passes that were wrong or incomplete (army-hq:0104, 0191, 0193; us-5c:0278; us-6c:0259; us-art-corps:0203, 0208 and its twin 0230; us-art-reserve-horse:0198; us-cav:0213: a missing statement that the line has no as_of, a layer token not carried by an anchor, a year that no text prints, a page citation, a dropped ledger waiver, a quoted word that is not printed, a 300 dpi reading not recorded, a stale waiver, a sentence beyond the rule's window) and corrected them before the commit; the rows say so. Five scan readings that notes state are carried as note_readings with their crops (digit-scan-record.json, crops fp2r-*.png) and two corrected quotes as image_read blocks (us-5c:0006, us-art-corps:0298).
+- Basis: Law cl. 4.

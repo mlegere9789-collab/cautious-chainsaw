@@ -1,0 +1,120 @@
+{
+ "lane": "R",
+ "base": "origin/main-2hmypf 50236b68",
+ "note": "Ids of groups that lane R does not own, found by the probes of the families of lane R over all lines of the 26 groups (not edited by lane R). Each id is a candidate to be read against its source by the owning lane; 'read' says whether lane R read it.",
+ "families": {
+  "NOTE_LINE_ID_POINTER (rule advisory in lane R): a note or value note that points at another evidence line by id": {
+   "ids": [
+    "us-1c:0276"
+   ],
+   "read": "found by the rule on the snapshot (note: 'The line before it (0275) is the same sentence dated 1 July'); named by the second reader of us-6c:0114; not read against a source (a pointer needs no source: say what the passage says)"
+  },
+  "SHARE_NOT_PRINTED (rule advisory in lane R): an item with share some, minority, few or rare where the quote prints no word of quantity (share is the line's reading; null)": {
+   "ids": [
+    "cs-hood:0211",
+    "us-12c:0275",
+    "us-12c:0285",
+    "us-1c:0253",
+    "us-2c-2d3d:0367",
+    "us-2c-2d3d:0562",
+    "us-3c-1d:0255",
+    "us-3c-2d:0183"
+   ],
+   "read": "found by the rule on the snapshot; named for army-hq:0105 by the second reader; lane R read the nine army-hq lines and set null; these eight are probe hits, not read against their sources"
+  },
+  "waiver text that points at another line by id (not a note; the waiver is not shipped; listed for completeness)": {
+   "ids": [
+    "cs-cav:0168",
+    "cs-cav:0169",
+    "cs-cav:0170",
+    "cs-cav:0188",
+    "cs-heth:0126",
+    "cs-heth:0134",
+    "cs-heth:0143",
+    "cs-hood:0140",
+    "cs-hood:0144",
+    "cs-pickett:0058",
+    "cs-pickett:0060",
+    "cs-rodes:0210",
+    "us-11c:0199",
+    "us-12c:0094",
+    "us-12c:0211",
+    "us-12c:0237",
+    "us-1c:0263",
+    "us-1c:0264",
+    "us-1c:0265",
+    "us-2c-1d:0204",
+    "us-2c-1d:0265",
+    "us-2c-1d:0297",
+    "us-2c-1d:0321",
+    "us-2c-1d:0372",
+    "us-2c-1d:0373",
+    "us-2c-1d:0375",
+    "us-2c-1d:0376",
+    "us-2c-1d:0377",
+    "us-2c-1d:0413",
+    "us-2c-2d3d:0206",
+    "us-2c-2d3d:0219",
+    "us-2c-2d3d:0220",
+    "us-2c-2d3d:0225",
+    "us-2c-2d3d:0516",
+    "us-3c-1d:0240",
+    "us-3c-1d:0324",
+    "us-3c-1d:0326",
+    "us-3c-2d:0076",
+    "us-3c-2d:0092",
+    "us-3c-2d:0182",
+    "us-3c-2d:0196"
+   ],
+   "read": "probe hits, not read; DEC-FP1D-NOTEPOINTER names notes, value notes and waivers of ids in the first reading but the lane D rule reads only the pointer forms '(next line)' and 'see its note'"
+  },
+  "template sentence 'The quote does not print <name>; it is read from the report heading or the surrounding passage.' (DEC-QC21-TIERSENTENCE; read by the checker as the declaration that the name is not in the quote)": {
+   "counts_by_group": {
+    "army-hq": 7,
+    "cs-anderson": 7,
+    "cs-art-1c": 6,
+    "cs-art-2c": 34,
+    "cs-art-3c": 17,
+    "cs-cav": 4,
+    "cs-early": 2,
+    "cs-heth": 6,
+    "cs-hood": 8,
+    "cs-johnson": 5,
+    "cs-mclaws": 3,
+    "cs-pender": 4,
+    "cs-pickett": 4,
+    "cs-rodes": 8,
+    "us-11c": 9,
+    "us-12c": 16,
+    "us-1c": 139,
+    "us-2c-1d": 110,
+    "us-2c-2d3d": 115,
+    "us-3c-1d": 120,
+    "us-3c-2d": 31,
+    "us-5c": 17,
+    "us-6c": 10,
+    "us-art-corps": 12,
+    "us-art-reserve-horse": 14,
+    "us-cav": 7
+   },
+   "read": "the second readers of other lanes named the sentence only where the heading or the passage was not named or the scan prints the name; lane R fixed army-hq:0021, 0023, 0025 and 0032; the other lines of the sentence in its own groups were not read one by one (see APPLIED-R.md)"
+  },
+  "roster lines of a brigade or division row whose place and detail (division, corps, regiments) are read from the table's headings and the entries that follow, not from the quote or an anchor (second reader of us-5c:0014)": {
+   "groups": [
+    "us-11c",
+    "us-12c",
+    "us-2c-1d",
+    "us-2c-2d3d",
+    "us-3c-1d",
+    "us-3c-2d",
+    "cs-art-2c",
+    "cs-rodes"
+   ],
+   "read": "named by the second reader (about 70 lines); lane R kept the eight us-5c lines and the same form in us-6c, us-art-reserve-horse and us-cav under DEC-QC24C-TABLEHEADING (1); the owners of the other groups decide the same way or anchor the headings"
+  },
+  "ANCHOR_OTHER_BATTERY, NOTE_REPORT_TITLE_WRONG, NOTE_OR_PART_WRONG, SIDEARM_LONG_ARM, ASOF_END_CALENDAR, DOC_NOTE_SEQUENCE_DAY": {
+   "ids": [],
+   "read": "no hit in the other 20 groups at the snapshot"
+  }
+ }
+}
