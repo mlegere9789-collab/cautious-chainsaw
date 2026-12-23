@@ -1,0 +1,4351 @@
+[
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0109",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0109",
+"unit_id": "us-2c-2d",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 25,
+"enlisted": 319
+},
+"wounded": {
+"officers": 105,
+"enlisted": 1097
+},
+"missing": {
+"officers": 6,
+"enlisted": 95
+},
+"total": 1647,
+"period": "1863-07-01/1863-07-04",
+"scope": "division",
+"row": [
+25,
+319,
+105,
+1097,
+6,
+95,
+1647
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Second Division"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 176,
+"offset": 586414,
+"quote": "Total Second Division",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 200,
+"dpi": 300
+},
+"checks": [
+"the 6 figures add to the printed aggregate 1647"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi). The total includes the division staff row on p. 175 (3 officers wounded). Source conflict: another line of this unit gives a different figure for the same losses (shared conflict key); carried with no default. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-2c-2d|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0130",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0130",
+"unit_id": "us-2c-3d-carroll",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 3,
+"enlisted": 35
+},
+"wounded": {
+"officers": 15,
+"enlisted": 151
+},
+"missing": {
+"enlisted": 7
+},
+"total": 211,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+3,
+35,
+15,
+151,
+null,
+7,
+211
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total First Brigade"
+},
+"basis": "casualty_return",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 176,
+"offset": 586759,
+"quote": "Total First Brigade 3 85 15 151 7 211",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 200,
+"dpi": 300
+},
+"checks": [
+"the 5 figures add to the printed aggregate 211"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi). The OCR prints \"85\" for the 35 killed enlisted men of the total. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return.",
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is 'Total First Brigade 3 85 15 151 7 211' (a row of the return of casualties); the heading that names the unit prints its commander in damaged letters ('Col. Samuel S. Cabboll.', kept as the anchor), whose letters are too damaged to read as the name; the report OR27-1-R013 prints no undamaged name of the unit (Carroll's) in the 8,057 characters from its start to the quotation; and none in the 38,336 characters after it"
+},
+"anchor": [
+{
+"text": "Col.  Samuel  S.  Cabboll.",
+"offset": 586551
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0136",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0136",
+"unit_id": "us-2c-3d-smyth-14ct",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 10
+},
+"wounded": {
+"officers": 10,
+"enlisted": 42
+},
+"missing": {
+"enlisted": 4
+},
+"total": 66,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+10,
+10,
+42,
+null,
+4,
+66
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "14th Connecticut"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 176,
+"offset": 586895,
+"quote": "14th Connecticut",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 200,
+"dpi": 300
+},
+"checks": [
+"the 4 figures add to the printed aggregate 66"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi). as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0137",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0137",
+"unit_id": "us-2c-3d-smyth-1de",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 9
+},
+"wounded": {
+"officers": 10,
+"enlisted": 44
+},
+"missing": {
+"officers": 1,
+"enlisted": 12
+},
+"total": 77,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+9,
+10,
+44,
+1,
+12,
+77
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st Delaware"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 176,
+"offset": 587014,
+"quote": "1st Delaware",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 200,
+"dpi": 300
+},
+"checks": [
+"the 6 figures add to the printed aggregate 77"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi). Source conflict: another line of this unit gives a different figure for the same losses (shared conflict key); carried with no default. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-2c-3d-smyth-1de|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0135",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0135",
+"unit_id": "us-2c-3d-smyth",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 6,
+"enlisted": 55
+},
+"wounded": {
+"officers": 34,
+"enlisted": 245
+},
+"missing": {
+"officers": 1,
+"enlisted": 25
+},
+"total": 366,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+6,
+55,
+34,
+245,
+1,
+25,
+366
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Second Brigade"
+},
+"basis": "casualty_return",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 176,
+"offset": 587117,
+"quote": "Total Second Brigade 6 55 34 245 1 25 366",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 200,
+"dpi": 300
+},
+"checks": [
+"the 6 figures add to the printed aggregate 366"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi). The label of the row ('Total Second Brigade', read on the scan) is the brigade's number with the word total; the division and the corps are named by the headings of the return, and the brigade's own heading row, with its commander Col. Thomas A. Smyth, is the anchor, so the line is inferred. Source conflict: another line of this unit gives a different figure for the same losses (shared conflict key); carried with no default. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-2c-3d-smyth|casualties|total-loss-at-gettysburg",
+"alt": "A"
+},
+"anchor": [
+{
+"text": "7 211 Second Brigade. Col. Thomas A. Smtth. Lieut. Col. Fbancis E. Piebce. 14th Connecticut 10 9 21 2 13 10 10 4 \u25a0'io' 42 44 79 4 76 ....\u201e",
+"offset": 586803
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0145",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0145",
+"unit_id": "us-2c-3d-willard-126ny",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 5,
+"enlisted": 35
+},
+"wounded": {
+"officers": 9,
+"enlisted": 172
+},
+"missing": {
+"enlisted": 10
+},
+"total": 231,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+5,
+35,
+9,
+172,
+null,
+10,
+231
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "126th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 587746,
+"quote": "l:S6th New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 300
+},
+"checks": [
+"the 5 figures add to the printed aggregate 231"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 177); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 201, 300 dpi).  The OCR prints the label as \"l:S6th New York\". as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-2d3d:0141",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0141",
+"unit_id": "us-2c-3d-willard",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 11,
+"enlisted": 128
+},
+"wounded": {
+"officers": 26,
+"enlisted": 516
+},
+"missing": {
+"enlisted": 33
+},
+"total": 714,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+11,
+128,
+26,
+516,
+null,
+33,
+714
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Third Brigade"
+},
+"basis": "casualty_return",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 587772,
+"quote": "Total Third Brigade 11 128 26 516 33 714",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 300
+},
+"checks": [
+"the 5 figures add to the printed aggregate 714"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 177); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 201, 300 dpi). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return.",
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is 'Total Third Brigade 11 128 26 516 33 714' (a row of the return of casualties); the heading that names the unit prints its commander in damaged letters ('Col. Geokge L. Wilt^bd.', kept as the anchor), whose letters are too damaged to read as the name; the report OR27-1-R013 prints no undamaged name of the unit (Willard's) in the 9,070 characters from its start to the quotation; the first undamaged name of the unit after it stands 26,700 characters later"
+},
+"anchor": [
+{
+"text": "Col.  Geokge  L.  Wilt^bd.",
+"offset": 587479
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0169",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0169",
+"unit_id": "us-2c-art-1ria",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 3
+},
+"wounded": {
+"officers": 1,
+"enlisted": 27
+},
+"missing": {
+"enlisted": 1
+},
+"total": 32,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+3,
+1,
+27,
+null,
+1,
+32
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st Rhode Island Light, Battery A"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 587963,
+"quote": "1st Rhode Island Light Battery A",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 32"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 177); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: the Second Corps artillery brigade 'went into position 3 miles southeast of Gettysburg, on the Taneytown road' at 11 p. m. on 1 July and 'moved with the corps at daylight on July 2 toward Gettysburg' (Hazard, OR27-1-R132 p. 478), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0172",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0172",
+"unit_id": "us-2c-art-4usa",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 5
+},
+"wounded": {
+"officers": 1,
+"enlisted": 31
+},
+"missing": {},
+"total": 38,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+1,
+5,
+1,
+31,
+null,
+null,
+38
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "4th United States, Battery A"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 588029,
+"quote": "4th United States Batterv A",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 38"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 177); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: the Second Corps artillery brigade 'went into position 3 miles southeast of Gettysburg, on the Taneytown road' at 11 p. m. on 1 July and 'moved with the corps at daylight on July 2 toward Gettysburg' (Hazard, OR27-1-R132 p. 478), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0173",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0173",
+"unit_id": "us-2c-art",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 3,
+"enlisted": 24
+},
+"wounded": {
+"officers": 5,
+"enlisted": 114
+},
+"missing": {
+"enlisted": 3
+},
+"total": 149,
+"period": "1863-07-01/1863-07-04",
+"scope": "artillery brigade",
+"row": [
+3,
+24,
+5,
+114,
+null,
+3,
+149
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Artillery Brigade (Hazard)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 177,
+"offset": 588072,
+"quote": "Total Artillery Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 201,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 149",
+"the battery rows of the block add to this total row, column by column"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 177); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. Total row of the Second Corps artillery brigade; the five battery rows add to it. The row is named by its printed label, 'Total Artillery Brigade' (the quote), and by the heading above the rows, 'Artillery Brigade. Capt. John G. Hazard.' (the anchor; the text layer misprints the name). The unit was not engaged on 1 July: the Second Corps artillery brigade 'went into position 3 miles southeast of Gettysburg, on the Taneytown road' at 11 p. m. on 1 July and 'moved with the corps at daylight on July 2 toward Gettysburg' (Hazard, OR27-1-R132 p. 478), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "1,291 ABTIU^EBT BBIQADE. Capt. John G. Hazabd. 1 9 3 6 1 5 15 27 18 23 31 26 1st Rhode Island Light Battery A 1 2 32 1 28 25 4th United States",
+"offset": 587860
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-3c-2d:0098",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0098",
+"unit_id": "us-3c-2d-carr-16ma",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 3,
+"enlisted": 12
+},
+"wounded": {
+"officers": 4,
+"enlisted": 49
+},
+"missing": {
+"enlisted": 13
+},
+"total": 81,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+3,
+12,
+4,
+49,
+null,
+13,
+81
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "16th Massachusetts"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590411,
+"quote": "16th Massachusetts",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 5 figures add to the printed aggregate 81"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Carr, R160 p. 543: ordered at 12.30 p. m. to move to the front and form line of battle, the line advanced at 4.08 p. m. and 'My left first became engaged'), a day that is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "ctl",
+"id": "us-3c-2d:0099",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0099",
+"unit_id": "us-3c-2d-carr-12nh",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 19
+},
+"wounded": {
+"officers": 5,
+"enlisted": 65
+},
+"missing": {
+"enlisted": 2
+},
+"total": 92,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+19,
+5,
+65,
+null,
+2,
+92
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "12th New Hampshire"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590438,
+"quote": "12th N\u00abw TTampRhirf-",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 5 figures add to the printed aggregate 92"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. The OCR reads \"12th N\u00abw TTampRhirf-\" for the 12th New Hampshire. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Carr, R160 p. 543: ordered at 12.30 p. m. to move to the front and form line of battle, the line advanced at 4.08 p. m. and 'My left first became engaged'), a day that is not entered as as_of on a row of the return."
+}
+},
+{
+"sample": "ctl",
+"id": "us-3c-2d:0104",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0104",
+"unit_id": "us-3c-2d-brewster-70ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 20
+},
+"wounded": {
+"officers": 8,
+"enlisted": 85
+},
+"missing": {
+"enlisted": 4
+},
+"total": 117,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+20,
+8,
+85,
+null,
+4,
+117
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "70th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590682,
+"quote": "70th New Tork",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 4 figures add to the printed aggregate 117"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. The OCR reads \"70th New Tork\". Source conflict: other statements of the same losses give a different figure (alternatives of one conflict set); no default. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Brewster, R169 pp. 558-559: ordered to the front 'about 1 o'clock on the afternoon of the 2d', and at about 5.30 p. m. 'Up to this time we had not been engaged at all'), a day that is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-3c-2d-brewster-70ny|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-3c-2d:0106",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0106",
+"unit_id": "us-3c-2d-brewster-72ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 7
+},
+"wounded": {
+"officers": 7,
+"enlisted": 72
+},
+"missing": {
+"enlisted": 28
+},
+"total": 114,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+7,
+7,
+72,
+null,
+28,
+114
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "72d New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590786,
+"quote": "Tad New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 4 figures add to the printed aggregate 114"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. The OCR reads \"Tad New York\". as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Brewster, R169 pp. 558-559: ordered to the front 'about 1 o'clock on the afternoon of the 2d', and at about 5.30 p. m. 'Up to this time we had not been engaged at all'), a day that is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-3c-2d-brewster-72ny|casualties|state_volume",
+"alt": "D"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-3c-2d:0109",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0109",
+"unit_id": "us-3c-2d-brewster-120ny",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 7,
+"enlisted": 25
+},
+"wounded": {
+"officers": 10,
+"enlisted": 144
+},
+"missing": {
+"enlisted": 17
+},
+"total": 203,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+7,
+25,
+10,
+144,
+null,
+17,
+203
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "120th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590859,
+"quote": "laOth New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 5 figures add to the printed aggregate 203"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. The OCR reads \"laOth New York\". Source conflict: other statements of the same losses give a different figure (alternatives of one conflict set); no default. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Brewster, R169 pp. 558-559: ordered to the front 'about 1 o'clock on the afternoon of the 2d', and at about 5.30 p. m. 'Up to this time we had not been engaged at all'), a day that is not entered as as_of on a row of the return.",
+"conflict": {
+"key": "us-3c-2d-brewster-120ny|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-3c-2d:0110",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0110",
+"unit_id": "us-3c-2d-brewster",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 12,
+"enlisted": 120
+},
+"wounded": {
+"officers": 50,
+"enlisted": 523
+},
+"missing": {
+"enlisted": 73
+},
+"total": 778,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+12,
+120,
+50,
+523,
+null,
+73,
+778
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Second Brigade"
+},
+"basis": "casualty_return",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 590888,
+"quote": "12 120 50 523 73 77\u00bb",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 380
+},
+"checks": [
+"the 5 figures add to the printed aggregate 778",
+"the staff row (wounded officers 2) and the six regiment rows add to this row: killed 12, 120; wounded 50, 523; missing 73; aggregate 2 + 117 + 91 + 114 + 162 + 89 + 203 = 778"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 178), Second Division of the Third Army Corps; a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan (pdf page 202, 380 dpi) and every row was added up. The OCR lost the label \"Total Second Brigade\" and prints the aggregate as 77\u00bb; the quote is the OCR run of its figures; the scan reads 778. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army; its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July (Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)), so no loss of this unit can be of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the brigade's own report begins its action on 2 July (Brewster, R169 pp. 558-559: ordered to the front 'about 1 o'clock on the afternoon of the 2d', and at about 5.30 p. m. 'Up to this time we had not been engaged at all'), a day that is not entered as as_of on a row of the return.",
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is '12 120 50 523 73 77\u00bb' (a row of the return of casualties); the report OR27-1-R013 prints no undamaged name of the unit (Brewster's) in the 12,186 characters from its start to the quotation; and none in the 34,224 characters after it"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0177",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0177",
+"unit_id": "us-3c-art-1rie",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 3
+},
+"wounded": {
+"officers": 2,
+"enlisted": 24
+},
+"missing": {
+"enlisted": 1
+},
+"total": 30,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+3,
+2,
+24,
+null,
+1,
+30
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st Rhode Island Light, Battery E"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 591326,
+"quote": "Capt. George E. Randolph.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 30"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 178); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The unit was not engaged on 1 July: Randolph's report has Randolph's, Clark's and Seeley's batteries march to Gettysburg 'In the afternoon of July 1' and encamp on the left of the town near the Taneytown road, the first two placed in position 'Early on the morning of July 2', and Smith's and Winslow's batteries parked 'on their arrival from Emmitsburg' (OR27-1-R181 p. 581), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0178",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0178",
+"unit_id": "us-3c-art-4usk",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"officers": 1,
+"enlisted": 18
+},
+"missing": {
+"enlisted": 4
+},
+"total": 25,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+2,
+1,
+18,
+null,
+4,
+25
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "4th United States, Battery K"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 591574,
+"quote": "4th United States, Battery K",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 25"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 178); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: Randolph's report has Randolph's, Clark's and Seeley's batteries march to Gettysburg 'In the afternoon of July 1' and encamp on the left of the town near the Taneytown road, the first two placed in position 'Early on the morning of July 2', and Smith's and Winslow's batteries parked 'on their arrival from Emmitsburg' (OR27-1-R181 p. 581), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"conflict": {
+"key": "us-3c-art-4usk|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0179",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0179",
+"unit_id": "us-3c-art",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 8
+},
+"wounded": {
+"officers": 3,
+"enlisted": 78
+},
+"missing": {
+"enlisted": 17
+},
+"total": 106,
+"period": "1863-07-01/1863-07-04",
+"scope": "artillery brigade",
+"row": [
+null,
+8,
+3,
+78,
+null,
+17,
+106
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Artillery Brigade"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 178,
+"offset": 591609,
+"quote": "Total Artillery Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 202,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 106",
+"the battery rows of the block add to this total row, column by column"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 178); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. Total row of the Third Corps artillery brigade; the five battery rows add to it. The unit was not engaged on 1 July: Randolph's report has Randolph's, Clark's and Seeley's batteries march to Gettysburg 'In the afternoon of July 1' and encamp on the left of the town near the Taneytown road, the first two placed in position 'Early on the morning of July 2', and Smith's and Winslow's batteries parked 'on their arrival from Emmitsburg' (OR27-1-R181 p. 581), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "Capt. George E. Randolph. Capt. A. JuDSON",
+"offset": 591326
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-5c:0107",
+"line": {
+"type": "evidence",
+"id": "us-5c:0107",
+"unit_id": "us-5c-1d-tilton-22ma",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 3
+},
+"wounded": {
+"officers": 3,
+"enlisted": 24
+},
+"missing": {
+"enlisted": 1
+},
+"total": 31,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+3,
+3,
+24,
+null,
+1,
+31
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "22d Massachusetts"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 179,
+"offset": 592166,
+"quote": "28d Massachusetts ,",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 203,
+"dpi": 400
+},
+"checks": [
+"the figures add to the printed aggregate 31"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The OCR prints the label as \"28d Massachusetts\"; the scan reads \"22d\". The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-5c:0128",
+"line": {
+"type": "evidence",
+"id": "us-5c:0128",
+"unit_id": "us-5c-2d-burbank-2us",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 5
+},
+"wounded": {
+"officers": 4,
+"enlisted": 51
+},
+"missing": {
+"enlisted": 6
+},
+"total": 67,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+5,
+4,
+51,
+null,
+6,
+67
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "2d United States"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 179,
+"offset": 593450,
+"quote": "2d TTnited States",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 203,
+"dpi": 400
+},
+"checks": [
+"the figures add to the printed aggregate 67"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The OCR prints the label as \"2d TTnited States\". The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-5c:0133",
+"line": {
+"type": "evidence",
+"id": "us-5c:0133",
+"unit_id": "us-5c-2d-burbank",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 7,
+"enlisted": 71
+},
+"wounded": {
+"officers": 32,
+"enlisted": 310
+},
+"missing": {
+"enlisted": 27
+},
+"total": 447,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+7,
+71,
+32,
+310,
+null,
+27,
+447
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Second Brigade (Burbank)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 179,
+"offset": 593681,
+"quote": "Total Second Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 203,
+"dpi": 400
+},
+"checks": [
+"the five regiment rows add to the brigade row 7, 71, 32, 310, -, 27, 447",
+"the figures add to the printed aggregate 447"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The row is named by its printed label, 'Total Second Brigade' (the quote), and by the heading above the rows, 'Second Brigade. Col. Sidney Burbank.' (the anchor; the text layer misprints the name). The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "305 18 382 Second Brigade. Col. Sidney Bubbank. 2d TTnited States 1 1 1 3 1 5 11 15 16 24 4 3 5 7 13 51 42 27 85 105 6 2 3 9 7 67 7th TTnited",
+"offset": 593389
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-5c:0147",
+"line": {
+"type": "evidence",
+"id": "us-5c:0147",
+"unit_id": "us-5c-3d-fisher-10pareserves",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"enlisted": 3
+},
+"missing": {},
+"total": 5,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+2,
+null,
+3,
+null,
+null,
+5
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "10th Pennsylvania Reserves"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 180,
+"offset": 594566,
+"quote": "Third Brigade. Col. Joseph W. Fisher.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 204,
+"dpi": 400
+},
+"checks": [
+"the figures add to the printed aggregate 5"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The OCR lost the row label of 10th Pennsylvania Reserves; the quote is the printed heading of the block it belongs to. The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-5c:0149",
+"line": {
+"type": "evidence",
+"id": "us-5c:0149",
+"unit_id": "us-5c-3d-fisher-12pareserves",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"enlisted": 1
+},
+"missing": {},
+"total": 2,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+1,
+null,
+1,
+null,
+null,
+2
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "12th Pennsylvania Reserves"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 180,
+"offset": 594566,
+"quote": "Third Brigade. Col. Joseph W. Fisher.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 204,
+"dpi": 400
+},
+"checks": [
+"the figures add to the printed aggregate 2"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The OCR lost the row label of 12th Pennsylvania Reserves; the quote is the printed heading of the block it belongs to. The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-5c:0143",
+"line": {
+"type": "evidence",
+"id": "us-5c:0143",
+"unit_id": "us-5c-3d-mccandless-13pareserves",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 2,
+"enlisted": 5
+},
+"wounded": {
+"officers": 8,
+"enlisted": 31
+},
+"missing": {
+"enlisted": 2
+},
+"total": 48,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+2,
+5,
+8,
+31,
+null,
+2,
+48
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "13th Pennsylvania Reserves (1st Rifles)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 180,
+"offset": 594762,
+"quote": "]3th Pennsylvania Reserves",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 204,
+"dpi": 400
+},
+"checks": [
+"the figures add to the printed aggregate 48"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The OCR prints the label as \"]3th Pennsylvania Reserves\". The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0181",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0181",
+"unit_id": "us-5c-art-1ohl",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"enlisted": 2
+},
+"missing": {},
+"total": 2,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+null,
+null,
+2,
+null,
+null,
+2
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st Ohio Light, Battery L"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 180,
+"offset": 595014,
+"quote": "1st Ohio Light, Battery L",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 204,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 2"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 180); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not on the field on 1 July: 'The artillery entered the field between 4 and 5 p. m. on the 2d instant' (Martin, OR27-1-R221 p. 659), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0184",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0184",
+"unit_id": "us-5c-art",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 7
+},
+"wounded": {
+"officers": 1,
+"enlisted": 32
+},
+"missing": {
+"enlisted": 2
+},
+"total": 43,
+"period": "1863-07-01/1863-07-04",
+"scope": "artillery brigade",
+"row": [
+1,
+7,
+1,
+32,
+null,
+2,
+43
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Artillery Brigade (Martin)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 180,
+"offset": 595143,
+"quote": "Total Artillery Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 204,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 43",
+"the battery rows of the block add to this total row, column by column"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 180); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. Total row of the Fifth Corps artillery brigade; the four battery rows add to it. The row is named by its printed label, 'Total Artillery Brigade' (the quote), and by the heading above the rows, 'Artillery Brigade. Capt. Augustus P. Martin.' (the anchor; the text layer misprints the name). The unit was not on the field on 1 July: 'The artillery entered the field between 4 and 5 p. m. on the 2d instant' (Martin, OR27-1-R221 p. 659), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "Capt.  AconsTus  P.  Martdj.",
+"offset": 594924
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0133",
+"line": {
+"type": "evidence",
+"id": "us-6c:0133",
+"unit_id": "us-6c-2d-neill-7me",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"enlisted": 6
+},
+"missing": {},
+"total": 6,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+null,
+null,
+6,
+null,
+null,
+6
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "7th Maine"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 181,
+"offset": 596267,
+"quote": "Brig. Gen. Thohas H. Nbill. 6 2 2 1 6 1 1 1 5 2 1 a",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 205,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 6"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 181) and the rows were added up against the printed totals. The OCR runs the figures of the four rows after the brigade heading (\"Brig. Gen. Thohas H. Nbill. 6 2 2 1 6 1 1 1 5 2 1 a\") and lost the row labels; the rows were read from the scan. The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0134",
+"line": {
+"type": "evidence",
+"id": "us-6c:0134",
+"unit_id": "us-6c-2d-neill-43ny",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 1
+},
+"wounded": {
+"enlisted": 2
+},
+"missing": {
+"enlisted": 1
+},
+"total": 5,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+1,
+null,
+2,
+null,
+1,
+5
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "43d New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 181,
+"offset": 596267,
+"quote": "Brig. Gen. Thohas H. Nbill. 6 2 2 1 6 1 1 1 5 2 1 a",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 205,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 5"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 181) and the rows were added up against the printed totals. The OCR runs the figures of the four rows after the brigade heading (\"Brig. Gen. Thohas H. Nbill. 6 2 2 1 6 1 1 1 5 2 1 a\") and lost the row labels; the rows were read from the scan. The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0140",
+"line": {
+"type": "evidence",
+"id": "us-6c:0140",
+"unit_id": "us-6c-3d-shaler-67ny",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {
+"enlisted": 1
+},
+"total": 1,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+null,
+null,
+null,
+null,
+1,
+1
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "67th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 181,
+"offset": 596535,
+"quote": "Brig. Gen. Alsxahdsr Shales. 4 5 9 1 2 1 10 2 1 30 12 6 44 1 14",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 205,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 1"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 181) and the rows were added up against the printed totals. The OCR runs the figures of the first four rows after the brigade heading and lost the row labels; the rows were read from the scan (the OCR heading reads \"Alsxahdsr Shales\" for Alexander Shaler). The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0148",
+"line": {
+"type": "evidence",
+"id": "us-6c:0148",
+"unit_id": "us-6c-3d-eustis-2ri",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"enlisted": 5
+},
+"missing": {
+"enlisted": 1
+},
+"total": 7,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+1,
+null,
+5,
+null,
+1,
+7
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "2d Rhode Island"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 181,
+"offset": 596807,
+"quote": "ad Shode Island 7",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 205,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 7"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 181) and the rows were added up against the printed totals. The OCR reads \"ad Shode Island 7\"; the scan reads 2d Rhode Island. The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0150",
+"line": {
+"type": "evidence",
+"id": "us-6c:0150",
+"unit_id": "us-6c-3d-wheaton-62ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"officers": 1,
+"enlisted": 10
+},
+"missing": {},
+"total": 12,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+1,
+1,
+10,
+null,
+null,
+12
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "62d New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 597183,
+"quote": "\u00abM New York 1 1 1 2 3 10 9 9 16 12",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 12"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 182) and the rows were added up against the printed totals. The OCR garbles the row labels and runs the figures of the four rows together; the rows were read from the scan. The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0152",
+"line": {
+"type": "evidence",
+"id": "us-6c:0152",
+"unit_id": "us-6c-3d-wheaton-98pa",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"officers": 2,
+"enlisted": 9
+},
+"missing": {},
+"total": 11,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+null,
+2,
+9,
+null,
+null,
+11
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "98th Pennsylvania"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 597270,
+"quote": "flH^h PPiTiTisylvania , , . , 11",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 11"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 182) and the rows were added up against the printed totals. The OCR garbles the row labels and runs the figures of the four rows together; the rows were read from the scan. The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-6c:0155",
+"line": {
+"type": "evidence",
+"id": "us-6c:0155",
+"unit_id": "us-6c-3d",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 19
+},
+"wounded": {
+"officers": 12,
+"enlisted": 136
+},
+"missing": {
+"enlisted": 28
+},
+"total": 196,
+"period": "1863-07-01/1863-07-04",
+"scope": "division",
+"row": [
+1,
+19,
+12,
+136,
+null,
+28,
+196
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Third Division"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 597386,
+"quote": "Tntjll TTi'vl Pivjeion 1 19 12 136 28 196",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 300
+},
+"checks": [
+"Shaler 1 + 0, Eustis 0 + 3, Wheaton 0 + 2: killed 1 officer and 19 enlisted with 14 + 3 + 2",
+"wounded officers 3 + 2 + 7 = 12; wounded enlisted 53 + 39 + 44 = 136; missing 3 + 25 = 28",
+"the figures of the row add to the printed aggregate 196"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 182) and the rows were added up against the printed totals. The OCR reads \"Tntjll TTi'vl Pivjeion\" for Total Third Division. The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0185",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0185",
+"unit_id": "us-6c-art-1ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 4
+},
+"wounded": {
+"officers": 2,
+"enlisted": 6
+},
+"missing": {},
+"total": 12,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+4,
+2,
+6,
+null,
+null,
+12
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "New York Light, 1st Battery"
+},
+"basis": "casualty_return",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 597466,
+"quote": "New Tork light, 1st Batteiy",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 12"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 182); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The only row of the Sixth Corps artillery brigade: the totals printed after the row, Total Artillery Brigade and Total Sixth Army Corps (anchors), name the brigade and the corps (the text layer reads the heading ARTILLERY BRIGADE as 'AKTILLEBT BRIOADE' and the row label as 'New Tork light, 1st Batteiy'); the unit is read from the row label as the scan prints it and from those totals, so the line is inferred. The unit was not on the field on 1 July: Cowan's report of the First New York Battery, the one battery of the brigade in the return, has the battery leave camp near Manchester at 9 p. m. on 1 July and arrive 'near the battle-field of Gettysburg at 10 p. m. the 2d' (OR27-1-R239 p. 690), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "Total Artillery Brigade",
+"offset": 597517
+},
+{
+"text": "Total Sixth Army Corps",
+"offset": 597562
+}
+],
+"conflict": {
+"key": "us-6c-art-1ny|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0118",
+"line": {
+"type": "evidence",
+"id": "us-11c:0118",
+"unit_id": "us-11c-1d-ames-17ct",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 2,
+"enlisted": 18
+},
+"wounded": {
+"officers": 4,
+"enlisted": 77
+},
+"missing": {
+"officers": 2,
+"enlisted": 94
+},
+"total": 197,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+2,
+18,
+4,
+77,
+2,
+94,
+197
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "17th Connecticut"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 598272,
+"quote": "17th Connecticut",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 197"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 182) and the rows were added up against the printed totals."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0121",
+"line": {
+"type": "evidence",
+"id": "us-11c:0121",
+"unit_id": "us-11c-1d-ames-107oh",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 23
+},
+"wounded": {
+"officers": 8,
+"enlisted": 103
+},
+"missing": {
+"enlisted": 77
+},
+"total": 211,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+23,
+8,
+103,
+null,
+77,
+211
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "107th Ohio"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 598426,
+"quote": "107th Ohio",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 211"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 182) and the rows were added up against the printed totals."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0122",
+"line": {
+"type": "evidence",
+"id": "us-11c:0122",
+"unit_id": "us-11c-1d-ames",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 5,
+"enlisted": 63
+},
+"wounded": {
+"officers": 24,
+"enlisted": 342
+},
+"missing": {
+"officers": 9,
+"enlisted": 335
+},
+"total": 778,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+5,
+63,
+24,
+342,
+9,
+335,
+778
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Second Brigade"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 182,
+"offset": 598453,
+"quote": "Total Second Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 206,
+"dpi": 260
+},
+"checks": [
+"2 + 1 + 2 = 5 officers killed; 18 + 8 + 14 + 23 = 63; 4 + 5 + 7 + 8 = 24; 77 + 95 + 67 + 103 = 342; 2 + 3 + 4 = 9; 94 + 72 + 92 + 77 = 335",
+"the figures of the row add to the printed aggregate 778"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 182) and the rows were added up against the printed totals.",
+"anchor": [
+{
+"text": "Col. Andrew L. Harris. 17th Connecticut 2",
+"offset": 598244
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0125",
+"line": {
+"type": "evidence",
+"id": "us-11c:0125",
+"unit_id": "us-11c-2d-coster-154ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"officers": 1,
+"enlisted": 20
+},
+"missing": {
+"officers": 9,
+"enlisted": 169
+},
+"total": 200,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+1,
+1,
+20,
+9,
+169,
+200
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "154th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599023,
+"quote": "154th New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 200"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0129",
+"line": {
+"type": "evidence",
+"id": "us-11c:0129",
+"unit_id": "us-11c-2d-smith-33ma",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 7
+},
+"wounded": {
+"enlisted": 38
+},
+"missing": {},
+"total": 45,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+7,
+null,
+38,
+null,
+null,
+45
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "33d Massachusetts"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599193,
+"quote": "33d Massachusetts",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 45"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0130",
+"line": {
+"type": "evidence",
+"id": "us-11c:0130",
+"unit_id": "us-11c-2d-smith-136ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 17
+},
+"wounded": {
+"officers": 1,
+"enlisted": 88
+},
+"missing": {
+"officers": 1,
+"enlisted": 2
+},
+"total": 109,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+17,
+1,
+88,
+1,
+2,
+109
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "136th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599271,
+"quote": "136th New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 109"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals.",
+"conflict": {
+"key": "us-11c-2d-smith-136ny|casualties|loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0132",
+"line": {
+"type": "evidence",
+"id": "us-11c:0132",
+"unit_id": "us-11c-2d-smith-73oh",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 21
+},
+"wounded": {
+"officers": 3,
+"enlisted": 117
+},
+"missing": {
+"enlisted": 4
+},
+"total": 145,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+21,
+3,
+117,
+null,
+4,
+145
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "73d Ohio"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599333,
+"quote": "73d Ohio",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 145"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0135",
+"line": {
+"type": "evidence",
+"id": "us-11c:0135",
+"unit_id": "us-11c-3d-schimmelfennig-82il",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 4
+},
+"wounded": {
+"officers": 1,
+"enlisted": 18
+},
+"missing": {
+"officers": 4,
+"enlisted": 85
+},
+"total": 112,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+4,
+1,
+18,
+4,
+85,
+112
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "82d Illinois"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599547,
+"quote": "Col. George von Amsbero.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 112"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals. The OCR lost the labels of the 82d Illinois, 45th New York, 61st Ohio and 74th Pennsylvania and prints the figures of the five rows together after the brigade heading; the quote is the heading; the rows were read from the scan."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0136",
+"line": {
+"type": "evidence",
+"id": "us-11c:0136",
+"unit_id": "us-11c-3d-schimmelfennig-45ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 11
+},
+"wounded": {
+"officers": 1,
+"enlisted": 34
+},
+"missing": {
+"officers": 14,
+"enlisted": 164
+},
+"total": 224,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+11,
+1,
+34,
+14,
+164,
+224
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "45th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599547,
+"quote": "Col. George von Amsbero.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 224"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals. The OCR lost the labels of the 82d Illinois, 45th New York, 61st Ohio and 74th Pennsylvania and prints the figures of the five rows together after the brigade heading; the quote is the heading; the rows were read from the scan.",
+"conflict": {
+"key": "us-11c-3d-schimmelfennig-45ny|casualties|loss-of-the-battle",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0137",
+"line": {
+"type": "evidence",
+"id": "us-11c:0137",
+"unit_id": "us-11c-3d-schimmelfennig-157ny",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 4,
+"enlisted": 23
+},
+"wounded": {
+"officers": 8,
+"enlisted": 158
+},
+"missing": {
+"officers": 6,
+"enlisted": 108
+},
+"total": 307,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+4,
+23,
+8,
+158,
+6,
+108,
+307
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "157th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599689,
+"quote": "I'lyth New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 307"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals. The OCR reads \"I'lyth New York\"; the scan reads 157th New York."
+}
+},
+{
+"sample": "ctl",
+"id": "us-11c:0141",
+"line": {
+"type": "evidence",
+"id": "us-11c:0141",
+"unit_id": "us-11c-3d-krzyzanowski-58ny",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 1
+},
+"wounded": {
+"officers": 2,
+"enlisted": 13
+},
+"missing": {
+"enlisted": 3
+},
+"total": 20,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+1,
+2,
+13,
+null,
+3,
+20
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "58th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 599841,
+"quote": "fiftf.h Npw York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 260
+},
+"checks": [
+"the figures of the row add to the printed aggregate 20"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes, July 4. The OCR scrambles this table, so the figures were read from the scan (p. 183) and the rows were added up against the printed totals. The OCR reads \"fiftf.h Npw York\"; the scan reads 58th New York. Alternative A of a source conflict: Koenig's report (OR27-1 p. 741, alternative B) counts 14 wounded where the return and the monument count 15; no default is picked.",
+"conflict": {
+"key": "us-11c-3d-krzyzanowski-58ny|casualties|total-loss-at-gettysburg",
+"alt": "A"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0188",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0188",
+"unit_id": "us-11c-art-13ny",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"enlisted": 8
+},
+"missing": {
+"enlisted": 3
+},
+"total": 11,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+null,
+null,
+8,
+null,
+3,
+11
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "New York Light, 13th Battery"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 600210,
+"quote": "Maj. Thomas W. Osborn.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 11"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 183); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The row is named by its printed label, 'New York Light, 13th Battery' (read on the scan, p. 183), under the heading 'Artillery Brigade. Maj. Thomas W. Osborn.'.",
+"conflict": {
+"key": "us-11c-art-13ny|casualties|total-loss-at-gettysburg",
+"alt": "A"
+},
+"waive_rules": {
+"TIER_UNIT": "The row is named by its printed label, 'New York Light, 13th Battery' (label_read, read on the scan); the rule's terms for a battery (its commander's surname) are not printed in the row, and the quote is the commander line of the block."
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-corps:0190",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0190",
+"unit_id": "us-11c-art-1ohk",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"officers": 1,
+"enlisted": 10
+},
+"missing": {
+"enlisted": 2
+},
+"total": 15,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+2,
+1,
+10,
+null,
+2,
+15
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st Ohio Light, Battery K"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 183,
+"offset": 600210,
+"quote": "Maj. Thomas W. Osborn.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 207,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 15"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 183); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0100",
+"line": {
+"type": "evidence",
+"id": "us-12c:0100",
+"unit_id": "us-12c-1d-mcdougall-3md",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1
+},
+"wounded": {
+"officers": 1,
+"enlisted": 6
+},
+"missing": {},
+"total": 8,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+null,
+1,
+6,
+null,
+null,
+8
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "3d Maryland"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601085,
+"quote": "3d Maryland 1 8",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 8"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows after the brigade heading and loses some labels; the rows were read from the scan. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0102",
+"line": {
+"type": "evidence",
+"id": "us-12c:0102",
+"unit_id": "us-12c-1d-mcdougall-145ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 1
+},
+"wounded": {
+"officers": 1,
+"enlisted": 8
+},
+"missing": {},
+"total": 10,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+1,
+1,
+8,
+null,
+null,
+10
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "145th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601142,
+"quote": "145th New York 10 1 13",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 10"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows after the brigade heading and loses some labels; the rows were read from the scan. The OCR joins the aggregates of the 145th New York and the 46th Pennsylvania (10, 13) after the label. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0103",
+"line": {
+"type": "evidence",
+"id": "us-12c:0103",
+"unit_id": "us-12c-1d-mcdougall-46pa",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"officers": 1,
+"enlisted": 9
+},
+"missing": {
+"enlisted": 1
+},
+"total": 13,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+2,
+1,
+9,
+null,
+1,
+13
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "46th Pennsylvania"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601142,
+"quote": "145th New York 10 1 13",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 13"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows after the brigade heading and loses some labels; the rows were read from the scan. The OCR loses the label of the 46th Pennsylvania; its aggregate 13 follows the 145th New York in the OCR text. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0104",
+"line": {
+"type": "evidence",
+"id": "us-12c:0104",
+"unit_id": "us-12c-1d-mcdougall",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 11
+},
+"wounded": {
+"officers": 4,
+"enlisted": 56
+},
+"missing": {
+"officers": 1,
+"enlisted": 7
+},
+"total": 80,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+1,
+11,
+4,
+56,
+1,
+7,
+80
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total First Brigade (McDougall)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601209,
+"quote": "Total Firet Brigade 1 H 4 56 1 7 80",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"killed enlisted 5 + 3 + 1 + 2 = 11; wounded officers 1 + 1 + 1 + 1 = 4; wounded enlisted 2 + 22 + 6 + 9 + 8 + 9 = 56; missing enlisted 5 + 1 + 1 = 7",
+"the figures of the row add to the printed aggregate 80"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR reads \"Firet\" and \"H\" for 11. The row is named by its printed label, 'Total First Brigade' (the quote, whose First the OCR reads as Firet), and by the heading above the rows, 'First Brigade. Col. Archibald L. McDougall.' (the anchor; the text layer misprints the name). The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "Col.  Abchibau)  L.  McDocaALL.",
+"offset": 600905
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0110",
+"line": {
+"type": "evidence",
+"id": "us-12c:0110",
+"unit_id": "us-12c-1d-colgrove-2ma",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 2,
+"enlisted": 21
+},
+"wounded": {
+"officers": 8,
+"enlisted": 101
+},
+"missing": {
+"enlisted": 4
+},
+"total": 136,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+2,
+21,
+8,
+101,
+null,
+4,
+136
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "2d Massachusetts"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601663,
+"quote": "2d Massachusetts ... 2 136 21",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 136"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the rows after the brigade heading (\"Col. SII.AS COLGROTE.\") and loses some labels; the rows were read from the scan. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0113",
+"line": {
+"type": "evidence",
+"id": "us-12c:0113",
+"unit_id": "us-12c-1d-colgrove-3wi",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"officers": 1,
+"enlisted": 7
+},
+"missing": {},
+"total": 10,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+2,
+1,
+7,
+null,
+null,
+10
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "3d Wisconsin"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601732,
+"quote": "3d Wisconsin 2 1 10",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 10"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the rows after the brigade heading (\"Col. SII.AS COLGROTE.\") and loses some labels; the rows were read from the scan. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0114",
+"line": {
+"type": "evidence",
+"id": "us-12c:0114",
+"unit_id": "us-12c-1d-colgrove",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 2,
+"enlisted": 47
+},
+"wounded": {
+"officers": 20,
+"enlisted": 205
+},
+"missing": {
+"enlisted": 5
+},
+"total": 279,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+2,
+47,
+20,
+205,
+null,
+5,
+279
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Third Brigade (Ruger, Colgrove)"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 601761,
+"quote": "T(4fll ThtrA nrig^/le 2 47 20 205 5 Z19",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"killed enlisted 23 + 21 + 1 + 2 = 47; wounded officers 8 + 8 + 3 + 1 = 20; wounded enlisted 78 + 101 + 17 + 2 + 7 = 205; missing enlisted 1 + 4 = 5",
+"the figures of the row add to the printed aggregate 279 (110 + 136 + 21 + 2 + 10)"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR garbles the label and the figures (47 is smeared, 279 is read \"Z19\"); the scan figures are the sums of the rows. The scan prints the label 'Total Third Brigade' (the text layer garbles it in the quote) and, above the rows, the heading 'Third Brigade. Brig. Gen. Thomas H. Ruger. Col. Silas Colgrove.' (the anchor; the text layer misprints the names). The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); the First Division 'bivouacked for the night' (Williams, OR27-1-R272 p. 773), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "Brig. Qen. Thomas H. Edgkr. Col. SII.AS COLGROTE. 23 21 1 8 8 3 78 101 17 2 7 1 4 110 2d Massachusetts ... 2 136 21 lOTth New Tork g 3d Wisconsin",
+"offset": 601541
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0119",
+"line": {
+"type": "evidence",
+"id": "us-12c:0119",
+"unit_id": "us-12c-2d-candy-66oh",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"officers": 3,
+"enlisted": 14
+},
+"missing": {},
+"total": 17,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+null,
+3,
+14,
+null,
+null,
+17
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "66th Ohio"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 602052,
+"quote": "86th Ohio 17",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 17"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows of the brigade together after the label of the 5th Ohio and garbles several; the rows were read from the scan. The OCR reads \"86th Ohio\"; the scan reads 66th. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); Geary's report has the Second Division reaching Two Taverns at 11 a. m. and advancing on 1 July, 'at about 2 p. m. advanced rapidly on the road to the town' (the scan reads 2 p. m.; the text layer prints 3) (OR27-1-R293 p. 825), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-12c:0121",
+"line": {
+"type": "evidence",
+"id": "us-12c:0121",
+"unit_id": "us-12c-2d-candy-147pa",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 4
+},
+"wounded": {
+"enlisted": 15
+},
+"missing": {},
+"total": 20,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+1,
+4,
+null,
+15,
+null,
+null,
+20
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "147th Pennsylvania"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 184,
+"offset": 602070,
+"quote": "28th Fennsylvama 3 4 2 S8 1 20",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 208,
+"dpi": 330
+},
+"checks": [
+"the figures of the row add to the printed aggregate 20"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The OCR runs the figures of the first rows of the brigade together after the label of the 5th Ohio and garbles several; the rows were read from the scan. The OCR loses the label of the 147th Pennsylvania; its aggregate 20 follows that of the 28th in the OCR text. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); Geary's report has the Second Division reaching Two Taverns at 11 a. m. and advancing on 1 July, 'at about 2 p. m. advanced rapidly on the road to the town' (the scan reads 2 p. m.; the text layer prints 3) (OR27-1-R293 p. 825), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-cav:0139",
+"line": {
+"type": "evidence",
+"id": "us-cav:0139",
+"unit_id": "us-cav-1d-devin-9ny",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"enlisted": 2
+},
+"missing": {
+"enlisted": 7
+},
+"total": 11,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+2,
+null,
+2,
+null,
+7,
+11
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "9th New York"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 185,
+"offset": 603751,
+"quote": "9th New York",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 209,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 11"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 185, 300 dpi) and the rows were added up against the printed totals. "
+}
+},
+{
+"sample": "ctl",
+"id": "us-cav:0146",
+"line": {
+"type": "evidence",
+"id": "us-cav:0146",
+"unit_id": "us-cav-1d-merritt-2us",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 3
+},
+"wounded": {
+"officers": 1,
+"enlisted": 6
+},
+"missing": {
+"officers": 1,
+"enlisted": 6
+},
+"total": 17,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+3,
+1,
+6,
+1,
+6,
+17
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "2d United States"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 185,
+"offset": 604035,
+"quote": "2d United States",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 209,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 17"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 185, 300 dpi) and the rows were added up against the printed totals. The unit was not on the field on 1 July: Merritt's report has the Reserve Brigade picketing and scouting from Mechanicstown after the 29th ultimo, and 'On the 2d instant, we marched to Emmitsburg' (OR27-1-R340 p. 943), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-cav:0161",
+"line": {
+"type": "evidence",
+"id": "us-cav:0161",
+"unit_id": "us-cav-2d",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 6
+},
+"wounded": {
+"officers": 7,
+"enlisted": 31
+},
+"missing": {
+"officers": 1,
+"enlisted": 11
+},
+"total": 56,
+"period": "1863-07-01/1863-07-04",
+"scope": "division",
+"row": [
+null,
+6,
+7,
+31,
+1,
+11,
+56
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Second Division"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 186,
+"offset": 604930,
+"quote": "Total Second Division",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 210,
+"dpi": 300
+},
+"checks": [
+"0+6 = 6; 7; 19+12 = 31; 1; 9+2 = 11; 35+21 = 56"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 186, 300 dpi) and the rows were added up against the printed totals. The unit was not on the field on 1 July: Gregg's report has the First and Third Brigades of the Second Division 'on the battle-field at Gettysburg, July 2, about noon, the Second Brigade having been sent to Westminster' (OR27-1-R344 p. 956), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-cav:0170",
+"line": {
+"type": "evidence",
+"id": "us-cav:0170",
+"unit_id": "us-cav-3d-custer-7mi",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 13
+},
+"wounded": {
+"officers": 4,
+"enlisted": 44
+},
+"missing": {
+"enlisted": 39
+},
+"total": 100,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment",
+"row": [
+null,
+13,
+4,
+44,
+null,
+39,
+100
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "7th Michigan"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 186,
+"offset": 605520,
+"quote": "7th Michigan",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 210,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 100"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 186, 300 dpi) and the rows were added up against the printed totals.  The enlisted-killed figure prints close to 18 in the scan; 13 is the figure that makes the row 100 and the brigade total 31. The unit was not on the field on 1 July: Kilpatrick's report has the Third Division marching on 1 July 'to Berlin, via Abbottstown, to intercept Stuart' and, on 2 July, 'Reached the battle-field at 2 p. m.' (OR27-1-R359 p. 992), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-cav:0172",
+"line": {
+"type": "evidence",
+"id": "us-cav:0172",
+"unit_id": "us-cav-3d",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 4,
+"enlisted": 49
+},
+"wounded": {
+"officers": 19,
+"enlisted": 162
+},
+"missing": {
+"officers": 1,
+"enlisted": 120
+},
+"total": 355,
+"period": "1863-07-01/1863-07-04",
+"scope": "division",
+"row": [
+4,
+49,
+19,
+162,
+1,
+120,
+355
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total Third Division"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 186,
+"offset": 605598,
+"quote": "Total Third Division",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 210,
+"dpi": 300
+},
+"checks": [
+"3+1 = 4; 18+31 = 49; 6+13 = 19; 28+134 = 162; 1; 42+78 = 120; 98+257 = 355"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 186, 300 dpi) and the rows were added up against the printed totals. The unit was not on the field on 1 July: Kilpatrick's report has the Third Division marching on 1 July 'to Berlin, via Abbottstown, to intercept Stuart' and, on 2 July, 'Reached the battle-field at 2 p. m.' (OR27-1-R359 p. 992), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-reserve-horse:0102",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0102",
+"unit_id": "us-art-reserve-ransom",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 1,
+"enlisted": 12
+},
+"wounded": {
+"officers": 4,
+"enlisted": 49
+},
+"missing": {
+"enlisted": 2
+},
+"total": 68,
+"period": "1863-07-01/1863-07-04",
+"scope": "brigade",
+"row": [
+1,
+12,
+4,
+49,
+null,
+2,
+68
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Total First Regular Brigade"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 606626,
+"quote": "Total First Regular Brigade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 68",
+"the rows of the block add to this total row, column by column"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. Total row of the First Regular Brigade; the four battery rows add to it, column by column. The unit was not engaged on 1 July: Tyler's report has the brigades of Ransom and Fitzhugh, detailed on the evening of 1 July from the Reserve at Taneytown, leaving about sundown and reporting to General Gibbon 'at about 10.30 p. m.', encamping that night on the Taneytown road and, in the morning of 2 July, being placed in park about 1\u00bd miles from Gettysburg (Tyler, OR27-1-R315 p. 872), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-reserve-horse:0103",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0103",
+"unit_id": "us-art-reserve-mcgilvery-5ma",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 4
+},
+"wounded": {
+"officers": 1,
+"enlisted": 16
+},
+"missing": {},
+"total": 21,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+4,
+1,
+16,
+null,
+null,
+21
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Massachusetts Light, 5th Battery (E)*"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 606757,
+"quote": "Hassachusetts Light 5tli Battery (E) *",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 21"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR garbles the label; a footnote of the return says the 10th New York Battery was attached and its loss, 2 men killed and 3 wounded, is included. The total of 21 includes the men of the attached battery. as_of and period are the span the return prints for the whole army (heading July 1-3, footnote 4 July), as on every row of the return, which dates no loss of any unit. The unit was not engaged on 1 July: Tyler's report has the remaining batteries of the Reserve leaving Taneytown 'at early dawn' of 2 July under McGilvery and reporting to Tyler himself ('reported to me') with the ammunition train 'about 10.30 a. m.' (Tyler, OR27-1-R315 p. 872); the Fifth Massachusetts Battery marched from Taneytown on the morning of 2 July and came into park near the battle-field (Phillips, OR27-1-R319 p. 885); no report read prints the day on which the Tenth New York Battery, attached according to a footnote of the return, reached the field, so no loss of it is dated 1 July.",
+"conflict": {
+"key": "us-art-reserve-mcgilvery-5ma|casualties|total-loss-at-gettysburg",
+"alt": "A"
+},
+"waive_rules": {
+"TIER_UNIT": "The quote is the OCR of the row label, 'Hassachusetts Light 5tli Battery (E) *', whose printed reading is 'Massachusetts Light, 5th Battery (E)' (label_read, read on the scan); the battery's letter and number stand in the quote, and the rule does not read the damaged words."
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-reserve-horse:0109",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0109",
+"unit_id": "us-art-reserve-taft-2ct",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"enlisted": 3
+},
+"missing": {
+"enlisted": 2
+},
+"total": 5,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+null,
+null,
+3,
+null,
+2,
+5
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "Connecticut Light, 2d Battery"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 607009,
+"quote": "Capt. F.T.T.TAH D. Taft.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 5"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The row is named by its printed label, 'Connecticut Light, 2d Battery' (read on the scan, p. 187), under the heading 'Second Volunteer Brigade. Capt. Elijah D. Taft.'. The unit was not engaged on 1 July: Tyler's report has the remaining batteries of the Reserve leaving Taneytown 'at early dawn' of 2 July under McGilvery and reporting to Tyler himself ('reported to me') with the ammunition train 'about 10.30 a. m.' (Tyler, OR27-1-R315 p. 872), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"waive_rules": {
+"TIER_UNIT": "The row is named by its printed label, 'Connecticut Light, 2d Battery' (label_read, read on the scan); the rule's terms for a battery (its commander's surname) are not printed in the row, and the quote is the commander line of the block."
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-reserve-horse:0112",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0112",
+"unit_id": "us-art-reserve-huntington-1nh",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {
+"enlisted": 3
+},
+"missing": {},
+"total": 3,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+null,
+null,
+3,
+null,
+null,
+3
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "New Hampshire Light, 1st Battery"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 607106,
+"quote": "Capt. Jawfr F. Huntington.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 3"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The row is named by its printed label, 'New Hampshire Light, 1st Battery' (read on the scan, p. 187), under the heading 'Third Volunteer Brigade. Capt. James F. Huntington.'. The unit was not engaged on 1 July: Tyler's report has the remaining batteries of the Reserve leaving Taneytown 'at early dawn' of 2 July under McGilvery and reporting to Tyler himself ('reported to me') with the ammunition train 'about 10.30 a. m.' (Tyler, OR27-1-R315 p. 872); the First New Hampshire Battery's report has that it 'arrived on the field from Taneytown on July 2, at 10 a. m.' (Edgell, OR27-1-R326 p. 892), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"waive_rules": {
+"TIER_UNIT": "The row is named by its printed label, 'New Hampshire Light, 1st Battery' (label_read, read on the scan); the rule's terms for a battery (its commander's surname) are not printed in the row, and the quote is the commander line of the block."
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-reserve-horse:0113",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0113",
+"unit_id": "us-art-reserve-huntington-1ohh",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"enlisted": 5
+},
+"missing": {},
+"total": 7,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+2,
+null,
+5,
+null,
+null,
+7
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "1st Ohio Light, Battery H"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 607106,
+"quote": "Capt. Jawfr F. Huntington.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 7"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The unit was not engaged on 1 July: Tyler's report has the remaining batteries of the Reserve leaving Taneytown 'at early dawn' of 2 July under McGilvery and reporting to Tyler himself ('reported to me') with the ammunition train 'about 10.30 a. m.' (Tyler, OR27-1-R315 p. 872); Battery H, First Ohio, was first put in position on Cemetery Hill about 4 p. m. on 2 July (Norton, OR27-1-R327 p. 893), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+}
+},
+{
+"sample": "ctl",
+"id": "us-art-reserve-horse:0119",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0119",
+"unit_id": "us-art-reserve-fitzhugh-1nj",
+"field": "casualties",
+"value": {
+"killed": {
+"enlisted": 2
+},
+"wounded": {
+"enlisted": 7
+},
+"missing": {},
+"total": 9,
+"period": "1863-07-01/1863-07-04",
+"scope": "battery",
+"row": [
+null,
+2,
+null,
+7,
+null,
+null,
+9
+],
+"row_columns": [
+"killed_officers",
+"killed_enlisted",
+"wounded_officers",
+"wounded_enlisted",
+"missing_officers",
+"missing_enlisted",
+"aggregate"
+],
+"label_read": "New Jersey Light, 1st Battery"
+},
+"basis": "casualty_return",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R013",
+"printed_page": 187,
+"offset": 607344,
+"quote": "Capt. Robert H. Fitzhuge.",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 211,
+"dpi": 300
+},
+"checks": [
+"the figures of the row add to the printed aggregate 9"
+],
+"note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 187); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The unit was not engaged on 1 July: Tyler's report has the brigades of Ransom and Fitzhugh, detailed on the evening of 1 July from the Reserve at Taneytown, leaving about sundown and reporting to General Gibbon 'at about 10.30 p. m.', encamping that night on the Taneytown road and, in the morning of 2 July, being placed in park about 1\u00bd miles from Gettysburg (Tyler, OR27-1-R315 p. 872); Fitzhugh's own report has his brigade 'Arriving on the field from Taneytown about 8 a. m. July 2' (OR27-1-R330 p. 895); the two reports differ on the day, and both are given, so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+"anchor": [
+{
+"text": "7 1 8 1st New Jersey 2 9 lat.",
+"offset": 604577
+}
+]
+}
+}
+]

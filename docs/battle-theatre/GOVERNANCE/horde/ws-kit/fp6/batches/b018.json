@@ -1,0 +1,119 @@
+[
+{
+"sample": "ctl",
+"id": "us-2c-1d:0348",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0348",
+"unit_id": "us-2c-1d-zook-140pa",
+"field": "commander",
+"value": {
+"name": "Richard P. Roberts",
+"rank": "Colonel",
+"rank_printed": "Colonel",
+"order": 1,
+"role": "colonel commanding the regiment",
+"change": {
+"event": "mortally_wounded",
+"date": "1863-07-02"
+}
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "us-2c-1d:0272",
+"printed_page": 105,
+"offset": 258968,
+"quote": "At the head of the first mentioned company Colonel Roberts was mortally wounded.",
+"conflict": {
+"key": "us-2c-1d-zook-140pa|commander|roberts_fate",
+"alt": "B"
+},
+"note": "Stewart's narrative of the second day (p. 105); the roster of the regiment marks him killed at Gettysburg, and the narrative itself counts him among \"those who were killed\" a few lines later (p. 106). Caldwell's report (OR27-1-R077 p. 380) says \"instantly killed\", the regiment's own report says \"killed\" (OR27-1 p. 395) and the list of officers killed lists him (OR27-1 p. 190): the manner of his death is carried as two alternatives. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "position of the 140th P. V. at Gettysburg, July 2nd, 1863. Unveiled and dedicated August nth, 1885. THE",
+"offset": 257170
+},
+{
+"text": "the morning of the 2d of July the Regiment under the command of Colonel R. P. Roberts arrived on the battleground, where it remained for several",
+"offset": 270025
+}
+]
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-1d:0342",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0342",
+"unit_id": "us-2c-1d-zook-140pa",
+"field": "strength",
+"value": {
+"low": 588,
+"high": 588,
+"men": "officers_and_men",
+"scope": "regiment, \"present at Gettysburg\" on 2 July, as the state monument records it",
+"text_figure": "Present at Gettysburg, July 2d, 588 officers and men",
+"note": "Fox gives 589 who were engaged (FOX-1889 p. 296-297); the adjutant counted 515 on the wheat-field at 6 p.m. (PA-GB-1914-v2 p. 689); the inscription does not say whether the men on detached duty are included"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "us-2c-1d:0272",
+"printed_page": 117,
+"offset": 290436,
+"quote": "Present at Gettysburg, July 2d, 588 officers and men.",
+"note": "The inscription of the Pennsylvania monument of the regiment (unveiled 11 September 1889), printed by the regimental historian; the scan of p. 117 reads 588. The sentence before the inscription (anchor) names the regiment whose monument it is, and the inscription prints the day (July 2d). Source conflict: the inscription's 588 'present at Gettysburg' on 2 July, Fox's 589 'engaged' and the adjutant's count of 515 at 6 p. m. are statements of the strength of one regiment in the action of 2 July (alternatives of one conflict set); the inscription does not say whether men on detached duty are in its figure; no default.",
+"anchor": [
+{
+"text": "monument, erected at the expense of the State, which marks the farthest advance of the One Hundred and Fortieth Regiment, was unveiled in the presence of a large number of the surviving comrades.",
+"offset": 290149
+},
+{
+"text": "of Lieutenant-Colonel Fraser, One Hundred and Fortieth Pennsylvania Volunteers, and Lieutenant- Colonel Chapman, Fifty-seventh New York Volunteers,",
+"offset": 276475
+}
+],
+"conflict": {
+"key": "us-2c-1d-zook-140pa|strength|taken_into_action",
+"alt": "C"
+}
+}
+},
+{
+"sample": "ctl",
+"id": "us-2c-1d:0405",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0405",
+"unit_id": "us-2c-1d",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {},
+"total": 1269,
+"period": "1863-07-02/1863-07-03",
+"scope": "First Division (Caldwell)",
+"note": "the return gives 1,275 for the division (OR27-1 p. 175)"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "us-2c-1d:0276",
+"printed_page": 301,
+"offset": 632286,
+"quote": "Gibbon's division had lost 1,634; Caldwell's, 1,269; Hays', 1,291",
+"note": "Walker's summary of the corps' losses by division; the printed figures are 1,634 (Gibbon), 1,269 (Caldwell) and 1,291 (Hays). as_of is 2 to 3 July 1863 (same passage as the corps total: the second and third days).",
+"waive_rules": {
+"ASOF_SRC_DAY": "The passage dates the corps' captures 'on the second and third days' (about 250 characters after the quote); the days are named in words with no month beside them, which the rule does not read as a token of 2 and 3 July."
+},
+"conflict": {
+"key": "us-2c-1d|casualties|loss-of-the-battle",
+"alt": "B"
+}
+}
+}
+]
