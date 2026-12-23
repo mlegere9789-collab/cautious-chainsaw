@@ -1086,6 +1086,26 @@ def fp2c3_tests():
        cs(note='The last digit of this aggregate (15,513) is read on the scan at 600 dpi (open 3)') == ['FP4C3_FALSE_SENTENCE'] and not cs(note='the last digit reads 3 or 8 on the 302 ppi scan'))
 
 
+def fp5p_tests():
+    import kit_evidence_fp5p as Q
+    import kit_evidence_rules as RU
+    ok('FP5 probe lane: the seven rules are in the contract and the rule codes at error level',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP5P_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-cav:0900', 'source_id': 'OR27-1', 'value': {}, 'note': 'x'}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP5P_SUM_FALSE: a false sum of a check or a note is a hit, a true one and the tail of a longer sum are not',
+       cs(checks=['1+4+5+2 = 13 killed enlisted']) == ['FP5P_SUM_FALSE'] and not cs(checks=['1+4+5+2 = 12 killed enlisted']) and not cs(note='1 of the Staff row + 133 + 28 + 19 + 19 = 200'))
+    ok('FP5P_CITE_OUTSIDE_REPORT: a page outside the pages of the report is a hit, a page inside and a table of organization are not',
+       cs(note='(Reynolds, OR27-1-R096 p. 417)') == ['FP5P_CITE_OUTSIDE_REPORT'] and not cs(note='(Reynolds, OR27-1-R096 pp. 413-415)') and not cs(note='(OR27-1-R009 p. 157)'))
+    ok('FP5P_NOT_HELD_VOLUME_HELD / FP5P_FALSE_SENTENCE: Ford named before the words no scan is held is a hit, another volume is not',
+       cs(note="Ford's History of the Fifteenth Massachusetts (page heads; no scan of the volume is held)") == ['FP5P_NOT_HELD_VOLUME_HELD'] and not cs(note='Bates, vol. 2 (no PDF of that volume is held)')
+       and cs(note='Organization of the Army of Northern Virginia as printed in OR27-3 (Correspondence, pp. 1058-1063)') == ['FP5P_FALSE_SENTENCE'] and not cs(note='Organization of the Army of Northern Virginia as printed in OR27-3 (Correspondence, pp. 1058-1065)'))
+    ok('FP5P_BRIGADE_OF_OTHER_DIVISION: a brigade of the Second Division on a line of the First Division is a hit, the right division is not',
+       sorted({c for c, _m in Q.line_findings(dict(base, unit_ids=['us-2c-1d-zook'], note='the heading of the Third Brigade of the Second Division'))}) == ['FP5P_BRIGADE_OF_OTHER_DIVISION']
+       and not Q.line_findings(dict(base, unit_ids=['us-2c-1d-zook'], note='the heading of the Third Brigade of the First Division')))
+
+
 def fp2z_tests():
     import kit_evidence_fp2z as Q
     import kit_evidence_rules as RU
@@ -1598,6 +1618,7 @@ def main():
     fp2s_tests()
     fp2v_tests()
     fp2z_tests()
+    fp5p_tests()
     fp2c3_tests()
     fp2aa_tests()
     fp2c2_tests()

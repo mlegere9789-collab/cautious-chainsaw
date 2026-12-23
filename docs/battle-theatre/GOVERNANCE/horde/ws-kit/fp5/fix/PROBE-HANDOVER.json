@@ -1,0 +1,148 @@
+{
+ "lane": "PROBE",
+ "base": "origin/main-2hmypf 48b1fc57 (fetched again before the push)",
+ "owner_note": "ids listed in fp5/fix/IDS-D1/D2/D3.json were not touched; every probe hit on them is listed here for the fix lanes",
+ "hits_on_other_lanes_ids": {
+  "D1": {
+   "us-2c-2d3d:0230": [
+    "F2 (FP5P_NOT_HELD_VOLUME_HELD): 'no scan of the volume is held' of Ford's Fifteenth Massachusetts, which is held (cu31924030906329.pdf)"
+   ],
+   "us-cav:0137": [
+    "F5 (FP5P_SUM_FALSE): the check '1+0+0+1 killed officers' adds to 2 against the cell 1 of the row"
+   ],
+   "us-cav:0147": [
+    "F1: 'The OCR lost this row label' where the layer prints '6th United States' for the 5th row and 'Cth United States*' for the 6th"
+   ],
+   "us-cav:0153": [
+    "F1 candidate (same block as 0147)"
+   ],
+   "us-2c-2d3d:0258": [
+    "F4 (piece not found whole: 'on the morning of July 3d, 1863, Captains Wheeler, Scott and Herendeen'): read by the D1 lane"
+   ]
+  },
+  "D2": {
+   "us-2c-1d:0121": [
+    "F6 (FP5P_BRIGADE_OF_OTHER_DIVISION): waiver TIER_UNIT_NAME says 'Third Brigade of the Second Division'; p. 175 prints it under FIRST DIVISION. The sibling us-2c-1d:0120 (First Brigade) carried the same fault and was fixed by this lane"
+   ],
+   "us-12c:0188": [
+    "F3: 'Selfridge, OR27-1-R281 p. 802' for the sentences that stand on p. 803 (the probe's quote test finds 'on the evening of the 1st instant' on p. 803 inside R281; the rule FP5P_CITE_OUTSIDE_REPORT does not catch it because p. 802 is inside the report)"
+   ],
+   "us-5c:0126": [
+    "F1: 'The OCR lost the row label of 14th United States' where the layer prints two damaged labels in the block of Day's brigade; the siblings us-5c:0122-0125 carry the same sentence and were rewritten by this lane (text in APPLIED-PROBE-VERIFY.jsonl): copy it"
+   ],
+   "us-3c-2d:0096": [
+    "F1 (reader): the layer prints the 1st Massachusetts label damaged; not caught by the probe (the garble is too heavy for a fuzzy match)"
+   ],
+   "us-2c-1d:0177": [
+    "F3 (reader): wheat-field sentence cited p. 415, stands on p. 414"
+   ],
+   "us-6c:0254": [
+    "F4 (reader): 'marches' became 'march' inside quotation marks; the probe's pieces after an ellipsis of fewer than 3 words are not tested"
+   ]
+  },
+  "D3": {
+   "cs-heth:0133": [
+    "F6 (FP5P_REPORT_RANK): waiver ASOF_SRC_DAY says 'Colonel Young's letter'; the report is of Capt. J. J. Young, quartermaster. The siblings cs-heth:0127 and cs-heth:0134 were fixed by this lane"
+   ],
+   "cs-cav:0298": [
+    "F3 (FP5P_FALSE_SENTENCE): 'Correspondence, pp. 1058-1063' for the table that runs to p. 1065 (the 9 other lines of the sentence were fixed by this lane)"
+   ],
+   "cs-cav:0299": [
+    "F3: same sentence as cs-cav:0298"
+   ],
+   "cs-cav:0175": [
+    "F4 (FP5P_QUOTE_HIDDEN_CLAUSE): the quotation 'At early dawn the Federal cavalry forced the passage of the Rappahannock' leaves out 'with infantry supports', which the source prints before the period"
+   ],
+   "cs-cav:0161": [
+    "F1 (reader): the layer prints the labels of the block (9th, 13th, 15th Virginia) but not that of the 10th; the nearest printed label is '9th Virginia'"
+   ],
+   "cs-rodes:0126": [
+    "F1 (reader): the quote is the layer's own label of the row, not a nearest label"
+   ],
+   "cs-johnson:0239": [
+    "F1 (reader): the layer prints '2(1 Louisiana' for the row (also 0240, 0241)"
+   ],
+   "cs-art-3c:0013": [
+    "F4 candidate: the piece 'Artillery (Sumter Battalion)' of the waiver describes an older quote (reader)"
+   ]
+  }
+ },
+ "families": {
+  "F1": {
+   "probe": "tools/bt/fp5_probe_f1.py",
+   "scripted_hits": "485 lines with a claim about a row label; 164 raw hits of a printed or damaged label in the block; 36 specific claims read against the layer and the scans",
+   "true_faults": "8 fixed here (cs-early:0051, cs-hood:0108, 0109, cs-johnson:0102, us-5c:0122-0125) + 3 on D ids (us-5c:0126, us-cav:0147, cs-cav:0161)",
+   "left": "3 (D lanes); heavily garbled labels (us-3c-2d:0096 'iRt. M^v^sfl^h^isf^tts') are not found by a fuzzy match and stay a reader's finding",
+   "rule": "FP5P_ROW_LABEL_PRINTED (exact label or ordinal intact, name damaged; a claim about the whole table is not a hit)"
+  },
+  "F2": {
+   "probe": "tools/bt/fp5_probe_f2 is inside the rule (HELD_VOLUMES table) and tools/bt/fp5_probe_common.py; the survey of 69 sentences in 62 lines is in this file",
+   "scripted_hits": 69,
+   "true_faults": "cs-pender:0165 (fixed) + us-2c-2d3d:0230 (D1)",
+   "left": "1 (D1)",
+   "rule": "FP5P_NOT_HELD_VOLUME_HELD + FP5P_FALSE_SENTENCE (38th North Carolina)",
+   "not_held_volumes_checked": "Craft, Norton, Small, Bates vol. 2, Willson, Michigan in the War, the Massachusetts roll, the Official Army Register, Clark vol. 1 and 5, SHSP vol. 6, Owen, Seville, Scharf, Ward, Rodenbough, Isham: no scan or text under tmp/ (checked against tmp/digits2/pdf, tmp/library, tmp/kit-*/lib)"
+  },
+  "F3": {
+   "probe": "tools/bt/fp5_probe_f3.py",
+   "scripted_hits": "2,759 report citations with pages tested against the extent of the report (0 outside; the records of the tables of organization have interpolated bounds and are not tested); 9 quotation-page hits, all read: layer damage or a quotation tied to the wrong citation; 12 lines of the sentence 'pp. 1058-1063'",
+   "true_faults": "11 (the sentence 'pp. 1058-1063' on 11 lines; cs-art-3c:0116 already said 1065)",
+   "fixed": "9",
+   "left": "2 (cs-cav:0298, 0299: D3)",
+   "rule": "FP5P_CITE_OUTSIDE_REPORT (0 hits) + FP5P_FALSE_SENTENCE",
+   "not_exact": "the page of a paraphrased passage (us-art-corps:0270, us-2c-1d:0177): no script ties a paraphrase to its page; recorded, not a rule"
+  },
+  "F4": {
+   "probe": "tools/bt/fp5_probe_f4.py + fp5_probe_corpus.py",
+   "scripted_hits": "7,006 quotation pieces of 4 or more words in 3,960 lines; 590 pieces (357 lines) not found whole in the 2,301 held texts (normal form, ripgrep); aligned against the text: layer misprints, page breaks, margin notes, a text read from another volume",
+   "true_faults": "7 lines fixed here (bracket left out: cs-art-3c:0061, 0073, cs-cav:0168-0170; the note's comment inside the quotation marks: us-11c:0226) + 1 on a D id (cs-cav:0175 hidden clause)",
+   "left": "1 (D3)",
+   "rule": "FP5P_QUOTE_HIDDEN_CLAUSE, FP5P_QUOTE_OMITS_BRACKET, FP5P_QUOTE_EDITORIAL (the three exact parts); the general test needs the 1.3 GB normalized corpus and stays a probe",
+   "not_exact": "a word changed inside a quotation ('marches' -> 'march'): the pieces after an ellipsis shorter than 3 words are not tested and a layer misprint looks the same"
+  },
+  "F5": {
+   "probe": "tools/bt/fp5_probe_f5.py",
+   "scripted_hits": "721 sums in checks and texts; 438 'add to the printed aggregate' checks tested against the row",
+   "true_faults": "1 (us-cav:0137, D1)",
+   "left": "1 (D1)",
+   "rule": "FP5P_SUM_FALSE"
+  },
+  "F6": {
+   "probe": "tools/bt/fp5_probe_f6.py",
+   "scripted_hits": "rank of the report author (17), brigade of another division (7), surname of the report citation (5), rank of a named man against value.rank (24): all read",
+   "true_faults": "5 (cs-heth:0127, 0133, 0134; us-2c-1d:0120, 0121)",
+   "fixed": "3",
+   "left": "2 (cs-heth:0133 D3, us-2c-1d:0121 D2)",
+   "rule": "FP5P_REPORT_RANK, FP5P_BRIGADE_OF_OTHER_DIVISION"
+  }
+ },
+ "changed_ids": [
+  "cs-early:0051",
+  "cs-hood:0108",
+  "cs-hood:0109",
+  "cs-johnson:0102",
+  "us-5c:0122",
+  "us-5c:0123",
+  "us-5c:0124",
+  "us-5c:0125",
+  "cs-pender:0165",
+  "cs-early:0223",
+  "cs-mclaws:0160",
+  "cs-mclaws:0161",
+  "cs-mclaws:0162",
+  "cs-mclaws:0163",
+  "cs-mclaws:0164",
+  "cs-mclaws:0165",
+  "cs-mclaws:0166",
+  "cs-pender:0201",
+  "us-2c-1d:0120",
+  "cs-heth:0127",
+  "cs-heth:0134",
+  "cs-art-3c:0061",
+  "cs-art-3c:0073",
+  "cs-cav:0168",
+  "cs-cav:0169",
+  "cs-cav:0170",
+  "us-11c:0226"
+ ]
+}
