@@ -22,6 +22,7 @@ GROUP_CODES = ()
 FP2V_WARNING_CODES = ('FP2V_COMPANY_UNDECLARED', 'FP2V_NOTE_NEXT_LINE_POINTER', 'FP2V_SHARE_MAJORITY_NOT_PRINTED', 'FP2V_QUOTE_OTHER_ENTRY')
 
 COMPANY = re.compile(r'\b(?:Company|Co\.) ([A-K])\b')
+COMPANY_DECLARED = re.compile(r'stays out of value\.company|value\.company (?:stays|is|remains) (?:null|empty)|company stays (?:null|out)|value\.company stays out')
 POINTER = re.compile(r'\((?:the )?(?:next|following|previous) lines?\b|\(lines? (?:above|below)\b', re.I)
 QUANTITY = re.compile(r"\b(?:most|majority|generally|chiefly|mostly|largely|nearly all|almost all|all of|usually|ordinar\w*|general|thirds?|fourths?|every|each|the rest|the remainder|remain\w*|except\w*|exception|compan(?:y|ies)|predominat\w*)\b", re.I)
 ENTRY_END = re.compile(r'\b(?:Infantry|Cavalry|Artillery|Battery|Sharpshooters)\.')
@@ -86,7 +87,7 @@ def line_findings(o):
     v = o.get('value') if isinstance(o.get('value'), dict) else {}
     quote = o.get('quote') if isinstance(o.get('quote'), str) else ''
     printed = quote + ' ' + ' '.join(a.get('text', '') for a in (o.get('anchor') or []) if isinstance(a, dict))
-    if o.get('field') == 'officer' and not v.get('company') and 'stays out of value.company' not in all_text:
+    if o.get('field') == 'officer' and not v.get('company') and not COMPANY_DECLARED.search(all_text):
         letters = sorted({m.group(1) for m in COMPANY.finditer(all_text) if not re.search(r'\b(?:Company|Co\.) %s\b' % m.group(1), printed)})
         if letters:
             out.append(('FP2V_COMPANY_UNDECLARED', "the note names Company %s while value.company is empty: say that the company stays out of value.company because neither the quote nor an anchor prints it (DEC-QC27B-VALUES), or carry it" % '/'.join(letters)))

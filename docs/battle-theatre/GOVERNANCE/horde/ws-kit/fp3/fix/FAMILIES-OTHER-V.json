@@ -1,0 +1,87 @@
+{
+ "lane": "V",
+ "base": "origin/main-2hmypf d3a09efc (bce5329c plus FP3 lanes T, U, W, X2, Y)",
+ "note": "Ids of groups that lane V does not own, found by the probes of the families of lane V over all lines of the 26 groups (not edited by lane V). Each id is a candidate to be read by the owning lane; 'read' says whether lane V read it. Rules: tools/bt/kit_evidence_fp2v.py (FP2V_*).",
+ "families": {
+  "FP2V_COMPANY_UNDECLARED (rule at warning until fixed): an officer line whose value.company is empty and whose note names 'Company X' without saying that the company stays out of value.company": {
+   "ids": [
+    "us-1c:0295",
+    "us-1c:0296",
+    "us-1c:0311",
+    "us-1c:0312",
+    "us-1c:0314",
+    "us-1c:0324",
+    "us-1c:0338",
+    "us-1c:0344",
+    "us-1c:0345",
+    "us-1c:0352",
+    "us-1c:0385",
+    "us-1c:0386",
+    "us-1c:0510",
+    "us-1c:0650",
+    "us-2c-1d:0193",
+    "us-2c-1d:0202",
+    "us-3c-1d:0150",
+    "us-3c-1d:0151",
+    "us-3c-1d:0176",
+    "us-3c-1d:0209",
+    "us-3c-1d:0224",
+    "us-3c-1d:0226",
+    "us-6c:0113",
+    "us-6c:0114"
+   ],
+   "read": "found by the rule on the merged tree (origin/main-2hmypf d3a09efc plus lane V); named by the second reader of us-2c-2d3d:0239 (us-1c:0338, 0345, us-3c-1d:0150, 0175: 0175 is already declared by lane W's wording and no longer hits); not read against a source: the fix is one sentence per line (the company is the man's own in the passage the note cites; the second readers confirmed that carrying it in value.company would break DEC-QC27B-VALUES)"
+  },
+  "FP2V_NOTE_NEXT_LINE_POINTER (rule at warning until fixed): a note, value note or waiver that points at a neighbouring line '(next lines)', '(line below)'": {
+   "ids": [
+    "cs-art-2c:0108",
+    "us-3c-1d:0072",
+    "us-3c-1d:0366",
+    "us-3c-1d:0414"
+   ],
+   "read": "found by the rule; us-3c-1d:0072 and 0414 named by the second reader of us-2c-2d3d:0438; not read against a source (a pointer needs no source: say what the passage says and where)"
+  },
+  "FP2V_SHARE_MAJORITY_NOT_PRINTED (rule at warning until fixed): a dress or arms item with share majority or most where the quote prints no word of quantity": {
+   "ids": [
+    "army-hq:0122",
+    "army-hq:0125",
+    "us-5c:0242",
+    "us-5c:0243",
+    "us-5c:0244",
+    "us-6c:0254"
+   ],
+   "read": "found by the rule (DEC-FP2R-SHARE extended to majority and most: a share the source does not print is null); not read against a source beyond the quote the rule reads; each is a candidate for the owning lane"
+  },
+  "FP2V_QUOTE_OTHER_ENTRY (rule at warning until fixed): a casualty-list officer line whose quote lacks the man's own printed rank and carries the next officer's entry": {
+   "ids": [
+    "us-3c-1d:0164",
+    "us-3c-1d:0165"
+   ],
+   "read": "found by the rule; the rank sits in an anchor (DEC-QC22-RANKFORM allows it), so the finding is a candidate for the owning lane to read, not a confirmed defect"
+  },
+  "scope 'regiment' on a casualties line whose report is signed by a battalion commander (second reader of us-2c-2d3d:0303: a convention question, not required)": {
+   "ids": [
+    "cs-johnson:0062",
+    "cs-johnson:0089",
+    "cs-anderson:0081",
+    "cs-anderson:0109",
+    "cs-mclaws:0066",
+    "cs-mclaws:0091",
+    "cs-rodes:0075",
+    "cs-rodes:0103",
+    "cs-heth:0060",
+    "cs-heth:0063",
+    "cs-heth:0082",
+    "cs-heth:0085"
+   ],
+   "read": "named by the second reader of us-2c-2d3d:0303 (scope regiment on battalion units; lane V set scope battalion on us-2c-2d3d:0303 and did not read these)"
+  },
+  "layer misprint of a name kept in a quote beside a value that states the name (DEC-FP2Q-NAMEQUOTE; second reader of us-2c-2d3d:0282)": {
+   "ids": [
+    "us-3c-1d:0158",
+    "us-2c-1d:0188"
+   ],
+   "read": "named by the second reader of us-2c-2d3d:0282; lane W's FP3W_NAME_QUOTE_LAYER covers both; not read by lane V"
+  }
+ }
+}
