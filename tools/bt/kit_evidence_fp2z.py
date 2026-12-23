@@ -15,14 +15,14 @@ of lane Z. The families below repeat as a template and were probed over every li
     FP2Z_PAGE_NULL_SCAN_HELD      a line of a source whose scan is held under tmp/ (the table HELD_PAGE_SOURCES) with printed_page null: the running heads of the scan give the page
     FP2Z_FALSE_SENTENCE           a note, value note, value.exchange, value.place, value.detail or waiver that holds one of the sentences that the second readers of FP3 found false and that were rewritten (the table FALSE_SENTENCES below)
 
-Seven of the eight stand at error with no hit in the 26 groups. FP2Z_BADGE_ASOF_START stands at warning (FP2Z_WARNING_CODES and RU.ADVISORY) while one line of us-12c, a group that lane Z does not own, holds a hit
-(FAMILIES-OTHER-Z.json); the coordinator promotes it by emptying FP2Z_WARNING_CODES once that line is fixed."""
+All eight stand at error with no hit in the 26 groups. FP2Z_BADGE_ASOF_START stood at warning while us-12c:0210, a line of a group that lane Z does not own, held a hit; lane X2 fixed that line
+(as_of 5 June to 31 July with the title-page waiver) and the rule was promoted on the merged tree (FP2Z_WARNING_CODES is empty)."""
 import re
 
 CODES = ('FP2Z_DEDICATION_READ', 'FP2Z_EMPTY_QUOTED_WAIVER', 'FP2Z_NOTE_QUOTE_PRINTS_KILLED', 'FP2Z_BADGE_ASOF_START', 'FP2Z_TOTAL_FAIRFIELD_CAVEAT', 'FP2Z_NAME_LETTER_QUOTE', 'FP2Z_PAGE_NULL_SCAN_HELD', 'FP2Z_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2Z_WARNING_CODES = ('FP2Z_BADGE_ASOF_START',)
+FP2Z_WARNING_CODES = ()
 
 DEDICATION_RX = re.compile(r"\b(?:read at|written for|read on|delivered at the writing of)\s+(?:the\s+|its\s+)?(?:monument\s+)?dedication\b", re.I)
 EMPTY_WAIVER_RX = re.compile(r"\((?:''|\"\")\)")

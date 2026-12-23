@@ -989,7 +989,7 @@ def fp2s_tests():
 def fp2z_tests():
     import kit_evidence_fp2z as Q
     import kit_evidence_rules as RU
-    ok('FP3 lane Z: the eight rules are in the contract and the rule codes; the one that still has a hit in another group is a warning, the others errors',
+    ok('FP3 lane Z: the eight rules are in the contract and the rule codes at error level',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2Z_WARNING_CODES else 'error') for c in Q.CODES))
     base = {'type': 'evidence', 'id': 'us-cav:0900', 'source_id': 'us-cav:0001', 'printed_page': 296, 'quote': 'x', 'note': 'x', 'value': {}}
     def cs(**kw):

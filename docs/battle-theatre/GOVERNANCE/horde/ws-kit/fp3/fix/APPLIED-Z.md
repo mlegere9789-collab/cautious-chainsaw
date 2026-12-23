@@ -23,7 +23,7 @@ Every second-reader claim was read against the source before the edit: the held 
 | totals of the cavalry return that include the 6th United States at Fairfield | 3 (us-cav:0149, 0150, 0173) | 3 | 0 |
 | blotted cells not said (sibling rows) | 3 (us-5c:0114, 0135, 0138) + the two named | 5 | 0 |
 | 'checked against the columns of the printed totals' on the Sixth Corps rows of the abstracts | 12 (us-6c:0178-0189) | 12 | 0 |
-| Toombs badge lines whose as_of opens on 1 June | 4 (us-6c:0211-0214) | 4 | 1 (us-12c:0210) |
+| Toombs badge lines whose as_of opens on 1 June | 4 (us-6c:0211-0214) | 4 | 1 (us-12c:0210, fixed by lane X2) |
 | name letter II. kept in a quote for the H. of the stated name | 1 (us-6c:0100) | 1 | 0 |
 | crop narrower than its quote | 1 (us-cav:0076) of 33 locatable; 16 not locatable | 1 | not probed |
 | empty quotation marks in a waiver | 1 (us-5c:0186) | 1 | 0 |
@@ -33,8 +33,8 @@ Every second-reader claim was read against the source before the edit: the held 
 | false 'scan not held' waivers, 'evening' for 'afternoon', 'July 3' for Lockwood's 'July 2' (us-12c only), 'documented' with no unit name, as_of wider than the report, dpi and page errors | probed by the existing rules (WAIVER_SCAN_HELD, TIME_OF_DAY_NOTE_VS_BASIS, TIER_UNIT, ASOF_WIDE, NOTE_DPI_RECORD, PAGE_RANGE): 0 hits after the edits | - | - |
 
 ## Rules (tools/bt/kit_evidence_fp2z.py)
-- New at error, 0 hits in the 26 groups: FP2Z_DEDICATION_READ, FP2Z_EMPTY_QUOTED_WAIVER, FP2Z_NOTE_QUOTE_PRINTS_KILLED, FP2Z_TOTAL_FAIRFIELD_CAVEAT, FP2Z_NAME_LETTER_QUOTE, FP2Z_PAGE_NULL_SCAN_HELD (the ten (group, source) pairs of HELD_PAGE_SOURCES), FP2Z_FALSE_SENTENCE (14 sentences).
-- New at warning: FP2Z_BADGE_ASOF_START (FP2Z_WARNING_CODES and RU.ADVISORY): us-12c:0210 holds a hit and belongs to another lane; the coordinator promotes it by emptying FP2Z_WARNING_CODES once that line is fixed.
+- New at error, 0 hits in the 26 groups: FP2Z_DEDICATION_READ, FP2Z_EMPTY_QUOTED_WAIVER, FP2Z_NOTE_QUOTE_PRINTS_KILLED, FP2Z_BADGE_ASOF_START, FP2Z_TOTAL_FAIRFIELD_CAVEAT, FP2Z_NAME_LETTER_QUOTE, FP2Z_PAGE_NULL_SCAN_HELD (the ten (group, source) pairs of HELD_PAGE_SOURCES), FP2Z_FALSE_SENTENCE (14 sentences).
+- FP2Z_BADGE_ASOF_START was written at warning because us-12c:0210 (another lane's group) held a hit; lane X2 fixed that line in the same way and landed first, the probe of the merged tree found 0 hits, so the rule stands at error (FP2Z_WARNING_CODES is empty, no entry in RU.ADVISORY).
 - Each rule fires on its pre-fix line (tests/governance/fixtures/fp2z_defect_lines.json, 20 lines: 7 rule lines and 13 false-sentence lines taken from origin/main-2hmypf bce5329c); tests/governance/test_kit_evidence_fp2z.py (7 tests) and the selftest check function fp2z_tests.
 
 ## What the checker caught in the first versions of the edits

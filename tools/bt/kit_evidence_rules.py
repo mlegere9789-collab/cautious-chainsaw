@@ -126,7 +126,6 @@ ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UN
 
 ADVISORY = ADVISORY + ('FP2U_SCOPE_NAMES_DAY',)     # FP3 fix lane U: us-2c-2d3d:0155, a line of another lane, still holds the sentence (fp3/fix/FAMILIES-OTHER-U.json); the coordinator promotes it by emptying FP2U_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('FP2S_SURNAME_NOT_IN_QUOTE',)     # FP2 fix lane S: two lines of us-2c-2d3d (a group of another lane) hold a hit (fp2/fix/FAMILIES-OTHER-S.json); the coordinator promotes it by emptying FP2S_WARNING_CODES and this entry
-ADVISORY = ADVISORY + ('FP2Z_BADGE_ASOF_START',)     # FP3 fix lane Z: one line of us-12c (a group of another lane) holds a hit (fp3/fix/FAMILIES-OTHER-Z.json); the coordinator promotes it by emptying FP2Z_WARNING_CODES in kit_evidence_fp2z.py
 ADVISORY = ADVISORY + ('FP3W_NAME_QUOTE_LAYER', 'FP3W_SUPERSEDE_OTHER_EVENT')     # FP3 fix lane W: seven lines of us-2c-2d3d, us-3c-2d and us-6c and cs-anderson:0230 hit (fp3/fix/FAMILIES-OTHER-W.json); the coordinator promotes them by emptying FP3W_WARNING_CODES
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 # FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)
