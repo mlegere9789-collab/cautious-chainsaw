@@ -1,0 +1,51 @@
+{
+ "batch": "b011",
+ "reader": "fp4 first reader",
+ "lines": 68,
+ "samples": {
+  "ctl": 68
+ },
+ "counts": {
+  "ok": 64,
+  "defect": 1,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-cav:0124"
+ ],
+ "borderline_ids": [
+  "cs-cav:0217",
+  "army-hq:0037",
+  "cs-pender:0088"
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: the scans of OR27-2 (cu31924077728255.pdf, pdf pages 292-299, 335-340, 347) are held and every line was read on a 300 dpi render; the figure rows were also added up (brigade, division and corps totals).",
+ "method": "Quotes re-found in the text layer at their offsets; every digit, ordinal, name and rank claim read on the scan; notes' citations of Longstreet R430 p.358, Lee R426 p.320, Kershaw R432 p.366, Cabell R435 p.375, Peyton R441 p.385, Robertson R452 p.404, Alexander R464 p.429, Johnson R481 pp.503-504, Andrews R505 p.543, Anderson R536 pp.613-614 and Perrin R557 p.660 checked with or27_find --verify and the text; Addenda p.341 (Andrews' battalion 10|40|50) read on the scan; the seven stored crops (digit-reads/cs-anderson-0045, -0053, cs-heth-0024, -0051, cs-pender-0058, cs-art-3c-0040, cs-cav-0034) checked against their stored hashes and by eye; kit_evidence_check --strict run on the 13 groups of the batch (0 errors; warnings on these ids are declared conventions).",
+ "family_observations": [
+  "The heading asterisk of the organization table (p.283: 'The actual commanders are indicated as far as practicable') is table-wide and recorded as not added line by line (QC-SWEEP-2026-11-24.md line 43): not flagged here.",
+  "Plain ocr_corrected lines at 130/150 dpi without image_read (cs-rodes:0012, 0037, 0038, 0070, cs-heth:0003, cs-art-3c:0031, cs-cav:0217): the corrected words are rank or state words in all but cs-cav:0217 (a surname, listed as borderline) and cs-art-3c:0031 (decided by DEC-GAP23-PUNCT).",
+  "Order-of-succession numbers above 1 whose earlier names are not in the quote or an anchor (cs-heth:0003 order 2, cs-pender:0028 order 3, cs-cav:0217 order 2) rest on the offset and the table's printed structure; not flagged."
+ ],
+ "defects": [
+  {
+   "id": "cs-cav:0124",
+   "class": "note_silent_quote_is_heading_row_label_lost",
+   "what": "The quote is the heading 'Hampton's Brigade.', not the 1st South Carolina row's label: the text layer lost that label (between '1st North Carolina' and '2d South Carohna' there is no 1st South Carolina). The note is silent about it, while the lines of the same return whose quote is a heading or neighbouring label carry the sentence (DEC-QC21-ROWLABEL; in this batch cs-hood:0079, cs-rodes:0096, cs-anderson:0073). A reader of quote and note cannot tell why the quote does not name the unit."
+  }
+ ],
+ "borderlines": [
+  {
+   "id": "cs-cav:0217",
+   "class": "name_letter_corrected_without_300dpi_image_read"
+  },
+  {
+   "id": "army-hq:0037",
+   "class": "documented_day_not_printed_by_quote"
+  },
+  {
+   "id": "cs-pender:0088",
+   "class": "damaged_quote_silent_note"
+  }
+ ]
+}
