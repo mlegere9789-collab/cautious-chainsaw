@@ -1128,6 +1128,29 @@ def fp2c5_tests():
     ok('FP2C5_FALSE_SENTENCE: a rewritten false sentence is a hit, its true rewrite is not',
        cs(note="the chapter counts the days of the battle ('On the 3d'), so the second day is 2 July") == ['FP2C5_FALSE_SENTENCE'] and cs(waive_rules={'ASOF_ENDPOINT': "'at early dawn of the 15th' stands 12,100 characters before the quote"}) == ['FP2C5_FALSE_SENTENCE']
        and not cs(note="the chapter's ordinals are not a calendar count; 2 July is read from Lang's letter"))
+def fp2d2_tests():
+    import kit_evidence_fp2d2 as Q
+    import kit_evidence_rules as RU
+    ok('FP5 lane D2: the four rules are in the contract and the rule codes, all at error',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2D2_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-2c-1d:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}, 'printed_page': 5, 'field': 'strength'}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2D2_FALSE_SENTENCE: a rewritten false sentence is a hit, its true rewrite is not',
+       cs(note="so the heading's 1 July holds no service of this man.") == ['FP2D2_FALSE_SENTENCE'] and cs(waive_rules={'TIER_UNIT_NAME': 'the heading of the block of the Third Brigade of the Second Division as the OCR prints it'}) == ['FP2D2_FALSE_SENTENCE']
+       and not cs(note="so no service of this man on 1 July is claimed: the span is the roster heading's.") and cs(offset=1693878, note='next names July 3 about 7,000 characters after the quote') == ['FP2D2_FALSE_SENTENCE']
+       and not cs(offset=1691811, note='next names July 3 about 7,000 characters after the quote'))
+    ok('FP2D2_QUOTE_LAYER_WORD_SILENT: an exact quote that keeps the layer word is a hit unless a note names it; a corrected mode is no hit',
+       cs(quote='1st Maryland, Potomac Home hrigade. Col. William P. Maulsby.') == ['FP2D2_QUOTE_LAYER_WORD_SILENT'] and not cs(quote='Potomac Home hrigade.', note="The text layer prints 'hrigade' for 'Brigade'.")
+       and not cs(quote='Potomac Home hrigade.', quote_mode='ocr_corrected'))
+    ok('FP2D2_AGGREGATE_CELL_BLOT: a stored reading of a blot cell of the July 31 abstract is a hit, a null cell is not',
+       cs(as_of='1863-07-31', value={'label_read': 'Sixth Army Corps (Sedgwick)', 'row_columns': ['present_for_duty_officers', 'present_for_duty_men', 'aggregate_present'], 'row': [867, 12833, 15513]}) == ['FP2D2_AGGREGATE_CELL_BLOT']
+       and not cs(as_of='1863-07-31', value={'label_read': 'Sixth Army Corps (Sedgwick)', 'row_columns': ['present_for_duty_officers', 'present_for_duty_men', 'aggregate_present'], 'row': [867, 12833, None]})
+       and not cs(as_of='1863-07-31', value={'label_read': 'Third Army Corps (French)', 'row_columns': ['aggregate_present'], 'row': [15129]}))
+    ok('FP2D2_ROSTER_ROW_DAY_UNNAMED: a wounded or captured row of the roster of the 140th Pennsylvania whose note names no company roster is a hit',
+       cs(field='officer', source_id='us-2c-1d:0272', value={'event': 'wounded'}) == ['FP2D2_ROSTER_ROW_DAY_UNNAMED']
+       and not cs(field='officer', source_id='us-2c-1d:0272', value={'event': 'wounded'}, note="Stewart's Roster of Company A (p. 458) prints 'Wounded July 2, 1863' in his row")
+       and not cs(field='officer', source_id='us-2c-1d:0272', value={'event': None}))
 def fp2c2_tests():
     import kit_evidence_fp2c2 as Q
     import kit_evidence_rules as RU
@@ -1604,6 +1627,7 @@ def main():
     fp2c4_tests()
     fp2y_tests()
     fp2c5_tests()
+    fp2d2_tests()
     fp2x2_tests()
     fp2u_tests()
     fp2c1_tests()

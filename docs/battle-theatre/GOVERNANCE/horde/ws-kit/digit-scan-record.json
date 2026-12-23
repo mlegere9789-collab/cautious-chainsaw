@@ -6733,15 +6733,24 @@
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 355 of historyofonehund00weyg.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'sixty-four' where the text layer prints 'sixtv-four'; DEC-OCR-NAME (spelled number)"
   },
   "us-3c-1d:0394": {
-   "sha": "e54be42070478725",
-   "page": null,
+   "sha": "a10ba80c738031da",
+   "page": 196,
    "source_id": "us-3c-1d:0378",
-   "archive_id": "underredpatchsto01hays",
+   "pdf_page": 224,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [],
-   "leaf": 224,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item underredpatchsto01hays, PDF page 224) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print; where the waiver names a text-layer misreading, the scan confirms it"
+   "corrections": [
+    {
+     "ocr": "seventy-live",
+     "printed": "seventy-five",
+     "kind": "numberword"
+    }
+   ],
+   "crop_sha256": "7ecb5876afcad492cae4527b8f2acb78172aff3c635724aad577d08324f659c6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0394.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 224 of underredpatchsto01hays.pdf; crop kept in digit-reads): the page prints 'two hundred and seventy-five men reported for duty' where the text layer prints 'seventy-live' and 'dvity'; DEC-OCR-NAME, DEC-FP5D2-NUMBERWORD"
   },
   "us-3c-1d:0397": {
    "sha": "8e6c19448a907e99",
@@ -24340,6 +24349,30 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c4-fp4c4-or27-p185-merritt.png",
    "crop_sha256": "26548c60ba73da2f8ab1fd942bdf9425313f7f1ae7fc41588f5262c7e59ea899",
    "about": "FP4 lane C4: a scan reading that the note states; read by eye on the crop at 300 dpi"
+  },
+  "fp5d2-or27p1-p152-jul31-aggregate": {
+   "source": "OR27-1",
+   "page": 152,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 176,
+   "dpi": 300,
+   "box": [
+    770,
+    2020,
+    930,
+    2200
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-6c:0188",
+    "us-6c:0189",
+    "us-2c-1d:0445",
+    "us-2c-1d:0447"
+   ],
+   "what_the_scan_prints": "the aggregate-present column of the July 31 block: Second Army Corps 8,9?3 (the middle one of the last three digits is a halftone blot, 3 or 8) and Sixth Army Corps 15,51? (the last digit is a halftone blot with a closed upper-left bowl, 3 or 8); neither cell is settled by the scan at 300 dpi (the page image is 302 ppi) and no figure is chosen; the text layer prints 8,983 and 15,513",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp5d2-or27p1-p152-jul31-aggregate.png",
+   "crop_sha256": "565251b865cdd6451daa0a66320118f66b1e2db495c473454313255f40144bfd",
+   "about": "FP5 lane D2: the unsettled aggregate cells read again at 300 dpi; the lines carry both candidates as an open gap (DEC-FP5D2-BLOT)"
   }
  }
 }
