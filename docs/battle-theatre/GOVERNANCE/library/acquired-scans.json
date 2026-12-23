@@ -1,0 +1,231 @@
+{
+ "_doc": "Manifest of scans held under tmp/ (not committed), keyed by sha256. Scans are not committed; only this record.",
+ "scans": {
+  "c96909b26efd040e5cec697b316d94f62e33f74f98cb1474edd25d3ee3dfc55f": {
+   "title": "The Artillerist's Manual (Gibbon, John, comp.), Digitized by Google, Harvard College Library copy",
+   "edition": "New York: D. Van Nostrand, 1860 (copyright 1859 by John Gibbon; title page read on the held scan; the imprint line is damaged in OCR)",
+   "source_url": "https://archive.org/details/bub_gb_8FEkwTZd9FMC (identifier from the PDF's own metadata keywords; not fetched in this session)",
+   "host": "archive.org (Internet Archive PDF of a Google Books scan)",
+   "date_acquired": "2026-12-20 (held at tmp/q14rev/gibbon.pdf; checked and recorded 2026-12-24)",
+   "local_path": "tmp/q14rev/gibbon.pdf (gitignored)",
+   "pages": 603,
+   "bytes": 39033364,
+   "licence_note": "public domain (published before 1929)",
+   "note": "This is the volume the Q05.5 'Gibbon p. 393' citation (DEC-CIN15-6) points to: printed page 393 is PDF leaf 420, heading 'INSPECTION OF CONVOYS'. It is NOT Gibbon's 'Personal Recollections of the Civil War' (1928); that book was not found on any allowed host and is not what the line needs.",
+   "digit_read": {
+    "passage": "The most rapid rate at which a well-harnessed convoy can travel, marching at a slow trot, is 5 miles an hour. (p. 393; the usual rate printed just above: about 2 1/2 miles an hour)",
+    "reading": "5",
+    "leaf": 420,
+    "method": "300 dpi render of the leaf (embedded mask 2500x4025), digit cropped at 6x and compared with the '5' of '15 or 20 minutes' on the same page",
+    "confidence": "read on the scan: flat top bar with a left stroke, as the 5 of '15' on the same page; a 3 would have a rounded top. The scan is a thresholded Google image and the glyph is broken, so this is a reading, not a clean print; the owner may wish to confirm by eye (crop reproducible: pdftoppm -f 420 -l 420 -r 300, region x1100-1450 y2214-2324)."
+   }
+  },
+  "7375b4c2a85bca962d603f9875843e26830a72e40a88c270df6a52355cfbc521": {
+   "title": "History of the One Hundred and Forty-First Regiment, Pennsylvania Volunteers, 1862-1865 (David Craft, Chaplain of the Regiment)",
+   "edition": "Towanda, Pa.: Reporter-Journal Printing Company, 1885 (title page read on the scan, pdf p. 9)",
+   "source_url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyofonehund00craf/historyofonehund00craf.pdf (Library of Congress; catalogue record https://www.loc.gov/item/02015698/ named by the www.loc.gov search result; the item page itself was not fetched)",
+   "host": "tile.loc.gov",
+   "archive_identifier": "historyofonehund00craf",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/historyofonehund00craf.pdf (gitignored)",
+   "pages": 308,
+   "bytes": 74258347,
+   "licence_note": "public domain (published before 1929)",
+   "note": "Page images (999x1600 embedded JPEGs) with a rough OCR text layer. Printed page = pdf page minus 18. Checked on the scan: pdf p. 130 (printed p. 112) shows the Adjutant's returns with the columns Apr. 30 and June 30: officers for duty 25 and 13, enlisted for duty 477 and 270, extra duty 7 and 3, total present 506 and 273; pdf p. 145 (printed p. 127) prints Madill's roll-call of the morning of the second: 'two hundred and sixteen men with guns for duty', 'sixteen of them had disappeared' by three o'clock. Acquisition only: the lines us-3c-1d:0390 to 0393 are to be re-read against this scan by their lane.",
+   "lines_unblocked": [
+    "us-3c-1d:0390",
+    "us-3c-1d:0391",
+    "us-3c-1d:0392",
+    "us-3c-1d:0393"
+   ]
+  },
+  "da44df91819c9e85d073a27367024d4c8d1998b22e421b86e42a3d2574193a01": {
+   "title": "Report of the State of Maryland Gettysburg Monument Commission to His Excellency E. E. Jackson, Governor of Maryland, June 17th, 1891",
+   "edition": "Baltimore: Printed by W. K. Boyle & Son, 1891 (title page read on the scan; LCCN 12031593; LOC call number E475.53 .M39; printed pagination 80, 80 A-D, 81-144 p. as catalogued)",
+   "source_url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/reportofstateofm00mary/reportofstateofm00mary.pdf (item page https://www.loc.gov/item/12031593/)",
+   "host": "tile.loc.gov (Library of Congress, Digitized Books, gdcmassbookdig)",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/reportofstateofm00mary.pdf (gitignored; same bytes also at tmp/library/md-report-1891/reportofstateofm00mary.pdf)",
+   "pages": 174,
+   "bytes": 29886301,
+   "licence_note": "public domain (published before 1929); the host item page lists no access restriction",
+   "note": "This is the same volume as the archive.org item reportofstateofm00mary whose OCR text is source us-12c:0267 (held as text only until now); the LOC scan carries page images and its own text layer. It is the volume cited by evidence lines us-12c:0268 (1st Eastern Shore Maryland monument inscription: 'Effective strength July 3d, 1863. 583. Casualties: Killed 5. Wounded 18. Missing 2. Total 25.') and us-12c:0269 (1st Potomac Home Brigade monument inscription: 'On left side: Effective strength 739. Casualties: Killed 23. Wounded 80. Missing 1. Total 104.').",
+   "checks": {
+    "page_images": "rendered at 300 dpi (about 3900 x 6700 px); PDF leaf 1 is the cloth cover and leaf 9 the title page; leaves 40 and 41 legible",
+    "passages_confirmed_on_page_images": "PDF leaf 40 (printed page 30, running head 'REPORT OF THE STATE OF MARYLAND') prints the Eastern Shore inscription with the figure 583 and 5/18/2/25; PDF leaf 41 (printed page 31) prints the Potomac Home Brigade inscription with 'Effective strength 739.' and 23/80/1/104. The first word of the 583 line is clean in the image, so the OCR damage ('Etiective') of us-12c:0267's text is a defect of that OCR only.",
+    "text_layer": "pdftotext gives 272,767 characters over 174 leaves; the same two passages are found on leaves 40 and 41"
+   },
+   "lines_unblocked": [
+    "us-12c:0268",
+    "us-12c:0269"
+   ]
+  },
+  "c00b4f13560d70c05099e33f237cabecca3815453f95ab31e1b6de5966f9a7d5": {
+   "title": "Confederate Military History: a library of Confederate States history, in twelve volumes, ed. Gen. Clement A. Evans. Vol. XI (Texas), Trent University copy",
+   "edition": "Atlanta: Confederate Publishing Company, 1899 (title page read on the held scan: 'VOL. XI.'; copyright 1899). This is the 12-volume original, not the 17-volume extended edition that lines cs-hood:0224 and 0226 name (confederatemilit0000unse_i3u2).",
+   "source_url": "https://archive.org/details/confederatemilit0011unse (identifier printed on the scan's own colophon; not fetched in this session)",
+   "host": "archive.org (Internet Archive PDF)",
+   "date_acquired": "2026-12-20 (held at tmp/digits2/pdf/confederatemilit0011unse.pdf; found held and recorded 2026-12-24)",
+   "local_path": "tmp/digits2/pdf/confederatemilit0011unse.pdf (gitignored)",
+   "pages": 514,
+   "bytes": 21389798,
+   "licence_note": "public domain (published before 1929)",
+   "note": "Held scan with page images and text layer. Printed p. 215 is PDF leaf 229; rendered at 300 dpi and read: 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.' This is the passage of cs-hood:0224 (digits 14, 1862, 180 legible). Pagination of the 12-volume edition (p. 215) agrees with the p. 215 the line cites. cs-hood:0226 not checked against this scan here."
+  },
+  "0a60abca90f4245a283e2e75f50cf51bdd2583efc98d59d5ac902e80c5050c7b": {
+   "title": "Gettysburg. Description of the painting of the Repulse of Longstreet's Assault, painted by James Walker (John B. Bachelder, A. M.)",
+   "edition": "New York: published by John B. Bachelder, 59 Beekman Street, 1870 (title page read on the scan, pdf p. 7; running head 'Gettysburg, Descriptive Key'; Library of Congress record LCCN 12031586)",
+   "source_url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/gettysburgdescri01bach/gettysburgdescri01bach.pdf (catalogue record https://www.loc.gov/item/12031586/)",
+   "host": "tile.loc.gov (file URL named by the www.loc.gov item JSON)",
+   "archive_identifier": "gettysburgdescri01bach (Library of Congress identifier gdcmassbookdig.gettysburgdescri01bach)",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/gettysburgdescri01bach.pdf (gitignored)",
+   "pages": 76,
+   "bytes": 16050029,
+   "licence_note": "public domain (published before 1929); the Library of Congress states for its digitised books: \"The books in this collection are in the public domain and are free to use and reuse.\"",
+   "serves_sources": [
+    "BACH-REPULSE-1870"
+   ],
+   "note": "A different digitisation of the 1870 edition from the archive.org copy that the text source BACH-REPULSE-1870 (paintingoftherepulse00bachrich) is read from. Page images 922x1600 px (embedded JPEG, nominally 72 ppi, about 200 ppi of the printed page) with a rough OCR text layer: legible at the size rendered, not 300 dpi. Printed page = pdf page minus 6. Checked on the scan: the title page (pdf p. 7) reads 'Description of the painting of the Repulse of Longstreet's Assault, painted by James Walker ... By John B. Bachelder, A. M. ... New York: published by John B. Bachelder ... 1870'; printed p. 8 (pdf p. 14) prints 'there is only one which now occurs to me (that of the death of Colonel Jeffers, of the Fourth Michigan volunteers, bayoneted while defending his colors against the attack of Wofford's brigade, on the evening of July 2) on record, in the reports of the battle of Gettysburg'; the scan spells the name 'Jeffers', as the text layer of the archive.org copy does. The official-report spelling 'Jeffords' that the line's note cites (OR 27 pp. 602, 604) is in the held OR vol. 27 scans, not in this book. The text file of the same digitisation (tile.loc.gov .../gettysburgdescri01bach.text.txt, 109184 bytes) was also fetched to tmp/loc-acq/bach1870/ and is not a replacement for the scan.",
+   "lines_unblocked": [
+    "us-5c:0278"
+   ]
+  },
+  "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06": {
+   "title": "The War of the Rebellion: a compilation of the Official Records of the Union and Confederate Armies, Series I, Volume XXV, Part II (Correspondence, etc.), Chancellorsville campaign",
+   "edition": "Washington: Government Printing Office, 1889 (House Miscellaneous Document No. 45, 51st Congress, 1st Session; title page read on the scan, pdf p. 3; Library of Congress record LCCN 2024847783, Serial Set 02767_00_00)",
+   "source_url": "https://tile.loc.gov/storage-services/service/ll/llserialsetpdf/02/76/7_/00/_0/0/02767_00_00/02767_00_00-002-0045-0000/SERIALSET-02767_00_00-002-0045-0000.pdf (catalogue record https://www.loc.gov/item/2024847783/)",
+   "host": "tile.loc.gov (file URL named by the www.loc.gov item JSON)",
+   "archive_identifier": "llserialsetce.02767_00_00-002-0045-0000 (Library of Congress identifier); the text source OR-25-1 is read from archive.org warofrebellionco0025unit, which is this Part II",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf (gitignored)",
+   "pages": 975,
+   "bytes": 472866594,
+   "licence_note": "work of the U.S. Government (War Department, 1889), published before 1929; the Library of Congress states that the vast majority of the Congressional Serial Set is a U.S. Government work not subject to copyright and free to use or reuse",
+   "serves_sources": [
+    "OR-25-1"
+   ],
+   "note": "Page images at 400 ppi (2094x3383 px JPEG2000) with an OCR text layer. Printed page = pdf page (pdf p. 550 prints 550). IMPORTANT: the source id OR-25-1 of the evidence (the held text warofrebellionco0025unit) is Part II, the Correspondence volume (tools/bt/gates/lib/library_ids.json maps OR-25-1 to OR-25-PT2); it is not Part I. Checked on the scan at 300 dpi: pdf p. 550 (running head 'N. Va., W. Va., Md., and Pa. [Chap. XXXVII', page 550) prints the Third Corps chief quartermaster's inclosure C (Office Chief Quartermaster Third Army Corps, May 24, 1863, to Col. R. Ingalls) with 'They were limited to one great-coat, one extra shirt, one extra pair of drawers, and one extra pair of stockings, and few carried more than this, though some regiments in part retained their blankets. Therefore the average weight carried by the men, independent of their arms and accouterments, I judge to be about 30 pounds.' The figure reads 30 on the scan; the scan's own text layer reads 'accoutermeuts' and the held archive.org text reads 'accouter- ments': a letter-level difference in the OCR of the word, not in the figure. Acquisition only: the 72 lines of source OR-25-1 are to be re-read against this scan by their lane.",
+   "lines_unblocked": [
+    "army-hq:0125"
+   ]
+  },
+  "00e094ded86145b7a51834e0cb93d26b48f4ca1064323c6e1ef15eb64513cd1e": {
+   "title": "The War of the Rebellion: a compilation of the Official Records of the Union and Confederate Armies, Series I, Volume XXV, Part I (Reports), Chancellorsville campaign",
+   "edition": "Washington: Government Printing Office, 1889 (House Miscellaneous Document No. 44, 51st Congress, 1st Session; title page read on the scan, pdf p. 1-2; Library of Congress record LCCN 2024847782, Serial Set 02766_00_00)",
+   "source_url": "https://tile.loc.gov/storage-services/service/ll/llserialsetpdf/02/76/6_/00/_0/0/02766_00_00/02766_00_00-002-0044-0000/SERIALSET-02766_00_00-002-0044-0000.pdf (catalogue record https://www.loc.gov/item/2024847782/)",
+   "host": "tile.loc.gov (file URL named by the www.loc.gov item JSON)",
+   "archive_identifier": "llserialsetce.02766_00_00-002-0044-0000 (Library of Congress identifier)",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/llserialset-or-s1-v25-pt1-02766.pdf (gitignored)",
+   "pages": 1275,
+   "bytes": 692242288,
+   "licence_note": "work of the U.S. Government (War Department, 1889), published before 1929; the Library of Congress states that the vast majority of the Congressional Serial Set is a U.S. Government work not subject to copyright and free to use or reuse",
+   "note": "Page images at 400 ppi with an OCR text layer. Part I (Reports) of the same volume; it is NOT the volume of the lines the task named (the quartermaster passage is in Part II, above); held because the volume is two parts and Part I holds the Chancellorsville reports. The Third Corps quartermaster passage ('about 30 pounds') was searched for in this part's text layer and is not in it. No evidence line is mapped to it by the inventory (no source record of Part I exists yet)."
+  }
+ },
+ "failures": [
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=...(phrase search for the passage)",
+   "date": "2026-12-24",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final for this host)"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "titles/text Gibbon, Personal Recollections, Recollections of the Civil War (pdf)",
+   "date": "2026-12-24",
+   "result": "no matching file"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=...(phrase search for Craft's 141st)",
+   "date": "2026-12-23",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final for this host)"
+  },
+  {
+   "host": "catalog.hathitrust.org",
+   "url": "catalogue page",
+   "date": "2026-12-23",
+   "result": "connection rejected by the session proxy, HTTP 403 (host not allowed; final)"
+  },
+  {
+   "host": "www.loc.gov",
+   "url": "https://www.loc.gov/item/02015698/?fo=json",
+   "date": "2026-12-23",
+   "result": "HTTP 429 with a Cloudflare 'Just a moment' challenge (one request after a search request that answered 200); final for the www.loc.gov item pages, not retried. The scan was then fetched from tile.loc.gov, a separate allowed host, by one plain GET."
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "PDF titles Forty-First / 141 / Craft",
+   "date": "2026-12-23",
+   "result": "no matching file"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "title 'Confederate Military History'/'confederatemilit'; fullText 'Confederate Military History' (pdf)",
+   "date": "2026-12-24",
+   "result": "no Evans volume (only the owner's own research PDFs)"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=Confederate+military+history+Alabama",
+   "date": "2026-12-24",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final); catalog.hathitrust.org refused by proxy, 403 (final)"
+  },
+  {
+   "host": "www.loc.gov",
+   "url": "https://www.loc.gov/books/?q=... (title/author searches, JSON)",
+   "date": "2026-12-24",
+   "result": "200 but no Confederate Military History (Evans) item in results; one search 503, one 520, not retried"
+  },
+  {
+   "host": "www.gutenberg.org",
+   "url": "https://www.gutenberg.org/ebooks/search/?query=...",
+   "date": "2026-12-24",
+   "result": "only 'Confederate Military History - Volume 5 (of 12)' (text, not Alabama or Texas, no page images); Alabama search: no records"
+  },
+  {
+   "host": "ehistory.osu.edu",
+   "url": "https://ehistory.osu.edu/search?...",
+   "date": "2026-12-24",
+   "result": "HTTP 403 Cloudflare 'Just a moment' challenge (final)"
+  },
+  {
+   "host": "www.npshistory.com",
+   "url": "https://www.npshistory.com/cgi-bin/search.cgi?q=...",
+   "date": "2026-12-24",
+   "result": "404; no search endpoint; no CMH volume known there"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=%22painting+of+the+repulse%22&a=srchls&anyall1=phrase&lmt=ft",
+   "date": "2026-12-24",
+   "result": "HTTP 403, page titled 'Error - Blocked from HathiTrust' (final for this host; not retried)"
+  },
+  {
+   "host": "catalog.hathitrust.org",
+   "url": "https://catalog.hathitrust.org/Search/Home?lookfor=...",
+   "date": "2026-12-24",
+   "result": "connection rejected by the session proxy, HTTP 403 (host not allowed; final)"
+  },
+  {
+   "host": "ehistory.osu.edu",
+   "url": "https://ehistory.osu.edu/books/official-records",
+   "date": "2026-12-24",
+   "result": "HTTP 403 with a Cloudflare 'Just a moment' challenge (final for this host; not retried)"
+  },
+  {
+   "host": "www.loc.gov book search (three queries) and the item JSON of 12031586",
+   "url": "www.loc.gov book search (three queries) and the item JSON of 12031586",
+   "date": "2026-12-24",
+   "result": "two search requests timed out and two returned HTTP 503 (Service-Unavailable); one later search and the item JSONs returned 200; no challenge was met; the scans were then fetched from tile.loc.gov by one plain GET each"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "titles Bachelder / Descriptive key / repulse / rebellion / Official Records; fullText Bachelder and Chancellorsville (pdf)",
+   "date": "2026-12-24",
+   "result": "no matching volume: only the owner's own research reports (0.5 to 7 MB) and game-design volumes were returned"
+  }
+ ]
+}
