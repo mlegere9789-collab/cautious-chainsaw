@@ -2,7 +2,7 @@
 
 FP5 read a control sample of 500 lines (12 confirmed defects, 2.40 %) and the second readers named families that no rule caught. The probe scripts tools/bt/fp5_probe_<family>.py ran each family over every
 line of the 26 groups; every hit was read against the held text and the scan, the true faults were fixed (docs/battle-theatre/GOVERNANCE/horde/ws-kit/fp5/fix/APPLIED-PROBE-VERIFY.jsonl) and a rule
-stands at error when no hit is left in the 26 groups. Hits on the ids that the fix lanes D1 to D3 own were not touched; they are listed in fp5/fix/PROBE-HANDOVER.json, and the six rules that still fire on such an id
+stands at error when no hit is left in the 26 groups. Hits on the ids that the fix lanes D1 to D3 own were not touched; they are listed in fp5/fix/PROBE-HANDOVER.json, and the four rules that still fire on such an id
 are in FP5P_WARNING_CODES (warning) until the owner lane has fixed it (DEC-FP5P-RULES).
 
     FP5P_ROW_LABEL_PRINTED        F1: a note that says the text layer lacks, lost or misreads THIS row's label (a specific claim: 'lacks this row label', 'lost the row label of 5th Alabama') where the layer
@@ -42,8 +42,8 @@ CODES = ('FP5P_ROW_LABEL_PRINTED', 'FP5P_NOT_HELD_VOLUME_HELD', 'FP5P_CITE_OUTSI
 LINE_CODES = CODES
 GROUP_CODES = ()
 # the rules whose last hits are on lines that the fix lanes D1 to D3 own (fp5/fix/PROBE-HANDOVER.json) stay at warning until those lanes have fixed the lines; promote them (empty this tuple) on the merged tree
-# once the strict runs of cs-cav, cs-heth, us-2c-1d, us-2c-2d3d and us-cav show no FP5P_* warning
-FP5P_WARNING_CODES = ('FP5P_NOT_HELD_VOLUME_HELD', 'FP5P_SUM_FALSE', 'FP5P_REPORT_RANK', 'FP5P_BRIGADE_OF_OTHER_DIVISION', 'FP5P_QUOTE_HIDDEN_CLAUSE', 'FP5P_FALSE_SENTENCE')
+# once the strict runs of cs-cav, cs-heth and us-2c-1d show no FP5P_* warning (FP5P_SUM_FALSE and FP5P_NOT_HELD_VOLUME_HELD were promoted when the lane D1 landed us-cav:0137 and us-2c-2d3d:0230)
+FP5P_WARNING_CODES = ('FP5P_REPORT_RANK', 'FP5P_BRIGADE_OF_OTHER_DIVISION', 'FP5P_QUOTE_HIDDEN_CLAUSE', 'FP5P_FALSE_SENTENCE')
 
 # a claim about the whole table ('most row labels', 'the labels of three rows') is not a claim about this row
 GENERAL_RX = re.compile(r"\b(?:most|many|some|several|three rows|four rows|first (?:rows|four rows)|labels? of (?:the )?(?:three|four|five)|labels of|row labels|division labels)\b", re.I)
