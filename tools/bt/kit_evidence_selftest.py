@@ -963,6 +963,29 @@ def fp2u_tests():
        and cs(note='Doubleday, OR27-1-R029 pp. 245-257') == ['FP2U_FALSE_SENTENCE'] and not cs(note='Doubleday, OR27-1-R029 pp. 243-257'))
 
 
+def fp2c1_tests():
+    import kit_evidence_fp2c1 as Q
+    import kit_evidence_rules as RU
+
+    def cs(**kw):
+        o = {'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'us-1c:0473', 'printed_page': 12}
+        o.update(kw)
+        return [c for c, _m in Q.line_findings(o)]
+    ok('FP4 lane C1: the seven rules are in the contract and the rule codes; the one that still has hits in other lanes\' lines is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP4C1_WARNING_CODES else 'error') for c in Q.CODES))
+    ok('FP4C1_PAGE_NULL_SCAN_HELD: a line of a held volume of us-1c with a null page is a hit, a page or another group is not',
+       cs(printed_page=None) == ['FP4C1_PAGE_NULL_SCAN_HELD'] and not cs() and not cs(printed_page=None, id='us-2c-1d:0900') and not cs(printed_page=None, source_id='us-1c:0216'))
+    ok('FP4C1_BRACKET_MISREAD_SILENT / FP4C1_RANK_ABBR_LAYER_SILENT: a silent layer misprint is a hit, a note that names the layer is not',
+       cs(quote='Major [Clinton H.J Meneely, aide-de-camp') == ['FP4C1_BRACKET_MISREAD_SILENT'] and not cs(quote='Major [Clinton H.J Meneely, aide-de-camp', note='The text layer prints "[Clinton H.J" where the scan prints "[Clinton H.]".')
+       and cs(quote='Brig. Gten. James S. Wadsworth.') == ['FP4C1_RANK_ABBR_LAYER_SILENT'] and not cs(quote='Brig. Gen. James S. Wadsworth.'))
+    ok('FP4C1_DITTO_PRINTED_AS_RANK / FP4C1_SHARE_ALL_BAYONET_CHARGE / FP4C1_LABEL_OF_OTHER_ROW fire on their shape only',
+       cs(quote='William C. Phelps do. [As. Sur.] Aug. 4', note='the roll prints him as As. Sur. with a date') == ['FP4C1_DITTO_PRINTED_AS_RANK'] and not cs(quote='William C. Phelps do. [As. Sur.] Aug. 4', note='the rank cell prints a ditto, the roll prints him as As. Sur.')
+       and cs(kit_field='bayonet', quote='repulsed them by a bayonet charge', value={'weapons': [{'share': 'all'}]}) == ['FP4C1_SHARE_ALL_BAYONET_CHARGE'] and not cs(kit_field='bayonet', quote='repulsed them by a bayonet charge', value={'weapons': [{'share': None}]})
+       and cs(quote=']4-3tl Pennsylvania 1 1 20', value={'label_read': '149th Pennsylvania'}) == ['FP4C1_LABEL_OF_OTHER_ROW'] and not cs(quote=']4-3tl Pennsylvania 1 1 20', value={'label_read': '149th Pennsylvania'}, note='the label is the 143d Pennsylvania of the first row'))
+    ok('FP4C1_FALSE_SENTENCE fires on the rewritten sentence only',
+       cs(quote='The regiment was under command of Maj. Charles Northrup after my capture.', note='The quote and the text around it state no day; as_of is the span of the battle.') == ['FP4C1_FALSE_SENTENCE'] and not cs(quote='The regiment was under command of Maj. Charles Northrup after my capture.', note='The quote prints no day.'))
+
+
 def fp2x2_tests():
     import kit_evidence_fp2x2 as Q
     import kit_evidence_rules as RU
@@ -1107,6 +1130,35 @@ def fp2aa_tests():
        cs(quote_mode='image_row', quote='34th Georgia', value={'label_read': '24th Georgia'}) == ['FP2AA_ROW_ORDINAL_UNDISCLOSED']
        and not cs(quote_mode='image_row', quote='34th Georgia', note='the OCR prints 34th; the scan reads 24th', value={'label_read': '24th Georgia'})
        and not cs(quote_mode='image_row', quote='24th Georgia', value={'label_read': '24th Georgia'}))
+
+
+def fp2c4_tests():
+    import kit_evidence_fp2c4 as Q
+    import kit_evidence_rules as RU
+    ok('FP4 lane C4: the seven rules are in the contract and the rule codes; the three that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2C4_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'army-hq:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2C4_PAGE_NULL_SCAN_HELD: a null page on a line of a held source of the group is a hit, on another source or with a page it is not',
+       cs(source_id='FREMANTLE-1864', printed_page=None) == ['FP2C4_PAGE_NULL_SCAN_HELD'] and not cs(source_id='FREMANTLE-1864', printed_page=293) and not cs(source_id='SOME-OTHER', printed_page=None))
+    ok('FP2C4_QUOTE_GLITCH_NOTE_SILENT: a damaged word in an exact quote that no text names is a hit, named in the note or in ocr_corrected mode it is not',
+       cs(quote='3 enlisted men kiUed, and 24 wounded') == ['FP2C4_QUOTE_GLITCH_NOTE_SILENT'] and not cs(quote='3 enlisted men kiUed, and 24 wounded', note='the layer prints "kiUed" for killed')
+       and not cs(quote='3 enlisted men kiUed, and 24 wounded', quote_mode='ocr_corrected') and not cs(quote="Capt. McCartney and Lieut. McGilvery") and cs(quote='all im,pedimenta had been') == ['FP2C4_QUOTE_GLITCH_NOTE_SILENT'])
+    ok('FP2C4_UNIT_ONLY_BY_HEADING: the sentence on a line with an anchor is a hit unless the note says anchor',
+       cs(note='the unit is named only by the report heading (Twenty-sixth Wisconsin)', anchor=[{'text': 'x', 'offset': 1}]) == ['FP2C4_UNIT_ONLY_BY_HEADING']
+       and not cs(note='the unit is named only by the report heading (anchor)', anchor=[{'text': 'x', 'offset': 1}]) and not cs(note='the unit is named only by the report heading'))
+    ok('FP2C4_NOTE_FULLNAME_TWICE: two sentences are a hit, one is not',
+       cs(note='the full name is that of the organization table. The quote prints the surname; the full name Hans Boebel is that of the organization table (p. 164)') == ['FP2C4_NOTE_FULLNAME_TWICE']
+       and not cs(note='the full name Hans Boebel is that of the organization table (p. 164)'))
+    ok('FP2C4_NAME_MISREAD_NOTE_SILENT: a waiver naming the layer word beside a note that does not is a hit',
+       cs(note='x', waive_rules={'NAME_TOKEN_MISREAD': "the scan prints 'William' where the text layer prints 'WiUiam'."}) == ['FP2C4_NAME_MISREAD_NOTE_SILENT']
+       and not cs(note='The text layer prints "WiUiam" for William', waive_rules={'NAME_TOKEN_MISREAD': "the scan prints 'William' where the text layer prints 'WiUiam'."}))
+    ok('FP2C4_FALSE_SENTENCE fires on a rewritten false sentence and not on its true rewrite',
+       cs(note='the wagon trains were parked at Westminster during the battle') == ['FP2C4_FALSE_SENTENCE'] and cs(waive_rules={'ASOF_WIDE': 'the trains had been assembled by an unstated time and stayed there'}) == ['FP2C4_FALSE_SENTENCE']
+       and cs(note="the day of the figures themselves (Schenck's returns) is not printed") == ['FP2C4_FALSE_SENTENCE'] and not cs(note="the wagon trains 'had been assembled at Westminster' by an unstated time"))
+    ok('FP2C4_LEGIBLE_HEADING_DAMAGED: the sentence beside a damaged heading word is a hit, beside a clean heading it is not',
+       cs(quote='Col. WnMAM Gamble.', note='the quote is the nearest legible heading of the block') == ['FP2C4_LEGIBLE_HEADING_DAMAGED'] and not cs(quote='Capt. John C. Tidball.', note='the quote is the nearest legible heading of the block'))
 
 
 def fp2q_tests():
@@ -1502,10 +1554,12 @@ def main():
     fp2v_tests()
     fp2z_tests()
     fp2aa_tests()
+    fp2c4_tests()
     fp2y_tests()
     fp2c5_tests()
     fp2x2_tests()
     fp2u_tests()
+    fp2c1_tests()
     fp2w_tests()
     fp2q_tests()
     fp2r_tests()
