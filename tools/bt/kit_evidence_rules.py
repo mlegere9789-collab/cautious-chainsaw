@@ -116,15 +116,15 @@ RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 gr
 
 ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UNIT_DESIG (QC 18) stands at error: the 26 groups hold no unwaived hit (every line that carried the sentence was read against its source); rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
-ADVISORY = ADVISORY + ('FP1H_ORDINAL_LABEL_ND', 'FP1H_ALEXANDER_PAGE_ADDS', 'FP1H_EARLY_WAIVER_ONLY_DAY')     # FP1 lane H: hits remain in groups lane H does not own (cs-anderson, cs-early, us-1c; fp1/fix/FAMILIES-OTHER-H.json); the coordinator promotes them to error once those are fixed
+ADVISORY = ADVISORY + ('FP1H_ORDINAL_LABEL_ND',)     # FP1 lane H: us-1c still holds 4 hits (FAMILIES-OTHER-H.json); FP1H_ALEXANDER_PAGE_ADDS and FP1H_EARLY_WAIVER_ONLY_DAY were promoted to error by FP2 lane S (no hit in the 26 groups)
 ADVISORY = ADVISORY + ('FP2S_SURNAME_NOT_IN_QUOTE',)     # FP2 fix lane S: two lines of us-2c-2d3d (a group of another lane) hold a hit (fp2/fix/FAMILIES-OTHER-S.json); the coordinator promotes it by emptying FP2S_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 ADVISORY = ADVISORY + ('LABEL_READ_ORDINAL', 'VALUE_PRINTED_LAYER_MISPRINT', 'DAMAGED_QUOTE_NOTE_SILENT')     # FP1 lane G: other groups hold hits (FAMILIES-OTHER-G.json); the coordinator promotes them once the other lanes have landed
-ADVISORY = ADVISORY + ('SCAN_HELD_CLAIMED_UNHELD',)     # FP1 lane A: its hits stand in groups that lane A does not own (us-12c, us-2c-2d3d, us-3c-2d, us-5c); the coordinator promotes it to error after the other lanes land
+# SCAN_HELD_CLAIMED_UNHELD (FP1 lane A) was promoted to error by FP2 lane S: no hit in the 26 groups
 ADVISORY = ADVISORY + ('COMBINED_KINDS_UNPRINTED',)     # FP1 lane B: fires on six lines of other groups (fp1/fix/FAMILIES-OTHER-B.json); a warning until the coordinator promotes it
 ADVISORY = ADVISORY + ('SAME_FIGURE_TWO_UNITS', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')     # FP1 lane E: these four also fire in groups that lane E does not own (FAMILIES-OTHER-E.json): warnings until the owning lanes fix their hits; promote to errors afterwards
 ADVISORY = ADVISORY + ('NOTE_LINE_POINTER',)     # FP1 fix lane D: stands at warning in this lane because 7 lines of us-11c, us-1c and us-2c-2d3d (groups of other lanes) carry a pointer; the 3 groups of lane D hold none (promote to error when all lanes have landed)
-ADVISORY = ADVISORY + ('SCAN_HELD_WAIVER_FALSE', 'TIME_OF_DAY_NOTE_VS_BASIS')     # FP1 lane C: the hits that remain stand in groups of other lanes (us-1c:0407, us-2c-2d3d:0432, us-5c:0231; FAMILIES-OTHER-C.json); the coordinator promotes them to error when those lanes have landed
+# SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (FP1 lane C) were promoted to error by FP2 lane S: no hit in the 26 groups
 
 
 def level(code):
