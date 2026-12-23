@@ -1,0 +1,615 @@
+{
+ "_doc": "Lines of us-1c as origin/main-2hmypf held them before the FP3 lane T fixes (snapshot dfe8aee7 of 2026-12-23), the fixtures of tests/governance/test_kit_evidence_fp2t.py",
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "us-1c:0340",
+   "unit_id": "us-1c-3d-biddle-142pa",
+   "field": "officer",
+   "value": {
+    "name": "Charles H. Flagg",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "role": "staff",
+    "event": "killed",
+    "note": "List of officers killed in the Return of Casualties (OR27-1-R013 pp. 188-190, heading OFFICERS KILLED), by state and regiment. Rowley: Captain Flagg, acting assistant inspector-general of the division, killed on 3 July by a shell."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 190,
+   "offset": 618506,
+   "quote": "Capt. Charles H.Flagg, 142d Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 3 July: the list gives no day for the officer; the report of the Third Brigade (OR27-1) names 'Captain Flagg, assistant inspector-general (killed on July 3)'."
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0344",
+   "unit_id": "us-1c-3d-stone-143pa",
+   "field": "officer",
+   "value": {
+    "name": "Lyman R. Nicholson",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "role": "company",
+    "event": "mortally_wounded",
+    "note": "List of officers mortally wounded (OR27-1-R013 pp. 191-192, heading OFFICERS MORTALLY WOUNDED): rank and heading read on the scanned page (pdf page 215), where the OCR separates the ranks from the names."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 191,
+   "offset": 624113,
+   "quote": "Lieut. Lyman R. Nicholson, 143d Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 July: the list gives no day for the officer; Musser's report of the 143d (OR27-1-R064 p. 339), headed 'the battle of Gettysburg, July 1', names 'Lieut. Lyman R. Nicholson, wounded through the shoulder after leaving the peach orchard' in its account of the withdrawal of that day, and the regiment 'lost but slightly' on the remaining days; the list and the report both print the middle initial R (the text layer prints E. in the list). The report says wounded and the list of officers mortally wounded prints him among the mortally wounded: the two statements of what befell him are carried as alternatives of one conflict set, none chosen.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 215,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 215,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0344.png",
+     "sha256": "8549cc6f31f147ca27837070545ff5fa527512f554ccbe064469060b2146e1a3",
+     "box": [
+      880,
+      2150,
+      1540,
+      2228
+     ]
+    },
+    "ocr_reading": "Lieut. Lyman E. Nicholson, 143d Infantry.",
+    "printed_reading": "Lieut. Lyman R. Nicholson, 143d Infantry.",
+    "changes": [
+     {
+      "ocr": "E.",
+      "printed": "R.",
+      "kind": "name"
+     }
+    ]
+   },
+   "conflict": {
+    "key": "us-1c-3d-stone-143pa|officer|lyman_r_nicholson_event",
+    "alt": "B"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0272",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "strength",
+   "value": {
+    "low": 256,
+    "high": 256,
+    "men": "not_stated",
+    "scope": "121st Pennsylvania on 1 July",
+    "note": "Pennsylvania at Gettysburg (1914), vol. 2, account by Alexander Biddle: cartridges for 82 men were received after the battle. Fox prints 263. Biddle says that 256 'marched to Gettysburg in the morning' and does not name the kind of figure."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "PA-GB-1914-v2",
+   "part": null,
+   "report_id": "PA2-S007",
+   "printed_page": 666,
+   "offset": 224426,
+   "quote": "out of two hundred and fifty-six who marched to Gettysburg in the morning",
+   "conflict": {
+    "key": "us-1c-3d-biddle-121pa|strength|taken-into-action",
+    "alt": "A"
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 224923,
+     "text": "on that memorable 1st of July, 1863"
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0155",
+   "unit_id": "us-1c-1d-cutler-147ny",
+   "field": "strength",
+   "value": {
+    "low": 380,
+    "high": 380,
+    "men": "officers_and_men",
+    "scope": "147th New York, first day (the loss quoted is that of the first half hour)",
+    "text_figure": "207 out of 380 men and officers",
+    "note": "Cutler, 9 July 1863 (p. 282); Doubleday quotes it as 207 killed and wounded out of 380."
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R037",
+   "printed_page": 282,
+   "offset": 963887,
+   "quote": "207 out of 380 men and'ofiicers within half an hour",
+   "anchor": [
+    {
+     "text": "York Volunteers, One hundred and forty-seventh New York Volunteers, and the",
+     "offset": 961982
+    },
+    {
+     "text": "the rear - moved from camp early on the 1st instant (being the leading brigade of the corps)",
+     "offset": 961505
+    }
+   ],
+   "note": "Cutler, 9 July 1863 (OR27-1-R037 p. 282): the quote's 'this gallant regiment' is the 147th New York named in the sentences before it ('The One hundred and forty-seventh did not receive the order ...'); neither the quote nor an anchor names the regiment alone (the anchors are the brigade's list of regiments and the opening of the report), so the line is inferred."
+  }
+ ],
+ "neg_day": [
+  {
+   "type": "evidence",
+   "id": "us-1c:0028",
+   "unit_id": "us-1c-3d-stone",
+   "field": "commander",
+   "value": {
+    "name": "Stone",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade",
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "wounded severely, carried into the barn"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 332,
+   "offset": 1148055,
+   "quote": "About this time Colonel Stone was wounded severely, and was carried into the barn before spoken of. The command then devolved upon me.",
+   "note": "The quote and the text around it state no day. Day: the quote lies in the 1 July narrative of the report (the report names July 1 and June 30 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0113",
+   "unit_id": "us-1c-3d-stone-149pa",
+   "field": "commander",
+   "value": {
+    "name": "Dwight",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-01",
+     "detail": "wounded; Captain Glenn commanded the regiment after Lieutenant-Colonel Dwight and Acting Maj. John Irvin had been wounded"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R063",
+   "printed_page": 336,
+   "offset": 1165938,
+   "quote": "Captain Glenn, commanding the One hundred and forty-ninth after Lieutenant-Colonel Dwight and Acting Maj. John Irvin, in the fearless discharge of their duties, had been wounded",
+   "note": "The sentence before the quote speaks of the withdrawal \"on the first day\"; the quoted clause does not date the change of command and the text names no other day, so as_of is 1 July 1863."
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0349",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "officer",
+   "value": {
+    "name": "T. Chamberlain",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "role": "field",
+    "event": "wounded",
+    "note": "Col. Wister, 12 September 1863 (p. 333); Doubleday: Major Chamberlain wounded."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 333,
+   "offset": 1149649,
+   "quote": "Maj. T. Chamberlain, commanding left wing One hundred and fiftieth Regiment, through left breast and shoulder",
+   "note": "Day: the passage belongs to the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0350",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "officer",
+   "value": {
+    "name": "R. L. Ashurst",
+    "rank": "Adjutant",
+    "rank_printed": "Adjt.",
+    "role": "staff",
+    "event": "wounded",
+    "note": "Col. Wister, 12 September 1863 (p. 333)."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 333,
+   "offset": 1149926,
+   "quote": "Adjt. R. L. Ashurst, One hundred and fiftieth Regiment, through- the arm",
+   "note": "Day: the passage belongs to the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  }
+ ],
+ "no_day_printed": {
+  "type": "evidence",
+  "id": "us-1c:0107",
+  "unit_id": "us-1c-3d-biddle-151pa",
+  "field": "commander",
+  "value": {
+   "name": "Owens",
+   "rank": "Captain",
+   "rank_printed": "Capt.",
+   "order": 2,
+   "role": "commanding the regiment",
+   "from": "1863-07-02",
+   "to": "1863-07-03"
+  },
+  "basis": "report_text",
+  "tier": "inferred",
+  "as_of": "1863-07-02/1863-07-03",
+  "source_id": "OR27-1",
+  "part": 1,
+  "report_id": "OR27-1-R060",
+  "printed_page": 328,
+  "offset": 1132805,
+  "quote": "Two captains remained, one of whom (Captain Owens, of Company D) commanded the regiment during the second and third days of the battle.",
+  "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day (the report names other days near the quotation for other matter); as_of is 2 to 3 July 1863, the span the statement describes. The report prints the surname only (no given name).",
+  "waive_rules": {
+   "ASOF_WIDE": "the quote itself states the span: Captain Owens commanded the regiment 'during the second and third days of the battle'; the checker reads only the 'third day' of the sentence after"
+  }
+ },
+ "engaged_rolls": {
+  "type": "evidence",
+  "id": "us-1c:0150",
+  "unit_id": "us-1c-1d-meredith",
+  "field": "strength",
+  "value": {
+   "low": 1883,
+   "high": 1883,
+   "men": "not_stated",
+   "scope": "Iron Brigade, five regiments",
+   "text_figure": "1,883 engaged",
+   "note": "Fox, Regimental Losses (1889), chapter on famous brigades: the engaged figure is Fox's, a compilation from the rolls; the casualty total 1,153 equals the total of the Union return of casualties."
+  },
+  "basis": "taken_into_action",
+  "basis_note": "Fox compilation",
+  "tier": "documented",
+  "as_of": "1863-07-01/1863-07-03",
+  "source_id": "FOX-1889",
+  "part": null,
+  "report_id": "FOX-S002",
+  "printed_page": 117,
+  "offset": 463475,
+  "quote": "the five regi ments were engaged, losing 162 killed, 724 wounded, and 267 missing ; a total of 1,153 casual ties, out of 1,883 engaged, or 61 percent.",
+  "anchor": [
+   {
+    "text": "At Gettysburg, General Meredith commanding,",
+    "offset": 463426
+   }
+  ],
+  "note": "The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863."
+ },
+ "scope_day": {
+  "type": "evidence",
+  "id": "us-1c:0361",
+  "unit_id": "us-1c-2d-baxter-90pa",
+  "field": "strength",
+  "value": {
+   "low": 208,
+   "high": 208,
+   "men": "officers_and_men",
+   "scope": "90th Pennsylvania on 1 July",
+   "text_figure": "two hundred and eight officers and men"
+  },
+  "basis": "taken_into_action",
+  "tier": "inferred",
+  "as_of": "1863-07-01",
+  "source_id": "PA-GB-1914a",
+  "part": null,
+  "report_id": "PA1B-S029",
+  "printed_page": 499,
+  "offset": 1707590,
+  "quote": "The statistics of the War Department show that you entered the fight with two hundred and eight officers and men, and after a contest of three hours, exhausted your cartridges.",
+  "note": "Pennsylvania at Gettysburg (1914), vol. 1, address at the dedication of the 90th Pennsylvania monument, 3 September 1888; casualties \"ninety-four\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 1 July 1863: the scope of this line names the day."
+ },
+ "marker": {
+  "type": "evidence",
+  "id": "us-1c:0398",
+  "unit_id": "us-1c-2d-paul-16me",
+  "field": "strength",
+  "value": {
+   "low": 275,
+   "high": 275,
+   "men": "not_stated",
+   "scope": "16th Maine, 1 July",
+   "text_figure": "275 engaged",
+   "note": "Monument inscription; per the volume, present for duty at the last roll-call before the battle."
+  },
+  "basis": "taken_into_action",
+  "tier": "documented",
+  "as_of": "1863-07-01",
+  "source_id": "ME-GB-1898",
+  "part": null,
+  "report_id": "ME-S002",
+  "printed_page": 42,
+  "offset": 118849,
+  "quote": "It lost on THIS field, KILLED 11, WOUNDED 62, CAPTURED 159 OUT OF 275 ENGAGED.",
+  "note": "Maine at Gettysburg (1898), inscription of the monument on the Mummasburg road; the volume says elsewhere that the inscription's numbers are those present for duty at the last roll-call before the battle, and that its list of participants has 100 men and 6 officers more.",
+  "anchor": [
+   {
+    "text": "m., by the 16th Maine Infantry, 1st Brio.",
+    "offset": 118536
+   },
+   {
+    "text": "inscription: Position Held July 1, 1863, AT 4 o'clock p. m., by the",
+    "offset": 118467
+   }
+  ]
+ },
+ "dateline": [
+  {
+   "type": "evidence",
+   "id": "us-1c:0028",
+   "unit_id": "us-1c-3d-stone",
+   "field": "commander",
+   "value": {
+    "name": "Stone",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade",
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "wounded severely, carried into the barn"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 332,
+   "offset": 1148055,
+   "quote": "About this time Colonel Stone was wounded severely, and was carried into the barn before spoken of. The command then devolved upon me.",
+   "note": "The quote and the text around it state no day. Day: the quote lies in the 1 July narrative of the report (the report names July 1 and June 30 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0029",
+   "unit_id": "us-1c-3d-stone",
+   "field": "commander",
+   "value": {
+    "name": "Langhorne Wister",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "commanding the brigade",
+    "from": null,
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "wounded in the mouth; sent word to Col. Dana to take command; he took the brigade after Col. Stone was wounded"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 333,
+   "offset": 1150012,
+   "quote": "Five minutes after, I was wounded in the mouth, which made it impossible for me longer to command ; consequently I sent word to Coi. E. L. Dana to take command of the brigade.",
+   "note": "The report's opening sentence names the action of July 1, 2, and 3; the narrative in which the quote stands is that of 1 July (march at 9.30 a. m. on July 1, Stone wounded, Wister wounded, Dana takes command), and July 2 and 3 are narrated only after the quote. The quote does not print Langhorne Wister; the man is read from the heading of the report (the second anchor: 'Report of Col. Langhorne Wister ... commanding Second Brigade') and from the first person of the sentence ('I was wounded'). The quote and the text around it state no day.",
+   "anchor": [
+    {
+     "text": "this time Colonel Stone was wounded severely,",
+     "offset": 1148062
+    },
+    {
+     "text": "Report of Col. Langhorne Wister, One hv/ndred and fiftieth Pennsylvania infantry, comraa/nding Second Brigade.",
+     "offset": 1143692
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0148",
+   "unit_id": "us-1c-3d-stone",
+   "field": "strength",
+   "value": {
+    "low": 1300,
+    "high": 1300,
+    "men": "not_stated",
+    "text_figure": "1,300 men",
+    "note": "Col. Wister, 12 September 1863 (p. 334). Col. Dana gives 1,315."
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 334,
+   "offset": 1155814,
+   "quote": "The brigade went into action with 1,300 men.",
+   "conflict": {
+    "key": "us-1c-3d-stone|strength|taken-into-action",
+    "alt": "A"
+   },
+   "anchor": [
+    {
+     "text": "staff of Colonel Stone, and afterward of",
+     "offset": 1155393
+    }
+   ],
+   "note": "The report is headed 'the battle of Gettysburg on July 1, 2, and 3' (p. 331); the figure states the strength with which the brigade went into action, and the report's narrative of the march to the field begins 'On the morning of July 1'. Day: 1 July, read from the narrative, not from a token beside the quote (Dana's figure for the same brigade, OR27-1-R063 p. 338, is stated for 1 July: 'The brigade went into action July 1 with 1,315 men').",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1",
+     "context": {
+      "offset": 1143904,
+      "text": "September 13, 1863."
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0349",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "officer",
+   "value": {
+    "name": "T. Chamberlain",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "role": "field",
+    "event": "wounded",
+    "note": "Col. Wister, 12 September 1863 (p. 333); Doubleday: Major Chamberlain wounded."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 333,
+   "offset": 1149649,
+   "quote": "Maj. T. Chamberlain, commanding left wing One hundred and fiftieth Regiment, through left breast and shoulder",
+   "note": "Day: the passage belongs to the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0350",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "officer",
+   "value": {
+    "name": "R. L. Ashurst",
+    "rank": "Adjutant",
+    "rank_printed": "Adjt.",
+    "role": "staff",
+    "event": "wounded",
+    "note": "Col. Wister, 12 September 1863 (p. 333)."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R062",
+   "printed_page": 333,
+   "offset": 1149926,
+   "quote": "Adjt. R. L. Ashurst, One hundred and fiftieth Regiment, through- the arm",
+   "note": "Day: the passage belongs to the report's narrative of the first day (the report names July 1 earlier and no later day before the quote).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1144570,
+     "text": "On the morning of July 1, at about 9.30 o'clock, it took up its line of march for Gettysburg.",
+     "context": {
+      "offset": 1143881,
+      "text": "Rappahannock, Va. ,. September 13, 1863. Colonel: I have"
+     }
+    }
+   ]
+  }
+ ]
+}
