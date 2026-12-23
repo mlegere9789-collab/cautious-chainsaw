@@ -1,0 +1,36 @@
+{
+ "batch": "b015",
+ "lines": 68,
+ "sample": "all chg (lines edited by the FP1 fix lanes)",
+ "counts": {
+  "ok": 56,
+  "defect": 4,
+  "borderline": 8,
+  "unreadable": 0
+ },
+ "defect_ids": {
+  "us-6c:0249": "value note 'winter 1861-62' for the first arming is not printed (history prints no season/date of issue)",
+  "cs-anderson:0196": "note cites 'the rank of the table (OR27-2 pp. 631, 633)': those pages are Lang's report with no table or rank; the rank is printed in the same CMH volume p.149 ('Brigadier-General Perry')",
+  "cs-anderson:0192": "note says the chapter's ordinals count the regiment's days in action; the same paragraph's 'second day' (Gardner) and 'third day' (Fleming) are calendar days, so the 'first day' simply disagrees with Lang's letter (2 July)",
+  "cs-anderson:0229": "as_of/scope 2-3 July too wide: the brigade was not engaged on 3 July (CMH XI p.155; OR27-2-R539 p.625); the waiver reason 'the figure covers both days' is not printed"
+ },
+ "borderline_ids": {
+  "us-6c:0250": "note says the 7 Feb 1864 paragraph is 'two paragraphs above' (it is the paragraph directly above)",
+  "us-6c:0255": "as_of 1 June-31 July 1862 narrower than 'the Peninsular campaign and the change of base' the passage names (West Point, May, in the preceding paragraph)",
+  "us-3c-1d:0245": "the 339 present / 21 officers figure printed in the same sentence is in no line of the unit",
+  "us-3c-1d:0255": "share 'rare' for the Kearny Badge is not printed",
+  "army-hq:0105": "share 'some' for home-made hats and caps is not printed",
+  "army-hq:0095": "printed drops 'some of those' (blue pants 'some of those, doubtless, left by Milroy')",
+  "army-hq:0204": "as_of is the letter date (15 July), the nursing days are not given",
+  "army-hq:0191": "detail drops 'to the number of one hundred' and 'Michigan' printed in the anchors"
+ },
+ "unreadable": [],
+ "digits_not_scanned": [
+  "cs-pickett:0159",
+  "us-3c-1d:0464",
+  "cs-anderson:0229"
+ ],
+ "digits_not_scanned_reason": "no scan held of VT-GB-1914, VT-MON-1890 or the CMH extended-edition Alabama volume (all three lines are in qc25/SCANLESS-FIGURES.json); text-layer digits read, cross-checks given in each verdict",
+ "method": "batch lines compared byte-for-byte with the frozen snapshot e335c614 (0 diffs); every quote located in the held text layer at its offset (whitespace-collapsed) with 800-4,500 characters of context before and after; page heads checked; 300/250/200 dpi renders read by eye for SHSP vol.4 pp.39 and 245, SHSP vol.5 pp.166, 269, 294, 300, CMH XI pp.152, 155, 156, PA-GB-1914a pp.544-545, Banes p.174, OR27-1 p.177, OR27-2 pp.333, 343, 564, 631, 633, 337; OR27-1/OR27-2 cross-citations (R108, R148, R467, R470, R506, R530, R536, R537, R539, R545, R424, ORSER3-v2 Act of 17 July 1862 and G.O. 91) checked in the held texts; Benedict, Vermont in the Civil War vol.2 pp.769, 774 and PA-GB-1904 checked for the cross-references of us-3c-1d:0464 and us-2c-2d3d:0150",
+ "note": "scan renders were kept in the private scratchpad and deleted"
+}
