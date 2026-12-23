@@ -1,0 +1,545 @@
+{
+ "_doc": "Lines of us-1c and us-12c as the snapshot before the FP2 lane P fixes held them (the defect lines), with their declared source line (us-1c:0488) and live lines that the rules must not hit (us-1c:0152, 0655, 0573, 0700).",
+ "lines": {
+  "us-1c:0152": {
+   "type": "evidence",
+   "id": "us-1c:0152",
+   "unit_id": "us-1c-1d-meredith-24mi",
+   "field": "strength",
+   "value": {
+    "low": 496,
+    "high": 496,
+    "men": "officers_and_men",
+    "scope": "24th Michigan on 1 July",
+    "officers": 28,
+    "enlisted": 468,
+    "note": "Col. Morrow, 22 February 1864 (p. 269); the OCR prints line officers 34 and the total 49ft; the scan reads 24 and 496 and the rows add up (3+1+24+468=496). Fox's table of regimental losses prints the same 496 engaged."
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R033",
+   "printed_page": 269,
+   "offset": 915820,
+   "quote": "The strength of the regiment on July 1 was as follows: Field officers 3 Staff officers 1 Line officers 24 Non-commissioned officers and privates 468 Total 496",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 150
+   },
+   "waive_numbers": "officers 28 is the sum of the printed field (3), staff (1) and line (24) officers",
+   "anchor": [
+    {
+     "text": "line of the Twenty-fourth Michigan curved a little",
+     "offset": 910222
+    }
+   ]
+  },
+  "us-1c:0272": {
+   "type": "evidence",
+   "id": "us-1c:0272",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "strength",
+   "value": {
+    "low": 256,
+    "high": 256,
+    "men": "not_stated",
+    "scope": "121st Pennsylvania on 1 July",
+    "note": "Pennsylvania at Gettysburg (1914), vol. 2, account by Alexander Biddle: cartridges for 82 men were received after the battle. Fox prints 263."
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "PA-GB-1914-v2",
+   "part": null,
+   "report_id": "PA2-S007",
+   "printed_page": 666,
+   "offset": 224426,
+   "quote": "out of two hundred and fifty-six who marched to Gettysburg in the morning",
+   "conflict": {
+    "key": "us-1c-3d-biddle-121pa|strength|taken-into-action",
+    "alt": "A"
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 224923,
+     "text": "on that memorable 1st of July, 1863"
+    }
+   ]
+  },
+  "us-1c:0454": {
+   "type": "evidence",
+   "id": "us-1c:0454",
+   "unit_id": "us-1c-1d-meredith-6wi",
+   "field": "strength",
+   "value": {
+    "low": 340,
+    "high": 340,
+    "men": "officers_and_men",
+    "scope": "6th Wisconsin marching in the column on the morning of 1 July",
+    "text_figure": "three hundred and forty officers and enlisted men",
+    "note": "Dawes, Service with the Sixth Wisconsin (1890), the chapter on Gettysburg. He adds that the brigade guard, two officers and one hundred men, marched immediately behind the regiment and was assigned to it when it became engaged."
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0215",
+   "part": null,
+   "printed_page": null,
+   "offset": 421022,
+   "quote": "Three hundred and forty officers and enlisted men marched in the ranks of the regiment.",
+   "anchor": [
+    {
+     "text": "the sixth Wisconsin was the last",
+     "offset": 420673
+    },
+    {
+     "text": "corps marched toward Gettysburg on the morning of July first, 1863, the sixth Wisconsin was the last regiment",
+     "offset": 420594
+    }
+   ]
+  },
+  "us-1c:0459": {
+   "type": "evidence",
+   "id": "us-1c:0459",
+   "unit_id": "us-1c-1d-cutler-76ny",
+   "field": "strength",
+   "value": {
+    "low": 370,
+    "high": 370,
+    "men": "officers_and_men",
+    "scope": "76th New York, first half hour on 1 July",
+    "officers": 24,
+    "enlisted": 346,
+    "note": "Address of Col. John B. Bachelder at the dedication of the regiment's monument, printed in New York at Gettysburg vol. 2 (p. 616)."
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S013",
+   "printed_page": 616,
+   "offset": 488840,
+   "quote": "though numbering only 346 men and 24 officers, it had 2 officers and 30 men killed outright",
+   "conflict": {
+    "key": "us-1c-1d-cutler-76ny|strength|taken-into-action",
+    "alt": "B"
+   },
+   "anchor": [
+    {
+     "text": "hour, while the Seventy-sixth New York stood on this",
+     "offset": 488769
+    }
+   ],
+   "note": "as_of is 1 July 1863: the scope of this line names the day.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The day 1 July 1863 is printed in the monument inscription as 'July i, 1863' (OCR 'i' for '1') about 16,000 characters before the quote; the rule does not read the OCR 'i'."
+   }
+  },
+  "us-1c:0488": {
+   "type": "source",
+   "id": "us-1c:0488",
+   "title": "Two Reunions of the 142d Regiment, Pa. Vols., including a history of the regiment (Warren, 1890)",
+   "class": "regimental_or_state_history",
+   "local_path": "tmp/kit-us-1c/lib/tworeunionsof00warr/tworeunionsof00warr_djvu.txt",
+   "sha256": "afd4fb2389e9b5501e0e8dee620e1a570ea6022a37950611fb791867bb9ae4ad",
+   "url": "https://archive.org/details/tworeunionsof00warr",
+   "note": "OCR text of the archive.org item tworeunionsof00warr, fetched 2026-11-15; the author was a captain of the 142nd Pennsylvania at Gettysburg and later its colonel; no page model"
+  },
+  "us-1c:0498": {
+   "type": "evidence",
+   "id": "us-1c:0498",
+   "unit_id": "us-1c",
+   "field": "strength",
+   "value": {
+    "low": 2500,
+    "high": 2500,
+    "men": "not_stated",
+    "scope": "First Corps left at the end of 1 July",
+    "text_figure": "only about 2,500 were left",
+    "note": "Warren, 1889, after the retreat to Cemetery Hill on 1 July (no hour printed; the next sentence says 'That night'); Doubleday: reduced at the close of the engagement to about 2,450."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0488",
+   "part": null,
+   "printed_page": null,
+   "offset": 47866,
+   "quote": "and now only about 2,500 were left.",
+   "anchor": [
+    {
+     "text": "Reynolds in command, and",
+     "offset": 45551
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "note": "No hour is printed; the text gives the end of the first day, so as_of is the date alone.",
+   "moment": "later in the day",
+   "distinct_basis": "This is the strength remaining at the close of the first day, a different quantity from the strength taken into the battle; it is stated by Warren (2,500) and by Doubleday (2,450) and the two are alternatives to each other.",
+   "conflict": {
+    "key": "us-1c|strength|left-at-end-of-1-july",
+    "alt": "B"
+   }
+  },
+  "us-1c:0572": {
+   "type": "evidence",
+   "id": "us-1c:0572",
+   "unit_id": "us-1c-1d-meredith-24mi",
+   "field": "officer",
+   "value": {
+    "name": "Dillon",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "role": "company",
+    "company": null,
+    "event": "other",
+    "note": "commanded his company in the skirmish line in front of McPherson's woods; no given name is printed"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R033",
+   "printed_page": 271,
+   "offset": 921673,
+   "quote": "Captain Dillon commanded his company with skill, and behaved Tery handsomely in skirmishing in front of McPherson's woods.",
+   "anchor": [
+    {
+     "text": "line of the Twenty-fourth Michigan curved a little",
+     "offset": 910222
+    },
+    {
+     "text": "the part taken by the Twenty-fourth Michigan Volunteers in the battle of Gettysburg",
+     "offset": 907222
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. Morrow's report is headed as the report of the part taken by the Twenty-fourth Michigan in the battle of Gettysburg, July 1, 1863, and this passage is the commendation of the officers and men of that engagement, so as_of is 1 July.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 917453,
+     "text": "During the engagement of the 1st, the flag was carried by no less than nine persons, four of the number",
+     "context": {
+      "offset": 907290,
+      "text": "the battle of Gettysburg, July 1, 1863, and the events"
+     }
+    }
+   ]
+  },
+  "us-1c:0573": {
+   "type": "evidence",
+   "id": "us-1c:0573",
+   "unit_id": "us-1c-1d-meredith-24mi",
+   "field": "officer",
+   "value": {
+    "name": "Dempsey",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenant",
+    "role": "company",
+    "company": null,
+    "event": "other",
+    "note": "conspicuous in the charge across Willoughby Run; no given name is printed"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R033",
+   "printed_page": 271,
+   "offset": 921885,
+   "quote": "Lieutenant Dempsey was conspicuous for his gallantry in the charge across Willoughby's Run.",
+   "anchor": [
+    {
+     "text": "line of the Twenty-fourth Michigan curved a little",
+     "offset": 910222
+    },
+    {
+     "text": "the part taken by the Twenty-fourth Michigan Volunteers in the battle of Gettysburg",
+     "offset": 907222
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. Morrow's report is headed as the report of the part taken by the Twenty-fourth Michigan in the battle of Gettysburg, July 1, 1863, and this passage is the commendation of the officers and men of that engagement, so as_of is 1 July.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 917453,
+     "text": "During the engagement of the 1st, the flag was carried by no less than nine persons, four of the number",
+     "context": {
+      "offset": 907290,
+      "text": "the battle of Gettysburg, July 1, 1863, and the events"
+     }
+    }
+   ]
+  },
+  "us-1c:0638": {
+   "type": "evidence",
+   "id": "us-1c:0638",
+   "unit_id": "us-1c-3d-stannard",
+   "field": "officer",
+   "value": {
+    "name": "William H. Hill",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "assistant adjutant-general of Stannard's staff"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R069",
+   "printed_page": 350,
+   "offset": 1214975,
+   "quote": "The members of my staff - Capt. William H. Hill, assistant adjutant-general; Lieuts. George W. Hooker and G. G. Benedict, aidesde-camp; Lieutenant [Francis G.] Clark, provost-marshal, and Lieut. S. F. Prentiss, ordnance officer - executed all my orders with the utmost promptness, and by their coolness under fire and good example contributed essentially to the success of the day.",
+   "anchor": [
+    {
+     "text": "Gen. George J. Stannard, U. S. Army,",
+     "offset": 1207210
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the span the statement describes, not a day the report prints near the quotation.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1209482,
+     "text": "After the opening of the battle of July 2, the left wing of the Thirteenth Regiment, under command of Lieutenant-",
+     "context": {
+      "offset": 1207347,
+      "text": "Gettysburg, Pa., July 4, 1863. Sir: I have"
+     }
+    },
+    {
+     "day": "1863-07-03",
+     "offset": 1211176,
+     "text": "At about 4 o'clock on the morning of the 3d, the enemy commenced a vigorous artillery attack, which continued for a",
+     "context": {
+      "offset": 1207338,
+      "text": "Corps, Gettysburg, Pa., July 4, 1863. Sir: I have"
+     }
+    }
+   ]
+  },
+  "us-1c:0648": {
+   "type": "evidence",
+   "id": "us-1c:0648",
+   "unit_id": "us-1c-1d-meredith-24mi",
+   "field": "officer",
+   "value": {
+    "name": "Richard S. Dillon",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "role": "company",
+    "company": null,
+    "event": "wounded",
+    "note": "severely in the leg (the list, p. 270); p. 271 prints 'Captain Dillon commanded his company with skill, and behaved very handsomely in skirmishing in front of McPherson's woods'"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R033",
+   "printed_page": 270,
+   "offset": 917840,
+   "quote": "Capt. William H. Rexford, severely in leg ; Capt. William W. Wight, slightly in leg ; Capt. William Hutchinson, contusion on leg ; Capt. Richard S. Dillon, severely in leg ; Capt. Charles A. Hoyt, severely in leg ;",
+   "supersedes": "us-1c:0572",
+   "anchor": [
+    {
+     "text": "line of the Twenty-fourth Michigan curved a little",
+     "offset": 910222
+    },
+    {
+     "text": "the 1st, the flag was carried by no less than",
+     "offset": 917482
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred."
+  },
+  "us-1c:0655": {
+   "type": "evidence",
+   "id": "us-1c:0655",
+   "unit_id": "us-1c-1d-meredith-24mi",
+   "field": "officer",
+   "value": {
+    "name": "Michael Dempsey",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "role": "company",
+    "company": null,
+    "event": "wounded",
+    "note": "slightly wounded (the list of the officers wounded)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R033",
+   "printed_page": 270,
+   "offset": 918091,
+   "quote": "Lieut. John M. Farland, wounded by fall; Lieut. William R. Dodsley, slightly wounded; Lieut. Abraham Earnshaw, wounded in side; Lieut. Frederick A. Buhl, severely in thigh; Lieut. Edwin E. Norton, slightly; Lieut. Michael Dempsey, slightly.",
+   "anchor": [
+    {
+     "text": "line of the Twenty-fourth Michigan curved a little",
+     "offset": 910222
+    },
+    {
+     "text": "Ernest, and William Kelly. During the engagement of the 1st, the flag was carried by no less than",
+     "offset": 917422
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred."
+  },
+  "us-1c:0700": {
+   "type": "evidence",
+   "id": "us-1c:0700",
+   "unit_id": "us-1c-1d-cutler-56pa",
+   "field": "strength",
+   "value": {
+    "low": 310,
+    "high": 310,
+    "men": "officers_and_men",
+    "officers": 21,
+    "enlisted": 289,
+    "scope": "56th Pennsylvania on 28 April 1863, the start of the Chancellorsville campaign",
+    "text_figure": "twenty-one officers, and two hundred and eighty-nine enlisted men",
+    "note": "Bates, Fifty-sixth Regiment (printed p. 219): the regiment \"now numbered\" these at its bivouac on the Rappahannock; the passage does not say what kind of figure \"numbered\" is; it is not a figure of 1 July."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-04-28",
+   "source_id": "us-1c:0687",
+   "part": null,
+   "printed_page": null,
+   "offset": 1155881,
+   "quote": "The regiment now numbered twenty -one ofiBcers, and two hundred and eighty -nine enlisted men.",
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. The second anchor prints 'On the 2Sth of AprQ, the regiment moved on the Chancellorsville campaign, and bivouacked at night, on the banks of the Rappahannock' (the text layer damages the digit; the next sentences are the quote and 'Early on the morning of the 29th'; no scan of the volume is held, so the 28 is read from that sequence): as_of is 28 April 1863.",
+   "anchor": [
+    {
+     "text": "Meredith, commanding the Fifty-sixth Pennsylvania, will furnish, from his regiment, a guard for the property of ]Mi-. L.",
+     "offset": 1145657
+    },
+    {
+     "text": "succeed him. On the 2Sth of AprQ, the regiment moved on the Chancellorsville campaign, and bivouacked at night, on the",
+     "offset": 1155683
+    }
+   ]
+  },
+  "us-12c:0162": {
+   "type": "evidence",
+   "id": "us-12c:0162",
+   "unit_id": "us-12c-2d-kane",
+   "field": "strength",
+   "value": {
+    "low": 652,
+    "high": 652,
+    "men": "not_stated",
+    "scope": "Second Brigade"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R302",
+   "printed_page": 847,
+   "offset": 2984001,
+   "quote": "The whole number of men of my brigade who were in this action was 652.",
+   "note": "Kane's report; Geary's table gives 48 officers and 652 enlisted men. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "Gen. Thomas L. Kane, U. S. Army,",
+     "offset": 2979898
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 2980324,
+     "text": "I assumed command at 6 a. m. on the morning of the 2d instant, communication with the army having been cut off so completely",
+     "context": {
+      "offset": 2980023,
+      "text": ", Near Littlestown, Pa., July 6, 1863. Captain: I respectfully"
+     }
+    },
+    {
+     "day": "1863-07-03",
+     "offset": 2982305,
+     "text": "The attack in force upon us commenced at 3.30 a. m., July 3.",
+     "context": {
+      "offset": 2980033,
+      "text": "Littlestown, Pa., July 6, 1863. Captain: I respectfully"
+     }
+    }
+   ]
+  },
+  "us-12c:0167": {
+   "type": "evidence",
+   "id": "us-12c:0167",
+   "unit_id": "us-12c-2d-greene-60ny",
+   "field": "strength",
+   "value": {
+    "low": 255,
+    "high": 255,
+    "men": "enlisted_only",
+    "scope": "regiment",
+    "enlisted": 255,
+    "officers": 18
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R308",
+   "printed_page": 861,
+   "offset": 3032299,
+   "quote": "There was occasional firing by our regimental line until the break of day, July 3, when, with the exception of a reply to rebel sharpshooters, the firing ceased. We could then see large numbers of theenemy's dead within less than 50 feet of our line. My men numbered 255 and 16 line officers, 1 adjutant, 1 field officer (Lieutenant-Colonel Redington on July 2 being brigade officer of the day, but after the picket and skirmishers came in did not report tome during the engagement, only",
+   "note": "Godard's report: 255 men, 16 line officers, the adjutant and one field officer (Lieutenant-Colonel Redington, who was brigade officer of the day, did not report to him during the engagement). The report is headed \"at the battle of Gettysburg, Pa., July 2 and 3\" and begins with the regiment in line of battle on July 2 at about 6 a.m.; the sentence gives the men who numbered at that time, so as_of is 2 to 3 July 1863. The officers entered are the 16 line officers, the adjutant and one field officer.",
+   "anchor": [
+    {
+     "text": "condition of the Sixtieth Regiment New York Volunteers, under my",
+     "offset": 3029065
+    }
+   ],
+   "waive_numbers": "18 is the sum of the 16 line officers, 1 adjutant and 1 field officer that the report prints apart; it states no total of officers"
+  }
+ },
+ "groups": {
+  "citation": [
+   "us-1c:0498"
+  ],
+  "supersede": [
+   "us-1c:0648"
+  ],
+  "span": [
+   "us-1c:0638",
+   "us-12c:0162"
+  ],
+  "kind": [
+   "us-1c:0272",
+   "us-1c:0454",
+   "us-1c:0459"
+  ],
+  "clean": [
+   "us-1c:0152",
+   "us-1c:0655",
+   "us-1c:0700",
+   "us-12c:0167"
+  ]
+ }
+}

@@ -36,7 +36,7 @@ class Rules(unittest.TestCase):
     def test_levels(self):
         self.assertEqual(RU.level('NOTE_REANCHORED'), 'error')
         self.assertEqual(RU.level('NOTE_TITLE_CUT'), 'error')
-        self.assertEqual(RU.level('NOTE_LINE_POINTER'), 'warning')        # advisory until the other lanes' groups are clean
+        self.assertEqual(RU.level('NOTE_LINE_POINTER'), 'error')        # promoted by FP2 lane S: no hit in the 26 groups
 
     def test_the_pre_fix_lines_are_hits(self):
         self.assertIn('NOTE_REANCHORED', codes(Q.line_findings(L['us-2c-1d:0316'])))

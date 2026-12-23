@@ -3,9 +3,10 @@
  "families": {
   "FP2S_SURNAME_NOT_IN_QUOTE (rule at warning in lane S until fixed)": {
    "ids": [
-    "us-2c-2d3d:0188"
+    "us-2c-2d3d:0188",
+    "us-3c-1d:0326"
    ],
-   "what": "the note says 'The quote does not print the name' and, a sentence later, 'The quote prints the surname', but the quote ('Brigadier- General Gibbon commanded the divisio...') prints no word of Harrow's name (value.name William Harrow)"
+   "what": "the note says 'The quote prints the surname' (us-2c-2d3d:0188 also says 'The quote does not print the name' a sentence before) but no word of the quote is the surname of value.name (us-2c-2d3d:0188 Harrow, us-3c-1d:0326 Berdan); lane S fixed the same fault on cs-cav:0168"
   },
   "brigade-command signature carried as a regiment change (sibling of cs-hood:0133, withdrawn)": {
    "ids": [

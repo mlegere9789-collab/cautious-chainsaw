@@ -359,6 +359,12 @@ ERRORS.update([
     ('NOTE_FIRST_NAMED_AFTER', 'a note that says that a day is first named after the quote when the passage names it before the quote (waive_rules)'),
 ])
 ERRORS.update([
+    ('CITATION_YEAR_MISMATCH', "a note that cites the line's source as 'Surname, YYYY' where the title of the source prints the same surname with another year (FP2 lane P: 'Warren, 1889' for the book printed 1890; waive_rules)"),
+    ('SUPERSEDES_OTHER_FACT', 'a line that supersedes a line of another unit or field, or an officer or commander line that supersedes a line that states another event of the man: two printed facts stay two live lines (DEC-FP1A-SUPERSEDE; waive_rules)'),
+    ('SPAN_SENTENCE_DAYS_PRINTED', "the template sentence 'N and M are the span the statement describes' on a line whose as_of_basis prints both ends of the span: the days come from the unit's own report (waive_rules)"),
+    ('BASIS_KIND_NOT_NAMED', 'a strength line of the basis taken_into_action or present_for_duty whose quote says only that the men numbered or marched and names no kind of figure: such a statement is estimate_in_report (DEC-QC27B-BASISKIND; advisory)'),
+])
+ERRORS.update([
     ('NOTE_HUMPHREYS_MIDNIGHT', 'a note that gives Humphreys\' report (OR27-1-R158) as the source of "about midnight" or of the division reaching the field at midnight: R158 prints "bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg"; "about midnight" is Brewster\'s (R169), Carr\'s report (R160) has 1.30 a. m. (DEC-QC22-HUMPHREYS; waive_rules)'),
     ('NOTE_ORGTABLE_PAGE', 'a note that cites the organization table (OR27-1-R009 or OR27-2-R424) at a page that is none of the pages of the unit\'s own table lines of the group (a footnote of the table is not read): cite the page of the unit\'s row (DEC-QC22-TABLEPAGE; waive_rules)'),
     ('RETURN_ROW_FIRST_DAY_LATE', 'a return row (or a table line of the First Virginia Artillery\'s batteries) of a unit that was not on the field or not engaged on 1 July that RETURN_ROW_FIRST_DAY does not read (the artillery brigades of the Second, Third, Fifth, Sixth and Twelfth Corps, the Cavalry Reserve Brigade, the Second and Third Cavalry Divisions, Johnson\'s and Anderson\'s divisions and their artillery, the First Corps artillery, Stuart\'s brigades), whose note does not say when the unit reached the field and that no loss of it is dated 1 July (DEC-QC20-ROWDAY, DEC-QC22-ROWDAY2; waive_rules)'),
@@ -396,6 +402,10 @@ ERRORS.update([
     ('FP2S_FIELD_RETURN_HEADING', "a note of a row of the field return of 20 July 1863 (OR27-2 p. 291) that says the heading is damaged in the text layer without saying that the scan prints 'FIELD RETURN FOR JULY 20.' (FP2 lane S)"),
     ('FP2S_EARLY_SPAN_10_JUNE', "a line that quotes one of Early's three sentences of the Culpeper stay with the span 4 to 11 June and no anchor on the division's report 'of the 10th of June' (FP2 lane S, DEC-FP1H-EARLYSPAN)"),
     ('FP2S_FALSE_SENTENCE', 'a note, value note or waiver that holds a sentence that the second readers of FP2 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2s.py names each and what the source prints) (FP2 lane S)'),
+    ('FP2Q_KEY_CAPTURED_OR_MISSING', "a note that glosses the double dagger of the 140th Pennsylvania roster as 'captured or missing': the key printed under each page prints only 'Captured at Gettysburg' (FP2 lane Q; waive_rules)"),
+    ('FP2Q_NAME_PRINTED_AND_DENIED', "a note that says the quote does not print a name ('The quote does not print X; it is read from the report heading or the surrounding passage') and also that the text layer reads the name in the quote's row: the row prints the name, damaged by the layer; say what the layer prints and what the scan prints (FP2 lane Q; waive_rules)"),
+    ('FP2Q_STALE_UNIT_SENTENCE', "a note that carries 'The unit was not engaged on 1 July (below).' before the same sentence in full, or that closes with 'No loss of this unit is dated 1 July: as_of starts on 2 July ...' on a line whose as_of is the single day (FP2 lane Q; waive_rules)"),
+    ('FP2Q_SHARE_DENIED_BY_NOTE', "a weapon or dress item with a share word on a line whose note or value note says that the passage prints no share ('not the share', 'prints no share'): the share is null where the passage gives none (FP2 lane Q; waive_rules)"),
 ])
 WARNINGS = collections.OrderedDict([
     ('CONTEXT_DAYTOKEN_MISREAD', 'an as_of_basis context that quotes a dateline whose day the text layer misprints (qc24/DAYTOKENS.json marks it misread): the context is there for the month and the year of a bare day, the day of the dateline is not used; a context cannot be corrected with image_read, so the line carries the warning (DEC-QC24B-CONTEXTQUOTE)'),

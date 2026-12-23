@@ -97,10 +97,12 @@ RULE_CODES = RULE_CODES + ('NOTE_FALSE_CORRECTION_CLAIM', 'LABEL_READ_ORDINAL', 
 RULE_CODES = RULE_CODES + ('LABEL_READ_MULTI_ROW', 'VALUE_NOTE_FRAGMENT', 'KILLED_ROW_SERVICE_AFTER', 'SCAN_HELD_CLAIMED_UNHELD')          # FP1, lane A (kit_evidence_fp1a.py)
 RULE_CODES = RULE_CODES + ('FP1H_ORDINAL_LABEL_ND', 'FP1H_ROW_LABEL_CALLED_HEADING', 'FP1H_PLACE_NOT_PRINTED', 'FP1H_EARLY_WAIVER_ONLY_DAY', 'FP1H_NOTE_QUOTATION_INSIDE_REPORT', 'FP1H_ALEXANDER_PAGE_ADDS', 'FP1H_BENNING_ORDER')          # FP1 fix lane H (kit_evidence_fp1h.py)
 RULE_CODES = RULE_CODES + ('FP2S_EARLY_PAGE_SPAN', 'FP2S_NOTE_GAP_LINE_POINTER', 'FP2S_COLONEL_RANK_WORD', 'FP2S_TABLE_CLAUSE_OFF_TABLE', 'FP2S_SURNAME_NOT_IN_QUOTE', 'FP2S_PAGE_NOT_GIVEN', 'FP2S_FIELD_RETURN_HEADING', 'FP2S_EARLY_SPAN_10_JUNE', 'FP2S_FALSE_SENTENCE')          # FP2 fix lane S (kit_evidence_fp2s.py)
+RULE_CODES = RULE_CODES + ('FP2Q_KEY_CAPTURED_OR_MISSING', 'FP2Q_NAME_PRINTED_AND_DENIED', 'FP2Q_STALE_UNIT_SENTENCE', 'FP2Q_SHARE_DENIED_BY_NOTE')          # FP2 fix lane Q (kit_evidence_fp2q.py)
 RULE_CODES = RULE_CODES + ('NOTE_OTHER_UNIT_SENTENCE', 'NOTE_FOX_STATE_VOLUME', 'ANCHOR_LAYER_MISPRINT', 'ORGTABLE_DIVISION_CLAUSE', 'COMBINED_KINDS_UNPRINTED')          # FP1 fix lane B (kit_evidence_fp1b.py)
 RULE_CODES = RULE_CODES + ('NOTE_LINE_POINTER', 'NOTE_REANCHORED', 'NOTE_TITLE_CUT')          # FP1 fix lane D (kit_evidence_fp1d.py)
 RULE_CODES = RULE_CODES + ('WAIVER_SCAN_HELD', 'QUOTE_MODE_NO_CORRECTION', 'NOTE_BADGE_TEMPLATE_OFF_FIELD', 'DETAIL_COMPANIES_PRESENT', 'KIND_TOTAL_WITH_RANK', 'AS_OF_CONTEXT_CIRCULAR')          # FP1 fix lane F (kit_evidence_fp1f.py)
 RULE_CODES = RULE_CODES + ('NOTE_LAYER_ORDER_FALSE', 'NOTE_LAYER_MISQUOTE', 'STRENGTH_CAVEAT_NOT_CARRIED', 'SCAN_HELD_WAIVER_FALSE', 'TIME_OF_DAY_NOTE_VS_BASIS')          # FP1 fix lane C (kit_evidence_fp1c.py)
+RULE_CODES = RULE_CODES + ('CITATION_YEAR_MISMATCH', 'SUPERSEDES_OTHER_FACT', 'SPAN_SENTENCE_DAYS_PRINTED', 'BASIS_KIND_NOT_NAMED')          # FP2 fix lane P (kit_evidence_fp2p.py)
 RULE_CODES = RULE_CODES + ('MEN_SPLIT_UNPRINTED', 'DOC_TABLE_DESIGNATION_UNANCHORED', 'VALUE_NOTE_GLOSS')          # QC 24, part C (kit_evidence_qc24c.py)
 RULE_CODES = RULE_CODES + ('NOTE_BRIGADE_ARRIVAL', 'NOTE_TEMPLATE_DAY', 'REVISED_STATEMENT_NO_KEY', 'NOTE_PAGE_OF_PASSAGE', 'NOTE_SOURCE_NOT_HELD', 'NOTE_EDIT_HISTORY')          # QC 23, part A (kit_evidence_qc23a.py)
 RULE_CODES = RULE_CODES + ('NOTE_QUOTE_UNPRINTED', 'NOTE_PAGE_OF_CLAIM', 'NOTE_DAYHOUR_UNPRINTED', 'NOTE_NAME_UNPRINTED', 'NOTE_DISTANCE_OF_CLAIM')          # QC 24, part A (kit_evidence_qc24a.py, kit_evidence_noteclaims.py)
@@ -116,15 +118,14 @@ RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 gr
 
 ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UNIT_DESIG (QC 18) stands at error: the 26 groups hold no unwaived hit (every line that carried the sentence was read against its source); rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
-ADVISORY = ADVISORY + ('FP1H_ORDINAL_LABEL_ND',)     # FP1 lane H: us-1c still holds 4 hits (FAMILIES-OTHER-H.json); FP1H_ALEXANDER_PAGE_ADDS and FP1H_EARLY_WAIVER_ONLY_DAY were promoted to error by FP2 lane S (no hit in the 26 groups)
 ADVISORY = ADVISORY + ('FP2S_SURNAME_NOT_IN_QUOTE',)     # FP2 fix lane S: two lines of us-2c-2d3d (a group of another lane) hold a hit (fp2/fix/FAMILIES-OTHER-S.json); the coordinator promotes it by emptying FP2S_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
-ADVISORY = ADVISORY + ('LABEL_READ_ORDINAL', 'VALUE_PRINTED_LAYER_MISPRINT', 'DAMAGED_QUOTE_NOTE_SILENT')     # FP1 lane G: other groups hold hits (FAMILIES-OTHER-G.json); the coordinator promotes them once the other lanes have landed
+ADVISORY = ADVISORY + ('VALUE_PRINTED_LAYER_MISPRINT', 'DAMAGED_QUOTE_NOTE_SILENT')     # FP1 lane G: other groups hold hits (FAMILIES-OTHER-G.json); the coordinator promotes them once the other lanes have landed
 # SCAN_HELD_CLAIMED_UNHELD (FP1 lane A) was promoted to error by FP2 lane S: no hit in the 26 groups
 ADVISORY = ADVISORY + ('COMBINED_KINDS_UNPRINTED',)     # FP1 lane B: fires on six lines of other groups (fp1/fix/FAMILIES-OTHER-B.json); a warning until the coordinator promotes it
-ADVISORY = ADVISORY + ('SAME_FIGURE_TWO_UNITS', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')     # FP1 lane E: these four also fire in groups that lane E does not own (FAMILIES-OTHER-E.json): warnings until the owning lanes fix their hits; promote to errors afterwards
-ADVISORY = ADVISORY + ('NOTE_LINE_POINTER',)     # FP1 fix lane D: stands at warning in this lane because 7 lines of us-11c, us-1c and us-2c-2d3d (groups of other lanes) carry a pointer; the 3 groups of lane D hold none (promote to error when all lanes have landed)
+ADVISORY = ADVISORY + ('SAME_FIGURE_TWO_UNITS', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')     # FP1 lane E: these four also fire in groups that lane E does not own (FAMILIES-OTHER-E.json): warnings until the owning lanes fix their hits; promote to errors afterwards
 # SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (FP1 lane C) were promoted to error by FP2 lane S: no hit in the 26 groups
+ADVISORY = ADVISORY + ('BASIS_KIND_NOT_NAMED',)     # FP2 fix lane P: fires on five lines of us-2c-1d and us-2c-2d3d (fp2/fix/FAMILIES-OTHER-P.json); a warning until the coordinator promotes it
 
 
 def level(code):
