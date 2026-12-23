@@ -19,6 +19,25 @@
     "method": "300 dpi render of the leaf (embedded mask 2500x4025), digit cropped at 6x and compared with the '5' of '15 or 20 minutes' on the same page",
     "confidence": "read on the scan: flat top bar with a left stroke, as the 5 of '15' on the same page; a 3 would have a rounded top. The scan is a thresholded Google image and the glyph is broken, so this is a reading, not a clean print; the owner may wish to confirm by eye (crop reproducible: pdftoppm -f 420 -l 420 -r 300, region x1100-1450 y2214-2324)."
    }
+  },
+  "7375b4c2a85bca962d603f9875843e26830a72e40a88c270df6a52355cfbc521": {
+   "title": "History of the One Hundred and Forty-First Regiment, Pennsylvania Volunteers, 1862-1865 (David Craft, Chaplain of the Regiment)",
+   "edition": "Towanda, Pa.: Reporter-Journal Printing Company, 1885 (title page read on the scan, pdf p. 9)",
+   "source_url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyofonehund00craf/historyofonehund00craf.pdf (Library of Congress; catalogue record https://www.loc.gov/item/02015698/ named by the www.loc.gov search result; the item page itself was not fetched)",
+   "host": "tile.loc.gov",
+   "archive_identifier": "historyofonehund00craf",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/historyofonehund00craf.pdf (gitignored)",
+   "pages": 308,
+   "bytes": 74258347,
+   "licence_note": "public domain (published before 1929)",
+   "note": "Page images (999x1600 embedded JPEGs) with a rough OCR text layer. Printed page = pdf page minus 18. Checked on the scan: pdf p. 130 (printed p. 112) shows the Adjutant's returns with the columns Apr. 30 and June 30: officers for duty 25 and 13, enlisted for duty 477 and 270, extra duty 7 and 3, total present 506 and 273; pdf p. 145 (printed p. 127) prints Madill's roll-call of the morning of the second: 'two hundred and sixteen men with guns for duty', 'sixteen of them had disappeared' by three o'clock. Acquisition only: the lines us-3c-1d:0390 to 0393 are to be re-read against this scan by their lane.",
+   "lines_unblocked": [
+    "us-3c-1d:0390",
+    "us-3c-1d:0391",
+    "us-3c-1d:0392",
+    "us-3c-1d:0393"
+   ]
   }
  },
  "failures": [
@@ -32,6 +51,30 @@
    "host": "Google Drive (owner's connector)",
    "query": "titles/text Gibbon, Personal Recollections, Recollections of the Civil War (pdf)",
    "date": "2026-12-24",
+   "result": "no matching file"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=...(phrase search for Craft's 141st)",
+   "date": "2026-12-23",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final for this host)"
+  },
+  {
+   "host": "catalog.hathitrust.org",
+   "url": "catalogue page",
+   "date": "2026-12-23",
+   "result": "connection rejected by the session proxy, HTTP 403 (host not allowed; final)"
+  },
+  {
+   "host": "www.loc.gov",
+   "url": "https://www.loc.gov/item/02015698/?fo=json",
+   "date": "2026-12-23",
+   "result": "HTTP 429 with a Cloudflare 'Just a moment' challenge (one request after a search request that answered 200); final for the www.loc.gov item pages, not retried. The scan was then fetched from tile.loc.gov, a separate allowed host, by one plain GET."
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "PDF titles Forty-First / 141 / Craft",
+   "date": "2026-12-23",
    "result": "no matching file"
   }
  ]
