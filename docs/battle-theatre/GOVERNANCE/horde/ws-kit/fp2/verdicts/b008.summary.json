@@ -1,0 +1,30 @@
+{
+ "batch": "b008",
+ "lines": 68,
+ "counts": {
+  "ok": 60,
+  "defect": 2,
+  "borderline": 6,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-1c:0603",
+  "us-2c-1d:0071"
+ ],
+ "borderline_ids": [
+  "us-2c-1d:0211",
+  "us-2c-1d:0281",
+  "us-2c-1d:0283",
+  "us-2c-2d3d:0513",
+  "us-2c-2d3d:0572",
+  "us-art-corps:0260"
+ ],
+ "unreadable": [],
+ "notes": [
+  "All 68 lines are OR27-1 (scan held: tmp/kit-plan/or27-pdf/cu31924077699761.pdf); every quote, digit, ordinal, day and name letter that decides a claim was read on a 300 dpi crop of the located rows (pdf pages 370-507); no line is unreadable.",
+  "Pages: every printed_page agrees with the scan; us-2c-2d3d:0571 declares printed_page_end 452 and the scan breaks the quote after \"his great\".",
+  "Scan readings that differ from the text layer and were checked: p.346 \"149th\" (layer 14:9th); p.376 \"Dougherty\", \"S. O. Bull\"; p.389 \"July 2\" (layer July 3); p.393 \"Greig\"; p.410 \"night of the 2d\" (layer 3d); p.421 \"engagement of the 2d instant\" (layer 3d; outside the quote); p.427 \"assault of the 2d\" (layer 3d; stored crop shows it); p.437 \"Rice\" (layer Kice); p.462 \"Con-/lan\"; table footnote p.158 \"2d Company Minnesota Sharpshooters\" (layer 3d).",
+  "Family observation, not flagged: cs-pickett:0170-0172 and us-2c-1d:0283 carry quote_mode ocr_corrected with a bare image block (dpi 170 / 130) and no image_read; the corrected tokens (Fifty-seventh; Greig) are right on the scan.",
+  "Held-source cross-checks done: MN-1ST-1916 (scan pdf 420, foot folio 381; pdf has the Harrow/Coates sentences, Messick, Company L), Page history of the 14th Connecticut (pdf 153 = p.143, pdf 176 = p.166), BL-3 offset 647869 (p.143) prints Lieut.-Col. David B. McCreary."
+ ]
+}
