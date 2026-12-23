@@ -1,0 +1,53 @@
+{
+ "batch": "b010",
+ "reader": "FP4 first reader",
+ "snapshot": "9560c28757f8cb8708f25b5dd5e2cb5c3a1cbc4f",
+ "lines": 68,
+ "counts": {
+  "ok": 57,
+  "defect": 8,
+  "borderline": 3,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-3c-1d:0148",
+  "us-art-corps:0204",
+  "us-5c:0162",
+  "us-11c:0110",
+  "us-art-corps:0278",
+  "cs-mclaws:0035",
+  "cs-pickett:0050",
+  "cs-johnson:0013"
+ ],
+ "borderline_ids": [
+  "us-1c:0084",
+  "us-5c:0156",
+  "us-11c:0105"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: all scans held (OR27-1 pdf cu31924077699761, OR27-2 pdf cu31924077728255 under tmp/kit-plan/or27-pdf); every digit, ordinal, day and name letter that decides a claim was read on a 300 dpi render of the scan page",
+ "families_seen": {
+  "ocr_corrected_digit_or_ordinal_no_image_read": [
+   "us-3c-1d:0148",
+   "us-art-corps:0278",
+   "cs-pickett:0050",
+   "cs-johnson:0013"
+  ],
+  "note_unit_only_heading_false": [
+   "us-5c:0162",
+   "us-11c:0110"
+  ],
+  "damaged_quote_silent_note": [
+   "us-art-corps:0204",
+   "cs-mclaws:0035"
+  ],
+  "checked_and_clean": [
+   "no scan-not-held waiver; no printed_page null; no share word without a quantity; no company named in quote but null in value; OR27-1 p.450 Curtis row not in this batch"
+  ]
+ },
+ "remarks": [
+  "Name-letter corrections made with plain ocr_corrected and an image block at 130 dpi (cs-mclaws:0009, cs-hood:0009 Oates, 0046, 0060 Luffman, 0061 Henry, cs-early:0035, cs-johnson:0021 Nadenbousch, 0030 Golladay) were read on the 300 dpi scan and all match the quote; they are the sanctioned plain mode of DEC-OCR-NAME and are not flagged.",
+  "All 37 OR27-2 R424 table lines (pp. 283-286) were read row by row on 300 dpi slices of the four pages; unit, commander order, designation and printed page agree with the scan.",
+  "Digit values read on the scan and confirmed: Harrow 3,773 and 1,657 (revised statement 1,647 = 25+319+105+1,097+6+95), Higgins 268, Schoonover 275/18/130/6/154, Barnes 897 (and 2,664, July 2), Berdan 14,400, Nolan 290 and 292, Daniels 322, McGilvery footnote 5 officers (4+4+2+5=15), Ledig 111 (and 1 killed 2 wounded, layer 3), Mulholland 2/12/1/7 and the 2d for the layer 3d, Muhlenberg 12-pounder and 200 yards."
+ ]
+}
