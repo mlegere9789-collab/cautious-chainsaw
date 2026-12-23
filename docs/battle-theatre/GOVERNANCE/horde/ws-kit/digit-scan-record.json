@@ -10198,7 +10198,7 @@
      "printed": "3d"
     }
    ],
-   "crop_sha256": "1c9a36f63a130d645c34bec7aee7b8bc6d8aab9519e563d7c488de08aca2caad",
+   "crop_sha256": "6c36dc37405f47dcd7f6a56d3a27328fa364be268168429e64cb8b6f38cf9433",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-cav-0076.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 190 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '3d' where the text layer prints '8d'; DEC-OCR-DIGIT; the second engine (tesseract 5.3.4) read '8' for the figure and was not followed: the eye reading of the crop decides"
   },
@@ -16068,6 +16068,28 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0062.png",
    "method": "read on the scan at 300 dpi: the printed entry compared with the text layer, every changed token checked on the crop"
   },
+  "us-6c:0100": {
+   "sha": "0c377bf31a6f08f0",
+   "page": 163,
+   "source_id": "OR27-1",
+   "pdf_page": 187,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "139"
+   ],
+   "corrections": [
+    {
+     "ocr": "II.",
+     "printed": "H.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "5804497f59de1af889b56b41f53b07323f6e9e450403560b6d44da1ea4804b37",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-6c-0100.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 187 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Col. Frederick H. Collier.' where the text layer prints 'Frederick II.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER (FP3 lane Z)"
+  },
   "us-2c-2d3d:0267": {
    "sha": "d3bea9e6fe86d6cd",
    "page": 190,
@@ -18481,6 +18503,201 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2x-or27p1-p391-july17.png",
    "crop_sha256": "2e4fa8b2e5d0c6436d61fea455653df0e6ea7c00468ce778d2c090d507ac5e6c",
    "about": "FP2 lane X: a scan reading that a waiver states (the month word of a dateline that the text layer damages); read on the crop at 300 dpi"
+  },
+  "fp3z-ny2-p912-134th": {
+   "source": "NY-GB-1900-v2",
+   "page": 912,
+   "pdf": "tmp/digits2/pdf/finalreportonba00chatgoog.pdf",
+   "pdf_page": 496,
+   "dpi": 300,
+   "box": [
+    533,
+    1943,
+    2133,
+    2112
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-11c:0207"
+   ],
+   "what_the_scan_prints": "p. 912 prints 'To the memory of the 252 members of the One hundred and thirty-fourth Regiment who laid down their lives here or were stricken with wounds or endured captivity in Rebel prisons - to-day we dedicate yonder monument.' (the text layer reads 'himdred' and 'fomth')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-ny2-p912-134th.png",
+   "crop_sha256": "7891a1ef08f281a94bcf7bfbfc3945c783aaf15c83a6cfac3fb764c67051a52e",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-ny2-p917-penn": {
+   "source": "NY-GB-1900-v2",
+   "page": 917,
+   "pdf": "tmp/digits2/pdf/finalreportonba00chatgoog.pdf",
+   "pdf_page": 500,
+   "dpi": 300,
+   "box": [
+    320,
+    2839,
+    2346,
+    3194
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-11c:0179"
+   ],
+   "what_the_scan_prints": "p. 917 (running head 917) ends 'The regiment was resting at Emmitsburg, Md., when, on the morning of Wednesday, July 1st, orders were received for the corps to march to Gettysburg, Penn., ten miles' (the text layer reads 'Pcnn')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-ny2-p917-penn.png",
+   "crop_sha256": "d26ff995f4ccb258e49504d047c8c991a34cc642c52b2591a89e91c8f02bc0bf",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-or27p1-p179-4mich": {
+   "source": "OR27-1",
+   "page": 179,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 203,
+   "dpi": 300,
+   "box": [
+    86,
+    1245,
+    1643,
+    1448
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-5c:0113",
+    "us-5c:0114"
+   ],
+   "what_the_scan_prints": "p. 179, Second Brigade of the First Division of the Fifth Corps: 4th Michigan 1 | 24 | 9 | 55 | 1 | 75 | 165 and 62d Pennsylvania 4 | 24 | 10 | 97 | . | 40 | 175 with the killed-enlisted cells (24, 24) and the missing-enlisted cell (40) smeared; Total Second Brigade 6 | 61 | 26 | 213 | 1 | 120 | 427 with the cell 61 smeared",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-or27p1-p179-4mich.png",
+   "crop_sha256": "dfc0d4b67871e83b418fe0188c0412fb091f9a8c6853e4b306f8f04abb9f5616",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-or27p1-p180-140ny": {
+   "source": "OR27-1",
+   "page": 180,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 204,
+   "dpi": 300,
+   "box": [
+    86,
+    647,
+    1643,
+    889
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-5c:0134",
+    "us-5c:0135",
+    "us-5c:0138"
+   ],
+   "what_the_scan_prints": "p. 180, Third Brigade of the Second Division of the Fifth Corps: 140th New York 1 | 25 | 5 | 84 | . | 18 | 133 (84 and 18 smeared), 146th New York . | 4 | 2 | 22 | . | . | 28 (22 smeared), Total Third Brigade 2 | 38 | 11 | 131 | . | 18 | 200 (131, 18 and 200 smeared)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-or27p1-p180-140ny.png",
+   "crop_sha256": "1cf0deb29e392ff7a1fdeac0763689915984e38180e7bda50d70d3372b43bcec",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-or27p1-p152-sixth-agg": {
+   "source": "OR27-1",
+   "page": 152,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 176,
+   "dpi": 600,
+   "box": [
+    172,
+    4232,
+    2075,
+    4362
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-6c:0188",
+    "us-6c:0189"
+   ],
+   "what_the_scan_prints": "p. 152, abstract of 31 July 1863: Sixth Army Corps (Sedgwick) 867 | 12,833 | 15,513 (the last digit of the aggregate is an open 3, like the 3s of 12,833; at 300 dpi it is ambiguous); the column of aggregates printed for 31 July adds to more than its printed total, 100,152",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-or27p1-p152-sixth-agg.png",
+   "crop_sha256": "04ee8ddb87b232a454e785a1b1c79f5b12b4e0b9199c6712d9b3e65e67e2d7c8",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-pa2-p1148-seventeeth": {
+   "source": "PA-GB-1914-v2",
+   "page": 1148,
+   "pdf": "tmp/digits2/pdf/pennsgettysburg02reynrich.pdf",
+   "pdf_page": 628,
+   "dpi": 400,
+   "box": [
+    290,
+    630,
+    1500,
+    830
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0245"
+   ],
+   "what_the_scan_prints": "p. 1148 prints 'to the Seventeeth Pennsylvania Cavalry, viz:' (the volume's own misprint, one n missing; the text layer reads the same)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-pa2-p1148-seventeeth.png",
+   "crop_sha256": "ddf79a95ff23f2f5ceb2106bf8ec9d1776af2eccaf257d4862e3db9591e3a491",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-crow-p125-guidons": {
+   "source": "us-cav:0001",
+   "page": 125,
+   "pdf": "tmp/digits2/pdf/historyoffirstre00crow.pdf",
+   "pdf_page": 203,
+   "dpi": 300,
+   "box": [
+    153,
+    888,
+    1539,
+    1068
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0286"
+   ],
+   "what_the_scan_prints": "p. 125 prints 'We took with us two guidons, the first and last time I had them on this service.' with the marginal note 'No more guidons on picket.' beside the lines (the text layer fuses the margin into the line: 'the q,j picket')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-crow-p125-guidons.png",
+   "crop_sha256": "9a94f531409bc5c025dc935883f830da16a204830438339af1a8f827b4ea4be8",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-or27p1-p185-fairfield": {
+   "source": "OR27-1",
+   "page": 185,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 209,
+   "dpi": 300,
+   "box": [
+    180,
+    2235,
+    1730,
+    2500
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0149",
+    "us-cav:0150",
+    "us-cav:0173"
+   ],
+   "what_the_scan_prints": "p. 185: 6th United States* 6 | 5 | 23 | 5 | 203 | 242; Total Reserve Brigade 13 | 6 | 49 | 6 | 217 | 291; Total First Division 1 | 27 | 12 | 104 | 6 | 268 | 418; footnote '* Losses occurred at Fairfield, Pa.'",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-or27p1-p185-fairfield.png",
+   "crop_sha256": "1957f15b101272af93852355589d510f2334c1b30d408ce39acb8d4fcab9151a",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
+  },
+  "fp3z-or27p1-p899-schenkl": {
+   "source": "OR27-1",
+   "page": 899,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 923,
+   "dpi": 300,
+   "box": [
+    187,
+    1325,
+    1500,
+    1475
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0234"
+   ],
+   "what_the_scan_prints": "p. 899 prints 'During the whole time I only fired 211 rounds-41 rounds of Schenkl percussion shell and 170 Hotchkiss shell.' (the text layer reads 'Schfenkl' and 'Hotohkiss')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3z-or27p1-p899-schenkl.png",
+   "crop_sha256": "792756da16b58038fbd198ec1e7025acf61ff2689613f1c05a2640854eb14f66",
+   "about": "FP3 lane Z: a scan reading that a note or waiver states (the note says what the scan prints, or which cells of the page are blots); read on the crop at the stated dpi"
   },
   "cowtan-p82-had": {
    "source": "us-2c-2d3d:0010",
