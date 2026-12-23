@@ -1,0 +1,27 @@
+{
+ "batch": "b006",
+ "snapshot": "a12baf913ab6a1a167c541098085c95a44f5d559",
+ "lines": 68,
+ "ok": 60,
+ "defect": 5,
+ "borderline": 3,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-art-corps:0149",
+  "us-art-corps:0112",
+  "us-2c-1d:0082",
+  "us-2c-2d3d:0518",
+  "us-2c-2d3d:0519"
+ ],
+ "borderline_ids": [
+  "us-art-corps:0126",
+  "us-1c:0075",
+  "us-2c-1d:0064"
+ ],
+ "unreadable_ids": [],
+ "notes": [
+  "All 68 lines are sample unr, OR27-1. Every digit, ordinal and name was read on 300 dpi renders of the held PDF tmp/kit-plan/or27-pdf/cu31924077699761.pdf (pdf pages 210, 211, 253, 255, 257, 258, 260-263, 267, 304, 306, 307, 384, 385, 392, 400, 406, 407, 410, 412, 414, 430, 438, 442, 445, 490, 492 and 1016, 1045); row sums re-added against printed aggregates; cited reports (R006, R009, R013, R028, R039, R050-R053, R071, R076, R094, R096, R098, R099, R107, R123, R124, R315, R318, R359, R368) and the held Fox text checked against the notes.",
+  "Defect family 1: three ocr_corrected lines (us-art-corps:0149, 0112; us-2c-1d:0082) correct a digit or an initial of the layer to what the scan prints (correctly) but carry no image_read block with a 300 dpi crop. Defect family 2: the alternative letters named in the notes of us-2c-2d3d:0518 and 0519 do not match the conflict keys of the set.",
+  "Not checked: the Maine at Gettysburg page cited in the note of us-art-corps:0111 (held PDF has no text layer; not located)."
+ ]
+}
