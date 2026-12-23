@@ -11,7 +11,7 @@ kept at warning until the owner lane has fixed it (FP6P_WARNING_CODES; DEC-FP6P-
     FP6P_CORRECTION_UNNAMED         G3: an ocr_corrected quote without image_read that replaces a token of the layer (the token diff of kit_evidence_digitread) where neither the layer's word nor the scan's stands in any text of the
                                     line (the rule FP4C3_NAME_QUOTE_NO_IMAGE_READ covers OR27-1 only and asks for image_read; this one asks that the note name every replaced token, on every volume)
     FP6P_PRINTED_TOTAL_NOT_SUM      G5: a total row whose printed figures differ by 3 or more in a column from the sum of the regiment rows of the same table (every regiment of the brigade has its line, the layer prints no Staff row in
-                                    the block) where no text of the line carries the printed or the computed figure of that column (DEC-QC21-PRINTSUM)
+                                    the block) where no text of the line says that the print does not add or carries the computed figure of that column (DEC-QC21-PRINTSUM)
     FP6P_ORDINAL_DAMAGED_SILENT     G1/G4: an image_row quote that opens with a damaged ordinal ('(iOth', ']5th', "I'lyth") where label_read gives the ordinal of the row and no text of the line names the layer's token
     FP6P_MISPRINT_TOKEN_SILENT      G1: a quote that keeps a word or name of the table MISPRINTS (each read against the scan: 'Gbaham' for Graham, 'HiU' for Hill, 'Lonffstreet' ...) where no text of the line names that token
     FP6P_FALSE_SENTENCE             a note that holds a sentence that the probe found false and that was rewritten (table FALSE_SENTENCES)
@@ -176,9 +176,12 @@ def _total_sum_findings(o, src, lines):
     for k in tc:
         s = sum((_cells(r).get(k) or 0) for r in rows.values())
         p = tc[k] or 0
+        if s == 0:
+            continue                                         # the rows carry no figure for this column (the missing of the Addenda): no sum is read
         if abs(s - p) >= 3 and isinstance(p, int):
-            figs = {str(s), format(s, ','), str(p), format(p, ',')}
-            if not any(re.search(r'(?<![\d,])%s(?![\d,])' % re.escape(f), text) for f in figs):
+            figs = {str(s), format(s, ',')}                  # the computed figure named after 'add', 'sum' or 'give', or the sentence that the print does not add (the printed figure alone is no statement that the rows differ)
+            says = re.search(r"not the sum|does not add|do not add|not equal the sum", text, re.I)
+            if not says and not any(re.search(r'(?:\badd(?:s|ed)?\b|\bsums?\b|\bgive[sn]?\b)[^.;]{0,60}(?<![\d,])%s(?!\d|,\d)' % re.escape(f), text, re.I) for f in figs):
                 return [('FP6P_PRINTED_TOTAL_NOT_SUM', "the printed %s of this total row (%d) is not the sum of the regiment rows of the same table (%d), and no text of the line says so: say where the print does not add and carry the printed figure (DEC-QC21-PRINTSUM)" % (k, p, s))]
     return []
 
