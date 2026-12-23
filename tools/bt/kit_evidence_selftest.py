@@ -851,8 +851,8 @@ def fp1a_tests():
 def fp1e_tests():
     import kit_evidence_fp1e as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; four are errors, four advisory',
-       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 4)
+    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; five are errors, three advisory (OCR_CORRECTED_IS_LAYER promoted by FP2 lane R)',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 3)
     b = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-1c-art-2me', 'field': 'dress', 'kit_field': 'badge', 'as_of': '1863-03-21/1863-07-03',
          'value': {'items': [{'printed': 'sphere badge', 'note': "the color is the division's by the circular; no passage names the color of this battery"}]}}
     ok('FP1E BADGE_COLOUR_BY_DIVISION: the division colour of a battery is a hit, the corrected note is not',
