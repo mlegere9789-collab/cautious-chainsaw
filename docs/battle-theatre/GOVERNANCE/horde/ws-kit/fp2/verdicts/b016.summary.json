@@ -1,0 +1,26 @@
+{
+ "batch": "b016",
+ "lines": 68,
+ "sample": "all chg (lines edited by the FP1 fix lanes)",
+ "counts": {
+  "ok": 45,
+  "defect": 18,
+  "borderline": 5,
+  "unreadable": 0
+ },
+ "defect_ids": {
+  "cs-cav:0176": "note names wrong pages: quote is on p.261, 'page before' is p.260; the Second South Carolina with Col. Butler is on p.259 (anchor), not p.260",
+  "cs-early:0137,0140,0143,0146,0149,0152,0155,0158,0161,0164,0167,0170,0173,0176,0179,0182,0185": "waive_rules.ASOF_WIDE says 'p. 236 to p. 238'; the 4 June sentence is on p.237 (p.236 is the chapter-opening page with no 4 June text); same fault on all 17 Early-division dress lines"
+ },
+ "borderline_ids": {
+  "cs-cav:0172": "note says the page is not given by the text file; running heads and scan give p.745",
+  "cs-cav:0231": "note says the Laurel Brigade figure is a component of, not rival to, OR27-2 p.346; the p.346 scan row (6th Va 4/19/5; 7th Va 8/21/1 = 30 = McClellan) suggests one fight, rival figures",
+  "cs-cav:0232": "distinct_basis claims p.346 is not a rival value; 7th Va p.346 row is 8 killed / 21 wounded / 1 missing (wounded identical, total 30 = McClellan)",
+  "cs-early:0135": "note omits that Hoffman OR27-2 p.490 prints 'On June 15, the Thirteenth Virginia Regiment was left at Winchester as provost guard'",
+  "cs-heth:0199": "note says the 'more hotly engaged' words stand two sentences before the quote; they stand four sentences before (same page p.120)"
+ },
+ "unreadable": [],
+ "scan_not_held": "Clark vol.1 (cu31924092908536; lines cs-cav:0183, 0186), Clark vol.5 (01300611_3318; cs-heth:0199, digits cross-checked in the independent text layer historiesofsever05clar) and Norton 1913 (cs-hood:0187; 154 printed twice and 154+84=238 on the page) have no scan held; those lines were read on the text layer, judged ok because every digit is corroborated by a second printed place or held source, and are not marked unreadable",
+ "method": "every quote located in the held text layer at the stored offset; every digit, ordinal, day and name letter that decides a claim read on a 300 dpi render of the held scan (McClellan, Laurel Brigade, CMH vol.3 and vol.5, Clark vol.2 and vol.3, Early 1912, OR27-2 pp.346, 490; NPS McPherson study p.69 at 80 dpi for the table); OR27-2 R476, R551, R565, R570, R474 and SHSP vol.4 pp.243-244 cross-checked; the 17+21+7 lines that repeat one Early quote were read once and compared field by field with a script (no difference except unit_id, waiver and note as listed)",
+ "note": "scan renders were kept in the private scratchpad and deleted"
+}
