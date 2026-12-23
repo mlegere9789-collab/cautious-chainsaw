@@ -46,7 +46,8 @@ The scope text of the Fairfield totals (CLAIM_TOKENS_IN_SUPPORT: waived with the
 - 16 image_read crops of the six groups could not be compared with the bounding boxes of the scan (their last words are not found by the text layer of the page); they were not enumerated.
 - 631 lines of other groups carry a null printed_page on a held scan (FAMILIES-OTHER-Z.json).
 
-## Checks (committed merged tree 4f4a30b9: origin/main-2hmypf at 23d7ec70, lanes T and U included, plus lane Z)
-- The six groups one at a time under `kit_evidence_check.py <group> --coverage --require-complete` (plain) and under `--strict --coverage --require-complete`: 12 runs, all exit 0, 0 errors, 0 open (unit, field) pairs (before the merge with lane U, on the tree 2cf7add0 with lane T, the same 12 runs also exit 0).
-- `kit_evidence_selftest.py`: 543 checks, 0 failed (fp2z_tests: 8 checks). `check_governance.py`: exit 0.
-- `pytest tests/governance/test_kit_evidence_*.py`, one file at a time: see the line at the end of this file.
+## Checks (committed merged trees; origin/main-2hmypf with lanes T, U, W, X2, Y, AA merged into lane Z)
+- The six groups one at a time under `kit_evidence_check.py <group> --coverage --require-complete` (plain) and under `--strict --coverage --require-complete`: all exit 0, 0 errors, 0 open (unit, field) pairs. Plain: 12 runs before the last merges (trees 4f4a30b9 and 2cf7add0) and again 6 runs on the pushed tree e0e41e46; strict: 6 runs on 4f4a30b9, 6 on 5900f305 (lanes T, U, W, X2) and 6 on c8ab9478 (lanes Y and AA); the merge that followed (a7b92535: lane U's crop-token table entries and merge commits) touched no rule.
+- `kit_evidence_selftest.py` on c8ab9478: 567 checks, 0 failed (fp2z_tests: 8 checks). `check_governance.py` on e0e41e46: exit 0.
+- `pytest tests/governance/test_kit_evidence_*.py`, one file at a time, on e0e41e46: 52 files, every file exit 0.
+- Pushed to origin main-2hmypf (e0e41e46); `git ls-tree -r --name-only origin/main-2hmypf | wc -l` = 25,823.
