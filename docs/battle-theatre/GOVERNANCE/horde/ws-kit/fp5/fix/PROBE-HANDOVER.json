@@ -95,7 +95,7 @@
   "F4": {
    "probe": "tools/bt/fp5_probe_f4.py + fp5_probe_corpus.py",
    "scripted_hits": "7,006 quotation pieces of 4 or more words in 3,960 lines; 590 pieces (357 lines) not found whole in the 2,301 held texts (normal form, ripgrep); aligned against the text: layer misprints, page breaks, margin notes, a text read from another volume",
-   "true_faults": "7 lines fixed here (bracket left out: cs-art-3c:0061, 0073, cs-cav:0168-0170; the note's comment inside the quotation marks: us-11c:0226) + 1 on a D id (cs-cav:0175 hidden clause)",
+   "true_faults": "6 lines fixed here (bracket left out: cs-art-3c:0061, 0073, cs-cav:0168-0170; the note's comment inside the quotation marks: us-11c:0226) + 1 on a D id (cs-cav:0175 hidden clause)",
    "left": "1 (D3)",
    "rule": "FP5P_QUOTE_HIDDEN_CLAUSE, FP5P_QUOTE_OMITS_BRACKET, FP5P_QUOTE_EDITORIAL (the three exact parts); the general test needs the 1.3 GB normalized corpus and stays a probe",
    "not_exact": "a word changed inside a quotation ('marches' -> 'march'): the pieces after an ellipsis shorter than 3 words are not tested and a layer misprint looks the same"
