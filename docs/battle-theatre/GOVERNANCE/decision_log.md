@@ -3211,7 +3211,7 @@ Authority: the standing delegation of DEC-DELEG-K and the task of the FP4 fix la
 
 ### DEC-FP5D2-LABELS. 'The OCR lost the row label' is said only where the layer prints no label for the row
 - Context: 60 casualty lines of the eight groups carry the sentence; the second readers showed that the layer prints a damaged label for OR27-1 p. 178 (1st Massachusetts: 'iRt. M^v^sfl^h^isf^tts') and two damaged labels in Day's block of p. 179 that it does not let one assign to a row (us-5c:0122-0126).
-- Position taken: the layer's windows of every block were read; the six lines whose layer prints a label (damaged or unassignable) say so; the others keep 'lost' because the layer prints no label for those rows (listed in APPLIED-D2.md). The same wording on 159 lines of other groups is listed in FAMILIES-OTHER-D2.json without a reading. Reversible: yes.
+- Position taken: the layer's windows of every block were read; the seven lines whose layer prints a label (damaged or unassignable; us-3c-1d:0104 with lane D1's reading) say so; the others keep 'lost' because the layer prints no label for those rows (listed in APPLIED-D2.md). The same wording on 159 lines of other groups is listed in FAMILIES-OTHER-D2.json without a reading. Reversible: yes.
 - Basis: Law cl. 4; DEC-FP4C3-HEADINGS.
 
 ### DEC-FP5D2-KEEP. us-5c:0038 stays: the apostrophe of the layer is in the quote because the quote is the layer's line, and the note says so
