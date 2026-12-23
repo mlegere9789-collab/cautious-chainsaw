@@ -1,0 +1,25 @@
+{
+ "batch": "b007",
+ "trial": "fable",
+ "snapshot": "fe5c67eef35f83ee8088fcd868508ee0ee7d1c1e",
+ "lines": 68,
+ "counts": {
+  "ok": 62,
+  "defect": 0,
+  "borderline": 6,
+  "unreadable": 0
+ },
+ "defect_ids": [],
+ "borderline_ids": [
+  "us-1c:0021",
+  "us-1c:0080",
+  "us-2c-2d3d:0022",
+  "us-2c-2d3d:0025",
+  "us-art-corps:0040",
+  "us-art-corps:0047"
+ ],
+ "unreadable": [],
+ "scans_read": "OR27-1 pdf pages 179-185 (printed 155-161) in full at 300 dpi; strips at 300 dpi of printed pp. 384, 388, 400, 416, 419, 455, 477-478, 482, 531, 532, 543, 558; the five stored crops under digit-reads/ viewed (hashes match). Fox's sketch of the 145th Pennsylvania read in the held text layer only (a note sentence, no figure of the line rests on it).",
+ "disclosure": "While looking up the sibling lines of us-art-corps:0047 I printed the working-tree copy of us-art-corps.jsonl instead of the snapshot and saw that the working-tree note of 0047 has since been rewritten (it cites an fp6 note reading). I had already marked the line as questionable (quote names no battery, no anchor, same words in the brigade succession) from the snapshot line and the scan; the verdict is the one I had reached (borderline) and was not raised on that sight. Nothing under fp6/verdicts, fp6/second, fp6/fix, fp6/confirmed.json or fp5/second was opened.",
+ "notes": "All 68 lines are ctl lines of the organization table, OR27-1 pp. 156-161. No value, rank, order, designation, page or tier was found wrong on the scan. The six borderline lines are note/quote hygiene: three layer misprints kept silently in exact quotes, one ocr_corrected line without a note, one note page cite of a phrase that crosses pp. 477-478, one commander line whose unit is named by neither quote nor anchor."
+}
