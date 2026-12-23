@@ -1,0 +1,52 @@
+{
+ "gate_item": "Q03/Q03.3/object/RD-002",
+ "triage_class": "road-no-schedule",
+ "reason_round15": "no state schedule: the object is linked to no structures.json record",
+ "result": "row",
+ "row_id": "S-106",
+ "subject": "chambersburg-pike",
+ "own_evidence": true,
+ "shares_id_only": false,
+ "row_text": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-CHAMBERSBURG-R035 [official, stood_during]; R-CHAMBERSBURG-CLR1D [nps, built_before]. Dawes (OR27-1-R035 p. 276) has his line at a fence on the Chambersburg turnpike on 1 July; the First Day CLR dates the construction of the Chambersburg Pike to 1812. Covers (own evidence): RD-002. Not scheduled here (damage and use are not a change of existence): the post-and-rail fences beside it are FEN-chambersburg-pike (S-006).",
+ "tier": "inferred",
+ "evidence": [
+  {
+   "id": "R-CHAMBERSBURG-R035",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Lieut. Col. Rufus R. Dawes, 6th Wisconsin (OR27-1-R035), 1 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R035, printed p. 276",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R035",
+   "page": 276,
+   "quote": [
+    "When my line had reached a fence on the Chambersburg turnpike, about 40 rods from the line of the enemy, I ordered a fire by file."
+   ],
+   "file": null
+  },
+  {
+   "id": "R-CHAMBERSBURG-CLR1D",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., Olmsted Center for Landscape Preservation, 2021)",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan (Harman and Crist farm history) [held scan page marker(s): 51]",
+   "note": "The same report says the turnpike \"made\" the farms along it more valuable and that a toll gate and house stood on the Herbst farm by 1860.",
+   "source_key": "NPS-CLR-1STDAY",
+   "file": "web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "quote": [
+    "was subdivided around the time of the construction of the Chambersburg Pike in 1812 during ownership by"
+   ],
+   "pdf_page_markers": [
+    51
+   ]
+  }
+ ],
+ "link": {
+  "rec": "RD-chambersburg-pike",
+  "part": null,
+  "state_id": "RD-chambersburg-pike"
+ }
+}

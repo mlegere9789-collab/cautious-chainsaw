@@ -1,0 +1,158 @@
+{
+ "subject": "mcallister-mill",
+ "row": {
+  "id": "S-103",
+  "object_printed": "McAllister's Mill complex (Rock Creek) (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "bld-mcallister-mill"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "NPS-CLR-ROT-V1",
+   "NPS-ROCK-CREEK"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: MCALLISTER-ROT1-A [nps, built_before]; MCALLISTER-ROT1-B [nps, stood_during]; MCALLISTER-TILBERG-1939 [nps, built_before]. The Record of Treatment: two dams for grist and saw mills on Rock Creek north of the Baltimore Pike \"part of the McAllister Mill complex\", which \"disrupted another Union battle line during the second day\"; Tilberg (1939): the mills on Rock Creek worked until 1865. Covers (own evidence): STR-SITE-MCALLISTER_MILL. Not scheduled here (damage and use are not a change of existence): none printed (the dam broke in 1877).",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "MCALLISTER-ROT1-A",
+   "MCALLISTER-ROT1-B",
+   "MCALLISTER-TILBERG-1939"
+  ],
+  "covers": [
+   "STR-SITE-MCALLISTER_MILL"
+  ],
+  "shares_id_only": [],
+  "unscheduled": "none printed (the dam broke in 1877)"
+ },
+ "record_added": {
+  "id": "bld-mcallister-mill",
+  "section": "CIN16-R16-3",
+  "kind": "building",
+  "name": "McAllister's Mill complex",
+  "location": "Rock Creek, north of the Baltimore Pike",
+  "preexisting": true,
+  "description": "Grist and saw mills with two dams on Rock Creek (NPS Record of Treatment 2018, Ponds and Dams; Tilberg 1939). The individual buildings are not located.",
+  "role_in_battle": "Dams influenced the Union line on 2 July",
+  "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-103",
+  "what_survives": "Not stated (the dam broke in 1877)",
+  "dimensions": null,
+  "parse_status": "parsed",
+  "built": null,
+  "parts": [],
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred: new record written from the quoted sources of schedule row S-103",
+  "claim_support_verified": false,
+  "source_keys": [
+   "NPS-CLR-ROT-V1",
+   "NPS-ROCK-CREEK"
+  ],
+  "conflicts": [],
+  "gaps": [
+   "no built year found"
+  ],
+  "schedule_rows": [
+   "S-103"
+  ],
+  "evidence_ids": [
+   "MCALLISTER-ROT1-A",
+   "MCALLISTER-ROT1-B",
+   "MCALLISTER-TILBERG-1939"
+  ]
+ },
+ "record_schedule_rows": {},
+ "d3_links": {
+  "STR-SITE-MCALLISTER_MILL": {
+   "rec": "bld-mcallister-mill",
+   "part": null,
+   "state_id": "bld-mcallister-mill"
+  }
+ },
+ "evidence": [
+  {
+   "id": "MCALLISTER-ROT1-A",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), Ponds and Dams",
+   "locator": "Vol. I, \"Ponds and Dams\" [held scan page marker(s): 77]",
+   "note": "",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "Only two known dams were constructed to provide water power for grist and saw mills in the area. Both were located on Rock Creek, north of the Baltimore Pike and part of the McAllister Mill complex."
+   ],
+   "pdf_page_markers": [
+    77
+   ]
+  },
+  {
+   "id": "MCALLISTER-ROT1-B",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "stood_during",
+   "source": "NPS, Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (2018), \"How Ponds and Dams Influenced the Battle\"",
+   "locator": "Vol. I, \"How Ponds and Dams Influenced the Battle\" [held scan page marker(s): 77]",
+   "note": "",
+   "source_key": "NPS-CLR-ROT-V1",
+   "file": "web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "quote": [
+    "The dams associated with the McAllister Mill complex on Rock Creek disrupted another Union battle line during the second day."
+   ],
+   "pdf_page_markers": [
+    77
+   ]
+  },
+  {
+   "id": "MCALLISTER-TILBERG-1939",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "Tilberg, Frederick (NPS), Historical Importance of Rock Creek, Gettysburg NMP, September 1939",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan (the sentence about the dam of McAllister's Mill breaking in 1877 precedes it) [held scan page marker(s): 13]",
+   "note": "OCR as held (\"Rook\"). The 1939 report says the mills of Rock Creek were still in use until 1865 and then fell into decay; the dam of McAllister's Mill first broke in 1877.",
+   "source_key": "NPS-ROCK-CREEK",
+   "file": "web/nps/NPS-ROCK-CREEK/NPS-ROCK-CREEK.txt",
+   "quote": [
+    "until 1865 Rook Creek was considered to be a fairly good mill stream, but due to the removal of timber along its course since that time it could not be depended upon for power, hence all the mills along its banks were allowed to fall into decay and ruin"
+   ],
+   "pdf_page_markers": [
+    13
+   ]
+  }
+ ]
+}

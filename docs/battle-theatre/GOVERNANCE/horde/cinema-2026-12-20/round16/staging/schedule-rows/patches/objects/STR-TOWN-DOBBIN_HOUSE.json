@@ -1,0 +1,53 @@
+{
+ "gate_item": "Q03/Q03.3/object/STR-TOWN-DOBBIN_HOUSE",
+ "triage_class": "building-no-record",
+ "reason_round15": "no state schedule: the object is linked to no structures.json record",
+ "result": "row",
+ "row_id": "S-100",
+ "subject": "dobbin-house",
+ "own_evidence": true,
+ "shares_id_only": false,
+ "row_text": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: DOBBIN-CLR-CEM [nps, built_before]; DOBBIN-DESIGN-GUIDE [nps, built_before]. The Cemetery CLR: Alexander Dobbin built \"a substantial stone house on Emmitsburg Road\" in 1776; the Design Guide gives \"the Alexander Dobbin house of 1776, located at 89 Steinwehr Avenue\". Covers (own evidence): STR-TOWN-DOBBIN_HOUSE. Not scheduled here (damage and use are not a change of existence): none printed in the passages read.",
+ "tier": "inferred",
+ "evidence": [
+  {
+   "id": "DOBBIN-CLR-CEM",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Cultural Landscape Report for Gettysburg National Cemetery (Olmsted Center for Landscape Preservation), site history before 1863 (footnote 18: the Penn deed of 1793)",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan [held scan page marker(s): 34]",
+   "note": "The same report grants Dobbin \"a deed for the property by an agent for the Penn family\" in 1793.",
+   "source_key": "NPS-CLR-CEMETERY",
+   "file": "web/nps/NPS-CLR-CEMETERY/NPS-CLR-CEMETERY.txt",
+   "quote": [
+    "In 1774, Reverend Alexander Dobbin settled on the property and two years later built a substantial stone house on Emmitsburg Road (Steinwehr Avenue) at the foot of Cemetery Hill."
+   ],
+   "pdf_page_markers": [
+    34
+   ]
+  },
+  {
+   "id": "DOBBIN-DESIGN-GUIDE",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "Gettysburg Design Guide (Borough of Gettysburg with the NPS Historic Preservation Training Center), chapter on architectural styles",
+   "locator": "PDF page of \"=== PAGE n ===\" nearest in the held scan [held scan page marker(s): 10]",
+   "note": "The address 89 Steinwehr Avenue fixes the house the registry draws (STR-TOWN-DOBBIN_HOUSE, 89 Steinwehr Avenue).",
+   "source_key": "NPS-DESIGN-GUIDE",
+   "file": "web/nps/NPS-DESIGN-GUIDE/NPS-DESIGN-GUIDE.txt",
+   "quote": [
+    "The Alexander Dobbin house of 1776, located at 89 Steinwehr Avenue,"
+   ],
+   "pdf_page_markers": [
+    10
+   ]
+  }
+ ],
+ "link": {
+  "rec": "bld-dobbin-house",
+  "part": null,
+  "state_id": "bld-dobbin-house"
+ }
+}
