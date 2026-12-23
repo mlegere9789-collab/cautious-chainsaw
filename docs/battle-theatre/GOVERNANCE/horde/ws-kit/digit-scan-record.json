@@ -10372,7 +10372,7 @@
    "numbers": [
     "2"
    ],
-   "crop_sha256": "b7176644bcd3eb6ae5fda4d4c390322a51f726f5307a18575d5a3e18fbe1fa30",
+   "crop_sha256": "4ebf4a6648d72310230c29798f21bd897dc62c438cdb068f2a7897fcf71854e3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0052.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '5' and was not followed: the eye reading of the crop decides"
   },
@@ -10387,7 +10387,7 @@
    "numbers": [
     "2"
    ],
-   "crop_sha256": "b7176644bcd3eb6ae5fda4d4c390322a51f726f5307a18575d5a3e18fbe1fa30",
+   "crop_sha256": "4ebf4a6648d72310230c29798f21bd897dc62c438cdb068f2a7897fcf71854e3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0053.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '5' and was not followed: the eye reading of the crop decides"
   },
@@ -10402,9 +10402,9 @@
    "numbers": [
     "2"
    ],
-   "crop_sha256": "b7176644bcd3eb6ae5fda4d4c390322a51f726f5307a18575d5a3e18fbe1fa30",
+   "crop_sha256": "4ebf4a6648d72310230c29798f21bd897dc62c438cdb068f2a7897fcf71854e3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0054.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '5' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '5' and was not followed: the eye reading of the crop decides; FP4 lane C2: the crop is cut wider so that the last row of the quote ('Capt. Charles H. Christman.') is whole"
   },
   "cs-johnson:0054": {
    "sha": "0851e8103e5c52f3",
@@ -16155,6 +16155,336 @@
    "crop_sha256": "6618d081fabacb0333fe4cc0822e9c5e6f0a4656f29841c469bb9b70774b70d2",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0301.png",
    "method": "FP3 lane V: read by eye on a 300 dpi render of the scanned page (pdf page 474, printed p. 450): 'Our loss was 12 killed and 34 wounded, making the loss in both actions 21 killed and 44 wounded.' where the text layer prints 31 killed (reader b008 of FP3 found the same)"
+  },
+  "us-2c-2d3d:0240": {
+   "sha": "e413fe7139b0a63b",
+   "page": 188,
+   "source_id": "OR27-1",
+   "pdf_page": 212,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ldeut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Ist",
+     "printed": "1st"
+    }
+   ],
+   "crop_sha256": "9385aa6b4113c1f7862f9b5cd2540268e3da003888e5d32d7cf49fe3db40e573",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0240.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 212 (printed p. 188), crop viewed: under MINNESOTA the scan prints 'Lieut. Waldo Farrar, 1st Infantry.' where the text layer prints 'Ldeut.' and 'Ist'"
+  },
+  "us-2c-2d3d:0241": {
+   "sha": "d33a17997eee9b0b",
+   "page": 189,
+   "source_id": "OR27-1",
+   "pdf_page": 213,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "12"
+   ],
+   "corrections": [
+    {
+     "ocr": "HorsfaU, 13th",
+     "printed": "Horsfall, 12th",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a04c5a0b4640fef9b804c2c185b003a12892f4a7a0597d9c36c74452d4bad8a1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0241.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 213 (printed p. 189), crop viewed: under NEW JERSEY the scan prints 'Capt. Charles K. Horsfall, 12th Infantry.' where the text layer prints 'HorsfaU' and '13th'"
+  },
+  "us-2c-2d3d:0266": {
+   "sha": "2bf64f23695046be",
+   "page": 190,
+   "source_id": "OR27-1",
+   "pdf_page": 214,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "69"
+   ],
+   "corrections": [
+    {
+     "ocr": "F.KeUy,",
+     "printed": "F. Kelly,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "921f87b508918eb5a9f0bf8d902bba207cee10bd3c97337988616e283f45c2ab",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0266.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 214 (printed p. 190), crop viewed: under PENNSYLVANIA the scan prints 'Lieut. Charles F. Kelly, 69th Infantry.' with a space after the initial where the text layer prints 'F.KeUy,'"
+  },
+  "us-2c-2d3d:0268": {
+   "sha": "48851f1201f6d7ca",
+   "page": 190,
+   "source_id": "OR27-1",
+   "pdf_page": 214,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "71"
+   ],
+   "corrections": [
+    {
+     "ocr": "Steflfan,",
+     "printed": "Steffan,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "43c880ccb1328ec34d4d7a21f3bf7bf37e6da401cd8648e1adb65299da9ccf19",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0268.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 214 (printed p. 190), crop viewed: under PENNSYLVANIA the scan prints 'Capt. John M. Steffan, 71st Infantry.' where the text layer prints 'Steflfan,'"
+  },
+  "us-2c-2d3d:0272": {
+   "sha": "cb80761062fc18e7",
+   "page": 191,
+   "source_id": "OR27-1",
+   "pdf_page": 215,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ist",
+     "printed": "1st"
+    }
+   ],
+   "crop_sha256": "a704080dde6a22289d59d8b0a94646d815f24b1a3b18d8a5a3229a3a100faac4",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0272.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 215 (printed p. 191), crop viewed: under OFFICERS MORTALLY WOUNDED, DELAWARE the scan prints 'Capt. Martin W. B. Ellegood, 1st Infantry.' where the text layer prints 'Ist'"
+  },
+  "us-2c-2d3d:0227": {
+   "sha": "56fd4736ebb51f79",
+   "page": 188,
+   "source_id": "OR27-1",
+   "pdf_page": 212,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ldeut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4cbc24098cf63978fe884bdb5b6431866481b053cee41e8aeed33b7c2042db60",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0227.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 212 (printed p. 188), crop viewed: under DELAWARE the scan prints 'Lieut. William Smith, 1st Infantry.' where the text layer prints 'Ldeut.'"
+  },
+  "us-2c-2d3d:0236": {
+   "sha": "8061517306b28a0b",
+   "page": 188,
+   "source_id": "OR27-1",
+   "pdf_page": 212,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "7"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ldeut. CoL",
+     "printed": "Lieut. Col.",
+     "kind": "name"
+    },
+    {
+     "ocr": "In-fantry.",
+     "printed": "Infantry."
+    }
+   ],
+   "crop_sha256": "cd0f352176190873c9ccd242d296db0dea6f37dec991992d1f7afa8418b016b1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0236.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 212 (printed p. 188), crop viewed: under MICHIGAN the scan prints 'Lieut. Col. Amos E. Steele, jr., 7th In-fantry.' (line break after In-) where the text layer prints 'Ldeut. CoL'"
+  },
+  "us-2c-2d3d:0237": {
+   "sha": "cfb32bf8182c00a2",
+   "page": 188,
+   "source_id": "OR27-1",
+   "pdf_page": 212,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "7"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ldeut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "6516c3dfbb75a1e9705216f34cc24df212c97491c2ca61de1ef05f4e7b1d03e9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0237.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 212 (printed p. 188), crop viewed: under MICHIGAN the scan prints 'Lieut. Albert Slafter, 7th Infantry.' where the text layer prints 'Ldeut.'"
+  },
+  "us-2c-2d3d:0258": {
+   "sha": "6c29e14b8ceb0b91",
+   "page": 189,
+   "source_id": "OR27-1",
+   "pdf_page": 213,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "126"
+   ],
+   "corrections": [
+    {
+     "ocr": "M.Wheeler, 136th Infan-try.",
+     "printed": "M. Wheeler, 126th Infantry.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "33bac76aa92489faebd71ef6d5b4d51a42cd6b6803ce8c1202bc76f997455096",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0258.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 213 (printed p. 189), crop viewed: under NEW YORK the scan prints 'Capt. Charles M. Wheeler, 126th Infan-try.' (line break after Infan-) where the text layer prints 'M.Wheeler' and '136th'"
+  },
+  "us-2c-2d3d:0281": {
+   "sha": "eaa047c4dade768a",
+   "page": 191,
+   "source_id": "OR27-1",
+   "pdf_page": 215,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "59"
+   ],
+   "corrections": [
+    {
+     "ocr": "Infan- .",
+     "printed": "Infantry.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "744df7240c729c09e3e3a5b932726e661bd7062e050f69e37d0451afce019c11",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0281.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 215 (printed p. 191), crop viewed: under NEW YORK (officers mortally wounded) the scan prints 'Lieut. Col. Max A. Thoman, 59th Infan-try.' (line break after Infan-); the text layer drops 'Lieut.' and 'try', and the quote is the printed words from 'Col.'"
+  },
+  "us-2c-2d3d:0287": {
+   "sha": "0e148574fe882c26",
+   "page": 192,
+   "source_id": "OR27-1",
+   "pdf_page": 216,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Cajpt.",
+     "printed": "Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "BUnn,",
+     "printed": "Blinn,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0dbd3d5c6c6ced2fa0dae40b7bbee603bbd676260d403d78ab50f3dc3ba3df86",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0287.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 216 (printed p. 192), crop viewed: under UNITED STATES VOLUNTEERS the scan prints 'Capt. John P. Blinn, Assistant Adjutant-' and 'General.' on the next line where the text layer prints 'Cajpt.' and 'BUnn'"
+  },
+  "us-2c-1d:0180": {
+   "sha": "145eb6f9bc259e74",
+   "page": 188,
+   "source_id": "OR27-1",
+   "pdf_page": 212,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "27"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ldeut. C!ol.",
+     "printed": "Lieut. Col.",
+     "kind": "name"
+    },
+    {
+     "ocr": "In-fantry.",
+     "printed": "Infantry."
+    }
+   ],
+   "crop_sha256": "d48c4d9f30b9842c4c4ac55d891efeec8ef1e7f9288c9ddedd007faa0dddf9d0",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0180.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 212 (printed p. 188), crop viewed: under CONNECTICUT the scan prints 'Lieut. Col. Henry C. Merwin, 27th In-fantry.' (line break after In-) where the text layer prints 'Ldeut. C!ol.'"
+  },
+  "us-2c-1d:0194": {
+   "sha": "e6fbaac8a00b6b83",
+   "page": 189,
+   "source_id": "OR27-1",
+   "pdf_page": 213,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "88"
+   ],
+   "corrections": [
+    {
+     "ocr": "WiUiam",
+     "printed": "William",
+     "kind": "name"
+    },
+    {
+     "ocr": "Infan-try.",
+     "printed": "Infantry."
+    }
+   ],
+   "crop_sha256": "cb267c2c02fae149aaa508b372377a7f051ebaa47eb89e2a1b7885610dacb715",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0194.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 213 (printed p. 189), crop viewed: under NEW YORK the scan prints 'Lieut. William McClelland, 88th Infan-try.' (line break after Infan-) where the text layer prints 'WiUiam'"
+  },
+  "us-2c-1d:0296": {
+   "sha": "e6fbaac8a00b6b83",
+   "page": 189,
+   "source_id": "OR27-1",
+   "pdf_page": 213,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "88"
+   ],
+   "corrections": [
+    {
+     "ocr": "WiUiam",
+     "printed": "William",
+     "kind": "name"
+    },
+    {
+     "ocr": "Infan-try.",
+     "printed": "Infantry."
+    }
+   ],
+   "crop_sha256": "cb267c2c02fae149aaa508b372377a7f051ebaa47eb89e2a1b7885610dacb715",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0296.png",
+   "method": "FP4 lane C2: 300 dpi render of pdf p. 213 (printed p. 189), crop viewed: under NEW YORK the scan prints 'Lieut. William McClelland, 88th Infan-try.' (line break after Infan-) where the text layer prints 'WiUiam'"
   }
  },
  "note_readings": {

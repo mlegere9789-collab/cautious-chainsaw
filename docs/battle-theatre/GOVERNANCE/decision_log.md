@@ -2913,3 +2913,26 @@ Authority: the task of 2026-12-23 (fp2/FIX-PROMPT.md, lane R). Evidence: horde/w
 ### DEC-FP3V-RULES. Rules FP2V_* (tools/bt/kit_evidence_fp2v.py)
 - Context: the families the second readers named and lane V probed over the 26 groups.
 - Position taken under the delegation: FP2V_NOTE_INTACT_DAMAGED_QUOTE, FP2V_FOX_TABLE_CAVEAT and FP2V_FALSE_SENTENCE (12 rewritten sentences) stand at error with no hit in the 26 groups; FP2V_COMPANY_UNDECLARED, FP2V_NOTE_NEXT_LINE_POINTER, FP2V_SHARE_MAJORITY_NOT_PRINTED and FP2V_QUOTE_OTHER_ENTRY stand at warning (FP2V_WARNING_CODES; hits only in groups of other lanes: fp3/fix/FAMILIES-OTHER-V.json); the coordinator promotes them by emptying FP2V_WARNING_CODES and the ADVISORY entry in kit_evidence_rules.py. Reversible: yes. Basis: Law cl. 4, 7, 8.
+
+### DEC-FP4C2-KEY. The key printed under a page of a roster is the key of that page, not a general gloss
+- Context: the note of the 27 officer lines of Stewart's roster of the 140th Pennsylvania (us-2c-1d:0350-0376) said "a double dagger captured" for every page; the second reader found that the key under p. 141 prints "Missing at Gettysburg".
+- Position taken under the delegation: the key was read under every page of the roster used (pp. 133-143, 200 dpi) and each note now gives the key of its own page: Captured at Gettysburg (133, 139, 140, 142, 143), Captured or missing at Gettysburg (134-137), Captured in subsequent battle and died in prison (138), Missing at Gettysburg (141); the three events "captured" (0350, 0367, 0376) stand on pages whose key says Captured. Rule FP2C2_FALSE_SENTENCE. Reversible: yes. Basis: Law cl. 4; DEC-QC22-NOTEPRINT.
+
+### DEC-FP4C2-IMAGEREAD. An officer line of the casualty list whose quote corrects the layer carries the scan reading
+- Context: second readers ruled us-2c-2d3d:0240, 0241, 0266, 0268, 0272 (a rank word, a name letter, the regiment's ordinal: Ist for 1st, 13th for 12th, F.Kelly without its space) and listed nine siblings.
+- Position taken under the delegation: all 14 lines of the two groups carry an image_read (300 dpi crop of the row under digit-reads/, entry in digit-scan-record.json); the layer's line-break hyphen is joined in the ocr_reading as the text layer joins it; where the page splits "Infan-/try." across two lines and the engines read no token, a CROP_TOKEN_ABSENT waiver says what the viewed crop shows (DEC-QC27A-CROPS). Seven lines of us-1c, us-3c-1d and us-6c are listed in fp4/fix/FAMILIES-OTHER-C2.json. Rule FP2C2_OCR_NO_IMAGE_READ (warning). Reversible: yes. Basis: Law cl. 4; DEC-FP1C-DIGITS, DEC-FP1A-NAMELETTER.
+
+### DEC-FP4C2-PAGES. Printed pages of held volumes that the FP3 probe missed
+- Context: DEC-FP3Z-PAGES; the probe of lane Z matched the stem of the local text file and missed 63 lines of us-2c-2d3d on held volumes; the page lanes PG3 and PG4 hold 50 more lines of the two groups.
+- Position taken under the delegation: the 63 lines and 12 of the ruled ids carry printed_page read from the folio on the page image of the located leaf (a quote that crosses a break carries printed_page_end: us-2c-2d3d:0392-0396, pp. 11-12; a chapter opening without a number takes the number between the heads of its neighbours: us-2c-2d3d:0457, p. 126). Rule FP2C2_PAGE_NULL_HELD (warning until the page lanes land). Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP4C2-TIERS. us-2c-2d3d:0155 is inferred, us-2c-1d:0051 is documented
+- Context: 0155 read its day (2 July) from "the second day of the battle" and carried it as documented on an anchor of another matter; 0051 was inferred under a "convention for a damaged name" that no decision makes.
+- Position taken under the delegation: 0155 becomes inferred and says that the ordinal is read; 0051 becomes documented (its quote prints the unit and the man once the name is read on the scan). Reversible: yes. Basis: Law cl. 4; DEC-QC21-TIER.
+
+### DEC-FP4C2-GAP. A day that rests on one unread digit is stamped as an open gap
+- Context: us-2c-2d3d:0291 (3 July from the layer of the Massachusetts roll, scan not held) and 0268 (Bates vol. 2 roll, the day digit of "July 3, 1863").
+- Position taken under the delegation: 0291 keeps 3 July and carries "UNRESOLVED (open gap)" in the note and value.note; 0268 names the roll page (p. 802 by the layer heads) and says that the digit is the layer's; the Devereux sentence that the first draft attributed to R110 is dropped. Reversible: yes (a reading on the scan replaces the stamp). Basis: Law cl. 3, 7; DEC-QC23-SCANGAP.
+
+### DEC-FP4C2-RULES. Rules FP2C2_* (tools/bt/kit_evidence_fp2c2.py)
+- Position taken under the delegation: FP2C2_FALSE_SENTENCE (11 sentences) stands at error with no hit in the 26 groups; FP2C2_OCR_NO_IMAGE_READ (7 hits in us-1c, us-3c-1d, us-6c), FP2C2_LAYER_LETTER_SILENT (cs-pender:0125, us-11c:0099) and FP2C2_PAGE_NULL_HELD (the 50 lines of the page lanes) stand at warning (FP2C2_WARNING_CODES, ADVISORY); the coordinator promotes them once the other lanes have landed. Reversible: yes. Basis: Law cl. 8; DEC-PROMOTE-FP2.
