@@ -1,0 +1,31 @@
+{
+ "batch": "b014",
+ "reader": "fp6 first reader",
+ "lines": 68,
+ "counts": {
+  "ok": 61,
+  "defect": 3,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-art-3c:0019",
+  "cs-cav:0082",
+  "cs-cav:0096"
+ ],
+ "borderline_ids": [
+  "cs-cav:0019",
+  "cs-anderson:0132",
+  "cs-anderson:0133",
+  "cs-early:0106"
+ ],
+ "unreadable": [],
+ "unreadable_reason": null,
+ "method": "every quote located in the text layer at its offset (whitespace-normalised; only the six ocr_corrected quotes differ, as declared); organization-table pages 289-291 (pdf 295-297) and the abstract p. 292 (pdf 298) rendered at 300 dpi and read by eye; every strength cell of the 24 image_row lines read against column heads; stored crops cs-heth-0035, cs-pender-0059, cs-cav-0027 viewed; printed_page checked against folios 289-292; table heading p. 283 checked for the note sentence on the cavalry lines; Perrin report heading (R557) checked for McGowan.",
+ "observations_not_verdicts": [
+  "13 strength lines of the Third Corps quote the layer's heading with a letter misprint ('A. P. HiU', 'HIU') and the note does not name it; the name decides no claim of the line (value is a division row), so they stand ok (DEC-QC25A-IMAGEROW).",
+  "cs-mclaws:0127 (Total First Army Corps): the layer prints Total with only one correct figure (12,823), so the FP2D3_TOTAL_LABEL_PRINTED test fails; left ok, though the same 'lacks the division labels' sentence sits beside a Total row.",
+  "cs-cav:0046/0047/0063/0073 keep layer misprints ('4tli', '7tli', 'Vh-ginia') in exact-mode quotes with a note that names them: not silent, left ok.",
+  "cs-heth:0023 quote ends in a comma where the scan prints a period; punctuation only."
+ ]
+}
