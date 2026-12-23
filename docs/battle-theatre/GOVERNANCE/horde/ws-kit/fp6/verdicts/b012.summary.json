@@ -1,0 +1,25 @@
+{
+ "batch": "b012",
+ "lines": 68,
+ "counts": {
+  "ok": 63,
+  "defect": 1,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-6c:0105"
+ ],
+ "borderline_ids": [
+  "us-5c:0153",
+  "us-11c:0200",
+  "us-art-corps:0279",
+  "us-art-reserve-horse:0264"
+ ],
+ "unreadable": [],
+ "sample_labels": {
+  "ctl": 68
+ },
+ "method": "every line read against the held OR27-1 and OR27-2 scan PDFs (tmp/kit-plan/or27-pdf) rendered at 130-300 dpi and read by eye (quote, value digits/number words/names, day, page folio, report heading and date, cross-referenced return rows and sibling conflict lines), plus the text layer; stored digit-reads crops checked for the ocr_corrected/image_row lines",
+ "notes": "No scan was missing; no line unreadable. Defect: us-6c:0105 (note names the additional report of 15 Aug for a quote that sits in the 6 Aug report). Borderlines: us-5c:0153 (4-5 p.m. hour belongs to the division move, not Vincent), us-11c:0200 and us-art-corps:0279 (layer misprints jnen / imder kept in quote, note silent), us-art-reserve-horse:0264 (overbroad only-figures sentence; uncited monument sentence)."
+}
