@@ -890,6 +890,31 @@ def fp1b_tests():
        and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
 
 
+def fp2y_tests():
+    import kit_evidence_fp2y as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane Y: the five rules are in the contract and the rule codes; the one that still has a hit in another group is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2Y_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-rodes:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2Y_OCR_CORRECTED_GLITCH: a corrected-mode quote with the layer comma after an initial is a hit, the full stop or an image_read clears it',
+       cs(quote='5th Alabama, Col. J, M. Hall.', quote_mode='ocr_corrected') == ['FP2Y_OCR_CORRECTED_GLITCH'] and not cs(quote='5th Alabama, Col. J. M. Hall.', quote_mode='ocr_corrected')
+       and not cs(quote='5th Alabama, Col. J, M. Hall.', quote_mode='ocr_corrected', image_read={'pdf_page': 1}) and not cs(quote='Company B, Capt. George M. Patterson.', quote_mode='ocr_corrected'))
+    ok('FP2Y_NOTE_KIT_RECKONS: the kit as the basis of a span is a hit',
+       cs(note='the span is the army stay as the kit reckons it') == ['FP2Y_NOTE_KIT_RECKONS'] and not cs(note='the span is the army stay as the report reckons it'))
+    ok('FP2Y_BASIS_KIND_LEFT_CAMP: left camp with N men on a taken_into_action line is a hit, a named kind or estimate_in_report clears it',
+       cs(field='strength', basis='taken_into_action', quote='left camp on the morning of June 9, with 220 men') == ['FP2Y_BASIS_KIND_LEFT_CAMP']
+       and not cs(field='strength', basis='estimate_in_report', quote='left camp on the morning of June 9, with 220 men')
+       and not cs(field='strength', basis='taken_into_action', quote='left camp for the action with 220 men'))
+    ok('FP2Y_QUOTE_CARRIES_UNQUOTED: a note that says the quote carries a sentence the quote lacks is a hit',
+       cs(note="The quote carries the sentence beginning 'My command was increased by the addition of Jenkins' brigade'.", quote='although armed with the most approved Enfield musket') == ['FP2Y_QUOTE_CARRIES_UNQUOTED']
+       and not cs(note="The quote carries the sentence beginning 'although armed with the most'.", quote='although armed with the most approved Enfield musket'))
+    ok('FP2Y_FALSE_SENTENCE: the rewritten sentences are hits',
+       cs(note="Stuart's report of 3 July: that officer") == ['FP2Y_FALSE_SENTENCE'] and cs(note='The day is that of the charge; it is not printed beside the passage.') == ['FP2Y_FALSE_SENTENCE']
+       and not cs(note="Stuart's report of 20 August 1863 (p. 698)"))
+
+
 def fp2s_tests():
     import kit_evidence_fp2s as Q
     import kit_evidence_rules as RU
@@ -1263,6 +1288,7 @@ def main():
     fp1a_tests()
     fp1h_tests()
     fp2s_tests()
+    fp2y_tests()
     fp2q_tests()
     fp2r_tests()
     fp1b_tests()
