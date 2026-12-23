@@ -1,0 +1,289 @@
+[
+ {
+  "id": "cs-anderson:0174",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0174",
+   "unit_id": "cs-3c-anderson-posey-19ms",
+   "field": "officer",
+   "value": {
+    "name": "T. J. Hardin",
+    "rank": "Major",
+    "role": "field",
+    "rank_printed": "Maj.",
+    "company": null,
+    "event": null,
+    "note": "Harris' report: the left wing of the regiment was under Major Hardin."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R547",
+   "printed_page": 634,
+   "offset": 2358570,
+   "quote": "Maj. T. J. Hardin commanding",
+   "anchor": [
+    {
+     "text": ": About 4 o'clock on the afternoon of the 2d instant, I received orders to advance the right",
+     "offset": 2357038
+    }
+   ],
+   "note": "Harris' report: the left wing of the regiment was under Major Hardin. The quote prints the major and his command without the regiment; the sentence before the quoted words speaks of 'my regiment', and the report is headed Col. N. H. Harris, Nineteenth Mississippi Infantry (No. 547), so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0174",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_sentence_imprecise",
+    "what_is_wrong": "Note says 'the sentence before the quoted words speaks of \"my regiment\"'. 'my regiment' is in the same sentence, before the quoted words ('The left wing of my regiment, Maj. T. J. Hardin commanding'); the preceding sentence ('...I advanced some 400 paces farther up the hill.') does not name the regiment.",
+    "proposed_correction": "Say 'the words before the quote in the same sentence speak of \"my regiment\"'.",
+    "source_passage_evidence": "OR27-2 p. 634 scan (pdf 640): 'Still driving the enemy before me, I advanced some 400 paces farther up the hill. The left wing of my regiment, Maj. T. J. Hardin commanding, here came up to my support.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0087",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0087",
+   "unit_id": "cs-3c-heth-garnett",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 5
+    },
+    "missing": {
+     "enlisted": 14
+    },
+    "total": null,
+    "period": "1863-06-15/1863-08-02",
+    "scope": "battalion",
+    "note": "severely wounded 2, slightly wounded 3"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-06-15/1863-08-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R554",
+   "printed_page": 654,
+   "offset": 2434170,
+   "quote": "Severely wounded, 2 enlisted men ; slightly wounded, 3 enlisted men ; missing (supposed to be in the hands of the enemy), 14 enlisted men.",
+   "note": "Garnett's statement of the casualties of the battalion for the campaign from Fredericksburg to 2 August (footnote: but see p. 344). The Addenda return gives 5 wounded and 17 captured or missing for the battle of 1 to 3 July; Garnett's 14 missing against the return's 17 (and the same 5 wounded) are rival statements, carried as alternatives of one conflict set with the statement on OR27-2 p. 344, none chosen; the periods differ (the campaign to 2 August, the battle of 1 to 3 July). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors do not print the day (15 June 1863): it is the span the statement describes, not a day the report prints near the quotation.",
+   "waive_numbers": "the wounded, 5, are the sum of 2 and 3",
+   "conflict": {
+    "key": "cs-3c-heth-garnett|casualties|wounded-and-missing-in-the-campaign",
+    "alt": "B"
+   },
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 15 June 1863 is the departure from the camps near Fredericksburg, which Walker's report gives ('leaving the camps near Fredericksburg on June 15'); Garnett's own report prints 'On the morning of June 15' (the OCR reads 'morninp: of June ]5') about 8,200 characters before the quote, a day the rule does not read. The end 2 August is printed in the statement."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0087",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "waiver_reason_misplaces_printed_date",
+    "what_is_wrong": "ASOF_ENDPOINT waiver says 'The end 2 August is printed in the statement'. The quoted statement does not print 2 August; the date is Garnett's dateline 'Camp near Gordonsville, Va., August 2, 1863', about 8,300 characters before the quote (the same distance class the waiver gives for the start). The next report, No. 555, also dated August 2, follows the quote.",
+    "proposed_correction": "Reword: the end 2 August is the dateline of Garnett's report (about 8,300 characters before the quote), not printed in the quoted sentence.",
+    "source_passage_evidence": "OR27-2 offset 2425538: 'No. 554. Report of Lieut. Col. John J. Garnett... Camp near Gordonsville, Va., August 2, 1863'; quote at 2434170 prints no date. Addenda p. 344 (scan): Moore's battery Total 5 wounded, 17 missing, 22 agrees with note."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0136",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0136",
+   "unit_id": "cs-3c-pender-mcgowan",
+   "field": "officer",
+   "value": {
+    "name": "S. McGowan",
+    "rank": "Brigadier General",
+    "role": "other",
+    "rank_printed": "Brig. Gens.",
+    "company": null,
+    "event": null,
+    "note": "Named as the commander of the brigade, which was under command of Col. A. Perrin at the battle."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R556",
+   "printed_page": 656,
+   "offset": 2441911,
+   "quote": "and S. McGowan, the latter tmdor command of Cul. A. Perrin, Fourteenth South Carolina Volunteers",
+   "note": "The sentence states the composition of the division as it 'moved from that position at 8 o'clock on the morning of July 1' (the same sentence), so the organization is read as of 1 July 1863; the sentence does not say how long Perrin kept McGowan's brigade. The OCR reads \"and S. MeGowan\"; the scan (p. 656) reads \"and S. McGowan\".",
+   "anchor": [
+    {
+     "text": "the  brigades  of  Brig.  Gens.  J.  H.  Lane.  E.  L.  Thomas.  A.  M.",
+     "offset": 2441824
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 662,
+    "dpi": 130
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0136",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "quote_not_verbatim_no_300dpi_read",
+    "what_is_wrong": "quote_mode ocr_corrected but the stored quote 'and S. McGowan, the latter tmdor command of Cul. A. Perrin, Fourteenth South Carolina Volunteers' is neither the text layer (layer: 'S. MeGowan ... tmdor ... Cul.') nor the scan (scan prints 'S. McGowan, the latter under command of Col. A. Perrin'): the name letter is corrected while two other layer misprints are kept. The line carries only a dpi-130 'image' stub: no image_read, no stored 300 dpi crop for a name letter (McGowan) that decides the unit, and the note names only the MeGowan correction, not 'tmdor' or 'Cul.'.",
+    "proposed_correction": "Quote: 'and S. McGowan, the latter under command of Col. A. Perrin, Fourteenth South Carolina Volunteers' (or keep the layer reading throughout with a note naming MeGowan/tmdor/Cul.), add image_read with a 300 dpi crop of OR27-2 p. 656 (pdf page 662) and list all three changes in the note.",
+    "source_passage_evidence": "Scan p. 656 (pdf 662), 300 dpi: 'Scales, and S. McGowan, the latter under command of Col. A. Perrin, Fourteenth South Carolina Volunteers'; layer offset 2441911: 'S. MeGowan, the latter tmdor command of Cul. A. Perrin'."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0258",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0258",
+   "unit_id": "cs-cav-flee-1va",
+   "field": "horses",
+   "value": {
+    "killed": 5,
+    "note": "1 horses wounded; 9 June (Brandy Station)"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R574",
+   "printed_page": 739,
+   "offset": 2740894,
+   "quote": "The following is a list of the casualties in the brigade",
+   "note": "Munford's list of the casualties in Fitz. Lee's brigade at Brandy Station (killed 5, 2 and 8 horses for the 1st, 2d and 3d Virginia; wounded 1, 8 and 5; the totals 15 and 14 are printed). The 3d Virginia killed figure is smudged on the scan and is fixed by the printed total. The casualty list closes the report of the engagement of June 9 at Brandy Station; as_of is that day.",
+   "waive_numbers": "the OCR scrambles the table (columns Horses: killed, wounded); the figures were read from the scan of p. 739",
+   "anchor": [
+    {
+     "text": "Litchfield, of the First Virginia Cavalry, with his",
+     "offset": 2739100
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 2734579,
+     "text": "Immediately afterward (at 10.15 a. m.), I received the following: June 9.",
+     "context": {
+      "offset": 2733834,
+      "text": "Culpeper County, June 11, 1863. Major; I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0258",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "figures_read_from_scan_without_image_record",
+    "what_is_wrong": "The value (horses killed 5, wounded 1) is read from the table of OR27-2 p. 739, not from the quote (a lead-in sentence); waive_numbers says 'read from the scan' but the line carries no image / image_read record and no stored crop, unlike the sister casualty-table lines (image_row). The figures themselves are right on the scan.",
+    "proposed_correction": "Add quote_mode image_row with image/image_read (300 dpi crop of p. 739 row '1st Virginia Cavalry') or state the scan reading in a stored crop.",
+    "source_passage_evidence": "Scan p. 739 (pdf 745) 300 dpi: '1st Virginia Cavalry ... men wounded 1 ... horses killed 5, wounded 1'; 2d: 2/8; 3d: smudged/5; Total 15/14 (5+2+8=15, 1+8+5=14)."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0181",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0181",
+   "unit_id": "CS.CAV.12VA",
+   "field": "commander",
+   "value": {
+    "name": "T. B. Massie",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant-Colonel",
+    "order": 2
+   },
+   "basis": "report_signature",
+   "tier": "inferred",
+   "as_of": "1863-06-13",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R585",
+   "printed_page": 767,
+   "offset": 2845054,
+   "quote": "T. B, MASSIE, Lieutenant-Colmiel, Commanding Twelfth Virginia Cavalry.",
+   "note": "Report on the casualties of Brandy Station; the OCR prints a comma after B. The signature is dated June 13 (the text layer prints the year as 1803); as_of is that day.",
+   "anchor": [
+    {
+     "text": "T.  B.  MASSIE, \nLieutenant-Colonel,  Commanding.",
+     "offset": 2844187
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0181",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "layer_misprint_kept_in_quote_note_partly_silent",
+    "what_is_wrong": "The quote keeps the layer's 'Lieutenant-Colmiel' (scan: Lieutenant-Colonel) and 'T. B, MASSIE'; the note names only the comma and the year 1803, not 'Colmiel'. Value and day (June 13, 1863, Addenda list) are right.",
+    "proposed_correction": "Add 'the layer prints Colmiel for Colonel' to the note (or correct the quote with an image_read).",
+    "source_passage_evidence": "OR27-2 offset 2845054: 'T. B, MASSIE, Lieutenant-Colmiel, Commanding Twelfth Virginia Cavalry. June 13, 1803.' (Addenda to No. 585, p. 767)."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0116",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0116",
+   "unit_id": "CS.ART.Crenshaw",
+   "field": "commander",
+   "value": {
+    "name": "A. B. Johnston",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 1,
+    "role": "commanding the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-31",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D2062",
+   "printed_page": 1064,
+   "offset": 2922636,
+   "quote": "Crenshaw's (Virginia.) battery, Lieut. A. B. Johnston.",
+   "anchor": [
+    {
+     "text": "Organization of the Army of Northern Virginia, commanded by General",
+     "offset": 2904621
+    },
+    {
+     "text": "E. Lee, C. S. Army, July 31, 1863.",
+     "offset": 2904707
+    }
+   ],
+   "note": "Organization of the Army of Northern Virginia as printed in OR27-3 (Correspondence, pp. 1058-1065), headed 'commanded by General Robert E. Lee, C. S. Army, July 31, 1863': the Third Corps reserve artillery, Pegram's Battalion, prints the Crenshaw battery under Lieut. A. B. Johnston. The table is dated 31 July 1863, after the battle. The organization table of OR27-2 (R424, p. 290, the battle of 1-3 July) prints the battery with no commander. The report of Col. R. L. Walker (OR27-2 R535, p. 610) names only Lieutenant J. H. Chamberlayne of the battery, captured with 4 men on a foraging party before 1 July, and that of Capt. E. B. Brunson (R564, p. 679) names 'Lieutenant [A. B.] Johnston's section' in the action of the retreat in July without naming its battery. The index of OR27-3 heads the battery as 'Crenshaw's (William G.) Artillery'. The table of 31 August 1863 (OR vol. 29 part 1, p. 688) prints Lieut. A. B. Johnston for the same battery; that is another day and is not a line. Nothing read prints the commander of the battery on 1-3 July; the table of 31 July is the nearest printed statement. Printed initials kept."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0116",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "false_note_sentence_wrong_volume_citation",
+    "what_is_wrong": "Note says 'The index of OR27-3 heads the battery as \"Crenshaw's (William G.) Artillery\"'. The OR27-3 index (scan and layer, OR27-3 index p. 1098 leaf) prints \"Crenshaw's (W. G.) Artillery. See Virginia Troops, Confederate.\" and \"Johnston's (A. B.)\" / \"Johnson's (A. B.) Artillery. See W. G. Crenshaw's Artillery, ante\"; the form '(William G.)' is the index of OR vol. 29 part 1 (layer: \"Crenshaw's (William G.) Artillery\"). The quote also keeps the layer's '(Virginia.)' where the scan prints '(Virginia)' (note silent on it).",
+    "proposed_correction": "Rewrite the sentence: the OR27-3 index heads the battery 'Crenshaw's (W. G.) Artillery' (the index of OR vol. 29 pt 1 prints 'Crenshaw's (William G.) Artillery'); and either keep '(Virginia.)' with a note that the scan prints '(Virginia)' or correct the quote.",
+    "source_passage_evidence": "OR27-3 index scan (pdf 1104): 'Crenshaw's (W. G.) Artillery. See Virginia Troops, Confederate.'; OR-29-1 index offset 2356120: 'Crenshaw's (William G.) Artillery.'; OR27-3 p. 1064 scan: 'Crenshaw's (Virginia) battery, Lieut. A. B. Johnston.'"
+   }
+  ]
+ }
+]
