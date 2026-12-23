@@ -208,6 +208,24 @@ def _():
     return 'both refused, no zip written'
 
 
+@case('11 names that break on Windows (reserved device name, trailing dot, forbidden character, case collision, over-long path) and a symlink are refused')
+def _():
+    notes = []
+    for tag, name, expect in (('res', 'assets/aux.js', 'reserved device name'), ('res2', 'data/NUL.txt.json', 'reserved device name'), ('dot', 'assets/x.', 'ends in a dot'),
+                              ('chr', 'data/a:b.json', 'forbids'), ('case', 'assets/App-1234.js', 'collide'), ('long', 'data/' + 'd' * 120 + '/' + 'e' * 120 + '.json', 'UTF-16 units')):
+        files = dict(FILES)
+        files[name] = b'x\n'
+        notes.append(refused('portable-' + tag, expect, files=files))
+    dist, base = make('symlink', manifest=None)
+    try:
+        os.symlink(os.path.join(dist, 'index.html'), os.path.join(dist, 'link.html'))
+    except OSError:
+        return 'names refused; symlink case skipped (the volume refuses symlinks)'
+    rc, o = pack(dist, os.path.join(base, 's.zip'))
+    assert rc != 0 and 'symbolic link' in o, (rc, o)
+    return '6 unsafe names and a symlink refused'
+
+
 @case('10 the real R1c dist (when built) packs and equals the dist; the manifest line carries its tree digest')
 def _():
     dist = os.path.join(REPO, 'release', 'R1c', 'dist')
