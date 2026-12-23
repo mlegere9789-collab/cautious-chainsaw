@@ -1095,6 +1095,48 @@ def fp1c_tests():
     ok('FP1 TIME_OF_DAY_NOTE_VS_BASIS: evening in the note against afternoon in the basis is a hit', [x for x, _m in Q.line_findings(t)] == ['TIME_OF_DAY_NOTE_VS_BASIS'])
 
 
+def fp2t_tests():
+    import kit_evidence_fp2t as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane T: the seven rules are in the contract and the rule codes; the three with hits in lines of another lane are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-1c:0900', 'field': 'officer', 'value': {}, 'quote': 'x', 'note': 'x', 'as_of': '1863-07-01'}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP3T_FALSE_SENTENCE fires on the five rewritten sentences only',
+       cs(note="the report of the Third Brigade (OR27-1) names 'Captain Flagg, assistant inspector-general (killed on July 3)'") == ['FP3T_FALSE_SENTENCE']
+       and cs(value={'note': 'Rowley: Captain Flagg, acting assistant inspector-general of the division, killed on 3 July by a shell.'}) == ['FP3T_FALSE_SENTENCE']
+       and cs(note="Musser: the regiment 'lost but slightly' on the remaining days") == [] and cs(note="names 'Lieut. Lyman R. Nicholson' and the regiment 'lost but slightly' on the remaining days;") == ['FP3T_FALSE_SENTENCE']
+       and cs(value={'note': 'cartridges for 82 men were received after the battle.'}) == ['FP3T_FALSE_SENTENCE'] and not cs(value={'note': 'cartridges for 82 men were received on Cemetery Hill after the retreat of 1 July.'})
+       and cs(note="the quote's 'this gallant regiment' is the 147th New York") == ['FP3T_FALSE_SENTENCE'] and not cs(note="the sentence that holds the quote opens 'The loss of this gallant regiment'"))
+    ok('FP3T_NO_DAY_BUT_PRINTED: a "gives no day" note on a quote that prints the ordinal days is a hit, a quote without them or a note that counts the days is not',
+       cs(note='The quoted passage and its anchors give no day.', quote='commanded the regiment during the second and third days of the battle.') == ['FP3T_NO_DAY_BUT_PRINTED']
+       and not cs(note='The quoted passage and its anchors give no day.', quote='commanded the regiment.') and not cs(note='The quote prints the span itself.', quote='during the second and third days of the battle.'))
+    st = {'field': 'strength', 'source_id': 'FOX-1889', 'value': {'note': "the engaged figure is Fox's, a compilation from the rolls; the casualty total 1,153 equals the Union return."}}
+    ok('FP3T_ENGAGED_FROM_ROLLS: the rolls sentence on a Fox strength line is a hit, on a casualty line or without the sentence it is not',
+       cs(**st) == ['FP3T_ENGAGED_FROM_ROLLS'] and not cs(**dict(st, field='casualties')) and not cs(**dict(st, value={'note': "the engaged figure is Fox's own"})))
+    ok('FP3T_SCOPE_NAMES_DAY / FP3T_MARKER_NOT_MONUMENT fire on their sentence only',
+       cs(note='as_of is 1 July 1863: the scope of this line names the day.') == ['FP3T_SCOPE_NAMES_DAY'] and not cs(note='as_of is 1 July 1863: the side-heading July 1. opens the account.')
+       and cs(quote='KILLED 11, WOUNDED 62, CAPTURED 159 OUT OF 275 ENGAGED.', note='inscription of the monument on the Mummasburg road') == ['FP3T_MARKER_NOT_MONUMENT']
+       and not cs(quote='KILLED 11, WOUNDED 62, CAPTURED 159 OUT OF 275 ENGAGED.', note='inscription of the position marker near the Mummasburg Road'))
+    dl = {'report_id': 'OR27-1-R062', 'as_of_basis': [{'day': '1863-07-01', 'offset': 1, 'text': 'x', 'context': {'offset': 2, 'text': 'Rappahannock, Va. ,. September 13, 1863. Colonel: I have'}}]}
+    ok('FP3T_DATELINE_LAYER_13: the layer\'s September 13 in the context of Wister\'s or Dwight\'s report is a hit, the year alone or another report is not',
+       cs(**dl) == ['FP3T_DATELINE_LAYER_13'] and cs(**dict(dl, report_id='OR27-1-R065')) == ['FP3T_DATELINE_LAYER_13'] and not cs(**dict(dl, report_id='OR27-1-R063'))
+       and not cs(**dict(dl, as_of_basis=[{'day': '1863-07-01', 'offset': 1, 'text': 'x', 'context': {'offset': 2, 'text': '1863. Colonel: I have the honor'}}])))
+    class Src:                                                      # a report with its own record: the opening scope sentence names July 1, 2, and 3, a later passage July 2
+        kind = 'or27'
+        raw = 'No. 62. Report of Col. W. battle of Gettysburg on July 1, 2, and 3. The march began on the morning of July 1. QUOTE here.'
+        def record_at(self, off):
+            return ('OR27-1-R062', 0, len(self.raw))
+    n = dict(base, note='the report names July 1 earlier and no later day before the quote.')
+    q = Src.raw.index('QUOTE')
+    ok('FP3T_NEG_DAY_CLAIM: the claim before a quote that follows "July 1, 2, and 3" is a hit, a note that names the opening scope or a line whose own as_of is the day named is not',
+       [c for c, _m in Q.line_findings(n, Src(), q)] == ['FP3T_NEG_DAY_CLAIM']
+       and not Q.line_findings(dict(n, note="the opening sentence gives the scope as July 1, 2, and 3; the narrative names no later day before the quote."), Src(), q)
+       and not Q.line_findings(dict(n, as_of='1863-07-01/1863-07-03'), Src(), q) and not Q.line_findings(n, Src(), 20)
+       and not Q.line_findings(dict(n, note='x'), Src(), q))
+
+
 def fp2p_tests():
     import kit_evidence_fp2p as Q
     import kit_evidence_rules as RU
@@ -1296,6 +1338,7 @@ def main():
     fp1f_tests()
     fp1c_tests()
     fp2p_tests()
+    fp2t_tests()
     qc24c_tests()
     qc25c_tests()
     qc26b_tests()
