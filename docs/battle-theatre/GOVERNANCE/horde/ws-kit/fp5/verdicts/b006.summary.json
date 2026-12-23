@@ -1,0 +1,27 @@
+{
+ "batch": "b006",
+ "lines": 68,
+ "ok": 62,
+ "defect": 1,
+ "borderline": 5,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-5c:0162"
+ ],
+ "borderline_ids": [
+  "us-1c:0542",
+  "us-2c-1d:0472",
+  "us-2c-1d:0291",
+  "us-3c-1d:0209",
+  "us-11c:0105"
+ ],
+ "unreadable_ids": [],
+ "notes": [
+  "All 68 lines are sample 'chg'; 62 on OR27-1 (pdf cu31924077699761), 6 on OR27-2 p.283. Every digit, ordinal, day and name letter that decides a claim was read on a 300 dpi render of the scan (or the stored crop where one exists); crops in digit-reads/ show the stated tokens (cs-pickett-0170, us-2c-2d3d-0520, us-3c-1d-0148/0121/0198, us-art-corps-0226/0277/0278, us-12c-0165, us-cav-0187, cs-mclaws-0018/0027).",
+  "Defect: us-5c:0162 (note says the report names him only as 'Captain McKee'; p.647 prints 'Capt. S. A. McKee', which is the line's own third anchor).",
+  "Borderline: us-1c:0542 (wound day not printed, as_of 1 July unexplained); us-2c-1d:0472 (given name Charles from the organization table, source not stated); us-2c-1d:0291 ('held at Richmond' beyond the cut quote); us-3c-1d:0209 (note cites p.616 for the company list that is on p.613 of the held PA volume); us-11c:0105 (quote cut at 'the present').",
+  "Held-text checks beyond the scan: Stevens Berdan's Sharpshooters, PA at Gettysburg 1914 vol.2, Michigan in the War, History of the First Minnesota, Walker's Second Corps, Bates vol.4 (pdftotext layers; page headers read from the layers).",
+  "Not flagged: image_read.changes of cs-pickett:0170-0172 and us-art-corps:0277 list a dropped trailing full stop/comma as a 'printed' difference although the scan prints it (the quotes are deliberate prefixes and the notes say so); us-12c:0097 value lacks rank_printed (quote prints 'Capt.'); us-2c-2d3d:0291 day 3 July rests on a Massachusetts roll layer that is not held, declared as an open gap in value.note and note (no held text dates Wass's wound)."
+ ],
+ "evidence_basis": "Scans read (300 dpi renders of cu31924077699761.pdf pages): 200-202 (returns pp.176-178), 336, 338, 340, 367-368, 406-408, 412, 427, 450-453, 464, 473-474, 477, 487, 513, 543, 585, 596, 614, 671, 742-746 (pdf 766, 770), 744, 775, 845, 880, 882, 892, 894, 913, 971; plus the stored crops named above (cu31924077699761.pdf); OR27-2 pdf p.289 (cu31924077728255.pdf). Renders and notes kept in the private scratchpad subdirectory and deleted."
+}
