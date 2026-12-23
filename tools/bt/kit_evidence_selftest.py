@@ -902,7 +902,7 @@ def fp2y_tests():
        cs(quote='5th Alabama, Col. J, M. Hall.', quote_mode='ocr_corrected') == ['FP2Y_OCR_CORRECTED_GLITCH'] and not cs(quote='5th Alabama, Col. J. M. Hall.', quote_mode='ocr_corrected')
        and not cs(quote='5th Alabama, Col. J, M. Hall.', quote_mode='ocr_corrected', image_read={'pdf_page': 1}) and not cs(quote='Company B, Capt. George M. Patterson.', quote_mode='ocr_corrected'))
     ok('FP2Y_NOTE_KIT_RECKONS: the kit as the basis of a span is a hit',
-       cs(note='the span is the army stay as the kit reckons it') == ['FP2Y_NOTE_KIT_RECKONS'] and not cs(note='the span is the army stay as the report reckons it'))
+       cs(note='the span is the army stay as the kit reckons it') == ['FP2Y_FALSE_SENTENCE', 'FP2Y_NOTE_KIT_RECKONS'] and cs(note='the span as the kit reckons') == ['FP2Y_NOTE_KIT_RECKONS'] and not cs(note='the span is the army stay as the report reckons it'))
     ok('FP2Y_BASIS_KIND_LEFT_CAMP: left camp with N men on a taken_into_action line is a hit, a named kind or estimate_in_report clears it',
        cs(field='strength', basis='taken_into_action', quote='left camp on the morning of June 9, with 220 men') == ['FP2Y_BASIS_KIND_LEFT_CAMP']
        and not cs(field='strength', basis='estimate_in_report', quote='left camp on the morning of June 9, with 220 men')
