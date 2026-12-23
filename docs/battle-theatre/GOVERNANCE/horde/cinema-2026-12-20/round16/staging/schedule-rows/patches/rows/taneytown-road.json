@@ -1,0 +1,122 @@
+{
+ "subject": "taneytown-road",
+ "row": {
+  "id": "S-107",
+  "object_printed": "Taneytown Road (no transition printed in B.8.7; stood through 1-3 July 1863, inferred)",
+  "object_ids": [
+   "RD-taneytown-road"
+  ],
+  "from_state": "Standing (inferred, no transition printed)",
+  "to_state": "Standing (inferred, no transition printed)",
+  "time": {
+   "printed": "Jul 1-3 1863 (no transition: stood throughout)",
+   "time_parse": "clock",
+   "granularity": "clock",
+   "window": [
+    "1863-07-01T00:00",
+    "1863-07-01T00:00",
+    null
+   ],
+   "part_of_day": null,
+   "approx": false,
+   "begin": null,
+   "finish": null,
+   "sub_events": null,
+   "derived": "point window: the instant 1863-07-01T00:00 is not an event time. From state and to state are the same, so the state engine answers \"Standing\" at every minute (before, at and after the instant) and never \"indeterminate\"; the date is the first day of the battle (R16-3)",
+   "default_basis": "none"
+  },
+  "trigger": "n/a",
+  "flag": null,
+  "source_keys": [
+   "OR27-1",
+   "NPS-CLR-LRT"
+  ],
+  "out_of_battle_scope": false,
+  "notes": "No transition is printed for this object in B.8.7 and none is said to have happened in 1-3 July 1863; stood through the battle (tier inferred, DEC-CIN16-SCHED-1). Evidence: R-TANEYTOWN-R057 [official, stood_during]; R-TANEYTOWN-R017 [official, stood_during]; R-TANEYTOWN-CLR-LRT [nps, built_before]. The Taneytown road carries a brigade on the evening of 1 July (R057) and Meade's headquarters on 3 July (R017); a farm \"on Taneytown Road\" is named in 1840 (CLR Little Round Top). The record's 1841 covered bridge and its 1905 section are other parts. Covers (own evidence): RD-004. Not scheduled here (damage and use are not a change of existence): none.",
+  "scenarios": {},
+  "phases": null,
+  "parse_status": "parsed",
+  "section": "CIN16-R16-3",
+  "tier": "inferred",
+  "tier_printed": "inferred (Cinema round 16, R16-3: a delegated decision under DEC-DELEG-K, reversible; source classes: nps, official)",
+  "tier_mixed": false,
+  "weak_source": false,
+  "weak_keys": [],
+  "tier_reason": "inferred by DEC-CIN16-SCHED-1: the object stood before and through the battle on the evidence quoted; the date inside July and the exact state are not printed by any source",
+  "claim_support_verified": false,
+  "evidence_ids": [
+   "R-TANEYTOWN-R057",
+   "R-TANEYTOWN-R017",
+   "R-TANEYTOWN-CLR-LRT"
+  ],
+  "covers": [
+   "RD-004"
+  ],
+  "shares_id_only": [],
+  "unscheduled": "none"
+ },
+ "record_added": null,
+ "record_schedule_rows": {
+  "RD-taneytown-road": [
+   "S-107"
+  ]
+ },
+ "d3_links": {
+  "RD-004": {
+   "rec": "RD-taneytown-road",
+   "part": null,
+   "state_id": "RD-taneytown-road"
+  }
+ },
+ "evidence": [
+  {
+   "id": "R-TANEYTOWN-R057",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Col. Theodore B. Gates, 20th New York State Militia (OR27-1-R057), evening of 1 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R057, printed p. 321",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R057",
+   "page": 321,
+   "quote": [
+    "Reaching Cemetery Hill, the brigade was posted in line along the Taneytown road"
+   ],
+   "file": null
+  },
+  {
+   "id": "R-TANEYTOWN-R017",
+   "mode": "or27",
+   "class_": "official",
+   "basis": "stood_during",
+   "source": "Capt. Lemuel B. Norton, Signal Corps (OR27-1-R017), evening of 3 July",
+   "locator": "Official Records, Ser. I vol. 27, OR27-1-R017, printed p. 203",
+   "note": "",
+   "source_key": "OR27-1",
+   "report": "OR27-1-R017",
+   "page": 203,
+   "quote": [
+    "the commanding general removed his headquarters to a strip of woods on the Taneytown road"
+   ],
+   "file": null
+  },
+  {
+   "id": "R-TANEYTOWN-CLR-LRT",
+   "mode": "txt",
+   "class_": "nps",
+   "basis": "built_before",
+   "source": "NPS, Little Round Top Cultural Landscape Report, Treatment & Management Plan, land history",
+   "locator": "land history of the Little Round Top tracts (OCR \"Li le Round Top\" elsewhere in the sentence) [held scan page marker(s): 19]",
+   "note": "A road named as a farm's address in 1840: the road existed then (the same sentence names George Bushman's purchase of 1861 \"on Taneytown Road\").",
+   "source_key": "NPS-CLR-LRT",
+   "file": "web/nps/NPS-CLR-LRT/NPS-CLR-LRT.txt",
+   "quote": [
+    "an 82-acre tract purchased by Jacob Weikert as part of his farm on Taneytown Road in 1840"
+   ],
+   "pdf_page_markers": [
+    19
+   ]
+  }
+ ]
+}
