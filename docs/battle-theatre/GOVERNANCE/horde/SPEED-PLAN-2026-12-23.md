@@ -14,3 +14,19 @@ Measured causes of slow progress and waste, and the change made for each. Nothin
 | Evidence, Cinema, rebuild chain and regression ran one after another | Four tracks run at once; agents live at once are capped at about 4 (the machine has 4 cores and 15 GB) |
 
 Honest limits: every line is still checked against its source scan, which is the expensive part and is required by the Law. Lanes cannot read scans that are not held. The 2 % evidence bar, the Cinema gates and the 8-pass acceptance still have to be met in full.
+
+## Schedule target (set 2026-12-23): release-ready within 16 weeks, aiming at 12
+
+"Release-ready" means the FINAL-ACCEPTANCE.md protocol passes (8 consecutive clean passes, regression, performance, polish, tutorial PDF, copy audit). A literal 100 % is never claimed (DEC-003). Dates assume the owner-only items below are done in parallel; they are outside my control and each one that slips moves the end date by the same amount.
+
+| Weeks | Track | Exit test |
+|---|---|---|
+| 0 to 2 | Evidence: land lanes S and X, merge, matrix, promote rules; one risk-ordered read of the untouched lines; rebuild chain run for real | confirmed defects on a fresh control sample at or below 2 %; chain output committed; governance green |
+| 0 to 6 | Cinema: one round every 2 to 3 days on a warm gate cache (the cache fill is paid once per source change; keep source edits batched per round); Q03/Q23/Q06 first, then Q05 and dense Q04 | every gate verdict PASS or a registered, owner-visible gap; no gate lowered |
+| 3 to 8 | Site-wide: regression against the published build, performance, design polish, Virtual Walkthrough and Monuments untouched | regression and performance suites green |
+| 8 to 12 | Tutorial PDF, copy audit, FINAL-ACCEPTANCE dry runs, fix what they find | 3 consecutive clean dry passes |
+| 12 to 16 | FINAL-ACCEPTANCE: 8 consecutive clean passes (a defect resets to 0); the owner publishes | protocol complete |
+
+Owner-only and outside my control: publishing zips; the real tile pyramid; Windows and audio checks; a real-GPU look and listening review (Cinema G6 seams, far crowns, smoke volume, WebGPU vegetation parity cannot be judged on software rendering); host allow-listing for the archive.org data hosts (28 unreadable and 174 bare-image lines need scans that are not held); the Q05.5 artillery-rate option.
+
+What would break the schedule: a gate that keeps failing after 3 rounds (then it goes to the Decision Log with the measured cause); scans that stay unobtainable; restarts killing long jobs (mitigated by resume.sh and on-disk caches).
