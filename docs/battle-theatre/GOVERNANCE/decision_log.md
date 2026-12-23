@@ -3407,3 +3407,13 @@ Authority: the standing delegation of DEC-DELEG-K and the task of the FP4 fix la
 - Context: seven rules came out of the probe (tools/bt/kit_evidence_fp6p.py, tests/governance/test_kit_evidence_fp6p.py, fixture of pre-fix lines). While the probe lane worked, five of them still fire on ids that the fix lanes E1 to E3 own.
 - Position taken under the delegation: on the tree merged with lane E3 (b1cb6a15) six rules stand at error (no hit outside the test's skip list; lanes E1 (e1913abd) and E3 (b1cb6a15) landed); FP6P_MISPRINT_TOKEN_SILENT stands at warning (ADVISORY in kit_evidence_rules.py) because three ids of lane E2 hold it (PROBE-HANDOVER.json; lanes E1 and E3 landed); the coordinator empties FP6P_WARNING_CODES and the ADVISORY entry when they land. The test LiveGroups checks that no line outside the E ids fires any of the seven.
 - Reversible: yes. Basis: Law cl. 8; fp6/fix/PROBE-HANDOVER.json.
+
+### DEC-CIN16-SCHED-6. Standing during 1-3 July counts as standing before 1 July, at tier inferred, with the basis on the row
+- Context: Round 16 staging R16-3 (round16/staging/schedule-rows/) asks whether evidence that a building stood during 1-3 July 1863 and is not described as under construction may be read as standing before 1 July. Ten rows rest on that alone: S-089, 095, 096, 097, 098, 099, 101, 102, 105, 111.
+- Position taken under the delegation (DEC-DELEG-K; mine to take, reversible): yes, at tier inferred. A building seen standing on 2 July that no source calls new, newly built or under construction cannot be read as built the day before; the row states this basis and the product marks the tier. A building a source describes as under construction during the battle (the Trostle summer kitchen) is NOT given such a row. Reversible: yes (drop the ten rows; Q03.3 gains ten FAIL items back).
+- Basis: Law cl. 3 (strongest evidence-based reconstruction, registered, marked in the product, escalated here), cl. 4 (nothing is called documented that no source supports exactly).
+
+### DEC-CIN16-SCHED-7. The nine outbuildings that clear only by sharing a farm's id are not counted as passes
+- Context: the staged patch makes 47 of 83 Q03.3 items pass on a patched copy; nine of the 47 are outbuildings that clear only because they share a farm's record id.
+- Position taken: those nine are not counted as cleared in any report; they stay open gaps in the register proposal (q03-schedule-rows.md) until each has a part of its own with its own evidence. Reports quote 38 real clears of 47 until that is done. Reversible: yes.
+- Basis: Law cl. 7 (a concealed gap is a violation), cl. 8.
