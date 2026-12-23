@@ -128,14 +128,14 @@ GROUP_CODES = GROUP_CODES + ('DERIVED_ON_ALTERNATIVE',)          # judged over t
 # A rule stands at 'error' only when it fires on no line of the 26 groups, or only on true defects that were fixed; the others list their hits as warnings (QC-SWEEP-4-LOG.md, '## Day-read rules').
 # Day QC 5 (DAY-REREAD-us-2c-2d3d.md, '## Harmonise and warnings'): every hit was read against its source, the true defects were fixed and the false positives carry a waive_rules reason, so all eight stand at 'error'.
 RULE_CODES = RULE_CODES + ('FP4C3_NOTE_OCR_MISPRINTS_UNNAMED', 'FP4C3_ROW_LABEL_LOST_FALSE', 'FP4C3_HEADING_NAMES_SILENT', 'FP4C3_UNIT_ONLY_HEADING_FALSE', 'FP4C3_NOTE_EDIT_HISTORY', 'FP4C3_PAGE_END_MISSING', 'FP4C3_NAME_QUOTE_NO_IMAGE_READ', 'FP4C3_PAGE_NULL_HELD', 'FP4C3_FALSE_SENTENCE')          # FP4 fix lane C3 (kit_evidence_fp2c3.py)
-import kit_evidence_fp5p as _FP5P
-RULE_LEVEL = {c: 'warning' for c in _FP5P.FP5P_WARNING_CODES}     # FP5 probe lane: a rule whose hits are on lines of other fix lanes lists them as warnings until those lines are fixed (kit_evidence_fp5p.py)
-# every other day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
+RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
 ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UNIT_DESIG (QC 18) stands at error: the 26 groups hold no unwaived hit (every line that carried the sentence was read against its source); rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
+import kit_evidence_fp5p as _FP5P
+ADVISORY = ADVISORY + _FP5P.FP5P_WARNING_CODES     # FP5 probe lane: a rule whose last hits are on lines of other fix lanes lists them as warnings until those lines are fixed (kit_evidence_fp5p.py, DEC-FP5P-RULES)
 # FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)
 
 
