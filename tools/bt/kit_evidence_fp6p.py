@@ -31,8 +31,8 @@ import kit_evidence_lib as K
 CODES = ('FP6P_TOTAL_LABEL_PRINTED', 'FP6P_MOST_LABELS_PRINTED', 'FP6P_CORRECTION_UNNAMED', 'FP6P_PRINTED_TOTAL_NOT_SUM', 'FP6P_ORDINAL_DAMAGED_SILENT', 'FP6P_MISPRINT_TOKEN_SILENT', 'FP6P_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-# a rule that fires on an id of the fix lanes E1 to E3 stays at warning until that lane has fixed the id (fp6/fix/PROBE-HANDOVER.json). Lane E3 landed (b1cb6a15) and fixed its ids: on the merged tree four rules have no hit and stand at error;
-# FP6P_MISPRINT_TOKEN_SILENT fires on eleven ids of lanes E1 and E2 (us-1c:0012, 0021, 0181, us-11c:0200, us-2c-1d:0096, 0445, 0448, us-2c-2d3d:0304, us-art-corps:0091, 0164, 0279) and stays at warning
+# a rule that fires on an id of the fix lanes E1 to E3 stays at warning until that lane has fixed the id (fp6/fix/PROBE-HANDOVER.json). Lane E3 landed (b1cb6a15) and fixed its ids: on the merged tree five rules have no hit and stand at error;
+# lane E1 landed too (e1913abd); FP6P_MISPRINT_TOKEN_SILENT still fires on three ids of lane E2 (us-2c-1d:0096, 0445, 0448) and stays at warning
 FP6P_WARNING_CODES = ('FP6P_MISPRINT_TOKEN_SILENT',)
 
 # pages whose text layer prints most of the row labels (read on the layer pages: OR27-2 p. 714 prints 12 of the 14 rows of Inclosure No. 3, p. 346 prints 5 of the 6 regiments and the batteries, p. 716 as the reader of cs-cav:0292 found)
