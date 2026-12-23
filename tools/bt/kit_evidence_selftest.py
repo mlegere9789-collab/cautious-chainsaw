@@ -1090,9 +1090,9 @@ def fp2z_tests():
 def fp2c2_tests():
     import kit_evidence_fp2c2 as Q
     import kit_evidence_rules as RU
-    ok('FP4 lane C2: the four rules are in the contract and the rule codes; three stand at warning while other lanes hold hits, the false-sentence rule at error',
+    ok('FP4 lane C2: the four rules are in the contract and the rule codes; two stand at warning while other lanes hold hits, the page and false-sentence rules at error',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2C2_WARNING_CODES else 'error') for c in Q.CODES))
-    base = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'source_id': 'MN-1ST-1916', 'quote': 'x', 'note': 'x', 'value': {}}
+    base = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'source_id': 'MN-1ST-1916', 'printed_page': 346, 'quote': 'x', 'note': 'x', 'value': {}}
     def cs(**kw):
         return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
     ok('FP2C2_OCR_NO_IMAGE_READ: a corrected officer quote of the casualty list without the scan reading is a hit, with it or on another report it is not',
