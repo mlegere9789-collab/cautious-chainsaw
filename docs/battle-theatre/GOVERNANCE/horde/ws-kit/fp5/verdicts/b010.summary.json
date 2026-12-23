@@ -1,0 +1,103 @@
+{
+ "batch": "b010",
+ "lines": 68,
+ "counts": {
+  "ok": 39,
+  "defect": 2,
+  "borderline": 25,
+  "unreadable": 2
+ },
+ "by_sample": {
+  "chg": {
+   "borderline": 24,
+   "defect": 2,
+   "ok": 18,
+   "unreadable": 2
+  },
+  "pgs": {
+   "ok": 21,
+   "borderline": 1
+  },
+  "ctl": {}
+ },
+ "defect_ids": [
+  "us-2c-1d:0366",
+  "us-cav:0309"
+ ],
+ "borderline_ids": [
+  "us-2c-1d:0353",
+  "us-2c-1d:0354",
+  "us-2c-1d:0355",
+  "us-2c-1d:0356",
+  "us-2c-1d:0357",
+  "us-2c-1d:0358",
+  "us-2c-1d:0359",
+  "us-2c-1d:0360",
+  "us-2c-1d:0361",
+  "us-2c-1d:0362",
+  "us-2c-1d:0363",
+  "us-2c-1d:0364",
+  "us-2c-1d:0365",
+  "us-2c-1d:0367",
+  "us-2c-1d:0368",
+  "us-2c-1d:0369",
+  "us-2c-1d:0370",
+  "us-2c-1d:0372",
+  "us-2c-1d:0373",
+  "us-2c-1d:0374",
+  "us-2c-1d:0375",
+  "us-2c-1d:0379",
+  "us-5c:0243",
+  "us-5c:0292",
+  "army-hq:0093"
+ ],
+ "borderline_families": {
+  "asof_1july_vs_own_note (14 lines, 140th Pennsylvania roster rows with no event)": [
+   "us-2c-1d:0354",
+   "us-2c-1d:0355",
+   "us-2c-1d:0358",
+   "us-2c-1d:0359",
+   "us-2c-1d:0361",
+   "us-2c-1d:0362",
+   "us-2c-1d:0363",
+   "us-2c-1d:0365",
+   "us-2c-1d:0369",
+   "us-2c-1d:0370",
+   "us-2c-1d:0372",
+   "us-2c-1d:0373",
+   "us-2c-1d:0374",
+   "us-2c-1d:0375"
+  ],
+  "note_basis_omits_printed_day (7 lines, 140th Pennsylvania wounded/captured men whose Company roster prints July 2, 1863)": [
+   "us-2c-1d:0353",
+   "us-2c-1d:0356",
+   "us-2c-1d:0357",
+   "us-2c-1d:0360",
+   "us-2c-1d:0364",
+   "us-2c-1d:0367",
+   "us-2c-1d:0368"
+  ],
+  "singles": [
+   "us-2c-1d:0379",
+   "us-5c:0243",
+   "us-5c:0292",
+   "army-hq:0093"
+  ]
+ },
+ "unreadable": [
+  {
+   "id": "us-3c-1d:0390",
+   "reason": "scan of Craft, History of the 141st Pennsylvania (us-3c-1d:0375), is not held (text only; not in qc25/HELD-INVENTORY.json); archive.org download host refused by the session proxy (403); the line states an image_row read of pdf page 130 at 300 dpi but no crop is stored; the text layer scrambles the table. Not guessed."
+  },
+  {
+   "id": "us-3c-1d:0392",
+   "reason": "scan of Craft, History of the 141st Pennsylvania (us-3c-1d:0375), is not held (text only; not in qc25/HELD-INVENTORY.json); archive.org download host refused by the session proxy (403); the line states an image_row read of pdf page 130 at 300 dpi but no crop is stored; the text layer scrambles the table. Not guessed."
+  }
+ ],
+ "scans_read_by_eye": "140th Pennsylvania roster pp.133-143, 457, 458, 466, 477, 481, 485, 490, 494; 148th Pa pp.73-74; 69th Pa p.33; Cowtan pp.81-82; Stevens pp.4,5,354,355; Judson pp.21-22; Rhodes p.203; Scott pp.631-632; Crowninshield pp.152, 477; Alexander pp.368-369, 402, 427; Fremantle pp.225-226, 233-234, 293; Letterman pp.24, 29, 162; 1st Minnesota pp.56-57, 76, 232, 337, 356-357, 366; NJ Final Report pp.126-127; Toombs pp.41, 71, 353.",
+ "not_held_and_not_needed": "Brainard (us-5c:0216, us-5c:0292) is not held as a scan; the line says so; its day question is a reading of the text layer (borderline).",
+ "notes": [
+  "Every other line of the batch read against the scan or, for OR27, with tools/bt/or27_find.py; all printed_page and printed_page_end values checked against the folio.",
+  "The 14-line family is the declared DEC-QC27B-ARRIVALLEDGER convention colliding with a sentence the FP4 fix added to each note; listed borderline, not defect."
+ ]
+}
