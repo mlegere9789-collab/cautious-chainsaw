@@ -1,0 +1,332 @@
+{
+ "_doc": "Lines of the six groups of FP4 lane C4 as origin/main-2hmypf (44237019) held them before the fixes: one per rule, and one per rewritten false sentence",
+ "lines": {
+  "FP2C4_PAGE_NULL_SCAN_HELD": {
+   "type": "evidence",
+   "id": "army-hq:0149",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "proper uniform, but clothes badly fitted",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "dressed in proper uniform, but their clothes are badly fitted"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472359,
+   "quote": "they are certainly dressed in proper uniform, but their clothes are badly fitted, and they are often round-shouldered, dirty, and slovenly in appearance ; in fact, bad imitations of soldiers.",
+   "note": "Fremantle, 9th July (Thursday) entry at Hancock: of the 8,000 to 10,000 Federals on the hills there, 'certainly dressed in proper uniform, but their clothes are badly fitted' and the men dirty and slovenly. The entry is headed 9th July (Thursday) and prints no year; 1863 is the year of the journey the diary records and 9 July 1863 was a Thursday, so as_of is that day. The body is the force at Hancock, not the Army of the Potomac; inferred as a default of the Union infantry.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+   }
+  },
+  "FP2C4_QUOTE_GLITCH_NOTE_SILENT": {
+   "type": "evidence",
+   "id": "us-art-corps:0204",
+   "unit_id": "us-3c-art-1rie",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 3
+    },
+    "wounded": {
+     "officers": 2,
+     "enlisted": 24
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R185",
+   "printed_page": 590,
+   "offset": 2069664,
+   "quote": "The casualties were as follows: 2 officers wounded, 3 enlisted men kiUed, and 24 wounded;",
+   "note": "Lieutenant Freeborn's report; the return gives 30 (3 killed, 2 + 24 wounded, 1 missing).",
+   "anchor": [
+    {
+     "text": "the ground. Lieutenant Bucklyn being wounded in",
+     "offset": 2069401
+    },
+    {
+     "text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+     "offset": 2067462
+    }
+   ],
+   "distinct_basis": "The report counts 3 killed and 2 officers and 24 men wounded (29) and prints no missing; the return's 30 adds 1 missing. The two agree on the killed and on the wounded, so they are not rival values of one quantity: the extra figure is a kind the report does not count."
+  },
+  "FP2C4_UNIT_ONLY_BY_HEADING": {
+   "type": "evidence",
+   "id": "us-11c:0109",
+   "unit_id": "us-11c-3d-krzyzanowski-26wi",
+   "field": "commander",
+   "value": {
+    "name": "John W. Fuchs",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R263",
+   "printed_page": 747,
+   "offset": 2612127,
+   "quote": "Captain Fuchs took command until July 4, when I arrived, and resumed command.",
+   "supersedes": "us-11c:0093",
+   "note": "Jacobs, report of 28 July (26th Wisconsin): after the regiment reached Cemetery Hill Fuchs commanded until 4 July. The report is signed by Col. W. H. Jacobs, who resumed command on 4 July; the table does not print him, and this line carries him only in the note (he is not given an order here to avoid inventing a first name). The report prints his surname only (\"Captain Fuchs\"); the full name is that of the organization table, and the unit is named only by the report heading (Twenty-sixth Wisconsin Infantry), so the line is inferred. The quote prints the surname; the full name John W. Fuchs is that of the organization table (OR27-1 p. 164: \"Capt. John W. Fuchs\").",
+   "anchor": [
+    {
+     "text": "Twenty-sixth Wisconsin Infantry. Warkenton Junction,",
+     "offset": 2610303
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 2612054,
+     "text": "the engagement on July 1",
+     "context": {
+      "offset": 2610372,
+      "text": "July 38, 1863."
+     }
+    },
+    {
+     "day": "1863-07-04",
+     "offset": 2612143,
+     "text": "took command until July 4",
+     "context": {
+      "offset": 2610372,
+      "text": "July 38, 1863."
+     }
+    }
+   ],
+   "derived_from": [
+    "us-11c:0093"
+   ]
+  },
+  "FP2C4_NOTE_FULLNAME_TWICE": {
+   "type": "evidence",
+   "id": "us-11c:0108",
+   "unit_id": "us-11c-3d-krzyzanowski-26wi",
+   "field": "commander",
+   "value": {
+    "name": "Hans Boebel",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "role": "commanding the regiment on 1 July"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R263",
+   "printed_page": 747,
+   "offset": 2611992,
+   "quote": "Lieutenant-Colonel Boebel commanded the regiment during the engagement on July 1.",
+   "supersedes": "us-11c:0092",
+   "note": "Jacobs, report of 28 July (26th Wisconsin), written from what the officers told him; he was absent on sick leave. The report says elsewhere that Boebel was severely wounded. The report prints his surname only (\"Lieutenant-Colonel Boebel\"); the full name is that of the organization table, and the unit is named only by the report heading (Col. W. H. Jacobs, Twenty-sixth Wisconsin), so the line is inferred. The quote prints the surname; the full name Hans Boebel is that of the organization table (OR27-1 p. 164: \"Lieut. Col. Hans Boebel\").",
+   "anchor": [
+    {
+     "text": "William H. Jacobs, Twenty-sixth Wisconsin Infantry. Warkenton Junction,",
+     "offset": 2610281
+    }
+   ],
+   "derived_from": [
+    "us-11c:0092"
+   ]
+  },
+  "FP2C4_NAME_MISREAD_NOTE_SILENT": {
+   "type": "evidence",
+   "id": "us-11c:0029",
+   "unit_id": "us-11c-1d-ames-25oh",
+   "field": "commander",
+   "value": {
+    "name": "Israel White",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 4
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 164,
+   "offset": 559253,
+   "quote": "Lieut. Israel White.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "25th Ohio: Lieut. Col. Jeremiah Williams. Capt. Nathaniel J. Manning. Lieut. WiUiam Maloney. Lieut. Israel White.",
+     "offset": 559143
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD": "The anchor is cited for the name or the rank beside it, as the text layer prints the passage: the scan (OR27-1 p. 164, read on a 300 dpi crop, note_readings qc25b-name-1-559234) prints 'William' where the text layer prints 'WiUiam'."
+   }
+  },
+  "FP2C4_LEGIBLE_HEADING_DAMAGED": {
+   "type": "evidence",
+   "id": "us-cav:0133",
+   "unit_id": "us-cav-1d-gamble-8il",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 1
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 4
+    },
+    "missing": {
+     "enlisted": 1
+    },
+    "total": 7,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     1,
+     1,
+     4,
+     null,
+     1,
+     7
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "8th Illinois"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 185,
+   "offset": 603499,
+   "quote": "Col. WnMAM Gamble.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 209,
+    "dpi": 300
+   },
+   "checks": [
+    "the figures of the row add to the printed aggregate 7"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 185, 300 dpi) and the rows were added up against the printed totals.  The OCR lost this row label; the quote is the nearest legible heading of the block and the label was read from the scan. The wounded-enlisted cell (4) of the 8th Illinois row is a halftone blot on the scan (p. 185, 300 dpi); the 4 is what the legible aggregate 7 gives (1 + 1 + 4 + 1); the value is unchanged. The text layer prints the name in the quote as 'WnMAM' where the scan prints 'WILLIAM' ('Col. WILLIAM GAMBLE.'); the quote keeps the text layer's word."
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "army-hq:0032",
+   "unit_id": "US.SUP.TEAMSTER",
+   "field": "roster",
+   "value": {
+    "designation": "Wagon trains of the Army of the Potomac (teamsters and wagoners)",
+    "kind": "group",
+    "place": "trains assembled at Westminster, Md.",
+    "engaged": "no"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R024",
+   "printed_page": 221,
+   "offset": 725492,
+   "quote": "The wagon trains and all im,pedimenta had been assembled at Westminster",
+   "note": "Ingalls's report of 28 August 1864, the second extract of OR27-1-R024 (p. 221; the extract is dated 'Office of Chief Quartermaster, Armies operating against Richmond, City Point, Va.' and opens its Gettysburg paragraph 'On July 1, the headquarters remained at that point [Taneytown, Md.]'): the wagon trains were parked at Westminster during the battle; it names no teamsters as such. The quote prints 'The wagon trains' but not 'of the Army of the Potomac' nor 'teamsters and wagoners'; the army is the one the paragraph describes ('the army was being concentrated at Gettysburg'). The quote names the wagon trains; the line is inferred because the sentence states no day and the trains 'had been assembled' at Westminster by an unstated time. The quote prints the wagon trains of the army, not the men who drove them: the unit, the teamsters and wagoners, is read from Ingalls's report on the trains (OR27-1-R024 p. 221), which names the trains and no man.",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote states no day; the July 1 of the preceding sentences dates the headquarters and the opening of the battle, while the trains \"had been assembled\" at Westminster by an unstated time and stayed there, so as_of stays the span of the battle."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0069",
+   "unit_id": "US.SUP.AMBULANCE",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "flags with the distinctive mark of each corps in red, white and blue by division, carried at the head of each division train of ambulances on the march and raised over the division hospitals",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "LETTERMAN-1866",
+   "report_id": null,
+   "offset": 281095,
+   "quote": "I purchased flags, having the distinctive mark of each corps in red, white, and blue, according to division. These were carried at the head of each division train of ambulances on the march, and were raised over the division hospitals when in camp, or on the battle-field.",
+   "note": "Letterman, Medical Recollections of the Army of the Potomac (1866), p. 179, on the reorganization of the ambulance system: 'I purchased flags, having the distinctive mark of each corps in red, white, and blue, according to division. These were carried at the head of each division train of ambulances on the march, and were raised over the division hospitals when in camp, or on the battle-field. Small flags were provided for each Medical Director.' The passage does not give the date of the purchase: the paragraph follows Letterman's text of the Act of 11 March 1864 and his remark on 'the spring of 1864', opens 'In addition to the revision of the ambulance system' (the revision whose General Orders No. 85 of 24 August 1863 he prints earlier in the book) and is followed by 'On the 3d of September I carefully revised the supply table' (no year printed); by its place in the narrative the purchase is not shown to precede 1 July 1863, so no date is given; the flags are of the division trains of ambulances and the division hospitals, not of the corps as a body of men, and the passage does not describe the design beyond the corps mark and the division colours. The passage does not name the Ambulance Corps itself (it speaks of the ambulance system and the division trains of ambulances), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "In addition to the revision of the ambulance system, I arranged with Brigadier-General Ingalls, Chief Quartermaster",
+     "offset": 280305
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0264",
+   "unit_id": "us-12c-1d-lockwood-150ny",
+   "field": "strength",
+   "value": {
+    "low": 750,
+    "high": 750,
+    "men": "not_stated",
+    "scope": "regiment outside the forts of Baltimore",
+    "text_figure": "750 effective men"
+   },
+   "basis": "effective_total",
+   "tier": "documented",
+   "as_of": "1863-06-24",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D0671",
+   "printed_page": 303,
+   "offset": 797911,
+   "quote": "Outside forts, One hundred and fiftieth New York, 750 effective men;",
+   "note": "Dispatch of Butterfield, Chief of Staff, from Baltimore, headed 24 June 1863, giving the troops under Schenck: the postscript lists the garrisons of the forts and, outside them, the One hundred and fiftieth New York at 750 effective men. The dispatch is headed 'Headquarters, Baltimore, June 24, 1863 - 11.30 p. m.'; the [P. S.] with the list of the garrisons follows the sentence 'It is now 1.15 a. m.' and was written after midnight, on 25 June; the day of the figures themselves (Schenck's returns) is not printed, and as_of is the heading's day, declared.",
+   "anchor": [
+    {
+     "text": "Headquarters, Baltimore, June 24, 1863",
+     "offset": 788795
+    }
+   ]
+  }
+ ]
+}
