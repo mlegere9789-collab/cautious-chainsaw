@@ -1239,6 +1239,36 @@ def fp2aa_tests():
        and not cs(quote_mode='image_row', quote='24th Georgia', value={'label_read': '24th Georgia'}))
 
 
+def fp2d3_tests():
+    import kit_evidence_fp2d3 as Q
+    import kit_evidence_rules as RU
+    ok('FP5 lane D3: the six rules are in the contract and the rule codes; FP2D3_TOTAL_LABEL_PRINTED is a warning (a hit in another lane\'s group), the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2D3_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-pender:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2D3_NOTE_GENERIC_OCR fires on the bare template note of a corrected quote without image_read, not on a note that names the words, nor with image_read',
+       cs(quote_mode='ocr_corrected', note='The OCR of this page is corrected from the scan.') == ['FP2D3_NOTE_GENERIC_OCR']
+       and not cs(quote_mode='ocr_corrected', note='The text layer prints "WUliam" for "William".')
+       and not cs(quote_mode='ocr_corrected', note='The OCR of this page is corrected from the scan.', image_read={}))
+    ok('FP2D3_ORG31_RANGE: the organization table of 31 July runs to p. 1065',
+       cs(note='printed in OR27-3 (Correspondence, pp. 1058-1063), headed') == ['FP2D3_ORG31_RANGE'] and not cs(note='printed in OR27-3 (Correspondence, pp. 1058-1065), headed'))
+    ok('FP2D3_WAIVER_YOUNG_RANK: Colonel Young in a line of the report R551 is a hit, Captain Young is not',
+       cs(report_id='OR27-2-R551', waive_rules={'ASOF_SRC_DAY': "Colonel Young's letter is headed"}) == ['FP2D3_WAIVER_YOUNG_RANK']
+       and not cs(report_id='OR27-2-R551', waive_rules={'ASOF_SRC_DAY': "Captain Young's letter is headed"}) and not cs(note="McClellan on Colonel Young's charge"))
+    ok('FP2D3_FALSE_SENTENCE fires on a rewritten false sentence (note, value note, waiver) and not on its true rewrite',
+       cs(note='The period covers the fights at Brandy Station, Aldie, Middleburg and Upperville before the march into Pennsylvania as well as Gettysburg.') == ['FP2D3_FALSE_SENTENCE']
+       and cs(waive_numbers='the printed brigade total (74 killed) is the figure supplied by the brigade, not the sum') == ['FP2D3_FALSE_SENTENCE']
+       and not cs(note='The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart\'s report.'))
+    ok('FP2D3_HEADING_MISPRINT_SILENT: the layer\'s misprint of a heading as the quote needs the layer\'s reading in the note',
+       cs(quote_mode='image_row', quote="Doles' Bngade.", note='the quote is the nearest printed label') == ['FP2D3_HEADING_MISPRINT_SILENT']
+       and not cs(quote_mode='image_row', quote="Doles' Bngade.", note="the quote is the layer's reading (\"Doles' Bngade.\"; the scan prints \"Doles' Brigade.\")"))
+    ok('FP2D3_TOTAL_LABEL_PRINTED: the layer\'s label Total with the row\'s figures against a note that says the label is lacking',
+       Q.total_label_printed('Total \n\n33 \n\n217 \n\n455', 0, 'Total (Perry)', [33, 217, 455]) is not None
+       and Q.total_label_printed('Posey Brigade \n\n33 \n\n217 \n\n455', 0, 'Total (Perry)', [33, 217, 455]) is None
+       and Q.total_label_printed('Total \n\n7 \n\n9', 0, '10th Georgia', [7, 9]) is None)
+
+
 def fp2c4_tests():
     import kit_evidence_fp2c4 as Q
     import kit_evidence_rules as RU
@@ -1664,6 +1694,7 @@ def main():
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()
+    fp2d3_tests()
     fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()

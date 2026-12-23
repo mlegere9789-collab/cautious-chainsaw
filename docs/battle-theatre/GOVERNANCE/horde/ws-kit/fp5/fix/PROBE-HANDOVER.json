@@ -145,5 +145,5 @@
   "cs-cav:0170",
   "us-11c:0226"
  ],
- "status_after_merge_with_D1": "origin/main-2hmypf f6483338 (lane D1) and 4c951bb2 (lane D2) were merged: us-cav:0137, us-2c-2d3d:0230 and us-2c-1d:0121 are fixed there (lane D2 also kept its own wording for us-5c:0122-0126; us-2c-1d:0120 keeps the probe's fix), so FP5P_SUM_FALSE, FP5P_NOT_HELD_VOLUME_HELD and FP5P_BRIGADE_OF_OTHER_DIVISION have no hit and stand at error; the ids still hit are those of D3 (cs-cav:0175, 0298, 0299, cs-heth:0133): FP5P_QUOTE_HIDDEN_CLAUSE, FP5P_FALSE_SENTENCE, FP5P_REPORT_RANK stay warnings until that lane lands (DEC-FP5P-RULES)"
+ "status_after_merge": "origin/main-2hmypf at the push: the lanes D1 (f6483338), D2 (4c951bb2) and D3 (d96fcc1d, 70961902) were merged; every id that the probe handed over is fixed there and no FP5P_* rule has a hit in the 26 groups, so all ten rules stand at error (DEC-FP5P-RULES). Where a lane and the probe both corrected a line, the lane's wording was kept; the probe's kept for cs-early:0051, cs-hood:0108-0109, cs-johnson:0102, us-2c-1d:0120"
 }
