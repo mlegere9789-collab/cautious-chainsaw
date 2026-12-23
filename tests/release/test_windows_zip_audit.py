@@ -249,46 +249,119 @@ def test_files_tsv_beside_the_zip_is_checked(tmp_path):
     assert 'T-HASH' in codes(F, 'ERROR')
 
 
+def make_pyramid(items, index_extra=None, version=None):
+    """A pyramid as stage_assets.py writes it: {dir name: {relative name: bytes}} with the dir named v1-<8 hex of the stager's sha_tree> and an index.json that says so."""
+    th = W.sha_tree({k: sha(v) for k, v in items.items()})
+    ver = version or 'v1-' + th[:8]
+    d = dict(items)
+    d['index.json'] = json.dumps(dict({'version': ver, 'tree_hash': th}, **(index_extra or {}))).encode()
+    return 'tiles1863/' + ver + '/', {'tiles1863/' + ver + '/' + k: v for k, v in d.items()}
+
+
+PYR = {'11/1/1.webp': b'tile-a', '11/1/2.webp': b'tile-b', 'changed/13/1/1.png': b'png', 'overlays.json': b'{}', 'ABOUT.txt': b'about'}
+
+
+def tsv(tmp_path, files, name='ref.files.tsv'):
+    ref = tmp_path / name
+    ref.write_text(''.join('%s\t%d\t%s\n' % (k, len(v), sha(v)) for k, v in files.items()))
+    return str(ref)
+
+
 def test_immutable_path_is_compared_with_earlier_packs(tmp_path):
-    pre = W.IMMUTABLE_DEFAULT
-    tiles = {pre + '11/1/1.webp': b'tile-a', pre + '11/1/2.webp': b'tile-b', pre + 'index.json': json.dumps({'version': 'v1-65d491b8'}).encode()}
+    pre, tiles = make_pyramid(PYR)
     entries = CLEAN + [{'name': k, 'data': v} for k, v in tiles.items()]
-    ref = tmp_path / 'ref.files.tsv'
-    ref.write_text(''.join('%s\t%d\t%s\n' % (k, len(v), sha(v)) for k, v in tiles.items()))
-    F, facts = audit(tmp_path, entries, reference=[str(ref)])
-    assert 'I-IMMUTABLE' not in codes(F), [str(f) for f in F]
-    assert facts['immutable_vs_reference'][0]['identical'] == 3
+    ref = tsv(tmp_path, tiles)
+    F, facts = audit(tmp_path, entries, reference=[ref])
+    assert 'I-IMMUTABLE' not in codes(F) and not codes(F, 'ERROR'), [str(f) for f in F]
+    assert facts['immutable_prefixes'] == [pre] and facts['immutable_vs_reference'][0]['identical'] == len(tiles)
+    # one file of a served name changed: the name would carry other bytes
     changed = dict(tiles)
     changed[pre + '11/1/1.webp'] = b'tile-A'
-    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in changed.items()], reference=[str(ref)])
+    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in changed.items()], reference=[ref], immutable_prefix=pre)
     assert 'I-IMMUTABLE' in codes(F, 'ERROR') and facts['immutable_vs_reference'][0]['changed'] == 1
-    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in changed.items()], reference=[str(ref)], immutable_severity='WARN')
+    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in changed.items()], reference=[ref], immutable_prefix=pre, immutable_severity='WARN')
     assert 'I-IMMUTABLE' in codes(F, 'WARN') and 'I-IMMUTABLE' not in codes(F, 'ERROR')
-    added = CLEAN + [{'name': k, 'data': v} for k, v in tiles.items()] + [{'name': pre + '11/1/3.webp', 'data': b'new'}]
-    F, _ = audit(tmp_path, added, reference=[str(ref)])
+    added = entries + [{'name': pre + '11/1/3.webp', 'data': b'new'}]
+    F, _ = audit(tmp_path, added, reference=[ref])
     assert 'I-IMMUTABLE' in codes(F, 'ERROR')      # a file added under a served immutable path also counts
     removed = CLEAN + [{'name': k, 'data': v} for k, v in list(tiles.items())[:2]]
-    F, _ = audit(tmp_path, removed, reference=[str(ref)])
+    F, _ = audit(tmp_path, removed, reference=[ref])
     assert 'I-IMMUTABLE' in codes(F, 'ERROR')
-    # the pyramid names itself after its content: index.json version against the directory name
-    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in tiles.items()] + [], reference=[])
-    tiles2 = dict(tiles)
-    tiles2[pre + 'index.json'] = json.dumps({'version': 'v1-22e20fb7'}).encode()
-    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in tiles2.items()])
-    assert 'I-NAMEVERSION' in codes(F, 'WARN')
 
 
-def test_tree_digest_of_the_pyramid(tmp_path):
-    pre = W.IMMUTABLE_DEFAULT
-    items = {'11/1/1.webp': b'tile-a', 'overlays.json': b'{}', 'ABOUT.txt': b'about'}
-    th = W.sha_tree({k: sha(v) for k, v in items.items()})
-    ok = {pre + k: v for k, v in items.items()}
-    ok[pre + 'index.json'] = json.dumps({'version': 'v1-65d491b8', 'tree_hash': th}).encode()
-    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in ok.items()])
-    assert 'I-TREEHASH' not in codes(F) and facts['pyramid']['tree_hash_ok'] is True
-    ok[pre + '11/1/1.webp'] = b'tile-X'
-    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in ok.items()])
-    assert 'I-TREEHASH' in codes(F, 'WARN') and facts['pyramid']['tree_hash_ok'] is False
+def test_a_new_pyramid_under_its_own_name_does_not_compete_with_the_old_one(tmp_path):
+    """The adoption of 2026-12-24: the earlier packs carry one pyramid under its name; this zip carries a different pyramid under its own content-hash name and none under the old one."""
+    old_pre, old = make_pyramid(PYR)
+    new_pre, new = make_pyramid(dict(PYR, **{'11/1/1.webp': b'tile-a-rebuilt'}))
+    assert old_pre != new_pre
+    ref = tsv(tmp_path, old)
+    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in new.items()], reference=[ref])
+    assert not codes(F, 'ERROR') and not codes(F, 'WARN'), [str(f) for f in F]
+    assert 'I-ABSENT' in codes(F, 'INFO') and facts['immutable_prefixes'] == sorted([old_pre, new_pre])
+    assert facts['pyramids'][0]['dir'] == new_pre.split('/')[1] and facts['pyramids'][0]['name_is_content_hash'] is True
+    # the same new bytes under the OLD name (the R1g stand-in) are exactly what must fail, twice: another pyramid than the earlier packs, and a name that is not the content hash
+    standin = {old_pre + k.split('/', 2)[2]: v for k, v in new.items()}
+    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in standin.items()], reference=[ref])
+    assert {'I-IMMUTABLE', 'I-NAMECONTENT', 'I-NAMEVERSION'} <= set(codes(F, 'ERROR')), [str(f) for f in F]
+
+
+def test_the_pyramid_names_itself_after_its_content(tmp_path):
+    pre, tiles = make_pyramid(PYR)
+    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in tiles.items()])
+    assert not codes(F, 'ERROR') and facts['pyramid']['tree_hash_ok'] is True and facts['pyramid']['content_version'] == pre.split('/')[1]
+    # index.json that names another version than the directory
+    _, other = make_pyramid(PYR, version='v1-00000000')
+    other = {pre + k.split('/', 2)[2]: v for k, v in other.items()}
+    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in other.items()])
+    assert 'I-NAMEVERSION' in codes(F, 'ERROR') and 'I-NAMECONTENT' not in codes(F)
+    # a directory whose name is not the hash of its files, with an index.json that agrees with the name
+    wrong_pre, wrong = make_pyramid(PYR, version='v1-65d491b8')
+    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in wrong.items()])
+    assert 'I-NAMECONTENT' in codes(F, 'ERROR') and 'I-NAMEVERSION' not in codes(F) and facts['pyramid']['name_is_content_hash'] is False
+    # a changed tile under a right name: the name no longer matches, the tree hash of index.json no longer matches
+    broken = dict(tiles)
+    broken[pre + '11/1/1.webp'] = b'tile-X'
+    F, facts = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in broken.items()])
+    assert {'I-NAMECONTENT', 'I-TREEHASH'} <= set(codes(F, 'ERROR')) and facts['pyramid']['tree_hash_ok'] is False
+    # a stray file and a missing index.json
+    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in tiles.items()] + [{'name': pre + 'notes.txt', 'data': b'x'}])
+    assert 'I-STRAY' in codes(F, 'ERROR')
+    F, _ = audit(tmp_path, CLEAN + [{'name': k, 'data': v} for k, v in tiles.items() if not k.endswith('index.json')])
+    assert 'I-INDEX' in codes(F, 'ERROR')
+
+
+def test_pack_zip_refuses_a_pyramid_that_is_not_named_after_its_content(tmp_path):
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'ship'))
+    import pack_zip
+    pre, tiles = make_pyramid(PYR)
+    notes = pack_zip.check_pyramids(dict({'index.html': b'x'}, **tiles))
+    assert len(notes) == 1 and pre in notes[0]
+    assert pack_zip.check_pyramids({'index.html': b'x'}) == []
+    _, wrong = make_pyramid(PYR, version='v1-65d491b8')
+    for files in (dict({'index.html': b'x'}, **wrong), dict({'index.html': b'x'}, **dict(tiles, **{pre + '11/1/1.webp': b'tile-X'}))):
+        with pytest.raises(SystemExit):
+            pack_zip.check_pyramids(files)
+
+
+def test_the_adopted_pyramid_is_what_the_patch_and_the_committed_list_say():
+    """docs/release/TILES-ADOPT-2026-12-24.md: the version in tools/t0/patches/BASE1863@R1h.json is the version the stager's rule gives for the committed file list of the rebuilt pyramid
+    (docs/basemap1863/REBUILD-2026-12-24.pyramid-v1-22e20fb7.tsv), and the registered patch of R1d..R1g still names the other pyramid (frozen)."""
+    lst = os.path.join(REPO, 'docs', 'basemap1863', 'REBUILD-2026-12-24.pyramid-v1-22e20fb7.tsv')
+    rows = [ln.rstrip('\n').split('\t') for ln in open(lst, encoding='utf-8') if ln.strip()]
+    items = {r[0].split('/', 2)[2]: r[2] for r in rows if r[0].split('/', 2)[2] != 'index.json'}
+    assert len(rows) == 1885 and len(items) == 1884
+    ver = 'v1-' + W.sha_tree(items)[:8]
+    assert ver == 'v1-22e20fb7' and all(r[0].startswith('tiles1863/%s/' % ver) for r in rows)
+    variant = json.load(open(os.path.join(REPO, 'tools', 't0', 'patches', 'BASE1863@R1h.json'), encoding='utf-8'))
+    frozen = json.load(open(os.path.join(REPO, 'tools', 't0', 'patches', 'BASE1863.json'), encoding='utf-8'))
+    text, ftext = json.dumps(variant), json.dumps(frozen)
+    assert ver in text and 'v1-65d491b8' not in text
+    assert 'v1-65d491b8' in ftext and ver not in ftext
+    # nothing but the pyramid's own constants differs: same patch ids, same targets, same anchors, same replacement text apart from the runtime patch
+    assert [p['id'] for p in variant['patches']] == [p['id'] for p in frozen['patches']]
+    for v, f in zip(variant['patches'], frozen['patches']):
+        if v['id'] != 'B63:engine+roads-data':
+            assert v == f, v['id']
 
 
 def test_dist_directory_symlink(tmp_path):

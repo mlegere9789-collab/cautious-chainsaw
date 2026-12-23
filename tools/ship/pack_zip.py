@@ -13,6 +13,9 @@ What it guarantees (each one is checked after the zip is written, by reading the
     file, same tree digest (a dist without a manifest is packed too, and the output says that nothing was cross-checked);
   * no name breaks on Windows (reserved device names, trailing dot or space, characters < > : \" | ? * \\, names that differ only by case, a path over 240 characters,
     a file over 100 MB, a symbolic link): `check_portable`, the rules of tools/release/windows_zip_audit.py;
+  * every tile pyramid (tiles1863/<version>/) is named after its own content: the directory name equals the version the stager (tools/t0/base1863/stage_assets.py) computes from the
+    bytes (sha256 of the sorted "path sha256" lines of every file but index.json), index.json says the same version and tree hash, and the directory holds no file a pyramid does not
+    hold (`check_pyramids`).  /tiles1863/* is `immutable` for a year, so a name that carries other bytes than the ones it was minted for is refused here, not published;
   * --staging adds `X-Robots-Tag: noindex` as the first line of the /* block of _headers (exactly the change that
     `ops/sha-list.mjs stage` makes, so a zip of a staging copy equals that copy file for file) so a throw-away test site never competes with the real one in search; the
     PRODUCTION zip never has it.
@@ -69,6 +72,23 @@ def check_portable(files):
     bad.extend(f for f in wza.collision_findings(sorted(files)) if f.sev == 'ERROR')
     if bad:
         raise SystemExit('FAIL: %d name/size problem(s) that break on Windows or a drag-and-drop upload, first: %s' % (len(bad), bad[0]))
+
+
+def check_pyramids(files):
+    """Refuse a dist whose tiles1863/<version>/ directory is not named after its own content (the same rule and code as the audit's I-NAMECONTENT, I-NAMEVERSION, I-TREEHASH,
+    I-STRAY, I-INDEX).  Returns one line per pyramid for the report."""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'release'))
+    import windows_zip_audit as wza
+    shas = {n: sha256(b) for n, b in files.items()}
+    notes, bad = [], []
+    for prefix in wza.pyramid_prefixes(shas):
+        mine = {n: h for n, h in shas.items() if n.startswith(prefix)}
+        found, info = wza.pyramid_findings(prefix, mine, lambda n: files[n])
+        bad.extend(found)
+        notes.append('%s%s: %d files, the name is the hash of its content' % (prefix, '' if not found else ' (REFUSED)', info['files']))
+    if bad:
+        raise SystemExit('FAIL: %d problem(s) with the tile pyramid under an immutable name, first: %s' % (len(bad), bad[0]))
+    return notes
 
 
 def staging_headers(raw):
@@ -167,6 +187,7 @@ def main():
             raise SystemExit('FAIL: tree digest of the dist is %s, manifest.json says %s' % (tree, m['tree_sha256']))
         manifest_note = 'manifest.json agrees: %d files, same set, same sha256 and size, tree %s' % (len(files), tree[:12])
     check_portable(files)
+    pyramid_notes = check_pyramids(files)
     if '_headers' not in files:
         raise SystemExit('FAIL: the dist has no _headers (every train ships one: the rules of the site)')
     if a.staging:
@@ -202,6 +223,8 @@ def main():
             fh.write('%s\t%d\t%s\n' % (rel, len(files[rel]), sha256(files[rel])))
     print('OK %s: %d files, %d bytes, sha256 %s%s' % (os.path.basename(out), len(files), len(data), z_sha, '  [STAGING: noindex]' if a.staging else ''))
     print('   ' + manifest_note)
+    for n in pyramid_notes:
+        print('   pyramid ' + n)
 
 
 if __name__ == '__main__':
