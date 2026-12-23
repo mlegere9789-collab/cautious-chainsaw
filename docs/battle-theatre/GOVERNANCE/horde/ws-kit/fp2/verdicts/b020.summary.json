@@ -1,0 +1,23 @@
+{
+ "batch": "b020",
+ "lines": 68,
+ "sample": "57 chg (lines edited by the FP1 fix lanes) + 11 ctl (untouched controls)",
+ "counts": {"ok": 58, "defect": 5, "borderline": 5, "unreadable": 0},
+ "defect_ids": {
+  "us-3c-2d:0182": "note and ASOF_ENDPOINT waiver say the 2nd NH was mustered in 5 June 1861 (a single man's roster date) and call the chapter text garbled; Haynes p.6 prints companies mustered 31 May-8 June, regimental muster 10 June",
+  "us-5c:0242": "as_of ends 30 April 1861 but the scan (Judson p.22) prints muster on the 28th and departure the next day (29th); note still carries unread '2Sth'",
+  "us-5c:0243": "same as us-5c:0242 (same quote, trousers)",
+  "us-5c:0244": "same as us-5c:0242 (same quote, shirt)",
+  "us-5c:0229": "quote crosses the p.59/p.60 break (Parker); printed_page 60 without printed_page_end, note says p.60"
+ },
+ "borderline_ids": {
+  "us-3c-2d:0184": "book prints two dates for the one musket exchange (p.8 soon after First Bull Run; p.43 about 5 September); single-day as_of 5 Sept and value 'September 1861'",
+  "us-3c-2d:0185": "note calls the source a letter; the book prints a newspaper contribution by W. W. Holden; documented tier rests on a portrait-caption anchor and a day read from the paragraph before",
+  "us-3c-2d:0143": "note says the Loss at Gettysburg table stands between the entries July 2 and July 3; on the scan it follows both",
+  "us-5c:0249": "as_of window starts 18 April, but the McKean Rifles man who cut the tail reached Smethport on the evening of the 21st",
+  "us-art-reserve-horse:0289": "p.4 of the same book says the state flags were returned at Harrison's Landing in 1862 and only regular guidons were carried afterwards; caveat missing"
+ },
+ "unreadable": [],
+ "digit_caveats": "scans not held, so digits read from the text layer only (arithmetic checked): us-art-reserve-horse:0288 (Maryland report 4/102; losses 5+18+3=26), us-cav:0280 (Rodenbough 225/68/73), us-cav:0296 (Michigan in the War 80/11/300; two text layers agree per the note), us-5c:0249 (Thomson 18/21/22/23), us-5c:0229 and us-5c:0241 (Parker, Macnamara). No digit mismatch found anywhere.",
+ "method": "every quote located at its offset in the held text layer with context read; for lines whose quote, value or note carries a decisive digit, ordinal, day or name, the held scan was rendered at 300 dpi and read by eye (Stevens p.344/547, Under the Red Patch p.196, Scott p.83, 57th PA p.90, Bartlett pp.27-29, Judson pp.21-24, Powell pp.260-261, 5th Mass. Battery pp.629/644, OR27-1 p.116, Crowninshield p.477, Benedict p.592, Van Santvoord p.74, Brown p.146, Fox p.134, Alexander pp.368/435, BL-3 p.355, NJ Final p.126; stored crops digit-reads/us-3c-2d-0191.png and us-2c-2d3d-0322.png viewed and correct); cross-citations checked (OR27-1 R150 Trepp, R151 Stoughton, R361 Custer, R006 Meade, R132/R139, Toombs 239-240, Marbaker 98-99). Renders were kept in a private scratchpad directory and deleted."
+}
