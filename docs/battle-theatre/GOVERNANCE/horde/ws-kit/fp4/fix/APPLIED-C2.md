@@ -26,8 +26,8 @@ against a render of the scan (300 dpi crops of OR27-1 pdf 212-216 and 181, 200 d
 - Name-letter misprints I./J. and H./II.: 0 hits. 'no day printed' notes whose waiver prints the ordinal basis: 1 (us-2c-2d3d:0539), fixed.
 
 ## Rules (tools/bt/kit_evidence_fp2c2.py, tests/governance/test_kit_evidence_fp2c2.py)
-FP2C2_FALSE_SENTENCE (11 rewritten sentences) at error, 0 hits in the 26 groups. Three rules stand at warning because other groups or other lanes' lines hold hits: FP2C2_OCR_NO_IMAGE_READ (7 hits in us-1c, us-3c-1d, us-6c),
-FP2C2_LAYER_LETTER_SILENT (2 hits: cs-pender:0125, us-11c:0099), FP2C2_PAGE_NULL_HELD (the 50 lines of the page lanes PG3 and PG4 in the two groups). The coordinator promotes them by emptying FP2C2_WARNING_CODES and the ADVISORY entry
+FP2C2_FALSE_SENTENCE (11 rewritten sentences) and FP2C2_PAGE_NULL_HELD at error, 0 hits in the 26 groups (the page rule stood at warning until the page lanes PG3 and PG4 landed). Two rules stand at warning because other groups hold hits:
+FP2C2_OCR_NO_IMAGE_READ (7 hits in us-1c, us-3c-1d, us-6c) and FP2C2_LAYER_LETTER_SILENT (2 hits: cs-pender:0125, us-11c:0099). The coordinator promotes them by emptying FP2C2_WARNING_CODES and the ADVISORY entry
 of kit_evidence_rules.py after the other lanes have landed.
 
 ## Process notes

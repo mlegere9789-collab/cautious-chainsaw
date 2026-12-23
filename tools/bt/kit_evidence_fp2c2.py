@@ -12,15 +12,15 @@ template and were probed over every line of the 26 groups (hits outside the two 
     FP2C2_FALSE_SENTENCE       a note, value note, value.detail or waiver that holds a sentence that the second readers of FP4 found false and that was rewritten (the table FALSE_SENTENCES names each and what the
                                source prints)
 
-Three rules stand at warning: FP2C2_PAGE_NULL_HELD (the 50 lines of the two groups that the page lanes PG3 and PG4 of FP4 fix in their own commits), FP2C2_OCR_NO_IMAGE_READ (us-1c:0317, us-3c-1d:0162 and
-0169-0172, us-6c:0116, groups of other lanes) and FP2C2_LAYER_LETTER_SILENT (cs-pender:0125, us-11c:0099, groups of other lanes); the hits are listed in fp4/fix/FAMILIES-OTHER-C2.json and the coordinator promotes the
-rules by emptying FP2C2_WARNING_CODES and the ADVISORY entry of kit_evidence_rules.py once the other lanes have landed."""
+Two rules stand at warning because lines of groups of other lanes hold hits: FP2C2_OCR_NO_IMAGE_READ (us-1c:0317, us-3c-1d:0162 and 0169-0172, us-6c:0116) and FP2C2_LAYER_LETTER_SILENT (cs-pender:0125, us-11c:0099); the hits are
+listed in fp4/fix/FAMILIES-OTHER-C2.json and the coordinator promotes the rules by emptying FP2C2_WARNING_CODES and the ADVISORY entry of kit_evidence_rules.py once the other lanes have landed. FP2C2_PAGE_NULL_HELD stood at
+warning until the page lanes PG3 and PG4 landed (they hold the 50 lines of the two groups that carry a null page on a held scan); with them it has no hit in the 26 groups and stands at error."""
 import re
 
 CODES = ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_PAGE_NULL_HELD', 'FP2C2_LAYER_LETTER_SILENT', 'FP2C2_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2C2_WARNING_CODES = ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_PAGE_NULL_HELD', 'FP2C2_LAYER_LETTER_SILENT')
+FP2C2_WARNING_CODES = ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_LAYER_LETTER_SILENT')
 
 # (group, source id) of the sources of the two groups whose volume is held under tmp/ (tmp/digits2/pdf, HELD-INVENTORY.json) and whose running heads give the printed page
 HELD_PAGE_SOURCES = {('us-2c-2d3d', s) for s in ('MN-1ST-1916', 'NJ-TOOMBS-1888', 'us-2c-2d3d:0004', 'us-2c-2d3d:0005', 'us-2c-2d3d:0007', 'us-2c-2d3d:0009', 'us-2c-2d3d:0010', 'us-2c-2d3d:0011',

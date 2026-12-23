@@ -139,7 +139,7 @@ ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')    
 ADVISORY = ADVISORY + ('SHARE_NOT_PRINTED',)     # FP2 fix lane R: three share lines (cs-hood:0211, us-2c-2d3d:0367, 0562) still hit (DEC-PROMOTE-FP2); NOTE_LINE_ID_POINTER is an error
 ADVISORY = ADVISORY + ('FP2X2_SHARE_MOST_UNPRINTED',)     # FP3 fix lane X2: us-5c:0242 to 0244 and us-6c:0254 (groups of other lanes) still hit (fp3/fix/FAMILIES-OTHER-X2.json); the coordinator promotes it by emptying FP2X2_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('FP3T_SCOPE_NAMES_DAY', 'FP3T_MARKER_NOT_MONUMENT', 'FP3T_DATELINE_LAYER_13')     # FP3 fix lane T: lines of us-1c ids 0400 and above (lane U) and us-2c-2d3d:0155 still hit (fp3/fix/FAMILIES-OTHER-T.json); the coordinator promotes them once those lines are fixed
-ADVISORY = ADVISORY + ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_PAGE_NULL_HELD', 'FP2C2_LAYER_LETTER_SILENT')     # FP4 fix lane C2: lines of other groups hold hits of the first and third (fp4/fix/FAMILIES-OTHER-C2.json) and the lines of the page lanes PG3 and PG4 the second; the coordinator promotes them by emptying FP2C2_WARNING_CODES and this entry
+ADVISORY = ADVISORY + ('FP2C2_OCR_NO_IMAGE_READ', 'FP2C2_LAYER_LETTER_SILENT')     # FP4 fix lane C2: lines of other groups hold hits (fp4/fix/FAMILIES-OTHER-C2.json); the coordinator promotes them by emptying FP2C2_WARNING_CODES and this entry
 
 
 def level(code):
