@@ -3,47 +3,12 @@
  "families": {
   "FP2U_SCOPE_NAMES_DAY (rule at warning until fixed)": {
    "ids": [
-    "us-1c:0134",
-    "us-1c:0135",
-    "us-1c:0136",
-    "us-1c:0151",
-    "us-1c:0153",
-    "us-1c:0274",
-    "us-1c:0277",
-    "us-1c:0278",
-    "us-1c:0361",
     "us-2c-2d3d:0155"
    ],
-   "what": "the note gives 'as_of is N July 1863: the scope of this line names the day' as the basis of the day: the scope is the lane's own wording, not a source. Replace it by the passage that dates the figure (each line against its own passage; in lane U's lines the nine hits were rewritten that way: Doubleday p. 251 retreat of the afternoon of the first day, Warren 'early, July 1st, we were in motion', Bachelder 'on the morning of July 1, 1863', the 104th New York address 'that night over Cemetery Hill'). us-1c:0361 is superseded by 0713 (lane U)."
-  },
-  "FP2U_MARKER_CALLED_MONUMENT (rule at warning until fixed)": {
-   "ids": [
-    "us-1c:0398"
-   ],
-   "what": "note and value.note call the inscription of the 16th Maine's position marker the inscription of the monument on the Mummasburg road (Maine at Gettysburg p. 42: the book prints it under 'Marker of Sixteenth Maine Regiment' and the inscription says the monument stands elsewhere); the line is superseded by us-1c:0463; lane U fixed the same fault on the live line us-1c:0410"
+   "what": "the note gives 'as_of is N July 1863: the scope of this line names the day' as the basis of the day: the scope is the lane's own wording, not a source. Replace it by the passage that dates the figure (each line against its own passage; in lane U's lines the nine hits were rewritten that way: Doubleday p. 251 retreat of the afternoon of the first day, Warren 'early, July 1st, we were in motion', Bachelder 'on the morning of July 1, 1863', the 104th New York address 'that night over Cemetery Hill'). The nine lines of us-1c below 0400 that held it at the probe (0134, 0135, 0136, 0151, 0153, 0274, 0277, 0278, 0361) were rewritten by lane T before the merge."
   },
   "ocr_corrected quote without image_read (record gap of the plain mode; DEC-QC25A-FORMALISE left 27 listed)": {
    "ids": [
-    "us-1c:0013",
-    "us-1c:0022",
-    "us-1c:0039",
-    "us-1c:0042",
-    "us-1c:0061",
-    "us-1c:0062",
-    "us-1c:0069",
-    "us-1c:0072",
-    "us-1c:0073",
-    "us-1c:0080",
-    "us-1c:0081",
-    "us-1c:0096",
-    "us-1c:0097",
-    "us-1c:0127",
-    "us-1c:0128",
-    "us-1c:0130",
-    "us-1c:0131",
-    "us-1c:0132",
-    "us-1c:0152",
-    "us-1c:0317",
     "army-hq:0007",
     "army-hq:0008",
     "army-hq:0009",
@@ -313,6 +278,26 @@
     "us-12c:0088",
     "us-12c:0089",
     "us-12c:0090",
+    "us-1c:0013",
+    "us-1c:0022",
+    "us-1c:0039",
+    "us-1c:0042",
+    "us-1c:0061",
+    "us-1c:0062",
+    "us-1c:0069",
+    "us-1c:0072",
+    "us-1c:0073",
+    "us-1c:0080",
+    "us-1c:0081",
+    "us-1c:0096",
+    "us-1c:0097",
+    "us-1c:0127",
+    "us-1c:0128",
+    "us-1c:0130",
+    "us-1c:0131",
+    "us-1c:0132",
+    "us-1c:0152",
+    "us-1c:0317",
     "us-2c-1d:0026",
     "us-2c-1d:0039",
     "us-2c-1d:0052",
@@ -586,6 +571,10 @@
     "us-5c:0235"
    ],
    "what": "printed_page is optional for Bates (no page model); the sister lines of the same page carry it in us-1c (lane U set it on us-1c:0691, 0693, 0695, 0702, 0709, 0710). Listed for completeness, not a defect."
+  },
+  "FP2U_MARKER_CALLED_MONUMENT (rule at error; no hit after the merge)": {
+   "ids": [],
+   "what": "us-1c:0398 (superseded by 0463, lane T's range) held the sentence when probed; lane T has rewritten it. Lane U fixed the live line us-1c:0410."
   }
  }
 }

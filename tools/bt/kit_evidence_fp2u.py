@@ -10,14 +10,14 @@ the lines of lane U and were probed over every line of the 26 groups (hits outsi
                               Maine Regiment', and the inscription itself says the regiment's monument stands elsewhere)
     FP2U_FALSE_SENTENCE       a note, value note or waiver that holds a sentence that the second readers of FP3 found false and that was rewritten (the table FALSE_SENTENCES names each and what the source prints)
 
-FP2U_SCOPE_NAMES_DAY and FP2U_MARKER_CALLED_MONUMENT stand at warning (FP2U_WARNING_CODES): nine lines of lane T's range of us-1c (ids below 0400) and one line of us-2c-2d3d hold the first sentence, and
-us-1c:0398 (lane T's range, superseded by 0463) holds the second (fp3/fix/FAMILIES-OTHER-U.json); the coordinator promotes them by emptying FP2U_WARNING_CODES and the ADVISORY entry of kit_evidence_rules.py once they are fixed."""
+FP2U_SCOPE_NAMES_DAY stands at warning (FP2U_WARNING_CODES): one line of us-2c-2d3d (us-2c-2d3d:0155, a group of another lane) holds the sentence (fp3/fix/FAMILIES-OTHER-U.json; the nine lines of lane T's range of us-1c
+held it when this lane probed and lane T has rewritten them); the coordinator promotes it by emptying FP2U_WARNING_CODES and the ADVISORY entry of kit_evidence_rules.py once that line is fixed."""
 import re
 
 CODES = ('FP2U_SCOPE_NAMES_DAY', 'FP2U_NOTE_LINE_ORDER', 'FP2U_NAME_WAIVER_JOHN', 'FP2U_MARKER_CALLED_MONUMENT', 'FP2U_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2U_WARNING_CODES = ('FP2U_SCOPE_NAMES_DAY', 'FP2U_MARKER_CALLED_MONUMENT')
+FP2U_WARNING_CODES = ('FP2U_SCOPE_NAMES_DAY',)
 
 SCOPE_RX = re.compile(r'the scope of this line names the day')
 LINE_ORDER_RX = re.compile(r'\b(?:the )?(?:line|lines) (?:before|after|above|below) in the file\b|\bthe next line in the file\b|\bthe line before in the file\b')

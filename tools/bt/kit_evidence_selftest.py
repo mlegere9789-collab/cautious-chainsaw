@@ -898,7 +898,7 @@ def fp2u_tests():
         o = {'type': 'evidence', 'id': 'us-1c:0900'}
         o.update(kw)
         return [c for c, _m in Q.line_findings(o)]
-    ok('FP3 lane U: the five rules are in the contract and the rule codes; the two that still have hits in another lane\'s lines are warnings, the others errors',
+    ok('FP3 lane U: the five rules are in the contract and the rule codes; the one that still has a hit in another lane\'s line is a warning, the others errors',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2U_WARNING_CODES else 'error') for c in Q.CODES))
     ok('FP2U_SCOPE_NAMES_DAY / FP2U_NOTE_LINE_ORDER fire on their sentence only',
        cs(note='as_of is 1 July 1863: the scope of this line names the day.') == ['FP2U_SCOPE_NAMES_DAY'] and not cs(note='as_of is 1 July 1863: the passage describes the retreat of the first day.')

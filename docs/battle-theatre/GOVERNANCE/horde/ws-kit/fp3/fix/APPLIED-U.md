@@ -12,10 +12,10 @@ Input: fp3/fix/IDS-U.json: 8 confirmed defects, 28 confirmed borderline lines, 0
 ## Families (probed over every line of us-1c ids 0400 and above; hits in other lines are in FAMILIES-OTHER-U.json)
 | Family | Hits in lane U's lines | Fixed | Other hits (not edited) |
 |---|---|---|---|
-| 'the scope of this line names the day' as the day basis | 9 (0402, 0447, 0450, 0459, 0494, 0495, 0497, 0499, 0713) | 9, each against its own passage | 10 (us-1c 0134, 0135, 0136, 0151, 0153, 0274, 0277, 0278, 0361; us-2c-2d3d:0155) |
+| 'the scope of this line names the day' as the day basis | 9 (0402, 0447, 0450, 0459, 0494, 0495, 0497, 0499, 0713) | 9, each against its own passage | 1 (us-2c-2d3d:0155); the nine of lane T's range of us-1c (0134, 0135, 0136, 0151, 0153, 0274, 0277, 0278, 0361) held it when probed and lane T has rewritten them |
 | NAME_TOKEN_MISREAD waiver 'prints john' | 3 (0634, 0636, 0637) and the record entries | 3 | 0 |
 | file-order pointer ('the line before in the file') | 1 (0709) | 1 | 0 (cs-heth:0160-0162 and us-2c-2d3d:0576 say 'the line before Suffolk' / 'the line before Pickett's charge', a place) |
-| 'monument' for the 16th Maine position marker | 1 (0410) | 1 | 1 (us-1c:0398, superseded) |
+| 'monument' for the 16th Maine position marker | 1 (0410) | 1 | 0 (us-1c:0398, superseded, held it when probed; lane T rewrote it) |
 | ocr_corrected quote without image_read | 7 (0449, 0451, 0633, 0696, 0699, 0742, 0743) | 4 completed, 1 declared in the note (0633), 2 kept (0696, 0699 declare the plain mode) | 549 lines (FAMILIES-OTHER-U.json) |
 | Bates lines with printed_page null whose page is read on the scan | 6 (0691, 0693, 0695, 0702, 0709, 0710) | 6 | listed, optional member |
 | Stannard staff paragraph (R069 p. 350) | 5 (0638-0642) | 5 (0641 and 0642 gained the as_of_basis items) | 0 |
@@ -25,7 +25,7 @@ Input: fp3/fix/IDS-U.json: 8 confirmed defects, 28 confirmed borderline lines, 0
 | 'evening' for 'afternoon', 'July 3' for Lockwood's 'July 2', I./J. initials | 0 (the 15 'evening' lines quote the print; no Lockwood line in the group; the initials probe found no I/J mismatch) | 0 | 0 |
 
 ## New rules (tools/bt/kit_evidence_fp2u.py)
-FP2U_NOTE_LINE_ORDER, FP2U_NAME_WAIVER_JOHN and FP2U_FALSE_SENTENCE (eight sentences) at error, 0 hits in the 26 groups; FP2U_SCOPE_NAMES_DAY (10 hits outside lane U) and FP2U_MARKER_CALLED_MONUMENT (1 hit, us-1c:0398) at warning so that the coordinator can promote them once the lines of lane T and of us-2c-2d3d are fixed.
+FP2U_NOTE_LINE_ORDER, FP2U_NAME_WAIVER_JOHN, FP2U_MARKER_CALLED_MONUMENT and FP2U_FALSE_SENTENCE (eight sentences) at error, 0 hits in the 26 groups; FP2U_SCOPE_NAMES_DAY at warning (1 hit, us-2c-2d3d:0155, a line of another lane) so that the coordinator can promote it once that line is fixed.
 
 ## Gate runs (on the committed merged tree)
 RESULTS_PLACEHOLDER
