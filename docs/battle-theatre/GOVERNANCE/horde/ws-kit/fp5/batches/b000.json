@@ -1,0 +1,3223 @@
+[
+{
+"sample": "chg",
+"id": "us-5c:0278",
+"line": {
+"type": "evidence",
+"id": "us-5c:0278",
+"unit_id": "us-5c-1d-sweitzer-4mi",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "the colors of the 4th Michigan, which Colonel Jeffers was defending when he was bayoneted",
+"item_id": null
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "BACH-REPULSE-1870",
+"part": null,
+"offset": 67351,
+"quote": "(that of the death of Colonel JEFFERS, of the Fourth Michigan volunteers, bayo neted while defending his colors against the attack of WOF- FORD'S brigade, on the evening of July 2)",
+"note": "Bachelder, Descriptive key to the painting of the repulse (1870): the author names the only case of a man bayoneted that occurs to him, 'on record, in the reports of the battle of Gettysburg'. The book prints 'Jeffers' where the official reports print 'Jeffords' (OR27-1-R189 p. 602: 'Colonel Jeffords, command.ing the Fourth Michigan' in the text layer; p. 604: 'Colonel Jeffords, of the Fourth Michigan Volunteers'); the quote keeps Bachelder's spelling, which is the text layer's, the scan of the 1870 book not being held. The words say that the regiment's colors were defended by its colonel against Wofford's brigade on the evening of 2 July; they say nothing of the design of the colors. The year of the day is not printed beside the sentence: the book is the key to the painting of the repulse of Longstreet's command 'on the afternoon of July 3, 1863' (the key's account of the painting, about 44,000 characters before this sentence), so 1863 is read from the subject of the book and the line is inferred."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0287",
+"line": {
+"type": "evidence",
+"id": "us-1c:0287",
+"unit_id": "us-1c-1d-meredith",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 162
+},
+"wounded": {
+"total": 724
+},
+"missing": {
+"total": 267
+},
+"total": 1153,
+"period": "1863-07-01/1863-07-03",
+"scope": "Iron Brigade, five regiments",
+"note": "Fox, Regimental Losses: killed 162, wounded 724, missing 267, as against the return 158 + 13, 666 + 54, 249 + 13 (the same 1,153). Fox adds, in the sentence after the figures: 'Most of the missing at Gettysburg were killed or wounded.' (p. 117)."
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "FOX-1889",
+"part": null,
+"report_id": "FOX-S002",
+"printed_page": 117,
+"offset": 463515,
+"quote": "losing 162 killed, 724 wounded, and 267 missing ; a total of 1,153 casual ties",
+"anchor": [
+{
+"text": "At Gettysburg, General Meredith commanding, the five",
+"offset": 463426
+},
+{
+"text": "Most of the missing at Gettysburg were killed or wounded.",
+"offset": 463653
+}
+],
+"conflict": {
+"key": "us-1c-1d-meredith|casualties|iron-brigade-by-kind",
+"alt": "B"
+},
+"note": "Fox, Regimental Losses (1889) p. 117: the sentence after the figures reads 'Most of the missing at Gettysburg were killed or wounded.', a remark of Fox on the 267 missing that the value carries in its note; the figures are Fox's own as printed."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0539",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0539",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 51
+},
+"wounded": {
+"total": 173
+},
+"missing": {},
+"total": 224,
+"period": "1863-07-02/1863-07-03",
+"scope": "regiment"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "FOX-1889",
+"report_id": "FOX-S214",
+"printed_page": 402,
+"offset": 1478301,
+"quote": "its casualties at Gettysburg aggregating 51 killed, and 173 wounded; total, 224",
+"conflict": {
+"key": "us-2c-2d-harrow-1mn|casualties|total-loss-at-gettysburg",
+"alt": "B"
+},
+"note": "Fox (1889), sketch of the 1st Minnesota: \"its casualties at Gettysburg aggregating 51 killed, and 173 wounded; total, 224\" (the text layer prints \"5 i\" for the 51 of the page). Fox's table of Harrow's brigade (FOX-1889 p. 121) gives 50 killed, 173 wounded (its wounded column includes the mortally wounded) and 1 missing, 224 in all, for the regiment; the revised statement has 224 (3 + 47 killed, 14 + 159 wounded, 1 missing: the statement on OR27-1 p. 176). Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default. The quoted sentence and its anchor print no day; the sentences before it print that the charge was made 'on the afternoon of the second day' and that the regiment 'was in action again on the following day', and the days of the battle are numbered from 1 July, so the second and third days are 2 and 3 July (read from the ordinals, hence inferred); the sentence covers both.",
+"anchor": [
+{
+"text": "hand was the First Minnesota. Hancock, desiring to",
+"offset": 1477680
+}
+],
+"waive_rules": {
+"ASOF_REPORT_DAY": "The quoted figure is the regiment's total for the battle: the paragraph before it puts the charge on 'the afternoon of the second day' and says the regiment 'was in action again on the following day, its casualties at Gettysburg aggregating' 51 killed and 173 wounded, so the sentence covers the two days, 2 and 3 July, and as_of is that span."
+},
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 414,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 414,
+"dpi": 300,
+"pdf": "tmp/digits2/pdf/reglossescivilwar00foxwrich.pdf",
+"pdf_sha256": "6b24a0e74eea8c06bb989a55f11bf90481cddef13a41044481c6f7af9567f0dd",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0539.png",
+"sha256": "03893eb5994d86700d9998f66e01cf3922f602a18bb0d61386e1dbbf0ca3a73d",
+"box": [
+332,
+3470,
+2309,
+3616
+]
+},
+"ocr_reading": "its casualties at Gettysburg aggregating 5 i killed, and 173 wounded; total, 224",
+"printed_reading": "its casualties at Gettysburg aggregating 51 killed, and 173 wounded; total, 224",
+"changes": [
+{
+"ocr": "5 i",
+"printed": "51"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0087",
+"line": {
+"type": "evidence",
+"id": "army-hq:0087",
+"unit_id": "default.confederate.infantry",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "a bayonet",
+"weapon_id": null,
+"share": null,
+"note": "named by General Lee, by report, beside the Enfield rifle and sixty rounds of ammunition"
+}
+]
+},
+"basis": "report_text",
+"tier": "inferred",
+"source_id": "FREMANTLE-1864",
+"report_id": null,
+"offset": 360122,
+"quote": "Gentlemen, I think you will find an Enfield rifle, a bayonet, and sixty rounds of ammunition",
+"note": "Fremantle, 22nd June (Monday) entry (p. 225): the remark he reports as General Lee's about the arms of the infantry, 'said to have' been made (the layer prints 'is said to have mildly remarked'); a hearsay of the diary, reported of the time 'When they first turned out' (the sentence before the quote). The passage prints no day for the remark; the entry of 22 June is only where Fremantle reports it, so the line carries no as_of (DEC-FP3Y-NOSPAN). The same entry dates the state of the arms by another sentence ('The Confederate troops are now entirely armed with excellent rifles, mostly Enfields'), which a separate line of this record carries. The remark names the bayonet beside the Enfield rifle and says nothing of the pattern of the bayonet. Inferred.",
+"printed_page": 225
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0108",
+"line": {
+"type": "evidence",
+"id": "army-hq:0108",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "bare feet",
+"item_id": null,
+"share": null
+}
+],
+"statement": "the Confederate has no ambition to imitate the regular soldier; in spite of his bare feet, his ragged clothes, his old rug and tooth-brush in his button-hole he looks the genuine rebel"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-09",
+"source_id": "FREMANTLE-1864",
+"report_id": null,
+"offset": 472595,
+"quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+"note": "Fremantle, entry headed 9th July (Thursday), at Hancock on the Potomac after the retreat: he sets the Confederate against the Northern troops he saw there; bare feet, ragged clothes, an old rug and a tooth-brush in the button-hole. The entry is headed 9th July (Thursday) and prints no year; 1863 is the year of the journey the diary records and 9 July 1863 was a Thursday, so as_of is that day. The speaker names 'the Confederate' as a type, not a body: 'The Confederate' is a general characterisation written in the entry of 9 July after the Northern troops at Hancock had been described, not a body that Fremantle says he saw there; as_of is the date of the entry that holds it. The clause that follows the quote ('self-confident look') is outside the quote and is not carried. Inferred.",
+"waive_rules": {
+"ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+},
+"printed_page": 293
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0109",
+"line": {
+"type": "evidence",
+"id": "army-hq:0109",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "coat",
+"value": {
+"items": [
+{
+"printed": "ragged clothes",
+"item_id": null,
+"share": null
+}
+],
+"statement": "ragged clothes"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-09",
+"source_id": "FREMANTLE-1864",
+"report_id": null,
+"offset": 472595,
+"quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+"note": "Fremantle, 9th July (Thursday) entry at Hancock: the Confederate 'in spite of his bare feet, his ragged clothes, his old rug'; the garment is not named. 'The Confederate' is a general characterisation written in the entry of 9 July after the Northern troops at Hancock had been described, not a body that Fremantle says he saw there; as_of is the date of the entry that holds it. Inferred.",
+"waive_rules": {
+"ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+},
+"printed_page": 293
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0110",
+"line": {
+"type": "evidence",
+"id": "army-hq:0110",
+"unit_id": "default.confederate.infantry",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "an old rug",
+"item_id": null,
+"share": null,
+"note": "'his old rug' as printed; the passage does not say what it is used for or how it is carried, and names no knapsack"
+}
+],
+"statement": "old rug and tooth-brush in the button-hole"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-07-09",
+"source_id": "FREMANTLE-1864",
+"report_id": null,
+"offset": 472595,
+"quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+"note": "Fremantle, 9th July (Thursday) entry at Hancock: the Confederate soldier's 'old rug' beside bare feet and ragged clothes; the passage names no knapsack. 'The Confederate' is a general characterisation written in the entry of 9 July after the Northern troops at Hancock had been described, not a body that Fremantle says he saw there; as_of is the date of the entry that holds it. Inferred.",
+"waive_rules": {
+"ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+},
+"printed_page": 293
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0069",
+"line": {
+"type": "evidence",
+"id": "army-hq:0069",
+"unit_id": "US.SUP.AMBULANCE",
+"field": "dress",
+"kit_field": "flag_or_instrument",
+"value": {
+"items": [
+{
+"printed": "flags with the distinctive mark of each corps in red, white and blue by division, carried at the head of each division train of ambulances on the march and raised over the division hospitals",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"source_id": "LETTERMAN-1866",
+"report_id": null,
+"offset": 281095,
+"quote": "I purchased flags, having the distinctive mark of each corps in red, white, and blue, according to division. These were carried at the head of each division train of ambulances on the march, and were raised over the division hospitals when in camp, or on the battle-field.",
+"note": "Letterman, Medical Recollections of the Army of the Potomac (1866), p. 179, on the reorganization of the ambulance system: 'I purchased flags, having the distinctive mark of each corps in red, white, and blue, according to division. These were carried at the head of each division train of ambulances on the march, and were raised over the division hospitals when in camp, or on the battle-field. Small flags were provided for each Medical Director.' The passage does not give the date of the purchase: the flags paragraph (a new paragraph on p. 179) follows Letterman's text of the Act of 11 March 1864 and the paragraph that remarks on 'the spring of 1864' and holds 'In addition to the revision of the ambulance system, I arranged with Brigadier-General Ingalls' (pp. 178-179; the revision is the one whose General Orders No. 85 of 24 August 1863 he prints earlier in the book), and it is followed by the paragraph 'On the 3d of September I carefully revised the supply table' (no year printed); by its place in the narrative the purchase is not shown to precede 1 July 1863, so no date is given; the flags are of the division trains of ambulances and the division hospitals, not of the corps as a body of men, and the passage does not describe the design beyond the corps mark and the division colours. The passage does not name the Ambulance Corps itself (it speaks of the ambulance system and the division trains of ambulances), so the line is inferred.",
+"anchor": [
+{
+"text": "In addition to the revision of the ambulance system, I arranged with Brigadier-General Ingalls, Chief Quartermaster",
+"offset": 280305
+}
+],
+"printed_page": 179
+}
+},
+{
+"sample": "chg",
+"id": "us-art-corps:0110",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0110",
+"unit_id": "us-1c-art-5me",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "six light 12-pounders",
+"count": 6,
+"type_id": null,
+"type_candidates": [
+"napoleon_12pdr_m1857",
+"12pdr_howitzer"
+]
+}
+],
+"total": 6,
+"state": "present",
+"scope": "battery"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "ME-GB-1898",
+"report_id": "ME-S004",
+"printed_page": 82,
+"offset": 222986,
+"quote": "This detachment, with the eighty men belonging to the battery proper, with three conmiissioned officers, present for duty, made the battery at Gettysburg on the morning of July 1st, one hundred and thirty-six strong. The battery, six light 12-pounders, under Captain Greenlief T. Stevens",
+"note": "Maine at Gettysburg, in the account of the Fifth Maine Battery: the battery on the morning of 1 July. Two moments of 1 July, not rival figures: this line is the battery on the morning of 1 July, and the statement on OR27-1 p. 231 is the battery later in the day on 1 July, after the withdrawal to Cemetery Hill; neither carries an hour, so the lines carry no conflict key and each declares its moment. The text layer prints \"conmiissioned\" for the word \"commissioned\" in the quote; the quote keeps the layer's reading.",
+"anchor": [
+{
+"text": "OF GETTYSBURG. THE Fifth Maine Battery, belonging to",
+"offset": 221970
+}
+],
+"moment": "morning",
+"distinct_basis": "This line counts the battery's guns on the morning of 1 July and the statement on OR27-1 p. 231 counts them later in the day on 1 July, after the withdrawal to Cemetery Hill: one battery at two moments of 1 July, the sources print no hour, so the two counts are an order in time and neither replaces the other."
+}
+},
+{
+"sample": "chg",
+"id": "us-6c:0254",
+"line": {
+"type": "evidence",
+"id": "us-6c:0254",
+"unit_id": "us-6c-2d-neill-7me",
+"field": "dress",
+"kit_field": "shoes",
+"value": {
+"items": [
+{
+"printed": "shoes badly worn by the marches through Virginia and Maryland",
+"item_id": null,
+"share": null,
+"note": "the book says \"the shoes of the men\"; no share word is printed, so the share is null"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-02",
+"source_id": "ME-GB-1898",
+"report_id": "ME-S026",
+"printed_page": 431,
+"offset": 1165264,
+"quote": "The shoes of the men were badly worn by the inarches through Virginia and Maryland",
+"note": "Maine at Gettysburg (1898), the account of the Seventh Maine (ME-S026, p. 431): \"The shoes of the men were badly worn by the marches through Virginia and Maryland, and this lack of proper equipment added greatly to the hardships of this ... forced march.\" The quote is cut at the OCR line end. The text before the quote reads \"July 1st the regiment was at Manchester with the Sixth corps. It began the march to Gettysburg about midnight\" and after it \"all day July 2d\"; the book does not repeat the year there. The days (July 1st and July 2d) are printed in the sentences before and after the quote ('July 1st the regiment was at Manchester', 'all day July 2d'); the quoted sentence names no day, and a quotation reaching both would exceed 600 characters, so the line stays inferred.",
+"anchor": [
+{
+"text": "OF GSTTTSBURO. THE Seventh Maine Infantry was attached",
+"offset": 1163740
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-01",
+"offset": 1165070,
+"text": "July 1st the regiment was at Manchester with the Sixth corps.",
+"context": {
+"offset": 1183899,
+"text": "died of wounds July 4, 1863. Private Wesley"
+}
+},
+{
+"day": "1863-07-02",
+"offset": 1165514,
+"text": "Marching the remainder of the night and all day July 2d until about 5 o'clock in the afternoon, the soldiers of Howe's (a)",
+"context": {
+"offset": 1183899,
+"text": "died of wounds July 4, 1863. Private Wesley"
+}
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-3c-1d:0304",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0304",
+"unit_id": "us-3c-1d-trobriand-5mi",
+"field": "casualties",
+"value": {
+"killed": {
+"officers": 2,
+"enlisted": 17
+},
+"wounded": {
+"officers": 8,
+"enlisted": 78
+},
+"missing": {
+"enlisted": 4
+},
+"total": 109,
+"period": "1863-07-02",
+"scope": "regiment"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-02",
+"source_id": "MI-GB-1889",
+"report_id": "MI-S005",
+"printed_page": 95,
+"offset": 177046,
+"quote": "Effective strength, July 2, 1863. Present and in detached service, 21 officers and 262 men - total, 283 ; Casualties - killed, 2 officers, 17 men ; wounded, 8 oflficers, 78 men ; missing, 4 men - total, 109.",
+"note": "Michigan at Gettysburg (1889), p. 95: the same inscription; the return has the same row (2 + 17 killed, 8 + 78 wounded, 4 missing, 109). The casualty sentence prints no day of its own: the figures stand under 'Effective strength, July 2, 1863' in the quote, and the volume says that the monument commemorates the second day's fight; the inscription's support on 3 July is printed after the sentence. The quote keeps the text layer's \"oflficers\" (the scan, p. 95, prints \"officers\").",
+"anchor": [
+{
+"text": "the following : Fifth Michigan Infantry, Third Brigade,",
+"offset": 176554
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0562",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0562",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "many threw away blankets, haversacks and canteens to run the race to Ricketts' Battery",
+"item_id": null,
+"share": "some"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1861-07-21",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 93795,
+"printed_page": 44,
+"quote": "IMany of the men threw away blankets, haversacks, and even their indispensible canteens in order to run with swiftness the race set before them.",
+"note": "History of the First Minnesota (1916), the chapter on Bull Run: the narrative runs from 'General Tyler's big division next morning, Sunday, July 21, made another demonstration' (p. 43) through the coming up of Heintzelman's division to the ford at 11 a. m. and the crossing of Franklin's Brigade, to which the regiment belonged, at about 11:30 (p. 43) to the First Minnesota's march to the support of Ricketts's battery (p. 44), with no new day heading between; 'under a Virginia midsummer sun' the regiment passed in front of the enemy's line at quick and double-quick time, and 'Many of the men threw away blankets, haversacks, and even their indispensible canteens' (Gorman). The quote and its anchors print only 'a July day'; the day of the narrative is printed on the page before (21 July 1861, a Sunday), so as_of is that day and the line is inferred; the year 1861 is printed in the same chapter (the account of Manassas Junction, 'In 1861 it was the junction'). The statement is of 1861 and says nothing of 1863. 'Many of the men' is of the regiment by the context, so the share is 'some'.",
+"anchor": [
+{
+"text": "It was a July day under a Virginia midsummer sun",
+"offset": 93695
+},
+{
+"text": "it was ordered by both Colonels Franklin and Heintzelman to the support of Ricketts' Battery.",
+"offset": 93361
+}
+],
+"waive_rules": {
+"NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"IMany\" and the scan of the held volume (the PDF of MN-1ST-1916, leaf 64, printed page 44) prints \"Many\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+"SHARE_NOT_PRINTED": "the quote prints 'IMany of the men' (the text layer joins a stray I to the page's word 'Many'); 'Many' is the printed word of quantity for share some"
+},
+"as_of_basis": [
+{
+"day": "1861-07-21",
+"offset": 91036,
+"text": "next morning, Sunday, July 21",
+"context": {
+"offset": 77716,
+"text": "In 1861 it was the junction"
+}
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0564",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0564",
+"unit_id": "us-2c-2d-harrow-19me",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "knapsacks stuffed and tied with articles; the overcoats, the extra blankets and the trousers thrown away on the march",
+"item_id": null,
+"share": null
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1862-10-30",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 461040,
+"printed_page": 232,
+"quote": "As the march progressed the burdens grew heavier, and finally, in order to lighten them so as to be able to march at all, the men began throwing their clothing away to the sides of the road. First the overcoats went, then the extra blankets, then trousers, etc., until finally the men were in good sensible marching order.",
+"note": "History of the First Minnesota (1916), the march of 30 October 1862 from Harper's Ferry: 'The Nineteenth Maine, inexperienced in campaigning ... Its men were newly recruited and had large outfits of clothing. Their knapsacks were stuffed on the inside and covered ... with articles strapped and tied on the outside'; as the burdens grew the men threw their clothing away: 'First the overcoats went, then the extra blankets, then trousers'. The sentences before the quote name the regiment (anchor: 'The Nineteenth Maine, inexperienced in campaigning, had an uncomfortable experience.'). The line is inferred because the day is not printed in the quote or the anchor: the history dates the march before it ('crossed the Shenandoah at Harper's Ferry, October 30'; 'This first day of the march was very hot'), and the year is that of the chapter, From Antietam to Loudoun Valley. 'The men' is of the whole regiment by the text; the text prints no share ('the men'), so the share is null. The statement is of 1862. The quote opens on p. 232; the first two anchors stand on p. 231 and the third on p. 232.",
+"anchor": [
+{
+"text": "The Nineteenth Maine, inexperienced in campaigning, had an uncomfortable experience.",
+"offset": 460708
+},
+{
+"text": "Their knapsacks were stuffed on the inside and covered",
+"offset": 460878
+},
+{
+"text": "with articles strapped and tied on the outside.",
+"offset": 460984
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0362",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0362",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "leveled bayonets",
+"weapon_id": "socket_bayonet",
+"share": null
+}
+]
+},
+"basis": "regimental_history",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 677412,
+"quote": "with leveled bayonets at full speed rushed upon it",
+"note": "History of the First Minnesota (1916), Lochren's account of the charge, which the History introduces as the account of the services of the regiment 'on the second day of the battle' (2 July).",
+"anchor": [
+{
+"text": "regiment is this?\" \"First Minnesota,\" replied Colvill. \"Charge",
+"offset": 676226
+}
+],
+"as_of_basis": [
+{
+"day": "1863-07-02",
+"offset": 673271,
+"text": "Company F was sent on skirmish duty in 342 POSITIONS OF FEDERAL AND CONFEDERATE FORCES, JULY 2, AT DUSK ^ 15 \u2022J / ''CHARGE\" THAT MADE MINNESOTA FAMOUS",
+"context": {
+"offset": 672269,
+"text": "Lochren says : \"On July 1st, 1863, our army was seek"
+}
+}
+],
+"printed_page": 344
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0155",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0155",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 262,
+"high": 262,
+"men": "officers_and_men",
+"scope": "the eight companies that made the charge on 2 July",
+"text_figure": "262 officers and men"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 680514,
+"printed_page": 346,
+"quote": "he gives the strength of the eight companies making the charge at 262 officers and men.",
+"conflict": {
+"key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+"alt": "A"
+},
+"note": "History of the First Minnesota (1916): Lieutenant Lochren, who acted as adjutant, gives the strength of the eight companies making the charge. Companies F (skirmishers) and L (the sharpshooters) were detached (OR27-1-R102) and Company C was at division headquarters (the same volume). as_of is 2 July 1863: the History prints before the passage (p. 342) that it quotes from Lieutenant Lochren's address 'the account given of the services rendered by the regiment on the second day of the battle', and the passage closes that account of the charge (p. 346); the battle began on 1 July, so its second day is 2 July (read from the ordinal, hence inferred).",
+"anchor": [
+{
+"text": "flanks 345 THE FIRST MINNESOTA as they gradually",
+"offset": 679805
+},
+{
+"text": "Early the next morning Captain Ball brought Company F, the Red , Wing company, back from down Little Round Top way, where it had been on skirmish line nearly all day of the 2nd and had three men badly wounded.",
+"offset": 683039
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0156",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0156",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "strength",
+"value": {
+"low": 0,
+"high": 330,
+"men": "officers_and_men",
+"text_figure": "less than 330 men and officers engaged",
+"note": "an upper bound only"
+},
+"basis": "estimate_in_report",
+"tier": "inferred",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "MN-1ST-1916",
+"report_id": null,
+"offset": 713587,
+"printed_page": 363,
+"quote": "Captain Coates says the regiment had \"less than 330 men and officers engaged.\"",
+"conflict": {
+"key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+"alt": "B"
+},
+"note": "History of the First Minnesota (1916) quotes Coates's report of the battle; the sentence is not in the version printed in the Official Records (OR27-1-R102). \"Less than 330\" is an upper bound: high 330 is the printed figure and low 0 is the floor of the range (no lower end is stated); the wording is kept in text_figure. as_of is 2 to 3 July: the History quotes Coates's report 'of the battle' and the second sentence after the quote (the one between gives the strength at the end of July) says that 232 officers and men were killed and wounded 'in the two days of battle'; the regiment was ordered into position about 3 o'clock on the morning of 2 July (Coates, OR27-1-R102) and the 'day before the battle began' of the same paragraph belongs to the muster figure of the passage on MN-1ST-1916, not to this one. The History states the figure a second time on p. 379 ('out of less than 330 men and officers engaged;' this report was made July 5).",
+"anchor": [
+{
+"text": "remnants of the First Minnesota came out in",
+"offset": 712657
+}
+],
+"hedge": {
+"word": "less than",
+"bound": "upper"
+},
+"waive_numbers": "the printed figure is the bound ('less than 330 men and officers engaged'); low 0 is the floor of the range, the source gives no lower end"
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0455",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0455",
+"unit_id": "us-2c-2d-hall-42ny",
+"field": "casualties",
+"value": {
+"killed": {
+"total": 15
+},
+"wounded": {
+"total": 55
+},
+"missing": {
+"total": 4
+},
+"total": null,
+"period": "1863-07-02/1863-07-03",
+"scope": "regiment"
+},
+"basis": "state_volume",
+"tier": "documented",
+"as_of": "1863-07-02/1863-07-03",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S077",
+"printed_page": 311,
+"offset": 919440,
+"quote": "MUSTERED OUT JuLy 13, 1864. JuLy 2, 1863.- WENT TO SUPPORT OF 3D CORPS, ABOUT 5 P. M. HELD THIS POSITION JULY 3, AND ASSISTED IN REPULSING THE ASSAULT OF Prickett's Division. ' CASUALTIES: KILLED 15, WOUNDED 55, MISSING 4.",
+"note": "New York at Gettysburg, vol. 1: the inscription of the monument of the 42d New York (\"Tammany Regiment\", 3d Brigade, 2d Division, 2d Corps) on Cemetery Ridge; no aggregate is printed (15 + 55 + 4 = 74, the figure of the return, the statement on OR27-1 p. 176). The inscription says the regiment went to the support of the Third Corps about 5 p. m. on 2 July. The quote is the text layer's run of the inscription, which the page sets in small capitals: the layer reads \"JuLy\" (twice) where the scan (pdf page 371, p. 311) prints \"July\", and \"Prickett's\" where the scan prints \"Pickett's\".",
+"anchor": [
+{
+"text": "ail (INSCRIPTIONS,) (Front.) 42ND NEW YORK INFANTRY. 38RD BRIGADE,",
+"offset": 918949
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-11c:0215",
+"line": {
+"type": "evidence",
+"id": "us-11c:0215",
+"unit_id": "us-11c-3d-schimmelfennig-45ny",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "long-range Remington rifles",
+"weapon_id": null,
+"share": null,
+"note": "not in the weapon catalog (the catalog has the Remington revolver only)"
+}
+],
+"note": "used against Page's battery and the sharpshooters on 1 July; the sentence speaks of the four companies on the skirmish line, and the passage does not say that the other six companies had the rifle or lacked it"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "NY-GB-1900",
+"report_id": "NY1-S080",
+"printed_page": 378,
+"offset": 1118687,
+"quote": "with our long-range Remington rifles effectively",
+"note": "New York at Gettysburg, vol. 1, the Historical Sketch by the Regimental Committee of the 45th New York, printed in the dedication section of its monument (10 October 1888, p. 378): the four companies of skirmishers kept up the contest \"with our long-range Remington rifles\". The Remington rifle is not in the catalog (request note). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"anchor": [
+{
+"text": "July 1, 1863, at or near St. Joseph's College, Emmitsburg,",
+"offset": 1116554
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-art-corps:0371",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0371",
+"unit_id": "us-6c-art-3ny",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "six guns, all of them rifled pieces",
+"count": 6,
+"type_id": "10pdr_parrott",
+"type_candidates": [
+"10pdr_parrott"
+],
+"note": "two additional ten-pounder Parrotts received after the four of Fredericksburg"
+}
+],
+"total": 6,
+"state": "present",
+"scope": "battery"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-05-03",
+"source_id": "NY-GB-1902-v3",
+"report_id": "NY3-S025",
+"printed_page": 1284,
+"offset": 1215888,
+"quote": "received two additional ten-pounder Parrotts, bringing its armament up to the maximum strength again of six guns, all of them rifled pieces.",
+"note": "New York at Gettysburg (1902), vol. 3, the account of the Third Independent Battery (Harn's): its armament at Fredericksburg (December 1862) was four ten-pounder rifled guns (Parrotts); under Hooker's care in the winter and spring of 1863 it 'received two additional ten-pounder Parrotts, bringing its armament up to the maximum strength again of six guns, all of them rifled pieces', and the next sentence has the battery engaged in the battle of Marye's Heights on 3 May 1863. The quote prints no day: the six guns are stated before the engagement of 3 May 1863 named in the next sentence (the receipt of the two Parrotts under Hooker's care falls in the winter and spring of 1863, with no day printed), and 3 May is the declared latest day, as the next paragraph prints it. The six guns are the strength of the spring before the Chancellorsville campaign; the account gives no number of guns for 1 to 3 July 1863: inferred.",
+"anchor": [
+{
+"text": "Its armament in this action consisted of four ten-pounder rifled guns (Parrotts)",
+"offset": 1214889
+}
+],
+"as_of_basis": [
+{
+"day": "1863-05-03",
+"offset": 1216052,
+"text": "The battery was engaged in the battle of Marye's Heights, May 3, 1863,"
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-3c-1d:0391",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0391",
+"unit_id": "us-3c-1d-graham-141pa",
+"field": "strength",
+"value": {
+"low": 283,
+"high": 283,
+"men": "officers_and_men",
+"officers": 13,
+"enlisted": 270,
+"scope": "regiment, officers and men for duty on 30 June 1863"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-06-30",
+"derived_from": [
+"us-3c-1d:0390"
+],
+"note": "13 officers plus 270 enlisted men for duty, the two printed figures of the adjutant's return added (Craft p. 112). The figures 13 and 270 are the For-duty cells of the return as read from the scan (pdf page 130) when the parent row was entered; no scan of Craft is held now and no crop of that reading is stored (the volume is held as text only), and the text layer corroborates the figures 270 and 13 but scrambles the table. The day, 30 June, is read from the sequence of the page ('until two o'clock of the afternoon of the thirtieth', 'on the eve of the great battle')."
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0125",
+"line": {
+"type": "evidence",
+"id": "army-hq:0125",
+"unit_id": "default.union.infantry",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "one great-coat, one extra shirt, one extra pair of drawers and one extra pair of stockings; some regiments in part retained their blankets; the quartermaster's own judgement of the average weight carried, independent of arms and accouterments: 'I judge to be about 30 pounds'",
+"item_id": null,
+"share": null,
+"note": "the sentence says 'limited to' (of the clothing carried), that 'few carried more than this' and that some regiments in part retained their blankets; no share word is printed for the whole, so share is null"
+}
+],
+"statement": "clothing limited to one great-coat, one extra shirt, one pair of drawers and one pair of stockings"
+},
+"basis": "report_text",
+"tier": "inferred",
+"source_id": "OR-25-1",
+"report_id": null,
+"offset": 1429514,
+"quote": "They were limited to one great-coat, one extra shirt, one extra pair of drawers, and one extra pair of stockings, and few carried more than this, though some regiments in part retained their blankets. Therefore the average weight carried by the men, independent of their arms and accouterments, I judge to be about 30 pounds.",
+"note": "Report of the chief quartermaster of the Third Corps, 24 May 1863: for the Chancellorsville marches the men were limited to one great-coat, one extra shirt, one extra pair of drawers and one extra pair of stockings, 'few carried more than this'; the principal stock of clothing had been stored at Potomac Creek by order before the movement. Third Corps; inferred; the campaign is that of April and May 1863. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. as_of runs from 29 April 1863 to 24 May 1863, two bounds that the line declares and that are not days of the carrying: the inclosure prints no day on which the clothing was carried. 29 April is the day on which the corps' trains moved to Franklin's crossing ('on Wednesday, 29th'); the corps itself was ordered to move on the Thursday afternoon that follows (30 April), and 24 May is the date of the report, not the end of the carrying. The volume is held as a text layer only (no scan), so the day tokens and the figure of 30 pounds are the layer's reading.",
+"conflict": {
+"key": "default.union.infantry|dress|pack-state|sources",
+"alt": "B"
+},
+"as_of": "1863-04-29/1863-05-24",
+"as_of_basis": [
+{
+"day": "1863-05-24",
+"offset": 1426593,
+"text": "May 24, 1863"
+}
+],
+"waive_rules": {
+"ASOF_WIDE": "The statement is of the corps' marches of the Chancellorsville operations: the report prints 'Wednesday, the 29th ultimo' (29 April, the day the corps' trains moved to Franklin's crossing; the corps was ordered to move on the Thursday afternoon after it, 30 April) before the quote and is dated May 24; the span is from that 29 April to the date of the report."
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-6c:0188",
+"line": {
+"type": "evidence",
+"id": "us-6c:0188",
+"unit_id": "us-6c",
+"field": "strength",
+"value": {
+"low": 12833,
+"high": 12833,
+"men": "enlisted_only",
+"scope": "Sixth Army Corps, July 31 1863 (Sixth Army Corps (Sedgwick))",
+"row": [
+867,
+12833,
+15513
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present"
+],
+"label_read": "Sixth Army Corps (Sedgwick)",
+"officers": 867
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-31",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 152,
+"offset": 530029,
+"quote": "Sixth Army Corps (Sedgwick)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 176,
+"dpi": 300
+},
+"note": "Abstract from returns of the Army of the Potomac, July 31 (OR27-1-R008 p. 152): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery) and pieces of artillery; the row is headed \"Sixth Army Corps (Sedgwick)\"; the first three figures were read from the scan. The officers (5,145) and the men (80,923) of the block add up to the printed totals; the aggregate column printed for July 31 does not close on its printed total (100,152): its cells as read add to more, and several cells of the column are halftone blots, so the aggregate of this row is not confirmed by its column. The last digit of the aggregate cell of this row (15,51?) cannot be settled on the held scan, whose page image is 302 ppi: it reads 3 or 8, and the aggregate of this row is carried as an open gap on the aggregate line of the row. The officers (867) and men (12,833), which the strength value uses, are not in doubt.",
+"anchor": [
+{
+"text": "587 2 9,591 47 64 Artillery Beserve (Tyler) 36 697 78 Total 6,898 86,949 106,623 4,695 64,606 550 9,860 190 6,484 330 JULY 31, 1863.",
+"offset": 529048
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-6c:0189",
+"line": {
+"type": "evidence",
+"id": "us-6c:0189",
+"unit_id": "us-6c",
+"field": "strength",
+"value": {
+"low": 15513,
+"high": 15518,
+"men": "aggregate",
+"scope": "Sixth Army Corps, July 31 1863 (Sixth Army Corps (Sedgwick))",
+"row": [
+867,
+12833,
+null,
+15513,
+15518
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present",
+"aggregate_present_if_last_digit_3",
+"aggregate_present_if_last_digit_8"
+],
+"label_read": "Sixth Army Corps (Sedgwick)",
+"note": "UNRESOLVED (open gap): the last digit of the aggregate cell reads 3 or 8 on the held scan (302 ppi); the row lists both candidates, 15,513 and 15,518, in its last two columns, low and high are those two, and neither is chosen. The printed column total does not decide it."
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-07-31",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 152,
+"offset": 530029,
+"quote": "Sixth Army Corps (Sedgwick)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 176,
+"dpi": 300
+},
+"note": "Abstract from returns of the Army of the Potomac, July 31 (OR27-1-R008 p. 152): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery) and pieces of artillery; the row is headed \"Sixth Army Corps (Sedgwick)\"; the officers (867) and men (12,833) were read from the scan. The officers (5,145) and the men (80,923) of the block add up to the printed totals; the aggregate column printed for July 31 does not close on its printed total (100,152): its cells as read add to more, and several cells of the column are halftone blots, so the aggregate of this row is not confirmed by its column. The last digit of the aggregate cell of this row (15,51?) is UNRESOLVED: it cannot be settled on the held scan, whose page image is 302 ppi (a render at 600 dpi adds no reading); it reads 3 or 8 and neither is chosen. The line carries 15,513 and 15,518 as low and high, as an open gap, and the printed column total does not decide the cell. The officers (867) and men (12,833) are not in doubt.",
+"anchor": [
+{
+"text": "587 2 9,591 47 64 Artillery Beserve (Tyler) 36 697 78 Total 6,898 86,949 106,623 4,695 64,606 550 9,860 190 6,484 330 JULY 31, 1863.",
+"offset": 529048
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "army-hq:0026",
+"line": {
+"type": "evidence",
+"id": "army-hq:0026",
+"unit_id": null,
+"unit_name": "United States Engineer Battalion",
+"parent_unit_id": "us-aop-hq",
+"field": "commander",
+"value": {
+"name": "George H. Mendell",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 535976,
+"quote": "United States Battalion, Capt. George H. Mendell.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 179,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads MendeU; the scan reads Mendell. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.'",
+"anchor": [
+{
+"text": "ENGINEER BRIGADE",
+"offset": 535807
+}
+],
+"image_read": {
+"pdf_page": 179,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/army-hq-0026.png",
+"sha256": "9524266a8db960a5437247401379b67e54d69f3c929e9818d4b90a38da3715c4",
+"box": [
+366,
+1263,
+1178,
+1317
+]
+},
+"ocr_reading": "United States Battalion, Capt. George H. MendeU.",
+"printed_reading": "United States Battalion, Capt. George H. Mendell.",
+"changes": [
+{
+"ocr": "MendeU.",
+"printed": "Mendell.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0002",
+"line": {
+"type": "evidence",
+"id": "us-1c:0002",
+"unit_id": "us-1c-1d",
+"field": "roster",
+"value": {
+"designation": "First Division",
+"kind": "division",
+"place": "First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 536205,
+"quote": "FIRST DIVISION. Brig. Gten. James S. Wadsworth.",
+"note": "The OCR reads \"FIRST DIVISION. Brig. Gten. James S. Wadsworth.\"; the scan (p. 155) reads \"FIRST DIVISION. Brig. Gen. James S. Wadsworth.\": the quote keeps the layer's word and the value rests on the heading of the division."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0003",
+"line": {
+"type": "evidence",
+"id": "us-1c:0003",
+"unit_id": "us-1c-1d",
+"field": "commander",
+"value": {
+"name": "James S. Wadsworth",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the division"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 536205,
+"quote": "FIRST DIVISION. Brig. Gen. James S. Wadsworth.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 179,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 179,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0003.png",
+"sha256": "7f372892b1f3a26ff8a457b150e5d4766858d66bc7445c5b79870531fbad82f9",
+"box": [
+500,
+1560,
+1230,
+1660
+]
+},
+"ocr_reading": "FIRST DIVISION. Brig. Gten. James S. Wadsworth.",
+"printed_reading": "FIRST DIVISION. Brig. Gen. James S. Wadsworth.",
+"changes": [
+{
+"ocr": "Gten.",
+"printed": "Gen.",
+"kind": "name"
+}
+]
+},
+"note": "The OCR reads \"Brig. Gten. James\"; the scan (p. 155) reads \"Brig. Gen. James S. Wadsworth\" (corrected in the quote)."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0039",
+"line": {
+"type": "evidence",
+"id": "us-1c:0039",
+"unit_id": "us-1c-1d-meredith-2wi",
+"field": "roster",
+"value": {
+"designation": "2d Wisconsin",
+"kind": "regiment",
+"place": "First Brigade, First Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 536466,
+"quote": "2d Wisconsin: Col. Lucius Fairchild. Maj. John Mansfield. Capt. George H. Otis.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 179,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 179,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0039.png",
+"sha256": "aa8cc2f0b9b3ac9020b21946852c9d03d57dd58a084e7fbd37172559c8c098bb",
+"box": [
+190,
+1930,
+760,
+2060
+]
+},
+"ocr_reading": "3d Wisconsin: Col. Lucius Fairchild. Maj. John Mansfield. Capt. George H. Otis.",
+"printed_reading": "2d Wisconsin: Col. Lucius Fairchild. Maj. John Mansfield. Capt. George H. Otis.",
+"changes": [
+{
+"ocr": "3d",
+"printed": "2d"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0042",
+"line": {
+"type": "evidence",
+"id": "us-1c:0042",
+"unit_id": "us-1c-1d-meredith-2wi",
+"field": "commander",
+"value": {
+"name": "George H. Otis",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 3,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 536466,
+"quote": "2d Wisconsin: Col. Lucius Fairchild. Maj. John Mansfield. Capt. George H. Otis.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 179,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 179,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0042.png",
+"sha256": "aa8cc2f0b9b3ac9020b21946852c9d03d57dd58a084e7fbd37172559c8c098bb",
+"box": [
+190,
+1930,
+760,
+2060
+]
+},
+"ocr_reading": "3d Wisconsin: Col. Lucius Fairchild. Maj. John Mansfield. Capt. George H. Otis.",
+"printed_reading": "2d Wisconsin: Col. Lucius Fairchild. Maj. John Mansfield. Capt. George H. Otis.",
+"changes": [
+{
+"ocr": "3d",
+"printed": "2d"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0013",
+"line": {
+"type": "evidence",
+"id": "us-1c:0013",
+"unit_id": "us-1c-1d-cutler",
+"field": "commander",
+"value": {
+"name": "Lysander Cutler",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the brigade"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 536689,
+"quote": "Second Brigade. Brig. Gen. Lysander Cutler.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 179,
+"dpi": 300
+},
+"note": "The OCR reads \"Brig. Gen. Lysandbr Cutler\"; the scan (p. 155) reads \"Brig. Gen. Lysander Cutler\" (corrected in the quote).",
+"image_read": {
+"pdf_page": 179,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0013.png",
+"sha256": "85b4cb101390e2988a0a4ce27a94a3b9f6a98ee1c772e83ae1ea139143e58970",
+"box": [
+880,
+1655,
+1500,
+1750
+]
+},
+"ocr_reading": "Second Brigade. Brig. Gen. Lysandbr Cutler.",
+"printed_reading": "Second Brigade. Brig. Gen. Lysander Cutler.",
+"changes": [
+{
+"ocr": "Lysandbr",
+"printed": "Lysander",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0062",
+"line": {
+"type": "evidence",
+"id": "us-1c:0062",
+"unit_id": "us-1c-1d-cutler-56pa",
+"field": "commander",
+"value": {
+"name": "J. William Hofmann",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 537062,
+"quote": "56th Pennsylvania (nine companies), Col. J. William Hofmann.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 179,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 179,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0062.png",
+"sha256": "f726c439e58180b2d3904ae37c7a02804272a9057bf456abe4bb1643285850b1",
+"box": [
+860,
+2118,
+1483,
+2254
+]
+},
+"ocr_reading": "56th Pennsylvania (nine companies), Col. J. William Hof mann.",
+"printed_reading": "56th Pennsylvania (nine companies), Col. J. William Hofmann.",
+"changes": [
+{
+"ocr": "Hof mann.",
+"printed": "Hofmann.",
+"kind": "name"
+}
+]
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer prints \"Hof mann.\" where the scan prints \"Hofmann.\" (p. 155); the quote is the scan's reading."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0014",
+"line": {
+"type": "evidence",
+"id": "us-1c:0014",
+"unit_id": "us-1c-2d-paul",
+"field": "roster",
+"value": {
+"designation": "First Brigade, Second Division",
+"kind": "brigade",
+"place": "Second Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 537864,
+"quote": "Brig. Gren. Gabriel R. Paul. Col. Samuel H. Leonard. Col. Adrian R. Root. Col. Richard Coulter. Col. Peter Lyle. Col. Richard Coulter.",
+"anchor": [
+{
+"text": "John C. Robinson. First Brigade. Second Brigade.",
+"offset": 537806
+}
+],
+"note": "The OCR reads \"Brig. Gren. Gabriel R. Paul\"; the scan (p. 156) reads \"Brig. Gen. Gabriel R. Paul\": the quote keeps the layer's word and the designation of the value rests on the heading of the brigade."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0069",
+"line": {
+"type": "evidence",
+"id": "us-1c:0069",
+"unit_id": "us-1c-2d-paul-94ny",
+"field": "roster",
+"value": {
+"designation": "94th New York",
+"kind": "regiment",
+"place": "First Brigade, Second Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538190,
+"quote": "94th New York: Col. Adrian R. Root. Maj. Samuel A. Moffett.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR reads \"Maj. Samuel A. MoSett.\"; the scan (p. 156) reads \"Maj. Samuel A. Moffett.\" (corrected in the quote)."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0072",
+"line": {
+"type": "evidence",
+"id": "us-1c:0072",
+"unit_id": "us-1c-2d-paul-104ny",
+"field": "roster",
+"value": {
+"designation": "104th New York",
+"kind": "regiment",
+"place": "First Brigade, Second Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538261,
+"quote": "104th New York, Col. Gilbert G. Prey.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR reads \"Col. Gilbeft G. PreyC\"; the scan (p. 156) reads \"Col. Gilbert G. Prey.\" (corrected in the quote)."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0073",
+"line": {
+"type": "evidence",
+"id": "us-1c:0073",
+"unit_id": "us-1c-2d-paul-104ny",
+"field": "commander",
+"value": {
+"name": "Gilbert G. Prey",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538261,
+"quote": "104th New York, Col. Gilbert G. Prey.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 180,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0073.png",
+"sha256": "4eaa56d74947211ef03aabe7771cad4d9696707fc90c42b2f04dd1c36af2e02e",
+"box": [
+215,
+960,
+870,
+1010
+]
+},
+"ocr_reading": "104th New York, Col. Gilbeft G. PreyC",
+"printed_reading": "104th New York, Col. Gilbert G. Prey.",
+"changes": [
+{
+"ocr": "Gilbeft",
+"printed": "Gilbert",
+"kind": "name"
+},
+{
+"ocr": "PreyC",
+"printed": "Prey.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0022",
+"line": {
+"type": "evidence",
+"id": "us-1c:0022",
+"unit_id": "us-1c-2d-baxter",
+"field": "commander",
+"value": {
+"name": "Henry Baxter",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the brigade"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538394,
+"quote": "Brig. Gen. Henry Baxter.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR prints the first name as Heney; the scan reads Henry Baxter.",
+"image_read": {
+"pdf_page": 180,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0022.png",
+"sha256": "b2ff5f1261d7358a95e32a84fd4967f0bc4eac15e4300c9bdb3dbaae164c1a95",
+"box": [
+960,
+410,
+1470,
+470
+]
+},
+"ocr_reading": "Brig. Gen. Heney Baxter.",
+"printed_reading": "Brig. Gen. Henry Baxter.",
+"changes": [
+{
+"ocr": "Heney",
+"printed": "Henry",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0096",
+"line": {
+"type": "evidence",
+"id": "us-1c:0096",
+"unit_id": "us-1c-3d-biddle-80ny",
+"field": "roster",
+"value": {
+"designation": "80th New York (20th Militia)",
+"kind": "regiment",
+"place": "First Brigade, Third Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539116,
+"quote": "80th New York (20th Militia), Col. Theodore B. Gates.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR reads \"(20th MiUtia)\" and breaks \"Theo- dore\"; the scan (p. 156) reads \"(20th Militia)\" and \"Theo-\" at the end of a line with \"dore B. Gates.\" on the next (corrected in the quote)."
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0097",
+"line": {
+"type": "evidence",
+"id": "us-1c:0097",
+"unit_id": "us-1c-3d-biddle-80ny",
+"field": "commander",
+"value": {
+"name": "Theodore B. Gates",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539116,
+"quote": "80th New York (20th Militia), Col. Theodore B. Gates.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR reads \"(20th MiUtia)\" and breaks \"Theo- dore\"; the scan (p. 156) reads \"(20th Militia)\" and \"Theo-\" at the end of a line with \"dore B. Gates.\" on the next (corrected in the quote). The OCR also reads \"Grates\" for \"Gates\"; the quote is the scan's reading.",
+"image_read": {
+"pdf_page": 180,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0097.png",
+"sha256": "353c8fafe9ada0939b2b716a5f7893bdfbfbee2d5511769b9ce095267b6d23e5",
+"box": [
+224,
+1476,
+856,
+1596
+]
+},
+"ocr_reading": "80th New York (20th MiUtia), Col. Theodore B. Grates.",
+"printed_reading": "80th New York (20th Militia), Col. Theodore B. Gates.",
+"changes": [
+{
+"ocr": "MiUtia),",
+"printed": "Militia),",
+"kind": "name"
+},
+{
+"ocr": "Grates.",
+"printed": "Gates.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0127",
+"line": {
+"type": "evidence",
+"id": "us-1c:0127",
+"unit_id": null,
+"unit_name": "12th Vermont",
+"parent_unit_id": "us-1c-3d-stannard",
+"field": "roster",
+"value": {
+"designation": "12th Vermont",
+"kind": "regiment",
+"place": "Third Brigade, Third Division, First Army Corps",
+"engaged": "no",
+"detail": "footnote of the table: guarding trains, and not engaged in the battle; Col. Asa P. Blunt"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539937,
+"quote": "12th Vermont,\u2020 Col. Asa P. Blunt.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR prints 13th Vermont.t; the scan reads 12th Vermont with the dagger footnote (guarding trains, not engaged).",
+"anchor": [
+{
+"text": "Guarding trains, and not engaged in the battle.",
+"offset": 540302
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-1c:0128",
+"line": {
+"type": "evidence",
+"id": "us-1c:0128",
+"unit_id": null,
+"unit_name": "15th Vermont",
+"parent_unit_id": "us-1c-3d-stannard",
+"field": "roster",
+"value": {
+"designation": "15th Vermont",
+"kind": "regiment",
+"place": "Third Brigade, Third Division, First Army Corps",
+"engaged": "no",
+"detail": "footnote of the table: guarding trains, and not engaged in the battle; Col. Redfield Proctor"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 540136,
+"quote": "15th Vermont,\u2020 Col. Redfield Proctor.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR prints a dagger as an exclamation mark and misspells Redfield.",
+"anchor": [
+{
+"text": "Guarding trains, and not engaged in the battle.",
+"offset": 540302
+}
+],
+"image_read": {
+"pdf_page": 180,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0128.png",
+"sha256": "46980b667c7dad5937f644b8dc18aef23e334bd7d8bf202f6a8464480d59cd02",
+"box": [
+540,
+2325,
+1150,
+2385
+]
+},
+"ocr_reading": "15th Vermont,! Col. Redfleld Proctor.",
+"printed_reading": "15th Vermont,\u2020 Col. Redfield Proctor.",
+"changes": [
+{
+"ocr": "Vermont,!",
+"printed": "Vermont,\u2020"
+},
+{
+"ocr": "Redfleld",
+"printed": "Redfield",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-art-corps:0025",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0025",
+"unit_id": "us-1c-art-1nyl",
+"field": "commander",
+"value": {
+"name": "Gilbert H. Reynolds",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1,
+"role": "commanding the battery"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540630,
+"quote": "1st New York Light, Battery L:* Capt. Gilbert H. Reynolds.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The text layer prints \"l^ynolds.\" for \"Reynolds.\"; the corrected quote was read from the scan (p. 157). The battery is marked with an asterisk; the footnote (p. 157) reads 'Battery E, 1st New York Light Artillery, attached.' The quote runs from the unit designation, so it names the unit and the man.",
+"anchor": [
+{
+"text": "New York Light, Battery L:*",
+"offset": 540635
+}
+],
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0025.png",
+"sha256": "38f4746fcce42865f7cf925474a783a587ed9db8d2720f1d879b6ad845c76bfb",
+"box": [
+364,
+493,
+923,
+573
+]
+},
+"ocr_reading": "1st New York Light, Battery L:* Capt. Gilbert H. l^ynolds.",
+"printed_reading": "1st New York Light, Battery L:* Capt. Gilbert H. Reynolds.",
+"changes": [
+{
+"ocr": "l^ynolds.",
+"printed": "Reynolds.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-art-corps:0369",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0369",
+"unit_id": "us-1c-art-1nye",
+"field": "commander",
+"value": {
+"name": "Gilbert H. Reynolds",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1,
+"role": "commanding Battery L, to which Battery E was attached"
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540630,
+"quote": "1st New York Light, Battery L:* Capt. Gilbert H. Reynolds.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"anchor": [
+{
+"text": "* Battery E, 1st New York Light Artillery, attached.",
+"offset": 542720
+}
+],
+"note": "Battery E, 1st New York Light Artillery, was attached to Battery L before the battle: the footnote of the organization table (OR27-1 p. 157) on the Battery L row reads 'Battery E, 1st New York Light Artillery, attached', and the sketch of the battery in the New York monuments volume (NY-GB-1902-v3, p. 1220) says that on 20 June 1863 Battery E was transferred to Reynolds' Battery L and fought with it at Gettysburg. The table prints no commander of its own for Battery E; the commanders of the battery it served in are those of the Battery L row (Capt. Gilbert H. Reynolds, then Lieut. George Breck; Reynolds was wounded on 1 July and Breck took the command, Breck's report OR27-1 p. 362). The line is inferred: nothing read names a separate commander of the men of Battery E at Gettysburg. The quote carries the asterisk of the row, which marks the footnote that the anchor prints; the text layer prints \"l^ynolds\" for the name, and the scan (p. 157) prints \"Reynolds\" (note reading fp4c4-or27-p157-reynolds).",
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0369.png",
+"sha256": "38f4746fcce42865f7cf925474a783a587ed9db8d2720f1d879b6ad845c76bfb",
+"box": [
+364,
+493,
+923,
+573
+]
+},
+"ocr_reading": "1st New York Light, Battery L:* Capt. Gilbert H. l^ynolds.",
+"printed_reading": "1st New York Light, Battery L:* Capt. Gilbert H. Reynolds.",
+"changes": [
+{
+"ocr": "l^ynolds.",
+"printed": "Reynolds.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-art-corps:0026",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0026",
+"unit_id": "us-1c-art-1nyl",
+"field": "commander",
+"value": {
+"name": "George Breck",
+"rank": "Lieutenant",
+"rank_printed": "Lieut.",
+"order": 2,
+"role": "commanding the battery"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540701,
+"quote": "Lieut. George Breck.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The text layer prints \"Greorge\" for \"George\"; the corrected quote was read from the scan (p. 157). The battery is marked with an asterisk; the footnote (p. 157) reads 'Battery E, 1st New York Light Artillery, attached.'",
+"anchor": [
+{
+"text": "New York Light, Battery L:*",
+"offset": 540635
+}
+],
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0026.png",
+"sha256": "6dec8b82ed6170ad9a296a1024623fa5781fd0083bb15f83193c1ab778e30022",
+"box": [
+396,
+550,
+753,
+603
+]
+},
+"ocr_reading": "Lieut. Greorge Breck.",
+"printed_reading": "Lieut. George Breck.",
+"changes": [
+{
+"ocr": "Greorge",
+"printed": "George",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-art-corps:0370",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0370",
+"unit_id": "us-1c-art-1nye",
+"field": "commander",
+"value": {
+"name": "George Breck",
+"rank": "Lieutenant",
+"rank_printed": "Lieut.",
+"order": 2,
+"role": "commanding Battery L, to which Battery E was attached"
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540701,
+"quote": "Lieut. George Breck.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"anchor": [
+{
+"text": "* Battery E, 1st New York Light Artillery, attached.",
+"offset": 542720
+}
+],
+"note": "Battery E, 1st New York Light Artillery, was attached to Battery L before the battle: the footnote of the organization table (OR27-1 p. 157) on the Battery L row reads 'Battery E, 1st New York Light Artillery, attached', and the sketch of the battery in the New York monuments volume (NY-GB-1902-v3, p. 1220) says that on 20 June 1863 Battery E was transferred to Reynolds' Battery L and fought with it at Gettysburg. The table prints no commander of its own for Battery E; the commanders of the battery it served in are those of the Battery L row (Capt. Gilbert H. Reynolds, then Lieut. George Breck; Reynolds was wounded on 1 July and Breck took the command, Breck's report OR27-1 p. 362). The line is inferred: nothing read names a separate commander of the men of Battery E at Gettysburg. The text layer prints \"Greorge\" for \"George\".",
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0370.png",
+"sha256": "6dec8b82ed6170ad9a296a1024623fa5781fd0083bb15f83193c1ab778e30022",
+"box": [
+396,
+550,
+753,
+603
+]
+},
+"ocr_reading": "Lieut. Greorge Breck.",
+"printed_reading": "Lieut. George Breck.",
+"changes": [
+{
+"ocr": "Greorge",
+"printed": "George",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0026",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0026",
+"unit_id": "us-2c-1d-kelly-28ma",
+"field": "commander",
+"value": {
+"name": "R. Byrnes",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541478,
+"quote": "28th Massachusetts, Col. R. Byrnes.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"E. Byrnes\"; the scan (p. 157) reads \"R. Byrnes\", and the regiment's report is signed Richard Byrnes (OR27-1-R083).",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0026.png",
+"sha256": "504fe965659960675dc21880990f7e300c5b5ea3962acefa26a7aa0196a6395f",
+"box": [
+182,
+1619,
+745,
+1680
+]
+},
+"ocr_reading": "28th Massachusetts, Col. E. Byrnes.",
+"printed_reading": "28th Massachusetts, Col. R. Byrnes.",
+"changes": [
+{
+"ocr": "E.",
+"printed": "R.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0037",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0037",
+"unit_id": "us-2c-1d-zook-52ny",
+"field": "roster",
+"value": {
+"designation": "52d New York",
+"kind": "regiment",
+"place": "Third Brigade, First Division, Second Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541917,
+"quote": "52d New York: Lieut. Col. C. G. Freudenberg. Capt. WiUiam Scherrer.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote is the text layer's run of the row: the layer reads \"WiUiam\" where the scan (p. 157) prints \"William\"."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0038",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0038",
+"unit_id": "us-2c-1d-zook-52ny",
+"field": "commander",
+"value": {
+"name": "C. G. Freudenberg",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541917,
+"quote": "52d New York: Lieut. Col. C. G. Freudenberg. Capt. WiUiam Scherrer.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table prints the initials \"C. G.\"; the report of the regiment spells \"Charles G. Freudenberg\" (OR27-1-R089). The quote is the text layer's run of the row: the layer reads \"WiUiam\" where the scan (p. 157) prints \"William\"."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0039",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0039",
+"unit_id": "us-2c-1d-zook-52ny",
+"field": "commander",
+"value": {
+"name": "William Scherrer",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 2,
+"role": "captain; listed after Lieut. Col. C. G. Freudenberg under the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541917,
+"quote": "52d New York: Lieut. Col. C. G. Freudenberg. Capt. William Scherrer.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"WiUiam\"; the scan reads William.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0039.png",
+"sha256": "8b876607495a238ace878299fd9767364b1f14002e4e9ec154d34b3df963f302",
+"box": [
+859,
+1180,
+1454,
+1312
+]
+},
+"ocr_reading": "52d New York: Lieut. Col. C. G. Freudenberg. Capt. WiUiam Scherrer.",
+"printed_reading": "52d New York: Lieut. Col. C. G. Freudenberg. Capt. William Scherrer.",
+"changes": [
+{
+"ocr": "WiUiam",
+"printed": "William",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0050",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0050",
+"unit_id": "us-2c-1d-brooke-27ct",
+"field": "commander",
+"value": {
+"name": "Henry C. Merwin",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542285,
+"quote": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Cobum.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote is the text layer's run of the row: the layer reads \"Cobum\" for the major's name where the scan (p. 157) prints \"Coburn\"."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0051",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0051",
+"unit_id": "us-2c-1d-brooke-27ct",
+"field": "commander",
+"value": {
+"name": "James H. Coburn",
+"rank": "Major",
+"rank_printed": "Maj.",
+"order": 2,
+"role": "major"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542285,
+"quote": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Coburn.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0051.png",
+"sha256": "dab28bf91476ae81c708db4925dd5a18f1aaef51c9a5d0c862520ccfacbe5736",
+"box": [
+851,
+1697,
+1435,
+1823
+]
+},
+"ocr_reading": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Cobum.",
+"printed_reading": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Coburn.",
+"changes": [
+{
+"ocr": "Cobum.",
+"printed": "Coburn.",
+"kind": "name"
+}
+]
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Cobum\"; the scan reads Coburn. The quote prints the unit and the man's name and rank in one row of the table once the name is read on the scan (300 dpi crop), so the line is documented."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0223",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0223",
+"unit_id": "us-2c-1d-brooke-27ct",
+"field": "detachment",
+"value": {
+"companies_present": 2,
+"detail": "printed \"(two companies)\""
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542285,
+"quote": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Cobum.",
+"note": "Only two companies of the 27th Connecticut are shown at the battle. The quote is the text layer's run of the row: the layer reads \"Cobum\" for the major's name where the scan (p. 157) prints \"Coburn\"."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0052",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0052",
+"unit_id": "us-2c-1d-brooke-2de",
+"field": "roster",
+"value": {
+"designation": "2d Delaware",
+"kind": "regiment",
+"place": "Fourth Brigade, First Division, Second Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542385,
+"quote": "2d Delaware: Col. William P. Baily. Capt. Charles H. Christman.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"3d Delaware: Col. WiUiam P. Baily\"; the scan (p. 157) reads \"2d Delaware: Col. William P. Baily\"."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0053",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0053",
+"unit_id": "us-2c-1d-brooke-2de",
+"field": "commander",
+"value": {
+"name": "William P. Baily",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "colonel"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542385,
+"quote": "2d Delaware: Col. William P. Baily. Capt. Charles H. Christman.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"3d Delaware: Col. WiUiam P. Baily\"; the scan (p. 157) reads \"2d Delaware: Col. William P. Baily\".",
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0053.png",
+"sha256": "f89314414dcfc40ed9612f3d3ec0dc0f73737f808014f7f72539bd6be5fcfa3c",
+"box": [
+880,
+1791,
+1418,
+1925
+]
+},
+"ocr_reading": "3d Delaware: Col. WiUiam P. Baily. Capt. Charles H. Christman.",
+"printed_reading": "2d Delaware: Col. William P. Baily. Capt. Charles H. Christman.",
+"changes": [
+{
+"ocr": "3d",
+"printed": "2d"
+},
+{
+"ocr": "WiUiam",
+"printed": "William",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0054",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0054",
+"unit_id": "us-2c-1d-brooke-2de",
+"field": "commander",
+"value": {
+"name": "Charles H. Christman",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 2,
+"role": "captain"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542385,
+"quote": "2d Delaware: Col. William P. Baily. Capt. Charles H. Christman.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"3d Delaware: Col. WiUiam P. Baily\"; the scan (p. 157) reads \"2d Delaware: Col. William P. Baily\"."
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-1d:0068",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0068",
+"unit_id": "us-2c",
+"field": "commander",
+"value": {
+"name": "William Hays",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 4,
+"role": "commanding the corps",
+"change": {
+"event": "assumed_command",
+"date": null,
+"detail": "assigned to command the corps after Hancock was wounded on the 3d; the footnote is cut off at \"com-\""
+}
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 543346,
+"quote": "He was wounded on the 3d, and Brig. Gen. William Hays was assigned to the com-",
+"note": "The OCR reads \"Brig. Cten. mlliam Hays\"; the scan (p. 157) reads \"Brig. Gen. William Hays\". The footnote breaks off at \"com-\" and the next page does not continue it. The abstract of 10 July names \"Second Army Corps (Hays)\" and he signs reports of 17 July as \"Brigadier-General, Commanding Corps\" (OR27-1-R076 p. 378). He is William Hays, not Alexander Hays (the Third Division). The text layer misprints \"Gen.\" and \"William\" (Cten., mlliam); the quote is the line as the scanned page (pdf page 181) prints it. as_of is 3 July 1863, the day of Hancock's wound that the quoted footnote prints (\"wounded on the 3d\"); the footnote breaks off before it says how long Hays commanded.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0068.png",
+"sha256": "70ac803e8a2bf80bd482bb84b2480297c27bb4cc0479617a839149d55f8cbf1d",
+"box": [
+159,
+2414,
+1468,
+2513
+]
+},
+"ocr_reading": "He was wounded on the 3d, and Brig. Cten. mlliam Hays was assigned to the com-",
+"printed_reading": "He was wounded on the 3d, and Brig. Gen. William Hays was assigned to the com-",
+"changes": [
+{
+"ocr": "Cten. mlliam",
+"printed": "Gen. William",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0017",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0017",
+"unit_id": "us-2c-2d",
+"field": "commander",
+"value": {
+"name": "William Harrow",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 2,
+"role": "commanding the division (named second; his own brigade is the First)"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 543511,
+"quote": "SECOND DIVISION. Brig. Gen. John Gibbon, Brig. Gen. William Harrow.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Wijlliau Habrow\"; the scan (p. 158) reads \"William Harrow\".",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0017.png",
+"sha256": "a285a3aced7cac90e4c32879d9e002bc0dc0393f4cb4572d91f44e1852fdf430",
+"box": [
+622,
+226,
+1122,
+394
+]
+},
+"ocr_reading": "SECOND DIVISION. Brig. Gen. John Gibbon, Brig. Gen. Wijlliau Habrow.",
+"printed_reading": "SECOND DIVISION. Brig. Gen. John Gibbon, Brig. Gen. William Harrow.",
+"changes": [
+{
+"ocr": "Wijlliau Habrow.",
+"printed": "William Harrow.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0018",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0018",
+"unit_id": "us-2c-2d-harrow",
+"field": "roster",
+"value": {
+"designation": "First Brigade, Second Division, Second Army Corps",
+"kind": "brigade",
+"place": "Second Division, Second Army Corps",
+"engaged": "not_stated",
+"detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Regiments: 19th Maine, 15th Massachusetts, 1st Minnesota (2d Company Minnesota Sharpshooters attached), 82d New York (2d Militia)."
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 543594,
+"quote": "First Brigade. Brig. Gen. William Haekow. C!oL Francis E. Heath.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Haekow\" and \"C!oL\"; the scan (p. 158) reads \"Harrow\" and \"Col.\". The anchor is cited as the text layer prints it: the layer reads \"Wijlliau\" and \"Habrow\" in the heading of the division, where the scan (p. 158) reads \"William\" and \"Harrow\". The quote prints the brigade's number with its commanders; the division and the corps are named by the headings of the table above the row (the anchor carries the division's commanders), so the line is inferred. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d').",
+"anchor": [
+{
+"text": "Gen. John Gibbon, Brig. Gen. Wijlliau Habrow. First Brigade. Brig. Gen. William Haekow. C!oL Francis E. Heath. 19th Maine: Col. Francis E.",
+"offset": 543539
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0019",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0019",
+"unit_id": "us-2c-2d-harrow",
+"field": "commander",
+"value": {
+"name": "William Harrow",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the brigade"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 543594,
+"quote": "First Brigade. Brig. Gen. William Harrow. C!oL Francis E. Heath.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Haekow\" and \"C!oL\"; the scan (p. 158) reads \"Harrow\" and \"Col.\". The anchor is cited as the text layer prints it: the layer reads \"Wijlliau\" and \"Habrow\" in the heading of the division, where the scan (p. 158) reads \"William\" and \"Harrow\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d').",
+"anchor": [
+{
+"text": "Brig. Gen. Wijlliau Habrow.",
+"offset": 543560
+}
+],
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0019.png",
+"sha256": "acae7c4e2c4c62980a40b144f9a3f50be3b64d40d9897574b1230313789de590",
+"box": [
+283,
+403,
+765,
+556
+]
+},
+"ocr_reading": "First Brigade. Brig. Gen. William Haekow. C!oL Francis E. Heath.",
+"printed_reading": "First Brigade. Brig. Gen. William Harrow. C!oL Francis E. Heath.",
+"changes": [
+{
+"ocr": "Haekow.",
+"printed": "Harrow.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0020",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0020",
+"unit_id": "us-2c-2d-harrow",
+"field": "commander",
+"value": {
+"name": "Francis E. Heath",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 2,
+"role": "named second in the brigade heading"
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 543594,
+"quote": "First Brigade. Brig. Gen. William Haekow. C!oL Francis E. Heath.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Haekow\" and \"C!oL\"; the scan (p. 158) reads \"Harrow\" and \"Col.\". The anchor is cited as the text layer prints it: the layer reads \"Wijlliau\" and \"Habrow\" in the heading of the division, where the scan (p. 158) reads \"William\" and \"Harrow\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d').",
+"anchor": [
+{
+"text": "Gen. John Gibbon, Brig. Gen. Wijlliau Habrow. First Brigade. Brig. Gen. William Haekow. C!oL Francis E. Heath. 19th Maine: Col. Francis E.",
+"offset": 543539
+},
+{
+"text": "Brig. Gen. William Haekow. C!oL Francis E. Heath. 19th Maine: Col. Francis E. Heath. lieut. Col. Henry W. Cunningham. 15th Massachusetts: CoL George",
+"offset": 543612
+}
+]
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0023",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0023",
+"unit_id": "us-2c-2d-harrow-19me",
+"field": "commander",
+"value": {
+"name": "Henry W. Cunningham",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 2,
+"role": "lieutenant colonel"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 543671,
+"quote": "19th Maine: Col. Francis E. Heath. Lieut. Col. Henry W. Cunningham.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer reads \"lieut.\" in lower case; the scan prints \"Lieut.\".",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0023.png",
+"sha256": "558484e24927dea1ae486f3ab776d62440c0df312016be3902f219339f187df4",
+"box": [
+211,
+554,
+848,
+707
+]
+},
+"ocr_reading": "19th Maine: Col. Francis E. Heath. lieut. Col. Henry W. Cunningham.",
+"printed_reading": "19th Maine: Col. Francis E. Heath. Lieut. Col. Henry W. Cunningham.",
+"changes": [
+{
+"ocr": "lieut.",
+"printed": "Lieut."
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0028",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0028",
+"unit_id": "us-2c-2d-harrow-1mn",
+"field": "commander",
+"value": {
+"name": "William Colvill, jr.",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "colonel commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 543838,
+"quote": "1st Minnesota: * Col. William Colvill, jr. Capt. Nathan S. Messick. Capt. Henry C. Coates.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"WiUiam ColviU\"; the scan reads \"William Colvill\". The asterisk refers to the footnote \"2d Company Minnesota Sharpshooters attached\" (p. 158). The text layer misprints both the given name and the surname of the quoted row; the scan (pdf page 182, p. 158) prints 'Col. William Colvill, jr.', and the quote carries the scan's reading.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0028.png",
+"sha256": "3d00bcf778646c8825756e98a8393af6d5af13cb24e39215706338ed3a98a3ef",
+"box": [
+209,
+790,
+723,
+946
+]
+},
+"ocr_reading": "1st Minnesota: * Col. WiUiam ColviU, jr. Capt. Nathan S. Messick. Capt. Henry C. Coates.",
+"printed_reading": "1st Minnesota: * Col. William Colvill, jr. Capt. Nathan S. Messick. Capt. Henry C. Coates.",
+"changes": [
+{
+"ocr": "WiUiam ColviU,",
+"printed": "William Colvill,",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0035",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0035",
+"unit_id": "us-2c-2d-webb",
+"field": "commander",
+"value": {
+"name": "Alexander S. Webb",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the brigade"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544035,
+"quote": "Second Brigade. Brig. Gen. Alexander S. Webb.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Brigcule\"; the scan (p. 158) reads \"Brigade\".",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0035.png",
+"sha256": "4dfb2a108e301c31417b5dde66c7bd67b58ac7b22732a6401784a20d8085a9ed",
+"box": [
+261,
+1046,
+788,
+1173
+]
+},
+"ocr_reading": "Second Brigcule. Brig. Gen. Alexander S. Webb.",
+"printed_reading": "Second Brigade. Brig. Gen. Alexander S. Webb.",
+"changes": [
+{
+"ocr": "Brigcule.",
+"printed": "Brigade.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0041",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0041",
+"unit_id": "us-2c-2d-webb-72pa",
+"field": "roster",
+"value": {
+"designation": "72d Pennsylvania",
+"kind": "regiment",
+"place": "Second Brigade, Second Division, Second Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544211,
+"quote": "72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Penn^lvania\"; the scan (p. 158) reads \"Pennsylvania\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d').",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0041.png",
+"sha256": "0512eea7e42ff594bdf15b8c7169e52c52d152f3d4d7499852b5cfe630f6d940",
+"box": [
+222,
+1340,
+792,
+1460
+]
+},
+"ocr_reading": "72d Penn^lvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"printed_reading": "72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"changes": [
+{
+"ocr": "Penn^lvania:",
+"printed": "Pennsylvania:",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0042",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0042",
+"unit_id": "us-2c-2d-webb-72pa",
+"field": "commander",
+"value": {
+"name": "De Witt C. Baxter",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "colonel commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544211,
+"quote": "72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Penn^lvania\"; the scan (p. 158) reads \"Pennsylvania\".",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0042.png",
+"sha256": "0512eea7e42ff594bdf15b8c7169e52c52d152f3d4d7499852b5cfe630f6d940",
+"box": [
+222,
+1340,
+792,
+1460
+]
+},
+"ocr_reading": "72d Penn^lvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"printed_reading": "72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"changes": [
+{
+"ocr": "Penn^lvania:",
+"printed": "Pennsylvania:",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0043",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0043",
+"unit_id": "us-2c-2d-webb-72pa",
+"field": "commander",
+"value": {
+"name": "Theodore Hesser",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 2,
+"role": "lieutenant colonel; listed after Col. De Witt C. Baxter under the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544211,
+"quote": "72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Penn^lvania\"; the scan (p. 158) reads \"Pennsylvania\".",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0043.png",
+"sha256": "0512eea7e42ff594bdf15b8c7169e52c52d152f3d4d7499852b5cfe630f6d940",
+"box": [
+222,
+1340,
+792,
+1460
+]
+},
+"ocr_reading": "72d Penn^lvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"printed_reading": "72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.",
+"changes": [
+{
+"ocr": "Penn^lvania:",
+"printed": "Pennsylvania:",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0050",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0050",
+"unit_id": "us-2c-2d-hall-20ma",
+"field": "roster",
+"value": {
+"designation": "20th Massachusetts",
+"kind": "regiment",
+"place": "Third Brigade, Second Division, Second Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544453,
+"quote": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"30th Massachusetts\"; the scan (p. 158) reads \"20th Massachusetts\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d').",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0050.png",
+"sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+"box": [
+877,
+586,
+1442,
+756
+]
+},
+"ocr_reading": "30th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"printed_reading": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"changes": [
+{
+"ocr": "30th",
+"printed": "20th"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0051",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0051",
+"unit_id": "us-2c-2d-hall-20ma",
+"field": "commander",
+"value": {
+"name": "Paul J. Revere",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "colonel commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544453,
+"quote": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"30th Massachusetts\"; the scan (p. 158) reads \"20th Massachusetts\".",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0051.png",
+"sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+"box": [
+877,
+586,
+1442,
+756
+]
+},
+"ocr_reading": "30th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"printed_reading": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"changes": [
+{
+"ocr": "30th",
+"printed": "20th"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0052",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0052",
+"unit_id": "us-2c-2d-hall-20ma",
+"field": "commander",
+"value": {
+"name": "George N. Macy",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 2,
+"role": "lieutenant colonel"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544453,
+"quote": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"30th Massachusetts\"; the scan (p. 158) reads \"20th Massachusetts\".",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0052.png",
+"sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+"box": [
+877,
+586,
+1442,
+756
+]
+},
+"ocr_reading": "30th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"printed_reading": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"changes": [
+{
+"ocr": "30th",
+"printed": "20th"
+}
+]
+}
+}
+},
+{
+"sample": "chg",
+"id": "us-2c-2d3d:0053",
+"line": {
+"type": "evidence",
+"id": "us-2c-2d3d:0053",
+"unit_id": "us-2c-2d-hall-20ma",
+"field": "commander",
+"value": {
+"name": "Henry L. Abbott",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 3,
+"role": "captain; listed after Lieut. Col. George N. Macy under the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 158,
+"offset": 544453,
+"quote": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 182,
+"dpi": 300
+},
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"30th Massachusetts\"; the scan (p. 158) reads \"20th Massachusetts\".",
+"image_read": {
+"pdf_page": 182,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0053.png",
+"sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+"box": [
+877,
+586,
+1442,
+756
+]
+},
+"ocr_reading": "30th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"printed_reading": "20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.",
+"changes": [
+{
+"ocr": "30th",
+"printed": "20th"
+}
+]
+}
+}
+}
+]
