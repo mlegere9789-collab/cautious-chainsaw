@@ -3222,3 +3222,33 @@ Authority: the standing delegation of DEC-DELEG-K and the task of the FP4 fix la
 ### DEC-FP5D1-RULES. Five rules from lane D1; two stand at warning while other lanes' groups hold hits
 - Context: the second readers' families of lane D1 (false 'no scan of the volume is held', a sum that does not add up, sentences found false, a battalion role on a table that prints companies, a corrected quote whose note names no token).
 - Position taken under the delegation: tools/bt/kit_evidence_fp2d1.py: FP5D1_CHECK_SUM_FALSE, FP5D1_SCAN_NOT_HELD_VOLUME and FP5D1_FALSE_SENTENCE at error (0 hits in the 26 groups); FP5D1_ROLE_BATTALION_UNPRINTED (us-2c-1d:0029, 0032, cs-art-2c:0016) and FP5D1_OCR_CORRECTION_UNNAMED (army-hq:0009) in ADVISORY (fp5/fix/FAMILIES-OTHER-D1.json); the coordinator promotes them after those lines are read. Gates are not lowered. Reversible: yes. Basis: Law cl. 8.
+
+### DEC-FP5D2-BLOT. The two aggregate cells of the July 31 abstract that are halftone blots are carried as open gaps; the column stays empty on every row line
+- Context: OR27-1 p. 152 (pdf 176) prints the aggregate-present cell of the Second Army Corps as 8,9?3 and of the Sixth Army Corps as 15,51?; at 300 dpi (the page image is 302 ppi, a render at 600 dpi adds nothing) the middle digit of the first and the last digit of the second are blots with a closed upper-left bowl that read 3 or 8, and the printed column total (100,152) does not decide them because the column as read does not close. The lines us-6c:0188, us-2c-1d:0445, 0447 and 0448 stored a reading in the row (15,513; 8,933), us-6c:0189 carried both candidates.
+- Position taken under the delegation: no figure is chosen. The row line leaves aggregate_present empty (null) and says so; the aggregate line carries both candidates as an open gap (us-6c:0189: 15,513 and 15,518; us-2c-1d:0447: 8,933 and 8,983, columns aggregate_present_if_middle_digit_3 and _8). The 300 dpi reading is recorded (image.dpi 300 on the lines and the crop digit-reads/fp5d2-or27p1-p152-jul31-aggregate.png in digit-scan-record.json, note_readings). Rule FP2D2_AGGREGATE_CELL_BLOT keeps a stored reading out. Reversible: yes, once a better scan settles the digits.
+- Basis: Law cl. 3, 4, 7 (a marked open gap, never a chosen figure).
+
+### DEC-FP5D2-NUMBERWORD. A spelled number corrected from the scan goes through image_read; the damaged word beside it is left out of the quote
+- Context: us-3c-1d:0394 (Hays, Under the Red Patch p. 196) corrected the layer's 'seventy-live' to 'seventy-five' and 'dvity' to 'duty' in the plain ocr_corrected mode; the figure 275 / 295 rests on the corrected number word.
+- Position taken: the quote ends before 'duty' ('reported for'), the number word is a change of kind numberword in image_read (300 dpi crop us-3c-1d-0394.png, pdf page 224) and the scan record holds the correction; the second anchor keeps the layer's 'dvity'. Reversible: yes.
+- Basis: Law cl. 4; DEC-OCR-NAME.
+
+### DEC-FP5D2-ROSTER. The roster of the 140th Pennsylvania: the day of a man's event is named from his own company row; the heading span carries no service on 1 July
+- Context: the second readers found that the notes of the marked rows (wounded, captured) said that the roster prints no day while the roster of the man's company (Stewart pp. 457, 458, 466, 477, 481, 485) prints it, that the unmarked rows said the heading's 1 July 'holds no service of this man' under an as_of that begins on 1 July, and that us-2c-1d:0366 (Bingham) took 3 July from the Personal Sketches while his own row in the roster of Company G prints 2 July.
+- Position taken: DEC-QC20-LISTDAY applies to the roster rows: each marked row names the company (or field and staff) roster row and its words; the unmarked rows keep the roster heading's span and say that no service on 1 July is claimed because the regiment reached the field on the morning of 2 July (Fraser, OR27-1-R088 p. 394); Bingham carries the span 2 to 3 July with both passages named and no day chosen. The marked rows of the roster were read on the scans (pdf pages 538, 539, 547, 558, 562, 566 of the held volume). Rule FP2D2_ROSTER_ROW_DAY_UNNAMED. Reversible: yes.
+- Basis: Law cl. 4, 6, 7.
+
+### DEC-FP5D2-LABELS. 'The OCR lost the row label' is said only where the layer prints no label for the row
+- Context: 60 casualty lines of the eight groups carry the sentence; the second readers showed that the layer prints a damaged label for OR27-1 p. 178 (1st Massachusetts: 'iRt. M^v^sfl^h^isf^tts') and two damaged labels in Day's block of p. 179 that it does not let one assign to a row (us-5c:0122-0126).
+- Position taken: the layer's windows of every block were read; the seven lines whose layer prints a label (damaged or unassignable; us-3c-1d:0104 with lane D1's reading) say so; the others keep 'lost' because the layer prints no label for those rows (listed in APPLIED-D2.md). The same wording on 159 lines of other groups is listed in FAMILIES-OTHER-D2.json without a reading. Reversible: yes.
+- Basis: Law cl. 4; DEC-FP4C3-HEADINGS.
+
+### DEC-FP5D2-KEEP. us-5c:0038 stays: the apostrophe of the layer is in the quote because the quote is the layer's line, and the note says so
+- Context: the second reader noted that image_read.printed_reading of us-5c:0038 carries the layer's apostrophe (a speck that the scan does not print).
+- Position taken: image_read.printed_reading is by contract equal to the quote (kit_evidence_digitread, rule 4); a quote that stops before 'Guiney.' no longer ties the man to the unit in one passage (the rule ANCHOR), and the note already says that the scan prints no apostrophe. The line is kept (fp5/fix/APPLIED-D2-KEPT.jsonl). Reversible: yes.
+- Basis: Law cl. 4, 8 (no gate is lowered; no line is made less true).
+
+### DEC-FP5D2-RULES. Lane D2 rules
+- Context: the families of the D2 rulings that a check can see.
+- Position taken: tools/bt/kit_evidence_fp2d2.py adds FP2D2_FALSE_SENTENCE (12 patterns and one offset test for the rewritten false sentences), FP2D2_QUOTE_LAYER_WORD_SILENT (hrigade, oflBcer, inarches, tbe, Eichmond), FP2D2_AGGREGATE_CELL_BLOT and FP2D2_ROSTER_ROW_DAY_UNNAMED, all at error; at the snapshot they hit 38, 4, 4 and 9 lines of the eight groups and 0 lines of the other 18 groups, after the lane's edits 0 in all 26. Reversible: yes.
+- Basis: Law cl. 8.
