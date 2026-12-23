@@ -890,6 +890,27 @@ def fp1b_tests():
        and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
 
 
+def fp2q_tests():
+    import kit_evidence_fp2q as Q
+    import kit_evidence_rules as RU
+    ok('FP2 lane Q: the four rules are in the contract and the rule codes at error level',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2Q_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 't:0001', 'field': 'officer', 'tier': 'inferred', 'as_of': '1863-07-02', 'quote': 'x', 'value': {}}
+    ok('FP2Q_KEY_CAPTURED_OR_MISSING: the gloss is a hit, the printed key is not',
+       [c for c, _m in Q.line_findings(dict(base, note='a double dagger captured or missing, ** killed'))] == ['FP2Q_KEY_CAPTURED_OR_MISSING'] and not Q.line_findings(dict(base, note='a double dagger captured, ** killed')))
+    nm = 'The OCR of the list has "Cos"; the scan reads "John F. Cox". The quote does not print John F. Cox; it is read from the report heading or the surrounding passage.'
+    ok('FP2Q_NAME_PRINTED_AND_DENIED: the denial beside the layer\'s reading of the row is a hit, the denial alone or the layer\'s reading alone is not',
+       [c for c, _m in Q.line_findings(dict(base, note=nm))] == ['FP2Q_NAME_PRINTED_AND_DENIED']
+       and not Q.line_findings(dict(base, note='The quote does not print Winfield S. Hancock; it is read from the report heading or the surrounding passage.')) and not Q.line_findings(dict(base, note='The OCR reads "Cos"; the scan reads "Cox".')))
+    ok('FP2Q_STALE_UNIT_SENTENCE: the duplicate (below) sentence and the stale closing on a one-day as_of are hits, the closing on a span is not',
+       [c for c, _m in Q.line_findings(dict(base, note='The unit was not engaged on 1 July (below). The unit was not engaged on 1 July: x.'))] == ['FP2Q_STALE_UNIT_SENTENCE']
+       and [c for c, _m in Q.line_findings(dict(base, note='x. No loss of this unit is dated 1 July: as_of starts on 2 July, the day the unit began.'))] == ['FP2Q_STALE_UNIT_SENTENCE']
+       and not Q.line_findings(dict(base, as_of='1863-07-02/1863-07-03', note='x. No loss of this unit is dated 1 July: as_of starts on 2 July, the day the unit began.')))
+    sh = dict(base, field='arms', value={'weapons': [{'printed': 'Springfield rifle', 'share': 'some'}]}, note='It shows the issue arm of the regiment in July 1863, not the share.')
+    ok('FP2Q_SHARE_DENIED_BY_NOTE: a share word beside a note that denies the share is a hit, a null share or a silent note is not',
+       [c for c, _m in Q.line_findings(sh)] == ['FP2Q_SHARE_DENIED_BY_NOTE'] and not Q.line_findings(dict(sh, value={'weapons': [{'printed': 'Springfield rifle', 'share': None}]})) and not Q.line_findings(dict(sh, note='The arm of the regiment.')))
+
+
 def fp2r_tests():
     import kit_evidence_fp2r as Q
     import kit_evidence_rules as RU
@@ -1216,6 +1237,7 @@ def main():
     fp1g_tests()
     fp1a_tests()
     fp1h_tests()
+    fp2q_tests()
     fp2r_tests()
     fp1b_tests()
     fp1d_tests()
