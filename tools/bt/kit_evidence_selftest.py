@@ -963,6 +963,29 @@ def fp2u_tests():
        and cs(note='Doubleday, OR27-1-R029 pp. 245-257') == ['FP2U_FALSE_SENTENCE'] and not cs(note='Doubleday, OR27-1-R029 pp. 243-257'))
 
 
+def fp2c1_tests():
+    import kit_evidence_fp2c1 as Q
+    import kit_evidence_rules as RU
+
+    def cs(**kw):
+        o = {'type': 'evidence', 'id': 'us-1c:0900', 'source_id': 'us-1c:0473', 'printed_page': 12}
+        o.update(kw)
+        return [c for c, _m in Q.line_findings(o)]
+    ok('FP4 lane C1: the seven rules are in the contract and the rule codes; the one that still has hits in other lanes\' lines is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP4C1_WARNING_CODES else 'error') for c in Q.CODES))
+    ok('FP4C1_PAGE_NULL_SCAN_HELD: a line of a held volume of us-1c with a null page is a hit, a page or another group is not',
+       cs(printed_page=None) == ['FP4C1_PAGE_NULL_SCAN_HELD'] and not cs() and not cs(printed_page=None, id='us-2c-1d:0900') and not cs(printed_page=None, source_id='us-1c:0216'))
+    ok('FP4C1_BRACKET_MISREAD_SILENT / FP4C1_RANK_ABBR_LAYER_SILENT: a silent layer misprint is a hit, a note that names the layer is not',
+       cs(quote='Major [Clinton H.J Meneely, aide-de-camp') == ['FP4C1_BRACKET_MISREAD_SILENT'] and not cs(quote='Major [Clinton H.J Meneely, aide-de-camp', note='The text layer prints "[Clinton H.J" where the scan prints "[Clinton H.]".')
+       and cs(quote='Brig. Gten. James S. Wadsworth.') == ['FP4C1_RANK_ABBR_LAYER_SILENT'] and not cs(quote='Brig. Gen. James S. Wadsworth.'))
+    ok('FP4C1_DITTO_PRINTED_AS_RANK / FP4C1_SHARE_ALL_BAYONET_CHARGE / FP4C1_LABEL_OF_OTHER_ROW fire on their shape only',
+       cs(quote='William C. Phelps do. [As. Sur.] Aug. 4', note='the roll prints him as As. Sur. with a date') == ['FP4C1_DITTO_PRINTED_AS_RANK'] and not cs(quote='William C. Phelps do. [As. Sur.] Aug. 4', note='the rank cell prints a ditto, the roll prints him as As. Sur.')
+       and cs(kit_field='bayonet', quote='repulsed them by a bayonet charge', value={'weapons': [{'share': 'all'}]}) == ['FP4C1_SHARE_ALL_BAYONET_CHARGE'] and not cs(kit_field='bayonet', quote='repulsed them by a bayonet charge', value={'weapons': [{'share': None}]})
+       and cs(quote=']4-3tl Pennsylvania 1 1 20', value={'label_read': '149th Pennsylvania'}) == ['FP4C1_LABEL_OF_OTHER_ROW'] and not cs(quote=']4-3tl Pennsylvania 1 1 20', value={'label_read': '149th Pennsylvania'}, note='the label is the 143d Pennsylvania of the first row'))
+    ok('FP4C1_FALSE_SENTENCE fires on the rewritten sentence only',
+       cs(quote='The regiment was under command of Maj. Charles Northrup after my capture.', note='The quote and the text around it state no day; as_of is the span of the battle.') == ['FP4C1_FALSE_SENTENCE'] and not cs(quote='The regiment was under command of Maj. Charles Northrup after my capture.', note='The quote prints no day.'))
+
+
 def fp2x2_tests():
     import kit_evidence_fp2x2 as Q
     import kit_evidence_rules as RU
@@ -1518,6 +1541,7 @@ def main():
     fp2y_tests()
     fp2x2_tests()
     fp2u_tests()
+    fp2c1_tests()
     fp2w_tests()
     fp2q_tests()
     fp2r_tests()
