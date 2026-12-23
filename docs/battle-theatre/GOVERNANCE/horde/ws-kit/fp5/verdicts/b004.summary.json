@@ -1,0 +1,26 @@
+{
+ "batch": "b004",
+ "lines": 68,
+ "ok": 61,
+ "defect": 2,
+ "borderline": 5,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-cav:0147",
+  "us-2c-2d3d:0230"
+ ],
+ "borderline_ids": [
+  "us-3c-2d:0096",
+  "us-5c:0126",
+  "us-cav:0153",
+  "us-1c:0314",
+  "us-2c-2d3d:0258"
+ ],
+ "unreadable_ids": [],
+ "notes": [
+  "All 68 lines are sample 'chg'. All 41 casualty rows (pp.177-186) were re-read on 300 dpi renders of the scan and re-added; no figure, unit or page defect found. All 27 officer-list lines (pp.188-190) match the scan; crops under digit-reads show the rows.",
+  "Families found: false 'OCR lost the row label' where the layer prints the label (us-cav:0147 defect: layer's '6th United States' is the scan's 5th US; borderline us-3c-2d:0096, us-5c:0126, us-cav:0153; siblings us-5c:0124 and us-cav:0133/0134 share the garbled-label situation but the layer does not fix which row owns the garbled label, so left ok); a note stating no scan is held where it is held (us-2c-2d3d:0230, Ford, cu31924030906329.pdf); two quotations not verbatim (us-1c:0314, us-2c-2d3d:0258).",
+  "Not flagged but listed: us-2c-1d:0296 duplicates us-2c-1d:0194 in every field except the conflict key and supersedes (declared design, conflict set with us-2c-1d:0297)."
+ ],
+ "evidence_basis": "Scans read: OR27-1 pdf pages 197, 201-214, 849 (cu31924077699761.pdf), Ford cu31924030906329.pdf pdf p.296; texts checked: OR27-1 layer, tmp/kit-us-*/lib volumes, library/rosters Michigan in the War, Official Army Register Indiana and Michigan (layers only)."
+}
