@@ -1,0 +1,11 @@
+{
+ "lane": "K2",
+ "false_positives": [
+  {
+   "id": "us-2c-2d3d:0197",
+   "rule": "FP3W_NAME_QUOTE_LAYER",
+   "reason": "The quote 'JOHN DAEROW, Captain, Commanding JRegiment.' is the report's signature set in capitals. The note names the layer's words ('DAEROW', 'JRegiment') and the scan's ('DARROW', 'Regiment'; read on a 300 dpi render of OR27-1 pdf page 450, p. 426). image_read cannot carry the correction: its name-token test (kit_evidence_digitread._NAME_TOKEN) accepts only a capital initial or a capitalized word with a lower-case letter, so the all-capitals 'DARROW,' is refused (IMAGE_READ: 'is not made of name tokens'), and 'JRegiment.' -> 'Regiment.' is not a stated name token either. The rule should skip a layer word that is all capitals (or the correction should accept all-capitals name tokens that value.name states)."
+  }
+ ],
+ "notes": "The same test refuses no other line of lane K2: the other six FP3W hits (us-2c-2d3d:0023, 0028, 0035, 0056, 0067, 0082) were corrected with image_read."
+}

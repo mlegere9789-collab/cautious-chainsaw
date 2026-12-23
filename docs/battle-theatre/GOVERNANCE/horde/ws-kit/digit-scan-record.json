@@ -10403,13 +10403,24 @@
    "pdf_page": 181,
    "dpi": 300,
    "reading": "visual",
-   "verdict": "agree",
+   "verdict": "corrected",
    "numbers": [
     "2"
    ],
-   "crop_sha256": "4ebf4a6648d72310230c29798f21bd897dc62c438cdb068f2a7897fcf71854e3",
+   "corrections": [
+    {
+     "ocr": "3d",
+     "printed": "2d"
+    },
+    {
+     "ocr": "WiUiam",
+     "printed": "William",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "f89314414dcfc40ed9612f3d3ec0dc0f73737f808014f7f72539bd6be5fcfa3c",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0053.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '5' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '2d Delaware: Col. William P. Baily. Capt. Charles H. Christman.' where the text layer prints '3d' for '2d' ; 'WiUiam' for 'William'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
   },
   "us-2c-1d:0054": {
    "sha": "a238282395dee30c",
@@ -10536,13 +10547,24 @@
    "pdf_page": 188,
    "dpi": 300,
    "reading": "visual",
-   "verdict": "agree",
+   "verdict": "corrected",
    "numbers": [
     "153"
    ],
-   "crop_sha256": "d398c7de56703e4ad3517fbe146f4225b93871a3efb5ba318302a5c211f156bc",
+   "corrections": [
+    {
+     "ocr": "J53d",
+     "printed": "153d"
+    },
+    {
+     "ocr": "Fmeauff.",
+     "printed": "Frueauff.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bd3fae54f44a6feb65fa5cfdf27d73a3c223093afbe0049890062e408c4212fa",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0018.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '158' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '153d Pennsylvania, Maj. John F. Frueauff.' where the text layer prints 'J53d' for '153d' ; 'Fmeauff.' for 'Frueauff.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
   },
   "cs-johnson:0056": {
    "sha": "2aed21603914258a",
@@ -18385,6 +18407,1308 @@
    "crop_sha256": "3a89c1f7e8f48989eb9ac81c2393523c2f735330fce203f3fed8ca5183e9884a",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0025.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '5th Virginia, Col. J. H. S. Funk.' where the text layer prints '.ith Virginia, Col. J. H. S. Funk!'; DEC-OCR-DIGIT, DEC-QC25A-FORMALISE, FP4 lane C5"
+  },
+  "us-2c-2d3d:0017": {
+   "sha": "2b0de6190034abed",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Wijlliau Habrow.",
+     "printed": "William Harrow.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a285a3aced7cac90e4c32879d9e002bc0dc0393f4cb4572d91f44e1852fdf430",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0017.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'SECOND DIVISION. Brig. Gen. John Gibbon, Brig. Gen. William Harrow.' where the text layer prints 'Wijlliau Habrow.' for 'William Harrow.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0019": {
+   "sha": "dfced71ecbefe17e",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Haekow.",
+     "printed": "Harrow.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "acae7c4e2c4c62980a40b144f9a3f50be3b64d40d9897574b1230313789de590",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0019.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'First Brigade. Brig. Gen. William Harrow. C!oL Francis E. Heath.' where the text layer prints 'Haekow.' for 'Harrow.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0041": {
+   "sha": "6f3d09ebe7edb6e0",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "72"
+   ],
+   "corrections": [
+    {
+     "ocr": "Penn^lvania:",
+     "printed": "Pennsylvania:",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0512eea7e42ff594bdf15b8c7169e52c52d152f3d4d7499852b5cfe630f6d940",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0041.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.' where the text layer prints 'Penn^lvania:' for 'Pennsylvania:'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0042": {
+   "sha": "6f3d09ebe7edb6e0",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "72"
+   ],
+   "corrections": [
+    {
+     "ocr": "Penn^lvania:",
+     "printed": "Pennsylvania:",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0512eea7e42ff594bdf15b8c7169e52c52d152f3d4d7499852b5cfe630f6d940",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0042.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.' where the text layer prints 'Penn^lvania:' for 'Pennsylvania:'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0043": {
+   "sha": "6f3d09ebe7edb6e0",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "72"
+   ],
+   "corrections": [
+    {
+     "ocr": "Penn^lvania:",
+     "printed": "Pennsylvania:",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0512eea7e42ff594bdf15b8c7169e52c52d152f3d4d7499852b5cfe630f6d940",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0043.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '72d Pennsylvania: Col. De Witt C. Baxter. Lieut. Col. Theodore Hesser.' where the text layer prints 'Penn^lvania:' for 'Pennsylvania:'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0050": {
+   "sha": "080316c31f59f018",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "20"
+   ],
+   "corrections": [
+    {
+     "ocr": "30th",
+     "printed": "20th"
+    }
+   ],
+   "crop_sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0050.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.' where the text layer prints '30th' for '20th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0051": {
+   "sha": "080316c31f59f018",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "20"
+   ],
+   "corrections": [
+    {
+     "ocr": "30th",
+     "printed": "20th"
+    }
+   ],
+   "crop_sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0051.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.' where the text layer prints '30th' for '20th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0052": {
+   "sha": "080316c31f59f018",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "20"
+   ],
+   "corrections": [
+    {
+     "ocr": "30th",
+     "printed": "20th"
+    }
+   ],
+   "crop_sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0052.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.' where the text layer prints '30th' for '20th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0053": {
+   "sha": "080316c31f59f018",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "20"
+   ],
+   "corrections": [
+    {
+     "ocr": "30th",
+     "printed": "20th"
+    }
+   ],
+   "crop_sha256": "4fb1270808a37779696fcfb34bb0205dd2bfb8d60b127e7f5e01525233bd2423",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0053.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '20th Massachusetts: Col. Paul J. Revere. Lieut. Col. George N. Macy. Capt. Henry L. Abbott.' where the text layer prints '30th' for '20th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0058": {
+   "sha": "b7743f9f1143fe59",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "42"
+   ],
+   "corrections": [
+    {
+     "ocr": "43d",
+     "printed": "42d"
+    },
+    {
+     "ocr": "MaUon.",
+     "printed": "Mallon.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "1f6ffbcea20098b9a81b281d1adc815001f22cba084d9b695f7f05c65bc5b858",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0058.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '42d New York, Col. James E. Mallon.' where the text layer prints '43d' for '42d' ; 'MaUon.' for 'Mallon.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0061": {
+   "sha": "d799798ad4e8f2de",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "59"
+   ],
+   "corrections": [
+    {
+     "ocr": "WiUiam",
+     "printed": "William",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "47632492fe35a8db1ff31a18c4844a67f8167dc531e05c9a8dcdd52747ab5389",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0061.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '59th New York (four companies): Lieut. Col. Max A. Thoman. Capt. William McFadden.' where the text layer prints 'WiUiam' for 'William'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0064": {
+   "sha": "7d9dce87bad7d4ec",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "BickneU.",
+     "printed": "Bicknell.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "805bb5188159b7a79b84433227240cfe3cb9aeaa30686f98f9533cacc274a5d2",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0064.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Unattached. Massachusetts Sharpshooters, 1st Com- CaptTwiUiam Plumer. Lieut. Emerson L. Bicknell.' where the text layer prints 'BickneU.' for 'Bicknell.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0099": {
+   "sha": "e19c6dd87798a35c",
+   "page": 159,
+   "source_id": "OR27-1",
+   "pdf_page": 183,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "39"
+   ],
+   "corrections": [
+    {
+     "ocr": "Mai.",
+     "printed": "Maj.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "554d61e0e89cb726fef64298c1d41dfaf2f028149fa99dd510b9c4024670dbbc",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0099.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '39th New York (four companies), Maj. Hugo Hildebrandt.' where the text layer prints 'Mai.' for 'Maj.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0105": {
+   "sha": "7a08de02bec64087",
+   "page": 159,
+   "source_id": "OR27-1",
+   "pdf_page": 183,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "125"
+   ],
+   "corrections": [
+    {
+     "ocr": "CoL",
+     "printed": "Col."
+    },
+    {
+     "ocr": "CrandeU.",
+     "printed": "Crandell.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a54f99df16d119a378b34ebeae54120a0b4e284e739d68132ffe94c4407ba69d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0105.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 183 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '125th New York, Lieut. Col. Levin Crandell.' where the text layer prints 'CoL' for 'Col.' ; 'CrandeU.' for 'Crandell.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0520": {
+   "sha": "29d427b2103cd08b",
+   "page": 455,
+   "source_id": "OR27-1",
+   "pdf_page": 479,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1,285"
+   ],
+   "corrections": [
+    {
+     "ocr": "1,385",
+     "printed": "1,285"
+    }
+   ],
+   "crop_sha256": "bf0cfcf408f5c25303acbd778850179b5efa909994a2dae6a52091aa0538d077",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0520.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 479 of cu31924077699761.pdf; crop kept in digit-reads): the page prints \"the entire loss of the division in the two days' action will be seen to be 1,285 men killed, wounded, and missing.\" where the text layer prints '1,385' for '1,285'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0007": {
+   "sha": "cb1a22174fd916de",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "6"
+   ],
+   "corrections": [
+    {
+     "ocr": "Cth",
+     "printed": "6th"
+    }
+   ],
+   "crop_sha256": "6987a54971a9230e23b13f14163bd71d351afc250e153f5f946ef9d72e2cbe46",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0007.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '6th New York Battery, Capt. Joseph W. Martin.' where the text layer prints 'Cth' for '6th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0008": {
+   "sha": "cb1a22174fd916de",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "6"
+   ],
+   "corrections": [
+    {
+     "ocr": "Cth",
+     "printed": "6th"
+    }
+   ],
+   "crop_sha256": "6987a54971a9230e23b13f14163bd71d351afc250e153f5f946ef9d72e2cbe46",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0008.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '6th New York Battery, Capt. Joseph W. Martin.' where the text layer prints 'Cth' for '6th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0038": {
+   "sha": "a29e5b9830adb73d",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "McGilveey.",
+     "printed": "McGilvery.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "906a0dc91768da05e5316c180ffcd3888dc97e74760005656d917719f0f992d6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0038.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'First Volunteer Brigade. Lieut. Col. Freeman McGilvery.' where the text layer prints 'McGilveey.' for 'McGilvery.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0046": {
+   "sha": "577c2e6671bfe501",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Liglit,",
+     "printed": "Light,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "481ba5292d4524084b0f5e800a23123b9de1e0ec13a0981955a7bbbe1958dc01",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0046.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Pennsylvania Light, Batteries C and F, Capt. James Thompson.' where the text layer prints 'Liglit,' for 'Light,'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0047": {
+   "sha": "577c2e6671bfe501",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Liglit,",
+     "printed": "Light,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "481ba5292d4524084b0f5e800a23123b9de1e0ec13a0981955a7bbbe1958dc01",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0047.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Pennsylvania Light, Batteries C and F, Capt. James Thompson.' where the text layer prints 'Liglit,' for 'Light,'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0048": {
+   "sha": "577c2e6671bfe501",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Liglit,",
+     "printed": "Light,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "481ba5292d4524084b0f5e800a23123b9de1e0ec13a0981955a7bbbe1958dc01",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0048.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Pennsylvania Light, Batteries C and F, Capt. James Thompson.' where the text layer prints 'Liglit,' for 'Light,'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0049": {
+   "sha": "577c2e6671bfe501",
+   "page": 167,
+   "source_id": "OR27-1",
+   "pdf_page": 191,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Liglit,",
+     "printed": "Light,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "481ba5292d4524084b0f5e800a23123b9de1e0ec13a0981955a7bbbe1958dc01",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0049.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 191 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Pennsylvania Light, Batteries C and F, Capt. James Thompson.' where the text layer prints 'Liglit,' for 'Light,'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0052": {
+   "sha": "553c27f11d30e313",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1",
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "CJonnecticut",
+     "printed": "Connecticut",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bccab41cafd7e02289616fc9c33f1300b978583161dff5690066c7d00c82375b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0052.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '1st Connecticut Heavy, Battery B,* Capt. Albert F. Brooker. 1st Connecticut Heavy, Battery M,* Capt. Franklin A. Pratt.' where the text layer prints 'CJonnecticut' for 'Connecticut'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0053": {
+   "sha": "0ec7d1971f240de7",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "CJonnecticut",
+     "printed": "Connecticut",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a83cb6debbebce8cdc9b3614dc32d2ee2aa35c8d42e35af9ca000699861fd614",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0053.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '1st Connecticut Heavy, Battery B,* Capt. Albert F. Brooker.' where the text layer prints 'CJonnecticut' for 'Connecticut'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0055": {
+   "sha": "0ec7d1971f240de7",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "CJonnecticut",
+     "printed": "Connecticut",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a83cb6debbebce8cdc9b3614dc32d2ee2aa35c8d42e35af9ca000699861fd614",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0055.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '1st Connecticut Heavy, Battery B,* Capt. Albert F. Brooker.' where the text layer prints 'CJonnecticut' for 'Connecticut'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0056": {
+   "sha": "0ec7d1971f240de7",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "CJonnecticut",
+     "printed": "Connecticut",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a83cb6debbebce8cdc9b3614dc32d2ee2aa35c8d42e35af9ca000699861fd614",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0056.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '1st Connecticut Heavy, Battery B,* Capt. Albert F. Brooker.' where the text layer prints 'CJonnecticut' for 'Connecticut'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0059": {
+   "sha": "49ae662fdc2121ae",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "light, 8d",
+     "printed": "Light, 2d"
+    }
+   ],
+   "crop_sha256": "10c302b8b9c528d2bc10fa06e7eb4b8d99c2939e3398606396ac770bc8987305",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0059.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Connecticut Light, 2d Battery, Capt. John W. Sterling.' where the text layer prints 'light, 8d' for 'Light, 2d'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0060": {
+   "sha": "49ae662fdc2121ae",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "light, 8d",
+     "printed": "Light, 2d"
+    }
+   ],
+   "crop_sha256": "10c302b8b9c528d2bc10fa06e7eb4b8d99c2939e3398606396ac770bc8987305",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0060.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Connecticut Light, 2d Battery, Capt. John W. Sterling.' where the text layer prints 'light, 8d' for 'Light, 2d'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0062": {
+   "sha": "dd1b84083e800f02",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "5"
+   ],
+   "corrections": [
+    {
+     "ocr": "EUjah",
+     "printed": "Elijah",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "c84cc0d7a4b495b8de583eb27654be2e45a9712505b462cf734621ceb0f02286",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0062.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'New York Light, 5th Battery, Capt. Elijah D. Taft.' where the text layer prints 'EUjah' for 'Elijah'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0074": {
+   "sha": "b0ae54b5aa7d7cfa",
+   "page": 168,
+   "source_id": "OR27-1",
+   "pdf_page": 192,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "HiU.",
+     "printed": "Hill.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "b9523f405d2f682dfd9c4887477b12b802286ff7fb53aaf256c4a9a67b9bf2c1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0074.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 192 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'West Virginia Light, Battery C, Capt. Wallace Hill.' where the text layer prints 'HiU.' for 'Hill.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-art-reserve-horse:0166": {
+   "sha": "896fcb153c740af6",
+   "page": 235,
+   "source_id": "OR27-1",
+   "pdf_page": 259,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "foiir",
+     "printed": "four",
+     "kind": "numberword"
+    },
+    {
+     "ocr": "howitzers),",
+     "printed": "howitzers)"
+    }
+   ],
+   "crop_sha256": "11b6e4fd00ce55b3a7bb8a4de91ba8185e55fdc1793cdd1053f4738e4fcab12f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0166.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 259 of cu31924077699761.pdf; crop kept in digit-reads): the page prints \"Sterling's (Second Connecticut, four James and two howitzers)\" where the text layer prints 'foiir' for 'four' ; 'howitzers),' for 'howitzers)'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0002": {
+   "sha": "118e7fae137b2b4b",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Oliviir",
+     "printed": "Oliver",
+     "kind": "name"
+    },
+    {
+     "ocr": "Howabd.",
+     "printed": "Howard.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "29c15f314df3ef89c6fa9b4139c7bf515c5b3492149c479aca34f8cfc7469748",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0002.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'ELEVENTH ARMY CORPS.* Maj. Gen. Oliver O. Howard.' where the text layer prints 'Oliviir' for 'Oliver' ; 'Howabd.' for 'Howard.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0006": {
+   "sha": "3d6ec2772de84607",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Fkancis",
+     "printed": "Francis",
+     "kind": "name"
+    },
+    {
+     "ocr": "Baklow.",
+     "printed": "Barlow.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "32d6278e5b579d28f8f3d8188caaf90207401aad9950f024f5221490e4504fb3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0006.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Brig. Gen. Francis C. Barlow.' where the text layer prints 'Fkancis' for 'Francis' ; 'Baklow.' for 'Barlow.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0007": {
+   "sha": "2ac96ee2243c132e",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Adelbeet",
+     "printed": "Adelbert",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "dedaa21eb617a975eb8e342da8d6806c751d365f47c2495d038ca26663abd231",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0007.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Brig. Gen. Adelbert Ames.' where the text layer prints 'Adelbeet' for 'Adelbert'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0012": {
+   "sha": "aeaa5da0cee95610",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Mb-j.",
+     "printed": "Maj.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "477165563ad18201649ced2ad49f966f87b03e824b8bdcf229c2b7bc1bf4bc69",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0012.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Maj. Stephen Kovacs.' where the text layer prints 'Mb-j.' for 'Maj.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0013": {
+   "sha": "aeaa5da0cee95610",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Mb-j.",
+     "printed": "Maj.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "477165563ad18201649ced2ad49f966f87b03e824b8bdcf229c2b7bc1bf4bc69",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0013.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Maj. Stephen Kovacs.' where the text layer prints 'Mb-j.' for 'Maj.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0014": {
+   "sha": "d3e931261ab1cde6",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "54"
+   ],
+   "corrections": [
+    {
+     "ocr": "Mb-j.",
+     "printed": "Maj.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Botii",
+     "printed": "Both",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "849dbdc53363313fceb0c45f44068d81b71b7f93fd3a4711a918293104309076",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0014.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '54th New York: Maj. Stephen Kovacs. Lieut. Ernst Both [?].' where the text layer prints 'Mb-j.' for 'Maj.' ; 'Botii' for 'Both'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0020": {
+   "sha": "d7e71893c02edc06",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "G«n. Adelbeet",
+     "printed": "Gen. Adelbert",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "1214928d60ab7fade22223112b36794f1dd0b9a5cd61b7a85316edc53f6292e7",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0020.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Brigade. Brig. Gen. Adelbert Ames.' where the text layer prints 'G«n. Adelbeet' for 'Gen. Adelbert'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0028": {
+   "sha": "b730f7587ee2a408",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "25"
+   ],
+   "corrections": [
+    {
+     "ocr": "WiUiam",
+     "printed": "William",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0340d3f9d0729d4bbdd9891d626eaee32507c30f59be163caecba18e45dc0671",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0028.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '25th Ohio: Lieut. Col. Jeremiah Williams. Capt. Nathaniel J. Manning. Lieut. William Maloney.' where the text layer prints 'WiUiam' for 'William'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0037": {
+   "sha": "bb893da3073883b6",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Steinwehe.",
+     "printed": "Steinwehr.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "5d002c6250558a9b028e2482481a209666e86aa0c088e025cee77b107e9ede14",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0037.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Brig. Gen. Adolph von Steinwehr.' where the text layer prints 'Steinwehe.' for 'Steinwehr.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0039": {
+   "sha": "c0a72a4c133734d3",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Cbakles",
+     "printed": "Charles",
+     "kind": "name"
+    },
+    {
+     "ocr": "Costee.",
+     "printed": "Coster.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "56b198f028c63b236457d8c444c06eb7deb77ed12cd5065e6ba5cea42c0611e3",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0039.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Col. Charles R. Coster.' where the text layer prints 'Cbakles' for 'Charles' ; 'Costee.' for 'Coster.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0043": {
+   "sha": "9484f3b5b698d375",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "154"
+   ],
+   "corrections": [
+    {
+     "ocr": "Alien.",
+     "printed": "Allen.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0dfd7f95e1b6097116ba03496a63266fcc2ba1208304e83f95b6936c17d16780",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0043.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '154th New York, Lieut. Col. D. B. Allen.' where the text layer prints 'Alien.' for 'Allen.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0047": {
+   "sha": "4be7fa21759fff0e",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "73"
+   ],
+   "corrections": [
+    {
+     "ocr": "KeUey.",
+     "printed": "Kelley.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4b2a6413cf137fdc4f85bb453026c8d50c616741208ff4bb90127e272b5d058d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0047.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '73d Pennsylvania, Capt. D. F. Kelley.' where the text layer prints 'KeUey.' for 'Kelley.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0049": {
+   "sha": "d9fc4972ebf6c4bf",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Oeland",
+     "printed": "Orland",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "f9cb711d1c8b88f9123f04717e8a6357a7dd68b0571b9f18540ff4d67f81d14c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0049.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Col. Orland Smith.' where the text layer prints 'Oeland' for 'Orland'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0059": {
+   "sha": "4852061d3b91231c",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Cakl",
+     "printed": "Carl",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "0ab1171d8ea4c33756f753be4ca25d86d80731d859e56ff540d8a929594e5ea9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0059.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Maj. Gen. Carl Schurz.' where the text layer prints 'Cakl' for 'Carl'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0061": {
+   "sha": "2b6ac5c90783fdb0",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "G«n.",
+     "printed": "Gen.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bd32ec17e76f031b6f03d5e0a29682d1b72da441b491948da8a8a309d58488c2",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0061.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Brig. Gen. Alex. Schimmelfennig.' where the text layer prints 'G«n.' for 'Gen.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0062": {
+   "sha": "7181bacaea1ca0ba",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "G«n.",
+     "printed": "Gen.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Amsbbrg.",
+     "printed": "Amsberg.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "d17d85f3e030d9a031bbaa98e469808b956c6d7bbd5c72ca4705359b9ac765a2",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0062.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Brig. Gen. Alex. Schimmelfennig. Col. George von Amsberg.' where the text layer prints 'G«n.' for 'Gen.' ; 'Amsbbrg.' for 'Amsberg.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0069": {
+   "sha": "9b94d56fce753404",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "157"
+   ],
+   "corrections": [
+    {
+     "ocr": "BrowTi,",
+     "printed": "Brown,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "53a60354b99244a54ec08fb5cf6bc2e386e33a1e6df97d8748977bff6a4e4f12",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0069.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '157th New York, Col. Philip P. Brown, jr.' where the text layer prints 'BrowTi,' for 'Brown,'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0078": {
+   "sha": "574df4e983caf4d8",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Kezyzanowski.",
+     "printed": "Krzyzanowski.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "94f2ef19f40c3f7b2c7520c65bfead89b3f0d5dc3d4ff9d52a3eeb9517a9a4c6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0078.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Col. W. Krzyzanowski.' where the text layer prints 'Kezyzanowski.' for 'Krzyzanowski.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0091": {
+   "sha": "ed31e8d91e2e08e8",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "26"
+   ],
+   "corrections": [
+    {
+     "ocr": "26tli",
+     "printed": "26th"
+    }
+   ],
+   "crop_sha256": "8d21cfc2f8828a10189787350eefe798f48c6241d63cffa45c5a25a960792e00",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0091.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '26th Wisconsin: Lieut. Col. Hans Boebel.' where the text layer prints '26tli' for '26th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-11c:0092": {
+   "sha": "ed31e8d91e2e08e8",
+   "page": 164,
+   "source_id": "OR27-1",
+   "pdf_page": 188,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "26"
+   ],
+   "corrections": [
+    {
+     "ocr": "26tli",
+     "printed": "26th"
+    }
+   ],
+   "crop_sha256": "8d21cfc2f8828a10189787350eefe798f48c6241d63cffa45c5a25a960792e00",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-11c-0092.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '26th Wisconsin: Lieut. Col. Hans Boebel.' where the text layer prints '26tli' for '26th'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-1d:0026": {
+   "sha": "bd391c9a6cab6626",
+   "page": 157,
+   "source_id": "OR27-1",
+   "pdf_page": 181,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "28"
+   ],
+   "corrections": [
+    {
+     "ocr": "E.",
+     "printed": "R.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "504fe965659960675dc21880990f7e300c5b5ea3962acefa26a7aa0196a6395f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0026.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '28th Massachusetts, Col. R. Byrnes.' where the text layer prints 'E.' for 'R.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-1d:0039": {
+   "sha": "9051bcd402eb1241",
+   "page": 157,
+   "source_id": "OR27-1",
+   "pdf_page": 181,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "52"
+   ],
+   "corrections": [
+    {
+     "ocr": "WiUiam",
+     "printed": "William",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "8b876607495a238ace878299fd9767364b1f14002e4e9ec154d34b3df963f302",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0039.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '52d New York: Lieut. Col. C. G. Freudenberg. Capt. William Scherrer.' where the text layer prints 'WiUiam' for 'William'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-1d:0068": {
+   "sha": "963a091b790b0d80",
+   "page": 157,
+   "source_id": "OR27-1",
+   "pdf_page": 181,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "3"
+   ],
+   "corrections": [
+    {
+     "ocr": "Cten. mlliam",
+     "printed": "Gen. William",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "70ac803e8a2bf80bd482bb84b2480297c27bb4cc0479617a839149d55f8cbf1d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0068.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 181 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'He was wounded on the 3d, and Brig. Gen. William Hays was assigned to the com-' where the text layer prints 'Cten. mlliam' for 'Gen. William'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0023": {
+   "sha": "31099ddb58c6139f",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "19"
+   ],
+   "corrections": [
+    {
+     "ocr": "lieut.",
+     "printed": "Lieut."
+    }
+   ],
+   "crop_sha256": "558484e24927dea1ae486f3ab776d62440c0df312016be3902f219339f187df4",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0023.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '19th Maine: Col. Francis E. Heath. Lieut. Col. Henry W. Cunningham.' where the text layer prints 'lieut.' for 'Lieut.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0028": {
+   "sha": "d5f0e8720ca77889",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "WiUiam ColviU,",
+     "printed": "William Colvill,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "3d00bcf778646c8825756e98a8393af6d5af13cb24e39215706338ed3a98a3ef",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0028.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '1st Minnesota: * Col. William Colvill, jr. Capt. Nathan S. Messick. Capt. Henry C. Coates.' where the text layer prints 'WiUiam ColviU,' for 'William Colvill,'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0035": {
+   "sha": "1a0a8b4d260c3d63",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Brigcule.",
+     "printed": "Brigade.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4dfb2a108e301c31417b5dde66c7bd67b58ac7b22732a6401784a20d8085a9ed",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0035.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Second Brigade. Brig. Gen. Alexander S. Webb.' where the text layer prints 'Brigcule.' for 'Brigade.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0056": {
+   "sha": "7d71cbc2da7c1989",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "7"
+   ],
+   "corrections": [
+    {
+     "ocr": "Sylyanus",
+     "printed": "Sylvanus",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a9c135414d329c4ea9bde963dbc13ab796d97ae9a3e02bebcd13a7101264f860",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0056.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '7th Michigan: Lieut. Col. Amos E. Steele, jr. Maj. Sylvanus W. Curtis.' where the text layer prints 'Sylyanus' for 'Sylvanus'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0067": {
+   "sha": "70de4055df3d2190",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "division.",
+     "printed": "DIVISION."
+    },
+    {
+     "ocr": "Hats.",
+     "printed": "Hays.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a96bcb77cd46db1f9c1dd42bf8f9d50db1c49fcf54ab04bd99478a0bfacaeb7a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0067.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'THIRD DIVISION. Brig. Gen. Alexander Hays.' where the text layer prints 'division.' for 'DIVISION.' ; 'Hats.' for 'Hays.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
+  },
+  "us-2c-2d3d:0082": {
+   "sha": "59994e5d70120614",
+   "page": 158,
+   "source_id": "OR27-1",
+   "pdf_page": 182,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "14"
+   ],
+   "corrections": [
+    {
+     "ocr": "EUis.",
+     "printed": "Ellis.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "5bf018341606f827eadeda49852ea546504429d6a5af82ee22841190f9a160e8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0082.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 182 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '14th Connecticut, Maj. Theodore G. Ellis.' where the text layer prints 'EUis.' for 'Ellis.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD"
   }
  },
  "note_readings": {
