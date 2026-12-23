@@ -1,0 +1,105 @@
+[
+ {
+  "id": "cs-cav:0039",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0039",
+   "unit_id": "cs-cav-flee-1mdbn",
+   "field": "commander",
+   "value": {
+    "name": "Ridgely Brown",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106823,
+   "quote": "1st Maryland Battalion : f Maj. Harry Gilmor. Maj. Ridgely Brown.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints the dagger of the footnote as f and Ridgely as Ridgcly. The table lists Gilmor first and Brown second without a reason.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 130
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0039",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "ocr_corrected_name_without_image_read",
+    "what_is_wrong": "The quote corrects the text layer's name token Ridgcly to Ridgely (a name the value itself states, value.name 'Ridgely Brown') in ocr_corrected mode with only a 130 dpi image block and no image_read crop at 300 dpi; the contract (DEC-OCR-NAME) takes a corrected name token the line states only through image_read with kind name. The reading itself is right (scan p. 290 prints 'Maj. Ridgely Brown.').",
+    "proposed_correction": "Add image_read (300 dpi crop of pdf p. 296 showing the Maryland Battalion rows, ocr_reading 'Ridgcly', printed_reading 'Ridgely', change kind name) with the matching digit-scan-record entry, or keep the layer's quote 'Ridgcly' (as sibling line cs-cav:0037 does) with the existing note.",
+    "source_passage_evidence": "OR27-2 p. 290 (pdf p. 296) read at 150 and 300 dpi and against the text layer (offset checked in tools/bt/or27_lib text): scan prints '1st Maryland Battalion: dagger / Maj. Harry Gilmor. / Maj. Ridgely Brown.'; text layer at offset 1106823 prints 'Ridgcly'; line carries image dpi 130 and no image_read."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0099",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0099",
+   "unit_id": "cs-2c-early-jones",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "total": 7
+    },
+    "missing": {},
+    "total": 10,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "battalion",
+    "row": [
+     3,
+     7,
+     10
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Jones' Artillery Battalion"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 331,
+   "offset": 1253046,
+   "quote": "Jones' Artillery Battalion",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 337,
+    "dpi": 170
+   },
+   "conflict": {
+    "key": "cs-2c-early-jones|casualties|1863-07-01-1863-07-03",
+    "alt": "A"
+   },
+   "note": "Guild's return of the killed and wounded in the Army of Northern Virginia (three columns: killed, wounded, total) as printed on p. 331; the figures were read from the scan. The Addenda return gives the same battalion 2 killed, 6 wounded, 8 in all."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0099",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "note_names_unit_not_printed",
+    "what_is_wrong": "Note says the Addenda return gives 'the same battalion' 2 killed, 6 wounded, 8. The Addenda return (p. 341, pdf p. 347) prints the battalion under Early's division only as 'Artillery Battalion' (Carrington's, Garber's, Green's, Tanner's batteries), total 2/6/8; the name Jones is not printed there. The identification is sound (Tanner's report p. 499 signs 'Battery, Jones' Artillery Battalion'; R471 remark 'does not include loss in Jones' artillery battalion') but the note states it as if printed.",
+    "proposed_correction": "Reword: 'The Addenda return (p. 341) gives Early's division 'Artillery Battalion' (Carrington's, Garber's, Green's and Tanner's batteries; Tanner's report p. 499 names it Jones' Artillery Battalion) 2 killed, 6 wounded, 8 in all.'",
+    "source_passage_evidence": "OR27-2 p. 331 (pdf p. 337) read at 300 dpi, figures and row/brigade sums compared with the scan: Guild row 3/7/10 and Early division sum (22+14+65+3=104; 1+172+92+258+7=530; 1+194+106+323+10=634) confirmed; Addenda p. 341 Artillery Battalion total 2/6/8 read at 200 dpi, label 'Artillery Battalion' only."
+   }
+  ]
+ }
+]
