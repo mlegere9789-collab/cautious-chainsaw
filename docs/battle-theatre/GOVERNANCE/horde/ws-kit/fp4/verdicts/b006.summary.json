@@ -1,0 +1,64 @@
+{
+ "batch": "b006",
+ "lines": 68,
+ "ok": 52,
+ "defect": 3,
+ "borderline": 13,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-3c-1d:0370",
+  "us-5c:0287",
+  "us-2c-2d3d:0155"
+ ],
+ "borderline_ids": [
+  "us-3c-1d:0350",
+  "us-5c:0242",
+  "us-5c:0243",
+  "us-5c:0244",
+  "us-5c:0239",
+  "us-5c:0228",
+  "us-art-corps:0297",
+  "us-art-reserve-horse:0279",
+  "us-art-reserve-horse:0277",
+  "us-cav:0251",
+  "us-cav:0278",
+  "us-cav:0279",
+  "us-3c-1d:0304"
+ ],
+ "unreadable_detail": [],
+ "scans_not_held_digits_rest_on_layer": {
+  "us-3c-1d:0375 (Craft)": [
+   "us-3c-1d:0387"
+  ],
+  "us-3c-1d:0380 (Rauscher)": [
+   "us-3c-1d:0417"
+  ],
+  "us-3c-2d:0001 (Hutchinson)": [
+   "us-3c-2d:0189"
+  ],
+  "us-5c:0219 (Parker, 22d Mass.)": [
+   "us-5c:0229",
+   "us-5c:0287"
+  ],
+  "us-5c:0245 (Thomson)": [
+   "us-5c:0249"
+  ],
+  "us-cav:0009 (Rodenbough)": [
+   "us-cav:0278",
+   "us-cav:0279"
+  ],
+  "note": "those lines were judged on the text layer plus internal checks (weekday, sums, running heads); no digit was guessed; the decisive digits that could not be read on a scan are named in each verdict"
+ },
+ "method": "every line read against its source text at the stored offset; 300 dpi (or higher) scan crops read by eye for every line whose digit, ordinal, day or name letter decides a claim where the scan is held; sources and quotes of notes (other pages, other lines, OR27-1 reports) re-checked.",
+ "families_seen": [
+  "damaged quote with a silent note (us-art-corps:0297, us-3c-1d:0304, us-cav:0278/0279)",
+  "printed_page null/absent (us-5c:0287, us-2c-2d3d:0155, us-cav:0278/0279)",
+  "scope-names-the-day basis (us-2c-2d3d:0155)",
+  "quote straddling a page break without printed_page_end (us-5c:0228, us-art-reserve-horse:0279)"
+ ],
+ "non_defects_checked": [
+  "OR27-1 p.450 21/31 family: no line of this batch",
+  "ocr_corrected without crop: us-5c:0225 has its crop and it shows the row and corrected token",
+  "scan-not-held waiver: none in this batch"
+ ]
+}
