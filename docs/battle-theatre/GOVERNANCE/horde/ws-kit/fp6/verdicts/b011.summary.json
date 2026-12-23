@@ -1,0 +1,44 @@
+{
+ "batch": "b011",
+ "reader": "FP6 first reader",
+ "lines": 68,
+ "samples": {
+  "ctl": 68
+ },
+ "counts": {
+  "ok": 57,
+  "defect": 3,
+  "borderline": 8,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-art-corps:0137",
+  "us-art-reserve-horse:0169",
+  "us-art-corps:0239"
+ ],
+ "borderline_ids": [
+  "us-art-corps:0135",
+  "us-art-reserve-horse:0168",
+  "us-art-reserve-horse:0147",
+  "us-art-corps:0129",
+  "us-2c-1d:0133",
+  "us-2c-2d3d:0528",
+  "us-2c-2d3d:0304",
+  "us-art-corps:0264"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every quote was found in the held OR27-1 text layer and every digit-, ordinal- or name-bearing line was read on the 300 dpi scan crop of cu31924077699761.pdf (all figures, days and folios checked; running heads of all 49 pages matched printed_page)",
+ "families_seen": {
+  "ocr_corrected_digit_without_image_read_300dpi": [
+   "us-art-corps:0137",
+   "us-art-reserve-horse:0169",
+   "us-art-corps:0239"
+  ],
+  "tier_documented_anchor_after_quote_inconsistent": [
+   "us-art-corps:0135",
+   "us-art-reserve-horse:0168",
+   "us-art-reserve-horse:0147"
+  ]
+ },
+ "note": "Quotes that keep a layer misprint with a note that names it (us-art-corps:0160 poun(iers), us-2c-1d:0153 inuskets, us-2c-1d:0347 kiUed, us-2c-2d3d:0522 103) were judged ok; the silent case is us-2c-2d3d:0304."
+}
