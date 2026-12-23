@@ -1,0 +1,205 @@
+[
+ {
+  "id": "us-3c-1d:0041",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0041",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "roster",
+   "value": {
+    "designation": "124th New York",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division, Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 547660,
+   "quote": "124th New York: Col. A. Van Horne Ellis. Lieut. Col. Francis M. Cummins.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 183,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"ia4th\" and \"Van Home\"; the scan (p. 159) reads \"124th New York: Col. A. Van Horne Ellis\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Birney, OR27-1-R133, has two brigades of the division reaching Gettysburg at 5.30 p.m. on 1 July and the third on 2 July)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0041",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "ocr_ordinal_without_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected corrects the layer's ordinal 'ia4th' to '124th' (and 'Home' to 'Horne'), and the value states '124th New York'; the line carries only image {pdf_page 183, dpi 170}, no image_read block with the 300 dpi crop (the neighbours us-3c-1d:0031, 0033 and 0039 on the same page carry one). The correction itself is right and the note names both readings.",
+    "proposed_correction": "Add image_read (300 dpi crop of the 124th New York row, ocr_reading 'ia4th', printed_reading '124th') and the matching digit-scan-record entry; or let the quote stop short of the damaged ordinal.",
+    "source_passage_evidence": "Scan p. 159 (pdf 183, 300 dpi): '124th New York: Col. A. Van Horne Ellis. Lieut. Col. Francis M. Cummins.' qc25/FIGURETOKENS.json records ia4th = 124 (misread-by-text-layer)."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0043",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0043",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "commander",
+   "value": {
+    "name": "Francis M. Cummins",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "role": "lieutenant colonel"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 547660,
+   "quote": "124th New York: Col. A. Van Horne Ellis. Lieut. Col. Francis M. Cummins.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 183,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"ia4th\" and \"Van Home\"; the scan (p. 159) reads \"124th New York: Col. A. Van Horne Ellis\"."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0043",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "ocr_ordinal_without_image_read",
+    "what_is_wrong": "Same quote and same image block (dpi 170, no image_read) as us-3c-1d:0041: the layer's ordinal 'ia4th' is corrected to '124th', and the attribution of Cummins to the 124th New York rests on that ordinal, but the 300 dpi crop that DEC-OCR-DIGIT asks for is not stored. The value (Cummins, Lieut. Col., order 2) and the note's reading of the scan are right.",
+    "proposed_correction": "Add image_read with the 300 dpi crop as for 0041.",
+    "source_passage_evidence": "Scan p. 159: '124th New York: ... Lieut. Col. Francis M. Cummins.' (second name under the 124th)."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0007",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0007",
+   "unit_id": "us-5c-3d",
+   "field": "roster",
+   "value": {
+    "designation": "Third Division (Pennsylvania Reserves), Fifth Army Corps",
+    "kind": "division",
+    "place": "Fifth Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 553197,
+   "quote": "THIED DIVISION.* Brig. Gen. Samuel W.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR reads \"THIED\"; the scan reads \"THIRD\" (the anchor, the heading of the Third Division of the Second Corps on p. 158, is the comparator for that reading and says nothing of this unit). The heading prints no name for the division: '(Pennsylvania Reserves)' in the designation is read from the regiments the table lists under it ('1st Pennsylvania Reserves' to '13th Pennsylvania Reserves', p. 162), and 'Fifth Army Corps' is the heading of the table on p. 161, which continues on p. 162.",
+   "anchor": [
+    {
+     "text": "Emerson L. BickneU. THIRD division. Brig. Gen. Alexander",
+     "offset": 544878
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0007",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "designation_parenthetical_not_printed",
+    "what_is_wrong": "value.designation carries '(Pennsylvania Reserves)', a name that neither the quote (with the layer's 'THIED') nor the anchor prints; the note says it is read from the regiment rows below the heading, so the roster is documented while part of the designation is read from other lines. DEC-QC24C-TABLEHEADING (2) takes a name that only another passage prints out of the designation (as done for the 74th New York) or leaves the row inferred. The quote also keeps 'THIED' where the value states 'Third Division' (the note names the misprint).",
+    "proposed_correction": "Put '(Pennsylvania Reserves)' in the note only (designation 'Third Division, Fifth Army Corps') or mark the row inferred; or quote the scan's 'THIRD DIVISION.' with an image_read.",
+    "source_passage_evidence": "Scan p. 162: 'THIRD DIVISION.* Brig. Gen. SAMUEL W. CRAWFORD.' with the regiments '1st Pennsylvania Reserves (nine companies)' to '13th Pennsylvania Reserves' under it; footnote '* Joined corps June 28. The Second Brigade left in the Department of Washington,'."
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0003",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0003",
+   "unit_id": "us-6c-1d",
+   "field": "roster",
+   "value": {
+    "designation": "First Division, Sixth Army Corps",
+    "kind": "division",
+    "place": "Sixth Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 554677,
+   "quote": "FIRST DIVISION. Brig. Gen. Horatio G. Wright.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.  The OCR reads \"FIBST\", \"Hoeatio\" and \"Weight\"; the scan (p. 162) reads First, Horatio and Wright."
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0003",
+    "sample": "unr",
+    "verdict": "borderline",
+    "class": "ocr_ordinal_without_image_read",
+    "what_is_wrong": "The quote corrects the layer's 'FIBST', 'Hoeatio' and 'Weight' (ordinal word First and the name Wright) with quote_mode ocr_corrected and image dpi 150; the value states 'First Division' but the line has no image_read block with a 300 dpi crop. Reading and note are right.",
+    "proposed_correction": "Add image_read (kind name / numberword where the contract allows) with a 300 dpi crop, or keep the plain mode and say that the page was read at 300 dpi.",
+    "source_passage_evidence": "Scan p. 162 (pdf 186, 300 dpi): 'FIRST DIVISION. Brig. Gen. HORATIO G. WRIGHT.' Layer at offset 554677: 'FIBST DIVISION. Brig. Gen. Hoeatio G. Weight.'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0014",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0014",
+   "unit_id": "us-6c-2d-grant",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade, Second Division, Sixth Army Corps (the Vermont Brigade)",
+    "kind": "brigade",
+    "place": "Second Division, Sixth Army Corps",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Regiments: 2d, 3d, 4th, 5th and 6th Vermont."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 555891,
+   "quote": "Second Brigade. Col. Lewis A. Grant.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table does not use the name Vermont Brigade, which is in the designation: Sedgwick prints \"The Vermont Brigade (Grant's, of the Second Division)\" (OR27-1-R223 p. 664), Wright \"the Vermont Brigade, of Howe's division\" (R224 p. 665), and Grant's own letters of 6 and 8 June 1863 are headed \"Headquarters First Vermont Brigade\" (R230 pp. 676-677). \"The Second Vermont Brigade\" (R069 p. 348, Stannard; R070 p. 351, Randall) is the nine-months' brigade of the First Corps, not this unit."
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0014",
+    "sample": "unr",
+    "verdict": "defect",
+    "class": "note_unsupported_fact",
+    "what_is_wrong": "The note says 'The Second Vermont Brigade' (R069 p. 348, Stannard; R070 p. 351, Randall) 'is the nine-months' brigade of the First Corps'. Neither cited report prints 'nine months' (searched both records: no 'nine months', 'term of service' or expiry wording; OR27-1 prints no 'nine months' beside Vermont); only 'Third Div., First Army Corps' (R069 heading) is printed. The designation also keeps the nickname '(the Vermont Brigade)', which neither the quote nor an anchor prints, while DEC-QC24C-TABLEHEADING (2) takes such a nickname out of the designation (done for us-3c-2d-brewster-74ny in the same batch, us-3c-2d:0045).",
+    "proposed_correction": "Delete \"nine-months'\" from the note (say only that Stannard's and Randall's 'Second Vermont Brigade' belongs to the First Army Corps, as R069 prints) or cite a source that prints the term of service; consider moving '(the Vermont Brigade)' out of value.designation as for the 74th New York, leaving the sourced sentence in the note.",
+    "source_passage_evidence": "Checked on the text layer: R223 p. 664 'The Vermont Brigade (Grant's, of the Second Division)', R224 p. 665 'the Vermont Brigade, of Howe's division', R230 p. 676-677 headings 'Headquarters First Vermont Brigade' (6 and 8 June 1863), R069 p. 348 and R070 p. 351 'Second Vermont Brigade' all print as the note says; 'nine months' is printed in none. Scan p. 163 prints 'Second Brigade. Col. Lewis A. Grant.' and 2d-6th Vermont."
+   }
+  ]
+ }
+]
