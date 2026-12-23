@@ -1064,6 +1064,23 @@ def fp2z_tests():
     ok('FP2Z_PAGE_NULL_SCAN_HELD: a null page on a line of a held source is a hit, on another source it is not',
        cs(printed_page=None) == ['FP2Z_PAGE_NULL_SCAN_HELD'] and not cs(printed_page=None, source_id='us-cav:0007'))
 
+def fp2c5_tests():
+    import kit_evidence_fp2c5 as Q
+    import kit_evidence_rules as RU
+    ok('FP4 lane C5: the three rules are in the contract and the rule codes; the one that still has hits in other groups is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2C5_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-pender:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}, 'printed_page': 5}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2C5_PAGE_NULL_SCAN_HELD: a null page on a line of a held (group, source) pair is a hit, on another source or with a page it is not',
+       cs(source_id='cs-pender:0007', printed_page=None) == ['FP2C5_PAGE_NULL_SCAN_HELD'] and not cs(source_id='cs-pender:0007', printed_page=233) and not cs(source_id='cs-pender:0001', printed_page=None))
+    ok('FP2C5_QUOTE_DAMAGED_WORD_SILENT: an exact quote that keeps the layer word is a hit unless the note names it; image_read or a corrected mode is no hit',
+       cs(quote='our battle-flag is marked Avith 87 holes') == ['FP2C5_QUOTE_DAMAGED_WORD_SILENT'] and not cs(quote='our battle-flag is marked Avith 87 holes', note="The text layer prints 'Avith' for 'with'.")
+       and not cs(quote='marked with 87 holes', quote_mode='ocr_corrected') and not cs(quote='Field return commanded by Ool. J. M. Williams', quote_mode='image_row'))
+    ok('FP2C5_FALSE_SENTENCE: a rewritten false sentence is a hit, its true rewrite is not',
+       cs(note="the chapter counts the days of the battle ('On the 3d'), so the second day is 2 July") == ['FP2C5_FALSE_SENTENCE'] and cs(waive_rules={'ASOF_ENDPOINT': "'at early dawn of the 15th' stands 12,100 characters before the quote"}) == ['FP2C5_FALSE_SENTENCE']
+       and not cs(note="the chapter's ordinals are not a calendar count; 2 July is read from Lang's letter"))
+
 def fp2aa_tests():
     import kit_evidence_fp2aa as Q
     import kit_evidence_rules as RU
@@ -1486,6 +1503,7 @@ def main():
     fp2z_tests()
     fp2aa_tests()
     fp2y_tests()
+    fp2c5_tests()
     fp2x2_tests()
     fp2u_tests()
     fp2w_tests()

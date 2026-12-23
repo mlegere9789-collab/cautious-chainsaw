@@ -1104,3 +1104,8 @@ ERRORS.update([
     ('FP2AA_FIGURE_DROPPED', "a strength line whose quote prints 'came out with N' in the sentence of its figure where the value carries no N: carry it in value.note (DEC-QC27B-VALUES; FP3 fix lane AA; warning while us-12c:0165 holds a hit)"),
     ('FP2AA_ROW_ORDINAL_UNDISCLOSED', "an image_row line whose quote begins with a regimental ordinal other than that of value.label_read and whose note names not both: the text layer's misread ordinal is said (DEC-QC21-ROWLABEL; FP3 fix lane AA; warning while other groups hold hits)"),
 ])
+ERRORS.update([
+    ('FP2C5_PAGE_NULL_SCAN_HELD', "a line of a source of the twelve groups of FP4 lane C5 whose scan is held under tmp/ (the table HELD_PAGE_SOURCES of tools/bt/kit_evidence_fp2c5.py) with printed_page null: the running heads of the scan give the page (FP4 lane C5)"),
+    ('FP2C5_QUOTE_DAMAGED_WORD_SILENT', "an exact-mode quote that keeps a word the text layer damaged (the table DAMAGED_WORDS of tools/bt/kit_evidence_fp2c5.py: 'Ool.', 'Avith', 'se(;()nd' ...) where no note, value note or waiver names the word (FP4 lane C5)"),
+    ('FP2C5_FALSE_SENTENCE', "a note, value note or waiver that holds a sentence that the second readers of FP4 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2c5.py names each and what the source prints; FP4 fix lane C5)"),
+])
