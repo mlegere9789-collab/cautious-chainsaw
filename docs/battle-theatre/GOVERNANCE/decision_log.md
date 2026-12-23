@@ -3316,3 +3316,41 @@ Authority: the standing delegation of DEC-DELEG-K and the task of the FP4 fix la
 ### DEC-FP6E3-RULES. Rules of lane E3
 - Position taken under the delegation: tools/bt/kit_evidence_fp2e3.py holds FP6E3_TOTAL_LABEL_IN_BLOCK, FP6E3_CORPS_TOTAL_LABEL, FP6E3_FALSE_SENTENCE, FP6E3_RANK_PRINTED_LT, FP6E3_MISPRINT_QUOTE_SILENT, FP6E3_OFFSET_IN_WORD at error (0 hits in the 26 groups after the edits) and FP6E3_PRINTED_NOT_IN_QUOTE at warning (FP6E3_WARNING_CODES and ADVISORY: us-art-corps:0279 and us-art-reserve-horse:0167 of other groups hold a hit, fp6/fix/FAMILIES-OTHER-E3.json); the coordinator promotes it after those two lines are read. Tests: tests/governance/test_kit_evidence_fp2e3.py, fixture fp2e3_defect_lines.json (pre-fix lines of c024faa3); selftest fp2e3_tests. Gates are not lowered.
 - Basis: Law cl. 8.
+
+### DEC-FP6E2-REPORTS. A note names the report that holds the sentence, at the level and page the source prints
+- Context: us-3c-2d:0153 called Maj. Cooper's report (OR27-1-R178) the report of the brigade (it is the report of the Seventh New Jersey itself, its heading with 'July 2 and 3' on p. 578); us-6c:0105 put the sentence of 4 July into Bartlett's additional report of the movements of the Third Division (it stands in his report of 6 August 1863 for the Second Brigade, the additional report of 15 August begins below the signature); army-hq:0093 placed a passage of the 1st Minnesota history in Chapter XLIV (it stands in Chapter XLV, 'THE FIRST MINNESOTA ON THE THIRD DAY').
+- Position taken under the delegation: the three notes and the anchor of army-hq:0093 are corrected from the scans (p. 578, p. 671) and the held text; no page is given for the heading of Chapter XLV (the layer's folio puts it on p. 363, the second reader's p. 362 is not used). Values, tiers and days are unchanged. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP6E2-HEADINGS. A heading or label quote of a return names the layer's misprints, with the scan reading and a crop at 300 dpi
+- Context: us-2c-1d:0096 kept 'Mrst' and 'McKrrn' in the heading of the First Brigade of p. 175 with a silent note; the same fault stood on the siblings of the same page and of pp. 152, 179-185 (Third and Fourth Brigade headings 'Tldrd', "Driytuh'"; the July 20 and July 31 rows 'Cforps', 626 and 9,646 of the Second Corps; 'Torbebt', 'ad Shode Island', 'Abchibau)', 'McDocaALL', 'Georob', 'Biig', 'Massach<isetts', 'Fennsylvama', three garbled labels of p. 182) and in quotes of text volumes ('Stxty-third', 'Volitnteers', 'offic.ers', 'afteiwards', 'j-egiment', 'theenemy's', 'UKjst', '.jr.', 'P.Roberts').
+- Position taken under the delegation: every quote keeps the layer's words (an image_row or exact quote is the layer's line) and its note says what the layer prints and what the scan prints; the readings are the 24 crops fp6e2-*.png under digit-reads/ (300 dpi, boxes and lines in digit-scan-record.json, note_readings). A name or a label that the line does not state in its value is not corrected through image_read. us-5c:0143 takes the heading of McCandless' block for its quote (the layer prints no label of the 13th Pennsylvania Reserves) and says that ']3th Pennsylvania Reserves' (594762) is the layer's reading of the 12th row of Fisher's block (us-5c:0149, which no longer says that the label is lost). Reversible: yes.
+- Basis: Law cl. 4, 7; DEC-FP4C4-DAMAGE, DEC-FP4C3-HEADINGS.
+
+### DEC-FP6E2-BLOT. A check of a column that holds blots does not assert a sum or name the cell that is out
+- Context: us-2c-1d:0445 said that the aggregate column of the July 31 abstract (OR27-1 p. 152) adds to 100,202 against the printed 100,152 and that one cell (perhaps the Engineer Brigade's 452) is 50 out; no reading of the blotted cells (Second Corps 8,933 or 8,983; Fifth 11,430, 11,480 or 11,490; Sixth 15,513 or 15,518) gives 100,152. us-2c-1d:0441 said that the July 20 aggregate column adds to 105,673 and the infantry-officers column to 4,745; on the 300 dpi render both close (105,623 with the Engineer Brigade's smeared 426; 4,695 with the Artillery Reserve's blotted 36).
+- Position taken under the delegation: 0445's check says that the column does not close on its printed total because several of its cells are halftone blots and names none as the one that is out; 0441's check says which columns close and with which blot read as which figure. No figure of the two unsettled cells (Second Corps 8,9?3, Sixth 15,51?) is chosen (DEC-FP5D2-BLOT stands). Reversible: yes, once a better scan settles the digits.
+- Basis: Law cl. 3, 4, 7.
+
+### DEC-FP6E2-HOUR. A printed hour belongs to the event the page attaches it to
+- Context: us-5c:0153 and 0177 gave 'between 4 and 5 p.m.' (Barnes, OR27-1 p. 600) to Vincent's detachment and to the entry on the field; the page prints it of the orders received from General Sykes to move toward the left and to the front, the head of the column entering the field and Vincent being sent to Round Top 'soon after'.
+- Position taken under the delegation: both notes say so (the layer prints 6 where the scan prints 5, and 'Jidy 3' for 'July 2'); the day and the values are unchanged. Reversible: yes.
+- Basis: Law cl. 4; DEC-QC22-NOTEPRINT.
+
+### DEC-FP6E2-BIRNEY. The two sentences of Birney's closing summary are not inside the narrative of 2 July
+- Context: us-3c-1d:0071, 0076, 0128, 0145 and 0180 said that the sentence about the 141st Pennsylvania's 149 and about Graham's, Cavada's and Neeper's capture lies inside the narrative of 2 July; on OR27-1 p. 484 they stand after 'My division was relieved from the front line ... toward dusk' and before the account of 3 July (the sentences of us-3c-1d:0065 and 0069 stand before 'toward dusk' and keep their wording).
+- Position taken under the delegation: the five notes say that the sentence stands in the closing summary of the engagement; as_of 2 July stays inferred. Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP6E2-KEEP. Four lines kept in part, with the reason
+- Position taken under the delegation: us-3c-1d:0121 keeps the layer's 'ofi&cers' in quote and image_read.printed_reading (the contract makes printed_reading the quote and allows only digit, name and number-word changes) and its note says so; us-2c-1d:0379 keeps the template unit sentence (no anchor names the unit) and carries 'during the past week' in value.exchange; army-hq:0224 keeps as_of 9 July (the letter's day), no span of 1 to 3 July is entered; us-3c-1d:0180 keeps the Neeper sentence (printed in PA-GB-1904, lines 23727-23728 and 24131). The rows are in fp6/fix/APPLIED-E2-KEPT.jsonl. us-2c-1d:0133 becomes inferred (the day rests on the first report of No. 95, 'nearly all' of the casualties in the wheat-field). Reversible: yes.
+- Basis: Law cl. 4, 8.
+
+### DEC-FP6E2-SIBLINGS. The text layer's day misprint is not given as the print; two more families read in the groups
+- Context: us-2c-1d:0229 said that McMichael's report of 17 July (OR27-1-R095 p. 409) prints the arrival on 3 July; the scan prints 'July 2' (the layer 'July 3', as for Lockwood's report). The probes over the seven groups found no other note of that kind, no false 'scan not held' waiver (20 sentences read against the held volumes; the p. 707 of PA-GB-1914-v2 is unreadable on the held scan), no false 'the OCR prints X' (523 claims), no I./J. letter fault (Dominick I. Connally read on p. 388), no quote or figure from OR27-1 p. 450 in the seven groups (four lines of us-2c-2d3d are in FAMILIES-OTHER-E2.json).
+- Position taken under the delegation: us-2c-1d:0229 says that both reports print 2 July and keeps the span 2 to 3 July ('during the battle'). Reversible: yes.
+- Basis: Law cl. 4.
+
+### DEC-FP6E2-RULES. Lane E2 rules
+- Position taken under the delegation: tools/bt/kit_evidence_fp2e2.py adds FP2E2_FALSE_SENTENCE (10 patterns and one offset test for the rewritten false sentences) and FP2E2_QUOTE_LAYER_WORD_SILENT (six words), both at error; the pre-fix lines of c024faa3 hit 16 and 8 times, the 26 groups hit 0 times after the edits (0 in the 19 groups of other lanes). Tests: tests/governance/test_kit_evidence_fp2e2.py, fixture fp2e2_defect_lines.json; selftest fp2e2_tests. Gates are not lowered.
+- Basis: Law cl. 8.
