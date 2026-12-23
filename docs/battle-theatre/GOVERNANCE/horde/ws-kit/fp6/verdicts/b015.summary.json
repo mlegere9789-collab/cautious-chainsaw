@@ -1,0 +1,27 @@
+{
+ "batch": "b015",
+ "lines": 68,
+ "ok": 60,
+ "defect": 3,
+ "borderline": 5,
+ "unreadable": 0,
+ "defect_ids": [
+  "cs-hood:0075",
+  "cs-johnson:0063",
+  "cs-mclaws:0107"
+ ],
+ "borderline_ids": [
+  "cs-rodes:0098",
+  "cs-art-2c:0103",
+  "cs-mclaws:0102",
+  "cs-early:0084",
+  "cs-early:0091"
+ ],
+ "unreadable_notes": "none: OR27-2 scan cu31924077728255.pdf is held; pdf pages 335-340 and 344-348 (printed pp. 329-334, 338-342) rendered at 300 dpi and every row read; the embedded scan is 1500x2524 so the 300 dpi render adds no detail beyond the native image; critical tokens (Pender 1.383, Rodes 362, Doles total) enlarged and read.",
+ "notes": [
+  "All 68 lines are sample ctl; text layer, offsets, leaf pages and printed pages were checked by script (offset match, character before the quote, leaf page equals printed_page, image.pdf_page); only cs-johnson:0063 has an offset inside another row's label.",
+  "Every report citation and quotation in the notes was located in the held OR27-2 text (R426 p.320, R428 p.352, R430 p.358, R432 p.366, R433 p.372, R435 p.375, R441 p.385, R442 p.388, R452 p.404, R481 pp.503-504, R536 p.613) and matches; the Addenda preface paraphrase matches p. 338; McKim figures match the sibling SHSP lines.",
+  "Stylistic only, not flagged: cs-johnson:0062 note continues after a full stop with a lower-case 'the three estimates in McKim's article'; the layer prints 363 for the Rodes division killed total where the scan prints 362 (cs-rodes:0098 note silent, see borderline).",
+  "Accepted conventions: as_of/period = span the return prints for late-arriving units (DEC-QC19-HEADING), 'OCR of this page lacks this row label' only where the layer prints no Total with figures in order (DEC-FP5D3-ROWLABEL; layer checked for lines 14, 18, 22, 26, 30, 33, 37, 39, 41, 59, 62, 65), cs-pender:0089 waive_numbers (1,383 printed, brigades add to 1,283; corps total 1,384 = 1,283 + 101)."
+ ]
+}
