@@ -1,0 +1,24 @@
+{
+ "batch": "b009",
+ "reader": "fp4",
+ "lines": 68,
+ "counts": {
+  "ok": 60,
+  "defect": 0,
+  "borderline": 8,
+  "unreadable": 0
+ },
+ "defect_ids": [],
+ "borderline_ids": [
+  "us-12c:0065",
+  "us-12c:0021",
+  "us-cav:0070",
+  "us-art-reserve-horse:0071",
+  "us-1c:0209",
+  "us-art-corps:0191",
+  "us-12c:0126",
+  "us-art-corps:0157"
+ ],
+ "unreadable": [],
+ "notes": "All 68 lines are ctl lines of OR27-1 (pp. 165-168 organization table, pp. 173-185 return of casualties, p. 198 Letterman, pp. 231-241 Hunt). The scans are held (tmp/kit-plan/or27-pdf/cu31924077699761.pdf, pdf page = printed page + 24 for the table/return; pp. 231-241 = pdf 255-265); every figure of the 32 return rows was read on a 300 dpi render and checked against the row, brigade and division totals; every day-basis quotation of the notes (Gibbon, Harrow, Hays, Smyth, Hancock, Hazard, Birney, Ward, Slocum, Williams, Geary p. 825 '2 p. m.', Meade p. 116 '2 p. m., 32 miles') was found in the layer or read on the scan; all agree. No defect found. Borderline: damaged-quote/silent-note and detail-beyond-quote items listed in borderline_ids. Family seen without a defect: ocr_corrected lines with image dpi 150 and no stored crop (us-cav:0033, 0070, 0106, 0116, 0120, 0126, us-art-reserve-horse:0028, 0038, 0048, 0071); all corrected tokens were checked on the 300 dpi render and are right; only us-cav:0070 (initial S) and us-art-reserve-horse:0071 (battery letter G) are listed as borderline because the corrected token decides a letter. Casualty return cell printed '84' in Second Brigade (Webb) missing-enlisted total (rows sum to 34) is not a cell of any line of this batch."
+}
