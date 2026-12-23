@@ -21,7 +21,7 @@ class Fp1aRules(unittest.TestCase):
         for c in Q.CODES:
             self.assertIn(c, dict(K.ERRORS))
             self.assertIn(c, RU.RULE_CODES)
-        self.assertEqual([RU.level(c) for c in Q.CODES], ['error', 'error', 'error', 'error'])
+        self.assertEqual([RU.level(c) for c in Q.CODES], ['error', 'error', 'error', 'error'])          # SCAN_HELD_CLAIMED_UNHELD promoted by FP2 lane R
 
     def test_label_multi_row(self):
         self.assertEqual(codes(L['us-1c:0138']), ['LABEL_READ_MULTI_ROW'])

@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 CODES = ('NOTE_LAYER_ORDER_FALSE', 'NOTE_LAYER_MISQUOTE', 'STRENGTH_CAVEAT_NOT_CARRIED', 'SCAN_HELD_WAIVER_FALSE', 'TIME_OF_DAY_NOTE_VS_BASIS')
 LINE_CODES = CODES
 GROUP_CODES = ()
-ADVISORY_CODES = ()      # both rules promoted to error by FP2 lane S: no hit in the 26 groups
+ADVISORY_CODES = ()          # promoted to error by FP2 lane R: the 26 groups hold no hit (DEC-FP2R-PROMOTE)
 _STATE = {}
 
 MISQUOTES = (

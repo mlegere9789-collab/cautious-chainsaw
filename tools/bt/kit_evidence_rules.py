@@ -93,6 +93,7 @@ RULE_CODES = RULE_CODES + ('CROP_TOKEN_MISSING', 'NOTE_LEAF_LOCATOR', 'SOURCE_BE
 RULE_CODES = RULE_CODES + ('NOTE_MEADE_MISQUOTE', 'NOTE_PAGE_BEYOND_REPORT', 'NOTE_DPI_RECORD', 'CROP_TOKEN_ABSENT', 'NOTE_SPAN_ONE_DATE', 'AS_OF_CONTEXT_AFTER')          # QC 27, part A (kit_evidence_qc27a.py)
 RULE_CODES = RULE_CODES + ('BADGE_COLOUR_BY_DIVISION', 'BADGE_START_UNPLACED', 'ROW_PAIR_SCOPE', 'SAME_FIGURE_TWO_UNITS', 'NOTE_PAGE_END_NO_FIELD', 'OCR_CORRECTED_IS_LAYER', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')          # FP1 fix lane E (kit_evidence_fp1e.py)
 RULE_CODES = RULE_CODES + ('PAGE_RANGE_DETERMINABLE',)          # QC 27, part C (kit_evidence_qc27c.py)
+RULE_CODES = RULE_CODES + ('NOTE_REPORT_TITLE_WRONG', 'NOTE_OR_PART_WRONG', 'SIDEARM_LONG_ARM', 'ANCHOR_OTHER_BATTERY', 'ASOF_END_CALENDAR', 'NOTE_LINE_ID_POINTER', 'DOC_NOTE_SEQUENCE_DAY', 'SHARE_NOT_PRINTED')          # FP2 fix lane R (kit_evidence_fp2r.py)
 RULE_CODES = RULE_CODES + ('NOTE_FALSE_CORRECTION_CLAIM', 'LABEL_READ_ORDINAL', 'VALUE_PRINTED_LAYER_MISPRINT', 'DAMAGED_QUOTE_NOTE_SILENT')          # FP1, lane G (kit_evidence_fp1g.py)
 RULE_CODES = RULE_CODES + ('LABEL_READ_MULTI_ROW', 'VALUE_NOTE_FRAGMENT', 'KILLED_ROW_SERVICE_AFTER', 'SCAN_HELD_CLAIMED_UNHELD')          # FP1, lane A (kit_evidence_fp1a.py)
 RULE_CODES = RULE_CODES + ('FP1H_ORDINAL_LABEL_ND', 'FP1H_ROW_LABEL_CALLED_HEADING', 'FP1H_PLACE_NOT_PRINTED', 'FP1H_EARLY_WAIVER_ONLY_DAY', 'FP1H_NOTE_QUOTATION_INSIDE_REPORT', 'FP1H_ALEXANDER_PAGE_ADDS', 'FP1H_BENNING_ORDER')          # FP1 fix lane H (kit_evidence_fp1h.py)
@@ -120,12 +121,12 @@ ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UN
 
 ADVISORY = ADVISORY + ('FP2S_SURNAME_NOT_IN_QUOTE',)     # FP2 fix lane S: two lines of us-2c-2d3d (a group of another lane) hold a hit (fp2/fix/FAMILIES-OTHER-S.json); the coordinator promotes it by emptying FP2S_WARNING_CODES and this entry
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
-ADVISORY = ADVISORY + ('VALUE_PRINTED_LAYER_MISPRINT', 'DAMAGED_QUOTE_NOTE_SILENT')     # FP1 lane G: other groups hold hits (FAMILIES-OTHER-G.json); the coordinator promotes them once the other lanes have landed
-# SCAN_HELD_CLAIMED_UNHELD (FP1 lane A) was promoted to error by FP2 lane S: no hit in the 26 groups
+ADVISORY = ADVISORY + ('DAMAGED_QUOTE_NOTE_SILENT',)     # FP1 lane G: other groups hold hits (FAMILIES-OTHER-G.json); the coordinator promotes them once the other lanes have landed
+# FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)
 ADVISORY = ADVISORY + ('COMBINED_KINDS_UNPRINTED',)     # FP1 lane B: fires on six lines of other groups (fp1/fix/FAMILIES-OTHER-B.json); a warning until the coordinator promotes it
 ADVISORY = ADVISORY + ('SAME_FIGURE_TWO_UNITS', 'NOTE_HEADING_OF_PART', 'DOC_HISTORY_YEAR_UNPRINTED')     # FP1 lane E: these four also fire in groups that lane E does not own (FAMILIES-OTHER-E.json): warnings until the owning lanes fix their hits; promote to errors afterwards
-# SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (FP1 lane C) were promoted to error by FP2 lane S: no hit in the 26 groups
 ADVISORY = ADVISORY + ('BASIS_KIND_NOT_NAMED',)     # FP2 fix lane P: fires on five lines of us-2c-1d and us-2c-2d3d (fp2/fix/FAMILIES-OTHER-P.json); a warning until the coordinator promotes it
+ADVISORY = ADVISORY + ('NOTE_LINE_ID_POINTER', 'SHARE_NOT_PRINTED')     # FP2 fix lane R: us-1c:0276 and ten share lines of six groups (groups of other lanes) hit; fp2/fix/FAMILIES-OTHER-R.json; the coordinator promotes them to error once those are fixed
 
 
 def level(code):

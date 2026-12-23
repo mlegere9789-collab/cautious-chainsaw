@@ -840,7 +840,7 @@ def qc27a_tests():
 def fp1a_tests():
     import kit_evidence_fp1a as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane A: the four rules are in the contract and all are errors (SCAN_HELD_CLAIMED_UNHELD was promoted by FP2 lane S)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error'])
+    ok('FP1 lane A: the four rules are in the contract and all four are errors (SCAN_HELD_CLAIMED_UNHELD promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error'])
     ok('FP1 LABEL_READ_MULTI_ROW: a label_read of three corps is a hit, one corps is not', [c for c, _m in Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds) . . Second Army Corps (Hancock) . Third Army Corps (Sickles)'}})] == ['LABEL_READ_MULTI_ROW'] and not Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds)'}}))
     ok('FP1 VALUE_NOTE_FRAGMENT: a value.note ending in a semicolon is a hit, a full stop is not', [c for c, _m in Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889);'}})] == ['VALUE_NOTE_FRAGMENT'] and not Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889).'}}))
     ok('FP1 KILLED_ROW_SERVICE_AFTER: the roll template on a killed line is a hit, on another event it is not', [c for c, _m in Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'killed'}, 'note': 'The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row).'})] == ['KILLED_ROW_SERVICE_AFTER'] and not Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'other'}, 'note': 'keep him in the service after 3 July 1863'}))
@@ -851,7 +851,7 @@ def fp1a_tests():
 def fp1e_tests():
     import kit_evidence_fp1e as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; five are errors (OCR_CORRECTED_IS_LAYER was promoted by FP2 lane S), three advisory',
+    ok('FP1 lane E: the eight rules are in the contract and in RULE_CODES; five are errors, three advisory (OCR_CORRECTED_IS_LAYER promoted by FP2 lane R)',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all((RU.level(c) == 'warning') == (c in Q.ADVISORY_CODES) for c in Q.CODES) and len(Q.ADVISORY_CODES) == 3)
     b = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-1c-art-2me', 'field': 'dress', 'kit_field': 'badge', 'as_of': '1863-03-21/1863-07-03',
          'value': {'items': [{'printed': 'sphere badge', 'note': "the color is the division's by the circular; no passage names the color of this battery"}]}}
@@ -936,6 +936,53 @@ def fp2q_tests():
        [c for c, _m in Q.line_findings(sh)] == ['FP2Q_SHARE_DENIED_BY_NOTE'] and not Q.line_findings(dict(sh, value={'weapons': [{'printed': 'Springfield rifle', 'share': None}]})) and not Q.line_findings(dict(sh, note='The arm of the regiment.')))
 
 
+def fp2r_tests():
+    import kit_evidence_fp2r as Q
+    import kit_evidence_rules as RU
+    ok('FP2 lane R: the eight rules are in the contract and the rule codes; the two with hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'army-hq:0900', 'note': 'x'}
+    ok('NOTE_REPORT_TITLE_WRONG / NOTE_OR_PART_WRONG fire on their sentence only',
+       [c for c, _m in Q.line_findings(dict(base, note="Revised Report of the Select Committee on the Soldiers' National Cemetery, 1867"))] == ['NOTE_REPORT_TITLE_WRONG']
+       and [c for c, _m in Q.line_findings(dict(base, note='OR vol. 25 part 1, the order of battle (OR-25-1, p. 22)'))] == ['NOTE_OR_PART_WRONG']
+       and not Q.line_findings(dict(base, note='OR vol. 25 part 2 (OR-25-1, p. 22); Revised report made to the Legislature of Pennsylvania'))
+       and not Q.line_findings(dict(base, note='OR27-1 part 1, p. 155')))
+    ok('SIDEARM_LONG_ARM: a carbine on a sidearm_sword line is a hit, on a weapon line it is not',
+       [c for c, _m in Q.line_findings(dict(base, kit_field='sidearm_sword', value={'weapons': [{'printed': 'an old sabre'}, {'printed': 'a condemned carbine'}]}))] == ['SIDEARM_LONG_ARM']
+       and not Q.line_findings(dict(base, kit_field='weapon', value={'weapons': [{'printed': 'a condemned carbine'}]}))
+       and not Q.line_findings(dict(base, kit_field='sidearm_sword', value={'weapons': [{'printed': 'an old sabre'}, {'printed': 'pistols'}]})))
+    ok('ASOF_END_CALENDAR: "the end of the window is the last day of April" is a hit, a printed day is not',
+       [c for c, _m in Q.line_findings(dict(base, note='the end of the window is the last day of April.'))] == ['ASOF_END_CALENDAR']
+       and not Q.line_findings(dict(base, note='the end of the window is the day of departure, 29 April.')))
+    ok('NOTE_LINE_ID_POINTER: "(0113 and 0166)", "line 0275" and a full line id in a note are hits; a year in parentheses is not',
+       [c for c, _m in Q.line_findings(dict(base, note="Moody's report (0113 and 0166) prints no day"))] == ['NOTE_LINE_ID_POINTER']
+       and [c for c, _m in Q.line_findings(dict(base, note='The line before it (0275) is the same sentence'))] == ['NOTE_LINE_ID_POINTER']
+       and [c for c, _m in Q.line_findings(dict(base, note='alternative A of its conflict set, us-art-reserve-horse:0155'))] == ['NOTE_LINE_ID_POINTER']
+       and not Q.line_findings(dict(base, note='Pennsylvania at Gettysburg (1914), p. 4 (0.5 mile)')))
+    ok('DOC_NOTE_SEQUENCE_DAY: a documented line whose note reads the day from the sequence is a hit, an inferred one is not',
+       [c for c, _m in Q.line_findings(dict(base, tier='documented', note='the day, 2 July, is read from that sequence.'))] == ['DOC_NOTE_SEQUENCE_DAY']
+       and not Q.line_findings(dict(base, tier='inferred', note='the day, 2 July, is read from that sequence.')))
+    ok('SHARE_NOT_PRINTED: share some on a quote with no word of quantity is a hit, with one or with share null it is not',
+       [c for c, _m in Q.line_findings(dict(base, field='dress', quote='in spite of his bare feet', value={'items': [{'printed': 'bare feet', 'share': 'some'}]}))] == ['SHARE_NOT_PRINTED']
+       and not Q.line_findings(dict(base, field='dress', quote='some wore bare feet', value={'items': [{'printed': 'bare feet', 'share': 'some'}]}))
+       and not Q.line_findings(dict(base, field='dress', quote='in spite of his bare feet', value={'items': [{'printed': 'bare feet', 'share': None}]})))
+    ok('ANCHOR_OTHER_BATTERY: an anchor in the paragraphs of another battery is a hit, in the unit\'s own is not, a heading is not read',
+       [c for c, _m in Q.line_findings(dict(base, unit_id='us-5c-art-5usi', anchor=[{'text': 'On the 3d instant, the section in reserve was posted', 'offset': 60}]), None, None, None, None)] == []
+       and class_raw_battery(Q))
+
+
+def class_raw_battery(Q):
+    class S:
+        raw = 'x' * 20 + '\n\nBattery  L,  First  Ohio  Artillery,  Capt.  Gibbs,  moved  up.\n\nOn  the  3d  instant,  the  section  in  reserve  was  posted.\n\nBattery  I,  Fifth  United  States,  Lieut.  Watson.\n\nThe  battery  lost  2  men.'
+    raw = S.raw
+    a_other = {'text': 'On the 3d instant, the section in reserve was posted.', 'offset': raw.index('On  the  3d')}
+    a_own = {'text': 'The battery lost 2 men.', 'offset': raw.index('The  battery  lost')}
+    a_head = {'text': 'Revised report of casualties', 'offset': raw.index('On  the  3d')}
+    base = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-5c-art-5usi', 'note': 'x'}
+    return ([c for c, _m in Q.line_findings(dict(base, anchor=[a_other]), S)] == ['ANCHOR_OTHER_BATTERY']
+            and not Q.line_findings(dict(base, anchor=[a_own]), S) and not Q.line_findings(dict(base, anchor=[a_head]), S))
+
+
 def fp1h_tests():
     import kit_evidence_fp1h as Q
     import kit_evidence_rules as RU
@@ -958,7 +1005,7 @@ def fp1h_tests():
 def fp1g_tests():
     import kit_evidence_fp1g as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane G: the four rules are in the contract and waivable, one error and three advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_FALSE_CORRECTION_CLAIM') == 'error' and all(RU.level(c) == 'warning' for c in Q.ADVISORY_CODES))
+    ok('FP1 lane G: the four rules are in the contract and waivable, two errors and two advisory (VALUE_PRINTED_LAYER_MISPRINT promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_FALSE_CORRECTION_CLAIM') == 'error' and all(RU.level(c) == 'warning' for c in Q.ADVISORY_CODES))
     line = {'type': 'evidence', 'id': 'cs-art-3c:0900', 'quote': "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.", 'note': 'The OCR misprints part of the line; the corrected quote was read from the scan.'}
     ok('FP1 NOTE_FALSE_CORRECTION_CLAIM: a claimed correction with no ocr_corrected mode is a hit, the mode clears it',
        [c for c, _m in Q.line_findings(line)] == ['NOTE_FALSE_CORRECTION_CLAIM'] and not Q.line_findings(dict(line, quote_mode='ocr_corrected', quote='Letcher (Virginia) Artillery, Capt. T. A. Brander.')))
@@ -1010,7 +1057,7 @@ def fp1f_tests():
 def fp1c_tests():
     import kit_evidence_fp1c as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane C: the five rules are in the contract and are errors that a waiver can excuse (the two advisory ones were promoted by FP2 lane S)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error', 'error'])
+    ok('FP1 lane C: the five rules are in the contract and all are errors that a waiver can excuse (the two advisory ones promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error', 'error'])
     o = {'type': 'evidence', 'id': 'us-11c:0900', 'note': 'The OCR text runs the words of the line out of order ("Brig. G\u00abn. Adelbeet Ames."); the scan (p. 164) reads "Brig. Gen. Adelbert Ames.".'}
     ok('FP1 NOTE_LAYER_ORDER_FALSE: a layer string that runs in the order of the scan reading is a hit; a real scramble is not',
        [c for c, _m in Q.line_findings(o)] == ['NOTE_LAYER_ORDER_FALSE'] and not Q.line_findings(dict(o, note='The OCR text runs the words of the line out of order ("82d Sal- IlUnois, Lieut. Col. Edward S. omon."); the scan (p. 164) reads "82d Illinois, Lieut. Col. Edward S. Salomon.".')))
@@ -1217,6 +1264,7 @@ def main():
     fp1h_tests()
     fp2s_tests()
     fp2q_tests()
+    fp2r_tests()
     fp1b_tests()
     fp1d_tests()
     fp1f_tests()

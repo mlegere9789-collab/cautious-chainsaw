@@ -15337,6 +15337,47 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0049.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 184 of cu31924077699761.pdf; crop kept in digit-reads): the Third Army Corps table prints 'Maj. John R. Tappen.' under '120th New York: Lieut. Col. Cornelius D. West-brook.' where the text layer prints 'John B. Tappen'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER"
   },
+  "us-5c:0006": {
+   "sha": "afb165a5ff71f96c",
+   "page": 161,
+   "source_id": "OR27-1",
+   "pdf_page": 185,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Ayrks.",
+     "printed": "Ayres.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "e984f1da8b9e7c2f5f7992e12abaf51b7af4a6f72fbe83c952b5a7426a845cbf",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-5c-0006.png",
+   "method": "viewed the 300 dpi crop of the line 'Brig. Gen. ROMEYN B. AYRES.' under 'SECOND DIVISION.'; the last word ends in the letters R-E-S"
+  },
+  "us-art-corps:0298": {
+   "sha": "501a4393dda61cd5",
+   "page": 478,
+   "source_id": "OR27-1",
+   "pdf_page": 502,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "10"
+   ],
+   "corrections": [
+    {
+     "ocr": "lO-pounder",
+     "printed": "10-pounder"
+    }
+   ],
+   "crop_sha256": "31a8dc35bc25979e2fd24bd681e8b62e1d45143e8921f33d186800470cd3f2c6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0298.png",
+   "method": "viewed the 300 dpi crop of the lines 'was placed Battery B, First New York Artillery (four 10-pounder / Parrotts).' on p. 478; the digits read 1 and 0 (the text layer prints the letters l and O)"
+  },
   "cs-pickett:0056": {
    "sha": "8d1436a51d1377d3",
    "page": 385,
@@ -17570,6 +17611,115 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-3c-2d-0182-haynes-p6.png",
    "crop_sha256": "73c4fffbf4405b01da5765bfea40a83c57c722237219cdfadff39f44df93bec7",
    "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "or27p1-p661-3d-instant": {
+   "source": "OR27-1",
+   "page": 661,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 685,
+   "dpi": 300,
+   "box": [
+    200,
+    250,
+    1700,
+    350
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0208",
+    "us-art-corps:0230"
+   ],
+   "what_the_scan_prints": "Martin's report prints 'On the 3d instant, the battery was reported unserviceable, and General Sykes, commanding corps, directed Lieutenant MacConnell' (the text layer reads 'On tlieSd instant'); the sentence is the first of p. 661 and is Battery I's",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2r-or27p1-p661-3d-instant.png",
+   "crop_sha256": "a9224e64a223d1563395f3435e79d8892677bb48caab2cf78ec31801dcfd5f31",
+   "about": "FP2 lane R: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "judson-p22-28th": {
+   "source": "us-5c:0214",
+   "page": 22,
+   "pdf": "tmp/digits2/pdf/historyofeightyt00judso.pdf",
+   "pdf_page": 20,
+   "dpi": 300,
+   "box": [
+    100,
+    135,
+    1000,
+    265
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-5c:0242",
+    "us-5c:0243",
+    "us-5c:0244"
+   ],
+   "what_the_scan_prints": "Judson p. 22 prints 'On the 28th we were informally mustered in by Lieut. Col. Grant, and on the next day, in the midst of a drenching rain, headed by our band' (the text layer reads '2Sth')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2r-judson-p22-28th.png",
+   "crop_sha256": "7fa77a580a1ad6dbcafb3557c7b0e492b2b368eb6bf8a5d591894314f93dbd29",
+   "about": "FP2 lane R: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "fremantle-p234-vermont": {
+   "source": "FREMANTLE-1864",
+   "page": 234,
+   "pdf": "tmp/digits2/pdf/threemonthsinsou00frem.pdf",
+   "pdf_page": 242,
+   "dpi": 300,
+   "box": [
+    60,
+    740,
+    1120,
+    905
+   ],
+   "reading": "visual",
+   "lines": [
+    "army-hq:0111"
+   ],
+   "what_the_scan_prints": "Fremantle p. 234 prints 'The knapsacks of the men still bear the names of the Massachusetts, Vermont, New Jersey, or other regi-ments to which they originally belonged' (the text layer reads 'Yermont' and '^ew Jersey')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2r-fremantle-p234-vermont.png",
+   "crop_sha256": "fc7354fa584de085988d1fe3066db7b1be0a616dc19d5ecd7948561b46c87e06",
+   "about": "FP2 lane R: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p1-p162-provost-guard": {
+   "source": "OR27-1",
+   "page": 162,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 186,
+   "dpi": 300,
+   "box": [
+    300,
+    1825,
+    1700,
+    2000
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-6c:0103"
+   ],
+   "what_the_scan_prints": "p. 162 prints the italic heading 'Provost Guard.' under 'FIRST DIVISION. Brig. Gen. HORATIO G. WRIGHT.' and the row '4th New Jersey (three companies), Capt. William R. Maxwell.' (the text layer reads 'Provost Chmrd.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2r-or27p1-p162-provost-guard.png",
+   "crop_sha256": "4844133b3559f9354fe26dde469d486c60642792082d88b572c71163f97a778f",
+   "about": "FP2 lane R: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
+  },
+  "or27p1-p889-2d-instant": {
+   "source": "OR27-1",
+   "page": 889,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 913,
+   "dpi": 300,
+   "box": [
+    250,
+    2410,
+    1700,
+    2541
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0211",
+    "us-art-reserve-horse:0212"
+   ],
+   "what_the_scan_prints": "Thompson's report (No. 323) opens at the foot of p. 889 'I would most respectfully report that at about 5 p. m. [on] the 2d instant, in accordance with orders received from Major' (the text layer reads '^^ +iVo 9,1 instant'; the foot of the last line is cut by the edge of the scanned page: the word before 'the 2d instant' is cut, 'the 2d instant' is legible)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2r-or27p1-p889-2d-instant.png",
+   "crop_sha256": "3097c7dac8bbf775ee5d58fbb8df2d627e48d8b5e89794df9061ba23dc0e68b6",
+   "about": "FP2 lane R: a scan reading that a note states (the note says what the scan prints where the text layer differs or is silent); read on the crop at 300 dpi"
   }
  }
 }

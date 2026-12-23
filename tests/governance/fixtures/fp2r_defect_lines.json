@@ -1,0 +1,459 @@
+{
+ "_doc": "Lines of us-5c, us-6c, us-cav, us-art-corps, us-art-reserve-horse and army-hq as origin/main-2hmypf 50236b68 held them before the FP2 lane R fixes; expected is the rule code that each line hits.",
+ "lines": {
+  "army-hq:0101": {
+   "type": "evidence",
+   "id": "army-hq:0101",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "pantaloons stolen from the Union dead",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "sometimes stole the pantaloons from our dead and wore them, but not the coat"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "CEM-REPORT-1867",
+   "report_id": null,
+   "offset": 225453,
+   "quote": "as a general rule, the rebels never went into battle with the United States coat on. - They sometime^ stole the pantaloons from our dead and wore them, but not the coat.",
+   "note": "The report of the superintendent of the removal of the dead, printed in the Revised Report of the Select Committee on the Soldiers' National Cemetery (1867): how the Confederate dead were told from the Union dead on the field of Gettysburg. The rebels 'sometimes stole the pantaloons from our dead and wore them, but not the coat'. The passage is a general statement of the whole battle, undated by day. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|trousers|sources",
+    "alt": "B"
+   }
+  },
+  "army-hq:0118": {
+   "type": "evidence",
+   "id": "army-hq:0118",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "clothing of wool, and blue",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "the clothing of our men is of wool, and blue; a body with a coat of the uniform on was a pretty sure indication of a Union soldier"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "CEM-REPORT-1867",
+   "report_id": null,
+   "offset": 225818,
+   "quote": "The clothing of our men is of wool, and blue ; so that the body having a coat of our uniform on was a pretty sure indication that he was a Union soldier",
+   "note": "The report of the superintendent of the removal of the dead (Revised Report of the Select Committee on the Soldiers' National Cemetery, 1867): the clothing of the Union men was of wool and blue, and a body with a coat of the uniform on was a pretty sure indication of a Union soldier. Undated by day; inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.union.infantry|dress|coat|sources",
+    "alt": "B"
+   }
+  },
+  "us-5c:0251": {
+   "type": "evidence",
+   "id": "us-5c:0251",
+   "unit_id": "US.5NY_INF",
+   "field": "roster",
+   "value": {
+    "designation": "5th New York Infantry (Duryee Zouaves)",
+    "kind": "regiment",
+    "place": "Second Division (formerly Warren's Third Brigade), Fifth Corps, until May 1863",
+    "engaged": "not_stated"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-05-04",
+   "source_id": "BIGELOW-1910",
+   "report_id": "BIG-S010",
+   "printed_page": 417,
+   "offset": 2595551,
+   "quote": "The officers and men who are to leave this army will proceed to New York on the 5th. Colonel Winslow will turn in to the proper department at Aqnia Creek all ordnance stores",
+   "note": "Bigelow, The Campaign of Chancellorsville (Yale University Press, 1910), p. 417 (running head 'HOOKER INACTIVE'), footnote 1 to the paragraph on the two-year men: the text of General Order No. 99, Headquarters 2d Division, V Corps, Camp near Chancellorsville, 4 May 1863, which Bigelow quotes from Davenport's Camp and Field Life of the 5 N. Y. Volunteer Infantry, pp. 387-388. The order sends the officers and men who are to leave this army to New York on the 5th; the Fifth Corps table of the Gettysburg order of battle lists no such regiment, so that the regiment was absent from Gettysburg is an inference from a silence, and this line does not say it. The OCR prints 'Aqnia' for Aquia. The place is read from OR vol. 25 part 1, the order of battle of the Fifth Corps at Chancellorsville (OR-25-1, p. 22): under the Second Division, Maj. Gen. George Sykes, 'Third Brigade. Brig. Gen. G. K. WARREN. 5th New York, Lieut. Col. George Duryea'; Bigelow's own sentence on p. 417 prints the regiment's place as '(3. 2. V)'. General Order No. 99 covers only 'a portion of the 5th Regiment' (the two-year men) and speaks of 'the men who remain'; it does not say that the whole regiment left. That the regiment was absent from Gettysburg rests on the Fifth Corps table of the Gettysburg order of battle, not on this order, whose day (4 May 1863) is the line's as_of. The line therefore claims only what the order supports: the regiment and its colonel in the Fifth Corps on 4 May 1863, with part of its men leaving the army; the engaged value is not stated."
+  },
+  "us-cav:0269": {
+   "type": "evidence",
+   "id": "us-cav:0269",
+   "unit_id": "us-cav-3d-farnsworth-18pa",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "an old sabre",
+      "weapon_id": null,
+      "share": null,
+      "note": "the regiment had, besides the sabre, only a condemned carbine until pistols were issued"
+     },
+     {
+      "printed": "a condemned carbine",
+      "weapon_id": null,
+      "share": null,
+      "note": "the only other arm of the regiment until pistols were issued"
+     },
+     {
+      "printed": "pistols",
+      "weapon_id": null,
+      "share": null,
+      "note": "supplied on the third day of April 1863"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-01-08/1863-04-03",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S029",
+   "printed_page": 892,
+   "offset": 1112067,
+   "quote": "There, without arms, save on an old sabre and a condemned carbine, we were sent on scout and on picket duty, watching against the ever alert Colonel Mosby, and it was not until the third day of April, 1863, that we were supplied with pistols as a part of our weapons",
+   "note": "Pennsylvania at Gettysburg (1914), vol. 2, the recollection printed in the section of the Eighteenth Pennsylvania Cavalry: after the move of 8 January 1863 to Germantown near Fairfax Court House the regiment had, for its whole arms, an old sabre and a condemned carbine, and was supplied with pistols on the third day of April 1863. The writer speaks of the regiment ('we'); the statement is of the winter before the campaign, not of Gettysburg: inferred.",
+   "anchor": [
+    {
+     "text": "thence January 8, 1863, to Germantown",
+     "offset": 1111967
+    }
+   ]
+  },
+  "us-art-corps:0208": {
+   "type": "evidence",
+   "id": "us-art-corps:0208",
+   "unit_id": "us-5c-art-5usi",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded",
+       "missing"
+      ],
+      "total": 22,
+      "officers": 1,
+      "enlisted": 21
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2318082,
+   "quote": "The battery lost in killed, wounded, and missing, 1 officer and 21 men, a list of which is herewith inclosed;",
+   "note": "Captain Martin's report; the return gives 22, the same total. The quote gives no day for the loss. Martin prints Battery I, Fifth United States, 'placed in position by some unknown officer of the Third Corps', its commander wounded 'in the opening of the engagement' (p. 660), and, for the 3d instant, only that the battery 'was reported unserviceable' and sent to Westminster (p. 661); the report prints no fight of the battery on the 3d, so the day, 2 July 1863, is read from those passages and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Md., where Lieutenant MacConnell received orders from",
+     "offset": 2317913
+    },
+    {
+     "text": "On the 3d instant, the section in reserve was posted on the slope of the hill between Battery D, Fifth U.",
+     "offset": 2319259
+    },
+    {
+     "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+     "offset": 2320777
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The anchor 'July 2 and 3' heads the revised casualty total of the whole artillery brigade, not this battery's day; Martin prints the battery placed in position and its commander wounded on the 2d and, for the 3d, only that it was reported unserviceable and sent away."
+   }
+  },
+  "us-art-corps:0230": {
+   "type": "evidence",
+   "id": "us-art-corps:0230",
+   "unit_id": "us-5c-art-5usi",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 41,
+    "killed": null,
+    "note": "the report says the battery lost 41 horses without saying killed or wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2318211,
+   "quote": "also 41 horses.",
+   "note": "Captain Martin's report on Battery I, Fifth United States. The quote gives no day for the loss. Martin prints the battery 'placed in position by some unknown officer of the Third Corps', its commander wounded 'in the opening of the engagement' (p. 660), and, for the 3d instant, only that the battery 'was reported unserviceable' and sent to Westminster (p. 661); the report prints no fight of the battery on the 3d, so the day, 2 July 1863, is read from those passages and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Md., where Lieutenant MacConnell received orders from",
+     "offset": 2317913
+    },
+    {
+     "text": "On the 3d instant, the section in reserve was posted on the slope of the hill between Battery D, Fifth U.",
+     "offset": 2319259
+    },
+    {
+     "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+     "offset": 2320777
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The anchor 'July 2 and 3' heads the revised casualty total of the whole artillery brigade, not this battery's day; Martin prints the battery placed in position and its commander wounded on the 2d and, for the 3d, only that it was reported unserviceable and sent away."
+   }
+  },
+  "us-5c:0242": {
+   "type": "evidence",
+   "id": "us-5c:0242",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "a blue jacket",
+      "item_id": null,
+      "share": "most",
+      "note": "the uniform of McLane's Erie Regiment of April 1861, the three months' regiment from which the 83rd drew; the print says \"nearly all the companies\" wore it before the departure (p. 21)"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-04-25/1861-04-30",
+   "source_id": "us-5c:0214",
+   "report_id": null,
+   "offset": 30083,
+   "quote": "consisting of a blue jacket and pants and a shirt of yellow flannel.",
+   "note": "Judson (1865), chapter I, 'McLane's Erie Regiment. Its organization at Camp Wayne': the uniform made at Erie before the regiment left for Pittsburgh, 'a sort of compromise between the Zouave and the regular uniform'. The passage is of the three months' regiment of April 1861 (the chapter speaks of 'the three months service' and 'when we came to organize and drill the men of the Eighty-Third'), not of the three-year 83rd Pennsylvania, whose organization is the next chapter; it says nothing of what the 83rd wore on 1 to 3 July 1863, and the line records only the first uniform of the Erie regiment. as_of is 25 to 30 April 1861: the call was on the 21st of April, twelve hundred men had come in four days later, the vote for colonel was on the 27th, and the regiment left for Pittsburgh the day after the informal muster (the OCR prints the day as '2Sth'), so the uniform was made between the gathering and the departure; the end of the window is the last day of April. The earlier note's 'left Philadelphia' was wrong: the regiment left Erie. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The sentence that carries the passage reads \"before the day of our departure, nearly all the companies were clad in a hand- so.me uniform, consisting of a blue jacket and pants and a shirt of yellow flannel\" (the text layer prints \"so.me\" for \"some\"); the share is therefore \"most\", of the companies.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The window 25 to 30 April 1861 is computed from the chapter (the call of 21 April, twelve hundred men assembled four days later, the vote for colonel on 27 April, informal muster and departure the next days, the OCR prints '2Sth'); the end is the last day of April. No bound is a day token beside the quote."
+   },
+   "anchor": [
+    {
+     "text": "before the day of our departure, nearly all the companies were clad in a",
+     "offset": 29972
+    }
+   ]
+  },
+  "us-5c:0243": {
+   "type": "evidence",
+   "id": "us-5c:0243",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "pants (blue)",
+      "item_id": null,
+      "share": "most",
+      "note": "the uniform of McLane's Erie Regiment of April 1861, the three months' regiment from which the 83rd drew; the print says \"nearly all the companies\" wore it before the departure (p. 21)"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-04-25/1861-04-30",
+   "source_id": "us-5c:0214",
+   "report_id": null,
+   "offset": 30083,
+   "quote": "consisting of a blue jacket and pants and a shirt of yellow flannel.",
+   "note": "Judson (1865), chapter I, 'McLane's Erie Regiment. Its organization at Camp Wayne': the uniform made at Erie before the regiment left for Pittsburgh, 'a sort of compromise between the Zouave and the regular uniform'. The passage is of the three months' regiment of April 1861 (the chapter speaks of 'the three months service' and 'when we came to organize and drill the men of the Eighty-Third'), not of the three-year 83rd Pennsylvania, whose organization is the next chapter; it says nothing of what the 83rd wore on 1 to 3 July 1863, and the line records only the first uniform of the Erie regiment. as_of is 25 to 30 April 1861: the call was on the 21st of April, twelve hundred men had come in four days later, the vote for colonel was on the 27th, and the regiment left for Pittsburgh the day after the informal muster (the OCR prints the day as '2Sth'), so the uniform was made between the gathering and the departure; the end of the window is the last day of April. The earlier note's 'left Philadelphia' was wrong: the regiment left Erie. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The sentence that carries the passage reads \"before the day of our departure, nearly all the companies were clad in a hand- so.me uniform, consisting of a blue jacket and pants and a shirt of yellow flannel\" (the text layer prints \"so.me\" for \"some\"); the share is therefore \"most\", of the companies.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The window 25 to 30 April 1861 is computed from the chapter (the call of 21 April, twelve hundred men assembled four days later, the vote for colonel on 27 April, informal muster and departure the next days, the OCR prints '2Sth'); the end is the last day of April. No bound is a day token beside the quote."
+   },
+   "anchor": [
+    {
+     "text": "before the day of our departure, nearly all the companies were clad in a",
+     "offset": 29972
+    }
+   ]
+  },
+  "us-6c:0114": {
+   "type": "evidence",
+   "id": "us-6c:0114",
+   "unit_id": "us-6c-3d-wheaton-139pa",
+   "field": "officer",
+   "value": {
+    "name": "Jeremiah M. Sample",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "mortally_wounded"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 191,
+   "offset": 623965,
+   "quote": "Capt. Jeremiah M. Sample, 139th Infantiy.",
+   "note": "The list of Union officers killed and mortally wounded, Pennsylvania, of the return of casualties (OR27-1-R013 p. 191); the OCR reads \"Infantiy\". The list prints no day. The 139th Pennsylvania's own address at its monument (Pennsylvania at Gettysburg, 1914, vol. 2, pp. 683-684) puts the wound on 3 July: \"here we remained all the next day, the famous 3d day of July ... During the afternoon a rebel ball struck the old veteran, Captain Jeremiah Sample, of Company E, giving him a death wound\"; no held source puts it on 2 July, so the line carries 3 July. Moody's report (0113 and 0166) prints no day for it ('the battle of the 2d and the affair of the 3d'); the Sixth Corps was not on the field on 1 July. The quote prints the regiment's number and arm ('139th Infantiy') but not its state, which the heading of the list above the entries gives; the line is inferred."
+  },
+  "us-art-reserve-horse:0243": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0243",
+   "unit_id": "us-art-reserve-mcgilvery",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "guns of the batteries of the brigade named in the passages below",
+      "count": 20,
+      "type_id": null,
+      "type_candidates": []
+     }
+    ],
+    "total": 20,
+    "state": "present",
+    "scope": "brigade"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-art-reserve-horse:0153",
+    "us-art-reserve-horse:0155",
+    "us-art-reserve-horse:0157",
+    "us-art-reserve-horse:0159"
+   ],
+   "note": "Sum of the guns that Hunt (and the state volumes) state for the batteries of the brigade on one day: Phillips' six, Bigelow's four, Hart's four and Thompson's six guns (C and F), on 2 July. Not a figure printed for the brigade. The Ninth Massachusetts counts four guns here (Hunt, alternative A of its conflict set, us-art-reserve-horse:0155); under alternative B (six guns, the history of the Fifth Massachusetts Battery, us-art-reserve-horse:0278) the sum would be 22."
+  },
+  "us-art-corps:0142": {
+   "type": "evidence",
+   "id": "us-art-corps:0142",
+   "unit_id": "us-5c-art-5usi",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "four 3-inch",
+      "count": 4,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ]
+     }
+    ],
+    "total": 4,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 236,
+   "offset": 782472,
+   "quote": "Watson's (I, Fifth United States, four 3-inch)",
+   "note": "Hunt, OR27-1 p. 236: the quote is in the sentence that follows 'The artillery of the Fifth Corps arrived on the field between 4 and 5 p. m.' in the same paragraph, and neither sentence prints a day. The anchor opens the paragraph on the Second Corps batteries, two paragraphs above on the same page; the account of 2 July opens earlier ('July 2, during the morning', p. 233) and runs on through the Third Corps falling back 'about 6 p. m.'; the day, 2 July, is read from that sequence.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "us-art-corps:0286": {
+   "type": "evidence",
+   "id": "us-art-corps:0286",
+   "unit_id": "us-5c-art-1nyc",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 0,
+    "killed": null
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2320055,
+   "quote": "without firing a shot or losing anything in men, horses, or materiel",
+   "note": "Captain Martin on Battery C, 1st New York: it stayed in position under fire without firing.",
+   "waive_numbers": "the passage says the battery lost nothing in horses; the figure 0 is that statement",
+   "anchor": [
+    {
+     "text": "This battery did not open upon the enemy on the 3d instant, they being out of range of light 12-pounder guns.",
+     "offset": 2319449
+    },
+    {
+     "text": "Artillery, Capt. Almont Barnes, took up position",
+     "offset": 2319702
+    },
+    {
+     "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+     "offset": 2320777
+    }
+   ]
+  },
+  "army-hq:0108": {
+   "type": "evidence",
+   "id": "army-hq:0108",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "bare feet",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "the Confederate has no ambition to imitate the regular soldier; in spite of his bare feet, his ragged clothes, his old rug and tooth-brush in his button-hole he looks self-confident"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472595,
+   "quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+   "note": "Fremantle, entry headed 9th July (Thursday), at Hancock on the Potomac after the retreat: he sets the Confederate against the Northern troops he saw there; bare feet, ragged clothes, an old rug and a tooth-brush in the button-hole. The entry is headed 9th July (Thursday) and prints no year; 1863 is the year of the journey the diary records and 9 July 1863 was a Thursday, so as_of is that day. The speaker names 'the Confederate' as a type, not a body; inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title; the entry is of the march into Pennsylvania). 9 July 1863 was a Thursday."
+   }
+  }
+ },
+ "expected": {
+  "army-hq:0101": "NOTE_REPORT_TITLE_WRONG",
+  "army-hq:0118": "NOTE_REPORT_TITLE_WRONG",
+  "us-5c:0251": "NOTE_OR_PART_WRONG",
+  "us-cav:0269": "SIDEARM_LONG_ARM",
+  "us-art-corps:0208": "ANCHOR_OTHER_BATTERY",
+  "us-art-corps:0230": "ANCHOR_OTHER_BATTERY",
+  "us-5c:0242": "ASOF_END_CALENDAR",
+  "us-5c:0243": "ASOF_END_CALENDAR",
+  "us-6c:0114": "NOTE_LINE_ID_POINTER",
+  "us-art-reserve-horse:0243": "NOTE_LINE_ID_POINTER",
+  "us-art-corps:0142": "DOC_NOTE_SEQUENCE_DAY",
+  "us-art-corps:0286": "ANCHOR_OTHER_BATTERY",
+  "army-hq:0108": "SHARE_NOT_PRINTED"
+ }
+}
