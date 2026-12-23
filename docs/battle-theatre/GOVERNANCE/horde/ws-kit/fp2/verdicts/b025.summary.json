@@ -1,0 +1,28 @@
+{
+ "batch": "b025",
+ "lines": 17,
+ "sample": "all ctl (untouched control lines)",
+ "counts": {
+  "ok": 11,
+  "defect": 5,
+  "borderline": 1,
+  "unreadable": 0
+ },
+ "defect_ids": {
+  "us-2c-1d:0330": "note_unprinted_fact",
+  "us-2c-1d:0366": "day_too_wide",
+  "us-2c-2d3d:0342": "documented_value_beyond_quote_and_anchors",
+  "us-3c-1d:0370": "note_unprinted_place",
+  "us-3c-1d:0383": "day_too_wide_and_note_no_day"
+ },
+ "borderline_ids": {
+  "us-2c-1d:0375": "asof_span_arrival_not_in_note"
+ },
+ "unreadable": [],
+ "scans_not_held_notes": {
+  "us-2c-2d3d:0342": "Seville (First Delaware) scan not held, text layer only; no digit decides the line beyond '3d' corroborated in the text",
+  "us-2c-2d3d:0405": "Ward (106th Pa) scan not held, text layer only; day 27 Feb 1862 corroborated by 'Sunday, March 2d' in the text"
+ },
+ "method": "every quote located in the held text layer at its offset; every digit/mark/name that decides a claim read on a 300 dpi (or 200/280/130 dpi where the scan is small) render of the held scan: Wis. Roster pp.544/547/565, Child p.239, Mulholland p.126, Stewart 140th pp.139/143/387, Sawyer p.132, Banes p.193, Stevens p.354, Weygant p.33, Scott p.122, Judson p.69; OR27-1 R076 p.376, R088 p.395, R090 p.396, R120 pp.461-462, R013 p.176 and Fox/McDermott/Maine-at-Gettysburg texts checked for cross-citations; decisions DEC-QC18-DAY1, QC19-HEADING/LISTDAY/TIER, QC20-LISTDAY, QC22-MUSTERDAY read first",
+ "note": "scan renders were kept in the private scratchpad subdirectory and deleted"
+}
