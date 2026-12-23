@@ -840,7 +840,7 @@ def qc27a_tests():
 def fp1a_tests():
     import kit_evidence_fp1a as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane A: the four rules are in the contract; three are errors, SCAN_HELD_CLAIMED_UNHELD is a warning until promoted', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning'])
+    ok('FP1 lane A: the four rules are in the contract and all four are errors (SCAN_HELD_CLAIMED_UNHELD promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error'])
     ok('FP1 LABEL_READ_MULTI_ROW: a label_read of three corps is a hit, one corps is not', [c for c, _m in Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds) . . Second Army Corps (Hancock) . Third Army Corps (Sickles)'}})] == ['LABEL_READ_MULTI_ROW'] and not Q.label_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'label_read': 'First Army Corps (Reynolds)'}}))
     ok('FP1 VALUE_NOTE_FRAGMENT: a value.note ending in a semicolon is a hit, a full stop is not', [c for c, _m in Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889);'}})] == ['VALUE_NOTE_FRAGMENT'] and not Q.fragment_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'note': 'Fox, Regimental Losses (1889).'}}))
     ok('FP1 KILLED_ROW_SERVICE_AFTER: the roll template on a killed line is a hit, on another event it is not', [c for c, _m in Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'killed'}, 'note': 'The two dates put him in this rank before 1 July 1863 and keep him in the service after 3 July 1863 (a bound computed from the row).'})] == ['KILLED_ROW_SERVICE_AFTER'] and not Q.killed_findings({'type': 'evidence', 'id': 'us-1c:0900', 'value': {'event': 'other'}, 'note': 'keep him in the service after 3 July 1863'}))
@@ -959,7 +959,7 @@ def fp1h_tests():
 def fp1g_tests():
     import kit_evidence_fp1g as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane G: the four rules are in the contract and waivable, one error and three advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_FALSE_CORRECTION_CLAIM') == 'error' and all(RU.level(c) == 'warning' for c in Q.ADVISORY_CODES))
+    ok('FP1 lane G: the four rules are in the contract and waivable, two errors and two advisory (VALUE_PRINTED_LAYER_MISPRINT promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and RU.level('NOTE_FALSE_CORRECTION_CLAIM') == 'error' and all(RU.level(c) == 'warning' for c in Q.ADVISORY_CODES))
     line = {'type': 'evidence', 'id': 'cs-art-3c:0900', 'quote': "Letcher (\\'irginia) Artillery, Capt. T. A. Brander.", 'note': 'The OCR misprints part of the line; the corrected quote was read from the scan.'}
     ok('FP1 NOTE_FALSE_CORRECTION_CLAIM: a claimed correction with no ocr_corrected mode is a hit, the mode clears it',
        [c for c, _m in Q.line_findings(line)] == ['NOTE_FALSE_CORRECTION_CLAIM'] and not Q.line_findings(dict(line, quote_mode='ocr_corrected', quote='Letcher (Virginia) Artillery, Capt. T. A. Brander.')))
@@ -1011,7 +1011,7 @@ def fp1f_tests():
 def fp1c_tests():
     import kit_evidence_fp1c as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane C: the five rules are in the contract; three are errors that a waiver can excuse and two are advisory', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'warning', 'warning'])
+    ok('FP1 lane C: the five rules are in the contract and all are errors that a waiver can excuse (the two advisory ones promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error', 'error'])
     o = {'type': 'evidence', 'id': 'us-11c:0900', 'note': 'The OCR text runs the words of the line out of order ("Brig. G\u00abn. Adelbeet Ames."); the scan (p. 164) reads "Brig. Gen. Adelbert Ames.".'}
     ok('FP1 NOTE_LAYER_ORDER_FALSE: a layer string that runs in the order of the scan reading is a hit; a real scramble is not',
        [c for c, _m in Q.line_findings(o)] == ['NOTE_LAYER_ORDER_FALSE'] and not Q.line_findings(dict(o, note='The OCR text runs the words of the line out of order ("82d Sal- IlUnois, Lieut. Col. Edward S. omon."); the scan (p. 164) reads "82d Illinois, Lieut. Col. Edward S. Salomon.".')))
